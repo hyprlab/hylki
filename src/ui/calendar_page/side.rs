@@ -85,6 +85,8 @@ impl Side {
         let popover = gtk::Popover::new();
         popover.set_child(Some(&body));
         button.set_popover(Some(&popover));
+        crate::ui::context_menu::sheet_on_phone(&button);
+        crate::ui::context_menu::sheet_on_phone(&add);
 
         let group = gtk::gio::SimpleActionGroup::new();
         for (name, act) in [
@@ -96,7 +98,7 @@ impl Side {
             let a = gtk::gio::SimpleAction::new(name, None);
             let (on, p) = (on.clone(), popover.clone());
             a.connect_activate(move |_, _| {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
                 on(act.clone());
             });
             group.add_action(&a);

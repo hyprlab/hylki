@@ -69,7 +69,7 @@ impl CalendarPage {
 
     fn close_popover(&mut self) {
         if let Some(p) = self.popover.take() {
-            p.popdown();
+            crate::ui::context_menu::popdown(&p);
         }
     }
 

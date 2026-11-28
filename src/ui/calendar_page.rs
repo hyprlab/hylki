@@ -436,6 +436,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     quick.set_icon_name("list-add-symbolic");
     quick.set_tooltip_text(Some(&i18n("New Event (Ctrl+N)")));
     quick.set_popover(Some(&quick_add_popover(sender)));
+    crate::ui::context_menu::sheet_on_phone(&quick);
     header.pack_end(&quick);
     let search_btn = gtk::ToggleButton::new();
     search_btn.set_icon_name("system-search-symbolic");
@@ -585,13 +586,13 @@ fn quick_add_popover(sender: &ComponentSender<CalendarPage>) -> gtk::Popover {
             return;
         }
         e.set_text("");
-        p.popdown();
+        crate::ui::context_menu::popdown(&p);
         let _ = s.send(CalendarInput::QuickAdd(text));
     });
     let s = sender.input_sender().clone();
     let p = pop.clone();
     full.connect_clicked(move |_| {
-        p.popdown();
+        crate::ui::context_menu::popdown(&p);
         let _ = s.send(CalendarInput::NewEvent);
     });
     let e = entry.clone();

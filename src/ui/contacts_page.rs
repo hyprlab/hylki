@@ -355,6 +355,7 @@ impl Component for ContactsPage {
             decoding: std::collections::HashSet::new(),
         };
         let widgets = view_output!();
+        crate::ui::context_menu::sheet_on_phone(&widgets.filter_btn);
         crate::ui::cover_slot::mount(&widgets.detail_overlay, &compose_slot, None);
 
         // Delete on the list asks to remove the contact being looked at. The

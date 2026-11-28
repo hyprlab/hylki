@@ -254,6 +254,7 @@ impl SimpleComponent for AppModel {
                                     },
                                 },
                             },
+                            #[name = "peek_menu"]
                             pack_end = &gtk::MenuButton {
                                 // Hylki's own copy of the three bars: an icon of
                                 // the GNOME name from a theme or another program
@@ -953,6 +954,8 @@ impl SimpleComponent for AppModel {
         model.install_view_actions(&sender);
         model.init_window_size(&root, &widgets, &sender);
         model.init_phone(&root, &widgets);
+        crate::ui::context_menu::sheet_on_phone(&widgets.peek_menu);
+        crate::ui::context_menu::sheet_on_phone(&widgets.sidebar_menu);
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());

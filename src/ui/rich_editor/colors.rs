@@ -59,7 +59,7 @@ pub(super) fn color_menu(
         let (pop, apply) = (weak_pop.clone(), apply.clone());
         reset.connect_clicked(move |_| {
             if let Some(p) = pop.upgrade() {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
             }
             apply(None);
         });
@@ -74,7 +74,7 @@ pub(super) fn color_menu(
             let (pop, apply) = (weak_pop.clone(), apply.clone());
             swatch.connect_clicked(move |_| {
                 if let Some(p) = pop.upgrade() {
-                    p.popdown();
+                    crate::ui::context_menu::popdown(&p);
                 }
                 apply(gtk::gdk::RGBA::parse(*color).ok());
             });
@@ -93,7 +93,7 @@ pub(super) fn color_menu(
         );
         custom.connect_clicked(move |b| {
             if let Some(p) = pop.upgrade() {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
             }
             let picker = gtk::ColorDialog::new();
             picker.set_with_alpha(false);

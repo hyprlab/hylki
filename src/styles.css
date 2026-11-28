@@ -2931,3 +2931,10 @@ scrolledwindow.merge-dialog-scroll {
 .menu-sheet-header {
   padding-top: 19px;
 }
+/* A popover's content in a phone's sheet (#728): rows a finger can hit. */
+.popover-sheet checkbutton {
+  padding: 10px 8px;
+}
+.popover-sheet .context-menu-item {
+  min-height: 44px;
+}

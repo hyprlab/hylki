@@ -2762,10 +2762,14 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
   mouse's back button go back to the list.
 - The reader's toolbar buttons move to a bar along its bottom edge. The
   buttons the toolbar folds into its ⋯ menu on a narrow reader stay there.
-- The ⋯ menus, a message's menu and the list's sort and filter open as a
-  sheet from the bottom of the window, with a page of its own for each
-  submenu. Dragging the sheet down, or tapping the window above it, closes
-  it. A touch held on a message in the list opens its menu.
+- Menus open as a sheet from the bottom of the window in place of a
+  popover: the main menu, the ⋯ menus, a message's menu, the list's sort
+  and filter, the search's folder choice and the composer's menus. A
+  submenu is a page of its own. Dragging the sheet down, or tapping the
+  window above it, closes it. A touch held on a message in the list opens
+  its menu.
+- The remote content bar puts its buttons under its words, so it stays
+  short.
 - The attachments start folded, and the day panel is left out.
 
 The phone layout reads in the pane beside the list whatever **Main menu →

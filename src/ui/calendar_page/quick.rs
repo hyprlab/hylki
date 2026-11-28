@@ -83,7 +83,7 @@ pub(crate) fn new_event(
             if title.is_empty() {
                 return;
             }
-            p.popdown();
+            crate::ui::context_menu::popdown(&p);
             d(NewEvent::Add {
                 title,
                 calendar: c(),
@@ -93,7 +93,7 @@ pub(crate) fn new_event(
     {
         let (e, p, d, c) = (entry.clone(), pop.clone(), done.clone(), chosen.clone());
         more.connect_clicked(move |_| {
-            p.popdown();
+            crate::ui::context_menu::popdown(&p);
             d(NewEvent::More {
                 title: e.text().trim().to_string(),
                 calendar: c(),
@@ -111,7 +111,7 @@ pub(crate) fn new_event(
             }
         });
     });
-    pop.popup();
+    crate::ui::context_menu::popup(&pop);
     entry.grab_focus();
     pop
 }

@@ -78,7 +78,7 @@ pub(crate) fn show_folder_picker(
             if let Some(PickerRow::Folder { path, account, .. }) = row_entry(&table, row.index()) {
                 let (path, account) = (path.clone(), *account);
                 let all = whole.as_ref().is_some_and(|w| w.is_active());
-                popover.popdown();
+                crate::ui::context_menu::popdown(&popover);
                 on_pick(account, path, all);
             }
         });
@@ -139,7 +139,7 @@ pub(crate) fn show_folder_picker(
     popover.set_parent(parent);
     popover.set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
     popover.connect_closed(|p| p.unparent());
-    popover.popup();
+    crate::ui::context_menu::popup(&popover);
     search.grab_focus();
 
     // HYLKI_SHOWCASE_MOVE=1 captures the picker a second after it opens

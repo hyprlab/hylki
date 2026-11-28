@@ -149,7 +149,7 @@ pub(crate) fn show(
             let on = on.clone();
             let p = pop.clone();
             b.connect_clicked(move |_| {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
                 on(Ask::Answer(status.to_string()));
             });
             answers.append(&b);
@@ -176,8 +176,8 @@ pub(crate) fn show(
         let p = pop.clone();
         let mp = more_pop.clone();
         b.connect_clicked(move |_| {
-            mp.popdown();
-            p.popdown();
+            crate::ui::context_menu::popdown(&mp);
+            crate::ui::context_menu::popdown(&p);
             on(ask.clone());
         });
         b
@@ -188,6 +188,7 @@ pub(crate) fn show(
     }
     more_pop.set_child(Some(&menu_box));
     more.set_popover(Some(&more_pop));
+    crate::ui::context_menu::sheet_on_phone(&more);
     actions.append(&more);
     let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     spacer.set_hexpand(true);
@@ -199,7 +200,7 @@ pub(crate) fn show(
         let on2 = on.clone();
         let p = pop.clone();
         delete.connect_clicked(move |_| {
-            p.popdown();
+            crate::ui::context_menu::popdown(&p);
             on2(Ask::Delete);
         });
         actions.append(&delete);
@@ -209,7 +210,7 @@ pub(crate) fn show(
     let on3 = on.clone();
     let p = pop.clone();
     edit.connect_clicked(move |_| {
-        p.popdown();
+        crate::ui::context_menu::popdown(&p);
         on3(Ask::Edit);
     });
     actions.append(&edit);
@@ -227,7 +228,7 @@ pub(crate) fn show(
             }
         });
     });
-    pop.popup();
+    crate::ui::context_menu::popup(&pop);
     pop
 }
 

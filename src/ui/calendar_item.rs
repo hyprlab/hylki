@@ -382,6 +382,7 @@ impl Moment {
         popover.set_child(Some(&calendar));
         let button = gtk::MenuButton::new();
         button.set_popover(Some(&popover));
+        crate::ui::context_menu::sheet_on_phone(&button);
         button.set_valign(gtk::Align::Center);
         let spin = |max: f64, step: f64| {
             let s = gtk::SpinButton::with_range(0.0, max, step);
@@ -403,6 +404,7 @@ impl Moment {
         time_popover.set_child(Some(&spins));
         let time = gtk::MenuButton::new();
         time.set_popover(Some(&time_popover));
+        crate::ui::context_menu::sheet_on_phone(&time);
         time.set_valign(gtk::Align::Center);
         let m = Moment {
             date: Rc::new(Cell::new(at.date_naive())),
@@ -425,7 +427,7 @@ impl Moment {
             {
                 me.show_date(day);
             }
-            popover.popdown();
+            crate::ui::context_menu::popdown(&popover);
         });
         m
     }

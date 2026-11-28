@@ -292,6 +292,6 @@ pub(crate) fn day_popover(ctx: &Shared, day: NaiveDate, occs: &[Occ], anchor: &A
         let p = p.clone();
         gtk::glib::idle_add_local_once(move || p.unparent());
     });
-    pop.popup();
+    crate::ui::context_menu::popup(&pop);
     let _ = Rc::new(());
 }

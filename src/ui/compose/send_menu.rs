@@ -29,12 +29,7 @@ pub(super) fn send_menu(sender: &ComponentSender<Compose>, model: &Compose) -> g
         button.set_child(Some(&text));
         let input = sender.input_sender().clone();
         button.connect_clicked(move |b| {
-            if let Some(p) = b
-                .ancestor(gtk::Popover::static_type())
-                .and_downcast::<gtk::Popover>()
-            {
-                p.popdown();
-            }
+            crate::ui::context_menu::dismiss(b);
             for msg in then() {
                 input.emit(msg);
             }

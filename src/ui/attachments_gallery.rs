@@ -715,6 +715,7 @@ impl Component for AttachmentsGallery {
         let table = &model.table;
         let folder_list = &model.folder_list;
         let widgets = view_output!();
+        crate::ui::context_menu::sheet_on_phone(&widgets.folders_button);
 
         // Double-clicking the preview opens the document in its external app.
         let dbl = gtk::GestureClick::new();

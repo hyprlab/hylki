@@ -19,8 +19,12 @@
 
 use gtk::prelude::*;
 
+mod popover_sheet;
 mod sheet;
 
+pub(crate) use popover_sheet::{
+    dismiss, popdown, popup, register_actions, sheet_on_phone, sheet_on_phone_or,
+};
 pub(crate) use sheet::{present as present_sheet, wanted as sheet_wanted, PHONE_CLASS};
 
 /// A menu on screen: a popover at the pointer, or a phone's sheet.

@@ -102,7 +102,8 @@ pub(super) fn bar_menu(
     popover.set_child(Some(&scroller));
     popover.add_css_class("menu");
     let weak = webview.downgrade();
-    popover.connect_show(move |_| {
+    // On the content, which a phone's sheet shows in place of the popover.
+    scroller.connect_map(move |_| {
         if let Some(wv) = weak.upgrade() {
             exec(&wv, "window.__hylkiSave&&window.__hylkiSave()");
         }
@@ -112,7 +113,7 @@ pub(super) fn bar_menu(
     btn.set_tooltip_text(Some(i18n(tip).as_str()));
     btn.set_can_focus(false);
     btn.add_css_class("flat");
-    btn.set_create_popup_func(fit_menu);
+    crate::ui::context_menu::sheet_on_phone_or(&btn, fit_menu);
     (btn, popover)
 }
 
@@ -159,7 +160,7 @@ fn menu_items(
         let (weak, pop, js) = (webview.downgrade(), popover.clone(), js.clone());
         item.connect_clicked(move |_| {
             if let Some(p) = pop.upgrade() {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
             }
             run_restored(&weak, &js);
         });
@@ -420,7 +421,7 @@ fn style_menus(
         let (weak, pop) = (webview.downgrade(), font_pop.downgrade());
         other_font.connect_clicked(move |b| {
             if let Some(p) = pop.upgrade() {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
             }
             let parent = b.root().and_downcast::<gtk::Window>();
             let weak = weak.clone();

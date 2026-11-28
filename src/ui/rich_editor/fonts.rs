@@ -241,7 +241,7 @@ pub(super) fn fill_recent_fonts(
         let (weak, pop) = (webview.clone(), popover.clone());
         item.connect_clicked(move |_| {
             if let Some(p) = pop.upgrade() {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
             }
             run_restored(&weak, &font_js(&font));
             crate::config::note_recent_font(font.clone());

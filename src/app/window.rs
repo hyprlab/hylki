@@ -1,7 +1,7 @@
 //! The main window: its size and breakpoints, and the app and window actions.
 
 use adw::prelude::*;
-use relm4::actions::{AccelsPlus, RelmAction, RelmActionGroup};
+use relm4::actions::{AccelsPlus, ActionGroupName, RelmAction, RelmActionGroup};
 use relm4::prelude::*;
 
 use crate::config;
@@ -425,7 +425,11 @@ pub(super) fn install_window_actions(
         });
     }
     group.add_action(fullscreen);
-    group.register_for_widget(root);
+    // Known to the menus a phone shows as sheets, for Undo's grey and the
+    // Fullscreen tick.
+    let group = group.into_action_group();
+    root.insert_action_group(WindowActionGroup::NAME, Some(&group));
+    crate::ui::context_menu::register_actions(WindowActionGroup::NAME, &group);
 
     // A real accelerator rather than a key handler: GTK matches these before
     // the keystroke reaches whatever has focus, so Ctrl+? works while reading

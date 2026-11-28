@@ -84,6 +84,7 @@ impl FilterMenu {
         let popover = gtk::Popover::new();
         popover.set_child(Some(&columns));
         button.set_popover(Some(&popover));
+        crate::ui::context_menu::sheet_on_phone(button);
         FilterMenu {
             button: button.clone(),
             sorts,
