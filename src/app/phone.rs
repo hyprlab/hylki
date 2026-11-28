@@ -179,6 +179,14 @@ impl AppModel {
             self.close_sidebar_peek();
         }
         self.phone.on = on;
+        // Menus read it from the window: a sheet in place of a popover.
+        if on {
+            self.window
+                .add_css_class(crate::ui::context_menu::PHONE_CLASS);
+        } else {
+            self.window
+                .remove_css_class(crate::ui::context_menu::PHONE_CLASS);
+        }
         // A message being written in the reader stays on screen.
         self.phone.reading = on && self.reader_compose.is_some();
         // The drawer stands in for the docked sidebar.

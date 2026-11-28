@@ -85,7 +85,7 @@ impl MessageList {
                 None,
                 vec![entries],
             );
-            popover.connect_closed(move |_| {
+            popover.connect_closed(move || {
                 if let Some(w) = &before {
                     w.grab_focus();
                 }

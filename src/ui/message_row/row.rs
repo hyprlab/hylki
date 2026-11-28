@@ -220,6 +220,20 @@ impl Row {
             });
         }
         self.w.host.add_controller(click);
+        // A touch held on the row is the right-click of a phone (#728).
+        let hold = gtk::GestureLongPress::new();
+        hold.set_touch_only(true);
+        hold.set_propagation_phase(gtk::PropagationPhase::Capture);
+        {
+            let weak = self.me.clone();
+            hold.connect_pressed(move |g, x, y| {
+                g.set_state(gtk::EventSequenceState::Claimed);
+                if let Some(row) = weak.upgrade() {
+                    row.context_menu(x, y);
+                }
+            });
+        }
+        self.w.host.add_controller(hold);
 
         // Drag a message onto a sidebar folder to move it there. The payload
         // carries one (account, source folder, UID, id) group per message —
