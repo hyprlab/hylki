@@ -179,6 +179,8 @@ impl AppModel {
             self.close_sidebar_peek();
         }
         self.phone.on = on;
+        self.attachment_drawer
+            .emit(crate::ui::attachment_drawer::AttachmentDrawerInput::SetPhone(on));
         // Menus read it from the window: a sheet in place of a popover.
         if on {
             self.window

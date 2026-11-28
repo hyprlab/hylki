@@ -127,17 +127,24 @@ impl Component for MessageView {
                             set_natural_wrap_mode: gtk::NaturalWrapMode::None,
                             set_xalign: 0.0,
                         },
-                        gtk::Button {
-                            set_label: &i18n("Load"),
+                        // One above the other when the two side by side
+                        // would push a phone's reader past its edge (#728).
+                        adw::WrapBox {
+                            set_child_spacing: 8,
+                            set_line_spacing: 6,
                             set_valign: gtk::Align::Center,
-                            connect_clicked => MessageViewInput::LoadRemoteOnce,
-                        },
-                        gtk::Button {
-                            set_label: &i18n("Always Allow Sender"),
-                            set_valign: gtk::Align::Center,
-                            #[watch]
-                            set_tooltip_text: model.current.as_ref().map(|m| m.from_addr.as_str()),
-                            connect_clicked => MessageViewInput::AllowSenderAlways,
+                            set_justify: adw::JustifyMode::Fill,
+
+                            append = &gtk::Button {
+                                set_label: &i18n("Load"),
+                                connect_clicked => MessageViewInput::LoadRemoteOnce,
+                            },
+                            append = &gtk::Button {
+                                set_label: &i18n("Always Allow Sender"),
+                                #[watch]
+                                set_tooltip_text: model.current.as_ref().map(|m| m.from_addr.as_str()),
+                                connect_clicked => MessageViewInput::AllowSenderAlways,
+                            },
                         },
                     },
                 },
