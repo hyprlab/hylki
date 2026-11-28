@@ -96,6 +96,9 @@ impl Side {
             crate::ui::context_menu::sheet_on_phone_with(&button, move |sheet| {
                 stacked.set(sheet);
                 lay_out(&columns, sheet);
+                // Room at the end for the scroller's bar, clear of the
+                // calendars' menu buttons.
+                columns.set_margin_end(if sheet { 14 } else { 0 });
                 scroller.set_max_content_height(if sheet { -1 } else { 560 });
             });
         }

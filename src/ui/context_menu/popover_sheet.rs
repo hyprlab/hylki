@@ -169,8 +169,10 @@ fn open(popover: &gtk::Popover, parent: &gtk::Widget) -> Option<adw::Dialog> {
     // Clear of the drag handle, which the sheet draws over its content.
     content.set_margin_top(24);
     content.set_margin_bottom(12);
-    content.set_margin_start(12);
-    content.set_margin_end(12);
+    // The sides inside the scroller, so its bar runs in the margin and not
+    // over buttons at the content's end.
+    child.set_margin_start(12);
+    child.set_margin_end(12);
     sheet::present(&dialog, parent, &content);
     OPEN.with(|o| {
         o.borrow_mut()
@@ -186,15 +188,11 @@ fn open(popover: &gtk::Popover, parent: &gtk::Widget) -> Option<adw::Dialog> {
         if let Some(s) = &scroller {
             s.set_child(None::<&gtk::Widget>);
         }
+        child.set_margin_start(0);
+        child.set_margin_end(0);
         if scroller.is_none() {
-            for m in [
-                gtk::Widget::set_margin_top,
-                gtk::Widget::set_margin_bottom,
-                gtk::Widget::set_margin_start,
-                gtk::Widget::set_margin_end,
-            ] {
-                m(&child, 0);
-            }
+            child.set_margin_top(0);
+            child.set_margin_bottom(0);
         }
         if let Some(p) = weak.upgrade() {
             p.set_child(Some(&child));
