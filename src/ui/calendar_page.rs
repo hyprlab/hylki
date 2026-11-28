@@ -343,6 +343,7 @@ impl Component for CalendarPage {
                 self.refresh();
             }
             CalendarInput::Showcase(step) if step == "calendars" => self.parts.side.button.popup(),
+            CalendarInput::Showcase(step) if step == "calendar-menu" => self.parts.side.showcase_menu(),
             CalendarInput::Showcase(step) => {
                 // The first timed event, which is the one a person would
                 // click first.

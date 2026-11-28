@@ -4,6 +4,7 @@
 //! and the ways to add one. The header button is tinted while any calendar
 //! is hidden, as the filter button is while the list is narrowed.
 
+use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
@@ -36,6 +37,8 @@ pub(crate) struct Side {
     /// The header button that opens it.
     pub(crate) button: gtk::MenuButton,
     columns: gtk::Box,
+    /// The columns stand one above the other, in a phone's sheet (#728).
+    stacked: Rc<Cell<bool>>,
     show_all: gtk::Button,
     css: gtk::CssProvider,
     on: Rc<dyn Fn(SideAct)>,
@@ -85,7 +88,17 @@ impl Side {
         let popover = gtk::Popover::new();
         popover.set_child(Some(&body));
         button.set_popover(Some(&popover));
-        crate::ui::context_menu::sheet_on_phone(&button);
+        let stacked = Rc::new(Cell::new(false));
+        {
+            // A phone's sheet is one column wide, and as tall as the
+            // sheet lets it be: its own scroller keeps the whole list.
+            let (columns, scroller, stacked) = (columns.clone(), scroller.clone(), stacked.clone());
+            crate::ui::context_menu::sheet_on_phone_with(&button, move |sheet| {
+                stacked.set(sheet);
+                lay_out(&columns, sheet);
+                scroller.set_max_content_height(if sheet { -1 } else { 560 });
+            });
+        }
         crate::ui::context_menu::sheet_on_phone(&add);
 
         let group = gtk::gio::SimpleActionGroup::new();
@@ -118,6 +131,7 @@ impl Side {
         Side {
             button,
             columns,
+            stacked,
             show_all,
             css,
             on,
@@ -201,9 +215,34 @@ impl Side {
 
     fn push_column(&self, column: &gtk::Box) {
         if self.columns.first_child().is_some() {
-            self.columns.append(&gtk::Separator::new(gtk::Orientation::Vertical));
+            let across = if self.stacked.get() {
+                gtk::Orientation::Horizontal
+            } else {
+                gtk::Orientation::Vertical
+            };
+            self.columns.append(&gtk::Separator::new(across));
         }
         self.columns.append(column);
+    }
+
+    /// Open the popover and the first calendar's menu (a showcase).
+    pub(crate) fn showcase_menu(&self) {
+        self.button.popup();
+        let columns = self.columns.clone();
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+            let mut stack = vec![columns.upcast::<gtk::Widget>()];
+            while let Some(w) = stack.pop() {
+                if let Some(b) = w.downcast_ref::<gtk::Button>().filter(|b| b.has_css_class("calendar-popover-more")) {
+                    b.emit_clicked();
+                    return;
+                }
+                let mut c = w.last_child();
+                while let Some(x) = c {
+                    c = x.prev_sibling();
+                    stack.push(x);
+                }
+            }
+        });
     }
 
     /// Tint the button, and say how many are hidden, while any is.
@@ -267,6 +306,24 @@ impl Side {
         });
         row.add_controller(menu);
         row
+    }
+}
+
+/// The columns side by side, as the popover has them, or one above the
+/// other, with the rules between them turned to match.
+fn lay_out(columns: &gtk::Box, stacked: bool) {
+    let (along, across) = if stacked {
+        (gtk::Orientation::Vertical, gtk::Orientation::Horizontal)
+    } else {
+        (gtk::Orientation::Horizontal, gtk::Orientation::Vertical)
+    };
+    columns.set_orientation(along);
+    let mut w = columns.first_child();
+    while let Some(c) = w {
+        if let Some(rule) = c.downcast_ref::<gtk::Separator>() {
+            rule.set_orientation(across);
+        }
+        w = c.next_sibling();
     }
 }
 

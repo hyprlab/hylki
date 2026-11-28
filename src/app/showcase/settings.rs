@@ -173,7 +173,7 @@ impl AppModel {
                     "year" => CalendarInput::View(View::Year),
                     "agenda" => CalendarInput::View(View::Agenda),
                     "new" => CalendarInput::NewEvent,
-                    "edit" | "inspect" | "calendars" => CalendarInput::Showcase(step.to_string()),
+                    "edit" | "inspect" | "calendars" | "calendar-menu" => CalendarInput::Showcase(step.to_string()),
                     s if s.starts_with("search:") => CalendarInput::Search(s[7..].to_string()),
                     s if s.starts_with("quick:") => CalendarInput::QuickAdd(s[6..].to_string()),
                     _ => continue,

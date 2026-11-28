@@ -24,6 +24,7 @@ mod sheet;
 
 pub(crate) use popover_sheet::{
     dismiss, popdown, popup, register_actions, sheet_on_phone, sheet_on_phone_or,
+    sheet_on_phone_with,
 };
 pub(crate) use sheet::{present as present_sheet, wanted as sheet_wanted, PHONE_CLASS};
 

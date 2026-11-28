@@ -83,6 +83,25 @@ pub(crate) fn present(
     dialog.set_child(Some(child));
     if let Some(height) = sheet_height(parent.upcast_ref(), child.upcast_ref()) {
         dialog.set_content_height(height);
+        // The handle takes its room out of the content's height, which cut
+        // off a menu's last row: once the sheet is up, it grows by what
+        // the content came up short, within the same tenth of the window.
+        let weak = dialog.downgrade();
+        let cap = parent.root().map_or(height, |w| w.height() * 9 / 10);
+        child.connect_map(move |child| {
+            let (weak, child) = (weak.clone(), child.clone());
+            gtk::glib::idle_add_local_once(move || {
+                let Some(dialog) = weak.upgrade() else {
+                    return;
+                };
+                let have = child.height();
+                let (_, need, _, _) = child.measure(gtk::Orientation::Vertical, child.width());
+                let grown = (dialog.content_height() + need - have).min(cap);
+                if have > 0 && need > have && grown > dialog.content_height() {
+                    dialog.set_content_height(grown);
+                }
+            });
+        });
     }
     dialog.present(Some(parent));
 }

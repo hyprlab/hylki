@@ -39,6 +39,22 @@ pub(crate) fn sheet_on_phone_or(
     button: &gtk::MenuButton,
     desktop: impl Fn(&gtk::MenuButton) + 'static,
 ) {
+    wire(button, desktop, |_| {});
+}
+
+/// [`sheet_on_phone`], telling `lay_out` the popover's content is going
+/// into a sheet (true) or back to the popover (false), for content laid out
+/// for a popover's width.
+pub(crate) fn sheet_on_phone_with(button: &gtk::MenuButton, lay_out: impl Fn(bool) + 'static) {
+    wire(button, |_| {}, lay_out);
+}
+
+fn wire(
+    button: &gtk::MenuButton,
+    desktop: impl Fn(&gtk::MenuButton) + 'static,
+    lay_out: impl Fn(bool) + 'static,
+) {
+    let lay_out = std::rc::Rc::new(lay_out);
     button.set_create_popup_func(move |b| {
         if !sheet::wanted(b) {
             desktop(b);
@@ -57,14 +73,18 @@ pub(crate) fn sheet_on_phone_or(
             });
         } else if let Some(popover) = b.popover().and_downcast::<gtk::Popover>() {
             b.set_popover(None::<&gtk::Widget>);
+            lay_out(true);
             if let Some(dialog) = open(&popover, b.upcast_ref()) {
                 let weak = b.downgrade();
+                let lay_out = lay_out.clone();
                 dialog.connect_closed(move |_| {
+                    lay_out(false);
                     if let Some(b) = weak.upgrade() {
                         b.set_popover(Some(&popover));
                     }
                 });
             } else {
+                lay_out(false);
                 b.set_popover(Some(&popover));
                 return;
             }
