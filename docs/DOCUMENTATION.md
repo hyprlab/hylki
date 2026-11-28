@@ -2764,7 +2764,8 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
   buttons the toolbar folds into its ⋯ menu on a narrow reader stay there.
 - Menus open as a sheet from the bottom of the window in place of a
   popover: the main menu, the ⋯ menus, a message's menu, the list's sort
-  and filter, the search's folder choice and the composer's menus. A
+  and filter, the search's folder choice, the composer's menus and every
+  drop-down, in the window and in dialogs such as Settings. A
   submenu is a page of its own. Dragging the sheet down, or tapping the
   window above it, closes it. A touch held on a message in the list opens
   its menu.

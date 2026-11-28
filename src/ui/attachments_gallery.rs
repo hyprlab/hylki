@@ -514,6 +514,10 @@ impl Component for AttachmentsGallery {
                         },
                         gtk::Label {
                             add_css_class: "dim-label",
+                            // The spinner alone on a phone: the words took
+                            // the footer's controls' room (#728).
+                            #[watch]
+                            set_visible: !model.phone,
                             #[watch]
                             set_label: &scan_text(model.loading_more, model.scan_remaining),
                         },

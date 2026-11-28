@@ -956,6 +956,7 @@ impl SimpleComponent for AppModel {
         model.init_phone(&root, &widgets);
         crate::ui::context_menu::sheet_on_phone(&widgets.peek_menu);
         crate::ui::context_menu::sheet_on_phone(&widgets.sidebar_menu);
+        crate::ui::context_menu::sheet_choices(&root);
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());

@@ -19,9 +19,11 @@
 
 use gtk::prelude::*;
 
+mod choice_sheet;
 mod popover_sheet;
 mod sheet;
 
+pub(crate) use choice_sheet::wire_window as sheet_choices;
 pub(crate) use popover_sheet::{
     dismiss, popdown, popup, register_actions, sheet_on_phone, sheet_on_phone_or,
     sheet_on_phone_with,
