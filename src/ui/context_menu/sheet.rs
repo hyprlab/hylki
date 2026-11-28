@@ -73,6 +73,10 @@ fn build_page(
     // outside it or Esc closes it.
     if !first || title.is_some() {
         let bar = adw::HeaderBar::new();
+        // No ✕ here when the first page has none: one way to close, the
+        // same on every page.
+        bar.set_show_end_title_buttons(false);
+        bar.set_show_start_title_buttons(false);
         bar.set_title_widget(Some(&adw::WindowTitle::new(title.unwrap_or(""), "")));
         view.add_top_bar(&bar);
     }
