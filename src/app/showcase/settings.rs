@@ -136,7 +136,7 @@ pub(super) fn stage_dialog() {
 }
 
 impl AppModel {
-    /// HYLKI_SHOWCASE_CONTACTS=list|new|group|search:<text>[@<n>]|filter:<n>|multi:<n>|import:<files>|mail
+    /// HYLKI_SHOWCASE_CONTACTS=list|open|new|group|search:<text>[@<n>]|filter:<n>|multi:<n>|import:<files>|mail
     /// opens Contacts at 3s, and with "new" its editor for a new
     /// contact at 5s ("group": for a new group), or with "search:"
     /// types the text into its search
@@ -199,6 +199,15 @@ impl AppModel {
                     } else {
                         ContactsPageInput::NewContact
                     });
+                });
+            } else if which == "open" {
+                // The first contact, opened as a tap opens it on a phone.
+                let p = page.clone();
+                gtk::glib::timeout_add_seconds_local_once(5, move || {
+                    let _ = p.send(ContactsPageInput::SelectFirst(1));
+                });
+                gtk::glib::timeout_add_seconds_local_once(6, move || {
+                    let _ = page.send(ContactsPageInput::PhonePage(true));
                 });
             } else if let Some(filter) = which
                 .strip_prefix("filter:")

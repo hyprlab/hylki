@@ -51,8 +51,9 @@
   reader's toolbar moves to a bar along its bottom edge. Menus, the main
   menu among them, open as a sheet from the bottom of the window, and a touch
   held on a message opens its menu. Esc, Alt+← and the
-  mouse's back button go back to the list. The calendar, the contacts
-  and the attachments gallery keep their own minimum widths for now. See
+  mouse's back button go back to the list. The calendar puts its views in
+  a bar along the bottom, a tapped contact opens over the contacts list,
+  and the attachments gallery shows two thumbnails to a row. See
   [On a phone](docs/DOCUMENTATION.md#on-a-phone).
 
 ## 1.50.1 — 2026-11-27

@@ -2775,8 +2775,18 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
 The phone layout reads in the pane beside the list whatever **Main menu →
 Reading Pane** says: a reply or a forward opens in the reader, as it does with
 the reader on the right. The setting comes back as it was when the window
-widens. The calendar, the contacts and the attachments gallery do not have a
-layout of their own for a phone yet, and keep the width they need.
+widens.
+
+The other pages fit a phone too:
+
+- **Calendar**: Day, Week, Month, Year and List move to a bar along the
+  bottom edge. A narrow week names each day by its first letter or its date
+  alone.
+- **Contacts**: the list fills the window, and tapping a contact opens it
+  over the list, with a back button, as a message opens. A new contact, an
+  edit and a new message to a contact open there too.
+- **Attachments**: thumbnails go two to a row, the list view keeps the name
+  and the size, and the footer's controls take a second line.
 
 ### Text size
 

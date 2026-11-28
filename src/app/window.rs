@@ -102,8 +102,9 @@ fn follow_content_floor(
         let (Some(content), Some(stack)) = (content.upgrade(), stack.upgrade()) else {
             return;
         };
-        // Only the mail has a phone layout so far: the calendar, the
-        // contacts and the gallery keep the floor they have always had.
+        // Every page has a phone layout that fits PHONE_WIDTH (#728); one
+        // that comes out wider still holds the window to its own floor
+        // rather than be cut off at the edge.
         let mut width = PHONE_WIDTH;
         let height = if phone.get() {
             if stack.visible_child_name().as_deref() != Some("mail") {

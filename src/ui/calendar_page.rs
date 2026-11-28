@@ -34,6 +34,7 @@ mod inspect;
 mod manage;
 mod month;
 mod panel;
+mod phone;
 mod paint;
 mod quick;
 mod reminders;
@@ -64,6 +65,8 @@ pub(crate) struct CalendarInit {
 pub(crate) enum CalendarInput {
     /// The page came on screen.
     Shown,
+    /// The window went into the phone layout, or out of it (#728).
+    Phone(bool),
     /// Read everything again (a write from elsewhere in the app).
     Reload,
     Act(Act),
@@ -181,6 +184,7 @@ pub(crate) struct Parts {
     toasts: adw::ToastOverlay,
     spinner: adw::Spinner,
     panel: panel::DayPanel,
+    phone: phone::PhoneBar,
 }
 
 pub(crate) struct CalendarPage {
@@ -373,6 +377,7 @@ impl Component for CalendarPage {
                 }
             }
             CalendarInput::Prefs(p) => self.set_prefs(p),
+            CalendarInput::Phone(on) => self.parts.phone.set(on),
             CalendarInput::Identities {
                 me,
                 organizer,
@@ -541,6 +546,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     main.set_content(Some(&toasts));
     main.set_hexpand(true);
     root.append(&main);
+    let phone = phone::PhoneBar::new(&header, &toggle, &main);
 
     connect_keys(root, sender, &search_bar);
     let panel = panel::DayPanel::new(ctx.clone(), prefs.hour_height, sender);
@@ -556,6 +562,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
         toasts,
         spinner,
         panel,
+        phone,
     }
 }
 

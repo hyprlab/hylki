@@ -64,7 +64,7 @@ pub(super) fn build_cell(
     }
 
     cell.append(&thumb_overlay);
-    append_cell_labels(&cell, item);
+    append_cell_labels(&cell, item, width);
 
     let child = gtk::FlowBoxChild::new();
     child.set_child(Some(&cell));
@@ -120,10 +120,13 @@ fn thumbnail(item: &GalleryItem) -> gtk::Box {
 
 /// The text under a cell's picture: name, sender, subject, then folder,
 /// date and size on one line.
-fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem) {
+fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem, width: i32) {
+    // No wider than the picture asks, so a phone's narrow cells still go
+    // two to a row (#728).
+    let chars = if width < 140 { ((width - 16) / 9).max(8) } else { 18 };
     let name = gtk::Label::new(Some(&item.name));
     name.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-    name.set_max_width_chars(18);
+    name.set_max_width_chars(chars);
     name.add_css_class("gallery-name");
     cell.append(&name);
 
@@ -131,7 +134,7 @@ fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem) {
     if !from.is_empty() {
         let sender = gtk::Label::new(Some(from));
         sender.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        sender.set_max_width_chars(18);
+        sender.set_max_width_chars(chars);
         sender.add_css_class("gallery-from");
         cell.append(&sender);
     }
@@ -140,7 +143,7 @@ fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem) {
     if !subject.is_empty() {
         let subj = gtk::Label::new(Some(subject));
         subj.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        subj.set_max_width_chars(18);
+        subj.set_max_width_chars(chars);
         subj.add_css_class("gallery-subject");
         subj.add_css_class("dim-label");
         cell.append(&subj);
@@ -154,7 +157,7 @@ fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem) {
     meta.push(item.human_size());
     let sub = gtk::Label::new(Some(&meta.join(" · ")));
     sub.set_ellipsize(gtk::pango::EllipsizeMode::End);
-    sub.set_max_width_chars(18);
+    sub.set_max_width_chars(chars);
     sub.add_css_class("gallery-size");
     sub.add_css_class("dim-label");
     cell.append(&sub);

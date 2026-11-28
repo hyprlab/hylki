@@ -197,12 +197,17 @@ impl Month {
                     cr.rectangle(x, y, cw, ch);
                     let _ = cr.fill();
                 }
-                let num = if day.day() == 1 {
+                let font = Font::new(0.88).bold().tabular();
+                let mut num = if day.day() == 1 {
                     format!("{} {}", super::ctx::fmt(day, "%b"), day.day())
                 } else {
                     day.day().to_string()
                 };
-                let font = Font::new(0.88).bold().tabular();
+                // The month's name only where the cell has room for it (a
+                // phone's month has not, #728).
+                if paint::measure(area, &num, font).0 > cw - 12.0 {
+                    num = day.day().to_string();
+                }
                 let (nw, nh) = paint::measure(area, &num, font);
                 let nx = x + 8.0;
                 if day == today {

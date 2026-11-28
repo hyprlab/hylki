@@ -228,11 +228,21 @@ impl Grid {
             let cx = GUTTER + i as f64 * cw + cw / 2.0;
             let weekend = matches!(day.weekday(), Weekday::Sat | Weekday::Sun);
             let tone = if weekend { theme.dim } else { theme.fg };
-            let name = weekday_short(*day);
+            let mut name = weekday_short(*day);
             let num = day.day().to_string();
             let font = Font::new(1.0).bold().tabular();
             let (nw, nh) = paint::measure(area, &num, font);
-            let (aw, _) = paint::measure(area, &name, Font::new(0.9));
+            let (mut aw, _) = paint::measure(area, &name, Font::new(0.9));
+            // A narrow column (a phone's week, #728) keeps the day's first
+            // letter, or only its number, rather than run into the next.
+            if aw + 6.0 + nw.max(nh) > cw - 6.0 {
+                name = name.chars().take(1).collect();
+                aw = paint::measure(area, &name, Font::new(0.9)).0;
+                if aw + 6.0 + nw.max(nh) > cw - 6.0 {
+                    name.clear();
+                    aw = -6.0;
+                }
+            }
             let total = aw + 6.0 + nw.max(nh);
             let x0 = cx - total / 2.0;
             paint::text(cr, area, &name, x0, 14.0, None, Font::new(0.9), theme.dim);

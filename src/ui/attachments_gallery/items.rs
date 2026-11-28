@@ -16,6 +16,10 @@ use super::{
     PDF_PREVIEWS,
 };
 
+/// A grid cell's widest on a phone: two to a row in 360 pixels, with the
+/// grid's gap and margins (#728).
+const PHONE_CELL_WIDTH: i32 = 130;
+
 impl AttachmentsGallery {
     /// What the gallery holds in RAM, for the memory section of an export:
     /// items listed, of which carrying their file bytes, and those bytes.
@@ -52,6 +56,15 @@ impl AttachmentsGallery {
     /// search narrows the gallery to nothing: the entry being typed into lives
     /// in the toolbar, and a toolbar that hid itself the moment a query matched
     /// nothing would take the focus with it mid-word.
+    /// The grid's cell width: the slider's, but two to a row on a phone.
+    pub(super) fn cell_width(&self) -> i32 {
+        if self.phone {
+            self.thumb_width.min(PHONE_CELL_WIDTH)
+        } else {
+            self.thumb_width
+        }
+    }
+
     pub(super) fn show_chrome(&self) -> bool {
         !self.all_items.is_empty() || self.is_narrowed() || self.scan_remaining > 0
     }
@@ -209,7 +222,7 @@ impl AttachmentsGallery {
                 self.flow.append(&build_cell(
                     display,
                     item,
-                    self.thumb_width,
+                    self.cell_width(),
                     deleting,
                     sender,
                 ));
@@ -225,7 +238,7 @@ impl AttachmentsGallery {
             if let Some(item) = self.item_at(display) {
                 let deleting = self.deleting.contains(&key_of(item));
                 self.table
-                    .append(&build_row(display, item, deleting, sender));
+                    .append(&build_row(display, item, deleting, self.phone, sender));
             }
         }
     }

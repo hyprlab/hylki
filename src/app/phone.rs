@@ -181,6 +181,12 @@ impl AppModel {
         self.phone.on = on;
         self.attachment_drawer
             .emit(crate::ui::attachment_drawer::AttachmentDrawerInput::SetPhone(on));
+        self.calendar_page
+            .emit(crate::ui::calendar_page::CalendarInput::Phone(on));
+        self.contacts_page
+            .emit(crate::ui::contacts_page::ContactsPageInput::Phone(on));
+        self.gallery
+            .emit(crate::ui::attachments_gallery::GalleryInput::Phone(on));
         // Menus read it from the window: a sheet in place of a popover.
         if on {
             self.window
@@ -213,6 +219,12 @@ impl AppModel {
 
     /// Go to the reader's page or back to the list's.
     pub(super) fn set_phone_page(&mut self, reading: bool) {
+        // The keys and the mouse's back button go back in Contacts too.
+        if self.phone.on && !reading && self.showing_contacts {
+            self.contacts_page
+                .emit(crate::ui::contacts_page::ContactsPageInput::PhonePage(false));
+            return;
+        }
         if !self.phone.on || self.phone.reading == reading {
             return;
         }

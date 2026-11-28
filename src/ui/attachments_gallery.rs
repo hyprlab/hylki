@@ -92,6 +92,9 @@ pub(crate) struct AttachmentsGallery {
     view_table: bool,
     /// Grid thumbnail cell width in px, driven by the footer slider (persisted).
     thumb_width: i32,
+    /// The window is in the phone layout (#728): two thumbnails to a row,
+    /// and the table keeps only the name and the size.
+    phone: bool,
     /// The footer type dropdown's row: 0 = all, then one bucket per row.
     type_filter: u32,
     /// Show only one account's attachments; `None` shows every account. Unlike
@@ -209,7 +212,8 @@ impl Component for AttachmentsGallery {
                     flow -> gtk::FlowBox {
                         set_valign: gtk::Align::Start,
                         set_max_children_per_line: 8,
-                        set_min_children_per_line: 3,
+                        #[watch]
+                        set_min_children_per_line: if model.phone { 1 } else { 3 },
                         set_row_spacing: 14,
                         set_column_spacing: 14,
                         set_homogeneous: true,
@@ -244,6 +248,8 @@ impl Component for AttachmentsGallery {
                             },
                             gtk::Button {
                                 add_css_class: "flat",
+                                #[watch]
+                                set_visible: !model.phone,
                                 set_width_request: 170,
                                 set_hexpand: false,
                                 connect_clicked => GalleryInput::SortColumn(1),
@@ -255,6 +261,8 @@ impl Component for AttachmentsGallery {
                             },
                             gtk::Button {
                                 add_css_class: "flat",
+                                #[watch]
+                                set_visible: !model.phone,
                                 set_width_request: 90,
                                 set_hexpand: false,
                                 connect_clicked => GalleryInput::SortColumn(4),
@@ -266,6 +274,8 @@ impl Component for AttachmentsGallery {
                             },
                             gtk::Button {
                                 add_css_class: "flat",
+                                #[watch]
+                                set_visible: !model.phone,
                                 set_width_request: 110,
                                 set_hexpand: false,
                                 connect_clicked => GalleryInput::SortColumn(2),
@@ -331,149 +341,158 @@ impl Component for AttachmentsGallery {
                     #[watch]
                     set_revealed: model.show_chrome(),
 
-                    pack_start = &gtk::Box {
-                        add_css_class: "linked",
+                    // The controls wrap to a second line where one is too
+                    // narrow for them, as on a phone (#728).
+                    pack_start = &adw::WrapBox {
+                        set_child_spacing: 6,
+                        set_line_spacing: 6,
 
-                        gtk::ToggleButton {
-                            set_icon_name: "view-grid-symbolic",
-                            set_tooltip_text: Some(i18n("Show as thumbnails").as_str()),
+                        append = &gtk::Box {
+                            add_css_class: "linked",
+
+                            gtk::ToggleButton {
+                                set_icon_name: "view-grid-symbolic",
+                                set_tooltip_text: Some(i18n("Show as thumbnails").as_str()),
+                                #[watch]
+                                #[block_signal(grid_toggle)]
+                                set_active: !model.view_table,
+                                connect_clicked[sender] => move |_| {
+                                    sender.input(GalleryInput::SetViewTable(false));
+                                } @grid_toggle,
+                            },
+                            gtk::ToggleButton {
+                                set_icon_name: "view-list-bullet-symbolic",
+                                set_tooltip_text: Some(i18n("Show as a list").as_str()),
+                                #[watch]
+                                #[block_signal(table_toggle)]
+                                set_active: model.view_table,
+                                connect_clicked[sender] => move |_| {
+                                    sender.input(GalleryInput::SetViewTable(true));
+                                } @table_toggle,
+                            },
+                        },
+
+                        // Scope: which account and which folders feed the gallery.
+                        #[name = "account_dropdown"]
+                        append = &gtk::DropDown {
+                            set_tooltip_text: Some(i18n("Show only this account").as_str()),
+                            // Pointless with one account, and it would be the only
+                            // control there that could never change anything.
                             #[watch]
-                            #[block_signal(grid_toggle)]
-                            set_active: !model.view_table,
-                            connect_clicked[sender] => move |_| {
-                                sender.input(GalleryInput::SetViewTable(false));
-                            } @grid_toggle,
+                            set_visible: model.accounts.len() > 1,
+                            set_model: Some(&model.account_names),
+                            connect_selected_notify[sender] => move |d| {
+                                sender.input(GalleryInput::SetAccountFilter(d.selected()));
+                            },
                         },
-                        gtk::ToggleButton {
-                            set_icon_name: "view-list-bullet-symbolic",
-                            set_tooltip_text: Some(i18n("Show as a list").as_str()),
-                            #[watch]
-                            #[block_signal(table_toggle)]
-                            set_active: model.view_table,
-                            connect_clicked[sender] => move |_| {
-                                sender.input(GalleryInput::SetViewTable(true));
-                            } @table_toggle,
-                        },
-                    },
 
-                    // Scope: which account and which folders feed the gallery.
-                    #[name = "account_dropdown"]
-                    pack_start = &gtk::DropDown {
-                        set_tooltip_text: Some(i18n("Show only this account").as_str()),
-                        // Pointless with one account, and it would be the only
-                        // control there that could never change anything.
-                        #[watch]
-                        set_visible: model.accounts.len() > 1,
-                        set_model: Some(&model.account_names),
-                        connect_selected_notify[sender] => move |d| {
-                            sender.input(GalleryInput::SetAccountFilter(d.selected()));
-                        },
-                    },
+                        #[name = "folders_button"]
+                        append = &gtk::MenuButton {
+                            set_icon_name: "folder-symbolic",
+                            set_tooltip_text: Some(i18n("Folders to pull from").as_str()),
 
-                    #[name = "folders_button"]
-                    pack_start = &gtk::MenuButton {
-                        set_icon_name: "folder-symbolic",
-                        set_tooltip_text: Some(i18n("Folders to pull from").as_str()),
+                            #[wrap(Some)]
+                            set_popover = &gtk::Popover {
+                                add_css_class: "gallery-folders-popover",
 
-                        #[wrap(Some)]
-                        set_popover = &gtk::Popover {
-                            add_css_class: "gallery-folders-popover",
+                                #[name = "folders_box"]
+                                gtk::Box {
+                                    set_orientation: gtk::Orientation::Vertical,
+                                    set_spacing: 10,
+                                    set_width_request: 320,
 
-                            #[name = "folders_box"]
-                            gtk::Box {
-                                set_orientation: gtk::Orientation::Vertical,
-                                set_spacing: 10,
-                                set_width_request: 320,
-
-                                gtk::ListBox {
-                                    add_css_class: "boxed-list",
-                                    set_selection_mode: gtk::SelectionMode::None,
-
-                                    #[name = "archive_row"]
-                                    adw::SwitchRow {
-                                        set_title: &i18n("Include Archive"),
-                                        #[watch]
-                                        #[block_signal(archive_toggle)]
-                                        set_active: model.include_archive,
-                                        connect_active_notify[sender] => move |r| {
-                                            sender.input(GalleryInput::SetIncludeArchive(r.is_active()));
-                                        } @archive_toggle,
-                                    },
-                                    #[name = "other_row"]
-                                    adw::SwitchRow {
-                                        set_title: &i18n("Include other folders"),
-                                        set_subtitle: &i18n("Everything that is not an inbox or an archive"),
-                                        #[watch]
-                                        #[block_signal(other_toggle)]
-                                        set_active: model.include_other,
-                                        connect_active_notify[sender] => move |r| {
-                                            sender.input(GalleryInput::SetIncludeOther(r.is_active()));
-                                        } @other_toggle,
-                                    },
-                                },
-
-                                gtk::Label {
-                                    set_label: &i18n("Pulling attachments from"),
-                                    set_xalign: 0.0,
-                                    add_css_class: "heading",
-                                },
-
-                                gtk::ScrolledWindow {
-                                    set_hscrollbar_policy: gtk::PolicyType::Never,
-                                    set_propagate_natural_height: true,
-                                    set_max_content_height: 380,
-
-                                    #[local_ref]
-                                    folder_list -> gtk::ListBox {
+                                    gtk::ListBox {
                                         add_css_class: "boxed-list",
                                         set_selection_mode: gtk::SelectionMode::None,
+
+                                        #[name = "archive_row"]
+                                        adw::SwitchRow {
+                                            set_title: &i18n("Include Archive"),
+                                            #[watch]
+                                            #[block_signal(archive_toggle)]
+                                            set_active: model.include_archive,
+                                            connect_active_notify[sender] => move |r| {
+                                                sender.input(GalleryInput::SetIncludeArchive(r.is_active()));
+                                            } @archive_toggle,
+                                        },
+                                        #[name = "other_row"]
+                                        adw::SwitchRow {
+                                            set_title: &i18n("Include other folders"),
+                                            set_subtitle: &i18n("Everything that is not an inbox or an archive"),
+                                            #[watch]
+                                            #[block_signal(other_toggle)]
+                                            set_active: model.include_other,
+                                            connect_active_notify[sender] => move |r| {
+                                                sender.input(GalleryInput::SetIncludeOther(r.is_active()));
+                                            } @other_toggle,
+                                        },
+                                    },
+
+                                    gtk::Label {
+                                        set_label: &i18n("Pulling attachments from"),
+                                        set_xalign: 0.0,
+                                        add_css_class: "heading",
+                                    },
+
+                                    gtk::ScrolledWindow {
+                                        set_hscrollbar_policy: gtk::PolicyType::Never,
+                                        set_propagate_natural_height: true,
+                                        set_max_content_height: 380,
+
+                                        #[local_ref]
+                                        folder_list -> gtk::ListBox {
+                                            add_css_class: "boxed-list",
+                                            set_selection_mode: gtk::SelectionMode::None,
+                                        },
                                     },
                                 },
                             },
                         },
-                    },
 
-                    pack_start = &gtk::DropDown {
-                        set_tooltip_text: Some(i18n("Show only this type").as_str()),
-                        #[wrap(Some)]
-                        set_model = &gtk::StringList::new(&[
-                            i18n("All types").as_str(),
-                            i18n("Images").as_str(),
-                            i18n("PDFs").as_str(),
-                            i18n("Documents").as_str(),
-                            i18n("Archives").as_str(),
-                            i18n("Audio & Video").as_str(),
-                            i18n("Other").as_str(),
-                        ]),
-                        connect_selected_notify[sender] => move |d| {
-                            sender.input(GalleryInput::SetTypeFilter(d.selected()));
+                        append = &gtk::DropDown {
+                            set_tooltip_text: Some(i18n("Show only this type").as_str()),
+                            #[wrap(Some)]
+                            set_model = &gtk::StringList::new(&[
+                                i18n("All types").as_str(),
+                                i18n("Images").as_str(),
+                                i18n("PDFs").as_str(),
+                                i18n("Documents").as_str(),
+                                i18n("Archives").as_str(),
+                                i18n("Audio & Video").as_str(),
+                                i18n("Other").as_str(),
+                            ]),
+                            connect_selected_notify[sender] => move |d| {
+                                sender.input(GalleryInput::SetTypeFilter(d.selected()));
+                            },
                         },
-                    },
 
-                    #[name = "sort_dropdown"]
-                    pack_start = &gtk::DropDown {
-                        set_tooltip_text: Some(i18n("Sort").as_str()),
-                        set_selected: model.sort.index(),
-                        #[wrap(Some)]
-                        set_model = &gtk::StringList::new(&[
-                            i18n("Newest first").as_str(),
-                            i18n("Oldest first").as_str(),
-                            i18n("Name (A–Z)").as_str(),
-                            i18n("Name (Z–A)").as_str(),
-                            i18n("Sender (A–Z)").as_str(),
-                            i18n("Sender (Z–A)").as_str(),
-                            i18n("Largest first").as_str(),
-                            i18n("Smallest first").as_str(),
-                            i18n("Type (A–Z)").as_str(),
-                            i18n("Type (Z–A)").as_str(),
-                        ]),
-                        connect_selected_notify[sender] => move |d| {
-                            sender.input(GalleryInput::SetSort(d.selected()));
+                        #[name = "sort_dropdown"]
+                        append = &gtk::DropDown {
+                            set_tooltip_text: Some(i18n("Sort").as_str()),
+                            set_selected: model.sort.index(),
+                            #[wrap(Some)]
+                            set_model = &gtk::StringList::new(&[
+                                i18n("Newest first").as_str(),
+                                i18n("Oldest first").as_str(),
+                                i18n("Name (A–Z)").as_str(),
+                                i18n("Name (Z–A)").as_str(),
+                                i18n("Sender (A–Z)").as_str(),
+                                i18n("Sender (Z–A)").as_str(),
+                                i18n("Largest first").as_str(),
+                                i18n("Smallest first").as_str(),
+                                i18n("Type (A–Z)").as_str(),
+                                i18n("Type (Z–A)").as_str(),
+                            ]),
+                            connect_selected_notify[sender] => move |d| {
+                                sender.input(GalleryInput::SetSort(d.selected()));
+                            },
                         },
                     },
 
                     pack_end = &gtk::Label {
                         add_css_class: "dim-label",
+                        #[watch]
+                        set_visible: !model.phone,
                         #[watch]
                         set_label: &count_text(model.all_items.len(), model.total as usize),
                     },
@@ -508,7 +527,7 @@ impl Component for AttachmentsGallery {
                         set_draw_value: false,
                         set_tooltip_text: Some(i18n("Thumbnail size").as_str()),
                         #[watch]
-                        set_visible: !model.view_table,
+                        set_visible: !model.view_table && !model.phone,
                         connect_value_changed[sender] => move |s| {
                             sender.input(GalleryInput::SetThumbWidth(s.value()));
                         },
@@ -695,6 +714,7 @@ impl Component for AttachmentsGallery {
             loading: false,
             view_table,
             thumb_width,
+            phone: false,
             type_filter: 0,
             account_filter: None,
             accounts: Vec::new(),
@@ -787,6 +807,12 @@ impl Component for AttachmentsGallery {
             GalleryInput::SetSort(i) => self.on_set_sort(i, &sender),
             GalleryInput::SortColumn(col) => self.on_sort_column(col, widgets, &sender),
             GalleryInput::SetViewTable(table) => self.on_set_view_table(table, &sender),
+            GalleryInput::Phone(on) => {
+                if self.phone != on {
+                    self.phone = on;
+                    self.rebuild_view(&sender);
+                }
+            }
             GalleryInput::SetThumbWidth(v) => self.on_set_thumb_width(v, &sender),
             GalleryInput::ApplyThumbWidth => self.on_apply_thumb_width(&sender),
             GalleryInput::SetTypeFilter(bucket) => {
