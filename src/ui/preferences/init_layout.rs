@@ -96,6 +96,9 @@ impl Preferences {
             adw::LengthUnit::Sp,
         ));
         narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
+        // One pane, the categories' header is the window's own: it carries
+        // the close button the content's header has beside it (#728).
+        narrow.add_setter(&widgets.side_header, "show-end-title-buttons", Some(&true.to_value()));
         root.add_breakpoint(narrow);
         self.panels_stack = Some(widgets.panels_stack.clone());
         self.accounts_slot = Some(widgets.accounts_slot.clone());
