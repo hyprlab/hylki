@@ -48,8 +48,9 @@
   Phosh, shows one pane at a time and goes down to 360 pixels wide. The
   sidebar opens as a drawer from the list's sidebar button, a tapped
   message opens over the list with a back button in its header, and the
-  reader's toolbar moves to a bar along its bottom edge. The ⋯ menus and a
-  message's menu open as a sheet from the bottom of the window, and a touch
+  reader's toolbar moves to a bar along its bottom edge. The ⋯ menus, a
+  message's menu and the list's sort and filter open as a sheet from the
+  bottom of the window, and a touch
   held on a message opens its menu. Esc, Alt+← and the
   mouse's back button go back to the list. The calendar, the contacts
   and the attachments gallery keep their own minimum widths for now. See

@@ -2901,3 +2901,15 @@ scrolledwindow.merge-dialog-scroll {
 .calendar-day-panel-edge {
   padding: 0 4px 0 2px;
 }
+
+/* The list's sort and filter as a sheet on a phone (#728): its columns one
+   above the next, with rows a finger can find. */
+.filter-sheet .sort-filter-popover {
+  padding: 16px 12px 12px;
+}
+.filter-sheet .sort-filter-column > checkbutton {
+  padding: 10px 8px;
+}
+.filter-sheet .sort-filter-popover > separator {
+  margin: 6px 8px;
+}

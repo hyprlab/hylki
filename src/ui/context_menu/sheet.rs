@@ -11,7 +11,7 @@ use super::{swatch_widget, MenuEntry};
 pub(crate) const PHONE_CLASS: &str = "phone";
 
 /// Whether menus opened from `widget` go in a sheet.
-pub(super) fn wanted(widget: &gtk::Widget) -> bool {
+pub(crate) fn wanted(widget: &impl IsA<gtk::Widget>) -> bool {
     widget.root().is_some_and(|r| r.has_css_class(PHONE_CLASS))
 }
 
@@ -23,15 +23,52 @@ pub(super) fn show(
     sections: Vec<Vec<MenuEntry>>,
 ) -> adw::Dialog {
     let dialog = adw::Dialog::new();
-    dialog.add_css_class("menu-sheet");
     let nav = adw::NavigationView::new();
     // Each page as tall as its own rows: a short submenu makes a short sheet.
     nav.set_vhomogeneous(false);
     let page = build_page(&dialog, &nav, header, sections, true);
     nav.add(&page);
-    dialog.set_child(Some(&nav));
-    dialog.present(Some(parent));
+    present(&dialog, parent, &nav);
     dialog
+}
+
+/// Present `child` in `dialog` as a sheet over `parent`'s window: a menu,
+/// or a popover's content (the list's sort and filter) on a phone.
+pub(crate) fn present(
+    dialog: &adw::Dialog,
+    parent: &impl IsA<gtk::Widget>,
+    child: &impl IsA<gtk::Widget>,
+) {
+    dialog.add_css_class("menu-sheet");
+    // A dialog's sheet has no handle, and without one it follows a finger
+    // but not a mouse: the sheet it sits in is given one each time the
+    // dialog becomes a sheet again.
+    child.connect_map(|child| {
+        if let Some(sheet) = child
+            .ancestor(adw::BottomSheet::static_type())
+            .and_downcast::<adw::BottomSheet>()
+        {
+            sheet.set_show_drag_handle(true);
+        }
+    });
+    dialog.set_child(Some(child));
+    if let Some(height) = sheet_height(parent.upcast_ref(), child.upcast_ref()) {
+        dialog.set_content_height(height);
+    }
+    dialog.present(Some(parent));
+}
+
+/// The sheet's height: its content's, but never so tall that there is no
+/// strip of the window left above it to tap to close it. A quarter of the
+/// window stays clear; libadwaita alone leaves 30 pixels on a phone.
+fn sheet_height(parent: &gtk::Widget, child: &gtk::Widget) -> Option<i32> {
+    let window = parent.root()?;
+    let (width, height) = (window.width(), window.height());
+    if width <= 0 || height <= 0 {
+        return None;
+    }
+    let (_, natural, _, _) = child.measure(gtk::Orientation::Vertical, width);
+    Some(natural.min(height * 3 / 4))
 }
 
 /// One page: a header (a submenu's, with the way back, or the caption), and
@@ -47,7 +84,8 @@ fn build_page(
     content.set_margin_start(12);
     content.set_margin_end(12);
     content.set_margin_bottom(12);
-    content.set_margin_top(if first && title.is_none() { 18 } else { 6 });
+    // The sheet's drag handle sits above the first page and leaves its own gap.
+    content.set_margin_top(6);
 
     let has_icons = sections
         .iter()

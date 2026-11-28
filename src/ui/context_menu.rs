@@ -21,7 +21,7 @@ use gtk::prelude::*;
 
 mod sheet;
 
-pub(crate) use sheet::PHONE_CLASS;
+pub(crate) use sheet::{present as present_sheet, wanted as sheet_wanted, PHONE_CLASS};
 
 /// A menu on screen: a popover at the pointer, or a phone's sheet.
 pub(crate) enum MenuShown {
@@ -195,7 +195,7 @@ pub(super) fn show_context_menu_popover(
     header: Option<&str>,
     sections: Vec<Vec<MenuEntry>>,
 ) -> MenuShown {
-    if sheet::wanted(parent.as_ref()) {
+    if sheet::wanted(parent) {
         return MenuShown::Sheet(sheet::show(parent.as_ref(), header, sections));
     }
     let popover = gtk::Popover::new();
