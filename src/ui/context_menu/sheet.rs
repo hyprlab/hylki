@@ -65,6 +65,10 @@ pub(crate) fn present(
     child: &impl IsA<gtk::Widget>,
 ) {
     dialog.add_css_class("menu-sheet");
+    // A sheet whatever the window's width: the phone layout can hold a
+    // window wider than a phone (a page with a floor of its own), where a
+    // dialog would float in the middle with no way to close it but Esc.
+    dialog.set_presentation_mode(adw::DialogPresentationMode::BottomSheet);
     // A dialog's sheet has no handle, and without one it follows a finger
     // but not a mouse: the sheet it sits in is given one each time the
     // dialog becomes a sheet again.
