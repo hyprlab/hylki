@@ -3601,11 +3601,21 @@ msgstr "Chargement de la suite…"
 msgid "{shown} of {total}"
 msgstr "{shown} sur {total}"
 
+msgid "Type"
+msgstr "Type"
+
+msgid "Folders to pull from"
+msgstr "Dossiers à inclure"
+
 msgid "File"
 msgstr "Fichier"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Rechercher par expéditeur, objet, type, nom de fichier…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Trier et filtrer les contacts"
 
 msgid "Loading attachments…"
 msgstr "Chargement des pièces jointes…"
@@ -3623,17 +3633,11 @@ msgstr ""
 "Essayez une autre recherche, ou vérifiez quels comptes et dossiers le pied "
 "de page utilise."
 
-msgid "Type"
-msgstr "Type"
-
 msgid "Size"
 msgstr "Taille"
 
 msgid "Show only this account"
 msgstr "Afficher uniquement ce compte"
-
-msgid "Folders to pull from"
-msgstr "Dossiers à inclure"
 
 msgid "Include Archive"
 msgstr "Inclure les archives"

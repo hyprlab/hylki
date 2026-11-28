@@ -3610,11 +3610,21 @@ msgstr "Weitere werden geladen…"
 msgid "{shown} of {total}"
 msgstr "{shown} von {total}"
 
+msgid "Type"
+msgstr "Typ"
+
+msgid "Folders to pull from"
+msgstr "Ordner für Anhänge"
+
 msgid "File"
 msgstr "Datei"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Nach Absender, Betreff, Typ oder Dateiname suchen…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Kontakte sortieren und filtern"
 
 msgid "Loading attachments…"
 msgstr "Anhänge werden geladen…"
@@ -3632,17 +3642,11 @@ msgstr ""
 "Einen anderen Suchbegriff versuchen oder prüfen, welche Konten und Ordner in "
 "der Fußzeile berücksichtigt werden."
 
-msgid "Type"
-msgstr "Typ"
-
 msgid "Size"
 msgstr "Größe"
 
 msgid "Show only this account"
 msgstr "Nur dieses Konto anzeigen"
-
-msgid "Folders to pull from"
-msgstr "Ordner für Anhänge"
 
 msgid "Include Archive"
 msgstr "Archiv einschließen"

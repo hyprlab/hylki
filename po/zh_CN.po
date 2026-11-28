@@ -3383,11 +3383,21 @@ msgstr "正在加载更多…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
+msgid "Type"
+msgstr "类型"
+
+msgid "Folders to pull from"
+msgstr "要获取的文件夹"
+
 msgid "File"
 msgstr "文件"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "按发件人、主题、类型、文件名搜索…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "排序和筛选联系人"
 
 msgid "Loading attachments…"
 msgstr "正在加载附件…"
@@ -3403,17 +3413,11 @@ msgid ""
 "pulling from."
 msgstr "请尝试其他搜索，或检查底部栏正在从哪些账户和文件夹获取内容。"
 
-msgid "Type"
-msgstr "类型"
-
 msgid "Size"
 msgstr "大小"
 
 msgid "Show only this account"
 msgstr "仅显示此账户"
-
-msgid "Folders to pull from"
-msgstr "要获取的文件夹"
 
 msgid "Include Archive"
 msgstr "包括归档"

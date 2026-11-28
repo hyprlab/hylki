@@ -3599,11 +3599,21 @@ msgstr "Daha fazlası yükleniyor…"
 msgid "{shown} of {total}"
 msgstr "{total} öğeden {shown} tanesi"
 
+msgid "Type"
+msgstr "Tür"
+
+msgid "Folders to pull from"
+msgstr "Taranacak klasörler"
+
 msgid "File"
 msgstr "Dosya"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Gönderen, konu, tür veya dosya adına göre ara…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Kişileri sırala ve filtrele"
 
 msgid "Loading attachments…"
 msgstr "Ekler yükleniyor…"
@@ -3621,17 +3631,11 @@ msgstr ""
 "Farklı bir arama deneyin veya alt bölümde hangi hesapların ve klasörlerin "
 "kullanıldığını kontrol edin."
 
-msgid "Type"
-msgstr "Tür"
-
 msgid "Size"
 msgstr "Boyut"
 
 msgid "Show only this account"
 msgstr "Yalnızca bu hesabı göster"
-
-msgid "Folders to pull from"
-msgstr "Taranacak klasörler"
 
 msgid "Include Archive"
 msgstr "Arşivi dahil et"

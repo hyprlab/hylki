@@ -3695,11 +3695,21 @@ msgstr "S'està carregant més…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+msgid "Type"
+msgstr "Tipus"
+
+msgid "Folders to pull from"
+msgstr "Carpetes d'on extreure"
+
 msgid "File"
 msgstr "Fitxer"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Cerca per remitent, assumpte, tipus, nom de fitxer…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ordena i filtra contactes"
 
 msgid "Loading attachments…"
 msgstr "S'estan carregant els adjunts…"
@@ -3717,17 +3727,11 @@ msgstr ""
 "Prova una cerca diferent, o comprova de quins comptes i carpetes està "
 "extraient el peu de pàgina."
 
-msgid "Type"
-msgstr "Tipus"
-
 msgid "Size"
 msgstr "Mida"
 
 msgid "Show only this account"
 msgstr "Mostra només aquest compte"
-
-msgid "Folders to pull from"
-msgstr "Carpetes d'on extreure"
 
 msgid "Include Archive"
 msgstr "Inclou l'arxiu"

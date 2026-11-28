@@ -3609,11 +3609,21 @@ msgstr "Caricamento altro…"
 msgid "{shown} of {total}"
 msgstr "{shown} di {total}"
 
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Folders to pull from"
+msgstr "Cartelle da cui recuperare"
+
 msgid "File"
 msgstr "File"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Cerca per mittente, oggetto, tipo, nome file…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ordina e filtra contatti"
 
 msgid "Loading attachments…"
 msgstr "Caricamento allegati in corso…"
@@ -3631,17 +3641,11 @@ msgstr ""
 "Prova una ricerca diversa, o controlla da quali account e cartelle sta "
 "recuperando il piè di pagina."
 
-msgid "Type"
-msgstr "Tipo"
-
 msgid "Size"
 msgstr "Dimensione"
 
 msgid "Show only this account"
 msgstr "Mostra solo questo account"
-
-msgid "Folders to pull from"
-msgstr "Cartelle da cui recuperare"
 
 msgid "Include Archive"
 msgstr "Includi Archivio"

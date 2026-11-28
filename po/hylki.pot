@@ -3304,10 +3304,19 @@ msgstr ""
 msgid "{shown} of {total}"
 msgstr ""
 
+msgid "Type"
+msgstr ""
+
+msgid "Folders to pull from"
+msgstr ""
+
 msgid "File"
 msgstr ""
 
 msgid "Search by sender, subject, type, filename…"
+msgstr ""
+
+msgid "Sort and filter attachments"
 msgstr ""
 
 msgid "Loading attachments…"
@@ -3324,16 +3333,10 @@ msgid ""
 "pulling from."
 msgstr ""
 
-msgid "Type"
-msgstr ""
-
 msgid "Size"
 msgstr ""
 
 msgid "Show only this account"
-msgstr ""
-
-msgid "Folders to pull from"
 msgstr ""
 
 msgid "Include Archive"

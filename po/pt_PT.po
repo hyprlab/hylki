@@ -3637,11 +3637,21 @@ msgstr "A carregar mais…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Folders to pull from"
+msgstr "Pastas de origem"
+
 msgid "File"
 msgstr "Ficheiro"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Pesquisar por remetente, assunto, tipo, nome de ficheiro…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ordenar e filtrar contactos"
 
 msgid "Loading attachments…"
 msgstr "A carregar anexos…"
@@ -3658,17 +3668,11 @@ msgid ""
 msgstr ""
 "Tente outra pesquisa ou verifique as contas e pastas selecionadas no rodapé."
 
-msgid "Type"
-msgstr "Tipo"
-
 msgid "Size"
 msgstr "Tamanho"
 
 msgid "Show only this account"
 msgstr "Mostrar apenas esta conta"
-
-msgid "Folders to pull from"
-msgstr "Pastas de origem"
 
 msgid "Include Archive"
 msgstr "Incluir Arquivo"

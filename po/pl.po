@@ -3864,11 +3864,21 @@ msgstr "Wczytywanie kolejnych…"
 msgid "{shown} of {total}"
 msgstr "{shown} z {total}"
 
+msgid "Type"
+msgstr ""
+
+msgid "Folders to pull from"
+msgstr "Katalogi źródłowe"
+
 msgid "File"
 msgstr ""
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Wyszukaj według nadawcy, tematu, typu, nazwy pliku…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "wiadomości: {n}"
 
 msgid "Loading attachments…"
 msgstr "Wczytywanie załączników…"
@@ -3886,17 +3896,11 @@ msgstr ""
 "Spróbuj wyszukać coś innego lub sprawdź w stopce, z których kont i katalogów "
 "są pobierane załączniki."
 
-msgid "Type"
-msgstr ""
-
 msgid "Size"
 msgstr ""
 
 msgid "Show only this account"
 msgstr "Wyświetl tylko to konto"
-
-msgid "Folders to pull from"
-msgstr "Katalogi źródłowe"
 
 msgid "Include Archive"
 msgstr "Uwzględnianie archiwum"

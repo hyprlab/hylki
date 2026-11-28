@@ -20,6 +20,7 @@ mod cell;
 mod items;
 mod labels;
 mod msg;
+mod phone;
 mod ratio_box;
 mod scope;
 mod table;
@@ -161,6 +162,40 @@ impl Component for AttachmentsGallery {
                         set_placeholder_text: Some(i18n("Search by sender, subject, type, filename…").as_str()),
                         connect_search_changed[sender] => move |e| {
                             sender.input(GalleryInput::SetQuery(e.text().to_string()));
+                        },
+                    },
+
+                    // On a phone the footer gives way to these (#728): what
+                    // the network is doing, and its controls in one sheet.
+                    gtk::Spinner {
+                        set_valign: gtk::Align::Center,
+                        #[watch]
+                        set_visible: model.phone && (model.loading_more || model.scan_remaining > 0),
+                        #[watch]
+                        set_spinning: model.phone && (model.loading_more || model.scan_remaining > 0),
+                        #[watch]
+                        set_tooltip_text: Some(&scan_text(model.loading_more, model.scan_remaining)),
+                    },
+                    #[name = "filter_button"]
+                    gtk::MenuButton {
+                        set_icon_name: "filter-symbolic",
+                        set_tooltip_text: Some(i18n("Sort and filter attachments").as_str()),
+                        set_valign: gtk::Align::Center,
+                        add_css_class: "flat",
+                        #[watch]
+                        set_visible: model.phone,
+                        #[wrap(Some)]
+                        set_popover = &gtk::Popover {
+                            gtk::Box {
+                                set_orientation: gtk::Orientation::Vertical,
+                                add_css_class: "sort-filter-popover",
+
+                                #[name = "filter_column"]
+                                gtk::Box {
+                                    set_orientation: gtk::Orientation::Vertical,
+                                    add_css_class: "sort-filter-column",
+                                },
+                            },
                         },
                     },
                 },
@@ -339,7 +374,7 @@ impl Component for AttachmentsGallery {
                 gtk::ActionBar {
                     add_css_class: "gallery-footer",
                     #[watch]
-                    set_revealed: model.show_chrome(),
+                    set_revealed: model.show_chrome() && !model.phone,
 
                     // The controls wrap to a second line where one is too
                     // narrow for them, as on a phone (#728).
@@ -360,6 +395,7 @@ impl Component for AttachmentsGallery {
                                     sender.input(GalleryInput::SetViewTable(false));
                                 } @grid_toggle,
                             },
+                            #[name = "table_toggle_btn"]
                             gtk::ToggleButton {
                                 set_icon_name: "view-list-bullet-symbolic",
                                 set_tooltip_text: Some(i18n("Show as a list").as_str()),
@@ -449,6 +485,7 @@ impl Component for AttachmentsGallery {
                             },
                         },
 
+                        #[name = "type_dropdown"]
                         append = &gtk::DropDown {
                             set_tooltip_text: Some(i18n("Show only this type").as_str()),
                             #[wrap(Some)]
@@ -514,10 +551,6 @@ impl Component for AttachmentsGallery {
                         },
                         gtk::Label {
                             add_css_class: "dim-label",
-                            // The spinner alone on a phone: the words took
-                            // the footer's controls' room (#728).
-                            #[watch]
-                            set_visible: !model.phone,
                             #[watch]
                             set_label: &scan_text(model.loading_more, model.scan_remaining),
                         },
@@ -740,6 +773,23 @@ impl Component for AttachmentsGallery {
         let folder_list = &model.folder_list;
         let widgets = view_output!();
         crate::ui::context_menu::sheet_on_phone(&widgets.folders_button);
+        phone::wire(
+            &widgets.filter_button,
+            phone::FilterParts {
+                column: widgets.filter_column.clone(),
+                table: widgets.table_toggle_btn.clone(),
+                account: widgets.account_dropdown.clone(),
+                kind: widgets.type_dropdown.clone(),
+                sort: widgets.sort_dropdown.clone(),
+                folders: widgets.folders_button.clone(),
+                sender: sender.clone(),
+            },
+        );
+        // HYLKI_SHOWCASE_GALLERY_FILTER=1 opens the phone's filter sheet at 6 s.
+        if std::env::var_os("HYLKI_SHOWCASE_GALLERY_FILTER").is_some() {
+            let b = widgets.filter_button.clone();
+            glib::timeout_add_local_once(std::time::Duration::from_secs(6), move || b.popup());
+        }
 
         // Double-clicking the preview opens the document in its external app.
         let dbl = gtk::GestureClick::new();

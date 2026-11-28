@@ -3607,11 +3607,21 @@ msgstr "Meer laden…"
 msgid "{shown} of {total}"
 msgstr "{shown} van {total}"
 
+msgid "Type"
+msgstr "Typ"
+
+msgid "Folders to pull from"
+msgstr "Mappen waaruit je kunt halen"
+
 msgid "File"
 msgstr "Bestand"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Zoek op afzender, onderwerp, type, bestandsnaam…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Sorteer en filter contacten"
 
 msgid "Loading attachments…"
 msgstr "Bijlagen laden…"
@@ -3629,17 +3639,11 @@ msgstr ""
 "Probeer een andere zoekopdracht of controleer uit welke accounts en mappen "
 "de voettekst afkomstig is."
 
-msgid "Type"
-msgstr "Typ"
-
 msgid "Size"
 msgstr "Grootte"
 
 msgid "Show only this account"
 msgstr "Toon alleen dit account"
-
-msgid "Folders to pull from"
-msgstr "Mappen waaruit je kunt halen"
 
 msgid "Include Archive"
 msgstr "Archief meenemen"

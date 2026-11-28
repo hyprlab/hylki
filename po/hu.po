@@ -3791,11 +3791,21 @@ msgstr "Továbbiak betöltése…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
+msgid "Type"
+msgstr ""
+
+msgid "Folders to pull from"
+msgstr "Mappák melyekből lekérhető"
+
 msgid "File"
 msgstr ""
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Keresés feladó, tárgy, típus vagy fájlnév alapján…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "{n} db üzenet"
 
 msgid "Loading attachments…"
 msgstr "Mellékletek betöltése…"
@@ -3813,17 +3823,11 @@ msgstr ""
 "Próbáljon meg másképp keresni, vagy ellenőrizze, mely fiókokból és mappákból "
 "származnak az oldalalján szereplő adatok."
 
-msgid "Type"
-msgstr ""
-
 msgid "Size"
 msgstr ""
 
 msgid "Show only this account"
 msgstr "Csak ezt a fiókot mutasd"
-
-msgid "Folders to pull from"
-msgstr "Mappák melyekből lekérhető"
 
 msgid "Include Archive"
 msgstr "Archívum bevonása"

@@ -3640,11 +3640,21 @@ msgstr "Cargando más…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Folders to pull from"
+msgstr "Carpetas de origen"
+
 msgid "File"
 msgstr "Archivo"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Buscar por remitente, asunto, tipo, nombre de archivo…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ordenar y filtrar contactos"
 
 msgid "Loading attachments…"
 msgstr "Cargando archivos adjuntos…"
@@ -3662,17 +3672,11 @@ msgstr ""
 "Prueba otra búsqueda o comprueba de qué cuentas y carpetas se están "
 "obteniendo los archivos."
 
-msgid "Type"
-msgstr "Tipo"
-
 msgid "Size"
 msgstr "Tamaño"
 
 msgid "Show only this account"
 msgstr "Mostrar solo esta cuenta"
-
-msgid "Folders to pull from"
-msgstr "Carpetas de origen"
 
 msgid "Include Archive"
 msgstr "Incluir Archivo"

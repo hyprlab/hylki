@@ -3649,11 +3649,21 @@ msgstr "Загрузка остальных…"
 msgid "{shown} of {total}"
 msgstr "{shown} из {total}"
 
+msgid "Type"
+msgstr "Тип"
+
+msgid "Folders to pull from"
+msgstr "Папки для получения сообщений"
+
 msgid "File"
 msgstr "Файл"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Поиск по отправителю, теме, типу, имени файла…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Сортировка и фильтрация контактов"
 
 msgid "Loading attachments…"
 msgstr "Загрузка вложений…"
@@ -3671,17 +3681,11 @@ msgstr ""
 "Попробуйте изменить поисковый запрос или проверьте, из каких учётных записей "
 "и папок подвал получает данные."
 
-msgid "Type"
-msgstr "Тип"
-
 msgid "Size"
 msgstr "Размер"
 
 msgid "Show only this account"
 msgstr "Показывать только эту учётную запись"
-
-msgid "Folders to pull from"
-msgstr "Папки для получения сообщений"
 
 msgid "Include Archive"
 msgstr "Включать архив"

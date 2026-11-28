@@ -3683,11 +3683,21 @@ msgstr "Φόρτωση περισσότερων…"
 msgid "{shown} of {total}"
 msgstr "{shown} από {total}"
 
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Folders to pull from"
+msgstr "Φάκελοι άντλησης"
+
 msgid "File"
 msgstr "Αρχείο"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Αναζήτηση κατά αποστολέα, θέμα, τύπο, όνομα αρχείου…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ταξινόμηση και φιλτράρισμα επαφών"
 
 msgid "Loading attachments…"
 msgstr "Φόρτωση συνημμένων…"
@@ -3705,17 +3715,11 @@ msgstr ""
 "Δοκιμάστε διαφορετική αναζήτηση ή ελέγξτε από ποιους λογαριασμούς και "
 "φακέλους αντλεί στοιχεία το υποσέλιδο."
 
-msgid "Type"
-msgstr "Τύπος"
-
 msgid "Size"
 msgstr "Μέγεθος"
 
 msgid "Show only this account"
 msgstr "Εμφάνιση μόνο αυτού του λογαριασμού"
-
-msgid "Folders to pull from"
-msgstr "Φάκελοι άντλησης"
 
 msgid "Include Archive"
 msgstr "Συμπερίληψη Αρχείου"

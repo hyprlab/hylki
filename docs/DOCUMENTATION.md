@@ -2786,8 +2786,10 @@ The other pages fit a phone too:
 - **Contacts**: the list fills the window, and tapping a contact opens it
   over the list, with a back button, as a message opens. A new contact, an
   edit and a new message to a contact open there too.
-- **Attachments**: thumbnails go two to a row, the list view keeps the name
-  and the size, and the footer's controls take a second line.
+- **Attachments**: thumbnails go two to a row, and the list view keeps the
+  name and the size. The footer gives way to a sort and filter button beside
+  the search, whose sheet holds the view, the account, the type, the order
+  and the folders to pull from.
 
 ### Text size
 
