@@ -29,6 +29,31 @@ pub(super) fn show(
     let page = build_page(&dialog, &nav, header, sections, true);
     nav.add(&page);
     present(&dialog, parent, &nav);
+    // HYLKI_SHOWCASE_MENU=<submenu label> opens that submenu's page.
+    if let Ok(which) = std::env::var("HYLKI_SHOWCASE_MENU") {
+        let page = page.clone();
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(400), move || {
+            let mut next = page.first_child();
+            while let Some(w) = next {
+                if let Some(row) = w.downcast_ref::<adw::ActionRow>() {
+                    if row.title() == which {
+                        ActionRowExt::activate(row);
+                        return;
+                    }
+                }
+                next = w.first_child().or_else(|| {
+                    let mut up = Some(w.clone());
+                    while let Some(u) = up {
+                        if let Some(n) = u.next_sibling() {
+                            return Some(n);
+                        }
+                        up = u.parent().filter(|p| p != page.upcast_ref::<gtk::Widget>());
+                    }
+                    None
+                });
+            }
+        });
+    }
     dialog
 }
 
@@ -59,7 +84,7 @@ pub(crate) fn present(
 }
 
 /// The sheet's height: its content's, but never so tall that there is no
-/// strip of the window left above it to tap to close it. A quarter of the
+/// strip of the window left above it to tap to close it. A tenth of the
 /// window stays clear; libadwaita alone leaves 30 pixels on a phone.
 fn sheet_height(parent: &gtk::Widget, child: &gtk::Widget) -> Option<i32> {
     let window = parent.root()?;
@@ -68,7 +93,7 @@ fn sheet_height(parent: &gtk::Widget, child: &gtk::Widget) -> Option<i32> {
         return None;
     }
     let (_, natural, _, _) = child.measure(gtk::Orientation::Vertical, width);
-    Some(natural.min(height * 3 / 4))
+    Some(natural.min(height * 9 / 10))
 }
 
 /// One page: a header (a submenu's, with the way back, or the caption), and
@@ -111,6 +136,8 @@ fn build_page(
     // outside it or Esc closes it.
     if !first || title.is_some() {
         let bar = adw::HeaderBar::new();
+        // Below the sheet's drag handle, which would sit on the title.
+        bar.add_css_class("menu-sheet-header");
         // No ✕ here when the first page has none: one way to close, the
         // same on every page.
         bar.set_show_end_title_buttons(false);

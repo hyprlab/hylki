@@ -2913,3 +2913,7 @@ scrolledwindow.merge-dialog-scroll {
 .filter-sheet .sort-filter-popover > separator {
   margin: 6px 8px;
 }
+/* A submenu page's header in a menu sheet, clear of the drag handle. */
+.menu-sheet-header {
+  padding-top: 12px;
+}
