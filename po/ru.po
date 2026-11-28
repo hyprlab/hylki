@@ -6545,7 +6545,8 @@ msgstr "Выберите сообщение из списка, чтобы про
 msgid "Show Message"
 msgstr "Показать сообщение"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "Удалённое содержимое (картинки, трекеры) блокируется для защиты вашей "
 "конфиденциальности."

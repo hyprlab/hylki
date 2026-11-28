@@ -6445,7 +6445,8 @@ msgstr "Scegliere un messaggio dall'elenco per leggerlo qui."
 msgid "Show Message"
 msgstr "Mostra messaggio"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "Il contenuto remoto (immagini, tracker) è bloccato per proteggere la privacy."
 

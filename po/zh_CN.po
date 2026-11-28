@@ -6060,7 +6060,8 @@ msgstr "从列表中选择一封邮件在此处阅读。"
 msgid "Show Message"
 msgstr "显示邮件"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr "为保护你的隐私，远程内容（图片、跟踪器）已被阻止。"
 
 msgid "Load"

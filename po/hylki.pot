@@ -5814,7 +5814,7 @@ msgstr ""
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
 msgid "Load"

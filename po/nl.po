@@ -6450,7 +6450,8 @@ msgstr "Kies een bericht uit de lijst om het hier te lezen."
 msgid "Show Message"
 msgstr "Toon bericht"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "Externe inhoud (afbeeldingen, trackers) wordt geblokkeerd om je privacy te "
 "beschermen."

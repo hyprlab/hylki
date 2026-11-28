@@ -6818,7 +6818,8 @@ msgstr "Wybierz wiadomość z listy, aby ją tu przeczytać."
 msgid "Show Message"
 msgstr "Wyświetl w wiadomości"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "Zdalne treści (obrazy, elementy śledzące) są blokowane, aby chronić "
 "prywatność."

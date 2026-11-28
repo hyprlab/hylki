@@ -1686,6 +1686,19 @@ headerbar box.list-tools.compact button {
 .remote-alert:dir(rtl) {
   padding: 3px 14px 3px 10px;
 }
+/* Two rows in a narrow reader (#728): the words, then the buttons under
+   them, kept short so the bar takes as little of a phone's height as it can. */
+.remote-alert.narrow {
+  padding: 8px 12px 8px 14px;
+}
+.remote-alert.narrow:dir(rtl) {
+  padding: 8px 14px 8px 12px;
+}
+.remote-alert.narrow button {
+  min-height: 26px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
 
 /* Source mode in the reader (#658): the remote alert's bar, with a plain
    icon, since it warns of nothing. */
