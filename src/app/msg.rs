@@ -229,6 +229,10 @@ pub(crate) enum AppMsg {
     /// The narrow-window breakpoint applied/unapplied — collapse the sidebar to
     /// its icon rail (and restore it) without touching the user's preference.
     AutoRail(bool),
+    /// The window passed a breakpoint: the rail's, or the phone layout's.
+    WindowShape,
+    /// The phone layout (#728) goes to the reader's page or back to the list.
+    PhonePage { reading: bool },
     /// The message-pane header's sidebar button: flip the sidebar between the
     /// expanded pane and the icon rail. Routed through the sidebar component so
     /// its CollapsedChanged output drives the same peek/pin/persist logic as

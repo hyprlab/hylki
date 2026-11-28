@@ -1628,6 +1628,10 @@ msgstr "Απόκρυψη γραμμής κατάστασης"
 msgid "Console"
 msgstr "Κονσόλα"
 
+#, fuzzy
+msgid "Back"
+msgstr "Αντίγραφο ασφαλείας"
+
 msgid "New Message Instead"
 msgstr "Νέο μήνυμα αντί αυτού"
 

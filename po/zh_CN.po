@@ -1486,6 +1486,10 @@ msgstr "隐藏状态栏"
 msgid "Console"
 msgstr "控制台"
 
+#, fuzzy
+msgid "Back"
+msgstr "备份"
+
 msgid "New Message Instead"
 msgstr "改为新建邮件"
 

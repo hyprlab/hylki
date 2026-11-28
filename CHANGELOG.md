@@ -43,6 +43,16 @@
   the unread counts current, and lowered at once when mail is moved out.
   It is off by default.
 
+- **New: a layout for phones** (#728). A window too narrow for the icon
+  rail, the list and the reader side by side, as on a Linux phone under
+  Phosh, shows one pane at a time and goes down to 360 pixels wide. The
+  sidebar opens as a drawer from the list's sidebar button, a tapped
+  message opens over the list with a back button in its header, and the
+  reader's toolbar moves to a bar along its bottom edge. Esc, Alt+← and the
+  mouse's back button go back to the list. The calendar, the contacts
+  and the attachments gallery keep their own minimum widths for now. See
+  [On a phone](docs/DOCUMENTATION.md#on-a-phone).
+
 ## 1.50.1 — 2026-11-27
 
 A patch release with four fixes and a translation: mail in Sent leads

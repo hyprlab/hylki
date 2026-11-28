@@ -77,25 +77,49 @@ pub(super) fn exit_now(
 
 const MIN_HEIGHT: i32 = 360;
 
-/// Keep the window's minimum width at what is on show (#624): the sidebar
-/// rail beside the panes at their floors, so the window tiles to half of a
-/// laptop screen. The panes' needs change as the toolbar
-/// folds, Focus Mode hides parts of a header or the gallery opens, and each
-/// of those draws a frame, so the floor is checked after every one: an
-/// unchanged measure comes from GTK's cache.
-fn follow_content_floor(root: &adw::ApplicationWindow, widgets: &AppModelWidgets) {
+/// Keep the phone layout's breakpoint at what is on show (#624, #728): the
+/// sidebar rail beside the panes at their floors. Narrower than that, the
+/// phone layout takes over, so the window itself goes down to a phone's
+/// width. The panes' needs change as the toolbar folds, Focus Mode hides
+/// parts of a header or the gallery opens, and each of those draws a
+/// frame, so the floor is checked after every one: an unchanged measure
+/// comes from GTK's cache. In the phone layout the panes measure as they
+/// are laid out there, so the breakpoint stays where it was last seen.
+fn follow_content_floor(
+    root: &adw::ApplicationWindow,
+    widgets: &AppModelWidgets,
+    phone: std::rc::Rc<std::cell::Cell<bool>>,
+    breakpoint: adw::Breakpoint,
+) {
+    use super::phone::{narrower_than, PHONE_HEIGHT, PHONE_WIDTH};
     let Some(content) = widgets.content_stack.parent() else {
         return;
     };
     let content = content.downgrade();
+    let stack = widgets.content_stack.downgrade();
+    let floor = std::rc::Rc::new(std::cell::Cell::new(0));
     let fit = move |win: &adw::ApplicationWindow| {
-        let Some(content) = content.upgrade() else {
+        let (Some(content), Some(stack)) = (content.upgrade(), stack.upgrade()) else {
             return;
         };
-        let width = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32
-            + content.measure(gtk::Orientation::Horizontal, -1).0;
-        if win.width_request() != width {
-            win.set_size_request(width, MIN_HEIGHT);
+        // Only the mail has a phone layout so far: the calendar, the
+        // contacts and the gallery keep the floor they have always had.
+        let mut width = PHONE_WIDTH;
+        let height = if phone.get() {
+            if stack.visible_child_name().as_deref() != Some("mail") {
+                width = width.max(content.measure(gtk::Orientation::Horizontal, -1).0);
+            }
+            PHONE_HEIGHT
+        } else {
+            let wide = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32
+                + content.measure(gtk::Orientation::Horizontal, -1).0;
+            if floor.replace(wide) != wide {
+                breakpoint.set_condition(Some(&narrower_than(wide)));
+            }
+            MIN_HEIGHT
+        };
+        if win.width_request() != width || win.height_request() != height {
+            win.set_size_request(width, height);
         }
     };
     // Before the first frame too: the window opens at the floor.
@@ -148,19 +172,29 @@ impl AppModel {
         // tiled to half of a 1920px screen. With a breakpoint present the window
         // no longer derives its minimum size from its content, so it is given
         // one (see follow_content_floor).
-        follow_content_floor(root, widgets);
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
             adw::BreakpointConditionLengthType::MaxWidth,
             1094.0,
             adw::LengthUnit::Px,
         ));
-        {
+        // Narrower still, the phone layout (#728). Added last, it is the
+        // one that applies where both match, so either one passing says
+        // only that the window changed shape: which applies is asked then.
+        let phone = self.phone.breakpoint.clone();
+        for bp in [&narrow, &phone] {
             let s = sender.clone();
-            narrow.connect_apply(move |_| s.input(AppMsg::AutoRail(true)));
+            bp.connect_apply(move |_| s.input(AppMsg::WindowShape));
             let s = sender.clone();
-            narrow.connect_unapply(move |_| s.input(AppMsg::AutoRail(false)));
+            bp.connect_unapply(move |_| s.input(AppMsg::WindowShape));
         }
-        root.add_breakpoint(narrow);
+        let applied = self.phone.applied.clone();
+        phone.connect_apply(move |_| applied.set(true));
+        let applied = self.phone.applied.clone();
+        phone.connect_unapply(move |_| applied.set(false));
+        root.add_breakpoint(narrow.clone());
+        root.add_breakpoint(phone.clone());
+        let _ = self.phone.rail_breakpoint.set(narrow);
+        follow_content_floor(root, widgets, self.phone.applied.clone(), phone);
         {
             let s = sender.clone();
             let guard = self.peek_transition.clone();

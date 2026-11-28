@@ -358,6 +358,8 @@ pub(crate) struct AppModel {
     /// the rail's right edge over the panes while the docked rail itself is
     /// never touched — not collapsed, not re-laid, not snapshotted.
     pub(super) peek_split: Option<adw::OverlaySplitView>,
+    /// The phone layout (#728).
+    pub(super) phone: super::phone::Phone,
     /// The icon/spinner stack in the peek panel's own Refresh button.
     pub(super) peek_refresh_stack: gtk::Stack,
     pub(super) peek_refresh_spinner: gtk::Spinner,

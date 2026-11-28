@@ -308,6 +308,7 @@ impl AppModel {
             sidebar_peek: false,
             peek_transition: std::rc::Rc::new(std::cell::Cell::new(false)),
             peek_split: None,
+            phone: super::phone::Phone::new(sender),
             peek_refresh_stack: {
                 let s = gtk::Stack::new();
                 s.set_transition_type(gtk::StackTransitionType::Crossfade);

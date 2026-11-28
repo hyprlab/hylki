@@ -190,6 +190,10 @@ The full list. The [README](../README.md) carries a shorter one.
   mail. See [Configuration](DOCUMENTATION.md#ai-agents).
 - **GNOME-native:** adaptive three-pane layout, per-account colours and
   emoji, picture or Gravatar avatars, light and dark following the system.
+- **Phones:** in a window too narrow for the panes side by side, as on a
+  Linux phone under Phosh, the sidebar becomes a drawer and the list and a
+  message take the screen in turn. See
+  [On a phone](DOCUMENTATION.md#on-a-phone).
 - **Appearance themes:** five palettes (Rose, Forest, Tidal, Earth and
   Midnight), each with its own light and dark version, or the stock GNOME
   colours.

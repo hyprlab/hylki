@@ -208,6 +208,7 @@ impl AppModel {
                     // Messages use their UID as id, so select by (account, uid).
                     self.message_list
                         .emit(MessageListInput::SelectAndLoad((account_id, uid)));
+                    self.set_phone_page(true);
                 }
             }
             _ => unreachable!("not routed to on_gallery"),

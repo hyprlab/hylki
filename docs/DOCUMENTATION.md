@@ -2749,6 +2749,27 @@ the bar spans all of it, back to the oldest message. While the bar is
 dragged in a list sorted by date, a label beside it names the month and year
 of the rows in the middle of the view.
 
+### On a phone
+
+When the window is too narrow for the icon rail, the list and the reader side
+by side, as on a Linux phone under Phosh or a desktop window made small,
+Hylki shows one pane at a time. The window goes down to 360 pixels wide.
+
+- The list fills the window. Its sidebar button opens the sidebar as a drawer
+  over it, and picking a folder or a view closes the drawer again.
+- Tapping or clicking a message opens it over the list. The back button at
+  the start of the reader's header, <kbd>Esc</kbd>, <kbd>Alt+←</kbd> or the
+  mouse's back button go back to the list.
+- The reader's toolbar buttons move to a bar along its bottom edge. The
+  buttons the toolbar folds into its ⋯ menu on a narrow reader stay there.
+- The attachments start folded, and the day panel is left out.
+
+The phone layout reads in the pane beside the list whatever **Main menu →
+Reading Pane** says: a reply or a forward opens in the reader, as it does with
+the reader on the right. The setting comes back as it was when the window
+widens. The calendar, the contacts and the attachments gallery do not have a
+layout of their own for a phone yet, and keep the width they need.
+
 ### Text size
 
 **Settings → Appearance → Text size** makes Hylki's text smaller or larger

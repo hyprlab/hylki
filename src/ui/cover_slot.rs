@@ -124,6 +124,16 @@ fn cover_bin(slot: &gtk::Revealer) -> Option<CoverBin> {
     slot.child()?.downcast().ok()
 }
 
+/// Give the floor pane a width of its own, `base`, which a composer in
+/// `slot` still raises: the phone layout's reader is narrower (#728).
+pub(crate) fn set_floor(slot: &gtk::Revealer, base: i32) {
+    let Some(bin) = cover_bin(slot) else { return };
+    if let Some((_, own)) = bin.imp().floor.borrow_mut().as_mut() {
+        *own = base;
+    }
+    follow_floor(&bin, child(slot).as_ref());
+}
+
 /// Raise the floor pane to `composer`'s width request, or back to its own
 /// with none.
 fn follow_floor(bin: &CoverBin, composer: Option<&gtk::Widget>) {

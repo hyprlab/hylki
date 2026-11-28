@@ -84,9 +84,9 @@ impl AppModel {
     }
 
     /// Whether the day panel is on screen: wanted, the calendar switched
-    /// on, and the calendar itself not showing.
+    /// on, the calendar itself not showing, and room for it beside the mail.
     pub(super) fn day_panel_shown(&self) -> bool {
-        self.day_panel && self.show_calendar && !self.showing_calendar
+        self.day_panel && self.show_calendar && !self.showing_calendar && !self.phone.on
     }
 
     /// Show the calendar in place of the mail panes.

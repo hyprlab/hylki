@@ -1571,6 +1571,10 @@ msgstr "Statusbalk verbergen"
 msgid "Console"
 msgstr "Console"
 
+#, fuzzy
+msgid "Back"
+msgstr "Back-up"
+
 msgid "New Message Instead"
 msgstr "Nieuw bericht in plaats daarvan"
 

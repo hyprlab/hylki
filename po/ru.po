@@ -1596,6 +1596,10 @@ msgstr "Скрыть строку состояния"
 msgid "Console"
 msgstr "Консоль"
 
+#, fuzzy
+msgid "Back"
+msgstr "Резервное копирование"
+
 msgid "New Message Instead"
 msgstr "Написать новое письмо"
 

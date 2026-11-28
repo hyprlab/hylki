@@ -1574,6 +1574,10 @@ msgstr "Ocultar a barra de estado"
 msgid "Console"
 msgstr "Consola"
 
+#, fuzzy
+msgid "Back"
+msgstr "Cópia de segurança"
+
 msgid "New Message Instead"
 msgstr "Criar uma nova mensagem"
 

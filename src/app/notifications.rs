@@ -336,6 +336,7 @@ impl AppModel {
             }
             self.message_list
                 .emit(MessageListInput::SelectAndLoad((account_id, message_id)));
+            self.set_phone_page(true);
         }
     }
 

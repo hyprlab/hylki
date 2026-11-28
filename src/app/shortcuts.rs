@@ -51,6 +51,10 @@ impl AppModel {
                 // Gmail's u and Esc close the conversation, back to the list
                 // with nothing open (#392); the classic keys only move the
                 // keyboard there. A draft being written in the reader stays.
+                // On a phone the list's page comes back (#728).
+                if self.reader_compose.is_none() {
+                    self.set_phone_page(false);
+                }
                 if self.gmail_on() && self.reader_compose.is_none() {
                     self.message_list.emit(MessageListInput::CloseOpen);
                 } else {

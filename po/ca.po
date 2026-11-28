@@ -1633,6 +1633,10 @@ msgstr "Amaga la barra d'estat"
 msgid "Console"
 msgstr "Consola"
 
+#, fuzzy
+msgid "Back"
+msgstr "Còpia de seguretat"
+
 msgid "New Message Instead"
 msgstr "Millor un missatge nou"
 

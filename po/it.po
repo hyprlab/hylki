@@ -1571,6 +1571,10 @@ msgstr "Mostra barra di stato"
 msgid "Console"
 msgstr "Console"
 
+#, fuzzy
+msgid "Back"
+msgstr "Backup"
+
 msgid "New Message Instead"
 msgstr "Nuovo messaggio invece"
 

@@ -562,7 +562,7 @@ impl AppModel {
             config::ListLayout::Cards => false,
             config::ListLayout::SingleLine => true,
             config::ListLayout::Automatic => {
-                self.list_wide || self.reading_pane != config::ReadingPane::Right
+                self.list_wide || self.pane() != config::ReadingPane::Right
             }
         };
         self.message_list.emit(MessageListInput::SetSingleLine(on));

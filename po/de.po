@@ -1576,6 +1576,10 @@ msgstr "Statusleiste anzeigen"
 msgid "Console"
 msgstr "Konsole"
 
+#, fuzzy
+msgid "Back"
+msgstr "Sicherung"
+
 msgid "New Message Instead"
 msgstr "Stattdessen neue Nachricht verfassen"
 

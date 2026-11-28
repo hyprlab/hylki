@@ -1,0 +1,271 @@
+//! The phone layout (#728): one pane at a time, as the GNOME HIG lays out
+//! a mail client on a narrow screen.
+//!
+//! It takes over when the window is narrower than the icon rail, the list
+//! and the reader need side by side. The sidebar becomes a drawer over the
+//! window (the peek panel the narrow desktop window already slides out),
+//! the list fills the window, and a message opens over it, with a back
+//! button at the start of the reader's header. The reader's actions move
+//! to a bar along its bottom edge, in reach of a thumb, and the right
+//! group stays behind the header's ⋯.
+//!
+//! The reading pane setting is left alone: the phone layout reads in the
+//! pane beside the list whatever it says, and gives it back when the
+//! window widens.
+
+use std::cell::{Cell, OnceCell};
+use std::rc::Rc;
+
+use adw::prelude::*;
+use relm4::prelude::*;
+
+use crate::config;
+use crate::i18n::i18n;
+
+use super::model::AppModel;
+use super::msg::AppMsg;
+use super::reader_toolbar::{detach, ReaderToolbarWidgets};
+use super::AppModelWidgets;
+
+/// The narrowest the window goes: a phone held upright, as the HIG asks.
+pub(super) const PHONE_WIDTH: i32 = 360;
+/// The window's floor in height in the phone layout: a phone on its side.
+pub(super) const PHONE_HEIGHT: i32 = 294;
+/// The reader's floor in the phone layout. Under the window's, so a border
+/// or the split's handle never pushes it past the edge.
+const PHONE_PANE_WIDTH: i32 = 320;
+
+pub(crate) struct Phone {
+    /// The window is in the phone layout.
+    pub(super) on: bool,
+    /// The reader's page is showing, not the list's.
+    pub(super) reading: bool,
+    /// Set the moment the breakpoint applies, before its message is
+    /// handled: the window's floor follows it from the next frame.
+    pub(super) applied: Rc<Cell<bool>>,
+    /// The phone layout's breakpoint, and the narrow window's that puts
+    /// the sidebar on its rail.
+    pub(super) breakpoint: adw::Breakpoint,
+    pub(super) rail_breakpoint: OnceCell<adw::Breakpoint>,
+    /// At the start of the reader's header.
+    back: gtk::Button,
+    /// The reader's actions, along its bottom edge.
+    bar: gtk::Box,
+    view: OnceCell<adw::ToolbarView>,
+}
+
+impl Phone {
+    pub(super) fn new(sender: &ComponentSender<AppModel>) -> Self {
+        let back = gtk::Button::from_icon_name("go-previous-symbolic");
+        back.set_tooltip_text(Some(&i18n("Back")));
+        back.add_css_class("flat");
+        back.set_visible(false);
+        let s = sender.input_sender().clone();
+        back.connect_clicked(move |_| {
+            let _ = s.send(AppMsg::PhonePage { reading: false });
+        });
+        let bar = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        bar.add_css_class("toolbar");
+        bar.add_css_class("phone-bar");
+        bar.set_homogeneous(true);
+        bar.set_hexpand(true);
+        // Until the first frame is measured: the floor a desktop window
+        // has had all along, the rail, the list and the reader.
+        let breakpoint = adw::Breakpoint::new(narrower_than(811));
+        Self {
+            on: false,
+            reading: false,
+            applied: Rc::new(Cell::new(false)),
+            breakpoint,
+            rail_breakpoint: OnceCell::new(),
+            back,
+            bar,
+            view: OnceCell::new(),
+        }
+    }
+}
+
+/// A window narrower than `width`.
+pub(super) fn narrower_than(width: i32) -> adw::BreakpointCondition {
+    adw::BreakpointCondition::new_length(
+        adw::BreakpointConditionLengthType::MaxWidth,
+        f64::from(width - 1),
+        adw::LengthUnit::Px,
+    )
+}
+
+impl AppModel {
+    /// The reader's bottom bar, the way back, and the keys and mouse
+    /// button that go back as a navigation view's do.
+    pub(super) fn init_phone(&self, root: &adw::ApplicationWindow, widgets: &AppModelWidgets) {
+        if let Some(view) = widgets
+            .reader_header
+            .parent()
+            .and_then(|p| p.ancestor(adw::ToolbarView::static_type()))
+            .and_downcast::<adw::ToolbarView>()
+        {
+            view.add_bottom_bar(&self.phone.bar);
+            view.set_reveal_bottom_bars(false);
+            let _ = self.phone.view.set(view);
+        }
+        let s = self.self_sender.clone();
+        let back = gtk::Shortcut::new(
+            gtk::ShortcutTrigger::parse_string("<Alt>Left"),
+            Some(gtk::CallbackAction::new(move |_, _| {
+                let _ = s.send(AppMsg::PhonePage { reading: false });
+                gtk::glib::Propagation::Stop
+            })),
+        );
+        let keys = gtk::ShortcutController::new();
+        keys.set_scope(gtk::ShortcutScope::Global);
+        keys.add_shortcut(back);
+        root.add_controller(keys);
+        // The mouse's own back button.
+        let click = gtk::GestureClick::new();
+        click.set_button(8);
+        let s = self.self_sender.clone();
+        click.connect_pressed(move |_, _, _, _| {
+            let _ = s.send(AppMsg::PhonePage { reading: false });
+        });
+        root.add_controller(click);
+    }
+
+    /// The reading pane in effect: the one beside the list in the phone
+    /// layout, whatever the setting says.
+    pub(super) fn pane(&self) -> config::ReadingPane {
+        if self.phone.on {
+            config::ReadingPane::Right
+        } else {
+            self.reading_pane
+        }
+    }
+
+    /// Whether the list is on screen: always, but on the reader's page.
+    pub(super) fn list_pane_shown(&self) -> bool {
+        !self.phone.on || !self.phone.reading
+    }
+
+    /// Whether the reader is on screen.
+    pub(super) fn reader_pane_shown(&self) -> bool {
+        self.reader_shown() && (!self.phone.on || self.phone.reading)
+    }
+
+    /// Whether the reader's actions are in its bottom bar.
+    pub(super) fn toolbar_in_bar(&self) -> bool {
+        self.phone.on
+    }
+
+    /// The window changed shape: work out from the breakpoint now in force
+    /// whether the sidebar goes to its rail, and whether the phone layout
+    /// takes over.
+    pub(super) fn on_window_shape(&mut self) {
+        let current = self.window.current_breakpoint();
+        let phone = current.as_ref() == Some(&self.phone.breakpoint);
+        let rail =
+            phone || (current.is_some() && current.as_ref() == self.phone.rail_breakpoint.get());
+        if rail != self.auto_rail {
+            self.on_sidebar_peek(AppMsg::AutoRail(rail));
+        }
+        self.set_phone(phone);
+    }
+
+    fn set_phone(&mut self, on: bool) {
+        if self.phone.on == on {
+            return;
+        }
+        tracing::info!("phone layout: {on}");
+        let was = self.pane();
+        if !on {
+            self.close_sidebar_peek();
+        }
+        self.phone.on = on;
+        // A message being written in the reader stays on screen.
+        self.phone.reading = on && self.reader_compose.is_some();
+        // The drawer stands in for the docked sidebar.
+        if let Some(split) = &self.sidebar_split {
+            split.set_show_sidebar(!on);
+        }
+        crate::ui::cover_slot::set_floor(
+            &self.reader_compose_revealer,
+            if on {
+                PHONE_PANE_WIDTH
+            } else {
+                super::consts::READER_MIN_WIDTH
+            },
+        );
+        self.repane(was);
+        self.place_reader();
+        self.relayout_reader_toolbar();
+        self.reader_overflow_btn
+            .set_visible(self.reader_overflow_wanted());
+        self.sync_phone_chrome();
+    }
+
+    /// Go to the reader's page or back to the list's.
+    pub(super) fn set_phone_page(&mut self, reading: bool) {
+        if !self.phone.on || self.phone.reading == reading {
+            return;
+        }
+        if reading && self.many_selected() {
+            return;
+        }
+        self.phone.reading = reading;
+        if !reading {
+            self.message_list
+                .emit(crate::ui::message_list::MessageListInput::ReclaimFocus);
+        }
+    }
+
+    /// The back button and the bottom bar, as the layout and Focus Mode
+    /// say. Cheap enough for every update.
+    pub(super) fn sync_phone_chrome(&self) {
+        let back = self.phone.on;
+        if self.phone.back.get_visible() != back {
+            self.phone.back.set_visible(back);
+        }
+        let bar = self.phone.on && !self.focus.active(config::FocusPart::ReaderToolbar);
+        if let Some(view) = self.phone.view.get() {
+            if view.reveals_bottom_bars() != bar {
+                view.set_reveal_bottom_bars(bar);
+            }
+        }
+    }
+
+    /// Put the back button first in the reader's header, ahead of anything
+    /// else packed at its start.
+    pub(super) fn lead_with_back(&self, header: &adw::HeaderBar) {
+        let back: gtk::Widget = self.phone.back.clone().upcast();
+        detach(&back);
+        header.pack_start(&back);
+    }
+
+    /// The phone layout's toolbar: the Outbox's buttons and the left group
+    /// in the bottom bar, evenly spread; the ⋯ and the spinner in the
+    /// header. The right group is behind the ⋯.
+    pub(super) fn layout_phone_bar(&self, header: &adw::HeaderBar, tb: &ReaderToolbarWidgets) {
+        let overflow: gtk::Widget = self.reader_overflow_btn.clone().upcast();
+        if !overflow.is_ancestor(header) {
+            detach(&overflow);
+            header.pack_end(&overflow);
+        }
+        self.lead_with_back(header);
+        for r in &tb.outbox {
+            detach(r.upcast_ref());
+        }
+        for (_, w) in &tb.buttons {
+            detach(w);
+        }
+        detach(&tb.spinner);
+        for r in &tb.outbox {
+            r.set_halign(gtk::Align::Center);
+            self.phone.bar.append(r);
+        }
+        let find =
+            |item: &config::ToolbarItem| tb.buttons.iter().find(|(i, _)| i == item).map(|(_, w)| w);
+        for w in self.reader_toolbar.left.iter().filter_map(find) {
+            w.set_halign(gtk::Align::Center);
+            self.phone.bar.append(w);
+        }
+        header.pack_end(&tb.spinner);
+    }
+}

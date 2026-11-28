@@ -90,6 +90,7 @@ mod outbox;
 mod outgoing;
 mod palette;
 mod pending;
+mod phone;
 mod picker;
 mod popout;
 mod prefill;
@@ -345,6 +346,8 @@ impl SimpleComponent for AppModel {
 
                         #[wrap(Some)]
                         set_start_child = &gtk::Overlay {
+                            #[watch]
+                            set_visible: model.list_pane_shown(),
                             // A strip across the top that says how wide the
                             // list is: with the reading pane off, that decides
                             // when the toolbar folds (#475).
@@ -369,7 +372,7 @@ impl SimpleComponent for AppModel {
                                 // unless there is no reader pane (#475).
                                 set_show_start_title_buttons: false,
                                 #[watch]
-                                set_show_end_title_buttons: model.controls_in_list()
+                                set_show_end_title_buttons: (model.controls_in_list() || model.phone.on)
                                     && !model.day_panel_shown(),
                                 // No folder title here — the sidebar's selection
                                 // already names it. An empty label keeps the
@@ -489,7 +492,7 @@ impl SimpleComponent for AppModel {
                             set_size_request: (READER_MIN_WIDTH, 200),
                             // Hidden, the list takes the whole width (#475).
                             #[watch]
-                            set_visible: model.reader_shown(),
+                            set_visible: model.reader_pane_shown(),
                             #[wrap(Some)]
                             set_child = &adw::ToolbarView {
                             #[name = "reader_header"]
@@ -506,7 +509,7 @@ impl SimpleComponent for AppModel {
                                     set_tooltip_text: Some(i18n("Day Panel (Ctrl+Shift+D)").as_str()),
                                     add_css_class: "flat",
                                     #[watch]
-                                    set_visible: model.show_calendar,
+                                    set_visible: model.show_calendar && !model.phone.on,
                                     #[watch]
                                     set_active: model.day_panel,
                                     connect_clicked[sender] => move |_| sender.input(AppMsg::ToggleDayPanel),
@@ -949,6 +952,7 @@ impl SimpleComponent for AppModel {
         model.install_notification_actions(&sender);
         model.install_view_actions(&sender);
         model.init_window_size(&root, &widgets, &sender);
+        model.init_phone(&root, &widgets);
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());
@@ -999,5 +1003,6 @@ impl SimpleComponent for AppModel {
     fn update(&mut self, msg: Self::Input, sender: ComponentSender<Self>) {
         self.route(msg, sender);
         self.sync_window_controls();
+        self.sync_phone_chrome();
     }
 }

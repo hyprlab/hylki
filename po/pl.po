@@ -1720,6 +1720,10 @@ msgstr "Ukryj pasek stanu"
 msgid "Console"
 msgstr "Konsola"
 
+#, fuzzy
+msgid "Back"
+msgstr "Kopia zapasowa"
+
 msgid "New Message Instead"
 msgstr "Nowa wiadomość"
 

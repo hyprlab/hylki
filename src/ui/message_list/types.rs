@@ -119,6 +119,8 @@ pub(crate) enum MessageListInput {
     PointerPressed {
         extend: bool,
     },
+    /// A plain click or tap on a row ended, away from the row's buttons.
+    RowTapped,
     /// File the selected rows into `dest`, a conversation's row with all
     /// of it (the picker's answer for a selection, #392).
     MoveSelectedTo {
@@ -478,6 +480,9 @@ pub(crate) enum MessageListOutput {
     /// The view the app asked to be shown as kept was not: send its
     /// messages.
     ViewMissed,
+    /// A row was clicked or tapped open: the phone layout goes to the
+    /// reader (#728).
+    Tapped,
     /// A message was opened. `thread` is the conversation to render (just
     /// `message` when it is not one). `solo` marks the deliberate case: the user
     /// picked one reply *inside* a conversation shown in the list, and wants

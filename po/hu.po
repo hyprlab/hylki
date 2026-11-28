@@ -1693,6 +1693,10 @@ msgstr "Állapotsáv elrejtése"
 msgid "Console"
 msgstr "Konzol"
 
+#, fuzzy
+msgid "Back"
+msgstr "Biztonsági mentés"
+
 msgid "New Message Instead"
 msgstr "Inkább új üzenet"
 

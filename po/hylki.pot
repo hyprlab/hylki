@@ -1465,6 +1465,9 @@ msgstr ""
 msgid "Console"
 msgstr ""
 
+msgid "Back"
+msgstr ""
+
 msgid "New Message Instead"
 msgstr ""
 
