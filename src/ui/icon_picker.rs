@@ -99,7 +99,8 @@ fn build(selected: &str, tile: i32, per_line: u32, on_pick: Rc<dyn Fn(&str)>) ->
     grid.set_selection_mode(gtk::SelectionMode::Single);
     grid.set_homogeneous(true);
     grid.set_activate_on_single_click(true);
-    grid.set_min_children_per_line(per_line);
+    // Fewer to a row where a phone has no room for them all (#728).
+    grid.set_min_children_per_line(1);
     grid.set_max_children_per_line(per_line);
     grid.set_column_spacing(2);
     grid.set_row_spacing(2);

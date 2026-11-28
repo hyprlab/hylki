@@ -316,10 +316,19 @@ impl Component for PgpKeys {
             "No key of your own yet. Generate one for your address.",
         )));
         empty_own.add_css_class("dim-label");
+        // Wrapped, so a phone's narrow page keeps it inside the list.
+        empty_own.set_wrap(true);
+        empty_own.set_justify(gtk::Justification::Center);
+        empty_own.set_margin_start(12);
+        empty_own.set_margin_end(12);
         empty_own.set_margin_top(14);
         empty_own.set_margin_bottom(14);
         own_list.set_placeholder(Some(&empty_own));
         empty_others.add_css_class("dim-label");
+        empty_others.set_wrap(true);
+        empty_others.set_justify(gtk::Justification::Center);
+        empty_others.set_margin_start(12);
+        empty_others.set_margin_end(12);
         empty_others.set_margin_top(14);
         empty_others.set_margin_bottom(14);
         others_list.set_placeholder(Some(&empty_others));

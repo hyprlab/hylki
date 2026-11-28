@@ -95,7 +95,8 @@ pub(crate) fn gallery(selected: &str, on_pick: Rc<dyn Fn(&str)>) -> gtk::FlowBox
     grid.set_selection_mode(gtk::SelectionMode::Single);
     grid.set_homogeneous(true);
     grid.set_activate_on_single_click(true);
-    grid.set_min_children_per_line(3);
+    // Three to a row, fewer where a phone has no room for three (#728).
+    grid.set_min_children_per_line(1);
     grid.set_max_children_per_line(3);
     grid.set_column_spacing(2);
     grid.set_row_spacing(2);

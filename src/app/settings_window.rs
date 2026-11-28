@@ -487,6 +487,12 @@ impl AppModel {
         }
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetLoneAccount(self.accounts.len() == 1));
+            if !p.widget().is_visible() {
+                p.widget().set_default_size(
+                    self.settings_width(),
+                    if self.phone.on { self.window.height() } else { 848 },
+                );
+            }
             p.widget().present();
         }
         if add_new {
@@ -509,6 +515,17 @@ impl AppModel {
                     gtk::glib::ControlFlow::Break
                 });
             }
+        }
+    }
+
+    /// The width Settings opens at: its own, or the main window's while that
+    /// is in the phone layout (#728), so a narrow window on a desktop shows
+    /// Settings as a phone, where every window fills the screen, would.
+    fn settings_width(&self) -> i32 {
+        if self.phone.on {
+            self.window.width()
+        } else {
+            920
         }
     }
 
