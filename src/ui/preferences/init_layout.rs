@@ -38,7 +38,7 @@ impl Preferences {
             sender.output_sender().clone(),
         );
         let (input, input2) = (sender.input_sender().clone(), sender.input_sender().clone());
-        let (calendar, accounts) = crate::ui::calendar_settings::build(
+        let (calendar, accounts, calendar_switch) = crate::ui::calendar_settings::build(
             init.show_calendar,
             crate::ui::calendar_settings::Hooks {
                 switched: Box::new(move |on| {
@@ -62,6 +62,13 @@ impl Preferences {
             },
         );
         widgets.calendar_slot.set_child(Some(&calendar));
+        // Settings → Sidebar → Footer has the same switch: the two are one,
+        // and the Calendars page's tells the app.
+        calendar_switch
+            .bind_property("active", &widgets.sidebar.show_calendar_row, "active")
+            .bidirectional()
+            .sync_create()
+            .build();
         self.calendar_accounts = Some(accounts);
         self.cloud = Some(cloud);
         let contacts = crate::ui::contact_sources::ContactSources::builder()

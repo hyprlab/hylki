@@ -335,6 +335,9 @@ pub(crate) struct AppModel {
     /// The icon/spinner stack inside it, switched while any account syncs.
     pub(super) sidebar_refresh_stack: gtk::Stack,
     pub(super) sidebar_refresh_spinner: gtk::Spinner,
+    /// The header's column over the account rail: Refresh centred, and the
+    /// rail's dividing line carried up to the window's top edge.
+    pub(super) sidebar_rail_head: gtk::Box,
     /// Whether the sidebar is in icon-only (collapsed) mode.
     pub(super) sidebar_collapsed: bool,
     /// The narrow-window breakpoint is currently applied (window is too narrow
@@ -650,6 +653,10 @@ pub(crate) struct AppModel {
     /// The main menu's "Show Accounts" check item, kept in step with the
     /// setting wherever it is changed.
     pub(super) show_accounts_action: gtk::gio::SimpleAction,
+    /// The account rail (Settings → Sidebar, main menu → Layout), and its
+    /// check item.
+    pub(super) account_rail: bool,
+    pub(super) account_rail_action: gtk::gio::SimpleAction,
     /// Focus Mode (main menu, Ctrl+Shift+F, Settings → Appearance): the
     /// master switch and the parts it strips. Applied on top of the ordinary
     /// settings, which it never changes — off, everything comes back.

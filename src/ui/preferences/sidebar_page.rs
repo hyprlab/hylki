@@ -17,6 +17,13 @@ impl Preferences {
         }
     }
 
+    pub(super) fn on_toggle_account_rail(&mut self, on: bool, sender: ComponentSender<Self>) {
+        if self.account_rail != on {
+            self.account_rail = on;
+            let _ = sender.output(PrefOutput::SetAccountRail(on));
+        }
+    }
+
     pub(super) fn on_toggle_focus(
         &mut self,
         part: crate::config::FocusPart,

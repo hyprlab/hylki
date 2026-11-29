@@ -1,0 +1,434 @@
+//! The account rail: a fixed strip beside the sidebar holding the unified
+//! views' button and a circle per account at the top, the Outbox while
+//! anything waits, and Attachments, Calendars and Contacts at the foot. The
+//! sidebar then lists only what the rail has picked: one account's folders,
+//! tags and filters, or the views across every account.
+
+use super::account_section::{account_circle, account_display_name};
+use super::widgets::{pin_icon_size, with_unread_overlay};
+use super::*;
+
+/// The strip's width beside the expanded sidebar. Collapsed, the strip is
+/// the whole sidebar, at the icon rail's width.
+pub(crate) const ACCOUNT_RAIL_WIDTH: i32 = 64;
+
+/// The account circles' size in the strip.
+const RAIL_CIRCLE: i32 = 34;
+
+/// What the sidebar lists beside the account rail.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub(crate) enum RailScope {
+    /// The views across accounts: All Inboxes, the unified rows,
+    /// Favorites, Filters, Tags and Smart Folders.
+    Unified,
+    /// One account's own folders, tags and filters.
+    Account(u32),
+}
+
+impl Sel {
+    /// The rail item a view belongs to. Attachments, Calendars, Contacts
+    /// and the Outbox are buttons of the rail itself, and leave the sidebar
+    /// listing what it was.
+    pub(super) fn rail_scope(&self) -> Option<RailScope> {
+        match self {
+            Sel::Folder(acc, _) | Sel::AccountFiltered(acc, _) | Sel::Tag(Some(acc), _) => {
+                Some(RailScope::Account(*acc))
+            }
+            Sel::None
+            | Sel::Attachments
+            | Sel::Calendar
+            | Sel::Contacts
+            | Sel::ContactScope(_)
+            | Sel::Outbox => None,
+            _ => Some(RailScope::Unified),
+        }
+    }
+}
+
+impl Sidebar {
+    /// Whether the rail offers the unified views: there is something to
+    /// list under them.
+    pub(super) fn rail_has_unified(&self) -> bool {
+        self.show_unified
+            || self.sections.len() > 1
+            || !self.favorite_folders.is_empty()
+            || !self.smart_folders.is_empty()
+    }
+
+    fn rail_scope_valid(&self, scope: RailScope) -> bool {
+        match scope {
+            RailScope::Unified => self.rail_has_unified(),
+            RailScope::Account(id) => self.sections.iter().any(|s| s.account.id == id),
+        }
+    }
+
+    /// The account the launch view names, while it is still to be picked.
+    fn start_scope(&self) -> Option<RailScope> {
+        if self.selected != Sel::None {
+            return None;
+        }
+        let (StartTarget::Inbox(email) | StartTarget::Folder(email, _)) = self.start.as_ref()?;
+        self.sections
+            .iter()
+            .find(|s| s.account.email.eq_ignore_ascii_case(email))
+            .map(|s| RailScope::Account(s.account.id))
+    }
+
+    /// Settle what the sidebar lists before it is drawn: the rail item the
+    /// view on screen belongs to, unless one was just picked in the rail
+    /// and its view has not come through yet; at launch, the account the
+    /// launch view names. Whatever it lands on must still be there.
+    pub(super) fn settle_rail_scope(&mut self) {
+        if !self.account_rail {
+            return;
+        }
+        let own = self.selected.rail_scope();
+        if self.rail_pending.is_some() && own == self.rail_pending {
+            self.rail_pending = None;
+        }
+        if self.rail_pending.is_none() {
+            if let Some(scope) = own
+                .or_else(|| self.start_scope())
+                .filter(|s| self.rail_scope_valid(*s))
+            {
+                self.rail_scope = scope;
+            }
+        }
+        // Nothing picked yet, the accounts still being listed one by one:
+        // the opening view is chosen afresh on each pass, or the first
+        // account listed alone would keep the rail when All Inboxes comes.
+        let opening = self.selected == Sel::None
+            && self.rail_pending.is_none()
+            && self.start_scope().is_none();
+        if opening || !self.rail_scope_valid(self.rail_scope) {
+            self.rail_scope = match self.sections.first() {
+                Some(s) if !self.rail_has_unified() => RailScope::Account(s.account.id),
+                _ => RailScope::Unified,
+            };
+        }
+    }
+
+    /// The app moved the view itself (a notification, Go to Message, the
+    /// other sidebar): the rail follows it to its account.
+    pub(super) fn follow_rail_scope(
+        &mut self,
+        widgets: &SidebarWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
+        if !self.account_rail {
+            return;
+        }
+        self.rail_pending = None;
+        let before = self.rail_scope;
+        self.settle_rail_scope();
+        if self.rail_scope != before {
+            tracing::debug!(
+                "account rail: follows the view to {:?} (mirror={})",
+                self.rail_scope,
+                self.mirror
+            );
+            self.rebuild(widgets, sender);
+        }
+    }
+
+    /// Where a rail item opens when picked afresh: All Inboxes (or the first
+    /// unified view there is), or the account's inbox.
+    pub(super) fn rail_default(&self, scope: RailScope) -> Option<Sel> {
+        match scope {
+            RailScope::Unified => {
+                if self.show_unified {
+                    Some(Sel::Unified)
+                } else if let Some(kind) = self.unified_kinds.listed().first() {
+                    Some(Sel::UnifiedKind(*kind))
+                } else if self.favorites_shown() {
+                    Some(Sel::UnifiedFavorites)
+                } else {
+                    None
+                }
+            }
+            RailScope::Account(id) => {
+                let folders = &self.sections.iter().find(|s| s.account.id == id)?.folders;
+                folders
+                    .iter()
+                    .find(|f| f.kind == FolderKind::Inbox)
+                    .or(folders.first())
+                    .map(|f| Sel::Folder(id, f.path.clone()))
+            }
+        }
+    }
+
+    /// Whether a remembered view can still be opened.
+    fn rail_sel_listed(&self, sel: &Sel) -> bool {
+        match sel {
+            Sel::Folder(acc, path) => self
+                .sections
+                .iter()
+                .any(|s| s.account.id == *acc && s.folders.iter().any(|f| &f.path == path)),
+            Sel::Smart(id) => self.smart_folders.iter().any(|(i, _)| i == id),
+            Sel::Favorite(acc, path) => self
+                .favorite_folders
+                .iter()
+                .any(|r| r.account_id == *acc && &r.folder.path == path),
+            _ => true,
+        }
+    }
+
+    /// A rail item was clicked: list what it holds, and open the view last
+    /// open there (its default the first time, or when it is already the
+    /// one listed). The floating sidebar only lists it: it is for looking
+    /// around, and opening a view would fold it away.
+    pub(super) fn on_rail_pick(
+        &mut self,
+        scope: RailScope,
+        widgets: &SidebarWidgets,
+        sender: ComponentSender<Self>,
+    ) {
+        if !self.rail_scope_valid(scope) {
+            return;
+        }
+        tracing::debug!("account rail: picked {scope:?} (mirror={})", self.mirror);
+        let current = self.rail_scope;
+        if self.selected.rail_scope() == Some(current) {
+            self.rail_last.insert(current, self.selected.clone());
+        }
+        let target = self
+            .rail_last
+            .get(&scope)
+            .filter(|_| scope != current)
+            .filter(|sel| self.rail_sel_listed(sel))
+            .cloned()
+            .or_else(|| self.rail_default(scope));
+        self.rail_scope = scope;
+        self.rail_pending = Some(scope);
+        if scope != current {
+            self.rebuild(widgets, &sender);
+        }
+        if self.mirror {
+            return;
+        }
+        // The row's own handler takes the pick up and tells the app.
+        if let Some(sel) = target.filter(|sel| *sel != self.selected) {
+            self.quiet.set(false);
+            self.select_sel(sel);
+        }
+    }
+
+    /// Fill the strip, or empty and hide it while the rail is off. The
+    /// collapsed sidebar is the strip alone, the compose button and Refresh
+    /// at its head.
+    pub(super) fn build_account_rail(
+        &mut self,
+        widgets: &SidebarWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
+        let rail = &widgets.rail_box;
+        while let Some(child) = rail.first_child() {
+            rail.remove(&child);
+        }
+        self.rail_list = None;
+        self.rail_rows.clear();
+        self.rail_badges.clear();
+        self.rail_unified_badge = None;
+        self.rail_outbox_badge = None;
+        let on = self.account_rail && !self.sections.is_empty();
+        rail.set_visible(on);
+        widgets.rail_sep.set_visible(on && !self.collapsed);
+        widgets.body_box.set_visible(!(on && self.collapsed));
+        if !on {
+            return;
+        }
+        if self.collapsed {
+            rail.set_size_request(-1, -1);
+            rail.set_hexpand(true);
+        } else {
+            rail.set_size_request(ACCOUNT_RAIL_WIDTH, -1);
+            rail.set_hexpand(false);
+        }
+        for (class, on) in [
+            ("rail-dots", self.rail_dots),
+            ("no-unread-counts", !self.unread_counts),
+            ("rail-collapsed", self.collapsed),
+        ] {
+            if on {
+                rail.add_css_class(class);
+            } else {
+                rail.remove_css_class(class);
+            }
+        }
+
+        if self.collapsed {
+            let head = gtk::Box::new(gtk::Orientation::Vertical, 0);
+            self.build_compose_bar(&head, sender);
+            rail.append(&head);
+        }
+
+        let list = gtk::ListBox::new();
+        list.set_selection_mode(gtk::SelectionMode::Single);
+        list.add_css_class("navigation-sidebar");
+        list.add_css_class("account-rail-list");
+        if self.rail_has_unified() {
+            let (overlay, badge) = with_unread_overlay(&unified_circle(), self.unified_unread);
+            badge.set_visible(self.unified_unread > 0);
+            self.rail_unified_badge = Some(badge);
+            let row = rail_row(&overlay, &i18n("Unified"));
+            list.append(&row);
+            self.rail_rows.push((RailScope::Unified, row));
+        }
+        for section in &self.sections {
+            let id = section.account.id;
+            let name = account_display_name(section);
+            let circle = account_circle(section, &name, RAIL_CIRCLE);
+            let unread = inbox_unread(section);
+            let (overlay, badge) = with_unread_overlay(&circle, unread);
+            self.rail_badges.insert(id, badge);
+            let tip = if section.account.is_local() || name == section.account.email {
+                name.clone()
+            } else {
+                format!("{name}\n{}", section.account.email)
+            };
+            let row = rail_row(&overlay, &tip);
+            list.append(&row);
+            self.rail_rows.push((RailScope::Account(id), row));
+        }
+        // A rule between the unified views and the accounts, drawn like the
+        // one over the foot.
+        if self.rail_rows.len() > 1 && self.rail_rows[0].0 == RailScope::Unified {
+            let first_account = self.rail_rows[1].1.clone();
+            list.set_header_func(move |row, _| {
+                if *row == first_account {
+                    let rule = gtk::Separator::new(gtk::Orientation::Horizontal);
+                    rule.add_css_class("footer-separator");
+                    rule.add_css_class("rail-divider");
+                    row.set_header(Some(&rule));
+                } else {
+                    row.set_header(None::<&gtk::Widget>);
+                }
+            });
+        }
+        let rows = self.rail_rows.clone();
+        let s = sender.input_sender().clone();
+        list.connect_row_activated(move |_, row| {
+            if let Some((scope, _)) = rows.iter().find(|(_, r)| r == row) {
+                let _ = s.send(SidebarInput::RailPick(*scope));
+            }
+        });
+        self.quiet.set(true);
+        if let Some((_, row)) = self.rail_rows.iter().find(|(s, _)| *s == self.rail_scope) {
+            list.select_row(Some(row));
+        }
+        self.quiet.set(false);
+
+        let scroller = gtk::ScrolledWindow::new();
+        scroller.set_vexpand(true);
+        scroller.set_hscrollbar_policy(gtk::PolicyType::Never);
+        scroller.set_child(Some(&list));
+        rail.append(&scroller);
+        self.rail_list = Some(list);
+
+        self.build_rail_outbox(rail, sender);
+        self.build_footer(rail, true, sender);
+    }
+
+    /// The Outbox, while anything waits in it: an icon with its count.
+    fn build_rail_outbox(&mut self, rail: &gtk::Box, sender: &ComponentSender<Self>) {
+        if self.outbox_count == 0 {
+            return;
+        }
+        let list = gtk::ListBox::new();
+        list.set_selection_mode(gtk::SelectionMode::Single);
+        list.add_css_class("navigation-sidebar");
+        list.add_css_class("account-rail-list");
+        let img = gtk::Image::from_icon_name("mail-send-symbolic");
+        img.add_css_class("folder-icon");
+        pin_icon_size(&img);
+        let (overlay, badge) = with_unread_overlay(&img, self.outbox_count);
+        badge.add_css_class("outbox-count");
+        self.rail_outbox_badge = Some(badge);
+        list.append(&rail_row(&overlay, &i18n("Outbox")));
+        let s = sender.clone();
+        let quiet = self.quiet.clone();
+        list.connect_row_selected(move |_, row| {
+            if !quiet.get() && row.is_some() {
+                s.input(SidebarInput::OutboxRowSelected);
+            }
+        });
+        rail.append(&list);
+        self.outbox_list = Some(list);
+    }
+
+    /// Keep the strip's counts current between rebuilds.
+    pub(super) fn update_rail_badges(&self, folders: &HashMap<(u32, u32), u32>, unified: u32) {
+        if let Some(badge) = &self.rail_unified_badge {
+            badge.set_text(&unified.to_string());
+            badge.set_visible(unified > 0);
+        }
+        for section in &self.sections {
+            let Some(badge) = self.rail_badges.get(&section.account.id) else {
+                continue;
+            };
+            let n = section
+                .folders
+                .iter()
+                .find(|f| f.kind == FolderKind::Inbox)
+                .and_then(|f| folders.get(&(section.account.id, f.id)))
+                .copied()
+                .unwrap_or(0);
+            badge.set_text(&n.to_string());
+            badge.set_visible(n > 0);
+        }
+    }
+
+    /// Whether only one account's section is drawn, and which: the rail
+    /// lists the account it has picked, and no other.
+    pub(super) fn rail_account(&self) -> Option<u32> {
+        match self.rail_scope {
+            RailScope::Account(id) if self.account_rail => Some(id),
+            _ => None,
+        }
+    }
+
+    /// Whether the unified views are drawn: always without the rail, and
+    /// with it while it has them picked.
+    pub(super) fn unified_listed(&self) -> bool {
+        !self.account_rail || self.rail_scope == RailScope::Unified
+    }
+}
+
+/// The unified views' button: the Inboxes icon on a disc the size of the
+/// accounts', in the accent color (see `.rail-unified-circle`).
+fn unified_circle() -> gtk::Box {
+    let circle = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    circle.add_css_class("account-circle");
+    circle.add_css_class("rail-unified-circle");
+    circle.set_size_request(RAIL_CIRCLE, RAIL_CIRCLE);
+    circle.set_hexpand(false);
+    circle.set_vexpand(false);
+    let img = gtk::Image::from_icon_name(FolderKind::Inbox.icon());
+    pin_icon_size(&img);
+    img.set_hexpand(true);
+    img.set_halign(gtk::Align::Center);
+    img.set_valign(gtk::Align::Center);
+    circle.append(&img);
+    circle
+}
+
+/// An account's inbox unread count, for its circle.
+fn inbox_unread(section: &SectionData) -> u32 {
+    section
+        .folders
+        .iter()
+        .find(|f| f.kind == FolderKind::Inbox)
+        .map_or(0, |f| f.unread)
+}
+
+/// One item of the strip: its icon or circle centred, its name as the
+/// tooltip.
+fn rail_row(child: &impl IsA<gtk::Widget>, tip: &str) -> gtk::ListBoxRow {
+    let row = gtk::ListBoxRow::new();
+    row.add_css_class("account-rail-row");
+    child.set_halign(gtk::Align::Center);
+    child.set_valign(gtk::Align::Center);
+    row.set_child(Some(child));
+    row.set_tooltip_text(Some(tip));
+    row
+}

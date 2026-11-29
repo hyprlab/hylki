@@ -73,6 +73,11 @@ impl AppModel {
                 // sidebar is rebuilt before it folds.
                 self.rebuild_sidebar();
             }
+            if prev.enabled != focus.enabled {
+                // The account rail stands down in Focus Mode.
+                self.apply_sidebar_widths();
+                self.compact_sidebar_header(self.rail_active);
+            }
             if rail_moved {
                 self.sync_rail();
             }

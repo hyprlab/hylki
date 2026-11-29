@@ -241,6 +241,7 @@ impl AppModel {
     ) {
         let app = relm4::main_application();
         app.add_action(&self.show_accounts_action);
+        app.add_action(&self.account_rail_action);
         app.add_action(&self.focus_action);
         app.add_action(&self.reading_pane_action);
         let window = root.clone();
@@ -300,6 +301,13 @@ impl AppModel {
             &app,
             "app.day-panel",
             &["<Ctrl><Shift>d"],
+        );
+        // Ctrl+Shift+L switches the account rail on and off (L for Layout,
+        // the menu it is in).
+        gtk::prelude::GtkApplicationExt::set_accels_for_action(
+            &app,
+            "app.account-rail",
+            &["<Ctrl><Shift>l"],
         );
         // Ctrl+Shift+F switches Focus Mode on and off.
         gtk::prelude::GtkApplicationExt::set_accels_for_action(

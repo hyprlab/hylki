@@ -18,6 +18,7 @@ use crate::i18n::{i18n, i18n_f, i18n_noop, ni18n_f};
 use crate::models::{Account, Folder, FolderHierarchy, FolderKind};
 use crate::ui::context_menu::{show_context_menu, show_context_menu_with_header, MenuEntry};
 
+mod account_rail;
 mod account_section;
 mod contents;
 mod dnd;
@@ -34,6 +35,7 @@ mod types;
 mod unified;
 mod widgets;
 
+pub(crate) use account_rail::{RailScope, ACCOUNT_RAIL_WIDTH};
 pub(crate) use messages::{CtxAction, SidebarInput, SidebarOutput, TagUnread};
 pub(crate) use tree::{
     container_ancestors, folder_depth, order_folders, placed_run, TREE_EXPANDER_WIDTH,
@@ -241,6 +243,20 @@ pub(crate) struct Sidebar {
     kind_widgets: HashMap<UnifiedRow, KindWidgets>,
     /// Whether the account sections are shown at all.
     show_accounts: bool,
+    /// The account rail (see `account_rail`): what it has picked, the
+    /// pick whose view has yet to come through, and the view last open
+    /// under each of its items.
+    account_rail: bool,
+    rail_scope: RailScope,
+    rail_pending: Option<RailScope>,
+    rail_last: HashMap<RailScope, Sel>,
+    /// The strip's widgets of the last build: its list, each item's row,
+    /// and the counts on them.
+    rail_list: Option<gtk::ListBox>,
+    rail_rows: Vec<(RailScope, gtk::ListBoxRow)>,
+    rail_badges: HashMap<u32, gtk::Label>,
+    rail_unified_badge: Option<gtk::Label>,
+    rail_outbox_badge: Option<gtk::Label>,
     /// Where the Filters, Tags, Favorites and Contacts sections sit
     /// (Settings → Sidebar), and whether they are drawn as unified rows or
     /// as a tree.
@@ -278,13 +294,34 @@ impl Component for Sidebar {
             gtk::Overlay {
                 set_vexpand: true,
 
+                // The account rail's strip (when it is on), then the
+                // sidebar itself.
+                #[wrap(Some)]
+                set_child = &gtk::Box {
+                    set_orientation: gtk::Orientation::Horizontal,
+
+                    #[name = "rail_box"]
+                    gtk::Box {
+                        set_orientation: gtk::Orientation::Vertical,
+                        set_visible: false,
+                        add_css_class: "account-rail",
+                    },
+
+                    #[name = "rail_sep"]
+                    gtk::Separator {
+                        set_orientation: gtk::Orientation::Vertical,
+                        set_visible: false,
+                        add_css_class: "account-rail-sep",
+                    },
+
                 // The top block (compose bar, All Inboxes) is pinned above
                 // the scroller so it never scrolls away; only the per-account
                 // sections below scroll. Contacts/Attachments pin below it,
                 // in the footer.
-                #[wrap(Some)]
-                set_child = &gtk::Box {
+                #[name = "body_box"]
+                gtk::Box {
                     set_orientation: gtk::Orientation::Vertical,
+                    set_hexpand: true,
 
                     #[name = "pinned_box"]
                     gtk::Box {
@@ -313,6 +350,7 @@ impl Component for Sidebar {
                     gtk::Box {
                         set_orientation: gtk::Orientation::Vertical,
                     },
+                },
                 },
 
                 // Freeze-frame for rebuilds: the sidebar's last-rendered pixels,
@@ -436,6 +474,15 @@ impl Component for Sidebar {
             rail_open_accounts: HashMap::new(),
             rail_last_click: None,
             show_accounts: true,
+            account_rail: false,
+            rail_scope: RailScope::Unified,
+            rail_pending: None,
+            rail_last: HashMap::new(),
+            rail_list: None,
+            rail_rows: Vec::new(),
+            rail_badges: HashMap::new(),
+            rail_unified_badge: None,
+            rail_outbox_badge: None,
             section_style: crate::config::SectionStyle::default(),
             filtered_placement: crate::config::SectionPlacement::AboveAccounts,
             tags_placement: crate::config::SectionPlacement::AboveAccounts,
@@ -487,7 +534,16 @@ impl Sidebar {
         sender: ComponentSender<Self>,
         _root: &<Self as Component>::Root,
     ) {
+        // The app moving the view itself takes the account rail with it.
+        let follow = matches!(
+            msg,
+            SidebarInput::MirrorSelection(_)
+                | SidebarInput::SelectFolderRow { .. }
+                | SidebarInput::SelectUnifiedRow
+        );
+        let after = sender.clone();
         match msg {
+            SidebarInput::RailPick(scope) => self.on_rail_pick(scope, widgets, sender),
             SidebarInput::DropStart => self.on_drop_start(&sender),
             SidebarInput::Reannounce => self.on_reannounce(sender),
             SidebarInput::MirrorSelection(sel) => self.on_mirror_selection(sel),
@@ -600,6 +656,9 @@ impl Sidebar {
                 path: dest,
                 payload,
             } => self.on_drop_on_folder(dest_account, dest, payload, sender),
+        }
+        if follow {
+            self.follow_rail_scope(widgets, &after);
         }
     }
 }

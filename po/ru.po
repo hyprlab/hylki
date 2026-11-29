@@ -75,6 +75,22 @@ msgid "About"
 msgstr "О программе"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Запоминать состояние боковой панели"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Разметка"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Не удалось прочитать пароль"
 
@@ -246,6 +262,22 @@ msgstr "Удалить"
 msgid "Settings"
 msgstr "Настройки"
 
+msgid "Layout"
+msgstr "Разметка"
+
+msgid "Print Preview…"
+msgstr "Предпросмотр печати…"
+
+msgid "Print Message…"
+msgstr "Печать сообщения…"
+
+msgid "Quit"
+msgstr "Выйти"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Учётная запись"
+
 msgid "Show Accounts"
 msgstr "Показывать учётные записи"
 
@@ -258,23 +290,14 @@ msgstr "Снизу"
 msgid "Reading Pane"
 msgstr "Панель чтения"
 
-msgid "Focus Mode"
-msgstr "Режим фокусировки"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Режим фокусировки"
+
 msgid "Fullscreen"
 msgstr "Полный экран"
-
-msgid "Print Preview…"
-msgstr "Предпросмотр печати…"
-
-msgid "Print Message…"
-msgstr "Печать сообщения…"
-
-msgid "Quit"
-msgstr "Выйти"
 
 msgid "Use Template"
 msgstr "Использовать шаблон"
@@ -5753,9 +5776,6 @@ msgstr "Показывать отправителя из поля «Кому о�
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr "Разметка"
-
 msgid "Contacts placement"
 msgstr "Размещение контактов"
 
@@ -8103,8 +8123,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Зашифровать"
 
-msgid "Open at startup"
-msgstr "Открывать при запуске"
+#, fuzzy
+msgid "Account rail"
+msgstr "Полоса со значками"
 
 msgid "Accounts in the sidebar"
 msgstr "Учётные записи на боковой панели"
@@ -8115,6 +8136,25 @@ msgid ""
 msgstr ""
 "Выкл. оставляет только единый раздел. Переключитесь с помощью Ctrl+Shift+A "
 "или главного меню."
+
+msgid "Open at startup"
+msgstr "Открывать при запуске"
+
+msgid "Remember the sidebar layout"
+msgstr "Запоминать состояние боковой панели"
+
+msgid "Off starts every launch folded up."
+msgstr ""
+"Если отключено, при каждом запуске приложение будет открываться в свёрнутом "
+"виде."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr "При наведении курсора на панель значков выводится вся боковая панель."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "Количество отображается во всплывающей подсказке."
 
 msgid "Folder order"
 msgstr "Порядок папок"
@@ -8131,26 +8171,12 @@ msgstr ""
 "В выключенном состоянии сворачивание активируется только шевроном или "
 "двойным щелчком мыши."
 
-msgid "Show Attachments Browser"
-msgstr "Показать браузер вложений"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Просматривайте вложения каждой учётной записи в одном месте."
+msgid "Show message totals"
+msgstr "Показать сообщение"
 
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr "При наведении курсора на панель значков выводится вся боковая панель."
-
-msgid "Remember the sidebar layout"
-msgstr "Запоминать состояние боковой панели"
-
-msgid "Off starts every launch folded up."
+msgid "Beside each folder's unread count."
 msgstr ""
-"Если отключено, при каждом запуске приложение будет открываться в свёрнутом "
-"виде."
-
-msgid "Remember icon rail state"
-msgstr "Запоминать состояние панели со значками"
 
 msgid "Highlight only new unread mail"
 msgstr "Выделять только новые непрочитанные письма"
@@ -8158,13 +8184,6 @@ msgstr "Выделять только новые непрочитанные пи
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Когда вы посмотрите на папку, счетчик станет серым."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Показать сообщение"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Отображается только при наличии более чем одной учётной записи."
@@ -8178,20 +8197,30 @@ msgstr "Показаны на объединенных рядах в сложе�
 msgid "Section style"
 msgstr "Стиль раздела"
 
+msgid "Favorites placement"
+msgstr "Расположение избранного"
+
 msgid "Filters placement"
 msgstr "Расположение фильтров"
 
 msgid "Tags placement"
 msgstr "Расположение тегов"
 
-msgid "Favorites placement"
-msgstr "Расположение избранного"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Просматривайте вложения каждой учётной записи в одном месте."
 
 msgid "Icon rail"
 msgstr "Полоса со значками"
 
-msgid "The count stays in the tooltip."
-msgstr "Количество отображается во всплывающей подсказке."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Запоминать состояние панели со значками"
 
 msgid "Fold up expanded items"
 msgstr "Сворачивать раскрытые элементы"
@@ -10301,6 +10330,13 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Показать браузер вложений"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Все учётные записи"
+
 #, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Почтовые учётные записи"
@@ -10661,10 +10697,6 @@ msgstr "Hyprlab"
 
 #~ msgid "What this searches"
 #~ msgstr "Что это ищет"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Все учётные записи"
 
 #~ msgid "vCard and CSV files"
 #~ msgstr "Файлы vCard и CSV"

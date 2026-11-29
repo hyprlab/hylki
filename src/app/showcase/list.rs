@@ -170,6 +170,40 @@ impl AppModel {
     /// Nth account's row under Starred instead.
     /// HYLKI_SHOWCASE_UNIFIED_AT=<s> starts that at s seconds rather
     /// than 3, once a real profile's accounts have loaded.
+    /// HYLKI_SHOWCASE_ACCOUNT_RAIL=u,2,… clicks the account rail's items
+    /// in turn, one a second from three seconds in: `u` the unified views,
+    /// a number that account, `on` and `off` the setting itself, `fold`
+    /// the sidebar's collapse button.
+    pub(super) fn stage_account_rail(&self, sender: &ComponentSender<Self>) {
+        let Ok(picks) = std::env::var("HYLKI_SHOWCASE_ACCOUNT_RAIL") else {
+            return;
+        };
+        for (i, pick) in picks.split(',').enumerate() {
+            let at = 3 + i as u32;
+            let scope = match pick.trim() {
+                "on" | "off" => {
+                    let on = pick.trim() == "on";
+                    let msg = AppMsg::Pref(crate::ui::preferences::PrefOutput::SetAccountRail(on));
+                    super::capture::input_after(sender, at, msg);
+                    continue;
+                }
+                "fold" => {
+                    super::capture::input_after(sender, at, AppMsg::ToggleSidebar);
+                    continue;
+                }
+                "u" => crate::ui::sidebar::RailScope::Unified,
+                n => match n.parse() {
+                    Ok(id) => crate::ui::sidebar::RailScope::Account(id),
+                    Err(_) => continue,
+                },
+            };
+            let sb = self.sidebar.sender().clone();
+            gtk::glib::timeout_add_seconds_local_once(at, move || {
+                let _ = sb.send(SidebarInput::RailPick(scope));
+            });
+        }
+    }
+
     pub(super) fn stage_unified(&self) {
         if let Ok(which) = std::env::var("HYLKI_SHOWCASE_UNIFIED") {
             let at: u32 = std::env::var("HYLKI_SHOWCASE_UNIFIED_AT")

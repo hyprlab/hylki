@@ -79,6 +79,22 @@ msgid "About"
 msgstr "Σχετικά"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Απομνημόνευση διάταξης πλευρικής στήλης"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Διάταξη"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Το Hylki δεν μπόρεσε να αποθηκεύσει τον κωδικό πρόσβασής σας"
 
@@ -275,6 +291,22 @@ msgstr "Διαγραφή"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+msgid "Layout"
+msgstr "Διάταξη"
+
+msgid "Print Preview…"
+msgstr "Προεπισκόπηση εκτύπωσης…"
+
+msgid "Print Message…"
+msgstr "Εκτύπωση μηνύματος…"
+
+msgid "Quit"
+msgstr "Έξοδος"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Λογαριασμός"
+
 msgid "Show Accounts"
 msgstr "Εμφάνιση λογαριασμών"
 
@@ -287,23 +319,14 @@ msgstr "Κάτω"
 msgid "Reading Pane"
 msgstr "Παράθυρο ανάγνωσης"
 
-msgid "Focus Mode"
-msgstr "Λειτουργία συγκέντρωσης"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Λειτουργία συγκέντρωσης"
+
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
-
-msgid "Print Preview…"
-msgstr "Προεπισκόπηση εκτύπωσης…"
-
-msgid "Print Message…"
-msgstr "Εκτύπωση μηνύματος…"
-
-msgid "Quit"
-msgstr "Έξοδος"
 
 msgid "Use Template"
 msgstr "Χρήση προτύπου"
@@ -5779,9 +5802,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr "Διάταξη"
-
 msgid "Contacts placement"
 msgstr "Θέση επαφών"
 
@@ -8134,8 +8154,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Κρυπτογραφημένο"
 
-msgid "Open at startup"
-msgstr "Άνοιγμα κατά την εκκίνηση"
+#, fuzzy
+msgid "Account rail"
+msgstr "Γραμμή εικονιδίων"
 
 msgid "Accounts in the sidebar"
 msgstr "Λογαριασμοί στην πλευρική στήλη"
@@ -8146,6 +8167,25 @@ msgid ""
 msgstr ""
 "Ανενεργό: εμφανίζεται μόνο η ενοποιημένη ενότητα. Εναλλαγή με Ctrl+Shift+A ή "
 "από το κύριο μενού."
+
+msgid "Open at startup"
+msgstr "Άνοιγμα κατά την εκκίνηση"
+
+msgid "Remember the sidebar layout"
+msgstr "Απομνημόνευση διάταξης πλευρικής στήλης"
+
+msgid "Off starts every launch folded up."
+msgstr "Ανενεργό: κάθε εκκίνηση ξεκινά με τις ενότητες συμπτυγμένες."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+"Με το πέρασμα πάνω από τη λωρίδα εικονιδίων, εμφανίζεται ολόκληρη η πλευρική "
+"στήλη."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "Ο αριθμός παραμένει στην επεξήγηση εργαλείου."
 
 msgid "Folder order"
 msgstr "Σειρά φακέλων"
@@ -8162,26 +8202,12 @@ msgstr ""
 "Όταν είναι απενεργοποιημένο, η σύμπτυξη γίνεται μόνο με το βέλος ή με διπλό "
 "κλικ."
 
-msgid "Show Attachments Browser"
-msgstr "Εμφάνιση προγράμματος περιήγησης συνημμένων"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Περιήγηση στα συνημμένα όλων των λογαριασμών σε ένα μέρος."
+msgid "Show message totals"
+msgstr "Εμφάνιση στο μήνυμα"
 
-msgid "Hovering the icon rail floats the full sidebar out."
+msgid "Beside each folder's unread count."
 msgstr ""
-"Με το πέρασμα πάνω από τη λωρίδα εικονιδίων, εμφανίζεται ολόκληρη η πλευρική "
-"στήλη."
-
-msgid "Remember the sidebar layout"
-msgstr "Απομνημόνευση διάταξης πλευρικής στήλης"
-
-msgid "Off starts every launch folded up."
-msgstr "Ανενεργό: κάθε εκκίνηση ξεκινά με τις ενότητες συμπτυγμένες."
-
-msgid "Remember icon rail state"
-msgstr "Απομνημόνευση κατάστασης γραμμής εικονιδίων"
 
 msgid "Highlight only new unread mail"
 msgstr "Επισήμανση μόνο νέας μη αναγνωσμένης αλληλογραφίας"
@@ -8189,13 +8215,6 @@ msgstr "Επισήμανση μόνο νέας μη αναγνωσμένης α�
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Ο αριθμός γίνεται γκρίζος μόλις ανοίξετε τον φάκελο."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Εμφάνιση στο μήνυμα"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Εμφανίζεται μόνο όταν υπάρχουν περισσότεροι από ένας λογαριασμοί."
@@ -8209,20 +8228,30 @@ msgstr "Εμφανίζεται στις ενοποιημένες γραμμές 
 msgid "Section style"
 msgstr "Στυλ ενότητας"
 
+msgid "Favorites placement"
+msgstr "Θέση αγαπημένων"
+
 msgid "Filters placement"
 msgstr "Τοποθέτηση φίλτρων"
 
 msgid "Tags placement"
 msgstr "Τοποθέτηση ετικετών"
 
-msgid "Favorites placement"
-msgstr "Θέση αγαπημένων"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Περιήγηση στα συνημμένα όλων των λογαριασμών σε ένα μέρος."
 
 msgid "Icon rail"
 msgstr "Γραμμή εικονιδίων"
 
-msgid "The count stays in the tooltip."
-msgstr "Ο αριθμός παραμένει στην επεξήγηση εργαλείου."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Απομνημόνευση κατάστασης γραμμής εικονιδίων"
 
 msgid "Fold up expanded items"
 msgstr "Σύμπτυξη ανεπτυγμένων στοιχείων"
@@ -10374,6 +10403,13 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Εμφάνιση προγράμματος περιήγησης συνημμένων"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Όλοι οι λογαριασμοί"
+
 #, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Λογαριασμοί αλληλογραφίας"
@@ -10720,10 +10756,6 @@ msgstr "Hyprlab"
 
 #~ msgid "What this searches"
 #~ msgstr "Τι αναζητά αυτή η επιλογή"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Όλοι οι λογαριασμοί"
 
 #, fuzzy
 #~ msgid "vCard and CSV files"

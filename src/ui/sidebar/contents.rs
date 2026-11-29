@@ -18,6 +18,7 @@ impl Sidebar {
             show_unified,
             unified_kinds,
             show_accounts,
+            account_rail,
             unified_chips,
             chevrons_left,
             account_click_folds,
@@ -83,6 +84,12 @@ impl Sidebar {
         self.smart_folders = smart_folders;
         self.unified_kinds = unified_kinds;
         self.show_accounts = show_accounts;
+        if self.account_rail != account_rail {
+            // Picked afresh each time the rail comes up.
+            self.rail_pending = None;
+            self.rail_last.clear();
+        }
+        self.account_rail = account_rail;
         self.fill_filtered_rows();
         self.settle_selection();
         self.rebuild(widgets, &sender);
@@ -402,6 +409,7 @@ impl Sidebar {
                 label.set_visible(self.account_shown_folded(section) && n > 0);
             }
         }
+        self.update_rail_badges(&folders, unified);
         self.unified_unread = unified;
         self.restyle_seen();
         // Persist the fresh counts into `sections` as well. Otherwise the

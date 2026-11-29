@@ -77,6 +77,22 @@ msgid "About"
 msgstr "O aplikacji"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Zapamiętywanie układu panelu bocznego"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Włącz to konto"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Ochrona hasłem"
 
@@ -274,6 +290,22 @@ msgstr "Usuń"
 msgid "Settings"
 msgstr "Ustawienia"
 
+msgid "Layout"
+msgstr ""
+
+msgid "Print Preview…"
+msgstr "Podgląd wydruku…"
+
+msgid "Print Message…"
+msgstr "Drukuj wiadomość…"
+
+msgid "Quit"
+msgstr "Zakończ"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Konto"
+
 msgid "Show Accounts"
 msgstr "Wyświetlanie kont"
 
@@ -287,23 +319,14 @@ msgstr ""
 msgid "Reading Pane"
 msgstr "Czytanie"
 
-msgid "Focus Mode"
-msgstr "Tryb skupienia"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Tryb skupienia"
+
 msgid "Fullscreen"
 msgstr ""
-
-msgid "Print Preview…"
-msgstr "Podgląd wydruku…"
-
-msgid "Print Message…"
-msgstr "Drukuj wiadomość…"
-
-msgid "Quit"
-msgstr "Zakończ"
 
 msgid "Use Template"
 msgstr ""
@@ -5994,9 +6017,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr ""
-
 #, fuzzy
 msgid "Contacts placement"
 msgstr "Położenie etykiet"
@@ -8448,8 +8468,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Wiadomość zaszyfrowana"
 
-msgid "Open at startup"
-msgstr "Widok po uruchomieniu"
+#, fuzzy
+msgid "Account rail"
+msgstr "Pasek ikon"
 
 msgid "Accounts in the sidebar"
 msgstr "Konta w panelu bocznym"
@@ -8457,6 +8478,21 @@ msgstr "Konta w panelu bocznym"
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
+msgstr ""
+
+msgid "Open at startup"
+msgstr "Widok po uruchomieniu"
+
+msgid "Remember the sidebar layout"
+msgstr "Zapamiętywanie układu panelu bocznego"
+
+msgid "Off starts every launch folded up."
+msgstr ""
+
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
 msgstr ""
 
 msgid "Folder order"
@@ -8472,35 +8508,16 @@ msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
 
 #, fuzzy
-msgid "Show Attachments Browser"
-msgstr "Szuflada załączników"
+msgid "Show message totals"
+msgstr "Wyświetl w wiadomości"
 
-msgid "Every account’s attachments in one place."
+msgid "Beside each folder's unread count."
 msgstr ""
-
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr ""
-
-msgid "Remember the sidebar layout"
-msgstr "Zapamiętywanie układu panelu bocznego"
-
-msgid "Off starts every launch folded up."
-msgstr ""
-
-msgid "Remember icon rail state"
-msgstr "Zapamiętywanie stanu paska ikon"
 
 msgid "Highlight only new unread mail"
 msgstr ""
 
 msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Wyświetl w wiadomości"
-
-msgid "Beside each folder's unread count."
 msgstr ""
 
 #, fuzzy
@@ -8517,21 +8534,30 @@ msgstr ""
 msgid "Section style"
 msgstr "Działania"
 
+#, fuzzy
+msgid "Favorites placement"
+msgstr "Położenie filtrów"
+
 msgid "Filters placement"
 msgstr "Położenie filtrów"
 
 msgid "Tags placement"
 msgstr "Położenie etykiet"
 
-#, fuzzy
-msgid "Favorites placement"
-msgstr "Położenie filtrów"
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
 
 msgid "Icon rail"
 msgstr "Pasek ikon"
 
-msgid "The count stays in the tooltip."
+msgid "Not used while the account rail is on."
 msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Zapamiętywanie stanu paska ikon"
 
 msgid "Fold up expanded items"
 msgstr "Zwijanie rozwiniętych elementów"
@@ -10706,6 +10732,14 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Szuflada załączników"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Wszystkie konta"
+
+#, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Konta pocztowe"
 
@@ -10953,10 +10987,6 @@ msgstr "Hyprlab"
 #~ "wyrażenia zgody, a aplikacja nie zbiera żadnej telemetrii. Aplikacja "
 #~ "obsługuje protokoły IMAP, POP3, JMAP i Microsoft 365 oraz dowolne serwery "
 #~ "– od iCloud, przez Proton Bridge, po własny serwer Stalwart."
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Wszystkie konta"
 
 #, fuzzy
 #~ msgid "vCard and CSV files"

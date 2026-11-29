@@ -217,15 +217,23 @@ or **Empty Trash…**. The same item on the unified Junk or Trash row itself
 empties that folder in every account in the unified section at once, after
 a confirmation that lists them.
 
-**Settings → Sidebar → Sections** places Filters, Tags, Favorites and
-Contacts **Above the accounts**, **Below the accounts** or **Off**, which
-leaves it out of the sidebar. Contacts can also be **In the footer**, where
-it is by default: a row above Attachments, without its address books under
-it. The same Contacts placement is in **Settings → Contacts**. Wherever they are, they are rows like the
-unified section's, with a chevron that opens their list. **Section style**
-set to **Tree style** draws all four as a tree instead: the caret that
-opens and closes the list stands where the icon was, and the row has no
-chevron at its end. Clicking the name opens the combined view either way.
+**Settings → Sidebar → Sections** places Favorites, Filters and Tags
+**Above the accounts**, **Below the accounts** or **Off**, which leaves it
+out of the sidebar. Wherever they are, they are rows like the unified
+section's, with a chevron that opens their list. **Section style** set to
+**Tree style** draws them, and Contacts placed among them, as a tree
+instead: the caret that opens and closes the list stands where the icon
+was, and the row has no chevron at its end. Clicking the name opens the
+combined view either way.
+
+**Settings → Sidebar → Footer** holds what sits at the sidebar's foot, or
+at the foot of the account rail's strip: **Attachments**, **Calendars**
+(the same switch as the first in **Settings → Calendars**) and
+**Contacts**. Contacts is **In the footer** by default, without its address
+books under it, and can also go **Above the accounts** or **Below the
+accounts** with its books, or **Off**; the same choice is in **Settings →
+Contacts**. With the account rail on, Contacts is in the strip unless it is
+off.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -233,6 +241,32 @@ mail in Trash and Junk is left out, and a Gmail message under several labels
 counts once. On Gmail, mail under the label named like the tag counts too,
 including mail labelled in Gmail itself, which Hylki fetches when the
 label's unread count changes.
+
+### The account rail
+
+**Main Menu → Layout → Account Rail**, <kbd>Ctrl+Shift+L</kbd>, or
+**Settings → Sidebar → Account rail**, puts a strip down the left of the sidebar. At its top are the Inboxes
+button, a circle in the desktop's accent color, then a circle for each
+account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
+while mail waits in it. The sidebar beside the strip lists only what is
+picked there. Under Inboxes it lists the unified section, Favorites, Filters,
+Tags and Smart Folders. Under an account it lists that account's folders, tags
+and labels, with its name and address at the top and its right-click menu on
+them.
+
+Clicking an account opens the folder last open in it, its Inbox the first
+time. Clicking the item already picked goes back to its Inbox, or to All
+Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
+Message**, the strip moves to that folder's account. Collapsed, the sidebar is
+the strip alone, with Refresh and New Message at its head. Focus Mode sets the
+sidebar out its own way and leaves the strip out while it is on. With the
+strip on, **Show Accounts**, **Fold accounts with one click** and the whole
+**Icon rail** group have no effect and are greyed out; the collapsed state is
+always remembered. **Expand the sidebar on hover** and **Unread dots instead
+of counts**, in **Settings → Sidebar → Layout**, apply to both rails. The rail is the
+sidebar's layout for every install. The first time an install from before it
+opens, a dialog says where the old layout is, with **Use Old Layout** to go
+back to it at once.
 
 ### Favorites
 
@@ -743,7 +777,7 @@ the accent color while a filter is on, and **Clear Filters** shows
 everything again.
 
 **Contacts** is a row of the sidebar's footer, above Attachments, unless
-**Settings → Sidebar → Sections** places it elsewhere. In the footer, or
+**Settings → Sidebar → Footer** places it elsewhere. In the footer, or
 with Contacts off, a dropdown over the list picks **All Address Books** or
 one of them, and a book lists its groups and then its contacts. Above or
 below the accounts, the row opens every contact, and its chevron opens the list beneath:
@@ -1047,7 +1081,7 @@ day panel and the reminders go. The launcher's **Calendar** action opens Hylki o
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with what is coming up in the
 week after it underneath. The calendar button at the right of the reader's
-toolbar, **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it; it
+toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
 a day at a time, the calendar button returns it to today, and its last
 button opens the calendar on that day. Events are made, moved, opened and
@@ -2362,7 +2396,7 @@ Printing shows every message in full.
 
 ### Focus Mode
 
-<kbd>Ctrl+Shift+F</kbd> or the main menu turns Focus Mode on and off.
+<kbd>Ctrl+Shift+F</kbd> or **Main Menu → Layout → Focus Mode** turns Focus Mode on and off.
 **Settings → Focus Mode** holds everything about it. While it is on, that page
 decides the layout, and the settings on the other pages for the same things
 wait until it ends: the sidebar and its unified rows and sections, the message
@@ -2541,7 +2575,7 @@ that opens calendar files, as an invitation's **Add to Calendar** is.
 
 ### Message list layout
 
-**Main menu → Reading Pane** puts the reader **Right** of the list, **Below**
+**Main Menu → Layout → Reading Pane** puts the reader **Right** of the list, **Below**
 it or **Off**; <kbd>Ctrl+Alt+1</kbd>, <kbd>Ctrl+Alt+2</kbd> and
 <kbd>Ctrl+Alt+3</kbd> do the same. Below or off, the window's close button moves
 to the list's header, and replies, forwards and new messages open in a window

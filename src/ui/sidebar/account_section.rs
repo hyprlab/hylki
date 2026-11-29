@@ -119,25 +119,18 @@ impl Sidebar {
         sender: &ComponentSender<Self>,
     ) -> (gtk::Button, gtk::Image, bool) {
         let id = section.account.id;
+        if self.account_rail {
+            return self.build_rail_account_heading(section, sender);
+        }
         // Header: avatar circle + name/email on the left, chevron on the right.
         let header = gtk::Button::new();
         header.add_css_class("flat");
         header.add_css_class("account-header");
         let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 10);
 
-        // A configured label wins (same as the All Inboxes sub-rows);
-        // otherwise the account's name, then its address.
-        let name_str = if !section.account.label.trim().is_empty()
-            && section.account.label != section.account.email
-        {
-            section.account.label.clone()
-        } else if section.account.name.trim().is_empty() {
-            section.account.email.clone()
-        } else {
-            section.account.name.clone()
-        };
+        let name_str = account_display_name(section);
 
-        let circle = account_circle(section, &name_str);
+        let circle = account_circle(section, &name_str, 30);
         // While this account's section is collapsed its Inbox row (and the
         // chip on it) is hidden inside the revealer, so surface the inbox
         // unread count on the avatar instead — mirroring how the collapsed
@@ -325,6 +318,42 @@ impl Sidebar {
             header.set_margin_top(10);
         }
         (header, chevron, folded)
+    }
+
+    /// The heading over the one account the account rail lists: its name
+    /// and address, never folded (its circle in the rail stands for it),
+    /// with the account's menu and the drop hover a header has.
+    fn build_rail_account_heading(
+        &mut self,
+        section: &SectionData,
+        sender: &ComponentSender<Self>,
+    ) -> (gtk::Button, gtk::Image, bool) {
+        let header = gtk::Button::new();
+        header.add_css_class("flat");
+        header.add_css_class("account-header");
+        header.add_css_class("rail-account-heading");
+        // Nothing to click: it does not light up as if there were.
+        header.add_css_class("fold-chevron-only");
+        header.set_can_focus(false);
+        let vbox = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        vbox.set_valign(gtk::Align::Center);
+        let name = gtk::Label::new(Some(&account_display_name(section)));
+        name.set_halign(gtk::Align::Start);
+        name.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        name.add_css_class("account-name");
+        vbox.append(&name);
+        if !section.account.is_local() {
+            let email = gtk::Label::new(Some(&section.account.email));
+            email.set_halign(gtk::Align::Start);
+            email.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            email.add_css_class("account-email");
+            vbox.append(&email);
+        }
+        header.set_child(Some(&vbox));
+        attach_account_menu(&header, section, sender);
+        attach_drop_hover(&header, section.account.id, sender);
+        let chevron = gtk::Image::from_icon_name(chevron_icon(true));
+        (header, chevron, false)
     }
 
     /// The main folders (Inbox, Sent, …, and the folders nested in the
@@ -732,11 +761,23 @@ impl Sidebar {
     }
 }
 
+/// What an account is called: a configured label wins (as on the All
+/// Inboxes sub-rows), otherwise its name, then its address.
+pub(super) fn account_display_name(section: &SectionData) -> String {
+    if !section.account.label.trim().is_empty() && section.account.label != section.account.email {
+        section.account.label.clone()
+    } else if section.account.name.trim().is_empty() {
+        section.account.email.clone()
+    } else {
+        section.account.name.clone()
+    }
+}
+
 /// The account's avatar disc (`name_str` gives its initials): its color,
-/// ringed, a fixed 30 px square, with the glyph drawn ink-centred (see `ui::initials`) rather than as a label.
+/// ringed, a fixed `size` px square, with the glyph drawn ink-centred (see `ui::initials`) rather than as a label.
 /// The account's own Gravatar leads when it asked for one and the address
 /// has one (#189); the picture and the emoji are what it falls back to.
-fn account_circle(section: &SectionData, name_str: &str) -> gtk::Box {
+pub(super) fn account_circle(section: &SectionData, name_str: &str, size: i32) -> gtk::Box {
     let id = section.account.id;
     let circle = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     circle.add_css_class("account-circle");
@@ -750,7 +791,7 @@ fn account_circle(section: &SectionData, name_str: &str) -> gtk::Box {
     // circle widens into an oval whenever a name column sits beside it.)
     circle.set_halign(gtk::Align::Center);
     circle.set_hexpand(false);
-    circle.set_size_request(30, 30);
+    circle.set_size_request(size, size);
     // Drawn ink-centred (see `ui::initials`), not a label: a lone
     // letter or an emoji sits exactly in the middle of the disc.
     // The account's own Gravatar leads when it asked for one and the
@@ -760,22 +801,22 @@ fn account_circle(section: &SectionData, name_str: &str) -> gtk::Box {
     let glyph: gtk::Widget = match (&gravatar, &section.avatar, &section.emoji) {
         (Some(texture), ..) => {
             circle.set_overflow(gtk::Overflow::Hidden);
-            crate::ui::initials::picture_from_texture(texture, 30).upcast()
+            crate::ui::initials::picture_from_texture(texture, size).upcast()
         }
         (None, Some(path), _) => {
             // A picture fills the disc; the disc's rounded corners
             // clip it into a circle.
             circle.set_overflow(gtk::Overflow::Hidden);
-            crate::ui::initials::avatar_picture(path, 30).upcast()
+            crate::ui::initials::avatar_picture(path, size).upcast()
         }
         (None, None, Some(em)) if !em.is_empty() => {
-            crate::ui::initials::glyph_picture(em, &section.color, 0.55, 30).upcast()
+            crate::ui::initials::glyph_picture(em, &section.color, 0.55, size).upcast()
         }
         _ => crate::ui::initials::glyph_picture(
             &account_initials(name_str, &section.account.email),
             &section.color,
             0.47,
-            30,
+            size,
         )
         .upcast(),
     };

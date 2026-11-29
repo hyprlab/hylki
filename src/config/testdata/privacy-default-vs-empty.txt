@@ -1,3 +1,5 @@
+account_rail: default true, empty file false
+account_rail_default_applied: default true, empty file false
 contacts_footer_default_applied: default true, empty file false
 contacts_placement: default "footer", empty file "all_inboxes"
 date_groups_default_applied: default true, empty file false

@@ -11,7 +11,9 @@ use super::msg::AppMsg;
 use super::sidebar::set_sidebar_header_compact;
 use super::AppModelWidgets;
 
-pub(super) const SIDEBAR_RAIL_WIDTH: f64 = 80.0;
+/// The collapsed sidebar's width, the icon rail's and the account rail's
+/// alike: the account rail's strip is exactly this wide.
+pub(super) const SIDEBAR_RAIL_WIDTH: f64 = crate::ui::sidebar::ACCOUNT_RAIL_WIDTH as f64;
 
 impl AppModel {
     /// Pin the floating hover-peek open as the normal side-by-side sidebar:
@@ -50,14 +52,23 @@ impl AppModel {
         }
     }
 
-    /// Hide or show the sidebar header's title and window controls (icon rail).
-    fn compact_sidebar_header(&self, compact: bool) {
+    /// Hide or show the sidebar header's title and window controls (icon
+    /// rail), and give the account rail its column in the header.
+    pub(super) fn compact_sidebar_header(&self, compact: bool) {
         if let (Some(header), Some(title), Some(menu)) = (
             self.sidebar_header.as_ref(),
             self.app_title.as_ref(),
             self.sidebar_menu.as_ref(),
         ) {
-            set_sidebar_header_compact(header, title, menu, &self.sidebar_refresh, compact);
+            set_sidebar_header_compact(
+                header,
+                title,
+                menu,
+                &self.sidebar_refresh,
+                &self.sidebar_rail_head,
+                compact,
+                self.account_rail_now(),
+            );
         }
     }
 
@@ -113,7 +124,10 @@ impl AppModel {
             } else {
                 SIDEBAR_RAIL_WIDTH
             });
-        let expanded = (0.2 * self.window.width() as f64).clamp(220.0, 280.0);
+        // Where the split's own sizing settles once the animation hands
+        // back to it: a fifth of the window, within the bounds.
+        let (min, max) = self.sidebar_width_bounds();
+        let expanded = (0.2 * self.window.width() as f64).clamp(min.max(220.0), max);
         let to = if collapsing {
             SIDEBAR_RAIL_WIDTH
         } else {
@@ -131,8 +145,8 @@ impl AppModel {
             // Restore responsive sizing once expanded, so window resizes track again.
             let s2 = split.clone();
             anim.connect_done(move |_| {
-                s2.set_min_sidebar_width(180.0);
-                s2.set_max_sidebar_width(280.0);
+                s2.set_min_sidebar_width(min);
+                s2.set_max_sidebar_width(max);
                 s2.set_sidebar_width_fraction(0.2);
             });
         }

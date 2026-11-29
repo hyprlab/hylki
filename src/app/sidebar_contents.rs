@@ -18,6 +18,7 @@ pub(super) struct SidebarShape {
     show_unified: bool,
     unified_kinds: config::UnifiedKinds,
     show_accounts: bool,
+    account_rail: bool,
     unified_chips: config::UnifiedChips,
     account_click_folds: bool,
     rail_dots: bool,
@@ -103,6 +104,7 @@ impl AppModel {
                 unified_kinds,
                 // Its own switch hides them, by the sliding way (`SetFocus`).
                 show_accounts: true,
+                account_rail: false,
                 unified_chips: focus.unified_chips(),
                 account_click_folds: focus.click_folds,
                 rail_dots,
@@ -120,6 +122,7 @@ impl AppModel {
                 show_unified,
                 unified_kinds,
                 show_accounts: self.show_accounts,
+                account_rail: self.account_rail,
                 unified_chips: self.unified_chips,
                 account_click_folds: self.account_click_folds,
                 rail_dots,
@@ -130,7 +133,7 @@ impl AppModel {
                 filtered_placement: self.filtered_placement,
                 tags_placement: self.tags_placement,
                 favorites_placement: self.favorites_placement,
-                contacts_placement: self.contacts_placement,
+                contacts_placement: self.contacts_placement_now(),
             }
         }
     }
@@ -147,6 +150,9 @@ impl AppModel {
     pub(super) fn contacts_placement_now(&self) -> config::SectionPlacement {
         if self.focus.enabled {
             self.focus.contacts_placement()
+        } else if self.account_rail && self.contacts_placement != config::SectionPlacement::Off {
+            // The account rail holds Contacts, as the footer would.
+            config::SectionPlacement::Footer
         } else {
             self.contacts_placement
         }
@@ -183,6 +189,7 @@ impl AppModel {
             show_unified: shape.show_unified,
             unified_kinds: shape.unified_kinds,
             show_accounts: shape.show_accounts,
+            account_rail: shape.account_rail,
             unified_chips: shape.unified_chips,
             chevrons_left: self.chevrons_left,
             account_click_folds: shape.account_click_folds,

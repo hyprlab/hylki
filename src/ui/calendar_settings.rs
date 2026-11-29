@@ -57,9 +57,10 @@ pub(crate) struct Hooks {
     pub(crate) show_page: Box<dyn Fn(&str)>,
 }
 
-/// The page, and its accounts' handle. `on` is whether the calendar is
+/// The page, its accounts' handle and the calendar's switch (Settings →
+/// Sidebar → Footer shows it too). `on` is whether the calendar is
 /// switched on.
-pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts) {
+pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::SwitchRow) {
     let Hooks {
         switched,
         changed,
@@ -302,5 +303,5 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts) {
         }
         switched(r.is_active());
     });
-    (root.upcast(), handle)
+    (root.upcast(), handle, enabled)
 }

@@ -461,6 +461,7 @@ impl AppModel {
             | PrefOutput::SetUnifiedChips(..)
             | PrefOutput::SetUnifiedKinds(..)
             | PrefOutput::SetShowAccounts(..)
+            | PrefOutput::SetAccountRail(..)
             | PrefOutput::SetSectionStyle(..)
             | PrefOutput::SetFilteredPlacement(..)
             | PrefOutput::SetTagsPlacement(..)

@@ -35,6 +35,7 @@ macro_rules! pref {
 }
 
 mod about;
+mod account_rail;
 mod accounts;
 mod actions;
 mod assistant;
@@ -927,12 +928,14 @@ impl SimpleComponent for AppModel {
         let children = Children::launch(&boot, &sender);
         let main_menu = build_main_menu(
             boot.prefs.show_accounts,
+            boot.prefs.account_rail,
             boot.prefs.reading_pane,
             &boot.focus,
             &sender,
         );
         let mut model = AppModel::new(&root, &sender, boot, children, main_menu);
         model.prime_and_connect(&sender);
+        model.offer_account_rail_notice(&sender);
         schedule_download_prune();
         text_search::prepare_text_search();
         model.withdraw_stale_notifications();

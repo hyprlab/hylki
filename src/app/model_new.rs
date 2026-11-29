@@ -85,6 +85,7 @@ impl AppModel {
             help: help_menu,
             undo: model_undo_menu,
             show_accounts_action,
+            account_rail_action,
             focus_action,
             reading_pane_action,
         } = main_menu;
@@ -301,6 +302,7 @@ impl AppModel {
                 s
             },
             sidebar_refresh_spinner: gtk::Spinner::new(),
+            sidebar_rail_head: super::account_rail::rail_head(),
             sidebar_collapsed: icon_only,
             sidebar_anim: None,
             auto_rail: false,
@@ -451,6 +453,8 @@ impl AppModel {
             unified_kinds: prefs.unified_kinds,
             show_accounts,
             show_accounts_action,
+            account_rail: prefs.account_rail,
+            account_rail_action,
             focus,
             focus_action,
             reading_pane_action,

@@ -75,6 +75,22 @@ msgid "About"
 msgstr "Acerca de"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Recordar el diseño de la barra lateral"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Diseño"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "No se pudo leer la contraseña"
 
@@ -246,6 +262,22 @@ msgstr "Eliminar"
 msgid "Settings"
 msgstr "Ajustes"
 
+msgid "Layout"
+msgstr "Diseño"
+
+msgid "Print Preview…"
+msgstr "Vista previa de impresión…"
+
+msgid "Print Message…"
+msgstr "Imprimir mensaje…"
+
+msgid "Quit"
+msgstr "Salir"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Cuenta"
+
 msgid "Show Accounts"
 msgstr "Mostrar cuentas"
 
@@ -258,23 +290,14 @@ msgstr "Debajo"
 msgid "Reading Pane"
 msgstr "Panel de lectura"
 
-msgid "Focus Mode"
-msgstr "Modo de concentración"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Modo de concentración"
+
 msgid "Fullscreen"
 msgstr "Pantalla completa"
-
-msgid "Print Preview…"
-msgstr "Vista previa de impresión…"
-
-msgid "Print Message…"
-msgstr "Imprimir mensaje…"
-
-msgid "Quit"
-msgstr "Salir"
 
 msgid "Use Template"
 msgstr "Usar plantilla"
@@ -5737,9 +5760,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr "Diseño"
-
 msgid "Contacts placement"
 msgstr "Ubicación de Contactos"
 
@@ -8089,8 +8109,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Cifrar"
 
-msgid "Open at startup"
-msgstr "Abrir al iniciar"
+#, fuzzy
+msgid "Account rail"
+msgstr "Barra de iconos"
 
 msgid "Accounts in the sidebar"
 msgstr "Cuentas en la barra lateral"
@@ -8101,6 +8122,25 @@ msgid ""
 msgstr ""
 "Al desactivarlo, solo queda la sección unificada. Alterna con Ctrl+Shift+A o "
 "desde el menú principal."
+
+msgid "Open at startup"
+msgstr "Abrir al iniciar"
+
+msgid "Remember the sidebar layout"
+msgstr "Recordar el diseño de la barra lateral"
+
+msgid "Off starts every launch folded up."
+msgstr "Al desactivarlo, cada inicio comienza con la barra contraída."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+"Al pasar el puntero por la barra de iconos, aparece flotando la barra "
+"lateral completa."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "El contador permanece en la información emergente."
 
 msgid "Folder order"
 msgstr "Orden de las carpetas"
@@ -8117,26 +8157,12 @@ msgstr ""
 "Al desactivarlo, solo se puede expandir o contraer mediante la flecha o un "
 "doble clic."
 
-msgid "Show Attachments Browser"
-msgstr "Mostrar explorador de adjuntos"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Explora en un solo lugar los adjuntos de todas las cuentas."
+msgid "Show message totals"
+msgstr "Mostrar en el mensaje"
 
-msgid "Hovering the icon rail floats the full sidebar out."
+msgid "Beside each folder's unread count."
 msgstr ""
-"Al pasar el puntero por la barra de iconos, aparece flotando la barra "
-"lateral completa."
-
-msgid "Remember the sidebar layout"
-msgstr "Recordar el diseño de la barra lateral"
-
-msgid "Off starts every launch folded up."
-msgstr "Al desactivarlo, cada inicio comienza con la barra contraída."
-
-msgid "Remember icon rail state"
-msgstr "Recordar el estado de la barra de iconos"
 
 msgid "Highlight only new unread mail"
 msgstr "Resaltar solo el correo nuevo sin leer"
@@ -8144,13 +8170,6 @@ msgstr "Resaltar solo el correo nuevo sin leer"
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "El contador se vuelve gris cuando ya has consultado la carpeta."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Mostrar en el mensaje"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Solo se muestra si hay más de una cuenta."
@@ -8164,20 +8183,30 @@ msgstr "Se muestra en las filas unificadas mientras están contraídas."
 msgid "Section style"
 msgstr "Estilo de las secciones"
 
+msgid "Favorites placement"
+msgstr "Ubicación de Favoritos"
+
 msgid "Filters placement"
 msgstr "Posición de los filtros"
 
 msgid "Tags placement"
 msgstr "Posición de las etiquetas"
 
-msgid "Favorites placement"
-msgstr "Ubicación de Favoritos"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Explora en un solo lugar los adjuntos de todas las cuentas."
 
 msgid "Icon rail"
 msgstr "Barra de iconos"
 
-msgid "The count stays in the tooltip."
-msgstr "El contador permanece en la información emergente."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Recordar el estado de la barra de iconos"
 
 msgid "Fold up expanded items"
 msgstr "Contraer elementos expandidos"
@@ -10302,6 +10331,13 @@ msgstr "La bandeja de entrada unificada en modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Mostrar explorador de adjuntos"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Todas las cuentas"
+
 #, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Cuentas de correo"
@@ -10659,10 +10695,6 @@ msgstr "Hyprlab"
 
 #~ msgid "What this searches"
 #~ msgstr "Ámbito de búsqueda"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Todas las cuentas"
 
 #, fuzzy
 #~ msgid "vCard and CSV files"

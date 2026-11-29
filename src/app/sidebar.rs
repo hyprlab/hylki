@@ -16,13 +16,17 @@ use super::msg::AppMsg;
 /// width wider than the rail: hide the (redundant) window-control buttons and tag
 /// the header so its Compose/Menu buttons shrink to fit (see `.rail-header` in the
 /// stylesheet). The reader pane's header still carries the window's close button,
-/// so nothing becomes unreachable.
+/// so nothing becomes unreachable. With the account rail beside the expanded
+/// sidebar, Refresh sits in `rail_head`, a column as wide as the rail whose
+/// dividing line meets the rail's own.
 pub(super) fn set_sidebar_header_compact(
     header: &adw::HeaderBar,
     title: &gtk::Label,
     menu: &gtk::MenuButton,
     refresh: &gtk::Button,
+    rail_head: &gtk::Box,
     compact: bool,
+    rail: bool,
 ) {
     header.set_show_start_title_buttons(!compact);
     header.set_show_end_title_buttons(!compact);
@@ -33,13 +37,23 @@ pub(super) fn set_sidebar_header_compact(
     // start (expanded / peek) or unparented (rail, which stacks its own
     // refresh under the menu instead) — only remove it while it is a child.
     header.remove(menu);
-    if refresh.parent().is_some() {
+    let column = rail_head.first_child().and_downcast::<gtk::Box>();
+    if let Some(column) = column
+        .as_ref()
+        .filter(|c| refresh.parent().as_ref() == Some(c.upcast_ref()))
+    {
+        column.remove(refresh);
+    } else if refresh.parent().is_some() {
         header.remove(refresh);
     }
+    if rail_head.parent().is_some() {
+        header.remove(rail_head);
+    }
+    header.remove_css_class("account-rail-header");
     menu.set_margin_start(0);
     // In the rail there is no title to show, so the menu button takes the title
     // slot — the only position a header bar centres — instead of hugging the
-    // right edge of an 80px strip. Both widgets are held by the model, so the
+    // right edge of a 64px strip. Both widgets are held by the model, so the
     // one being displaced survives being unparented here.
     if compact {
         header.add_css_class("rail-header");
@@ -48,7 +62,21 @@ pub(super) fn set_sidebar_header_compact(
         header.remove_css_class("rail-header");
         header.set_title_widget(Some(title));
         header.pack_end(menu);
-        header.pack_start(refresh);
+        match column {
+            Some(column) if rail => {
+                // Centred in the column, over the rail's circles.
+                refresh.set_hexpand(true);
+                refresh.set_halign(gtk::Align::Center);
+                column.append(refresh);
+                header.add_css_class("account-rail-header");
+                header.pack_start(rail_head);
+            }
+            _ => {
+                refresh.set_hexpand(false);
+                refresh.set_halign(gtk::Align::Fill);
+                header.pack_start(refresh);
+            }
+        }
     }
     title.set_visible(!compact);
 }

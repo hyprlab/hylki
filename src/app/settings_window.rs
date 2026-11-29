@@ -129,6 +129,7 @@ impl AppModel {
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,
             show_accounts: self.show_accounts,
+            account_rail: self.account_rail,
             section_style: self.section_style,
             filtered_placement: self.filtered_placement,
             tags_placement: self.tags_placement,

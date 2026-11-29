@@ -140,7 +140,7 @@ row.compose-row .compose-caret:active {
 /* Icon-only rail: tighten the sidebar header's padding so it stops forcing the
    rail wider than SIDEBAR_RAIL_WIDTH. The menu button keeps its normal size —
    Compose used to share this header and the two together needed shrinking to
-   fit; alone, the button has room to spare in the 80px rail. */
+   fit; alone, the button has room to spare in the 64px rail. */
 headerbar.rail-header {
   padding-left: 2px;
   padding-right: 2px;
@@ -190,6 +190,69 @@ headerbar.rail-header {
 
 /* The circle's glyph (initials or emoji) is drawn ink-centred by
    ui::initials, so no label rules or optical nudges are needed here. */
+
+/* The account rail (Settings → Sidebar → Account rail): a strip of account
+   circles beside the sidebar, the unified views' button at its head and
+   Attachments, Calendars and Contacts at its foot. Its items are centred
+   icons, as in the icon rail, a little taller so the circles breathe. */
+/* Measured: the first pill's top and height match the New Message
+   button's beside it (46px, from the same top). */
+.account-rail-list > row.account-rail-row,
+.account-rail .sidebar-footer > row,
+.rail-collapsed .sidebar-footer > row {
+  min-height: 0;
+  padding: 6px 0;
+  margin: 0 8px 4px;
+}
+.account-rail .account-circle {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 17px;
+}
+.account-rail-sep {
+  opacity: 0.5;
+}
+/* The header's column over the rail: no padding at the start, so the
+   column is exactly the rail's width and its line meets the rail's. */
+headerbar.account-rail-header > windowhandle > box {
+  padding-left: 0;
+}
+/* The header keeps its padding above and below, which sizes its buttons;
+   the column reaches out through it so its line runs edge to edge. The
+   pixel at the start is measured: the header's start box begins a pixel
+   left of the sidebar's content, which put the two lines a pixel apart. */
+headerbar.account-rail-header .account-rail-head {
+  margin-top: -6px;
+  margin-bottom: -6px;
+  margin-left: 1px;
+}
+/* The strip's foot, and the icon rail's spaced the same: an icon alone
+   needs none of a folder row's padding on top of the item's own, which
+   spread the three icons 46px apart. */
+.account-rail .sidebar-footer .folder-row,
+.rail-collapsed .sidebar-footer .folder-row {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+/* The rule between the unified button and the accounts: the foot's rule,
+   with the same room under it as over it. */
+.account-rail .rail-divider {
+  margin-bottom: 4px;
+}
+/* The unified views' button: a disc the accounts' size in the desktop's
+   accent color, without their ring. */
+.account-rail .rail-unified-circle {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+.account-rail .rail-unified-circle image {
+  color: @accent_fg_color;
+  opacity: 1;
+}
+/* The account the rail has picked, named over its folders. */
+.account-header.rail-account-heading {
+  margin-top: 4px;
+}
 
 /* Small pill for the "All Inboxes" per-account sub-list. */
 .account-circle-sm {
@@ -689,9 +752,7 @@ flowbox.attach-flow > flowboxchild {
 .sidebar-footer > row {
   min-height: 46px;
 }
-.rail-collapsed .sidebar-footer > row {
-  min-height: 0;
-}
+
 
 /* Collapsible "Folders" (custom folders) section header. */
 .folders-toggle {

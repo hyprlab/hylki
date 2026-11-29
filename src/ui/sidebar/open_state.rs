@@ -151,6 +151,10 @@ impl Sidebar {
     /// Whether an account's section shows folded: the same rule, with the
     /// rail-only state in `rail_open_accounts`.
     pub(super) fn account_shown_folded(&self, section: &SectionData) -> bool {
+        // The account rail lists one account, all of it.
+        if self.account_rail {
+            return false;
+        }
         if !self.collapsed {
             return section.collapsed;
         }

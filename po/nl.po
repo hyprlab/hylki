@@ -75,6 +75,22 @@ msgid "About"
 msgstr "Over Hylki"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Onthoud de lay-out van de zijbalk"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Indeling"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Kan het wachtwoord niet lezen"
 
@@ -246,6 +262,22 @@ msgstr "Verwijderen"
 msgid "Settings"
 msgstr "Instellingen"
 
+msgid "Layout"
+msgstr "Indeling"
+
+msgid "Print Preview…"
+msgstr "Afdrukvoorbeeld…"
+
+msgid "Print Message…"
+msgstr "Bericht afdrukken…"
+
+msgid "Quit"
+msgstr "Afsluiten"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Account"
+
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
 
@@ -258,23 +290,14 @@ msgstr "Hieronder"
 msgid "Reading Pane"
 msgstr "Leesvenster"
 
-msgid "Focus Mode"
-msgstr "Focusmodus"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Focusmodus"
+
 msgid "Fullscreen"
 msgstr "Volledig scherm"
-
-msgid "Print Preview…"
-msgstr "Afdrukvoorbeeld…"
-
-msgid "Print Message…"
-msgstr "Bericht afdrukken…"
-
-msgid "Quit"
-msgstr "Afsluiten"
 
 msgid "Use Template"
 msgstr "Sjabloon gebruiken"
@@ -5682,9 +5705,6 @@ msgstr "Toon de antwoord-aan-afzender"
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr "Indeling"
-
 msgid "Contacts placement"
 msgstr "Plaatsing van contacten"
 
@@ -8004,8 +8024,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Versleutelen"
 
-msgid "Open at startup"
-msgstr "Openen bij opstarten"
+#, fuzzy
+msgid "Account rail"
+msgstr "Icoonrail"
 
 msgid "Accounts in the sidebar"
 msgstr "Accounts in de zijbalk"
@@ -8016,6 +8037,25 @@ msgid ""
 msgstr ""
 "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
 "het hoofdmenu."
+
+msgid "Open at startup"
+msgstr "Openen bij opstarten"
+
+msgid "Remember the sidebar layout"
+msgstr "Onthoud de lay-out van de zijbalk"
+
+msgid "Off starts every launch folded up."
+msgstr "Off begint elke lancering opgevouwen."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+"Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
+"buiten."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "De telling blijft in de tooltip staan."
 
 msgid "Folder order"
 msgstr "Mapvolgorde"
@@ -8032,26 +8072,12 @@ msgstr ""
 "Wanneer uitgeschakeld, activeert alleen de chevron of een dubbele klik de "
 "vouw."
 
-msgid "Show Attachments Browser"
-msgstr "Bijlagenbrowser weergeven"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Blader door de bijlagen van elk account op één plek."
+msgid "Show message totals"
+msgstr "Toon bericht"
 
-msgid "Hovering the icon rail floats the full sidebar out."
+msgid "Beside each folder's unread count."
 msgstr ""
-"Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
-"buiten."
-
-msgid "Remember the sidebar layout"
-msgstr "Onthoud de lay-out van de zijbalk"
-
-msgid "Off starts every launch folded up."
-msgstr "Off begint elke lancering opgevouwen."
-
-msgid "Remember icon rail state"
-msgstr "Onthoud de pictogrammenrail-status"
 
 msgid "Highlight only new unread mail"
 msgstr "Markeer alleen nieuwe, ongelezen e-mail"
@@ -8059,13 +8085,6 @@ msgstr "Markeer alleen nieuwe, ongelezen e-mail"
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Een telling wordt grijs zodra je de map hebt bekeken."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Toon bericht"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Alleen weergegeven met meer dan één account."
@@ -8079,20 +8098,30 @@ msgstr "Getoond op de verenigde rijen terwijl ze zijn opgevouwen."
 msgid "Section style"
 msgstr "Sectiestijl"
 
+msgid "Favorites placement"
+msgstr "Favorieten plaatsing"
+
 msgid "Filters placement"
 msgstr "Filterplaatsing"
 
 msgid "Tags placement"
 msgstr "Plaatsing van tags"
 
-msgid "Favorites placement"
-msgstr "Favorieten plaatsing"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Blader door de bijlagen van elk account op één plek."
 
 msgid "Icon rail"
 msgstr "Icoonrail"
 
-msgid "The count stays in the tooltip."
-msgstr "De telling blijft in de tooltip staan."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Onthoud de pictogrammenrail-status"
 
 msgid "Fold up expanded items"
 msgstr "Vouw uitgebreide items op"
@@ -10196,6 +10225,13 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Bijlagenbrowser weergeven"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Alle accounts"
 
 #, fuzzy
 #~ msgid "CalDAV Accounts"

@@ -78,6 +78,22 @@ msgid "About"
 msgstr "Névjegy"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Megjegyzés a oldalsáv layout"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Fiók engedélyezése"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Védelem jelszóval"
 
@@ -275,6 +291,22 @@ msgstr "Törlés"
 msgid "Settings"
 msgstr "Beállítások"
 
+msgid "Layout"
+msgstr ""
+
+msgid "Print Preview…"
+msgstr "Nyomtatási előnézet…"
+
+msgid "Print Message…"
+msgstr "Nyomtatás…"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Fiók"
+
 msgid "Show Accounts"
 msgstr "Fiókok megjelenítése"
 
@@ -288,23 +320,14 @@ msgstr ""
 msgid "Reading Pane"
 msgstr "Olvasás"
 
-msgid "Focus Mode"
-msgstr "Fókusz mód"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Fókusz mód"
+
 msgid "Fullscreen"
 msgstr ""
-
-msgid "Print Preview…"
-msgstr "Nyomtatási előnézet…"
-
-msgid "Print Message…"
-msgstr "Nyomtatás…"
-
-msgid "Quit"
-msgstr "Kilépés"
 
 msgid "Use Template"
 msgstr ""
@@ -5918,9 +5941,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr ""
-
 #, fuzzy
 msgid "Contacts placement"
 msgstr "Címkék elhelyezése"
@@ -8338,8 +8358,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Titkosítva"
 
-msgid "Open at startup"
-msgstr "Automatikus indítás rendszerindításkor"
+#, fuzzy
+msgid "Account rail"
+msgstr "Ikonok sora"
 
 msgid "Accounts in the sidebar"
 msgstr "Fiókok az oldalsávban"
@@ -8347,6 +8368,21 @@ msgstr "Fiókok az oldalsávban"
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
+msgstr ""
+
+msgid "Open at startup"
+msgstr "Automatikus indítás rendszerindításkor"
+
+msgid "Remember the sidebar layout"
+msgstr "Megjegyzés a oldalsáv layout"
+
+msgid "Off starts every launch folded up."
+msgstr ""
+
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
 msgstr ""
 
 msgid "Folder order"
@@ -8362,35 +8398,16 @@ msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
 
 #, fuzzy
-msgid "Show Attachments Browser"
-msgstr "Csatolmány tároló"
+msgid "Show message totals"
+msgstr "Megjelenítés az üzenetben"
 
-msgid "Every account’s attachments in one place."
+msgid "Beside each folder's unread count."
 msgstr ""
-
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr ""
-
-msgid "Remember the sidebar layout"
-msgstr "Megjegyzés a oldalsáv layout"
-
-msgid "Off starts every launch folded up."
-msgstr ""
-
-msgid "Remember icon rail state"
-msgstr "Az ikonok sávjának állapotának megjegyzése"
 
 msgid "Highlight only new unread mail"
 msgstr ""
 
 msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Megjelenítés az üzenetben"
-
-msgid "Beside each folder's unread count."
 msgstr ""
 
 #, fuzzy
@@ -8407,21 +8424,30 @@ msgstr ""
 msgid "Section style"
 msgstr "Műveletek"
 
+#, fuzzy
+msgid "Favorites placement"
+msgstr "A szűrők elhelyezése"
+
 msgid "Filters placement"
 msgstr "A szűrők elhelyezése"
 
 msgid "Tags placement"
 msgstr "Címkék elhelyezése"
 
-#, fuzzy
-msgid "Favorites placement"
-msgstr "A szűrők elhelyezése"
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
 
 msgid "Icon rail"
 msgstr "Ikonok sora"
 
-msgid "The count stays in the tooltip."
+msgid "Not used while the account rail is on."
 msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Az ikonok sávjának állapotának megjegyzése"
 
 msgid "Fold up expanded items"
 msgstr "A kibontott elemek összecsukása"
@@ -10597,6 +10623,14 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Csatolmány tároló"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Összes fiók"
+
+#, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Levelezési fiókok"
 
@@ -10860,10 +10894,6 @@ msgstr "Hyprlab"
 #~ "telemetria. IMAP, POP3, JMAP és Microsoft 365 protokollokkal, valamint "
 #~ "bármilyen szerverrel működik, az iCloudtól a Proton Bridge-en át a saját "
 #~ "Stalwart-szerveréig."
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Összes fiók"
 
 #, fuzzy
 #~ msgid "vCard and CSV files"

@@ -84,6 +84,7 @@ pub(crate) struct Preferences {
     /// Mirrors the "Accounts in the sidebar" switch, which the main menu
     /// can flip too.
     show_accounts: bool,
+    account_rail: bool,
     /// The icon rail's fold-up switches, kept whole so each toggle can hand
     /// the app the full set.
     rail_fold: crate::config::RailFold,
@@ -447,6 +448,7 @@ impl Component for Preferences {
             unified_chips: init.unified_chips,
             print_options: init.print_options,
             show_accounts: init.show_accounts,
+            account_rail: init.account_rail,
             rail_fold: init.rail_fold,
             swipe_enabled: init.swipe_enabled,
             hover_actions: init.hover_actions,
@@ -693,6 +695,7 @@ impl Component for Preferences {
                 sender: accounts,
             } => self.on_set_accounts_panel(panel, accounts),
             PrefInput::ToggleShowAccounts(on) => self.on_toggle_show_accounts(on, sender),
+            PrefInput::ToggleAccountRail(on) => self.on_toggle_account_rail(on, sender),
             PrefInput::ToggleFocus(part, on) => self.on_toggle_focus(part, on, sender),
             PrefInput::SetFocusLayout(index) => {
                 self.focus.layout = choices::list_layout_at(index);
@@ -707,6 +710,9 @@ impl Component for Preferences {
             }
             PrefInput::SetShowAccounts(on) => {
                 self.show_accounts = on;
+            }
+            PrefInput::SetAccountRail(on) => {
+                self.account_rail = on;
             }
             PrefInput::ChangeSectionStyle(idx) => self.on_change_section_style(idx, sender),
             PrefInput::ChangeFilteredPlacement(idx) => {

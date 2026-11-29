@@ -43,6 +43,25 @@ fn contacts_moves_to_the_footer_once() {
     assert_eq!(off.contacts_placement, Off);
 }
 
+/// The account rail comes on once for a file from before it, with the
+/// notice only where the layout changed; afterwards it stays as it is set,
+/// and a new install starts with it and no notice.
+#[test]
+fn the_account_rail_comes_on_once() {
+    let mut old: PrivacyFile = toml::from_str("show_accounts = true\n").unwrap();
+    assert!(super::apply_new_defaults(&mut old));
+    assert!(old.account_rail && old.account_rail_notice);
+    old.account_rail = false;
+    old.account_rail_notice = false;
+    assert!(!super::apply_new_defaults(&mut old));
+    assert!(!old.account_rail && !old.account_rail_notice);
+    let mut had_it: PrivacyFile = toml::from_str("account_rail = true\n").unwrap();
+    super::apply_new_defaults(&mut had_it);
+    assert!(had_it.account_rail && !had_it.account_rail_notice);
+    let fresh = PrivacyFile::default();
+    assert!(fresh.account_rail && !fresh.account_rail_notice);
+}
+
 /// The keyring thread runs what is queued in order, a call made from
 /// another thread waits behind it, one made on the keyring thread itself
 /// runs at once, and the drain waits for the queue (#466).

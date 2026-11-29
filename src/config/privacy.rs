@@ -599,6 +599,20 @@ pub(crate) struct PrivacyFile {
     /// section alone, for those who only ever work from it.
     #[serde(default = "default_on")]
     pub(crate) show_accounts: bool,
+    /// The account rail: a fixed strip of account circles beside the
+    /// sidebar, which then lists one account (or the unified views) at a
+    /// time. Attachments, Calendars and Contacts move to the strip. The
+    /// layout for everyone since it came (see `apply_new_defaults`).
+    #[serde(default)]
+    pub(crate) account_rail: bool,
+    /// Whether the account rail has been turned on once for a file from
+    /// before it. A new install starts with this set.
+    #[serde(default)]
+    pub(crate) account_rail_default_applied: bool,
+    /// The rail was turned on for an install that had the old layout, and
+    /// the window has yet to say how to go back to it.
+    #[serde(default)]
+    pub(crate) account_rail_notice: bool,
     /// How Filters, Tags, Favorites and Contacts are drawn wherever they sit.
     #[serde(default)]
     pub(crate) section_style: SectionStyle,
@@ -729,6 +743,9 @@ impl Default for PrivacyFile {
             unified_chips: UnifiedChips::default(),
             unified_kinds: UnifiedKinds::default(),
             show_accounts: true,
+            account_rail: true,
+            account_rail_default_applied: true,
+            account_rail_notice: false,
             section_style: SectionStyle::default(),
             filtered_placement: SectionPlacement::AboveAccounts,
             tags_placement: SectionPlacement::AboveAccounts,
@@ -969,7 +986,26 @@ pub(super) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
         }
         changed = true;
     }
+    // The account rail, the sidebar's layout since 1.52. Whoever had the
+    // old one is told once how to have it back.
+    if !file.account_rail_default_applied {
+        file.account_rail_default_applied = true;
+        if !file.account_rail {
+            file.account_rail = true;
+            file.account_rail_notice = true;
+        }
+        changed = true;
+    }
     changed
+}
+
+/// The account rail's notice has been shown: it is not shown again.
+pub(crate) fn clear_account_rail_notice() {
+    let mut file = load_privacy();
+    if file.account_rail_notice {
+        file.account_rail_notice = false;
+        save_privacy(file);
+    }
 }
 
 impl PrivacyFile {

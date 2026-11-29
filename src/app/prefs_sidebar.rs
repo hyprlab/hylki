@@ -78,6 +78,8 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetAccountRail(on) => self.on_account_rail_pref(on),
+
             PrefOutput::SetShowAccounts(show) => {
                 if pref!(self.show_accounts = show) {
                     self.rebuild_sidebar();

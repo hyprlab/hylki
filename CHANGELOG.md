@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- **New: the account rail.** **Main Menu → Layout → Account Rail**,
+  Ctrl+Shift+L or **Settings → Sidebar → Account rail** puts a strip of
+  account circles down the left of the sidebar, under an Inboxes button,
+  with Attachments,
+  Calendars, Contacts and the Outbox at its foot. The sidebar then lists
+  only what is picked in the strip: one account's folders, tags and labels,
+  or the unified views. Clicking an account opens the folder last open in
+  it. Collapsed, the sidebar is the strip alone. It is the layout for every
+  install; the first launch of an existing one says where the old layout
+  is, with **Use Old Layout** to go back at once. Set aside while Focus Mode
+  is on. See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
+
+- **Changed: the collapsed sidebar is 64px wide**, the account rail's own
+  width, in place of 80px, with the account rail or without it.
+
+- **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
+  rail, accounts in the sidebar, the view at startup, remembering the
+  layout, expanding on hover and unread dots, which apply to both rails),
+  **Folders**, **Unified**, **Sections** (Favorites, Filters, Tags), a new
+  **Footer** group with Attachments, Calendars and Contacts side by side,
+  and **Icon rail**, greyed out while the account rail is on. The Calendars
+  switch there is the same one as in Settings → Calendars. The icon rail's
+  Attachments, Calendars and Contacts are spaced as the account rail's.
+
+- **Changed: Main Menu → Layout.** Account Rail, Show Accounts, Reading
+  Pane, Day Panel, Focus Mode and Fullscreen are now in a Layout submenu of
+  the main menu, under Settings.
+
 - **New: compose windows can go behind the main window** (#729). A compose
   window stays above the main window, so going back to it to read other
   mail left the message being written on top. **Settings → Composing → Keep
@@ -27,7 +55,7 @@
 - **New: the day panel** (#715). One day's hours down the right of the
   window, with the week ahead under them, beside the mail, Contacts or the
   attachments. The calendar button at the right of the reader's toolbar,
-  **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it.
+  **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it.
 
 - **New: CalDAV accounts** (#715). The account form in Settings → Contacts
   (now **CalDAV and CardDAV Server**) has a **Calendars** switch, on by

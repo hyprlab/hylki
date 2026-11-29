@@ -76,6 +76,22 @@ msgid "About"
 msgstr "Hakkında"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Kenar çubuğu yerleşimini hatırla"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Yerleşim"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Parola okunamadı"
 
@@ -247,6 +263,22 @@ msgstr "Sil"
 msgid "Settings"
 msgstr "Ayarlar"
 
+msgid "Layout"
+msgstr "Yerleşim"
+
+msgid "Print Preview…"
+msgstr "Yazdırma Önizlemesi…"
+
+msgid "Print Message…"
+msgstr "İletiyi Yazdır…"
+
+msgid "Quit"
+msgstr "Çıkış"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Hesap"
+
 msgid "Show Accounts"
 msgstr "Hesapları Göster"
 
@@ -259,23 +291,14 @@ msgstr "Altta"
 msgid "Reading Pane"
 msgstr "Okuma Bölmesi"
 
-msgid "Focus Mode"
-msgstr "Odak Modu"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Odak Modu"
+
 msgid "Fullscreen"
 msgstr "Tam Ekran"
-
-msgid "Print Preview…"
-msgstr "Yazdırma Önizlemesi…"
-
-msgid "Print Message…"
-msgstr "İletiyi Yazdır…"
-
-msgid "Quit"
-msgstr "Çıkış"
 
 msgid "Use Template"
 msgstr "Şablonu Kullan"
@@ -5682,9 +5705,6 @@ msgstr "Yanıt Adresi gönderenini göster"
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr "Yerleşim"
-
 msgid "Contacts placement"
 msgstr "Kişilerin konumu"
 
@@ -7985,8 +8005,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Şifrele"
 
-msgid "Open at startup"
-msgstr "Başlangıçta aç"
+#, fuzzy
+msgid "Account rail"
+msgstr "Simge şeridi"
 
 msgid "Accounts in the sidebar"
 msgstr "Kenar çubuğundaki hesaplar"
@@ -7997,6 +8018,23 @@ msgid ""
 msgstr ""
 "Kapalıyken yalnızca birleşik bölüm kalır. Ctrl+Shift+A veya ana menüyle "
 "değiştirin."
+
+msgid "Open at startup"
+msgstr "Başlangıçta aç"
+
+msgid "Remember the sidebar layout"
+msgstr "Kenar çubuğu yerleşimini hatırla"
+
+msgid "Off starts every launch folded up."
+msgstr "Kapalıyken her açılış katlanmış olarak başlar."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr "Simge şeridinin üzerine gelmek tam kenar çubuğunu açar."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "Sayı araç ipucunda kalır."
 
 msgid "Folder order"
 msgstr "Klasör sırası"
@@ -8012,24 +8050,12 @@ msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
 "Kapalıyken katlamayı yalnızca açılır oku veya çift tıklama etkinleştirir."
 
-msgid "Show Attachments Browser"
-msgstr "Ek Tarayıcısını Göster"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Her hesabın eklerine tek bir yerden göz atın."
+msgid "Show message totals"
+msgstr "İletiyi Göster"
 
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr "Simge şeridinin üzerine gelmek tam kenar çubuğunu açar."
-
-msgid "Remember the sidebar layout"
-msgstr "Kenar çubuğu yerleşimini hatırla"
-
-msgid "Off starts every launch folded up."
-msgstr "Kapalıyken her açılış katlanmış olarak başlar."
-
-msgid "Remember icon rail state"
-msgstr "Simge şeridi durumunu hatırla"
+msgid "Beside each folder's unread count."
+msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr "Yalnızca yeni okunmamış postaları vurgula"
@@ -8037,13 +8063,6 @@ msgstr "Yalnızca yeni okunmamış postaları vurgula"
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Klasöre baktığınızda sayı griye döner."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "İletiyi Göster"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Yalnızca birden fazla hesap varken gösterilir."
@@ -8057,20 +8076,30 @@ msgstr "Birleşik satırlar katlanmış durumdayken üzerlerinde gösterilir."
 msgid "Section style"
 msgstr "Bölüm biçemi"
 
+msgid "Favorites placement"
+msgstr "Sık kullanılan yerleşimi"
+
 msgid "Filters placement"
 msgstr "Süzgeç yerleşimi"
 
 msgid "Tags placement"
 msgstr "Etiket yerleşimi"
 
-msgid "Favorites placement"
-msgstr "Sık kullanılan yerleşimi"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Her hesabın eklerine tek bir yerden göz atın."
 
 msgid "Icon rail"
 msgstr "Simge şeridi"
 
-msgid "The count stays in the tooltip."
-msgstr "Sayı araç ipucunda kalır."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Simge şeridi durumunu hatırla"
 
 msgid "Fold up expanded items"
 msgstr "Genişletilmiş öğeleri yukarı katla"
@@ -10143,6 +10172,13 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Ek Tarayıcısını Göster"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Tüm hesaplar"
 
 #, fuzzy
 #~ msgid "CalDAV Accounts"

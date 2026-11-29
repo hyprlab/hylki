@@ -257,7 +257,12 @@ impl Sidebar {
                 _ => self.start = None,
             }
         }
-        if self.show_unified {
+        if self.account_rail {
+            // The opening view of whatever the account rail has picked.
+            if let Some(sel) = self.rail_default(self.rail_scope) {
+                self.select_sel(sel);
+            }
+        } else if self.show_unified {
             self.select_unified();
         } else if let Some(acc) = self
             .sections
@@ -272,7 +277,7 @@ impl Sidebar {
 
     /// Select the row for `sel`. While the list holds no selection, the
     /// row's own handler takes it up and tells the app.
-    fn select_sel(&self, sel: Sel) {
+    pub(super) fn select_sel(&self, sel: Sel) {
         match sel {
             Sel::Unified => self.select_unified(),
             Sel::Attachments => self.select_attachments(),
@@ -352,9 +357,12 @@ impl Sidebar {
             .filter(|p| section.folders.iter().any(|f| &f.path == *p))
             .cloned()
             .or_else(|| inbox.clone())?;
-        let accounts_shown = self.show_accounts && !self.focus_hide_accounts;
-        let in_inboxes =
-            self.show_unified && self.unified_inboxes.iter().any(|r| r.account_id == acc);
+        // The account rail lists the launch view's account (see
+        // `settle_rail_scope`), its inbox among its folders.
+        let accounts_shown = self.account_rail || (self.show_accounts && !self.focus_hide_accounts);
+        let in_inboxes = !self.account_rail
+            && self.show_unified
+            && self.unified_inboxes.iter().any(|r| r.account_id == acc);
         if inbox.as_ref() == Some(&path) && in_inboxes && (self.unified_expanded || !accounts_shown)
         {
             return Some(Sel::UnifiedInbox(acc));

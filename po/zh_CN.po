@@ -74,6 +74,22 @@ msgid "About"
 msgstr "关于"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "记住侧边栏布局"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "布局"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "无法读取密码"
 
@@ -244,6 +260,22 @@ msgstr "删除"
 msgid "Settings"
 msgstr "设置"
 
+msgid "Layout"
+msgstr "布局"
+
+msgid "Print Preview…"
+msgstr "打印预览…"
+
+msgid "Print Message…"
+msgstr "打印邮件…"
+
+msgid "Quit"
+msgstr "退出"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "账户"
+
 msgid "Show Accounts"
 msgstr "显示账户"
 
@@ -256,23 +288,14 @@ msgstr "下方"
 msgid "Reading Pane"
 msgstr "阅读窗格"
 
-msgid "Focus Mode"
-msgstr "专注模式"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "专注模式"
+
 msgid "Fullscreen"
 msgstr "全屏"
-
-msgid "Print Preview…"
-msgstr "打印预览…"
-
-msgid "Print Message…"
-msgstr "打印邮件…"
-
-msgid "Quit"
-msgstr "退出"
 
 msgid "Use Template"
 msgstr "使用模板"
@@ -5350,9 +5373,6 @@ msgstr "显示 Reply-To 发件人"
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Layout"
-msgstr "布局"
-
 msgid "Contacts placement"
 msgstr "联系人位置"
 
@@ -7551,8 +7571,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "加密"
 
-msgid "Open at startup"
-msgstr "启动时打开"
+#, fuzzy
+msgid "Account rail"
+msgstr "图标栏"
 
 msgid "Accounts in the sidebar"
 msgstr "侧边栏中的账户"
@@ -7561,6 +7582,23 @@ msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
 msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
+
+msgid "Open at startup"
+msgstr "启动时打开"
+
+msgid "Remember the sidebar layout"
+msgstr "记住侧边栏布局"
+
+msgid "Off starts every launch folded up."
+msgstr "关闭则每次启动时都处于折叠状态。"
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr "悬停图标栏会浮出完整侧边栏。"
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "计数保留在工具提示中。"
 
 msgid "Folder order"
 msgstr "文件夹顺序"
@@ -7575,24 +7613,12 @@ msgstr "箭头位置"
 msgid "Off, only the chevron or a double click folds an account."
 msgstr "关闭时，只有其箭头或双击才会触发折叠。"
 
-msgid "Show Attachments Browser"
-msgstr "显示附件浏览器"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "在一处浏览所有账户的附件。"
+msgid "Show message totals"
+msgstr "显示邮件"
 
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr "悬停图标栏会浮出完整侧边栏。"
-
-msgid "Remember the sidebar layout"
-msgstr "记住侧边栏布局"
-
-msgid "Off starts every launch folded up."
-msgstr "关闭则每次启动时都处于折叠状态。"
-
-msgid "Remember icon rail state"
-msgstr "记住图标栏状态"
+msgid "Beside each folder's unread count."
+msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr "仅高亮新的未读邮件"
@@ -7600,13 +7626,6 @@ msgstr "仅高亮新的未读邮件"
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "查看过文件夹后，计数会变为灰色。"
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "显示邮件"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "仅在多于一个账户时显示。"
@@ -7620,20 +7639,30 @@ msgstr "在统一行折叠时对其显示。"
 msgid "Section style"
 msgstr "区域样式"
 
+msgid "Favorites placement"
+msgstr "收藏位置"
+
 msgid "Filters placement"
 msgstr "过滤规则位置"
 
 msgid "Tags placement"
 msgstr "标签位置"
 
-msgid "Favorites placement"
-msgstr "收藏位置"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "在一处浏览所有账户的附件。"
 
 msgid "Icon rail"
 msgstr "图标栏"
 
-msgid "The count stays in the tooltip."
-msgstr "计数保留在工具提示中。"
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "记住图标栏状态"
 
 msgid "Fold up expanded items"
 msgstr "折叠已展开的项目"
@@ -9612,6 +9641,13 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "显示附件浏览器"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "所有账户"
 
 #, fuzzy
 #~ msgid "CalDAV Accounts"
