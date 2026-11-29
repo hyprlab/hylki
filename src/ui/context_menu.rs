@@ -13,8 +13,43 @@
 //! An entry can open a submenu ([`MenuEntry::submenu`]): the popover slides
 //! to a page of its own, headed by a back row, the way `GtkPopoverMenu`
 //! nests — so a long list (every tag) never makes the main menu too tall.
+//!
+//! In the phone layout the same entries open as a bottom sheet instead
+//! (see `sheet`).
 
 use gtk::prelude::*;
+
+mod choice_sheet;
+mod popover_sheet;
+mod sheet;
+
+pub(crate) use choice_sheet::wire_window as sheet_choices;
+pub(crate) use popover_sheet::{
+    dismiss, popdown, popup, register_actions, sheet_on_phone, sheet_on_phone_or,
+    sheet_on_phone_with,
+};
+pub(crate) use sheet::{present as present_sheet, wanted as sheet_wanted, PHONE_CLASS};
+
+/// A menu on screen: a popover at the pointer, or a phone's sheet.
+pub(crate) enum MenuShown {
+    Popover(gtk::Popover),
+    Sheet(adw::Dialog),
+}
+
+impl MenuShown {
+    /// Run `f` once the menu has gone, whichever way it went.
+    pub(crate) fn connect_closed(&self, f: impl Fn() + 'static) {
+        use adw::prelude::AdwDialogExt;
+        match self {
+            MenuShown::Popover(p) => {
+                p.connect_closed(move |_| f());
+            }
+            MenuShown::Sheet(d) => {
+                d.connect_closed(move |_| f());
+            }
+        }
+    }
+}
 
 /// One entry in a context menu: a label, an optional leading symbolic icon,
 /// and the callback to run on activation. Use `.enabled(false)` to grey an
@@ -158,7 +193,7 @@ pub(crate) fn show_context_menu_with_header(
     show_context_menu_popover(parent, x, y, header, sections);
 }
 
-/// [`show_context_menu_with_header`], handing back the popover for a caller
+/// [`show_context_menu_with_header`], handing back the menu for a caller
 /// that needs to know when it closes.
 pub(super) fn show_context_menu_popover(
     parent: &impl IsA<gtk::Widget>,
@@ -166,7 +201,10 @@ pub(super) fn show_context_menu_popover(
     y: f64,
     header: Option<&str>,
     sections: Vec<Vec<MenuEntry>>,
-) -> gtk::Popover {
+) -> MenuShown {
+    if sheet::wanted(parent) {
+        return MenuShown::Sheet(sheet::show(parent.as_ref(), header, sections));
+    }
     let popover = gtk::Popover::new();
     popover.set_has_arrow(false);
     popover.set_position(gtk::PositionType::Bottom);
@@ -258,7 +296,7 @@ pub(super) fn show_context_menu_popover(
             });
         }
     }
-    popover
+    MenuShown::Popover(popover)
 }
 
 /// Show `popover`, on X11 only once the mouse button that opened it is up.

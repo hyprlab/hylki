@@ -291,6 +291,9 @@ msgstr "Olvasás"
 msgid "Focus Mode"
 msgstr "Fókusz mód"
 
+msgid "Day Panel"
+msgstr ""
+
 msgid "Fullscreen"
 msgstr ""
 
@@ -427,6 +430,37 @@ msgstr "Nyomtatás…"
 
 msgid "New Message"
 msgstr "Új üzenet"
+
+#, fuzzy
+msgid "That is not a web address."
+msgstr "Ez a mappa"
+
+#, fuzzy
+msgid "The calendar is no longer there."
+msgstr "Ez az üzenet nem tartalmaz megnyitható naptárfájlt."
+
+#. Translators: words in a message that mean today, for Create Event
+#. from Selection; lower case, separated by spaces. English already works.
+msgid "today tonight"
+msgstr ""
+
+#. Translators: words in a message that mean tomorrow, as above.
+msgid "tomorrow"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+msgid "There is no data folder to keep calendars in."
+msgstr ""
+
+#, fuzzy
+msgid "Subscriptions need Evolution Data Server, which is not available."
+msgstr "Az Evolution Data Server nem érhető el"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "A fájl nem megnyitható"
 
 #, fuzzy
 msgid "A group needs a name."
@@ -1616,6 +1650,10 @@ msgstr "Összes fiók"
 msgid "Contacts"
 msgstr "Névjegyek"
 
+#, fuzzy
+msgid "Calendars"
+msgstr "Hozzáadás a naptárhoz"
+
 msgid "Outbox"
 msgstr "Kimenő"
 
@@ -1654,6 +1692,10 @@ msgstr "Állapotsáv elrejtése"
 
 msgid "Console"
 msgstr "Konzol"
+
+#, fuzzy
+msgid "Back"
+msgstr "Biztonsági mentés"
 
 msgid "New Message Instead"
 msgstr "Inkább új üzenet"
@@ -1879,18 +1921,6 @@ msgstr "Címkék eltávolítása"
 msgid "Open a message first, then print it."
 msgstr "Előbb nyisson meg egy üzenetet, majd nyomtassa ki."
 
-#, fuzzy
-msgid "Delete “{name}”?"
-msgstr "Kiüríti ezt: „{name}”?"
-
-msgid ""
-"The smart folder is removed from the sidebar. The mail it shows stays where "
-"it is."
-msgstr ""
-
-msgid "Snooze until"
-msgstr ""
-
 msgid "Message Source"
 msgstr "Üzenetforrás"
 
@@ -1905,6 +1935,18 @@ msgstr "Következő találat"
 
 msgid "Close find"
 msgstr "Keresés bezárása"
+
+#, fuzzy
+msgid "Delete “{name}”?"
+msgstr "Kiüríti ezt: „{name}”?"
+
+msgid ""
+"The smart folder is removed from the sidebar. The mail it shows stays where "
+"it is."
+msgstr ""
+
+msgid "Snooze until"
+msgstr ""
 
 #, fuzzy
 msgid "Could not add the event: {e}"
@@ -2124,6 +2166,10 @@ msgstr "Üzenetek keresése (Ctrl+F)"
 msgid "Search, filters and sort"
 msgstr "Keresés, szűrők és rendezés"
 
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
 #. The preview, not the print dialog: it shows what will come
 #. out and prints from there (#359).
 msgid "Print Preview (Ctrl+Shift+P)"
@@ -2134,15 +2180,6 @@ msgstr "Keresés az üzenetben (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Mellékletek letöltése…"
-
-#. Translators: words in a message that mean today, for Create Event
-#. from Selection; lower case, separated by spaces. English already works.
-msgid "today tonight"
-msgstr ""
-
-#. Translators: words in a message that mean tomorrow, as above.
-msgid "tomorrow"
-msgstr ""
 
 msgid "Signature"
 msgstr "Aláírás"
@@ -2409,9 +2446,6 @@ msgid "Import the sender’s public key to verify it."
 msgstr "Az ellenőrzéshez importálja a feladó nyilvános kulcsát."
 
 msgid "Labeled"
-msgstr ""
-
-msgid "Personal"
 msgstr ""
 
 #, fuzzy
@@ -3757,11 +3791,21 @@ msgstr "Továbbiak betöltése…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
+msgid "Type"
+msgstr ""
+
+msgid "Folders to pull from"
+msgstr "Mappák melyekből lekérhető"
+
 msgid "File"
 msgstr ""
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Keresés feladó, tárgy, típus vagy fájlnév alapján…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "{n} db üzenet"
 
 msgid "Loading attachments…"
 msgstr "Mellékletek betöltése…"
@@ -3779,17 +3823,11 @@ msgstr ""
 "Próbáljon meg másképp keresni, vagy ellenőrizze, mely fiókokból és mappákból "
 "származnak az oldalalján szereplő adatok."
 
-msgid "Type"
-msgstr ""
-
 msgid "Size"
 msgstr ""
 
 msgid "Show only this account"
 msgstr "Csak ezt a fiókot mutasd"
-
-msgid "Folders to pull from"
-msgstr "Mappák melyekből lekérhető"
 
 msgid "Include Archive"
 msgstr "Archívum bevonása"
@@ -4053,6 +4091,710 @@ msgstr[1] "{n} órája"
 
 msgid "Due"
 msgstr ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+#, fuzzy
+msgid "Moved to {calendar}"
+msgstr "Áthelyzés ide: {name}"
+
+msgid "This calendar is read-only."
+msgstr ""
+
+#, fuzzy
+msgid "Untitled"
+msgstr "lejár: {date}"
+
+#, fuzzy
+msgid "Deleted “{title}”"
+msgstr "Kiüríti ezt: „{name}”?"
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Change only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+#, fuzzy
+msgid "Delete a Repeating Event?"
+msgstr "Véglegesen törli ezt az üzenetet?"
+
+msgid ""
+"Delete only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+#, fuzzy
+msgid "All Events"
+msgstr "Minden típus"
+
+#, fuzzy
+msgid "Edit…"
+msgstr "Címke szerkesztése…"
+
+msgid "Details…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Accept"
+msgstr "Elfogadás"
+
+msgid "Maybe"
+msgstr "Talán"
+
+msgid "Decline"
+msgstr "Elutasít"
+
+#, fuzzy
+msgid "Email Attendees"
+msgstr "E-mail-cím"
+
+#, fuzzy
+msgid "New Event Here"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "Go to Today"
+msgstr "Hozzáadás a névjegyekhez"
+
+#, fuzzy
+msgid "No Events Found"
+msgstr "Nincs találat"
+
+#, fuzzy
+msgid "Try other words."
+msgstr "Védelem jelszóval"
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Repeats"
+msgstr "Ismétlődik"
+
+#, fuzzy
+msgid "Could not read the calendars: {e}"
+msgstr "Nem sikerült a csillagozás: {e}"
+
+#, fuzzy
+msgid "Could not save the change to {calendar}: {e}"
+msgstr "Az üzenet nem frissíthető: {e}"
+
+#, fuzzy
+msgid "{n} minutes after"
+msgstr "{n} órája"
+
+#, fuzzy
+msgid "Edit Event"
+msgstr "Névjegy szerkesztése"
+
+#, fuzzy
+msgid "Event"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "Location"
+msgstr "Műveletek"
+
+msgid "Time zone"
+msgstr ""
+
+#, fuzzy
+msgid "Repeat"
+msgstr "Ismétlődik"
+
+msgid "End repeat"
+msgstr ""
+
+#, fuzzy
+msgid "On date"
+msgstr "lejár: {date}"
+
+msgid "After a number of times"
+msgstr ""
+
+#, fuzzy
+msgid "Last day"
+msgstr "Vezetéknév"
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+#, fuzzy
+msgid "Second alert"
+msgstr "Összes küldése"
+
+#, fuzzy
+msgid "Show as"
+msgstr "Megjelenítés"
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+#, fuzzy
+msgid "Status"
+msgstr "Állapotsáv ({n})"
+
+msgid "Confirmed"
+msgstr ""
+
+#, fuzzy
+msgid "Tentative"
+msgstr "Feltételesen elfogadva: {subject}"
+
+#, fuzzy
+msgid "Cancelled"
+msgstr "Lemondva"
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+#, fuzzy
+msgid "Add an address"
+msgstr "Cím"
+
+#, fuzzy
+msgid "Organizer"
+msgstr "Fordította"
+
+msgid "URL"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+#, fuzzy
+msgid "Delete Event"
+msgstr "Véglegesen törli ezt az üzenetet?"
+
+#, fuzzy
+msgid "Every"
+msgstr "Vagy ahol"
+
+msgid "Unit"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "2 év"
+
+msgid "Day {n}"
+msgstr ""
+
+msgid "The {nth} {day}"
+msgstr ""
+
+#, fuzzy
+msgid "The last {day}"
+msgstr "Az utolsó mappa"
+
+msgid "first"
+msgstr ""
+
+#, fuzzy
+msgid "second"
+msgstr "{n} címzett"
+
+msgid "third"
+msgstr ""
+
+msgid "fourth"
+msgstr ""
+
+msgid "fifth"
+msgstr ""
+
+msgid "all-day"
+msgstr ""
+
+#, fuzzy
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] "még {n} cím"
+msgstr[1] "még {n} cím"
+
+#, fuzzy
+msgid "Join Meeting"
+msgstr "Megbeszélés"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Details"
+msgstr ""
+
+msgid "{n} invited, {yes} going"
+msgstr ""
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} db üzenet címkézve"
+
+msgid "Going"
+msgstr ""
+
+#, fuzzy
+msgid "Not going"
+msgstr "Nem jelenik meg"
+
+#, fuzzy
+msgid "No answer yet"
+msgstr "Még nincsenek fiókok"
+
+#, fuzzy
+msgid "{name} (you)"
+msgstr "{name} (hivatkozás)"
+
+#, fuzzy
+msgid "Name and Color"
+msgstr "Címke színe"
+
+#, fuzzy
+msgid "New Calendar"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Kept on this computer."
+msgstr "Ezen a számítógépen"
+
+#, fuzzy
+msgid "Could not add the calendar: {e}"
+msgstr "Az üzenet nem frissíthető: {e}"
+
+#, fuzzy
+msgid "Subscribe to a Calendar"
+msgstr "Hozzáadás a naptárhoz"
+
+msgid ""
+"The address of a published calendar, such as a webcal:// or .ics link. It is "
+"checked for changes every hour."
+msgstr ""
+
+#, fuzzy
+msgid "Subscribe"
+msgstr "Leiratkozás"
+
+#, fuzzy
+msgid "Could not subscribe: {e}"
+msgstr "Az üzenet nem címkézhető: {e}"
+
+#, fuzzy
+msgid "Calendar files"
+msgstr "Hozzáadás a naptárhoz"
+
+#. Which calendar the events go to.
+#, fuzzy
+msgid "Import Events"
+msgstr "Aláírás importálása"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "A mappa nem hozható létre: {e}"
+
+#, fuzzy
+msgid "Import"
+msgstr "Importálás…"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Nem importálható: {e}"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Leiratkozás innen: {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Kiüríti ezt: „{name}”?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+#, fuzzy
+msgid "Previous Day"
+msgstr "Előző"
+
+#, fuzzy
+msgid "Next Day"
+msgstr "Következő találat"
+
+#, fuzzy
+msgid "Coming Up"
+msgstr "Nincs semmi exportálható."
+
+#, fuzzy
+msgid "Yesterday"
+msgstr "tegnap"
+
+#, fuzzy
+msgid "Nothing Coming Up"
+msgstr "Nincs semmi exportálható."
+
+msgid "No events in the week ahead."
+msgstr ""
+
+#, fuzzy
+msgid "More Details…"
+msgstr "Kiszolgáló adatai"
+
+#, fuzzy
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] "{n} órája"
+msgstr[1] "{n} órája"
+
+#, fuzzy
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] "{n} órája"
+msgstr[1] "{n} órája"
+
+#, fuzzy
+msgid "{when}, at {time}"
+msgstr "{date} {time} órakor"
+
+#, fuzzy
+msgid "Now, until {time}"
+msgstr "lejár: {date}"
+
+msgid "Every Day"
+msgstr ""
+
+#, fuzzy
+msgid "Every Weekday"
+msgstr "Vagy ahol"
+
+#, fuzzy
+msgid "Every Week"
+msgstr "Vagy ahol"
+
+#, fuzzy
+msgid "Every 2 Weeks"
+msgstr "5 percenként"
+
+#, fuzzy
+msgid "Every Month"
+msgstr "Percenként"
+
+#, fuzzy
+msgid "Every Year"
+msgstr "Vagy ahol"
+
+#, fuzzy
+msgid "Custom…"
+msgstr "Egyéni szín…"
+
+msgid "last"
+msgstr ""
+
+#, fuzzy
+msgid "second to last"
+msgstr "Összes küldése"
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] "Vagy ahol"
+msgstr[1] "Vagy ahol"
+
+#, fuzzy
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] "Percenként"
+msgstr[1] "Percenként"
+
+#, fuzzy
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] "Vagy ahol"
+msgstr[1] "Vagy ahol"
+
+#, fuzzy
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] "Vagy ahol"
+msgstr[1] "Vagy ahol"
+
+#, fuzzy
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] "Percenként"
+msgstr[1] "Percenként"
+
+#, fuzzy
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] "{n} címzett"
+msgstr[1] "{n} címzett"
+
+#, fuzzy
+msgid "Every weekday"
+msgstr "Vagy ahol"
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "{rule}, until {date}"
+msgstr "lejár: {date}"
+
+#, fuzzy
+msgid "Show All"
+msgstr "Csak olvasatlanok megjelenítése"
+
+#, fuzzy
+msgid "Add Calendar"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "New Calendar…"
+msgstr "Új mappa…"
+
+#, fuzzy
+msgid "Subscribe to Calendar…"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Import Events…"
+msgstr "Névjegyek rendezése"
+
+#, fuzzy
+msgid "Add CalDAV Account…"
+msgstr "Fiók hozzáadása…"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Műveletek"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 sor"
+
+#, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Hozzáadás a naptárhoz"
+msgstr[1] "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Olvasás"
+
+#, fuzzy
+msgid "Show Only This Calendar"
+msgstr "Megnyitás ablakban"
+
+#, fuzzy
+msgid "Name and Color…"
+msgstr "Mappa átnevezése…"
+
+#, fuzzy
+msgid "Color…"
+msgstr "Szín"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+#, fuzzy
+msgid "Delete Calendar…"
+msgstr "Mappa törlése…"
+
+msgid "Go to today (T)"
+msgstr ""
+
+#, fuzzy
+msgid "New Event (Ctrl+N)"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "Search Events (Ctrl+F)"
+msgstr "Névjegyek keresése"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
+msgid "Search events"
+msgstr "Feladók keresése"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "No Calendars"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Calendars set up on this computer show here."
+msgstr "Ezen a számítógépen"
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+#, fuzzy
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} órája"
+msgstr[1] "{n} órája"
+
+#, fuzzy
+msgid "{n} hours"
+msgstr "{n} órája"
+
+#, fuzzy
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} órája"
+msgstr[1] "{n} órája"
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+#, fuzzy
+msgid "As the system has it"
+msgstr "Újraindítás"
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+#, fuzzy
+msgid "All seven days"
+msgstr "E-mail hozzáadása"
+
+msgid "Monday to Friday"
+msgstr ""
+
+#, fuzzy
+msgid "Show week numbers"
+msgstr "Feladó és tárgy megjelenítése"
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+#, fuzzy
+msgid "New Events"
+msgstr "Új névjegy"
+
+msgid "Length"
+msgstr ""
+
+#, fuzzy
+msgid "Meetings and Reminders"
+msgstr "aláír és titkosít"
+
+#, fuzzy
+msgid "Show declined meetings"
+msgstr "Beszélgetés megjelenítése"
+
+#, fuzzy
+msgid "Show reminders"
+msgstr "Feladói logók megjelenítése"
+
+#, fuzzy
+msgid "Always"
+msgstr "Mindig látható"
+
+#, fuzzy
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr "Az automatikus beállítás a megfelelő címhez tartozó kulcsot használja."
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Üdvözöljük a Hylki-n, korábban {old}"
@@ -4397,9 +5139,6 @@ msgstr ""
 #, fuzzy
 msgid "Reject"
 msgstr "Projekt"
-
-msgid "Accept"
-msgstr "Elfogadás"
 
 #, fuzzy
 msgid "To:"
@@ -4778,6 +5517,14 @@ msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
 
 #, fuzzy
+msgid "Send Without a Subject?"
+msgstr "Küldés normál mellékletként"
+
+#, fuzzy
+msgid "The message has no subject."
+msgstr "Ezt az üzenetet még nem ellenőrizték."
+
+#, fuzzy
 msgid "Show Original"
 msgstr "Címzettek megjelenítése"
 
@@ -4868,10 +5615,6 @@ msgid "Import from Mail"
 msgstr "Fájl importálása…"
 
 #, fuzzy
-msgid "Import"
-msgstr "Importálás…"
-
-#, fuzzy
 msgid "Import into"
 msgstr "Aláírás importálása"
 
@@ -4949,6 +5692,9 @@ msgstr "Címjegyzék"
 
 msgid "Server"
 msgstr "Kiszolgáló"
+
+msgid "Its calendars show in Calendar."
+msgstr ""
 
 msgid "Sign-in"
 msgstr "Bejelentkezés"
@@ -5109,7 +5855,7 @@ msgid "Connected to {name}"
 msgstr "Kapcsolódva erre: {name}"
 
 #, fuzzy
-msgid "CardDAV Server"
+msgid "CalDAV and CardDAV Server"
 msgstr "Kiszolgáló"
 
 msgid ""
@@ -5123,8 +5869,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Use an app password with access to contacts, made in Fastmail under Settings "
-"→ Privacy & Security."
+"Use an app password with access to contacts and calendars, made in Fastmail "
+"under Settings → Privacy & Security."
 msgstr ""
 
 msgid "LDAP Directory"
@@ -5279,9 +6025,6 @@ msgstr "Hozzáadás a névjegyekhez"
 msgid "Directory"
 msgstr "Könyvtár hozzáadása"
 
-msgid "Details"
-msgstr ""
-
 msgid "Members"
 msgstr ""
 
@@ -5360,9 +6103,6 @@ msgstr "Cím"
 msgid "No birthday"
 msgstr ""
 
-msgid "Year"
-msgstr ""
-
 msgid "Change Photo…"
 msgstr ""
 
@@ -5397,9 +6137,6 @@ msgstr "Címjegyzék"
 
 msgid "Delete…"
 msgstr "Törlés…"
-
-msgid "Edit"
-msgstr "Szerkesztés"
 
 msgid "Open in GNOME Contacts"
 msgstr "Megnyitás a GNOME Névjegyekben"
@@ -5856,9 +6593,6 @@ msgstr "Kulcs importálása"
 msgid "Untagged"
 msgstr "Nincs telepítve"
 
-msgid "Today"
-msgstr ""
-
 #, fuzzy
 msgid "Customize Columns…"
 msgstr "Eszköztár testreszabása…"
@@ -5947,10 +6681,6 @@ msgid "In {folder}"
 msgstr "Minden mappa megjelenítése"
 
 #, fuzzy
-msgid "Yesterday"
-msgstr "tegnap"
-
-#, fuzzy
 msgid "Last 7 days"
 msgstr "Vezetéknév"
 
@@ -5992,7 +6722,8 @@ msgstr "Válasszon ki egy üzenetet a listából az itteni olvasásához."
 msgid "Show Message"
 msgstr "Megjelenítés az üzenetben"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "A távoli tartalom (képek, követők) az adatvédelem érdekében blokkolva van."
 
@@ -6101,9 +6832,6 @@ msgid_plural "Repeats every {n} years"
 msgstr[0] "{n} évente ismétlődik"
 msgstr[1] "{n} évente ismétlődik"
 
-msgid "Repeats"
-msgstr "Ismétlődik"
-
 msgid "Somebody answered this invitation."
 msgstr "Valaki elfogadta ezt a meghívást."
 
@@ -6163,15 +6891,9 @@ msgstr "Ezt a meghívást {date} napon elutasította."
 msgid "Tells the organizer you will be there"
 msgstr "Jelezd a szervezőnek, hogy ott leszel"
 
-msgid "Maybe"
-msgstr "Talán"
-
 #, fuzzy
 msgid "Tells the organizer you might be there"
 msgstr "Jelzi a szervezőnek, hogy esetleg ott leszel"
-
-msgid "Decline"
-msgstr "Elutasít"
 
 #, fuzzy
 msgid "Tells the organizer you will not be there"
@@ -6588,9 +7310,6 @@ msgstr "Kulcs importálása"
 msgid "OpenPGP keys"
 msgstr "OpenPGP-kulcsok"
 
-msgid "Could not import: {e}"
-msgstr "Nem importálható: {e}"
-
 msgid "Export Public Key"
 msgstr "Nyilvános kulcs exportálása"
 
@@ -6741,9 +7460,6 @@ msgstr "24 órás (17:40)"
 
 msgid "Manually"
 msgstr "Kézzel"
-
-msgid "Every minute"
-msgstr "Percenként"
 
 msgid "Every 5 minutes"
 msgstr "5 percenként"
@@ -7030,10 +7746,6 @@ msgstr ""
 "kiválasztasz egyet, az felváltja a jelenlegit."
 
 #, fuzzy
-msgid "Always"
-msgstr "Mindig látható"
-
-#, fuzzy
 msgid "A year"
 msgstr "1 év"
 
@@ -7119,6 +7831,10 @@ msgstr "Elmented a címkét?"
 #, fuzzy
 msgid "Save the Address Book?"
 msgstr "El akarod menteni a könyvtárat?"
+
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Elmented a fiókot?"
 
 msgid "Save the Account?"
 msgstr "Elmented a fiókot?"
@@ -7671,6 +8387,13 @@ msgid "A count turns gray once you have looked at the folder."
 msgstr ""
 
 #, fuzzy
+msgid "Show message totals"
+msgstr "Megjelenítés az üzenetben"
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+#, fuzzy
 msgid "Shown only with more than one account."
 msgstr "Csak ezt a fiókot mutasd"
 
@@ -7779,6 +8502,11 @@ msgstr "Nincs találat"
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
 msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
+msgstr ""
+
+msgid ""
 "address books CardDAV LDAP directory directories Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
 msgstr ""
@@ -7819,10 +8547,6 @@ msgstr "A PDF nem menthető: {error}"
 
 msgid "Filled in by Mail Merge"
 msgstr ""
-
-#, fuzzy
-msgid "Custom…"
-msgstr "Egyéni szín…"
 
 msgid "Sans Serif"
 msgstr ""
@@ -7974,9 +8698,6 @@ msgstr "Almappák megjelenítése vagy elrejtése"
 
 msgid "Mark Inbox as Read"
 msgstr "Beérkezett megjelölése olvasottként"
-
-msgid "Refresh"
-msgstr "Frissítés"
 
 msgid "New Folder…"
 msgstr "Új mappa…"
@@ -8668,6 +9389,33 @@ msgid "runtime error: {e}"
 msgstr "futásidejű hiba: {e}"
 
 #, fuzzy
+msgid "Cancelled: {subject}"
+msgstr "Elfogadva: {subject}"
+
+#, fuzzy
+msgid "Invitation: {subject}"
+msgstr "Feltételesen elfogadva: {subject}"
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] "A meghívó nem nevez meg szervezőt."
+msgstr[1] "A meghívó nem nevez meg szervezőt."
+
+#, fuzzy
+msgid "Added to {calendar}"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Could not add it to the calendar: {e}"
+msgstr "Az üzenet nem frissíthető: {e}"
+
+#, fuzzy
 msgid "No contacts were found in the selected files"
 msgstr "A fájlban nem található kulcs."
 
@@ -9120,6 +9868,107 @@ msgstr ""
 "Keressen címkéket minden olyan postafiókban, amelyeket más kliensek "
 "állítottak be"
 
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Beállítások"
+
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Megjelenítés a Hylkiben"
+
+#, fuzzy
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+"Az Evolution Data Server, amely a könyvtárakat tárolja, ezen a rendszeren "
+"nem érhető el."
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Fiók hozzáadása"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Még nincs Microsoft 365-fiók a GNOME Internetes Fiókok között. Adjon hozzá "
+"egyet a Beállítások → Internetes Fiókok alatt; a OneDrive ezután azon "
+"keresztül jelentkezik be, és itt nincs több teendő."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Névjegyek hozzáadásához nem érhető el címjegyzék"
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Kapcsolódva erre: {name}"
+msgstr[1] "Kapcsolódva erre: {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Kiszolgáló"
+
+msgid "Accounts"
+msgstr "Fiókok"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Kiszolgáló"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Az Evolution Data Server nem érhető el"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "E-mail-fiók hozzáadása"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Ezt az üzenetet még nem ellenőrizték."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"A könyvtár jelszót igényel. Adja hozzá a Beállítások → LDAP könyvtárak "
+"menüpontban."
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Hozzáadás a naptárhoz"
+msgstr[1] "Hozzáadás a naptárhoz"
+
 msgid "Style"
 msgstr "Stílus"
 
@@ -9156,6 +10005,10 @@ msgstr "Levélírás a főablakban"
 #, fuzzy
 msgid "Off opens new messages in their own window."
 msgstr "Előbb nyisson meg egy üzenetet, majd nyomtassa ki."
+
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Levélírás a főablakban"
 
 msgid "Reply and forward in the main window"
 msgstr "Válasz és továbbítás a főablakban"
@@ -9254,6 +10107,10 @@ msgstr ""
 
 msgid "A notice offers the message back. Ctrl+Z works either way."
 msgstr ""
+
+#, fuzzy
+msgid "Ask before sending without a subject"
+msgstr "Beillesztés egyszerű szövegként"
 
 msgid "Request read receipts"
 msgstr ""
@@ -9617,7 +10474,8 @@ msgstr ""
 "segítségével fejlesztettek ki. Nyílt forráskódú, alapértelmezés szerint "
 "magánjellegű."
 
-msgid "Email;Mail;IMAP;"
+#, fuzzy
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr "E-mail;Levél;IMAP;"
 
 msgid ""
@@ -9738,6 +10596,22 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Levelezési fiókok"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Összes fiók"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Felhőfiók"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Fiók hozzáadása…"
+
 #~ msgid "Hylki couldn’t save your password"
 #~ msgstr "A Hylki nem tudta menteni a jelszavát"
 
@@ -9798,9 +10672,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Send all"
 #~ msgstr "Összes küldése"
-
-#~ msgid "Accounts"
-#~ msgstr "Fiókok"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -9965,9 +10836,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Show in Hylki"
 #~ msgstr "Megjelenítés a Hylkiben"
-
-#~ msgid "Email Address"
-#~ msgstr "E-mail-cím"
 
 #~ msgid "SMTP Username"
 #~ msgstr "SMTP Felhasználónév"
@@ -11221,28 +12089,12 @@ msgstr "Hyprlab"
 #~ msgstr "Válassza ki a keresendő mappákat"
 
 #, fuzzy
-#~ msgid "From your mail accounts"
-#~ msgstr "E-mail-fiók hozzáadása"
-
-#, fuzzy
 #~ msgid "Add Address Books"
 #~ msgstr "Címjegyzék"
 
 #, fuzzy
-#~ msgid "CardDAV Accounts"
-#~ msgstr "Levelezési fiókok"
-
-#, fuzzy
-#~ msgid "CardDAV accounts"
-#~ msgstr "Összes fiók"
-
-#, fuzzy
 #~ msgid "No CardDAV accounts yet."
 #~ msgstr "Még nincsenek felhőfiókok."
-
-#, fuzzy
-#~ msgid "CardDAV Account"
-#~ msgstr "Felhőfiók"
 
 #, fuzzy
 #~ msgid "Edit Account"
@@ -11260,22 +12112,11 @@ msgstr "Hyprlab"
 #~ msgid "No directories yet."
 #~ msgstr "Nincsenek még mappák."
 
-#~ msgid ""
-#~ "Evolution Data Server, which keeps the directories, is not available on "
-#~ "this system."
-#~ msgstr ""
-#~ "Az Evolution Data Server, amely a könyvtárakat tárolja, ezen a rendszeren "
-#~ "nem érhető el."
-
 #~ msgid "Edit Directory"
 #~ msgstr "Könyvtár szerkesztése"
 
 #~ msgid "Add Directory"
 #~ msgstr "Könyvtár hozzáadása"
-
-#, fuzzy
-#~ msgid "Save the CardDAV account?"
-#~ msgstr "Elmented a fiókot?"
 
 #, fuzzy
 #~ msgid ""
@@ -11338,10 +12179,6 @@ msgstr "Hyprlab"
 #~ msgid "An Exchange account can't receive mail from another account yet"
 #~ msgstr "Egy POP3-fiók nem tud leveleket fogadni egy másik fióktól"
 
-#, fuzzy
-#~ msgid "Import contacts…"
-#~ msgstr "Névjegyek rendezése"
-
 #~ msgid "Contacts you add in GNOME Contacts appear here."
 #~ msgstr "A GNOME Névjegyekben hozzáadott névjegyek itt jelennek meg."
 
@@ -11400,10 +12237,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Start Reading"
 #~ msgstr "Olvasás megkezdése"
-
-#, fuzzy
-#~ msgid "Set Up in Settings"
-#~ msgstr "Beállítások"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Hylki ikonja"

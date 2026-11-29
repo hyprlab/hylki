@@ -30,7 +30,7 @@ impl AppModel {
     fn run_shortcut(&mut self, action: Shortcut, sender: &ComponentSender<Self>) {
         // Contacts covers the list and the reader: a key there must not
         // act on mail out of sight, Delete outside its list above all.
-        if self.showing_contacts && action.acts_on_selection() {
+        if (self.showing_contacts || self.showing_calendar) && action.acts_on_selection() {
             return;
         }
         // Checking rows with none checked: say why the key did nothing
@@ -51,6 +51,10 @@ impl AppModel {
                 // Gmail's u and Esc close the conversation, back to the list
                 // with nothing open (#392); the classic keys only move the
                 // keyboard there. A draft being written in the reader stays.
+                // On a phone the list's page comes back (#728).
+                if self.reader_compose.is_none() {
+                    self.set_phone_page(false);
+                }
                 if self.gmail_on() && self.reader_compose.is_none() {
                     self.message_list.emit(MessageListInput::CloseOpen);
                 } else {

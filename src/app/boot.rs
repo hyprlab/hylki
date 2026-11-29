@@ -70,6 +70,7 @@ fn install_globals(root: &adw::ApplicationWindow) -> config::PrivacyFile {
     // connection order, so the palette has to be in place first.
     crate::desktop::theme::install(&config::load_theme());
     install_scheme_css(root);
+    crate::desktop::fractional_edges::install();
     // Before any web view loads: a font fallback WebKit needed under
     // this runtime has to be in place for its first web process (#296).
     crate::desktop::web_fonts::startup(root);
@@ -208,6 +209,7 @@ pub(super) fn sidebar_init(
         contacts_expanded: state.contacts_expanded,
         contacts_folded: state.contacts_folded.clone(),
         show_attachments,
+        show_calendar: config::load_privacy().show_calendar,
         start,
     }
 }
@@ -269,6 +271,11 @@ pub(super) fn build_main_menu(
         // Focus Mode: the distraction-free layout (also Ctrl+Shift+F
         // and Settings → Appearance, where its parts are chosen).
         sidebar.append(Some(i18n("Focus Mode").as_str()), Some("app.focus-mode"));
+        sidebar.append_item(&keyed_item(
+            &i18n("Day Panel"),
+            "app.day-panel",
+            "<Ctrl><Shift>d",
+        ));
         sidebar.append(Some(i18n("Fullscreen").as_str()), Some("win.fullscreen"));
         menu.append_section(None, &sidebar);
 

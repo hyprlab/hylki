@@ -190,6 +190,10 @@ The full list. The [README](../README.md) carries a shorter one.
   mail. See [Configuration](DOCUMENTATION.md#ai-agents).
 - **GNOME-native:** adaptive three-pane layout, per-account colours and
   emoji, picture or Gravatar avatars, light and dark following the system.
+- **Phones:** in a window too narrow for the panes side by side, as on a
+  Linux phone under Phosh, the sidebar becomes a drawer and the list and a
+  message take the screen in turn. See
+  [On a phone](DOCUMENTATION.md#on-a-phone).
 - **Appearance themes:** five palettes (Rose, Forest, Tidal, Earth and
   Midnight), each with its own light and dark version, or the stock GNOME
   colours.
@@ -216,9 +220,17 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Hylki address book:** a book of your own, beside the ones Evolution Data
   Server keeps, with vCard (`.vcf`) and CSV import, and import straight from
   Thunderbird's address books. It works without GNOME.
-- **CardDAV accounts:** the address books of Nextcloud, iCloud, Fastmail or
-  any CardDAV server, set up in Hylki, through Evolution Data Server. See
-  [CardDAV accounts](DOCUMENTATION.md#carddav-accounts).
+- **Calendar:** day, week, month, year and list views of every calendar on
+  the desktop, beside the mail. Events are made by dragging or by typing a
+  sentence, moved and stretched by dragging, and repeat by any rule; an
+  invitation is answered, and sent, by mail from your own account. See
+  [Calendar](DOCUMENTATION.md#calendar).
+- **CalDAV and CardDAV accounts:** the calendars and address books of
+  Nextcloud, iCloud, Fastmail or any CalDAV and CardDAV server, set up in
+  Hylki, through Evolution Data Server; a calendar server of its own in
+  Settings → Calendars. See
+  [CardDAV accounts](DOCUMENTATION.md#carddav-accounts) and
+  [CalDAV accounts](DOCUMENTATION.md#caldav-accounts).
 - **Contact groups:** a name for several people that the composer offers
   like a contact, optionally sent as Bcc; Evolution's contact lists work the
   same way. See [Contact groups](DOCUMENTATION.md#contact-groups).

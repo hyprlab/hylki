@@ -381,7 +381,7 @@ impl ScopePicker {
             radio.connect_toggled(move |r| {
                 if r.is_active() && !syncing.get() {
                     input.emit(MessageListInput::SetScope(scope));
-                    popover.popdown();
+                    crate::ui::context_menu::popdown(&popover);
                 }
             });
             // The whole account is shown only for one account.
@@ -391,6 +391,7 @@ impl ScopePicker {
         }
         popover.set_child(Some(&list));
         button.set_popover(Some(&popover));
+        crate::ui::context_menu::sheet_on_phone(button);
         Self {
             button: button.clone(),
             label,

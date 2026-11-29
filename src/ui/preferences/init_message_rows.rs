@@ -169,6 +169,10 @@ impl Preferences {
             .set_active(init.compose_inline);
         widgets
             .composing
+            .compose_window_above_row
+            .set_active(init.compose_window_above);
+        widgets
+            .composing
             .reply_inline_row
             .set_active(init.reply_inline);
         widgets
@@ -401,6 +405,10 @@ impl Preferences {
             .composing
             .discard_notice_row
             .set_active(init.discard_notice);
+        widgets
+            .composing
+            .ask_empty_subject_row
+            .set_active(init.ask_empty_subject);
         widgets.composing.set_reply_header(&init.reply_header);
         widgets
             .composing

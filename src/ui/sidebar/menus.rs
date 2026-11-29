@@ -278,7 +278,7 @@ pub(super) fn show_sidebar_menu(
     let popover =
         crate::ui::context_menu::show_context_menu_popover(parent, x, y, None, vec![entries]);
     let s = sender.clone();
-    popover.connect_closed(move |_| {
+    popover.connect_closed(move || {
         if let Some(action) = chosen.borrow_mut().take() {
             let s = s.clone();
             gtk::glib::idle_add_local_once(move || {

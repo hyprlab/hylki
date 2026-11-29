@@ -30,6 +30,7 @@ mod showcase;
 mod signature;
 mod smime;
 mod subject;
+mod subject_check;
 mod suggest;
 mod template;
 #[cfg(test)]
@@ -107,6 +108,7 @@ impl Component for Compose {
                                 ),
                                 connect_clicked => ComposeInput::SaveDraft,
                             },
+                            #[name = "save_menu_btn"]
                             gtk::MenuButton {
                                 set_icon_name: "pan-down-symbolic",
                                 set_tooltip_text: Some(i18n("More ways to save").as_str()),
@@ -125,7 +127,7 @@ impl Component for Compose {
                                             #[wrap(Some)]
                                             set_child = &gtk::Label { set_label: &i18n("Save as Template"), set_halign: gtk::Align::Start },
                                             connect_clicked[sender] => move |b| {
-                                                if let Some(p) = b.ancestor(gtk::Popover::static_type()).and_downcast::<gtk::Popover>() { p.popdown(); }
+                                                crate::ui::context_menu::dismiss(b);
                                                 sender.input_sender().emit(ComposeInput::SaveAsTemplate);
                                             },
                                         },
@@ -142,7 +144,7 @@ impl Component for Compose {
                                             #[wrap(Some)]
                                             set_child = &gtk::Label { set_label: &i18n("Delete Draft"), set_halign: gtk::Align::Start },
                                             connect_clicked[sender] => move |b| {
-                                                if let Some(p) = b.ancestor(gtk::Popover::static_type()).and_downcast::<gtk::Popover>() { p.popdown(); }
+                                                crate::ui::context_menu::dismiss(b);
                                                 sender.input_sender().emit(ComposeInput::DeleteDraft);
                                             },
                                         },
@@ -166,6 +168,7 @@ impl Component for Compose {
                             gtk::Separator {
                                 set_orientation: gtk::Orientation::Vertical,
                             },
+                            #[name = "send_menu_btn"]
                             gtk::MenuButton {
                                 set_icon_name: "pan-down-symbolic",
                                 add_css_class: "suggested-action",
@@ -638,6 +641,8 @@ impl Component for Compose {
             .unwrap_or_default();
         let send_menu = send_menu::send_menu(&sender, &model);
         let widgets = view_output!();
+        crate::ui::context_menu::sheet_on_phone(&widgets.save_menu_btn);
+        crate::ui::context_menu::sheet_on_phone(&widgets.send_menu_btn);
         if prefill_encrypt && crate::mail::pgp::available() {
             // Through the buttons, so the toggles and the model agree.
             model.encrypt_expected = Some(true);
@@ -978,7 +983,13 @@ impl Component for Compose {
 
                 ComposeInput::SendBody(fields) => self.on_send_body(fields, widgets, &sender),
 
+                ComposeInput::SendUntitled(fields) => {
+                    self.send_if_attached(fields, widgets, &sender)
+                }
+
                 ComposeInput::SendAnyway(fields) => self.finish_send(fields, &sender),
+
+                ComposeInput::FocusSubject => self.on_focus_subject(widgets),
 
                 ComposeInput::MailMerge => self.on_mail_merge(widgets, &sender),
 

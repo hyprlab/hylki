@@ -33,6 +33,8 @@ pub(super) fn key_of(item: &GalleryItem) -> FileKey {
 
 #[derive(Debug)]
 pub(crate) enum GalleryInput {
+    /// The window went into the phone layout, or out of it (#728).
+    Phone(bool),
     /// A page came back from the cache: `offset` 0 replaces the list, anything
     /// else appends. `total` is how many the query matches altogether.
     Page {

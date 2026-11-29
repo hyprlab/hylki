@@ -203,6 +203,7 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |
 | <kbd>F11</kbd> | Turn fullscreen on or off |
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
+| <kbd>Alt+←</kbd> | In the [phone layout](DOCUMENTATION.md#on-a-phone), back from a message to the list, as <kbd>Esc</kbd> and the mouse's back button do |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |
 | <kbd>Ctrl+Q</kbd> | Quit Hylki |
@@ -259,3 +260,22 @@ was left at until Hylki is next started or the setting is changed.
 
 Keys never fire while you are typing: whatever has focus gets first refusal, so
 "archive" typed into the search box searches for it.
+
+## Calendar
+
+These work while the calendar is showing, with or without single-key
+shortcuts.
+
+| Keys | |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>5</kbd>, or <kbd>d</kbd> <kbd>w</kbd> <kbd>m</kbd> <kbd>y</kbd> <kbd>l</kbd> | Day, Week, Month, Year, List |
+| <kbd>t</kbd> | Today |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Previous and next day, week, month or year |
+| <kbd>Ctrl</kbd>+<kbd>N</kbd> | New event |
+| <kbd>Enter</kbd> | Open the selected event |
+| <kbd>Delete</kbd> | Delete the selected event |
+| <kbd>Esc</kbd> | Clear the selection |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | Search events |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | Read every calendar again, and ask the servers for changes |
+| <kbd>Ctrl</kbd>+wheel | Taller or shorter hours (Day and Week) |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Show or hide the day panel, anywhere but the calendar |

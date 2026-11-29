@@ -1,6 +1,7 @@
 //! What the app hands the sidebar: its contents (a rebuild), unread counts
 //! and the small states of the outbox, attachments, busy and offline rows.
 
+use super::widgets::show_total;
 use super::*;
 
 impl Sidebar {
@@ -22,6 +23,7 @@ impl Sidebar {
             account_click_folds,
             rail_dots,
             unread_counts,
+            message_totals,
             rail_fold,
             unified_unread,
             unified_folders,
@@ -63,6 +65,7 @@ impl Sidebar {
         self.account_click_folds = account_click_folds;
         self.rail_dots = rail_dots;
         self.unread_counts = unread_counts;
+        self.message_totals = message_totals;
         // "Fold up expanded items" is a view of the rail, not a
         // change to what is saved: the rebuild below draws the
         // ticked items folded while the sidebar is collapsed and
@@ -315,6 +318,7 @@ impl Sidebar {
     pub(super) fn on_set_unread(
         &mut self,
         folders: HashMap<(u32, u32), u32>,
+        totals: HashMap<(u32, u32), u32>,
         unified: u32,
         fresh: Option<std::collections::HashSet<(u32, u32)>>,
     ) {
@@ -329,6 +333,9 @@ impl Sidebar {
             .chain(self.favorite_folders.iter_mut())
         {
             r.folder.unread = fresh(r.account_id, r.folder.id, r.folder.unread);
+            if let Some(n) = totals.get(&(r.account_id, r.folder.id)) {
+                r.folder.total = *n;
+            }
         }
         for rows in self.filtered_rows.values_mut() {
             for r in rows.iter_mut() {
@@ -351,6 +358,14 @@ impl Sidebar {
             let n = folders.get(&(*aid, *fid)).copied().unwrap_or(0);
             label.set_text(&n.to_string());
             label.set_visible(n > 0);
+        }
+        for (key, labels) in &self.folder_totals {
+            for label in labels {
+                show_total(label, totals.get(key).copied().unwrap_or(0));
+            }
+        }
+        for (label, keys) in &self.header_totals {
+            show_total(label, keys.iter().filter_map(|k| totals.get(k)).sum());
         }
         if let Some(label) = &self.unified_badge {
             label.set_text(&unified.to_string());
@@ -396,10 +411,11 @@ impl Sidebar {
         // reappears on collapse. Keep `sections` a faithful mirror.
         for section in &mut self.sections {
             for folder in &mut section.folders {
-                folder.unread = folders
-                    .get(&(section.account.id, folder.id))
-                    .copied()
-                    .unwrap_or(0);
+                let key = (section.account.id, folder.id);
+                folder.unread = folders.get(&key).copied().unwrap_or(0);
+                if let Some(n) = totals.get(&key) {
+                    folder.total = *n;
+                }
             }
         }
     }
@@ -414,6 +430,19 @@ impl Sidebar {
         // The row is about to disappear from under the selection; fall
         // back the same way an emptied selection does.
         if !show && self.selected == Sel::Attachments {
+            self.selected = Sel::None;
+        }
+        self.rebuild(widgets, &sender);
+    }
+
+    pub(super) fn on_set_calendar_row(
+        &mut self,
+        show: bool,
+        widgets: &SidebarWidgets,
+        sender: ComponentSender<Self>,
+    ) {
+        self.show_calendar = show;
+        if !show && self.selected == Sel::Calendar {
             self.selected = Sel::None;
         }
         self.rebuild(widgets, &sender);

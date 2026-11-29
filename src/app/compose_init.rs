@@ -384,7 +384,7 @@ impl AppModel {
             })
     }
 
-    /// Host a compose pane in a fresh standalone window, transient for the app.
+    /// Host a compose pane in a fresh standalone window.
     pub(super) fn compose_window_host(
         &self,
         content: &impl IsA<gtk::Widget>,
@@ -411,8 +411,8 @@ impl AppModel {
             .default_width(720)
             .default_height(760)
             .title(i18n("New Message"))
-            .transient_for(&self.window)
             .build();
+        self.stack_compose_window(&win);
         win.set_content(Some(content));
         win.add_controller(palette_key(sender));
         win.add_controller(crate::ui::close_key());
@@ -427,6 +427,23 @@ impl AppModel {
             }
         });
         win
+    }
+
+    /// The desktop keeps a transient window above its parent, so a compose
+    /// window has the main window as parent only when that is asked for
+    /// (#729). Without it, the main window can come in front while writing.
+    fn stack_compose_window(&self, win: &adw::Window) {
+        let parent = self.compose_window_above.then_some(&self.window);
+        win.set_transient_for(parent);
+    }
+
+    /// Every open compose window follows the setting at once.
+    pub(super) fn restack_compose_windows(&self) {
+        let windows = self.composers.iter().map(|h| &h.window);
+        let reader = self.reader_compose.iter().filter_map(|r| r.window.as_ref());
+        for win in windows.chain(reader) {
+            self.stack_compose_window(win);
+        }
     }
 }
 

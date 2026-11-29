@@ -33,6 +33,11 @@ impl AppModel {
             PrefOutput::SetComposeInline(on) => {
                 pref!(self.compose_inline = on);
             }
+            PrefOutput::SetComposeWindowAbove(on) => {
+                if pref!(self.compose_window_above = on) {
+                    self.restack_compose_windows();
+                }
+            }
 
             PrefOutput::SetReplyInline(on) => {
                 pref!(self.reply_inline = on);
@@ -151,6 +156,10 @@ impl AppModel {
             }
             PrefOutput::SetDiscardNotice(on) => {
                 pref!(self.discard_notice = on);
+            }
+            PrefOutput::SetAskEmptySubject(on) => {
+                // Read again at each Send, so open composers follow it.
+                pref!(self.ask_empty_subject = on);
             }
             PrefOutput::SetRequestReceipts(on) => {
                 // Open composers keep the check they opened with.

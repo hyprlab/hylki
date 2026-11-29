@@ -82,6 +82,8 @@ pub(crate) struct PrefInit {
     pub(crate) swipe_sensitivity: f64,
     /// "New message" composes inline over the reading pane (vs a window).
     pub(crate) compose_inline: bool,
+    /// Compose windows stay above the main window (#729).
+    pub(crate) compose_window_above: bool,
     /// Reply, Reply All and Forward open in the reading pane (vs a window).
     pub(crate) reply_inline: bool,
     pub(crate) reply_fields: bool,
@@ -136,6 +138,8 @@ pub(crate) struct PrefInit {
     pub(crate) undo_send_secs: u32,
     /// A notice with Undo after a discard (#678).
     pub(crate) discard_notice: bool,
+    /// Send asks first when the subject is empty (#726).
+    pub(crate) ask_empty_subject: bool,
     /// The words that make Send ask when nothing is attached, "" for never.
     pub(crate) attachment_keywords: String,
     pub(crate) app_theme: AppTheme,
@@ -148,6 +152,7 @@ pub(crate) struct PrefInit {
     pub(crate) notify_receipts: bool,
     pub(crate) notification_buttons: crate::config::NotificationButtons,
     pub(crate) show_attachments: bool,
+    pub(crate) show_calendar: bool,
     pub(crate) show_unified: bool,
     pub(crate) unified_chips: crate::config::UnifiedChips,
     pub(crate) unified_kinds: crate::config::UnifiedKinds,
@@ -169,6 +174,7 @@ pub(crate) struct PrefInit {
     pub(crate) remember_rail: bool,
     pub(crate) rail_dots: bool,
     pub(crate) seen_counts: bool,
+    pub(crate) message_totals: bool,
     pub(crate) rail_fold: crate::config::RailFold,
     /// The reader header's buttons, per side and in order.
     pub(crate) reader_toolbar: ReaderToolbar,
@@ -428,6 +434,11 @@ pub(crate) enum PrefInput {
     EditorOpen(Option<&'static str>),
     /// The Cloud Storage page's account editor is up (or gone).
     CloudEditorOpen(bool),
+    /// A page about a CalDAV account is up over Settings → Calendars (or
+    /// gone); `form` when it holds changes Save keeps.
+    CalendarPageOpen { open: bool, form: bool },
+    /// Open Settings → Calendars' add page.
+    AddCalendarAccount,
     /// What the Contacts page asks of the window and the app.
     Contacts(crate::ui::contact_sources::ContactSourcesOutput),
 }
@@ -494,6 +505,7 @@ pub(crate) enum PrefOutput {
     SetSwipeReversed(bool),
     SetSwipeSensitivity(f64),
     SetComposeInline(bool),
+    SetComposeWindowAbove(bool),
     SetReplyInline(bool),
     SetReplyFields(bool),
     SetFilesPrefs(crate::config::FilesPrefs),
@@ -517,6 +529,14 @@ pub(crate) enum PrefOutput {
     SetNotifyReceipts(bool),
     SetNotificationButtons(crate::config::NotificationButtons),
     SetAttachmentsRow(bool),
+    SetCalendarRow(bool),
+    /// Settings → Calendar changed.
+    SetCalendarPrefs(crate::calendar::prefs::CalendarPrefs),
+    /// A CalDAV account was added, changed or removed: list the calendars
+    /// again.
+    CalendarAccountsChanged,
+    /// Settings → Calendars showed or hid calendars: these are hidden now.
+    SetCalendarsHidden(Vec<String>),
     SetShowUnified(bool),
     SetUnifiedChips(crate::config::UnifiedChips),
     SetPrintOptions(crate::config::PrintOptions),
@@ -542,6 +562,7 @@ pub(crate) enum PrefOutput {
     SetRememberRail(bool),
     SetRailDots(bool),
     SetSeenCounts(bool),
+    SetMessageTotals(bool),
     SetReaderToolbar(ReaderToolbar),
     SetToolbarFoldRight(bool),
     SetFocusMode(crate::config::FocusMode),
@@ -614,5 +635,6 @@ pub(crate) enum PrefOutput {
     SetAttachmentKeywords(String),
     SetUndoSend(u32),
     SetDiscardNotice(bool),
+    SetAskEmptySubject(bool),
     Closed,
 }

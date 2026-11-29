@@ -31,6 +31,38 @@ impl Preferences {
         widgets
             .translation_slot
             .set_child(Some(&crate::ui::translation_page::build()));
+        let (out, out2, out3, out4) = (
+            sender.output_sender().clone(),
+            sender.output_sender().clone(),
+            sender.output_sender().clone(),
+            sender.output_sender().clone(),
+        );
+        let (input, input2) = (sender.input_sender().clone(), sender.input_sender().clone());
+        let (calendar, accounts) = crate::ui::calendar_settings::build(
+            init.show_calendar,
+            crate::ui::calendar_settings::Hooks {
+                switched: Box::new(move |on| {
+                    let _ = out2.send(super::PrefOutput::SetCalendarRow(on));
+                }),
+                changed: Box::new(move |p| {
+                    let _ = out.send(super::PrefOutput::SetCalendarPrefs(p));
+                }),
+                page_open: Box::new(move |open, form| {
+                    let _ = input.send(PrefInput::CalendarPageOpen { open, form });
+                }),
+                accounts_changed: Box::new(move || {
+                    let _ = out3.send(super::PrefOutput::CalendarAccountsChanged);
+                }),
+                hidden: Box::new(move |list| {
+                    let _ = out4.send(super::PrefOutput::SetCalendarsHidden(list));
+                }),
+                show_page: Box::new(move |id| {
+                    let _ = input2.send(PrefInput::ShowPageById(id.to_string()));
+                }),
+            },
+        );
+        widgets.calendar_slot.set_child(Some(&calendar));
+        self.calendar_accounts = Some(accounts);
         self.cloud = Some(cloud);
         let contacts = crate::ui::contact_sources::ContactSources::builder()
             .launch(crate::ui::contact_sources::ContactSourcesInit {
@@ -84,6 +116,9 @@ impl Preferences {
             adw::LengthUnit::Sp,
         ));
         narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
+        // One pane, the categories' header is the window's own: it carries
+        // the close button the content's header has beside it (#728).
+        narrow.add_setter(&widgets.side_header, "show-end-title-buttons", Some(&true.to_value()));
         root.add_breakpoint(narrow);
         self.panels_stack = Some(widgets.panels_stack.clone());
         self.accounts_slot = Some(widgets.accounts_slot.clone());

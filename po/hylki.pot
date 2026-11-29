@@ -248,6 +248,9 @@ msgstr ""
 msgid "Focus Mode"
 msgstr ""
 
+msgid "Day Panel"
+msgstr ""
+
 msgid "Fullscreen"
 msgstr ""
 
@@ -372,6 +375,33 @@ msgid "Print…"
 msgstr ""
 
 msgid "New Message"
+msgstr ""
+
+msgid "That is not a web address."
+msgstr ""
+
+msgid "The calendar is no longer there."
+msgstr ""
+
+#. Translators: words in a message that mean today, for Create Event
+#. from Selection; lower case, separated by spaces. English already works.
+msgid "today tonight"
+msgstr ""
+
+#. Translators: words in a message that mean tomorrow, as above.
+msgid "tomorrow"
+msgstr ""
+
+msgid "Personal"
+msgstr ""
+
+msgid "There is no data folder to keep calendars in."
+msgstr ""
+
+msgid "Subscriptions need Evolution Data Server, which is not available."
+msgstr ""
+
+msgid "The file holds no events."
 msgstr ""
 
 msgid "A group needs a name."
@@ -1402,6 +1432,9 @@ msgstr ""
 msgid "Contacts"
 msgstr ""
 
+msgid "Calendars"
+msgstr ""
+
 msgid "Outbox"
 msgstr ""
 
@@ -1430,6 +1463,9 @@ msgid "Show Status Bar"
 msgstr ""
 
 msgid "Console"
+msgstr ""
+
+msgid "Back"
 msgstr ""
 
 msgid "New Message Instead"
@@ -1630,17 +1666,6 @@ msgstr ""
 msgid "Open a message first, then print it."
 msgstr ""
 
-msgid "Delete “{name}”?"
-msgstr ""
-
-msgid ""
-"The smart folder is removed from the sidebar. The mail it shows stays where "
-"it is."
-msgstr ""
-
-msgid "Snooze until"
-msgstr ""
-
 msgid "Message Source"
 msgstr ""
 
@@ -1654,6 +1679,17 @@ msgid "Next match"
 msgstr ""
 
 msgid "Close find"
+msgstr ""
+
+msgid "Delete “{name}”?"
+msgstr ""
+
+msgid ""
+"The smart folder is removed from the sidebar. The mail it shows stays where "
+"it is."
+msgstr ""
+
+msgid "Snooze until"
 msgstr ""
 
 msgid "Could not add the event: {e}"
@@ -1836,6 +1872,9 @@ msgstr ""
 msgid "Search, filters and sort"
 msgstr ""
 
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr ""
+
 #. The preview, not the print dialog: it shows what will come
 #. out and prints from there (#359).
 msgid "Print Preview (Ctrl+Shift+P)"
@@ -1845,15 +1884,6 @@ msgid "Find in message (Ctrl+F)"
 msgstr ""
 
 msgid "Downloading attachments…"
-msgstr ""
-
-#. Translators: words in a message that mean today, for Create Event
-#. from Selection; lower case, separated by spaces. English already works.
-msgid "today tonight"
-msgstr ""
-
-#. Translators: words in a message that mean tomorrow, as above.
-msgid "tomorrow"
 msgstr ""
 
 msgid "Signature"
@@ -2090,9 +2120,6 @@ msgid "Import the sender’s public key to verify it."
 msgstr ""
 
 msgid "Labeled"
-msgstr ""
-
-msgid "Personal"
 msgstr ""
 
 msgid "Private"
@@ -3277,10 +3304,19 @@ msgstr ""
 msgid "{shown} of {total}"
 msgstr ""
 
+msgid "Type"
+msgstr ""
+
+msgid "Folders to pull from"
+msgstr ""
+
 msgid "File"
 msgstr ""
 
 msgid "Search by sender, subject, type, filename…"
+msgstr ""
+
+msgid "Sort and filter attachments"
 msgstr ""
 
 msgid "Loading attachments…"
@@ -3297,16 +3333,10 @@ msgid ""
 "pulling from."
 msgstr ""
 
-msgid "Type"
-msgstr ""
-
 msgid "Size"
 msgstr ""
 
 msgid "Show only this account"
-msgstr ""
-
-msgid "Folders to pull from"
 msgstr ""
 
 msgid "Include Archive"
@@ -3543,6 +3573,602 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Due"
+msgstr ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+msgid "Moved to {calendar}"
+msgstr ""
+
+msgid "This calendar is read-only."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Deleted “{title}”"
+msgstr ""
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Change only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+msgid "Delete a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Delete only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+msgid "All Events"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Details…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Accept"
+msgstr ""
+
+msgid "Maybe"
+msgstr ""
+
+msgid "Decline"
+msgstr ""
+
+msgid "Email Attendees"
+msgstr ""
+
+msgid "New Event Here"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "No Events Found"
+msgstr ""
+
+msgid "Try other words."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Repeats"
+msgstr ""
+
+msgid "Could not read the calendars: {e}"
+msgstr ""
+
+msgid "Could not save the change to {calendar}: {e}"
+msgstr ""
+
+msgid "{n} minutes after"
+msgstr ""
+
+msgid "Edit Event"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Time zone"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "End repeat"
+msgstr ""
+
+msgid "On date"
+msgstr ""
+
+msgid "After a number of times"
+msgstr ""
+
+msgid "Last day"
+msgstr ""
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Tentative"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
+msgid "Organizer"
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Every"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+msgid "Years"
+msgstr ""
+
+msgid "Day {n}"
+msgstr ""
+
+msgid "The {nth} {day}"
+msgstr ""
+
+msgid "The last {day}"
+msgstr ""
+
+msgid "first"
+msgstr ""
+
+msgid "second"
+msgstr ""
+
+msgid "third"
+msgstr ""
+
+msgid "fourth"
+msgstr ""
+
+msgid "fifth"
+msgstr ""
+
+msgid "all-day"
+msgstr ""
+
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Join Meeting"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "{n} invited, {yes} going"
+msgstr ""
+
+msgid "and {n} more"
+msgstr ""
+
+msgid "Going"
+msgstr ""
+
+msgid "Not going"
+msgstr ""
+
+msgid "No answer yet"
+msgstr ""
+
+msgid "{name} (you)"
+msgstr ""
+
+msgid "Name and Color"
+msgstr ""
+
+msgid "New Calendar"
+msgstr ""
+
+msgid "Kept on this computer."
+msgstr ""
+
+msgid "Could not add the calendar: {e}"
+msgstr ""
+
+msgid "Subscribe to a Calendar"
+msgstr ""
+
+msgid ""
+"The address of a published calendar, such as a webcal:// or .ics link. It is "
+"checked for changes every hour."
+msgstr ""
+
+msgid "Subscribe"
+msgstr ""
+
+msgid "Could not subscribe: {e}"
+msgstr ""
+
+msgid "Calendar files"
+msgstr ""
+
+#. Which calendar the events go to.
+msgid "Import Events"
+msgstr ""
+
+msgid "Could not read the file: {e}"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr ""
+
+msgid "Unsubscribe from {name}?"
+msgstr ""
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+msgid "Previous Day"
+msgstr ""
+
+msgid "Next Day"
+msgstr ""
+
+msgid "Coming Up"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "Nothing Coming Up"
+msgstr ""
+
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "More Details…"
+msgstr ""
+
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{when}, at {time}"
+msgstr ""
+
+msgid "Now, until {time}"
+msgstr ""
+
+msgid "Every Day"
+msgstr ""
+
+msgid "Every Weekday"
+msgstr ""
+
+msgid "Every Week"
+msgstr ""
+
+msgid "Every 2 Weeks"
+msgstr ""
+
+msgid "Every Month"
+msgstr ""
+
+msgid "Every Year"
+msgstr ""
+
+msgid "Custom…"
+msgstr ""
+
+msgid "last"
+msgstr ""
+
+msgid "second to last"
+msgstr ""
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every weekday"
+msgstr ""
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{rule}, until {date}"
+msgstr ""
+
+msgid "Show All"
+msgstr ""
+
+msgid "Add Calendar"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
+msgid "Subscribe to Calendar…"
+msgstr ""
+
+msgid "Import Events…"
+msgstr ""
+
+msgid "Add CalDAV Account…"
+msgstr ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Show Only This Calendar"
+msgstr ""
+
+msgid "Name and Color…"
+msgstr ""
+
+msgid "Color…"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Delete Calendar…"
+msgstr ""
+
+msgid "Go to today (T)"
+msgstr ""
+
+msgid "New Event (Ctrl+N)"
+msgstr ""
+
+msgid "Search Events (Ctrl+F)"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Search events"
+msgstr ""
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+msgid "New Event…"
+msgstr ""
+
+msgid "No Calendars"
+msgstr ""
+
+msgid "Calendars set up on this computer show here."
+msgstr ""
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hours"
+msgstr ""
+
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
+msgid "Show reminders"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Automatic leaves them to the desktop where it shows them."
 msgstr ""
 
 msgid "Welcome to Hylki, formerly {old}"
@@ -3812,9 +4438,6 @@ msgid "Nothing changes until you accept them."
 msgstr ""
 
 msgid "Reject"
-msgstr ""
-
-msgid "Accept"
 msgstr ""
 
 msgid "To:"
@@ -4148,6 +4771,12 @@ msgstr ""
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
 
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
 msgid "Show Original"
 msgstr ""
 
@@ -4224,9 +4853,6 @@ msgstr ""
 msgid "Import from Mail"
 msgstr ""
 
-msgid "Import"
-msgstr ""
-
 msgid "Import into"
 msgstr ""
 
@@ -4292,6 +4918,9 @@ msgid "Address book"
 msgstr ""
 
 msgid "Server"
+msgstr ""
+
+msgid "Its calendars show in Calendar."
 msgstr ""
 
 msgid "Sign-in"
@@ -4421,7 +5050,7 @@ msgstr[1] ""
 msgid "Connected to {name}"
 msgstr ""
 
-msgid "CardDAV Server"
+msgid "CalDAV and CardDAV Server"
 msgstr ""
 
 msgid ""
@@ -4435,8 +5064,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Use an app password with access to contacts, made in Fastmail under Settings "
-"→ Privacy & Security."
+"Use an app password with access to contacts and calendars, made in Fastmail "
+"under Settings → Privacy & Security."
 msgstr ""
 
 msgid "LDAP Directory"
@@ -4570,9 +5199,6 @@ msgstr ""
 msgid "Directory"
 msgstr ""
 
-msgid "Details"
-msgstr ""
-
 msgid "Members"
 msgstr ""
 
@@ -4647,9 +5273,6 @@ msgstr ""
 msgid "No birthday"
 msgstr ""
 
-msgid "Year"
-msgstr ""
-
 msgid "Change Photo…"
 msgstr ""
 
@@ -4678,9 +5301,6 @@ msgid "Move to Address Book…"
 msgstr ""
 
 msgid "Delete…"
-msgstr ""
-
-msgid "Edit"
 msgstr ""
 
 msgid "Open in GNOME Contacts"
@@ -5084,9 +5704,6 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
-msgid "Today"
-msgstr ""
-
 msgid "Customize Columns…"
 msgstr ""
 
@@ -5163,9 +5780,6 @@ msgstr ""
 msgid "In {folder}"
 msgstr ""
 
-msgid "Yesterday"
-msgstr ""
-
 msgid "Last 7 days"
 msgstr ""
 
@@ -5203,7 +5817,7 @@ msgstr ""
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
 msgid "Load"
@@ -5297,9 +5911,6 @@ msgid_plural "Repeats every {n} years"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Repeats"
-msgstr ""
-
 msgid "Somebody answered this invitation."
 msgstr ""
 
@@ -5356,13 +5967,7 @@ msgstr ""
 msgid "Tells the organizer you will be there"
 msgstr ""
 
-msgid "Maybe"
-msgstr ""
-
 msgid "Tells the organizer you might be there"
-msgstr ""
-
-msgid "Decline"
 msgstr ""
 
 msgid "Tells the organizer you will not be there"
@@ -5730,9 +6335,6 @@ msgstr ""
 msgid "OpenPGP keys"
 msgstr ""
 
-msgid "Could not import: {e}"
-msgstr ""
-
 msgid "Export Public Key"
 msgstr ""
 
@@ -5865,9 +6467,6 @@ msgid "24-hour (17:40)"
 msgstr ""
 
 msgid "Manually"
-msgstr ""
-
-msgid "Every minute"
 msgstr ""
 
 msgid "Every 5 minutes"
@@ -6126,9 +6725,6 @@ msgstr ""
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 
-msgid "Always"
-msgstr ""
-
 msgid "A year"
 msgstr ""
 
@@ -6208,6 +6804,9 @@ msgid "Save the tag?"
 msgstr ""
 
 msgid "Save the Address Book?"
+msgstr ""
+
+msgid "Save the CalDAV Account?"
 msgstr ""
 
 msgid "Save the Account?"
@@ -6705,6 +7304,12 @@ msgstr ""
 msgid "A count turns gray once you have looked at the folder."
 msgstr ""
 
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
 msgid "Shown only with more than one account."
 msgstr ""
 
@@ -6801,6 +7406,11 @@ msgstr ""
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
 msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
+msgstr ""
+
+msgid ""
 "address books CardDAV LDAP directory directories Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
 msgstr ""
@@ -6836,9 +7446,6 @@ msgid "Could not save the PDF: {error}"
 msgstr ""
 
 msgid "Filled in by Mail Merge"
-msgstr ""
-
-msgid "Custom…"
 msgstr ""
 
 msgid "Sans Serif"
@@ -6974,9 +7581,6 @@ msgid "Show or hide sub-folders"
 msgstr ""
 
 msgid "Mark Inbox as Read"
-msgstr ""
-
-msgid "Refresh"
 msgstr ""
 
 msgid "New Folder…"
@@ -7590,6 +8194,28 @@ msgstr ""
 msgid "runtime error: {e}"
 msgstr ""
 
+msgid "Cancelled: {subject}"
+msgstr ""
+
+msgid "Invitation: {subject}"
+msgstr ""
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Added to {calendar}"
+msgstr ""
+
+msgid "Could not add it to the calendar: {e}"
+msgstr ""
+
 msgid "No contacts were found in the selected files"
 msgstr ""
 
@@ -7968,6 +8594,81 @@ msgstr ""
 msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+msgid "Set up in Settings → Contacts"
+msgstr ""
+
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Accounts"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Style"
 msgstr ""
 
@@ -7999,6 +8700,9 @@ msgid "Compose in the main window"
 msgstr ""
 
 msgid "Off opens new messages in their own window."
+msgstr ""
+
+msgid "Keep compose windows above the main window"
 msgstr ""
 
 msgid "Reply and forward in the main window"
@@ -8086,6 +8790,9 @@ msgid "Undo after Discard"
 msgstr ""
 
 msgid "A notice offers the message back. Ctrl+Z works either way."
+msgstr ""
+
+msgid "Ask before sending without a subject"
 msgstr ""
 
 msgid "Request read receipts"
@@ -8413,7 +9120,7 @@ msgstr ""
 msgid "A GNOME-native email client built with Rust and libadwaita."
 msgstr ""
 
-msgid "Email;Mail;IMAP;"
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr ""
 
 msgid ""

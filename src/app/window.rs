@@ -1,7 +1,7 @@
 //! The main window: its size and breakpoints, and the app and window actions.
 
 use adw::prelude::*;
-use relm4::actions::{AccelsPlus, RelmAction, RelmActionGroup};
+use relm4::actions::{AccelsPlus, ActionGroupName, RelmAction, RelmActionGroup};
 use relm4::prelude::*;
 
 use crate::config;
@@ -77,25 +77,50 @@ pub(super) fn exit_now(
 
 const MIN_HEIGHT: i32 = 360;
 
-/// Keep the window's minimum width at what is on show (#624): the sidebar
-/// rail beside the panes at their floors, so the window tiles to half of a
-/// laptop screen. The panes' needs change as the toolbar
-/// folds, Focus Mode hides parts of a header or the gallery opens, and each
-/// of those draws a frame, so the floor is checked after every one: an
-/// unchanged measure comes from GTK's cache.
-fn follow_content_floor(root: &adw::ApplicationWindow, widgets: &AppModelWidgets) {
+/// Keep the phone layout's breakpoint at what is on show (#624, #728): the
+/// sidebar rail beside the panes at their floors. Narrower than that, the
+/// phone layout takes over, so the window itself goes down to a phone's
+/// width. The panes' needs change as the toolbar folds, Focus Mode hides
+/// parts of a header or the gallery opens, and each of those draws a
+/// frame, so the floor is checked after every one: an unchanged measure
+/// comes from GTK's cache. In the phone layout the panes measure as they
+/// are laid out there, so the breakpoint stays where it was last seen.
+fn follow_content_floor(
+    root: &adw::ApplicationWindow,
+    widgets: &AppModelWidgets,
+    phone: std::rc::Rc<std::cell::Cell<bool>>,
+    breakpoint: adw::Breakpoint,
+) {
+    use super::phone::{narrower_than, PHONE_HEIGHT, PHONE_WIDTH};
     let Some(content) = widgets.content_stack.parent() else {
         return;
     };
     let content = content.downgrade();
+    let stack = widgets.content_stack.downgrade();
+    let floor = std::rc::Rc::new(std::cell::Cell::new(0));
     let fit = move |win: &adw::ApplicationWindow| {
-        let Some(content) = content.upgrade() else {
+        let (Some(content), Some(stack)) = (content.upgrade(), stack.upgrade()) else {
             return;
         };
-        let width = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32
-            + content.measure(gtk::Orientation::Horizontal, -1).0;
-        if win.width_request() != width {
-            win.set_size_request(width, MIN_HEIGHT);
+        // Every page has a phone layout that fits PHONE_WIDTH (#728); one
+        // that comes out wider still holds the window to its own floor
+        // rather than be cut off at the edge.
+        let mut width = PHONE_WIDTH;
+        let height = if phone.get() {
+            if stack.visible_child_name().as_deref() != Some("mail") {
+                width = width.max(content.measure(gtk::Orientation::Horizontal, -1).0);
+            }
+            PHONE_HEIGHT
+        } else {
+            let wide = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32
+                + content.measure(gtk::Orientation::Horizontal, -1).0;
+            if floor.replace(wide) != wide {
+                breakpoint.set_condition(Some(&narrower_than(wide)));
+            }
+            MIN_HEIGHT
+        };
+        if win.width_request() != width || win.height_request() != height {
+            win.set_size_request(width, height);
         }
     };
     // Before the first frame too: the window opens at the floor.
@@ -114,6 +139,18 @@ fn follow_content_floor(root: &adw::ApplicationWindow, widgets: &AppModelWidgets
 }
 
 impl AppModel {
+    /// Hand the reader the window's trips into the background (#727), where
+    /// it ends its web process. Whatever hides the window counts: the close
+    /// button with Run in Background on, or the tray.
+    pub(super) fn release_reader_when_hidden(&self, root: &adw::ApplicationWindow) {
+        let reader = self.message_view.sender().clone();
+        root.connect_visible_notify(move |w| {
+            if !w.is_visible() {
+                reader.emit(crate::ui::message_view::MessageViewInput::Backgrounded);
+            }
+        });
+    }
+
     /// Restore the last window size + maximized state (Wayland can't restore
     /// position/monitor).
     pub(super) fn init_window_size(
@@ -136,19 +173,29 @@ impl AppModel {
         // tiled to half of a 1920px screen. With a breakpoint present the window
         // no longer derives its minimum size from its content, so it is given
         // one (see follow_content_floor).
-        follow_content_floor(root, widgets);
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
             adw::BreakpointConditionLengthType::MaxWidth,
             1094.0,
             adw::LengthUnit::Px,
         ));
-        {
+        // Narrower still, the phone layout (#728). Added last, it is the
+        // one that applies where both match, so either one passing says
+        // only that the window changed shape: which applies is asked then.
+        let phone = self.phone.breakpoint.clone();
+        for bp in [&narrow, &phone] {
             let s = sender.clone();
-            narrow.connect_apply(move |_| s.input(AppMsg::AutoRail(true)));
+            bp.connect_apply(move |_| s.input(AppMsg::WindowShape));
             let s = sender.clone();
-            narrow.connect_unapply(move |_| s.input(AppMsg::AutoRail(false)));
+            bp.connect_unapply(move |_| s.input(AppMsg::WindowShape));
         }
-        root.add_breakpoint(narrow);
+        let applied = self.phone.applied.clone();
+        phone.connect_apply(move |_| applied.set(true));
+        let applied = self.phone.applied.clone();
+        phone.connect_unapply(move |_| applied.set(false));
+        root.add_breakpoint(narrow.clone());
+        root.add_breakpoint(phone.clone());
+        let _ = self.phone.rail_breakpoint.set(narrow);
+        follow_content_floor(root, widgets, self.phone.applied.clone(), phone);
         {
             let s = sender.clone();
             let guard = self.peek_transition.clone();
@@ -229,6 +276,16 @@ impl AppModel {
                 &[accel],
             );
         }
+        // Ctrl+Shift+D shows or hides the calendar's day panel (#715).
+        let day_panel = gtk::gio::SimpleAction::new("day-panel", None);
+        let s = sender.clone();
+        day_panel.connect_activate(move |_, _| s.input(AppMsg::ToggleDayPanel));
+        app.add_action(&day_panel);
+        gtk::prelude::GtkApplicationExt::set_accels_for_action(
+            &app,
+            "app.day-panel",
+            &["<Ctrl><Shift>d"],
+        );
         // Ctrl+Shift+F switches Focus Mode on and off.
         gtk::prelude::GtkApplicationExt::set_accels_for_action(
             &app,
@@ -369,7 +426,11 @@ pub(super) fn install_window_actions(
         });
     }
     group.add_action(fullscreen);
-    group.register_for_widget(root);
+    // Known to the menus a phone shows as sheets, for Undo's grey and the
+    // Fullscreen tick.
+    let group = group.into_action_group();
+    root.insert_action_group(WindowActionGroup::NAME, Some(&group));
+    crate::ui::context_menu::register_actions(WindowActionGroup::NAME, &group);
 
     // A real accelerator rather than a key handler: GTK matches these before
     // the keystroke reaches whatever has focus, so Ctrl+? works while reading

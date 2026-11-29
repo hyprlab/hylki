@@ -126,6 +126,9 @@ pub(crate) struct AttachmentDrawer {
     /// The header is too narrow for the size slider, which then hides: a
     /// narrow reader would otherwise be pushed past the window's edge.
     narrow: bool,
+    /// The window is in the phone layout (#728): "Save All…" is an icon,
+    /// the header being too wide for a phone with its label.
+    phone: bool,
     /// Applies below the width the header needs with the slider showing.
     header_fold: Option<adw::Breakpoint>,
 }
@@ -215,6 +218,8 @@ pub(crate) enum AttachmentDrawerInput {
     SettleEmpty(u64),
     /// The header became too narrow for the size slider, or wide enough.
     SetNarrow(bool),
+    /// The window went into the phone layout, or out of it.
+    SetPhone(bool),
 }
 
 #[relm4::component(pub(crate))]
@@ -409,6 +414,19 @@ impl SimpleComponent for AttachmentDrawer {
                         set_valign: gtk::Align::Center,
                         // Matching the count's inset at the other end.
                         set_margin_end: 3,
+                        #[watch]
+                        set_visible: !model.phone,
+                        connect_clicked[sender] => move |_| {
+                            sender.input_sender().emit(AttachmentDrawerInput::SaveAll);
+                        },
+                    },
+                    gtk::Button {
+                        set_icon_name: "folder-download-symbolic",
+                        set_tooltip_text: Some(i18n("Save All…").as_str()),
+                        set_valign: gtk::Align::Center,
+                        set_margin_end: 3,
+                        #[watch]
+                        set_visible: model.phone,
                         connect_clicked[sender] => move |_| {
                             sender.input_sender().emit(AttachmentDrawerInput::SaveAll);
                         },
@@ -486,6 +504,7 @@ impl SimpleComponent for AttachmentDrawer {
             drawer_body: None,
             empty_gen: 0,
             narrow: false,
+            phone: false,
             header_fold: None,
         };
 
@@ -537,6 +556,7 @@ impl SimpleComponent for AttachmentDrawer {
             }
             AttachmentDrawerInput::SetItems(items) => self.set_items(items, &sender),
             AttachmentDrawerInput::SetNarrow(narrow) => self.narrow = narrow,
+            AttachmentDrawerInput::SetPhone(phone) => self.phone = phone,
             AttachmentDrawerInput::SettleEmpty(gen) => {
                 if gen == self.empty_gen {
                     self.apply_items(Vec::new(), &sender);

@@ -76,6 +76,9 @@ impl AppModel {
             | AppMsg::NotifyCount(..)
             | AppMsg::ToggleNotifications
             | AppMsg::StatusBarShown(..)) => self.on_notifications(msg, sender),
+            msg @ (AppMsg::ShowCalendar | AppMsg::Calendar(..) | AppMsg::ToggleDayPanel) => {
+                self.on_calendar(msg, sender)
+            }
             msg @ (AppMsg::ShowAttachments
             | AppMsg::GalleryFetch { .. }
             | AppMsg::AttachmentsScanned { .. }
@@ -99,6 +102,8 @@ impl AppModel {
             | AppMsg::ToggleSidebar
             | AppMsg::SidebarPeekDismissed
             | AppMsg::SidebarHoverEnter) => self.on_sidebar_peek(msg),
+            AppMsg::WindowShape => self.on_window_shape(),
+            AppMsg::PhonePage { reading } => self.set_phone_page(reading),
             msg @ (AppMsg::SidebarContext(..)
             | AppMsg::DropMoveMessages { .. }
             | AppMsg::CreateFolder { .. }
@@ -316,6 +321,7 @@ impl AppModel {
             | AppMsg::DeleteDraft { .. }
             | AppMsg::DraftSaved { .. }) => self.on_drafts(msg, sender),
             msg @ (AppMsg::ShowSettingsPage(..)
+            | AppMsg::AddCalendarAccount
             | AppMsg::OpenSettings
             | AppMsg::SettingsPageShown(..)
             | AppMsg::OpenPreferences
@@ -444,6 +450,7 @@ impl AppModel {
             | PrefOutput::SetRememberSidebar(..)
             | PrefOutput::SetRememberRail(..)
             | PrefOutput::SetSeenCounts(..)
+            | PrefOutput::SetMessageTotals(..)
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
@@ -551,12 +558,17 @@ impl AppModel {
             | PrefOutput::SetListColumns(..)
             | PrefOutput::SetPreviewLines(..)
             | PrefOutput::SetAttachmentsRow(..)
+            | PrefOutput::SetCalendarRow(..)
+            | PrefOutput::SetCalendarPrefs(..)
+            | PrefOutput::CalendarAccountsChanged
+            | PrefOutput::SetCalendarsHidden(..)
             | PrefOutput::ResetColumnWidths
             | PrefOutput::SetSwipeEnabled(..)
             | PrefOutput::SetHoverActions(..)
             | PrefOutput::SetSwipeReversed(..)
             | PrefOutput::SetSwipeSensitivity(..)) => self.on_prefs_list_pref(pref, sender),
             pref @ (PrefOutput::SetComposeInline(..)
+            | PrefOutput::SetComposeWindowAbove(..)
             | PrefOutput::SetReplyInline(..)
             | PrefOutput::SetReplyFields(..)
             | PrefOutput::SetFilesPrefs(..)
@@ -582,6 +594,7 @@ impl AppModel {
             | PrefOutput::SetAttachmentKeywords(..)
             | PrefOutput::SetUndoSend(..)
             | PrefOutput::SetDiscardNotice(..)
+            | PrefOutput::SetAskEmptySubject(..)
             | PrefOutput::SetRequestReceipts(..)
             | PrefOutput::SetReturnedReceipts(..)) => self.on_prefs_compose_pref(pref),
             pref @ PrefOutput::SetAssistantPolicy(..) => self.on_assistant_pref(pref, sender),

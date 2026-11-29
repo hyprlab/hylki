@@ -282,6 +282,10 @@ pub(super) fn stage_compose_undo(sender: &ComponentSender<AppModel>) {
         // which is the state the entries are actually read in.
         input_after(sender, 16, AppMsg::ShowcaseBurger);
     }
+    // HYLKI_SHOWCASE_BURGER=1: the main menu alone, open at 5 s.
+    if std::env::var_os("HYLKI_SHOWCASE_BURGER").is_some() {
+        input_after(sender, 5, AppMsg::ShowcaseBurger);
+    }
 }
 
 /// HYLKI_SHOWCASE_FILES=/a:/b hands those files in at 4 s,

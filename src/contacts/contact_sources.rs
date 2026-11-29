@@ -244,8 +244,10 @@ pub(crate) enum Origin {
     Evolution,
 }
 
-/// The mark of a GNOME Online Accounts provider.
-fn online_mark(provider_type: &str, host: &str) -> &'static str {
+/// The mark of a GNOME Online Accounts provider. Its Nextcloud and WebDAV
+/// accounts write the same sources, to the same kind of server: only GOA's
+/// provider type tells them apart. GNOME connects to iCloud over WebDAV.
+pub(crate) fn online_mark(provider_type: &str, host: &str) -> &'static str {
     match provider_type {
         "google" => "gmail",
         "ms_graph" | "exchange" | "windows_live" => "outlook",
@@ -253,12 +255,13 @@ fn online_mark(provider_type: &str, host: &str) -> &'static str {
         // GOA not answering: the books' server says who it is.
         _ if host.ends_with("googleapis.com") => "gmail",
         _ if host.contains("icloud.com") => "icloud",
+        "webdav" => "dav",
         _ => "x-office-address-book-symbolic",
     }
 }
 
 /// The mark of a CardDAV account, by its server.
-fn carddav_mark(url: &str) -> &'static str {
+pub(crate) fn carddav_mark(url: &str) -> &'static str {
     let host = crate::contacts::carddav::parse_url(url)
         .map(|u| u.host.to_ascii_lowercase())
         .unwrap_or_default();
@@ -269,7 +272,7 @@ fn carddav_mark(url: &str) -> &'static str {
     } else if host.ends_with("yahoo.com") {
         "yahoo"
     } else {
-        "folder-remote-symbolic"
+        "dav"
     }
 }
 
@@ -347,6 +350,8 @@ fn list_own() -> Vec<Source> {
         crate::contacts::carddav::list()
             .unwrap_or_default()
             .into_iter()
+            // Those kept for their calendars alone are Settings → Calendars'.
+            .filter(|a| a.contacts)
             .map(|a| (a.uid.clone(), a))
             .collect();
 
@@ -655,13 +660,19 @@ fn ldap_sources(off: &HashSet<String>) -> Vec<Source> {
         .collect()
 }
 
-/// Whether Hylki made this collection: Evolution's carry keys Hylki never
-/// writes, and nothing else tells them apart. Hylki's ask for address books
-/// only, with no calendar or mail address.
+/// Whether Hylki made this collection: nothing in it says so, but Hylki's
+/// keep no mail, and keep calendars off or at the server Hylki picks for
+/// them (#715), where Evolution's are where it found them.
 fn is_hylki_made(data: &str) -> bool {
     crate::desktop::platform::keyfile(data).is_some_and(|kf| {
-        kf.boolean("Collection", "CalendarEnabled").ok() == Some(false)
-            && kf.boolean("Collection", "MailEnabled").ok() == Some(false)
+        let get = |key: &str| {
+            kf.string("Collection", key)
+                .map(|s| s.to_string())
+                .unwrap_or_default()
+        };
+        let calendars_ours = kf.boolean("Collection", "CalendarEnabled").ok() == Some(false)
+            || get("CalendarUrl") == crate::contacts::carddav::calendar_server(&get("ContactsUrl"));
+        kf.boolean("Collection", "MailEnabled").ok() == Some(false) && calendars_ours
     })
 }
 
@@ -690,6 +701,21 @@ pub(crate) fn switch_source(source: &Source, on: bool) -> Result<(), String> {
 mod tests {
     use super::{book_used, group_of, THIS_COMPUTER};
     use std::collections::{HashMap, HashSet};
+
+    #[test]
+    fn hylki_knows_its_own_carddav_accounts_with_calendars_on_or_off() {
+        use crate::contacts::carddav::{parse_url, Account};
+        let mut a = Account::empty();
+        a.url = "https://contacts.icloud.com".into();
+        a.user = "ann".into();
+        let url = parse_url(&a.url).unwrap();
+        assert!(super::is_hylki_made(&a.to_source(&url)));
+        a.calendars = false;
+        assert!(super::is_hylki_made(&a.to_source(&url)));
+        let evolution = "[Collection]\nBackendName=webdav\nMailEnabled=false\nCalendarEnabled=true\n\
+                         ContactsUrl=https://dav.example.org/\nCalendarUrl=https://dav.example.org/cal/\n";
+        assert!(!super::is_hylki_made(evolution));
+    }
 
     /// contacts.toml as written: the switched-off IDs, then the names.
     #[test]

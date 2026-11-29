@@ -110,34 +110,48 @@ impl Component for MessageView {
                     #[watch]
                     set_reveal_child: model.blocked && model.show_banner && model.source.is_none(),
 
+                    // On a phone the buttons go under the words, in a row of
+                    // their own (`narrow_remote_alert`), so the bar stays
+                    // short and never wraps the words to three lines (#728).
+                    #[name = "remote_box"]
                     gtk::Box {
                         add_css_class: "remote-alert",
                         set_spacing: 8,
 
-                        gtk::Image { set_icon_name: Some("security-high-symbolic") },
-                        gtk::Label {
-                            set_label: &i18n("Remote content (images, trackers) is blocked to protect your privacy."),
+                        gtk::Box {
+                            set_spacing: 8,
                             set_hexpand: true,
-                            set_halign: gtk::Align::Start,
-                            set_wrap: true,
-                            // Ask for the full single-line width and wrap only
-                            // when the pane really is too narrow — without this
-                            // a wrapping label requests minimal width and folds
-                            // to two lines even with room to spare.
-                            set_natural_wrap_mode: gtk::NaturalWrapMode::None,
-                            set_xalign: 0.0,
+
+                            gtk::Image { set_icon_name: Some("security-high-symbolic") },
+                            gtk::Label {
+                                set_label: &i18n("Remote content is blocked to protect your privacy."),
+                                set_hexpand: true,
+                                set_halign: gtk::Align::Start,
+                                set_wrap: true,
+                                // Ask for the full single-line width and wrap
+                                // only when the pane really is too narrow:
+                                // without this a wrapping label requests
+                                // minimal width and folds to two lines even
+                                // with room to spare.
+                                set_natural_wrap_mode: gtk::NaturalWrapMode::None,
+                                set_xalign: 0.0,
+                            },
                         },
-                        gtk::Button {
-                            set_label: &i18n("Load"),
+                        #[name = "remote_buttons"]
+                        gtk::Box {
+                            set_spacing: 8,
                             set_valign: gtk::Align::Center,
-                            connect_clicked => MessageViewInput::LoadRemoteOnce,
-                        },
-                        gtk::Button {
-                            set_label: &i18n("Always Allow Sender"),
-                            set_valign: gtk::Align::Center,
-                            #[watch]
-                            set_tooltip_text: model.current.as_ref().map(|m| m.from_addr.as_str()),
-                            connect_clicked => MessageViewInput::AllowSenderAlways,
+
+                            gtk::Button {
+                                set_label: &i18n("Load"),
+                                connect_clicked => MessageViewInput::LoadRemoteOnce,
+                            },
+                            gtk::Button {
+                                set_label: &i18n("Always Allow Sender"),
+                                #[watch]
+                                set_tooltip_text: model.current.as_ref().map(|m| m.from_addr.as_str()),
+                                connect_clicked => MessageViewInput::AllowSenderAlways,
+                            },
                         },
                     },
                 },
@@ -441,6 +455,7 @@ impl Component for MessageView {
             widgets.remote_alert.clone().upcast(),
         ));
         model.loading_page = Some(widgets.loading_page.clone());
+        narrow_remote_alert(&widgets.remote_box, &widgets.remote_buttons);
         model.account_chip = Some(widgets.account_chip.clone());
         model.cover = Some(widgets.body_stack.clone());
         model.apply_webview_bg(model.effective_dark());
@@ -517,6 +532,7 @@ impl Component for MessageView {
                 folded,
             } => self.on_folded(account_id, id, folded),
             MessageViewInput::Mapped => self.on_mapped(),
+            MessageViewInput::Backgrounded => self.on_backgrounded(),
             MessageViewInput::SetChecked {
                 count,
                 conversations,
@@ -731,4 +747,43 @@ impl Component for MessageView {
             }
         }
     }
+}
+
+/// The remote content bar in two rows on a phone: the words, then the
+/// buttons, lined up under the words. Read from the window's class, which
+/// the phone layout sets, so a message's own window keeps one row.
+fn narrow_remote_alert(bar: &gtk::Box, buttons: &gtk::Box) {
+    let lay_out = {
+        let (bar, buttons) = (bar.clone(), buttons.clone());
+        move |phone: bool| {
+            if phone == bar.has_css_class("narrow") {
+                return;
+            }
+            let (along, spacing, halign, indent) = if phone {
+                // The shield's 18 pixels and the gap after it.
+                (gtk::Orientation::Vertical, 4, gtk::Align::Start, 26)
+            } else {
+                (gtk::Orientation::Horizontal, 8, gtk::Align::Fill, 0)
+            };
+            bar.set_orientation(along);
+            bar.set_spacing(spacing);
+            buttons.set_halign(halign);
+            buttons.set_margin_start(indent);
+            if phone {
+                bar.add_css_class("narrow");
+            } else {
+                bar.remove_css_class("narrow");
+            }
+        }
+    };
+    bar.connect_realize(move |bar| {
+        let Some(root) = bar.root() else {
+            return;
+        };
+        lay_out(crate::ui::context_menu::sheet_wanted(bar));
+        let lay_out = lay_out.clone();
+        root.connect_notify_local(Some("css-classes"), move |root, _| {
+            lay_out(root.has_css_class(crate::ui::context_menu::PHONE_CLASS));
+        });
+    });
 }

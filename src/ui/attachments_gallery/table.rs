@@ -19,6 +19,7 @@ pub(super) fn build_row(
     index: usize,
     item: &GalleryItem,
     deleting: bool,
+    phone: bool,
     sender: &ComponentSender<AttachmentsGallery>,
 ) -> gtk::ListBoxRow {
     let line = gtk::Box::new(gtk::Orientation::Horizontal, 10);
@@ -58,6 +59,8 @@ pub(super) fn build_row(
     sender_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
     sender_label.set_max_width_chars(1);
     line.append(&sender_label);
+    // A phone keeps the name and the size (#728), as the header does.
+    sender_label.set_visible(!phone);
 
     // Every fixed-width cell is clipped to its column (the width request is
     // the floor, the one-char max the ceiling): a value wider than its
@@ -81,9 +84,11 @@ pub(super) fn build_row(
         ext.to_ascii_uppercase()
     };
     let kind = fixed(&kind_text, 90, 0.0);
+    kind.set_visible(!phone);
     line.append(&kind);
 
     let date = fixed(&date_text(item.timestamp), 110, 0.0);
+    date.set_visible(!phone);
     line.append(&date);
 
     let size = fixed(&item.human_size(), 90, 1.0);

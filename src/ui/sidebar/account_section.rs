@@ -7,7 +7,7 @@ use super::tree::{hidden_by_collapse, is_main_row, nests_in_inbox, path_is_under
 use super::types::chevron_icon;
 use super::widgets::{
     account_gravatar, build_folder_row, filter_icon, fold_on_double_click, heading_chevron,
-    section_heading, with_unread_overlay, wrap_row_in_revealer, ROW_LEFT_INSET,
+    section_heading, with_unread_overlay, wrap_row_in_revealer, FolderRow, ROW_LEFT_INSET,
 };
 use super::*;
 
@@ -237,6 +237,11 @@ impl Sidebar {
             // not light up as if it did: only the chevron shows a hover.
             header.add_css_class("fold-chevron-only");
         }
+        if self.account_click_folds && !self.collapsed {
+            // The whole header lights up for the click, so the chevron
+            // inside it lighting up as well reads as a second target.
+            header.add_css_class("fold-whole-header");
+        }
         if self.account_click_folds {
             // By choice: a click anywhere opens or folds the account.
             let s = sender.input_sender().clone();
@@ -363,7 +368,7 @@ impl Sidebar {
             } else {
                 0
             };
-            let (row, badge) = build_folder_row(
+            let FolderRow { row, badge, total } = build_folder_row(
                 folder,
                 self.collapsed,
                 depth,
@@ -371,6 +376,7 @@ impl Sidebar {
                 self.chevrons_left,
                 icon,
                 &section.hierarchy,
+                self.message_totals,
             );
             if has_children {
                 if let Some(lead) = &lead {
@@ -406,6 +412,9 @@ impl Sidebar {
             list.append(&row);
             if let Some(badge) = badge {
                 self.folder_badges.insert((id, folder.id), badge);
+            }
+            if let Some(total) = total {
+                self.keep_total(id, folder.id, total);
             }
         }
         self.main_folders
@@ -454,7 +463,7 @@ impl Sidebar {
                 } else {
                     Some(self.tree_lead(id, folder, has_children, collapsed_nodes, sender))
                 };
-                let (row, badge) = build_folder_row(
+                let FolderRow { row, badge, total } = build_folder_row(
                     folder,
                     self.collapsed,
                     depth,
@@ -462,6 +471,7 @@ impl Sidebar {
                     self.chevrons_left,
                     filter_icon(section, folder),
                     &section.hierarchy,
+                    self.message_totals,
                 );
                 if inert {
                     row.set_selectable(false);
@@ -496,6 +506,9 @@ impl Sidebar {
                 custom_list.append(&row);
                 if let Some(badge) = badge {
                     self.folder_badges.insert((id, folder.id), badge);
+                }
+                if let Some(total) = total {
+                    self.keep_total(id, folder.id, total);
                 }
             }
             self.custom_folders

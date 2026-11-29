@@ -337,7 +337,7 @@ impl AppModel {
     /// room.
     fn right_group_folded(&self) -> bool {
         let (collapsed, compact) = self.toolbar_fold();
-        self.toolbar_fold_right || collapsed || compact
+        self.toolbar_fold_right || collapsed || compact || self.toolbar_in_bar()
     }
 
     /// Pack the header's action buttons in the saved order: the left group
@@ -351,6 +351,11 @@ impl AppModel {
         else {
             return;
         };
+        if self.toolbar_in_bar() {
+            self.layout_phone_bar(header, tb);
+            self.refresh_reader_breakpoint();
+            return;
+        }
         if self.toolbar_in_list() {
             self.layout_list_tools(tb);
             self.refresh_reader_breakpoint();
@@ -361,10 +366,13 @@ impl AppModel {
         if !overflow.is_ancestor(header) {
             detach(&overflow);
             header.pack_end(&overflow);
-            for r in &tb.outbox {
-                detach(r.upcast_ref());
-                header.pack_start(r);
-            }
+        }
+        // The phone layout's back button leads, then the Outbox's buttons.
+        self.lead_with_back(header);
+        for r in &tb.outbox {
+            detach(r.upcast_ref());
+            r.set_halign(gtk::Align::Fill);
+            header.pack_start(r);
         }
         for (_, w) in &tb.buttons {
             detach(w);
@@ -378,6 +386,7 @@ impl AppModel {
         // right, which is what an end-packed group needs.
         for item in &self.reader_toolbar.left {
             if let Some(w) = find(*item) {
+                w.set_halign(gtk::Align::Fill);
                 if let Some(r) = w.downcast_ref::<gtk::Revealer>() {
                     r.set_transition_type(gtk::RevealerTransitionType::SlideRight);
                 }
@@ -469,8 +478,10 @@ impl AppModel {
             &tb.list_header
         };
         let (collapsed, compact) = self.toolbar_fold();
-        // Hidden in the list header, the row would measure too short.
+        // Hidden in the list header, the row would measure too short; in
+        // the phone layout's bar, there is no row in the header to fold.
         if compact
+            || self.toolbar_in_bar()
             || (self.toolbar_in_list() && self.many_selected())
             || self.reader_compose.is_some()
             || self.showing_outbox
@@ -783,7 +794,7 @@ pub(super) fn detach(w: &gtk::Widget) {
     };
     if let Some(tools) = parent
         .downcast_ref::<gtk::Box>()
-        .filter(|b| b.has_css_class("list-tools"))
+        .filter(|b| b.has_css_class("list-tools") || b.has_css_class("phone-bar"))
     {
         tools.remove(w);
     } else if let Some(header) = parent

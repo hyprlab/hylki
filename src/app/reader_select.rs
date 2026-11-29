@@ -62,6 +62,7 @@ impl AppModel {
     pub(super) fn on_reader_select(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
             AppMsg::OpenedByKey { already_open } => {
+                self.set_phone_page(true);
                 // A draft selected opens in the reader's editor, at once or
                 // once its bytes come: o and Enter take the keyboard there.
                 self.draft_keeps_list = None;

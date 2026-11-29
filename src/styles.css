@@ -111,6 +111,14 @@ row.compose-row .compose-caret:active {
   background-image: none;
 }
 
+/* With it on, the header is the one target: its chevron takes no hover or
+   press highlight of its own. */
+.account-header.fold-whole-header .chevron-btn:hover,
+.account-header.fold-whole-header .chevron-btn:active {
+  background-color: transparent;
+  background-image: none;
+}
+
 /* Icon-only rail: tighten horizontal padding/margin so pills/icons fit a narrow column. */
 .rail-collapsed .account-header {
   padding-left: 4px;
@@ -335,8 +343,8 @@ headerbar.rail-header {
 
 /* The tile that marks an account by protocol when it has no provider's
    logo (brand::mark). Fixed colors, as a provider's logo has: the IMAP blue,
-   the POP3 red and the deeper JMAP red take white text, the OAuth yellow
-   dark text, which white would not read on. */
+   the POP3 red, the deeper JMAP red and the WebDAV teal take white text, the
+   OAuth yellow dark text, which white would not read on. */
 .protocol-pill {
   font-size: 0.72em;
   font-weight: 800;
@@ -362,6 +370,11 @@ headerbar.rail-header {
 
 .protocol-pill.jmap {
   background-color: #c01c28;
+  color: #ffffff;
+}
+
+.protocol-pill.webdav {
+  background-color: #0e7c86;
   color: #ffffff;
 }
 
@@ -759,6 +772,18 @@ flowbox.attach-flow > flowboxchild {
   padding: 1px 5px 0;
   font-size: 0.8em;
   font-weight: 700;
+}
+
+/* A folder's message total (#720), after its unread chip: the chip's size,
+   without its weight, so the unread number stays the one that stands out.
+   The row's 12px spacing would part the two too far. */
+.folder-row label.folder-total {
+  font-size: 0.8em;
+  margin-left: -6px;
+}
+.folder-row label.folder-total:dir(rtl) {
+  margin-left: 0;
+  margin-right: -6px;
 }
 
 /* "Highlight only new unread mail" (#343): a count already looked at. */
@@ -1665,6 +1690,19 @@ headerbar box.list-tools.compact button {
 }
 .remote-alert:dir(rtl) {
   padding: 3px 14px 3px 10px;
+}
+/* Two rows in a narrow reader (#728): the words, then the buttons under
+   them, kept short so the bar takes as little of a phone's height as it can. */
+.remote-alert.narrow {
+  padding: 8px 12px 8px 14px;
+}
+.remote-alert.narrow:dir(rtl) {
+  padding: 8px 14px 8px 12px;
+}
+.remote-alert.narrow button {
+  min-height: 26px;
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
 
 /* Source mode in the reader (#658): the remote alert's bar, with a plain
@@ -2805,4 +2843,103 @@ scrolledwindow.merge-dialog-scroll {
 }
 .hover-preview-chip:hover {
   background: alpha(currentColor, 0.1);
+}
+
+/* The Calendar (#715). The views draw themselves; these are the parts
+   around them. */
+.calendar-title-row {
+  padding: 2px 18px 8px 18px;
+}
+.calendar-title {
+  font-size: 1.6em;
+  font-weight: 800;
+}
+.calendar-popover-row > checkbutton {
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.calendar-popover-row > checkbutton:hover {
+  background-color: alpha(currentColor, 0.07);
+}
+.calendar-popover-more {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  opacity: 0.55;
+}
+.calendar-popover-row:hover .calendar-popover-more {
+  opacity: 1;
+}
+.calendar-popover-footer {
+  padding: 4px;
+}
+.calendar-agenda {
+  background: none;
+}
+.calendar-agenda > row {
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.calendar-agenda > row.calendar-agenda-day {
+  padding: 16px 10px 4px 10px;
+  border-radius: 0;
+}
+.calendar-agenda > row.calendar-agenda-day:not(:first-child) {
+  border-top: 1px solid alpha(currentColor, 0.08);
+  margin-top: 6px;
+}
+.calendar-inspector {
+  padding: 6px 4px 2px 4px;
+}
+.calendar-notes {
+  background: alpha(currentColor, 0.04);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.calendar-weekday-toggle {
+  min-width: 30px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.calendar-swatch {
+  padding: 4px;
+  min-width: 0;
+  min-height: 0;
+}
+.calendar-swatch:checked {
+  background: none;
+  box-shadow: 0 0 0 2px @accent_color;
+}
+/* The calendar's day panel on the window's right (#715). */
+.calendar-day-panel-heading {
+  padding: 10px 14px 2px 14px;
+}
+/* The day panel's left edge, a drag handle: wider than the line drawn on
+   it, so it is easy to catch. */
+.calendar-day-panel-edge {
+  padding: 0 4px 0 2px;
+}
+
+/* The list's sort and filter as a sheet on a phone (#728): its columns one
+   above the next, with rows a finger can find. */
+.filter-sheet .sort-filter-popover {
+  padding: 16px 12px 12px;
+}
+.filter-sheet .sort-filter-column > checkbutton {
+  padding: 10px 8px;
+}
+.filter-sheet .sort-filter-popover > separator {
+  margin: 6px 8px;
+}
+/* A submenu page's header in a menu sheet, clear of the drag handle: as
+   far below it as the handle is from the sheet's top edge. */
+.menu-sheet-header {
+  padding-top: 19px;
+}
+/* A popover's content in a phone's sheet (#728): rows a finger can hit. */
+.popover-sheet checkbutton {
+  padding: 10px 8px;
+}
+.popover-sheet .context-menu-item {
+  min-height: 44px;
 }

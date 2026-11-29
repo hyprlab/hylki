@@ -42,6 +42,8 @@ impl AppModel {
     /// Close the floating sidebar overlay if it is open — navigation picked in
     /// it is done with it (mirrors how GNOME's own adaptive sidebars behave).
     pub(super) fn close_sidebar_peek(&mut self) {
+        // The phone layout shows the list of what was picked.
+        self.phone.reading = false;
         if self.sidebar_peek {
             self.rail_active = true;
             self.set_sidebar_peek(false, true);
@@ -290,6 +292,14 @@ impl AppModel {
             self.auto_rail,
             self.rail_active
         );
+        // The phone layout has no docked sidebar: the button opens and
+        // closes the drawer.
+        if self.phone.on {
+            let open = !self.sidebar_peek;
+            self.rail_active = !open;
+            self.set_sidebar_peek(open, true);
+            return;
+        }
         // Self-healing: with no peek open, the split should always be
         // un-collapsed and showing (rail or side-by-side). If it ended
         // hidden — a lost race in the peek machinery left users with no

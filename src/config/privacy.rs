@@ -234,6 +234,9 @@ pub(crate) struct PrivacyFile {
     /// gallery of every account's attachments).
     #[serde(default = "default_on")]
     pub(crate) show_attachments: bool,
+    /// Whether the sidebar's pinned footer shows the "Calendar" row (#715).
+    #[serde(default = "default_on")]
+    pub(crate) show_calendar: bool,
     /// Whether the combined Accounts & Preferences window opens showing the
     /// Accounts view instead of Preferences (the default).
     #[serde(default)]
@@ -264,6 +267,10 @@ pub(crate) struct PrivacyFile {
     /// reply) rather than in its own window.
     #[serde(default = "default_on")]
     pub(crate) compose_inline: bool,
+    /// A compose window stays above the main window, as a transient window
+    /// does (#729). Off, it stacks like any other window.
+    #[serde(default = "default_on")]
+    pub(crate) compose_window_above: bool,
     /// Whether Reply, Reply All and Forward open in the reading pane (#86)
     /// rather than in a window of their own (#295).
     #[serde(default = "default_on")]
@@ -360,6 +367,9 @@ pub(crate) struct PrivacyFile {
     /// it is still taken back with Undo in the main menu or Ctrl+Z.
     #[serde(default)]
     pub(crate) discard_notice: bool,
+    /// Send asks first when the subject is empty (#726).
+    #[serde(default = "default_on")]
+    pub(crate) ask_empty_subject: bool,
     /// The words, comma-separated, that make Send ask when nothing is
     /// attached. Empty never asks. Absent is the default list, left out of
     /// the file so that a list grown in a later version reaches it.
@@ -393,6 +403,10 @@ pub(crate) struct PrivacyFile {
     /// default.
     #[serde(default)]
     pub(crate) seen_counts: bool,
+    /// Each folder's message total beside its unread count (#720). Off
+    /// by default.
+    #[serde(default)]
+    pub(crate) message_totals: bool,
     /// Icon rail: the sections folded up by themselves when the sidebar
     /// collapses, one switch each.
     #[serde(default)]
@@ -783,6 +797,7 @@ impl Default for PrivacyFile {
             notification_content: true,
             notification_buttons: default_notification_buttons(),
             show_attachments: true,
+            show_calendar: true,
             settings_open_accounts: false,
             swipe_enabled: true,
             hover_actions: true,
@@ -790,6 +805,7 @@ impl Default for PrivacyFile {
             swipe_reversed: false,
             swipe_sensitivity: default_swipe_sensitivity(),
             compose_inline: true,
+            compose_window_above: true,
             reply_inline: true,
             reply_fields: false,
             compose_default_from: String::new(),
@@ -811,6 +827,7 @@ impl Default for PrivacyFile {
             reply_header: String::new(),
             undo_send_secs: default_undo_send_secs(),
             discard_notice: false,
+            ask_empty_subject: true,
             attachment_keywords: None,
             spellcheck: true,
             spellcheck_langs: String::new(),
@@ -819,6 +836,7 @@ impl Default for PrivacyFile {
             remember_rail: true,
             rail_dots: true,
             seen_counts: false,
+            message_totals: false,
             rail_fold: RailFold::default(),
             app_theme: AppTheme::default(),
             text_scale: default_text_scale(),

@@ -102,8 +102,17 @@ impl AppModel {
         {
             self.reading_pane_action.set_state(&key.to_variant());
         }
-        let was = self.reading_pane;
+        let was = self.pane();
         if !pref!(self.reading_pane = pane) {
+            return;
+        }
+        self.repane(was);
+    }
+
+    /// Lay the panes out again for the reading pane now in effect, which
+    /// was `was`: the setting changed, or the phone layout came or went.
+    pub(super) fn repane(&mut self, was: config::ReadingPane) {
+        if was == self.pane() {
             return;
         }
         // Only the reader beside the list writes in it: an inline reply is
@@ -139,32 +148,32 @@ impl AppModel {
 
     /// Whether the reader is there at all.
     pub(super) fn reader_shown(&self) -> bool {
-        self.reading_pane != config::ReadingPane::Off
+        self.pane() != config::ReadingPane::Off
     }
 
     /// Whether the toolbar is in the list's header, at the top of the
     /// window: with the reader off. Below the list, it stays on the reader.
     pub(super) fn toolbar_in_list(&self) -> bool {
-        self.reading_pane == config::ReadingPane::Off
+        self.pane() == config::ReadingPane::Off
     }
 
     /// Whether the window's controls are in the list's header: with the
     /// reader below the list or off, the list's header is the window's top.
     pub(super) fn controls_in_list(&self) -> bool {
-        self.reading_pane != config::ReadingPane::Right
+        self.pane() != config::ReadingPane::Right
     }
 
     /// Turn the split for where the reader sits, at the list's remembered
-    /// width or height. Below, the attachment drawer starts folded: the
-    /// pane is short.
+    /// width or height. Below, and on a phone, the attachment drawer starts
+    /// folded: the pane is short.
     pub(super) fn place_reader(&self) {
-        let below = self.reading_pane == config::ReadingPane::Below;
+        let below = self.pane() == config::ReadingPane::Below;
         self.mail_split.set_orientation(if below {
             gtk::Orientation::Vertical
         } else {
             gtk::Orientation::Horizontal
         });
-        if below {
+        if below || self.phone.on {
             self.attachment_drawer.emit(AttachmentDrawerInput::Fold);
         }
     }

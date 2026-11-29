@@ -114,6 +114,7 @@ impl AppModel {
             reply_header: self.reply_header.clone(),
             undo_send_secs: self.undo_send_secs,
             discard_notice: self.discard_notice,
+            ask_empty_subject: self.ask_empty_subject,
             attachment_keywords: self
                 .attachment_keywords
                 .clone()
@@ -123,6 +124,7 @@ impl AppModel {
             notify_receipts: self.notify_receipts,
             notification_buttons: self.notification_buttons,
             show_attachments: self.show_attachments,
+            show_calendar: self.show_calendar,
             show_unified: self.show_unified_pref,
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,
@@ -145,6 +147,7 @@ impl AppModel {
             remember_rail: self.remember_rail,
             rail_dots: self.rail_dots,
             seen_counts: self.seen_counts,
+            message_totals: self.message_totals,
             rail_fold: self.rail_fold,
             reader_toolbar: self.reader_toolbar.clone(),
             focus: self.focus,
@@ -154,6 +157,7 @@ impl AppModel {
             swipe_reversed: self.swipe_reversed,
             swipe_sensitivity: self.swipe_sensitivity,
             compose_inline: self.compose_inline,
+            compose_window_above: self.compose_window_above,
             reply_inline: self.reply_inline,
             reply_fields: self.reply_fields,
             files: self.files_prefs,
@@ -484,6 +488,12 @@ impl AppModel {
         }
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetLoneAccount(self.accounts.len() == 1));
+            if !p.widget().is_visible() {
+                p.widget().set_default_size(
+                    self.settings_width(),
+                    if self.phone.on { self.window.height() } else { 848 },
+                );
+            }
             p.widget().present();
         }
         if add_new {
@@ -506,6 +516,17 @@ impl AppModel {
                     gtk::glib::ControlFlow::Break
                 });
             }
+        }
+    }
+
+    /// The width Settings opens at: its own, or the main window's while that
+    /// is in the phone layout (#728), so a narrow window on a desktop shows
+    /// Settings as a phone, where every window fills the screen, would.
+    fn settings_width(&self) -> i32 {
+        if self.phone.on {
+            self.window.width()
+        } else {
+            920
         }
     }
 
@@ -535,6 +556,12 @@ impl AppModel {
             AppMsg::ShowSettingsPage(id) => {
                 if let Some(p) = &self.prefs {
                     p.emit(PrefInput::ShowPageById(id));
+                }
+            }
+            AppMsg::AddCalendarAccount => {
+                if let Some(p) = &self.prefs {
+                    p.emit(PrefInput::ShowPageById("calendar".into()));
+                    p.emit(PrefInput::AddCalendarAccount);
                 }
             }
 

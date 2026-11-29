@@ -77,6 +77,7 @@ impl AppModel {
             gallery,
             contacts_compose_revealer,
             contacts_page,
+            calendar_page,
             notifications,
         } = children;
         let MainMenu {
@@ -307,6 +308,7 @@ impl AppModel {
             sidebar_peek: false,
             peek_transition: std::rc::Rc::new(std::cell::Cell::new(false)),
             peek_split: None,
+            phone: super::phone::Phone::new(sender),
             peek_refresh_stack: {
                 let s = gtk::Stack::new();
                 s.set_transition_type(gtk::StackTransitionType::Crossfade);
@@ -335,6 +337,7 @@ impl AppModel {
             tags_expanded_accounts,
             rail_dots: prefs.rail_dots,
             seen_counts: prefs.seen_counts,
+            message_totals: prefs.message_totals,
             unread_seen: std::cell::RefCell::new(config::load_unread_seen()),
             rail_fold: prefs.rail_fold,
             app_theme: prefs.app_theme,
@@ -372,6 +375,7 @@ impl AppModel {
             notification_content: prefs.notification_content,
             notification_buttons: config::load_notification_buttons(),
             show_attachments,
+            show_calendar: prefs.show_calendar,
             settings_open_accounts: prefs.settings_open_accounts,
             last_settings_page: None,
             list_count: String::new(),
@@ -547,6 +551,7 @@ impl AppModel {
             swipe_reversed: prefs.swipe_reversed,
             swipe_sensitivity: config::load_swipe_sensitivity(),
             compose_inline: prefs.compose_inline,
+            compose_window_above: prefs.compose_window_above,
             reply_inline: prefs.reply_inline,
             reply_fields: prefs.reply_fields,
             compose_default_from: prefs.compose_default_from,
@@ -568,6 +573,7 @@ impl AppModel {
             undo_send_secs: prefs.undo_send_secs,
             discard_notice: prefs.discard_notice,
             discarded: Vec::new(),
+            ask_empty_subject: prefs.ask_empty_subject,
             attachment_keywords: prefs.attachment_keywords,
             spellcheck: prefs.spellcheck,
             spellcheck_langs: prefs.spellcheck_langs,
@@ -594,6 +600,17 @@ impl AppModel {
             showing_gallery: false,
             contacts_page,
             showing_contacts: false,
+            day_panel_revealer: {
+                let r = gtk::Revealer::new();
+                r.set_transition_type(gtk::RevealerTransitionType::SlideLeft);
+                r.set_child(Some(&calendar_page.model().panel_widget()));
+                r
+            },
+            controls_headers: std::cell::OnceCell::new(),
+            panel_controls: std::cell::Cell::new(None),
+            calendar_page,
+            showing_calendar: false,
+            day_panel: crate::calendar::prefs::CalendarPrefs::load().day_panel,
             showing_outbox: false,
             outbox_by_account: HashMap::new(),
             snoozed: super::snooze::load_snoozed(),

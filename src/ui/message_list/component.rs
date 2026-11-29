@@ -492,6 +492,11 @@ impl SimpleComponent for MessageList {
             MessageListInput::MoveCursor(delta) => self.on_move_cursor(delta),
             MessageListInput::OpenCursor => self.on_open_cursor(&sender),
             MessageListInput::PointerPressed { extend } => self.on_pointer_pressed(extend, &sender),
+            MessageListInput::RowTapped => {
+                if !self.checking && self.selected_ids.len() == 1 {
+                    let _ = sender.output(MessageListOutput::Tapped);
+                }
+            }
             MessageListInput::MoveSelectedTo { account_id, dest } => {
                 self.on_move_selected_to(account_id, dest, &sender)
             }

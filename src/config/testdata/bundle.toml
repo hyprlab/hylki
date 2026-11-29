@@ -56,6 +56,7 @@ notification_buttons = [
     "delete",
 ]
 show_attachments = true
+show_calendar = true
 settings_open_accounts = false
 swipe_enabled = true
 swipe_reversed = false
@@ -67,6 +68,7 @@ hover_action_buttons = [
 ]
 swipe_sensitivity = 3.5
 compose_inline = true
+compose_window_above = true
 reply_inline = true
 reply_fields = false
 compose_default_from = ""
@@ -84,6 +86,7 @@ fold_quote = true
 reply_header = ""
 undo_send_secs = 5
 discard_notice = false
+ask_empty_subject = true
 spellcheck = true
 spellcheck_langs = ""
 sidebar_hover_expand = false
@@ -91,6 +94,7 @@ remember_sidebar = true
 remember_rail = true
 rail_dots = true
 seen_counts = false
+message_totals = false
 app_theme = "system"
 text_scale = 100
 theme = ""

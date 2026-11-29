@@ -191,6 +191,7 @@ impl Preferences {
             .sidebar
             .show_attachments_row
             .set_active(init.show_attachments);
+
     }
 
     /// Settings → Sidebar: the unified section, placements, start view, folder
@@ -347,6 +348,10 @@ impl Preferences {
             .set_active(init.remember_rail);
         widgets.sidebar.rail_dots_row.set_active(init.rail_dots);
         widgets.sidebar.seen_counts_row.set_active(init.seen_counts);
+        widgets
+            .sidebar
+            .message_totals_row
+            .set_active(init.message_totals);
         widgets
             .sidebar
             .rail_fold_row

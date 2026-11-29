@@ -4,7 +4,7 @@
 
 use super::frame::{
     theme_colors_for, LIVE_ATTS, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE,
-    LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE,
+    LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE,
     LIVE_TRANSLATE_ON, LIVE_UNSUB,
 };
 use super::types::TrState;
@@ -38,7 +38,14 @@ impl MessageView {
         // loading the page a second time then made every open wait for two.
         if !self.webview.root().is_some_and(|r| r.is_mapped()) {
             self.painted_hidden = true;
+            // Loading would start the web process again, for mail arriving
+            // in the background that nobody sees yet (#727).
+            if self.web_released {
+                self.shown_fingerprint = None;
+                return true;
+            }
         }
+        self.web_released = false;
         // What is on screen (a page, or the spinner) stays, frozen, until the
         // new page is ready: opening a message has frozen the whole pane
         // already, and this covers a page replaced in place. A sent reply's
@@ -220,6 +227,7 @@ impl MessageView {
                 .collect()
         });
         LIVE_FOLDED.with(|f| *f.borrow_mut() = self.folded_cards());
+        LIVE_SENT.with(|s| *s.borrow_mut() = self.sent.clone());
         LIVE_TEMPLATES.with(|t| {
             *t.borrow_mut() = self
                 .thread

@@ -291,6 +291,58 @@ fn range_label(filters: QuickFilters) -> Option<String> {
     }
 }
 
+/// On a phone (#728) the button opens the popover's columns in a bottom
+/// sheet instead, one above the next, and puts them back in the popover as
+/// the sheet closes. The same widgets move, so what they show stays in step.
+fn phone_sheet(
+    button: &gtk::MenuButton,
+    popover: gtk::Popover,
+    columns: gtk::Box,
+    rules: [gtk::Separator; 2],
+) {
+    use crate::ui::context_menu::{present_sheet, sheet_wanted};
+    let lay_out = move |columns: &gtk::Box, stacked: bool| {
+        let (along, across) = if stacked {
+            (gtk::Orientation::Vertical, gtk::Orientation::Horizontal)
+        } else {
+            (gtk::Orientation::Horizontal, gtk::Orientation::Vertical)
+        };
+        columns.set_orientation(along);
+        rules.iter().for_each(|r| r.set_orientation(across));
+    };
+    // Called before the popover would open: in the phone layout the button
+    // gives it up for the sheet's time, so it never shows.
+    button.set_create_popup_func(move |b| {
+        if !sheet_wanted(b) {
+            return;
+        }
+        b.set_popover(None::<&gtk::Widget>);
+        popover.set_child(None::<&gtk::Widget>);
+        lay_out(&columns, true);
+        let scroller = gtk::ScrolledWindow::builder()
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .propagate_natural_height(true)
+            .child(&columns)
+            .build();
+        let dialog = adw::Dialog::new();
+        dialog.add_css_class("filter-sheet");
+        present_sheet(&dialog, b, &scroller);
+        let (weak, popover, columns, lay_out) =
+            (b.downgrade(), popover.clone(), columns.clone(), lay_out.clone());
+        dialog.connect_closed(move |_| {
+            scroller.set_child(None::<&gtk::Widget>);
+            lay_out(&columns, false);
+            popover.set_child(Some(&columns));
+            if let Some(b) = weak.upgrade() {
+                b.set_popover(Some(&popover));
+            }
+        });
+        // Left pressed by the click that opened no popover.
+        let b = b.clone();
+        gtk::glib::idle_add_local_once(move || b.set_active(false));
+    });
+}
+
 impl SortFilterPopover {
     /// The popover stays open as rows are clicked, so an order and several
     /// filters can be set in one visit.
@@ -408,14 +460,16 @@ impl SortFilterPopover {
 
         let columns = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         columns.add_css_class("sort-filter-popover");
+        let rules = [(); 2].map(|_| gtk::Separator::new(gtk::Orientation::Vertical));
         columns.append(&sort_col);
-        columns.append(&gtk::Separator::new(gtk::Orientation::Vertical));
+        columns.append(&rules[0]);
         columns.append(&filter_col);
-        columns.append(&gtk::Separator::new(gtk::Orientation::Vertical));
+        columns.append(&rules[1]);
         columns.append(&dates_col);
         let popover = gtk::Popover::new();
         popover.set_child(Some(&columns));
         button.set_popover(Some(&popover));
+        phone_sheet(&button, popover, columns, rules);
         Self {
             button,
             sort_for_all,
@@ -562,7 +616,7 @@ impl AppModel {
             config::ListLayout::Cards => false,
             config::ListLayout::SingleLine => true,
             config::ListLayout::Automatic => {
-                self.list_wide || self.reading_pane != config::ReadingPane::Right
+                self.list_wide || self.pane() != config::ReadingPane::Right
             }
         };
         self.message_list.emit(MessageListInput::SetSingleLine(on));
@@ -728,6 +782,11 @@ impl AppModel {
             ),
             sort: sort_action,
         });
+        // HYLKI_SHOWCASE_FILTER_MENU=1 opens the sort and filter at 5s.
+        if std::env::var("HYLKI_SHOWCASE_FILTER_MENU").is_ok() {
+            let button = widgets.list_filter_btn.clone();
+            gtk::glib::timeout_add_seconds_local_once(5, move || button.set_active(true));
+        }
         self.show_view_sort();
         self.apply_view_names();
         self.apply_view_folds();

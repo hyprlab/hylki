@@ -991,8 +991,9 @@ provider's, without GNOME Online Accounts or Evolution. Their contacts are liste
 in the book list above them, and suggested in the composer; a contact added
 or changed in Hylki is saved to the server.
 
-Pick **CardDAV Server**, or the service by name: iCloud, Fastmail and Yahoo
-fill in their server, and Nextcloud asks for yours. The form asks for:
+Pick **CalDAV and CardDAV Server**, or the service by name: iCloud,
+Fastmail and Yahoo fill in their server, and Nextcloud asks for yours. The
+form asks for:
 
 - **Server**: the server's address is enough for most services, such as
   `nextcloud.example.org`, and Hylki finds the address books on it. A full
@@ -1002,6 +1003,10 @@ fill in their server, and Nextcloud asks for yours. The form asks for:
 - **Username** and **Password**. A service that signs in with two steps
   wants an app password made for Hylki: iCloud, Fastmail, and Nextcloud with
   two-factor sign-in among them.
+- **Calendars**, on by default: the account's calendars are kept too, over
+  CalDAV, and show in [Calendar](#calendar). iCloud, Fastmail and Yahoo keep
+  calendars on a server of their own, which Hylki fills in; on other servers
+  Evolution Data Server finds them on the same one.
 
 Saving looks for the address books and says how many it found, or why it
 found none (a password the server refused, a server it could not reach). The
@@ -1026,6 +1031,123 @@ and opening Contacts fetches what changed if that was more than five minutes
 ago. Away from GNOME, Evolution Data Server has to be installed: it is the
 `evolution-data-server` package on every major distribution and runs without
 GNOME. Without it, the page says so.
+
+### Calendar
+
+**Calendars** in the sidebar's footer shows the calendars in place of the
+mail: every calendar Evolution Data Server keeps, which is GNOME Calendar's
+and Evolution's, the ones of GNOME Online Accounts (Google, Microsoft 365,
+Nextcloud), those of [CardDAV accounts](#carddav-accounts) with
+**Calendars** on, and [CalDAV accounts](#caldav-accounts) set up here.
+Without Evolution Data Server, Hylki keeps calendars of its own as `.ics`
+files in `~/.local/share/hylki/calendars/`. The switch at the top of
+**Settings → Calendars** turns the calendar off altogether: the row, the
+day panel and the reminders go. The launcher's **Calendar** action opens Hylki on it.
+
+The **day panel** shows one day's hours down the right of the window,
+beside the mail, Contacts or the attachments, with what is coming up in the
+week after it underneath. The calendar button at the right of the reader's
+toolbar, **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it; it
+stays out of the way while the calendar itself is open. The arrows move it
+a day at a time, the calendar button returns it to today, and its last
+button opens the calendar on that day. Events are made, moved, opened and
+answered in it as in the Day view.
+
+The header switches between **Day**, **Week**, **Month**, **Year** and
+**List**, and **Today**, the arrows and the keys below move through them.
+The calendar button in the header opens the calendars, grouped by account,
+each with a check that shows or hides it here; the button is tinted while
+any is hidden, and **Show All** brings them back. A calendar's ⋯ button (or
+a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
+for a calendar on this computer or a subscription its name and **Delete
+Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
+to a published calendar (a `webcal://` or `.ics` address, read again every
+hour), imports an `.ics` file, or adds a [CalDAV account](#caldav-accounts).
+
+Making an event:
+
+- Drag across the hours of a day, or across days in the all-day row or the
+  month, and give it a title. **More Details…** opens the editor.
+- Double-click an empty hour or day.
+- The header's **+** reads a sentence: "Lunch with Sam tomorrow at 12:30"
+  is an event called "Lunch with Sam" at 12:30 the next day. A day alone
+  makes an all-day event. **New Event…** opens the editor.
+
+Click an event for its details: when, how it repeats, where, the alerts,
+the people invited and where each stands, the notes, and **Join Meeting**
+when it links to Zoom, Google Meet, Teams, Webex, Jitsi or a similar
+service. A meeting someone else organized has **Accept**, **Maybe** and
+**Decline**, which mail the organizer the answer from your account and
+keep it in your copy. Double-click, or **Edit**, for the editor.
+
+Drag an event to move it, and drag its bottom edge to make it longer or
+shorter; times snap to the quarter hour, and Ctrl and the wheel make the
+hours taller or shorter. A change to a repeating event asks whether it is
+for that event only, that one and the ones after it, or all of them. A
+deleted event can be put back with **Undo** in the notice that follows.
+
+The editor has the title, place, calendar, start and end, **Repeat** (every
+day, weekday, week, two weeks, month or year, or **Custom…** for every so
+many days, weeks, months or years, on chosen weekdays, or on the first or
+last Tuesday of the month), how a repeat ends, two alerts, whether the time
+shows as busy or free, the status, **Private**, the people invited, a link
+and notes. Moving an event to another calendar moves its whole series.
+People added under **Invitees** get an invitation by mail when it is saved,
+from the account whose address is the organizer's, and a notice when it is
+cancelled. Their answers update the event when they come back to the
+calendar's server.
+
+Search (Ctrl+F) looks through the titles, places, notes and attendees of a
+year back and two years ahead.
+
+From the mail: **Add to Calendar** on an invitation adds it to the calendar
+new events go to, and **Accept** or **Maybe** adds it with your answer on
+it. **Create Event…** in a message's menu writes to the same calendars.
+
+**Settings → Calendars** sets the first day of the week, whether Week shows
+seven days or five, week numbers, the working hours (shaded outside them),
+a new event's length, alert and calendar, and whether declined meetings
+show. **Show reminders** decides who shows an event's alerts: **Automatic**
+leaves them to Evolution Data Server's alarm service where it runs, as it
+does on GNOME, and shows them here otherwise; **Always** and **Never** do
+what they say.
+
+### CalDAV accounts
+
+**Settings → Calendars → Accounts** lists every account the calendars come
+from, each with a badge for where it was set up: **GOA** for GNOME Online
+Accounts, **Contacts** for a [CardDAV account](#carddav-accounts) with
+**Calendars** on, **Evolution** for one set up in Evolution or GNOME
+Calendar, and **Hylki** for a CalDAV account added here. Each account's
+switch shows or hides all of its calendars in Hylki, as the calendar's
+Calendars menu does; other apps go on showing them. Its page has a switch
+for each calendar, and says where its sign-in is changed: **Open Online
+Accounts** for GNOME Online Accounts, **Open Contacts** for a CardDAV
+account.
+
+Mail accounts set up in Hylki whose service keeps calendars (iCloud,
+Fastmail, Yahoo, Google and Microsoft 365), but whose calendars no account
+brings yet, are listed under **From Your Mail Accounts**. **Add…** opens the
+add page for that service with the username filled in, or for Google and
+Microsoft 365 points to GNOME Online Accounts.
+
+**Add Account…** adds the calendars on a CalDAV server, apart from any mail
+or Contacts account: for a calendar kept on another server than the mail,
+or a Radicale or Baïkal server of your own. Pick **CalDAV Server**, or the service by name: iCloud,
+Fastmail and Yahoo fill in their calendar server, and Nextcloud asks for
+yours. Google and Microsoft 365 calendars come through GNOME Online
+Accounts, which the page opens.
+
+The form asks for the server, the username and the password, as a
+[CardDAV account](#carddav-accounts) does: the server's address is enough
+for most services, and a full CalDAV address works too. Saving looks for
+the calendars and says how many it found, or why it found none. Each
+account is listed with its calendars or its sign-in problem, and its switch
+turns it on or off in Evolution Data Server. Its page changes the sign-in,
+lists the calendars found, and **Remove** takes the account and its calendars out
+of Evolution Data Server, which keeps them, without changing anything on the
+server. The calendar's own **Add Calendar → Add CalDAV Account…** opens
+the same page.
 
 ### LDAP directories
 
@@ -1210,6 +1332,11 @@ answers. **Settings → Composing → Reply and forward in the main window**,
 switched off, opens them in a window of their own instead, as **Compose in
 the main window** does for a new message.
 
+A compose window stays above the main window. **Settings → Composing →
+Keep compose windows above the main window**, switched off, lets the main
+window come in front of it, so other mail can be read while a message is
+being written.
+
 A reply opens with a line above the quoted message, "On Oct 25, 2026 at
 14:03, Ada wrote:" in the app's language. **Settings → Composing → Reply
 Header** changes it: `{name}`, `{address}`, `{date}` and `{time}` are
@@ -1307,6 +1434,13 @@ While it waits and while it is being sent, the message is listed in the
 **Outbox**, where **Edit** and **Delete** bring it back to the composer and
 **Send** sends it without waiting. Quitting Hylki before the wait is over
 keeps it in the Outbox, and it is sent at the next start.
+
+### Empty subject
+
+A message with no subject, or one of spaces alone, is asked about at
+**Send**: **Send Anyway** sends it, and **Cancel**, the default, puts the
+cursor in the subject. **Settings → Composing → Ask before sending without
+a subject** turns the question off. Mail Merge does not ask.
 
 ### Attachment reminder
 
@@ -2658,6 +2792,50 @@ the bar spans all of it, back to the oldest message. While the bar is
 dragged in a list sorted by date, a label beside it names the month and year
 of the rows in the middle of the view.
 
+### On a phone
+
+When the window is too narrow for the icon rail, the list and the reader side
+by side, as on a Linux phone under Phosh or a desktop window made small,
+Hylki shows one pane at a time. The window goes down to 360 pixels wide.
+
+- The list fills the window. Its sidebar button opens the sidebar as a drawer
+  over it, and picking a folder or a view closes the drawer again.
+- Tapping or clicking a message opens it over the list. The back button at
+  the start of the reader's header, <kbd>Esc</kbd>, <kbd>Alt+←</kbd> or the
+  mouse's back button go back to the list.
+- The reader's toolbar buttons move to a bar along its bottom edge. The
+  buttons the toolbar folds into its ⋯ menu on a narrow reader stay there.
+- Menus open as a sheet from the bottom of the window in place of a
+  popover: the main menu, the ⋯ menus, a message's menu, the list's sort
+  and filter, the search's folder choice, the composer's menus and every
+  drop-down, in the window and in dialogs such as Settings. A
+  submenu is a page of its own. Dragging the sheet down, or tapping the
+  window above it, closes it. A touch held on a message in the list opens
+  its menu.
+- The remote content bar puts its buttons under its words, so it stays
+  short.
+- The attachments start folded, and the day panel is left out.
+- Settings opens at the main window's size, one page at a time: its list
+  of categories first, each opening over it with a back button.
+
+The phone layout reads in the pane beside the list whatever **Main menu →
+Reading Pane** says: a reply or a forward opens in the reader, as it does with
+the reader on the right. The setting comes back as it was when the window
+widens.
+
+The other pages fit a phone too:
+
+- **Calendar**: Day, Week, Month, Year and List move to a bar along the
+  bottom edge. A narrow week names each day by its first letter or its date
+  alone.
+- **Contacts**: the list fills the window, and tapping a contact opens it
+  over the list, with a back button, as a message opens. A new contact, an
+  edit and a new message to a contact open there too.
+- **Attachments**: thumbnails go two to a row, and the list view keeps the
+  name and the size. The footer gives way to a sort and filter button beside
+  the search, whose sheet holds the view, the account, the type, the order
+  and the folders to pull from.
+
 ### Text size
 
 **Settings → Appearance → Text size** makes Hylki's text smaller or larger
@@ -2692,6 +2870,20 @@ on screen counts as looked at, and so do the inboxes of All Inboxes while it
 is open. Reading mail elsewhere lowers the mark with the count. What was
 unread when the setting was turned on counts as seen. The marks are kept in
 `state.toml`, and the setting is `seen_counts` in `privacy.toml`.
+
+### Message totals
+
+**Settings → Sidebar → Show message totals** puts how many messages each
+folder holds beside its unread count, in gray; hovering the number says it in
+words. The unified rows (Inboxes, Sent, Favorites, Filters and the others)
+show the total of the folders listed under them, and each of those folders
+its own. Drafts has none, since its count is already every draft, and the
+icon rail and Focus Mode show none. The number is the server's: IMAP's STATUS and
+EXAMINE (and an ESEARCH count, where the server has it, after each sync),
+JMAP's `totalEmails`, Microsoft Graph's `totalItemCount`, and the files of an
+On This Computer folder. For a POP3 account it is the mail Hylki has
+downloaded. It is off by default, and stored as `message_totals` in
+`privacy.toml`.
 
 ### Unread count on the app icon
 

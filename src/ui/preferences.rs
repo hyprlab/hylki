@@ -162,10 +162,15 @@ pub(crate) struct Preferences {
     contacts: Option<Controller<crate::ui::contact_sources::ContactSources>>,
     /// A page about one address book is pushed over the Contacts list.
     contacts_open: bool,
+    /// Settings → Calendars' CalDAV accounts, to save or close their page.
+    calendar_accounts: Option<crate::ui::calendar_settings::Accounts>,
+    /// A page about a CalDAV account is pushed over Settings → Calendars.
+    calendar_open: bool,
     /// The account editor is up in the accounts slot: leaving it for another
     /// category asks about the unsaved changes first.
     editor_open: bool,
-    /// Which side page's editor is up: "accounts", "cloud" or "contacts".
+    /// Which side page's editor is up: "accounts", "cloud", "contacts" or
+    /// "calendar".
     editor_page: &'static str,
     /// What downloaded mail takes up (#394): message bodies, attachment
     /// files and the whole cache file, in bytes; `None` while measuring.
@@ -357,6 +362,10 @@ impl Component for Preferences {
                             #[name = "contacts_slot"]
                             add_named[Some("contacts")] = &adw::Bin {},
 
+                            // The calendar's settings (#715), built by its own module.
+                            #[name = "calendar_slot"]
+                            add_named[Some("calendar")] = &adw::Bin {},
+
                             #[local_ref]
                             add_named[Some("general")] = general_page -> adw::PreferencesPage {},
 
@@ -461,6 +470,8 @@ impl Component for Preferences {
             cloud: None,
             contacts: None,
             contacts_open: false,
+            calendar_accounts: None,
+            calendar_open: false,
             editor_open: false,
             editor_page: "accounts",
         };
@@ -792,6 +803,12 @@ impl Component for Preferences {
             PrefInput::LeaveEditorTo(id) => self.on_leave_editor_to(id, sender),
             PrefInput::EditorOpen(page) => self.on_editor_open(page),
             PrefInput::CloudEditorOpen(open) => self.on_cloud_editor_open(open),
+            PrefInput::CalendarPageOpen { open, form } => self.on_calendar_page_open(open, form),
+            PrefInput::AddCalendarAccount => {
+                if let Some(c) = &self.calendar_accounts {
+                    c.add();
+                }
+            }
             PrefInput::Contacts(out) => self.on_contacts(out, sender),
             PrefInput::ChangeMessageTheme(index) => self.on_change_message_theme(index, sender),
             PrefInput::ChangeComposeFormat(idx) => self.on_change_compose_format(idx, sender),

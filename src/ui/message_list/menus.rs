@@ -404,7 +404,7 @@ impl MessageList {
         };
         let adj = scroller.vadjustment();
         let pos = adj.value();
-        popover.connect_closed(move |_| {
+        popover.connect_closed(move || {
             // Focus goes back where it was, and the list to where it was
             // scrolled, once GTK has done its own focus hand-back.
             let (adj, before) = (adj.clone(), before.clone());

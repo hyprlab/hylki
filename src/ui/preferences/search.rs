@@ -248,6 +248,7 @@ fn page_keywords(id: &str) -> String {
     match id {
         // Translators: words the settings search finds the Contacts page by,
         // separated by spaces; keep "CardDAV" and "LDAP".
+        "calendar" => i18n("calendar calendars week working hours events alert reminders declined CalDAV iCloud Nextcloud Fastmail Yahoo"),
         "contacts" => i18n("address books CardDAV LDAP directory directories Online Accounts Nextcloud iCloud Google Microsoft vCard"),
         _ => String::new(),
     }

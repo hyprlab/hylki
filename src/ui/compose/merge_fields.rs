@@ -142,7 +142,7 @@ impl Compose {
                     let p = p.clone();
                     gtk::glib::idle_add_local_once(move || p.unparent());
                 });
-                popover.popup();
+                crate::ui::context_menu::popup(&popover);
                 showcase(&popover, move |log| log(row.text()));
             }
             FieldTarget::Subject => {
@@ -179,7 +179,7 @@ impl Compose {
                     let p = p.clone();
                     gtk::glib::idle_add_local_once(move || p.unparent());
                 });
-                popover.popup();
+                crate::ui::context_menu::popup(&popover);
                 let text = text.clone();
                 showcase(&popover, move |log| log(text.text().to_string()));
             }
@@ -266,7 +266,7 @@ fn palette(put: Rc<dyn Fn(&str)>, choose: Rc<dyn Fn()>, addresses: bool) -> gtk:
         let popover = popover.downgrade();
         button.connect_clicked(move |_| {
             if let Some(p) = popover.upgrade() {
-                p.popdown();
+                crate::ui::context_menu::popdown(&p);
             }
             then();
         });

@@ -47,6 +47,7 @@ mod compose_host;
 mod compose_init;
 mod compose_open;
 mod consts;
+mod calendar;
 mod contacts;
 mod conversation;
 mod counts;
@@ -89,6 +90,7 @@ mod outbox;
 mod outgoing;
 mod palette;
 mod pending;
+mod phone;
 mod picker;
 mod popout;
 mod prefill;
@@ -252,6 +254,7 @@ impl SimpleComponent for AppModel {
                                     },
                                 },
                             },
+                            #[name = "peek_menu"]
                             pack_end = &gtk::MenuButton {
                                 // Hylki's own copy of the three bars: an icon of
                                 // the GNOME name from a theme or another program
@@ -318,6 +321,8 @@ impl SimpleComponent for AppModel {
                             "gallery"
                         } else if model.showing_contacts {
                             "contacts"
+                        } else if model.showing_calendar {
+                            "calendar"
                         } else {
                             "mail"
                         },
@@ -342,6 +347,8 @@ impl SimpleComponent for AppModel {
 
                         #[wrap(Some)]
                         set_start_child = &gtk::Overlay {
+                            #[watch]
+                            set_visible: model.list_pane_shown(),
                             // A strip across the top that says how wide the
                             // list is: with the reading pane off, that decides
                             // when the toolbar folds (#475).
@@ -366,7 +373,8 @@ impl SimpleComponent for AppModel {
                                 // unless there is no reader pane (#475).
                                 set_show_start_title_buttons: false,
                                 #[watch]
-                                set_show_end_title_buttons: model.controls_in_list(),
+                                set_show_end_title_buttons: (model.controls_in_list() || model.phone.on)
+                                    && !model.day_panel_shown(),
                                 // No folder title here — the sidebar's selection
                                 // already names it. An empty label keeps the
                                 // window's "Hylki" title from appearing instead.
@@ -485,7 +493,7 @@ impl SimpleComponent for AppModel {
                             set_size_request: (READER_MIN_WIDTH, 200),
                             // Hidden, the list takes the whole width (#475).
                             #[watch]
-                            set_visible: model.reader_shown(),
+                            set_visible: model.reader_pane_shown(),
                             #[wrap(Some)]
                             set_child = &adw::ToolbarView {
                             #[name = "reader_header"]
@@ -493,9 +501,21 @@ impl SimpleComponent for AppModel {
                                 // Below the list the window's controls are
                                 // in the list's header, at the top.
                                 #[watch]
-                                set_show_end_title_buttons: !model.controls_in_list(),
-                                // Rightmost of the packed items, beside the window
-                                // controls: the overflow ⋯ that stands in for the
+                                set_show_end_title_buttons: !model.controls_in_list()
+                                    && !model.day_panel_shown(),
+                                // Rightmost, beside the day panel it opens and
+                                // closes (#715), while the calendar is on.
+                                pack_end = &gtk::ToggleButton {
+                                    set_icon_name: "x-office-calendar-symbolic",
+                                    set_tooltip_text: Some(i18n("Day Panel (Ctrl+Shift+D)").as_str()),
+                                    add_css_class: "flat",
+                                    #[watch]
+                                    set_visible: model.show_calendar && !model.phone.on,
+                                    #[watch]
+                                    set_active: model.day_panel,
+                                    connect_clicked[sender] => move |_| sender.input(AppMsg::ToggleDayPanel),
+                                },
+                                // Then the overflow ⋯ that stands in for the
                                 // action buttons while collapsed.
                                 pack_end: &model.reader_overflow_btn,
                                 add_css_class: "flat",
@@ -851,6 +871,13 @@ impl SimpleComponent for AppModel {
                         },
                     },
                     },
+                    // The calendar's day panel (#715), right of whatever
+                    // shows, never over the calendar itself.
+                    #[local_ref]
+                    day_panel -> gtk::Revealer {
+                        #[watch]
+                        set_reveal_child: model.day_panel_shown(),
+                    },
                     },
                     },
                 },
@@ -891,6 +918,11 @@ impl SimpleComponent for AppModel {
             model.start_tray(&sender);
         }
         start_contacts_sync(&sender);
+        if model.day_panel_shown() {
+            model
+                .calendar_page
+                .emit(crate::ui::calendar_page::CalendarInput::PanelShown);
+        }
         if model.contact_names {
             model.read_contact_names(&sender);
         }
@@ -908,6 +940,7 @@ impl SimpleComponent for AppModel {
         let reader_tag_btn = model.reader_tag_btn.clone();
         let reader_move_btn = model.reader_move_btn.clone();
         let reader_snooze_btn = model.reader_snooze_btn.clone();
+        let day_panel = model.day_panel_revealer.clone();
         let widgets = view_output!();
         let _ = model.reader_header.set(widgets.reader_header.clone());
         model.mail_split.wire(widgets.mail_split.clone(), &sender);
@@ -920,6 +953,10 @@ impl SimpleComponent for AppModel {
         model.install_notification_actions(&sender);
         model.install_view_actions(&sender);
         model.init_window_size(&root, &widgets, &sender);
+        model.init_phone(&root, &widgets);
+        crate::ui::context_menu::sheet_on_phone(&widgets.peek_menu);
+        crate::ui::context_menu::sheet_on_phone(&widgets.sidebar_menu);
+        crate::ui::context_menu::sheet_choices(&root);
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());
@@ -929,6 +966,7 @@ impl SimpleComponent for AppModel {
         model.init_refresh_buttons(&widgets, &sender);
 
         model.install_app_actions(&root, &sender);
+        model.release_reader_when_hidden(&root);
 
         let (undo_action, redo_action) = install_window_actions(&root, &sender);
 
@@ -967,6 +1005,8 @@ impl SimpleComponent for AppModel {
     }
 
     fn update(&mut self, msg: Self::Input, sender: ComponentSender<Self>) {
-        self.route(msg, sender)
+        self.route(msg, sender);
+        self.sync_window_controls();
+        self.sync_phone_chrome();
     }
 }

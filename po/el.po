@@ -290,6 +290,9 @@ msgstr "Παράθυρο ανάγνωσης"
 msgid "Focus Mode"
 msgstr "Λειτουργία συγκέντρωσης"
 
+msgid "Day Panel"
+msgstr ""
+
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
@@ -419,6 +422,39 @@ msgstr "Εκτύπωση…"
 
 msgid "New Message"
 msgstr "Νέο μήνυμα"
+
+#, fuzzy
+msgid "That is not a web address."
+msgstr "Αυτό δεν είναι έγκυρο όνομα φακέλου"
+
+#, fuzzy
+msgid "The calendar is no longer there."
+msgstr "Το μήνυμα είναι υπερβολικά μεγάλο για τον διακομιστή."
+
+#. Translators: words in a message that mean today, for Create Event
+#. from Selection; lower case, separated by spaces. English already works.
+#, fuzzy
+msgid "today tonight"
+msgstr "Από αριστερά προς τα δεξιά"
+
+#. Translators: words in a message that mean tomorrow, as above.
+msgid "tomorrow"
+msgstr ""
+
+msgid "Personal"
+msgstr "Προσωπικό"
+
+#, fuzzy
+msgid "There is no data folder to keep calendars in."
+msgstr "Δεν υπάρχει φάκελος εγκατάστασης."
+
+#, fuzzy
+msgid "Subscriptions need Evolution Data Server, which is not available."
+msgstr "Ο Evolution Data Server δεν είναι διαθέσιμος"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
 #, fuzzy
 msgid "A group needs a name."
@@ -1554,6 +1590,10 @@ msgstr "Όλοι οι λογαριασμοί"
 msgid "Contacts"
 msgstr "Επαφές"
 
+#, fuzzy
+msgid "Calendars"
+msgstr "Ημερολόγιο"
+
 msgid "Outbox"
 msgstr "Εξερχόμενα"
 
@@ -1588,6 +1628,10 @@ msgstr "Απόκρυψη γραμμής κατάστασης"
 
 msgid "Console"
 msgstr "Κονσόλα"
+
+#, fuzzy
+msgid "Back"
+msgstr "Αντίγραφο ασφαλείας"
 
 msgid "New Message Instead"
 msgstr "Νέο μήνυμα αντί αυτού"
@@ -1820,20 +1864,6 @@ msgstr "Αφαίρεση ετικετών"
 msgid "Open a message first, then print it."
 msgstr "Ανοίξτε πρώτα ένα μήνυμα και έπειτα εκτυπώστε το."
 
-msgid "Delete “{name}”?"
-msgstr "Διαγραφή του «{name}»;"
-
-#, fuzzy
-msgid ""
-"The smart folder is removed from the sidebar. The mail it shows stays where "
-"it is."
-msgstr ""
-"Ο έξυπνος φάκελος αφαιρείται από την πλευρική στήλη. Τα μηνύματα που "
-"εμφανίζει παραμένουν στη θέση τους."
-
-msgid "Snooze until"
-msgstr "Αναβολή έως"
-
 msgid "Message Source"
 msgstr "Πηγαίος κώδικας μηνύματος"
 
@@ -1848,6 +1878,20 @@ msgstr "Επόμενη αντιστοιχία"
 
 msgid "Close find"
 msgstr "Κλείσιμο εύρεσης"
+
+msgid "Delete “{name}”?"
+msgstr "Διαγραφή του «{name}»;"
+
+#, fuzzy
+msgid ""
+"The smart folder is removed from the sidebar. The mail it shows stays where "
+"it is."
+msgstr ""
+"Ο έξυπνος φάκελος αφαιρείται από την πλευρική στήλη. Τα μηνύματα που "
+"εμφανίζει παραμένουν στη θέση τους."
+
+msgid "Snooze until"
+msgstr "Αναβολή έως"
 
 msgid "Could not add the event: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντος: {e}"
@@ -2057,6 +2101,10 @@ msgstr "Αναζήτηση μηνυμάτων (Ctrl+F)"
 msgid "Search, filters and sort"
 msgstr "Αναζήτηση, φίλτρα και ταξινόμηση"
 
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Προεπισκόπηση εκτύπωσης (Ctrl+Shift+P)"
+
 #. The preview, not the print dialog: it shows what will come
 #. out and prints from there (#359).
 msgid "Print Preview (Ctrl+Shift+P)"
@@ -2067,16 +2115,6 @@ msgstr "Εύρεση στο μήνυμα (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Λήψη συνημμένων…"
-
-#. Translators: words in a message that mean today, for Create Event
-#. from Selection; lower case, separated by spaces. English already works.
-#, fuzzy
-msgid "today tonight"
-msgstr "Από αριστερά προς τα δεξιά"
-
-#. Translators: words in a message that mean tomorrow, as above.
-msgid "tomorrow"
-msgstr ""
 
 msgid "Signature"
 msgstr "Υπογραφή"
@@ -2326,9 +2364,6 @@ msgstr "Εισαγάγετε το δημόσιο κλειδί του αποστ�
 
 msgid "Labeled"
 msgstr "Με ετικέτα"
-
-msgid "Personal"
-msgstr "Προσωπικό"
 
 msgid "Private"
 msgstr "Ιδιωτικό"
@@ -3649,11 +3684,21 @@ msgstr "Φόρτωση περισσότερων…"
 msgid "{shown} of {total}"
 msgstr "{shown} από {total}"
 
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Folders to pull from"
+msgstr "Φάκελοι άντλησης"
+
 msgid "File"
 msgstr "Αρχείο"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Αναζήτηση κατά αποστολέα, θέμα, τύπο, όνομα αρχείου…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ταξινόμηση και φιλτράρισμα επαφών"
 
 msgid "Loading attachments…"
 msgstr "Φόρτωση συνημμένων…"
@@ -3671,17 +3716,11 @@ msgstr ""
 "Δοκιμάστε διαφορετική αναζήτηση ή ελέγξτε από ποιους λογαριασμούς και "
 "φακέλους αντλεί στοιχεία το υποσέλιδο."
 
-msgid "Type"
-msgstr "Τύπος"
-
 msgid "Size"
 msgstr "Μέγεθος"
 
 msgid "Show only this account"
 msgstr "Εμφάνιση μόνο αυτού του λογαριασμού"
-
-msgid "Folders to pull from"
-msgstr "Φάκελοι άντλησης"
 
 msgid "Include Archive"
 msgstr "Συμπερίληψη Αρχείου"
@@ -3927,6 +3966,708 @@ msgstr[1] "{n} λεπτά πριν"
 
 msgid "Due"
 msgstr "Λήξη"
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+#, fuzzy
+msgid "Moved to {calendar}"
+msgstr "Μετακίνηση στο {name}"
+
+msgid "This calendar is read-only."
+msgstr ""
+
+#, fuzzy
+msgid "Untitled"
+msgstr "Τίτλος"
+
+#, fuzzy
+msgid "Deleted “{title}”"
+msgstr "Διαγραφή του «{name}»;"
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Change only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+#, fuzzy
+msgid "Delete a Repeating Event?"
+msgstr "Οριστική διαγραφή"
+
+msgid ""
+"Delete only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+#, fuzzy
+msgid "All Events"
+msgstr "Όλα τα κλειδιά"
+
+#, fuzzy
+msgid "Edit…"
+msgstr "Επεξεργασία ετικέτας…"
+
+#, fuzzy
+msgid "Details…"
+msgstr "Λεπτομέρειες"
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Accept"
+msgstr "Αποδοχή"
+
+msgid "Maybe"
+msgstr "Ίσως"
+
+msgid "Decline"
+msgstr "Απόρριψη"
+
+#, fuzzy
+msgid "Email Attendees"
+msgstr "Διεύθυνση email"
+
+#, fuzzy
+msgid "New Event Here"
+msgstr "Νέο συμβάν"
+
+#, fuzzy
+msgid "Go to Today"
+msgstr "Μετάβαση στις Επαφές"
+
+#, fuzzy
+msgid "No Events Found"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+#, fuzzy
+msgid "Try other words."
+msgstr "Εισαγάγετε τον κωδικό πρόσβασης."
+
+msgid "Today"
+msgstr "Σήμερα"
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Repeats"
+msgstr "Επαναλαμβάνεται"
+
+#, fuzzy
+msgid "Could not read the calendars: {e}"
+msgstr "Δεν ήταν δυνατή η προσθήκη της εργασίας: {e}"
+
+#, fuzzy
+msgid "Could not save the change to {calendar}: {e}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
+
+#, fuzzy
+msgid "{n} minutes after"
+msgstr "πριν από {n} λεπτά"
+
+#, fuzzy
+msgid "Edit Event"
+msgstr "Επεξεργασία επαφής"
+
+#, fuzzy
+msgid "Event"
+msgstr "Νέο συμβάν"
+
+#, fuzzy
+msgid "Location"
+msgstr "Ενέργεια"
+
+msgid "Time zone"
+msgstr ""
+
+#, fuzzy
+msgid "Repeat"
+msgstr "Επαναλαμβάνεται"
+
+msgid "End repeat"
+msgstr ""
+
+#, fuzzy
+msgid "On date"
+msgstr "Από {date}"
+
+msgid "After a number of times"
+msgstr ""
+
+#, fuzzy
+msgid "Last day"
+msgstr "Τελευταίες 7 ημέρες"
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+#, fuzzy
+msgid "Second alert"
+msgstr "Δεύτερη υπενθύμιση"
+
+#, fuzzy
+msgid "Show as"
+msgstr "Εμφάνιση"
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+#, fuzzy
+msgid "Status"
+msgstr "Γραμμή κατάστασης"
+
+msgid "Confirmed"
+msgstr ""
+
+#, fuzzy
+msgid "Tentative"
+msgstr "Προσωρινή αποδοχή: {subject}"
+
+#, fuzzy
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+#, fuzzy
+msgid "Add an address"
+msgstr "Προσθήκη διεύθυνσης"
+
+#, fuzzy
+msgid "Organizer"
+msgstr "Οργανισμός"
+
+msgid "URL"
+msgstr ""
+
+msgid "Notes"
+msgstr "Σημειώσεις"
+
+#, fuzzy
+msgid "Delete Event"
+msgstr "Δημιουργία συμβάντος…"
+
+#, fuzzy
+msgid "Every"
+msgstr "Παντού"
+
+msgid "Unit"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Έτος"
+
+msgid "Day {n}"
+msgstr ""
+
+msgid "The {nth} {day}"
+msgstr ""
+
+#, fuzzy
+msgid "The last {day}"
+msgstr "Ο τελευταίος φάκελος"
+
+msgid "first"
+msgstr ""
+
+#, fuzzy
+msgid "second"
+msgstr "{n} δευτερόλεπτο"
+
+msgid "third"
+msgstr ""
+
+msgid "fourth"
+msgstr ""
+
+msgid "fifth"
+msgstr ""
+
+msgid "all-day"
+msgstr ""
+
+#, fuzzy
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] "{n} ακόμη διεύθυνση"
+msgstr[1] "{n} ακόμη διευθύνσεις"
+
+#, fuzzy
+msgid "Join Meeting"
+msgstr "Συνάντηση"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+msgid "{n} invited, {yes} going"
+msgstr ""
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "Προστέθηκε ετικέτα σε {n} μήνυμα"
+
+msgid "Going"
+msgstr ""
+
+#, fuzzy
+msgid "Not going"
+msgstr "Δεν βρέθηκε"
+
+#, fuzzy
+msgid "No answer yet"
+msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
+
+#, fuzzy
+msgid "{name} (you)"
+msgstr "{name} (σύνδεσμος)"
+
+#, fuzzy
+msgid "Name and Color"
+msgstr "Χρώμα ετικέτας"
+
+#, fuzzy
+msgid "New Calendar"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "Kept on this computer."
+msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
+
+#, fuzzy
+msgid "Could not add the calendar: {e}"
+msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντος: {e}"
+
+#, fuzzy
+msgid "Subscribe to a Calendar"
+msgstr "Προσθήκη στο ημερολόγιο"
+
+msgid ""
+"The address of a published calendar, such as a webcal:// or .ics link. It is "
+"checked for changes every hour."
+msgstr ""
+
+#, fuzzy
+msgid "Subscribe"
+msgstr "Κατάργηση εγγραφής"
+
+#, fuzzy
+msgid "Could not subscribe: {e}"
+msgstr "Δεν ήταν δυνατή η μετάφραση: {why}"
+
+#, fuzzy
+msgid "Calendar files"
+msgstr "Ημερολόγιο"
+
+#. Which calendar the events go to.
+#, fuzzy
+msgid "Import Events"
+msgstr "Εισαγωγή υπογραφής"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Δεν ήταν δυνατή η δημιουργία φακέλου: {e}"
+
+msgid "Import"
+msgstr "Εισαγωγή"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Δεν ήταν δυνατή η εισαγωγή: {e}"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Κατάργηση εγγραφής από {name};"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Διαγραφή του «{name}»;"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+#, fuzzy
+msgid "Previous Day"
+msgstr "Προηγούμενο"
+
+#, fuzzy
+msgid "Next Day"
+msgstr "Επόμενη αντιστοιχία"
+
+#, fuzzy
+msgid "Coming Up"
+msgstr "Δεν υπάρχει τίποτα για εξαγωγή."
+
+msgid "Yesterday"
+msgstr "Χθες"
+
+#, fuzzy
+msgid "Nothing Coming Up"
+msgstr "Δεν υπάρχει τίποτα για εξαγωγή."
+
+msgid "No events in the week ahead."
+msgstr ""
+
+#, fuzzy
+msgid "More Details…"
+msgstr "Λεπτομέρειες"
+
+#, fuzzy
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] "Πριν από {n} ώρες"
+msgstr[1] "Πριν από {n} ώρες"
+
+#, fuzzy
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] "πριν από {n} λεπτά"
+msgstr[1] "πριν από {n} λεπτά"
+
+#, fuzzy
+msgid "{when}, at {time}"
+msgstr "{date} στις {time}"
+
+#, fuzzy
+msgid "Now, until {time}"
+msgstr "Έως {date}"
+
+msgid "Every Day"
+msgstr ""
+
+#, fuzzy
+msgid "Every Weekday"
+msgstr "Παντού"
+
+#, fuzzy
+msgid "Every Week"
+msgstr "Παντού"
+
+#, fuzzy
+msgid "Every 2 Weeks"
+msgstr "Κάθε 5 λεπτά"
+
+#, fuzzy
+msgid "Every Month"
+msgstr "Κάθε λεπτό"
+
+#, fuzzy
+msgid "Every Year"
+msgstr "Παντού"
+
+msgid "Custom…"
+msgstr "Προσαρμοσμένο…"
+
+msgid "last"
+msgstr ""
+
+#, fuzzy
+msgid "second to last"
+msgstr "Δεύτερη υπενθύμιση"
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] "Παντού"
+msgstr[1] "Παντού"
+
+#, fuzzy
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] "Κάθε λεπτό"
+msgstr[1] "Κάθε λεπτό"
+
+#, fuzzy
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] "Παντού"
+msgstr[1] "Παντού"
+
+#, fuzzy
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] "Παντού"
+msgstr[1] "Παντού"
+
+#, fuzzy
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] "Κάθε λεπτό"
+msgstr[1] "Κάθε λεπτό"
+
+#, fuzzy
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] "{n} δευτερόλεπτο"
+msgstr[1] "{n} δευτερόλεπτα"
+
+#, fuzzy
+msgid "Every weekday"
+msgstr "Παντού"
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "{rule}, until {date}"
+msgstr "Έως {date}"
+
+#, fuzzy
+msgid "Show All"
+msgstr "Εμφάνιση μόνο"
+
+#, fuzzy
+msgid "Add Calendar"
+msgstr "Προσθήκη στο ημερολόγιο"
+
+#, fuzzy
+msgid "New Calendar…"
+msgstr "Νέος φάκελος…"
+
+#, fuzzy
+msgid "Subscribe to Calendar…"
+msgstr "Προσθήκη στο ημερολόγιο"
+
+#, fuzzy
+msgid "Import Events…"
+msgstr "Ταξινόμηση επαφών"
+
+#, fuzzy
+msgid "Add CalDAV Account…"
+msgstr "Προσθήκη λογαριασμού…"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Ενότητες"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 γραμμή"
+
+#, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Ημερολόγιο"
+msgstr[1] "Ημερολόγιο"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Ανάγνωση"
+
+#, fuzzy
+msgid "Show Only This Calendar"
+msgstr "Άνοιγμα στο Ημερολόγιο"
+
+#, fuzzy
+msgid "Name and Color…"
+msgstr "Μετονομασία φακέλου…"
+
+#, fuzzy
+msgid "Color…"
+msgstr "Χρώμα"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+#, fuzzy
+msgid "Delete Calendar…"
+msgstr "Διαγραφή φακέλου…"
+
+msgid "Go to today (T)"
+msgstr ""
+
+#, fuzzy
+msgid "New Event (Ctrl+N)"
+msgstr "Νέο συμβάν"
+
+#, fuzzy
+msgid "Search Events (Ctrl+F)"
+msgstr "Αναζήτηση επαφών (Ctrl+F)"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
+msgid "Search events"
+msgstr "Αναζήτηση αποστολέων"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Νέο συμβάν"
+
+#, fuzzy
+msgid "No Calendars"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "Calendars set up on this computer show here."
+msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+#, fuzzy
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "Πριν από {n} ώρες"
+msgstr[1] "Πριν από {n} ώρες"
+
+#, fuzzy
+msgid "{n} hours"
+msgstr "Πριν από {n} ώρες"
+
+#, fuzzy
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "πριν από {n} λεπτά"
+msgstr[1] "πριν από {n} λεπτά"
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+#, fuzzy
+msgid "As the system has it"
+msgstr "Κατά την έναρξη"
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+#, fuzzy
+msgid "All seven days"
+msgstr "Όλη την ημέρα"
+
+msgid "Monday to Friday"
+msgstr ""
+
+#, fuzzy
+msgid "Show week numbers"
+msgstr "Αριθμοί σελίδων"
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+#, fuzzy
+msgid "New Events"
+msgstr "Νέο συμβάν"
+
+msgid "Length"
+msgstr ""
+
+#, fuzzy
+msgid "Meetings and Reminders"
+msgstr "υπογράφει και κρυπτογραφεί"
+
+#, fuzzy
+msgid "Show declined meetings"
+msgstr "Εμφάνιση επικεφαλίδων στηλών"
+
+#, fuzzy
+msgid "Show reminders"
+msgstr "Εμφάνιση λογοτύπων αποστολέων"
+
+msgid "Always"
+msgstr "Πάντα"
+
+#, fuzzy
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr ""
+"Η Αυτόματη επιλογή χρησιμοποιεί το κλειδί του οποίου η διεύθυνση ταιριάζει."
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Καλώς ορίσατε στο Hylki, πρώην {old}"
@@ -4271,9 +5012,6 @@ msgstr "Οι αλλαγές σας θα χαθούν αν τις απορρίψ�
 #, fuzzy
 msgid "Reject"
 msgstr "Έργο"
-
-msgid "Accept"
-msgstr "Αποδοχή"
 
 msgid "To:"
 msgstr "Προς:"
@@ -4649,6 +5387,14 @@ msgstr "Εισαγωγή μετά το κείμενο"
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
 
+#, fuzzy
+msgid "Send Without a Subject?"
+msgstr "Αποστολή ως κανονικό συνημμένο"
+
+#, fuzzy
+msgid "The message has no subject."
+msgstr "Το μήνυμα δεν έχει φορτωθεί ακόμη."
+
 msgid "Show Original"
 msgstr "Εμφάνιση πρωτοτύπου"
 
@@ -4729,9 +5475,6 @@ msgstr "Όλη η αλληλογραφία"
 #, fuzzy
 msgid "Import from Mail"
 msgstr "Εισαγωγή αρχείων Mbox"
-
-msgid "Import"
-msgstr "Εισαγωγή"
 
 #, fuzzy
 msgid "Import into"
@@ -4817,6 +5560,9 @@ msgstr "Βιβλίο διευθύνσεων"
 
 msgid "Server"
 msgstr "Διακομιστής"
+
+msgid "Its calendars show in Calendar."
+msgstr ""
 
 msgid "Sign-in"
 msgstr "Σύνδεση"
@@ -4961,7 +5707,8 @@ msgstr[1] "Βρέθηκαν {n} κατάλογοι διευθύνσεων για
 msgid "Connected to {name}"
 msgstr "Συνδέθηκε με το {name}"
 
-msgid "CardDAV Server"
+#, fuzzy
+msgid "CalDAV and CardDAV Server"
 msgstr "Διακομιστής CardDAV"
 
 #, fuzzy
@@ -4980,9 +5727,10 @@ msgstr ""
 "Για παράδειγμα cloud.example.org. Με έλεγχο ταυτότητας δύο παραγόντων, "
 "δημιουργήστε κωδικό εφαρμογής στο Nextcloud από τις Ρυθμίσεις → Ασφάλεια."
 
+#, fuzzy
 msgid ""
-"Use an app password with access to contacts, made in Fastmail under Settings "
-"→ Privacy & Security."
+"Use an app password with access to contacts and calendars, made in Fastmail "
+"under Settings → Privacy & Security."
 msgstr ""
 "Χρησιμοποιήστε κωδικό εφαρμογής με πρόσβαση στις επαφές, που δημιουργείται "
 "στο Fastmail από τις Ρυθμίσεις → Απόρρητο και ασφάλεια."
@@ -5137,9 +5885,6 @@ msgstr "Προσθήκη στις επαφές"
 msgid "Directory"
 msgstr "Κατάλογος"
 
-msgid "Details"
-msgstr "Λεπτομέρειες"
-
 msgid "Members"
 msgstr "Μέλη"
 
@@ -5221,9 +5966,6 @@ msgstr "Προσθήκη διεύθυνσης"
 msgid "No birthday"
 msgstr "Χωρίς γενέθλια"
 
-msgid "Year"
-msgstr "Έτος"
-
 msgid "Change Photo…"
 msgstr "Αλλαγή φωτογραφίας…"
 
@@ -5254,9 +5996,6 @@ msgstr "Μετακίνηση σε κατάλογο διευθύνσεων"
 
 msgid "Delete…"
 msgstr "Διαγραφή…"
-
-msgid "Edit"
-msgstr "Επεξεργασία"
 
 msgid "Open in GNOME Contacts"
 msgstr "Άνοιγμα στις Επαφές GNOME"
@@ -5706,9 +6445,6 @@ msgstr "Υψηλή προτεραιότητα"
 msgid "Untagged"
 msgstr "Με ετικέτα"
 
-msgid "Today"
-msgstr "Σήμερα"
-
 msgid "Customize Columns…"
 msgstr "Προσαρμογή στηλών…"
 
@@ -5797,9 +6533,6 @@ msgstr "Σε αναβολή έως {when}"
 msgid "In {folder}"
 msgstr "Στον φάκελο {folder}"
 
-msgid "Yesterday"
-msgstr "Χθες"
-
 msgid "Last 7 days"
 msgstr "Τελευταίες 7 ημέρες"
 
@@ -5838,7 +6571,8 @@ msgstr "Επιλέξτε ένα μήνυμα από τη λίστα για να 
 msgid "Show Message"
 msgstr "Εμφάνιση στο μήνυμα"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "Το απομακρυσμένο περιεχόμενο (εικόνες, trackers) αποκλείεται για την "
 "προστασία του απορρήτου σας."
@@ -5945,9 +6679,6 @@ msgid_plural "Repeats every {n} years"
 msgstr[0] "Επαναλαμβάνεται κάθε {n} έτη"
 msgstr[1] "Επαναλαμβάνεται κάθε {n} έτη"
 
-msgid "Repeats"
-msgstr "Επαναλαμβάνεται"
-
 msgid "Somebody answered this invitation."
 msgstr "Κάποιος απάντησε σε αυτή την πρόσκληση."
 
@@ -6007,15 +6738,9 @@ msgstr "Απορρίψατε αυτή την πρόσκληση στις {date}.
 msgid "Tells the organizer you will be there"
 msgstr "Ενημερώνει τον διοργανωτή ότι θα παρευρεθείτε"
 
-msgid "Maybe"
-msgstr "Ίσως"
-
 #, fuzzy
 msgid "Tells the organizer you might be there"
 msgstr "Ενημερώνει τον διοργανωτή ότι ενδέχεται να παρευρεθείτε"
-
-msgid "Decline"
-msgstr "Απόρριψη"
 
 #, fuzzy
 msgid "Tells the organizer you will not be there"
@@ -6415,9 +7140,6 @@ msgstr "Εισαγωγή κλειδιού"
 msgid "OpenPGP keys"
 msgstr "Κλειδιά OpenPGP"
 
-msgid "Could not import: {e}"
-msgstr "Δεν ήταν δυνατή η εισαγωγή: {e}"
-
 msgid "Export Public Key"
 msgstr "Εξαγωγή δημόσιου κλειδιού"
 
@@ -6563,9 +7285,6 @@ msgstr "24ωρη (17:40)"
 
 msgid "Manually"
 msgstr "Χειροκίνητα"
-
-msgid "Every minute"
-msgstr "Κάθε λεπτό"
 
 msgid "Every 5 minutes"
 msgstr "Κάθε 5 λεπτά"
@@ -6833,9 +7552,6 @@ msgstr ""
 "Ο εκκινητής εμφανίζει ένα σύνολο εικονιδίων που ορίζεται αλλού. Αν επιλέξετε "
 "ένα εδώ, το αντικαθιστά."
 
-msgid "Always"
-msgstr "Πάντα"
-
 msgid "A year"
 msgstr "Ένα έτος"
 
@@ -6916,6 +7632,10 @@ msgstr "Αποθήκευση της ετικέτας;"
 
 msgid "Save the Address Book?"
 msgstr "Αποθήκευση του καταλόγου διευθύνσεων;"
+
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Αποθήκευση του λογαριασμού;"
 
 msgid "Save the Account?"
 msgstr "Αποθήκευση του λογαριασμού;"
@@ -7470,6 +8190,13 @@ msgstr "Επισήμανση μόνο νέας μη αναγνωσμένης α�
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Ο αριθμός γίνεται γκρίζος μόλις ανοίξετε τον φάκελο."
 
+#, fuzzy
+msgid "Show message totals"
+msgstr "Εμφάνιση στο μήνυμα"
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
 msgid "Shown only with more than one account."
 msgstr "Εμφανίζεται μόνο όταν υπάρχουν περισσότεροι από ένας λογαριασμοί."
 
@@ -7580,6 +8307,11 @@ msgstr "Δεν βρέθηκαν αποτελέσματα"
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
 msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
+msgstr ""
+
+msgid ""
 "address books CardDAV LDAP directory directories Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
 msgstr ""
@@ -7619,9 +8351,6 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση του PDF: {error}
 
 msgid "Filled in by Mail Merge"
 msgstr "Συμπληρώνεται από τη συγχώνευση αλληλογραφίας"
-
-msgid "Custom…"
-msgstr "Προσαρμοσμένο…"
 
 msgid "Sans Serif"
 msgstr "Sans Serif"
@@ -7757,9 +8486,6 @@ msgstr "Εμφάνιση ή απόκρυψη υποφακέλων"
 
 msgid "Mark Inbox as Read"
 msgstr "Σήμανση Εισερχομένων ως αναγνωσμένων"
-
-msgid "Refresh"
-msgstr "Ανανέωση"
 
 msgid "New Folder…"
 msgstr "Νέος φάκελος…"
@@ -8458,6 +9184,33 @@ msgstr "δεν υπάρχει σύνδεση δικτύου"
 msgid "runtime error: {e}"
 msgstr "σφάλμα χρόνου εκτέλεσης: {e}"
 
+#, fuzzy
+msgid "Cancelled: {subject}"
+msgstr "Αποδεκτή: {subject}"
+
+#, fuzzy
+msgid "Invitation: {subject}"
+msgstr "Προσωρινή αποδοχή: {subject}"
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] "Αυτή η πρόσκληση δεν αναφέρει διοργανωτή για να απαντήσετε."
+msgstr[1] "Αυτή η πρόσκληση δεν αναφέρει διοργανωτή για να απαντήσετε."
+
+#, fuzzy
+msgid "Added to {calendar}"
+msgstr "Προσθήκη στο ημερολόγιο"
+
+#, fuzzy
+msgid "Could not add it to the calendar: {e}"
+msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντος: {e}"
+
 msgid "No contacts were found in the selected files"
 msgstr "Δεν βρέθηκαν επαφές στα επιλεγμένα αρχεία"
 
@@ -8896,6 +9649,112 @@ msgstr ""
 "Έλεγχος όλων των γραμματοκιβωτίων για ετικέτες που έχουν οριστεί από άλλους "
 "πελάτες"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Ρυθμίσεις"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Ρύθμιση στο Hylki"
+
+#, fuzzy
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+"Ο Evolution Data Server, ο οποίος διαχειρίζεται τους καταλόγους, δεν είναι "
+"διαθέσιμος σε αυτό το σύστημα."
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Προσθήκη λογαριασμού"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Η σύνδεση Google και Microsoft 365 γίνεται μέσω των Διαδικτυακών λογαριασμών "
+"GNOME. Προσθέστε εκεί τον λογαριασμό με ενεργές τις Επαφές και θα εμφανιστεί "
+"εδώ."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Αναζήτηση καταλόγων διευθύνσεων στο {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Δεν βρέθηκαν ακόμη κατάλογοι διευθύνσεων στο {name}."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Βρέθηκε {n} κατάλογος διευθύνσεων για {name}"
+msgstr[1] "Βρέθηκαν {n} κατάλογοι διευθύνσεων για {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Διακομιστής CardDAV"
+
+msgid "Accounts"
+msgstr "Λογαριασμοί"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Νέα αναζήτηση καταλόγων διευθύνσεων"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Διακομιστής CardDAV"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Σύμπτυξη λογαριασμών με ένα κλικ"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Ο Evolution Data Server δεν είναι διαθέσιμος"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Προσθέστε τον λογαριασμό email σας"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Το μήνυμα δεν έχει φορτωθεί ακόμη."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"Ο κατάλογος απαιτεί κωδικό πρόσβασης. Προσθέστε τον από τις Ρυθμίσεις → "
+"Επαφές."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Διατηρείται από το Evolution Data Server και ρυθμίζεται στο Evolution ή στις "
+"Επαφές GNOME"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Αναζήτηση καταλόγων διευθύνσεων…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Ημερολόγιο"
+msgstr[1] "Ημερολόγιο"
+
 msgid "Style"
 msgstr "Εμφάνιση"
 
@@ -8930,6 +9789,10 @@ msgstr "Σύνταξη στο κύριο παράθυρο"
 
 msgid "Off opens new messages in their own window."
 msgstr "Ανενεργό: ανοίγει νέα μηνύματα σε δικό τους παράθυρο."
+
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Σύνταξη στο κύριο παράθυρο"
 
 msgid "Reply and forward in the main window"
 msgstr "Απάντηση και προώθηση στο κύριο παράθυρο"
@@ -9026,6 +9889,10 @@ msgstr ""
 
 msgid "A notice offers the message back. Ctrl+Z works either way."
 msgstr ""
+
+#, fuzzy
+msgid "Ask before sending without a subject"
+msgstr "Μετάβαση σε απλό κείμενο;"
 
 msgid "Request read receipts"
 msgstr "Αίτημα επιβεβαιώσεων ανάγνωσης"
@@ -9386,7 +10253,8 @@ msgstr ""
 "Μια γρήγορη, εγγενής εφαρμογή email για το GNOME, κατασκευασμένη με Rust και "
 "libadwaita. Ανοιχτού κώδικα και ιδιωτική από προεπιλογή."
 
-msgid "Email;Mail;IMAP;"
+#, fuzzy
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr "Email;Αλληλογραφία;IMAP;"
 
 msgid ""
@@ -9506,11 +10374,24 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Λογαριασμοί αλληλογραφίας"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Όλοι οι λογαριασμοί"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Λογαριασμός cloud"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Προσθήκη λογαριασμού…"
+
 #~ msgid "Hylki cannot change this kind of group"
 #~ msgstr "Το Hylki δεν μπορεί να αλλάξει αυτόν τον τύπο ομάδας"
-
-#~ msgid "Notes"
-#~ msgstr "Σημειώσεις"
 
 #~ msgid ""
 #~ "The directory cannot be searched without signing in. Add a sign-in to it "
@@ -9560,9 +10441,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "Η γλώσσα θα εφαρμοστεί την επόμενη φορά που θα εκκινηθεί το Hylki."
-
-#~ msgid "Accounts"
-#~ msgstr "Λογαριασμοί"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -9791,9 +10669,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Show in Hylki"
 #~ msgstr "Εμφάνιση στο Hylki"
-
-#~ msgid "Email Address"
-#~ msgstr "Διεύθυνση email"
 
 #~ msgid "SMTP Username"
 #~ msgstr "Όνομα χρήστη SMTP"
@@ -11284,23 +12159,11 @@ msgstr "Hyprlab"
 #~ "Το {name} αφαιρείται από το βιβλίο διευθύνσεών σας και, για συγχρονισμένο "
 #~ "βιβλίο, και από τον διακομιστή."
 
-#~ msgid "From your mail accounts"
-#~ msgstr "Προσθέστε τον λογαριασμό email σας"
-
 #~ msgid "Add Address Books"
 #~ msgstr "Όλα τα βιβλία διευθύνσεων"
 
-#~ msgid "CardDAV Accounts"
-#~ msgstr "Λογαριασμοί αλληλογραφίας"
-
-#~ msgid "CardDAV accounts"
-#~ msgstr "Όλοι οι λογαριασμοί"
-
 #~ msgid "No CardDAV accounts yet."
 #~ msgstr "Δεν υπάρχουν ακόμη λογαριασμοί cloud."
-
-#~ msgid "CardDAV Account"
-#~ msgstr "Λογαριασμός cloud"
 
 #~ msgid "Edit Account"
 #~ msgstr "Επεξεργασία λογαριασμού cloud"
@@ -11317,21 +12180,11 @@ msgstr "Hyprlab"
 #~ msgid "No directories yet."
 #~ msgstr "Δεν υπάρχουν ακόμη κατάλογοι."
 
-#~ msgid ""
-#~ "Evolution Data Server, which keeps the directories, is not available on "
-#~ "this system."
-#~ msgstr ""
-#~ "Ο Evolution Data Server, ο οποίος διαχειρίζεται τους καταλόγους, δεν "
-#~ "είναι διαθέσιμος σε αυτό το σύστημα."
-
 #~ msgid "Edit Directory"
 #~ msgstr "Επεξεργασία καταλόγου"
 
 #~ msgid "Add Directory"
 #~ msgstr "Προσθήκη καταλόγου"
-
-#~ msgid "Save the CardDAV account?"
-#~ msgstr "Αποθήκευση του λογαριασμού;"
 
 #~ msgid ""
 #~ "The CardDAV account editor is open. Save what you changed, or discard it, "
@@ -11416,9 +12269,6 @@ msgstr "Hyprlab"
 #~ "Ένας λογαριασμός POP3 δεν μπορεί να λαμβάνει αλληλογραφία από άλλον "
 #~ "λογαριασμό"
 
-#~ msgid "Import contacts…"
-#~ msgstr "Ταξινόμηση επαφών"
-
 #~ msgid "Contacts you add in GNOME Contacts appear here."
 #~ msgstr "Οι επαφές που προσθέτετε στις Επαφές GNOME εμφανίζονται εδώ."
 
@@ -11468,9 +12318,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Start Reading"
 #~ msgstr "Έναρξη ανάγνωσης"
-
-#~ msgid "Set Up in Settings"
-#~ msgstr "Ρυθμίσεις"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Εικονίδιο Hylki"

@@ -136,12 +136,17 @@ impl Component for ContactsPage {
 
                 #[wrap(Some)]
                 set_start_child = &adw::ToolbarView {
+                    // On a phone one pane at a time (#728).
+                    #[watch]
+                    set_visible: !model.phone || !model.reading,
                     add_top_bar = &adw::HeaderBar {
                         add_css_class: "flat",
                         // Left pane: no window controls (the detail pane's
-                        // header carries the window's close button).
+                        // header carries the window's close button), but
+                        // on a phone, where it is the only pane.
                         set_show_start_title_buttons: false,
-                        set_show_end_title_buttons: false,
+                        #[watch]
+                        set_show_end_title_buttons: model.phone && !model.reading,
                         #[wrap(Some)]
                         set_title_widget = &gtk::Label {
                             set_label: "",
@@ -262,6 +267,8 @@ impl Component for ContactsPage {
                 #[wrap(Some)]
                 #[name = "detail_overlay"]
                 set_end_child = &gtk::Overlay {
+                    #[watch]
+                    set_visible: !model.phone || model.reading,
                     // The app mounts its contacts compose slot over this in
                     // init, so "New message" slides down right here.
                     #[wrap(Some)]
@@ -271,6 +278,15 @@ impl Component for ContactsPage {
                     add_top_bar = &adw::HeaderBar {
                         add_css_class: "flat",
                         set_show_start_title_buttons: false,
+                        // Back to the list, on a phone.
+                        pack_start = &gtk::Button {
+                            set_icon_name: "go-previous-symbolic",
+                            set_tooltip_text: Some(i18n("Back").as_str()),
+                            add_css_class: "flat",
+                            #[watch]
+                            set_visible: model.phone,
+                            connect_clicked => ContactsPageInput::PhonePage(false),
+                        },
                         // Top-left of the card pane: edit the shown contact.
                         #[name = "edit_btn"]
                         pack_start = &gtk::Button {
@@ -353,8 +369,11 @@ impl Component for ContactsPage {
             suggestions: Rc::new(RefCell::new(Vec::new())),
             pending: None,
             decoding: std::collections::HashSet::new(),
+            phone: false,
+            reading: false,
         };
         let widgets = view_output!();
+        crate::ui::context_menu::sheet_on_phone(&widgets.filter_btn);
         crate::ui::cover_slot::mount(&widgets.detail_overlay, &compose_slot, None);
 
         // Delete on the list asks to remove the contact being looked at. The
@@ -400,6 +419,20 @@ impl Component for ContactsPage {
                 let _ = s.send(ContactsPageInput::SelectionChanged);
             });
         }
+        // A tap on a contact opens it over the list on a phone (#728).
+        {
+            let tap = gtk::GestureClick::new();
+            tap.set_propagation_phase(gtk::PropagationPhase::Capture);
+            let s = sender.input_sender().clone();
+            tap.connect_released(move |_, _, _, _| {
+                let s = s.clone();
+                // After the click has selected the row.
+                gtk::glib::idle_add_local_once(move || {
+                    let _ = s.send(ContactsPageInput::PhonePage(true));
+                });
+            });
+            widgets.list.add_controller(tap);
+        }
         widgets.list.set_model(Some(&model.selection));
         widgets.list.set_factory(Some(&row_factory(
             &model.rows,
@@ -417,7 +450,34 @@ impl Component for ContactsPage {
         sender: ComponentSender<Self>,
         _root: &Self::Root,
     ) {
+        // A form or a new message is in the contact's pane: on a phone it
+        // comes on screen.
+        if self.phone
+            && matches!(
+                message,
+                ContactsPageInput::Edit
+                    | ContactsPageInput::EditIndex(_)
+                    | ContactsPageInput::NewContact
+                    | ContactsPageInput::NewGroup
+                    | ContactsPageInput::Compose(_)
+                    | ContactsPageInput::ComposeGroup(_)
+            )
+        {
+            self.reading = true;
+        }
         let flow = match message {
+            ContactsPageInput::Phone(on) => {
+                self.phone = on;
+                self.reading = false;
+                Flow::Continue(())
+            }
+            ContactsPageInput::PhonePage(reading) => {
+                // A tap opens a contact only when one is shown.
+                if !reading || (self.phone && self.selected.is_some() && self.multi.is_empty()) {
+                    self.reading = reading && self.phone;
+                }
+                Flow::Continue(())
+            }
             ContactsPageInput::SetLoading => self.on_set_loading(widgets, sender.clone()),
             // A read that comes in while a form is open waits in `pending`
             // until the form closes.
@@ -523,6 +583,7 @@ impl Component for ContactsPage {
                 self.on_open_photo(sender.clone(), name, data)
             }
             ContactsPageInput::DeleteConfirmed(keys) => {
+                self.reading = false;
                 self.on_delete_confirmed(widgets, sender.clone(), keys)
             }
         };

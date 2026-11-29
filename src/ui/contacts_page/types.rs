@@ -316,6 +316,10 @@ pub(crate) struct ContactsPage {
     pub(super) pending: Option<Vec<ContactDetails>>,
     /// The photos handed to a decoding thread that has not finished them.
     pub(super) decoding: std::collections::HashSet<u64>,
+    /// The window is in the phone layout (#728): one pane at a time, and
+    /// `reading` says it is the contact's, not the list's.
+    pub(super) phone: bool,
+    pub(super) reading: bool,
 }
 
 #[derive(Debug)]
@@ -352,6 +356,10 @@ pub(crate) enum ContactsPageInput {
     SetBookPicker(bool),
     /// The list's selection changed.
     SelectionChanged,
+    /// The window went into the phone layout, or out of it (#728).
+    Phone(bool),
+    /// On a phone: show the contact's pane, or go back to the list.
+    PhonePage(bool),
     /// Select the first `n` entries of the list (a showcase).
     SelectFirst(u32),
     /// A right-click on the line for this entry, at (x, y) on the list.

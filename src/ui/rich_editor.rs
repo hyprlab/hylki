@@ -613,7 +613,7 @@ fn popup_at_caret(webview: &webkit6::WebView, anchor: &gtk::Stack, popover: gtk:
                 let c = c.clone();
                 gtk::glib::idle_add_local_once(move || c.unparent());
             });
-            popover.popup();
+            crate::ui::context_menu::popup(&popover);
         },
     );
 }

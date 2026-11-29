@@ -358,6 +358,8 @@ pub(crate) struct AppModel {
     /// the rail's right edge over the panes while the docked rail itself is
     /// never touched — not collapsed, not re-laid, not snapshotted.
     pub(super) peek_split: Option<adw::OverlaySplitView>,
+    /// The phone layout (#728).
+    pub(super) phone: super::phone::Phone,
     /// The icon/spinner stack in the peek panel's own Refresh button.
     pub(super) peek_refresh_stack: gtk::Stack,
     pub(super) peek_refresh_spinner: gtk::Spinner,
@@ -395,6 +397,9 @@ pub(crate) struct AppModel {
     /// Preference: unread counts are accented only for mail that came in
     /// since the folder was last looked at (#343).
     pub(super) seen_counts: bool,
+    /// Preference: each folder row shows how many messages it holds
+    /// (#720).
+    pub(super) message_totals: bool,
     /// Each folder's unread count when last looked at, keyed as in
     /// state.toml ("address␟path").
     pub(super) unread_seen: std::cell::RefCell<std::collections::BTreeMap<String, u32>>,
@@ -478,6 +483,8 @@ pub(crate) struct AppModel {
     pub(super) notification_buttons: config::NotificationButtons,
     /// Whether the sidebar's footer shows the "Attachments" row.
     pub(super) show_attachments: bool,
+    /// Whether the sidebar's footer shows the "Calendar" row (#715).
+    pub(super) show_calendar: bool,
     /// Whether the settings window opens on Accounts (vs Preferences).
     pub(super) settings_open_accounts: bool,
     /// The Settings category last shown this session, to reopen on.
@@ -814,6 +821,8 @@ pub(crate) struct AppModel {
     pub(super) swipe_sensitivity: f64,
     /// "New message" composes inline over the reading pane (vs a window).
     pub(super) compose_inline: bool,
+    /// Compose windows are transient for the main window, so kept above it (#729).
+    pub(super) compose_window_above: bool,
     /// Reply, Reply All and Forward open in the reading pane (vs a window, #295).
     pub(super) reply_inline: bool,
     pub(super) reply_fields: bool,
@@ -855,6 +864,8 @@ pub(crate) struct AppModel {
     /// Messages discarded with something written in them, newest last,
     /// each under the key its Undo entry names (#678).
     pub(super) discarded: Vec<(u64, crate::worker::OutgoingMessage)>,
+    /// Send asks first when the subject is empty (#726).
+    pub(super) ask_empty_subject: bool,
     /// The words that make Send ask when nothing is attached, "" for never,
     /// `None` for the default list.
     pub(super) attachment_keywords: Option<String>,
@@ -902,6 +913,20 @@ pub(crate) struct AppModel {
     pub(super) contacts_page: Controller<ContactsPage>,
     /// Whether the content area shows the contacts view.
     pub(super) showing_contacts: bool,
+    /// The calendar behind the sidebar's Calendar row (#715).
+    pub(super) calendar_page: Controller<crate::ui::calendar_page::CalendarPage>,
+    /// Whether the content area shows the calendar.
+    pub(super) showing_calendar: bool,
+    /// Whether the calendar's day panel is wanted on the window's right
+    /// (it never shows over the calendar itself).
+    pub(super) day_panel: bool,
+    /// The day panel's slide-in, beside the content area.
+    pub(super) day_panel_revealer: gtk::Revealer,
+    /// The headers of the gallery and Contacts that carry the window's
+    /// controls, which go to the day panel while it shows.
+    pub(super) controls_headers: std::cell::OnceCell<Vec<adw::HeaderBar>>,
+    /// Whether the day panel has the controls, as last set.
+    pub(super) panel_controls: std::cell::Cell<Option<bool>>,
     /// True when the attachments gallery replaces the mail panes.
     pub(super) showing_gallery: bool,
     /// Whether the Outbox is showing instead of the mail panes.

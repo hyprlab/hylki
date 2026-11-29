@@ -266,6 +266,9 @@ msgstr "Painel de leitura"
 msgid "Focus Mode"
 msgstr "Modo de foco"
 
+msgid "Day Panel"
+msgstr ""
+
 msgid "Fullscreen"
 msgstr "Ecrã inteiro"
 
@@ -391,6 +394,38 @@ msgstr "Imprimir…"
 
 msgid "New Message"
 msgstr "Nova mensagem"
+
+#, fuzzy
+msgid "That is not a web address."
+msgstr "Nome de pasta inválido"
+
+#, fuzzy
+msgid "The calendar is no longer there."
+msgstr "A mensagem é demasiado longa para o servidor."
+
+#. Translators: words in a message that mean today, for Create Event
+#. from Selection; lower case, separated by spaces. English already works.
+msgid "today tonight"
+msgstr "hoje"
+
+#. Translators: words in a message that mean tomorrow, as above.
+msgid "tomorrow"
+msgstr "amanhã"
+
+msgid "Personal"
+msgstr "Pessoal"
+
+#, fuzzy
+msgid "There is no data folder to keep calendars in."
+msgstr "Não há uma pasta onde instalar."
+
+#, fuzzy
+msgid "Subscriptions need Evolution Data Server, which is not available."
+msgstr "O Evolution Data Server não está disponível"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Não foi possível abrir o ficheiro"
 
 msgid "A group needs a name."
 msgstr "Um grupo precisa de um nome."
@@ -1501,6 +1536,10 @@ msgstr "Todas as contas"
 msgid "Contacts"
 msgstr "Contactos"
 
+#, fuzzy
+msgid "Calendars"
+msgstr "Calendário"
+
 msgid "Outbox"
 msgstr "Caixa de saída"
 
@@ -1535,6 +1574,10 @@ msgstr "Ocultar a barra de estado"
 
 msgid "Console"
 msgstr "Consola"
+
+#, fuzzy
+msgid "Back"
+msgstr "Cópia de segurança"
 
 msgid "New Message Instead"
 msgstr "Criar uma nova mensagem"
@@ -1770,20 +1813,6 @@ msgstr "Remover etiquetas"
 msgid "Open a message first, then print it."
 msgstr "Abra primeiro uma mensagem e, em seguida, imprima-a."
 
-msgid "Delete “{name}”?"
-msgstr "Eliminar “{name}”?"
-
-#, fuzzy
-msgid ""
-"The smart folder is removed from the sidebar. The mail it shows stays where "
-"it is."
-msgstr ""
-"A pasta de pesquisa é removida da barra lateral. As mensagens que mostra "
-"permanecem onde estão."
-
-msgid "Snooze until"
-msgstr "Adiar até"
-
 msgid "Message Source"
 msgstr "Código fonte da mensagem"
 
@@ -1798,6 +1827,20 @@ msgstr "Correspondência seguinte"
 
 msgid "Close find"
 msgstr "Fechar pesquisa"
+
+msgid "Delete “{name}”?"
+msgstr "Eliminar “{name}”?"
+
+#, fuzzy
+msgid ""
+"The smart folder is removed from the sidebar. The mail it shows stays where "
+"it is."
+msgstr ""
+"A pasta de pesquisa é removida da barra lateral. As mensagens que mostra "
+"permanecem onde estão."
+
+msgid "Snooze until"
+msgstr "Adiar até"
 
 msgid "Could not add the event: {e}"
 msgstr "Não foi possível adicionar o evento: {e}"
@@ -2012,6 +2055,10 @@ msgstr "Pesquisar mensagens (Ctrl+F)"
 msgid "Search, filters and sort"
 msgstr "Pesquisar, filtrar e ordenar"
 
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Pré-visualizar impressão (Ctrl+Shift+P)"
+
 #. The preview, not the print dialog: it shows what will come
 #. out and prints from there (#359).
 msgid "Print Preview (Ctrl+Shift+P)"
@@ -2022,15 +2069,6 @@ msgstr "Localizar na mensagem (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "A transferir anexos…"
-
-#. Translators: words in a message that mean today, for Create Event
-#. from Selection; lower case, separated by spaces. English already works.
-msgid "today tonight"
-msgstr "hoje"
-
-#. Translators: words in a message that mean tomorrow, as above.
-msgid "tomorrow"
-msgstr "amanhã"
 
 msgid "Signature"
 msgstr "Assinatura"
@@ -2281,9 +2319,6 @@ msgstr "Importe a chave pública do remetente para a verificar."
 
 msgid "Labeled"
 msgstr "Classificada"
-
-msgid "Personal"
-msgstr "Pessoal"
 
 msgid "Private"
 msgstr "Privada"
@@ -3603,11 +3638,21 @@ msgstr "A carregar mais…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Folders to pull from"
+msgstr "Pastas de origem"
+
 msgid "File"
 msgstr "Ficheiro"
 
 msgid "Search by sender, subject, type, filename…"
 msgstr "Pesquisar por remetente, assunto, tipo, nome de ficheiro…"
+
+#, fuzzy
+msgid "Sort and filter attachments"
+msgstr "Ordenar e filtrar contactos"
 
 msgid "Loading attachments…"
 msgstr "A carregar anexos…"
@@ -3624,17 +3669,11 @@ msgid ""
 msgstr ""
 "Tente outra pesquisa ou verifique as contas e pastas selecionadas no rodapé."
 
-msgid "Type"
-msgstr "Tipo"
-
 msgid "Size"
 msgstr "Tamanho"
 
 msgid "Show only this account"
 msgstr "Mostrar apenas esta conta"
-
-msgid "Folders to pull from"
-msgstr "Pastas de origem"
 
 msgid "Include Archive"
 msgstr "Incluir Arquivo"
@@ -3899,6 +3938,709 @@ msgstr[1] "{n} minutos antes"
 
 msgid "Due"
 msgstr "Prazo"
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+#, fuzzy
+msgid "Moved to {calendar}"
+msgstr "Mover para {name}"
+
+msgid "This calendar is read-only."
+msgstr ""
+
+#, fuzzy
+msgid "Untitled"
+msgstr "Cargo"
+
+#, fuzzy
+msgid "Deleted “{title}”"
+msgstr "Eliminar “{name}”?"
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Change only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+#, fuzzy
+msgid "Delete a Repeating Event?"
+msgstr "Eliminar permanentemente"
+
+msgid ""
+"Delete only this event, this and the ones after it, or every event in the "
+"series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+#, fuzzy
+msgid "All Events"
+msgstr "Todas as chaves"
+
+#, fuzzy
+msgid "Edit…"
+msgstr "Editar etiqueta…"
+
+#, fuzzy
+msgid "Details…"
+msgstr "Detalhes"
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Accept"
+msgstr "Aceitar"
+
+msgid "Maybe"
+msgstr "Talvez"
+
+msgid "Decline"
+msgstr "Recusar"
+
+#, fuzzy
+msgid "Email Attendees"
+msgstr "Endereço de e-mail"
+
+#, fuzzy
+msgid "New Event Here"
+msgstr "Novo evento"
+
+#, fuzzy
+msgid "Go to Today"
+msgstr "Ir para Contactos"
+
+#, fuzzy
+msgid "No Events Found"
+msgstr "Não foram encontrados resultados"
+
+#, fuzzy
+msgid "Try other words."
+msgstr "Introduza a palavra-passe."
+
+msgid "Today"
+msgstr "Hoje"
+
+#, fuzzy
+msgid "Tomorrow"
+msgstr "amanhã"
+
+msgid "Repeats"
+msgstr "Repete-se"
+
+#, fuzzy
+msgid "Could not read the calendars: {e}"
+msgstr "Não foi possível adicionar a tarefa: {e}"
+
+#, fuzzy
+msgid "Could not save the change to {calendar}: {e}"
+msgstr "Não foi possível guardar a mensagem: {e}"
+
+#, fuzzy
+msgid "{n} minutes after"
+msgstr "há {n} minutos"
+
+#, fuzzy
+msgid "Edit Event"
+msgstr "Editar contacto"
+
+#, fuzzy
+msgid "Event"
+msgstr "Novo evento"
+
+#, fuzzy
+msgid "Location"
+msgstr "Ação"
+
+msgid "Time zone"
+msgstr ""
+
+#, fuzzy
+msgid "Repeat"
+msgstr "Repete-se"
+
+msgid "End repeat"
+msgstr ""
+
+#, fuzzy
+msgid "On date"
+msgstr "Desde {date}"
+
+msgid "After a number of times"
+msgstr ""
+
+#, fuzzy
+msgid "Last day"
+msgstr "Últimos 7 dias"
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+#, fuzzy
+msgid "Second alert"
+msgstr "Segundo alarme"
+
+#, fuzzy
+msgid "Show as"
+msgstr "Mostrar"
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+#, fuzzy
+msgid "Status"
+msgstr "Barra de estado"
+
+msgid "Confirmed"
+msgstr ""
+
+#, fuzzy
+msgid "Tentative"
+msgstr "Provisório: {subject}"
+
+#, fuzzy
+msgid "Cancelled"
+msgstr "Cancelada"
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+#, fuzzy
+msgid "Add an address"
+msgstr "Adicionar endereço"
+
+#, fuzzy
+msgid "Organizer"
+msgstr "Organização"
+
+msgid "URL"
+msgstr ""
+
+msgid "Notes"
+msgstr "Notas"
+
+#, fuzzy
+msgid "Delete Event"
+msgstr "Criar evento…"
+
+#, fuzzy
+msgid "Every"
+msgstr "Em todo o lado"
+
+msgid "Unit"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Ano"
+
+msgid "Day {n}"
+msgstr ""
+
+msgid "The {nth} {day}"
+msgstr ""
+
+#, fuzzy
+msgid "The last {day}"
+msgstr "A última pasta"
+
+msgid "first"
+msgstr ""
+
+#, fuzzy
+msgid "second"
+msgstr "{n} segundo"
+
+msgid "third"
+msgstr ""
+
+msgid "fourth"
+msgstr ""
+
+msgid "fifth"
+msgstr ""
+
+msgid "all-day"
+msgstr ""
+
+#, fuzzy
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] "mais {n} endereço"
+msgstr[1] "mais {n} endereços"
+
+#, fuzzy
+msgid "Join Meeting"
+msgstr "Reunião"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "{n} invited, {yes} going"
+msgstr ""
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} mensagem etiquetada"
+
+msgid "Going"
+msgstr ""
+
+#, fuzzy
+msgid "Not going"
+msgstr "Não encontrado"
+
+#, fuzzy
+msgid "No answer yet"
+msgstr "Ainda não existem contas"
+
+#, fuzzy
+msgid "{name} (you)"
+msgstr "{name} (ligação)"
+
+#, fuzzy
+msgid "Name and Color"
+msgstr "Cor da etiqueta"
+
+#, fuzzy
+msgid "New Calendar"
+msgstr "Calendário"
+
+#, fuzzy
+msgid "Kept on this computer."
+msgstr "Pastas neste computador"
+
+#, fuzzy
+msgid "Could not add the calendar: {e}"
+msgstr "Não foi possível adicionar o evento: {e}"
+
+#, fuzzy
+msgid "Subscribe to a Calendar"
+msgstr "Adicionar ao calendário"
+
+msgid ""
+"The address of a published calendar, such as a webcal:// or .ics link. It is "
+"checked for changes every hour."
+msgstr ""
+
+#, fuzzy
+msgid "Subscribe"
+msgstr "Cancelar subscrição"
+
+#, fuzzy
+msgid "Could not subscribe: {e}"
+msgstr "Não foi possível traduzir: {why}"
+
+#, fuzzy
+msgid "Calendar files"
+msgstr "Calendário"
+
+#. Which calendar the events go to.
+#, fuzzy
+msgid "Import Events"
+msgstr "Importar para"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Não foi possível criar a pasta: {e}"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Não foi possível importar: {e}"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Cancelar a subscrição de {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Eliminar “{name}”?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+#, fuzzy
+msgid "Previous Day"
+msgstr "Anterior"
+
+#, fuzzy
+msgid "Next Day"
+msgstr "Correspondência seguinte"
+
+#, fuzzy
+msgid "Coming Up"
+msgstr "Nada para exportar."
+
+msgid "Yesterday"
+msgstr "Ontem"
+
+#, fuzzy
+msgid "Nothing Coming Up"
+msgstr "Nada para exportar."
+
+msgid "No events in the week ahead."
+msgstr ""
+
+#, fuzzy
+msgid "More Details…"
+msgstr "Detalhes"
+
+#, fuzzy
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] "há {n} horas"
+msgstr[1] "há {n} horas"
+
+#, fuzzy
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] "há {n} minutos"
+msgstr[1] "há {n} minutos"
+
+#, fuzzy
+msgid "{when}, at {time}"
+msgstr "{date} às {time}"
+
+#, fuzzy
+msgid "Now, until {time}"
+msgstr "Até {date}"
+
+msgid "Every Day"
+msgstr ""
+
+#, fuzzy
+msgid "Every Weekday"
+msgstr "Em todo o lado"
+
+#, fuzzy
+msgid "Every Week"
+msgstr "Em todo o lado"
+
+#, fuzzy
+msgid "Every 2 Weeks"
+msgstr "A cada 5 minutos"
+
+#, fuzzy
+msgid "Every Month"
+msgstr "A cada minuto"
+
+#, fuzzy
+msgid "Every Year"
+msgstr "Em todo o lado"
+
+msgid "Custom…"
+msgstr "Personalizado…"
+
+msgid "last"
+msgstr ""
+
+#, fuzzy
+msgid "second to last"
+msgstr "Segundo alarme"
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] "Em todo o lado"
+msgstr[1] "Em todo o lado"
+
+#, fuzzy
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] "A cada minuto"
+msgstr[1] "A cada minuto"
+
+#, fuzzy
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] "Em todo o lado"
+msgstr[1] "Em todo o lado"
+
+#, fuzzy
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] "por hora"
+msgstr[1] "por hora"
+
+#, fuzzy
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] "A cada minuto"
+msgstr[1] "A cada minuto"
+
+#, fuzzy
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] "{n} segundo"
+msgstr[1] "{n} segundos"
+
+#, fuzzy
+msgid "Every weekday"
+msgstr "Em todo o lado"
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "{rule}, until {date}"
+msgstr "Até {date}"
+
+#, fuzzy
+msgid "Show All"
+msgstr "Mostrar apenas"
+
+#, fuzzy
+msgid "Add Calendar"
+msgstr "Adicionar ao calendário"
+
+#, fuzzy
+msgid "New Calendar…"
+msgstr "Nova pasta…"
+
+#, fuzzy
+msgid "Subscribe to Calendar…"
+msgstr "Adicionar ao calendário"
+
+#, fuzzy
+msgid "Import Events…"
+msgstr "Importar ficheiro…"
+
+#, fuzzy
+msgid "Add CalDAV Account…"
+msgstr "Adicionar conta…"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Secções"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 linha"
+
+#, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Calendário"
+msgstr[1] "Calendário"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Leitura"
+
+#, fuzzy
+msgid "Show Only This Calendar"
+msgstr "Abrir no calendário"
+
+#, fuzzy
+msgid "Name and Color…"
+msgstr "Renomear pasta…"
+
+#, fuzzy
+msgid "Color…"
+msgstr "Cor"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+#, fuzzy
+msgid "Delete Calendar…"
+msgstr "Eliminar pasta…"
+
+msgid "Go to today (T)"
+msgstr ""
+
+#, fuzzy
+msgid "New Event (Ctrl+N)"
+msgstr "Novo evento"
+
+#, fuzzy
+msgid "Search Events (Ctrl+F)"
+msgstr "Pesquisar contactos (Ctrl+F)"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Ano"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
+msgid "Search events"
+msgstr "Pesquisar remetentes"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Novo evento"
+
+#, fuzzy
+msgid "No Calendars"
+msgstr "Calendário"
+
+#, fuzzy
+msgid "Calendars set up on this computer show here."
+msgstr "Pastas neste computador"
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+#, fuzzy
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "há {n} horas"
+msgstr[1] "há {n} horas"
+
+#, fuzzy
+msgid "{n} hours"
+msgstr "há {n} horas"
+
+#, fuzzy
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "há {n} minutos"
+msgstr[1] "há {n} minutos"
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+#, fuzzy
+msgid "As the system has it"
+msgstr "No início"
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+#, fuzzy
+msgid "All seven days"
+msgstr "Dia inteiro"
+
+#, fuzzy
+msgid "Monday to Friday"
+msgstr "Almoço na sexta-feira?"
+
+#, fuzzy
+msgid "Show week numbers"
+msgstr "Números de página"
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+#, fuzzy
+msgid "New Events"
+msgstr "Novo evento"
+
+msgid "Length"
+msgstr ""
+
+#, fuzzy
+msgid "Meetings and Reminders"
+msgstr "assina e encripta"
+
+#, fuzzy
+msgid "Show declined meetings"
+msgstr "Mostrar cabeçalhos das colunas"
+
+#, fuzzy
+msgid "Show reminders"
+msgstr "Mostrar logótipos dos remetentes"
+
+msgid "Always"
+msgstr "Sempre"
+
+#, fuzzy
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr "A opção Automático utiliza a chave cujo endereço corresponde."
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Bem-vindo ao Hylki, anteriormente {old}"
@@ -4228,9 +4970,6 @@ msgstr "As alterações só são aplicadas quando as aceitar."
 
 msgid "Reject"
 msgstr "Rejeitar"
-
-msgid "Accept"
-msgstr "Aceitar"
 
 msgid "To:"
 msgstr "Para:"
@@ -4605,6 +5344,14 @@ msgstr "Inserir depois do texto"
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "O correio enviado com OpenPGP não é assinado com S/MIME."
 
+#, fuzzy
+msgid "Send Without a Subject?"
+msgstr "Enviar sem anexo?"
+
+#, fuzzy
+msgid "The message has no subject."
+msgstr "A mensagem ainda não foi carregada."
+
 msgid "Show Original"
 msgstr "Mostrar original"
 
@@ -4683,9 +5430,6 @@ msgstr "Todo o correio"
 msgid "Import from Mail"
 msgstr "Importar do correio"
 
-msgid "Import"
-msgstr "Importar"
-
 msgid "Import into"
 msgstr "Importar para"
 
@@ -4759,6 +5503,9 @@ msgstr "Livro de endereços"
 
 msgid "Server"
 msgstr "Servidor"
+
+msgid "Its calendars show in Calendar."
+msgstr ""
 
 msgid "Sign-in"
 msgstr "Início de sessão"
@@ -4901,7 +5648,8 @@ msgstr[1] "Encontrados {n} livros de endereços em {name}"
 msgid "Connected to {name}"
 msgstr "Ligado a {name}"
 
-msgid "CardDAV Server"
+#, fuzzy
+msgid "CalDAV and CardDAV Server"
 msgstr "Servidor CardDAV"
 
 #, fuzzy
@@ -4920,9 +5668,10 @@ msgstr ""
 "Por exemplo, cloud.example.org. Com autenticação de dois fatores, crie uma "
 "palavra-passe de aplicação no Nextcloud em Definições → Segurança."
 
+#, fuzzy
 msgid ""
-"Use an app password with access to contacts, made in Fastmail under Settings "
-"→ Privacy & Security."
+"Use an app password with access to contacts and calendars, made in Fastmail "
+"under Settings → Privacy & Security."
 msgstr ""
 "Utilize uma palavra-passe de aplicação com acesso aos contactos, criada no "
 "Fastmail em Definições → Privacidade e segurança."
@@ -5074,9 +5823,6 @@ msgstr "Adicionar aos contactos"
 msgid "Directory"
 msgstr "Diretório"
 
-msgid "Details"
-msgstr "Detalhes"
-
 msgid "Members"
 msgstr "Membros"
 
@@ -5159,9 +5905,6 @@ msgstr "Adicionar endereço"
 msgid "No birthday"
 msgstr "Sem data de nascimento"
 
-msgid "Year"
-msgstr "Ano"
-
 msgid "Change Photo…"
 msgstr "Alterar fotografia…"
 
@@ -5191,9 +5934,6 @@ msgstr "Mover para o livro de endereços…"
 
 msgid "Delete…"
 msgstr "Eliminar…"
-
-msgid "Edit"
-msgstr "Editar"
 
 msgid "Open in GNOME Contacts"
 msgstr "Abrir nos Contactos do GNOME"
@@ -5632,9 +6372,6 @@ msgstr "Importância alta"
 msgid "Untagged"
 msgstr "Com etiqueta"
 
-msgid "Today"
-msgstr "Hoje"
-
 msgid "Customize Columns…"
 msgstr "Personalizar colunas…"
 
@@ -5716,9 +6453,6 @@ msgstr "Adiado até {when}"
 msgid "In {folder}"
 msgstr "Em {folder}"
 
-msgid "Yesterday"
-msgstr "Ontem"
-
 msgid "Last 7 days"
 msgstr "Últimos 7 dias"
 
@@ -5756,7 +6490,8 @@ msgstr "Escolha uma mensagem da lista para a ler aqui."
 msgid "Show Message"
 msgstr "Mostrar mensagem"
 
-msgid "Remote content (images, trackers) is blocked to protect your privacy."
+#, fuzzy
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 "O conteúdo remoto (imagens, rastreadores) está bloqueado para proteger a sua "
 "privacidade."
@@ -5863,9 +6598,6 @@ msgid_plural "Repeats every {n} years"
 msgstr[0] "Repete-se a cada {n} anos"
 msgstr[1] "Repete-se a cada {n} anos"
 
-msgid "Repeats"
-msgstr "Repete-se"
-
 msgid "Somebody answered this invitation."
 msgstr "Alguém respondeu a este convite."
 
@@ -5925,15 +6657,9 @@ msgstr "Recusou este convite em {date}."
 msgid "Tells the organizer you will be there"
 msgstr "Indica ao organizador que estará presente"
 
-msgid "Maybe"
-msgstr "Talvez"
-
 #, fuzzy
 msgid "Tells the organizer you might be there"
 msgstr "Indica ao organizador que talvez esteja presente"
-
-msgid "Decline"
-msgstr "Recusar"
 
 #, fuzzy
 msgid "Tells the organizer you will not be there"
@@ -6327,9 +7053,6 @@ msgstr "Importar chave"
 msgid "OpenPGP keys"
 msgstr "Chaves OpenPGP"
 
-msgid "Could not import: {e}"
-msgstr "Não foi possível importar: {e}"
-
 msgid "Export Public Key"
 msgstr "Exportar chave pública"
 
@@ -6475,9 +7198,6 @@ msgstr "24 horas (17:40)"
 
 msgid "Manually"
 msgstr "Manualmente"
-
-msgid "Every minute"
-msgstr "A cada minuto"
 
 msgid "Every 5 minutes"
 msgstr "A cada 5 minutos"
@@ -6742,9 +7462,6 @@ msgstr ""
 "O lançador mostra um ícone definido noutro local. Escolher um aqui substitui-"
 "o."
 
-msgid "Always"
-msgstr "Sempre"
-
 msgid "A year"
 msgstr "Um ano"
 
@@ -6825,6 +7542,10 @@ msgstr "Guardar a etiqueta?"
 
 msgid "Save the Address Book?"
 msgstr "Guardar o livro de endereços?"
+
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Guardar a conta?"
 
 msgid "Save the Account?"
 msgstr "Guardar a conta?"
@@ -7368,6 +8089,13 @@ msgstr "Destacar apenas as novas mensagens não lidas"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "A contagem passa a cinzento depois de abrir a pasta."
 
+#, fuzzy
+msgid "Show message totals"
+msgstr "Mostrar mensagem"
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
 msgid "Shown only with more than one account."
 msgstr "Mostrado apenas quando há mais de uma conta."
 
@@ -7477,6 +8205,11 @@ msgstr "Nenhum resultado"
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
 msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
+msgstr ""
+
+msgid ""
 "address books CardDAV LDAP directory directories Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
 msgstr ""
@@ -7516,9 +8249,6 @@ msgstr "Não foi possível guardar o PDF: {error}"
 
 msgid "Filled in by Mail Merge"
 msgstr "Preenchido pela impressão em série"
-
-msgid "Custom…"
-msgstr "Personalizado…"
 
 msgid "Sans Serif"
 msgstr "Sem serifa"
@@ -7654,9 +8384,6 @@ msgstr "Mostrar ou ocultar subpastas"
 
 msgid "Mark Inbox as Read"
 msgstr "Marcar a Caixa de entrada como lida"
-
-msgid "Refresh"
-msgstr "Atualizar"
 
 msgid "New Folder…"
 msgstr "Nova pasta…"
@@ -8354,6 +9081,33 @@ msgstr "sem ligação à rede"
 msgid "runtime error: {e}"
 msgstr "erro de execução: {e}"
 
+#, fuzzy
+msgid "Cancelled: {subject}"
+msgstr "Aceite: {subject}"
+
+#, fuzzy
+msgid "Invitation: {subject}"
+msgstr "Provisório: {subject}"
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+#, fuzzy
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] "Este convite não indica nenhum organizador a quem responder."
+msgstr[1] "Este convite não indica nenhum organizador a quem responder."
+
+#, fuzzy
+msgid "Added to {calendar}"
+msgstr "Adicionar ao calendário"
+
+#, fuzzy
+msgid "Could not add it to the calendar: {e}"
+msgstr "Não foi possível adicionar o evento: {e}"
+
 msgid "No contacts were found in the selected files"
 msgstr "Não foram encontrados contactos nos ficheiros selecionados"
 
@@ -8788,6 +9542,109 @@ msgstr ""
 "Procurar em todas as caixas de correio etiquetas definidas por outros "
 "clientes"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+"O início de sessão e a opção Contactos encontram-se nas Definições do GNOME."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "O remetente está nos Contactos"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+"O início de sessão e a opção Contactos encontram-se nas Definições do GNOME."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Configurado no Hylki"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Adicionar conta"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"O Google e o Microsoft 365 iniciam sessão através das Contas online do "
+"GNOME. Adicione aí a conta com os Contactos ativados e ela aparecerá aqui."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "A procurar livros de endereços em {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Ainda não foram encontrados livros de endereços em {name}."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Encontrado {n} livro de endereços em {name}"
+msgstr[1] "Encontrados {n} livros de endereços em {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Servidor CardDAV"
+
+msgid "Accounts"
+msgstr "Contas"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Procurar novamente livros de endereços"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Servidor CardDAV"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Recolher contas com um clique"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "O Evolution Data Server não está disponível"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Contas de correio"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "A mensagem ainda não foi carregada."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Calendário"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"O diretório requer uma palavra-passe. Adicione-a em Definições → Contactos."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Mantido pelo Evolution Data Server, configurado no Evolution ou nos "
+"Contactos do GNOME"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "A procurar livros de endereços…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Calendário"
+msgstr[1] "Calendário"
+
 msgid "Style"
 msgstr "Estilo"
 
@@ -8820,6 +9677,10 @@ msgstr "Compor na janela principal"
 
 msgid "Off opens new messages in their own window."
 msgstr "Desativado, abre novas mensagens na sua própria janela."
+
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Compor na janela principal"
 
 msgid "Reply and forward in the main window"
 msgstr "Responder e reencaminhar na janela principal"
@@ -8917,6 +9778,10 @@ msgid "A notice offers the message back. Ctrl+Z works either way."
 msgstr ""
 "Uma notificação permite recuperar a mensagem. Ctrl+Z funciona em qualquer "
 "dos casos."
+
+#, fuzzy
+msgid "Ask before sending without a subject"
+msgstr "Perguntar antes de mudar para texto simples"
 
 msgid "Request read receipts"
 msgstr "Pedir confirmações de leitura"
@@ -9266,7 +10131,8 @@ msgstr ""
 "Um cliente de correio eletrónico rápido e nativo do GNOME, criado com Rust e "
 "libadwaita. De código aberto e privado por predefinição."
 
-msgid "Email;Mail;IMAP;"
+#, fuzzy
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr "E-mail;Correio;IMAP;"
 
 msgid ""
@@ -9385,6 +10251,22 @@ msgstr "A caixa de entrada unificada no modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Contas de correio"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Adicionar conta…"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Adicionar conta…"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Adicionar conta…"
+
 #~ msgid "Contributors and translators"
 #~ msgstr "Colaboradores e tradutores"
 
@@ -9393,9 +10275,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hylki cannot change this kind of group"
 #~ msgstr "O Hylki não pode alterar este tipo de grupo"
-
-#~ msgid "Notes"
-#~ msgstr "Notas"
 
 #~ msgid ""
 #~ "The directory cannot be searched without signing in. Add a sign-in to it "
@@ -9448,9 +10327,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "O idioma será aplicado da próxima vez que o Hylki for iniciado."
-
-#~ msgid "Accounts"
-#~ msgstr "Contas"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -9681,9 +10557,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Show in Hylki"
 #~ msgstr "Mostrar no Hylki"
-
-#~ msgid "Email Address"
-#~ msgstr "Endereço de e-mail"
 
 #~ msgid "SMTP Username"
 #~ msgstr "Nome de utilizador SMTP"

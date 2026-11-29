@@ -200,7 +200,7 @@ impl MessageView {
                     if let Some(i) = input.borrow_mut().take() {
                         s.input_sender().emit(i);
                     }
-                    p.popdown();
+                    crate::ui::context_menu::popdown(&p);
                 });
                 content.append(&button);
             }
@@ -250,7 +250,7 @@ impl MessageView {
             let p = p.clone();
             gtk::glib::idle_add_local_once(move || p.unparent());
         });
-        popover.popup();
+        crate::ui::context_menu::popup(&popover);
     }
 
     /// The current verdict, defaulting to "unverified" before one arrives.

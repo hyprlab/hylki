@@ -123,6 +123,14 @@ pub(crate) enum AppMsg {
     // ---- on_gallery (gallery.rs) ----
     /// Show the attachments gallery (sidebar "Attachments" row).
     ShowAttachments,
+
+    // ---- on_calendar (calendar.rs) ----
+    /// Show the calendar (sidebar "Calendar" row, #715).
+    ShowCalendar,
+    /// What the calendar asks of the rest of the app.
+    Calendar(crate::ui::calendar_page::CalendarOutput),
+    /// Show or hide the calendar's day panel (Ctrl+Shift+D).
+    ToggleDayPanel,
     /// Download an attachment the gallery knows of but has never fetched.
     GalleryFetch {
         account_id: u32,
@@ -221,6 +229,10 @@ pub(crate) enum AppMsg {
     /// The narrow-window breakpoint applied/unapplied — collapse the sidebar to
     /// its icon rail (and restore it) without touching the user's preference.
     AutoRail(bool),
+    /// The window passed a breakpoint: the rail's, or the phone layout's.
+    WindowShape,
+    /// The phone layout (#728) goes to the reader's page or back to the list.
+    PhonePage { reading: bool },
     /// The message-pane header's sidebar button: flip the sidebar between the
     /// expanded pane and the icon rail. Routed through the sidebar component so
     /// its CollapsedChanged output drives the same peek/pin/persist logic as
@@ -1058,6 +1070,8 @@ pub(crate) enum AppMsg {
     // ---- on_settings_window (settings_window.rs) ----
     /// Select a settings category by id (the showcase hook).
     ShowSettingsPage(String),
+    /// Settings → Calendars' add page for a CalDAV account (#715).
+    AddCalendarAccount,
     /// Open the settings window on the user's preferred view (the menu entry).
     OpenSettings,
     /// The Settings window showed a category; remembered for reopening.
@@ -1416,6 +1430,8 @@ pub(crate) enum AppMsg {
         account_id: u32,
         folder_id: u32,
         unread: u32,
+        /// Every message in the folder (#720), when the same check counted.
+        total: Option<u32>,
     },
     /// The worker stored (or failed to store) a read/unread change the app
     /// had applied ahead of it.
@@ -1452,6 +1468,7 @@ pub(crate) enum AppMsg {
         account_id: u32,
         path: String,
         unread: u32,
+        total: Option<u32>,
     },
     /// The message-body filter conditions the server confirmed for a folder's
     /// listed mail (#191): uid → the lowercased alternatives found in it.

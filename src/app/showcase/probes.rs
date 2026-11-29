@@ -103,8 +103,11 @@ impl AppModel {
                     continue;
                 };
                 let list = self.message_list.sender().clone();
+                let app = self.self_sender.clone();
                 gtk::glib::timeout_add_seconds_local_once(at, move || {
                     let _ = list.send(MessageListInput::SelectAndLoad((a, id)));
+                    // As a tap would: the phone layout goes to the reader.
+                    let _ = app.send(AppMsg::PhonePage { reading: true });
                 });
             }
         }
