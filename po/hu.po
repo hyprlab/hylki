@@ -10006,6 +10006,10 @@ msgstr "Levélírás a főablakban"
 msgid "Off opens new messages in their own window."
 msgstr "Előbb nyisson meg egy üzenetet, majd nyomtassa ki."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Levélírás a főablakban"
+
 msgid "Reply and forward in the main window"
 msgstr "Válasz és továbbítás a főablakban"
 

@@ -9678,6 +9678,10 @@ msgstr "Compor na janela principal"
 msgid "Off opens new messages in their own window."
 msgstr "Desativado, abre novas mensagens na sua própria janela."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Compor na janela principal"
+
 msgid "Reply and forward in the main window"
 msgstr "Responder e reencaminhar na janela principal"
 

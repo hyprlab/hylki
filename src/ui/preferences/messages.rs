@@ -82,6 +82,8 @@ pub(crate) struct PrefInit {
     pub(crate) swipe_sensitivity: f64,
     /// "New message" composes inline over the reading pane (vs a window).
     pub(crate) compose_inline: bool,
+    /// Compose windows stay above the main window (#729).
+    pub(crate) compose_window_above: bool,
     /// Reply, Reply All and Forward open in the reading pane (vs a window).
     pub(crate) reply_inline: bool,
     pub(crate) reply_fields: bool,
@@ -503,6 +505,7 @@ pub(crate) enum PrefOutput {
     SetSwipeReversed(bool),
     SetSwipeSensitivity(f64),
     SetComposeInline(bool),
+    SetComposeWindowAbove(bool),
     SetReplyInline(bool),
     SetReplyFields(bool),
     SetFilesPrefs(crate::config::FilesPrefs),

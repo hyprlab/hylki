@@ -9628,6 +9628,10 @@ msgstr ""
 "Bei Deaktivierung erfolgt das Öffnen neuer Nachrichten in einem eigenen "
 "Fenster."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Im Hauptfenster verfassen"
+
 msgid "Reply and forward in the main window"
 msgstr "Im Hauptfenster antworten und weiterleiten"
 

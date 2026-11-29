@@ -9779,6 +9779,10 @@ msgstr "Redacta a la finestra principal"
 msgid "Off opens new messages in their own window."
 msgstr "Desactivat obre els missatges nous en una finestra pròpia."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Redacta a la finestra principal"
+
 msgid "Reply and forward in the main window"
 msgstr "Respon i reenvia a la finestra principal"
 

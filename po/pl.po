@@ -10117,6 +10117,10 @@ msgstr "Pisanie w oknie głównym"
 msgid "Off opens new messages in their own window."
 msgstr "Najpierw otwórz wiadomość, a potem ją wydrukuj."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Pisanie w oknie głównym"
+
 msgid "Reply and forward in the main window"
 msgstr "Odpowiadanie i przekazywanie w oknie głównym"
 

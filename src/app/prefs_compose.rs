@@ -33,6 +33,11 @@ impl AppModel {
             PrefOutput::SetComposeInline(on) => {
                 pref!(self.compose_inline = on);
             }
+            PrefOutput::SetComposeWindowAbove(on) => {
+                if pref!(self.compose_window_above = on) {
+                    self.restack_compose_windows();
+                }
+            }
 
             PrefOutput::SetReplyInline(on) => {
                 pref!(self.reply_inline = on);

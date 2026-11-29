@@ -551,6 +551,7 @@ impl AppModel {
             swipe_reversed: prefs.swipe_reversed,
             swipe_sensitivity: config::load_swipe_sensitivity(),
             compose_inline: prefs.compose_inline,
+            compose_window_above: prefs.compose_window_above,
             reply_inline: prefs.reply_inline,
             reply_fields: prefs.reply_fields,
             compose_default_from: prefs.compose_default_from,

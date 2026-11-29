@@ -9790,6 +9790,10 @@ msgstr "Σύνταξη στο κύριο παράθυρο"
 msgid "Off opens new messages in their own window."
 msgstr "Ανενεργό: ανοίγει νέα μηνύματα σε δικό τους παράθυρο."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Σύνταξη στο κύριο παράθυρο"
+
 msgid "Reply and forward in the main window"
 msgstr "Απάντηση και προώθηση στο κύριο παράθυρο"
 

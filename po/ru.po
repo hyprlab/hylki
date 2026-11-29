@@ -9734,6 +9734,10 @@ msgstr "Создание писем в основном окне"
 msgid "Off opens new messages in their own window."
 msgstr "Выкл. открывает новые сообщения в отдельном окне."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Создание писем в основном окне"
+
 msgid "Reply and forward in the main window"
 msgstr "Ответ и пересылка в основном окне"
 

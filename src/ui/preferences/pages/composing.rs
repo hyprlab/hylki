@@ -15,6 +15,7 @@ use crate::mail::attachment_reminder::{normalized, DEFAULT_KEYWORDS};
 pub(in crate::ui::preferences) struct ComposingPage {
     pub(in crate::ui::preferences) page: adw::PreferencesPage,
     pub(in crate::ui::preferences) compose_inline_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) compose_window_above_row: adw::SwitchRow,
     pub(in crate::ui::preferences) reply_inline_row: adw::SwitchRow,
     pub(in crate::ui::preferences) reply_fields_row: adw::SwitchRow,
     pub(in crate::ui::preferences) default_from_row: adw::ComboRow,
@@ -62,6 +63,14 @@ impl ComposingPage {
                         set_subtitle: &i18n("Off opens new messages in their own window."),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetComposeInline(row.is_active()));
+                        },
+                    },
+
+                    #[name = "compose_window_above_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Keep compose windows above the main window"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetComposeWindowAbove(row.is_active()));
                         },
                     },
 
@@ -337,6 +346,7 @@ impl ComposingPage {
         Self {
             page,
             compose_inline_row,
+            compose_window_above_row,
             reply_inline_row,
             reply_fields_row,
             default_from_row,

@@ -169,6 +169,10 @@ impl Preferences {
             .set_active(init.compose_inline);
         widgets
             .composing
+            .compose_window_above_row
+            .set_active(init.compose_window_above);
+        widgets
+            .composing
             .reply_inline_row
             .set_active(init.reply_inline);
         widgets

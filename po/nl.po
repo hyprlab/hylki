@@ -9625,6 +9625,10 @@ msgstr "Opstellen in het hoofdvenster"
 msgid "Off opens new messages in their own window."
 msgstr "Uit opent nieuwe berichten in een eigen venster."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Opstellen in het hoofdvenster"
+
 msgid "Reply and forward in the main window"
 msgstr "Beantwoorden en doorsturen in het hoofdvenster"
 

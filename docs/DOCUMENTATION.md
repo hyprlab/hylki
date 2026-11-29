@@ -1332,6 +1332,11 @@ answers. **Settings → Composing → Reply and forward in the main window**,
 switched off, opens them in a window of their own instead, as **Compose in
 the main window** does for a new message.
 
+A compose window stays above the main window. **Settings → Composing →
+Keep compose windows above the main window**, switched off, lets the main
+window come in front of it, so other mail can be read while a message is
+being written.
+
 A reply opens with a line above the quoted message, "On Oct 25, 2026 at
 14:03, Ada wrote:" in the app's language. **Settings → Composing → Reply
 Header** changes it: `{name}`, `{address}`, `{date}` and `{time}` are

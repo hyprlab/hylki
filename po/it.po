@@ -9599,6 +9599,10 @@ msgstr "Componi nella finestra principale"
 msgid "Off opens new messages in their own window."
 msgstr "Se disattivato, i messaggi sono aperti in finestre separate."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Componi nella finestra principale"
+
 msgid "Reply and forward in the main window"
 msgstr "Rispondi e inoltra nella finestra principale"
 

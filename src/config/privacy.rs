@@ -267,6 +267,10 @@ pub(crate) struct PrivacyFile {
     /// reply) rather than in its own window.
     #[serde(default = "default_on")]
     pub(crate) compose_inline: bool,
+    /// A compose window stays above the main window, as a transient window
+    /// does (#729). Off, it stacks like any other window.
+    #[serde(default = "default_on")]
+    pub(crate) compose_window_above: bool,
     /// Whether Reply, Reply All and Forward open in the reading pane (#86)
     /// rather than in a window of their own (#295).
     #[serde(default = "default_on")]
@@ -801,6 +805,7 @@ impl Default for PrivacyFile {
             swipe_reversed: false,
             swipe_sensitivity: default_swipe_sensitivity(),
             compose_inline: true,
+            compose_window_above: true,
             reply_inline: true,
             reply_fields: false,
             compose_default_from: String::new(),

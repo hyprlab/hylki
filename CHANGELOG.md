@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New: compose windows can go behind the main window** (#729). A compose
+  window stays above the main window, so going back to it to read other
+  mail left the message being written on top. **Settings → Composing → Keep
+  compose windows above the main window**, on by default, switched off lets
+  it stack like any other window. Open compose windows follow it at once.
+
 - **New: Calendar** (#715). **Calendars** in the sidebar's footer shows
   every calendar Evolution Data Server keeps (GNOME Calendar's, GNOME
   Online Accounts', CalDAV accounts set up here), or calendars of Hylki's

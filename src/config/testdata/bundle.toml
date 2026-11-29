@@ -68,6 +68,7 @@ hover_action_buttons = [
 ]
 swipe_sensitivity = 3.5
 compose_inline = true
+compose_window_above = true
 reply_inline = true
 reply_fields = false
 compose_default_from = ""

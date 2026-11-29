@@ -9584,6 +9584,10 @@ msgstr "Ana pencerede yaz"
 msgid "Off opens new messages in their own window."
 msgstr "Kapalıyken yeni iletiler kendi pencerelerinde açılır."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Ana pencerede yaz"
+
 msgid "Reply and forward in the main window"
 msgstr "Ana pencerede yanıtla ve ilet"
 

@@ -74,6 +74,7 @@ impl AppModel {
             swipe_reversed: self.swipe_reversed,
             swipe_sensitivity: self.swipe_sensitivity,
             compose_inline: self.compose_inline,
+            compose_window_above: self.compose_window_above,
             reply_inline: self.reply_inline,
             reply_fields: self.reply_fields,
             compose_default_from: self.compose_default_from.clone(),

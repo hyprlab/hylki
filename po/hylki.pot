@@ -8702,6 +8702,9 @@ msgstr ""
 msgid "Off opens new messages in their own window."
 msgstr ""
 
+msgid "Keep compose windows above the main window"
+msgstr ""
+
 msgid "Reply and forward in the main window"
 msgstr ""
 

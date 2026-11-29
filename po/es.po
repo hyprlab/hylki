@@ -9721,6 +9721,10 @@ msgstr "Redactar en la ventana principal"
 msgid "Off opens new messages in their own window."
 msgstr "Al desactivarlo, los mensajes nuevos se abren en su propia ventana."
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "Redactar en la ventana principal"
+
 msgid "Reply and forward in the main window"
 msgstr "Responder y reenviar en la ventana principal"
 

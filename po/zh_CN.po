@@ -9085,6 +9085,10 @@ msgstr "在主窗口中撰写"
 msgid "Off opens new messages in their own window."
 msgstr "关闭时在独立窗口中打开新邮件。"
 
+#, fuzzy
+msgid "Keep compose windows above the main window"
+msgstr "在主窗口中撰写"
+
 msgid "Reply and forward in the main window"
 msgstr "在主窗口中回复和转发"
 

@@ -821,6 +821,8 @@ pub(crate) struct AppModel {
     pub(super) swipe_sensitivity: f64,
     /// "New message" composes inline over the reading pane (vs a window).
     pub(super) compose_inline: bool,
+    /// Compose windows are transient for the main window, so kept above it (#729).
+    pub(super) compose_window_above: bool,
     /// Reply, Reply All and Forward open in the reading pane (vs a window, #295).
     pub(super) reply_inline: bool,
     pub(super) reply_fields: bool,

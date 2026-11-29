@@ -568,6 +568,7 @@ impl AppModel {
             | PrefOutput::SetSwipeReversed(..)
             | PrefOutput::SetSwipeSensitivity(..)) => self.on_prefs_list_pref(pref, sender),
             pref @ (PrefOutput::SetComposeInline(..)
+            | PrefOutput::SetComposeWindowAbove(..)
             | PrefOutput::SetReplyInline(..)
             | PrefOutput::SetReplyFields(..)
             | PrefOutput::SetFilesPrefs(..)
