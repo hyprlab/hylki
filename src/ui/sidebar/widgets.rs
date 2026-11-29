@@ -350,7 +350,7 @@ pub(super) fn style_badge(badge: &gtk::Label, max_chars: i32) {
     badge.set_max_width_chars(max_chars);
 }
 
-/// A folder row's message total (#720): dim, after the unread chip, and
+/// A folder row's message total (#720): dim, before the unread chip, and
 /// blank while there is nothing to count. Right-aligned in a few
 /// characters' room that every row keeps, so the chips of folders holding
 /// up to thousands of messages stay in line.
@@ -383,13 +383,23 @@ pub(super) fn show_total(label: &gtk::Label, total: u32) {
     label.set_tooltip_text(Some(&tip));
 }
 
-/// Add the total column (#720) to the end of a row built by
-/// [`build_unified_sub_row`], showing `total`; 0 leaves it blank, which
+/// Add the total column (#720) just before the unread chip of a row built
+/// by [`build_unified_sub_row`], showing `total`; 0 leaves it blank, which
 /// keeps the column so the row's chip lines up with its neighbours'.
 pub(super) fn add_total_column(row: &gtk::ListBoxRow, total: u32) -> Option<gtk::Label> {
     let hbox = row.child()?.downcast::<gtk::Box>().ok()?;
     let label = total_label(total);
-    hbox.append(&label);
+    let mut chip = hbox.first_child();
+    while let Some(w) = &chip {
+        if w.has_css_class("unread-badge") {
+            break;
+        }
+        chip = w.next_sibling();
+    }
+    match chip.and_then(|c| c.prev_sibling()) {
+        Some(before) => label.insert_after(&hbox, Some(&before)),
+        None => hbox.append(&label),
+    }
     Some(label)
 }
 
@@ -504,10 +514,7 @@ pub(super) fn build_folder_row(
 
         // Every folder shows an unread count chip — present but hidden when
         // zero so it can update in place.
-        let badge = gtk::Label::new(Some(&unread.to_string()));
-        style_badge(&badge, 5);
-        badge.set_visible(unread > 0);
-        hbox.append(&badge);
+        // The total goes before the chip, as "of 120, 4 unread" reads.
         // Drafts' chip already counts every draft: its row keeps the
         // column blank, and off the in-place updates.
         if totals {
@@ -519,6 +526,10 @@ pub(super) fn build_folder_row(
                 total = Some(label);
             }
         }
+        let badge = gtk::Label::new(Some(&unread.to_string()));
+        style_badge(&badge, 5);
+        badge.set_visible(unread > 0);
+        hbox.append(&badge);
         counted.then_some(badge)
     };
 

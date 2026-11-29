@@ -140,19 +140,19 @@ impl Sidebar {
             // one shared column down the sidebar. While the list is
             // expanded its rows carry the counts, so the total is
             // redundant and hidden.
-            let b = gtk::Label::new(Some(&unread.to_string()));
-            style_badge(&b, 5);
-            b.set_visible(show_chip);
-            hbox.append(&b);
-            badge = b;
-            // The total of the folders listed beneath (#720), filled in
-            // once the list is built; blank on a row that lists no folders,
-            // keeping the column so the chips line up.
+            // The total of the folders listed beneath (#720), before the
+            // chip and filled in once the list is built; blank on a row
+            // that lists no folders, keeping the column so the chips line up.
             if self.message_totals {
                 let t = total_label(0);
                 hbox.append(&t);
                 header_total = Some(t);
             }
+            let b = gtk::Label::new(Some(&unread.to_string()));
+            style_badge(&b, 5);
+            b.set_visible(show_chip);
+            hbox.append(&b);
+            badge = b;
             if tree {
                 // The caret leads already.
             } else if self.chevrons_left {
