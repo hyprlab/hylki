@@ -3,8 +3,11 @@
 //! account in columns, each with a check that shows or hides it and a menu,
 //! and the ways to add one. The header button is tinted while any calendar
 //! is hidden, as the filter button is while the list is narrowed.
+//!
+//! Beside the account rail the same list is the sidebar's (see
+//! [`Side::sidebar_panel`]), one column, and the header button is hidden.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
@@ -32,6 +35,12 @@ pub(crate) enum SideAct {
 const COLUMN_ROWS: usize = 10;
 const MAX_COLUMNS: usize = 3;
 
+/// The list in a sidebar: the calendars, and the buttons for its foot.
+struct Panel {
+    list: gtk::Box,
+    show_all: gtk::Button,
+}
+
 #[derive(Clone)]
 pub(crate) struct Side {
     /// The header button that opens it.
@@ -42,6 +51,14 @@ pub(crate) struct Side {
     show_all: gtk::Button,
     css: gtk::CssProvider,
     on: Rc<dyn Fn(SideAct)>,
+    /// The Add Calendar menu's actions, for the sidebars' buttons too.
+    group: gtk::gio::SimpleActionGroup,
+    /// The sidebars' lists, and what they were last filled with, for one
+    /// asked for later.
+    panels: Rc<RefCell<Vec<Panel>>>,
+    last: Rc<RefCell<(Vec<CalInfo>, HashSet<String>)>>,
+    /// Every check, by calendar, to keep the lists in step.
+    checks: Rc<RefCell<Vec<(String, gtk::CheckButton)>>>,
 }
 
 impl Side {
@@ -69,16 +86,7 @@ impl Side {
         let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         spacer.set_hexpand(true);
         footer.append(&spacer);
-        let add = gtk::MenuButton::new();
-        add.set_label(&i18n("Add Calendar"));
-        add.add_css_class("flat");
-        add.set_always_show_arrow(true);
-        let menu = gtk::gio::Menu::new();
-        menu.append(Some(&i18n("New Calendar…")), Some("calside.new"));
-        menu.append(Some(&i18n("Subscribe to Calendar…")), Some("calside.subscribe"));
-        menu.append(Some(&i18n("Import Events…")), Some("calside.import"));
-        menu.append(Some(&i18n("Add CalDAV Account…")), Some("calside.account"));
-        add.set_menu_model(Some(&menu));
+        let add = add_button();
         footer.append(&add);
 
         let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -102,7 +110,6 @@ impl Side {
                 scroller.set_max_content_height(if sheet { -1 } else { 560 });
             });
         }
-        crate::ui::context_menu::sheet_on_phone(&add);
 
         let group = gtk::gio::SimpleActionGroup::new();
         for (name, act) in [
@@ -122,6 +129,7 @@ impl Side {
         button.insert_action_group("calside", Some(&group));
         let o = on.clone();
         show_all.connect_clicked(move |_| o(SideAct::ShowAll));
+        crate::ui::context_menu::sheet_on_phone(&add);
 
         let css = gtk::CssProvider::new();
         if let Some(display) = gtk::gdk::Display::default() {
@@ -138,7 +146,100 @@ impl Side {
             show_all,
             css,
             on,
+            group,
+            panels: Rc::default(),
+            last: Rc::default(),
+            checks: Rc::default(),
         }
+    }
+
+    /// A sidebar's copy of the list, kept filled from here: the calendars,
+    /// and Show All with Add Calendar for the sidebar's foot.
+    pub(crate) fn sidebar_panel(&self) -> (gtk::Widget, gtk::Widget) {
+        let list = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        list.add_css_class("calendar-sidebar");
+        let footer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        footer.add_css_class("calendar-sidebar-footer");
+        // The labels give way before the sidebar widens for them.
+        let show_all = gtk::Button::new();
+        show_all.set_child(Some(&shrinking_label(&i18n("Show All"))));
+        show_all.add_css_class("flat");
+        show_all.set_sensitive(false);
+        let o = self.on.clone();
+        show_all.connect_clicked(move |_| o(SideAct::ShowAll));
+        footer.append(&show_all);
+        let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        spacer.set_hexpand(true);
+        footer.append(&spacer);
+        let add = add_button();
+        add.set_direction(gtk::ArrowType::Up);
+        let inner = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+        inner.append(&shrinking_label(&i18n("Add Calendar")));
+        inner.append(&gtk::Image::from_icon_name("pan-up-symbolic"));
+        add.set_always_show_arrow(false);
+        add.set_child(Some(&inner));
+        footer.append(&add);
+        footer.insert_action_group("calside", Some(&self.group));
+        let panel = Panel {
+            list: list.clone(),
+            show_all,
+        };
+        {
+            let last = self.last.borrow();
+            self.fill_panel(&panel, &last.0, &last.1);
+        }
+        self.panels.borrow_mut().push(panel);
+        (list.upcast(), footer.upcast())
+    }
+
+    /// Check or uncheck a calendar in every list.
+    pub(crate) fn set_shown(&self, uid: &str, shown: bool) {
+        for (u, check) in self.checks.borrow().iter() {
+            if u == uid && check.is_active() != shown {
+                check.set_active(shown);
+            }
+        }
+        let mut last = self.last.borrow_mut();
+        if shown {
+            last.1.remove(uid);
+        } else {
+            last.1.insert(uid.to_string());
+        }
+    }
+
+    /// Fill a sidebar's list: the groups one under another.
+    fn fill_panel(&self, panel: &Panel, calendars: &[CalInfo], hidden: &HashSet<String>) {
+        while let Some(c) = panel.list.first_child() {
+            panel.list.remove(&c);
+        }
+        let index = calendar_index(calendars);
+        for (heading, cals) in groups(calendars) {
+            let caption = gtk::Label::new(Some(&heading));
+            caption.set_xalign(0.0);
+            caption.add_css_class("dim-label");
+            caption.add_css_class("caption-heading");
+            caption.add_css_class("calendar-sidebar-caption");
+            caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            // Short asked for, so a long name never widens the sidebar.
+            caption.set_max_width_chars(8);
+            panel.list.append(&caption);
+            for c in cals {
+                let i = index.get(c.uid.as_str()).copied().unwrap_or(0);
+                let row = self.row(c, i, !hidden.contains(&c.uid));
+                row.add_css_class("calendar-sidebar-row");
+                if let Some(label) = row
+                    .first_child()
+                    .and_then(|check| check.last_child())
+                    .and_downcast::<gtk::Label>()
+                {
+                    label.set_max_width_chars(8);
+                }
+                panel.list.append(&row);
+            }
+        }
+        panel
+            .show_all
+            .set_sensitive(hidden.iter().any(|h| calendars.iter().any(|c| &c.uid == h)));
     }
 
     /// List `calendars`, `hidden` unchecked.
@@ -146,24 +247,13 @@ impl Side {
         while let Some(c) = self.columns.first_child() {
             self.columns.remove(&c);
         }
-        let mut groups: Vec<(String, Vec<&CalInfo>)> = Vec::new();
-        for c in calendars.iter().filter(|c| !c.tasks) {
-            let heading = match c.kind {
-                CalKind::Local => i18n("On This Computer"),
-                CalKind::Subscription => i18n("Subscriptions"),
-                CalKind::Birthdays | CalKind::Other => i18n("Other"),
-                CalKind::Remote => c.account.clone().unwrap_or_else(|| i18n("Online")),
-            };
-            match groups.iter_mut().find(|(h, _)| *h == heading) {
-                Some((_, v)) => v.push(c),
-                None => groups.push((heading, vec![c])),
-            }
+        self.checks.borrow_mut().clear();
+        *self.last.borrow_mut() = (calendars.to_vec(), hidden.clone());
+        for panel in self.panels.borrow().iter() {
+            self.fill_panel(panel, calendars, hidden);
         }
-        let index: HashMap<&str, usize> = calendars
-            .iter()
-            .enumerate()
-            .map(|(i, c)| (c.uid.as_str(), i))
-            .collect();
+        let groups = groups(calendars);
+        let index = calendar_index(calendars);
         let mut css = String::new();
         for c in calendars {
             let i = index.get(c.uid.as_str()).copied().unwrap_or(0);
@@ -251,6 +341,9 @@ impl Side {
     /// Tint the button, and say how many are hidden, while any is.
     pub(crate) fn show_hidden(&self, any: bool, n: usize) {
         self.show_all.set_sensitive(any);
+        for panel in self.panels.borrow().iter() {
+            panel.show_all.set_sensitive(any);
+        }
         if any {
             self.button.add_css_class("list-filter-active");
             self.button.set_tooltip_text(Some(&ni18n_f(
@@ -280,6 +373,9 @@ impl Side {
         let uid = c.uid.clone();
         let on = self.on.clone();
         check.connect_toggled(move |b| on(SideAct::Show(uid.clone(), b.is_active())));
+        self.checks
+            .borrow_mut()
+            .push((c.uid.clone(), check.clone()));
         row.append(&check);
         if !c.writable {
             let lock = gtk::Image::from_icon_name("changes-prevent-symbolic");
@@ -328,6 +424,56 @@ fn lay_out(columns: &gtk::Box, stacked: bool) {
         }
         w = c.next_sibling();
     }
+}
+
+/// The calendars by account, in the order they come.
+fn groups(calendars: &[CalInfo]) -> Vec<(String, Vec<&CalInfo>)> {
+    let mut groups: Vec<(String, Vec<&CalInfo>)> = Vec::new();
+    for c in calendars.iter().filter(|c| !c.tasks) {
+        let heading = match c.kind {
+            CalKind::Local => i18n("On This Computer"),
+            CalKind::Subscription => i18n("Subscriptions"),
+            CalKind::Birthdays | CalKind::Other => i18n("Other"),
+            CalKind::Remote => c.account.clone().unwrap_or_else(|| i18n("Online")),
+        };
+        match groups.iter_mut().find(|(h, _)| *h == heading) {
+            Some((_, v)) => v.push(c),
+            None => groups.push((heading, vec![c])),
+        }
+    }
+    groups
+}
+
+/// Each calendar's place, which names its check's color class.
+fn calendar_index(calendars: &[CalInfo]) -> HashMap<&str, usize> {
+    calendars
+        .iter()
+        .enumerate()
+        .map(|(i, c)| (c.uid.as_str(), i))
+        .collect()
+}
+
+/// A button's label that ellipsizes rather than widen what holds it.
+fn shrinking_label(text: &str) -> gtk::Label {
+    let label = gtk::Label::new(Some(text));
+    label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    label.set_width_chars(3);
+    label
+}
+
+/// Add Calendar, with its menu.
+fn add_button() -> gtk::MenuButton {
+    let add = gtk::MenuButton::new();
+    add.set_label(&i18n("Add Calendar"));
+    add.add_css_class("flat");
+    add.set_always_show_arrow(true);
+    let menu = gtk::gio::Menu::new();
+    menu.append(Some(&i18n("New Calendar…")), Some("calside.new"));
+    menu.append(Some(&i18n("Subscribe to Calendar…")), Some("calside.subscribe"));
+    menu.append(Some(&i18n("Import Events…")), Some("calside.import"));
+    menu.append(Some(&i18n("Add CalDAV Account…")), Some("calside.account"));
+    add.set_menu_model(Some(&menu));
+    add
 }
 
 fn new_column() -> gtk::Box {

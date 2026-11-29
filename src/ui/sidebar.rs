@@ -20,6 +20,8 @@ use crate::ui::context_menu::{show_context_menu, show_context_menu_with_header, 
 
 mod account_rail;
 mod account_section;
+mod calendar_view;
+mod contacts_view;
 mod contents;
 mod dnd;
 mod menus;
@@ -250,6 +252,17 @@ pub(crate) struct Sidebar {
     rail_scope: RailScope,
     rail_pending: Option<RailScope>,
     rail_last: HashMap<RailScope, Sel>,
+    /// Contacts is open beside the account rail, and the sidebar lists its
+    /// address books in place of the mail (see `contacts_view`); and
+    /// which of Contacts and the calendar the last build drew.
+    contacts_view: bool,
+    contacts_drawn: (bool, bool),
+    /// The calendar is open beside the account rail, and the sidebar lists
+    /// the calendars (see `calendar_view`): the calendar page's list for
+    /// this sidebar, and the buttons for its foot.
+    calendar_view: bool,
+    calendar_list: Option<gtk::Widget>,
+    calendar_foot: Option<gtk::Widget>,
     /// The strip's widgets of the last build: its list, each item's row,
     /// and the counts on them.
     rail_list: Option<gtk::ListBox>,
@@ -478,6 +491,11 @@ impl Component for Sidebar {
             rail_scope: RailScope::Unified,
             rail_pending: None,
             rail_last: HashMap::new(),
+            contacts_view: false,
+            contacts_drawn: (false, false),
+            calendar_view: false,
+            calendar_list: None,
+            calendar_foot: None,
             rail_list: None,
             rail_rows: Vec::new(),
             rail_badges: HashMap::new(),
@@ -542,7 +560,10 @@ impl Sidebar {
                 | SidebarInput::SelectUnifiedRow
         );
         let after = sender.clone();
+        let was = self.selected.clone();
         match msg {
+            SidebarInput::ContactsFooterClicked => self.on_contacts_footer_clicked(sender),
+            SidebarInput::AllContacts => self.on_contacts_row_clicked(sender),
             SidebarInput::RailPick(scope) => self.on_rail_pick(scope, widgets, sender),
             SidebarInput::DropStart => self.on_drop_start(&sender),
             SidebarInput::Reannounce => self.on_reannounce(sender),
@@ -657,6 +678,8 @@ impl Sidebar {
                 payload,
             } => self.on_drop_on_folder(dest_account, dest, payload, sender),
         }
+        self.follow_contacts_view(&was, widgets, &after);
+        self.follow_calendar_view(&was, widgets, &after);
         if follow {
             self.follow_rail_scope(widgets, &after);
         }

@@ -167,7 +167,9 @@ impl AppModel {
             filtered_placement: self.filtered_placement,
             tags_placement: self.tags_placement,
             favorites_placement: self.favorites_placement,
-            contacts_placement: self.contacts_placement,
+            // Contacts is not chosen a place any more: a button of the
+            // sidebar's foot, or the rail's.
+            contacts_placement: config::SectionPlacement::Footer,
             contacts_enabled: self.contacts_enabled,
             contacts_footer_default_applied: true,
             chevrons_left: self.chevrons_left,
@@ -225,9 +227,6 @@ impl AppModel {
         self.push_list_bars();
         self.contacts_page.emit(ContactsPageInput::SetSearchPinned(
             self.contacts_search_open,
-        ));
-        self.contacts_page.emit(ContactsPageInput::SetBookPicker(
-            !self.contacts_placement_now().shown(),
         ));
         self.message_list.emit(MessageListInput::SetColumnWidths(
             self.list_column_widths.clone(),

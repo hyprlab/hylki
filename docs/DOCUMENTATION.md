@@ -230,11 +230,12 @@ combined view either way.
 at the foot of the account rail's strip: **Attachments**, **Calendars**
 (the same switch as the first in **Settings → Calendars**) and
 **Contacts** (the same switch as the first in **Settings → Contacts**, which
-takes Contacts out of the sidebar). **Contacts placement** puts it **In the
-footer**, the default, without its address books under it, or **Above the
-accounts** or **Below the accounts** with its books; the same choice is in
-**Settings → Contacts → Layout**. With the account rail on, Contacts is in
-the strip while it is switched on.
+takes Contacts out of the sidebar). While it is switched on it is always in
+the footer. Without the account rail it is also the last row of the unified
+section, its address books under it, or with no unified section, a row
+below the folders. With the account rail it is a button of the rail's foot,
+and while it is open the sidebar lists its address books instead of the
+mail.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -781,12 +782,16 @@ address, a birthday or a company, or those in no group. The button turns
 the accent color while a filter is on, and **Clear Filters** shows
 everything again.
 
-**Contacts** is a row of the sidebar's footer, above Attachments, unless
-**Settings → Sidebar → Footer** places it elsewhere. In the footer, or
-with Contacts off, a dropdown over the list picks **All Address Books** or
-one of them, and a book lists its groups and then its contacts. Above or
-below the accounts, the row opens every contact, and its chevron opens the list beneath:
-the Hylki book first, then each account. An account with one address
+**Contacts** is a row of the sidebar's footer, or a button at the foot of
+the account rail. Without the rail it is also the last row of the unified
+section (below the folders with a single account), and its chevron opens
+the address books beneath it. With the rail, the sidebar lists the address
+books in place of the mail while Contacts is open, under a **Contacts**
+heading, and a click on an account circle or the unified circle goes back
+to the mail. The Hylki book comes first, then each account. The heading is
+lit while every contact shows; a click on the Contacts button again while
+Contacts is open shows them. Without the rail, a click on the **Contacts**
+row shows every contact. An account with one address
 book is that book's row, with the account or server it is kept by in
 small type under its name; an account with several is a row of its own,
 with how many contacts they hold together, and its books under it.
@@ -1096,7 +1101,10 @@ The header switches between **Day**, **Week**, **Month**, **Year** and
 **List**, and **Today**, the arrows and the keys below move through them.
 The calendar button in the header opens the calendars, grouped by account,
 each with a check that shows or hides it here; the button is tinted while
-any is hidden, and **Show All** brings them back. A calendar's ⋯ button (or
+any is hidden, and **Show All** brings them back. With the account rail
+the calendars are in the sidebar instead, under a **Calendar** heading, with
+**Show All** and **Add Calendar** at its foot, and a click on an account
+circle goes back to the mail. A calendar's ⋯ button (or
 a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes

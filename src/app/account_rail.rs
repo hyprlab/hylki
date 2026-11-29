@@ -6,7 +6,6 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::i18n::i18n;
-use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::preferences::{PrefInput, PrefOutput};
 
 use super::model::AppModel;
@@ -73,11 +72,6 @@ impl AppModel {
     /// The setting changed, in Settings or the main menu.
     pub(super) fn on_account_rail_pref(&mut self, on: bool) {
         if pref!(self.account_rail = on) {
-            // Contacts is a button of the rail there, its books on its
-            // own page.
-            self.contacts_page.emit(ContactsPageInput::SetBookPicker(
-                !self.contacts_placement_now().shown(),
-            ));
             self.apply_sidebar_widths();
             self.compact_sidebar_header(self.rail_active);
             self.rebuild_sidebar();
@@ -131,9 +125,14 @@ impl AppModel {
     }
 
     /// Whether the accounts can be hidden (Show Accounts): only with a
-    /// unified section to work from, which needs more than one account and
-    /// a unified row switched on.
+    /// unified section to work from.
     pub(super) fn show_accounts_allowed(&self) -> bool {
+        self.has_unified_section()
+    }
+
+    /// Whether the sidebar has a unified section: more than one account,
+    /// and a unified row switched on.
+    pub(super) fn has_unified_section(&self) -> bool {
         self.multi_account()
             && (self.show_unified_pref || !self.unified_kinds_listed().listed().is_empty())
     }

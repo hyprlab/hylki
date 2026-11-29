@@ -4457,6 +4457,24 @@ msgid "Add Calendar"
 msgstr "Toevoegen aan agenda"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Kalender"
+msgstr[1] "Kalender"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Lezen"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Secties"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 regel"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Nieuwe map…"
 
@@ -4471,24 +4489,6 @@ msgstr "Bestand importeren…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Account toevoegen…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Secties"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 regel"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Kalender"
-msgstr[1] "Kalender"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Lezen"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5712,12 +5712,6 @@ msgstr "Toon de antwoord-aan-afzender"
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "Plaatsing van contacten"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "Houd het zoekveld open"
 
@@ -5766,9 +5760,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Gebruik zijn eigen naam"
-
-msgid "All Address Books"
-msgstr "Alle adresboeken"
 
 msgid "Move Contact?"
 msgstr "Contactpersoon verplaatsen?"
@@ -7201,15 +7192,6 @@ msgstr "Elke 15 minuten"
 msgid "Every 30 minutes"
 msgstr "Elke 30 minuten"
 
-msgid "In the footer"
-msgstr "In de voettekst"
-
-msgid "Above the accounts"
-msgstr "Boven de accounts"
-
-msgid "Below the accounts"
-msgstr "Onder de accounts"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Klik"
@@ -7412,6 +7394,12 @@ msgstr "Uniforme stijl"
 
 msgid "Tree style"
 msgstr "Boomstijl"
+
+msgid "Above the accounts"
+msgstr "Boven de accounts"
+
+msgid "Below the accounts"
+msgstr "Onder de accounts"
 
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
@@ -10238,8 +10226,19 @@ msgstr "De uniforme inbox in lichte modus"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Alle adresboeken"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Plaatsing van contacten"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Accounts in de zijbalk"
+
+#~ msgid "In the footer"
+#~ msgstr "In de voettekst"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

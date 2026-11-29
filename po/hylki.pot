@@ -4038,6 +4038,20 @@ msgstr ""
 msgid "Add Calendar"
 msgstr ""
 
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
 msgid "New Calendar…"
 msgstr ""
 
@@ -4048,20 +4062,6 @@ msgid "Import Events…"
 msgstr ""
 
 msgid "Add CalDAV Account…"
-msgstr ""
-
-msgid "Subscriptions"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Read-only"
 msgstr ""
 
 msgid "Show Only This Calendar"
@@ -5133,12 +5133,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr ""
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr ""
 
@@ -5183,9 +5177,6 @@ msgid ""
 msgstr ""
 
 msgid "Use Its Own Name"
-msgstr ""
-
-msgid "All Address Books"
 msgstr ""
 
 msgid "Move Contact?"
@@ -6501,15 +6492,6 @@ msgstr ""
 msgid "Every 30 minutes"
 msgstr ""
 
-msgid "In the footer"
-msgstr ""
-
-msgid "Above the accounts"
-msgstr ""
-
-msgid "Below the accounts"
-msgstr ""
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr ""
@@ -6707,6 +6689,12 @@ msgid "Unified style"
 msgstr ""
 
 msgid "Tree style"
+msgstr ""
+
+msgid "Above the accounts"
+msgstr ""
+
+msgid "Below the accounts"
 msgstr ""
 
 msgid "All Inboxes"

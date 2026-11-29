@@ -38,13 +38,10 @@ impl Sidebar {
         self.selected = Sel::Contacts;
         self.clear_other_selections(Sel::Contacts);
         let _ = sender.output(SidebarOutput::ContactsClicked);
-        // The row itself is every contact. The footer's opens
-        // Contacts on the book its own picker last showed.
-        if !self.contacts_in_footer() {
-            let _ = sender.output(SidebarOutput::ContactScope(
-                crate::ui::contacts_page::ContactScope::All,
-            ));
-        }
+        // The row over the books is every contact.
+        let _ = sender.output(SidebarOutput::ContactScope(
+            crate::ui::contacts_page::ContactScope::All,
+        ));
     }
 
     pub(super) fn on_contact_tree_selected(

@@ -242,13 +242,6 @@ pub(crate) struct ContactsPage {
     /// The sort and filter button's popover, kept in step with `sort`,
     /// `filters` and `hidden_books`.
     pub(super) filter_menu: Option<FilterMenu>,
-    /// The address book dropdown over the list is shown: the sidebar has
-    /// no books under a Contacts row to pick from.
-    pub(super) book_picker: bool,
-    /// The dropdown's labels as last set, and a guard held while they or
-    /// its choice are set from here, which fires its notify.
-    pub(super) picker_labels: Vec<String>,
-    pub(super) picker_guard: Rc<std::cell::Cell<bool>>,
     /// The search bar is shown: opened, or kept open by its setting.
     pub(super) search_open: bool,
     pub(super) search_pinned: bool,
@@ -352,8 +345,6 @@ pub(crate) enum ContactsPageInput {
     CloseSearch,
     /// The setting that keeps the search field open.
     SetSearchPinned(bool),
-    /// Show the address book dropdown over the list, or not.
-    SetBookPicker(bool),
     /// The list's selection changed.
     SelectionChanged,
     /// The window went into the phone layout, or out of it (#728).
@@ -447,9 +438,6 @@ pub(crate) enum ContactsPageInput {
     SetSearch(String),
     /// The composer's suggestions, freshly read for a group form.
     SuggestionsLoaded(Vec<crate::contacts::Suggestion>),
-    /// Show the book at this place in the sidebar (1 is the first), or
-    /// every book (0).
-    PickBook(u32),
     /// More list photos are decoded and cached.
     PhotosDecoded,
 }

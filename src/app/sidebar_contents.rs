@@ -144,20 +144,22 @@ impl AppModel {
         self.message_totals && !self.focus.enabled
     }
 
-    /// Where Contacts is in the sidebar: Focus Mode's choice while it is on,
-    /// else the setting. Without its books under it there, the Contacts page
-    /// picks them itself.
+    /// Where Contacts is in the sidebar, besides the footer it is always
+    /// in: with the account rail, nowhere else (the sidebar lists its books
+    /// while it is open); otherwise last in the unified section, or with
+    /// none, below the folders. Focus Mode decides its own.
     pub(super) fn contacts_placement_now(&self) -> config::SectionPlacement {
         if !self.contacts_enabled {
             // Switched off in Settings → Contacts: nowhere, in any layout.
             config::SectionPlacement::Off
         } else if self.focus.enabled {
             self.focus.contacts_placement()
-        } else if self.account_rail && self.contacts_placement != config::SectionPlacement::Off {
-            // The account rail holds Contacts, as the footer would.
+        } else if self.account_rail {
             config::SectionPlacement::Footer
+        } else if self.has_unified_section() {
+            config::SectionPlacement::AboveAccounts
         } else {
-            self.contacts_placement
+            config::SectionPlacement::BelowAccounts
         }
     }
 
@@ -174,6 +176,11 @@ impl AppModel {
     /// Push the current accounts + folders to the sidebar, in the user's chosen
     /// order and with each account's collapsed state.
     pub(super) fn rebuild_sidebar(&self) {
+        // Beside the account rail the calendars are the sidebar's, not a
+        // popover's.
+        self.calendar_page
+            .model()
+            .set_calendars_in_sidebar(self.account_rail_now());
         // The accounts are being redrawn because something about them changed;
         // the faces their own mail wears follow from the same place (#189).
         self.refresh_own_faces();

@@ -4447,6 +4447,24 @@ msgid "Add Calendar"
 msgstr "Takvime Ekle"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Takvim"
+msgstr[1] "Takvim"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Okuma"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Bölümler"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 satır"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Yeni Klasör…"
 
@@ -4461,24 +4479,6 @@ msgstr "Dosya İçe Aktar…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Hesap Ekle…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Bölümler"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 satır"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Takvim"
-msgstr[1] "Takvim"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Okuma"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5712,12 +5712,6 @@ msgstr "Yanıt Adresi gönderenini göster"
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "Kişilerin konumu"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "Arama alanını açık tut"
 
@@ -5766,9 +5760,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Kendi Adını Kullan"
-
-msgid "All Address Books"
-msgstr "Tüm Adres Defterleri"
 
 msgid "Move Contact?"
 msgstr "Kişi Taşınsın mı?"
@@ -7195,15 +7186,6 @@ msgstr "Her 15 dakikada bir"
 msgid "Every 30 minutes"
 msgstr "Her 30 dakikada bir"
 
-msgid "In the footer"
-msgstr "Alt bölümde"
-
-msgid "Above the accounts"
-msgstr "Hesapların üzerinde"
-
-msgid "Below the accounts"
-msgstr "Hesapların altında"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Tıklama"
@@ -7407,6 +7389,12 @@ msgstr "Birleşik biçem"
 
 msgid "Tree style"
 msgstr "Ağaç biçemi"
+
+msgid "Above the accounts"
+msgstr "Hesapların üzerinde"
+
+msgid "Below the accounts"
+msgstr "Hesapların altında"
 
 msgid "All Inboxes"
 msgstr "Tüm Gelen Kutuları"
@@ -10185,8 +10173,19 @@ msgstr "Açık kipte birleşik gelen kutusu"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Tüm Adres Defterleri"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Kişilerin konumu"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Kenar çubuğundaki hesaplar"
+
+#~ msgid "In the footer"
+#~ msgstr "Alt bölümde"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

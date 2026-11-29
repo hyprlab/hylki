@@ -161,7 +161,7 @@ impl Sidebar {
     }
 
     /// Whether a remembered view can still be opened.
-    fn rail_sel_listed(&self, sel: &Sel) -> bool {
+    pub(super) fn rail_sel_listed(&self, sel: &Sel) -> bool {
         match sel {
             Sel::Folder(acc, path) => self
                 .sections
@@ -187,6 +187,10 @@ impl Sidebar {
         sender: ComponentSender<Self>,
     ) {
         if !self.rail_scope_valid(scope) {
+            return;
+        }
+        if self.contacts_view || self.calendar_view {
+            self.leave_module(scope, widgets, &sender);
             return;
         }
         tracing::debug!("account rail: picked {scope:?} (mirror={})", self.mirror);
@@ -320,8 +324,13 @@ impl Sidebar {
                 let _ = s.send(SidebarInput::RailPick(*scope));
             }
         });
+        // Contacts or the calendar open, the sidebar lists none of them.
         self.quiet.set(true);
-        if let Some((_, row)) = self.rail_rows.iter().find(|(s, _)| *s == self.rail_scope) {
+        if let Some((_, row)) = self
+            .rail_rows
+            .iter()
+            .find(|(s, _)| *s == self.rail_scope && !self.contacts_view && !self.calendar_view)
+        {
             list.select_row(Some(row));
         }
         self.quiet.set(false);

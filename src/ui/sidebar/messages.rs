@@ -94,8 +94,12 @@ pub(crate) enum SidebarInput {
     CalendarRowSelected,
     /// An item of the account rail was clicked.
     RailPick(RailScope),
-    /// The "Contacts" row was clicked (it acts as a launcher, not a selection).
+    /// The Contacts row over the address books was clicked: every contact.
     ContactsRowClicked,
+    /// The footer's (or the account rail's) Contacts button was clicked.
+    ContactsFooterClicked,
+    /// That button was clicked again, Contacts open: every contact.
+    AllContacts,
     /// The address books and groups the Contacts row lists.
     SetContactTree(crate::ui::contacts_page::ContactTree),
     /// Open or fold the Contacts row's list.

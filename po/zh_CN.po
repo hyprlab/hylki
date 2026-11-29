@@ -4195,6 +4195,23 @@ msgid "Add Calendar"
 msgstr "添加到日历"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "日历"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "阅读"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "区域"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 行"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "新建文件夹…"
 
@@ -4209,23 +4226,6 @@ msgstr "导入文件…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "添加账户…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "区域"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 行"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "日历"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "阅读"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5380,12 +5380,6 @@ msgstr "显示 Reply-To 发件人"
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "联系人位置"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "保持搜索框常开"
 
@@ -5433,9 +5427,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "使用其自身名称"
-
-msgid "All Address Books"
-msgstr "所有地址簿"
 
 msgid "Move Contact?"
 msgstr "移动联系人？"
@@ -6776,15 +6767,6 @@ msgstr "每 15 分钟"
 msgid "Every 30 minutes"
 msgstr "每 30 分钟"
 
-msgid "In the footer"
-msgstr "在页脚中"
-
-msgid "Above the accounts"
-msgstr "在账户上方"
-
-msgid "Below the accounts"
-msgstr "在账户下方"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "咔嗒"
@@ -6985,6 +6967,12 @@ msgstr "统一风格"
 
 msgid "Tree style"
 msgstr "树状风格"
+
+msgid "Above the accounts"
+msgstr "在账户上方"
+
+msgid "Below the accounts"
+msgstr "在账户下方"
 
 msgid "All Inboxes"
 msgstr "所有收件箱"
@@ -9654,8 +9642,19 @@ msgstr "浅色模式下的统一收件箱"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "所有地址簿"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "联系人位置"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "侧边栏中的账户"
+
+#~ msgid "In the footer"
+#~ msgstr "在页脚中"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

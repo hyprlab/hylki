@@ -73,13 +73,11 @@ impl Preferences {
                 contact_names: init.contact_names,
                 reply_to_sender: init.reply_to_sender,
                 duck_addresses: init.duck_addresses,
-                placement: init.contacts_placement,
                 enabled: init.contacts_enabled,
             })
             .forward(sender.input_sender(), PrefInput::Contacts);
         widgets.contacts_slot.set_child(Some(contacts.widget()));
         self.contacts = Some(contacts);
-        self.contacts_placement_row = Some(widgets.sidebar.contacts_placement_row.clone());
         // Settings → Sidebar → Footer has Contacts' switch too, one with
         // Settings → Contacts' own, which tells the app.
         if let Some(c) = &self.contacts {

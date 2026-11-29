@@ -4448,6 +4448,24 @@ msgid "Add Calendar"
 msgstr "Ajouter au calendrier"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Agenda"
+msgstr[1] "Agenda"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Lecture"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Sections"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 ligne"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Nouveau dossier…"
 
@@ -4462,24 +4480,6 @@ msgstr "Importer le fichier…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Ajouter un compte…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Sections"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 ligne"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Agenda"
-msgstr[1] "Agenda"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Lecture"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5706,12 +5706,6 @@ msgstr "Afficher l’expéditeur Répondre à"
 msgid "Show the address behind a Duck Address"
 msgstr "Afficher l’adresse derrière une adresse Duck"
 
-msgid "Contacts placement"
-msgstr "Emplacement des contacts"
-
-msgid "“In the footer” cannot be folded."
-msgstr "« En pied de page » ne peut pas être replié."
-
 msgid "Keep the search field open"
 msgstr "Garder le champ de recherche ouvert"
 
@@ -5759,9 +5753,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Utiliser son propre nom"
-
-msgid "All Address Books"
-msgstr "Tous les carnets d’adresses"
 
 msgid "Move Contact?"
 msgstr "Déplacer le contact ?"
@@ -7176,15 +7167,6 @@ msgstr "Toutes les 15 minutes"
 msgid "Every 30 minutes"
 msgstr "Toutes les 30 minutes"
 
-msgid "In the footer"
-msgstr "Dans le pied de page"
-
-msgid "Above the accounts"
-msgstr "Au-dessus des comptes"
-
-msgid "Below the accounts"
-msgstr "Sous les comptes"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Clic"
@@ -7388,6 +7370,12 @@ msgstr "Style unifié"
 
 msgid "Tree style"
 msgstr "Style arborescent"
+
+msgid "Above the accounts"
+msgstr "Au-dessus des comptes"
+
+msgid "Below the accounts"
+msgstr "Sous les comptes"
 
 msgid "All Inboxes"
 msgstr "Toutes les boîtes de réception"
@@ -10191,8 +10179,22 @@ msgstr "La boîte de réception unifiée en mode clair"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Tous les carnets d’adresses"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Emplacement des contacts"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Comptes dans la barre latérale"
+
+#~ msgid "“In the footer” cannot be folded."
+#~ msgstr "« En pied de page » ne peut pas être replié."
+
+#~ msgid "In the footer"
+#~ msgstr "Dans le pied de page"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

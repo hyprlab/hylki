@@ -638,13 +638,12 @@ pub(crate) struct AppModel {
     pub(super) show_unified_pref: bool,
     /// Whether the collapsed "All Inboxes" row wears its total-unread chip.
     pub(super) unified_chips: config::UnifiedChips,
-    /// Where the Filters, Tags, Favorites and Contacts sections sit
-    /// (Settings → Sidebar), and how they are drawn.
+    /// Where the Filters, Tags and Favorites sections sit (Settings →
+    /// Sidebar), and how they are drawn.
     pub(super) section_style: config::SectionStyle,
     pub(super) filtered_placement: config::SectionPlacement,
     pub(super) tags_placement: config::SectionPlacement,
     pub(super) favorites_placement: config::SectionPlacement,
-    pub(super) contacts_placement: config::SectionPlacement,
     /// Settings → Contacts' switch: off, Contacts is out of the sidebar.
     pub(super) contacts_enabled: bool,
     /// The unified section's Starred / Sent / Drafts rows (Settings →

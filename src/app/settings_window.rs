@@ -135,7 +135,6 @@ impl AppModel {
             filtered_placement: self.filtered_placement,
             tags_placement: self.tags_placement,
             favorites_placement: self.favorites_placement,
-            contacts_placement: self.contacts_placement,
             contacts_enabled: self.contacts_enabled,
             chevrons_left: self.chevrons_left,
             account_click_folds: self.account_click_folds,

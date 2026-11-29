@@ -4637,6 +4637,24 @@ msgid "Add Calendar"
 msgstr "Hozzáadás a naptárhoz"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Hozzáadás a naptárhoz"
+msgstr[1] "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Olvasás"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Műveletek"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 sor"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Új mappa…"
 
@@ -4651,24 +4669,6 @@ msgstr "Névjegyek rendezése"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Fiók hozzáadása…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Műveletek"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 sor"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Hozzáadás a naptárhoz"
-msgstr[1] "Hozzáadás a naptárhoz"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Olvasás"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5948,13 +5948,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-#, fuzzy
-msgid "Contacts placement"
-msgstr "Címkék elhelyezése"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr ""
 
@@ -6009,10 +6002,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr ""
-
-#, fuzzy
-msgid "All Address Books"
-msgstr "Címjegyzék"
 
 #, fuzzy
 msgid "Move Contact?"
@@ -7497,16 +7486,6 @@ msgstr "15 percenként"
 msgid "Every 30 minutes"
 msgstr "30 percenként"
 
-#, fuzzy
-msgid "In the footer"
-msgstr "Elmented a szűrőt?"
-
-msgid "Above the accounts"
-msgstr "A fiókok felett"
-
-msgid "Below the accounts"
-msgstr "A fiókok alatt"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Kattint"
@@ -7726,6 +7705,12 @@ msgstr "Egységes"
 #, fuzzy
 msgid "Tree style"
 msgstr "Műveletek"
+
+msgid "Above the accounts"
+msgstr "A fiókok felett"
+
+msgid "Below the accounts"
+msgstr "A fiókok alatt"
 
 msgid "All Inboxes"
 msgstr "Összes beérkezett"
@@ -10633,8 +10618,21 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#, fuzzy
+#~ msgid "All Address Books"
+#~ msgstr "Címjegyzék"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Címkék elhelyezése"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Fiókok az oldalsávban"
+
+#, fuzzy
+#~ msgid "In the footer"
+#~ msgstr "Elmented a szűrőt?"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

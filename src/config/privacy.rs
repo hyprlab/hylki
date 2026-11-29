@@ -626,7 +626,9 @@ pub(crate) struct PrivacyFile {
     /// Where Favorites sit, the same choices.
     #[serde(default)]
     pub(crate) favorites_placement: SectionPlacement,
-    /// Where Contacts sits, the same choices or the footer.
+    /// Where Contacts sat, once a choice: always the footer now (a button
+    /// of the sidebar's foot or the account rail's). Kept so a file from
+    /// when it could be Off is read as Contacts switched off.
     #[serde(default)]
     pub(crate) contacts_placement: SectionPlacement,
     /// Whether Contacts is in the app at all (Settings → Contacts' switch).

@@ -449,7 +449,6 @@ impl AppModel {
             filtered_placement: prefs.filtered_placement,
             tags_placement: prefs.tags_placement,
             favorites_placement: prefs.favorites_placement,
-            contacts_placement: prefs.contacts_placement,
             contacts_enabled: prefs.contacts_enabled,
             unified_kinds: prefs.unified_kinds,
             show_accounts,

@@ -466,7 +466,6 @@ impl AppModel {
             | PrefOutput::SetFilteredPlacement(..)
             | PrefOutput::SetTagsPlacement(..)
             | PrefOutput::SetFavoritesPlacement(..)
-            | PrefOutput::SetContactsPlacement(..)
             | PrefOutput::SetContactsEnabled(..)
             | PrefOutput::SetStartView(..)
             | PrefOutput::SetChevronsLeft(..)

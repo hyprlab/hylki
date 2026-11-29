@@ -44,7 +44,6 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) filtered_placement_row: adw::ComboRow,
     pub(in crate::ui::preferences) tags_placement_row: adw::ComboRow,
     pub(in crate::ui::preferences) favorites_placement_row: adw::ComboRow,
-    pub(in crate::ui::preferences) contacts_placement_row: adw::ComboRow,
     pub(in crate::ui::preferences) rail_dots_row: adw::SwitchRow,
     pub(in crate::ui::preferences) icon_rail_group: adw::PreferencesGroup,
     pub(in crate::ui::preferences) rail_fold_row: adw::ExpanderRow,
@@ -367,15 +366,6 @@ impl SidebarPage {
                         // bound to it when that page is built.
                         set_title: &i18n("Contacts"),
                     },
-
-                    #[name = "contacts_placement_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Contacts placement"),
-                        set_subtitle: &i18n("“In the footer” cannot be folded."),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeContactsPlacement(row.selected()));
-                        },
-                    },
                 },
 
                 #[name = "icon_rail_group"]
@@ -484,11 +474,6 @@ impl SidebarPage {
                 },
             }
         }
-        // Where Contacts sits only matters while it is on.
-        show_contacts_row
-            .bind_property("active", &contacts_placement_row, "sensitive")
-            .sync_create()
-            .build();
         Self {
             page,
             start_view_row,
@@ -525,7 +510,6 @@ impl SidebarPage {
             filtered_placement_row,
             tags_placement_row,
             favorites_placement_row,
-            contacts_placement_row,
             rail_dots_row,
             icon_rail_group,
             rail_fold_row,

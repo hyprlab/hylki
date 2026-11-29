@@ -25,6 +25,10 @@ impl Sidebar {
         );
         release_focus(&[pinned, container, footer, &widgets.rail_box]);
         let (scroller, saved_scroll) = self.freeze_over_swap(pinned, container);
+        // Between the mail and the address books the list starts at the top.
+        let module = (self.contacts_view, self.calendar_view);
+        let saved_scroll = saved_scroll.filter(|_| self.contacts_drawn == module);
+        self.contacts_drawn = module;
         self.clear_boxes(pinned, container, footer);
         self.forget_widgets();
         self.build_account_rail(widgets, sender);
@@ -42,14 +46,32 @@ impl Sidebar {
         let rail = self.account_rail;
         let unified = self.unified_listed();
         let sections = self.sections.clone();
-        if !(rail && self.collapsed) {
+        // New Message belongs to the mail, not to Contacts' or the
+        // calendar's own sidebar.
+        if !(rail && self.collapsed) && !self.contacts_view && !self.calendar_view {
             self.build_compose_bar(pinned, sender);
+        }
+        if !rail {
+            self.build_footer(footer, self.collapsed, sender);
+        }
+        // Contacts open: its address books, and nothing of the mail.
+        if self.contacts_view {
+            self.build_contacts_view(container, &sections, sender);
+            self.load_account_css(&sections);
+            self.arm_revealers();
+            pin_scroll(scroller, saved_scroll);
+            return;
+        }
+        if self.calendar_view {
+            self.build_calendar_view(container, footer);
+            self.load_account_css(&sections);
+            pin_scroll(scroller, saved_scroll);
+            return;
         }
         if unified {
             self.build_unified_section(container, &sections, sender);
         }
         if !rail {
-            self.build_footer(footer, self.collapsed, sender);
             self.build_outbox_row(container, sender);
         }
 
@@ -585,6 +607,20 @@ impl Sidebar {
                     );
                 });
                 row.add_controller(right_click);
+                // Clicked again while Contacts is open: every contact.
+                let again = gtk::GestureClick::new();
+                again.set_propagation_phase(gtk::PropagationPhase::Capture);
+                let s = sender.input_sender().clone();
+                again.connect_pressed(move |gesture, _, _, _| {
+                    let lit = gesture
+                        .widget()
+                        .and_downcast::<gtk::ListBoxRow>()
+                        .is_some_and(|r| r.is_selected());
+                    if lit {
+                        let _ = s.send(SidebarInput::AllContacts);
+                    }
+                });
+                row.add_controller(again);
                 rows.push((2, row.clone()));
                 self.contacts_row = Some(row);
             }
@@ -624,7 +660,7 @@ impl Sidebar {
                 } else if Some(row) == calendar_row.as_ref() {
                     s.input(SidebarInput::CalendarRowSelected);
                 } else if Some(row) == contacts_row.as_ref() {
-                    s.input(SidebarInput::ContactsRowClicked);
+                    s.input(SidebarInput::ContactsFooterClicked);
                 }
             });
             footer.append(&list);

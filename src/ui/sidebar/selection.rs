@@ -107,7 +107,7 @@ impl Sidebar {
         }
         // One list holds both footer rows; single-selection makes them
         // mutually exclusive, so it only needs clearing when neither is kept.
-        if keep != Sel::Attachments && keep != Sel::Contacts && keep != Sel::Calendar {
+        if keep != Sel::Attachments && !keep.is_contacts() && keep != Sel::Calendar {
             if let Some(l) = &self.footer_list {
                 l.unselect_all();
             }
@@ -157,10 +157,10 @@ impl Sidebar {
     }
 
     /// The Contacts row (every contact), or a book or group under it.
+    /// The footer's Contacts button stays lit beside it, for the module.
     pub(super) fn select_contacts(&self, scope: Option<&crate::ui::contacts_page::ContactScope>) {
         if let (Some(list), Some(row)) = (&self.footer_list, &self.contacts_row) {
             list.select_row(Some(row));
-            return;
         }
         let Some(w) = self.kind_widgets.get(&UnifiedRow::Contacts) else {
             return;
@@ -601,6 +601,13 @@ impl Sidebar {
     }
 
     pub(super) fn on_mirror_selection(&mut self, sel: Sel) {
+        // Contacts opened: on the book or group its page shows, and a book
+        // already lit stays so.
+        let sel = match sel {
+            Sel::Contacts if self.selected.is_contacts() => return,
+            Sel::Contacts => self.contacts_sel(),
+            sel => sel,
+        };
         if self.selected != sel {
             self.selected = sel.clone();
             self.quiet.set(true);

@@ -534,6 +534,12 @@ impl Children {
         let calendar_page = crate::ui::calendar_page::CalendarPage::builder()
             .launch(super::calendar::calendar_init(&boot.config))
             .forward(sender.input_sender(), AppMsg::Calendar);
+        // Each sidebar has its own copy of the Calendars list, for beside
+        // the account rail.
+        for sb in [&sidebar, &peek_sidebar] {
+            let (list, foot) = calendar_page.model().sidebar_calendars();
+            sb.state().get_mut().model.set_calendar_panel(list, foot);
+        }
 
         let notifications = NotificationCenter::builder()
             .launch(())

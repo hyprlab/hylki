@@ -173,14 +173,28 @@ impl AppModel {
     /// HYLKI_SHOWCASE_ACCOUNT_RAIL=u,2,… clicks the account rail's items
     /// in turn, one a second from three seconds in: `u` the unified views,
     /// a number that account, `on` and `off` the setting itself, `fold`
-    /// the sidebar's collapse button.
+    /// the sidebar's collapse button, `c` the Contacts button, `cal` the
+    /// Calendars button, `-` nothing.
     pub(super) fn stage_account_rail(&self, sender: &ComponentSender<Self>) {
         let Ok(picks) = std::env::var("HYLKI_SHOWCASE_ACCOUNT_RAIL") else {
             return;
         };
         for (i, pick) in picks.split(',').enumerate() {
             let at = 3 + i as u32;
+            let sb = self.sidebar.sender().clone();
+            let click = match pick.trim() {
+                "c" => Some(SidebarInput::ContactsFooterClicked),
+                "cal" => Some(SidebarInput::CalendarRowSelected),
+                _ => None,
+            };
+            if let Some(msg) = click {
+                gtk::glib::timeout_add_seconds_local_once(at, move || {
+                    let _ = sb.send(msg);
+                });
+                continue;
+            }
             let scope = match pick.trim() {
+                "-" => continue,
                 "on" | "off" => {
                     let on = pick.trim() == "on";
                     let msg = AppMsg::Pref(crate::ui::preferences::PrefOutput::SetAccountRail(on));
@@ -197,7 +211,6 @@ impl AppModel {
                     Err(_) => continue,
                 },
             };
-            let sb = self.sidebar.sender().clone();
             gtk::glib::timeout_add_seconds_local_once(at, move || {
                 let _ = sb.send(SidebarInput::RailPick(scope));
             });

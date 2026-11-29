@@ -4510,6 +4510,24 @@ msgid "Add Calendar"
 msgstr "Προσθήκη στο ημερολόγιο"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Ημερολόγιο"
+msgstr[1] "Ημερολόγιο"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Ανάγνωση"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Ενότητες"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 γραμμή"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Νέος φάκελος…"
 
@@ -4524,24 +4542,6 @@ msgstr "Ταξινόμηση επαφών"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Προσθήκη λογαριασμού…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Ενότητες"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 γραμμή"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Ημερολόγιο"
-msgstr[1] "Ημερολόγιο"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Ανάγνωση"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5809,12 +5809,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "Θέση επαφών"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "Διατήρηση ανοιχτού πεδίου αναζήτησης"
 
@@ -5863,9 +5857,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Χρήση του δικού του ονόματος"
-
-msgid "All Address Books"
-msgstr "Όλα τα βιβλία διευθύνσεων"
 
 msgid "Move Contact?"
 msgstr "Μετακίνηση επαφής;"
@@ -7322,15 +7313,6 @@ msgstr "Κάθε 15 λεπτά"
 msgid "Every 30 minutes"
 msgstr "Κάθε 30 λεπτά"
 
-msgid "In the footer"
-msgstr "Στο υποσέλιδο"
-
-msgid "Above the accounts"
-msgstr "Πάνω από τους λογαριασμούς"
-
-msgid "Below the accounts"
-msgstr "Κάτω από τους λογαριασμούς"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Κλικ"
@@ -7537,6 +7519,12 @@ msgstr "Ενοποιημένο στυλ"
 
 msgid "Tree style"
 msgstr "Δενδρικό στυλ"
+
+msgid "Above the accounts"
+msgstr "Πάνω από τους λογαριασμούς"
+
+msgid "Below the accounts"
+msgstr "Κάτω από τους λογαριασμούς"
 
 msgid "All Inboxes"
 msgstr "Όλα τα Εισερχόμενα"
@@ -10415,8 +10403,19 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Όλα τα βιβλία διευθύνσεων"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Θέση επαφών"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Λογαριασμοί στην πλευρική στήλη"
+
+#~ msgid "In the footer"
+#~ msgstr "Στο υποσέλιδο"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

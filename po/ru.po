@@ -4515,6 +4515,25 @@ msgid "Add Calendar"
 msgstr "Добавить в Календарь"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Календарь"
+msgstr[1] "Календарь"
+msgstr[2] "Календарь"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Чтение"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Разделы"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 строка"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Создать папку…"
 
@@ -4529,25 +4548,6 @@ msgstr "Сортировка контактов"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Добавить учётную запись…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Разделы"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 строка"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Календарь"
-msgstr[1] "Календарь"
-msgstr[2] "Календарь"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Чтение"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5783,12 +5783,6 @@ msgstr "Показывать отправителя из поля «Кому о�
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "Размещение контактов"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "Держите поле поиска открытым"
 
@@ -5837,9 +5831,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Использовать собственное имя"
-
-msgid "All Address Books"
-msgstr "Все адресные книги"
 
 msgid "Move Contact?"
 msgstr "Переместить контакт?"
@@ -7298,15 +7289,6 @@ msgstr "Каждые 15 минут"
 msgid "Every 30 minutes"
 msgstr "Каждые 30 минут"
 
-msgid "In the footer"
-msgstr "В нижнем колонтитуле"
-
-msgid "Above the accounts"
-msgstr "Над учётными записями"
-
-msgid "Below the accounts"
-msgstr "Под учётными записями"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Клик"
@@ -7514,6 +7496,12 @@ msgstr "Единый стиль"
 
 msgid "Tree style"
 msgstr "Стиль дерева"
+
+msgid "Above the accounts"
+msgstr "Над учётными записями"
+
+msgid "Below the accounts"
+msgstr "Под учётными записями"
 
 msgid "All Inboxes"
 msgstr "Все входящие"
@@ -10342,8 +10330,19 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Все адресные книги"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Размещение контактов"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Учётные записи на боковой панели"
+
+#~ msgid "In the footer"
+#~ msgstr "В нижнем колонтитуле"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

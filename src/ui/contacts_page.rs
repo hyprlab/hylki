@@ -239,18 +239,6 @@ impl Component for ContactsPage {
                             },
                         },
 
-                        // Which address book the list shows, while the
-                        // sidebar does not list them: every one, or one.
-                        #[name = "book_filter"]
-                        gtk::DropDown {
-                            set_margin_top: 6,
-                            set_margin_bottom: 6,
-                            set_margin_start: 10,
-                            set_margin_end: 10,
-                            set_visible: false,
-                            set_tooltip_text: Some(i18n("Address book").as_str()),
-                        },
-
                         gtk::ScrolledWindow {
                             set_vexpand: true,
                             set_hscrollbar_policy: gtk::PolicyType::Never,
@@ -343,9 +331,6 @@ impl Component for ContactsPage {
             drag: Rc::new(RefCell::new(DragKeys::default())),
             filters: 0,
             filter_menu: None,
-            book_picker: false,
-            picker_labels: Vec::new(),
-            picker_guard: Rc::new(std::cell::Cell::new(false)),
             search_open: false,
             search_pinned: false,
             search_closed_at: None,
@@ -393,24 +378,6 @@ impl Component for ContactsPage {
         }
 
         model.filter_menu = Some(FilterMenu::new(&widgets.filter_btn, sender.input_sender()));
-
-        // The dropdown's own label gives way in a narrow pane; its list
-        // shows each name whole.
-        widgets
-            .book_filter
-            .set_factory(Some(&book_label_factory(true)));
-        widgets
-            .book_filter
-            .set_list_factory(Some(&book_label_factory(false)));
-        {
-            let s = sender.input_sender().clone();
-            let guard = model.picker_guard.clone();
-            widgets.book_filter.connect_selected_notify(move |d| {
-                if !guard.get() {
-                    let _ = s.send(ContactsPageInput::PickBook(d.selected()));
-                }
-            });
-        }
 
         model.selection.set_model(Some(&model.store));
         {
@@ -493,7 +460,6 @@ impl Component for ContactsPage {
             ContactsPageInput::SetSearch(text) => self.on_set_search(widgets, text),
             ContactsPageInput::FocusSearch => self.on_focus_search(widgets, sender.clone()),
             ContactsPageInput::CloseSearch => self.on_close_search(widgets, sender.clone()),
-            ContactsPageInput::SetBookPicker(on) => self.on_set_book_picker(widgets, on),
             ContactsPageInput::SetSearchPinned(on) => self.on_set_search_pinned(on),
             ContactsPageInput::SetFilter(filter, on) => {
                 self.on_set_filter(widgets, sender.clone(), filter, on)
@@ -502,7 +468,6 @@ impl Component for ContactsPage {
             ContactsPageInput::SuggestionsLoaded(suggestions) => {
                 self.on_suggestions_loaded(suggestions)
             }
-            ContactsPageInput::PickBook(n) => self.on_pick_book(sender.clone(), n),
             ContactsPageInput::DirectoriesKnown(directories) => {
                 self.on_directories_known(widgets, sender.clone(), directories)
             }

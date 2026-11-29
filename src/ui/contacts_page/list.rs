@@ -27,7 +27,6 @@ impl ContactsPage {
     ) {
         let started = std::time::Instant::now();
         self.publish_tree(sender);
-        self.sync_book_picker(widgets);
         // What a row dragged from the list carries.
         self.drag.borrow_mut().keys = self
             .contacts

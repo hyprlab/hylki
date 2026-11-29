@@ -2538,6 +2538,11 @@ textview.console-view text selection {
   border-bottom: none;
   border-top: 1px solid alpha(currentColor, 0.1);
 }
+.calendar-sidebar-footer > button,
+.calendar-sidebar-footer > menubutton > button {
+  padding-left: 8px;
+  padding-right: 8px;
+}
 /* The attachment drawer's grab pill floats over the reader's last 24px
    (.split-grab-hit); a find bar there sits above it. */
 .drawer-seam .reader-find.bottom {
@@ -3011,4 +3016,20 @@ scrolledwindow.merge-dialog-scroll {
 }
 .popover-sheet .context-menu-item {
   min-height: 44px;
+}
+
+/* The calendars in the sidebar beside the account rail (see
+   calendar_page::side): the popover's rows, one column. */
+.calendar-sidebar {
+  margin: 0 8px 12px;
+}
+.calendar-sidebar-caption {
+  margin: 14px 8px 4px;
+}
+.calendar-sidebar-row > checkbutton label {
+  margin-left: 4px;
+}
+.calendar-sidebar-footer {
+  padding: 6px 4px;
+  border-top: 1px solid alpha(currentColor, 0.1);
 }

@@ -4717,6 +4717,25 @@ msgid "Add Calendar"
 msgstr "Dodaj do kalendarza"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Dodaj do kalendarza"
+msgstr[1] "Dodaj do kalendarza"
+msgstr[2] "Dodaj do kalendarza"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Czytanie"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Działania"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 wiersz"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Nowy katalog…"
 
@@ -4731,25 +4750,6 @@ msgstr "Sortuj kontakty"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Dodaj konto…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Działania"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 wiersz"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Dodaj do kalendarza"
-msgstr[1] "Dodaj do kalendarza"
-msgstr[2] "Dodaj do kalendarza"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Czytanie"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -6024,13 +6024,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-#, fuzzy
-msgid "Contacts placement"
-msgstr "Położenie etykiet"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr ""
 
@@ -6085,10 +6078,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr ""
-
-#, fuzzy
-msgid "All Address Books"
-msgstr "Książka adresowa"
 
 #, fuzzy
 msgid "Move Contact?"
@@ -7609,16 +7598,6 @@ msgstr "Co 15 minut"
 msgid "Every 30 minutes"
 msgstr "Co 30 minut"
 
-#, fuzzy
-msgid "In the footer"
-msgstr "Czy zapisać filtr?"
-
-msgid "Above the accounts"
-msgstr "Nad kontami"
-
-msgid "Below the accounts"
-msgstr "Pod kontami"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Klik"
@@ -7839,6 +7818,12 @@ msgstr "Widoki zbiorcze"
 #, fuzzy
 msgid "Tree style"
 msgstr "Działania"
+
+msgid "Above the accounts"
+msgstr "Nad kontami"
+
+msgid "Below the accounts"
+msgstr "Pod kontami"
 
 msgid "All Inboxes"
 msgstr "Wszystkie skrzynki odbiorcze"
@@ -10742,8 +10727,21 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#, fuzzy
+#~ msgid "All Address Books"
+#~ msgstr "Książka adresowa"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Położenie etykiet"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Konta w panelu bocznym"
+
+#, fuzzy
+#~ msgid "In the footer"
+#~ msgstr "Czy zapisać filtr?"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

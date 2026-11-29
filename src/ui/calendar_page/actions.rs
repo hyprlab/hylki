@@ -791,9 +791,11 @@ impl CalendarPage {
     pub(super) fn on_side(&mut self, act: SideAct, sender: &ComponentSender<Self>) {
         match act {
             SideAct::Show(uid, on) => {
-                let changed = if on { self.hidden.remove(&uid) } else { self.hidden.insert(uid) };
+                let changed = if on { self.hidden.remove(&uid) } else { self.hidden.insert(uid.clone()) };
                 if changed {
                     self.save_hidden();
+                    // The popover's check and the sidebars' stay in step.
+                    self.parts.side.set_shown(&uid, on);
                     self.parts.side.show_hidden(!self.hidden.is_empty(), self.hidden.len());
                     self.refresh();
                 }

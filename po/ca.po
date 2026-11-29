@@ -4539,6 +4539,24 @@ msgid "Add Calendar"
 msgstr "Afegeix al calendari"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Afegeix al calendari"
+msgstr[1] "Afegeix al calendari"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Lectura"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Seccions"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 línia"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Carpeta nova…"
 
@@ -4553,24 +4571,6 @@ msgstr "Importa un fitxer…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Afegeix un compte…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Seccions"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 línia"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Afegeix al calendari"
-msgstr[1] "Afegeix al calendari"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Lectura"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5809,12 +5809,6 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "Col·locació dels contactes"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "Mantén obert el camp de cerca"
 
@@ -5863,9 +5857,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Utilitza el seu propi nom"
-
-msgid "All Address Books"
-msgstr "Totes les llibretes d'adreces"
 
 msgid "Move Contact?"
 msgstr "Vols moure el contacte?"
@@ -7331,15 +7322,6 @@ msgstr "Cada 15 minuts"
 msgid "Every 30 minutes"
 msgstr "Cada 30 minuts"
 
-msgid "In the footer"
-msgstr "Al peu"
-
-msgid "Above the accounts"
-msgstr "A sobre dels comptes"
-
-msgid "Below the accounts"
-msgstr "A sota dels comptes"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Clic"
@@ -7556,6 +7538,12 @@ msgstr "Estil unificat"
 
 msgid "Tree style"
 msgstr "Estil d'arbre"
+
+msgid "Above the accounts"
+msgstr "A sobre dels comptes"
+
+msgid "Below the accounts"
+msgstr "A sota dels comptes"
 
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
@@ -10392,8 +10380,19 @@ msgstr "La bústia d'entrada unificada en mode clar"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Totes les llibretes d'adreces"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Col·locació dels contactes"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Comptes a la barra lateral"
+
+#~ msgid "In the footer"
+#~ msgstr "Al peu"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

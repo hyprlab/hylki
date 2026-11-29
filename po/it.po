@@ -4456,6 +4456,24 @@ msgid "Add Calendar"
 msgstr "Aggiungi al calendario"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Calendario"
+msgstr[1] "Calendario"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Lettura"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Sezioni"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 riga"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Nuova cartella…"
 
@@ -4470,24 +4488,6 @@ msgstr "Importa file…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Aggiungi account…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Sezioni"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 riga"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Calendario"
-msgstr[1] "Calendario"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Lettura"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5715,12 +5715,6 @@ msgstr "Mostra il mittente indicato nel campo \"Rispondi a\""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
-msgid "Contacts placement"
-msgstr "Posizione Contatti"
-
-msgid "“In the footer” cannot be folded."
-msgstr ""
-
 msgid "Keep the search field open"
 msgstr "Campo di ricerca sempre visibile"
 
@@ -5766,9 +5760,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Usare il nome originale"
-
-msgid "All Address Books"
-msgstr "Tutte le rubriche"
 
 msgid "Move Contact?"
 msgstr "Spostare contatto?"
@@ -7200,15 +7191,6 @@ msgstr "Ogni 15 minuti"
 msgid "Every 30 minutes"
 msgstr "Ogni 30 minuti"
 
-msgid "In the footer"
-msgstr "In fondo"
-
-msgid "Above the accounts"
-msgstr "Sopra gli account"
-
-msgid "Below the accounts"
-msgstr "Sotto gli account"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Clic"
@@ -7412,6 +7394,12 @@ msgstr "Unificato"
 
 msgid "Tree style"
 msgstr "Albero"
+
+msgid "Above the accounts"
+msgstr "Sopra gli account"
+
+msgid "Below the accounts"
+msgstr "Sotto gli account"
 
 msgid "All Inboxes"
 msgstr "Posta in arrivo unificata"
@@ -10211,8 +10199,19 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#~ msgid "Accounts in the sidebar"
+#~ msgid "All Address Books"
+#~ msgstr "Tutte le rubriche"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Posizione Contatti"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
 #~ msgstr "Account nella barra laterale"
+
+#~ msgid "In the footer"
+#~ msgstr "In fondo"
 
 #, fuzzy
 #~ msgid "Set up in Settings → Contacts"

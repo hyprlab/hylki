@@ -197,40 +197,6 @@ impl ContactsPage {
         entry.grab_focus();
     }
 
-    /// Put the address book dropdown in step with the books and the
-    /// scope. Hidden while there is only one book to show.
-    pub(super) fn sync_book_picker(&mut self, widgets: &ContactsPageWidgets) {
-        widgets
-            .book_filter
-            .set_visible(self.book_picker && self.filter_books.len() > 1);
-        if !self.book_picker {
-            return;
-        }
-        let mut labels = vec![i18n("All Address Books")];
-        labels.extend(self.filter_books.iter().map(|(_, name)| name.clone()));
-        // A group shows as its book; an account's books as every book.
-        let at = match &self.scope {
-            ContactScope::Book(b) | ContactScope::Group { book: b, .. } => self
-                .filter_books
-                .iter()
-                .position(|(u, _)| u == b)
-                .map_or(0, |i| i + 1),
-            ContactScope::All | ContactScope::Account(_) => 0,
-        } as u32;
-        self.picker_guard.set(true);
-        if labels != self.picker_labels {
-            let strs: Vec<&str> = labels.iter().map(String::as_str).collect();
-            widgets
-                .book_filter
-                .set_model(Some(&gtk::StringList::new(&strs)));
-            self.picker_labels = labels;
-        }
-        if widgets.book_filter.selected() != at {
-            widgets.book_filter.set_selected(at);
-        }
-        self.picker_guard.set(false);
-    }
-
     /// The books and groups for the sidebar, handed over when they change.
     pub(super) fn publish_tree(&mut self, sender: &ComponentSender<Self>) {
         let directories: std::collections::HashSet<&String> =

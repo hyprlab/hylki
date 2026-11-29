@@ -31,9 +31,21 @@
   accounts**.
 
 - **Changed: Contacts has an on/off switch**, at the top of Settings →
-  Contacts as Calendars has, and in Settings → Sidebar → Footer. Off is no
-  longer a choice of Contacts placement; a placement left at Off becomes the
-  switch, off, with Contacts back in the footer for when it is on.
+  Contacts as Calendars has, and in Settings → Sidebar → Footer. A
+  placement left at Off becomes the switch, off.
+
+- **Changed: the calendar's calendars are in the sidebar beside the
+  account rail.** While the calendar is open, the sidebar lists them under
+  a Calendar heading in place of the mail, with Show All and Add Calendar
+  at its foot, and the header's Calendars button is hidden. Without the
+  rail the popover stays.
+
+- **Changed: Contacts has a fixed place in the sidebar.** It is always in
+  the footer. Without the account rail it is also the last unified row,
+  its address books under it, or below the folders with a single account.
+  With the rail, the sidebar lists the address books in place of the mail
+  while Contacts is open. The Contacts placement setting and the address
+  book dropdown over the contact list are gone.
 
 - **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
   rail, accounts in the sidebar, the view at startup, remembering the

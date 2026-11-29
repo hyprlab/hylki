@@ -171,6 +171,17 @@ impl CalendarPage {
         self.parts.panel.header.set_show_end_title_buttons(on);
     }
 
+    /// A copy of the Calendars list for a sidebar: the list, and its foot.
+    pub(crate) fn sidebar_calendars(&self) -> (gtk::Widget, gtk::Widget) {
+        self.parts.side.sidebar_panel()
+    }
+
+    /// The Calendars button in the header: hidden while a sidebar holds
+    /// the list (the account rail).
+    pub(crate) fn set_calendars_in_sidebar(&self, on: bool) {
+        self.parts.side.button.set_visible(!on);
+    }
+
     /// The panel's widget, for the app to place on the window's right.
     pub(crate) fn panel_widget(&self) -> gtk::Widget {
         self.parts.panel.root.clone().upcast()

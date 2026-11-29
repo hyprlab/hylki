@@ -164,7 +164,6 @@ pub(crate) struct PrefInit {
     pub(crate) filtered_placement: crate::config::SectionPlacement,
     pub(crate) tags_placement: crate::config::SectionPlacement,
     pub(crate) favorites_placement: crate::config::SectionPlacement,
-    pub(crate) contacts_placement: crate::config::SectionPlacement,
     pub(crate) contacts_enabled: bool,
     pub(crate) chevrons_left: bool,
     pub(crate) account_click_folds: bool,
@@ -354,7 +353,6 @@ pub(crate) enum PrefInput {
     ChangeFilteredPlacement(u32),
     ChangeTagsPlacement(u32),
     ChangeFavoritesPlacement(u32),
-    ChangeContactsPlacement(u32),
     /// A reader toolbar chip was dropped: `key` names the button, `side`
     /// the zone (None = not shown), `index` its place in that zone.
     ToolbarDrop {
@@ -563,7 +561,6 @@ pub(crate) enum PrefOutput {
     SetFavoritesPlacement(crate::config::SectionPlacement),
     /// Settings → Contacts' switch, on or off.
     SetContactsEnabled(bool),
-    SetContactsPlacement(crate::config::SectionPlacement),
     SetConsoleMode(bool),
     SetStatusBarTop(bool),
     SetReadMark(crate::config::ReadMark),

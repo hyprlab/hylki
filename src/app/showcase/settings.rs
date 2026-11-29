@@ -136,12 +136,11 @@ pub(super) fn stage_dialog() {
 }
 
 impl AppModel {
-    /// HYLKI_SHOWCASE_CONTACTS=list|open|new|group|search:<text>[@<n>]|filter:<n>|multi:<n>|import:<files>|mail
+    /// HYLKI_SHOWCASE_CONTACTS=list|open|new|group|search:<text>|filter:<n>|multi:<n>|import:<files>|mail
     /// opens Contacts at 3s, and with "new" its editor for a new
     /// contact at 5s ("group": for a new group), or with "search:"
     /// types the text into its search
-    /// then, so the directories are asked too (#307), and with
-    /// "@<n>" shows only book n of the filter at 6s; "filter:"
+    /// then, so the directories are asked too (#307); "filter:"
     /// turns on its nth "Show only" filter at 5s; "multi:"
     /// selects the first n entries at 5s; "import:" imports the files,
     /// split by commas, at 5s (see `ui::contact_import`); "mail" opens
@@ -224,22 +223,11 @@ impl AppModel {
                 gtk::glib::timeout_add_seconds_local_once(5, move || {
                     let _ = page.send(ContactsPageInput::SelectFirst(n));
                 });
-            } else if let Some(spec) = which.strip_prefix("search:") {
-                let (text, book) = match spec.rsplit_once('@') {
-                    Some((t, n)) if n.parse::<u32>().is_ok() => {
-                        (t.to_string(), n.parse::<u32>().ok())
-                    }
-                    _ => (spec.to_string(), None),
-                };
-                let p = page.clone();
+            } else if let Some(text) = which.strip_prefix("search:") {
+                let text = text.to_string();
                 gtk::glib::timeout_add_seconds_local_once(5, move || {
-                    let _ = p.send(ContactsPageInput::SetSearch(text));
+                    let _ = page.send(ContactsPageInput::SetSearch(text));
                 });
-                if let Some(n) = book {
-                    gtk::glib::timeout_add_seconds_local_once(6, move || {
-                        let _ = page.send(ContactsPageInput::PickBook(n));
-                    });
-                }
             }
         }
     }
