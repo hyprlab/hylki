@@ -2914,6 +2914,14 @@ scrolledwindow.merge-dialog-scroll {
 .calendar-day-panel-heading {
   padding: 10px 14px 2px 14px;
 }
+/* Docked or floating, the panel is the window's own color, not a
+   sidebar's, and draws its own edge. */
+.day-panel-split > .sidebar-pane,
+.day-panel-split > .sidebar-pane:backdrop {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+  box-shadow: none;
+}
 /* The day panel's left edge, a drag handle: wider than the line drawn on
    it, so it is easy to catch. */
 .calendar-day-panel-edge {

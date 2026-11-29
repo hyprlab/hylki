@@ -76,7 +76,11 @@ impl AppModel {
             | AppMsg::NotifyCount(..)
             | AppMsg::ToggleNotifications
             | AppMsg::StatusBarShown(..)) => self.on_notifications(msg, sender),
-            msg @ (AppMsg::ShowCalendar | AppMsg::Calendar(..) | AppMsg::ToggleDayPanel) => {
+            msg @ (AppMsg::ShowCalendar
+            | AppMsg::Calendar(..)
+            | AppMsg::ToggleDayPanel
+            | AppMsg::DayPanelFloat(..)
+            | AppMsg::DayPanelDismissed) => {
                 self.on_calendar(msg, sender)
             }
             msg @ (AppMsg::ShowAttachments

@@ -920,8 +920,12 @@ pub(crate) struct AppModel {
     /// Whether the calendar's day panel is wanted on the window's right
     /// (it never shows over the calendar itself).
     pub(super) day_panel: bool,
-    /// The day panel's slide-in, beside the content area.
-    pub(super) day_panel_revealer: gtk::Revealer,
+    /// No room for the day panel beside the panes at their floors: it
+    /// floats over them, shown only while asked for.
+    pub(super) day_panel_float: bool,
+    /// The floating day panel is out. Never saved: the docked panel's
+    /// setting is `day_panel`.
+    pub(super) day_panel_peek: bool,
     /// The headers of the gallery and Contacts that carry the window's
     /// controls, which go to the day panel while it shows.
     pub(super) controls_headers: std::cell::OnceCell<Vec<adw::HeaderBar>>,

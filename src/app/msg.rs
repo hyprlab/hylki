@@ -131,6 +131,11 @@ pub(crate) enum AppMsg {
     Calendar(crate::ui::calendar_page::CalendarOutput),
     /// Show or hide the calendar's day panel (Ctrl+Shift+D).
     ToggleDayPanel,
+    /// Whether the day panel floats over the panes, there being no room
+    /// to dock it beside them.
+    DayPanelFloat(bool),
+    /// The floating day panel was put away from the panel itself.
+    DayPanelDismissed,
     /// Download an attachment the gallery knows of but has never fetched.
     GalleryFetch {
         account_id: u32,
