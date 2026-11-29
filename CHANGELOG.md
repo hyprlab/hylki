@@ -1,5 +1,350 @@
 # Changelog
 
+## 1.51.0-beta.1 — 2026-11-28
+
+- **New: compose windows can go behind the main window** (#729). A compose
+  window stays above the main window, so going back to it to read other
+  mail left the message being written on top. **Settings → Composing → Keep
+  compose windows above the main window**, on by default, switched off lets
+  it stack like any other window. Open compose windows follow it at once.
+
+- **New: Calendar** (#715). **Calendars** in the sidebar's footer shows
+  every calendar Evolution Data Server keeps (GNOME Calendar's, GNOME
+  Online Accounts', CalDAV accounts set up here), or calendars of Hylki's
+  own without it, in day, week, month, year and list views. Events are made
+  by dragging, by double-clicking or by a sentence typed into quick add,
+  moved and stretched by dragging, and edited in full: repeats by any rule,
+  with changes to one occurrence, the ones after it or all of them, alerts,
+  busy or free, invitees, notes. Invitations go out by mail, answers to
+  them are mailed from the calendar, and **Add to Calendar** and **Accept**
+  on an invitation in the reader write it to the calendar. Calendars can be
+  made, subscribed to by address, imported from `.ics`, recolored, hidden
+  and searched. **Settings → Calendars** sets the week, working hours,
+  new-event defaults and reminders, which show here where the desktop's
+  alarm service does not run, and its first switch turns the calendar off
+  altogether. Keys are in [Keyboard shortcuts](docs/KEYBOARD_SHORTCUTS.md#calendar).
+
+- **New: the day panel** (#715). One day's hours down the right of the
+  window, with the week ahead under them, beside the mail, Contacts or the
+  attachments. The calendar button at the right of the reader's toolbar,
+  **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it.
+
+- **New: CalDAV accounts** (#715). The account form in Settings → Contacts
+  (now **CalDAV and CardDAV Server**) has a **Calendars** switch, on by
+  default, that keeps the account's calendars too, from the service's
+  calendar server for iCloud, Fastmail and Yahoo. **Settings → Calendars →
+  Accounts** lists every account the calendars come from (GNOME Online
+  Accounts, CardDAV accounts, Evolution's), each with a badge, a switch
+  that shows or hides its calendars and a page with a switch per calendar,
+  and adds a CalDAV server alone with presets for iCloud, Fastmail,
+  Nextcloud and Yahoo. Mail accounts whose service keeps calendars nobody
+  has added yet are offered under **From Your Mail Accounts**.
+
+- **New: Send asks about an empty subject** (#726). A message with no
+  subject, or spaces alone, asks "Send Without a Subject?" first. **Send
+  Anyway** sends it, after the attachment reminder if that applies, and
+  **Cancel** puts the cursor in the subject, showing the field rows of a
+  compact reply. **Settings → Composing → Ask before sending without a
+  subject** turns it off; it is on by default.
+
+- **New: message totals in the sidebar** (#720). **Settings → Sidebar →
+  Show message totals** shows how many messages each folder holds beside
+  its unread count, in gray, as the server counts them, and each unified
+  row the total of the folders under it. The count is
+  cached with the folder list, kept current by the same checks that keep
+  the unread counts current, and lowered at once when mail is moved out.
+  It is off by default.
+
+- **New: a layout for phones** (#728). A window too narrow for the icon
+  rail, the list and the reader side by side, as on a Linux phone under
+  Phosh, shows one pane at a time and goes down to 360 pixels wide. The
+  sidebar opens as a drawer from the list's sidebar button, a tapped
+  message opens over the list with a back button in its header, and the
+  reader's toolbar moves to a bar along its bottom edge. Menus, the main
+  menu among them, open as a sheet from the bottom of the window, and a touch
+  held on a message opens its menu. Esc, Alt+← and the
+  mouse's back button go back to the list. The calendar puts its views in
+  a bar along the bottom, a tapped contact opens over the contacts list,
+  and the attachments gallery shows two thumbnails to a row. See
+  [On a phone](docs/DOCUMENTATION.md#on-a-phone).
+
+## 1.50.1 — 2026-11-27
+
+A patch release with four fixes and a translation: mail in Sent leads
+with its recipients, the reader's web process ends when the window is
+hidden, popover and window edges blend at a fractional scale, and the
+account chevron no longer lights up on its own.
+
+- **Fixed: who sent mail went to was hidden behind a chip** (#724). A
+  message in Sent named only you in its header, with the To line folded
+  behind a "1 recipient" chip. A card of mail filed in Sent now leads with
+  its recipients and the first one's circle, and your account and its seal
+  sit on a From line below. A recipient is named by the address book, else
+  by the name you last wrote to them under, with the address beside it.
+  Addresses in card headers no longer wear angle brackets.
+
+- **Fixed: closing the window into the background kept the reader's
+  WebKit processes** (#727). With Run in Background on, the hidden window
+  held its web process and the last message it showed, a few hundred MB,
+  for as long as Hylki ran. That process now ends when the window is
+  hidden, and the open message is rendered again when the window comes
+  back. WebKit's network process stays while Hylki runs.
+
+- **Fixed: a grey line along the edge of popovers and windows at 125 %.**
+  At a fractional display scale the compositor drew the row of pixels at a
+  popover's or a floating window's edge without blending it, a dark line
+  over a light window. While a monitor has a fractional scale, popovers and
+  windows that are not maximized now leave their edges to be blended.
+
+- **Fixed: the account chevron lit up inside a lit header.** With a
+  click on the account header set to fold it, the whole header lights up
+  for the click, and the chevron inside it no longer takes a highlight of
+  its own.
+
+- **Translations:** Italian (#725 by Jimmy), 2263 of 2590 strings
+  translated.
+
+## 1.50.0 — 2026-11-26
+
+Everything from 1.50.0-beta.1 to 1.50.0-beta.6: S/MIME signing, Microsoft
+365 shared mailboxes, unread counts on the Tags rows with an Untagged filter,
+actions under a message row on hover, pictures in a message opened in the
+lightbox, a choice of where a search starts, the sender's face on
+notifications, the address behind a Duck Address, crash reports, contacts
+picked from the mail or imported from Thunderbird, a shorter right-click menu
+and plainer interface text throughout.
+
+- **Fixed: smart folder and tag counts changed seconds after a mark.**
+  Marking mail read or unread, tagging it or marking a folder read now moves
+  the counts on the Smart Folders and Tags rows at once, as the folder counts
+  already did. They used to wait for the server to take the mark and for a
+  recount of the cache, and a recount that ran before the mark reached the
+  cache put the old number back for a moment.
+
+- **New: unread counts on the Tags rows, and an Untagged filter** (#717,
+  requested by bstegmaier75). Each tag under Tags, in the unified section
+  and in each account, shows how many unread messages carry it, counted as
+  the tag's view lists them: Trash and Junk left out, and a Gmail message
+  under several labels counted once. On Gmail, mail under the label named
+  like the tag counts too, and the tag's view lists it, including mail
+  labelled in Gmail itself. Sort and filter → Show only has
+  Untagged beside Tagged, for mail with no tag; turning one on turns the
+  other off.
+
+- **Changed: the interface text, after a review of every string.** About
+  190 strings are shorter or plainer: no restated titles, no em dashes, and
+  "Hylki" only where the app has to name itself. Apostrophes are curly,
+  contractions are written out ("cannot", "could not"), dialog headings use
+  header capitals, and Settings paths are written `Settings → OpenPGP`.
+  Things with two names now have one (Copy Address, Restore Defaults, Trash
+  and Junk, Hylki Address Book). Counts take a plural form, so the Outbox no
+  longer says "1 minutes ago" and the gallery no longer says "Indexing 1
+  messages…". The Outbox's "(no recipients)" and "(no subject)" and the
+  Linux Mint keyring help can now be translated. The template has 2,590
+  strings, down from 2,629. Strings that changed only in punctuation or
+  capitals keep their translations; about 164 per language need a look.
+
+- **New: a picture in a message opens in the lightbox** (#713, by
+  adriadam10). A click on a picture in a message body shows it over the
+  whole window, as an attached one shows, to zoom in on, save or print. A
+  remote picture is shown from the copy the reader already loaded, so the
+  click fetches nothing. A picture inside a link still follows the link, and
+  icons and spacers smaller than 48 pixels are left alone.
+
+- **Fixed: mail wider than the reader was cut off at its edge** (#712, fixed
+  by adriadam10). The reader widens a message to its widest part, so one
+  600-pixel signature laid every line of the mail out at 600 pixels, and in a
+  narrow reader (a window on half a screen) the end of each line was out of
+  sight, there only by scrolling sideways. Mail wider than the reader is now
+  scaled down to fit it, however narrow the reader, and nothing scrolls
+  sideways. Settings → Reading → Scale message width to fit reader, on by
+  default, turns it off.
+
+- **New: the address behind a Duck Address** (#708, requested by
+  somepaulo). Settings → Contacts → Show the address behind a Duck Address
+  shows a DuckDuckGo Email Protection relay address such as
+  `brian_at_gmail.com_jane@duck.com` as brian@gmail.com, with a `duck.com`
+  mark whose tooltip holds the relay address: in the reader's sender and
+  recipient lines, in the composer's recipient pills, and in the list and
+  notifications where the mail gives no name. The sender's picture and a
+  saved contact's name go by the address behind it. Replies, Copy Address
+  and new messages still use the relay address. Off by default. Search
+  finds a relay address by the address behind it, with `from:` and `to:`
+  too, whether the switch is on or off.
+
+- **New: crash reports** (#449, requested by 3v1n0). A crash, a GTK abort
+  among them, writes a report to stderr and to `crash.log` in Hylki's data
+  folder (`~/.var/app/co.hyprlab.Hylki/data/hylki/` in the Flatpak): the
+  signal, GLib's assertion message, the last panic, a backtrace of the
+  thread that crashed and the last 400 lines of the log. Settings → System →
+  Export log includes the newest report. GLib and GTK warnings and criticals
+  are in the log too. Release builds keep their symbol table, so the
+  backtrace names Hylki's functions; the process still ends with the
+  original signal and leaves its core dump as before.
+
+- **New: S/MIME signing** (#478, requested by keithvassallomt; PR #705 by
+  Adrià). An account can sign the mail it sends with an S/MIME certificate: Settings → Accounts → S/MIME → Sign messages by default, or
+  `smime_sign = true` in `accounts.toml`. The menu beside Send then has Sign
+  with S/MIME, ticked, to untick for one message. Signing goes through gpgsm,
+  so the certificate is imported into GnuPG and gpg-agent asks for its
+  passphrase. The message goes out as `multipart/signed` with an
+  `application/pkcs7-signature` part, in the same layout as OpenPGP's. It is
+  signed with the certificate for the From address; an alias without one
+  stops the send with a message saying so. When the certificate authority's
+  revocation list cannot be fetched, the message is signed without that
+  check; a revoked certificate is refused. Mail signed or encrypted with
+  OpenPGP, drafts and mail the app sends by itself are not signed with
+  S/MIME. Reading S/MIME mail and encrypting with it are not supported yet.
+
+- **New: actions under a message row on hover** (#702, started by
+  BastianC). Pointing at a row opens a line of buttons under its text, Star,
+  Archive and Delete unless changed, and the row grows to hold them rather
+  than covering the date. It is on for a new install and off after an
+  update. Settings → Message List → Hover Actions switches them on or off and
+  chooses up to eight from Star, Read/Unread, Archive, Delete,
+  Spam, Reply, Reply All and Forward, by dragging them onto a sample row
+  that shows the result as it changes. Star and Read/Unread follow the
+  message's state, and Spam is Not Spam in Junk.
+
+- **New: Microsoft 365 shared mailboxes** (#701, requested by valderys).
+  Settings → Accounts → Shared Mailboxes adds a shared mailbox by its address,
+  opened with the sign-in of a Microsoft 365 account from GNOME Online
+  Accounts. It is checked once before it is added and then listed as an
+  account of its own, read and sent from over Microsoft Graph under
+  `/users/{address}`. A send refused for want of the Send As right says so.
+  Accounts signed in within Hylki do not ask for the shared-mailbox
+  permissions and cannot add one.
+
+- **New: choose where a search starts** (#699, requested by bjesus).
+  Settings → Message List → Search starts in sets the choice the scope
+  picker opens on in each folder: This folder, This account (except Trash and
+  Junk), This account or Everywhere, the default. A search used to start in
+  all folders from an Inbox and in the folder itself elsewhere. This account
+  becomes Everywhere in a view of several accounts. The info button beside each choice in the
+  picker is gone: holding the pointer over a choice shows what it searches.
+  The picker lists its choices from the fewest folders to the most, and with
+  only one account it leaves out Everywhere, which searched what This account
+  does; Settings leaves it out too. The choices' names are in sentence case.
+
+- **New: the sender's face on new-mail notifications** (#693, requested by
+  wokawoka). A notification about one message shows the sender's contact
+  photo, Gravatar or domain icon, round as in the list, in place of the app's
+  icon. It follows the Gravatar and sender-logo switches, waits up to a second
+  and a half for a face not looked up yet, and is left off a summary of
+  several messages and when Show sender and subject is off. Works on GNOME and Plasma,
+  in the Flatpak and outside it.
+
+- **Fixed: the composer was cut off at the window's edge in a narrow reader**
+  (#711, fixed by adriadam10). In languages whose labels are longer than English,
+  such as Spanish, the folded composer header needs more than the reader's
+  441-pixel floor, so with the window tiled to half the screen the composer
+  ran past the right edge, its body text with it. While a composer covers
+  the reader or a contact card, that pane now goes no narrower than the
+  composer, and the list gives up the difference.
+
+- **Fixed: the account ring around avatars in All Inboxes was cut at the
+  sides** (#706, reported by user839292874). On GTK 4.18 and older, as on
+  Debian 13, the ring drawn outside each avatar lost its left and right
+  edges.
+
+- **Fixed: a second u scrolled the list to the top** (#392, reported by
+  3v1n0). With the Gmail-style keys, u with no message open now leaves the
+  list on the row the keyboard is on, or on the one last read.
+
+- **Fixed: tags and smart folders showed no messages** (#714, reported by
+  bstegmaier75). With Show in All Inboxes off for every account, the Tags
+  rows above the accounts and a smart folder set to no account looked in no
+  account at all. They now cover every account when none is in All Inboxes.
+
+- **Fixed: a blank password marked the server as wrong** (#716, reported by
+  perdakovich). When an account would not save, the account editor turned
+  the incoming server row red whatever field was missing. It now marks the
+  empty field itself: the incoming server, or the username or password for
+  incoming or outgoing mail.
+
+- **Fixed: a message dated centuries ahead** (#709, reported by
+  user839292874). A message whose Date header lies more than a day in the
+  future, such as one that showed as 12 Jan 2612, is dated by when the IMAP
+  server received it. Such a date also kept the message at the top of the
+  list. A message already in the cache takes the new date when the folder's
+  newest messages are synced again, or after Reset Cache for an older one.
+
+- **Fixed: the date filter's calendar looked out of place** (#696, fixed by
+  José Miguel Sarasola). The calendar in the Dates column of the sort and
+  filter popover kept GtkCalendar's boxed look: a dark fill, a frame, square
+  filled arrows and an underlined today. It is now drawn like the rows beside
+  it, with no frame or fill, flat rounded arrows, dimmed day names, round days
+  that tint under the pointer, and today in the accent color. The Snooze and
+  Send Later date and time picker and the date popovers of Create Event and
+  Create Task have the same calendar, and the picker's hour and minute show
+  two digits (13:00, not 13:0).
+
+- **New: a shorter right-click menu on messages** (#692). The menu of a
+  message in the list and of a card in the reader keeps replying, filing
+  (Spam, Move To…, Archive, Snooze, Delete), then starring, read state and
+  tags on its first page. **Create** holds Create Event…, Create Task…, Create
+  Filter from Message… and Add Sender to Contacts. **More** holds Edit as
+  New Message, Copy To…, View Source and Save as File…, and on a card the
+  two print entries. A card's **View** holds remote content, the sender's
+  fonts and colors, and Expand All and Collapse All. Translate stays on the
+  first page when a service is set up. In the Inbox the card menu went from
+  26 entries to 15, and the list's from 19 to 13.
+
+- **New: contacts picked from the mail** (#677, requested by
+  DarkStarCrashes123). **From Mail…** in the Contacts view's import menu
+  lists everyone in the cached mail who is not a contact yet, with how many
+  messages each is on, most first. The list can be searched, narrowed to
+  one account or one folder, and ticked person by person or all at once; **Import** adds
+  the ones ticked to the book chosen. Your own addresses, no-reply and
+  bounce senders, and senders found only in Trash or Junk are left out.
+
+- **New: contacts imported straight from Thunderbird** (#681, requested by
+  DarkStarCrashes123). The Contacts view's import button is a menu, and
+  **From Thunderbird…** finds Thunderbird's profiles (its own folder, the
+  Flatpak's and the Snap's) and lists each address book with a switch in
+  **Import Contacts**, Collected Addresses off. Cards keep Thunderbird's
+  IDs, so importing again updates them, and mailing lists become groups.
+  Without a profile in those places a folder chooser asks for it, and
+  **From Files…** takes an `abook.sqlite`. The Flatpak reads the
+  Thunderbird Flatpak's folder, read-only.
+
+- **New: Empty Trash and Empty Junk say how many messages they erase**
+  (#676, requested by DarkStarCrashes123): "47 messages will be erased from
+  the server". The number comes from the cache at once, and the server's
+  count replaces it when it answers, in the open question too. The count
+  goes ahead of folder syncs already queued for the account, so a slow
+  server answers it sooner. Emptying every account's Trash or Junk from the
+  unified row gives the total and each account's own count.
+
+- **Fixed: opening a folder held a slow server for seconds** (#676,
+  reported by DarkStarCrashes123). Each open of a folder and each refresh
+  fetched the newest 50 messages' headers and previews again and listed
+  every message in the folder, 6 to 7 seconds on Yahoo, and a move or an
+  Empty Trash count waited behind it. A folder with no mail added or removed
+  since its last load now has only its flags read, about a second.
+
+- **Fixed: a move or delete waited behind folder fetches** (#676, reported
+  by DarkStarCrashes123). Yahoo took 20 to 60 seconds to fetch a folder's
+  newest 50 messages, and a delete queued behind a few of those fetches
+  reached Trash minutes later. Moves, deletes, Spam and Not Spam, Undo and
+  Empty Trash now go ahead of queued folder fetches and refresh ticks. They
+  never pass another change, and never cut a fetch short.
+
+- **Fixed: folder watchers set off Yahoo's login limit** (#676). Every
+  folder opened gets a connection that watches it for changes, and each is
+  a login: ten in eight minutes made Yahoo refuse the next with "[LIMIT]
+  LOGIN Rate limit hit.", and a refused login on the main connection fails
+  a move. A watcher now logs in only while the account has had fewer than
+  five logins in ten minutes, and waits 15 minutes after a server says it
+  is limiting logins. The main connection is never held back.
+
+- **Translations:** Dutch (PR #704 by BastianC), new, 2372 of 2590
+  strings translated. Simplified Chinese (#155 by lancelee25), new, 2372 of
+  2590. Turkish (PR #710 by f4646), new, 2393 of 2590. Portuguese (Portugal)
+  and Portuguese (Brazil) (PR #707 by Paulo Fino), 2403 of 2590 each. German
+  (PRs #718 and #719 by Samuel Edlmeier) and French (PR #721 by frenchy82),
+  complete at 2590.
+
 ## 1.50.0-beta.6 — 2026-11-26
 
 - **Fixed: a move or delete waited behind folder fetches** (#676, reported
