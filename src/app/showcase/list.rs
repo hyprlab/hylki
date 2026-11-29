@@ -174,7 +174,9 @@ impl AppModel {
     /// in turn, one a second from three seconds in: `u` the unified views,
     /// a number that account, `on` and `off` the setting itself, `fold`
     /// the sidebar's collapse button, `c` the Contacts button, `cal` the
-    /// Calendars button, `-` nothing.
+    /// Calendars button, `att` the Attachments button, `find` the gallery's
+    /// search button, `ctrlf` the window's Find action (Ctrl+F), `-`
+    /// nothing.
     pub(super) fn stage_account_rail(&self, sender: &ComponentSender<Self>) {
         let Ok(picks) = std::env::var("HYLKI_SHOWCASE_ACCOUNT_RAIL") else {
             return;
@@ -185,11 +187,34 @@ impl AppModel {
             let click = match pick.trim() {
                 "c" => Some(SidebarInput::ContactsFooterClicked),
                 "cal" => Some(SidebarInput::CalendarRowSelected),
+                "att" => Some(SidebarInput::AttachmentsRowSelected),
                 _ => None,
             };
             if let Some(msg) = click {
                 gtk::glib::timeout_add_seconds_local_once(at, move || {
                     let _ = sb.send(msg);
+                });
+                continue;
+            }
+            if pick.trim() == "ctrlf" {
+                gtk::glib::timeout_add_seconds_local_once(at, move || {
+                    if let Some(w) = relm4::main_application().active_window() {
+                        let _ = w.activate_action("win.find", None);
+                    }
+                });
+                continue;
+            }
+            if pick.trim() == "find" {
+                // Whichever module is open: each opens its own search.
+                let b = self.gallery.model().search_button();
+                let contacts = self.contacts_page.sender().clone();
+                let calendar = self.calendar_page.model().parts_search();
+                gtk::glib::timeout_add_seconds_local_once(at, move || {
+                    if b.is_mapped() {
+                        b.set_active(true);
+                    }
+                    let _ = contacts.send(crate::ui::contacts_page::ContactsPageInput::FocusSearch);
+                    calendar.set_search_mode(true);
                 });
                 continue;
             }

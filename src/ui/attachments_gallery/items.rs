@@ -20,6 +20,10 @@ use super::{
 /// grid's gap and margins (#728).
 const PHONE_CELL_WIDTH: i32 = 130;
 
+/// A grid cell's narrowest elsewhere: small enough that the size slider's
+/// most to a row fit a usual window. The grid stretches them to fill it.
+const MIN_CELL_WIDTH: i32 = 56;
+
 impl AttachmentsGallery {
     /// What the gallery holds in RAM, for the memory section of an export:
     /// items listed, of which carrying their file bytes, and those bytes.
@@ -56,12 +60,13 @@ impl AttachmentsGallery {
     /// search narrows the gallery to nothing: the entry being typed into lives
     /// in the toolbar, and a toolbar that hid itself the moment a query matched
     /// nothing would take the focus with it mid-word.
-    /// The grid's cell width: the slider's, but two to a row on a phone.
+    /// The grid's narrowest cell: two to a row on a phone; elsewhere the
+    /// slider's count of columns share the width.
     pub(super) fn cell_width(&self) -> i32 {
         if self.phone {
-            self.thumb_width.min(PHONE_CELL_WIDTH)
+            PHONE_CELL_WIDTH
         } else {
-            self.thumb_width
+            MIN_CELL_WIDTH
         }
     }
 

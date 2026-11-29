@@ -3634,6 +3634,10 @@ msgstr "Type"
 msgid "Folders to pull from"
 msgstr "Dossiers à inclure"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Contient des pièces jointes"
+
 msgid "File"
 msgstr "Fichier"
 

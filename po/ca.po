@@ -3727,6 +3727,10 @@ msgstr "Tipus"
 msgid "Folders to pull from"
 msgstr "Carpetes d'on extreure"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Té adjunts"
+
 msgid "File"
 msgstr "Fitxer"
 

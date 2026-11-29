@@ -3823,6 +3823,10 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr "Mappák melyekből lekérhető"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Nincsenek mellékletek"
+
 msgid "File"
 msgstr ""
 

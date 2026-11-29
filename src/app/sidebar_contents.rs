@@ -5,6 +5,7 @@ use relm4::prelude::*;
 
 use crate::config::{self, AccountConfig};
 use crate::models::Folder;
+use crate::ui::attachments_gallery::GalleryInput;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::sidebar::{SectionData, SidebarInput};
 
@@ -173,14 +174,35 @@ impl AppModel {
         }
     }
 
+    /// Ctrl+F in the gallery or the calendar: its own search opens, not
+    /// the message list's. False when neither is showing.
+    pub(super) fn open_module_search(&self) -> bool {
+        if self.showing_gallery {
+            self.gallery
+                .emit(crate::ui::attachments_gallery::GalleryInput::OpenSearch);
+        } else if self.showing_calendar {
+            self.calendar_page.model().open_search();
+        } else {
+            return false;
+        }
+        true
+    }
+
+    /// Beside the account rail the modules' controls are the sidebar's:
+    /// the calendars and the gallery's footer, and each one's search under
+    /// the heading. A phone keeps them where they were.
+    pub(super) fn sync_module_sidebars(&self) {
+        let on = self.account_rail_now() && !self.phone.on;
+        self.calendar_page.model().set_calendars_in_sidebar(on);
+        self.gallery.emit(GalleryInput::ControlsInSidebar(on));
+        self.contacts_page
+            .emit(crate::ui::contacts_page::ContactsPageInput::SearchInSidebar(on));
+    }
+
     /// Push the current accounts + folders to the sidebar, in the user's chosen
     /// order and with each account's collapsed state.
     pub(super) fn rebuild_sidebar(&self) {
-        // Beside the account rail the calendars are the sidebar's, not a
-        // popover's.
-        self.calendar_page
-            .model()
-            .set_calendars_in_sidebar(self.account_rail_now());
+        self.sync_module_sidebars();
         // The accounts are being redrawn because something about them changed;
         // the faces their own mail wears follow from the same place (#189).
         self.refresh_own_faces();

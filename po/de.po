@@ -3643,6 +3643,10 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Ordner für Anhänge"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Hat Anhänge"
+
 msgid "File"
 msgstr "Datei"
 

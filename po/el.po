@@ -3716,6 +3716,10 @@ msgstr "Τύπος"
 msgid "Folders to pull from"
 msgstr "Φάκελοι άντλησης"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Έχει συνημμένα"
+
 msgid "File"
 msgstr "Αρχείο"
 

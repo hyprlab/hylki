@@ -268,10 +268,7 @@ fn a_missing_state_file_falls_back_to_the_declared_defaults() {
     let fresh: StateFile = toml::from_str("").expect("an empty state document must parse");
     assert!(fresh.gallery_archive);
     assert!(fresh.gallery_other);
-    assert_eq!(
-        fresh.gallery_thumb_width,
-        super::default_gallery_thumb_width()
-    );
+    assert_eq!(fresh.gallery_columns, super::default_gallery_columns());
     assert_eq!(fresh.list_pane_width, super::default_list_pane_width());
 }
 

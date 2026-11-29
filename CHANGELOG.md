@@ -34,6 +34,25 @@
   Contacts as Calendars has, and in Settings → Sidebar → Footer. A
   placement left at Off becomes the switch, off.
 
+- **Changed: the attachments gallery's controls are in the sidebar beside
+  the account rail.** While Attachments is open, the sidebar shows the view,
+  account, type, sort and folder controls under an Attachments heading,
+  with the count at its foot. Without the rail the gallery keeps its footer
+  and search bar.
+
+- **Changed: the modules' searches slide down under their sidebar heading
+  beside the account rail.** Attachments, the calendar and Contacts open it
+  from the magnifying glass on their sidebar heading, or with Ctrl+F, as the
+  message list does.
+
+- **Changed: the gallery's size slider sets how many thumbnails go in a
+  row.** It starts in the middle at six, goes up to eleven, and down to one
+  that fills the width. PDF thumbnails render at twice the width so a large
+  one stays sharp.
+
+- **Fixed: the gallery's Folders popover clipped its list's corners as it
+  scrolled.**
+
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   a Calendar heading in place of the mail, with Show All and Add Calendar

@@ -3632,6 +3632,10 @@ msgstr "Tür"
 msgid "Folders to pull from"
 msgstr "Taranacak klasörler"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Ekleri Var"
+
 msgid "File"
 msgstr "Dosya"
 

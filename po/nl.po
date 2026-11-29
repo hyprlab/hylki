@@ -3640,6 +3640,10 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Heeft bijlagen"
+
 msgid "File"
 msgstr "Bestand"
 

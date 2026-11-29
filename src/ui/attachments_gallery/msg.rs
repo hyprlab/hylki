@@ -35,6 +35,14 @@ pub(super) fn key_of(item: &GalleryItem) -> FileKey {
 pub(crate) enum GalleryInput {
     /// The window went into the phone layout, or out of it (#728).
     Phone(bool),
+    /// The search and the footer's controls move to the sidebar (beside
+    /// the account rail), or back.
+    ControlsInSidebar(bool),
+    /// The header's search button opened the search bar, or closed it.
+    SetSearchOpen(bool),
+    /// Ctrl+F: open the search (beside the account rail, under the
+    /// sidebar's heading) and put the cursor in it.
+    OpenSearch,
     /// A page came back from the cache: `offset` 0 replaces the list, anything
     /// else appends. `total` is how many the query matches altogether.
     Page {
@@ -77,10 +85,10 @@ pub(crate) enum GalleryInput {
     SortColumn(u8),
     /// Switch between the thumbnail grid and the table.
     SetViewTable(bool),
-    /// The footer size slider moved (grid thumbnail width, px).
-    SetThumbWidth(f64),
-    /// The size slider settled — rebuild the grid at the new width.
-    ApplyThumbWidth,
+    /// The size slider moved: the most thumbnails to a row.
+    SetColumns(f64),
+    /// The size slider settled: remember it.
+    SaveColumns,
     /// Show only one type bucket (the footer type dropdown's row; 0 = all).
     SetTypeFilter(u32),
     /// The accounts and folders the gallery may draw on, sent by the app when

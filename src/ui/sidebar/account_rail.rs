@@ -189,7 +189,7 @@ impl Sidebar {
         if !self.rail_scope_valid(scope) {
             return;
         }
-        if self.contacts_view || self.calendar_view {
+        if self.contacts_view || self.panel_shown().is_some() {
             self.leave_module(scope, widgets, &sender);
             return;
         }
@@ -324,13 +324,12 @@ impl Sidebar {
                 let _ = s.send(SidebarInput::RailPick(*scope));
             }
         });
-        // Contacts or the calendar open, the sidebar lists none of them.
+        // Contacts, the calendar or the gallery open, the sidebar lists
+        // none of them.
         self.quiet.set(true);
-        if let Some((_, row)) = self
-            .rail_rows
-            .iter()
-            .find(|(s, _)| *s == self.rail_scope && !self.contacts_view && !self.calendar_view)
-        {
+        if let Some((_, row)) = self.rail_rows.iter().find(|(s, _)| {
+            *s == self.rail_scope && !self.contacts_view && self.panel_shown().is_none()
+        }) {
             list.select_row(Some(row));
         }
         self.quiet.set(false);

@@ -3896,6 +3896,10 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr "Katalogi źródłowe"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Brak załączników"
+
 msgid "File"
 msgstr ""
 

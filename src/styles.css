@@ -3033,3 +3033,41 @@ scrolledwindow.merge-dialog-scroll {
   padding: 6px 4px;
   border-top: 1px solid alpha(currentColor, 0.1);
 }
+
+/* The attachments gallery's controls in the sidebar beside the account
+   rail (see attachments_gallery::side). */
+.gallery-sidebar {
+  margin: 0 14px 12px;
+}
+.gallery-sidebar-caption {
+  margin: 14px 2px 6px;
+}
+.gallery-sidebar-footer {
+  padding: 8px 14px;
+  border-top: 1px solid alpha(currentColor, 0.1);
+}
+
+/* The calendar's search bar under the sidebar's heading, beside the
+   account rail: drawn as the other searches there are, the message list's
+   row (see .list-search-row). */
+searchbar.sidebar-search > revealer > box {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 8px 12px 10px 12px;
+}
+
+/* The folders the gallery pulls from: a plain list scrolling inside a
+   card (see the gallery's Folders popover), its rows ruled as a boxed
+   list's are. */
+.gallery-folders-list {
+  background: none;
+}
+.gallery-folders-list > row:not(:last-child) {
+  border-bottom: 1px solid alpha(currentColor, 0.08);
+}
+.gallery-folders-scroller > undershoot.top,
+.gallery-folders-scroller > undershoot.bottom {
+  background: none;
+  box-shadow: none;
+}

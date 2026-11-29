@@ -3416,6 +3416,10 @@ msgstr "类型"
 msgid "Folders to pull from"
 msgstr "要获取的文件夹"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "有附件"
+
 msgid "File"
 msgstr "文件"
 

@@ -3682,6 +3682,10 @@ msgstr "Тип"
 msgid "Folders to pull from"
 msgstr "Папки для получения сообщений"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Имеет вложения"
+
 msgid "File"
 msgstr "Файл"
 

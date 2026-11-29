@@ -187,6 +187,8 @@ impl AppModel {
             .emit(crate::ui::contacts_page::ContactsPageInput::Phone(on));
         self.gallery
             .emit(crate::ui::attachments_gallery::GalleryInput::Phone(on));
+        // A phone keeps the modules' controls in their own pages.
+        self.sync_module_sidebars();
         // Menus read it from the window: a sheet in place of a popover.
         if on {
             self.window

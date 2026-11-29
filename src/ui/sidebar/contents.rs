@@ -90,12 +90,14 @@ impl Sidebar {
             self.rail_last.clear();
         }
         self.account_rail = account_rail;
-        // Contacts' and the calendar's own sidebars are the rail's: the
-        // layout switched with either open, the sidebar follows.
+        // Contacts', the calendar's and the gallery's own sidebars are the
+        // rail's: the layout switched with one open, the sidebar follows.
         self.contacts_view =
             account_rail && self.selected.is_contacts() && self.contacts_in_footer();
-        self.calendar_view =
-            account_rail && self.selected == Sel::Calendar && self.calendar_list.is_some();
+        let panel = [Sel::Calendar, Sel::Attachments]
+            .into_iter()
+            .find(|sel| self.selected == *sel && self.panel_of(sel).is_some());
+        self.set_panel_shown(panel.filter(|_| account_rail));
         self.fill_filtered_rows();
         self.settle_selection();
         self.rebuild(widgets, &sender);

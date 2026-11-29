@@ -256,13 +256,23 @@ pub(crate) struct Sidebar {
     /// address books in place of the mail (see `contacts_view`); and
     /// which of Contacts and the calendar the last build drew.
     contacts_view: bool,
-    contacts_drawn: (bool, bool),
+    contacts_drawn: (bool, Option<Sel>),
     /// The calendar is open beside the account rail, and the sidebar lists
     /// the calendars (see `calendar_view`): the calendar page's list for
     /// this sidebar, and the buttons for its foot.
     calendar_view: bool,
     calendar_list: Option<gtk::Widget>,
     calendar_foot: Option<gtk::Widget>,
+    /// The same for the attachments gallery: its footer's controls, and
+    /// its status for the foot (the docked sidebar's alone).
+    attachments_view: bool,
+    attachments_panel: Option<gtk::Widget>,
+    attachments_foot: Option<gtk::Widget>,
+    /// Each module's search, slid down under its heading (the docked
+    /// sidebar's alone): Contacts', the calendar's, the gallery's.
+    module_search: Vec<(Sel, gtk::Widget)>,
+    /// The buttons that open those searches, on the modules' headings.
+    module_search_buttons: Vec<(Sel, gtk::Widget)>,
     /// The strip's widgets of the last build: its list, each item's row,
     /// and the counts on them.
     rail_list: Option<gtk::ListBox>,
@@ -492,10 +502,15 @@ impl Component for Sidebar {
             rail_pending: None,
             rail_last: HashMap::new(),
             contacts_view: false,
-            contacts_drawn: (false, false),
+            contacts_drawn: (false, None),
             calendar_view: false,
             calendar_list: None,
             calendar_foot: None,
+            attachments_view: false,
+            attachments_panel: None,
+            attachments_foot: None,
+            module_search: Vec::new(),
+            module_search_buttons: Vec::new(),
             rail_list: None,
             rail_rows: Vec::new(),
             rail_badges: HashMap::new(),
@@ -679,7 +694,7 @@ impl Sidebar {
             } => self.on_drop_on_folder(dest_account, dest, payload, sender),
         }
         self.follow_contacts_view(&was, widgets, &after);
-        self.follow_calendar_view(&was, widgets, &after);
+        self.follow_panel_views(&was, widgets, &after);
         if follow {
             self.follow_rail_scope(widgets, &after);
         }

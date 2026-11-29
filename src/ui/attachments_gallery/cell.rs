@@ -32,8 +32,8 @@ pub(super) fn build_cell(
     // Lock the thumbnail section to a 4:3 aspect ratio; its width tracks the
     // (responsive) column width and the height follows, filling the cell.
     let aspect = RatioBox::new(&thumbnail(item));
-    // Preferred column width (the footer slider's value) — the FlowBox packs at
-    // least 3 per row and adds more as the window widens.
+    // The narrowest the column goes: the FlowBox puts as many to a row as
+    // fit, up to the size slider's count, and stretches them to fill it.
     aspect.set_width_request(width);
     aspect.set_hexpand(true);
 
@@ -122,8 +122,15 @@ fn thumbnail(item: &GalleryItem) -> gtk::Box {
 /// date and size on one line.
 fn append_cell_labels(cell: &gtk::Box, item: &GalleryItem, width: i32) {
     // No wider than the picture asks, so a phone's narrow cells still go
-    // two to a row (#728).
-    let chars = if width < 140 { ((width - 16) / 9).max(8) } else { 18 };
+    // two to a row (#728), and the size slider's most to a row fit. The
+    // grid stretches the cells, and the text with them.
+    let chars = if width < 100 {
+        4
+    } else if width < 140 {
+        ((width - 16) / 9).max(8)
+    } else {
+        18
+    };
     let name = gtk::Label::new(Some(&item.name));
     name.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
     name.set_max_width_chars(chars);

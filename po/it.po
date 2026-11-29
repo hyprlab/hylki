@@ -3642,6 +3642,10 @@ msgstr "Tipo"
 msgid "Folders to pull from"
 msgstr "Cartelle da cui recuperare"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Ha allegati"
+
 msgid "File"
 msgstr "File"
 

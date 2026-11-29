@@ -3670,6 +3670,10 @@ msgstr "Tipo"
 msgid "Folders to pull from"
 msgstr "Pastas de origem"
 
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Tem anexos"
+
 msgid "File"
 msgstr "Ficheiro"
 

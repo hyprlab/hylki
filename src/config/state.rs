@@ -38,9 +38,10 @@ pub(super) struct StateFile {
     /// Attachments gallery shows a table instead of the thumbnail grid.
     #[serde(default)]
     gallery_table_view: bool,
-    /// Attachments gallery thumbnail cell width in px.
-    #[serde(default = "default_gallery_thumb_width")]
-    pub(super) gallery_thumb_width: i32,
+    /// How many thumbnails the attachments gallery puts in a row, at
+    /// most (a narrow window fits fewer).
+    #[serde(default = "default_gallery_columns")]
+    pub(super) gallery_columns: u32,
     /// Attachments gallery sort criterion (the sort dropdown's row index).
     #[serde(default)]
     gallery_sort: u32,
@@ -224,9 +225,14 @@ fn default_drawer_height() -> i32 {
     160
 }
 
-pub(super) fn default_gallery_thumb_width() -> i32 {
-    230
+/// The size slider's middle: as many columns again to either side,
+/// down to one.
+pub(super) fn default_gallery_columns() -> u32 {
+    6
 }
+
+/// The most thumbnails the attachments gallery puts in a row.
+pub(crate) const GALLERY_COLUMNS_MAX: u32 = 11;
 
 pub(super) fn state_path() -> Option<PathBuf> {
     config_file("state.toml")
@@ -529,12 +535,12 @@ pub(crate) fn save_drawer_sort_desc(desc: bool) {
 }
 
 /// The attachments gallery's remembered view settings:
-/// (table view, thumbnail width px, sort index).
-pub(crate) fn load_gallery_view() -> (bool, i32, u32) {
+/// (table view, thumbnails a row, sort index).
+pub(crate) fn load_gallery_view() -> (bool, u32, u32) {
     let s = load_state();
     (
         s.gallery_table_view,
-        s.gallery_thumb_width.clamp(140, 380),
+        s.gallery_columns.clamp(1, GALLERY_COLUMNS_MAX),
         s.gallery_sort,
     )
 }
@@ -544,9 +550,9 @@ pub(crate) fn save_gallery_table_view(table: bool) {
     update_state(|s| s.gallery_table_view = table);
 }
 
-/// Persist the attachments gallery's thumbnail width.
-pub(crate) fn save_gallery_thumb_width(width: i32) {
-    update_state(|s| s.gallery_thumb_width = width);
+/// Persist how many thumbnails the attachments gallery puts in a row.
+pub(crate) fn save_gallery_columns(columns: u32) {
+    update_state(|s| s.gallery_columns = columns);
 }
 
 /// Persist the attachments gallery's sort criterion (dropdown row index).

@@ -49,7 +49,7 @@ impl Sidebar {
         }
     }
 
-    /// Back to the mail from Contacts or the calendar, the account rail's
+    /// Back to the mail from Contacts, the calendar or the gallery, the rail's
     /// item `scope` picked. The mail is listed first, so the row's own
     /// handler can take the pick up and tell the app.
     pub(super) fn leave_module(
@@ -68,7 +68,7 @@ impl Sidebar {
             .or_else(|| self.rail_default(scope));
         tracing::debug!("sidebar: back to the mail, {target:?} (mirror={})", self.mirror);
         self.contacts_view = false;
-        self.calendar_view = false;
+        self.set_panel_shown(None);
         self.rebuild(widgets, sender);
         if self.mirror {
             return;
@@ -87,6 +87,17 @@ impl Sidebar {
         sender: &ComponentSender<Self>,
     ) {
         self.build_unified_run(container, &[UnifiedRow::Contacts], sections, sender);
+        let Some(kw) = self.kind_widgets.get(&UnifiedRow::Contacts) else {
+            return;
+        };
+        let header = kw.header.clone();
+        // The search's button takes the unseen chevron's spot.
+        if let Some(room) = kw.chevron.as_ref().and_then(|c| c.parent()) {
+            self.lay_search_button(&Sel::Contacts, &header, &room);
+        }
+        // The search slides down between the heading and the books.
+        let heading = header.parent().unwrap_or_else(|| header.upcast());
+        self.place_module_search(&Sel::Contacts, container, Some(&heading));
     }
 
     /// The footer's (or the rail's) Contacts button: Contacts, on the book

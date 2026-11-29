@@ -177,9 +177,52 @@ impl CalendarPage {
     }
 
     /// The Calendars button in the header: hidden while a sidebar holds
-    /// the list (the account rail).
+    /// the list (the account rail). The search bar goes with it, under the
+    /// sidebar's heading, and comes back under the header; so does its
+    /// button, onto the heading.
     pub(crate) fn set_calendars_in_sidebar(&self, on: bool) {
         self.parts.side.button.set_visible(!on);
+        self.parts.search_btn.set_visible(!on);
+        let (bar, side) = (&self.parts.search_bar, &self.parts.side_search);
+        let in_side = bar.parent().as_ref() == Some(side.upcast_ref());
+        // A focused search taken out leaves the window to pick the next
+        // focus, which can land on (and select) a sidebar row: the views
+        // take it first.
+        if (on != in_side) && bar.focus_child().is_some() {
+            self.parts.views.grab_focus();
+        }
+        if on && !in_side {
+            self.parts.main.remove(bar);
+            bar.add_css_class("sidebar-search");
+            side.append(bar);
+        } else if !on && in_side {
+            side.remove(bar);
+            bar.remove_css_class("sidebar-search");
+            self.parts.main.add_top_bar(bar);
+        }
+    }
+
+    /// Ctrl+F from the window: open the search and put the cursor in it.
+    pub(crate) fn open_search(&self) {
+        self.parts.search_bar.set_search_mode(true);
+        if let Some(entry) = self.parts.search_bar.child().and_then(|c| c.first_child()) {
+            entry.grab_focus();
+        }
+    }
+
+    /// The search bar (a showcase opens it).
+    pub(crate) fn parts_search(&self) -> gtk::SearchBar {
+        self.parts.search_bar.clone()
+    }
+
+    /// The sidebar's place for the search, for the app to hand over.
+    pub(crate) fn sidebar_search(&self) -> gtk::Widget {
+        self.parts.side_search.clone().upcast()
+    }
+
+    /// The search's button for the sidebar's heading.
+    pub(crate) fn sidebar_search_button(&self) -> gtk::Widget {
+        self.parts.side_search_btn.clone().upcast()
     }
 
     /// The panel's widget, for the app to place on the window's right.

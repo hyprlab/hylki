@@ -23,6 +23,7 @@ mod msg;
 mod phone;
 mod ratio_box;
 mod scope;
+mod side;
 mod table;
 mod update;
 
@@ -91,8 +92,9 @@ pub(crate) struct AttachmentsGallery {
     loading: bool,
     /// Show the sortable table instead of the thumbnail grid (persisted).
     view_table: bool,
-    /// Grid thumbnail cell width in px, driven by the footer slider (persisted).
-    thumb_width: i32,
+    /// The most thumbnails to a row, from the size slider (persisted):
+    /// fewer is bigger.
+    columns: u32,
     /// The window is in the phone layout (#728): two thumbnails to a row,
     /// and the table keeps only the name and the size.
     phone: bool,
@@ -132,6 +134,14 @@ pub(crate) struct AttachmentsGallery {
     /// Files being deleted from the server (#289), drawn pale red with
     /// "Deleting…" until the server answers.
     deleting: Vec<FileKey>,
+    /// The search and the footer's controls are in the sidebar beside the
+    /// account rail, in these boxes (see `side`).
+    in_sidebar: bool,
+    side: side::SideSlots,
+    /// The header's search button, for the app to place (shown beside the
+    /// account rail), and whether it has the search bar open.
+    search_toggle: gtk::ToggleButton,
+    search_open: bool,
 }
 
 #[relm4::component(pub(crate))]
@@ -150,11 +160,13 @@ impl Component for AttachmentsGallery {
             set_child = &gtk::Box {
                 set_orientation: gtk::Orientation::Vertical,
 
+                #[name = "toolbar"]
                 gtk::Box {
                     add_css_class: "gallery-toolbar",
                     set_spacing: 8,
+                    // Beside the account rail its search is the sidebar's.
                     #[watch]
-                    set_visible: model.show_chrome(),
+                    set_visible: model.show_chrome() && (model.phone || !model.in_sidebar),
 
                     #[name = "search_entry"]
                     gtk::SearchEntry {
@@ -246,9 +258,11 @@ impl Component for AttachmentsGallery {
                     #[local_ref]
                     flow -> gtk::FlowBox {
                         set_valign: gtk::Align::Start,
-                        set_max_children_per_line: 8,
+                        // The slider's count; a narrow window fits fewer,
+                        // down to one.
                         #[watch]
-                        set_min_children_per_line: if model.phone { 1 } else { 3 },
+                        set_max_children_per_line: if model.phone { 8 } else { model.columns },
+                        set_min_children_per_line: 1,
                         set_row_spacing: 14,
                         set_column_spacing: 14,
                         set_homogeneous: true,
@@ -371,17 +385,21 @@ impl Component for AttachmentsGallery {
 
                 // Footer: view toggle, filtering/ordering, size, count — the
                 // gallery's controls in one place, out of the content's way.
+                #[name = "footer"]
                 gtk::ActionBar {
                     add_css_class: "gallery-footer",
+                    // Its controls are the sidebar's beside the account rail.
                     #[watch]
-                    set_revealed: model.show_chrome() && !model.phone,
+                    set_revealed: model.show_chrome() && !model.phone && !model.in_sidebar,
 
                     // The controls wrap to a second line where one is too
                     // narrow for them, as on a phone (#728).
+                    #[name = "wrap"]
                     pack_start = &adw::WrapBox {
                         set_child_spacing: 6,
                         set_line_spacing: 6,
 
+                        #[name = "view_toggles"]
                         append = &gtk::Box {
                             add_css_class: "linked",
 
@@ -470,14 +488,21 @@ impl Component for AttachmentsGallery {
                                         add_css_class: "heading",
                                     },
 
+                                    // The scroller is the rounded card, and the
+                                    // list scrolls inside it: a boxed list in a
+                                    // scroller has its corners and shadow cut at
+                                    // the scroller's edges.
                                     gtk::ScrolledWindow {
                                         set_hscrollbar_policy: gtk::PolicyType::Never,
                                         set_propagate_natural_height: true,
                                         set_max_content_height: 380,
+                                        add_css_class: "card",
+                                        add_css_class: "gallery-folders-scroller",
+                                        set_overflow: gtk::Overflow::Hidden,
 
                                         #[local_ref]
                                         folder_list -> gtk::ListBox {
-                                            add_css_class: "boxed-list",
+                                            add_css_class: "gallery-folders-list",
                                             set_selection_mode: gtk::SelectionMode::None,
                                         },
                                     },
@@ -526,6 +551,7 @@ impl Component for AttachmentsGallery {
                         },
                     },
 
+                    #[name = "count_label"]
                     pack_end = &gtk::Label {
                         add_css_class: "dim-label",
                         #[watch]
@@ -537,6 +563,7 @@ impl Component for AttachmentsGallery {
                     // What the network is doing, in the one place the gallery
                     // keeps its status: a page on its way, or the scan still
                     // working back through the archive.
+                    #[name = "status_box"]
                     pack_end = &gtk::Box {
                         set_spacing: 6,
                         set_valign: gtk::Align::Center,
@@ -556,17 +583,21 @@ impl Component for AttachmentsGallery {
                         },
                     },
 
+                    #[name = "size_scale"]
                     pack_end = &gtk::Scale {
-                        set_range: (140.0, 380.0),
-                        set_value: model.thumb_width as f64,
-                        set_increments: (10.0, 40.0),
+                        // Toward the end, fewer to a row and so bigger.
+                        set_range: (1.0, crate::config::GALLERY_COLUMNS_MAX as f64),
+                        set_inverted: true,
+                        set_round_digits: 0,
+                        set_value: model.columns as f64,
+                        set_increments: (1.0, 1.0),
                         set_width_request: 140,
                         set_draw_value: false,
                         set_tooltip_text: Some(i18n("Thumbnail size").as_str()),
                         #[watch]
                         set_visible: !model.view_table && !model.phone,
                         connect_value_changed[sender] => move |s| {
-                            sender.input(GalleryInput::SetThumbWidth(s.value()));
+                            sender.input(GalleryInput::SetColumns(s.value()));
                         },
                     },
                 },
@@ -731,7 +762,7 @@ impl Component for AttachmentsGallery {
         root: Self::Root,
         sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
-        let (view_table, thumb_width, sort_index) = crate::config::load_gallery_view();
+        let (view_table, columns, sort_index) = crate::config::load_gallery_view();
         let (include_archive, include_other, saved_folders) = crate::config::load_gallery_scope();
         let mut overrides: HashMap<u32, HashMap<String, bool>> = HashMap::new();
         for (id, path, on) in saved_folders {
@@ -750,7 +781,7 @@ impl Component for AttachmentsGallery {
             preview_failed: false,
             loading: false,
             view_table,
-            thumb_width,
+            columns,
             phone: false,
             type_filter: 0,
             account_filter: None,
@@ -767,12 +798,17 @@ impl Component for AttachmentsGallery {
             account_names: gtk::StringList::new(&[i18n("All accounts").as_str()]),
             root: root.clone().upcast(),
             deleting: Vec::new(),
+            in_sidebar: false,
+            side: side::SideSlots::new(),
+            search_toggle: side::search_toggle(&sender),
+            search_open: false,
         };
         let flow = &model.flow;
         let table = &model.table;
         let folder_list = &model.folder_list;
         let widgets = view_output!();
         crate::ui::context_menu::sheet_on_phone(&widgets.folders_button);
+        side::wire(&widgets, &model.search_toggle);
         phone::wire(
             &widgets.filter_button,
             phone::FilterParts {
@@ -867,8 +903,30 @@ impl Component for AttachmentsGallery {
                     self.rebuild_view(&sender);
                 }
             }
-            GalleryInput::SetThumbWidth(v) => self.on_set_thumb_width(v, &sender),
-            GalleryInput::ApplyThumbWidth => self.on_apply_thumb_width(&sender),
+            GalleryInput::ControlsInSidebar(on) => {
+                if self.in_sidebar != on {
+                    self.in_sidebar = on;
+                    self.side.hold(widgets, on);
+                    self.search_toggle.set_visible(on);
+                }
+            }
+            GalleryInput::OpenSearch => self.open_search(widgets),
+            GalleryInput::SetSearchOpen(on) => {
+                self.search_open = on;
+                self.reveal_side_search(on);
+                if on {
+                    // Once the revealer has mapped it.
+                    let entry = widgets.search_entry.clone();
+                    glib::idle_add_local_once(move || {
+                        entry.grab_focus();
+                    });
+                } else if !widgets.search_entry.text().is_empty() {
+                    // Closed, it no longer narrows what is shown.
+                    widgets.search_entry.set_text("");
+                }
+            }
+            GalleryInput::SetColumns(v) => self.on_set_columns(v, &sender),
+            GalleryInput::SaveColumns => self.save_columns(),
             GalleryInput::SetTypeFilter(bucket) => {
                 if self.type_filter != bucket {
                     self.type_filter = bucket;

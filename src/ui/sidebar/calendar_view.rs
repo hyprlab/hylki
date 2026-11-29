@@ -1,8 +1,10 @@
-//! Calendar's own sidebar beside the account rail: while the calendar is
-//! open the sidebar lists the calendars, under a Calendar heading, with
-//! Show All and Add Calendar at its foot, in place of the mail. The list
-//! is the calendar page's (see `calendar_page::side`), handed over once.
-//! Without the rail, the calendar keeps its Calendars popover.
+//! The calendar's and the attachments gallery's own sidebars beside the
+//! account rail: while one is open the sidebar shows its panel under a
+//! heading, with its buttons or status at the foot, in place of the mail.
+//! The calendar's is its list of calendars (see `calendar_page::side`),
+//! the gallery's its footer's controls (see `attachments_gallery::side`),
+//! each handed over once. Without the rail, the calendar keeps its
+//! Calendars popover and the gallery its footer.
 
 use super::widgets::{pin_icon_size, ROW_LEFT_INSET};
 use super::*;
@@ -14,53 +16,133 @@ impl Sidebar {
         self.calendar_foot = Some(foot);
     }
 
-    /// After every message: swap the sidebar to the calendars when the view
-    /// moved into the calendar, and back to the mail when it moved out.
-    pub(super) fn follow_calendar_view(
+    /// A module's search, for under its heading.
+    pub(crate) fn set_module_search(&mut self, sel: Sel, search: gtk::Widget) {
+        self.module_search.retain(|(s, _)| *s != sel);
+        self.module_search.push((sel, search));
+    }
+
+    /// The button that opens a module's search, for its heading.
+    pub(crate) fn set_module_search_button(&mut self, sel: Sel, button: gtk::Widget) {
+        self.module_search_buttons.retain(|(s, _)| *s != sel);
+        self.module_search_buttons.push((sel, button));
+    }
+
+    /// Put a module's search under its heading: after `heading` in
+    /// `container`, or at its end.
+    pub(super) fn place_module_search(
+        &self,
+        sel: &Sel,
+        container: &gtk::Box,
+        heading: Option<&gtk::Widget>,
+    ) {
+        let Some((_, search)) = self.module_search.iter().find(|(s, _)| s == sel) else {
+            return;
+        };
+        if let Some(parent) = search.parent().and_downcast::<gtk::Box>() {
+            parent.remove(search);
+        }
+        match heading {
+            Some(h) => container.insert_child_after(search, Some(h)),
+            None => container.append(search),
+        }
+    }
+
+    /// The gallery's controls for this sidebar, and its foot.
+    pub(crate) fn set_attachments_panel(&mut self, list: gtk::Widget, foot: gtk::Widget) {
+        self.attachments_panel = Some(list);
+        self.attachments_foot = Some(foot);
+    }
+
+    /// After every message: swap the sidebar to the calendar's or the
+    /// gallery's panel when the view moved into one, and back to the mail
+    /// when it moved out.
+    pub(super) fn follow_panel_views(
         &mut self,
         was: &Sel,
         widgets: &SidebarWidgets,
         sender: &ComponentSender<Self>,
     ) {
-        let open = self.selected == Sel::Calendar;
-        let entering = self.account_rail
-            && !self.calendar_view
-            && open
-            && *was != Sel::Calendar
-            && self.calendar_list.is_some();
-        if entering {
+        let shown = self.panel_shown();
+        let want = [Sel::Calendar, Sel::Attachments]
+            .into_iter()
+            .find(|sel| self.selected == *sel && self.panel_of(sel).is_some());
+        if shown == want {
+            return;
+        }
+        // Into a panel from the mail, or straight from the other panel (the
+        // rail's Calendars button with the gallery open). A panel left for
+        // the mail by a rail pick keeps the view's selection until the
+        // mail's row takes it: no new move, so it is not entered again.
+        let moved = *was != self.selected || shown.is_some();
+        if self.account_rail && want.is_some() && moved {
             if was.rail_scope() == Some(self.rail_scope) {
                 self.rail_last.insert(self.rail_scope, was.clone());
             }
-            self.calendar_view = true;
+            self.set_panel_shown(want);
             self.rebuild(widgets, sender);
-        } else if self.calendar_view && !open {
-            self.calendar_view = false;
+        } else if shown.is_some() {
+            self.set_panel_shown(None);
             self.rebuild(widgets, sender);
         }
     }
 
-    /// The sidebar while the calendar is open: its heading, the calendars,
-    /// and their buttons in the foot.
-    pub(super) fn build_calendar_view(&mut self, container: &gtk::Box, footer: &gtk::Box) {
-        self.build_module_heading(container, "x-office-calendar-symbolic", &i18n("Calendar"));
-        if let Some(list) = &self.calendar_list {
-            if list.parent().is_some() {
-                list.unparent();
-            }
-            container.append(list);
+    /// Which panel the sidebar shows, if any.
+    pub(super) fn panel_shown(&self) -> Option<Sel> {
+        if self.calendar_view {
+            Some(Sel::Calendar)
+        } else if self.attachments_view {
+            Some(Sel::Attachments)
+        } else {
+            None
         }
-        if let Some(foot) = &self.calendar_foot {
-            if foot.parent().is_some() {
-                foot.unparent();
+    }
+
+    pub(super) fn set_panel_shown(&mut self, sel: Option<Sel>) {
+        self.calendar_view = sel == Some(Sel::Calendar);
+        self.attachments_view = sel == Some(Sel::Attachments);
+    }
+
+    /// A view's panel and its foot, when it has been handed one.
+    pub(super) fn panel_of(&self, sel: &Sel) -> Option<(&gtk::Widget, Option<&gtk::Widget>)> {
+        match sel {
+            Sel::Calendar => Some((self.calendar_list.as_ref()?, self.calendar_foot.as_ref())),
+            Sel::Attachments => Some((
+                self.attachments_panel.as_ref()?,
+                self.attachments_foot.as_ref(),
+            )),
+            _ => None,
+        }
+    }
+
+    /// The sidebar while the calendar or the gallery is open: its heading,
+    /// its panel, and the panel's foot.
+    pub(super) fn build_panel_view(&mut self, container: &gtk::Box, footer: &gtk::Box) {
+        let Some(sel) = self.panel_shown() else {
+            return;
+        };
+        let (icon, title) = match sel {
+            Sel::Calendar => ("x-office-calendar-symbolic", i18n("Calendar")),
+            _ => ("mail-attachment-symbolic", i18n("Attachments")),
+        };
+        self.build_module_heading(container, &sel, icon, &title);
+        self.place_module_search(&sel, container, None);
+        let Some((panel, foot)) = self.panel_of(&sel) else {
+            return;
+        };
+        for (w, into) in [(Some(panel), container), (foot, footer)] {
+            let Some(w) = w else { continue };
+            if let Some(parent) = w.parent().and_downcast::<gtk::Box>() {
+                parent.remove(w);
             }
-            footer.append(foot);
+            into.append(w);
         }
     }
 
     /// A module's heading over its own sidebar, drawn as a unified row
     /// (see `build_unified_row`) and always lit, but not for the pointer.
-    fn build_module_heading(&self, container: &gtk::Box, icon: &str, title: &str) {
+    /// The module's search button sits where the chevron would.
+    fn build_module_heading(&self, container: &gtk::Box, sel: &Sel, icon: &str, title: &str) {
         let list = gtk::ListBox::new();
         list.set_selection_mode(gtk::SelectionMode::Single);
         list.add_css_class("navigation-sidebar");
@@ -106,5 +188,42 @@ impl Sidebar {
         row.set_can_target(false);
         row.set_can_focus(false);
         container.append(&list);
+        self.lay_search_button(sel, &list, room.upcast_ref());
+    }
+
+    /// Lay a module's search button over its heading `list`, on the spot
+    /// of the row's unseen chevron `room`: the row takes no pointer, so
+    /// neither would a button inside it.
+    pub(super) fn lay_search_button(&self, sel: &Sel, list: &gtk::ListBox, room: &gtk::Widget) {
+        let Some((_, button)) = self.module_search_buttons.iter().find(|(s, _)| s == sel) else {
+            return;
+        };
+        let Some(container) = list.parent().and_downcast::<gtk::Box>() else {
+            return;
+        };
+        if let Some(parent) = button.parent() {
+            match parent.downcast_ref::<gtk::Overlay>() {
+                Some(o) => o.remove_overlay(button),
+                None => button.unparent(),
+            }
+        }
+        button.add_css_class("flat");
+        button.add_css_class("chevron-btn");
+        let before = list.prev_sibling();
+        container.remove(list);
+        let overlay = gtk::Overlay::new();
+        overlay.set_child(Some(list));
+        overlay.add_overlay(button);
+        let room = room.clone();
+        overlay.connect_get_child_position(move |o, _| {
+            let b = room.compute_bounds(o)?;
+            Some(gtk::gdk::Rectangle::new(
+                b.x().round() as i32,
+                b.y().round() as i32,
+                b.width().round() as i32,
+                b.height().round() as i32,
+            ))
+        });
+        container.insert_child_after(&overlay, before.as_ref());
     }
 }

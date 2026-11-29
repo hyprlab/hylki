@@ -26,7 +26,7 @@ impl Sidebar {
         release_focus(&[pinned, container, footer, &widgets.rail_box]);
         let (scroller, saved_scroll) = self.freeze_over_swap(pinned, container);
         // Between the mail and the address books the list starts at the top.
-        let module = (self.contacts_view, self.calendar_view);
+        let module = (self.contacts_view, self.panel_shown());
         let saved_scroll = saved_scroll.filter(|_| self.contacts_drawn == module);
         self.contacts_drawn = module;
         self.clear_boxes(pinned, container, footer);
@@ -48,7 +48,7 @@ impl Sidebar {
         let sections = self.sections.clone();
         // New Message belongs to the mail, not to Contacts' or the
         // calendar's own sidebar.
-        if !(rail && self.collapsed) && !self.contacts_view && !self.calendar_view {
+        if !(rail && self.collapsed) && !self.contacts_view && self.panel_shown().is_none() {
             self.build_compose_bar(pinned, sender);
         }
         if !rail {
@@ -62,8 +62,8 @@ impl Sidebar {
             pin_scroll(scroller, saved_scroll);
             return;
         }
-        if self.calendar_view {
-            self.build_calendar_view(container, footer);
+        if self.panel_shown().is_some() {
+            self.build_panel_view(container, footer);
             self.load_account_css(&sections);
             pin_scroll(scroller, saved_scroll);
             return;

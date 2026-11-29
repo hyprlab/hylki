@@ -176,6 +176,8 @@ impl AppModel {
                 // shown, Contacts' included.
                 if self.showing_contacts {
                     self.contacts_page.emit(ContactsPageInput::FocusSearch);
+                } else if self.open_module_search() {
+                    // The gallery's or the calendar's own.
                 } else if self.reader_has_focus() && self.current.is_some() {
                     self.message_view.emit(MessageViewInput::OpenFind);
                 } else {
