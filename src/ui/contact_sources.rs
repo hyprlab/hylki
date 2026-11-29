@@ -56,7 +56,7 @@ const APP_PW: &str = i18n_noop("Needs an app password, not your login password."
 const ADD_KINDS: &[AddKind] = &[
     AddKind {
         label: i18n_noop("CalDAV and CardDAV Server"),
-        mark: "folder-remote-symbolic",
+        mark: "dav",
         what: AddWhat::CardDav {
             server: None,
             hint: i18n_noop("The server’s address is usually enough. Two-step verification needs an app password."),

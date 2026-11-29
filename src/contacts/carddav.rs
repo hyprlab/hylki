@@ -10,6 +10,10 @@
 //! the account's UID. EDS then signs in by itself, on any desktop and while
 //! Hylki is not running, and nobody has to answer a prompt.
 //!
+//! An account set up in Settings → Calendars (#715) is the same collection
+//! with its address books off: EDS looks for calendars only, at the server
+//! given.
+//!
 //! EDS keeps a book in step only while some app has it open. On GNOME,
 //! GNOME Contacts does that; elsewhere nothing would, so Hylki opens the
 //! books that sync with a server for as long as it runs ([`sync_books`]).
@@ -31,12 +35,17 @@ pub(crate) struct Account {
     pub(crate) uid: String,
     pub(crate) name: String,
     /// The server as given: an address EDS starts looking for the address
-    /// books from (`https://cloud.example.org`, or a full CardDAV URL).
+    /// books (or the calendars) from (`https://cloud.example.org`, or a full
+    /// CardDAV or CalDAV URL).
     pub(crate) url: String,
     pub(crate) user: String,
     pub(crate) enabled: bool,
-    /// The address books EDS found on the server, by name.
+    /// What EDS found on the server, by name: the address books, or the
+    /// calendars of an account kept for its calendars alone.
     pub(crate) books: Vec<String>,
+    /// Whether the account's address books are kept: off for one set up in
+    /// Settings → Calendars, which keeps calendars only.
+    pub(crate) contacts: bool,
     /// Whether the account's calendars are kept too (CalDAV, #715). EDS
     /// finds them on the same server, or on the service's calendar server.
     pub(crate) calendars: bool,
@@ -56,9 +65,18 @@ impl Account {
             user: String::new(),
             enabled: true,
             books: Vec::new(),
+            contacts: true,
             calendars: true,
             path: String::new(),
             data: String::new(),
+        }
+    }
+
+    /// A new account for its calendars alone (CalDAV).
+    pub(crate) fn calendars_only() -> Self {
+        Account {
+            contacts: false,
+            ..Account::empty()
         }
     }
 
@@ -89,13 +107,22 @@ impl Account {
         if get("Collection", "BackendName") != "webdav" || kf.has_group("GNOME Online Accounts") {
             return None;
         }
+        let contacts = kf.boolean("Collection", "ContactsEnabled").unwrap_or(true);
         Some(Account {
             uid: uid.to_string(),
             name: get("Data Source", "DisplayName"),
-            url: get("Collection", "ContactsUrl"),
+            url: get(
+                "Collection",
+                if contacts {
+                    "ContactsUrl"
+                } else {
+                    "CalendarUrl"
+                },
+            ),
             user: get("Authentication", "User"),
             enabled: kf.boolean("Data Source", "Enabled").unwrap_or(true),
             books,
+            contacts,
             calendars: kf.boolean("Collection", "CalendarEnabled").unwrap_or(false),
             path: path.to_string(),
             data: data.to_string(),
@@ -103,7 +130,7 @@ impl Account {
     }
 
     /// The source key file for this account, over what EDS had.
-    fn to_source(&self, url: &ServerUrl) -> String {
+    pub(crate) fn to_source(&self, url: &ServerUrl) -> String {
         let kf = crate::desktop::platform::keyfile(&self.data).unwrap_or_default();
         kf.set_string("Data Source", "DisplayName", &self.title());
         kf.set_boolean("Data Source", "Enabled", self.enabled);
@@ -113,20 +140,30 @@ impl Account {
             kf.set_boolean("Collection", "MailEnabled", false);
             kf.set_boolean("Authentication", "RememberPassword", true);
         }
-        kf.set_boolean("Collection", "CalendarEnabled", self.calendars);
-        let calendar_url = kf
-            .string("Collection", "CalendarUrl")
-            .map(|s| s.to_string())
-            .unwrap_or_default();
-        if self.calendars && calendar_url.is_empty() {
-            kf.set_string("Collection", "CalendarUrl", &calendar_server(&url.url));
-        } else if !self.calendars && self.data.is_empty() {
-            kf.set_string("Collection", "CalendarUrl", "");
+        if self.contacts {
+            kf.set_boolean("Collection", "CalendarEnabled", self.calendars);
+            let calendar_url = kf
+                .string("Collection", "CalendarUrl")
+                .map(|s| s.to_string())
+                .unwrap_or_default();
+            if self.calendars && calendar_url.is_empty() {
+                kf.set_string("Collection", "CalendarUrl", &calendar_server(&url.url));
+            } else if !self.calendars && self.data.is_empty() {
+                kf.set_string("Collection", "CalendarUrl", "");
+            }
+        } else {
+            kf.set_boolean("Collection", "CalendarEnabled", true);
+            kf.set_string("Collection", "CalendarUrl", &url.url);
+            if self.data.is_empty() {
+                kf.set_string("Collection", "ContactsUrl", "");
+            }
         }
         kf.set_string("Collection", "BackendName", "webdav");
-        kf.set_boolean("Collection", "ContactsEnabled", true);
+        kf.set_boolean("Collection", "ContactsEnabled", self.contacts);
         kf.set_string("Collection", "Identity", self.user.trim());
-        kf.set_string("Collection", "ContactsUrl", &url.url);
+        if self.contacts {
+            kf.set_string("Collection", "ContactsUrl", &url.url);
+        }
         kf.set_string("Authentication", "Host", &url.host);
         kf.set_integer("Authentication", "Port", i32::from(url.port));
         kf.set_string("Authentication", "User", self.user.trim());
@@ -143,7 +180,10 @@ pub(crate) fn calendar_server(contacts: &str) -> String {
     const SERVERS: [(&str, &str); 3] = [
         ("contacts.icloud.com", "https://caldav.icloud.com"),
         ("carddav.fastmail.com", "https://caldav.fastmail.com"),
-        ("carddav.address.yahoo.com", "https://caldav.calendar.yahoo.com"),
+        (
+            "carddav.address.yahoo.com",
+            "https://caldav.calendar.yahoo.com",
+        ),
     ];
     SERVERS
         .iter()
@@ -199,18 +239,26 @@ pub(crate) fn parse_url(text: &str) -> Result<ServerUrl, String> {
     })
 }
 
-/// Every CardDAV account EDS knows that is not GNOME Online Accounts', with
-/// the address books found for each, Evolution's own accounts included.
+/// Every WebDAV account EDS knows that is not GNOME Online Accounts', with
+/// the address books found for each (the calendars, for one kept for its
+/// calendars alone), Evolution's own accounts included.
 pub(crate) fn list() -> Result<Vec<Account>, String> {
     let sources = crate::contacts::registry_sources().ok_or_else(not_available)?;
     let mut books: HashMap<String, Vec<String>> = HashMap::new();
+    let mut calendars: HashMap<String, Vec<String>> = HashMap::new();
     for (_, _, data) in &sources {
         let Some(kf) = crate::desktop::platform::keyfile(data) else {
             continue;
         };
-        if !kf.has_group("Address Book") {
+        let found = if kf.has_group("Address Book") {
+            &mut books
+        } else if kf.has_group("Calendar") {
+            // A server's collection that takes tasks too is a task list as
+            // well, of the same name: the calendar names it.
+            &mut calendars
+        } else {
             continue;
-        }
+        };
         let parent = kf
             .string("Data Source", "Parent")
             .map(|s| s.to_string())
@@ -220,15 +268,17 @@ pub(crate) fn list() -> Result<Vec<Account>, String> {
             .map(|s| s.to_string())
             .unwrap_or_default();
         if !parent.is_empty() {
-            books.entry(parent).or_default().push(name);
+            found.entry(parent).or_default().push(name);
         }
     }
     let mut out: Vec<Account> = sources
         .iter()
         .filter_map(|(path, uid, data)| {
-            let mut found = books.get(uid).cloned().unwrap_or_default();
-            found.sort_by_key(|b| b.to_lowercase());
-            Account::from_source(uid, path, data, found)
+            let mut a = Account::from_source(uid, path, data, Vec::new())?;
+            let found = if a.contacts { &books } else { &calendars };
+            a.books = found.get(uid).cloned().unwrap_or_default();
+            a.books.sort_by_key(|b| b.to_lowercase());
+            Some(a)
         })
         .collect();
     out.sort_by_key(|a| a.title().to_lowercase());
@@ -478,7 +528,10 @@ pub(crate) fn await_books(uid: &str, limit: Duration, signing_in: bool) -> Optio
             }
         });
         if settled || started.elapsed() >= limit {
-            if account.as_ref().is_some_and(|a| !a.books.is_empty()) {
+            if account
+                .as_ref()
+                .is_some_and(|a| a.contacts && !a.books.is_empty())
+            {
                 sync_books(true);
             }
             return account;
@@ -538,7 +591,10 @@ mod tests {
         let data = a.to_source(&parse_url(&a.url).unwrap());
         let kf = crate::desktop::platform::keyfile(&data).unwrap();
         assert!(!kf.boolean("Collection", "CalendarEnabled").unwrap());
-        assert_eq!(super::calendar_server("https://contacts.icloud.com"), "https://caldav.icloud.com");
+        assert_eq!(
+            super::calendar_server("https://contacts.icloud.com"),
+            "https://caldav.icloud.com"
+        );
         assert!(!kf.boolean("Collection", "MailEnabled").unwrap());
         assert_eq!(
             kf.string("Collection", "ContactsUrl").unwrap(),
@@ -550,6 +606,26 @@ mod tests {
             kf.string("Data Source", "DisplayName").unwrap(),
             "ann@dav.example.org"
         );
+    }
+
+    #[test]
+    fn a_calendar_account_asks_for_calendars_alone() {
+        let mut a = Account::calendars_only();
+        a.url = "https://caldav.example.org/dav/".into();
+        a.user = "ann".into();
+        let data = a.to_source(&parse_url(&a.url).unwrap());
+        let kf = crate::desktop::platform::keyfile(&data).unwrap();
+        assert!(!kf.boolean("Collection", "ContactsEnabled").unwrap());
+        assert!(kf.boolean("Collection", "CalendarEnabled").unwrap());
+        assert_eq!(
+            kf.string("Collection", "CalendarUrl").unwrap(),
+            "https://caldav.example.org/dav/"
+        );
+        assert_eq!(kf.string("Collection", "ContactsUrl").unwrap(), "");
+        // Read back, it is the same account, its server where it was given.
+        let back = Account::from_source("u1", "/p", &data, Vec::new()).unwrap();
+        assert!(!back.contacts);
+        assert_eq!(back.url, "https://caldav.example.org/dav/");
     }
 
     /// The key files written for EDS, pinned: a new account, and an
@@ -569,6 +645,60 @@ mod tests {
         a.enabled = false;
         let again = a.to_source(&parse_url("http://127.0.0.1:5232/dav/").unwrap());
         assert_golden("contacts/carddav/testdata/source-rewritten.ini", &again);
+    }
+
+    /// A calendars-only account against a real CalDAV server, on the
+    /// sealed EDS rig: `CALDAV_LIVE='http://127.0.0.1:5232/|user|password'`
+    /// (an empty password signs in with none). Sets it up, waits for EDS to
+    /// find the calendars, lists them as the calendar does, and removes it.
+    #[test]
+    #[ignore]
+    fn live_calendars() {
+        let Ok(spec) = std::env::var("CALDAV_LIVE") else {
+            return;
+        };
+        let mut f = spec.splitn(3, '|').map(str::to_string);
+        let (url, user, pw) = (
+            f.next().unwrap(),
+            f.next().unwrap(),
+            f.next().unwrap_or_default(),
+        );
+        let mut a = Account::calendars_only();
+        a.url = url;
+        a.user = user;
+        let uid = super::save(&a, (!pw.is_empty()).then_some(pw.as_str())).unwrap();
+        let got =
+            super::await_books(&uid, std::time::Duration::from_secs(30), !pw.is_empty()).unwrap();
+        println!("calendars {:?}, {:?}", got.books, super::status(&got));
+        assert!(!got.contacts);
+        assert!(!got.books.is_empty());
+        let cals = crate::calendar::store::calendars(
+            crate::calendar::store::Backend::Eds,
+            Default::default(),
+        )
+        .unwrap();
+        let mine: Vec<_> = cals.iter().filter(|c| c.parent == uid).collect();
+        for c in &mine {
+            println!("  {} ({}, writable {})", c.full_name(), c.uid, c.writable);
+        }
+        assert!(!mine.is_empty());
+        super::set_enabled(&got, false).unwrap();
+        std::thread::sleep(std::time::Duration::from_secs(1));
+        let off = crate::calendar::store::calendars(
+            crate::calendar::store::Backend::Eds,
+            Default::default(),
+        )
+        .unwrap();
+        assert!(
+            off.iter().all(|c| c.parent != uid),
+            "switched off, its calendars go"
+        );
+        if std::env::var_os("CALDAV_KEEP").is_some() {
+            return;
+        }
+        super::remove(&got).unwrap();
+        std::thread::sleep(std::time::Duration::from_secs(2));
+        assert!(super::list().unwrap().iter().all(|x| x.uid != uid));
     }
 
     /// Against a real server, in a session with EDS and a keyring:

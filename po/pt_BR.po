@@ -1532,7 +1532,8 @@ msgstr "Todas as contas"
 msgid "Contacts"
 msgstr "Contatos"
 
-msgid "Calendar"
+#, fuzzy
+msgid "Calendars"
 msgstr "Calendário"
 
 msgid "Outbox"
@@ -3872,6 +3873,9 @@ msgstr "Abrir no calendário"
 msgid "Title"
 msgstr "Cargo"
 
+msgid "Calendar"
+msgstr "Calendário"
+
 msgid "Task list"
 msgstr "Lista de tarefas"
 
@@ -4424,10 +4428,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "Até {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Calendário"
 
 #, fuzzy
 msgid "Show All"
@@ -7521,6 +7521,10 @@ msgstr "Salvar a etiqueta?"
 msgid "Save the Address Book?"
 msgstr "Salvar o catálogo de endereços?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Salvar a conta?"
+
 msgid "Save the Account?"
 msgstr "Salvar a conta?"
 
@@ -8180,7 +8184,9 @@ msgstr "Nenhum resultado"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9507,6 +9513,106 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Procurar em todas as caixas de email etiquetas definidas por outros clientes"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr "O acesso e a opção Contatos ficam nas Configurações do GNOME."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "O remetente está nos Contatos"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr "O acesso e a opção Contatos ficam nas Configurações do GNOME."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Configurado no Hylki"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Adicionar conta"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"O Google e o Microsoft 365 entram pelas Contas online do GNOME. Adicione a "
+"conta por lá com os Contatos ativados e ela aparecerá aqui."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Procurando catálogos de endereços em {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Ainda não foram encontrados catálogos de endereços em {name}."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Encontrado {n} catálogo de endereços em {name}"
+msgstr[1] "Encontrados {n} catálogos de endereços em {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Servidor CardDAV"
+
+msgid "Accounts"
+msgstr "Contas"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Procurar novamente catálogos de endereços"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Servidor CardDAV"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Recolher contas com um clique"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "O Evolution Data Server não está disponível"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Contas de email"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "A mensagem ainda não foi carregada."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Calendário"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr "O diretório requer uma senha. Adicione-a em Configurações → Contatos."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Mantido pelo Evolution Data Server, configurado no Evolution ou nos Contatos "
+"do GNOME"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Procurando catálogos de endereços…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Calendário"
+msgstr[1] "Calendário"
+
 msgid "Style"
 msgstr "Estilo"
 
@@ -10106,8 +10212,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Calendário"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Contas de email"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Adicionar conta…"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Adicionar conta…"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Adicionar conta…"
 
 #~ msgid "Contributors and translators"
 #~ msgstr "Colaboradores e tradutores"
@@ -10169,9 +10287,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "O idioma será aplicado na próxima vez que o Hylki for iniciado."
-
-#~ msgid "Accounts"
-#~ msgstr "Contas"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "

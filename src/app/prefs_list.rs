@@ -139,6 +139,14 @@ impl AppModel {
                 self.calendar_page
                     .emit(crate::ui::calendar_page::CalendarInput::Prefs(p));
             }
+            PrefOutput::SetCalendarsHidden(list) => {
+                self.calendar_page
+                    .emit(crate::ui::calendar_page::CalendarInput::Hidden(list));
+            }
+            PrefOutput::CalendarAccountsChanged => {
+                self.calendar_page
+                    .emit(crate::ui::calendar_page::CalendarInput::Reload);
+            }
             PrefOutput::ResetColumnWidths => {
                 if pref!(self.list_column_widths = Default::default()) {
                     self.message_list

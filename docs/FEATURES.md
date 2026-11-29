@@ -227,8 +227,10 @@ The full list. The [README](../README.md) carries a shorter one.
   [Calendar](DOCUMENTATION.md#calendar).
 - **CalDAV and CardDAV accounts:** the calendars and address books of
   Nextcloud, iCloud, Fastmail or any CalDAV and CardDAV server, set up in
-  Hylki, through Evolution Data Server. See
-  [CardDAV accounts](DOCUMENTATION.md#carddav-accounts).
+  Hylki, through Evolution Data Server; a calendar server of its own in
+  Settings → Calendars. See
+  [CardDAV accounts](DOCUMENTATION.md#carddav-accounts) and
+  [CalDAV accounts](DOCUMENTATION.md#caldav-accounts).
 - **Contact groups:** a name for several people that the composer offers
   like a contact, optionally sent as Bcc; Evolution's contact lists work the
   same way. See [Contact groups](DOCUMENTATION.md#contact-groups).

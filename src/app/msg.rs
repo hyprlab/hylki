@@ -1070,6 +1070,8 @@ pub(crate) enum AppMsg {
     // ---- on_settings_window (settings_window.rs) ----
     /// Select a settings category by id (the showcase hook).
     ShowSettingsPage(String),
+    /// Settings → Calendars' add page for a CalDAV account (#715).
+    AddCalendarAccount,
     /// Open the settings window on the user's preferred view (the menu entry).
     OpenSettings,
     /// The Settings window showed a category; remembered for reopening.

@@ -1,7 +1,8 @@
-//! Settings → Calendar (#715): the calendar on or off, the shape of the
-//! week and the working day, what a new event starts with, and declined
-//! meetings and reminders. Saved to `calendar.toml`, which the calendar
-//! reads; the switch for the whole calendar is in `privacy.toml`.
+//! Settings → Calendars (#715): the calendar on or off, the accounts its
+//! calendars come from and CalDAV accounts of its own, the shape of the week and the working day, what a new event
+//! starts with, and declined meetings and reminders. Saved to
+//! `calendar.toml`, which the calendar reads; the switch for the whole
+//! calendar is in `privacy.toml`.
 
 use std::rc::Rc;
 
@@ -11,6 +12,10 @@ use crate::calendar::prefs::{CalendarPrefs, Reminders, WeekStart};
 use crate::i18n::{i18n, ni18n_f};
 use crate::ui::calendar_item::{alarm_label, ALARMS};
 
+mod accounts;
+
+pub(crate) use accounts::Accounts;
+
 const LENGTHS: [u32; 6] = [15, 30, 45, 60, 90, 120];
 
 fn length_label(m: u32) -> String {
@@ -18,7 +23,10 @@ fn length_label(m: u32) -> String {
         let h = m / 60;
         ni18n_f("{n} hour", "{n} hours", h, &[("n", &h.to_string())])
     } else if m > 60 {
-        crate::i18n::i18n_f("{n} hours", &[("n", &format!("{:.1}", f64::from(m) / 60.0))])
+        crate::i18n::i18n_f(
+            "{n} hours",
+            &[("n", &format!("{:.1}", f64::from(m) / 60.0))],
+        )
     } else {
         ni18n_f("{n} minute", "{n} minutes", m, &[("n", &m.to_string())])
     }
@@ -33,23 +41,55 @@ fn combo(title: &str, labels: &[String], selected: usize) -> adw::ComboRow {
     row
 }
 
-/// The page. `on` is whether the calendar is switched on, and `switched`
-/// gets the switch's changes; `changed` gets the settings after every
-/// change, saved.
-pub(crate) fn build(
-    on: bool,
-    switched: impl Fn(bool) + 'static,
-    changed: impl Fn(CalendarPrefs) + 'static,
-) -> adw::PreferencesPage {
-    let changed: Rc<dyn Fn(CalendarPrefs)> = Rc::new(changed);
+/// What Settings gets told by the page.
+pub(crate) struct Hooks {
+    /// The calendar's switch changed.
+    pub(crate) switched: Box<dyn Fn(bool)>,
+    /// The settings after a change, saved.
+    pub(crate) changed: Box<dyn Fn(CalendarPrefs)>,
+    /// An account's page is up (or gone), holding a form or not.
+    pub(crate) page_open: Box<dyn Fn(bool, bool)>,
+    /// A CalDAV account was added, changed or removed.
+    pub(crate) accounts_changed: Box<dyn Fn()>,
+    /// The calendars hidden now, saved.
+    pub(crate) hidden: Box<dyn Fn(Vec<String>)>,
+    /// Show another category of Settings, by its ID.
+    pub(crate) show_page: Box<dyn Fn(&str)>,
+}
+
+/// The page, and its accounts' handle. `on` is whether the calendar is
+/// switched on.
+pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts) {
+    let Hooks {
+        switched,
+        changed,
+        page_open,
+        accounts_changed,
+        hidden,
+        show_page,
+    } = hooks;
+    let changed: Rc<dyn Fn(CalendarPrefs)> = Rc::from(changed);
     let page = adw::PreferencesPage::new();
     let master = adw::PreferencesGroup::new();
     let enabled = adw::SwitchRow::new();
-    enabled.set_title(&i18n("Calendar"));
-    enabled.set_subtitle(&i18n("Off removes it from the sidebar and stops its reminders."));
+    enabled.set_title(&i18n("Calendars"));
+    enabled.set_subtitle(&i18n(
+        "Off removes it from the sidebar and stops its reminders.",
+    ));
     enabled.set_active(on);
     master.add(&enabled);
     page.add(&master);
+    let (handle, [servers, suggested], root) = Accounts::new(
+        &page,
+        accounts::Calls {
+            page_open,
+            changed: accounts_changed,
+            hidden,
+            show_page,
+        },
+    );
+    page.add(&servers);
+    page.add(&suggested);
     let prefs = CalendarPrefs::load();
     // Each row changes one field of what is on disk now: the page keeps
     // its own layout (the view, hidden calendars) in the same file.
@@ -66,11 +106,24 @@ pub(crate) fn build(
 
     let week = adw::PreferencesGroup::new();
     week.set_title(&i18n("Week"));
-    let starts = [WeekStart::System, WeekStart::Sunday, WeekStart::Monday, WeekStart::Saturday];
+    let starts = [
+        WeekStart::System,
+        WeekStart::Sunday,
+        WeekStart::Monday,
+        WeekStart::Saturday,
+    ];
     let start_row = combo(
         &i18n("First day of the week"),
-        &[i18n("As the system has it"), i18n("Sunday"), i18n("Monday"), i18n("Saturday")],
-        starts.iter().position(|s| *s == prefs.week_start).unwrap_or(0),
+        &[
+            i18n("As the system has it"),
+            i18n("Sunday"),
+            i18n("Monday"),
+            i18n("Saturday"),
+        ],
+        starts
+            .iter()
+            .position(|s| *s == prefs.week_start)
+            .unwrap_or(0),
     );
     let u = update.clone();
     start_row.connect_selected_notify(move |r| {
@@ -102,10 +155,16 @@ pub(crate) fn build(
 
     let day = adw::PreferencesGroup::new();
     day.set_title(&i18n("Working Hours"));
-    day.set_description(Some(&i18n("Shaded outside them. Day and Week open scrolled to their start.")));
+    day.set_description(Some(&i18n(
+        "Shaded outside them. Day and Week open scrolled to their start.",
+    )));
     let hours: Vec<String> = (0..=24).map(crate::ui::calendar_page::hour_name).collect();
     let from = combo(&i18n("From"), &hours[..24], prefs.work_start as usize);
-    let to = combo(&i18n("To"), &hours[1..], prefs.work_end.saturating_sub(1) as usize);
+    let to = combo(
+        &i18n("To"),
+        &hours[1..],
+        prefs.work_end.saturating_sub(1) as usize,
+    );
     let u = update.clone();
     from.connect_selected_notify(move |r| {
         let h = r.selected();
@@ -132,7 +191,10 @@ pub(crate) fn build(
     let length = combo(
         &i18n("Length"),
         &lengths,
-        LENGTHS.iter().position(|m| *m == prefs.default_minutes).unwrap_or(3),
+        LENGTHS
+            .iter()
+            .position(|m| *m == prefs.default_minutes)
+            .unwrap_or(3),
     );
     let u = update.clone();
     length.connect_selected_notify(move |r| {
@@ -144,7 +206,10 @@ pub(crate) fn build(
     let alert = combo(
         &i18n("Alert"),
         &alerts,
-        ALARMS.iter().position(|a| *a == prefs.default_alarm).unwrap_or(0),
+        ALARMS
+            .iter()
+            .position(|a| *a == prefs.default_alarm)
+            .unwrap_or(0),
     );
     let u = update.clone();
     alert.connect_selected_notify(move |r| {
@@ -158,7 +223,11 @@ pub(crate) fn build(
     cal_row.set_sensitive(false);
     new.add(&cal_row);
     {
-        let (row, u, chosen) = (cal_row.clone(), update.clone(), prefs.default_calendar.clone());
+        let (row, u, chosen) = (
+            cal_row.clone(),
+            update.clone(),
+            prefs.default_calendar.clone(),
+        );
         gtk::glib::spawn_future_local(async move {
             let list = gtk::gio::spawn_blocking(|| {
                 let backend = crate::calendar::store::backend();
@@ -166,7 +235,10 @@ pub(crate) fn build(
             })
             .await
             .unwrap_or_default();
-            let list: Vec<_> = list.into_iter().filter(|c| c.writable && !c.tasks).collect();
+            let list: Vec<_> = list
+                .into_iter()
+                .filter(|c| c.writable && !c.tasks)
+                .collect();
             if list.is_empty() {
                 return;
             }
@@ -204,9 +276,14 @@ pub(crate) fn build(
     let reminders = combo(
         &i18n("Show reminders"),
         &[i18n("Automatic"), i18n("Always"), i18n("Never")],
-        kinds.iter().position(|k| *k == prefs.reminders).unwrap_or(0),
+        kinds
+            .iter()
+            .position(|k| *k == prefs.reminders)
+            .unwrap_or(0),
     );
-    reminders.set_subtitle(&i18n("Automatic leaves them to the desktop where it shows them."));
+    reminders.set_subtitle(&i18n(
+        "Automatic leaves them to the desktop where it shows them.",
+    ));
     let u = update.clone();
     reminders.connect_selected_notify(move |r| {
         let k = kinds[r.selected() as usize % 3];
@@ -215,7 +292,7 @@ pub(crate) fn build(
     other.add(&reminders);
     page.add(&other);
     // The rest only matters with the calendar on.
-    let groups = [week, day, new, other];
+    let groups = [servers, suggested, week, day, new, other];
     for g in &groups {
         g.set_sensitive(on);
     }
@@ -225,5 +302,5 @@ pub(crate) fn build(
         }
         switched(r.is_active());
     });
-    page
+    (root.upcast(), handle)
 }

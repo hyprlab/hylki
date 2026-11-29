@@ -343,8 +343,8 @@ headerbar.rail-header {
 
 /* The tile that marks an account by protocol when it has no provider's
    logo (brand::mark). Fixed colors, as a provider's logo has: the IMAP blue,
-   the POP3 red and the deeper JMAP red take white text, the OAuth yellow
-   dark text, which white would not read on. */
+   the POP3 red, the deeper JMAP red and the WebDAV teal take white text, the
+   OAuth yellow dark text, which white would not read on. */
 .protocol-pill {
   font-size: 0.72em;
   font-weight: 800;
@@ -370,6 +370,11 @@ headerbar.rail-header {
 
 .protocol-pill.jmap {
   background-color: #c01c28;
+  color: #ffffff;
+}
+
+.protocol-pill.webdav {
+  background-color: #0e7c86;
   color: #ffffff;
 }
 

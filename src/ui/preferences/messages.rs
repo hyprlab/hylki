@@ -432,6 +432,11 @@ pub(crate) enum PrefInput {
     EditorOpen(Option<&'static str>),
     /// The Cloud Storage page's account editor is up (or gone).
     CloudEditorOpen(bool),
+    /// A page about a CalDAV account is up over Settings → Calendars (or
+    /// gone); `form` when it holds changes Save keeps.
+    CalendarPageOpen { open: bool, form: bool },
+    /// Open Settings → Calendars' add page.
+    AddCalendarAccount,
     /// What the Contacts page asks of the window and the app.
     Contacts(crate::ui::contact_sources::ContactSourcesOutput),
 }
@@ -524,6 +529,11 @@ pub(crate) enum PrefOutput {
     SetCalendarRow(bool),
     /// Settings → Calendar changed.
     SetCalendarPrefs(crate::calendar::prefs::CalendarPrefs),
+    /// A CalDAV account was added, changed or removed: list the calendars
+    /// again.
+    CalendarAccountsChanged,
+    /// Settings → Calendars showed or hid calendars: these are hidden now.
+    SetCalendarsHidden(Vec<String>),
     SetShowUnified(bool),
     SetUnifiedChips(crate::config::UnifiedChips),
     SetPrintOptions(crate::config::PrintOptions),

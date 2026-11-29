@@ -108,6 +108,8 @@ pub(crate) enum CalendarInput {
     DeleteSelected,
     OpenSelected,
     Prefs(CalendarPrefs),
+    /// The calendars hidden, as Settings → Calendars switched them.
+    Hidden(Vec<String>),
     Identities {
         me: Vec<String>,
         organizer: Option<InvitePerson>,
@@ -164,7 +166,7 @@ pub(crate) enum CalendarOutput {
     },
     /// Write to the attendees.
     Compose { to: Vec<String>, subject: String },
-    /// Settings → Contacts, where CalDAV accounts are added.
+    /// Settings → Calendars, where CalDAV accounts are added.
     AddAccount,
     /// Show the calendar (from the day panel).
     Open,
@@ -378,6 +380,7 @@ impl Component for CalendarPage {
                 }
             }
             CalendarInput::Prefs(p) => self.set_prefs(p),
+            CalendarInput::Hidden(list) => self.set_hidden(list),
             CalendarInput::Phone(on) => self.parts.phone.set(on),
             CalendarInput::Identities {
                 me,

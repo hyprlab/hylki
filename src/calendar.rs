@@ -6,6 +6,7 @@
 //! calendar or a task list, or handed to the calendar application as an
 //! `.ics` file where there is nowhere to write them.
 
+pub(crate) mod accounts;
 mod demo;
 mod eds;
 mod eds_cal;

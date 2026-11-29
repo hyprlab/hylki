@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **New: Calendar** (#715). **Calendar** in the sidebar's footer shows
+- **New: Calendar** (#715). **Calendars** in the sidebar's footer shows
   every calendar Evolution Data Server keeps (GNOME Calendar's, GNOME
   Online Accounts', CalDAV accounts set up here), or calendars of Hylki's
   own without it, in day, week, month, year and list views. Events are made
@@ -13,7 +13,7 @@
   them are mailed from the calendar, and **Add to Calendar** and **Accept**
   on an invitation in the reader write it to the calendar. Calendars can be
   made, subscribed to by address, imported from `.ics`, recolored, hidden
-  and searched. **Settings → Calendar** sets the week, working hours,
+  and searched. **Settings → Calendars** sets the week, working hours,
   new-event defaults and reminders, which show here where the desktop's
   alarm service does not run, and its first switch turns the calendar off
   altogether. Keys are in [Keyboard shortcuts](docs/KEYBOARD_SHORTCUTS.md#calendar).
@@ -26,7 +26,13 @@
 - **New: CalDAV accounts** (#715). The account form in Settings → Contacts
   (now **CalDAV and CardDAV Server**) has a **Calendars** switch, on by
   default, that keeps the account's calendars too, from the service's
-  calendar server for iCloud, Fastmail and Yahoo.
+  calendar server for iCloud, Fastmail and Yahoo. **Settings → Calendars →
+  Accounts** lists every account the calendars come from (GNOME Online
+  Accounts, CardDAV accounts, Evolution's), each with a badge, a switch
+  that shows or hides its calendars and a page with a switch per calendar,
+  and adds a CalDAV server alone with presets for iCloud, Fastmail,
+  Nextcloud and Yahoo. Mail accounts whose service keeps calendars nobody
+  has added yet are offered under **From Your Mail Accounts**.
 
 - **New: Send asks about an empty subject** (#726). A message with no
   subject, or spaces alone, asks "Send Without a Subject?" first. **Send

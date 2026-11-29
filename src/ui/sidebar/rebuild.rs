@@ -556,9 +556,9 @@ impl Sidebar {
                 self.contacts_row = Some(row);
             }
 
-            // "Calendar" row (#715): every calendar on the desktop.
+            // "Calendars" row (#715): every calendar on the desktop.
             if self.show_calendar {
-                let name = i18n("Calendar");
+                let name = i18n("Calendars");
                 let row = self.footer_row("x-office-calendar-symbolic", &name);
                 rows.push((1, row.clone()));
                 self.calendar_row = Some(row);

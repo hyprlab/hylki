@@ -1533,7 +1533,8 @@ msgstr "Alle accounts"
 msgid "Contacts"
 msgstr "Contacten"
 
-msgid "Calendar"
+#, fuzzy
+msgid "Calendars"
 msgstr "Kalender"
 
 msgid "Outbox"
@@ -3865,6 +3866,9 @@ msgstr "Openen in Agenda"
 msgid "Title"
 msgstr "Titel"
 
+msgid "Calendar"
+msgstr "Kalender"
+
 msgid "Task list"
 msgstr "Takenlijst"
 
@@ -4417,10 +4421,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "Tot {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Kalender"
 
 #, fuzzy
 msgid "Show All"
@@ -7508,6 +7508,10 @@ msgstr "De tag opslaan?"
 msgid "Save the Address Book?"
 msgstr "Het adresboek opslaan?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Het account opslaan?"
+
 msgid "Save the Account?"
 msgstr "Het account opslaan?"
 
@@ -8169,7 +8173,9 @@ msgstr "Geen resultaten"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9483,6 +9489,109 @@ msgstr "Tag toevoegen…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Kijk in elke mailbox naar tags die andere klanten hebben ingesteld"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+"De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Afzender staat in Contacten"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+"De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Instellen in Hylki"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Account toevoegen"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Google en Microsoft 365 loggen in via GNOME Online Accounts. Voeg daar het "
+"account toe met Contacten ingeschakeld en het wordt hier vermeld."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Adresboeken zoeken op {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Er zijn nog geen adresboeken gevonden op {name}."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "{n} adresboek gevonden op {name}"
+msgstr[1] "{n} adresboeken gevonden op {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "CardDAV-server"
+
+msgid "Accounts"
+msgstr "Accounts"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Zoek opnieuw naar adresboeken"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "CardDAV-server"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Vouw accounts met één klik"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Evolution Data Server is niet beschikbaar"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Mailaccounts"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Het bericht is nog niet geladen."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Kalender"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"De map heeft een wachtwoord nodig. Voeg het toe via Instellingen → Contacten."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Bijgehouden door Evolution Data Server, ingesteld in Evolution of GNOME "
+"Contacts"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Adresboeken zoeken…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Kalender"
+msgstr[1] "Kalender"
+
 msgid "Style"
 msgstr "Stijl"
 
@@ -10085,8 +10194,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Kalender"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Mailaccounts"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Account toevoegen…"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Account toevoegen…"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Account toevoegen…"
 
 #~ msgid "Contributors and translators"
 #~ msgstr "Bijdragers en vertalers"
@@ -10149,9 +10270,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "De taal is van toepassing de volgende keer dat Hylki start."
-
-#~ msgid "Accounts"
-#~ msgstr "Accounts"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "

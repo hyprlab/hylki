@@ -1034,14 +1034,15 @@ GNOME. Without it, the page says so.
 
 ### Calendar
 
-**Calendar** in the sidebar's footer shows the calendars in place of the
+**Calendars** in the sidebar's footer shows the calendars in place of the
 mail: every calendar Evolution Data Server keeps, which is GNOME Calendar's
 and Evolution's, the ones of GNOME Online Accounts (Google, Microsoft 365,
-Nextcloud), and [CalDAV accounts](#carddav-accounts) set up here. Without
-Evolution Data Server, Hylki keeps calendars of its own as `.ics` files in
-`~/.local/share/hylki/calendars/`. The switch at the top of **Settings →
-Calendar** turns the calendar off altogether: the row, the day panel and
-the reminders go. The launcher's **Calendar** action opens Hylki on it.
+Nextcloud), those of [CardDAV accounts](#carddav-accounts) with
+**Calendars** on, and [CalDAV accounts](#caldav-accounts) set up here.
+Without Evolution Data Server, Hylki keeps calendars of its own as `.ics`
+files in `~/.local/share/hylki/calendars/`. The switch at the top of
+**Settings → Calendars** turns the calendar off altogether: the row, the
+day panel and the reminders go. The launcher's **Calendar** action opens Hylki on it.
 
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with what is coming up in the
@@ -1061,7 +1062,7 @@ a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
 to a published calendar (a `webcal://` or `.ics` address, read again every
-hour), imports an `.ics` file, or adds a CalDAV account.
+hour), imports an `.ics` file, or adds a [CalDAV account](#caldav-accounts).
 
 Making an event:
 
@@ -1103,13 +1104,50 @@ From the mail: **Add to Calendar** on an invitation adds it to the calendar
 new events go to, and **Accept** or **Maybe** adds it with your answer on
 it. **Create Event…** in a message's menu writes to the same calendars.
 
-**Settings → Calendar** sets the first day of the week, whether Week shows
+**Settings → Calendars** sets the first day of the week, whether Week shows
 seven days or five, week numbers, the working hours (shaded outside them),
 a new event's length, alert and calendar, and whether declined meetings
 show. **Show reminders** decides who shows an event's alerts: **Automatic**
 leaves them to Evolution Data Server's alarm service where it runs, as it
 does on GNOME, and shows them here otherwise; **Always** and **Never** do
 what they say.
+
+### CalDAV accounts
+
+**Settings → Calendars → Accounts** lists every account the calendars come
+from, each with a badge for where it was set up: **GOA** for GNOME Online
+Accounts, **Contacts** for a [CardDAV account](#carddav-accounts) with
+**Calendars** on, **Evolution** for one set up in Evolution or GNOME
+Calendar, and **Hylki** for a CalDAV account added here. Each account's
+switch shows or hides all of its calendars in Hylki, as the calendar's
+Calendars menu does; other apps go on showing them. Its page has a switch
+for each calendar, and says where its sign-in is changed: **Open Online
+Accounts** for GNOME Online Accounts, **Open Contacts** for a CardDAV
+account.
+
+Mail accounts set up in Hylki whose service keeps calendars (iCloud,
+Fastmail, Yahoo, Google and Microsoft 365), but whose calendars no account
+brings yet, are listed under **From Your Mail Accounts**. **Add…** opens the
+add page for that service with the username filled in, or for Google and
+Microsoft 365 points to GNOME Online Accounts.
+
+**Add Account…** adds the calendars on a CalDAV server, apart from any mail
+or Contacts account: for a calendar kept on another server than the mail,
+or a Radicale or Baïkal server of your own. Pick **CalDAV Server**, or the service by name: iCloud,
+Fastmail and Yahoo fill in their calendar server, and Nextcloud asks for
+yours. Google and Microsoft 365 calendars come through GNOME Online
+Accounts, which the page opens.
+
+The form asks for the server, the username and the password, as a
+[CardDAV account](#carddav-accounts) does: the server's address is enough
+for most services, and a full CalDAV address works too. Saving looks for
+the calendars and says how many it found, or why it found none. Each
+account is listed with its calendars or its sign-in problem, and its switch
+turns it on or off in Evolution Data Server. Its page changes the sign-in,
+lists the calendars found, and **Remove** takes the account and its calendars out
+of Evolution Data Server, which keeps them, without changing anything on the
+server. The calendar's own **Add Calendar → Add CalDAV Account…** opens
+the same page.
 
 ### LDAP directories
 

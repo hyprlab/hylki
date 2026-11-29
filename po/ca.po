@@ -1595,7 +1595,7 @@ msgid "Contacts"
 msgstr "Contactes"
 
 #, fuzzy
-msgid "Calendar"
+msgid "Calendars"
 msgstr "Afegeix al calendari"
 
 msgid "Outbox"
@@ -3939,6 +3939,10 @@ msgid "Title"
 msgstr "Càrrec"
 
 #, fuzzy
+msgid "Calendar"
+msgstr "Afegeix al calendari"
+
+#, fuzzy
 msgid "Task list"
 msgstr "Aquesta llista"
 
@@ -4499,10 +4503,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "caduca el {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Afegeix al calendari"
 
 #, fuzzy
 msgid "Show All"
@@ -7652,6 +7652,10 @@ msgstr "Vols desar l'etiqueta?"
 msgid "Save the Address Book?"
 msgstr "Vols desar la llibreta d'adreces?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Vols desar el compte?"
+
 msgid "Save the Account?"
 msgstr "Vols desar el compte?"
 
@@ -8312,7 +8316,9 @@ msgstr "No hi ha resultats"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9635,6 +9641,111 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Repassa totes les bústies per trobar etiquetes que altres clients hagin posat"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+"El seu inici de sessió i el seu commutador de contactes són als paràmetres "
+"del GNOME."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "El remitent és a contactes"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+"El seu inici de sessió i el seu commutador de contactes són als paràmetres "
+"del GNOME."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Configurada a l'Hylki"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Afegeix un compte"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Google i Microsoft 365 inicien sessió a través dels comptes en línia del "
+"GNOME. Afegeix-hi el compte amb els contactes activats, i es llistarà aquí."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "S'estan cercant llibretes d'adreces a {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Encara no s'ha trobat cap llibreta d'adreces a {name}."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "S'ha trobat {n} llibreta d'adreces a {name}"
+msgstr[1] "S'han trobat {n} llibretes d'adreces a {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Servidor CardDAV"
+
+msgid "Accounts"
+msgstr "Comptes"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Torna a cercar llibretes d'adreces"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Servidor CardDAV"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Replega els comptes amb un clic"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "L'Evolution Data Server no està disponible"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Comptes de correu"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "El missatge encara no s'ha carregat."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Afegeix al calendari"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"El directori necessita una contrasenya. Afegeix-la a Paràmetres → Contactes."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Mantinguda per l'Evolution Data Server, configurada a l'Evolution o als "
+"contactes del GNOME"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "S'estan cercant llibretes d'adreces…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Afegeix al calendari"
+msgstr[1] "Afegeix al calendari"
+
 msgid "Style"
 msgstr "Estil"
 
@@ -10237,8 +10348,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Afegeix al calendari"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Comptes de correu"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Afegeix un compte…"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Afegeix un compte…"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Afegeix un compte…"
 
 #~ msgid "Hylki couldn’t save your password"
 #~ msgstr "L'Hylki no ha pogut desar la teva contrasenya"
@@ -10299,9 +10422,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "L'idioma s'aplicarà la propera vegada que s'iniciï l'Hylki."
-
-#~ msgid "Accounts"
-#~ msgstr "Comptes"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "

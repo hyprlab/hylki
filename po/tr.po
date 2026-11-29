@@ -1522,7 +1522,8 @@ msgstr "Tüm hesaplar"
 msgid "Contacts"
 msgstr "Kişiler"
 
-msgid "Calendar"
+#, fuzzy
+msgid "Calendars"
 msgstr "Takvim"
 
 msgid "Outbox"
@@ -3855,6 +3856,9 @@ msgstr "Takvimde Aç"
 msgid "Title"
 msgstr "Başlık"
 
+msgid "Calendar"
+msgstr "Takvim"
+
 msgid "Task list"
 msgstr "Görev listesi"
 
@@ -4407,10 +4411,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "{date} tarihine kadar"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Takvim"
 
 #, fuzzy
 msgid "Show All"
@@ -7503,6 +7503,10 @@ msgstr "Etiket kaydedilsin mi?"
 msgid "Save the Address Book?"
 msgstr "Adres defteri kaydedilsin mi?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Hesap kaydedilsin mi?"
+
 msgid "Save the Account?"
 msgstr "Hesap kaydedilsin mi?"
 
@@ -8145,7 +8149,9 @@ msgstr "Sonuç Yok"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9443,6 +9449,108 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Diğer istemcilerin ayarladığı etiketler için tüm posta kutularına göz at"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr "Oturum açma ve Kişiler ayarları GNOME Ayarları bölümünde bulunur."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Gönderen Kişiler'de kayıtlı"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr "Oturum açma ve Kişiler ayarları GNOME Ayarları bölümünde bulunur."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Hylki'de Yapılandır"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Hesap ekle"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Google ve Microsoft 365 hesaplarında oturum açma işlemi GNOME Çevrimiçi "
+"Hesaplar üzerinden yapılır. Hesabınızı oradan ekleyip Kişiler seçeneğini "
+"etkinleştirdiğinizde burada listelenir."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "{name} üzerinde adres defterleri aranıyor…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "{name} üzerinde henüz hiçbir adres defteri bulunamadı."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "{name} üzerinde {n} adres defteri bulundu"
+msgstr[1] "{name} üzerinde {n} adres defteri bulundu"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "CardDAV Sunucusu"
+
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Adres defterlerini yeniden ara"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "CardDAV Sunucusu"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Hesapları tek tıklamayla katla"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Evolution Veri Sunucusu kullanılamıyor"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "E-posta Hesapları"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "İleti henüz yüklenmedi."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Takvim"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"Dizin için parola gerekiyor. Parolayı Ayarlar → Kişiler bölümünden ekleyin."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Evolution Data Server tarafından yönetilir; Evolution veya GNOME Kişiler "
+"üzerinden yapılandırılır."
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Kişi defterleri aranıyor…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Takvim"
+msgstr[1] "Takvim"
+
 msgid "Style"
 msgstr "Biçem"
 
@@ -10033,8 +10141,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Takvim"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "E-posta Hesapları"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Hesap Ekle…"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Hesap Ekle…"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Hesap Ekle…"
 
 #~ msgid "Contributors and translators"
 #~ msgstr "Katkıda Bulunanlar ve Çevirmenler"
@@ -10096,9 +10216,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "Dil değişikliği, Hylki bir sonraki başlatıldığında uygulanacak."
-
-#~ msgid "Accounts"
-#~ msgstr "Hesaplar"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "

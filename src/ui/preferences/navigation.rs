@@ -73,7 +73,7 @@ pub(super) const SIDE_PAGES: &[(&str, &[SidePage])] = &[
             },
             SidePage {
                 id: "calendar",
-                title: i18n_noop("Calendar"),
+                title: i18n_noop("Calendars"),
                 icon: "x-office-calendar-symbolic",
                 accounts: false,
             },
@@ -208,6 +208,10 @@ impl Preferences {
                 i18n("Save the Address Book?"),
                 i18n("Your changes are lost if you discard them."),
             ),
+            "calendar" => (
+                i18n("Save the CalDAV Account?"),
+                i18n("Your changes are lost if you discard them."),
+            ),
             _ => (
                 i18n("Save the Account?"),
                 i18n("Your changes are lost if you discard them."),
@@ -226,6 +230,7 @@ impl Preferences {
         let accounts = self.accounts_sender.clone();
         let cloud = self.cloud.as_ref().map(|c| c.sender().clone());
         let contacts = self.contacts.as_ref().map(|c| c.sender().clone());
+        let calendar = self.calendar_accounts.clone();
         let editor_page = self.editor_page;
         let id = id.to_string();
         dialog.connect_response(None, move |_, resp| {
@@ -233,7 +238,11 @@ impl Preferences {
             let contacts_editor = editor_page == "contacts";
             match resp {
                 "save" => {
-                    if contacts_editor {
+                    if editor_page == "calendar" {
+                        if let Some(c) = &calendar {
+                            c.save_clicked();
+                        }
+                    } else if contacts_editor {
                         if let Some(c) = &contacts {
                             let _ = c
                                 .send(crate::ui::contact_sources::ContactSourcesInput::SaveClicked);
@@ -249,7 +258,11 @@ impl Preferences {
                     s.input(PrefInput::LeaveEditorTo(id.clone()));
                 }
                 "discard" => {
-                    if contacts_editor {
+                    if editor_page == "calendar" {
+                        if let Some(c) = &calendar {
+                            c.close_editor();
+                        }
+                    } else if contacts_editor {
                         if let Some(c) = &contacts {
                             let _ = c
                                 .send(crate::ui::contact_sources::ContactSourcesInput::CloseEditor);
@@ -326,13 +339,18 @@ impl Preferences {
                 c.emit(crate::ui::contact_sources::ContactSourcesInput::CloseEditor);
             }
         }
+        if self.calendar_open && !self.editor_open && id != "calendar" {
+            if let Some(c) = &self.calendar_accounts {
+                c.close_editor();
+            }
+        }
         if self.editor_open && id != self.editor_page {
             // The accounts panel's editors can tell whether anything
             // was actually changed, and answer with either
             // LeaveEditorTo or LeaveEditorPrompt. The cloud and
             // contacts editors keep no such record, so they are
             // always asked about.
-            if self.editor_page == "cloud" || self.editor_page == "contacts" {
+            if matches!(self.editor_page, "cloud" | "contacts" | "calendar") {
                 self.ask_to_leave_editor(&id, &sender);
             } else {
                 let _ = self
@@ -377,6 +395,15 @@ impl Preferences {
         self.editor_page = page.unwrap_or("accounts");
         if let Some(header) = &self.host_header {
             header.set_visible(page.is_none());
+        }
+    }
+
+    pub(super) fn on_calendar_page_open(&mut self, open: bool, form: bool) {
+        self.calendar_open = open;
+        self.editor_open = form;
+        self.editor_page = "calendar";
+        if let Some(header) = &self.host_header {
+            header.set_visible(!open);
         }
     }
 

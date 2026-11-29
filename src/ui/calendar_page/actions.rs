@@ -836,6 +836,15 @@ impl CalendarPage {
         }
     }
 
+    /// Hide these calendars and show the rest: Settings changed them, and
+    /// has saved them.
+    pub(super) fn set_hidden(&mut self, list: Vec<String>) {
+        self.hidden = list.iter().cloned().collect();
+        self.prefs.hidden = list;
+        self.parts.side.set_calendars(&self.calendars, &self.hidden);
+        self.refresh();
+    }
+
     fn save_hidden(&mut self) {
         let mut list: Vec<String> = self.hidden.iter().cloned().collect();
         list.sort();

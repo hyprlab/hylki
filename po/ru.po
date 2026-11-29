@@ -1558,7 +1558,8 @@ msgstr "Все учётные записи"
 msgid "Contacts"
 msgstr "Контакты"
 
-msgid "Calendar"
+#, fuzzy
+msgid "Calendars"
 msgstr "Календарь"
 
 msgid "Outbox"
@@ -3907,6 +3908,9 @@ msgstr "Открыть в календаре"
 msgid "Title"
 msgstr "Название"
 
+msgid "Calendar"
+msgstr "Календарь"
+
 msgid "Task list"
 msgstr "Список задач"
 
@@ -4475,10 +4479,6 @@ msgstr[2] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "До {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Календарь"
 
 #, fuzzy
 msgid "Show All"
@@ -7610,6 +7610,10 @@ msgstr "Сохранить метку?"
 msgid "Save the Address Book?"
 msgstr "Сохранить адресную книгу?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Сохранить учётную запись?"
+
 msgid "Save the Account?"
 msgstr "Сохранить учётную запись?"
 
@@ -8270,7 +8274,9 @@ msgstr "Ничего не найдено"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9588,6 +9594,113 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Просмотреть все почтовые ящики на предмет меток, заданных другими клиентами"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+"Вход в систему и переключатель «Контакты» находятся в настройках GNOME."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Настроить в «Параметрах»"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+"Вход в систему и переключатель «Контакты» находятся в настройках GNOME."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Установка в Хюльках"
+
+#, fuzzy
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+"Служба Evolution Data Server, хранящая каталоги, недоступна в этой системе."
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Добавить учётную запись"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Вход в Google и Microsoft 365 выполняется через «Сетевые учётные записи "
+"GNOME». Добавьте там учётную запись с включёнными контактами, и она появится "
+"здесь."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Ищем адресные книги на {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "На сайте {name} пока не найдено ни одной адресной книги."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Найдена {n} адресная книга на {name}"
+msgstr[1] "Найдены {n} адресные книги на {name}"
+msgstr[2] "Найдено {n} адресных книг на {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "CardDAV-сервер"
+
+msgid "Accounts"
+msgstr "Учётные записи"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Еще раз поищите адресные книги"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "CardDAV-сервер"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Сворачивать учётные записи одним щелчком"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Сервис Evolution Data Server недоступен"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Добавление учётной записи электронной почты"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Сообщение ещё не загружено."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Календарь"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr "Для каталога требуется пароль. Добавьте его в Настройки → Контакты."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Хранится на сервере данных Evolution, настраивается в контактах Evolution "
+"или GNOME."
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Ищем адресные книги…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Календарь"
+msgstr[1] "Календарь"
+msgstr[2] "Календарь"
+
 msgid "Style"
 msgstr "Стиль оформления"
 
@@ -10185,8 +10298,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Календарь"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Почтовые учётные записи"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Все учётные записи"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Облачная учётная запись"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Добавить учётную запись…"
 
 #~ msgid "Contributors and translators"
 #~ msgstr "Участники и переводчики"
@@ -10251,9 +10376,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Send all"
 #~ msgstr "Отправить все"
-
-#~ msgid "Accounts"
-#~ msgstr "Учётные записи"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -11847,28 +11969,12 @@ msgstr "Hyprlab"
 #~ msgstr "Выберите папки для поиска"
 
 #, fuzzy
-#~ msgid "From your mail accounts"
-#~ msgstr "Добавление учётной записи электронной почты"
-
-#, fuzzy
 #~ msgid "Add Address Books"
 #~ msgstr "Адресная книга"
 
 #, fuzzy
-#~ msgid "CardDAV Accounts"
-#~ msgstr "Почтовые учётные записи"
-
-#, fuzzy
-#~ msgid "CardDAV accounts"
-#~ msgstr "Все учётные записи"
-
-#, fuzzy
 #~ msgid "No CardDAV accounts yet."
 #~ msgstr "Облачные учётные записи ещё не добавлены."
-
-#, fuzzy
-#~ msgid "CardDAV Account"
-#~ msgstr "Облачная учётная запись"
 
 #, fuzzy
 #~ msgid "Edit Account"
@@ -11886,22 +11992,11 @@ msgstr "Hyprlab"
 #~ msgid "No directories yet."
 #~ msgstr "Каталоги пока не добавлены."
 
-#~ msgid ""
-#~ "Evolution Data Server, which keeps the directories, is not available on "
-#~ "this system."
-#~ msgstr ""
-#~ "Служба Evolution Data Server, хранящая каталоги, недоступна в этой "
-#~ "системе."
-
 #~ msgid "Edit Directory"
 #~ msgstr "Редактировать каталог"
 
 #~ msgid "Add Directory"
 #~ msgstr "Добавить каталог"
-
-#, fuzzy
-#~ msgid "Save the CardDAV account?"
-#~ msgstr "Сохранить учётную запись?"
 
 #, fuzzy
 #~ msgid ""
@@ -12030,9 +12125,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Start Reading"
 #~ msgstr "Начать чтение"
-
-#~ msgid "Set Up in Settings"
-#~ msgstr "Настроить в «Параметрах»"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Иконка Hylki"

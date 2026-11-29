@@ -321,6 +321,7 @@ impl AppModel {
             | AppMsg::DeleteDraft { .. }
             | AppMsg::DraftSaved { .. }) => self.on_drafts(msg, sender),
             msg @ (AppMsg::ShowSettingsPage(..)
+            | AppMsg::AddCalendarAccount
             | AppMsg::OpenSettings
             | AppMsg::SettingsPageShown(..)
             | AppMsg::OpenPreferences
@@ -558,6 +559,8 @@ impl AppModel {
             | PrefOutput::SetAttachmentsRow(..)
             | PrefOutput::SetCalendarRow(..)
             | PrefOutput::SetCalendarPrefs(..)
+            | PrefOutput::CalendarAccountsChanged
+            | PrefOutput::SetCalendarsHidden(..)
             | PrefOutput::ResetColumnWidths
             | PrefOutput::SetSwipeEnabled(..)
             | PrefOutput::SetHoverActions(..)

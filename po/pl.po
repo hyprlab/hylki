@@ -1680,7 +1680,7 @@ msgid "Contacts"
 msgstr "Kontakty"
 
 #, fuzzy
-msgid "Calendar"
+msgid "Calendars"
 msgstr "Dodaj do kalendarza"
 
 msgid "Outbox"
@@ -4101,6 +4101,10 @@ msgid "Title"
 msgstr ""
 
 #, fuzzy
+msgid "Calendar"
+msgstr "Dodaj do kalendarza"
+
+#, fuzzy
 msgid "Task list"
 msgstr "Ta lista"
 
@@ -4677,10 +4681,6 @@ msgstr[2] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "wygasa {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Dodaj do kalendarza"
 
 #, fuzzy
 msgid "Show All"
@@ -7945,6 +7945,10 @@ msgstr "Czy zapisać etykietę?"
 msgid "Save the Address Book?"
 msgstr "Czy zapisać filtr?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Czy zapisać konto?"
+
 msgid "Save the Account?"
 msgstr "Czy zapisać konto?"
 
@@ -8603,7 +8607,9 @@ msgstr "Brak wyników"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9978,6 +9984,102 @@ msgstr ""
 "Wyszukaj we wszystkich skrzynkach etykiety ustawione przez inne klienty "
 "poczty"
 
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Dodaj nadawcę do kontaktów"
+
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Wyświetlanie w aplikacji Hylki"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Dodaj konto"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"W kontach online GNOME nie ma jeszcze konta Microsoft 365. Dodaj je w "
+"aplikacji Ustawienia → Konta online; usługa OneDrive będzie się przez nie "
+"logować i nic więcej nie trzeba tu robić."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Wyszukiwanie klucza dla adresu {addr}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Brak książki adresowej, do której można dodać kontakty"
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Przenieś do katalogu {name}"
+msgstr[1] "Przenieś do katalogu {name}"
+msgstr[2] "Przenieś do katalogu {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Usługa"
+
+msgid "Accounts"
+msgstr "Konta"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Wyszukiwanie klucza dla adresu {addr}…"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Usługa"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Dodaj do kalendarza"
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Dodaj konto pocztowe"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Ta wiadomość nie została sprawdzona."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Dodaj do kalendarza"
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Wyszukiwanie klucza dla adresu {addr}…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Dodaj do kalendarza"
+msgstr[1] "Dodaj do kalendarza"
+msgstr[2] "Dodaj do kalendarza"
+
 msgid "Style"
 msgstr "Styl"
 
@@ -10600,8 +10702,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Dodaj do kalendarza"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Konta pocztowe"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Wszystkie konta"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Konto w chmurze"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Dodaj konto…"
 
 #~ msgid "Hylki couldn’t save your password"
 #~ msgstr "Nie udało się zapisać hasła"
@@ -10652,9 +10766,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Reveal Status Bar"
 #~ msgstr "Wyświetl pasek stanu"
-
-#~ msgid "Accounts"
-#~ msgstr "Konta"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -12008,28 +12119,12 @@ msgstr "Hyprlab"
 #~ msgstr "Wybierz katalogi do przeszukania"
 
 #, fuzzy
-#~ msgid "From your mail accounts"
-#~ msgstr "Dodaj konto pocztowe"
-
-#, fuzzy
 #~ msgid "Add Address Books"
 #~ msgstr "Książka adresowa"
 
 #, fuzzy
-#~ msgid "CardDAV Accounts"
-#~ msgstr "Konta pocztowe"
-
-#, fuzzy
-#~ msgid "CardDAV accounts"
-#~ msgstr "Wszystkie konta"
-
-#, fuzzy
 #~ msgid "No CardDAV accounts yet."
 #~ msgstr "Nie dodano jeszcze kont przechowywania w chmurze."
-
-#, fuzzy
-#~ msgid "CardDAV Account"
-#~ msgstr "Konto w chmurze"
 
 #, fuzzy
 #~ msgid "Edit Account"
@@ -12046,10 +12141,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Add Directory"
 #~ msgstr "Dodaj filtr"
-
-#, fuzzy
-#~ msgid "Save the CardDAV account?"
-#~ msgstr "Czy zapisać konto?"
 
 #, fuzzy
 #~ msgid ""

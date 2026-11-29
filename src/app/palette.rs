@@ -408,7 +408,7 @@ impl AppModel {
         );
         if self.show_calendar {
             go(
-                i18n("Calendar"),
+                i18n("Calendars"),
                 view.clone(),
                 Box::new(|| AppMsg::ShowCalendar),
             );

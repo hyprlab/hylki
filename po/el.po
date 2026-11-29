@@ -1590,7 +1590,8 @@ msgstr "Όλοι οι λογαριασμοί"
 msgid "Contacts"
 msgstr "Επαφές"
 
-msgid "Calendar"
+#, fuzzy
+msgid "Calendars"
 msgstr "Ημερολόγιο"
 
 msgid "Outbox"
@@ -3919,6 +3920,9 @@ msgstr "Άνοιγμα στο Ημερολόγιο"
 msgid "Title"
 msgstr "Τίτλος"
 
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
 msgid "Task list"
 msgstr "Λίστα εργασιών"
 
@@ -4470,10 +4474,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "Έως {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Ημερολόγιο"
 
 #, fuzzy
 msgid "Show All"
@@ -7633,6 +7633,10 @@ msgstr "Αποθήκευση της ετικέτας;"
 msgid "Save the Address Book?"
 msgstr "Αποθήκευση του καταλόγου διευθύνσεων;"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Αποθήκευση του λογαριασμού;"
+
 msgid "Save the Account?"
 msgstr "Αποθήκευση του λογαριασμού;"
 
@@ -8302,7 +8306,9 @@ msgstr "Δεν βρέθηκαν αποτελέσματα"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9643,6 +9649,112 @@ msgstr ""
 "Έλεγχος όλων των γραμματοκιβωτίων για ετικέτες που έχουν οριστεί από άλλους "
 "πελάτες"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Ρυθμίσεις"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Ρύθμιση στο Hylki"
+
+#, fuzzy
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+"Ο Evolution Data Server, ο οποίος διαχειρίζεται τους καταλόγους, δεν είναι "
+"διαθέσιμος σε αυτό το σύστημα."
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Προσθήκη λογαριασμού"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Η σύνδεση Google και Microsoft 365 γίνεται μέσω των Διαδικτυακών λογαριασμών "
+"GNOME. Προσθέστε εκεί τον λογαριασμό με ενεργές τις Επαφές και θα εμφανιστεί "
+"εδώ."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Αναζήτηση καταλόγων διευθύνσεων στο {name}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Δεν βρέθηκαν ακόμη κατάλογοι διευθύνσεων στο {name}."
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Βρέθηκε {n} κατάλογος διευθύνσεων για {name}"
+msgstr[1] "Βρέθηκαν {n} κατάλογοι διευθύνσεων για {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Διακομιστής CardDAV"
+
+msgid "Accounts"
+msgstr "Λογαριασμοί"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Νέα αναζήτηση καταλόγων διευθύνσεων"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Διακομιστής CardDAV"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Σύμπτυξη λογαριασμών με ένα κλικ"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Ο Evolution Data Server δεν είναι διαθέσιμος"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Προσθέστε τον λογαριασμό email σας"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Το μήνυμα δεν έχει φορτωθεί ακόμη."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"Ο κατάλογος απαιτεί κωδικό πρόσβασης. Προσθέστε τον από τις Ρυθμίσεις → "
+"Επαφές."
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+"Διατηρείται από το Evolution Data Server και ρυθμίζεται στο Evolution ή στις "
+"Επαφές GNOME"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Αναζήτηση καταλόγων διευθύνσεων…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Ημερολόγιο"
+msgstr[1] "Ημερολόγιο"
+
 msgid "Style"
 msgstr "Εμφάνιση"
 
@@ -10259,8 +10371,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Ημερολόγιο"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Λογαριασμοί αλληλογραφίας"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Όλοι οι λογαριασμοί"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Λογαριασμός cloud"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Προσθήκη λογαριασμού…"
 
 #~ msgid "Hylki cannot change this kind of group"
 #~ msgstr "Το Hylki δεν μπορεί να αλλάξει αυτόν τον τύπο ομάδας"
@@ -10313,9 +10437,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "Η γλώσσα θα εφαρμοστεί την επόμενη φορά που θα εκκινηθεί το Hylki."
-
-#~ msgid "Accounts"
-#~ msgstr "Λογαριασμοί"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -12034,23 +12155,11 @@ msgstr "Hyprlab"
 #~ "Το {name} αφαιρείται από το βιβλίο διευθύνσεών σας και, για συγχρονισμένο "
 #~ "βιβλίο, και από τον διακομιστή."
 
-#~ msgid "From your mail accounts"
-#~ msgstr "Προσθέστε τον λογαριασμό email σας"
-
 #~ msgid "Add Address Books"
 #~ msgstr "Όλα τα βιβλία διευθύνσεων"
 
-#~ msgid "CardDAV Accounts"
-#~ msgstr "Λογαριασμοί αλληλογραφίας"
-
-#~ msgid "CardDAV accounts"
-#~ msgstr "Όλοι οι λογαριασμοί"
-
 #~ msgid "No CardDAV accounts yet."
 #~ msgstr "Δεν υπάρχουν ακόμη λογαριασμοί cloud."
-
-#~ msgid "CardDAV Account"
-#~ msgstr "Λογαριασμός cloud"
 
 #~ msgid "Edit Account"
 #~ msgstr "Επεξεργασία λογαριασμού cloud"
@@ -12067,21 +12176,11 @@ msgstr "Hyprlab"
 #~ msgid "No directories yet."
 #~ msgstr "Δεν υπάρχουν ακόμη κατάλογοι."
 
-#~ msgid ""
-#~ "Evolution Data Server, which keeps the directories, is not available on "
-#~ "this system."
-#~ msgstr ""
-#~ "Ο Evolution Data Server, ο οποίος διαχειρίζεται τους καταλόγους, δεν "
-#~ "είναι διαθέσιμος σε αυτό το σύστημα."
-
 #~ msgid "Edit Directory"
 #~ msgstr "Επεξεργασία καταλόγου"
 
 #~ msgid "Add Directory"
 #~ msgstr "Προσθήκη καταλόγου"
-
-#~ msgid "Save the CardDAV account?"
-#~ msgstr "Αποθήκευση του λογαριασμού;"
 
 #~ msgid ""
 #~ "The CardDAV account editor is open. Save what you changed, or discard it, "
@@ -12215,9 +12314,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Start Reading"
 #~ msgstr "Έναρξη ανάγνωσης"
-
-#~ msgid "Set Up in Settings"
-#~ msgstr "Ρυθμίσεις"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Εικονίδιο Hylki"

@@ -249,7 +249,7 @@ impl AppModel {
             CalendarOutput::Open => self.show_calendar_view(),
             CalendarOutput::AddAccount => {
                 sender.input(AppMsg::OpenSettings);
-                sender.input(AppMsg::ShowSettingsPage("contacts".into()));
+                sender.input(AppMsg::AddCalendarAccount);
             }
         }
     }

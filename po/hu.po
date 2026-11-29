@@ -1651,7 +1651,7 @@ msgid "Contacts"
 msgstr "Névjegyek"
 
 #, fuzzy
-msgid "Calendar"
+msgid "Calendars"
 msgstr "Hozzáadás a naptárhoz"
 
 msgid "Outbox"
@@ -4037,6 +4037,10 @@ msgid "Title"
 msgstr ""
 
 #, fuzzy
+msgid "Calendar"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
 msgid "Task list"
 msgstr "Ez a lista"
 
@@ -4597,10 +4601,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "lejár: {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "Hozzáadás a naptárhoz"
 
 #, fuzzy
 msgid "Show All"
@@ -7832,6 +7832,10 @@ msgstr "Elmented a címkét?"
 msgid "Save the Address Book?"
 msgstr "El akarod menteni a könyvtárat?"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "Elmented a fiókot?"
+
 msgid "Save the Account?"
 msgstr "Elmented a fiókot?"
 
@@ -8497,7 +8501,9 @@ msgstr "Nincs találat"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -9862,6 +9868,107 @@ msgstr ""
 "Keressen címkéket minden olyan postafiókban, amelyeket más kliensek "
 "állítottak be"
 
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "Beállítások"
+
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "Megjelenítés a Hylkiben"
+
+#, fuzzy
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+"Az Evolution Data Server, amely a könyvtárakat tárolja, ezen a rendszeren "
+"nem érhető el."
+
+#, fuzzy
+msgid "Add Account"
+msgstr "Fiók hozzáadása"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Még nincs Microsoft 365-fiók a GNOME Internetes Fiókok között. Adjon hozzá "
+"egyet a Beállítások → Internetes Fiókok alatt; a OneDrive ezután azon "
+"keresztül jelentkezik be, és itt nincs több teendő."
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "Névjegyek hozzáadásához nem érhető el címjegyzék"
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "Kapcsolódva erre: {name}"
+msgstr[1] "Kapcsolódva erre: {name}"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "Kiszolgáló"
+
+msgid "Accounts"
+msgstr "Fiókok"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "Kiszolgáló"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Az Evolution Data Server nem érhető el"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "E-mail-fiók hozzáadása"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "Ezt az üzenetet még nem ellenőrizték."
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+"A könyvtár jelszót igényel. Adja hozzá a Beállítások → LDAP könyvtárak "
+"menüpontban."
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "Hozzáadás a naptárhoz"
+msgstr[1] "Hozzáadás a naptárhoz"
+
 msgid "Style"
 msgstr "Stílus"
 
@@ -10486,8 +10593,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "Hozzáadás a naptárhoz"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "Levelezési fiókok"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "Összes fiók"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "Felhőfiók"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "Fiók hozzáadása…"
 
 #~ msgid "Hylki couldn’t save your password"
 #~ msgstr "A Hylki nem tudta menteni a jelszavát"
@@ -10549,9 +10668,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Send all"
 #~ msgstr "Összes küldése"
-
-#~ msgid "Accounts"
-#~ msgstr "Fiókok"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "
@@ -11969,28 +12085,12 @@ msgstr "Hyprlab"
 #~ msgstr "Válassza ki a keresendő mappákat"
 
 #, fuzzy
-#~ msgid "From your mail accounts"
-#~ msgstr "E-mail-fiók hozzáadása"
-
-#, fuzzy
 #~ msgid "Add Address Books"
 #~ msgstr "Címjegyzék"
 
 #, fuzzy
-#~ msgid "CardDAV Accounts"
-#~ msgstr "Levelezési fiókok"
-
-#, fuzzy
-#~ msgid "CardDAV accounts"
-#~ msgstr "Összes fiók"
-
-#, fuzzy
 #~ msgid "No CardDAV accounts yet."
 #~ msgstr "Még nincsenek felhőfiókok."
-
-#, fuzzy
-#~ msgid "CardDAV Account"
-#~ msgstr "Felhőfiók"
 
 #, fuzzy
 #~ msgid "Edit Account"
@@ -12008,22 +12108,11 @@ msgstr "Hyprlab"
 #~ msgid "No directories yet."
 #~ msgstr "Nincsenek még mappák."
 
-#~ msgid ""
-#~ "Evolution Data Server, which keeps the directories, is not available on "
-#~ "this system."
-#~ msgstr ""
-#~ "Az Evolution Data Server, amely a könyvtárakat tárolja, ezen a rendszeren "
-#~ "nem érhető el."
-
 #~ msgid "Edit Directory"
 #~ msgstr "Könyvtár szerkesztése"
 
 #~ msgid "Add Directory"
 #~ msgstr "Könyvtár hozzáadása"
-
-#, fuzzy
-#~ msgid "Save the CardDAV account?"
-#~ msgstr "Elmented a fiókot?"
 
 #, fuzzy
 #~ msgid ""
@@ -12144,10 +12233,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Start Reading"
 #~ msgstr "Olvasás megkezdése"
-
-#, fuzzy
-#~ msgid "Set Up in Settings"
-#~ msgstr "Beállítások"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Hylki ikonja"

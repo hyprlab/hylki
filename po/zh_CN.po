@@ -1452,7 +1452,8 @@ msgstr "所有账户"
 msgid "Contacts"
 msgstr "联系人"
 
-msgid "Calendar"
+#, fuzzy
+msgid "Calendars"
 msgstr "日历"
 
 msgid "Outbox"
@@ -3619,6 +3620,9 @@ msgstr "在日历中打开"
 msgid "Title"
 msgstr "标题"
 
+msgid "Calendar"
+msgstr "日历"
+
 msgid "Task list"
 msgstr "任务列表"
 
@@ -4155,10 +4159,6 @@ msgstr[0] ""
 #, fuzzy
 msgid "{rule}, until {date}"
 msgstr "截至 {date}"
-
-#, fuzzy
-msgid "Calendars"
-msgstr "日历"
 
 #, fuzzy
 msgid "Show All"
@@ -7079,6 +7079,10 @@ msgstr "保存标签？"
 msgid "Save the Address Book?"
 msgstr "保存地址簿？"
 
+#, fuzzy
+msgid "Save the CalDAV Account?"
+msgstr "保存账户？"
+
 msgid "Save the Account?"
 msgstr "保存账户？"
 
@@ -7705,7 +7709,9 @@ msgstr "无结果"
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -8950,6 +8956,102 @@ msgstr "添加标签…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "检查所有邮箱以查找其他客户端设置的标签"
 
+#, fuzzy
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr "它的登录设置和联系人开关位于 GNOME 设置中。"
+
+#, fuzzy
+msgid "Set up in Settings → Contacts"
+msgstr "发件人在联系人中"
+
+#, fuzzy
+msgid "Its sign-in and its Calendars switch are there."
+msgstr "它的登录设置和联系人开关位于 GNOME 设置中。"
+
+#, fuzzy
+msgid "Set up in Evolution"
+msgstr "在 Hylki 中设置"
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Add Account"
+msgstr "添加账户"
+
+#, fuzzy
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+"Google 和 Microsoft 365 通过 GNOME 在线账户登录。在那里添加账户并开启联系人，"
+"它就会列在这里。"
+
+#, fuzzy
+msgid "Looking for calendars on {name}…"
+msgstr "正在 {name} 上查找地址簿…"
+
+#, fuzzy
+msgid "No calendars were found on {name} yet."
+msgstr "在 {name} 上尚未找到地址簿。"
+
+#, fuzzy
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] "{name} 上找到 {n} 个地址簿"
+
+#, fuzzy
+msgid "CalDAV Server"
+msgstr "CardDAV 服务器"
+
+msgid "Accounts"
+msgstr "账户"
+
+#, fuzzy
+msgid "Look again for calendars"
+msgstr "重新查找地址簿"
+
+#, fuzzy
+msgid "Add a CalDAV server"
+msgstr "CardDAV 服务器"
+
+#, fuzzy
+msgid "No accounts with calendars"
+msgstr "单击即折叠账户"
+
+#, fuzzy
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Evolution Data Server 不可用"
+
+#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "邮件账户"
+
+#, fuzzy
+msgid "Their calendars are not added yet."
+msgstr "邮件尚未加载。"
+
+#, fuzzy
+msgid "Show its calendars"
+msgstr "日历"
+
+#, fuzzy
+msgid "A CardDAV account in Settings → Contacts"
+msgstr "该目录需要密码。请在“设置 → 联系人”中添加。"
+
+#, fuzzy
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr "由 Evolution Data Server 保存，在 Evolution 或 GNOME 联系人中设置"
+
+#, fuzzy
+msgid "Looking for calendars…"
+msgstr "正在查找地址簿…"
+
+#, fuzzy
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] "日历"
+
 msgid "Style"
 msgstr "样式"
 
@@ -9508,8 +9610,20 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
-#~ msgid "Show Calendar"
-#~ msgstr "日历"
+#~ msgid "CalDAV Accounts"
+#~ msgstr "邮件账户"
+
+#, fuzzy
+#~ msgid "No CalDAV accounts"
+#~ msgstr "添加账户…"
+
+#, fuzzy
+#~ msgid "CalDAV Account"
+#~ msgstr "添加账户…"
+
+#, fuzzy
+#~ msgid "Add CalDAV Account"
+#~ msgstr "添加账户…"
 
 #~ msgid "Contributors and translators"
 #~ msgstr "贡献者与翻译者"
@@ -9569,9 +9683,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The language applies the next time Hylki starts."
 #~ msgstr "语言将在下次启动 Hylki 时生效。"
-
-#~ msgid "Accounts"
-#~ msgstr "账户"
 
 #~ msgid ""
 #~ "Hylki will ask the list to stop sending you mail. A list can take a few "

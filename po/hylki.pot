@@ -1432,7 +1432,7 @@ msgstr ""
 msgid "Contacts"
 msgstr ""
 
-msgid "Calendar"
+msgid "Calendars"
 msgstr ""
 
 msgid "Outbox"
@@ -3528,6 +3528,9 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
+msgid "Calendar"
+msgstr ""
+
 msgid "Task list"
 msgstr ""
 
@@ -4004,9 +4007,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "{rule}, until {date}"
-msgstr ""
-
-msgid "Calendars"
 msgstr ""
 
 msgid "Show All"
@@ -6806,6 +6806,9 @@ msgstr ""
 msgid "Save the Address Book?"
 msgstr ""
 
+msgid "Save the CalDAV Account?"
+msgstr ""
+
 msgid "Save the Account?"
 msgstr ""
 
@@ -7402,7 +7405,9 @@ msgstr ""
 
 #. Translators: words the settings search finds the Contacts page by,
 #. separated by spaces; keep "CardDAV" and "LDAP".
-msgid "calendar week working hours events alert reminders declined CalDAV"
+msgid ""
+"calendar calendars week working hours events alert reminders declined CalDAV "
+"iCloud Nextcloud Fastmail Yahoo"
 msgstr ""
 
 msgid ""
@@ -8588,6 +8593,81 @@ msgstr ""
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
+
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+msgid "Set up in Settings → Contacts"
+msgstr ""
+
+msgid "Its sign-in and its Calendars switch are there."
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid ""
+"Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
+"account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Accounts"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Style"
 msgstr ""
