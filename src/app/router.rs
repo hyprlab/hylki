@@ -450,6 +450,7 @@ impl AppModel {
             | PrefOutput::SetRememberSidebar(..)
             | PrefOutput::SetRememberRail(..)
             | PrefOutput::SetSeenCounts(..)
+            | PrefOutput::SetMessageTotals(..)
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
