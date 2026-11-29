@@ -55,6 +55,23 @@ use pages::{
 };
 use rows::{compose_font_setup, middle_ellipsize, widen_combo_value, widen_page};
 pub(crate) use search::NOT_SEARCHED;
+
+/// The tags of the Contacts and Calendars accounts' pages, which open over
+/// Settings → Accounts beside the mail accounts' own.
+pub(crate) const CONTACTS_EDITOR: &str = "contacts-editor";
+pub(crate) const CALENDAR_EDITOR: &str = "calendar-editor";
+pub(crate) const HOSTED_EDITORS: [&str; 2] = [CONTACTS_EDITOR, CALENDAR_EDITOR];
+
+/// Take a group off the preferences page it is on, if any, to go on
+/// another.
+pub(crate) fn take_off_page(group: &adw::PreferencesGroup) {
+    if let Some(page) = group
+        .ancestor(adw::PreferencesPage::static_type())
+        .and_downcast::<adw::PreferencesPage>()
+    {
+        page.remove(group);
+    }
+}
 use search::{scroll_to, SettingsSearch};
 use spelling::{rebuild_personal_words, SpellLangRows};
 use system::hide_edit_icon;
@@ -84,6 +101,7 @@ pub(crate) struct Preferences {
     /// Mirrors the "Accounts in the sidebar" switch, which the main menu
     /// can flip too.
     show_accounts: bool,
+    show_accounts_allowed: bool,
     account_rail: bool,
     /// The icon rail's fold-up switches, kept whole so each toggle can hand
     /// the app the full set.
@@ -448,6 +466,7 @@ impl Component for Preferences {
             unified_chips: init.unified_chips,
             print_options: init.print_options,
             show_accounts: init.show_accounts,
+            show_accounts_allowed: init.show_accounts_allowed,
             account_rail: init.account_rail,
             rail_fold: init.rail_fold,
             swipe_enabled: init.swipe_enabled,
@@ -713,6 +732,9 @@ impl Component for Preferences {
             }
             PrefInput::SetAccountRail(on) => {
                 self.account_rail = on;
+            }
+            PrefInput::SetShowAccountsAllowed(on) => {
+                self.show_accounts_allowed = on;
             }
             PrefInput::ChangeSectionStyle(idx) => self.on_change_section_style(idx, sender),
             PrefInput::ChangeFilteredPlacement(idx) => {

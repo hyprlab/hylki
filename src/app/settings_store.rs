@@ -168,6 +168,7 @@ impl AppModel {
             tags_placement: self.tags_placement,
             favorites_placement: self.favorites_placement,
             contacts_placement: self.contacts_placement,
+            contacts_enabled: self.contacts_enabled,
             contacts_footer_default_applied: true,
             chevrons_left: self.chevrons_left,
             account_click_folds: self.account_click_folds,

@@ -53,8 +53,6 @@ pub(crate) struct Hooks {
     pub(crate) accounts_changed: Box<dyn Fn()>,
     /// The calendars hidden now, saved.
     pub(crate) hidden: Box<dyn Fn(Vec<String>)>,
-    /// Show another category of Settings, by its ID.
-    pub(crate) show_page: Box<dyn Fn(&str)>,
 }
 
 /// The page, its accounts' handle and the calendar's switch (Settings →
@@ -67,7 +65,6 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
         page_open,
         accounts_changed,
         hidden,
-        show_page,
     } = hooks;
     let changed: Rc<dyn Fn(CalendarPrefs)> = Rc::from(changed);
     let page = adw::PreferencesPage::new();
@@ -86,7 +83,6 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
             page_open,
             changed: accounts_changed,
             hidden,
-            show_page,
         },
     );
     page.add(&servers);

@@ -18,6 +18,7 @@ use super::forms::{
 use super::{
     mark, AddWhat, ContactSources, ContactSourcesInput, ContactSourcesOutput, Editing, ADD_KINDS,
 };
+use crate::ui::preferences::CONTACTS_EDITOR as EDITOR;
 
 /// After a CardDAV save: show the account at once, wait for EDS to look at
 /// the server, and say what it found. Blocking; `signing_in` when a new
@@ -118,25 +119,48 @@ impl ContactSources {
         self.toasts.add_toast(toast);
     }
 
-    fn push_editor(&self) {
-        if !self
-            .nav
+    fn on_editor(&self) -> bool {
+        self.nav
             .visible_page()
             .and_then(|p| p.tag())
-            .is_some_and(|t| t == "editor")
-        {
-            self.nav.push_by_tag("editor");
+            .is_some_and(|t| t == EDITOR)
+    }
+
+    fn push_editor(&self) {
+        if !self.on_editor() {
+            self.nav.push_by_tag(EDITOR);
         }
+    }
+
+    /// The switch for the whole of Contacts, which Settings → Sidebar →
+    /// Footer shows too, bound to it.
+    pub(crate) fn enabled_row(&self) -> adw::SwitchRow {
+        self.enabled_row.clone()
+    }
+
+    /// Move the list of address books to Settings → Accounts (`nav`, with
+    /// `toasts` around it): their pages open over its navigation and the
+    /// notes about them show there. Returns the list's group, taken off
+    /// the page it was on, for that page to show. Settings calls it again
+    /// when it makes a fresh accounts panel.
+    pub(crate) fn rehome(
+        &mut self,
+        nav: adw::NavigationView,
+        toasts: adw::ToastOverlay,
+        input: relm4::Sender<ContactSourcesInput>,
+    ) -> adw::PreferencesGroup {
+        self.nav.remove(&self.editor_page);
+        nav.add(&self.editor_page);
+        watch_editor(&nav, input);
+        self.nav = nav;
+        self.toasts = toasts;
+        crate::ui::preferences::take_off_page(&self.books_group);
+        self.books_group.clone()
     }
 
     pub(super) fn close_editor(&mut self) {
         self.editing = None;
-        if self
-            .nav
-            .visible_page()
-            .and_then(|p| p.tag())
-            .is_some_and(|t| t == "editor")
-        {
+        if self.on_editor() {
             self.nav.pop();
         }
     }
@@ -487,4 +511,21 @@ impl ContactSources {
         let _ = sender.output(ContactSourcesOutput::Changed);
         sender.input(ContactSourcesInput::Load);
     }
+}
+
+/// Tell the component when its page is up, every way in or out (Save,
+/// back, swipe) landing here. Only its own page coming or going is told:
+/// Settings → Accounts' navigation shows the mail and calendar accounts'
+/// pages too.
+pub(super) fn watch_editor(nav: &adw::NavigationView, input: relm4::Sender<ContactSourcesInput>) {
+    let was = std::cell::Cell::new(false);
+    nav.connect_visible_page_notify(move |nav| {
+        let open = nav
+            .visible_page()
+            .and_then(|p| p.tag())
+            .is_some_and(|t| t == EDITOR);
+        if was.replace(open) != open {
+            input.emit(ContactSourcesInput::EditorShown(open));
+        }
+    });
 }

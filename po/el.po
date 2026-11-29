@@ -3580,6 +3580,9 @@ msgstr ""
 msgid "The preview each message has in the list"
 msgstr "Η προεπισκόπηση κάθε μηνύματος στη λίστα"
 
+msgid "Accounts"
+msgstr "Λογαριασμοί"
+
 msgid "Save All Attachments"
 msgstr "Αποθήκευση όλων των συνημμένων"
 
@@ -5760,6 +5763,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "Κατάλογος LDAP"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Σύρετε για να ορίσετε τη σειρά εμφάνισής τους στην πλευρική στήλη."
 
 msgid "Look again for address books"
 msgstr "Νέα αναζήτηση καταλόγων διευθύνσεων"
@@ -8158,8 +8165,9 @@ msgstr "Κρυπτογραφημένο"
 msgid "Account rail"
 msgstr "Γραμμή εικονιδίων"
 
-msgid "Accounts in the sidebar"
-msgstr "Λογαριασμοί στην πλευρική στήλη"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Εμφάνιση λογαριασμών"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8333,19 +8341,22 @@ msgstr "Αναζήτηση ρυθμίσεων"
 msgid "No Results"
 msgstr "Δεν βρέθηκαν αποτελέσματα"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "κατάλογοι διευθύνσεων CardDAV LDAP κατάλογοι Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Βιβλίο διευθύνσεων"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9683,12 +9694,16 @@ msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
-msgstr "Ρυθμίσεις"
+msgid "Set up under Contacts"
+msgstr "Ο αποστολέας βρίσκεται στις Επαφές"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Εμφάνιση λογαριασμών"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9730,9 +9745,6 @@ msgstr[1] "Βρέθηκαν {n} κατάλογοι διευθύνσεων για
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "Διακομιστής CardDAV"
-
-msgid "Accounts"
-msgstr "Λογαριασμοί"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10402,6 +10414,13 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Λογαριασμοί στην πλευρική στήλη"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Ρυθμίσεις"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Εμφάνιση προγράμματος περιήγησης συνημμένων"

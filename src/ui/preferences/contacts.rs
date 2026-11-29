@@ -32,6 +32,9 @@ impl Preferences {
                     header.set_visible(!open);
                 }
             }
+            Out::SetEnabled(on) => {
+                let _ = sender.output(PrefOutput::SetContactsEnabled(on));
+            }
             Out::Changed => {
                 let _ = sender.output(PrefOutput::ContactSourcesChanged);
             }

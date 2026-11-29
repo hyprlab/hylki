@@ -12,7 +12,6 @@ impl Preferences {
         init: &PrefInit,
         sender: &ComponentSender<Self>,
     ) {
-        widgets.accounts_slot.set_child(Some(&init.accounts_panel));
         let pgp = crate::ui::pgp_keys::PgpKeys::builder()
             .launch(crate::ui::pgp_keys::PgpKeysInit {
                 identities: init.identities.clone(),
@@ -37,7 +36,7 @@ impl Preferences {
             sender.output_sender().clone(),
             sender.output_sender().clone(),
         );
-        let (input, input2) = (sender.input_sender().clone(), sender.input_sender().clone());
+        let input = sender.input_sender().clone();
         let (calendar, accounts, calendar_switch) = crate::ui::calendar_settings::build(
             init.show_calendar,
             crate::ui::calendar_settings::Hooks {
@@ -55,9 +54,6 @@ impl Preferences {
                 }),
                 hidden: Box::new(move |list| {
                     let _ = out4.send(super::PrefOutput::SetCalendarsHidden(list));
-                }),
-                show_page: Box::new(move |id| {
-                    let _ = input2.send(PrefInput::ShowPageById(id.to_string()));
                 }),
             },
         );
@@ -78,11 +74,28 @@ impl Preferences {
                 reply_to_sender: init.reply_to_sender,
                 duck_addresses: init.duck_addresses,
                 placement: init.contacts_placement,
+                enabled: init.contacts_enabled,
             })
             .forward(sender.input_sender(), PrefInput::Contacts);
         widgets.contacts_slot.set_child(Some(contacts.widget()));
         self.contacts = Some(contacts);
         self.contacts_placement_row = Some(widgets.sidebar.contacts_placement_row.clone());
+        // Settings → Sidebar → Footer has Contacts' switch too, one with
+        // Settings → Contacts' own, which tells the app.
+        if let Some(c) = &self.contacts {
+            c.state()
+                .get()
+                .model
+                .enabled_row()
+                .bind_property("active", &widgets.sidebar.show_contacts_row, "active")
+                .bidirectional()
+                .sync_create()
+                .build();
+        }
+        // Once Contacts and Calendars are built: Settings → Accounts lists
+        // their accounts under the mail ones.
+        self.accounts_slot = Some(widgets.accounts_slot.clone());
+        self.host_account_groups(&init.accounts_panel);
     }
 
     /// The category sidebar (#141): a heading per section, a row per

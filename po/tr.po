@@ -3498,6 +3498,9 @@ msgstr "Metin girilmezse tüm etiketler eşleşir."
 msgid "The preview each message has in the list"
 msgstr "Listedeki her iletinin önizlemesi"
 
+msgid "Accounts"
+msgstr "Hesaplar"
+
 msgid "Save All Attachments"
 msgstr "Tüm Ekleri Kaydet"
 
@@ -5665,6 +5668,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "LDAP Dizini"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Kenar çubuğundaki sıralarını değiştirmek için sürükleyin."
 
 msgid "Look again for address books"
 msgstr "Adres defterlerini yeniden ara"
@@ -8009,8 +8016,9 @@ msgstr "Şifrele"
 msgid "Account rail"
 msgstr "Simge şeridi"
 
-msgid "Accounts in the sidebar"
-msgstr "Kenar çubuğundaki hesaplar"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Hesapları Göster"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8176,19 +8184,22 @@ msgstr "Ayarlarda ara"
 msgid "No Results"
 msgstr "Sonuç Yok"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "adres defterleri CardDAV LDAP dizin dizinler Çevrimiçi Hesaplar Nextcloud "
 "iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Adres Defteri"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9483,12 +9494,16 @@ msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Oturum açma ve Kişiler ayarları GNOME Ayarları bölümünde bulunur."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "Gönderen Kişiler'de kayıtlı"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr "Oturum açma ve Kişiler ayarları GNOME Ayarları bölümünde bulunur."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Hesapları Göster"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9527,9 +9542,6 @@ msgstr[1] "{name} üzerinde {n} adres defteri bulundu"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV Sunucusu"
-
-msgid "Accounts"
-msgstr "Hesaplar"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10172,6 +10184,13 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Kenar çubuğundaki hesaplar"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Gönderen Kişiler'de kayıtlı"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Ek Tarayıcısını Göster"

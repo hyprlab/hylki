@@ -467,6 +467,7 @@ impl AppModel {
             | PrefOutput::SetTagsPlacement(..)
             | PrefOutput::SetFavoritesPlacement(..)
             | PrefOutput::SetContactsPlacement(..)
+            | PrefOutput::SetContactsEnabled(..)
             | PrefOutput::SetStartView(..)
             | PrefOutput::SetChevronsLeft(..)
             | PrefOutput::SetAccountClickFolds(..)) => self.on_prefs_sidebar_pref(pref),

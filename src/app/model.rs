@@ -645,6 +645,8 @@ pub(crate) struct AppModel {
     pub(super) tags_placement: config::SectionPlacement,
     pub(super) favorites_placement: config::SectionPlacement,
     pub(super) contacts_placement: config::SectionPlacement,
+    /// Settings → Contacts' switch: off, Contacts is out of the sidebar.
+    pub(super) contacts_enabled: bool,
     /// The unified section's Starred / Sent / Drafts rows (Settings →
     /// Sidebar → Unified).
     pub(super) unified_kinds: config::UnifiedKinds,

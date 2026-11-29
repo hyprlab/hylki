@@ -3535,6 +3535,9 @@ msgstr "Sem texto, qualquer etiqueta corresponde."
 msgid "The preview each message has in the list"
 msgstr "A pré-visualização de cada mensagem na lista"
 
+msgid "Accounts"
+msgstr "Contas"
+
 msgid "Save All Attachments"
 msgstr "Guardar todos os anexos"
 
@@ -5701,6 +5704,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "Diretório LDAP"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Arraste para alterar a ordem na barra lateral."
 
 msgid "Look again for address books"
 msgstr "Procurar novamente livros de endereços"
@@ -8059,8 +8066,9 @@ msgstr "Encriptar"
 msgid "Account rail"
 msgstr "Barra de ícones"
 
-msgid "Accounts in the sidebar"
-msgstr "Contas na barra lateral"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Mostrar contas"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8231,19 +8239,22 @@ msgstr "Pesquisar definições"
 msgid "No Results"
 msgstr "Nenhum resultado"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "livros de endereços CardDAV LDAP diretório diretórios Contas online "
 "Nextcloud iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Livro de endereços"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9577,13 +9588,17 @@ msgstr ""
 "O início de sessão e a opção Contactos encontram-se nas Definições do GNOME."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "O remetente está nos Contactos"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "O início de sessão e a opção Contactos encontram-se nas Definições do GNOME."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Mostrar contas"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9621,9 +9636,6 @@ msgstr[1] "Encontrados {n} livros de endereços em {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "Servidor CardDAV"
-
-msgid "Accounts"
-msgstr "Contas"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10279,6 +10291,13 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Contas na barra lateral"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "O remetente está nos Contactos"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Mostrar navegador de anexos"

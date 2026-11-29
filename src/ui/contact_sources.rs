@@ -21,7 +21,7 @@ use crate::ui::contacts_page::book_label_factory;
 mod forms;
 mod pages;
 
-use pages::{report_carddav, save_ldap};
+use pages::{report_carddav, save_ldap, watch_editor};
 
 /// What the editor page shows.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -113,6 +113,10 @@ pub(super) struct ContactSources {
     editor_slot: adw::Bin,
     save_btn: gtk::Button,
     remove_btn: gtk::Button,
+    /// The list of address books.
+    books_group: adw::PreferencesGroup,
+    /// The switch for the whole of Contacts.
+    enabled_row: adw::SwitchRow,
     editing: Option<Editing>,
     /// What the editor's Save does: reads the form and sends the save;
     /// answers whether it accepted the form. `None` on a page with nothing
@@ -122,6 +126,9 @@ pub(super) struct ContactSources {
 
 #[derive(Debug)]
 pub(super) enum ContactSourcesInput {
+    /// Its page came up or went, by any way in or out (Save, back,
+    /// swipe).
+    EditorShown(bool),
     /// Ask EDS, GNOME Online Accounts and the keyring again.
     Load,
     Loaded {
@@ -181,6 +188,8 @@ pub(super) enum ContactSourcesInput {
 
 #[derive(Debug)]
 pub(crate) enum ContactSourcesOutput {
+    /// The switch at the top: Contacts on or off.
+    SetEnabled(bool),
     /// A page is pushed over the list (or gone); `form` when it holds
     /// changes Save keeps, so leaving it asks first.
     PageOpen {
@@ -217,6 +226,8 @@ pub(super) struct ContactSourcesInit {
     pub(super) reply_to_sender: bool,
     /// Whether the addresses behind Duck Address relays are shown.
     pub(super) duck_addresses: bool,
+    /// Whether Contacts is on at all.
+    pub(super) enabled: bool,
 }
 
 #[relm4::component(pub(crate))]
@@ -241,8 +252,25 @@ impl SimpleComponent for ContactSources {
                         set_content = &adw::ToastOverlay {
                             #[wrap(Some)]
                             set_child = &adw::PreferencesPage {
+                                // As Settings → Calendars' first: the whole
+                                // of Contacts on or off. Settings → Sidebar
+                                // → Footer shows the same switch.
                                 add = &adw::PreferencesGroup {
-                                    set_title: &i18n("Address books"),
+                                    #[name = "enabled_row"]
+                                    adw::SwitchRow {
+                                        set_title: &i18n("Contacts"),
+                                        set_subtitle: &i18n("Off removes it from the sidebar."),
+                                        set_active: init.enabled,
+                                        connect_active_notify[sender] => move |row| {
+                                            let _ = sender.output(ContactSourcesOutput::SetEnabled(row.is_active()));
+                                        },
+                                    },
+                                },
+                                // Shown on Settings → Accounts (see
+                                // `ContactSourcesInput::Rehome`).
+                                #[name = "books_group"]
+                                add = &adw::PreferencesGroup {
+                                    set_title: &i18n("Contacts"),
                                     #[wrap(Some)]
                                     set_header_suffix = &gtk::Box {
                                         set_orientation: gtk::Orientation::Horizontal,
@@ -327,8 +355,11 @@ impl SimpleComponent for ContactSources {
                                         },
                                     },
                                 },
+                                #[name = "layout_group"]
                                 add = &adw::PreferencesGroup {
                                     set_title: &i18n("Layout"),
+                                    // Only matters with Contacts on.
+                                    set_sensitive: init.enabled,
                                     // The same row as Settings → Sidebar's.
                                     #[name = "placement_row"]
                                     adw::ComboRow {
@@ -353,7 +384,7 @@ impl SimpleComponent for ContactSources {
                 #[name = "editor_page"]
                 add = &adw::NavigationPage {
                     set_title: &i18n("Address Book"),
-                    set_tag: Some("editor"),
+                    set_tag: Some(crate::ui::preferences::CONTACTS_EDITOR),
 
                     #[wrap(Some)]
                     set_child = &adw::ToolbarView {
@@ -432,25 +463,17 @@ impl SimpleComponent for ContactSources {
             editor_slot: widgets.editor_slot.clone(),
             save_btn: widgets.save_btn.clone(),
             remove_btn: widgets.remove_btn.clone(),
+            books_group: widgets.books_group.clone(),
+            enabled_row: widgets.enabled_row.clone(),
             editing: None,
             save_action: Rc::new(RefCell::new(None)),
         };
+        watch_editor(&widgets.nav, sender.input_sender().clone());
         {
-            let s = sender.output_sender().clone();
-            let save_action = model.save_action.clone();
-            let slot = widgets.editor_slot.clone();
-            widgets.nav.connect_visible_page_notify(move |nav| {
-                let open = nav
-                    .visible_page()
-                    .and_then(|p| p.tag())
-                    .is_some_and(|t| t == "editor");
-                let form = open && save_action.borrow().is_some();
-                if !open {
-                    *save_action.borrow_mut() = None;
-                    slot.set_child(None::<&gtk::Widget>);
-                }
-                let _ = s.send(ContactSourcesOutput::PageOpen { open, form });
-            });
+            let layout = widgets.layout_group.clone();
+            widgets
+                .enabled_row
+                .connect_active_notify(move |row| layout.set_sensitive(row.is_active()));
         }
         // Read each time the page is shown: an account may have been added
         // in GNOME Settings, or a sign-in gone through, since.
@@ -459,10 +482,14 @@ impl SimpleComponent for ContactSources {
                 sender.input_sender().clone(),
                 sender.output_sender().clone(),
             );
-            root.connect_map(move |_| {
+            let load = move || {
                 let _ = s.send(ContactSourcesInput::Load);
                 let _ = out.send(ContactSourcesOutput::LoadBooks);
-            });
+            };
+            let again = load.clone();
+            root.connect_map(move |_| load());
+            // The list itself is on Settings → Accounts.
+            widgets.books_group.connect_map(move |_| again());
         }
         // HYLKI_SHOWCASE_EDIT_CONTACTS=<index>|add|add<kind> opens that
         // source's page or the add page (on a kind), for a capture (demo
@@ -487,6 +514,14 @@ impl SimpleComponent for ContactSources {
 
     fn update(&mut self, message: Self::Input, sender: ComponentSender<Self>) {
         match message {
+            ContactSourcesInput::EditorShown(open) => {
+                let form = open && self.save_action.borrow().is_some();
+                if !open {
+                    *self.save_action.borrow_mut() = None;
+                    self.editor_slot.set_child(None::<&gtk::Widget>);
+                }
+                let _ = sender.output(ContactSourcesOutput::PageOpen { open, form });
+            }
             ContactSourcesInput::Load => {
                 let s = sender.input_sender().clone();
                 std::thread::spawn(move || {

@@ -115,13 +115,13 @@ impl AppModel {
                 filtered_placement: placed(focus.show_filters),
                 tags_placement: placed(focus.show_tags),
                 favorites_placement: placed(focus.show_favorites),
-                contacts_placement: focus.contacts_placement(),
+                contacts_placement: self.contacts_placement_now(),
             }
         } else {
             SidebarShape {
                 show_unified,
                 unified_kinds,
-                show_accounts: self.show_accounts,
+                show_accounts: self.show_accounts_now(),
                 account_rail: self.account_rail,
                 unified_chips: self.unified_chips,
                 account_click_folds: self.account_click_folds,
@@ -148,7 +148,10 @@ impl AppModel {
     /// else the setting. Without its books under it there, the Contacts page
     /// picks them itself.
     pub(super) fn contacts_placement_now(&self) -> config::SectionPlacement {
-        if self.focus.enabled {
+        if !self.contacts_enabled {
+            // Switched off in Settings → Contacts: nowhere, in any layout.
+            config::SectionPlacement::Off
+        } else if self.focus.enabled {
             self.focus.contacts_placement()
         } else if self.account_rail && self.contacts_placement != config::SectionPlacement::Off {
             // The account rail holds Contacts, as the footer would.
@@ -180,6 +183,7 @@ impl AppModel {
             .filter_map(|email| self.section_data(email))
             .collect();
         let shape = self.sidebar_shape();
+        self.sync_show_accounts_allowed();
         self.snoozed_row.set(shape.unified_kinds.snoozed);
         let unified_unread = self.unified_inboxes_unread();
         let unified_folders = self.unified_folder_refs();

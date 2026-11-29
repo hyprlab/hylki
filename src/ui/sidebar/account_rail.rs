@@ -58,7 +58,10 @@ impl Sidebar {
     fn rail_scope_valid(&self, scope: RailScope) -> bool {
         match scope {
             RailScope::Unified => self.rail_has_unified(),
-            RailScope::Account(id) => self.sections.iter().any(|s| s.account.id == id),
+            // Show Accounts off: the rail lists the unified views alone.
+            RailScope::Account(id) => {
+                self.show_accounts && self.sections.iter().any(|s| s.account.id == id)
+            }
         }
     }
 
@@ -274,7 +277,12 @@ impl Sidebar {
             list.append(&row);
             self.rail_rows.push((RailScope::Unified, row));
         }
-        for section in &self.sections {
+        let shown: &[SectionData] = if self.show_accounts {
+            &self.sections
+        } else {
+            &[]
+        };
+        for section in shown {
             let id = section.account.id;
             let name = account_display_name(section);
             let circle = account_circle(section, &name, RAIL_CIRCLE);

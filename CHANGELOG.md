@@ -17,6 +17,24 @@
 - **Changed: the collapsed sidebar is 64px wide**, the account rail's own
   width, in place of 80px, with the account rail or without it.
 
+- **Changed: Settings → Accounts.** Mail Accounts is now **Accounts**, and
+  lists every account by type: **Mail**, then **Contacts** (the address
+  books, CardDAV accounts and LDAP directories that were in Settings →
+  Contacts) and **Calendars** (the accounts that were in Settings →
+  Calendars). Their pages open over Accounts. Settings → Contacts and
+  Settings → Calendars keep their other settings.
+
+- **Changed: Show Accounts works with the account rail**, hiding the
+  account circles and leaving the unified views. It is greyed out, the
+  accounts shown, only while there is no unified section to work from: one
+  account, or every unified row off. Settings → Sidebar calls it **Show
+  accounts**.
+
+- **Changed: Contacts has an on/off switch**, at the top of Settings →
+  Contacts as Calendars has, and in Settings → Sidebar → Footer. Off is no
+  longer a choice of Contacts placement; a placement left at Off becomes the
+  switch, off, with Contacts back in the footer for when it is on.
+
 - **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
   rail, accounts in the sidebar, the view at startup, remembering the
   layout, expanding on hover and unread dots, which apply to both rails),

@@ -3508,6 +3508,9 @@ msgstr "In assenza di testo, qualsiasi etichetta corrisponde."
 msgid "The preview each message has in the list"
 msgstr "L'anteprima che ogni messaggio ha nell'elenco"
 
+msgid "Accounts"
+msgstr "Account"
+
 msgid "Save All Attachments"
 msgstr "Salva tutti gli allegati"
 
@@ -5668,6 +5671,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "Directory LDAP"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Trascinare per riordinarli nella barra laterale."
 
 msgid "Look again for address books"
 msgstr "Cerca rubriche di nuovo"
@@ -8017,8 +8024,9 @@ msgstr "Crittografa"
 msgid "Account rail"
 msgstr "Barra icone"
 
-msgid "Accounts in the sidebar"
-msgstr "Account nella barra laterale"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Mostra account"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8179,19 +8187,22 @@ msgstr "Cerca nelle impostazioni"
 msgid "No Results"
 msgstr "Nessun risultato"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "rubriche CardDAV cartella cartelle LDAP Account online Nextcloud iCloud "
 "Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Rubrica"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9497,14 +9508,18 @@ msgstr ""
 "GNOME."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "Mittente nei Contatti"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "L'accesso e l'interruttore per i contatti si trovano nelle Impostazioni "
 "GNOME."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Mostra account"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9542,9 +9557,6 @@ msgstr[1] "Trovate {n} rubriche in {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "Server CardDAV"
-
-msgid "Accounts"
-msgstr "Account"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10198,6 +10210,13 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Account nella barra laterale"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Mittente nei Contatti"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Mostra il menu degli allegati"

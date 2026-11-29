@@ -629,6 +629,11 @@ pub(crate) struct PrivacyFile {
     /// Where Contacts sits, the same choices or the footer.
     #[serde(default)]
     pub(crate) contacts_placement: SectionPlacement,
+    /// Whether Contacts is in the app at all (Settings → Contacts' switch).
+    /// Off was once a placement: a file from then is switched off here,
+    /// its placement back in the footer (see `apply_new_defaults`).
+    #[serde(default = "default_on")]
+    pub(crate) contacts_enabled: bool,
     /// Whether the footer, Contacts' default since 1.45, has been applied
     /// once to a file that placed it above the accounts without anyone
     /// choosing that. A new install starts with this set.
@@ -751,6 +756,7 @@ impl Default for PrivacyFile {
             tags_placement: SectionPlacement::AboveAccounts,
             favorites_placement: SectionPlacement::AboveAccounts,
             contacts_placement: SectionPlacement::Footer,
+            contacts_enabled: true,
             contacts_footer_default_applied: true,
             chevrons_left: default_chevrons_left(),
             account_click_folds: false,
@@ -984,6 +990,13 @@ pub(super) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
         if file.contacts_placement != SectionPlacement::Off {
             file.contacts_placement = SectionPlacement::Footer;
         }
+        changed = true;
+    }
+    // Contacts off is a switch of its own, no longer a placement: the
+    // placement goes back to the footer, kept for when it is on again.
+    if file.contacts_placement == SectionPlacement::Off {
+        file.contacts_placement = SectionPlacement::Footer;
+        file.contacts_enabled = false;
         changed = true;
     }
     // The account rail, the sidebar's layout since 1.52. Whoever had the

@@ -881,7 +881,7 @@ impl Preferences {
             .settings_open_row
             .set_model(Some(&gtk::StringList::new(&[
                 i18n("Settings").as_str(),
-                i18n("Mail Accounts").as_str(),
+                i18n("Accounts").as_str(),
             ])));
         widgets
             .appearance

@@ -19,6 +19,7 @@ use crate::calendar::accounts::{CalAccount, Origin, Service, Suggestion};
 use crate::calendar::prefs::CalendarPrefs;
 use crate::contacts::carddav::{self, Account, Status};
 use crate::i18n::{i18n, i18n_noop, ni18n_f};
+use crate::ui::preferences::CALENDAR_EDITOR as EDITOR;
 
 mod pages;
 
@@ -156,17 +157,20 @@ pub(crate) struct Calls {
     pub(crate) changed: Box<dyn Fn()>,
     /// The calendars hidden now, saved.
     pub(crate) hidden: Box<dyn Fn(Vec<String>)>,
-    /// Show another category of Settings, by its ID.
-    pub(crate) show_page: Box<dyn Fn(&str)>,
 }
 
 struct Inner {
-    nav: adw::NavigationView,
+    /// The navigation its pages open over, and the overlay its notes show
+    /// in: Settings → Calendars' own, until Settings → Accounts takes the
+    /// list (see `rehome`).
+    nav: RefCell<adw::NavigationView>,
     list: gtk::ListBox,
+    /// The accounts group itself.
+    group: adw::PreferencesGroup,
     add_btn: gtk::Button,
     no_eds: gtk::Label,
     suggested: adw::PreferencesGroup,
-    toasts: adw::ToastOverlay,
+    toasts: RefCell<adw::ToastOverlay>,
     editor: adw::NavigationPage,
     slot: adw::Bin,
     save_btn: gtk::Button,
@@ -193,7 +197,7 @@ impl Accounts {
         calls: Calls,
     ) -> (Accounts, [adw::PreferencesGroup; 2], adw::NavigationView) {
         let group = adw::PreferencesGroup::new();
-        group.set_title(&i18n("Accounts"));
+        group.set_title(&i18n("Calendars"));
         let suffix = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         suffix.set_valign(gtk::Align::Start);
         suffix.set_margin_start(24);
@@ -254,19 +258,20 @@ impl Accounts {
         let view = adw::ToolbarView::new();
         view.add_top_bar(&header);
         view.set_content(Some(&scroll));
-        let editor = adw::NavigationPage::with_tag(&view, &i18n("Account"), "editor");
+        let editor = adw::NavigationPage::with_tag(&view, &i18n("Account"), EDITOR);
 
         let nav = adw::NavigationView::new();
         nav.add(&list_page);
         nav.add(&editor);
 
         let this = Accounts(Rc::new(Inner {
-            nav: nav.clone(),
+            nav: RefCell::new(nav.clone()),
             list,
+            group: group.clone(),
             add_btn: add_btn.clone(),
             no_eds,
             suggested: suggested.clone(),
-            toasts,
+            toasts: RefCell::new(toasts),
             editor,
             slot,
             save_btn: save_btn.clone(),
@@ -290,25 +295,14 @@ impl Accounts {
             let i = row.index() as usize;
             with(&w, |a| a.open(i));
         });
-        let w = this.weak();
-        nav.connect_visible_page_notify(move |nav| {
-            let open = nav
-                .visible_page()
-                .and_then(|p| p.tag())
-                .is_some_and(|t| t == "editor");
-            with(&w, |a| {
-                if !open {
-                    *a.0.save.borrow_mut() = None;
-                    a.0.slot.set_child(None::<&gtk::Widget>);
-                }
-                let form = open && a.0.save.borrow().is_some();
-                (a.0.calls.page_open)(open, form);
-            });
-        });
+        this.watch_editor(&nav);
         // Read each time the page is shown: a sign-in may have gone
         // through since, or a calendar been hidden in the calendar.
         let w = this.weak();
         nav.connect_map(move |_| with(&w, |a| a.load()));
+        // And on Settings → Accounts, where the list itself is.
+        let w = this.weak();
+        group.connect_map(move |_| with(&w, |a| a.load()));
         // HYLKI_SHOWCASE_EDIT_CALENDARS=<index>|add<kind> opens that page,
         // for a capture (demo only).
         if let (Ok(what), Some(_)) = (
@@ -330,10 +324,56 @@ impl Accounts {
         Rc::downgrade(&self.0)
     }
 
+    /// Tell Settings when an account's page is up and whether it holds a
+    /// form, every way in or out (Save, back, swipe) landing here. Only its
+    /// own page coming or going is told: Settings → Accounts' navigation
+    /// shows the mail accounts' and the address books' pages too.
+    fn watch_editor(&self, nav: &adw::NavigationView) {
+        let w = self.weak();
+        let was = std::cell::Cell::new(false);
+        nav.connect_visible_page_notify(move |nav| {
+            let open = nav
+                .visible_page()
+                .and_then(|p| p.tag())
+                .is_some_and(|t| t == EDITOR);
+            if was.replace(open) == open {
+                return;
+            }
+            with(&w, |a| {
+                if !open {
+                    *a.0.save.borrow_mut() = None;
+                    a.0.slot.set_child(None::<&gtk::Widget>);
+                }
+                let form = open && a.0.save.borrow().is_some();
+                (a.0.calls.page_open)(open, form);
+            });
+        });
+    }
+
+    /// Move the accounts to Settings → Accounts (`nav`, with `toasts`
+    /// around it): their pages open over its navigation and the notes about
+    /// them show there. Returns the accounts group and the suggestions,
+    /// taken off the page they were on, for that page to show. Settings
+    /// calls it again when it makes a fresh accounts panel.
+    pub(crate) fn rehome(
+        &self,
+        nav: &adw::NavigationView,
+        toasts: &adw::ToastOverlay,
+    ) -> [adw::PreferencesGroup; 2] {
+        let old = self.0.nav.replace(nav.clone());
+        old.remove(&self.0.editor);
+        nav.add(&self.0.editor);
+        self.watch_editor(nav);
+        self.0.toasts.replace(toasts.clone());
+        crate::ui::preferences::take_off_page(&self.0.group);
+        crate::ui::preferences::take_off_page(&self.0.suggested);
+        [self.0.group.clone(), self.0.suggested.clone()]
+    }
+
     fn toast(&self, text: &str) {
         let t = adw::Toast::new(text);
         t.set_timeout(6);
-        self.0.toasts.add_toast(t);
+        self.0.toasts.borrow().add_toast(t);
     }
 
     /// Ask EDS for the accounts, how each is signed in and their calendars,
@@ -510,14 +550,15 @@ impl Accounts {
     }
 
     fn on_editor(&self) -> bool {
-        let page = self.0.nav.visible_page();
-        page.and_then(|p| p.tag()).is_some_and(|t| t == "editor")
+        let page = self.0.nav.borrow().visible_page();
+        page.and_then(|p| p.tag()).is_some_and(|t| t == EDITOR)
     }
 
     fn push_editor(&self) {
         if !self.on_editor() {
-            self.0.nav.push_by_tag("editor");
+            self.0.nav.borrow().push_by_tag(EDITOR);
         }
+
         let form = self.0.save.borrow().is_some();
         (self.0.calls.page_open)(true, form);
     }
@@ -531,7 +572,7 @@ impl Accounts {
     pub(crate) fn close_editor(&self) {
         *self.0.save.borrow_mut() = None;
         if self.on_editor() {
-            self.0.nav.pop();
+            self.0.nav.borrow().pop();
         }
     }
 

@@ -3506,6 +3506,9 @@ msgstr "Zonder tekst komt elk label overeen."
 msgid "The preview each message has in the list"
 msgstr "Het voorbeeld dat elk bericht in de lijst heeft"
 
+msgid "Accounts"
+msgstr "Accounts"
+
 msgid "Save All Attachments"
 msgstr "Alle bijlagen opslaan"
 
@@ -5664,6 +5667,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "LDAP-directory"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Sleep om ze in de zijbalk opnieuw te ordenen."
 
 msgid "Look again for address books"
 msgstr "Zoek opnieuw naar adresboeken"
@@ -8028,8 +8035,9 @@ msgstr "Versleutelen"
 msgid "Account rail"
 msgstr "Icoonrail"
 
-msgid "Accounts in the sidebar"
-msgstr "Accounts in de zijbalk"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Accounts weergeven"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8200,19 +8208,22 @@ msgstr "Instellingen zoeken"
 msgid "No Results"
 msgstr "Geen resultaten"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "adresboeken CardDAV LDAP directory directories Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Adresboek"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9524,13 +9535,17 @@ msgstr ""
 "De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "Afzender staat in Contacten"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Accounts weergeven"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9568,9 +9583,6 @@ msgstr[1] "{n} adresboeken gevonden op {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV-server"
-
-msgid "Accounts"
-msgstr "Accounts"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10225,6 +10237,13 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Accounts in de zijbalk"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Afzender staat in Contacten"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Bijlagenbrowser weergeven"

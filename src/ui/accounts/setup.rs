@@ -368,6 +368,14 @@ pub(super) fn connect_editor_open(
         let s = sender.output_sender().clone();
         widgets.nav.connect_visible_page_notify(move |nav| {
             let tag = nav.visible_page().and_then(|p| p.tag());
+            // The Contacts and Calendars accounts' pages are pushed here
+            // too, and tell the window about themselves.
+            if tag
+                .as_deref()
+                .is_some_and(|t| crate::ui::preferences::HOSTED_EDITORS.contains(&t))
+            {
+                return;
+            }
             let editor = match tag.as_deref() {
                 Some("editor") => Some("accounts"),
                 Some("filter") => Some("filters"),

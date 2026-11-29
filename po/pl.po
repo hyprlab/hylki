@@ -3758,6 +3758,9 @@ msgstr ""
 msgid "The preview each message has in the list"
 msgstr ""
 
+msgid "Accounts"
+msgstr "Konta"
+
 msgid "Save All Attachments"
 msgstr "Zapisz wszystkie załączniki"
 
@@ -5974,6 +5977,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr ""
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Przeciągnij, aby ustawić kolejność kont w panelu bocznym."
 
 #, fuzzy
 msgid "Look again for address books"
@@ -8472,8 +8479,9 @@ msgstr "Wiadomość zaszyfrowana"
 msgid "Account rail"
 msgstr "Pasek ikon"
 
-msgid "Accounts in the sidebar"
-msgstr "Konta w panelu bocznym"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Wyświetlanie kont"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8631,17 +8639,19 @@ msgstr "Wyszukaj ustawienia"
 msgid "No Results"
 msgstr "Brak wyników"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+msgid "calendar calendars week working hours events alert reminders declined"
 msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Książka adresowa"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -10014,11 +10024,15 @@ msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "Dodaj nadawcę do kontaktów"
 
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Wyświetlanie kont"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -10058,9 +10072,6 @@ msgstr[2] "Przenieś do katalogu {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "Usługa"
-
-msgid "Accounts"
-msgstr "Konta"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10730,6 +10741,13 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Konta w panelu bocznym"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Dodaj nadawcę do kontaktów"
 
 #, fuzzy
 #~ msgid "Show Attachments Browser"

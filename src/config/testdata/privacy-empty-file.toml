@@ -146,6 +146,7 @@ filtered_placement = "all_inboxes"
 tags_placement = "all_inboxes"
 favorites_placement = "all_inboxes"
 contacts_placement = "all_inboxes"
+contacts_enabled = true
 contacts_footer_default_applied = false
 chevrons_left = false
 account_click_folds = false

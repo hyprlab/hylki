@@ -157,12 +157,15 @@ pub(crate) struct PrefInit {
     pub(crate) unified_chips: crate::config::UnifiedChips,
     pub(crate) unified_kinds: crate::config::UnifiedKinds,
     pub(crate) show_accounts: bool,
+    /// Whether the accounts can be hidden (see `SetShowAccountsAllowed`).
+    pub(crate) show_accounts_allowed: bool,
     pub(crate) account_rail: bool,
     pub(crate) section_style: crate::config::SectionStyle,
     pub(crate) filtered_placement: crate::config::SectionPlacement,
     pub(crate) tags_placement: crate::config::SectionPlacement,
     pub(crate) favorites_placement: crate::config::SectionPlacement,
     pub(crate) contacts_placement: crate::config::SectionPlacement,
+    pub(crate) contacts_enabled: bool,
     pub(crate) chevrons_left: bool,
     pub(crate) account_click_folds: bool,
     pub(crate) start_view: crate::config::StartView,
@@ -341,6 +344,9 @@ pub(crate) enum PrefInput {
     SetShowAccounts(bool),
     /// The main menu flipped "Account Rail": the switch follows.
     SetAccountRail(bool),
+    /// Whether the accounts can be hidden: only with a unified section to
+    /// work from (more than one account, a unified row on).
+    SetShowAccountsAllowed(bool),
     ChangeChevronSide(u32),
     ChangeStartView(u32),
     ChangeFolderSort(u32),
@@ -555,6 +561,8 @@ pub(crate) enum PrefOutput {
     SetFilteredPlacement(crate::config::SectionPlacement),
     SetTagsPlacement(crate::config::SectionPlacement),
     SetFavoritesPlacement(crate::config::SectionPlacement),
+    /// Settings → Contacts' switch, on or off.
+    SetContactsEnabled(bool),
     SetContactsPlacement(crate::config::SectionPlacement),
     SetConsoleMode(bool),
     SetStatusBarTop(bool),

@@ -18,6 +18,7 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) account_click_row: adw::SwitchRow,
     pub(in crate::ui::preferences) show_attachments_row: adw::SwitchRow,
     pub(in crate::ui::preferences) show_calendar_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) show_contacts_row: adw::SwitchRow,
     pub(in crate::ui::preferences) sidebar_hover_expand_row: adw::SwitchRow,
     pub(in crate::ui::preferences) remember_sidebar_row: adw::SwitchRow,
     pub(in crate::ui::preferences) remember_rail_row: adw::SwitchRow,
@@ -79,11 +80,11 @@ impl SidebarPage {
 
                     #[name = "show_accounts_row"]
                     adw::SwitchRow {
-                        // Kept current by update_view. The account rail
-                        // lists the accounts itself, so it has no say then.
+                        // Kept current by update_view. Without a unified
+                        // section to work from, the accounts stay.
                         set_active: model.show_accounts,
-                        set_sensitive: !model.account_rail,
-                        set_title: &i18n("Accounts in the sidebar"),
+                        set_sensitive: model.show_accounts_allowed,
+                        set_title: &i18n("Show accounts"),
                         set_subtitle: &i18n("Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main menu."),
                         connect_active_notify[sender] => move |row| {
                             sender.input(PrefInput::ToggleShowAccounts(row.is_active()));
@@ -360,9 +361,16 @@ impl SidebarPage {
                         set_title: &i18n("Calendars"),
                     },
 
+                    #[name = "show_contacts_row"]
+                    adw::SwitchRow {
+                        // The same switch as Settings → Contacts' first,
+                        // bound to it when that page is built.
+                        set_title: &i18n("Contacts"),
+                    },
+
                     #[name = "contacts_placement_row"]
                     adw::ComboRow {
-                        set_title: &i18n("Contacts"),
+                        set_title: &i18n("Contacts placement"),
                         set_subtitle: &i18n("“In the footer” cannot be folded."),
                         connect_selected_notify[sender] => move |row| {
                             sender.input(PrefInput::ChangeContactsPlacement(row.selected()));
@@ -476,6 +484,11 @@ impl SidebarPage {
                 },
             }
         }
+        // Where Contacts sits only matters while it is on.
+        show_contacts_row
+            .bind_property("active", &contacts_placement_row, "sensitive")
+            .sync_create()
+            .build();
         Self {
             page,
             start_view_row,
@@ -486,6 +499,7 @@ impl SidebarPage {
             account_click_row,
             show_attachments_row,
             show_calendar_row,
+            show_contacts_row,
             sidebar_hover_expand_row,
             remember_sidebar_row,
             remember_rail_row,
@@ -533,7 +547,8 @@ impl SidebarPage {
     /// view had them (see the module comment of `pages`).
     pub(in crate::ui::preferences) fn update_view(&self, model: &Preferences) {
         self.show_accounts_row.set_active(model.show_accounts);
-        self.show_accounts_row.set_sensitive(!model.account_rail);
+        self.show_accounts_row
+            .set_sensitive(model.show_accounts_allowed);
         self.account_rail_row.set_active(model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);

@@ -3511,6 +3511,9 @@ msgstr "Bei leerem Textfeld wird jedes beliebige Label akzeptiert."
 msgid "The preview each message has in the list"
 msgstr "Die Vorschau der Nachrichten in der Liste"
 
+msgid "Accounts"
+msgstr "Konten"
+
 msgid "Save All Attachments"
 msgstr "Alle Anhänge speichern"
 
@@ -5684,6 +5687,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "LDAP-Verzeichnis"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Ziehen, um die Reihenfolge in der Seitenleiste festzulegen."
 
 msgid "Look again for address books"
 msgstr "Erneut nach Adressbüchern suchen"
@@ -8032,8 +8039,9 @@ msgstr "Verschlüsseln"
 msgid "Account rail"
 msgstr "Symbolleiste"
 
-msgid "Accounts in the sidebar"
-msgstr "Konten in der Seitenleiste"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Konten anzeigen"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8202,19 +8210,22 @@ msgstr "Einstellungen durchsuchen"
 msgid "No Results"
 msgstr "Keine Ergebnisse"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "Adressbücher CardDAV LDAP-Verzeichnis Verzeichnisse Online-Konten Nextcloud "
 "iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Adressbuch"
 
 msgid "System language ({language})"
 msgstr "Systemsprache ({language})"
@@ -9518,14 +9529,18 @@ msgstr ""
 "GNOME-Einstellungen geändert."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
-msgstr "Einstellungen"
+msgid "Set up under Contacts"
+msgstr "Absender ist in Kontakten"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "Die Anmeldung des Kontos sowie dessen Kontaktsynchronisierung werden in den "
 "GNOME-Einstellungen geändert."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Konten anzeigen"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9567,9 +9582,6 @@ msgstr[1] "{n} Adressbücher auf {name} gefunden"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV-Server"
-
-msgid "Accounts"
-msgstr "Konten"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10245,6 +10257,13 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Konten in der Seitenleiste"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Einstellungen"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Zeigt Bereich mit Anhängen"

@@ -27,7 +27,8 @@ fn unified_placements_move_out() {
 }
 
 /// Contacts moves to the footer once, from wherever it was put
-/// unless it was off; afterwards it stays where it is put.
+/// unless it was off; afterwards it stays where it is put. Off becomes the
+/// switch, off, with Contacts back in the footer for when it is on.
 #[test]
 fn contacts_moves_to_the_footer_once() {
     use super::SectionPlacement::*;
@@ -38,9 +39,12 @@ fn contacts_moves_to_the_footer_once() {
     file.contacts_placement = BelowAccounts;
     super::apply_new_defaults(&mut file);
     assert_eq!(file.contacts_placement, BelowAccounts);
+    assert!(file.contacts_enabled);
     let mut off: PrivacyFile = toml::from_str("contacts_placement = \"off\"\n").unwrap();
     super::apply_new_defaults(&mut off);
-    assert_eq!(off.contacts_placement, Off);
+    assert_eq!(off.contacts_placement, Footer);
+    assert!(!off.contacts_enabled);
+    assert!(!super::apply_new_defaults(&mut off));
 }
 
 /// The account rail comes on once for a file from before it, with the

@@ -82,8 +82,7 @@ impl AppModel {
             self.compact_sidebar_header(self.rail_active);
             self.rebuild_sidebar();
         }
-        // Both places that offer the switch stay in step, and Show
-        // Accounts has no say while the rail lists the accounts.
+        // Both places that offer the switch stay in step.
         if self
             .account_rail_action
             .state()
@@ -92,7 +91,6 @@ impl AppModel {
         {
             self.account_rail_action.set_state(&on.to_variant());
         }
-        self.show_accounts_action.set_enabled(!on);
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetAccountRail(on));
         }
@@ -130,5 +128,31 @@ impl AppModel {
             });
             dialog.present();
         });
+    }
+
+    /// Whether the accounts can be hidden (Show Accounts): only with a
+    /// unified section to work from, which needs more than one account and
+    /// a unified row switched on.
+    pub(super) fn show_accounts_allowed(&self) -> bool {
+        self.multi_account()
+            && (self.show_unified_pref || !self.unified_kinds_listed().listed().is_empty())
+    }
+
+    /// Whether the accounts are shown: the setting, unless hiding them
+    /// would leave nothing to work from.
+    pub(super) fn show_accounts_now(&self) -> bool {
+        self.show_accounts || !self.show_accounts_allowed()
+    }
+
+    /// Grey Show Accounts out, in the main menu and Settings, while the
+    /// accounts cannot be hidden.
+    pub(super) fn sync_show_accounts_allowed(&self) {
+        let allowed = self.show_accounts_allowed();
+        if self.show_accounts_action.is_enabled() != allowed {
+            self.show_accounts_action.set_enabled(allowed);
+        }
+        if let Some(p) = &self.prefs {
+            p.emit(PrefInput::SetShowAccountsAllowed(allowed));
+        }
     }
 }

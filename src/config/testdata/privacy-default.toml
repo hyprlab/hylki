@@ -146,6 +146,7 @@ filtered_placement = "above_accounts"
 tags_placement = "above_accounts"
 favorites_placement = "above_accounts"
 contacts_placement = "footer"
+contacts_enabled = true
 contacts_footer_default_applied = true
 chevrons_left = false
 account_click_folds = false

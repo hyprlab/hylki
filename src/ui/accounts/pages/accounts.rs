@@ -1,5 +1,6 @@
 //! Settings → Accounts: the mail accounts, and the GNOME Online Accounts
-//! ones that can be switched on.
+//! ones that can be switched on. Settings puts the Contacts and Calendars
+//! accounts groups under them (see `Preferences::host_account_groups`).
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -24,7 +25,7 @@ impl AccountsPage {
         relm4::view! {
             page = adw::PreferencesPage {
                 add = &adw::PreferencesGroup {
-                    set_title: &i18n("Mail Accounts"),
+                    set_title: &i18n("Mail"),
                     set_description: Some(
                         i18n("Drag to reorder them in the sidebar.").as_str()
                     ),

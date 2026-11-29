@@ -3287,6 +3287,9 @@ msgstr "若不填文本，则任意标签都会匹配。"
 msgid "The preview each message has in the list"
 msgstr "每封邮件在列表中的预览"
 
+msgid "Accounts"
+msgstr "账户"
+
 msgid "Save All Attachments"
 msgstr "保存所有附件"
 
@@ -5334,6 +5337,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "LDAP 目录"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "拖动可在侧边栏中重新排序。"
 
 msgid "Look again for address books"
 msgstr "重新查找地址簿"
@@ -7575,8 +7582,9 @@ msgstr "加密"
 msgid "Account rail"
 msgstr "图标栏"
 
-msgid "Accounts in the sidebar"
-msgstr "侧边栏中的账户"
+#, fuzzy
+msgid "Show accounts"
+msgstr "显示账户"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -7736,18 +7744,21 @@ msgstr "搜索设置"
 msgid "No Results"
 msgstr "无结果"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "地址簿 目录 CardDAV LDAP 在线账户 Nextcloud iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "地址簿"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -8990,12 +9001,16 @@ msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "它的登录设置和联系人开关位于 GNOME 设置中。"
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "发件人在联系人中"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr "它的登录设置和联系人开关位于 GNOME 设置中。"
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "显示账户"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9032,9 +9047,6 @@ msgstr[0] "{name} 上找到 {n} 个地址簿"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV 服务器"
-
-msgid "Accounts"
-msgstr "账户"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -9641,6 +9653,13 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "侧边栏中的账户"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "发件人在联系人中"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "显示附件浏览器"

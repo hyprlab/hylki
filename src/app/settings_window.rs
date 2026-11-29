@@ -129,12 +129,14 @@ impl AppModel {
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,
             show_accounts: self.show_accounts,
+            show_accounts_allowed: self.show_accounts_allowed(),
             account_rail: self.account_rail,
             section_style: self.section_style,
             filtered_placement: self.filtered_placement,
             tags_placement: self.tags_placement,
             favorites_placement: self.favorites_placement,
             contacts_placement: self.contacts_placement,
+            contacts_enabled: self.contacts_enabled,
             chevrons_left: self.chevrons_left,
             account_click_folds: self.account_click_folds,
             start_view: self.start_view,
@@ -561,7 +563,7 @@ impl AppModel {
             }
             AppMsg::AddCalendarAccount => {
                 if let Some(p) = &self.prefs {
-                    p.emit(PrefInput::ShowPageById("calendar".into()));
+                    p.emit(PrefInput::ShowPageById("accounts".into()));
                     p.emit(PrefInput::AddCalendarAccount);
                 }
             }

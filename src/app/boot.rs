@@ -270,7 +270,7 @@ pub(super) fn build_main_menu(
         menu,
         help: help_menu,
         undo: model_undo_menu,
-        show_accounts_action: show_accounts_action(show_accounts, account_rail, sender),
+        show_accounts_action: show_accounts_action(show_accounts, sender),
         account_rail_action: account_rail_action(account_rail, sender),
         focus_action: focus_mode_action(focus, sender),
         reading_pane_action: reading_pane_action(reading_pane, sender),
@@ -282,9 +282,9 @@ pub(super) fn build_main_menu(
 fn layout_menu() -> gtk::gio::Menu {
     let layout = gtk::gio::Menu::new();
 
-    // The sidebar: the account rail, or the account sections (also
-    // Settings → Sidebar). The rail lists the accounts itself, so Show
-    // Accounts greys out while it is on.
+    // The sidebar: the account rail, and the accounts in it or in the
+    // sidebar (also Settings → Sidebar). Show Accounts greys out while
+    // there is no unified section to work from without them.
     let sidebar = gtk::gio::Menu::new();
     sidebar.append_item(&keyed_item(
         &i18n("Account Rail"),
@@ -375,12 +375,10 @@ fn reading_pane_action(
 /// switch's message.
 fn show_accounts_action(
     show_accounts: bool,
-    account_rail: bool,
     sender: &ComponentSender<AppModel>,
 ) -> gtk::gio::SimpleAction {
     let show_accounts_action =
         gtk::gio::SimpleAction::new_stateful("show-accounts", None, &show_accounts.to_variant());
-    show_accounts_action.set_enabled(!account_rail);
     {
         let s = sender.clone();
         show_accounts_action.connect_change_state(move |action, value| {

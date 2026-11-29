@@ -3593,6 +3593,9 @@ msgstr ""
 msgid "The preview each message has in the list"
 msgstr "La previsualització que cada missatge té a la llista"
 
+msgid "Accounts"
+msgstr "Comptes"
+
 msgid "Save All Attachments"
 msgstr "Desa tots els adjunts"
 
@@ -5760,6 +5763,10 @@ msgstr ""
 
 msgid "LDAP Directory"
 msgstr "Directori LDAP"
+
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Arrossega per reordenar-les a la barra lateral."
 
 msgid "Look again for address books"
 msgstr "Torna a cercar llibretes d'adreces"
@@ -8171,8 +8178,9 @@ msgstr "Xifrat"
 msgid "Account rail"
 msgstr "Barra d'icones"
 
-msgid "Accounts in the sidebar"
-msgstr "Comptes a la barra lateral"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Mostra els comptes"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8343,19 +8351,22 @@ msgstr "Cerca als paràmetres"
 msgid "No Results"
 msgstr "No hi ha resultats"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "llibretes d'adreces CardDAV LDAP directori directoris comptes en línia "
 "Nextcloud iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Llibreta d'adreces"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9677,14 +9688,18 @@ msgstr ""
 "del GNOME."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "El remitent és a contactes"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "El seu inici de sessió i el seu commutador de contactes són als paràmetres "
 "del GNOME."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Mostra els comptes"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9722,9 +9737,6 @@ msgstr[1] "S'han trobat {n} llibretes d'adreces a {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "Servidor CardDAV"
-
-msgid "Accounts"
-msgstr "Comptes"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10379,6 +10391,13 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Accounts in the sidebar"
+#~ msgstr "Comptes a la barra lateral"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "El remitent és a contactes"
 
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Mostra el navegador d'adjunts"

@@ -214,22 +214,26 @@ pub(crate) fn contacts_placement_model() -> gtk::StringList {
         i18n("In the footer").as_str(),
         i18n("Above the accounts").as_str(),
         i18n("Below the accounts").as_str(),
-        i18n("Off").as_str(),
     ])
 }
 
 /// The Contacts placement combo's rows: the footer, then the others.
+/// Off is Settings → Contacts' switch, not a placement.
 pub(crate) fn contacts_placement_index(p: crate::config::SectionPlacement) -> u32 {
+    use crate::config::SectionPlacement::*;
     match p {
-        crate::config::SectionPlacement::Footer => 0,
-        p => placement_index(p) + 1,
+        AboveAccounts | AllInboxes => 1,
+        BelowAccounts => 2,
+        Footer | Off => 0,
     }
 }
 
 pub(crate) fn contacts_placement_from_index(idx: u32) -> crate::config::SectionPlacement {
+    use crate::config::SectionPlacement::*;
     match idx {
-        0 => crate::config::SectionPlacement::Footer,
-        idx => placement_from_index(idx - 1),
+        1 => AboveAccounts,
+        2 => BelowAccounts,
+        _ => Footer,
     }
 }
 
@@ -530,12 +534,12 @@ mod tests {
         assert_eq!(contacts_placement_index(AllInboxes), 1);
         assert_eq!(contacts_placement_index(AboveAccounts), 1);
         assert_eq!(contacts_placement_index(BelowAccounts), 2);
-        assert_eq!(contacts_placement_index(Off), 3);
+        // Off is Settings → Contacts' switch: no row of its own.
+        assert_eq!(contacts_placement_index(Off), 0);
         assert_eq!(contacts_placement_from_index(0), Footer);
         assert_eq!(contacts_placement_from_index(1), AboveAccounts);
         assert_eq!(contacts_placement_from_index(2), BelowAccounts);
-        assert_eq!(contacts_placement_from_index(3), Off);
-        assert_eq!(contacts_placement_from_index(7), AboveAccounts);
+        assert_eq!(contacts_placement_from_index(7), Footer);
     }
 
     #[test]
