@@ -32,6 +32,14 @@ pub(super) fn rail_head() -> gtk::Box {
     head
 }
 
+/// The text size against GTK's 96 dpi, as libadwaita's `sp` unit counts it.
+pub(super) fn text_factor() -> f64 {
+    gtk::Settings::default()
+        .map(|s| s.gtk_xft_dpi())
+        .filter(|dpi| *dpi > 0)
+        .map_or(1.0, |dpi| f64::from(dpi) / (96.0 * 1024.0))
+}
+
 impl AppModel {
     /// Whether the rail is drawn: the setting, except in Focus Mode, which
     /// decides its own layout.
@@ -39,15 +47,23 @@ impl AppModel {
         self.account_rail && !self.focus.enabled
     }
 
-    /// The expanded sidebar's floor and ceiling. The rail takes its width
-    /// on top of them, so the folders keep the room they had.
+    /// The expanded sidebar's floor and ceiling, in pixels. The split views
+    /// measure in pixels because the rail's strip is a fixed 64 of them:
+    /// libadwaita's default unit follows the text size, and at a text
+    /// scale under 1.0 squeezed the collapsed sidebar below the strip. The
+    /// folders' share still follows the text, as it did; the rail takes its
+    /// width on top of it, so the folders keep the room they had.
     pub(super) fn sidebar_width_bounds(&self) -> (f64, f64) {
         let extra = if self.account_rail_now() {
             f64::from(crate::ui::sidebar::ACCOUNT_RAIL_WIDTH)
         } else {
             0.0
         };
-        (SIDEBAR_MIN_WIDTH + extra, SIDEBAR_MAX_WIDTH + extra)
+        let text = text_factor();
+        (
+            SIDEBAR_MIN_WIDTH * text + extra,
+            SIDEBAR_MAX_WIDTH * text + extra,
+        )
     }
 
     /// Size the docked sidebar, collapsed or not, and the floating one for

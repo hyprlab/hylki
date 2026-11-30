@@ -32,6 +32,7 @@ impl AppModel {
             peek.set_show_sidebar(false);
             self.peek_transition.set(false);
         }
+        self.sync_module_holder();
         self.sidebar.emit(SidebarInput::SetCollapsed(false));
         // Side-by-side again: settle at the normal expanded width.
         self.animate_sidebar(false);
@@ -92,6 +93,24 @@ impl AppModel {
         self.peek_transition.set(true);
         peek.set_show_sidebar(open);
         self.peek_transition.set(false);
+        self.sync_module_holder();
+    }
+
+    /// Tell the two sidebar instances which one is on screen, so the
+    /// gallery's controls and the modules' searches, lent to both, sit in
+    /// that one: the peek panel while it is open, else the docked sidebar.
+    /// A phone's drawer is the peek too, but there the modules keep their
+    /// controls in their own pages.
+    pub(super) fn sync_module_holder(&self) {
+        let peek = self.sidebar_peek && !self.phone.on;
+        // The one giving them up first, so the other takes them last.
+        if peek {
+            self.sidebar.emit(SidebarInput::HoldModules(false));
+            self.peek_sidebar.emit(SidebarInput::HoldModules(true));
+        } else {
+            self.peek_sidebar.emit(SidebarInput::HoldModules(false));
+            self.sidebar.emit(SidebarInput::HoldModules(true));
+        }
     }
 
     /// Send a state update to both sidebar instances — the docked rail and
@@ -127,7 +146,8 @@ impl AppModel {
         // Where the split's own sizing settles once the animation hands
         // back to it: a fifth of the window, within the bounds.
         let (min, max) = self.sidebar_width_bounds();
-        let expanded = (0.2 * self.window.width() as f64).clamp(min.max(220.0), max);
+        let floor = 220.0 * super::account_rail::text_factor();
+        let expanded = (0.2 * self.window.width() as f64).clamp(min.max(floor).min(max), max);
         let to = if collapsing {
             SIDEBAR_RAIL_WIDTH
         } else {
@@ -266,6 +286,9 @@ impl AppModel {
 
             AppMsg::ToggleSidebar => self.toggle_sidebar(),
 
+            // The expanded widths follow the text; the rail's does not.
+            AppMsg::TextScaleChanged => self.apply_sidebar_widths(),
+
             AppMsg::SidebarPeekDismissed => {
                 tracing::info!("peek: dismissed (peek={})", self.sidebar_peek);
                 if self.sidebar_peek {
@@ -394,6 +417,12 @@ impl AppModel {
                 }
             });
             rail.add_controller(motion);
+        }
+        if let Some(settings) = gtk::Settings::default() {
+            let s = sender.input_sender().clone();
+            settings.connect_gtk_xft_dpi_notify(move |_| {
+                let _ = s.send(AppMsg::TextScaleChanged);
+            });
         }
     }
 }

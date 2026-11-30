@@ -5,6 +5,11 @@
 //! the gallery's its footer's controls (see `attachments_gallery::side`),
 //! each handed over once. Without the rail, the calendar keeps its
 //! Calendars popover and the gallery its footer.
+//!
+//! The calendar gives each instance a list of its own; the gallery's
+//! controls and the modules' searches are single widgets lent to both, and
+//! only the instance on screen (`holds_modules`) puts them in its boxes:
+//! the docked sidebar, or the peek panel while it is open over the rail.
 
 use super::widgets::{pin_icon_size, ROW_LEFT_INSET};
 use super::*;
@@ -36,6 +41,9 @@ impl Sidebar {
         container: &gtk::Box,
         heading: Option<&gtk::Widget>,
     ) {
+        if !self.holds_modules {
+            return;
+        }
         let Some((_, search)) = self.module_search.iter().find(|(s, _)| s == sel) else {
             return;
         };
@@ -54,6 +62,40 @@ impl Sidebar {
         self.attachments_foot = Some(foot);
     }
 
+    /// The app says whether this instance is the one on screen. Taking the
+    /// lent widgets over means drawing the module again; the peek panel
+    /// also only shows the gallery's panel while it holds its controls.
+    pub(super) fn on_hold_modules(
+        &mut self,
+        on: bool,
+        widgets: &SidebarWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
+        if self.holds_modules == on {
+            return;
+        }
+        self.holds_modules = on;
+        let shown = self.panel_shown();
+        let want = if self.account_rail {
+            self.wanted_panel()
+        } else {
+            shown.clone()
+        };
+        if want != shown {
+            self.set_panel_shown(want);
+            self.rebuild(widgets, sender);
+        } else if on && (shown.is_some() || self.contacts_view) {
+            self.rebuild(widgets, sender);
+        }
+    }
+
+    /// The panel the view asks for, when this instance can show it.
+    fn wanted_panel(&self) -> Option<Sel> {
+        [Sel::Calendar, Sel::Attachments]
+            .into_iter()
+            .find(|sel| self.selected == *sel && self.panel_of(sel).is_some())
+    }
+
     /// After every message: swap the sidebar to the calendar's or the
     /// gallery's panel when the view moved into one, and back to the mail
     /// when it moved out.
@@ -64,9 +106,7 @@ impl Sidebar {
         sender: &ComponentSender<Self>,
     ) {
         let shown = self.panel_shown();
-        let want = [Sel::Calendar, Sel::Attachments]
-            .into_iter()
-            .find(|sel| self.selected == *sel && self.panel_of(sel).is_some());
+        let want = self.wanted_panel();
         if shown == want {
             return;
         }
@@ -103,10 +143,14 @@ impl Sidebar {
         self.attachments_view = sel == Some(Sel::Attachments);
     }
 
-    /// A view's panel and its foot, when it has been handed one.
+    /// A view's panel and its foot, when it has been handed one. The
+    /// peek panel has the gallery's only while it holds them: closed, or
+    /// on a phone, where the gallery keeps its own footer, it lists the
+    /// mail. The docked sidebar keeps its view under the open peek.
     pub(super) fn panel_of(&self, sel: &Sel) -> Option<(&gtk::Widget, Option<&gtk::Widget>)> {
         match sel {
             Sel::Calendar => Some((self.calendar_list.as_ref()?, self.calendar_foot.as_ref())),
+            Sel::Attachments if self.mirror && !self.holds_modules => None,
             Sel::Attachments => Some((
                 self.attachments_panel.as_ref()?,
                 self.attachments_foot.as_ref(),
@@ -130,6 +174,11 @@ impl Sidebar {
         let Some((panel, foot)) = self.panel_of(&sel) else {
             return;
         };
+        // The gallery's controls stay where they are while the other
+        // instance is the one on screen.
+        if sel == Sel::Attachments && !self.holds_modules {
+            return;
+        }
         for (w, into) in [(Some(panel), container), (foot, footer)] {
             let Some(w) = w else { continue };
             if let Some(parent) = w.parent().and_downcast::<gtk::Box>() {
@@ -195,6 +244,9 @@ impl Sidebar {
     /// of the row's unseen chevron `room`: the row takes no pointer, so
     /// neither would a button inside it.
     pub(super) fn lay_search_button(&self, sel: &Sel, list: &gtk::ListBox, room: &gtk::Widget) {
+        if !self.holds_modules {
+            return;
+        }
         let Some((_, button)) = self.module_search_buttons.iter().find(|(s, _)| s == sel) else {
             return;
         };

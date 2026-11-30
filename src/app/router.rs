@@ -103,6 +103,7 @@ impl AppModel {
             | AppMsg::ToggleAccountTags(..)) => self.on_sidebar(msg),
             msg @ (AppMsg::SidebarCollapsed(..)
             | AppMsg::AutoRail(..)
+            | AppMsg::TextScaleChanged
             | AppMsg::ToggleSidebar
             | AppMsg::SidebarPeekDismissed
             | AppMsg::SidebarHoverEnter) => self.on_sidebar_peek(msg),
