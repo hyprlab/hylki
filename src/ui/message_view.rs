@@ -10,6 +10,7 @@ mod bridge;
 mod card_drag;
 mod cards;
 mod chrome;
+mod code_banner;
 mod component;
 mod dark;
 mod document;

@@ -235,7 +235,8 @@ pub(super) fn attach_folder_context_menu(
         {
             // A container (`tree::container_ancestors`) is no folder the
             // server will act on: every entry here would be refused.
-            if containers.contains(&f.path) {
+            // Nor is the flagged-mail Starred row (`add_flag_starred`).
+            if containers.contains(&f.path) || f.path.is_empty() {
                 return;
             }
             let items = folder_menu_items(

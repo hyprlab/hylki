@@ -234,6 +234,9 @@ pub(crate) struct AppModel {
     /// The one account the unified view is narrowed to: an account's row
     /// under the unified Starred row, for one with no Starred folder (#482).
     pub(super) unified_account: Option<u32>,
+    /// The view narrowed to `unified_account` is its Starred, picked from
+    /// the account's own Starred row (#482).
+    pub(super) starred_own_row: bool,
     /// (account, folder) → that folder's latest messages, for the unified
     /// view's merge.
     pub(super) unified_slices: HashMap<(u32, u32), Vec<Message>>,
@@ -484,6 +487,9 @@ pub(crate) struct AppModel {
     pub(super) notification_content: bool,
     /// Which action buttons a new-mail notification carries (#244).
     pub(super) notification_buttons: config::NotificationButtons,
+    /// Verification codes in new mail: on or off, what a copy from the
+    /// notification does, and the senders left alone.
+    pub(super) verification_codes: config::VerificationCodes,
     /// Whether the sidebar's footer shows the "Attachments" row.
     pub(super) show_attachments: bool,
     /// Whether the sidebar's footer shows the "Calendar" row (#715).
@@ -636,14 +642,10 @@ pub(crate) struct AppModel {
     pub(super) reader_find_bottom: bool,
     /// Whether the sidebar offers the unified "All Inboxes" section at all.
     pub(super) show_unified_pref: bool,
+    /// Settings → Sidebar → Unified's own switch: off, no unified section.
+    pub(super) unified_enabled: bool,
     /// Whether the collapsed "All Inboxes" row wears its total-unread chip.
     pub(super) unified_chips: config::UnifiedChips,
-    /// Where the Filters, Tags and Favorites sections sit (Settings →
-    /// Sidebar), and how they are drawn.
-    pub(super) section_style: config::SectionStyle,
-    pub(super) filtered_placement: config::SectionPlacement,
-    pub(super) tags_placement: config::SectionPlacement,
-    pub(super) favorites_placement: config::SectionPlacement,
     /// Settings → Sidebar → Unified's switches for them: off, the section
     /// is out of the sidebar wherever it is placed.
     pub(super) favorites_enabled: bool,
@@ -659,8 +661,8 @@ pub(crate) struct AppModel {
     /// The main menu's "Show Accounts" check item, kept in step with the
     /// setting wherever it is changed.
     pub(super) show_accounts_action: gtk::gio::SimpleAction,
-    /// The account rail (Settings → Sidebar, main menu → Layout), and its
-    /// check item.
+    /// The account rail, and the check item of its opposite, Classic
+    /// Layout (Settings → Sidebar, main menu → Layout).
     pub(super) account_rail: bool,
     pub(super) account_rail_action: gtk::gio::SimpleAction,
     /// Focus Mode (main menu, Ctrl+Shift+F, Settings → Appearance): the

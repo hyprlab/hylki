@@ -245,11 +245,10 @@ pub(crate) struct ContactsPage {
     /// The search bar is shown: opened, or kept open by its setting.
     pub(super) search_open: bool,
     pub(super) search_pinned: bool,
-    /// The sidebar's place for the search, beside the account rail, and
-    /// the button on the sidebar's heading that opens it there.
+    /// The sidebar's place for the search, beside the account rail.
     pub(super) side_search: gtk::Box,
-    pub(super) side_search_btn: gtk::ToggleButton,
-    /// The search is the sidebar's: the header's button hides.
+    /// The search is the sidebar's, always shown: the header's button
+    /// hides.
     pub(super) search_in_sidebar: bool,
     /// When the bar last closed: the click on the search button that took
     /// focus from an empty search, and closed the bar, must not open it
@@ -522,25 +521,9 @@ impl ContactsPage {
         gtk::prelude::Cast::upcast(self.side_search.clone())
     }
 
-    /// The search's button for the sidebar's heading.
-    pub(crate) fn sidebar_search_button(&self) -> gtk::Widget {
-        gtk::prelude::Cast::upcast(self.side_search_btn.clone())
+    /// Whether the search stays shown: by its setting, or as the
+    /// sidebar's own field.
+    pub(super) fn search_fixed(&self) -> bool {
+        self.search_pinned || self.search_in_sidebar
     }
-}
-
-/// The search's button for the sidebar's heading beside the account rail.
-/// A click opens or closes the search as the header's button does; the
-/// page keeps it lit while the search shows.
-pub(super) fn side_search_button(
-    sender: &relm4::ComponentSender<ContactsPage>,
-) -> gtk::ToggleButton {
-    use gtk::prelude::*;
-    let b = gtk::ToggleButton::new();
-    b.set_icon_name("system-search-symbolic");
-    b.set_tooltip_text(Some(&crate::i18n::i18n("Search contacts (Ctrl+F)")));
-    let s = sender.input_sender().clone();
-    b.connect_clicked(move |_| {
-        let _ = s.send(ContactsPageInput::FocusSearch);
-    });
-    b
 }

@@ -78,22 +78,6 @@ msgid "About"
 msgstr "Névjegy"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Megjegyzés a oldalsáv layout"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Fiók engedélyezése"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Védelem jelszóval"
 
@@ -304,8 +288,8 @@ msgid "Quit"
 msgstr "Kilépés"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Fiók"
+msgid "Classic Layout"
+msgstr "Klasszikus"
 
 msgid "Show Accounts"
 msgstr "Fiókok megjelenítése"
@@ -1041,9 +1025,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Mappa áthelyezése"
 
-msgid "Attachments"
-msgstr "Mellékletek"
-
 msgid "Toggle sidebar"
 msgstr "Oldalsáv ki/bekapcsolása"
 
@@ -1239,9 +1220,11 @@ msgstr "Keresési szűrők"
 msgid "Dates"
 msgstr ""
 
+msgctxt "time range"
 msgid "From"
 msgstr "Feladó"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Címzett"
 
@@ -1406,6 +1389,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr ""
+
+msgid "Attachments"
+msgstr "Mellékletek"
 
 #, fuzzy
 msgid "Preview the highlighted attachment"
@@ -2323,6 +2309,15 @@ msgstr[1] "{n} olvasatlan üzenet"
 
 msgid "New message"
 msgstr "Új üzenet"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Hivatkozás másolása"
 
 msgid "Message ready to send"
 msgstr "Az üzenet elküldésre kész"
@@ -3823,10 +3818,6 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr "Mappák melyekből lekérhető"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Nincsenek mellékletek"
-
 msgid "File"
 msgstr ""
 
@@ -5120,11 +5111,29 @@ msgstr "jelszóval védett"
 msgid "Offer this account in the composer"
 msgstr "Ajánld fel ezt a fiókot a programnak "
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Értesítések"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Kapcsolat ellenőrzése…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Másolva"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr ""
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
+
+msgid "To"
+msgstr "Címzett"
 
 msgid "Cc"
 msgstr "Másolat (Cc)"
@@ -5629,6 +5638,9 @@ msgstr "Feladó, címzett és tárgy megjelenítése"
 
 msgid "Download password for {name}: {password}"
 msgstr "Letöltési jelszó ehhez: {name}: {password}"
+
+msgid "From"
+msgstr "Feladó"
 
 msgid "Reply-To"
 msgstr "Válaszcím"
@@ -6257,10 +6269,6 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Bal oldali csoport"
 
-#, fuzzy
-msgid "Search contacts (Ctrl+F)"
-msgstr "Névjegyek keresése"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6341,6 +6349,10 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
 msgstr ""
+
+#, fuzzy
+msgid "Search contacts (Ctrl+F)"
+msgstr "Névjegyek keresése"
 
 msgid "Edit contact"
 msgstr "Névjegy szerkesztése"
@@ -6729,6 +6741,15 @@ msgstr "Nincs kiválasztott piszkozat"
 msgid "No message selected"
 msgstr "Nincs kijelölt üzenet"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Másolva"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -7000,9 +7021,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Másolva"
 
 msgid "Trust This Key?"
 msgstr "Megbízik ebben a kulcsban?"
@@ -7702,20 +7720,6 @@ msgstr "Szó hozzáadása"
 msgid "Software"
 msgstr ""
 
-#, fuzzy
-msgid "Unified style"
-msgstr "Egységes"
-
-#, fuzzy
-msgid "Tree style"
-msgstr "Műveletek"
-
-msgid "Above the accounts"
-msgstr "A fiókok felett"
-
-msgid "Below the accounts"
-msgstr "A fiókok alatt"
-
 msgid "All Inboxes"
 msgstr "Összes beérkezett"
 
@@ -8207,6 +8211,31 @@ msgid "Up to three buttons on a notification about one message."
 msgstr "Egy üzenetről szóló értesítésen legfeljebb három gomb jelenhet meg."
 
 #, fuzzy
+msgid "Verification Codes"
+msgstr "Értesítések"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Kétlépcsős (2FA) azonosítási kód, ha a fiók használ ilyet"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Ezen a számítógépen"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Mentés PDF-ként"
+
+msgid "Mark as read"
+msgstr "Megjelölés olvasottként"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+#, fuzzy
 msgid "Show sender avatars"
 msgstr "A feladók avatárjai"
 
@@ -8355,8 +8384,8 @@ msgid "Encrypt"
 msgstr "Titkosítva"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Ikonok sora"
+msgid "Classic layout"
+msgstr "Klasszikus"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8411,25 +8440,15 @@ msgstr ""
 msgid "Shown only with more than one account."
 msgstr "Csak ezt a fiókot mutasd"
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Az összevont részben"
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
-
-#, fuzzy
-msgid "Section style"
-msgstr "Műveletek"
-
-#, fuzzy
-msgid "Favorites placement"
-msgstr "A szűrők elhelyezése"
-
-msgid "Filters placement"
-msgstr "A szűrők elhelyezése"
-
-msgid "Tags placement"
-msgstr "Címkék elhelyezése"
 
 msgid "Footer"
 msgstr ""
@@ -8450,9 +8469,6 @@ msgid "Fold up expanded items"
 msgstr "A kibontott elemek összecsukása"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -8694,6 +8710,10 @@ msgstr "Hivatkozás Beszúrása"
 
 msgid "Insert"
 msgstr "Beszúrás"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Szűrők megjelenítése vagy elrejtése"
 
 msgid "Show or hide folders"
 msgstr "Mappák megjelenítése vagy elrejtése"
@@ -10201,9 +10221,6 @@ msgstr "Hozzáadott szavak"
 msgid "Applies after app restarts."
 msgstr ""
 
-msgid "Mark as read"
-msgstr "Megjelölés olvasottként"
-
 #, fuzzy
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
@@ -10626,6 +10643,58 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Fiók"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Ikonok sora"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Megjegyzés a oldalsáv layout"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Fiók engedélyezése"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Nincsenek mellékletek"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Elmenti az üzenetet?"
+
+#, fuzzy
+#~ msgid "Unified style"
+#~ msgstr "Egységes"
+
+#, fuzzy
+#~ msgid "Tree style"
+#~ msgstr "Műveletek"
+
+#~ msgid "Above the accounts"
+#~ msgstr "A fiókok felett"
+
+#~ msgid "Below the accounts"
+#~ msgstr "A fiókok alatt"
+
+#, fuzzy
+#~ msgid "Section style"
+#~ msgstr "Műveletek"
+
+#, fuzzy
+#~ msgid "Favorites placement"
+#~ msgstr "A szűrők elhelyezése"
+
+#~ msgid "Filters placement"
+#~ msgstr "A szűrők elhelyezése"
+
+#~ msgid "Tags placement"
+#~ msgstr "Címkék elhelyezése"
+
+#, fuzzy
 #~ msgid "All Address Books"
 #~ msgstr "Címjegyzék"
 
@@ -10753,10 +10822,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} db üzenet"
-
-#, fuzzy
-#~ msgid "Those in the unified section."
-#~ msgstr "Az összevont részben"
 
 #~ msgid "That key was imported before."
 #~ msgstr "Ezt a kulcsot korábban már importálták."
@@ -12052,9 +12117,6 @@ msgstr "Hyprlab"
 #~ "helyesírás-ellenőrzőnek megtanított szavakat. A jelszavak és a "
 #~ "bejelentkezési adatok a rendszer kulcstárában maradnak, és soha nem "
 #~ "kerülnek exportálásra; az OpenPGP-kulcsok pedig a GnuPG-ben maradnak."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Szűrők megjelenítése vagy elrejtése"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

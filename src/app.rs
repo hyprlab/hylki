@@ -224,10 +224,10 @@ impl SimpleComponent for AppModel {
                     set_collapsed: true,
                     set_show_sidebar: false,
                     // Pixels, as the account rail's strip is (see
-                    // `AppModel::sidebar_width_bounds`).
+                    // `AppModel::sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
-                    set_min_sidebar_width: 280.0,
-                    set_max_sidebar_width: 280.0,
+                    set_min_sidebar_width: 236.0,
+                    set_max_sidebar_width: 236.0,
                     // No edge-swipe to open: it would fight the message
                     // list's own swipe actions.
                     set_enable_show_gesture: false,
@@ -278,13 +278,11 @@ impl SimpleComponent for AppModel {
                     set_content = &adw::OverlaySplitView {
                     set_vexpand: true,
                     // Pixels: the collapsed sidebar is exactly the strip's
-                    // width at any text size (see `sidebar_width_bounds`).
+                    // width at any text size. One width, whatever the
+                    // window's (see `sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
-                    set_max_sidebar_width: 280.0,
-                    // Low enough (with the panes' own minimums) that the whole
-                    // window fits half of a 1920px screen — see READER_MIN_WIDTH.
-                    set_min_sidebar_width: 180.0,
-                    set_sidebar_width_fraction: 0.2,
+                    set_min_sidebar_width: 236.0,
+                    set_max_sidebar_width: 236.0,
 
                     #[wrap(Some)]
                     set_sidebar = &adw::ToolbarView {
@@ -941,7 +939,6 @@ impl SimpleComponent for AppModel {
         );
         let mut model = AppModel::new(&root, &sender, boot, children, main_menu);
         model.prime_and_connect(&sender);
-        model.offer_account_rail_notice(&sender);
         schedule_download_prune();
         text_search::prepare_text_search();
         model.withdraw_stale_notifications();

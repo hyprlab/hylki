@@ -1,0 +1,252 @@
+//! The ring around the account rail's Inboxes button, in its accounts'
+//! colors. Under the pointer it turns and glows in those colors, both
+//! easing in and out rather than starting or stopping at once.
+//!
+//! The rail is built anew on every pick, so where the ring is lives
+//! outside the widget (`MOTION`): a new ring starts where the last one
+//! was, still and turned as it was left, or still easing out.
+
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+
+use gtk::prelude::*;
+
+/// The ring's width, and its gap from the disc: an account circle's
+/// (see `load_account_css`).
+const RING_WIDTH: f64 = 2.0;
+const RING_GAP: i32 = 1;
+/// How far the glow reaches past the ring. The drawing area is this much
+/// larger than the button on every side, so the glow is not cut off.
+const GLOW: i32 = 7;
+/// The glow is this many faint layers, each reaching a little further
+/// than the last: their sum fades smoothly outward, where a few wide ones
+/// showed as bands.
+const GLOW_LAYERS: usize = 14;
+/// The first layer's strength at full hover; the rest fade from it.
+const GLOW_STRENGTH: f64 = 0.11;
+/// A full turn's time at full speed, and the time hover takes to come on
+/// or go, in seconds.
+const TURN_SECS: f64 = 2.4;
+const EASE_SECS: f64 = 0.45;
+
+/// Where the ring's animation is: the hover level from 0 to 1, whether
+/// the pointer is on it, how far it has turned, and the frame it was last
+/// moved on. Every ring the rail builds shares it, and only the first
+/// tick of a frame moves it, however many rings are ticking.
+#[derive(Default)]
+struct Motion {
+    level: Cell<f64>,
+    hovered: Cell<bool>,
+    angle: Cell<f64>,
+    last_frame: Cell<Option<i64>>,
+}
+
+impl Motion {
+    /// The hover level eased at both ends, for the speed and the glow.
+    fn eased(&self) -> f64 {
+        let t = self.level.get();
+        t * t * (3.0 - 2.0 * t)
+    }
+
+    /// Move to the frame at `now`: the level a step toward the hover, the
+    /// ring turned at the speed it gives. Nothing moves on a frame already
+    /// counted, nor on the first after a pause (a rest, or no ring on
+    /// screen), which would jump by the whole pause.
+    fn advance(&self, now: i64) {
+        let Some(then) = self.last_frame.replace(Some(now)) else {
+            return;
+        };
+        let dt = (now - then) as f64 / 1_000_000.0;
+        if dt <= 0.0 || dt > 0.1 {
+            return;
+        }
+        let target = if self.hovered.get() { 1.0 } else { 0.0 };
+        let step = dt / EASE_SECS;
+        let level = self.level.get();
+        self.level.set(if target > level {
+            (level + step).min(target)
+        } else {
+            (level - step).max(target)
+        });
+        let turn = std::f64::consts::TAU / TURN_SECS * self.eased() * dt;
+        self.angle.set((self.angle.get() + turn) % std::f64::consts::TAU);
+    }
+
+    /// Whether there is nothing left to animate.
+    fn at_rest(&self) -> bool {
+        self.level.get() == 0.0 && !self.hovered.get()
+    }
+}
+
+thread_local! {
+    static MOTION: Motion = Motion::default();
+}
+
+/// A ring's own frame callback, while it is animating.
+type Tick = Rc<RefCell<Option<gtk::TickCallbackId>>>;
+
+/// `circle` in a ring whose colors blend from one of `colors` to the next
+/// around it, the first at the top. It takes no room of its own, as an
+/// account circle's ring takes none (`.rail-unified-ring`'s margin gives
+/// back what the ring adds).
+pub(super) fn ringed(circle: &gtk::Box, colors: &[&str]) -> gtk::Widget {
+    let colors: Vec<gtk::gdk::RGBA> = colors
+        .iter()
+        .filter_map(|c| gtk::gdk::RGBA::parse(*c).ok())
+        .collect();
+    if colors.is_empty() {
+        return circle.clone().upcast();
+    }
+    let out = RING_GAP + RING_WIDTH as i32;
+    circle.set_margin_start(out);
+    circle.set_margin_end(out);
+    circle.set_margin_top(out);
+    circle.set_margin_bottom(out);
+    let ring = gtk::DrawingArea::new();
+    ring.set_can_target(false);
+    ring.set_draw_func(move |_, cr, w, h| {
+        let (angle, glow) = MOTION.with(|m| (m.angle.get(), m.eased()));
+        draw_ring(cr, w, h, &colors, angle, glow);
+    });
+    let overlay = gtk::Overlay::new();
+    overlay.add_css_class("rail-unified-ring");
+    overlay.set_halign(gtk::Align::Center);
+    overlay.set_valign(gtk::Align::Center);
+    overlay.set_child(Some(circle));
+    overlay.add_overlay(&ring);
+    // The ring's area spills past the button by the glow's reach; the
+    // button's own size, and the unread badge placed on it, stay as they
+    // were.
+    overlay.connect_get_child_position(|o, _| {
+        Some(gtk::gdk::Rectangle::new(
+            -GLOW,
+            -GLOW,
+            o.width() + 2 * GLOW,
+            o.height() + 2 * GLOW,
+        ))
+    });
+    let tick: Tick = Rc::default();
+    let hover = gtk::EventControllerMotion::new();
+    let (t, r) = (tick.clone(), ring.clone());
+    hover.connect_enter(move |_, _, _| set_hovered(&t, &r, true));
+    let (t, r) = (tick.clone(), ring.clone());
+    hover.connect_leave(move |_| set_hovered(&t, &r, false));
+    overlay.add_controller(hover);
+    // Built while the last ring was still easing out (the click that
+    // rebuilt the rail was on another circle): this one carries it on.
+    // The pointer is not on a ring just built; one that is gets an enter.
+    MOTION.with(|m| m.hovered.set(false));
+    if !MOTION.with(Motion::at_rest) {
+        start_tick(&tick, &ring);
+    }
+    overlay.upcast()
+}
+
+/// The pointer came onto the button or left it: the ring eases toward
+/// turning and glowing, or back to rest, a frame at a time.
+fn set_hovered(tick: &Tick, ring: &gtk::DrawingArea, on: bool) {
+    MOTION.with(|m| m.hovered.set(on));
+    // With the desktop's animations off, the glow comes and goes at once
+    // and the ring stays still.
+    if !animations_on(ring) {
+        MOTION.with(|m| m.level.set(if on { 1.0 } else { 0.0 }));
+        ring.queue_draw();
+        return;
+    }
+    start_tick(tick, ring);
+}
+
+/// Animate `ring` a frame at a time until the shared motion is at rest.
+fn start_tick(tick: &Tick, ring: &gtk::DrawingArea) {
+    if tick.borrow().is_some() {
+        return;
+    }
+    let t = tick.clone();
+    let id = ring.add_tick_callback(move |ring, clock| {
+        let done = MOTION.with(|m| {
+            m.advance(clock.frame_time());
+            m.at_rest()
+        });
+        ring.queue_draw();
+        if done {
+            t.borrow_mut().take();
+            gtk::glib::ControlFlow::Break
+        } else {
+            gtk::glib::ControlFlow::Continue
+        }
+    });
+    *tick.borrow_mut() = Some(id);
+}
+
+fn animations_on(w: &impl IsA<gtk::Widget>) -> bool {
+    w.settings().is_gtk_enable_animations()
+}
+
+/// The ring in the box `w` by `h`, `GLOW` in from its edges: short arcs,
+/// each in the color its angle falls on between two of `colors`, the last
+/// blending back into the first, turned by `angle`. At a `glow` above 0,
+/// wider and fainter arcs of the same colors spread outward from it.
+fn draw_ring(
+    cr: &gtk::cairo::Context,
+    w: i32,
+    h: i32,
+    colors: &[gtk::gdk::RGBA],
+    angle: f64,
+    glow: f64,
+) {
+    let (cx, cy) = (w as f64 / 2.0, h as f64 / 2.0);
+    let r = cx.min(cy) - f64::from(GLOW) - RING_WIDTH / 2.0;
+    if glow > 0.0 {
+        // Outside in, each layer's inner edge on the ring's, so the glow
+        // spreads away from the disc rather than over it.
+        for i in (0..GLOW_LAYERS).rev() {
+            let k = (i + 1) as f64 / GLOW_LAYERS as f64;
+            let reach = f64::from(GLOW) * k;
+            let strength = GLOW_STRENGTH * (1.0 - k + 1.0 / GLOW_LAYERS as f64).powf(1.5);
+            let width = RING_WIDTH + reach;
+            stroke_gradient(cr, cx, cy, r + reach / 2.0, width, colors, angle, strength * glow, 72);
+        }
+    }
+    stroke_gradient(cr, cx, cy, r, RING_WIDTH, colors, angle, 1.0, 180);
+}
+
+/// One circle of radius `r` and line `width` in the blended `colors`,
+/// turned by `angle`, at `alpha` of their own opacity.
+#[allow(clippy::too_many_arguments)]
+fn stroke_gradient(
+    cr: &gtk::cairo::Context,
+    cx: f64,
+    cy: f64,
+    r: f64,
+    width: f64,
+    colors: &[gtk::gdk::RGBA],
+    angle: f64,
+    alpha: f64,
+    steps: usize,
+) {
+    use std::f64::consts::{FRAC_PI_2, TAU};
+    cr.set_line_width(width);
+    let n = colors.len();
+    let steps = if n == 1 { 1 } else { steps };
+    for i in 0..steps {
+        let t = i as f64 / steps as f64;
+        let pos = t * n as f64;
+        let (a, b) = (colors[pos as usize % n], colors[(pos as usize + 1) % n]);
+        let f = pos.fract() as f32;
+        let mix = |x: f32, y: f32| f64::from(x + (y - x) * f);
+        cr.set_source_rgba(
+            mix(a.red(), b.red()),
+            mix(a.green(), b.green()),
+            mix(a.blue(), b.blue()),
+            mix(a.alpha(), b.alpha()) * alpha,
+        );
+        // A solid ring runs a hair over each step, so no seam shows; a
+        // faint one would show the overlap darker instead.
+        let over = if alpha >= 1.0 { 0.01 } else { 0.0 };
+        let start = -FRAC_PI_2 + angle + t * TAU;
+        let end = start + TAU / steps as f64 + over;
+        cr.new_sub_path();
+        cr.arc(cx, cy, r, start, end);
+        let _ = cr.stroke();
+    }
+}

@@ -38,8 +38,7 @@ mod system;
 use chips::{ColumnEditor, ToolbarEditor};
 pub(crate) use choices::language_choices;
 use choices::{
-    files_action_index, files_large_index, link_browser_index, placement_from_index,
-    placement_index, sound_index, sound_labels, APP_THEMES, CLOCK_STYLES, DATE_STYLES,
+    files_action_index, files_large_index, link_browser_index, sound_index, sound_labels, APP_THEMES, CLOCK_STYLES, DATE_STYLES,
     FETCH_INTERVALS, KEEP_DOWNLOADS_DAYS, LAUNCHER_BADGES, MESSAGE_THEMES, RENDERERS, TRAY_ICONS,
 };
 use hover_editor::HoverEditor;
@@ -87,6 +86,10 @@ pub(crate) struct Preferences {
     /// The custom sound file, a copy in the data directory.
     custom_sound: Option<std::path::PathBuf>,
     show_unified: bool,
+    /// The Unified group's own switch, and whether there is more than one
+    /// account for it: either off greys the group's rows out.
+    unified_enabled: bool,
+    unified_available: bool,
     /// The unified Starred / Sent / Drafts switches, kept whole so each
     /// toggle can hand the app the full set.
     unified_kinds: crate::config::UnifiedKinds,
@@ -456,6 +459,8 @@ impl Component for Preferences {
             columns_group: None,
             list_single_possible: init.list_layout != crate::config::ListLayout::Cards,
             show_unified: init.show_unified,
+            unified_enabled: init.unified_enabled,
+            unified_available: init.unified_available,
             unified_kinds: init.unified_kinds,
             unified_chips: init.unified_chips,
             print_options: init.print_options,
@@ -653,6 +658,12 @@ impl Component for Preferences {
             PrefInput::ToggleSoundFocused(on) => self.on_toggle_sound_focused(on),
             PrefInput::ChangeSound(index) => self.on_change_sound(index, sender),
             PrefInput::ToggleShowUnified(on) => self.on_toggle_show_unified(on, sender),
+            PrefInput::ToggleUnifiedEnabled(on) => {
+                if self.unified_enabled != on {
+                    self.unified_enabled = on;
+                    let _ = sender.output(PrefOutput::SetUnifiedEnabled(on));
+                }
+            }
             PrefInput::TogglePrintPageNumbers(on) => {
                 self.set_print_option(|s| &mut s.page_numbers, on, sender)
             }
@@ -729,15 +740,8 @@ impl Component for Preferences {
             PrefInput::SetShowAccountsAllowed(on) => {
                 self.show_accounts_allowed = on;
             }
-            PrefInput::ChangeSectionStyle(idx) => self.on_change_section_style(idx, sender),
-            PrefInput::ChangeFilteredPlacement(idx) => {
-                let _ = sender.output(PrefOutput::SetFilteredPlacement(placement_from_index(idx)));
-            }
-            PrefInput::ChangeTagsPlacement(idx) => {
-                let _ = sender.output(PrefOutput::SetTagsPlacement(placement_from_index(idx)));
-            }
-            PrefInput::ChangeFavoritesPlacement(idx) => {
-                let _ = sender.output(PrefOutput::SetFavoritesPlacement(placement_from_index(idx)));
+            PrefInput::SetUnifiedAvailable(on) => {
+                self.unified_available = on;
             }
             PrefInput::ChangeStartView(idx) => self.on_change_start_view(idx, sender),
             PrefInput::ChangeFolderSort(idx) => self.on_change_folder_sort(idx, sender),

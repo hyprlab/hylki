@@ -62,8 +62,7 @@ impl Component for ContactsPage {
                     add_css_class: "flat",
                     #[wrap(Some)]
                     set_title_widget = &gtk::Label {
-                        set_label: &i18n("Contacts"),
-                        add_css_class: "pane-title",
+                        set_label: "",
                     },
                     pack_start = &gtk::Button {
                         set_icon_name: "sidebar-show-symbolic",
@@ -208,12 +207,12 @@ impl Component for ContactsPage {
 
                         // The search, shown by the header's search button:
                         // the message list's search bar. Beside the account
-                        // rail it slides down under the sidebar's heading.
+                        // rail it is the top of the sidebar, always shown.
                         #[name = "search_revealer"]
                         gtk::Revealer {
                             set_transition_type: gtk::RevealerTransitionType::SlideDown,
                             #[watch]
-                            set_reveal_child: model.search_open || model.search_pinned,
+                            set_reveal_child: model.search_open || model.search_fixed(),
 
                             gtk::Box {
                                 set_spacing: 6,
@@ -291,8 +290,7 @@ impl Component for ContactsPage {
                         },
                         #[wrap(Some)]
                         set_title_widget = &gtk::Label {
-                            set_label: &i18n("Contacts"),
-                            add_css_class: "pane-title",
+                            set_label: "",
                         },
                     },
 
@@ -340,7 +338,6 @@ impl Component for ContactsPage {
             search_open: false,
             search_pinned: false,
             side_search: gtk::Box::new(gtk::Orientation::Vertical, 0),
-            side_search_btn: types::side_search_button(&sender),
             search_in_sidebar: false,
             search_closed_at: None,
             selected: None,
@@ -486,6 +483,11 @@ impl Component for ContactsPage {
                     from.remove(r);
                     to.prepend(r);
                 }
+                // Back in the list's pane, a search still narrowing stays
+                // open.
+                if !on && !self.query.is_empty() {
+                    self.search_open = true;
+                }
                 Flow::Continue(())
             }
             ContactsPageInput::SetFilter(filter, on) => {
@@ -579,9 +581,6 @@ impl Component for ContactsPage {
                 self.on_delete_confirmed(widgets, sender.clone(), keys)
             }
         };
-        // The heading's button stays lit while the search shows.
-        self.side_search_btn
-            .set_active(self.search_open || self.search_pinned);
         if flow.is_continue() {
             // Overriding `update_with_view` replaces the generated body that ran
             // `update_view` after every message; without this the `#[watch]`

@@ -95,16 +95,12 @@ impl Sidebar {
             chev_btn.connect_clicked(move |_| {
                 let _ = cs.send(toggle_msg(row_kind));
             });
-            // The tree style (Settings → Sidebar → Sections): the caret
-            // takes the icon's place, centred on the icon column above,
-            // and the row has no chevron at its end.
             // A row always open has no chevron to show.
             let fixed = self.row_fixed_open(row_kind);
-            let tree = self.as_heading(row_kind) && !fixed;
-            row.add_css_class(match (self.chevrons_left, tree) {
-                (true, _) => "chev-left",
-                (false, false) => "chev-right",
-                (false, true) => "tree-head",
+            row.add_css_class(if self.chevrons_left {
+                "chev-left"
+            } else {
+                "chev-right"
             });
             pin_icon_size(&img);
             // Centers this 16px icon on the avatar circles below it (rather
@@ -116,16 +112,8 @@ impl Sidebar {
             } else {
                 0
             };
-            if tree {
-                // The 24px button around the 16px glyph overhangs it 4px a
-                // side, taken back in styles.css (`.tree-caret`).
-                chev_btn.add_css_class("tree-caret");
-                chev_btn.set_margin_start(icon_inset);
-                hbox.append(&chev_btn);
-            } else {
-                img.set_margin_start(icon_inset);
-                hbox.append(&img);
-            }
+            img.set_margin_start(icon_inset);
+            hbox.append(&img);
             let label = gtk::Label::new(Some(&title));
             label.set_halign(gtk::Align::Start);
             label.set_hexpand(true);
@@ -155,9 +143,7 @@ impl Sidebar {
             b.set_visible(show_chip);
             hbox.append(&b);
             badge = b;
-            if tree {
-                // The caret leads already.
-            } else if fixed {
+            if fixed {
                 // Unseen, it still gives the row its usual height.
                 chev_btn.set_opacity(0.0);
                 chev_btn.set_can_target(false);
@@ -195,8 +181,8 @@ impl Sidebar {
 
         let s = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        list.connect_row_selected(move |list, row| {
+            if quiet.get() || super::picks::stray_focus(list, row) {
                 return;
             }
             if row.is_some() {
@@ -460,8 +446,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        list.connect_row_selected(move |list, row| {
+            if quiet.get() || super::picks::stray_focus(list, row) {
                 return;
             }
             if let Some(row) = row {
@@ -556,8 +542,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -679,8 +665,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -752,8 +738,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -811,8 +797,8 @@ impl Sidebar {
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
         let rows = self.tree_rows.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             let Some(row) = row else { return };
@@ -863,8 +849,8 @@ impl Sidebar {
             .insert(Slot::Unified, row_badges.clone());
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -925,8 +911,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {

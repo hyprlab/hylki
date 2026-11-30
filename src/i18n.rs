@@ -9,6 +9,9 @@
 //! regenerates the template (`po/hylki.pot`) from the source; translators
 //! only ever touch `po/<lang>.po`.
 //!
+//! A word that translates differently by where it is used goes through
+//! [`i18n_c`] with a context, which translators see as `msgctxt`.
+//!
 //! Placeholders are named: `i18n_f("Marked {n} messages", &[("n", &n)])`,
 //! so a translation can reorder them. Plurals go through `ni18n`, which
 //! picks the right form for the language rather than an English `s`.
@@ -143,6 +146,13 @@ fn has_catalogue(dir: &Path) -> bool {
 /// The translation of `s`, or `s` itself.
 pub(crate) fn i18n(s: &str) -> String {
     gettextrs::gettext(s)
+}
+
+/// The translation of `s` in `context`, for a word whose translation
+/// depends on where it is used: German says "An" for a recipient's "To"
+/// but "Bis" for the end of a time span (#734).
+pub(crate) fn i18n_c(context: &str, s: &str) -> String {
+    gettextrs::pgettext(context, s)
 }
 
 /// The plural-aware translation: `singular` or `plural` in English, the

@@ -76,22 +76,6 @@ msgid "About"
 msgstr "Quant a"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Recorda la disposició de la barra lateral"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Disposició"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Introdueix la contrasenya."
 
@@ -302,8 +286,8 @@ msgid "Quit"
 msgstr "Surt"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Compte"
+msgid "Classic Layout"
+msgstr "Clàssic"
 
 msgid "Show Accounts"
 msgstr "Mostra els comptes"
@@ -1031,9 +1015,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Mou la carpeta"
 
-msgid "Attachments"
-msgstr "Adjunts"
-
 msgid "Toggle sidebar"
 msgstr "Mostra o amaga la barra lateral"
 
@@ -1225,9 +1206,11 @@ msgstr "Esborra els filtres"
 msgid "Dates"
 msgstr "Data"
 
+msgctxt "time range"
 msgid "From"
 msgstr "De"
 
+msgctxt "time range"
 msgid "To"
 msgstr "A"
 
@@ -1388,6 +1371,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Negreta, cursiva, subratllat"
+
+msgid "Attachments"
+msgstr "Adjunts"
 
 msgid "Preview the highlighted attachment"
 msgstr "Previsualitza l'adjunt ressaltat"
@@ -2254,6 +2240,15 @@ msgstr[1] "{n} missatges no llegits"
 
 msgid "New message"
 msgstr "Missatge nou"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Copia l'adreça de l'enllaç"
 
 msgid "Message ready to send"
 msgstr "Missatge a punt per enviar"
@@ -3727,10 +3722,6 @@ msgstr "Tipus"
 msgid "Folders to pull from"
 msgstr "Carpetes d'on extreure"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Té adjunts"
-
 msgid "File"
 msgstr "Fitxer"
 
@@ -5004,11 +4995,29 @@ msgstr "protegit amb contrasenya"
 msgid "Offer this account in the composer"
 msgstr "Ofereix aquest compte al redactor"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Notificacions"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "S'està comprovant la connexió…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Copiat"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Paleta d'ordres"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Escriu una acció, una carpeta o una etiqueta, o > per a només accions"
+
+msgid "To"
+msgstr "A"
 
 msgid "Cc"
 msgstr "Cc"
@@ -5491,6 +5500,9 @@ msgstr "Mostra De, A i Assumpte"
 
 msgid "Download password for {name}: {password}"
 msgstr "Contrasenya de descàrrega per a {name}: {password}"
+
+msgid "From"
+msgstr "De"
 
 msgid "Reply-To"
 msgstr "Respon a"
@@ -6110,9 +6122,6 @@ msgstr "Té empresa"
 msgid "Not in a Group"
 msgstr "No és en cap grup"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Cerca contactes (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6211,6 +6220,9 @@ msgstr ""
 "Afegeix un contacte amb el botó +, o importa fitxers vCard. Els contactes es "
 "conserven a la llibreta d'adreces pròpia de l'Hylki, i les llibretes "
 "d'adreces dels contactes del GNOME també es llisten aquí."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Cerca contactes (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Edita el contacte"
@@ -6585,6 +6597,15 @@ msgstr "No s'ha seleccionat cap esborrany"
 msgid "No message selected"
 msgstr "No s'ha seleccionat cap missatge"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Les accions de sobre de la llista s'apliquen a tots."
 
@@ -6851,9 +6872,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Copiat"
 
 msgid "Trust This Key?"
 msgstr "Confies en aquesta clau?"
@@ -7537,18 +7555,6 @@ msgstr "Afegeix una paraula"
 msgid "Software"
 msgstr "Programari"
 
-msgid "Unified style"
-msgstr "Estil unificat"
-
-msgid "Tree style"
-msgstr "Estil d'arbre"
-
-msgid "Above the accounts"
-msgstr "A sobre dels comptes"
-
-msgid "Below the accounts"
-msgstr "A sota dels comptes"
-
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
 
@@ -8020,6 +8026,31 @@ msgstr "Botons de notificació"
 msgid "Up to three buttons on a notification about one message."
 msgstr "Fins a tres botons en una notificació sobre un missatge."
 
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Notificacions"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Codi de verificació en dos passos (si s'utilitza)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Hylki, en aquest ordinador"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Desa com a PDF"
+
+msgid "Mark as read"
+msgstr "Marca com a llegit"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr "Mostra els avatars dels remitents"
 
@@ -8167,8 +8198,8 @@ msgid "Encrypt"
 msgstr "Xifrat"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Barra d'icones"
+msgid "Classic layout"
+msgstr "Clàssic"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8230,23 +8261,15 @@ msgstr "El recompte es torna gris un cop has mirat la carpeta."
 msgid "Shown only with more than one account."
 msgstr "Només es mostra amb més d'un compte."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Els de la secció unificada."
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Es mostren a les files unificades mentre estan replegades."
-
-msgid "Section style"
-msgstr "Estil de secció"
-
-msgid "Favorites placement"
-msgstr "Col·locació dels preferits"
-
-msgid "Filters placement"
-msgstr "Col·locació dels filtres"
-
-msgid "Tags placement"
-msgstr "Col·locació de les etiquetes"
 
 msgid "Footer"
 msgstr ""
@@ -8271,9 +8294,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Els elements de sota comencen replegats a la barra. Mantén premut per obrir-"
 "ne un."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8501,6 +8521,10 @@ msgstr "Insereix un enllaç"
 
 msgid "Insert"
 msgstr "Insereix"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mostra o amaga les carpetes"
 
 msgid "Show or hide folders"
 msgstr "Mostra o amaga les carpetes"
@@ -9973,9 +9997,6 @@ msgstr "Paraules afegides"
 msgid "Applies after app restarts."
 msgstr "S'aplica després d'un reinici."
 
-msgid "Mark as read"
-msgstr "Marca com a llegit"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
 
@@ -10387,6 +10408,60 @@ msgstr "La bústia d'entrada unificada en mode clar"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el "
+#~ "menú principal."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Compte"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Barra d'icones"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Recorda la disposició de la barra lateral"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Disposició"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Té adjunts"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Vols desar el missatge?"
+
+#~ msgid "Unified style"
+#~ msgstr "Estil unificat"
+
+#~ msgid "Tree style"
+#~ msgstr "Estil d'arbre"
+
+#~ msgid "Above the accounts"
+#~ msgstr "A sobre dels comptes"
+
+#~ msgid "Below the accounts"
+#~ msgstr "A sota dels comptes"
+
+#~ msgid "Section style"
+#~ msgstr "Estil de secció"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Col·locació dels preferits"
+
+#~ msgid "Filters placement"
+#~ msgstr "Col·locació dels filtres"
+
+#~ msgid "Tags placement"
+#~ msgstr "Col·locació de les etiquetes"
+
 #~ msgid "All Address Books"
 #~ msgstr "Totes les llibretes d'adreces"
 
@@ -10511,9 +10586,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} missatges"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Els de la secció unificada."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Aquesta clau ja s'havia importat abans."

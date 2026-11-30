@@ -76,23 +76,6 @@ msgstr "© 2026 Hyprlab"
 msgid "About"
 msgstr "Über"
 
-msgid "A New Sidebar Layout"
-msgstr "Neues Seitenleistenlayout"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-"Konten werden nun in einer Leiste neben der Seitenleiste angezeigt. Layouts "
-"können in »Hauptmenü → Layout → Kontoleiste« und in »Einstellungen → "
-"Seitenleiste« umgeschaltet werden."
-
-msgid "Use Old Layout"
-msgstr "Bisheriges Layout verwenden"
-
-msgid "Keep New Layout"
-msgstr "Beim neuen Layout bleiben"
-
 msgid "Could Not Save Your Password"
 msgstr "Passwort konnte nicht gespeichert werden"
 
@@ -306,8 +289,9 @@ msgstr "Nachricht drucken…"
 msgid "Quit"
 msgstr "Beenden"
 
-msgid "Account Rail"
-msgstr "Kontoleiste"
+#, fuzzy
+msgid "Classic Layout"
+msgstr "Klassisch"
 
 msgid "Show Accounts"
 msgstr "Konten anzeigen"
@@ -992,9 +976,6 @@ msgstr "Ein Ordner kann nicht in sich selbst verschoben werden."
 msgid "Move Folder"
 msgstr "Ordner verschieben"
 
-msgid "Attachments"
-msgstr "Anhänge"
-
 msgid "Toggle sidebar"
 msgstr "Seitenleiste ein- oder ausblenden"
 
@@ -1185,11 +1166,13 @@ msgstr "Filter zurücksetzen"
 msgid "Dates"
 msgstr "Datumsangaben"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Von"
 
+msgctxt "time range"
 msgid "To"
-msgstr "An"
+msgstr "Bis"
 
 msgid "Sort and filter messages"
 msgstr "Nachrichten sortieren und filtern"
@@ -1340,6 +1323,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Fett, kursiv, unterstrichen"
+
+msgid "Attachments"
+msgstr "Anhänge"
 
 msgid "Preview the highlighted attachment"
 msgstr "Vorschau des hervorgehobenen Anhangs anzeigen"
@@ -2188,6 +2174,14 @@ msgstr[1] "{n} ungelesene Nachrichten"
 
 msgid "New message"
 msgstr "Neue Nachricht"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr "Bestätigungscode: {code}"
+
+msgid "Copy Code"
+msgstr "Code kopieren"
 
 msgid "Message ready to send"
 msgstr "Nachricht bereit zum Versenden"
@@ -3636,9 +3630,6 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Ordner für Anhänge"
 
-msgid "Search Attachments"
-msgstr ""
-
 msgid "File"
 msgstr "Datei"
 
@@ -4838,11 +4829,28 @@ msgstr "Passwortgeschützt"
 msgid "Offer this account in the composer"
 msgstr "Dieses Konto im Verfassen-Fenster anbieten"
 
+msgid "Verification Code"
+msgstr "Bestätigungscode"
+
+msgid "Copying the code…"
+msgstr "Code wird kopiert…"
+
+msgid "Code copied"
+msgstr "Code kopiert"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+"Der Code konnte nicht kopiert werden. Markieren Sie ihn, um ihn von Hand zu "
+"kopieren."
+
 msgid "Command Palette"
 msgstr "Befehlspalette"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Aktion, Ordner oder Tag eingeben (oder > nur für Aktionen)"
+
+msgid "To"
+msgstr "An"
 
 msgid "Cc"
 msgstr "Cc"
@@ -5334,6 +5342,9 @@ msgstr "Von, An und Betreff anzeigen"
 
 msgid "Download password for {name}: {password}"
 msgstr "Download-Passwort für {name}: {password}"
+
+msgid "From"
+msgstr "Von"
 
 msgid "Reply-To"
 msgstr "Antwort an"
@@ -5935,9 +5946,6 @@ msgstr "Mit Unternehmen"
 msgid "Not in a Group"
 msgstr "In keiner Kontaktliste"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Kontakte durchsuchen (»Strg+F«)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6033,6 +6041,9 @@ msgstr ""
 "Kontakte über die Schaltfläche »+« hinzufügen oder vCard- bzw. CSV-Dateien "
 "importieren. Die Adressbücher von »GNOME Kontakte« werden hier ebenfalls "
 "aufgeführt."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Kontakte durchsuchen (»Strg+F«)"
 
 msgid "Edit contact"
 msgstr "Kontakt bearbeiten"
@@ -6383,6 +6394,15 @@ msgstr "Kein Entwurf ausgewählt"
 msgid "No message selected"
 msgstr "Keine Nachricht ausgewählt"
 
+msgid "Verification code:"
+msgstr "Bestätigungscode:"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Puts the code on the clipboard"
+msgstr "Legt den Code in die Zwischenablage"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Die Aktionen oberhalb der Liste gelten für alle Einträge."
 
@@ -6632,9 +6652,6 @@ msgstr "ignorieren"
 
 msgid "Sends nothing and stops asking"
 msgstr "Sendet keine Lesebestätigung und unterdrückt künftige Anfragen"
-
-msgid "Copied"
-msgstr "Kopiert"
 
 msgid "Trust This Key?"
 msgstr "Diesem Schlüssel vertrauen?"
@@ -7297,18 +7314,6 @@ msgstr "Wort hinzufügen"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Vereinte Ansicht"
-
-msgid "Tree style"
-msgstr "Baumstruktur-Stil"
-
-msgid "Above the accounts"
-msgstr "Über den Konten"
-
-msgid "Below the accounts"
-msgstr "Unterhalb der Konten"
-
 msgid "All Inboxes"
 msgstr "Alle Posteingänge"
 
@@ -7780,6 +7785,28 @@ msgid "Up to three buttons on a notification about one message."
 msgstr ""
 "Bis zu drei Schaltflächen bei einer Benachrichtigung über eine Nachricht."
 
+msgid "Verification Codes"
+msgstr "Bestätigungscodes"
+
+msgid "Recognize verification codes"
+msgstr "Bestätigungscodes erkennen"
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+"Die Mail wird auf diesem Rechner gelesen. Nichts wird irgendwohin gesendet."
+
+msgid "After copying from a notification"
+msgstr "Nach dem Kopieren aus einer Benachrichtigung"
+
+msgid "Leave as is"
+msgstr "Unverändert lassen"
+
+msgid "Mark as read"
+msgstr "Als gelesen markieren"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr "Absender ignorieren (Adressen oder Domains)"
+
 msgid "Show sender avatars"
 msgstr "Absender-Avatare anzeigen"
 
@@ -7927,8 +7954,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Verschlüsseln"
 
-msgid "Account rail"
-msgstr "Kontoleiste"
+#, fuzzy
+msgid "Classic layout"
+msgstr "Klassisch"
 
 msgid "Show accounts"
 msgstr "Konten anzeigen"
@@ -7987,23 +8015,15 @@ msgstr "Nach dem Öffnen des Ordners färbt sich die Anzahl grau."
 msgid "Shown only with more than one account."
 msgstr "Wird nur angezeigt, wenn mehr als ein Konto eingerichtet ist."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Im gemeinsamen Bereich"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Anzeige nur bei zurückgestellten Nachrichten"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Anzeige auf zusammengefassten Einträgen im eingeklappten Zustand."
-
-msgid "Section style"
-msgstr "Abschnittsstil"
-
-msgid "Favorites placement"
-msgstr "Platzierung der Favoriten"
-
-msgid "Filters placement"
-msgstr "Position der Filter"
-
-msgid "Tags placement"
-msgstr "Position der Tags"
 
 # Kontext prüfen
 msgid "Footer"
@@ -8028,9 +8048,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Die folgenden Einträge sind in der Leiste zu Beginn eingeklappt. Langes "
 "Drücken zum Öffnen."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8255,6 +8272,10 @@ msgstr "Link einfügen"
 
 msgid "Insert"
 msgstr "Einfügen"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Filter ein- oder ausblenden"
 
 msgid "Show or hide folders"
 msgstr "Ordner anzeigen oder ausblenden"
@@ -9694,9 +9715,6 @@ msgstr "Hinzugefügte Wörter"
 msgid "Applies after app restarts."
 msgstr "Wirksam nach einem Neustart der Anwendung."
 
-msgid "Mark as read"
-msgstr "Als gelesen markieren"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "Gespräche markieren jede Nachricht als gelesen, sobald sie im Sichtbereich "
@@ -10116,6 +10134,70 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
+#~ "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das "
+#~ "Hauptmenü."
+
+#~ msgid "Account Rail"
+#~ msgstr "Kontoleiste"
+
+#~ msgid "Account rail"
+#~ msgstr "Kontoleiste"
+
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Neues Seitenleistenlayout"
+
+#~ msgid ""
+#~ "Accounts now appear in a strip beside the sidebar. You can toggle layouts "
+#~ "in Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+#~ msgstr ""
+#~ "Konten werden nun in einer Leiste neben der Seitenleiste angezeigt. "
+#~ "Layouts können in »Hauptmenü → Layout → Kontoleiste« und in "
+#~ "»Einstellungen → Seitenleiste« umgeschaltet werden."
+
+#~ msgid "Use Old Layout"
+#~ msgstr "Bisheriges Layout verwenden"
+
+#~ msgid "Keep New Layout"
+#~ msgstr "Beim neuen Layout bleiben"
+
+#~ msgid ""
+#~ "A sign-in code in new mail can be copied from its notification, and from "
+#~ "a banner above the message."
+#~ msgstr ""
+#~ "Ein Anmeldecode in neuer Mail lässt sich aus ihrer Benachrichtigung "
+#~ "kopieren und aus einem Banner über der Nachricht."
+
+#~ msgid "Leave the Message"
+#~ msgstr "Nachricht belassen"
+
+#~ msgid "Unified style"
+#~ msgstr "Vereinte Ansicht"
+
+#~ msgid "Tree style"
+#~ msgstr "Baumstruktur-Stil"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Über den Konten"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Unterhalb der Konten"
+
+#~ msgid "Section style"
+#~ msgstr "Abschnittsstil"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Platzierung der Favoriten"
+
+#~ msgid "Filters placement"
+#~ msgstr "Position der Filter"
+
+#~ msgid "Tags placement"
+#~ msgstr "Position der Tags"
+
 #~ msgid "Contacts placement"
 #~ msgstr "Platzierung der Kontakte"
 
@@ -10224,9 +10306,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} Nachrichten"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Im gemeinsamen Bereich"
 
 #~ msgid "That key was imported before."
 #~ msgstr "Dieser Schlüssel wurde zuvor importiert."
@@ -10414,11 +10493,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Nachrichten in Threads gruppieren"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr ""
-#~ "Lokale Nachrichten werden nicht versendet; es sind keine Entwürfe "
-#~ "vorhanden."
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Kein Adressbuch verfügbar, um Kontakte hinzuzufügen"
@@ -11962,9 +12036,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Auswahl zwischen der Anzeige in einem gemeinsamen Bereich oder als Liste "
 #~ "oberhalb oder unterhalb der Konten."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Filter ein- oder ausblenden"
 
 #~ msgid "LDAP Directories"
 #~ msgstr "LDAP-Verzeichnisse"

@@ -95,16 +95,20 @@ fn follow_content_floor(
     widgets: &AppModelWidgets,
     phone: std::rc::Rc<std::cell::Cell<bool>>,
     breakpoint: adw::Breakpoint,
+    rail_breakpoint: adw::Breakpoint,
     sender: &ComponentSender<AppModel>,
 ) {
     use super::phone::{narrower_than, PHONE_HEIGHT, PHONE_WIDTH};
     let stack = widgets.content_stack.downgrade();
     let split = widgets.day_split.downgrade();
+    let peek = widgets.peek_split.downgrade();
     let floor = std::rc::Rc::new(std::cell::Cell::new(0));
+    let rail_floor = std::rc::Rc::new(std::cell::Cell::new(0));
     let float = std::rc::Rc::new(std::cell::Cell::new(false));
     let sender = sender.input_sender().clone();
     let fit = move |win: &adw::ApplicationWindow| {
-        let (Some(stack), Some(split)) = (stack.upgrade(), split.upgrade()) else {
+        let (Some(stack), Some(split), Some(peek)) = (stack.upgrade(), split.upgrade(), peek.upgrade())
+        else {
             return;
         };
         // Every page has a phone layout that fits PHONE_WIDTH (#728); one
@@ -121,6 +125,13 @@ fn follow_content_floor(
             let wide = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32 + panes;
             if floor.replace(wide) != wide {
                 breakpoint.set_condition(Some(&narrower_than(wide)));
+            }
+            // The sidebar keeps one width (the floating one's), so without
+            // room for it beside the panes' floor it goes to its rail
+            // rather than squeeze them.
+            let expanded = peek.max_sidebar_width().ceil() as i32 + panes;
+            if rail_floor.replace(expanded) != expanded {
+                rail_breakpoint.set_condition(Some(&narrower_than(expanded)));
             }
             // Not laid out yet: nothing to go by.
             if split.width() > 0 {
@@ -185,7 +196,9 @@ impl AppModel {
         save_geometry_on_change(root);
         // Below this width the sidebar drops to its icon rail automatically,
         // which leaves the list and the reader their room when the window is
-        // tiled to half of a 1920px screen. With a breakpoint present the window
+        // tiled to half of a 1920px screen. The width is a start: once laid
+        // out, it is the sidebar's beside the panes' floor (see
+        // follow_content_floor). With a breakpoint present the window
         // no longer derives its minimum size from its content, so it is given
         // one (see follow_content_floor).
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
@@ -209,8 +222,15 @@ impl AppModel {
         phone.connect_unapply(move |_| applied.set(false));
         root.add_breakpoint(narrow.clone());
         root.add_breakpoint(phone.clone());
-        let _ = self.phone.rail_breakpoint.set(narrow);
-        follow_content_floor(root, widgets, self.phone.applied.clone(), phone, sender);
+        let _ = self.phone.rail_breakpoint.set(narrow.clone());
+        follow_content_floor(
+            root,
+            widgets,
+            self.phone.applied.clone(),
+            phone,
+            narrow,
+            sender,
+        );
         {
             let s = sender.clone();
             let guard = self.peek_transition.clone();
@@ -302,11 +322,11 @@ impl AppModel {
             "app.day-panel",
             &["<Ctrl><Shift>d"],
         );
-        // Ctrl+Shift+L switches the account rail on and off (L for Layout,
-        // the menu it is in).
+        // Ctrl+Shift+L switches the classic layout on and off (L for
+        // Layout, the menu it is in).
         gtk::prelude::GtkApplicationExt::set_accels_for_action(
             &app,
-            "app.account-rail",
+            "app.classic-layout",
             &["<Ctrl><Shift>l"],
         );
         // Ctrl+Shift+F switches Focus Mode on and off.

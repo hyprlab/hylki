@@ -67,6 +67,7 @@ impl AppModel {
             | AppMsg::NotificationArchive { .. }
             | AppMsg::NotificationDelete { .. }
             | AppMsg::NotificationSpam { .. }
+            | AppMsg::NotificationCopiedCode { .. }
             | AppMsg::NotificationReply { .. }
             | AppMsg::NotificationForward { .. }
             | AppMsg::Status { .. }
@@ -89,7 +90,7 @@ impl AppModel {
             | AppMsg::GalleryLoad(..)
             | AppMsg::OpenAttachmentMessage { .. }) => self.on_gallery(msg),
             msg @ (AppMsg::UnifiedSelected(..)
-            | AppMsg::AccountStarredSelected(..)
+            | AppMsg::AccountStarredSelected { .. }
             | AppMsg::StandInView
             | AppMsg::FolderSelected { .. }) => self.on_navigation(msg, sender),
             msg @ (AppMsg::AccountFolded { .. }
@@ -459,14 +460,11 @@ impl AppModel {
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
+            | PrefOutput::SetUnifiedEnabled(..)
             | PrefOutput::SetUnifiedChips(..)
             | PrefOutput::SetUnifiedKinds(..)
             | PrefOutput::SetShowAccounts(..)
             | PrefOutput::SetAccountRail(..)
-            | PrefOutput::SetSectionStyle(..)
-            | PrefOutput::SetFilteredPlacement(..)
-            | PrefOutput::SetTagsPlacement(..)
-            | PrefOutput::SetFavoritesPlacement(..)
             | PrefOutput::SetFavoritesEnabled(..)
             | PrefOutput::SetFiltersEnabled(..)
             | PrefOutput::SetTagsEnabled(..)
@@ -494,6 +492,9 @@ impl AppModel {
             | PrefOutput::SetNotificationContent(..)
             | PrefOutput::SetNotifyReceipts(..)
             | PrefOutput::SetNotificationButtons(..)
+            | PrefOutput::SetCodesEnabled(..)
+            | PrefOutput::SetCodesAfterCopy(..)
+            | PrefOutput::SetCodesIgnored(..)
             | PrefOutput::SetRunInBackground(..)
             | PrefOutput::SetAutostart(..)
             | PrefOutput::SetTray(..)

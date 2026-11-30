@@ -79,7 +79,7 @@ impl Sidebar {
         }
     }
 
-    /// The sidebar while Contacts is open: Contacts and its books.
+    /// The sidebar while Contacts is open: its search and its books.
     pub(super) fn build_contacts_view(
         &mut self,
         container: &gtk::Box,
@@ -87,17 +87,14 @@ impl Sidebar {
         sender: &ComponentSender<Self>,
     ) {
         self.build_unified_run(container, &[UnifiedRow::Contacts], sections, sender);
-        let Some(kw) = self.kind_widgets.get(&UnifiedRow::Contacts) else {
-            return;
-        };
-        let header = kw.header.clone();
-        // The search's button takes the unseen chevron's spot.
-        if let Some(room) = kw.chevron.as_ref().and_then(|c| c.parent()) {
-            self.lay_search_button(&Sel::Contacts, &header, &room);
+        // The Contacts row is only a heading here, the rail's button being
+        // every contact: the search takes its place over the books. It
+        // stays built, hidden, as it is still the row "every contact"
+        // selects.
+        if let Some(kw) = self.kind_widgets.get(&UnifiedRow::Contacts) {
+            kw.header.set_visible(false);
         }
-        // The search slides down between the heading and the books.
-        let heading = header.parent().unwrap_or_else(|| header.upcast());
-        self.place_module_search(&Sel::Contacts, container, Some(&heading));
+        self.place_module_search(&Sel::Contacts, container);
     }
 
     /// The footer's (or the rail's) Contacts button: Contacts, on the book

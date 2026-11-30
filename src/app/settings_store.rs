@@ -65,6 +65,7 @@ impl AppModel {
             notifications: self.notifications_enabled,
             notification_content: self.notification_content,
             notification_buttons: self.notification_buttons.to_list(),
+            verification_codes: self.verification_codes.clone(),
             show_attachments: self.show_attachments,
             show_calendar: self.show_calendar,
             settings_open_accounts: self.settings_open_accounts,
@@ -156,17 +157,19 @@ impl AppModel {
             text_scale: self.text_scale,
             theme: self.theme.clone(),
             show_unified: self.show_unified_pref,
+            unified_enabled: self.unified_enabled,
             unified_chip: self.unified_chips.all_inboxes,
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,
             show_accounts: self.show_accounts,
             account_rail: self.account_rail,
             account_rail_default_applied: true,
-            account_rail_notice: false,
-            section_style: self.section_style,
-            filtered_placement: self.filtered_placement,
-            tags_placement: self.tags_placement,
-            favorites_placement: self.favorites_placement,
+            // Favorites, Filters and Tags are not given a style or a place
+            // any more: above the accounts, drawn like the unified rows.
+            section_style: config::SectionStyle::Unified,
+            filtered_placement: config::SectionPlacement::AboveAccounts,
+            tags_placement: config::SectionPlacement::AboveAccounts,
+            favorites_placement: config::SectionPlacement::AboveAccounts,
             favorites_enabled: self.favorites_enabled,
             filters_enabled: self.filters_enabled,
             tags_enabled: self.tags_enabled,
@@ -203,6 +206,7 @@ impl AppModel {
             .emit(MessageListInput::SetSenderLogos(self.sender_logos));
         crate::ui::message_view::set_face_tiers(self.gravatar, self.sender_logos);
         crate::ui::message_view::set_clean_links(self.clean_links);
+        crate::mail::verification_code::set_settings(&self.verification_codes);
         crate::desktop::previewer::set_pictures(self.previewer_pictures);
         crate::datefmt::set_style(self.date_style, self.clock_style);
         crate::ui::print_preview::set_options(self.print_options);

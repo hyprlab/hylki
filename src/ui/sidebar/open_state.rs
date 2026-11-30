@@ -32,6 +32,8 @@ impl Sidebar {
             }
         }
         self.apply_tree_visibility(account_id);
+        self.refresh_fold_chips();
+        self.restyle_seen();
         let _ = sender.output(SidebarOutput::FolderNodeCollapsed {
             account_id,
             path,
@@ -260,20 +262,6 @@ impl Sidebar {
                 ch.set_icon_name(Some(chevron_icon(open)));
             }
         }
-    }
-
-    /// Whether `row` is drawn in the tree style: Favorites, Filters, Tags
-    /// and Contacts with it chosen, out of the icon rail.
-    pub(super) fn as_heading(&self, row: UnifiedRow) -> bool {
-        self.section_style == crate::config::SectionStyle::Tree
-            && !self.collapsed
-            && matches!(
-                row,
-                UnifiedRow::Favorites
-                    | UnifiedRow::Filtered
-                    | UnifiedRow::Tags
-                    | UnifiedRow::Contacts
-            )
     }
 
     /// Whether a unified row's total-unread chip is switched on (Settings →
@@ -524,6 +512,8 @@ impl Sidebar {
             if let Some(s) = self.sections.iter_mut().find(|s| s.account.id == id) {
                 s.custom_expanded = expanded;
             }
+            self.refresh_fold_chips();
+            self.restyle_seen();
             let _ = sender.output(SidebarOutput::ToggleCustomFolders(id));
         }
     }

@@ -74,22 +74,6 @@ msgid "About"
 msgstr "关于"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "记住侧边栏布局"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "布局"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "无法读取密码"
 
@@ -273,8 +257,8 @@ msgid "Quit"
 msgstr "退出"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "账户"
+msgid "Classic Layout"
+msgstr "经典"
 
 msgid "Show Accounts"
 msgstr "显示账户"
@@ -921,9 +905,6 @@ msgstr "文件夹不能移动到自身之中。"
 msgid "Move Folder"
 msgstr "移动文件夹"
 
-msgid "Attachments"
-msgstr "附件"
-
 msgid "Toggle sidebar"
 msgstr "切换侧边栏"
 
@@ -1099,9 +1080,11 @@ msgstr "清除过滤条件"
 msgid "Dates"
 msgstr "日期"
 
+msgctxt "time range"
 msgid "From"
 msgstr "发件人"
 
+msgctxt "time range"
 msgid "To"
 msgstr "收件人"
 
@@ -1249,6 +1232,9 @@ msgstr "新段落（回车开始新行，除非在设置中交换两者）"
 
 msgid "Bold, italic, underline"
 msgstr "粗体、斜体、下划线"
+
+msgid "Attachments"
+msgstr "附件"
 
 msgid "Preview the highlighted attachment"
 msgstr "预览选中的附件"
@@ -2052,6 +2038,15 @@ msgstr[0] "有 {n} 封未读邮件"
 
 msgid "New message"
 msgstr "新邮件"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "复制地址"
 
 msgid "Message ready to send"
 msgstr "邮件已准备好发送"
@@ -3416,10 +3411,6 @@ msgstr "类型"
 msgid "Folders to pull from"
 msgstr "要获取的文件夹"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "有附件"
-
 msgid "File"
 msgstr "文件"
 
@@ -4633,11 +4624,29 @@ msgstr "受密码保护"
 msgid "Offer this account in the composer"
 msgstr "在撰写窗口中提供此账户"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "通知"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "正在检查连接…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "已复制"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "命令面板"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "输入操作、文件夹或标签，或输入 > 仅查看操作"
+
+msgid "To"
+msgstr "收件人"
 
 msgid "Cc"
 msgstr "抄送"
@@ -5099,6 +5108,9 @@ msgstr "显示发件人、收件人和主题"
 
 msgid "Download password for {name}: {password}"
 msgstr "{name} 的下载密码：{password}"
+
+msgid "From"
+msgstr "发件人"
 
 msgid "Reply-To"
 msgstr "回复至"
@@ -5661,9 +5673,6 @@ msgstr "有公司"
 msgid "Not in a Group"
 msgstr "不在群组中"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "搜索联系人（Ctrl+F）"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -5739,6 +5748,9 @@ msgid ""
 msgstr ""
 "使用 + 按钮添加联系人，或导入 vCard、CSV 文件。联系人保存在 Hylki 自己的地址"
 "簿中，GNOME 联系人的地址簿也会列在这里。"
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "搜索联系人（Ctrl+F）"
 
 msgid "Edit contact"
 msgstr "编辑联系人"
@@ -6074,6 +6086,15 @@ msgstr "未选择草稿"
 msgid "No message selected"
 msgstr "未选择邮件"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
 
@@ -6325,9 +6346,6 @@ msgstr "忽略"
 
 msgid "Sends nothing and stops asking"
 msgstr "不发送任何内容，并且不再询问"
-
-msgid "Copied"
-msgstr "已复制"
 
 msgid "Trust This Key?"
 msgstr "信任此密钥？"
@@ -6966,18 +6984,6 @@ msgstr "添加单词"
 msgid "Software"
 msgstr "软件"
 
-msgid "Unified style"
-msgstr "统一风格"
-
-msgid "Tree style"
-msgstr "树状风格"
-
-msgid "Above the accounts"
-msgstr "在账户上方"
-
-msgid "Below the accounts"
-msgstr "在账户下方"
-
 msgid "All Inboxes"
 msgstr "所有收件箱"
 
@@ -7435,6 +7441,31 @@ msgstr "通知按钮"
 msgid "Up to three buttons on a notification about one message."
 msgstr "关于一封邮件的通知上最多有三个按钮。"
 
+#, fuzzy
+msgid "Verification Codes"
+msgstr "通知"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "两步验证码（如已启用）"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "本机的邮件不会被发送，也没有草稿"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "另存为 PDF"
+
+msgid "Mark as read"
+msgstr "标记为已读"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr "显示发件人头像"
 
@@ -7571,8 +7602,8 @@ msgid "Encrypt"
 msgstr "加密"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "图标栏"
+msgid "Classic layout"
+msgstr "经典"
 
 #, fuzzy
 msgid "Show accounts"
@@ -7630,23 +7661,15 @@ msgstr "查看过文件夹后，计数会变为灰色。"
 msgid "Shown only with more than one account."
 msgstr "仅在多于一个账户时显示。"
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "联合部分中的那些。"
+
 msgid "Shown only while mail is snoozed."
 msgstr "仅在邮件被稍后处理期间显示。"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "在统一行折叠时对其显示。"
-
-msgid "Section style"
-msgstr "区域样式"
-
-msgid "Favorites placement"
-msgstr "收藏位置"
-
-msgid "Filters placement"
-msgstr "过滤规则位置"
-
-msgid "Tags placement"
-msgstr "标签位置"
 
 msgid "Footer"
 msgstr ""
@@ -7669,9 +7692,6 @@ msgstr "折叠已展开的项目"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "下列项目在图标栏中初始为折叠状态。长按可展开其一。"
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -7893,6 +7913,10 @@ msgstr "插入链接"
 
 msgid "Insert"
 msgstr "插入"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "显示或隐藏文件夹"
 
 msgid "Show or hide folders"
 msgstr "显示或隐藏文件夹"
@@ -9270,9 +9294,6 @@ msgstr "已添加的单词"
 msgid "Applies after app restarts."
 msgstr "重新启动后生效。"
 
-msgid "Mark as read"
-msgstr "标记为已读"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"
 
@@ -9649,6 +9670,58 @@ msgstr "浅色模式下的统一收件箱"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "账户"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "图标栏"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "记住侧边栏布局"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "布局"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "有附件"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "保存邮件？"
+
+#~ msgid "Unified style"
+#~ msgstr "统一风格"
+
+#~ msgid "Tree style"
+#~ msgstr "树状风格"
+
+#~ msgid "Above the accounts"
+#~ msgstr "在账户上方"
+
+#~ msgid "Below the accounts"
+#~ msgstr "在账户下方"
+
+#~ msgid "Section style"
+#~ msgstr "区域样式"
+
+#~ msgid "Favorites placement"
+#~ msgstr "收藏位置"
+
+#~ msgid "Filters placement"
+#~ msgstr "过滤规则位置"
+
+#~ msgid "Tags placement"
+#~ msgstr "标签位置"
+
 #~ msgid "All Address Books"
 #~ msgstr "所有地址簿"
 
@@ -9774,9 +9847,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} 封邮件"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "联合部分中的那些。"
 
 #~ msgid "That key was imported before."
 #~ msgstr "该密钥此前已导入过。"
@@ -9941,9 +10011,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "将邮件归入同一会话"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "本机的邮件不会被发送，也没有草稿"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "没有可用于添加联系人的地址簿"

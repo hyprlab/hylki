@@ -75,22 +75,6 @@ msgid "About"
 msgstr "Over Hylki"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Onthoud de lay-out van de zijbalk"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Indeling"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Kan het wachtwoord niet lezen"
 
@@ -275,8 +259,8 @@ msgid "Quit"
 msgstr "Afsluiten"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Account"
+msgid "Classic Layout"
+msgstr "Klassiek"
 
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
@@ -976,9 +960,6 @@ msgstr "Een map kan niet naar zichzelf worden verplaatst."
 msgid "Move Folder"
 msgstr "Map verplaatsen"
 
-msgid "Attachments"
-msgstr "Bijlagen"
-
 msgid "Toggle sidebar"
 msgstr "Zijbalk schakelen"
 
@@ -1169,9 +1150,11 @@ msgstr "Filters wissen"
 msgid "Dates"
 msgstr "Datums"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Van"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Aan"
 
@@ -1327,6 +1310,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Vet, cursief, onderstrepen"
+
+msgid "Attachments"
+msgstr "Bijlagen"
 
 msgid "Preview the highlighted attachment"
 msgstr "Bekijk een voorbeeld van de gemarkeerde bijlage"
@@ -2195,6 +2181,15 @@ msgstr[1] "{n} ongelezen berichten"
 
 msgid "New message"
 msgstr "Nieuw bericht"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Adres kopiëren"
 
 msgid "Message ready to send"
 msgstr "Bericht klaar om te verzenden"
@@ -3640,10 +3635,6 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Heeft bijlagen"
-
 msgid "File"
 msgstr "Bestand"
 
@@ -4918,11 +4909,29 @@ msgstr "wachtwoord beveiligd"
 msgid "Offer this account in the composer"
 msgstr "Dit account aanbieden in het opstelvenster"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Meldingen"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "De verbinding controleren…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Gekopieerd"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Commandopalet"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Typ een actie, een map of een tag, of > alleen voor acties"
+
+msgid "To"
+msgstr "Aan"
 
 msgid "Cc"
 msgstr "CC"
@@ -5412,6 +5421,9 @@ msgstr "Toon Van, Tot en Onderwerp"
 
 msgid "Download password for {name}: {password}"
 msgstr "Wachtwoord voor {name} downloaden: {password}"
+
+msgid "From"
+msgstr "Van"
 
 msgid "Reply-To"
 msgstr "Antwoord-aan"
@@ -6008,9 +6020,6 @@ msgstr "Heeft bedrijf"
 msgid "Not in a Group"
 msgstr "Niet in een groep"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Contacten zoeken (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6109,6 +6118,9 @@ msgstr ""
 "Voeg een contact toe met de + knop of importeer vCard- of CSV-bestanden. "
 "Contacten worden bewaard in Hylki's eigen adresboek, en de adresboeken van "
 "GNOME Contacten worden hier ook vermeld."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Contacten zoeken (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Contact bewerken"
@@ -6464,6 +6476,15 @@ msgstr "Geen concept geselecteerd"
 msgid "No message selected"
 msgstr "Geen bericht geselecteerd"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "De acties boven de lijst zijn op allemaal van toepassing."
 
@@ -6729,9 +6750,6 @@ msgstr "Negeer"
 
 msgid "Sends nothing and stops asking"
 msgstr "Stuurt niets en stopt met vragen"
-
-msgid "Copied"
-msgstr "Gekopieerd"
 
 msgid "Trust This Key?"
 msgstr "Deze sleutel vertrouwen?"
@@ -7393,18 +7411,6 @@ msgstr "Voeg een woord toe"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Uniforme stijl"
-
-msgid "Tree style"
-msgstr "Boomstijl"
-
-msgid "Above the accounts"
-msgstr "Boven de accounts"
-
-msgid "Below the accounts"
-msgstr "Onder de accounts"
-
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
 
@@ -7881,6 +7887,31 @@ msgstr "Meldingsknoppen"
 msgid "Up to three buttons on a notification about one message."
 msgstr "Maximaal drie knoppen op een melding over één bericht."
 
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Meldingen"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Tweestapsverificatiecode (indien gebruikt)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "E-mail op deze computer wordt niet verzonden en bevat geen concepten"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Opslaan als PDF"
+
+msgid "Mark as read"
+msgstr "Markeren als gelezen"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr "Toon afzenderavatars"
 
@@ -8024,8 +8055,8 @@ msgid "Encrypt"
 msgstr "Versleutelen"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Icoonrail"
+msgid "Classic layout"
+msgstr "Klassiek"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8089,23 +8120,15 @@ msgstr "Een telling wordt grijs zodra je de map hebt bekeken."
 msgid "Shown only with more than one account."
 msgstr "Alleen weergegeven met meer dan één account."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Degenen in de verenigde sectie."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Wordt alleen weergegeven als e-mail is gesnoozed."
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Getoond op de verenigde rijen terwijl ze zijn opgevouwen."
-
-msgid "Section style"
-msgstr "Sectiestijl"
-
-msgid "Favorites placement"
-msgstr "Favorieten plaatsing"
-
-msgid "Filters placement"
-msgstr "Filterplaatsing"
-
-msgid "Tags placement"
-msgstr "Plaatsing van tags"
 
 msgid "Footer"
 msgstr ""
@@ -8130,9 +8153,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "De onderstaande items beginnen opgevouwen in de rail. Druk lang om er een te "
 "openen."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8358,6 +8378,10 @@ msgstr "Link invoegen"
 
 msgid "Insert"
 msgstr "Invoegen"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mappen tonen of verbergen"
 
 msgid "Show or hide folders"
 msgstr "Mappen tonen of verbergen"
@@ -9821,9 +9845,6 @@ msgstr "Woorden toegevoegd"
 msgid "Applies after app restarts."
 msgstr "Geldt na een herstart."
 
-msgid "Mark as read"
-msgstr "Markeren als gelezen"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 
@@ -10233,6 +10254,60 @@ msgstr "De uniforme inbox in lichte modus"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of "
+#~ "via het hoofdmenu."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Account"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Icoonrail"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Onthoud de lay-out van de zijbalk"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Indeling"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Heeft bijlagen"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Het bericht opslaan?"
+
+#~ msgid "Unified style"
+#~ msgstr "Uniforme stijl"
+
+#~ msgid "Tree style"
+#~ msgstr "Boomstijl"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Boven de accounts"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Onder de accounts"
+
+#~ msgid "Section style"
+#~ msgstr "Sectiestijl"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Favorieten plaatsing"
+
+#~ msgid "Filters placement"
+#~ msgstr "Filterplaatsing"
+
+#~ msgid "Tags placement"
+#~ msgstr "Plaatsing van tags"
+
 #~ msgid "All Address Books"
 #~ msgstr "Alle adresboeken"
 
@@ -10365,9 +10440,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} berichten"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Degenen in de verenigde sectie."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Die sleutel is eerder geïmporteerd."
@@ -10554,10 +10626,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Groepeer berichten in threads"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr ""
-#~ "E-mail op deze computer wordt niet verzonden en bevat geen concepten"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Geen adresboek beschikbaar om contacten toe te voegen"

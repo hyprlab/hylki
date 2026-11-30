@@ -5,10 +5,11 @@
 
 use super::wrapper_css::wrapper_css;
 
+use super::code_banner::code_row_html;
 use super::frame::{
-    message_frame, ThemeColors, CHROME, GROUND, LIVE_ATTS, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED,
-    LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS,
-    LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
+    message_frame, ThemeColors, CHROME, GROUND, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR,
+    LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT,
+    LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
 };
 use super::html::attr_escape;
 use super::invite::invite_row_html;
@@ -507,7 +508,7 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
                      <span class=\"hylki-date\">{date}</span></span>\
                    {acts_toggle}\
                  </div>{rcpt}\
-               </header>{fbar}{tpl}{invite}{receipt}{unsub}{tr}{body}{atts}</section>",
+               </header>{fbar}{tpl}{code}{invite}{receipt}{unsub}{tr}{body}{atts}</section>",
         aid = m.account_id,
         id = m.id,
         // The message's own attachments beneath its body (#213).
@@ -524,6 +525,17 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
         } else {
             String::new()
         },
+        // The verification code banner, right under the template's: a
+        // sign-in code is what the message is for, and it is wanted now.
+        code = LIVE_CODE.with(|c| {
+            code_row_html(
+                (m.account_id, m.id),
+                c.borrow()
+                    .get(&(m.account_id, m.id))
+                    .map(String::as_str)
+                    .unwrap_or(""),
+            )
+        }),
         // The invitation banner (#223) at the top of the card,
         // above the Unsubscribe one and on the same terms: the
         // container is always there, empty (hidden) for a

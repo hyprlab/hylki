@@ -199,7 +199,7 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+Z</kbd> <kbd>Ctrl+Y</kbd> | Redo it |
 | <kbd>F5</kbd> | Check for new mail, as Refresh does |
 | <kbd>Ctrl+Shift+S</kbd> | Reveal the status bar (also: long-press Refresh) |
-| <kbd>Ctrl+Shift+L</kbd> | Turn the account rail on or off |
+| <kbd>Ctrl+Shift+L</kbd> | Turn the classic layout (no account rail) on or off |
 | <kbd>Ctrl+Shift+A</kbd> | Show or hide the accounts in the sidebar |
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |
 | <kbd>F11</kbd> | Turn fullscreen on or off |
@@ -224,10 +224,11 @@ In Hylki's preview of a picture or a PDF, <kbd>Ctrl+P</kbd> prints that
 file rather than the message. In the attachments gallery's preview, <kbd>←</kbd> and
 <kbd>→</kbd> step to the previous and next one, and <kbd>Esc</kbd> closes it.
 In the attachments gallery itself, <kbd>Ctrl+F</kbd> puts the cursor in
-its search, opening it first beside the account rail.
+its search.
 
 In the Contacts view, <kbd>Ctrl+F</kbd> and <kbd>/</kbd> open its search
-and <kbd>Esc</kbd> closes it, as in the message list. <kbd>Ctrl</kbd> or
+and <kbd>Esc</kbd> closes it, as in the message list; beside the account
+rail the search is always shown, and <kbd>Esc</kbd> empties it. <kbd>Ctrl</kbd> or
 <kbd>Shift</kbd> and a click select several contacts, and <kbd>Ctrl+A</kbd>
 all of them. <kbd>Delete</kbd> asks to delete the contact shown, or those
 selected, while the contact list has the focus. Contacts dragged onto an

@@ -14,7 +14,7 @@ use super::prefs::{
     default_files_limit_mb, default_reader_zoom, default_swipe_sensitivity, default_undo_send_secs,
     ComposeFormat, FilesAction, FilesLarge, FoldMessages, LauncherBadge, NotificationButtons,
     PrintOptions, ReadMark, ReaderDefault, ReceiptPolicy, ReplyPosition, ReturnedReceipts,
-    SearchStart, SignaturePosition,
+    SearchStart, SignaturePosition, VerificationCodes,
 };
 use super::sections::{
     FolderSort, RailFold, SectionPlacement, SectionStyle, StartView, UnifiedChips, UnifiedKinds,
@@ -233,6 +233,10 @@ pub(crate) struct PrivacyFile {
     /// at most three count. Absent = mark_read, archive, delete.
     #[serde(default = "default_notification_buttons")]
     pub(crate) notification_buttons: Vec<String>,
+    /// Verification codes in new mail: offered for copying in the
+    /// notification and above the message.
+    #[serde(default)]
+    pub(crate) verification_codes: VerificationCodes,
     /// Whether the sidebar's pinned footer shows the "Attachments" row (the
     /// gallery of every account's attachments).
     #[serde(default = "default_on")]
@@ -584,6 +588,10 @@ pub(crate) struct PrivacyFile {
     /// (it only ever appears with more than one enabled account).
     #[serde(default = "default_on")]
     pub(crate) show_unified: bool,
+    /// Whether the sidebar has a unified section at all (Settings →
+    /// Sidebar → Unified): off, its rows are left out as with one account.
+    #[serde(default = "default_on")]
+    pub(crate) unified_enabled: bool,
     /// The old single switch for All Inboxes' unread chip, kept so a file
     /// written before `unified_chips` still reads as it was set.
     #[serde(default = "default_on")]
@@ -612,10 +620,6 @@ pub(crate) struct PrivacyFile {
     /// before it. A new install starts with this set.
     #[serde(default)]
     pub(crate) account_rail_default_applied: bool,
-    /// The rail was turned on for an install that had the old layout, and
-    /// the window has yet to say how to go back to it.
-    #[serde(default)]
-    pub(crate) account_rail_notice: bool,
     /// How Filters, Tags, Favorites and Contacts are drawn wherever they sit.
     #[serde(default)]
     pub(crate) section_style: SectionStyle,
@@ -759,13 +763,13 @@ impl Default for PrivacyFile {
             show_remote_banner: true,
             show_spoof_banner: true,
             show_unified: true,
+            unified_enabled: true,
             unified_chip: true,
             unified_chips: UnifiedChips::default(),
             unified_kinds: UnifiedKinds::default(),
             show_accounts: true,
             account_rail: true,
             account_rail_default_applied: true,
-            account_rail_notice: false,
             section_style: SectionStyle::default(),
             filtered_placement: SectionPlacement::AboveAccounts,
             tags_placement: SectionPlacement::AboveAccounts,
@@ -837,6 +841,7 @@ impl Default for PrivacyFile {
             notifications: true,
             notification_content: true,
             notification_buttons: default_notification_buttons(),
+            verification_codes: VerificationCodes::default(),
             show_attachments: true,
             show_calendar: true,
             settings_open_accounts: false,
@@ -942,15 +947,6 @@ pub(crate) fn load_privacy() -> PrivacyFile {
         }
     }
     file
-}
-
-/// The account rail's notice has been shown: it is not shown again.
-pub(crate) fn clear_account_rail_notice() {
-    let mut file = load_privacy();
-    if file.account_rail_notice {
-        file.account_rail_notice = false;
-        save_privacy(file);
-    }
 }
 
 impl PrivacyFile {

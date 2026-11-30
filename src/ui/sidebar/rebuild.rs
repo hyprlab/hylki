@@ -142,6 +142,7 @@ impl Sidebar {
         self.load_account_css(&sections);
         self.arm_revealers();
         pin_scroll(scroller, saved_scroll);
+        self.refresh_fold_chips();
         self.restyle_seen();
     }
 
@@ -287,6 +288,7 @@ impl Sidebar {
         self.contacts_row = None;
         self.outbox_list = None;
         self.folder_badges.clear();
+        self.heading_badges.clear();
         self.folder_totals.clear();
         self.header_totals.clear();
         self.tree_chevrons.clear();
@@ -303,6 +305,8 @@ impl Sidebar {
         self.account_circle_badges.clear();
         self.tag_sections.clear();
         self.tag_badges.clear();
+        self.favorite_sections.clear();
+        self.favorite_badges.clear();
         self.kind_widgets.clear();
     }
 
@@ -653,8 +657,8 @@ impl Sidebar {
             let calendar_row = self.calendar_row.clone();
             let contacts_row = self.contacts_row.clone();
             let quiet = self.quiet.clone();
-            list.connect_row_selected(move |_, row| {
-                if quiet.get() {
+            list.connect_row_selected(move |list, row| {
+                if quiet.get() || super::picks::stray_focus(list, row) {
                     return;
                 }
                 let Some(row) = row else { return };
@@ -712,8 +716,8 @@ impl Sidebar {
 
             let s = sender.clone();
             let quiet = self.quiet.clone();
-            list.connect_row_selected(move |_, row| {
-                if quiet.get() {
+            list.connect_row_selected(move |list, row| {
+                if quiet.get() || super::picks::stray_focus(list, row) {
                     return;
                 }
                 if row.is_some() {
@@ -757,6 +761,7 @@ impl Sidebar {
                 .cloned()
                 .chain(self.unified_revealer.clone())
                 .chain(self.tag_sections.values().map(|w| w.revealer.clone()))
+                .chain(self.favorite_sections.values().map(|w| w.revealer.clone()))
                 .chain(self.kind_widgets.values().map(|w| w.revealer.clone()))
                 .collect();
             gtk::glib::idle_add_local_once(move || {
@@ -789,11 +794,20 @@ impl Sidebar {
                 label.remove_css_class("seen");
             }
         };
+        // A folded folder's chip counts the folders it hides too (#722).
+        for ((aid, fid), label) in &self.folder_badges {
+            mark(label, seen(&mut self.chip_keys(*aid, *fid).iter()));
+        }
+        for section in &self.sections {
+            if let Some(label) = self.heading_badges.get(&section.account.id) {
+                mark(label, seen(&mut self.heading_keys(section).iter()));
+            }
+        }
         for (key, label) in self
-            .folder_badges
+            .unified_inbox_badges
             .iter()
-            .chain(&self.unified_inbox_badges)
             .chain(self.filtered_badges.values().flatten())
+            .chain(&self.favorite_badges)
             .chain(self.kind_widgets.values().flat_map(|w| &w.row_badges))
         {
             mark(label, seen(&mut std::iter::once(key)));

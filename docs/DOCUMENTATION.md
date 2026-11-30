@@ -207,8 +207,14 @@ account's avatar opens that account's Inbox, and a long press or a double
 click opens or closes its folders; with **Fold accounts with one click** on,
 a click opens or closes them instead.
 
-**Settings → Sidebar → Unified** chooses the unified section's rows.
-Inboxes, Starred, Sent, Drafts, Archive and Snoozed are on until switched
+**Settings → Sidebar → Unified → Show unified section** turns the unified
+section off, as if there were one account, in every layout; **Open at
+startup: All Inboxes** then opens the first account's Inbox. Favorites,
+Filters and Tags across accounts go with it, and beside the account rail
+the Inboxes button does; each account then lists its own Favorites, Tags
+and filter folders in its section. With one account the whole group is
+greyed out. The group's other switches choose
+the unified section's rows. Inboxes, Starred, Sent, Drafts, Archive and Snoozed are on until switched
 off, and Snoozed is listed only while mail is snoozed; Junk and Trash are off
 until switched on. In the unified Junk and Trash, **Not
 Spam** and **Move to Inbox** send each message to its own account's Inbox,
@@ -218,15 +224,16 @@ empties that folder in every account in the unified section at once, after
 a confirmation that lists them.
 
 **Settings → Sidebar → Unified** has a switch each for Favorites, Filters
-and Tags; off leaves it out of the sidebar, in either layout. In the old
-layout **Settings → Sidebar → Sections** places each **Above the
-accounts** or **Below the accounts**; with the account rail they are listed
-under the Inboxes button and the placements are greyed out. Wherever they are, they are rows like the unified
-section's, with a chevron that opens their list. **Section style** set to
-**Tree style** draws them, and Contacts placed among them, as a tree
-instead: the caret that opens and closes the list stands where the icon
-was, and the row has no chevron at its end. Clicking the name opens the
-combined view either way.
+and Tags; off leaves it out of the unified section, in either layout. They
+are rows of the unified section, above the accounts, with a chevron that
+opens their list; with the account rail they are listed under the Inboxes
+button. Clicking the name opens the combined view.
+
+An account that keeps a star as a flag on each message, with no Starred
+folder of its own (most servers but Gmail and Proton Bridge), has a
+**Starred** row after its Inbox all the same. It lists the account's
+starred mail wherever it is filed, as the account's row under the unified
+Starred row does.
 
 **Settings → Sidebar → Footer** holds what sits at the sidebar's foot, or
 at the foot of the account rail's strip: **Attachments**, **Calendars**
@@ -240,15 +247,14 @@ and while it is open the sidebar lists its address books instead of the
 mail.
 
 With the account rail, **Attachments** has the sidebar to itself in the same
-way: under an **Attachments** heading come the gallery's controls, which
+way: under its search come the gallery's controls, which
 otherwise sit in its footer (thumbnails or a list and their size, the
 account, the type, the order, and the folders it pulls from), with the
 count at the sidebar's foot. The size slider sets how many thumbnails go
 in a row: six in the middle, up to eleven toward its start and one at its
-end, fewer when the window is too narrow for them. With the rail, each module's search slides
-down under its heading in the sidebar: the magnifying glass on the
-Attachments, Calendar or Contacts heading, or <kbd>Ctrl+F</kbd>, opens
-it, and **Esc** closes it.
+end, fewer when the window is too narrow for them. With the rail, each
+module's sidebar starts with its search, always shown: <kbd>Ctrl+F</kbd>
+puts the cursor in it, and **Esc** empties it.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -259,10 +265,10 @@ label's unread count changes.
 
 ### The account rail
 
-**Main Menu → Layout → Account Rail**, <kbd>Ctrl+Shift+L</kbd>, or
-**Settings → Sidebar → Account rail**, puts a strip down the left of the sidebar. At its top are the Inboxes
+The sidebar's layout is a strip down its left, the account rail. At its top are the Inboxes
 button, a circle in the desktop's accent color ringed in its accounts'
-colors, blending one into the next, then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
+colors, blending one into the next, which turns and glows in them under the
+pointer; then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
 while mail waits in it. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
@@ -283,21 +289,22 @@ or every unified row switched off. With the strip on, **Fold accounts with
 one click** and the whole **Icon rail** group have no effect and are greyed
 out; the collapsed state is always remembered. **Expand the sidebar on hover** and **Unread dots instead
 of counts**, in **Settings → Sidebar → Layout**, apply to both rails. The rail is the
-sidebar's layout for every install. The first time an install from before it
-opens, a dialog says where the old layout is, with **Use Old Layout** to go
-back to it at once.
+sidebar's layout for every install, an existing one included. **Main Menu →
+Layout → Classic Layout**, <kbd>Ctrl+Shift+L</kbd>, or **Settings → Sidebar →
+Classic layout** goes back to the sidebar from before it, with the accounts
+in the sidebar and no strip; it is off by default.
 
 ### Favorites
 
 Right-click any folder in the sidebar and choose **Add to Favorites** to list
-it in a Favorites row above the accounts (**Settings → Sidebar → Sections**
-can move it). Favorites can come from any account, keep the order they were
+it in the Favorites row of the unified section. Favorites can come from any account, keep the order they were
 added in, and show their unread counts; the folder's glyph takes its
 account's color. Clicking Favorites lists the mail of every favorite folder
 together; its chevron, or a double click, opens or closes the list. **Remove from Favorites**, in the same
 menu or on the favorite itself, takes it out, and the row goes when the last
-one does. Favorites show with a single account too, and for an account left
-out of All Inboxes.
+one does. Favorites show for an account left out of All Inboxes too. With
+a single account, or with the unified section switched off, each account
+lists its own favorites under a Favorites heading in its section.
 
 They are kept on this computer, in `sidebar.toml` as `favorites`. A folder
 renamed or moved in Hylki stays a favorite under its new name; one deleted
@@ -1115,8 +1122,8 @@ The header switches between **Day**, **Week**, **Month**, **Year** and
 The calendar button in the header opens the calendars, grouped by account,
 each with a check that shows or hides it here; the button is tinted while
 any is hidden, and **Show All** brings them back. With the account rail
-the calendars are in the sidebar instead, under a **Calendar** heading, with
-the search under the heading and **Show All** and **Add Calendar** at its
+the calendars are in the sidebar instead, under the search, with
+**Show All** and **Add Calendar** at its
 foot, and a click on an account circle goes back to the mail. A calendar's ⋯ button (or
 a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
@@ -2931,6 +2938,16 @@ is open. Reading mail elsewhere lowers the mark with the count. What was
 unread when the setting was turned on counts as seen. The marks are kept in
 `state.toml`, and the setting is `seen_counts` in `privacy.toml`.
 
+### Unread counts on folded folders
+
+A folder folded over its sub-folders counts their unread mail with its own,
+and an account's folded **Folders** heading counts the unread mail of every
+folder under it, so mail a server-side filter files deep in the tree shows
+without opening anything. Junk, Trash, Drafts and Sent are left out of these
+sums. Opened again, each row shows its own count. With **Highlight only new
+unread mail** on, the sum is in the accent color while any folder in it has
+new mail.
+
 ### Message totals
 
 **Settings → Sidebar → Show message totals** puts how many messages each
@@ -3154,12 +3171,13 @@ General → Notification Buttons picks any three of the six (Mark as Read,
 Archive and Delete to begin with); a notification that sums up several new
 messages carries none. Stored as `notification_buttons` in `privacy.toml`.
 
-A notification about a single message shows the sender's face: their contact
-photo, else their Gravatar or their domain's icon when those Privacy switches
-are on, cut to a circle as in the list. A face not looked up yet is looked for
-for up to a second and a half before the notification goes up; without one the
-notification shows the app's icon. A summary of several messages, and a
-notification with **Show sender and subject** off, shows no face. Outside the Flatpak the
+A new-mail notification shows the sender's face: their contact photo, else
+their Gravatar or their domain's icon when those Privacy switches are on, cut
+to a circle as in the list. A summary of several messages shows the face of
+the newest sender, the one its text names. A face not looked up yet is looked
+for for up to a second and a half before the notification goes up; without one
+the notification shows the app's icon, as it does with **Show sender and
+subject** off. Outside the Flatpak the
 picture is kept in `~/.cache/hylki/notifications/` for the desktop to read,
 the newest 32 at most.
 
@@ -3181,6 +3199,43 @@ played while Do Not Disturb is on; the Flatpak cannot see Do Not Disturb, which 
 desktop does not share with sandboxed apps. The desktop may play a sound of
 its own for the notification as well; GNOME Settings → Notifications → Hylki →
 Sound Alerts turns that one off.
+
+#### Verification codes
+
+A new message that delivers a one-time sign-in code ("Your verification code
+is 482913", "Ihr Bestätigungscode lautet: 482913") has the code in its
+notification, under the sender, and a **Copy Code** button in front of the
+other buttons, taking the place of the third. With **Show sender and subject**
+off the code is not shown, since GNOME draws notifications on the lock screen,
+but the button is still there. When the code is only in the body, which
+arrives a moment after the notification, the notification is posted again
+with it, without a second sound. A notification that sums up several new
+messages carries no code.
+
+The message itself shows the code in a banner above it, with a **Copy Code**
+button, for a day after it arrived.
+
+The code is found on the computer, from the text already downloaded; nothing
+is sent anywhere. A value counts when a label is bound to it ("code:", "is
+your verification code", "enter the following code"), or when it stands near
+enough words about signing in. Order and tracking numbers, amounts, postcodes,
+phone numbers, dates and links are ruled out where they stand, so a code
+elsewhere in the same message is still found. Grouped digits ("482 913") are
+joined. Letters-only codes count only right after a label.
+
+**Settings → General → Verification Codes** turns this off, and says what
+copying from a notification does to the message afterwards: nothing (the
+default), mark it as read, or move it to Trash (with the usual undo in the
+window). **Ignore senders** takes addresses and domains, separated by commas;
+a domain covers its subdomains. Stored as `[verification_codes]` in
+`privacy.toml`.
+
+GNOME gives the clipboard only to the program whose window has the keyboard,
+so **Copy Code** in a notification opens a small window that copies the code,
+says so, and closes again a moment later; the window you were in gets the
+keyboard back, and the main window stays where it was. Should the desktop not
+let the small window have the keyboard, it stays open with the code, to be
+selected and copied by hand.
 
 ### The status bar
 

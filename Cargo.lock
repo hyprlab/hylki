@@ -1491,6 +1491,7 @@ dependencies = [
  "pangocairo",
  "poppler-rs",
  "pulldown-cmark",
+ "regex",
  "relm4",
  "rfc2047-decoder",
  "rmcp",

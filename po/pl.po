@@ -77,22 +77,6 @@ msgid "About"
 msgstr "O aplikacji"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Zapamiętywanie układu panelu bocznego"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Włącz to konto"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Ochrona hasłem"
 
@@ -303,8 +287,8 @@ msgid "Quit"
 msgstr "Zakończ"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Konto"
+msgid "Classic Layout"
+msgstr "Klasyczna"
 
 msgid "Show Accounts"
 msgstr "Wyświetlanie kont"
@@ -1062,9 +1046,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Przenieś katalog"
 
-msgid "Attachments"
-msgstr "Załączniki"
-
 msgid "Toggle sidebar"
 msgstr "Przełącz panel boczny"
 
@@ -1269,9 +1250,11 @@ msgstr "Wyszukaj filtry"
 msgid "Dates"
 msgstr ""
 
+msgctxt "time range"
 msgid "From"
 msgstr "Od"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Do"
 
@@ -1438,6 +1421,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr ""
+
+msgid "Attachments"
+msgstr "Załączniki"
 
 #, fuzzy
 msgid "Preview the highlighted attachment"
@@ -2376,6 +2362,15 @@ msgstr[2] "{n} nieprzeczytanych wiadomości"
 
 msgid "New message"
 msgstr "Nowa wiadomość"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Adres e-mail"
 
 msgid "Message ready to send"
 msgstr "Wiadomość gotowa do wysłania"
@@ -3896,10 +3891,6 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr "Katalogi źródłowe"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Brak załączników"
-
 msgid "File"
 msgstr ""
 
@@ -5202,11 +5193,29 @@ msgstr "ochrona hasłem"
 msgid "Offer this account in the composer"
 msgstr "Proponuj to konto w oknie tworzenia wiadomości"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Powiadomienia"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Sprawdzanie połączenia…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Skopiowano"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr ""
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
+
+msgid "To"
+msgstr "Do"
 
 msgid "Cc"
 msgstr "DW"
@@ -5712,6 +5721,9 @@ msgstr "Wyświetl pola „Od”, „Do” i „Temat”"
 
 msgid "Download password for {name}: {password}"
 msgstr "Hasło do pobrania pliku {name}: {password}"
+
+msgid "From"
+msgstr "Od"
 
 msgid "Reply-To"
 msgstr "Odpowiedź do"
@@ -6338,10 +6350,6 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Lewa grupa"
 
-#, fuzzy
-msgid "Search contacts (Ctrl+F)"
-msgstr "Wyszukaj kontakty"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6428,6 +6436,10 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
 msgstr ""
+
+#, fuzzy
+msgid "Search contacts (Ctrl+F)"
+msgstr "Wyszukaj kontakty"
 
 msgid "Edit contact"
 msgstr "Modyfikuj kontakt"
@@ -6829,6 +6841,15 @@ msgstr "Nie zaznaczono szkicu"
 msgid "No message selected"
 msgstr "Nie zaznaczono wiadomości"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Skopiowano"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -7111,9 +7132,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Skopiowano"
 
 msgid "Trust This Key?"
 msgstr "Czy zaufać temu kluczowi?"
@@ -7815,20 +7833,6 @@ msgstr "Dodaj słowo"
 msgid "Software"
 msgstr ""
 
-#, fuzzy
-msgid "Unified style"
-msgstr "Widoki zbiorcze"
-
-#, fuzzy
-msgid "Tree style"
-msgstr "Działania"
-
-msgid "Above the accounts"
-msgstr "Nad kontami"
-
-msgid "Below the accounts"
-msgstr "Pod kontami"
-
 msgid "All Inboxes"
 msgstr "Wszystkie skrzynki odbiorcze"
 
@@ -8317,6 +8321,31 @@ msgid "Up to three buttons on a notification about one message."
 msgstr "Maksymalnie trzy przyciski w powiadomieniu o pojedynczej wiadomości."
 
 #, fuzzy
+msgid "Verification Codes"
+msgstr "Powiadomienia"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Kod weryfikacji dwuetapowej, jeśli konto jej używa"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Na tym komputerze"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Zapisz jako PDF"
+
+msgid "Mark as read"
+msgstr "Oznacz jako przeczytane"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+#, fuzzy
 msgid "Show sender avatars"
 msgstr "Awatary nadawców"
 
@@ -8465,8 +8494,8 @@ msgid "Encrypt"
 msgstr "Wiadomość zaszyfrowana"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Pasek ikon"
+msgid "Classic layout"
+msgstr "Klasyczna"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8521,25 +8550,15 @@ msgstr ""
 msgid "Shown only with more than one account."
 msgstr "Wyświetl tylko to konto"
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "W sekcji widoków zbiorczych"
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
-
-#, fuzzy
-msgid "Section style"
-msgstr "Działania"
-
-#, fuzzy
-msgid "Favorites placement"
-msgstr "Położenie filtrów"
-
-msgid "Filters placement"
-msgstr "Położenie filtrów"
-
-msgid "Tags placement"
-msgstr "Położenie etykiet"
 
 msgid "Footer"
 msgstr ""
@@ -8560,9 +8579,6 @@ msgid "Fold up expanded items"
 msgstr "Zwijanie rozwiniętych elementów"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -8800,6 +8816,10 @@ msgstr "Wstaw odnośnik"
 
 msgid "Insert"
 msgstr "Wstaw"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Wyświetl lub ukryj filtry"
 
 msgid "Show or hide folders"
 msgstr "Wyświetl lub ukryj katalogi"
@@ -10312,9 +10332,6 @@ msgstr "Dodane słowa"
 msgid "Applies after app restarts."
 msgstr ""
 
-msgid "Mark as read"
-msgstr "Oznacz jako przeczytane"
-
 #, fuzzy
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
@@ -10735,6 +10752,58 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Konto"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Pasek ikon"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Zapamiętywanie układu panelu bocznego"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Włącz to konto"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Brak załączników"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Czy zapisać wiadomość?"
+
+#, fuzzy
+#~ msgid "Unified style"
+#~ msgstr "Widoki zbiorcze"
+
+#, fuzzy
+#~ msgid "Tree style"
+#~ msgstr "Działania"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Nad kontami"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Pod kontami"
+
+#, fuzzy
+#~ msgid "Section style"
+#~ msgstr "Działania"
+
+#, fuzzy
+#~ msgid "Favorites placement"
+#~ msgstr "Położenie filtrów"
+
+#~ msgid "Filters placement"
+#~ msgstr "Położenie filtrów"
+
+#~ msgid "Tags placement"
+#~ msgstr "Położenie etykiet"
+
+#, fuzzy
 #~ msgid "All Address Books"
 #~ msgstr "Książka adresowa"
 
@@ -10851,10 +10920,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "wiadomości: {n}"
-
-#, fuzzy
-#~ msgid "Those in the unified section."
-#~ msgstr "W sekcji widoków zbiorczych"
 
 #~ msgid "That key was imported before."
 #~ msgstr "Ten klucz został już wcześniej zaimportowany."
@@ -12088,9 +12153,6 @@ msgstr "Hyprlab"
 #~ "słownika sprawdzania pisowni. Hasła i dane logowania pozostają w "
 #~ "systemowej bazie kluczy i nigdy nie są eksportowane; klucze OpenPGP "
 #~ "pozostają w programie GnuPG."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Wyświetl lub ukryj filtry"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

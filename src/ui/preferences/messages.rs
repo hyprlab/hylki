@@ -151,19 +151,22 @@ pub(crate) struct PrefInit {
     /// A notification when a read receipt comes back (#520).
     pub(crate) notify_receipts: bool,
     pub(crate) notification_buttons: crate::config::NotificationButtons,
+    /// Verification codes in new mail.
+    pub(crate) verification_codes: crate::config::VerificationCodes,
     pub(crate) show_attachments: bool,
     pub(crate) show_calendar: bool,
     pub(crate) show_unified: bool,
+    /// Settings → Sidebar → Unified's own switch.
+    pub(crate) unified_enabled: bool,
+    /// Whether there is more than one account to merge (see
+    /// `SetUnifiedAvailable`).
+    pub(crate) unified_available: bool,
     pub(crate) unified_chips: crate::config::UnifiedChips,
     pub(crate) unified_kinds: crate::config::UnifiedKinds,
     pub(crate) show_accounts: bool,
     /// Whether the accounts can be hidden (see `SetShowAccountsAllowed`).
     pub(crate) show_accounts_allowed: bool,
     pub(crate) account_rail: bool,
-    pub(crate) section_style: crate::config::SectionStyle,
-    pub(crate) filtered_placement: crate::config::SectionPlacement,
-    pub(crate) tags_placement: crate::config::SectionPlacement,
-    pub(crate) favorites_placement: crate::config::SectionPlacement,
     pub(crate) favorites_enabled: bool,
     pub(crate) filters_enabled: bool,
     pub(crate) tags_enabled: bool,
@@ -315,6 +318,7 @@ pub(crate) enum PrefInput {
     SoundChosen(std::path::PathBuf),
     PlaySound,
     ToggleShowUnified(bool),
+    ToggleUnifiedEnabled(bool),
     ToggleUnifiedChipAllInboxes(bool),
     TogglePrintPageNumbers(bool),
     TogglePrintDate(bool),
@@ -344,18 +348,17 @@ pub(crate) enum PrefInput {
     SetFocusMode(crate::config::FocusMode),
     /// The main menu flipped "Show Accounts": the switch follows.
     SetShowAccounts(bool),
-    /// The main menu flipped "Account Rail": the switch follows.
+    /// The main menu flipped "Classic Layout": the switch follows.
     SetAccountRail(bool),
     /// Whether the accounts can be hidden: only with a unified section to
     /// work from (more than one account, a unified row on).
     SetShowAccountsAllowed(bool),
+    /// Whether there is a unified section to set up: more than one account
+    /// in it. With one, the Unified group is greyed out.
+    SetUnifiedAvailable(bool),
     ChangeChevronSide(u32),
     ChangeStartView(u32),
     ChangeFolderSort(u32),
-    ChangeSectionStyle(u32),
-    ChangeFilteredPlacement(u32),
-    ChangeTagsPlacement(u32),
-    ChangeFavoritesPlacement(u32),
     /// A reader toolbar chip was dropped: `key` names the button, `side`
     /// the zone (None = not shown), `index` its place in that zone.
     ToolbarDrop {
@@ -539,6 +542,11 @@ pub(crate) enum PrefOutput {
     SetNotificationContent(bool),
     SetNotifyReceipts(bool),
     SetNotificationButtons(crate::config::NotificationButtons),
+    /// Verification codes: looked for at all, what a copy from the
+    /// notification does, and the senders left alone.
+    SetCodesEnabled(bool),
+    SetCodesAfterCopy(crate::config::AfterCopy),
+    SetCodesIgnored(Vec<String>),
     SetAttachmentsRow(bool),
     SetCalendarRow(bool),
     /// Settings → Calendar changed.
@@ -549,6 +557,8 @@ pub(crate) enum PrefOutput {
     /// Settings → Calendars showed or hid calendars: these are hidden now.
     SetCalendarsHidden(Vec<String>),
     SetShowUnified(bool),
+    /// Settings → Sidebar → Unified's own switch, on or off.
+    SetUnifiedEnabled(bool),
     SetUnifiedChips(crate::config::UnifiedChips),
     SetPrintOptions(crate::config::PrintOptions),
     SetUnifiedKinds(crate::config::UnifiedKinds),
@@ -558,10 +568,6 @@ pub(crate) enum PrefOutput {
     SetAccountClickFolds(bool),
     SetStartView(crate::config::StartView),
     SetFolderSort(crate::config::FolderSort),
-    SetSectionStyle(crate::config::SectionStyle),
-    SetFilteredPlacement(crate::config::SectionPlacement),
-    SetTagsPlacement(crate::config::SectionPlacement),
-    SetFavoritesPlacement(crate::config::SectionPlacement),
     /// Settings → Sidebar → Unified's switches for Favorites, Filters and
     /// Tags, on or off.
     SetFavoritesEnabled(bool),

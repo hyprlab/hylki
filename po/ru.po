@@ -75,22 +75,6 @@ msgid "About"
 msgstr "О программе"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Запоминать состояние боковой панели"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Разметка"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Не удалось прочитать пароль"
 
@@ -275,8 +259,8 @@ msgid "Quit"
 msgstr "Выйти"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Учётная запись"
+msgid "Classic Layout"
+msgstr "Классический"
 
 msgid "Show Accounts"
 msgstr "Показывать учётные записи"
@@ -992,9 +976,6 @@ msgstr "Папку нельзя переместить в себя."
 msgid "Move Folder"
 msgstr "Переместить папку"
 
-msgid "Attachments"
-msgstr "Вложения"
-
 msgid "Toggle sidebar"
 msgstr "Показать/скрыть боковую панель"
 
@@ -1192,9 +1173,11 @@ msgstr "Очистить фильтры"
 msgid "Dates"
 msgstr "Даты"
 
+msgctxt "time range"
 msgid "From"
 msgstr "От"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Кому"
 
@@ -1352,6 +1335,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Полужирный, курсив, подчёркнутый"
+
+msgid "Attachments"
+msgstr "Вложения"
 
 msgid "Preview the highlighted attachment"
 msgstr "Предпросмотр выделенного вложения"
@@ -2233,6 +2219,15 @@ msgstr[2] "{n} непрочитанных сообщений"
 
 msgid "New message"
 msgstr "Новое сообщение"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Копировать адрес"
 
 msgid "Message ready to send"
 msgstr "Сообщение готово к отправке"
@@ -3682,10 +3677,6 @@ msgstr "Тип"
 msgid "Folders to pull from"
 msgstr "Папки для получения сообщений"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Имеет вложения"
-
 msgid "File"
 msgstr "Файл"
 
@@ -4981,11 +4972,29 @@ msgstr "защищено паролем"
 msgid "Offer this account in the composer"
 msgstr "Предлагать эту учётную запись в редакторе"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Уведомления"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Проверка соединения…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Скопировано"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Палитра команд"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Введите действие, папку или тег или нажмите > только для действий."
+
+msgid "To"
+msgstr "Кому"
 
 msgid "Cc"
 msgstr "Копия"
@@ -5474,6 +5483,9 @@ msgstr "Показать поля «От», «Кому» и «Тема»"
 
 msgid "Download password for {name}: {password}"
 msgstr "Пароль для скачивания {name}: {password}"
+
+msgid "From"
+msgstr "От"
 
 msgid "Reply-To"
 msgstr "Адрес для ответа"
@@ -6090,9 +6102,6 @@ msgstr "Имеет компанию"
 msgid "Not in a Group"
 msgstr "Не в группе"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Поиск контактов (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6189,6 +6198,9 @@ msgstr ""
 "Добавьте контакт с помощью кнопки «+» или импортируйте файлы vCard или CSV. "
 "Контакты хранятся в собственной адресной книге Hylki, а также здесь "
 "отображаются адресные книги приложения «Контакты» GNOME."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Поиск контактов (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Редактировать контакт"
@@ -6559,6 +6571,15 @@ msgstr "Сообщение не выбрано"
 msgid "No message selected"
 msgstr "Сообщение не выбрано"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Действия над списком применимы ко всем из них."
 
@@ -6828,9 +6849,6 @@ msgstr "Игнорировать"
 
 msgid "Sends nothing and stops asking"
 msgstr "Ничего не отправляет и перестает спрашивать"
-
-msgid "Copied"
-msgstr "Скопировано"
 
 msgid "Trust This Key?"
 msgstr "Отметить этот ключ как доверенный?"
@@ -7495,18 +7513,6 @@ msgstr "Добавить слово"
 msgid "Software"
 msgstr "ПО"
 
-msgid "Unified style"
-msgstr "Единый стиль"
-
-msgid "Tree style"
-msgstr "Стиль дерева"
-
-msgid "Above the accounts"
-msgstr "Над учётными записями"
-
-msgid "Below the accounts"
-msgstr "Под учётными записями"
-
 msgid "All Inboxes"
 msgstr "Все входящие"
 
@@ -7977,6 +7983,31 @@ msgstr "Кнопки в уведомлениях"
 msgid "Up to three buttons on a notification about one message."
 msgstr "До трёх кнопок в уведомлении об одном сообщении."
 
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Уведомления"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Код двухэтапной проверки (если используется)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Сохранить как PDF"
+
+msgid "Mark as read"
+msgstr "Отметить как прочитанное"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr "Показать аватары отправителей"
 
@@ -8123,8 +8154,8 @@ msgid "Encrypt"
 msgstr "Зашифровать"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Полоса со значками"
+msgid "Classic layout"
+msgstr "Классический"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8188,23 +8219,15 @@ msgstr "Когда вы посмотрите на папку, счетчик с�
 msgid "Shown only with more than one account."
 msgstr "Отображается только при наличии более чем одной учётной записи."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Те, что в едином разделе."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Отображается только тогда, когда почта отложена."
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Показаны на объединенных рядах в сложенном виде."
-
-msgid "Section style"
-msgstr "Стиль раздела"
-
-msgid "Favorites placement"
-msgstr "Расположение избранного"
-
-msgid "Filters placement"
-msgstr "Расположение фильтров"
-
-msgid "Tags placement"
-msgstr "Расположение тегов"
 
 msgid "Footer"
 msgstr ""
@@ -8229,9 +8252,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Элементы ниже изначально свёрнуты на боковой панели. Нажмите и удерживайте "
 "элемент, чтобы открыть его."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8459,6 +8479,10 @@ msgstr "Вставить ссылку"
 
 msgid "Insert"
 msgstr "Вставить"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Показать или скрыть фильтры"
 
 msgid "Show or hide folders"
 msgstr "Показать или скрыть папки"
@@ -9926,9 +9950,6 @@ msgstr "Добавленные слова"
 msgid "Applies after app restarts."
 msgstr "Применяется после перезагрузки."
 
-msgid "Mark as read"
-msgstr "Отметить как прочитанное"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "В переписке каждое сообщение отмечается прочитанным, когда появляется на "
@@ -10337,6 +10358,60 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Выкл. оставляет только единый раздел. Переключитесь с помощью "
+#~ "Ctrl+Shift+A или главного меню."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Учётная запись"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Полоса со значками"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Запоминать состояние боковой панели"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Разметка"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Имеет вложения"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Сохранить сообщение?"
+
+#~ msgid "Unified style"
+#~ msgstr "Единый стиль"
+
+#~ msgid "Tree style"
+#~ msgstr "Стиль дерева"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Над учётными записями"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Под учётными записями"
+
+#~ msgid "Section style"
+#~ msgstr "Стиль раздела"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Расположение избранного"
+
+#~ msgid "Filters placement"
+#~ msgstr "Расположение фильтров"
+
+#~ msgid "Tags placement"
+#~ msgstr "Расположение тегов"
+
 #~ msgid "All Address Books"
 #~ msgstr "Все адресные книги"
 
@@ -10471,9 +10546,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} сообщений"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Те, что в едином разделе."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Этот ключ был импортирован ранее."
@@ -10664,9 +10736,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Группировать сообщения в цепочки"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Нет адресной книги для добавления контактов"
@@ -11941,9 +12010,6 @@ msgstr "Hyprlab"
 #~ "иконки приложения и пользовательский словарь. Пароли и данные входа "
 #~ "остаются в системной связке ключей и не экспортируются; ключи OpenPGP "
 #~ "остаются в GnuPG."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Показать или скрыть фильтры"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

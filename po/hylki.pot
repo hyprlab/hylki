@@ -65,20 +65,6 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-msgid "A New Sidebar Layout"
-msgstr ""
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-msgid "Use Old Layout"
-msgstr ""
-
-msgid "Keep New Layout"
-msgstr ""
-
 msgid "Could Not Save Your Password"
 msgstr ""
 
@@ -259,7 +245,7 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-msgid "Account Rail"
+msgid "Classic Layout"
 msgstr ""
 
 msgid "Show Accounts"
@@ -912,9 +898,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr ""
 
-msgid "Attachments"
-msgstr ""
-
 msgid "Toggle sidebar"
 msgstr ""
 
@@ -1085,9 +1068,11 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
+msgctxt "time range"
 msgid "From"
 msgstr ""
 
+msgctxt "time range"
 msgid "To"
 msgstr ""
 
@@ -1235,6 +1220,9 @@ msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
 msgstr ""
 
 msgid "Bold, italic, underline"
+msgstr ""
+
+msgid "Attachments"
 msgstr ""
 
 msgid "Preview the highlighted attachment"
@@ -2012,6 +2000,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "New message"
+msgstr ""
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+msgid "Copy Code"
 msgstr ""
 
 msgid "Message ready to send"
@@ -3333,9 +3329,6 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr ""
 
-msgid "Search Attachments"
-msgstr ""
-
 msgid "File"
 msgstr ""
 
@@ -4420,10 +4413,25 @@ msgstr ""
 msgid "Offer this account in the composer"
 msgstr ""
 
+msgid "Verification Code"
+msgstr ""
+
+msgid "Copying the code…"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr ""
 
 msgid "Type an action, a folder or a tag, or > for actions only"
+msgstr ""
+
+msgid "To"
 msgstr ""
 
 msgid "Cc"
@@ -4865,6 +4873,9 @@ msgid "Show From, To and Subject"
 msgstr ""
 
 msgid "Download password for {name}: {password}"
+msgstr ""
+
+msgid "From"
 msgstr ""
 
 msgid "Reply-To"
@@ -5404,9 +5415,6 @@ msgstr ""
 msgid "Not in a Group"
 msgstr ""
 
-msgid "Search contacts (Ctrl+F)"
-msgstr ""
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -5482,6 +5490,9 @@ msgstr ""
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
+msgstr ""
+
+msgid "Search contacts (Ctrl+F)"
 msgstr ""
 
 msgid "Edit contact"
@@ -5822,6 +5833,15 @@ msgstr ""
 msgid "No message selected"
 msgstr ""
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -6062,9 +6082,6 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
-msgstr ""
-
-msgid "Copied"
 msgstr ""
 
 msgid "Trust This Key?"
@@ -6688,18 +6705,6 @@ msgstr ""
 msgid "Software"
 msgstr ""
 
-msgid "Unified style"
-msgstr ""
-
-msgid "Tree style"
-msgstr ""
-
-msgid "Above the accounts"
-msgstr ""
-
-msgid "Below the accounts"
-msgstr ""
-
 msgid "All Inboxes"
 msgstr ""
 
@@ -7141,6 +7146,27 @@ msgstr ""
 msgid "Up to three buttons on a notification about one message."
 msgstr ""
 
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave as is"
+msgstr ""
+
+msgid "Mark as read"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr ""
 
@@ -7271,7 +7297,7 @@ msgstr ""
 msgid "Encrypt"
 msgstr ""
 
-msgid "Account rail"
+msgid "Classic layout"
 msgstr ""
 
 msgid "Show accounts"
@@ -7324,22 +7350,13 @@ msgstr ""
 msgid "Shown only with more than one account."
 msgstr ""
 
+msgid "Show unified section"
+msgstr ""
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
 
 msgid "Shown on the unified rows while they are folded up."
-msgstr ""
-
-msgid "Section style"
-msgstr ""
-
-msgid "Favorites placement"
-msgstr ""
-
-msgid "Filters placement"
-msgstr ""
-
-msgid "Tags placement"
 msgstr ""
 
 msgid "Footer"
@@ -7361,9 +7378,6 @@ msgid "Fold up expanded items"
 msgstr ""
 
 msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -7575,6 +7589,9 @@ msgid "Insert Link"
 msgstr ""
 
 msgid "Insert"
+msgstr ""
+
+msgid "Show or hide favorites"
 msgstr ""
 
 msgid "Show or hide folders"
@@ -8870,9 +8887,6 @@ msgid "Added words"
 msgstr ""
 
 msgid "Applies after app restarts."
-msgstr ""
-
-msgid "Mark as read"
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."

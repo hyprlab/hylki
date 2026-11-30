@@ -9,7 +9,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 
 use crate::calendar::prefs::{CalendarPrefs, Reminders, WeekStart};
-use crate::i18n::{i18n, ni18n_f};
+use crate::i18n::{i18n, i18n_c, ni18n_f};
 use crate::ui::calendar_item::{alarm_label, ALARMS};
 
 mod accounts;
@@ -156,9 +156,9 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
         "Shaded outside them. Day and Week open scrolled to their start.",
     )));
     let hours: Vec<String> = (0..=24).map(crate::ui::calendar_page::hour_name).collect();
-    let from = combo(&i18n("From"), &hours[..24], prefs.work_start as usize);
+    let from = combo(&i18n_c("time range", "From"), &hours[..24], prefs.work_start as usize);
     let to = combo(
-        &i18n("To"),
+        &i18n_c("time range", "To"),
         &hours[1..],
         prefs.work_end.saturating_sub(1) as usize,
     );

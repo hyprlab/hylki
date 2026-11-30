@@ -269,9 +269,10 @@ headerbar.account-rail-header .account-rail-head {
   padding-bottom: 2px;
 }
 /* The rule between the unified button and the accounts: the foot's rule,
-   with the same room under it as over it. */
+   as far from the account circle under it as from the Inboxes ring over
+   it. */
 .account-rail .rail-divider {
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 /* The unified views' button: a disc the accounts' size in the desktop's
    accent color, ringed in its accounts' colors (drawn, see `ringed`); the
@@ -376,15 +377,6 @@ headerbar.account-rail-header .account-rail-head {
 .account-header .chevron-btn.account-chevron-end:dir(rtl) {
   margin-right: 0;
   margin-left: -8px;
-}
-
-/* The tree style's caret (Settings → Sidebar → Sections) stands in the
-   icon column: its 24px button overhangs the 16px glyph 4px a side, so the
-   glyph and the label land where an icon and its label would. */
-.tree-caret {
-  margin-left: -4px;
-  margin-right: -4px;
-  opacity: 0.6;
 }
 
 /* Left placement: match the account headers' height below it (avatar + two-

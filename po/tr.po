@@ -76,22 +76,6 @@ msgid "About"
 msgstr "Hakkında"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Kenar çubuğu yerleşimini hatırla"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Yerleşim"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Parola okunamadı"
 
@@ -276,8 +260,8 @@ msgid "Quit"
 msgstr "Çıkış"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Hesap"
+msgid "Classic Layout"
+msgstr "Klasik"
 
 msgid "Show Accounts"
 msgstr "Hesapları Göster"
@@ -967,9 +951,6 @@ msgstr "Bir klasör kendi içine taşınamaz."
 msgid "Move Folder"
 msgstr "Klasörü Taşı"
 
-msgid "Attachments"
-msgstr "Ekler"
-
 msgid "Toggle sidebar"
 msgstr "Kenar çubuğunu göster/gizle"
 
@@ -1161,9 +1142,11 @@ msgstr "Filtreleri Temizle"
 msgid "Dates"
 msgstr "Tarihler"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Kimden"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Kime"
 
@@ -1317,6 +1300,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Kalın, italik, altı çizili"
+
+msgid "Attachments"
+msgstr "Ekler"
 
 msgid "Preview the highlighted attachment"
 msgstr "Seçili eki önizle"
@@ -2183,6 +2169,15 @@ msgstr[1] "{n} okunmamış ileti"
 
 msgid "New message"
 msgstr "Yeni ileti"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Adresi Kopyala"
 
 msgid "Message ready to send"
 msgstr "İleti gönderilmeye hazır"
@@ -3632,10 +3627,6 @@ msgstr "Tür"
 msgid "Folders to pull from"
 msgstr "Taranacak klasörler"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Ekleri Var"
-
 msgid "File"
 msgstr "Dosya"
 
@@ -4912,12 +4903,30 @@ msgstr "parola korumalı"
 msgid "Offer this account in the composer"
 msgstr "Bu hesabı ileti oluşturucuda sun"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Bildirimler"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Bağlantı denetleniyor…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Kopyalandı"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Komut Paleti"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 "Bir eylem, klasör veya etiket yazın; yalnızca eylemleri görmek için > yazın"
+
+msgid "To"
+msgstr "Kime"
 
 msgid "Cc"
 msgstr "Bilgi"
@@ -5409,6 +5418,9 @@ msgstr "Kimden, Kime ve Konu alanlarını göster"
 
 msgid "Download password for {name}: {password}"
 msgstr "{name} için indirme parolası: {password}"
+
+msgid "From"
+msgstr "Kimden"
 
 msgid "Reply-To"
 msgstr "Yanıt Adresi"
@@ -6007,9 +6019,6 @@ msgstr "Şirket Bilgisi Var"
 msgid "Not in a Group"
 msgstr "Herhangi Bir Grupta Değil"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Kişilerde ara (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6105,6 +6114,9 @@ msgstr ""
 "+ düğmesiyle kişi ekleyin veya vCard ya da CSV dosyalarını içe aktarın. "
 "Kişiler Hylki'nin kendi adres defterinde saklanır. GNOME Kişiler'in adres "
 "defterleri de burada listelenir."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Kişilerde ara (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Kişiyi düzenle"
@@ -6461,6 +6473,15 @@ msgstr "Taslak seçilmedi"
 msgid "No message selected"
 msgstr "İleti seçilmedi"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Listenin üzerindeki işlemler bunların tümüne uygulanır."
 
@@ -6722,9 +6743,6 @@ msgstr "Yoksay"
 
 msgid "Sends nothing and stops asking"
 msgstr "Hiçbir şey göndermez ve tekrar sormaz"
-
-msgid "Copied"
-msgstr "Kopyalandı"
 
 msgid "Trust This Key?"
 msgstr "Bu anahtara güvenilsin mi?"
@@ -7388,18 +7406,6 @@ msgstr "Sözcük ekle"
 msgid "Software"
 msgstr "Yazılım"
 
-msgid "Unified style"
-msgstr "Birleşik biçem"
-
-msgid "Tree style"
-msgstr "Ağaç biçemi"
-
-msgid "Above the accounts"
-msgstr "Hesapların üzerinde"
-
-msgid "Below the accounts"
-msgstr "Hesapların altında"
-
 msgid "All Inboxes"
 msgstr "Tüm Gelen Kutuları"
 
@@ -7866,6 +7872,31 @@ msgstr "Bildirim Düğmeleri"
 msgid "Up to three buttons on a notification about one message."
 msgstr "Tek bir ileti hakkındaki bildirimde en fazla üç düğme."
 
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Bildirimler"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "İki adımlı doğrulama kodu (kullanılıyorsa)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Bu bilgisayardaki postalar gönderilmez ve taslakları yoktur"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "PDF olarak kaydet"
+
+msgid "Mark as read"
+msgstr "Okundu olarak işaretle"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr "Gönderen avatarlarını göster"
 
@@ -8005,8 +8036,8 @@ msgid "Encrypt"
 msgstr "Şifrele"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Simge şeridi"
+msgid "Classic layout"
+msgstr "Klasik"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8067,23 +8098,15 @@ msgstr "Klasöre baktığınızda sayı griye döner."
 msgid "Shown only with more than one account."
 msgstr "Yalnızca birden fazla hesap varken gösterilir."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Birleştirilmiş bölümdekiler."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Yalnızca postalar ertelenmişken gösterilir."
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Birleşik satırlar katlanmış durumdayken üzerlerinde gösterilir."
-
-msgid "Section style"
-msgstr "Bölüm biçemi"
-
-msgid "Favorites placement"
-msgstr "Sık kullanılan yerleşimi"
-
-msgid "Filters placement"
-msgstr "Süzgeç yerleşimi"
-
-msgid "Tags placement"
-msgstr "Etiket yerleşimi"
 
 msgid "Footer"
 msgstr ""
@@ -8106,9 +8129,6 @@ msgstr "Genişletilmiş öğeleri yukarı katla"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "Aşağıdaki öğeler şeritte katlanmış başlar. Açmak için uzun basın."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8334,6 +8354,10 @@ msgstr "Bağlantı Ekle"
 
 msgid "Insert"
 msgstr "Ekle"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Klasörleri göster veya gizle"
 
 msgid "Show or hide folders"
 msgstr "Klasörleri göster veya gizle"
@@ -9773,9 +9797,6 @@ msgstr "Eklenen sözcükler"
 msgid "Applies after app restarts."
 msgstr "Yeniden başlatmadan sonra uygulanır."
 
-msgid "Mark as read"
-msgstr "Okundu olarak işaretle"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."
 
@@ -10180,6 +10201,60 @@ msgstr "Açık kipte birleşik gelen kutusu"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Kapalıyken yalnızca birleşik bölüm kalır. Ctrl+Shift+A veya ana menüyle "
+#~ "değiştirin."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Hesap"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Simge şeridi"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Kenar çubuğu yerleşimini hatırla"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Yerleşim"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Ekleri Var"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "İleti kaydedilsin mi?"
+
+#~ msgid "Unified style"
+#~ msgstr "Birleşik biçem"
+
+#~ msgid "Tree style"
+#~ msgstr "Ağaç biçemi"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Hesapların üzerinde"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Hesapların altında"
+
+#~ msgid "Section style"
+#~ msgstr "Bölüm biçemi"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Sık kullanılan yerleşimi"
+
+#~ msgid "Filters placement"
+#~ msgstr "Süzgeç yerleşimi"
+
+#~ msgid "Tags placement"
+#~ msgstr "Etiket yerleşimi"
+
 #~ msgid "All Address Books"
 #~ msgstr "Tüm Adres Defterleri"
 
@@ -10311,9 +10386,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} ileti"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Birleştirilmiş bölümdekiler."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Bu anahtar daha önce içe aktarılmış."
@@ -10501,9 +10573,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "İletileri konu dizilerinde grupla"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Bu bilgisayardaki postalar gönderilmez ve taslakları yoktur"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Kişi eklenecek adres defteri yok"

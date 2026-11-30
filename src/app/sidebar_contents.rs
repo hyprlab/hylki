@@ -17,6 +17,7 @@ use super::model::AppModel;
 #[derive(PartialEq)]
 pub(super) struct SidebarShape {
     show_unified: bool,
+    unified_on: bool,
     unified_kinds: config::UnifiedKinds,
     show_accounts: bool,
     account_rail: bool,
@@ -26,7 +27,6 @@ pub(super) struct SidebarShape {
     unread_counts: bool,
     message_totals: bool,
     rail_fold: config::RailFold,
-    section_style: config::SectionStyle,
     filtered_placement: config::SectionPlacement,
     tags_placement: config::SectionPlacement,
     favorites_placement: config::SectionPlacement,
@@ -88,10 +88,11 @@ impl AppModel {
         // single-account — its default selection then landed on that account's
         // inbox (possibly inside a collapsed section, so nothing visibly
         // highlighted) instead of the "All Inboxes" the app should open with.
-        let multi_account = self.multi_account();
+        let unified_on = self.unified_on();
         let show_unified = self.unified_inboxes_shown();
-        // The other unified rows are as pointless with one account.
-        let unified_kinds = if multi_account {
+        // The other unified rows are as pointless with one account, and
+        // go with the section when its switch is off.
+        let unified_kinds = if unified_on {
             self.unified_kinds_listed()
         } else {
             config::UnifiedKinds::NONE
@@ -99,9 +100,12 @@ impl AppModel {
         let rail_dots = self.rail_dots_now();
         let focus = &self.focus;
         if focus.enabled {
-            let placed = config::FocusMode::section_placement;
+            // Favorites, Filters and Tags across accounts go with the
+            // unified section; each account keeps its own.
+            let placed = |on: bool| config::FocusMode::section_placement(on && unified_on);
             SidebarShape {
                 show_unified,
+                unified_on,
                 unified_kinds,
                 // Its own switch hides them, by the sliding way (`SetFocus`).
                 show_accounts: true,
@@ -112,7 +116,6 @@ impl AppModel {
                 unread_counts: focus.unread_counts,
                 message_totals: self.message_totals_now(),
                 rail_fold: focus.rail_fold(),
-                section_style: config::SectionStyle::Unified,
                 filtered_placement: placed(focus.show_filters),
                 tags_placement: placed(focus.show_tags),
                 favorites_placement: placed(focus.show_favorites),
@@ -121,6 +124,7 @@ impl AppModel {
         } else {
             SidebarShape {
                 show_unified,
+                unified_on,
                 unified_kinds,
                 show_accounts: self.show_accounts_now(),
                 account_rail: self.account_rail,
@@ -130,7 +134,6 @@ impl AppModel {
                 unread_counts: true,
                 message_totals: self.message_totals_now(),
                 rail_fold: self.rail_fold,
-                section_style: self.section_style,
                 filtered_placement: self.filtered_placement_now(),
                 tags_placement: self.tags_placement_now(),
                 favorites_placement: self.favorites_placement_now(),
@@ -139,18 +142,19 @@ impl AppModel {
         }
     }
 
-    /// Where Filters is in the sidebar outside Focus Mode: nowhere while
-    /// its switch is off.
+    /// Where Filters is in the sidebar outside Focus Mode: above the
+    /// accounts in the unified section, or nowhere while its switch is off
+    /// or there is no unified section (each account keeps its own).
     pub(super) fn filtered_placement_now(&self) -> config::SectionPlacement {
-        section_now(self.filters_enabled, self.filtered_placement)
+        section_now(self.filters_enabled && self.unified_on())
     }
 
     pub(super) fn tags_placement_now(&self) -> config::SectionPlacement {
-        section_now(self.tags_enabled, self.tags_placement)
+        section_now(self.tags_enabled && self.unified_on())
     }
 
     pub(super) fn favorites_placement_now(&self) -> config::SectionPlacement {
-        section_now(self.favorites_enabled, self.favorites_placement)
+        section_now(self.favorites_enabled && self.unified_on())
     }
 
     /// Whether folder rows show their message totals (#720): the setting,
@@ -235,6 +239,7 @@ impl AppModel {
         self.sidebars_emit(SidebarInput::SetContents {
             sections,
             show_unified: shape.show_unified,
+            unified_on: shape.unified_on,
             unified_kinds: shape.unified_kinds,
             show_accounts: shape.show_accounts,
             account_rail: shape.account_rail,
@@ -249,7 +254,6 @@ impl AppModel {
             unified_folders,
             favorite_folders,
             tags: self.tags.clone(),
-            section_style: shape.section_style,
             filtered_placement: shape.filtered_placement,
             tags_placement: shape.tags_placement,
             favorites_placement: shape.favorites_placement,
@@ -378,10 +382,10 @@ impl AppModel {
     }
 }
 
-/// A section's place: `placement`, or none while its switch is off.
-fn section_now(on: bool, placement: config::SectionPlacement) -> config::SectionPlacement {
+/// A section's place: above the accounts, or none while it is off.
+fn section_now(on: bool) -> config::SectionPlacement {
     if on {
-        placement
+        config::SectionPlacement::AboveAccounts
     } else {
         config::SectionPlacement::Off
     }

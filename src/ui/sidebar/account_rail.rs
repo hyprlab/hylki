@@ -47,12 +47,14 @@ impl Sel {
 
 impl Sidebar {
     /// Whether the rail offers the unified views: there is something to
-    /// list under them.
+    /// list under them, and a unified section (Favorites, Filters and
+    /// Tags across accounts go with it; each account keeps its own).
     pub(super) fn rail_has_unified(&self) -> bool {
-        self.show_unified
-            || self.sections.len() > 1
-            || !self.favorite_folders.is_empty()
-            || !self.smart_folders.is_empty()
+        self.unified_on
+            && (self.show_unified
+                || self.sections.len() > 1
+                || !self.favorite_folders.is_empty()
+                || !self.smart_folders.is_empty())
     }
 
     fn rail_scope_valid(&self, scope: RailScope) -> bool {
@@ -285,7 +287,7 @@ impl Sidebar {
             if colors.is_empty() {
                 colors = self.sections.iter().map(|s| s.color.as_str()).collect();
             }
-            let circle = ringed(&unified_circle(), &colors);
+            let circle = super::unified_ring::ringed(&unified_circle(), &colors);
             let (overlay, badge) = with_unread_overlay(&circle, self.unified_unread);
             badge.set_visible(self.unified_unread > 0);
             self.rail_unified_badge = Some(badge);
@@ -376,8 +378,8 @@ impl Sidebar {
         list.append(&row);
         let s = sender.clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if !quiet.get() && row.is_some() {
+        list.connect_row_selected(move |list, row| {
+            if !quiet.get() && !super::picks::stray_focus(list, row) && row.is_some() {
                 s.input(SidebarInput::OutboxRowSelected);
             }
         });
@@ -420,71 +422,6 @@ impl Sidebar {
     /// with it while it has them picked.
     pub(super) fn unified_listed(&self) -> bool {
         !self.account_rail || self.rail_scope == RailScope::Unified
-    }
-}
-
-/// The ring's width, and its gap from the disc: an account circle's
-/// (see `load_account_css`).
-const RING_WIDTH: f64 = 2.0;
-const RING_GAP: i32 = 1;
-
-/// `circle` in a ring whose colors blend from one of `colors` to the next
-/// around it, the first at the top. It takes no room of its own, as an
-/// account circle's ring takes none (`.rail-unified-ring`'s margin gives
-/// back what the ring adds).
-fn ringed(circle: &gtk::Box, colors: &[&str]) -> gtk::Widget {
-    let colors: Vec<gtk::gdk::RGBA> = colors
-        .iter()
-        .filter_map(|c| gtk::gdk::RGBA::parse(*c).ok())
-        .collect();
-    if colors.is_empty() {
-        return circle.clone().upcast();
-    }
-    let out = RING_GAP + RING_WIDTH as i32;
-    circle.set_margin_start(out);
-    circle.set_margin_end(out);
-    circle.set_margin_top(out);
-    circle.set_margin_bottom(out);
-    let ring = gtk::DrawingArea::new();
-    ring.set_can_target(false);
-    ring.set_draw_func(move |_, cr, w, h| draw_ring(cr, w, h, &colors));
-    let overlay = gtk::Overlay::new();
-    overlay.add_css_class("rail-unified-ring");
-    overlay.set_halign(gtk::Align::Center);
-    overlay.set_valign(gtk::Align::Center);
-    overlay.set_child(Some(circle));
-    overlay.add_overlay(&ring);
-    overlay.upcast()
-}
-
-/// The ring around the box `w` by `h`: short arcs, each in the color its
-/// angle falls on between two of `colors`, the last blending back into
-/// the first.
-fn draw_ring(cr: &gtk::cairo::Context, w: i32, h: i32, colors: &[gtk::gdk::RGBA]) {
-    use std::f64::consts::{FRAC_PI_2, TAU};
-    let (cx, cy) = (w as f64 / 2.0, h as f64 / 2.0);
-    let r = cx.min(cy) - RING_WIDTH / 2.0;
-    cr.set_line_width(RING_WIDTH);
-    let n = colors.len();
-    let steps = if n == 1 { 1 } else { 180 };
-    for i in 0..steps {
-        let t = i as f64 / steps as f64;
-        let pos = t * n as f64;
-        let (a, b) = (colors[pos as usize % n], colors[(pos as usize + 1) % n]);
-        let f = pos.fract() as f32;
-        let mix = |x: f32, y: f32| f64::from(x + (y - x) * f);
-        cr.set_source_rgba(
-            mix(a.red(), b.red()),
-            mix(a.green(), b.green()),
-            mix(a.blue(), b.blue()),
-            mix(a.alpha(), b.alpha()),
-        );
-        // A hair over each step, so no seam shows between them.
-        let start = -FRAC_PI_2 + t * TAU;
-        let end = start + TAU / steps as f64 + 0.01;
-        cr.new_sub_path();
-        cr.arc(cx, cy, r, start, end);
-        let _ = cr.stroke();
     }
 }
 

@@ -200,6 +200,9 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   with S/MIME through gpgsm, keeping a folded composer inside a narrow
   reader, fitting wide mail to the reader, and showing a picture in a
   message in the preview on a click.
+- [**Slomo**](https://github.com/Slomo17) ([#723](https://github.com/hyprlab/hylki/issues/723),
+  [#733](https://github.com/hyprlab/hylki/pull/733)): verification codes in
+  new mail, offered for copying from the notification and above the message.
 
 ## Reports, design and ideas
 
@@ -278,5 +281,6 @@ Adding or updating one is the easiest way in: see [po/README.md](../po/README.md
 ## Third-party work
 
 The brand marks, sender logos, new-mail sounds and appearance themes Hylki
-bundles are listed with their sources and licences in
-[LICENSE.md](LICENSE.md).
+bundles, and the verification code detection adapted from shiquda's
+[Vericode](https://github.com/shiquda/thunderbird-vericode), are listed with
+their sources and licences in [LICENSE.md](LICENSE.md).

@@ -327,8 +327,8 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
         SidebarOutput::UnifiedKindSelected(kind) => {
             AppMsg::UnifiedSelected(UnifiedView::Kind(kind))
         }
-        SidebarOutput::AccountStarredSelected(account_id) => {
-            AppMsg::AccountStarredSelected(account_id)
+        SidebarOutput::AccountStarredSelected { account_id, own_row } => {
+            AppMsg::AccountStarredSelected { account_id, own_row }
         }
         SidebarOutput::UnifiedFilteredSelected => AppMsg::UnifiedSelected(UnifiedView::Filtered),
         SidebarOutput::UnifiedFavoritesSelected => AppMsg::UnifiedSelected(UnifiedView::Favorites),
@@ -549,18 +549,11 @@ impl Children {
             let mut state = sb.state().get_mut();
             let search = calendar_page.model().sidebar_search();
             state.model.set_module_search(Sel::Calendar, search);
-            let button = calendar_page.model().sidebar_search_button();
-            state.model.set_module_search_button(Sel::Calendar, button);
             let search = contacts_page.model().sidebar_search();
             state.model.set_module_search(Sel::Contacts, search);
-            let button = contacts_page.model().sidebar_search_button();
-            state.model.set_module_search_button(Sel::Contacts, button);
             let (search, list, foot) = gallery.model().sidebar_panel();
             state.model.set_attachments_panel(list, foot);
             state.model.set_module_search(Sel::Attachments, search);
-            // Its search opens from the sidebar's heading.
-            let button = gallery.model().search_button().upcast();
-            state.model.set_module_search_button(Sel::Attachments, button);
         }
 
         let notifications = NotificationCenter::builder()

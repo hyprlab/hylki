@@ -7,7 +7,8 @@ use super::tree::{hidden_by_collapse, is_main_row, nests_in_inbox, path_is_under
 use super::types::chevron_icon;
 use super::widgets::{
     account_gravatar, build_folder_row, filter_icon, fold_on_double_click, heading_chevron,
-    section_heading, with_unread_overlay, wrap_row_in_revealer, FolderRow, ROW_LEFT_INSET,
+    section_heading, style_badge, with_unread_overlay, wrap_row_in_revealer, FolderRow,
+    ROW_LEFT_INSET,
 };
 use super::*;
 
@@ -81,6 +82,11 @@ impl Sidebar {
         // every tag scoped to this account, there whatever the unified
         // section shows. (Its filtered folders are marked in place in
         // the hierarchy instead — see `filter_icon`.)
+        // Its favorites too, while there is no unified section to list
+        // them across accounts.
+        if !self.unified_on {
+            self.build_account_favorites(&wrap, section, sender);
+        }
         if !self.tags.is_empty() {
             self.build_tags_section(&wrap, Slot::Account(id), sender);
         }
@@ -431,7 +437,7 @@ impl Sidebar {
                     let payload = format!("vireo-folder\t{id}\t{}", folder.path);
                     row.add_controller(folder_drag_source(&row, payload));
                 }
-            } else if !self.collapsed && essential.len() > 1 {
+            } else if !self.collapsed && essential.len() > 1 && !folder.path.is_empty() {
                 // The main folders can be put in another order among
                 // themselves; where they sit on the server is not
                 // theirs to change.
@@ -439,6 +445,14 @@ impl Sidebar {
                 row.add_controller(folder_drag_source(&row, payload));
             }
             list.append(&row);
+            // The flagged-mail Starred row (`add_flag_starred`) has no
+            // folder to count.
+            if folder.path.is_empty() {
+                if let Some(total) = total {
+                    total.set_visible(false);
+                }
+                continue;
+            }
             if let Some(badge) = badge {
                 self.folder_badges.insert((id, folder.id), badge);
             }
@@ -553,9 +567,14 @@ impl Sidebar {
             let hb = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             hb.add_css_class("folder-row");
             let mut folders_chevron: Option<gtk::Button> = None;
-            if self.collapsed {
+            // While folded, the heading counts the unread mail of the
+            // folders it hides (#722); `refresh_fold_chips` fills it in.
+            let heading_badge = if self.collapsed {
                 hb.set_halign(gtk::Align::Center);
-                hb.append(&gtk::Image::from_icon_name("folder-symbolic"));
+                let (overlay, badge) =
+                    with_unread_overlay(&gtk::Image::from_icon_name("folder-symbolic"), 0);
+                hb.append(&overlay);
+                badge
             } else {
                 if self.chevrons_left {
                     // A chevron glyph's ink sits further into its canvas
@@ -586,7 +605,13 @@ impl Sidebar {
                 lbl.set_halign(gtk::Align::Start);
                 lbl.set_hexpand(true);
                 hb.append(&lbl);
-            }
+                let badge = gtk::Label::new(None);
+                style_badge(&badge, 5);
+                badge.set_visible(false);
+                hb.append(&badge);
+                badge
+            };
+            self.heading_badges.insert(id, heading_badge);
             let folders_toggle = section_heading(
                 &hb,
                 folders_chevron.as_ref(),
@@ -725,8 +750,8 @@ impl Sidebar {
         let id = section.account.id;
         let s = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        list.connect_row_selected(move |list, row| {
+            if quiet.get() || super::picks::stray_focus(list, row) {
                 return;
             }
             if let Some(row) = row {

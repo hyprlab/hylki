@@ -48,11 +48,17 @@ impl AppModel {
     /// landed on that account's inbox (possibly inside a collapsed section,
     /// so nothing visibly highlighted) instead of the "All Inboxes" the app
     /// should open with.
-    pub(super) fn multi_account(&self) -> bool {
+    pub(super) fn unified_accounts(&self) -> bool {
         self.config.iter().filter(|c| c.enabled && c.in_unified).count() > 1
             // The demo has no config-file accounts, but its mock accounts
             // deserve the same All Inboxes opening as a real multi-account setup.
             || (demo_mode() && self.accounts.iter().filter(|a| self.in_unified(a.id)).count() > 1)
+    }
+
+    /// The unified section is on: its switch in Settings → Sidebar →
+    /// Unified, in every layout, and more than one account to merge.
+    pub(super) fn unified_on(&self) -> bool {
+        self.unified_enabled && self.unified_accounts()
     }
 
     /// The sidebar has an Inboxes row: the preference is on and there is
@@ -63,7 +69,7 @@ impl AppModel {
         } else {
             self.show_unified_pref
         };
-        wanted && self.multi_account()
+        wanted && self.unified_on()
     }
 
     /// An account joined or left the unified section (#267): the unified
@@ -88,13 +94,20 @@ impl AppModel {
         let Some(view) = open else { return };
         let listed = match view {
             UnifiedView::Kind(FolderKind::Inbox) => self.unified_inboxes_shown(),
+            // An account's own Starred row is there whatever the unified
+            // section shows.
+            UnifiedView::Kind(FolderKind::Starred)
+                if self.starred_own_row && self.unified_account.is_some() =>
+            {
+                true
+            }
             UnifiedView::Kind(kind) => {
-                self.multi_account() && self.unified_kinds_listed().has(kind)
+                self.unified_on() && self.unified_kinds_listed().has(kind)
             }
             UnifiedView::Filtered => self.filtered_shown(),
             UnifiedView::Favorites => {
                 let shown = if self.focus.enabled {
-                    self.focus.show_favorites
+                    self.focus.show_favorites && self.unified_on()
                 } else {
                     self.favorites_placement_now().shown()
                 };
@@ -105,7 +118,9 @@ impl AppModel {
             // A reconnect has emptied the account list; each account's
             // folders asks for its slice again as they arrive.
             self.unified_boot_requested.clear();
-            let account = self.unified_account.filter(|a| self.in_unified(*a));
+            let account = self
+                .unified_account
+                .filter(|a| self.starred_own_row || self.in_unified(*a));
             self.open_unified_in(view, account, sender);
         }
     }
@@ -131,6 +146,14 @@ impl AppModel {
         }
         self.close_sidebar_peek();
         self.mirror_selection(match view {
+            // Picked from the account's own Starred row: that row stays
+            // lit (`Sidebar::add_flag_starred` gives it no path).
+            UnifiedView::Kind(FolderKind::Starred)
+                if let Some(acc) = account
+                    && self.starred_own_row =>
+            {
+                crate::ui::sidebar::Sel::Folder(acc, String::new())
+            }
             UnifiedView::Kind(kind) if let Some(acc) = account => {
                 crate::ui::sidebar::Sel::UnifiedKindRow(kind, acc)
             }
@@ -174,7 +197,7 @@ impl AppModel {
         let unlisted = self
             .accounts
             .iter()
-            .filter(|a| self.in_unified(a.id) && account.is_none_or(|x| x == a.id))
+            .filter(|a| account.map_or(self.in_unified(a.id), |x| x == a.id))
             .any(|a| self.folders.get(&a.id).is_none_or(|fs| fs.is_empty()));
         let waiting =
             !reqs.is_empty() || unlisted || view == UnifiedView::Kind(FolderKind::Starred);
@@ -462,7 +485,8 @@ impl AppModel {
 
             AppMsg::StandInView => self.stand_in = true,
 
-            AppMsg::AccountStarredSelected(account_id) => {
+            AppMsg::AccountStarredSelected { account_id, own_row } => {
+                self.starred_own_row = own_row;
                 self.open_unified_in(
                     UnifiedView::Kind(FolderKind::Starred),
                     Some(account_id),

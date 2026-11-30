@@ -5,7 +5,7 @@ use super::widgets::show_total;
 use super::*;
 
 impl Sidebar {
-    /// `msg` is the `SetContents` the router hands over whole: its nineteen
+    /// `msg` is the `SetContents` the router hands over whole: its
     /// fields are the sidebar's contents and configuration.
     pub(super) fn on_set_contents(
         &mut self,
@@ -16,6 +16,7 @@ impl Sidebar {
         let SidebarInput::SetContents {
             mut sections,
             show_unified,
+            unified_on,
             unified_kinds,
             show_accounts,
             account_rail,
@@ -30,7 +31,6 @@ impl Sidebar {
             unified_folders,
             favorite_folders,
             tags,
-            section_style,
             filtered_placement,
             tags_placement,
             favorites_placement,
@@ -52,6 +52,7 @@ impl Sidebar {
                 s.folder_sort,
                 &s.hierarchy,
             );
+            add_flag_starred(&mut s.folders);
         }
         // Seed the tree's collapsed nodes from the persisted state;
         // later chevron clicks flip the local copy.
@@ -61,6 +62,7 @@ impl Sidebar {
             .collect();
         self.sections = sections;
         self.show_unified = show_unified;
+        self.unified_on = unified_on;
         self.unified_chips = unified_chips;
         self.chevrons_left = chevrons_left;
         self.account_click_folds = account_click_folds;
@@ -76,7 +78,6 @@ impl Sidebar {
         self.unified_folders = unified_folders;
         self.favorite_folders = favorite_folders;
         self.tags = tags;
-        self.section_style = section_style;
         self.filtered_placement = filtered_placement;
         self.tags_placement = tags_placement;
         self.favorites_placement = favorites_placement;
@@ -364,6 +365,7 @@ impl Sidebar {
             .iter()
             .chain(&self.unified_inbox_badges)
             .chain(self.filtered_badges.values().flatten())
+            .chain(&self.favorite_badges)
             .chain(self.kind_widgets.values().flat_map(|w| &w.row_badges))
         {
             let n = folders.get(&(*aid, *fid)).copied().unwrap_or(0);
@@ -415,7 +417,6 @@ impl Sidebar {
         }
         self.update_rail_badges(&folders, unified);
         self.unified_unread = unified;
-        self.restyle_seen();
         // Persist the fresh counts into `sections` as well. Otherwise the
         // next rebuild_normal (e.g. toggling the sidebar collapse) recreates
         // every badge from the folder unread values captured at the last
@@ -430,6 +431,9 @@ impl Sidebar {
                 }
             }
         }
+        // The folded rows add up what they hide, from that mirror (#722).
+        self.refresh_fold_chips();
+        self.restyle_seen();
     }
 
     pub(super) fn on_set_attachments_row(
@@ -476,4 +480,34 @@ impl Sidebar {
             crate::ui::show_refresh_offline(button, offline);
         }
     }
+}
+
+/// Most accounts keep a star as a flag, with no Starred folder (#482):
+/// theirs gets a row with no path after the Inbox, which opens the
+/// account's starred mail wherever it is filed, as the unified Starred
+/// row's account rows do. It is the sidebar's own: the app never sees it.
+fn add_flag_starred(folders: &mut Vec<Folder>) {
+    if folders.is_empty() || folders.iter().any(|f| f.kind == FolderKind::Starred) {
+        return;
+    }
+    let Some(account_id) = folders.first().map(|f| f.account_id) else {
+        return;
+    };
+    let at = folders
+        .iter()
+        .position(|f| f.kind == FolderKind::Inbox)
+        .map_or(0, |i| i + 1);
+    folders.insert(
+        at,
+        Folder {
+            id: u32::MAX,
+            account_id,
+            name: kind_label(FolderKind::Starred),
+            path: String::new(),
+            kind: FolderKind::Starred,
+            unread: 0,
+            total: 0,
+            childless: true,
+        },
+    );
 }

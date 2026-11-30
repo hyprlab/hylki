@@ -177,9 +177,9 @@ impl CalendarPage {
     }
 
     /// The Calendars button in the header: hidden while a sidebar holds
-    /// the list (the account rail). The search bar goes with it, under the
-    /// sidebar's heading, and comes back under the header; so does its
-    /// button, onto the heading.
+    /// the list (the account rail). The search bar goes with it, to the
+    /// top of the sidebar and always shown there, and comes back under
+    /// the header with its button.
     pub(crate) fn set_calendars_in_sidebar(&self, on: bool) {
         self.parts.side.button.set_visible(!on);
         self.parts.search_btn.set_visible(!on);
@@ -195,10 +195,22 @@ impl CalendarPage {
             self.parts.main.remove(bar);
             bar.add_css_class("sidebar-search");
             side.append(bar);
+            bar.set_search_mode(true);
         } else if !on && in_side {
             side.remove(bar);
             bar.remove_css_class("sidebar-search");
             self.parts.main.add_top_bar(bar);
+            // Back under the header it shows only while it narrows.
+            let empty = self
+                .parts
+                .search_bar
+                .child()
+                .and_then(|c| c.first_child())
+                .and_downcast::<gtk::SearchEntry>()
+                .is_none_or(|e| e.text().is_empty());
+            if empty {
+                bar.set_search_mode(false);
+            }
         }
     }
 
@@ -218,11 +230,6 @@ impl CalendarPage {
     /// The sidebar's place for the search, for the app to hand over.
     pub(crate) fn sidebar_search(&self) -> gtk::Widget {
         self.parts.side_search.clone().upcast()
-    }
-
-    /// The search's button for the sidebar's heading.
-    pub(crate) fn sidebar_search_button(&self) -> gtk::Widget {
-        self.parts.side_search_btn.clone().upcast()
     }
 
     /// The panel's widget, for the app to place on the window's right.

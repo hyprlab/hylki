@@ -77,22 +77,6 @@ msgid "About"
 msgstr "Informazioni"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Ricorda la disposizione della barra laterale"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Disposizione"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Proteggi con una password"
 
@@ -277,8 +261,8 @@ msgid "Quit"
 msgstr "Esci"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Account"
+msgid "Classic Layout"
+msgstr "Classico"
 
 msgid "Show Accounts"
 msgstr "Mostra account"
@@ -982,9 +966,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Sposta cartella"
 
-msgid "Attachments"
-msgstr "Allegati"
-
 msgid "Toggle sidebar"
 msgstr "Attiva/disattiva barra laterale"
 
@@ -1172,9 +1153,11 @@ msgstr "Pulisci filtri"
 msgid "Dates"
 msgstr "Date"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Da"
 
+msgctxt "time range"
 msgid "To"
 msgstr "A"
 
@@ -1329,6 +1312,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Grassetto, corsivo, sottolineato"
+
+msgid "Attachments"
+msgstr "Allegati"
 
 msgid "Preview the highlighted attachment"
 msgstr "Anteprima dell'allegato evidenziato"
@@ -2186,6 +2172,15 @@ msgstr[1] "{n} messaggi non letti"
 
 msgid "New message"
 msgstr "Nuovo messaggio"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Copia indirizzo"
 
 msgid "Message ready to send"
 msgstr "Messaggio pronto per l'invio"
@@ -3642,10 +3637,6 @@ msgstr "Tipo"
 msgid "Folders to pull from"
 msgstr "Cartelle da cui recuperare"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Ha allegati"
-
 msgid "File"
 msgstr "File"
 
@@ -4927,11 +4918,29 @@ msgstr "protetto da password"
 msgid "Offer this account in the composer"
 msgstr "Offri questo account nel compositore"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Notifiche"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Verifica della connessione in corso…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Copiato"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Palette comandi"
 
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Digita un'azione, una cartella o un'etichetta, o > solo per le azioni"
+
+msgid "To"
+msgstr "A"
 
 msgid "Cc"
 msgstr "Cc"
@@ -5416,6 +5425,9 @@ msgstr "Mostra Da, A e Oggetto"
 
 msgid "Download password for {name}: {password}"
 msgstr "Password di download per {name}: {password}"
+
+msgid "From"
+msgstr "Da"
 
 msgid "Reply-To"
 msgstr "Rispondi a"
@@ -6012,9 +6024,6 @@ msgstr "Ha una compagnia"
 msgid "Not in a Group"
 msgstr "Non in un gruppo"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Ricerca contatti (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6104,6 +6113,9 @@ msgstr ""
 "Aggiungi un contatto con il pulsante +, o importa file vCard. I contatti "
 "vengono conservati nella rubrica di Hylki, e le rubriche di GNOME Contatti "
 "sono elencate qui."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Ricerca contatti (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Modifica contatto"
@@ -6459,6 +6471,15 @@ msgstr "Nessuna bozza selezionata"
 msgid "No message selected"
 msgstr "Nessun messaggio selezionato"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Copiato"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Le azioni sopra la lista si applicano a tutte."
 
@@ -6721,9 +6742,6 @@ msgstr "Ignora"
 
 msgid "Sends nothing and stops asking"
 msgstr "Non manda nulla e smette di chiedere"
-
-msgid "Copied"
-msgstr "Copiato"
 
 msgid "Trust This Key?"
 msgstr "Rendere attendibile questa chiave?"
@@ -7393,18 +7411,6 @@ msgstr "Aggiungi una parola"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Unificato"
-
-msgid "Tree style"
-msgstr "Albero"
-
-msgid "Above the accounts"
-msgstr "Sopra gli account"
-
-msgid "Below the accounts"
-msgstr "Sotto gli account"
-
 msgid "All Inboxes"
 msgstr "Posta in arrivo unificata"
 
@@ -7867,6 +7873,32 @@ msgstr "Pulsanti notifica"
 msgid "Up to three buttons on a notification about one message."
 msgstr "Fino a tre pulsanti su una notifica relativa a un solo messaggio."
 
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Notifiche"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Codice di verifica in due passaggi (se usato)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+"Le email su questo dispositivo non vengono inviate e non sono presenti bozze"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Salva come PDF"
+
+msgid "Mark as read"
+msgstr "Segna come letto"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
 msgid "Show sender avatars"
 msgstr "Mostra l'avatar del mittente"
 
@@ -8013,8 +8045,8 @@ msgid "Encrypt"
 msgstr "Crittografa"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Barra icone"
+msgid "Classic layout"
+msgstr "Classico"
 
 #, fuzzy
 msgid "Show accounts"
@@ -8072,23 +8104,15 @@ msgstr ""
 msgid "Shown only with more than one account."
 msgstr "Visibile solo se esistono più account."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Quelli nella sezione unificata."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Visibile solo se c'è della posta posticipata."
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Visibile sulle righe unificate quando sono compresse."
-
-msgid "Section style"
-msgstr "Stile sezione"
-
-msgid "Favorites placement"
-msgstr "Posizione preferiti"
-
-msgid "Filters placement"
-msgstr "Posizione filtri"
-
-msgid "Tags placement"
-msgstr "Posizione etichette"
 
 msgid "Footer"
 msgstr ""
@@ -8112,9 +8136,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Gli elementi di seguito sono compressi all'avvio nella barra. Tenere premuto "
 "a lungo per aprirli."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8337,6 +8358,10 @@ msgstr "Inserisci link"
 
 msgid "Insert"
 msgstr "Inserisci"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mostra o nascondi le cartelle"
 
 msgid "Show or hide folders"
 msgstr "Mostra o nascondi le cartelle"
@@ -9789,9 +9814,6 @@ msgstr "Parole aggiunte"
 msgid "Applies after app restarts."
 msgstr ""
 
-msgid "Mark as read"
-msgstr "Segna come letto"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "Le conversazioni segnano ogni messaggio al momento della visualizzazione."
@@ -10205,6 +10227,60 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Se disattivato, resta solo la sezione unificata. Si attiva con "
+#~ "Maiusc+Ctrl+A o dal menu principale."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Account"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Barra icone"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Ricorda la disposizione della barra laterale"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Disposizione"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Ha allegati"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Salvare il messaggio?"
+
+#~ msgid "Unified style"
+#~ msgstr "Unificato"
+
+#~ msgid "Tree style"
+#~ msgstr "Albero"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Sopra gli account"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Sotto gli account"
+
+#~ msgid "Section style"
+#~ msgstr "Stile sezione"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Posizione preferiti"
+
+#~ msgid "Filters placement"
+#~ msgstr "Posizione filtri"
+
+#~ msgid "Tags placement"
+#~ msgstr "Posizione etichette"
 
 #~ msgid "All Address Books"
 #~ msgstr "Tutte le rubriche"
@@ -10858,9 +10934,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Edit the signature's HTML source"
 #~ msgstr "Modifica il sorgente HTML della firma"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Quelli nella sezione unificata."
 
 #~ msgid ""
 #~ "The key is in your keyring now. Trust it under Settings, OpenPGP, once "
@@ -11665,11 +11738,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Could not move {len} messages: {e}"
 #~ msgstr "Impossibile spostare {len} messaggi: {e}"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr ""
-#~ "Le email su questo dispositivo non vengono inviate e non sono presenti "
-#~ "bozze"
 
 #~ msgid "Reading {n} messages…"
 #~ msgstr "Lettura di {n} messaggi…"

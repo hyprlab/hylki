@@ -91,14 +91,11 @@ pub(in crate::config) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
             changed = true;
         }
     }
-    // The account rail, the sidebar's layout since 1.52. Whoever had the
-    // old one is told once how to have it back.
+    // The account rail, the sidebar's layout since 2.0, for everyone once:
+    // the old one is a switch away (Main Menu → Layout, Settings → Sidebar).
     if !file.account_rail_default_applied {
         file.account_rail_default_applied = true;
-        if !file.account_rail {
-            file.account_rail = true;
-            file.account_rail_notice = true;
-        }
+        file.account_rail = true;
         changed = true;
     }
     changed

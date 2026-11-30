@@ -136,11 +136,11 @@ launcher_count = true
 show_remote_banner = true
 show_spoof_banner = true
 show_unified = true
+unified_enabled = true
 unified_chip = true
 show_accounts = true
 account_rail = false
 account_rail_default_applied = false
-account_rail_notice = false
 section_style = "unified"
 filtered_placement = "all_inboxes"
 tags_placement = "all_inboxes"
@@ -166,6 +166,11 @@ files_limit_mb = 20
 link_browser = ""
 start_view = "all_inboxes"
 folder_sort = "custom"
+
+[verification_codes]
+enabled = true
+after_copy = "keep"
+ignored_senders = []
 
 [rail_fold]
 enabled = true

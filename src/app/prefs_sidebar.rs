@@ -65,6 +65,14 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetUnifiedEnabled(on) => {
+                if pref!(self.unified_enabled = on) {
+                    // Rebuilds the sidebar with or without the unified
+                    // section; one of its views left open moves to an inbox.
+                    self.rebuild_sidebar();
+                }
+            }
+
             PrefOutput::SetUnifiedChips(chips) => {
                 if pref!(self.unified_chips = chips) {
                     self.rebuild_sidebar();
@@ -94,30 +102,6 @@ impl AppModel {
                 }
                 if let Some(p) = &self.prefs {
                     p.emit(PrefInput::SetShowAccounts(show));
-                }
-            }
-
-            PrefOutput::SetSectionStyle(style) => {
-                if pref!(self.section_style = style) {
-                    self.rebuild_sidebar();
-                }
-            }
-
-            PrefOutput::SetFilteredPlacement(p) => {
-                if pref!(self.filtered_placement = p) {
-                    self.rebuild_sidebar();
-                }
-            }
-
-            PrefOutput::SetTagsPlacement(p) => {
-                if pref!(self.tags_placement = p) {
-                    self.rebuild_sidebar();
-                }
-            }
-
-            PrefOutput::SetFavoritesPlacement(p) => {
-                if pref!(self.favorites_placement = p) {
-                    self.rebuild_sidebar();
                 }
             }
 

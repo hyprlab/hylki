@@ -62,23 +62,21 @@ fn a_section_placed_off_becomes_its_switch() {
     assert!(file.favorites_enabled && file.filters_enabled);
 }
 
-/// The account rail comes on once for a file from before it, with the
-/// notice only where the layout changed; afterwards it stays as it is set,
-/// and a new install starts with it and no notice.
+/// The account rail comes on once for a file from before it; afterwards
+/// it stays as it is set, and a new install starts with it.
 #[test]
 fn the_account_rail_comes_on_once() {
     let mut old: PrivacyFile = toml::from_str("show_accounts = true\n").unwrap();
     assert!(super::apply_new_defaults(&mut old));
-    assert!(old.account_rail && old.account_rail_notice);
+    assert!(old.account_rail);
     old.account_rail = false;
-    old.account_rail_notice = false;
     assert!(!super::apply_new_defaults(&mut old));
-    assert!(!old.account_rail && !old.account_rail_notice);
+    assert!(!old.account_rail);
     let mut had_it: PrivacyFile = toml::from_str("account_rail = true\n").unwrap();
     super::apply_new_defaults(&mut had_it);
-    assert!(had_it.account_rail && !had_it.account_rail_notice);
+    assert!(had_it.account_rail);
     let fresh = PrivacyFile::default();
-    assert!(fresh.account_rail && !fresh.account_rail_notice);
+    assert!(fresh.account_rail);
 }
 
 /// The keyring thread runs what is queued in order, a call made from

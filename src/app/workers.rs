@@ -806,9 +806,9 @@ impl AppModel {
                 .sidebar_split
                 .set_max_sidebar_width(SIDEBAR_RAIL_WIDTH);
         } else {
-            let (min, max) = self.sidebar_width_bounds();
-            widgets.sidebar_split.set_min_sidebar_width(min);
-            widgets.sidebar_split.set_max_sidebar_width(max);
+            let width = self.sidebar_width();
+            widgets.sidebar_split.set_min_sidebar_width(width);
+            widgets.sidebar_split.set_max_sidebar_width(width);
         }
         if self.rail_active || self.account_rail_now() {
             set_sidebar_header_compact(
@@ -822,9 +822,9 @@ impl AppModel {
             );
         }
         // The floating sidebar is the expanded one, the account rail and all.
-        let (_, max) = self.sidebar_width_bounds();
-        widgets.peek_split.set_min_sidebar_width(max);
-        widgets.peek_split.set_max_sidebar_width(max);
+        let width = self.sidebar_width();
+        widgets.peek_split.set_min_sidebar_width(width);
+        widgets.peek_split.set_max_sidebar_width(width);
     }
 
     pub(super) fn prime_and_connect(&mut self, sender: &ComponentSender<Self>) {
