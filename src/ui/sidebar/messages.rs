@@ -190,6 +190,10 @@ pub(crate) enum SidebarInput {
     SetAttachmentsRow(bool),
     /// Show/hide the "Calendar" row in the pinned footer.
     SetCalendarRow(bool),
+    /// Whether this instance is the one on screen beside the account rail,
+    /// and so the one to show the widgets the modules lend both: the
+    /// gallery's controls and the modules' searches.
+    HoldModules(bool),
     /// Whether any account is syncing — spins the refresh button.
     SetBusy(bool),
     /// Whether the network is down: the refresh button turns orange (#442).

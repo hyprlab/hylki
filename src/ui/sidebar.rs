@@ -147,6 +147,10 @@ pub(crate) struct Sidebar {
     quiet: std::rc::Rc<std::cell::Cell<bool>>,
     /// See `SidebarInit::mirror`.
     mirror: bool,
+    /// Whether the widgets both instances are lent (the gallery's controls,
+    /// the modules' searches) belong in this one: the docked sidebar's
+    /// unless the peek panel is open over it (see `calendar_view`).
+    holds_modules: bool,
     /// The launch view still to be picked (#256): kept until the account
     /// it names has its folders listed, then taken by the first pick.
     start: Option<StartTarget>,
@@ -444,6 +448,7 @@ impl Component for Sidebar {
             collapsed: init.collapsed,
             quiet: std::rc::Rc::new(std::cell::Cell::new(false)),
             mirror: init.mirror,
+            holds_modules: !init.mirror,
             start: if init.mirror { None } else { init.start },
             start_wait: false,
             reannounce: None,
@@ -660,6 +665,7 @@ impl Sidebar {
                 self.on_set_attachments_row(show, widgets, sender)
             }
             SidebarInput::SetCalendarRow(show) => self.on_set_calendar_row(show, widgets, sender),
+            SidebarInput::HoldModules(on) => self.on_hold_modules(on, widgets, &sender),
             SidebarInput::SetBusy(busy) => self.on_set_busy(busy),
             SidebarInput::SetOffline(offline) => self.on_set_offline(offline),
             SidebarInput::SetFocus {

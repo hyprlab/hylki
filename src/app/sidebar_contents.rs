@@ -211,6 +211,7 @@ impl AppModel {
         self.gallery.emit(GalleryInput::ControlsInSidebar(on));
         self.contacts_page
             .emit(crate::ui::contacts_page::ContactsPageInput::SearchInSidebar(on));
+        self.sync_module_holder();
     }
 
     /// Push the current accounts + folders to the sidebar, in the user's chosen

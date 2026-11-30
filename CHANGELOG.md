@@ -64,6 +64,12 @@
 - **Fixed: the gallery's Folders popover clipped its list's corners as it
   scrolled.**
 
+- **Fixed: the sidebar button showed the mail, not the Attachments
+  controls, in a narrow window.** With the account rail, the sidebar that
+  slides out over a narrow window now shows the gallery's controls while
+  Attachments is open, and the search buttons of Attachments, the calendar
+  and Contacts on their headings, as the docked sidebar does.
+
 - **Fixed: no folders on servers that send attributes such as
   `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
   `\Archive` and failed the whole folder list ("Could not list folders"),

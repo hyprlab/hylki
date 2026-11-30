@@ -32,6 +32,7 @@ impl AppModel {
             peek.set_show_sidebar(false);
             self.peek_transition.set(false);
         }
+        self.sync_module_holder();
         self.sidebar.emit(SidebarInput::SetCollapsed(false));
         // Side-by-side again: settle at the normal expanded width.
         self.animate_sidebar(false);
@@ -92,6 +93,24 @@ impl AppModel {
         self.peek_transition.set(true);
         peek.set_show_sidebar(open);
         self.peek_transition.set(false);
+        self.sync_module_holder();
+    }
+
+    /// Tell the two sidebar instances which one is on screen, so the
+    /// gallery's controls and the modules' searches, lent to both, sit in
+    /// that one: the peek panel while it is open, else the docked sidebar.
+    /// A phone's drawer is the peek too, but there the modules keep their
+    /// controls in their own pages.
+    pub(super) fn sync_module_holder(&self) {
+        let peek = self.sidebar_peek && !self.phone.on;
+        // The one giving them up first, so the other takes them last.
+        if peek {
+            self.sidebar.emit(SidebarInput::HoldModules(false));
+            self.peek_sidebar.emit(SidebarInput::HoldModules(true));
+        } else {
+            self.peek_sidebar.emit(SidebarInput::HoldModules(false));
+            self.sidebar.emit(SidebarInput::HoldModules(true));
+        }
     }
 
     /// Send a state update to both sidebar instances — the docked rail and
