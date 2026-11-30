@@ -9004,10 +9004,8 @@ msgstr "İleti zamanlanamadı."
 msgid "The connection stopped after an internal error."
 msgstr "Bağlantı iç hata nedeniyle durdu."
 
-msgid "Could not delete message: {e}"
-msgstr "İleti silinemedi: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "POP3 hesapları klasörleri desteklemez"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10179,6 +10177,9 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "İleti silinemedi: {e}"
 
 #~ msgid "All Address Books"
 #~ msgstr "Tüm Adres Defterleri"

@@ -9052,10 +9052,8 @@ msgstr "Não foi possível agendar a mensagem."
 msgid "The connection stopped after an internal error."
 msgstr "A conexão foi interrompida após um erro interno."
 
-msgid "Could not delete message: {e}"
-msgstr "Não foi possível excluir a mensagem: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "As contas POP3 não suportam pastas"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10250,6 +10248,9 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Não foi possível excluir a mensagem: {e}"
 
 #~ msgid "All Address Books"
 #~ msgstr "Todos os catálogos de endereços"

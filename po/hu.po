@@ -9373,10 +9373,8 @@ msgstr "Az üzenet nem törölhető: {e}"
 msgid "The connection stopped after an internal error."
 msgstr ""
 
-msgid "Could not delete message: {e}"
-msgstr "Az üzenet nem törölhető: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "A POP3-fiókok nem támogatják a mappákat"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10624,6 +10622,9 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Az üzenet nem törölhető: {e}"
 
 #, fuzzy
 #~ msgid "All Address Books"

@@ -9174,10 +9174,8 @@ msgstr "Δεν ήταν δυνατός ο προγραμματισμός του 
 msgid "The connection stopped after an internal error."
 msgstr "Η σύνδεση IMAP σταμάτησε να προχωρά"
 
-msgid "Could not delete message: {e}"
-msgstr "Δεν ήταν δυνατή η διαγραφή του μηνύματος: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Οι λογαριασμοί POP3 δεν υποστηρίζουν φακέλους"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10409,6 +10407,9 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Δεν ήταν δυνατή η διαγραφή του μηνύματος: {e}"
 
 #~ msgid "All Address Books"
 #~ msgstr "Όλα τα βιβλία διευθύνσεων"

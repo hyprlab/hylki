@@ -9180,10 +9180,8 @@ msgstr "No s'ha pogut programar el missatge."
 msgid "The connection stopped after an internal error."
 msgstr "La connexió IMAP ha deixat de progressar"
 
-msgid "Could not delete message: {e}"
-msgstr "No s'ha pogut suprimir el missatge: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Els comptes POP3 no són compatibles amb carpetes"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10386,6 +10384,9 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "No s'ha pogut suprimir el missatge: {e}"
 
 #~ msgid "All Address Books"
 #~ msgstr "Totes les llibretes d'adreces"

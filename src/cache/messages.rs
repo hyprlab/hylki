@@ -304,6 +304,38 @@ impl Cache {
             .map_or(0, |n| n as usize)
     }
 
+    /// How many messages a folder holds, and how many are unread: the numbers
+    /// a folder's sidebar chip shows.
+    pub(crate) fn folder_counts(&self, account_id: u32, folder_path: &str) -> (u32, u32) {
+        self.conn
+            .query_row(
+                "SELECT COUNT(*), COALESCE(SUM(CASE WHEN unread THEN 1 ELSE 0 END), 0) \
+                 FROM messages WHERE account_id = ?1 AND folder_path = ?2",
+                params![account_id, folder_path],
+                |r| Ok((r.get::<_, i64>(0)? as u32, r.get::<_, i64>(1)? as u32)),
+            )
+            .unwrap_or((0, 0))
+    }
+
+    /// The UIDs cached for an account anywhere but `folder_path`: a POP3
+    /// message moved to a local folder out of the inbox is still listed by the
+    /// server, and must not be downloaded again (#pop3-folders).
+    pub(crate) fn uids_outside(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+    ) -> std::collections::HashSet<u32> {
+        let run = || -> rusqlite::Result<std::collections::HashSet<u32>> {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT uid FROM messages WHERE account_id = ?1 AND folder_path <> ?2")?;
+            let rows =
+                stmt.query_map(params![account_id, folder_path], |row| row.get::<_, u32>(0))?;
+            rows.collect()
+        };
+        run().unwrap_or_default()
+    }
+
     /// A folder's `limit` newest messages, newest first: what a list shows
     /// at once while the whole folder is read.
     pub(crate) fn load_newest(

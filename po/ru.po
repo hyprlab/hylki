@@ -9135,10 +9135,8 @@ msgstr "Не удалось запланировать отправку сооб
 msgid "The connection stopped after an internal error."
 msgstr "Соединение IMAP перестало отвечать"
 
-msgid "Could not delete message: {e}"
-msgstr "Не удалось удалить сообщение: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Учётные записи POP3 не поддерживают папки"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10336,6 +10334,9 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Не удалось удалить сообщение: {e}"
 
 #~ msgid "All Address Books"
 #~ msgstr "Все адресные книги"

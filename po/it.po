@@ -8997,10 +8997,8 @@ msgstr "Impossibile pianificare il messaggio."
 msgid "The connection stopped after an internal error."
 msgstr "La connessione IMAP ha smesso di fare progressi"
 
-msgid "Could not delete message: {e}"
-msgstr "Impossibile eliminare il messaggio: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Gli account POP3 non supportano le cartelle"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10205,6 +10203,9 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Impossibile eliminare il messaggio: {e}"
 
 #~ msgid "All Address Books"
 #~ msgstr "Tutte le rubriche"
