@@ -75,7 +75,10 @@ fn resting() -> bool {
 /// The value inside any number of variant boxes: the Settings portal's
 /// `Read` wraps its answer twice, `ReadOne` once.
 pub(crate) fn unboxed(mut v: glib::Variant) -> glib::Variant {
-    while let Some(inner) = v.as_variant() {
+    // `as_variant` calls g_variant_get_variant unchecked, and on a value
+    // that is not a box GLib logs a critical before it returns None (#732).
+    while v.is_type(glib::VariantTy::VARIANT) {
+        let Some(inner) = v.as_variant() else { break };
         v = inner;
     }
     v
@@ -91,5 +94,26 @@ mod tests {
         let twice = "24h".to_variant().to_variant().to_variant();
         assert_eq!(unboxed(twice).str(), Some("24h"));
         assert_eq!(unboxed(true.to_variant()).get::<bool>(), Some(true));
+    }
+
+    #[test]
+    fn unboxing_logs_no_critical() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::sync::Arc;
+        let criticals = Arc::new(AtomicUsize::new(0));
+        let seen = criticals.clone();
+        let id = glib::log_set_handler(
+            Some("GLib"),
+            glib::LogLevels::LEVEL_CRITICAL,
+            false,
+            false,
+            move |_, _, _| {
+                seen.fetch_add(1, Ordering::SeqCst);
+            },
+        );
+        unboxed("24h".to_variant().to_variant());
+        unboxed(true.to_variant());
+        glib::log_remove_handler(Some("GLib"), id);
+        assert_eq!(criticals.load(Ordering::SeqCst), 0);
     }
 }
