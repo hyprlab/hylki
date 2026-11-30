@@ -1,7 +1,7 @@
 //! Settings → Sidebar: the unified section, the placed sections, the icon
 //! rail's fold-ups and Focus Mode.
 
-use super::choices::{section_style_at, start_view_at};
+use super::choices::start_view_at;
 use super::*;
 
 impl Preferences {
@@ -34,11 +34,6 @@ impl Preferences {
             self.focus.set(part, on);
             let _ = sender.output(PrefOutput::SetFocusMode(self.focus));
         }
-    }
-
-    pub(super) fn on_change_section_style(&mut self, idx: u32, sender: ComponentSender<Self>) {
-        let style = section_style_at(idx);
-        let _ = sender.output(PrefOutput::SetSectionStyle(style));
     }
 
     pub(super) fn on_change_start_view(&mut self, idx: u32, sender: ComponentSender<Self>) {

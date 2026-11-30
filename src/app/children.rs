@@ -327,8 +327,8 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
         SidebarOutput::UnifiedKindSelected(kind) => {
             AppMsg::UnifiedSelected(UnifiedView::Kind(kind))
         }
-        SidebarOutput::AccountStarredSelected(account_id) => {
-            AppMsg::AccountStarredSelected(account_id)
+        SidebarOutput::AccountStarredSelected { account_id, own_row } => {
+            AppMsg::AccountStarredSelected { account_id, own_row }
         }
         SidebarOutput::UnifiedFilteredSelected => AppMsg::UnifiedSelected(UnifiedView::Filtered),
         SidebarOutput::UnifiedFavoritesSelected => AppMsg::UnifiedSelected(UnifiedView::Favorites),

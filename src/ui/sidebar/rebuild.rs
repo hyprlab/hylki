@@ -303,6 +303,8 @@ impl Sidebar {
         self.account_circle_badges.clear();
         self.tag_sections.clear();
         self.tag_badges.clear();
+        self.favorite_sections.clear();
+        self.favorite_badges.clear();
         self.kind_widgets.clear();
     }
 
@@ -757,6 +759,7 @@ impl Sidebar {
                 .cloned()
                 .chain(self.unified_revealer.clone())
                 .chain(self.tag_sections.values().map(|w| w.revealer.clone()))
+                .chain(self.favorite_sections.values().map(|w| w.revealer.clone()))
                 .chain(self.kind_widgets.values().map(|w| w.revealer.clone()))
                 .collect();
             gtk::glib::idle_add_local_once(move || {
@@ -794,6 +797,7 @@ impl Sidebar {
             .iter()
             .chain(&self.unified_inbox_badges)
             .chain(self.filtered_badges.values().flatten())
+            .chain(&self.favorite_badges)
             .chain(self.kind_widgets.values().flat_map(|w| &w.row_badges))
         {
             mark(label, seen(&mut std::iter::once(key)));

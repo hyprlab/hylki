@@ -7393,18 +7393,6 @@ msgstr "Voeg een woord toe"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Uniforme stijl"
-
-msgid "Tree style"
-msgstr "Boomstijl"
-
-msgid "Above the accounts"
-msgstr "Boven de accounts"
-
-msgid "Below the accounts"
-msgstr "Onder de accounts"
-
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
 
@@ -8099,18 +8087,6 @@ msgstr "Wordt alleen weergegeven als e-mail is gesnoozed."
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Getoond op de verenigde rijen terwijl ze zijn opgevouwen."
 
-msgid "Section style"
-msgstr "Sectiestijl"
-
-msgid "Favorites placement"
-msgstr "Favorieten plaatsing"
-
-msgid "Filters placement"
-msgstr "Filterplaatsing"
-
-msgid "Tags placement"
-msgstr "Plaatsing van tags"
-
 msgid "Footer"
 msgstr ""
 
@@ -8134,9 +8110,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "De onderstaande items beginnen opgevouwen in de rail. Druk lang om er een te "
 "openen."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8362,6 +8335,10 @@ msgstr "Link invoegen"
 
 msgid "Insert"
 msgstr "Invoegen"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mappen tonen of verbergen"
 
 msgid "Show or hide folders"
 msgstr "Mappen tonen of verbergen"
@@ -10236,6 +10213,30 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "Uniforme stijl"
+
+#~ msgid "Tree style"
+#~ msgstr "Boomstijl"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Boven de accounts"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Onder de accounts"
+
+#~ msgid "Section style"
+#~ msgstr "Sectiestijl"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Favorieten plaatsing"
+
+#~ msgid "Filters placement"
+#~ msgstr "Filterplaatsing"
+
+#~ msgid "Tags placement"
+#~ msgstr "Plaatsing van tags"
 
 #~ msgid "All Address Books"
 #~ msgstr "Alle adresboeken"

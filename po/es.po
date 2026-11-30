@@ -7475,18 +7475,6 @@ msgstr "Añadir una palabra"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Estilo unificado"
-
-msgid "Tree style"
-msgstr "Estilo de árbol"
-
-msgid "Above the accounts"
-msgstr "Encima de las cuentas"
-
-msgid "Below the accounts"
-msgstr "Debajo de las cuentas"
-
 msgid "All Inboxes"
 msgstr "Todas las bandejas de entrada"
 
@@ -8184,18 +8172,6 @@ msgstr "Solo se muestra mientras haya mensajes pospuestos."
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Se muestra en las filas unificadas mientras están contraídas."
 
-msgid "Section style"
-msgstr "Estilo de las secciones"
-
-msgid "Favorites placement"
-msgstr "Ubicación de Favoritos"
-
-msgid "Filters placement"
-msgstr "Posición de los filtros"
-
-msgid "Tags placement"
-msgstr "Posición de las etiquetas"
-
 msgid "Footer"
 msgstr ""
 
@@ -8219,9 +8195,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Los elementos siguientes empiezan contraídos en la barra de iconos. Mantén "
 "pulsado uno para abrirlo."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8450,6 +8423,10 @@ msgstr "Insertar enlace"
 
 msgid "Insert"
 msgstr "Insertar"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mostrar u ocultar filtros"
 
 msgid "Show or hide folders"
 msgstr "Mostrar u ocultar carpetas"
@@ -10342,6 +10319,30 @@ msgstr "La bandeja de entrada unificada en modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Unified style"
+#~ msgstr "Estilo unificado"
+
+#~ msgid "Tree style"
+#~ msgstr "Estilo de árbol"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Encima de las cuentas"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Debajo de las cuentas"
+
+#~ msgid "Section style"
+#~ msgstr "Estilo de las secciones"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Ubicación de Favoritos"
+
+#~ msgid "Filters placement"
+#~ msgstr "Posición de los filtros"
+
+#~ msgid "Tags placement"
+#~ msgstr "Posición de las etiquetas"
+
 #~ msgid "All Address Books"
 #~ msgstr "Todas las libretas de direcciones"
 
@@ -12123,9 +12124,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Muestra siempre el campo de búsqueda encima de la lista, en lugar de "
 #~ "ocultarlo tras el botón de búsqueda."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Mostrar u ocultar filtros"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

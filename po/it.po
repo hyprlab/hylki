@@ -7393,18 +7393,6 @@ msgstr "Aggiungi una parola"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Unificato"
-
-msgid "Tree style"
-msgstr "Albero"
-
-msgid "Above the accounts"
-msgstr "Sopra gli account"
-
-msgid "Below the accounts"
-msgstr "Sotto gli account"
-
 msgid "All Inboxes"
 msgstr "Posta in arrivo unificata"
 
@@ -8082,18 +8070,6 @@ msgstr "Visibile solo se c'è della posta posticipata."
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Visibile sulle righe unificate quando sono compresse."
 
-msgid "Section style"
-msgstr "Stile sezione"
-
-msgid "Favorites placement"
-msgstr "Posizione preferiti"
-
-msgid "Filters placement"
-msgstr "Posizione filtri"
-
-msgid "Tags placement"
-msgstr "Posizione etichette"
-
 msgid "Footer"
 msgstr ""
 
@@ -8116,9 +8092,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Gli elementi di seguito sono compressi all'avvio nella barra. Tenere premuto "
 "a lungo per aprirli."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8341,6 +8314,10 @@ msgstr "Inserisci link"
 
 msgid "Insert"
 msgstr "Inserisci"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mostra o nascondi le cartelle"
 
 msgid "Show or hide folders"
 msgstr "Mostra o nascondi le cartelle"
@@ -10209,6 +10186,30 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "Unificato"
+
+#~ msgid "Tree style"
+#~ msgstr "Albero"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Sopra gli account"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Sotto gli account"
+
+#~ msgid "Section style"
+#~ msgstr "Stile sezione"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Posizione preferiti"
+
+#~ msgid "Filters placement"
+#~ msgstr "Posizione filtri"
+
+#~ msgid "Tags placement"
+#~ msgstr "Posizione etichette"
 
 #~ msgid "All Address Books"
 #~ msgstr "Tutte le rubriche"

@@ -6688,18 +6688,6 @@ msgstr ""
 msgid "Software"
 msgstr ""
 
-msgid "Unified style"
-msgstr ""
-
-msgid "Tree style"
-msgstr ""
-
-msgid "Above the accounts"
-msgstr ""
-
-msgid "Below the accounts"
-msgstr ""
-
 msgid "All Inboxes"
 msgstr ""
 
@@ -7333,18 +7321,6 @@ msgstr ""
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
 
-msgid "Section style"
-msgstr ""
-
-msgid "Favorites placement"
-msgstr ""
-
-msgid "Filters placement"
-msgstr ""
-
-msgid "Tags placement"
-msgstr ""
-
 msgid "Footer"
 msgstr ""
 
@@ -7364,9 +7340,6 @@ msgid "Fold up expanded items"
 msgstr ""
 
 msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -7578,6 +7551,9 @@ msgid "Insert Link"
 msgstr ""
 
 msgid "Insert"
+msgstr ""
+
+msgid "Show or hide favorites"
 msgstr ""
 
 msgid "Show or hide folders"

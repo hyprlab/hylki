@@ -164,8 +164,9 @@ pub(crate) enum AppMsg {
     /// Filtered Folders row (every rule's folder).
     UnifiedSelected(UnifiedView),
     /// An account's starred mail, for an account with no Starred folder
-    /// (#482): the unified Starred view narrowed to it.
-    AccountStarredSelected(u32),
+    /// (#482): the unified Starred view narrowed to it. `own_row`: picked
+    /// from the account's own Starred row rather than the unified one.
+    AccountStarredSelected { account_id: u32, own_row: bool },
     /// The sidebar's next pick stands in for the launch view (#642).
     StandInView,
     /// A folder row was chosen (the sidebar, the command palette): list it.

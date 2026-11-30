@@ -379,10 +379,12 @@ impl AppModel {
             .emit(MessageListInput::SetMessages { messages: merged });
     }
 
-    /// Whether an account's mail belongs in the open unified view: it is in
-    /// the unified section, and the view is not narrowed to another one.
+    /// Whether an account's mail belongs in the open unified view: the
+    /// account the view is narrowed to, whether or not it is in the unified
+    /// section (an account's own Starred row), else one that is.
     fn in_unified_view(&self, account_id: u32) -> bool {
-        self.in_unified(account_id) && self.unified_account.is_none_or(|a| a == account_id)
+        self.unified_account
+            .map_or(self.in_unified(account_id), |a| a == account_id)
     }
 
     /// The folders the open unified view merges: (account, folder id, path).

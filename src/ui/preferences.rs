@@ -38,8 +38,7 @@ mod system;
 use chips::{ColumnEditor, ToolbarEditor};
 pub(crate) use choices::language_choices;
 use choices::{
-    files_action_index, files_large_index, link_browser_index, placement_from_index,
-    placement_index, sound_index, sound_labels, APP_THEMES, CLOCK_STYLES, DATE_STYLES,
+    files_action_index, files_large_index, link_browser_index, sound_index, sound_labels, APP_THEMES, CLOCK_STYLES, DATE_STYLES,
     FETCH_INTERVALS, KEEP_DOWNLOADS_DAYS, LAUNCHER_BADGES, MESSAGE_THEMES, RENDERERS, TRAY_ICONS,
 };
 use hover_editor::HoverEditor;
@@ -743,16 +742,6 @@ impl Component for Preferences {
             }
             PrefInput::SetUnifiedAvailable(on) => {
                 self.unified_available = on;
-            }
-            PrefInput::ChangeSectionStyle(idx) => self.on_change_section_style(idx, sender),
-            PrefInput::ChangeFilteredPlacement(idx) => {
-                let _ = sender.output(PrefOutput::SetFilteredPlacement(placement_from_index(idx)));
-            }
-            PrefInput::ChangeTagsPlacement(idx) => {
-                let _ = sender.output(PrefOutput::SetTagsPlacement(placement_from_index(idx)));
-            }
-            PrefInput::ChangeFavoritesPlacement(idx) => {
-                let _ = sender.output(PrefOutput::SetFavoritesPlacement(placement_from_index(idx)));
             }
             PrefInput::ChangeStartView(idx) => self.on_change_start_view(idx, sender),
             PrefInput::ChangeFolderSort(idx) => self.on_change_folder_sort(idx, sender),

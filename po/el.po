@@ -7518,18 +7518,6 @@ msgstr "Προσθήκη λέξης"
 msgid "Software"
 msgstr "Λογισμικό"
 
-msgid "Unified style"
-msgstr "Ενοποιημένο στυλ"
-
-msgid "Tree style"
-msgstr "Δενδρικό στυλ"
-
-msgid "Above the accounts"
-msgstr "Πάνω από τους λογαριασμούς"
-
-msgid "Below the accounts"
-msgstr "Κάτω από τους λογαριασμούς"
-
 msgid "All Inboxes"
 msgstr "Όλα τα Εισερχόμενα"
 
@@ -8229,18 +8217,6 @@ msgstr "Εμφανίζεται μόνο όσο η αλληλογραφία βρ�
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Εμφανίζεται στις ενοποιημένες γραμμές όταν είναι συμπτυγμένες."
 
-msgid "Section style"
-msgstr "Στυλ ενότητας"
-
-msgid "Favorites placement"
-msgstr "Θέση αγαπημένων"
-
-msgid "Filters placement"
-msgstr "Τοποθέτηση φίλτρων"
-
-msgid "Tags placement"
-msgstr "Τοποθέτηση ετικετών"
-
 msgid "Footer"
 msgstr ""
 
@@ -8264,9 +8240,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Τα παρακάτω στοιχεία ξεκινούν συμπτυγμένα στη λωρίδα. Πατήστε παρατεταμένα "
 "για να ανοίξετε ένα."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8495,6 +8468,10 @@ msgstr "Εισαγωγή συνδέσμου"
 
 msgid "Insert"
 msgstr "Εισαγωγή"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Εμφάνιση ή απόκρυψη φίλτρων"
 
 msgid "Show or hide folders"
 msgstr "Εμφάνιση ή απόκρυψη φακέλων"
@@ -10414,6 +10391,30 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Unified style"
+#~ msgstr "Ενοποιημένο στυλ"
+
+#~ msgid "Tree style"
+#~ msgstr "Δενδρικό στυλ"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Πάνω από τους λογαριασμούς"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Κάτω από τους λογαριασμούς"
+
+#~ msgid "Section style"
+#~ msgstr "Στυλ ενότητας"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Θέση αγαπημένων"
+
+#~ msgid "Filters placement"
+#~ msgstr "Τοποθέτηση φίλτρων"
+
+#~ msgid "Tags placement"
+#~ msgstr "Τοποθέτηση ετικετών"
+
 #~ msgid "All Address Books"
 #~ msgstr "Όλα τα βιβλία διευθύνσεων"
 
@@ -12125,9 +12126,6 @@ msgstr "Hyprlab"
 #~ "διδάχτηκε ο ορθογραφικός έλεγχος. Οι κωδικοί πρόσβασης και τα στοιχεία "
 #~ "σύνδεσης παραμένουν στην κλειδοθήκη συστήματος και δεν εξάγονται ποτέ· τα "
 #~ "κλειδιά OpenPGP παραμένουν στο GnuPG."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Εμφάνιση ή απόκρυψη φίλτρων"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

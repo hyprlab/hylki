@@ -245,6 +245,10 @@ pub(super) fn attach_folder_list_drop(
         std::rc::Rc::new(move |payload: &str, y: f64| -> Option<(i32, FolderDrop)> {
             let (i, b) = row_near(&list, y)?;
             let f = folders.get(i as usize)?;
+            // The flagged-mail Starred row is no folder to move into.
+            if f.path.is_empty() {
+                return Some((i, FolderDrop::Refuse));
+            }
             let frac = ((y - b.y() as f64) / b.height().max(1.0) as f64).clamp(0.0, 1.0);
             Some((
                 i,
@@ -399,7 +403,10 @@ impl Sidebar {
             .any(|f| f.path == path && f.kind == FolderKind::Custom);
         if !custom || level == h.parent(&path) {
             // Already one of the target's siblings: only the order changes.
-            if let Some(paths) = placed_run(&section.folders, h, &path, &target, after) {
+            if let Some(mut paths) = placed_run(&section.folders, h, &path, &target, after) {
+                // The flagged-mail Starred row is the sidebar's own, kept
+                // after the Inbox: no order of the account's to save.
+                paths.retain(|p| !p.is_empty());
                 let _ = sender.output(SidebarOutput::ReorderFolders { account_id, paths });
             }
         } else {

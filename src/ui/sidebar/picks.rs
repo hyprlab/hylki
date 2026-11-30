@@ -280,7 +280,10 @@ impl Sidebar {
         self.selected = key.clone();
         self.clear_other_selections(key);
         if r.path.is_empty() {
-            let _ = sender.output(SidebarOutput::AccountStarredSelected(r.account_id));
+            let _ = sender.output(SidebarOutput::AccountStarredSelected {
+                account_id: r.account_id,
+                own_row: false,
+            });
             return;
         }
         let _ = sender.output(SidebarOutput::FolderSelected {
@@ -310,6 +313,14 @@ impl Sidebar {
             }
             self.selected = key.clone();
             self.clear_other_selections(key);
+            if folder.path.is_empty() {
+                // The flagged-mail Starred row (`add_flag_starred`).
+                let _ = sender.output(SidebarOutput::AccountStarredSelected {
+                    account_id,
+                    own_row: true,
+                });
+                return;
+            }
             let _ = sender.output(SidebarOutput::FolderSelected {
                 account_id,
                 folder_id: folder.id,

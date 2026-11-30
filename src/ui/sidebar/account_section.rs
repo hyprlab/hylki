@@ -81,6 +81,11 @@ impl Sidebar {
         // every tag scoped to this account, there whatever the unified
         // section shows. (Its filtered folders are marked in place in
         // the hierarchy instead — see `filter_icon`.)
+        // Its favorites too, while there is no unified section to list
+        // them across accounts.
+        if !self.unified_on {
+            self.build_account_favorites(&wrap, section, sender);
+        }
         if !self.tags.is_empty() {
             self.build_tags_section(&wrap, Slot::Account(id), sender);
         }
@@ -431,7 +436,7 @@ impl Sidebar {
                     let payload = format!("vireo-folder\t{id}\t{}", folder.path);
                     row.add_controller(folder_drag_source(&row, payload));
                 }
-            } else if !self.collapsed && essential.len() > 1 {
+            } else if !self.collapsed && essential.len() > 1 && !folder.path.is_empty() {
                 // The main folders can be put in another order among
                 // themselves; where they sit on the server is not
                 // theirs to change.
@@ -439,6 +444,14 @@ impl Sidebar {
                 row.add_controller(folder_drag_source(&row, payload));
             }
             list.append(&row);
+            // The flagged-mail Starred row (`add_flag_starred`) has no
+            // folder to count.
+            if folder.path.is_empty() {
+                if let Some(total) = total {
+                    total.set_visible(false);
+                }
+                continue;
+            }
             if let Some(badge) = badge {
                 self.folder_badges.insert((id, folder.id), badge);
             }

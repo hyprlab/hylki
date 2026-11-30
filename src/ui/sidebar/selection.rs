@@ -105,6 +105,11 @@ impl Sidebar {
                 w.list.unselect_all();
             }
         }
+        for (id, w) in &self.favorite_sections {
+            if !matches!(&keep, Sel::Favorite(acc, _) if acc == id) {
+                w.list.unselect_all();
+            }
+        }
         // One list holds both footer rows; single-selection makes them
         // mutually exclusive, so it only needs clearing when neither is kept.
         if keep != Sel::Attachments && !keep.is_contacts() && keep != Sel::Calendar {
@@ -304,6 +309,7 @@ impl Sidebar {
                 }
             }
             Sel::Favorite(acc, path) => {
+                self.select_account_favorite(acc, &path);
                 if let Some(w) = self.kind_widgets.get(&UnifiedRow::Favorites) {
                     if let Some(idx) = self
                         .favorite_folders

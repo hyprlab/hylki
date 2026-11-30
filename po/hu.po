@@ -7702,20 +7702,6 @@ msgstr "Szó hozzáadása"
 msgid "Software"
 msgstr ""
 
-#, fuzzy
-msgid "Unified style"
-msgstr "Egységes"
-
-#, fuzzy
-msgid "Tree style"
-msgstr "Műveletek"
-
-msgid "Above the accounts"
-msgstr "A fiókok felett"
-
-msgid "Below the accounts"
-msgstr "A fiókok alatt"
-
 msgid "All Inboxes"
 msgstr "Összes beérkezett"
 
@@ -8421,20 +8407,6 @@ msgstr ""
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
 
-#, fuzzy
-msgid "Section style"
-msgstr "Műveletek"
-
-#, fuzzy
-msgid "Favorites placement"
-msgstr "A szűrők elhelyezése"
-
-msgid "Filters placement"
-msgstr "A szűrők elhelyezése"
-
-msgid "Tags placement"
-msgstr "Címkék elhelyezése"
-
 msgid "Footer"
 msgstr ""
 
@@ -8454,9 +8426,6 @@ msgid "Fold up expanded items"
 msgstr "A kibontott elemek összecsukása"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -8698,6 +8667,10 @@ msgstr "Hivatkozás Beszúrása"
 
 msgid "Insert"
 msgstr "Beszúrás"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Szűrők megjelenítése vagy elrejtése"
 
 msgid "Show or hide folders"
 msgstr "Mappák megjelenítése vagy elrejtése"
@@ -10630,6 +10603,34 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Unified style"
+#~ msgstr "Egységes"
+
+#, fuzzy
+#~ msgid "Tree style"
+#~ msgstr "Műveletek"
+
+#~ msgid "Above the accounts"
+#~ msgstr "A fiókok felett"
+
+#~ msgid "Below the accounts"
+#~ msgstr "A fiókok alatt"
+
+#, fuzzy
+#~ msgid "Section style"
+#~ msgstr "Műveletek"
+
+#, fuzzy
+#~ msgid "Favorites placement"
+#~ msgstr "A szűrők elhelyezése"
+
+#~ msgid "Filters placement"
+#~ msgstr "A szűrők elhelyezése"
+
+#~ msgid "Tags placement"
+#~ msgstr "Címkék elhelyezése"
+
+#, fuzzy
 #~ msgid "All Address Books"
 #~ msgstr "Címjegyzék"
 
@@ -12052,9 +12053,6 @@ msgstr "Hyprlab"
 #~ "helyesírás-ellenőrzőnek megtanított szavakat. A jelszavak és a "
 #~ "bejelentkezési adatok a rendszer kulcstárában maradnak, és soha nem "
 #~ "kerülnek exportálásra; az OpenPGP-kulcsok pedig a GnuPG-ben maradnak."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Szűrők megjelenítése vagy elrejtése"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

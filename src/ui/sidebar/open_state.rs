@@ -262,20 +262,6 @@ impl Sidebar {
         }
     }
 
-    /// Whether `row` is drawn in the tree style: Favorites, Filters, Tags
-    /// and Contacts with it chosen, out of the icon rail.
-    pub(super) fn as_heading(&self, row: UnifiedRow) -> bool {
-        self.section_style == crate::config::SectionStyle::Tree
-            && !self.collapsed
-            && matches!(
-                row,
-                UnifiedRow::Favorites
-                    | UnifiedRow::Filtered
-                    | UnifiedRow::Tags
-                    | UnifiedRow::Contacts
-            )
-    }
-
     /// Whether a unified row's total-unread chip is switched on (Settings →
     /// Sidebar → Unified → Unread counts). Sent and Tags never carry one.
     pub(super) fn chip_shown(&self, row: UnifiedRow) -> bool {

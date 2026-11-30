@@ -15,17 +15,15 @@ use super::smart::SMART_VIEW_LIMIT;
 use super::types::UnifiedView;
 
 impl AppModel {
-    /// The accounts in the unified section that keep a star as a flag on
-    /// each message, wherever it is filed, with no Starred folder (#482):
-    /// most servers (Gmail and Proton Bridge have one). An account whose
-    /// folders are not known yet waits for them: it may turn out to have one.
+    /// The accounts that keep a star as a flag on each message, wherever it
+    /// is filed, with no Starred folder (#482): most servers (Gmail and
+    /// Proton Bridge have one). Each has a Starred row of its own in the
+    /// sidebar, whatever the unified section shows, so every one is read.
+    /// An account whose folders are not known yet waits for them: it may
+    /// turn out to have one.
     pub(super) fn flag_starred_accounts(&self) -> Vec<u32> {
-        if !self.unified_kinds_wanted().has(FolderKind::Starred) {
-            return Vec::new();
-        }
         self.accounts
             .iter()
-            .filter(|a| self.in_unified(a.id))
             .filter(|a| self.folders.get(&a.id).is_some_and(|f| !f.is_empty()))
             .filter(|a| self.folder_of_kind(a.id, FolderKind::Starred).is_none())
             .map(|a| a.id)
@@ -39,7 +37,10 @@ impl AppModel {
             return Vec::new();
         }
         let mut ids = self.flag_starred_accounts();
-        ids.retain(|a| self.unified_account.is_none_or(|x| x == *a));
+        ids.retain(|a| {
+            self.unified_account
+                .map_or(self.in_unified(*a), |x| x == *a)
+        });
         ids
     }
 

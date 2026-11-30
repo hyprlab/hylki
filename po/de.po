@@ -7297,18 +7297,6 @@ msgstr "Wort hinzufügen"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Vereinte Ansicht"
-
-msgid "Tree style"
-msgstr "Baumstruktur-Stil"
-
-msgid "Above the accounts"
-msgstr "Über den Konten"
-
-msgid "Below the accounts"
-msgstr "Unterhalb der Konten"
-
 msgid "All Inboxes"
 msgstr "Alle Posteingänge"
 
@@ -7997,18 +7985,6 @@ msgstr "Anzeige nur bei zurückgestellten Nachrichten"
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Anzeige auf zusammengefassten Einträgen im eingeklappten Zustand."
 
-msgid "Section style"
-msgstr "Abschnittsstil"
-
-msgid "Favorites placement"
-msgstr "Platzierung der Favoriten"
-
-msgid "Filters placement"
-msgstr "Position der Filter"
-
-msgid "Tags placement"
-msgstr "Position der Tags"
-
 # Kontext prüfen
 msgid "Footer"
 msgstr "Fußleiste"
@@ -8032,9 +8008,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Die folgenden Einträge sind in der Leiste zu Beginn eingeklappt. Langes "
 "Drücken zum Öffnen."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8259,6 +8232,10 @@ msgstr "Link einfügen"
 
 msgid "Insert"
 msgstr "Einfügen"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Filter ein- oder ausblenden"
 
 msgid "Show or hide folders"
 msgstr "Ordner anzeigen oder ausblenden"
@@ -10120,6 +10097,30 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Unified style"
+#~ msgstr "Vereinte Ansicht"
+
+#~ msgid "Tree style"
+#~ msgstr "Baumstruktur-Stil"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Über den Konten"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Unterhalb der Konten"
+
+#~ msgid "Section style"
+#~ msgstr "Abschnittsstil"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Platzierung der Favoriten"
+
+#~ msgid "Filters placement"
+#~ msgstr "Position der Filter"
+
+#~ msgid "Tags placement"
+#~ msgstr "Position der Tags"
+
 #~ msgid "Contacts placement"
 #~ msgstr "Platzierung der Kontakte"
 
@@ -11963,9 +11964,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Auswahl zwischen der Anzeige in einem gemeinsamen Bereich oder als Liste "
 #~ "oberhalb oder unterhalb der Konten."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Filter ein- oder ausblenden"
 
 #~ msgid "LDAP Directories"
 #~ msgstr "LDAP-Verzeichnisse"

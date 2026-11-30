@@ -18,6 +18,7 @@ use crate::i18n::{i18n, i18n_f, i18n_noop, ni18n_f};
 use crate::models::{Account, Folder, FolderHierarchy, FolderKind};
 use crate::ui::context_menu::{show_context_menu, show_context_menu_with_header, MenuEntry};
 
+mod account_favorites;
 mod account_rail;
 mod account_section;
 mod calendar_view;
@@ -234,6 +235,12 @@ pub(crate) struct Sidebar {
     /// Whether the unified "Tags" section is open.
     tags_expanded: bool,
     tag_sections: HashMap<Slot, SectionWidgets>,
+    /// Each account's own Favorites while there is no unified section
+    /// (`build_account_favorites`), the chips of its rows, and the
+    /// accounts whose list is folded this session.
+    favorite_sections: HashMap<u32, SectionWidgets>,
+    favorite_badges: HashMap<(u32, u32), gtk::Label>,
+    favorites_folded: HashSet<u32>,
     /// Each tag row's unread mail (#717), and the chips that show it.
     tag_unread: TagUnread,
     tag_badges: HashMap<(Option<u32>, String), gtk::Label>,
@@ -288,10 +295,7 @@ pub(crate) struct Sidebar {
     rail_badges: HashMap<u32, gtk::Label>,
     rail_unified_badge: Option<gtk::Label>,
     rail_outbox_badge: Option<gtk::Label>,
-    /// Where the Filters, Tags, Favorites and Contacts sections sit
-    /// (Settings → Sidebar), and whether they are drawn as unified rows or
-    /// as a tree.
-    section_style: crate::config::SectionStyle,
+    /// Where the Filters, Tags, Favorites and Contacts sections sit.
     filtered_placement: crate::config::SectionPlacement,
     tags_placement: crate::config::SectionPlacement,
     favorites_placement: crate::config::SectionPlacement,
@@ -490,6 +494,9 @@ impl Component for Sidebar {
             tags: Vec::new(),
             tags_expanded: init.tags_expanded,
             tag_sections: HashMap::new(),
+            favorite_sections: HashMap::new(),
+            favorite_badges: HashMap::new(),
+            favorites_folded: HashSet::new(),
             tag_unread: HashMap::new(),
             tag_badges: HashMap::new(),
             unified_kinds: crate::config::UnifiedKinds::NONE,
@@ -526,7 +533,6 @@ impl Component for Sidebar {
             rail_badges: HashMap::new(),
             rail_unified_badge: None,
             rail_outbox_badge: None,
-            section_style: crate::config::SectionStyle::default(),
             filtered_placement: crate::config::SectionPlacement::AboveAccounts,
             tags_placement: crate::config::SectionPlacement::AboveAccounts,
             favorites_placement: crate::config::SectionPlacement::AboveAccounts,
@@ -630,6 +636,7 @@ impl Sidebar {
             }
             // The unified slot is a unified row; an account's is a heading.
             SidebarInput::ToggleTagsExpand(slot) => self.on_toggle_tags_expand(slot, sender),
+            SidebarInput::ToggleAccountFavorites(id) => self.on_toggle_account_favorites(id),
             SidebarInput::ToggleFavoritesExpand => {
                 self.toggle_row(UnifiedRow::Favorites, &sender);
             }

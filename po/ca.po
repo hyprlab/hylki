@@ -7537,18 +7537,6 @@ msgstr "Afegeix una paraula"
 msgid "Software"
 msgstr "Programari"
 
-msgid "Unified style"
-msgstr "Estil unificat"
-
-msgid "Tree style"
-msgstr "Estil d'arbre"
-
-msgid "Above the accounts"
-msgstr "A sobre dels comptes"
-
-msgid "Below the accounts"
-msgstr "A sota dels comptes"
-
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
 
@@ -8240,18 +8228,6 @@ msgstr ""
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Es mostren a les files unificades mentre estan replegades."
 
-msgid "Section style"
-msgstr "Estil de secció"
-
-msgid "Favorites placement"
-msgstr "Col·locació dels preferits"
-
-msgid "Filters placement"
-msgstr "Col·locació dels filtres"
-
-msgid "Tags placement"
-msgstr "Col·locació de les etiquetes"
-
 msgid "Footer"
 msgstr ""
 
@@ -8275,9 +8251,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Els elements de sota comencen replegats a la barra. Mantén premut per obrir-"
 "ne un."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8505,6 +8478,10 @@ msgstr "Insereix un enllaç"
 
 msgid "Insert"
 msgstr "Insereix"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mostra o amaga les carpetes"
 
 msgid "Show or hide folders"
 msgstr "Mostra o amaga les carpetes"
@@ -10390,6 +10367,30 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "Estil unificat"
+
+#~ msgid "Tree style"
+#~ msgstr "Estil d'arbre"
+
+#~ msgid "Above the accounts"
+#~ msgstr "A sobre dels comptes"
+
+#~ msgid "Below the accounts"
+#~ msgstr "A sota dels comptes"
+
+#~ msgid "Section style"
+#~ msgstr "Estil de secció"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Col·locació dels preferits"
+
+#~ msgid "Filters placement"
+#~ msgstr "Col·locació dels filtres"
+
+#~ msgid "Tags placement"
+#~ msgstr "Col·locació de les etiquetes"
 
 #~ msgid "All Address Books"
 #~ msgstr "Totes les llibretes d'adreces"

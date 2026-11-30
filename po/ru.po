@@ -7495,18 +7495,6 @@ msgstr "Добавить слово"
 msgid "Software"
 msgstr "ПО"
 
-msgid "Unified style"
-msgstr "Единый стиль"
-
-msgid "Tree style"
-msgstr "Стиль дерева"
-
-msgid "Above the accounts"
-msgstr "Над учётными записями"
-
-msgid "Below the accounts"
-msgstr "Под учётными записями"
-
 msgid "All Inboxes"
 msgstr "Все входящие"
 
@@ -8198,18 +8186,6 @@ msgstr "Отображается только тогда, когда почта 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Показаны на объединенных рядах в сложенном виде."
 
-msgid "Section style"
-msgstr "Стиль раздела"
-
-msgid "Favorites placement"
-msgstr "Расположение избранного"
-
-msgid "Filters placement"
-msgstr "Расположение фильтров"
-
-msgid "Tags placement"
-msgstr "Расположение тегов"
-
 msgid "Footer"
 msgstr ""
 
@@ -8233,9 +8209,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Элементы ниже изначально свёрнуты на боковой панели. Нажмите и удерживайте "
 "элемент, чтобы открыть его."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8463,6 +8436,10 @@ msgstr "Вставить ссылку"
 
 msgid "Insert"
 msgstr "Вставить"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Показать или скрыть фильтры"
 
 msgid "Show or hide folders"
 msgstr "Показать или скрыть папки"
@@ -10341,6 +10318,30 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Unified style"
+#~ msgstr "Единый стиль"
+
+#~ msgid "Tree style"
+#~ msgstr "Стиль дерева"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Над учётными записями"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Под учётными записями"
+
+#~ msgid "Section style"
+#~ msgstr "Стиль раздела"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Расположение избранного"
+
+#~ msgid "Filters placement"
+#~ msgstr "Расположение фильтров"
+
+#~ msgid "Tags placement"
+#~ msgstr "Расположение тегов"
+
 #~ msgid "All Address Books"
 #~ msgstr "Все адресные книги"
 
@@ -11942,9 +11943,6 @@ msgstr "Hyprlab"
 #~ "иконки приложения и пользовательский словарь. Пароли и данные входа "
 #~ "остаются в системной связке ключей и не экспортируются; ключи OpenPGP "
 #~ "остаются в GnuPG."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Показать или скрыть фильтры"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

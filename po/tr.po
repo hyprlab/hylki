@@ -7388,18 +7388,6 @@ msgstr "Sözcük ekle"
 msgid "Software"
 msgstr "Yazılım"
 
-msgid "Unified style"
-msgstr "Birleşik biçem"
-
-msgid "Tree style"
-msgstr "Ağaç biçemi"
-
-msgid "Above the accounts"
-msgstr "Hesapların üzerinde"
-
-msgid "Below the accounts"
-msgstr "Hesapların altında"
-
 msgid "All Inboxes"
 msgstr "Tüm Gelen Kutuları"
 
@@ -8077,18 +8065,6 @@ msgstr "Yalnızca postalar ertelenmişken gösterilir."
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Birleşik satırlar katlanmış durumdayken üzerlerinde gösterilir."
 
-msgid "Section style"
-msgstr "Bölüm biçemi"
-
-msgid "Favorites placement"
-msgstr "Sık kullanılan yerleşimi"
-
-msgid "Filters placement"
-msgstr "Süzgeç yerleşimi"
-
-msgid "Tags placement"
-msgstr "Etiket yerleşimi"
-
 msgid "Footer"
 msgstr ""
 
@@ -8110,9 +8086,6 @@ msgstr "Genişletilmiş öğeleri yukarı katla"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "Aşağıdaki öğeler şeritte katlanmış başlar. Açmak için uzun basın."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8338,6 +8311,10 @@ msgstr "Bağlantı Ekle"
 
 msgid "Insert"
 msgstr "Ekle"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Klasörleri göster veya gizle"
 
 msgid "Show or hide folders"
 msgstr "Klasörleri göster veya gizle"
@@ -10183,6 +10160,30 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "Birleşik biçem"
+
+#~ msgid "Tree style"
+#~ msgstr "Ağaç biçemi"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Hesapların üzerinde"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Hesapların altında"
+
+#~ msgid "Section style"
+#~ msgstr "Bölüm biçemi"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Sık kullanılan yerleşimi"
+
+#~ msgid "Filters placement"
+#~ msgstr "Süzgeç yerleşimi"
+
+#~ msgid "Tags placement"
+#~ msgstr "Etiket yerleşimi"
 
 #~ msgid "All Address Books"
 #~ msgstr "Tüm Adres Defterleri"

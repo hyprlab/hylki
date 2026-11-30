@@ -165,10 +165,6 @@ pub(crate) struct PrefInit {
     /// Whether the accounts can be hidden (see `SetShowAccountsAllowed`).
     pub(crate) show_accounts_allowed: bool,
     pub(crate) account_rail: bool,
-    pub(crate) section_style: crate::config::SectionStyle,
-    pub(crate) filtered_placement: crate::config::SectionPlacement,
-    pub(crate) tags_placement: crate::config::SectionPlacement,
-    pub(crate) favorites_placement: crate::config::SectionPlacement,
     pub(crate) favorites_enabled: bool,
     pub(crate) filters_enabled: bool,
     pub(crate) tags_enabled: bool,
@@ -361,10 +357,6 @@ pub(crate) enum PrefInput {
     ChangeChevronSide(u32),
     ChangeStartView(u32),
     ChangeFolderSort(u32),
-    ChangeSectionStyle(u32),
-    ChangeFilteredPlacement(u32),
-    ChangeTagsPlacement(u32),
-    ChangeFavoritesPlacement(u32),
     /// A reader toolbar chip was dropped: `key` names the button, `side`
     /// the zone (None = not shown), `index` its place in that zone.
     ToolbarDrop {
@@ -569,10 +561,6 @@ pub(crate) enum PrefOutput {
     SetAccountClickFolds(bool),
     SetStartView(crate::config::StartView),
     SetFolderSort(crate::config::FolderSort),
-    SetSectionStyle(crate::config::SectionStyle),
-    SetFilteredPlacement(crate::config::SectionPlacement),
-    SetTagsPlacement(crate::config::SectionPlacement),
-    SetFavoritesPlacement(crate::config::SectionPlacement),
     /// Settings → Sidebar → Unified's switches for Favorites, Filters and
     /// Tags, on or off.
     SetFavoritesEnabled(bool),

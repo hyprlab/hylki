@@ -211,8 +211,9 @@ a click opens or closes them instead.
 section off, as if there were one account, in every layout; **Open at
 startup: All Inboxes** then opens the first account's Inbox. Favorites,
 Filters and Tags across accounts go with it, and beside the account rail
-the Inboxes button does; each account's own Tags and filter folders stay
-in its section. With one account the whole group is greyed out. The group's other switches choose
+the Inboxes button does; each account then lists its own Favorites, Tags
+and filter folders in its section. With one account the whole group is
+greyed out. The group's other switches choose
 the unified section's rows. Inboxes, Starred, Sent, Drafts, Archive and Snoozed are on until switched
 off, and Snoozed is listed only while mail is snoozed; Junk and Trash are off
 until switched on. In the unified Junk and Trash, **Not
@@ -223,15 +224,16 @@ empties that folder in every account in the unified section at once, after
 a confirmation that lists them.
 
 **Settings → Sidebar → Unified** has a switch each for Favorites, Filters
-and Tags; off leaves it out of the unified section, in either layout. In
-the old layout **Settings → Sidebar → Sections** places each **Above the
-accounts** or **Below the accounts**; with the account rail they are listed
-under the Inboxes button and the placements are greyed out. Wherever they are, they are rows like the unified
-section's, with a chevron that opens their list. **Section style** set to
-**Tree style** draws them, and Contacts placed among them, as a tree
-instead: the caret that opens and closes the list stands where the icon
-was, and the row has no chevron at its end. Clicking the name opens the
-combined view either way.
+and Tags; off leaves it out of the unified section, in either layout. They
+are rows of the unified section, above the accounts, with a chevron that
+opens their list; with the account rail they are listed under the Inboxes
+button. Clicking the name opens the combined view.
+
+An account that keeps a star as a flag on each message, with no Starred
+folder of its own (most servers but Gmail and Proton Bridge), has a
+**Starred** row after its Inbox all the same. It lists the account's
+starred mail wherever it is filed, as the account's row under the unified
+Starred row does.
 
 **Settings → Sidebar → Footer** holds what sits at the sidebar's foot, or
 at the foot of the account rail's strip: **Attachments**, **Calendars**
@@ -295,14 +297,14 @@ back to it at once.
 ### Favorites
 
 Right-click any folder in the sidebar and choose **Add to Favorites** to list
-it in a Favorites row above the accounts (**Settings → Sidebar → Sections**
-can move it). Favorites can come from any account, keep the order they were
+it in the Favorites row of the unified section. Favorites can come from any account, keep the order they were
 added in, and show their unread counts; the folder's glyph takes its
 account's color. Clicking Favorites lists the mail of every favorite folder
 together; its chevron, or a double click, opens or closes the list. **Remove from Favorites**, in the same
 menu or on the favorite itself, takes it out, and the row goes when the last
-one does. Favorites show with a single account too, and for an account left
-out of All Inboxes.
+one does. Favorites show for an account left out of All Inboxes too. With
+a single account, or with the unified section switched off, each account
+lists its own favorites under a Favorites heading in its section.
 
 They are kept on this computer, in `sidebar.toml` as `favorites`. A folder
 renamed or moved in Hylki stays a favorite under its new name; one deleted

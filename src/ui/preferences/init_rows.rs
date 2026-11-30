@@ -1,7 +1,7 @@
 //! Filling the settings rows from the saved values when the window is
 //! built, one step per page, in the order `init` runs them.
 
-use super::choices::{list_layout_index, section_style_index, start_view_index};
+use super::choices::{list_layout_index, start_view_index};
 use super::rows::no_truncate;
 use super::*;
 
@@ -23,10 +23,6 @@ impl Preferences {
             &widgets.system.language_row,
             &widgets.system.renderer_row,
             &widgets.sidebar.chevron_side_row,
-            &widgets.sidebar.section_style_row,
-            &widgets.sidebar.filtered_placement_row,
-            &widgets.sidebar.tags_placement_row,
-            &widgets.sidebar.favorites_placement_row,
             &widgets.sidebar.start_view_row,
             &widgets.sidebar.folder_sort_row,
         ] {
@@ -256,34 +252,6 @@ impl Preferences {
             .sidebar
             .unified_snoozed_row
             .set_active(init.unified_kinds.snoozed);
-        widgets
-            .sidebar
-            .section_style_row
-            .set_model(Some(&gtk::StringList::new(&[
-                i18n("Unified style").as_str(),
-                i18n("Tree style").as_str(),
-            ])));
-        widgets
-            .sidebar
-            .section_style_row
-            .set_selected(section_style_index(init.section_style));
-        for (row, placement) in [
-            (
-                &widgets.sidebar.filtered_placement_row,
-                init.filtered_placement,
-            ),
-            (&widgets.sidebar.tags_placement_row, init.tags_placement),
-            (
-                &widgets.sidebar.favorites_placement_row,
-                init.favorites_placement,
-            ),
-        ] {
-            row.set_model(Some(&gtk::StringList::new(&[
-                i18n("Above the accounts").as_str(),
-                i18n("Below the accounts").as_str(),
-            ])));
-            row.set_selected(placement_index(placement));
-        }
         for (row, on) in [
             (&widgets.sidebar.favorites_row, init.favorites_enabled),
             (&widgets.sidebar.filters_row, init.filters_enabled),

@@ -89,7 +89,7 @@ impl AppModel {
             | AppMsg::GalleryLoad(..)
             | AppMsg::OpenAttachmentMessage { .. }) => self.on_gallery(msg),
             msg @ (AppMsg::UnifiedSelected(..)
-            | AppMsg::AccountStarredSelected(..)
+            | AppMsg::AccountStarredSelected { .. }
             | AppMsg::StandInView
             | AppMsg::FolderSelected { .. }) => self.on_navigation(msg, sender),
             msg @ (AppMsg::AccountFolded { .. }
@@ -464,10 +464,6 @@ impl AppModel {
             | PrefOutput::SetUnifiedKinds(..)
             | PrefOutput::SetShowAccounts(..)
             | PrefOutput::SetAccountRail(..)
-            | PrefOutput::SetSectionStyle(..)
-            | PrefOutput::SetFilteredPlacement(..)
-            | PrefOutput::SetTagsPlacement(..)
-            | PrefOutput::SetFavoritesPlacement(..)
             | PrefOutput::SetFavoritesEnabled(..)
             | PrefOutput::SetFiltersEnabled(..)
             | PrefOutput::SetTagsEnabled(..)

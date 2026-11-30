@@ -164,10 +164,12 @@ impl AppModel {
             account_rail: self.account_rail,
             account_rail_default_applied: true,
             account_rail_notice: false,
-            section_style: self.section_style,
-            filtered_placement: self.filtered_placement,
-            tags_placement: self.tags_placement,
-            favorites_placement: self.favorites_placement,
+            // Favorites, Filters and Tags are not given a style or a place
+            // any more: above the accounts, drawn like the unified rows.
+            section_style: config::SectionStyle::Unified,
+            filtered_placement: config::SectionPlacement::AboveAccounts,
+            tags_placement: config::SectionPlacement::AboveAccounts,
+            favorites_placement: config::SectionPlacement::AboveAccounts,
             favorites_enabled: self.favorites_enabled,
             filters_enabled: self.filters_enabled,
             tags_enabled: self.tags_enabled,

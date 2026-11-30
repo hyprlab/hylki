@@ -234,6 +234,9 @@ pub(crate) struct AppModel {
     /// The one account the unified view is narrowed to: an account's row
     /// under the unified Starred row, for one with no Starred folder (#482).
     pub(super) unified_account: Option<u32>,
+    /// The view narrowed to `unified_account` is its Starred, picked from
+    /// the account's own Starred row (#482).
+    pub(super) starred_own_row: bool,
     /// (account, folder) → that folder's latest messages, for the unified
     /// view's merge.
     pub(super) unified_slices: HashMap<(u32, u32), Vec<Message>>,
@@ -640,12 +643,6 @@ pub(crate) struct AppModel {
     pub(super) unified_enabled: bool,
     /// Whether the collapsed "All Inboxes" row wears its total-unread chip.
     pub(super) unified_chips: config::UnifiedChips,
-    /// Where the Filters, Tags and Favorites sections sit (Settings →
-    /// Sidebar), and how they are drawn.
-    pub(super) section_style: config::SectionStyle,
-    pub(super) filtered_placement: config::SectionPlacement,
-    pub(super) tags_placement: config::SectionPlacement,
-    pub(super) favorites_placement: config::SectionPlacement,
     /// Settings → Sidebar → Unified's switches for them: off, the section
     /// is out of the sidebar wherever it is placed.
     pub(super) favorites_enabled: bool,

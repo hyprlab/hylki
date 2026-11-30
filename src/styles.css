@@ -378,15 +378,6 @@ headerbar.account-rail-header .account-rail-head {
   margin-left: -8px;
 }
 
-/* The tree style's caret (Settings → Sidebar → Sections) stands in the
-   icon column: its 24px button overhangs the 16px glyph 4px a side, so the
-   glyph and the label land where an icon and its label would. */
-.tree-caret {
-  margin-left: -4px;
-  margin-right: -4px;
-  opacity: 0.6;
-}
-
 /* Left placement: match the account headers' height below it (avatar + two-
    line name/email push those taller than this row's single line of text
    would be on its own) — content stays vertically centred. */

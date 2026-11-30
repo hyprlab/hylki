@@ -15,7 +15,6 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) account_rail_row: adw::SwitchRow,
     /// Its placements are the old layout's: greyed, and saying so, while
     /// the account rail is on.
-    sections_group: adw::PreferencesGroup,
     pub(in crate::ui::preferences) folder_sort_row: adw::ComboRow,
     pub(in crate::ui::preferences) chevron_side_row: adw::ComboRow,
     pub(in crate::ui::preferences) account_click_row: adw::SwitchRow,
@@ -47,10 +46,6 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) unified_chip_junk_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_chip_trash_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_chip_snoozed_row: adw::SwitchRow,
-    pub(in crate::ui::preferences) section_style_row: adw::ComboRow,
-    pub(in crate::ui::preferences) filtered_placement_row: adw::ComboRow,
-    pub(in crate::ui::preferences) tags_placement_row: adw::ComboRow,
-    pub(in crate::ui::preferences) favorites_placement_row: adw::ComboRow,
     pub(in crate::ui::preferences) rail_dots_row: adw::SwitchRow,
     pub(in crate::ui::preferences) icon_rail_group: adw::PreferencesGroup,
     pub(in crate::ui::preferences) rail_fold_row: adw::ExpanderRow,
@@ -344,43 +339,6 @@ impl SidebarPage {
                     },
                 },
 
-                #[name = "sections_group"]
-                add = &adw::PreferencesGroup {
-                    set_title: &i18n("Sections"),
-
-                    #[name = "section_style_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Section style"),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeSectionStyle(row.selected()));
-                        },
-                    },
-
-                    #[name = "favorites_placement_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Favorites placement"),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeFavoritesPlacement(row.selected()));
-                        },
-                    },
-
-                    #[name = "filtered_placement_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Filters placement"),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeFilteredPlacement(row.selected()));
-                        },
-                    },
-
-                    #[name = "tags_placement_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Tags placement"),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeTagsPlacement(row.selected()));
-                        },
-                    },
-                },
-
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Footer"),
 
@@ -519,7 +477,6 @@ impl SidebarPage {
             start_view_row,
             show_accounts_row,
             account_rail_row,
-            sections_group,
             folder_sort_row,
             chevron_side_row,
             account_click_row,
@@ -551,10 +508,6 @@ impl SidebarPage {
             unified_chip_junk_row,
             unified_chip_trash_row,
             unified_chip_snoozed_row,
-            section_style_row,
-            filtered_placement_row,
-            tags_placement_row,
-            favorites_placement_row,
             rail_dots_row,
             icon_rail_group,
             rail_fold_row,
@@ -584,17 +537,6 @@ impl SidebarPage {
         // The unified section's switch: off, or with one account, it greys
         // out the unified rows and where Favorites, Filters and Tags go.
         let rows_on = model.unified_available && model.unified_enabled;
-        for row in [
-            &self.favorites_placement_row,
-            &self.filtered_placement_row,
-            &self.tags_placement_row,
-        ] {
-            row.set_sensitive(!model.account_rail && rows_on);
-        }
-        let note = model
-            .account_rail
-            .then(|| i18n("Placement is disabled while the account rail is enabled"));
-        self.sections_group.set_description(note.as_deref());
         // The Unified group: its switch greyed out with one account, and
         // its rows with it, or while it is off.
         self.unified_enabled_row.set_active(model.unified_enabled);

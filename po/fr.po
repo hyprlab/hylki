@@ -7369,18 +7369,6 @@ msgstr "Ajouter un mot"
 msgid "Software"
 msgstr "Logiciel"
 
-msgid "Unified style"
-msgstr "Style unifié"
-
-msgid "Tree style"
-msgstr "Style arborescent"
-
-msgid "Above the accounts"
-msgstr "Au-dessus des comptes"
-
-msgid "Below the accounts"
-msgstr "Sous les comptes"
-
 msgid "All Inboxes"
 msgstr "Toutes les boîtes de réception"
 
@@ -8060,18 +8048,6 @@ msgstr "Affiché uniquement tant que du courrier est en veille."
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Affiché sur les lignes unifiées lorsqu’elles sont repliées."
 
-msgid "Section style"
-msgstr "Style des sections"
-
-msgid "Favorites placement"
-msgstr "Emplacement des favoris"
-
-msgid "Filters placement"
-msgstr "Emplacement des filtres"
-
-msgid "Tags placement"
-msgstr "Emplacement des tags"
-
 msgid "Footer"
 msgstr ""
 
@@ -8094,9 +8070,6 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Les éléments ci-dessous démarrent repliés dans la barre d’icônes. Appuyez "
 "longuement pour en ouvrir un."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8319,6 +8292,10 @@ msgstr "Insérer un lien"
 
 msgid "Insert"
 msgstr "Insérer"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Afficher ou masquer les filtres"
 
 msgid "Show or hide folders"
 msgstr "Afficher ou masquer les dossiers"
@@ -10189,6 +10166,30 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "Style unifié"
+
+#~ msgid "Tree style"
+#~ msgstr "Style arborescent"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Au-dessus des comptes"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Sous les comptes"
+
+#~ msgid "Section style"
+#~ msgstr "Style des sections"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Emplacement des favoris"
+
+#~ msgid "Filters placement"
+#~ msgstr "Emplacement des filtres"
+
+#~ msgid "Tags placement"
+#~ msgstr "Emplacement des tags"
 
 #~ msgid "All Address Books"
 #~ msgstr "Tous les carnets d’adresses"
@@ -12105,9 +12106,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Choisissez entre apparaître dans une section unifiée, ou une liste au-"
 #~ "dessus ou en dessous des comptes."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Afficher ou masquer les filtres"
 
 #~ msgid "LDAP Directories"
 #~ msgstr "Annuaires LDAP"

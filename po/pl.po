@@ -7815,20 +7815,6 @@ msgstr "Dodaj słowo"
 msgid "Software"
 msgstr ""
 
-#, fuzzy
-msgid "Unified style"
-msgstr "Widoki zbiorcze"
-
-#, fuzzy
-msgid "Tree style"
-msgstr "Działania"
-
-msgid "Above the accounts"
-msgstr "Nad kontami"
-
-msgid "Below the accounts"
-msgstr "Pod kontami"
-
 msgid "All Inboxes"
 msgstr "Wszystkie skrzynki odbiorcze"
 
@@ -8531,20 +8517,6 @@ msgstr ""
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
 
-#, fuzzy
-msgid "Section style"
-msgstr "Działania"
-
-#, fuzzy
-msgid "Favorites placement"
-msgstr "Położenie filtrów"
-
-msgid "Filters placement"
-msgstr "Położenie filtrów"
-
-msgid "Tags placement"
-msgstr "Położenie etykiet"
-
 msgid "Footer"
 msgstr ""
 
@@ -8564,9 +8536,6 @@ msgid "Fold up expanded items"
 msgstr "Zwijanie rozwiniętych elementów"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -8804,6 +8773,10 @@ msgstr "Wstaw odnośnik"
 
 msgid "Insert"
 msgstr "Wstaw"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Wyświetl lub ukryj filtry"
 
 msgid "Show or hide folders"
 msgstr "Wyświetl lub ukryj katalogi"
@@ -10739,6 +10712,34 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Unified style"
+#~ msgstr "Widoki zbiorcze"
+
+#, fuzzy
+#~ msgid "Tree style"
+#~ msgstr "Działania"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Nad kontami"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Pod kontami"
+
+#, fuzzy
+#~ msgid "Section style"
+#~ msgstr "Działania"
+
+#, fuzzy
+#~ msgid "Favorites placement"
+#~ msgstr "Położenie filtrów"
+
+#~ msgid "Filters placement"
+#~ msgstr "Położenie filtrów"
+
+#~ msgid "Tags placement"
+#~ msgstr "Położenie etykiet"
+
+#, fuzzy
 #~ msgid "All Address Books"
 #~ msgstr "Książka adresowa"
 
@@ -12088,9 +12089,6 @@ msgstr "Hyprlab"
 #~ "słownika sprawdzania pisowni. Hasła i dane logowania pozostają w "
 #~ "systemowej bazie kluczy i nigdy nie są eksportowane; klucze OpenPGP "
 #~ "pozostają w programie GnuPG."
-
-#~ msgid "Show or hide filters"
-#~ msgstr "Wyświetl lub ukryj filtry"
 
 #~ msgid ""
 #~ "A unified inbox combining every account, at the top of the sidebar. Only "

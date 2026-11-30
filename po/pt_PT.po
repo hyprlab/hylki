@@ -7428,18 +7428,6 @@ msgstr "Adicionar uma palavra"
 msgid "Software"
 msgstr "Software"
 
-msgid "Unified style"
-msgstr "Estilo unificado"
-
-msgid "Tree style"
-msgstr "Estilo em árvore"
-
-msgid "Above the accounts"
-msgstr "Acima das contas"
-
-msgid "Below the accounts"
-msgstr "Abaixo das contas"
-
 msgid "All Inboxes"
 msgstr "Todas as caixas de entrada"
 
@@ -8128,18 +8116,6 @@ msgstr "Só aparece enquanto houver mensagens adiadas."
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Mostrado nas linhas unificadas enquanto estão recolhidas."
 
-msgid "Section style"
-msgstr "Estilo das secções"
-
-msgid "Favorites placement"
-msgstr "Posição dos Favoritos"
-
-msgid "Filters placement"
-msgstr "Posição dos filtros"
-
-msgid "Tags placement"
-msgstr "Posição das etiquetas"
-
 msgid "Footer"
 msgstr ""
 
@@ -8162,9 +8138,6 @@ msgstr "Recolher elementos expandidos"
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Os itens abaixo começam recolhidos na barra. Prima sem soltar para abrir um."
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8393,6 +8366,10 @@ msgstr "Inserir ligação"
 
 msgid "Insert"
 msgstr "Inserir"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "Mostrar ou ocultar pastas"
 
 msgid "Show or hide folders"
 msgstr "Mostrar ou ocultar pastas"
@@ -10290,6 +10267,30 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "Estilo unificado"
+
+#~ msgid "Tree style"
+#~ msgstr "Estilo em árvore"
+
+#~ msgid "Above the accounts"
+#~ msgstr "Acima das contas"
+
+#~ msgid "Below the accounts"
+#~ msgstr "Abaixo das contas"
+
+#~ msgid "Section style"
+#~ msgstr "Estilo das secções"
+
+#~ msgid "Favorites placement"
+#~ msgstr "Posição dos Favoritos"
+
+#~ msgid "Filters placement"
+#~ msgstr "Posição dos filtros"
+
+#~ msgid "Tags placement"
+#~ msgstr "Posição das etiquetas"
 
 #~ msgid "All Address Books"
 #~ msgstr "Todos os livros de endereços"

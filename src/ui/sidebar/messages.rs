@@ -44,8 +44,7 @@ pub(crate) enum SidebarInput {
         /// The tags (#71), for the Tags section.
         tags: Vec<crate::config::Tag>,
         /// Where the Filters, Tags, Favorites and Contacts sections are
-        /// drawn, and how they look.
-        section_style: crate::config::SectionStyle,
+        /// drawn.
         filtered_placement: crate::config::SectionPlacement,
         tags_placement: crate::config::SectionPlacement,
         favorites_placement: crate::config::SectionPlacement,
@@ -70,6 +69,8 @@ pub(crate) enum SidebarInput {
     },
     /// Toggle a Tags section.
     ToggleTagsExpand(Slot),
+    /// Open or fold an account's own Favorites.
+    ToggleAccountFavorites(u32),
     /// A unified Starred / Sent / Drafts row was chosen (the merged view).
     UnifiedKindRowSelected(FolderKind),
     /// The unified Filtered Folders row was chosen (every rule's folder).
@@ -253,9 +254,11 @@ pub(crate) enum SidebarOutput {
     /// A unified Starred / Sent / Drafts row was chosen: every account's
     /// folder of that kind, merged.
     UnifiedKindSelected(FolderKind),
-    /// An account's row under the unified Starred row, for an account with
-    /// no Starred folder: its starred mail, wherever it is filed (#482).
-    AccountStarredSelected(u32),
+    /// An account's starred mail, wherever it is filed, for an account
+    /// with no Starred folder (#482): picked from its row under the
+    /// unified Starred row, or from the account's own Starred row
+    /// (`own_row`).
+    AccountStarredSelected { account_id: u32, own_row: bool },
     /// The unified Filtered Folders row: every rule's folder, merged.
     UnifiedFilteredSelected,
     /// The Favorites row: every favorite folder, merged.

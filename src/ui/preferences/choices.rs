@@ -187,25 +187,6 @@ pub(super) const RENDERERS: [&str; 4] = ["", "vulkan", "gl", "cairo"];
 /// it (#394).
 pub(super) const KEEP_DOWNLOADS_DAYS: [u32; 4] = [0, 365, 90, 30];
 
-/// The placement combos' rows. The unified section is not one: loading
-/// moves it above the accounts. Nor is Off, a switch of its own (Settings
-/// → Sidebar → Unified).
-pub(super) fn placement_index(p: crate::config::SectionPlacement) -> u32 {
-    use crate::config::SectionPlacement::*;
-    match p {
-        AllInboxes | AboveAccounts | Footer | Off => 0,
-        BelowAccounts => 1,
-    }
-}
-
-pub(super) fn placement_from_index(idx: u32) -> crate::config::SectionPlacement {
-    use crate::config::SectionPlacement::*;
-    match idx {
-        1 => BelowAccounts,
-        _ => AboveAccounts,
-    }
-}
-
 /// The new-mail sound choices, in `BUILTIN_SOUNDS` order, then Custom File.
 pub(super) fn sound_labels() -> Vec<String> {
     // GNOME Settings' own names for its alert sounds.
@@ -427,20 +408,6 @@ pub(super) fn reply_position_at(idx: u32) -> crate::config::ReplyPosition {
     }
 }
 
-/// The row of the section style combo: Unified, then Tree.
-pub(super) fn section_style_index(value: crate::config::SectionStyle) -> u32 {
-    u32::from(value == crate::config::SectionStyle::Tree)
-}
-
-/// The section style at row `idx`; anything but the second row is Unified.
-pub(super) fn section_style_at(idx: u32) -> crate::config::SectionStyle {
-    if idx == 1 {
-        crate::config::SectionStyle::Tree
-    } else {
-        crate::config::SectionStyle::Unified
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::super::system::link_group_description;
@@ -485,21 +452,6 @@ mod tests {
         assert_eq!(native_language_name("nb"), "Norsk");
         assert_eq!(native_language_name("no"), "Norsk");
         assert_eq!(native_language_name("xx"), "xx");
-    }
-
-    #[test]
-    fn section_placements_map_to_combo_rows_lossily() {
-        use SectionPlacement::*;
-        assert_eq!(placement_index(AllInboxes), 0);
-        assert_eq!(placement_index(AboveAccounts), 0);
-        assert_eq!(placement_index(Footer), 0);
-        assert_eq!(placement_index(BelowAccounts), 1);
-        // Off is a switch of its own now, not a row.
-        assert_eq!(placement_index(Off), 0);
-        assert_eq!(placement_from_index(0), AboveAccounts);
-        assert_eq!(placement_from_index(1), BelowAccounts);
-        assert_eq!(placement_from_index(2), AboveAccounts);
-        assert_eq!(placement_from_index(9), AboveAccounts);
     }
 
     #[test]
@@ -677,10 +629,5 @@ mod tests {
             assert_eq!(reply_position_at(reply_position_index(v)), v);
         }
         assert_eq!(reply_position_at(9), ReplyPosition::Top);
-        assert_eq!(section_style_index(SectionStyle::Unified), 0);
-        assert_eq!(section_style_index(SectionStyle::Tree), 1);
-        assert_eq!(section_style_at(1), SectionStyle::Tree);
-        assert_eq!(section_style_at(0), SectionStyle::Unified);
-        assert_eq!(section_style_at(5), SectionStyle::Unified);
     }
 }

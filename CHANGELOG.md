@@ -53,15 +53,21 @@
 
 - **Changed: Favorites, Filters and Tags have a switch each** in
   Settings → Sidebar → Unified, in place of the Off placement; a section
-  placed Off is switched off. The placements, which only the old layout
-  uses, are greyed out while the account rail is on.
+  placed Off is switched off. They are always rows of the unified section,
+  above the accounts: the Sections group, with its placements and Section
+  style, is gone.
 
 - **New: Settings → Sidebar → Unified → Show unified section** turns the
   unified section off, as with one account, in every layout. Favorites,
   Filters and Tags across accounts go with it, and beside the account rail
-  the Inboxes button does; each account keeps its own. Off, the group's
-  other switches and the Sections placements are greyed out; with one
-  account, the whole group is, the new switch included.
+  the Inboxes button does; each account then lists its own Favorites, Tags
+  and filter folders. Off, the group's other switches are greyed out; with
+  one account, the whole group is, the new switch included.
+
+- **New: a Starred row for every account.** An account that keeps a star
+  as a flag, with no Starred folder (most servers but Gmail and Proton
+  Bridge), has one after its Inbox all the same, listing its starred mail
+  wherever it is filed, whatever the unified section shows.
 
 - **Changed: a new account gets a color of its own.** It is picked at
   random from the desktop's accent colors, one no other account wears
@@ -117,7 +123,7 @@
 - **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
   rail, accounts in the sidebar, the view at startup, remembering the
   layout, expanding on hover and unread dots, which apply to both rails),
-  **Folders**, **Unified**, **Sections** (Favorites, Filters, Tags), a new
+  **Folders**, **Unified** (with Favorites, Filters and Tags), a new
   **Footer** group with Attachments, Calendars and Contacts side by side,
   and **Icon rail**, greyed out while the account rail is on. The Calendars
   switch there is the same one as in Settings → Calendars. The icon rail's

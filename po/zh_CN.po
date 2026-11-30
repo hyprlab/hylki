@@ -6966,18 +6966,6 @@ msgstr "添加单词"
 msgid "Software"
 msgstr "软件"
 
-msgid "Unified style"
-msgstr "统一风格"
-
-msgid "Tree style"
-msgstr "树状风格"
-
-msgid "Above the accounts"
-msgstr "在账户上方"
-
-msgid "Below the accounts"
-msgstr "在账户下方"
-
 msgid "All Inboxes"
 msgstr "所有收件箱"
 
@@ -7640,18 +7628,6 @@ msgstr "仅在邮件被稍后处理期间显示。"
 msgid "Shown on the unified rows while they are folded up."
 msgstr "在统一行折叠时对其显示。"
 
-msgid "Section style"
-msgstr "区域样式"
-
-msgid "Favorites placement"
-msgstr "收藏位置"
-
-msgid "Filters placement"
-msgstr "过滤规则位置"
-
-msgid "Tags placement"
-msgstr "标签位置"
-
 msgid "Footer"
 msgstr ""
 
@@ -7673,9 +7649,6 @@ msgstr "折叠已展开的项目"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "下列项目在图标栏中初始为折叠状态。长按可展开其一。"
-
-msgid "Placement is disabled while the account rail is enabled"
-msgstr ""
 
 #, fuzzy
 msgid ""
@@ -7897,6 +7870,10 @@ msgstr "插入链接"
 
 msgid "Insert"
 msgstr "插入"
+
+#, fuzzy
+msgid "Show or hide favorites"
+msgstr "显示或隐藏文件夹"
 
 msgid "Show or hide folders"
 msgstr "显示或隐藏文件夹"
@@ -9652,6 +9629,30 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Unified style"
+#~ msgstr "统一风格"
+
+#~ msgid "Tree style"
+#~ msgstr "树状风格"
+
+#~ msgid "Above the accounts"
+#~ msgstr "在账户上方"
+
+#~ msgid "Below the accounts"
+#~ msgstr "在账户下方"
+
+#~ msgid "Section style"
+#~ msgstr "区域样式"
+
+#~ msgid "Favorites placement"
+#~ msgstr "收藏位置"
+
+#~ msgid "Filters placement"
+#~ msgstr "过滤规则位置"
+
+#~ msgid "Tags placement"
+#~ msgstr "标签位置"
 
 #~ msgid "All Address Books"
 #~ msgstr "所有地址簿"
