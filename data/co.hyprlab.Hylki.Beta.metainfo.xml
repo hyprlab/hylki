@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.51.0-beta.3" date="2026-11-29" type="development">
+      <description>
+        <p>The sidebar that slides out over a narrow window shows the Attachments controls, and the collapsed sidebar keeps the account rail's width at a smaller text size.</p>
+      </description>
+    </release>
     <release version="1.51.0-beta.2" date="2026-11-29" type="development">
       <description>
         <p>An account rail puts a circle per account beside the sidebar, and Calendar, Contacts and Attachments use the sidebar beside it. Settings → Accounts lists every kind of account, and the main menu has a Layout submenu. Servers that send attributes such as \ArchiveInbox list their folders again. German is updated.</p>

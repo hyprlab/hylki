@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.51.0-beta.3 — 2026-11-29
+
+- **Fixed: the sidebar button showed the mail, not the Attachments
+  controls, in a narrow window.** With the account rail, the sidebar that
+  slides out over a narrow window now shows the gallery's controls while
+  Attachments is open, and the search buttons of Attachments, the calendar
+  and Contacts on their headings, as the docked sidebar does.
+
+- **Fixed: the collapsed sidebar was narrower than the account rail at a
+  text scale under 1.0**, cutting off the strip's circles. The sidebar's
+  widths are now measured in pixels: collapsed, it is always the strip's
+  64px, and expanded, the folders' share still follows the text size.
+
 ## 1.51.0-beta.2 — 2026-11-29
 
 - **New: the account rail.** **Main Menu → Layout → Account Rail**,
