@@ -1368,6 +1368,9 @@ msgstr "Missatge nou a partir d'una plantilla"
 msgid "Send the message you are writing"
 msgstr "Envia el missatge que estàs escrivint"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Adjunta fitxers"
 
@@ -2254,6 +2257,15 @@ msgstr[1] "{n} missatges no llegits"
 
 msgid "New message"
 msgstr "Missatge nou"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Copia l'adreça de l'enllaç"
 
 msgid "Message ready to send"
 msgstr "Missatge a punt per enviar"
@@ -4753,6 +4765,21 @@ msgstr "Per eliminar {old}, executa:"
 msgid "Copy"
 msgstr "Copia"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Notificacions"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "S'està comprovant la connexió…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Copiat"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "Servei"
 
@@ -6585,6 +6612,15 @@ msgstr "No s'ha seleccionat cap esborrany"
 msgid "No message selected"
 msgstr "No s'ha seleccionat cap missatge"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Les accions de sobre de la llista s'apliquen a tots."
 
@@ -6851,9 +6887,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Copiat"
 
 msgid "Trust This Key?"
 msgstr "Confies en aquesta clau?"
@@ -7614,6 +7647,7 @@ msgstr "Traducció"
 msgid "General"
 msgstr "General"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Aparença"
 
@@ -8007,6 +8041,33 @@ msgstr "Botons de notificació"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Fins a tres botons en una notificació sobre un missatge."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Notificacions"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Codi de verificació en dos passos (si s'utilitza)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Hylki, en aquest ordinador"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "Vols desar el missatge?"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Mostra els avatars dels remitents"

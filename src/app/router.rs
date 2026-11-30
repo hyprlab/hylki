@@ -67,6 +67,7 @@ impl AppModel {
             | AppMsg::NotificationArchive { .. }
             | AppMsg::NotificationDelete { .. }
             | AppMsg::NotificationSpam { .. }
+            | AppMsg::NotificationCopiedCode { .. }
             | AppMsg::NotificationReply { .. }
             | AppMsg::NotificationForward { .. }
             | AppMsg::Status { .. }
@@ -491,6 +492,9 @@ impl AppModel {
             | PrefOutput::SetNotificationContent(..)
             | PrefOutput::SetNotifyReceipts(..)
             | PrefOutput::SetNotificationButtons(..)
+            | PrefOutput::SetCodesEnabled(..)
+            | PrefOutput::SetCodesAfterCopy(..)
+            | PrefOutput::SetCodesIgnored(..)
             | PrefOutput::SetRunInBackground(..)
             | PrefOutput::SetAutostart(..)
             | PrefOutput::SetTray(..)

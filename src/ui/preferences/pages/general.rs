@@ -26,6 +26,9 @@ pub(in crate::ui::preferences) struct GeneralPage {
     pub(in crate::ui::preferences) notify_reply_row: adw::SwitchRow,
     pub(in crate::ui::preferences) notify_forward_row: adw::SwitchRow,
     pub(in crate::ui::preferences) notify_spam_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) codes_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) codes_after_copy_row: adw::ComboRow,
+    pub(in crate::ui::preferences) codes_ignored_row: adw::EntryRow,
 }
 
 impl GeneralPage {
@@ -229,8 +232,61 @@ impl GeneralPage {
                         },
                     },
                 },
+
+                // A one-time sign-in code in new mail: a Copy Code
+                // button on its notification, first of the three, and
+                // a banner above the message in the reader.
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Verification Codes"),
+                    set_description: Some(&i18n("A sign-in code in new mail can be copied from its notification, and from a banner above the message.")),
+
+                    #[name = "codes_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Recognize verification codes"),
+                        set_subtitle: &i18n("Mail is read on this computer. Nothing is sent anywhere."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetCodesEnabled(row.is_active()));
+                        },
+                    },
+
+                    #[name = "codes_after_copy_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("After copying from a notification"),
+                        set_model: Some(&gtk::StringList::new(&[
+                            &i18n("Leave the Message"),
+                            &i18n("Mark as Read"),
+                            &i18n("Move to Trash"),
+                        ])),
+                        connect_selected_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetCodesAfterCopy(crate::ui::preferences::choices::after_copy_at(row.selected())));
+                        },
+                    },
+
+                    // Saved on Apply, written back as the list keeps it.
+                    #[name = "codes_ignored_row"]
+                    adw::EntryRow {
+                        set_title: &i18n("Ignore senders (addresses or domains)"),
+                        set_show_apply_button: true,
+                        connect_apply[sender] => move |row| {
+                            let senders = crate::config::VerificationCodes::parse_senders(&row.text());
+                            row.set_show_apply_button(false);
+                            row.set_text(&senders.join(", "));
+                            row.set_show_apply_button(true);
+                            let _ = sender.output(PrefOutput::SetCodesIgnored(senders));
+                        },
+                    },
+                },
             }
         }
+        // The two rows that only mean something while codes are looked for.
+        codes_row
+            .bind_property("active", &codes_after_copy_row, "sensitive")
+            .sync_create()
+            .build();
+        codes_row
+            .bind_property("active", &codes_ignored_row, "sensitive")
+            .sync_create()
+            .build();
         Self {
             page,
             fetch_row,
@@ -249,6 +305,9 @@ impl GeneralPage {
             notify_reply_row,
             notify_forward_row,
             notify_spam_row,
+            codes_row,
+            codes_after_copy_row,
+            codes_ignored_row,
         }
     }
 

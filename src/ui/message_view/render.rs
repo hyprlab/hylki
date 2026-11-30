@@ -3,9 +3,9 @@
 //! body with the settings the page script reads.
 
 use super::frame::{
-    theme_colors_for, LIVE_ATTS, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE,
-    LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE,
-    LIVE_TRANSLATE_ON, LIVE_UNSUB,
+    theme_colors_for, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS,
+    LIVE_INVITE, LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES,
+    LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
 };
 use super::types::TrState;
 use super::MessageView;
@@ -217,6 +217,14 @@ impl MessageView {
                 .thread
                 .iter()
                 .map(|m| ((m.account_id, m.id), self.receipt_inner_html(m)))
+                .collect()
+        });
+        LIVE_CODE.with(|c| {
+            *c.borrow_mut() = self
+                .thread
+                .iter()
+                .map(|m| ((m.account_id, m.id), self.code_inner_html(m)))
+                .filter(|(_, html)| !html.is_empty())
                 .collect()
         });
         LIVE_READ.with(|r| {

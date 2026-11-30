@@ -377,6 +377,7 @@ impl AppModel {
             notifications_enabled: prefs.notifications,
             notification_content: prefs.notification_content,
             notification_buttons: config::load_notification_buttons(),
+            verification_codes: prefs.verification_codes.clone(),
             show_attachments,
             show_calendar: prefs.show_calendar,
             settings_open_accounts: prefs.settings_open_accounts,

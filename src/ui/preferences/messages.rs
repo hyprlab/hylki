@@ -151,6 +151,8 @@ pub(crate) struct PrefInit {
     /// A notification when a read receipt comes back (#520).
     pub(crate) notify_receipts: bool,
     pub(crate) notification_buttons: crate::config::NotificationButtons,
+    /// Verification codes in new mail.
+    pub(crate) verification_codes: crate::config::VerificationCodes,
     pub(crate) show_attachments: bool,
     pub(crate) show_calendar: bool,
     pub(crate) show_unified: bool,
@@ -540,6 +542,11 @@ pub(crate) enum PrefOutput {
     SetNotificationContent(bool),
     SetNotifyReceipts(bool),
     SetNotificationButtons(crate::config::NotificationButtons),
+    /// Verification codes: looked for at all, what a copy from the
+    /// notification does, and the senders left alone.
+    SetCodesEnabled(bool),
+    SetCodesAfterCopy(crate::config::AfterCopy),
+    SetCodesIgnored(Vec<String>),
     SetAttachmentsRow(bool),
     SetCalendarRow(bool),
     /// Settings → Calendar changed.

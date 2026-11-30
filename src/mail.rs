@@ -23,4 +23,5 @@ pub(crate) mod sensitivity;
 pub(crate) mod smime;
 pub(crate) mod unspaced;
 pub(crate) mod unsubscribe;
+pub(crate) mod verification_code;
 pub(crate) mod verify;

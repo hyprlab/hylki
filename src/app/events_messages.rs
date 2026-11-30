@@ -396,16 +396,7 @@ impl AppModel {
                     // there. Ties go to the inbox copy — its click
                     // target and action buttons actually work.
                     (Some(m), nf) if nf.is_none_or(|(f, _)| f.timestamp <= m.timestamp) => {
-                        self.announce_new_mail(
-                            account_id,
-                            folder_id,
-                            m.id,
-                            &m.shown_from_name(),
-                            &m.face_addr(),
-                            &m.subject,
-                            others,
-                            true,
-                        );
+                        self.announce_new_mail(self.mail_notice(m, folder_id, others, true));
                     }
                     // The newest arrival was filed by a filter: anchor
                     // the notification on its destination folder so a
@@ -416,16 +407,7 @@ impl AppModel {
                         let dest_id = self
                             .folder_by_path(account_id, dest_path)
                             .map_or(folder_id, |f| f.id);
-                        self.announce_new_mail(
-                            account_id,
-                            dest_id,
-                            m.id,
-                            &m.shown_from_name(),
-                            &m.face_addr(),
-                            &m.subject,
-                            others,
-                            false,
-                        );
+                        self.announce_new_mail(self.mail_notice(m, dest_id, others, false));
                     }
                     _ => {}
                 }

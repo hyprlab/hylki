@@ -1421,6 +1421,9 @@ msgstr "Najnowsza wiadomość na początku"
 msgid "Send the message you are writing"
 msgstr "Wyślij pisaną wiadomość"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Załącz pliki"
 
@@ -2376,6 +2379,15 @@ msgstr[2] "{n} nieprzeczytanych wiadomości"
 
 msgid "New message"
 msgstr "Nowa wiadomość"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Adres e-mail"
 
 msgid "Message ready to send"
 msgstr "Wiadomość gotowa do wysłania"
@@ -4935,6 +4947,21 @@ msgstr "Aby usunąć aplikację {old}, wykonaj polecenie:"
 msgid "Copy"
 msgstr "Skopiuj"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Powiadomienia"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Sprawdzanie połączenia…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Skopiowano"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "Usługa"
 
@@ -6829,6 +6856,15 @@ msgstr "Nie zaznaczono szkicu"
 msgid "No message selected"
 msgstr "Nie zaznaczono wiadomości"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Skopiowano"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -7111,9 +7147,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Skopiowano"
 
 msgid "Trust This Key?"
 msgstr "Czy zaufać temu kluczowi?"
@@ -7900,6 +7933,7 @@ msgstr "Tłumacze"
 msgid "General"
 msgstr "Ogólne"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Wygląd"
 
@@ -8301,6 +8335,33 @@ msgstr "Przyciski powiadomień"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Maksymalnie trzy przyciski w powiadomieniu o pojedynczej wiadomości."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Powiadomienia"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Kod weryfikacji dwuetapowej, jeśli konto jej używa"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Na tym komputerze"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "Czy zapisać wiadomość?"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 #, fuzzy
 msgid "Show sender avatars"

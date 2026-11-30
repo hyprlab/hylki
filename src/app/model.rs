@@ -487,6 +487,9 @@ pub(crate) struct AppModel {
     pub(super) notification_content: bool,
     /// Which action buttons a new-mail notification carries (#244).
     pub(super) notification_buttons: config::NotificationButtons,
+    /// Verification codes in new mail: on or off, what a copy from the
+    /// notification does, and the senders left alone.
+    pub(super) verification_codes: config::VerificationCodes,
     /// Whether the sidebar's footer shows the "Attachments" row.
     pub(super) show_attachments: bool,
     /// Whether the sidebar's footer shows the "Calendar" row (#715).

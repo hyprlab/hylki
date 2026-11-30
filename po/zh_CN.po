@@ -1231,6 +1231,9 @@ msgstr "基于模板新建邮件"
 msgid "Send the message you are writing"
 msgstr "发送正在撰写的邮件"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "添加附件"
 
@@ -2052,6 +2055,15 @@ msgstr[0] "有 {n} 封未读邮件"
 
 msgid "New message"
 msgstr "新邮件"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "复制地址"
 
 msgid "Message ready to send"
 msgstr "邮件已准备好发送"
@@ -4404,6 +4416,21 @@ msgstr "要移除 {old}，请运行："
 msgid "Copy"
 msgstr "复制"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "通知"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "正在检查连接…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "已复制"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "服务"
 
@@ -6074,6 +6101,15 @@ msgstr "未选择草稿"
 msgid "No message selected"
 msgstr "未选择邮件"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
 
@@ -6325,9 +6361,6 @@ msgstr "忽略"
 
 msgid "Sends nothing and stops asking"
 msgstr "不发送任何内容，并且不再询问"
-
-msgid "Copied"
-msgstr "已复制"
 
 msgid "Trust This Key?"
 msgstr "信任此密钥？"
@@ -7041,6 +7074,7 @@ msgstr "翻译"
 msgid "General"
 msgstr "常规"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "外观"
 
@@ -7422,6 +7456,33 @@ msgstr "通知按钮"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "关于一封邮件的通知上最多有三个按钮。"
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "通知"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "两步验证码（如已启用）"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "本机的邮件不会被发送，也没有草稿"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "保存邮件？"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "显示发件人头像"
@@ -9943,9 +10004,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "将邮件归入同一会话"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "本机的邮件不会被发送，也没有草稿"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "没有可用于添加联系人的地址簿"

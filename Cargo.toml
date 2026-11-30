@@ -108,6 +108,10 @@ wayland-scanner = "0.31"
 # Message translation (#327): which language a message is in is found here,
 # offline, so a Translate offer sends nothing until it is clicked.
 whatlang = "0.18"
+# Verification codes in new mail: the labels and the contexts that rule a
+# number out are regular expressions. Already in the graph (gettext-rs's
+# locale_config uses it), so nothing new is downloaded.
+regex = "1"
 cfb = "0.15.0"
 # Whether an X server can attach this process's shared memory, before GTK
 # picks a renderer (#547): libxcb is opened at run time, and the segment made

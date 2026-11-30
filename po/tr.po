@@ -1298,6 +1298,9 @@ msgstr "Şablondan yeni ileti oluştur"
 msgid "Send the message you are writing"
 msgstr "Yazdığın iletiyi gönder"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Dosya ekle"
 
@@ -2183,6 +2186,15 @@ msgstr[1] "{n} okunmamış ileti"
 
 msgid "New message"
 msgstr "Yeni ileti"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Adresi Kopyala"
 
 msgid "Message ready to send"
 msgstr "İleti gönderilmeye hazır"
@@ -4663,6 +4675,21 @@ msgstr "{old} uygulamasını kaldırmak için şu komutu çalıştırın:"
 msgid "Copy"
 msgstr "Kopyala"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Bildirimler"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Bağlantı denetleniyor…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Kopyalandı"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "Hizmet"
 
@@ -6461,6 +6488,15 @@ msgstr "Taslak seçilmedi"
 msgid "No message selected"
 msgstr "İleti seçilmedi"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Listenin üzerindeki işlemler bunların tümüne uygulanır."
 
@@ -6722,9 +6758,6 @@ msgstr "Yoksay"
 
 msgid "Sends nothing and stops asking"
 msgstr "Hiçbir şey göndermez ve tekrar sormaz"
-
-msgid "Copied"
-msgstr "Kopyalandı"
 
 msgid "Trust This Key?"
 msgstr "Bu anahtara güvenilsin mi?"
@@ -7465,6 +7498,7 @@ msgstr "Çeviri"
 msgid "General"
 msgstr "Genel"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Görünüm"
 
@@ -7853,6 +7887,33 @@ msgstr "Bildirim Düğmeleri"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Tek bir ileti hakkındaki bildirimde en fazla üç düğme."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Bildirimler"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "İki adımlı doğrulama kodu (kullanılıyorsa)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Bu bilgisayardaki postalar gönderilmez ve taslakları yoktur"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "İleti kaydedilsin mi?"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Gönderen avatarlarını göster"
@@ -10503,9 +10564,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "İletileri konu dizilerinde grupla"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Bu bilgisayardaki postalar gönderilmez ve taslakları yoktur"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Kişi eklenecek adres defteri yok"

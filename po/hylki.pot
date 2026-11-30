@@ -1219,6 +1219,9 @@ msgstr ""
 msgid "Send the message you are writing"
 msgstr ""
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr ""
 
@@ -2012,6 +2015,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "New message"
+msgstr ""
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+msgid "Copy Code"
 msgstr ""
 
 msgid "Message ready to send"
@@ -4217,6 +4228,18 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+msgid "Verification Code"
+msgstr ""
+
+msgid "Copying the code…"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr ""
 
@@ -5822,6 +5845,15 @@ msgstr ""
 msgid "No message selected"
 msgstr ""
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -6062,9 +6094,6 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
-msgstr ""
-
-msgid "Copied"
 msgstr ""
 
 msgid "Trust This Key?"
@@ -6763,6 +6792,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr ""
 
@@ -7127,6 +7157,29 @@ msgid "Notification Buttons"
 msgstr ""
 
 msgid "Up to three buttons on a notification about one message."
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave the Message"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
 msgid "Show sender avatars"

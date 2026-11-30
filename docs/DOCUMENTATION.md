@@ -3190,6 +3190,43 @@ desktop does not share with sandboxed apps. The desktop may play a sound of
 its own for the notification as well; GNOME Settings → Notifications → Hylki →
 Sound Alerts turns that one off.
 
+#### Verification codes
+
+A new message that delivers a one-time sign-in code ("Your verification code
+is 482913", "Ihr Bestätigungscode lautet: 482913") has the code in its
+notification, under the sender, and a **Copy Code** button in front of the
+other buttons, taking the place of the third. With **Show sender and subject**
+off the code is not shown, since GNOME draws notifications on the lock screen,
+but the button is still there. When the code is only in the body, which
+arrives a moment after the notification, the notification is posted again
+with it, without a second sound. A notification that sums up several new
+messages carries no code.
+
+The message itself shows the code in a banner above it, with a **Copy Code**
+button, for a day after it arrived.
+
+The code is found on the computer, from the text already downloaded; nothing
+is sent anywhere. A value counts when a label is bound to it ("code:", "is
+your verification code", "enter the following code"), or when it stands near
+enough words about signing in. Order and tracking numbers, amounts, postcodes,
+phone numbers, dates and links are ruled out where they stand, so a code
+elsewhere in the same message is still found. Grouped digits ("482 913") are
+joined. Letters-only codes count only right after a label.
+
+**Settings → General → Verification Codes** turns this off, and says what
+copying from a notification does to the message afterwards: nothing (the
+default), mark it as read, or move it to Trash (with the usual undo in the
+window). **Ignore senders** takes addresses and domains, separated by commas;
+a domain covers its subdomains. Stored as `[verification_codes]` in
+`privacy.toml`.
+
+GNOME gives the clipboard only to the program whose window has the keyboard,
+so **Copy Code** in a notification opens a small window that copies the code,
+says so, and closes again a moment later; the window you were in gets the
+keyboard back, and the main window stays where it was. Should the desktop not
+let the small window have the keyboard, it stays open with the code, to be
+selected and copied by hand.
+
 ### The status bar
 
 Errors, and the console when **Settings → System → Console mode** is on, open

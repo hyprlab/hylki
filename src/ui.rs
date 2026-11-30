@@ -12,6 +12,7 @@ pub(crate) mod calendar_page;
 pub(crate) mod calendar_settings;
 pub(crate) mod carry_over;
 mod chip_flow;
+pub(crate) mod code_copied;
 mod cloud_accounts;
 mod column_bin;
 pub(crate) mod command_palette;

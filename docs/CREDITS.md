@@ -278,5 +278,6 @@ Adding or updating one is the easiest way in: see [po/README.md](../po/README.md
 ## Third-party work
 
 The brand marks, sender logos, new-mail sounds and appearance themes Hylki
-bundles are listed with their sources and licences in
-[LICENSE.md](LICENSE.md).
+bundles, and the verification code detection adapted from shiquda's
+[Vericode](https://github.com/shiquda/thunderbird-vericode), are listed with
+their sources and licences in [LICENSE.md](LICENSE.md).

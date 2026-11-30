@@ -408,6 +408,24 @@ pub(super) fn reply_position_at(idx: u32) -> crate::config::ReplyPosition {
     }
 }
 
+/// The After copying row's choice at `index`, in the order it lists them.
+pub(super) fn after_copy_at(index: u32) -> crate::config::AfterCopy {
+    match index {
+        1 => crate::config::AfterCopy::MarkRead,
+        2 => crate::config::AfterCopy::Trash,
+        _ => crate::config::AfterCopy::Keep,
+    }
+}
+
+/// Where the After copying row lists `after`.
+pub(super) fn after_copy_index(after: crate::config::AfterCopy) -> u32 {
+    match after {
+        crate::config::AfterCopy::Keep => 0,
+        crate::config::AfterCopy::MarkRead => 1,
+        crate::config::AfterCopy::Trash => 2,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::system::link_group_description;

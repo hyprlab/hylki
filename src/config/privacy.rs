@@ -14,7 +14,7 @@ use super::prefs::{
     default_files_limit_mb, default_reader_zoom, default_swipe_sensitivity, default_undo_send_secs,
     ComposeFormat, FilesAction, FilesLarge, FoldMessages, LauncherBadge, NotificationButtons,
     PrintOptions, ReadMark, ReaderDefault, ReceiptPolicy, ReplyPosition, ReturnedReceipts,
-    SearchStart, SignaturePosition,
+    SearchStart, SignaturePosition, VerificationCodes,
 };
 use super::sections::{
     FolderSort, RailFold, SectionPlacement, SectionStyle, StartView, UnifiedChips, UnifiedKinds,
@@ -233,6 +233,10 @@ pub(crate) struct PrivacyFile {
     /// at most three count. Absent = mark_read, archive, delete.
     #[serde(default = "default_notification_buttons")]
     pub(crate) notification_buttons: Vec<String>,
+    /// Verification codes in new mail: offered for copying in the
+    /// notification and above the message.
+    #[serde(default)]
+    pub(crate) verification_codes: VerificationCodes,
     /// Whether the sidebar's pinned footer shows the "Attachments" row (the
     /// gallery of every account's attachments).
     #[serde(default = "default_on")]
@@ -842,6 +846,7 @@ impl Default for PrivacyFile {
             notifications: true,
             notification_content: true,
             notification_buttons: default_notification_buttons(),
+            verification_codes: VerificationCodes::default(),
             show_attachments: true,
             show_calendar: true,
             settings_open_accounts: false,

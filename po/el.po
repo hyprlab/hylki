@@ -1360,6 +1360,9 @@ msgstr "Νέο μήνυμα από πρότυπο"
 msgid "Send the message you are writing"
 msgstr "Αποστολή του μηνύματος που συντάσσετε"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Επισύναψη αρχείων"
 
@@ -2248,6 +2251,15 @@ msgstr[1] "{n} μη αναγνωσμένα μηνύματα"
 
 msgid "New message"
 msgstr "Νέο μήνυμα"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Αντιγραφή διεύθυνσης"
 
 msgid "Message ready to send"
 msgstr "Το μήνυμα είναι έτοιμο για αποστολή"
@@ -4726,6 +4738,21 @@ msgstr "Για να αφαιρέσετε το {old}, εκτελέστε:"
 msgid "Copy"
 msgstr "Αντιγραφή"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Ειδοποιήσεις"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Έλεγχος σύνδεσης…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Αντιγράφηκε"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "Υπηρεσία"
 
@@ -6580,6 +6607,15 @@ msgstr "Δεν έχει επιλεγεί πρόχειρο"
 msgid "No message selected"
 msgstr "Δεν έχει επιλεγεί μήνυμα"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Οι ενέργειες πάνω από τη λίστα εφαρμόζονται σε όλα."
 
@@ -6844,9 +6880,6 @@ msgstr "Παράβλεψη"
 
 msgid "Sends nothing and stops asking"
 msgstr "Δεν αποστέλλει τίποτα και σταματά τις ερωτήσεις"
-
-msgid "Copied"
-msgstr "Αντιγράφηκε"
 
 msgid "Trust This Key?"
 msgstr "Να θεωρηθεί έμπιστο αυτό το κλειδί;"
@@ -7595,6 +7628,7 @@ msgstr "Μετάφραση"
 msgid "General"
 msgstr "Γενικά"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
@@ -7993,6 +8027,33 @@ msgstr "Κουμπιά ειδοποιήσεων"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Έως τρία κουμπιά σε μια ειδοποίηση για ένα μήνυμα."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Ειδοποιήσεις"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Κωδικός επαλήθευσης δύο βημάτων (αν χρησιμοποιείται)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Η τοπική αλληλογραφία δεν αποστέλλεται και δεν διαθέτει πρόχειρα"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "Να αποθηκευτεί το μήνυμα;"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Εμφάνιση εικόνων αποστολέων"
@@ -10723,9 +10784,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Ομαδοποίηση μηνυμάτων σε νήματα"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Η τοπική αλληλογραφία δεν αποστέλλεται και δεν διαθέτει πρόχειρα"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Δεν υπάρχει διαθέσιμο βιβλίο διευθύνσεων για προσθήκη επαφών"

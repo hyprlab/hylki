@@ -1389,6 +1389,9 @@ msgstr "Legújabb üzenet elöl"
 msgid "Send the message you are writing"
 msgstr "Küldd el az éppen írt üzenetet"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Fájlok csatolása"
 
@@ -2323,6 +2326,15 @@ msgstr[1] "{n} olvasatlan üzenet"
 
 msgid "New message"
 msgstr "Új üzenet"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Hivatkozás másolása"
 
 msgid "Message ready to send"
 msgstr "Az üzenet elküldésre kész"
@@ -4854,6 +4866,21 @@ msgstr "{old} törléséhez, futtasd:"
 msgid "Copy"
 msgstr "Másolás"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Értesítések"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Kapcsolat ellenőrzése…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Másolva"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "Szolgáltatás"
 
@@ -6729,6 +6756,15 @@ msgstr "Nincs kiválasztott piszkozat"
 msgid "No message selected"
 msgstr "Nincs kijelölt üzenet"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Másolva"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -7000,9 +7036,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Másolva"
 
 msgid "Trust This Key?"
 msgstr "Megbízik ebben a kulcsban?"
@@ -7787,6 +7820,7 @@ msgstr "Fordította"
 msgid "General"
 msgstr "Általános"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Megjelenés"
 
@@ -8191,6 +8225,33 @@ msgstr "Értesítési gombok"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Egy üzenetről szóló értesítésen legfeljebb három gomb jelenhet meg."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Értesítések"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Kétlépcsős (2FA) azonosítási kód, ha a fiók használ ilyet"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Ezen a számítógépen"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "Elmenti az üzenetet?"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 #, fuzzy
 msgid "Show sender avatars"

@@ -548,6 +548,83 @@ impl NotificationButtons {
     }
 }
 
+/// What copying a verification code from a new-mail notification does to
+/// the message it came in.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum AfterCopy {
+    /// Nothing: it stays unread in the Inbox.
+    #[default]
+    Keep,
+    /// Marked as read.
+    MarkRead,
+    /// Moved to Trash, with the usual undo.
+    Trash,
+}
+
+/// Settings → General → Verification Codes: whether new mail is looked
+/// through for a one-time sign-in code to offer for copying, what a copy
+/// does to the message, and the senders left alone.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub(crate) struct VerificationCodes {
+    #[serde(default = "default_on")]
+    pub(crate) enabled: bool,
+    #[serde(default)]
+    pub(crate) after_copy: AfterCopy,
+    /// Addresses (`ann@example.org`) or domains (`example.org`) whose mail
+    /// is never looked through, lower case.
+    #[serde(default)]
+    pub(crate) ignored_senders: Vec<String>,
+}
+
+impl Default for VerificationCodes {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            after_copy: AfterCopy::Keep,
+            ignored_senders: Vec::new(),
+        }
+    }
+}
+
+impl VerificationCodes {
+    /// Whether mail from `from_addr` is left alone: its address is on the
+    /// list, or its domain or a parent domain is.
+    pub(crate) fn ignores(&self, from_addr: &str) -> bool {
+        let addr = from_addr.trim().to_lowercase();
+        let domain = addr.rsplit_once('@').map_or("", |(_, d)| d);
+        self.ignored_senders.iter().any(|entry| {
+            let entry = entry.trim_start_matches('@');
+            if entry.contains('@') {
+                return entry == addr;
+            }
+            !domain.is_empty()
+                && (domain == entry
+                    || domain
+                        .strip_suffix(entry)
+                        .is_some_and(|rest| rest.ends_with('.')))
+        })
+    }
+
+    /// The list as typed into Settings: separated by commas, spaces or
+    /// semicolons, lower case, each once.
+    pub(crate) fn parse_senders(text: &str) -> Vec<String> {
+        let mut out: Vec<String> = Vec::new();
+        for entry in text.split([',', ';', ' ', '\n', '\t']) {
+            let entry = entry.trim().to_lowercase();
+            if !entry.is_empty() && !out.contains(&entry) {
+                out.push(entry);
+            }
+        }
+        out
+    }
+
+    /// The list as Settings shows it.
+    pub(crate) fn senders_text(&self) -> String {
+        self.ignored_senders.join(", ")
+    }
+}
+
 /// Which action buttons a new-mail notification carries (#244).
 pub(crate) fn load_notification_buttons() -> NotificationButtons {
     NotificationButtons::from_list(&load_privacy().notification_buttons)
@@ -635,5 +712,29 @@ mod files_prefs_tests {
             limit_mb: 3,
         };
         assert_eq!(prefs.limit_bytes(), 3_000_000);
+    }
+
+    #[test]
+    fn ignored_senders_match_addresses_and_domains() {
+        let codes = VerificationCodes {
+            ignored_senders: VerificationCodes::parse_senders(
+                "Ann@Example.org; bank.example, @shop.example ann@example.org",
+            ),
+            ..VerificationCodes::default()
+        };
+        assert_eq!(
+            codes.ignored_senders,
+            ["ann@example.org", "bank.example", "@shop.example"]
+        );
+        assert!(codes.ignores("ANN@example.org"));
+        assert!(!codes.ignores("bob@example.org"));
+        assert!(codes.ignores("noreply@bank.example"));
+        assert!(codes.ignores("noreply@mail.bank.example"));
+        assert!(!codes.ignores("noreply@notbank.example"));
+        assert!(codes.ignores("orders@shop.example"));
+        assert_eq!(
+            codes.senders_text(),
+            "ann@example.org, bank.example, @shop.example"
+        );
     }
 }

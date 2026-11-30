@@ -1332,6 +1332,9 @@ msgstr "Новое сообщение из шаблона"
 msgid "Send the message you are writing"
 msgstr "Отправить создаваемое сообщение"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Прикрепить файлы"
 
@@ -2233,6 +2236,15 @@ msgstr[2] "{n} непрочитанных сообщений"
 
 msgid "New message"
 msgstr "Новое сообщение"
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Копировать адрес"
 
 msgid "Message ready to send"
 msgstr "Сообщение готово к отправке"
@@ -4733,6 +4745,21 @@ msgstr "Чтобы удалить {old}, выполните:"
 msgid "Copy"
 msgstr "Копировать"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Уведомления"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Проверка соединения…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Скопировано"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Service"
 msgstr "Сервис"
 
@@ -6559,6 +6586,15 @@ msgstr "Сообщение не выбрано"
 msgid "No message selected"
 msgstr "Сообщение не выбрано"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Действия над списком применимы ко всем из них."
 
@@ -6828,9 +6864,6 @@ msgstr "Игнорировать"
 
 msgid "Sends nothing and stops asking"
 msgstr "Ничего не отправляет и перестает спрашивать"
-
-msgid "Copied"
-msgstr "Скопировано"
 
 msgid "Trust This Key?"
 msgstr "Отметить этот ключ как доверенный?"
@@ -7572,6 +7605,7 @@ msgstr "Перевод"
 msgid "General"
 msgstr "Основные"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Внешний вид"
 
@@ -7964,6 +7998,33 @@ msgstr "Кнопки в уведомлениях"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "До трёх кнопок в уведомлении об одном сообщении."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Уведомления"
+
+msgid ""
+"A sign-in code in new mail can be copied from its notification, and from a "
+"banner above the message."
+msgstr ""
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Код двухэтапной проверки (если используется)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave the Message"
+msgstr "Сохранить сообщение?"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Показать аватары отправителей"
@@ -10666,9 +10727,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Группировать сообщения в цепочки"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Нет адресной книги для добавления контактов"

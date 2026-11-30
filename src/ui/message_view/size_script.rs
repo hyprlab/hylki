@@ -339,6 +339,9 @@ try{window.webkit.messageHandlers.hylki.postMessage('cardmenu:'+this.dataset.key
 ts[t].addEventListener('dblclick',function(e){e.stopPropagation();});}\
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.hylki-unsub-btn'):null;\
 if(!b)return;e.stopPropagation();e.preventDefault();\
+if(b.dataset.otp){try{window.webkit.messageHandlers.hylki.postMessage('copy:'+b.dataset.key+':'+b.dataset.otp);}catch(_){}\
+if(b.dataset.done){var l=b.dataset.label||b.textContent;b.dataset.label=l;b.textContent=b.dataset.done;\
+clearTimeout(b.__t);b.__t=setTimeout(function(){b.textContent=l;},1500);}return;}\
 var v=b.dataset.tpl?'tpl:'+b.dataset.key+':'+b.dataset.tpl:b.dataset.mdn?'mdn:'+b.dataset.key+':'+b.dataset.mdn:'unsub:'+b.dataset.key;\
 try{window.webkit.messageHandlers.hylki.postMessage(v);}catch(_){}});\
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.hylki-tr-btn'):null;\
