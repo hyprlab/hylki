@@ -100,7 +100,7 @@ impl AppModel {
             UnifiedView::Filtered => self.filtered_shown(),
             UnifiedView::Favorites => {
                 let shown = if self.focus.enabled {
-                    self.focus.show_favorites
+                    self.focus.show_favorites && self.unified_on()
                 } else {
                     self.favorites_placement_now().shown()
                 };

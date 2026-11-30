@@ -47,11 +47,10 @@ impl Sel {
 
 impl Sidebar {
     /// Whether the rail offers the unified views: there is something to
-    /// list under them, and the unified section is switched on. Off, it
-    /// takes Favorites, Filters and Tags with it, which have no other
-    /// place beside the rail.
+    /// list under them, and a unified section (Favorites, Filters and
+    /// Tags across accounts go with it; each account keeps its own).
     pub(super) fn rail_has_unified(&self) -> bool {
-        self.unified_enabled
+        self.unified_on
             && (self.show_unified
                 || self.sections.len() > 1
                 || !self.favorite_folders.is_empty()

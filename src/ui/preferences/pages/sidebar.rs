@@ -262,6 +262,30 @@ impl SidebarPage {
                         },
                     },
 
+                    #[name = "favorites_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Favorites"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetFavoritesEnabled(row.is_active()));
+                        },
+                    },
+
+                    #[name = "filters_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Filters"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetFiltersEnabled(row.is_active()));
+                        },
+                    },
+
+                    #[name = "tags_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Tags"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetTagsEnabled(row.is_active()));
+                        },
+                    },
+
                     #[name = "unified_chips_row"]
                     adw::ExpanderRow {
                         set_title: &i18n("Unread counts"),
@@ -332,14 +356,6 @@ impl SidebarPage {
                         },
                     },
 
-                    #[name = "favorites_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Favorites"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetFavoritesEnabled(row.is_active()));
-                        },
-                    },
-
                     #[name = "favorites_placement_row"]
                     adw::ComboRow {
                         set_title: &i18n("Favorites placement"),
@@ -348,27 +364,11 @@ impl SidebarPage {
                         },
                     },
 
-                    #[name = "filters_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Filters"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetFiltersEnabled(row.is_active()));
-                        },
-                    },
-
                     #[name = "filtered_placement_row"]
                     adw::ComboRow {
                         set_title: &i18n("Filters placement"),
                         connect_selected_notify[sender] => move |row| {
                             sender.input(PrefInput::ChangeFilteredPlacement(row.selected()));
-                        },
-                    },
-
-                    #[name = "tags_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Tags"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetTagsEnabled(row.is_active()));
                         },
                     },
 
@@ -581,12 +581,15 @@ impl SidebarPage {
         self.account_rail_row.set_active(model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);
+        // The unified section's switch: off, or with one account, it greys
+        // out the unified rows and where Favorites, Filters and Tags go.
+        let rows_on = model.unified_available && model.unified_enabled;
         for row in [
             &self.favorites_placement_row,
             &self.filtered_placement_row,
             &self.tags_placement_row,
         ] {
-            row.set_sensitive(!model.account_rail);
+            row.set_sensitive(!model.account_rail && rows_on);
         }
         let note = model
             .account_rail
@@ -597,7 +600,6 @@ impl SidebarPage {
         self.unified_enabled_row.set_active(model.unified_enabled);
         self.unified_enabled_row
             .set_sensitive(model.unified_available);
-        let rows_on = model.unified_available && model.unified_enabled;
         for row in [
             self.show_unified_row.upcast_ref::<gtk::Widget>(),
             self.unified_starred_row.upcast_ref(),
@@ -607,6 +609,9 @@ impl SidebarPage {
             self.unified_junk_row.upcast_ref(),
             self.unified_trash_row.upcast_ref(),
             self.unified_snoozed_row.upcast_ref(),
+            self.favorites_row.upcast_ref(),
+            self.filters_row.upcast_ref(),
+            self.tags_row.upcast_ref(),
             self.unified_chips_row.upcast_ref(),
         ] {
             row.set_sensitive(rows_on);

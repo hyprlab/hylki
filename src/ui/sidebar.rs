@@ -52,9 +52,10 @@ pub(crate) struct Sidebar {
     sections: Vec<SectionData>,
     /// Whether to show the unified "All Inboxes" row.
     show_unified: bool,
-    /// Settings → Sidebar → Unified → Show unified section: off, the
+    /// Whether there is a unified section: more than one account and
+    /// Settings → Sidebar → Unified → Show unified section. Without it the
     /// account rail has no Inboxes button.
-    unified_enabled: bool,
+    unified_on: bool,
     /// Whether the collapsed-up "All Inboxes" row wears its total-unread chip
     /// (while expanded, the per-inbox sub-list carries the counts instead).
     unified_chips: crate::config::UnifiedChips,
@@ -410,7 +411,7 @@ impl Component for Sidebar {
         let mut model = Sidebar {
             sections: Vec::new(),
             show_unified: false,
-            unified_enabled: true,
+            unified_on: true,
             unified_chips: crate::config::UnifiedChips::default(),
             chevrons_left: false,
             account_click_folds: false,
