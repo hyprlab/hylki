@@ -187,6 +187,15 @@ pub(crate) struct Parts {
     spinner: adw::Spinner,
     panel: panel::DayPanel,
     phone: phone::PhoneBar,
+    /// The search bar, under the header or (beside the account rail) in
+    /// the sidebar's place for it, under its heading.
+    search_bar: gtk::SearchBar,
+    main: adw::ToolbarView,
+    side_search: gtk::Box,
+    /// The search's button in the header, and its twin on the sidebar's
+    /// heading for beside the account rail.
+    search_btn: gtk::ToggleButton,
+    side_search_btn: gtk::ToggleButton,
 }
 
 pub(crate) struct CalendarPage {
@@ -491,11 +500,15 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     let search_bar = gtk::SearchBar::new();
     search_bar.set_child(Some(&clamp));
     search_bar.connect_entry(&search);
-    search_btn
-        .bind_property("active", &search_bar, "search-mode-enabled")
-        .bidirectional()
-        .sync_create()
-        .build();
+    let side_search_btn = gtk::ToggleButton::new();
+    side_search_btn.set_icon_name("system-search-symbolic");
+    side_search_btn.set_tooltip_text(Some(&i18n("Search Events (Ctrl+F)")));
+    for b in [&search_btn, &side_search_btn] {
+        b.bind_property("active", &search_bar, "search-mode-enabled")
+            .bidirectional()
+            .sync_create()
+            .build();
+    }
     let s = sender.input_sender().clone();
     search.connect_search_changed(move |e| {
         let _ = s.send(CalendarInput::Search(e.text().to_string()));
@@ -567,6 +580,11 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
         spinner,
         panel,
         phone,
+        search_bar,
+        main,
+        side_search: gtk::Box::new(gtk::Orientation::Vertical, 0),
+        search_btn,
+        side_search_btn,
     }
 }
 

@@ -74,6 +74,22 @@ msgstr "© 2026 Hyprlab"
 msgid "About"
 msgstr "À propos"
 
+#, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Mémoriser la disposition de la barre latérale"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Disposition"
+
+msgid "Keep New Layout"
+msgstr ""
+
 msgid "Could Not Save Your Password"
 msgstr "Impossible d’enregistrer votre mot de passe"
 
@@ -275,6 +291,22 @@ msgstr "Supprimer"
 msgid "Settings"
 msgstr "Paramètres"
 
+msgid "Layout"
+msgstr "Disposition"
+
+msgid "Print Preview…"
+msgstr "Aperçu avant impression…"
+
+msgid "Print Message…"
+msgstr "Imprimer le message…"
+
+msgid "Quit"
+msgstr "Quitter"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Compte"
+
 msgid "Show Accounts"
 msgstr "Afficher les comptes"
 
@@ -287,23 +319,14 @@ msgstr "En dessous"
 msgid "Reading Pane"
 msgstr "Volet de lecture"
 
-msgid "Focus Mode"
-msgstr "Mode Focus"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Mode Focus"
+
 msgid "Fullscreen"
 msgstr "Plein écran"
-
-msgid "Print Preview…"
-msgstr "Aperçu avant impression…"
-
-msgid "Print Message…"
-msgstr "Imprimer le message…"
-
-msgid "Quit"
-msgstr "Quitter"
 
 msgid "Use Template"
 msgstr "Utiliser le modèle"
@@ -3478,6 +3501,9 @@ msgstr "Sans texte, tous les libellés correspondent."
 msgid "The preview each message has in the list"
 msgstr "L’aperçu de chaque message dans la liste"
 
+msgid "Accounts"
+msgstr "Comptes"
+
 msgid "Save All Attachments"
 msgstr "Enregistrer toutes les pièces jointes"
 
@@ -3607,6 +3633,10 @@ msgstr "Type"
 
 msgid "Folders to pull from"
 msgstr "Dossiers à inclure"
+
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Contient des pièces jointes"
 
 msgid "File"
 msgstr "Fichier"
@@ -4422,6 +4452,24 @@ msgid "Add Calendar"
 msgstr "Ajouter au calendrier"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Agenda"
+msgstr[1] "Agenda"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Lecture"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Sections"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 ligne"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Nouveau dossier…"
 
@@ -4436,24 +4484,6 @@ msgstr "Importer le fichier…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Ajouter un compte…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Sections"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 ligne"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Agenda"
-msgstr[1] "Agenda"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Lecture"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5635,6 +5665,10 @@ msgstr ""
 msgid "LDAP Directory"
 msgstr "Annuaire LDAP"
 
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Faites glisser pour les réorganiser dans la barre latérale."
+
 msgid "Look again for address books"
 msgstr "Rechercher à nouveau des carnets d’adresses"
 
@@ -5675,15 +5709,6 @@ msgstr "Afficher l’expéditeur Répondre à"
 
 msgid "Show the address behind a Duck Address"
 msgstr "Afficher l’adresse derrière une adresse Duck"
-
-msgid "Layout"
-msgstr "Disposition"
-
-msgid "Contacts placement"
-msgstr "Emplacement des contacts"
-
-msgid "“In the footer” cannot be folded."
-msgstr "« En pied de page » ne peut pas être replié."
 
 msgid "Keep the search field open"
 msgstr "Garder le champ de recherche ouvert"
@@ -5732,9 +5757,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Utiliser son propre nom"
-
-msgid "All Address Books"
-msgstr "Tous les carnets d’adresses"
 
 msgid "Move Contact?"
 msgstr "Déplacer le contact ?"
@@ -5979,6 +6001,9 @@ msgstr "Avec entreprise"
 msgid "Not in a Group"
 msgstr "Sans groupe"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Rechercher des contacts (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6075,9 +6100,6 @@ msgid ""
 msgstr ""
 "Ajoutez un contact avec le bouton +, ou importez des fichiers vCard ou CSV. "
 "Les carnets d’adresses de Contacts GNOME sont aussi listés ici."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Rechercher des contacts (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Modifier le contact"
@@ -7149,15 +7171,6 @@ msgstr "Toutes les 15 minutes"
 msgid "Every 30 minutes"
 msgstr "Toutes les 30 minutes"
 
-msgid "In the footer"
-msgstr "Dans le pied de page"
-
-msgid "Above the accounts"
-msgstr "Au-dessus des comptes"
-
-msgid "Below the accounts"
-msgstr "Sous les comptes"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Clic"
@@ -7361,6 +7374,12 @@ msgstr "Style unifié"
 
 msgid "Tree style"
 msgstr "Style arborescent"
+
+msgid "Above the accounts"
+msgstr "Au-dessus des comptes"
+
+msgid "Below the accounts"
+msgstr "Sous les comptes"
 
 msgid "All Inboxes"
 msgstr "Toutes les boîtes de réception"
@@ -7971,11 +7990,13 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Chiffrer"
 
-msgid "Open at startup"
-msgstr "Ouvrir au démarrage"
+#, fuzzy
+msgid "Account rail"
+msgstr "Barre d’icônes"
 
-msgid "Accounts in the sidebar"
-msgstr "Comptes dans la barre latérale"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Afficher les comptes"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -7983,6 +8004,23 @@ msgid ""
 msgstr ""
 "Désactivé, seule la section unifiée reste affichée. Basculez avec Ctrl+Maj+A "
 "ou le menu principal."
+
+msgid "Open at startup"
+msgstr "Ouvrir au démarrage"
+
+msgid "Remember the sidebar layout"
+msgstr "Mémoriser la disposition de la barre latérale"
+
+msgid "Off starts every launch folded up."
+msgstr "Désactivé, chaque lancement démarre replié."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr "Survoler la barre d’icônes fait apparaître la barre latérale complète."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "Le compteur reste dans l’infobulle."
 
 msgid "Folder order"
 msgstr "Ordre des dossiers"
@@ -7996,36 +8034,18 @@ msgstr "Emplacement des chevrons"
 msgid "Off, only the chevron or a double click folds an account."
 msgstr "Désactivé, seul le chevron ou un double-clic replie un compte."
 
-msgid "Show Attachments Browser"
-msgstr "Afficher le panneau de pièces jointes"
-
-msgid "Every account’s attachments in one place."
-msgstr "Les pièces jointes de tous les comptes au même endroit."
-
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr "Survoler la barre d’icônes fait apparaître la barre latérale complète."
-
-msgid "Remember the sidebar layout"
-msgstr "Mémoriser la disposition de la barre latérale"
-
-msgid "Off starts every launch folded up."
-msgstr "Désactivé, chaque lancement démarre replié."
-
-msgid "Remember icon rail state"
-msgstr "Mémoriser l’état de la barre d’icônes"
-
-msgid "Highlight only new unread mail"
-msgstr "Mettre en évidence uniquement les nouveaux messages non lus"
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr "Un compteur devient gris une fois que vous avez consulté le dossier."
-
 #, fuzzy
 msgid "Show message totals"
 msgstr "Afficher le message"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+msgid "Highlight only new unread mail"
+msgstr "Mettre en évidence uniquement les nouveaux messages non lus"
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr "Un compteur devient gris une fois que vous avez consulté le dossier."
 
 msgid "Shown only with more than one account."
 msgstr "Affiché uniquement avec plus d’un compte."
@@ -8039,20 +8059,29 @@ msgstr "Affiché sur les lignes unifiées lorsqu’elles sont repliées."
 msgid "Section style"
 msgstr "Style des sections"
 
+msgid "Favorites placement"
+msgstr "Emplacement des favoris"
+
 msgid "Filters placement"
 msgstr "Emplacement des filtres"
 
 msgid "Tags placement"
 msgstr "Emplacement des tags"
 
-msgid "Favorites placement"
-msgstr "Emplacement des favoris"
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr "Les pièces jointes de tous les comptes au même endroit."
 
 msgid "Icon rail"
 msgstr "Barre d’icônes"
 
-msgid "The count stays in the tooltip."
-msgstr "Le compteur reste dans l’infobulle."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Mémoriser l’état de la barre d’icônes"
 
 msgid "Fold up expanded items"
 msgstr "Replier les éléments dépliés"
@@ -8061,6 +8090,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Les éléments ci-dessous démarrent repliés dans la barre d’icônes. Appuyez "
 "longuement pour en ouvrir un."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8129,19 +8161,22 @@ msgstr "Rechercher des paramètres"
 msgid "No Results"
 msgstr "Aucun résultat"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "carnets d’adresses CardDAV LDAP annuaire annuaires Comptes en ligne "
 "Nextcloud iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Carnet d’adresses"
 
 msgid "System language ({language})"
 msgstr "Langue du système ({language})"
@@ -9440,14 +9475,18 @@ msgstr ""
 "GNOME."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
-msgstr "Configurer dans les paramètres"
+msgid "Set up under Contacts"
+msgstr "L’expéditeur figure dans les contacts"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "Sa connexion et son interrupteur Contacts se trouvent dans les Paramètres de "
 "GNOME."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Afficher les comptes"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9488,9 +9527,6 @@ msgstr[1] "{n} carnets d’adresses trouvés sur {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "Serveur CardDAV"
-
-msgid "Accounts"
-msgstr "Comptes"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10150,6 +10186,34 @@ msgstr "La boîte de réception unifiée en mode clair"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "All Address Books"
+#~ msgstr "Tous les carnets d’adresses"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Emplacement des contacts"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
+#~ msgstr "Comptes dans la barre latérale"
+
+#~ msgid "“In the footer” cannot be folded."
+#~ msgstr "« En pied de page » ne peut pas être replié."
+
+#~ msgid "In the footer"
+#~ msgstr "Dans le pied de page"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Configurer dans les paramètres"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Afficher le panneau de pièces jointes"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Tous les comptes"
+
 #, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Comptes e-mail"
@@ -10513,10 +10577,6 @@ msgstr "Hyprlab"
 
 #~ msgid "What this searches"
 #~ msgstr "Ce qui est recherché"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Tous les comptes"
 
 #~ msgid "vCard and CSV files"
 #~ msgstr "Fichiers vCard et CSV"

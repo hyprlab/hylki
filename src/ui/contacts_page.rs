@@ -161,8 +161,11 @@ impl Component for ContactsPage {
                                 let _ = sender.output(ContactsPageOutput::ToggleSidebar);
                             },
                         },
-                        // Beside it, as in the message list's header.
+                        // Beside it, as in the message list's header; beside
+                        // the account rail, on the sidebar's heading instead.
                         pack_start = &gtk::Button {
+                            #[watch]
+                            set_visible: !model.search_in_sidebar,
                             set_icon_name: "system-search-symbolic",
                             set_tooltip_text: Some(i18n("Search contacts (Ctrl+F)").as_str()),
                             add_css_class: "flat",
@@ -198,12 +201,15 @@ impl Component for ContactsPage {
                     },
 
                     #[wrap(Some)]
+                    #[name = "list_content"]
                     set_content = &gtk::Box {
                         set_orientation: gtk::Orientation::Vertical,
                         set_width_request: 280,
 
                         // The search, shown by the header's search button:
-                        // the message list's search bar.
+                        // the message list's search bar. Beside the account
+                        // rail it slides down under the sidebar's heading.
+                        #[name = "search_revealer"]
                         gtk::Revealer {
                             set_transition_type: gtk::RevealerTransitionType::SlideDown,
                             #[watch]
@@ -237,18 +243,6 @@ impl Component for ContactsPage {
                                 },
 
                             },
-                        },
-
-                        // Which address book the list shows, while the
-                        // sidebar does not list them: every one, or one.
-                        #[name = "book_filter"]
-                        gtk::DropDown {
-                            set_margin_top: 6,
-                            set_margin_bottom: 6,
-                            set_margin_start: 10,
-                            set_margin_end: 10,
-                            set_visible: false,
-                            set_tooltip_text: Some(i18n("Address book").as_str()),
                         },
 
                         gtk::ScrolledWindow {
@@ -343,11 +337,11 @@ impl Component for ContactsPage {
             drag: Rc::new(RefCell::new(DragKeys::default())),
             filters: 0,
             filter_menu: None,
-            book_picker: false,
-            picker_labels: Vec::new(),
-            picker_guard: Rc::new(std::cell::Cell::new(false)),
             search_open: false,
             search_pinned: false,
+            side_search: gtk::Box::new(gtk::Orientation::Vertical, 0),
+            side_search_btn: types::side_search_button(&sender),
+            search_in_sidebar: false,
             search_closed_at: None,
             selected: None,
             multi: Vec::new(),
@@ -393,24 +387,6 @@ impl Component for ContactsPage {
         }
 
         model.filter_menu = Some(FilterMenu::new(&widgets.filter_btn, sender.input_sender()));
-
-        // The dropdown's own label gives way in a narrow pane; its list
-        // shows each name whole.
-        widgets
-            .book_filter
-            .set_factory(Some(&book_label_factory(true)));
-        widgets
-            .book_filter
-            .set_list_factory(Some(&book_label_factory(false)));
-        {
-            let s = sender.input_sender().clone();
-            let guard = model.picker_guard.clone();
-            widgets.book_filter.connect_selected_notify(move |d| {
-                if !guard.get() {
-                    let _ = s.send(ContactsPageInput::PickBook(d.selected()));
-                }
-            });
-        }
 
         model.selection.set_model(Some(&model.store));
         {
@@ -493,8 +469,25 @@ impl Component for ContactsPage {
             ContactsPageInput::SetSearch(text) => self.on_set_search(widgets, text),
             ContactsPageInput::FocusSearch => self.on_focus_search(widgets, sender.clone()),
             ContactsPageInput::CloseSearch => self.on_close_search(widgets, sender.clone()),
-            ContactsPageInput::SetBookPicker(on) => self.on_set_book_picker(widgets, on),
             ContactsPageInput::SetSearchPinned(on) => self.on_set_search_pinned(on),
+            ContactsPageInput::SearchInSidebar(on) => {
+                self.search_in_sidebar = on;
+                let r = &widgets.search_revealer;
+                let home = &widgets.list_content;
+                let away = &self.side_search;
+                let (from, to) = if on { (home, away) } else { (away, home) };
+                // A focused search taken out leaves the window to pick the
+                // next focus, which can select a sidebar row: the list
+                // takes it first.
+                if r.parent().as_ref() == Some(from.upcast_ref()) && r.focus_child().is_some() {
+                    widgets.list.grab_focus();
+                }
+                if r.parent().as_ref() == Some(from.upcast_ref()) {
+                    from.remove(r);
+                    to.prepend(r);
+                }
+                Flow::Continue(())
+            }
             ContactsPageInput::SetFilter(filter, on) => {
                 self.on_set_filter(widgets, sender.clone(), filter, on)
             }
@@ -502,7 +495,6 @@ impl Component for ContactsPage {
             ContactsPageInput::SuggestionsLoaded(suggestions) => {
                 self.on_suggestions_loaded(suggestions)
             }
-            ContactsPageInput::PickBook(n) => self.on_pick_book(sender.clone(), n),
             ContactsPageInput::DirectoriesKnown(directories) => {
                 self.on_directories_known(widgets, sender.clone(), directories)
             }
@@ -587,6 +579,9 @@ impl Component for ContactsPage {
                 self.on_delete_confirmed(widgets, sender.clone(), keys)
             }
         };
+        // The heading's button stays lit while the search shows.
+        self.side_search_btn
+            .set_active(self.search_open || self.search_pinned);
         if flow.is_continue() {
             // Overriding `update_with_view` replaces the generated body that ran
             // `update_view` after every message; without this the `#[watch]`

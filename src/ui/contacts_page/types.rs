@@ -242,16 +242,15 @@ pub(crate) struct ContactsPage {
     /// The sort and filter button's popover, kept in step with `sort`,
     /// `filters` and `hidden_books`.
     pub(super) filter_menu: Option<FilterMenu>,
-    /// The address book dropdown over the list is shown: the sidebar has
-    /// no books under a Contacts row to pick from.
-    pub(super) book_picker: bool,
-    /// The dropdown's labels as last set, and a guard held while they or
-    /// its choice are set from here, which fires its notify.
-    pub(super) picker_labels: Vec<String>,
-    pub(super) picker_guard: Rc<std::cell::Cell<bool>>,
     /// The search bar is shown: opened, or kept open by its setting.
     pub(super) search_open: bool,
     pub(super) search_pinned: bool,
+    /// The sidebar's place for the search, beside the account rail, and
+    /// the button on the sidebar's heading that opens it there.
+    pub(super) side_search: gtk::Box,
+    pub(super) side_search_btn: gtk::ToggleButton,
+    /// The search is the sidebar's: the header's button hides.
+    pub(super) search_in_sidebar: bool,
     /// When the bar last closed: the click on the search button that took
     /// focus from an empty search, and closed the bar, must not open it
     /// again (as in the message list).
@@ -352,8 +351,9 @@ pub(crate) enum ContactsPageInput {
     CloseSearch,
     /// The setting that keeps the search field open.
     SetSearchPinned(bool),
-    /// Show the address book dropdown over the list, or not.
-    SetBookPicker(bool),
+    /// The search moves under the sidebar's heading (the account rail), or
+    /// back over the list.
+    SearchInSidebar(bool),
     /// The list's selection changed.
     SelectionChanged,
     /// The window went into the phone layout, or out of it (#728).
@@ -447,9 +447,6 @@ pub(crate) enum ContactsPageInput {
     SetSearch(String),
     /// The composer's suggestions, freshly read for a group form.
     SuggestionsLoaded(Vec<crate::contacts::Suggestion>),
-    /// Show the book at this place in the sidebar (1 is the first), or
-    /// every book (0).
-    PickBook(u32),
     /// More list photos are decoded and cached.
     PhotosDecoded,
 }
@@ -517,4 +514,33 @@ pub(crate) enum ContactsPageOutput {
     /// Read the composer's suggestions for a group form
     /// ([`ContactsPageInput::SuggestionsLoaded`] brings them).
     WantSuggestions,
+}
+
+impl ContactsPage {
+    /// The sidebar's place for the search, for the app to hand over.
+    pub(crate) fn sidebar_search(&self) -> gtk::Widget {
+        gtk::prelude::Cast::upcast(self.side_search.clone())
+    }
+
+    /// The search's button for the sidebar's heading.
+    pub(crate) fn sidebar_search_button(&self) -> gtk::Widget {
+        gtk::prelude::Cast::upcast(self.side_search_btn.clone())
+    }
+}
+
+/// The search's button for the sidebar's heading beside the account rail.
+/// A click opens or closes the search as the header's button does; the
+/// page keeps it lit while the search shows.
+pub(super) fn side_search_button(
+    sender: &relm4::ComponentSender<ContactsPage>,
+) -> gtk::ToggleButton {
+    use gtk::prelude::*;
+    let b = gtk::ToggleButton::new();
+    b.set_icon_name("system-search-symbolic");
+    b.set_tooltip_text(Some(&crate::i18n::i18n("Search contacts (Ctrl+F)")));
+    let s = sender.input_sender().clone();
+    b.connect_clicked(move |_| {
+        let _ = s.send(ContactsPageInput::FocusSearch);
+    });
+    b
 }

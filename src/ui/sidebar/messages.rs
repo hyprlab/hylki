@@ -17,6 +17,9 @@ pub(crate) enum SidebarInput {
         unified_kinds: crate::config::UnifiedKinds,
         /// Whether the account sections are shown at all.
         show_accounts: bool,
+        /// The account rail: accounts as circles in a strip, the sidebar
+        /// listing the one picked (or the unified views).
+        account_rail: bool,
         unified_chips: crate::config::UnifiedChips,
         chevrons_left: bool,
         /// A click anywhere on an account's header folds it.
@@ -89,8 +92,14 @@ pub(crate) enum SidebarInput {
     AttachmentsRowSelected,
     /// The "Calendar" row was chosen.
     CalendarRowSelected,
-    /// The "Contacts" row was clicked (it acts as a launcher, not a selection).
+    /// An item of the account rail was clicked.
+    RailPick(RailScope),
+    /// The Contacts row over the address books was clicked: every contact.
     ContactsRowClicked,
+    /// The footer's (or the account rail's) Contacts button was clicked.
+    ContactsFooterClicked,
+    /// That button was clicked again, Contacts open: every contact.
+    AllContacts,
     /// The address books and groups the Contacts row lists.
     SetContactTree(crate::ui::contacts_page::ContactTree),
     /// Open or fold the Contacts row's list.

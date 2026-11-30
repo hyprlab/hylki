@@ -88,7 +88,9 @@ fn load_sidebar_layout(
     // starts with every section folded up — and every account, folded as
     // it arrives (SetAccount) — keeping only the account order. The two
     // are independent.
-    let icon_only = prefs.remember_rail && sidebar_state.icon_only;
+    // The account rail always comes back as it was left: Settings greys
+    // the icon rail's switch for it out.
+    let icon_only = (prefs.remember_rail || prefs.account_rail) && sidebar_state.icon_only;
     // Read here, ahead of the sidebar itself: Focus Mode's rail part
     // decides what the sidebar is built as. `icon_only` stays the user's
     // own choice — the one that is saved and the one that comes back
@@ -216,19 +218,21 @@ pub(super) fn sidebar_init(
 
 /// The primary menu, the two menus filled in later (help by
 /// rebuild_help_menu, undo/redo by refresh_undo_menu) and the actions of
-/// its two check items.
+/// its check items.
 pub(super) struct MainMenu {
     pub(super) menu: gtk::gio::Menu,
     pub(super) help: gtk::gio::Menu,
     pub(super) undo: gtk::gio::Menu,
     pub(super) show_accounts_action: gtk::gio::SimpleAction,
+    pub(super) account_rail_action: gtk::gio::SimpleAction,
     pub(super) focus_action: gtk::gio::SimpleAction,
     pub(super) reading_pane_action: gtk::gio::SimpleAction,
 }
 
-/// Sectioned: settings / printing / window & help / quit.
+/// Sectioned: undo / settings & layout / printing / help / quit.
 pub(super) fn build_main_menu(
     show_accounts: bool,
+    account_rail: bool,
     reading_pane: config::ReadingPane,
     focus: &config::FocusMode,
     sender: &ComponentSender<AppModel>,
@@ -244,40 +248,8 @@ pub(super) fn build_main_menu(
 
         let settings = gtk::gio::Menu::new();
         settings.append(Some(i18n("Settings").as_str()), Some("win.accounts"));
+        settings.append_submenu(Some(i18n("Layout").as_str()), &layout_menu());
         menu.append_section(None, &settings);
-
-        // The sidebar's account sections, for those who work from the
-        // unified section alone (also Settings → Sidebar).
-        let sidebar = gtk::gio::Menu::new();
-        sidebar.append_item(&keyed_item(
-            &i18n("Show Accounts"),
-            "app.show-accounts",
-            "<Ctrl><Shift>a",
-        ));
-        // Where the reader sits (#475). Off, the list takes the window
-        // and messages open in their own. Ctrl+Alt+1, 2 and 3 choose too.
-        let pane = gtk::gio::Menu::new();
-        for (label, key) in [
-            (i18n("Right"), config::ReadingPane::Right),
-            (i18n("Below"), config::ReadingPane::Below),
-            (i18n("Off"), config::ReadingPane::Off),
-        ] {
-            pane.append(
-                Some(label.as_str()),
-                Some(&format!("app.reading-pane::{}", key.key())),
-            );
-        }
-        sidebar.append_submenu(Some(i18n("Reading Pane").as_str()), &pane);
-        // Focus Mode: the distraction-free layout (also Ctrl+Shift+F
-        // and Settings → Appearance, where its parts are chosen).
-        sidebar.append(Some(i18n("Focus Mode").as_str()), Some("app.focus-mode"));
-        sidebar.append_item(&keyed_item(
-            &i18n("Day Panel"),
-            "app.day-panel",
-            "<Ctrl><Shift>d",
-        ));
-        sidebar.append(Some(i18n("Fullscreen").as_str()), Some("win.fullscreen"));
-        menu.append_section(None, &sidebar);
 
         let printing = gtk::gio::Menu::new();
         printing.append(
@@ -299,9 +271,81 @@ pub(super) fn build_main_menu(
         help: help_menu,
         undo: model_undo_menu,
         show_accounts_action: show_accounts_action(show_accounts, sender),
+        account_rail_action: account_rail_action(account_rail, sender),
         focus_action: focus_mode_action(focus, sender),
         reading_pane_action: reading_pane_action(reading_pane, sender),
     }
+}
+
+/// Main menu → Layout: how the window is laid out, in three groups: the
+/// sidebar, the panes beside the list, and the window as a whole.
+fn layout_menu() -> gtk::gio::Menu {
+    let layout = gtk::gio::Menu::new();
+
+    // The sidebar: the account rail, and the accounts in it or in the
+    // sidebar (also Settings → Sidebar). Show Accounts greys out while
+    // there is no unified section to work from without them.
+    let sidebar = gtk::gio::Menu::new();
+    sidebar.append_item(&keyed_item(
+        &i18n("Account Rail"),
+        "app.account-rail",
+        "<Ctrl><Shift>l",
+    ));
+    sidebar.append_item(&keyed_item(
+        &i18n("Show Accounts"),
+        "app.show-accounts",
+        "<Ctrl><Shift>a",
+    ));
+    layout.append_section(None, &sidebar);
+
+    // Where the reader sits (#475). Off, the list takes the window and
+    // messages open in their own. Ctrl+Alt+1, 2 and 3 choose too.
+    let panes = gtk::gio::Menu::new();
+    let pane = gtk::gio::Menu::new();
+    for (label, key) in [
+        (i18n("Right"), config::ReadingPane::Right),
+        (i18n("Below"), config::ReadingPane::Below),
+        (i18n("Off"), config::ReadingPane::Off),
+    ] {
+        pane.append(
+            Some(label.as_str()),
+            Some(&format!("app.reading-pane::{}", key.key())),
+        );
+    }
+    panes.append_submenu(Some(i18n("Reading Pane").as_str()), &pane);
+    panes.append_item(&keyed_item(
+        &i18n("Day Panel"),
+        "app.day-panel",
+        "<Ctrl><Shift>d",
+    ));
+    layout.append_section(None, &panes);
+
+    // The whole window: Focus Mode's distraction-free layout (also
+    // Ctrl+Shift+F and Settings → Appearance, where its parts are chosen),
+    // and fullscreen.
+    let window = gtk::gio::Menu::new();
+    window.append(Some(i18n("Focus Mode").as_str()), Some("app.focus-mode"));
+    window.append(Some(i18n("Fullscreen").as_str()), Some("win.fullscreen"));
+    layout.append_section(None, &window);
+    layout
+}
+
+/// The "account-rail" check item's action; flipping it is the Settings
+/// switch's message.
+fn account_rail_action(
+    account_rail: bool,
+    sender: &ComponentSender<AppModel>,
+) -> gtk::gio::SimpleAction {
+    let action =
+        gtk::gio::SimpleAction::new_stateful("account-rail", None, &account_rail.to_variant());
+    let s = sender.clone();
+    action.connect_change_state(move |action, value| {
+        if let Some(on) = value.and_then(|v| v.get::<bool>()) {
+            action.set_state(&on.to_variant());
+            s.input(AppMsg::Pref(PrefOutput::SetAccountRail(on)));
+        }
+    });
+    action
 }
 
 /// The "reading-pane" radio items' action, its state the pane's key.

@@ -5,6 +5,7 @@ use relm4::prelude::*;
 
 use crate::config::{self, AccountConfig};
 use crate::models::Folder;
+use crate::ui::attachments_gallery::GalleryInput;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::sidebar::{SectionData, SidebarInput};
 
@@ -18,6 +19,7 @@ pub(super) struct SidebarShape {
     show_unified: bool,
     unified_kinds: config::UnifiedKinds,
     show_accounts: bool,
+    account_rail: bool,
     unified_chips: config::UnifiedChips,
     account_click_folds: bool,
     rail_dots: bool,
@@ -103,6 +105,7 @@ impl AppModel {
                 unified_kinds,
                 // Its own switch hides them, by the sliding way (`SetFocus`).
                 show_accounts: true,
+                account_rail: false,
                 unified_chips: focus.unified_chips(),
                 account_click_folds: focus.click_folds,
                 rail_dots,
@@ -113,13 +116,14 @@ impl AppModel {
                 filtered_placement: placed(focus.show_filters),
                 tags_placement: placed(focus.show_tags),
                 favorites_placement: placed(focus.show_favorites),
-                contacts_placement: focus.contacts_placement(),
+                contacts_placement: self.contacts_placement_now(),
             }
         } else {
             SidebarShape {
                 show_unified,
                 unified_kinds,
-                show_accounts: self.show_accounts,
+                show_accounts: self.show_accounts_now(),
+                account_rail: self.account_rail,
                 unified_chips: self.unified_chips,
                 account_click_folds: self.account_click_folds,
                 rail_dots,
@@ -127,12 +131,26 @@ impl AppModel {
                 message_totals: self.message_totals_now(),
                 rail_fold: self.rail_fold,
                 section_style: self.section_style,
-                filtered_placement: self.filtered_placement,
-                tags_placement: self.tags_placement,
-                favorites_placement: self.favorites_placement,
-                contacts_placement: self.contacts_placement,
+                filtered_placement: self.filtered_placement_now(),
+                tags_placement: self.tags_placement_now(),
+                favorites_placement: self.favorites_placement_now(),
+                contacts_placement: self.contacts_placement_now(),
             }
         }
+    }
+
+    /// Where Filters is in the sidebar outside Focus Mode: nowhere while
+    /// its switch is off.
+    pub(super) fn filtered_placement_now(&self) -> config::SectionPlacement {
+        section_now(self.filters_enabled, self.filtered_placement)
+    }
+
+    pub(super) fn tags_placement_now(&self) -> config::SectionPlacement {
+        section_now(self.tags_enabled, self.tags_placement)
+    }
+
+    pub(super) fn favorites_placement_now(&self) -> config::SectionPlacement {
+        section_now(self.favorites_enabled, self.favorites_placement)
     }
 
     /// Whether folder rows show their message totals (#720): the setting,
@@ -141,14 +159,22 @@ impl AppModel {
         self.message_totals && !self.focus.enabled
     }
 
-    /// Where Contacts is in the sidebar: Focus Mode's choice while it is on,
-    /// else the setting. Without its books under it there, the Contacts page
-    /// picks them itself.
+    /// Where Contacts is in the sidebar, besides the footer it is always
+    /// in: with the account rail, nowhere else (the sidebar lists its books
+    /// while it is open); otherwise last in the unified section, or with
+    /// none, below the folders. Focus Mode decides its own.
     pub(super) fn contacts_placement_now(&self) -> config::SectionPlacement {
-        if self.focus.enabled {
+        if !self.contacts_enabled {
+            // Switched off in Settings → Contacts: nowhere, in any layout.
+            config::SectionPlacement::Off
+        } else if self.focus.enabled {
             self.focus.contacts_placement()
+        } else if self.account_rail {
+            config::SectionPlacement::Footer
+        } else if self.has_unified_section() {
+            config::SectionPlacement::AboveAccounts
         } else {
-            self.contacts_placement
+            config::SectionPlacement::BelowAccounts
         }
     }
 
@@ -162,9 +188,35 @@ impl AppModel {
         }
     }
 
+    /// Ctrl+F in the gallery or the calendar: its own search opens, not
+    /// the message list's. False when neither is showing.
+    pub(super) fn open_module_search(&self) -> bool {
+        if self.showing_gallery {
+            self.gallery
+                .emit(crate::ui::attachments_gallery::GalleryInput::OpenSearch);
+        } else if self.showing_calendar {
+            self.calendar_page.model().open_search();
+        } else {
+            return false;
+        }
+        true
+    }
+
+    /// Beside the account rail the modules' controls are the sidebar's:
+    /// the calendars and the gallery's footer, and each one's search under
+    /// the heading. A phone keeps them where they were.
+    pub(super) fn sync_module_sidebars(&self) {
+        let on = self.account_rail_now() && !self.phone.on;
+        self.calendar_page.model().set_calendars_in_sidebar(on);
+        self.gallery.emit(GalleryInput::ControlsInSidebar(on));
+        self.contacts_page
+            .emit(crate::ui::contacts_page::ContactsPageInput::SearchInSidebar(on));
+    }
+
     /// Push the current accounts + folders to the sidebar, in the user's chosen
     /// order and with each account's collapsed state.
     pub(super) fn rebuild_sidebar(&self) {
+        self.sync_module_sidebars();
         // The accounts are being redrawn because something about them changed;
         // the faces their own mail wears follow from the same place (#189).
         self.refresh_own_faces();
@@ -174,6 +226,7 @@ impl AppModel {
             .filter_map(|email| self.section_data(email))
             .collect();
         let shape = self.sidebar_shape();
+        self.sync_show_accounts_allowed();
         self.snoozed_row.set(shape.unified_kinds.snoozed);
         let unified_unread = self.unified_inboxes_unread();
         let unified_folders = self.unified_folder_refs();
@@ -183,6 +236,7 @@ impl AppModel {
             show_unified: shape.show_unified,
             unified_kinds: shape.unified_kinds,
             show_accounts: shape.show_accounts,
+            account_rail: shape.account_rail,
             unified_chips: shape.unified_chips,
             chevrons_left: self.chevrons_left,
             account_click_folds: shape.account_click_folds,
@@ -320,5 +374,14 @@ impl AppModel {
             .collect();
         self.message_list
             .emit(MessageListInput::SetAccountNames { names, graph });
+    }
+}
+
+/// A section's place: `placement`, or none while its switch is off.
+fn section_now(on: bool, placement: config::SectionPlacement) -> config::SectionPlacement {
+    if on {
+        placement
+    } else {
+        config::SectionPlacement::Off
     }
 }

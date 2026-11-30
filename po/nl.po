@@ -75,6 +75,22 @@ msgid "About"
 msgstr "Over Hylki"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Onthoud de lay-out van de zijbalk"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Indeling"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Kan het wachtwoord niet lezen"
 
@@ -246,6 +262,22 @@ msgstr "Verwijderen"
 msgid "Settings"
 msgstr "Instellingen"
 
+msgid "Layout"
+msgstr "Indeling"
+
+msgid "Print Preview…"
+msgstr "Afdrukvoorbeeld…"
+
+msgid "Print Message…"
+msgstr "Bericht afdrukken…"
+
+msgid "Quit"
+msgstr "Afsluiten"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Account"
+
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
 
@@ -258,23 +290,14 @@ msgstr "Hieronder"
 msgid "Reading Pane"
 msgstr "Leesvenster"
 
-msgid "Focus Mode"
-msgstr "Focusmodus"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Focusmodus"
+
 msgid "Fullscreen"
 msgstr "Volledig scherm"
-
-msgid "Print Preview…"
-msgstr "Afdrukvoorbeeld…"
-
-msgid "Print Message…"
-msgstr "Bericht afdrukken…"
-
-msgid "Quit"
-msgstr "Afsluiten"
 
 msgid "Use Template"
 msgstr "Sjabloon gebruiken"
@@ -3483,6 +3506,9 @@ msgstr "Zonder tekst komt elk label overeen."
 msgid "The preview each message has in the list"
 msgstr "Het voorbeeld dat elk bericht in de lijst heeft"
 
+msgid "Accounts"
+msgstr "Accounts"
+
 msgid "Save All Attachments"
 msgstr "Alle bijlagen opslaan"
 
@@ -3613,6 +3639,10 @@ msgstr "Typ"
 
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
+
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Heeft bijlagen"
 
 msgid "File"
 msgstr "Bestand"
@@ -4431,6 +4461,24 @@ msgid "Add Calendar"
 msgstr "Toevoegen aan agenda"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Kalender"
+msgstr[1] "Kalender"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Lezen"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Secties"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 regel"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Nieuwe map…"
 
@@ -4445,24 +4493,6 @@ msgstr "Bestand importeren…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Account toevoegen…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Secties"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 regel"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Kalender"
-msgstr[1] "Kalender"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Lezen"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5642,6 +5672,10 @@ msgstr ""
 msgid "LDAP Directory"
 msgstr "LDAP-directory"
 
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Sleep om ze in de zijbalk opnieuw te ordenen."
+
 msgid "Look again for address books"
 msgstr "Zoek opnieuw naar adresboeken"
 
@@ -5680,15 +5714,6 @@ msgid "Show the Reply-To sender"
 msgstr "Toon de antwoord-aan-afzender"
 
 msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Layout"
-msgstr "Indeling"
-
-msgid "Contacts placement"
-msgstr "Plaatsing van contacten"
-
-msgid "“In the footer” cannot be folded."
 msgstr ""
 
 msgid "Keep the search field open"
@@ -5739,9 +5764,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Gebruik zijn eigen naam"
-
-msgid "All Address Books"
-msgstr "Alle adresboeken"
 
 msgid "Move Contact?"
 msgstr "Contactpersoon verplaatsen?"
@@ -5986,6 +6008,9 @@ msgstr "Heeft bedrijf"
 msgid "Not in a Group"
 msgstr "Niet in een groep"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Contacten zoeken (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6084,9 +6109,6 @@ msgstr ""
 "Voeg een contact toe met de + knop of importeer vCard- of CSV-bestanden. "
 "Contacten worden bewaard in Hylki's eigen adresboek, en de adresboeken van "
 "GNOME Contacten worden hier ook vermeld."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Contacten zoeken (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Contact bewerken"
@@ -7174,15 +7196,6 @@ msgstr "Elke 15 minuten"
 msgid "Every 30 minutes"
 msgstr "Elke 30 minuten"
 
-msgid "In the footer"
-msgstr "In de voettekst"
-
-msgid "Above the accounts"
-msgstr "Boven de accounts"
-
-msgid "Below the accounts"
-msgstr "Onder de accounts"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Klik"
@@ -7385,6 +7398,12 @@ msgstr "Uniforme stijl"
 
 msgid "Tree style"
 msgstr "Boomstijl"
+
+msgid "Above the accounts"
+msgstr "Boven de accounts"
+
+msgid "Below the accounts"
+msgstr "Onder de accounts"
 
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
@@ -8004,11 +8023,13 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Versleutelen"
 
-msgid "Open at startup"
-msgstr "Openen bij opstarten"
+#, fuzzy
+msgid "Account rail"
+msgstr "Icoonrail"
 
-msgid "Accounts in the sidebar"
-msgstr "Accounts in de zijbalk"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Accounts weergeven"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8016,6 +8037,25 @@ msgid ""
 msgstr ""
 "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
 "het hoofdmenu."
+
+msgid "Open at startup"
+msgstr "Openen bij opstarten"
+
+msgid "Remember the sidebar layout"
+msgstr "Onthoud de lay-out van de zijbalk"
+
+msgid "Off starts every launch folded up."
+msgstr "Off begint elke lancering opgevouwen."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+"Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
+"buiten."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "De telling blijft in de tooltip staan."
 
 msgid "Folder order"
 msgstr "Mapvolgorde"
@@ -8032,26 +8072,12 @@ msgstr ""
 "Wanneer uitgeschakeld, activeert alleen de chevron of een dubbele klik de "
 "vouw."
 
-msgid "Show Attachments Browser"
-msgstr "Bijlagenbrowser weergeven"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Blader door de bijlagen van elk account op één plek."
+msgid "Show message totals"
+msgstr "Toon bericht"
 
-msgid "Hovering the icon rail floats the full sidebar out."
+msgid "Beside each folder's unread count."
 msgstr ""
-"Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
-"buiten."
-
-msgid "Remember the sidebar layout"
-msgstr "Onthoud de lay-out van de zijbalk"
-
-msgid "Off starts every launch folded up."
-msgstr "Off begint elke lancering opgevouwen."
-
-msgid "Remember icon rail state"
-msgstr "Onthoud de pictogrammenrail-status"
 
 msgid "Highlight only new unread mail"
 msgstr "Markeer alleen nieuwe, ongelezen e-mail"
@@ -8059,13 +8085,6 @@ msgstr "Markeer alleen nieuwe, ongelezen e-mail"
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Een telling wordt grijs zodra je de map hebt bekeken."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Toon bericht"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Alleen weergegeven met meer dan één account."
@@ -8079,20 +8098,30 @@ msgstr "Getoond op de verenigde rijen terwijl ze zijn opgevouwen."
 msgid "Section style"
 msgstr "Sectiestijl"
 
+msgid "Favorites placement"
+msgstr "Favorieten plaatsing"
+
 msgid "Filters placement"
 msgstr "Filterplaatsing"
 
 msgid "Tags placement"
 msgstr "Plaatsing van tags"
 
-msgid "Favorites placement"
-msgstr "Favorieten plaatsing"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Blader door de bijlagen van elk account op één plek."
 
 msgid "Icon rail"
 msgstr "Icoonrail"
 
-msgid "The count stays in the tooltip."
-msgstr "De telling blijft in de tooltip staan."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Onthoud de pictogrammenrail-status"
 
 msgid "Fold up expanded items"
 msgstr "Vouw uitgebreide items op"
@@ -8101,6 +8130,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "De onderstaande items beginnen opgevouwen in de rail. Druk lang om er een te "
 "openen."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8171,19 +8203,22 @@ msgstr "Instellingen zoeken"
 msgid "No Results"
 msgstr "Geen resultaten"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "adresboeken CardDAV LDAP directory directories Online Accounts Nextcloud "
 "iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Adresboek"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9495,13 +9530,17 @@ msgstr ""
 "De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "Afzender staat in Contacten"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Accounts weergeven"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9539,9 +9578,6 @@ msgstr[1] "{n} adresboeken gevonden op {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV-server"
-
-msgid "Accounts"
-msgstr "Accounts"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10196,6 +10232,31 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "All Address Books"
+#~ msgstr "Alle adresboeken"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Plaatsing van contacten"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
+#~ msgstr "Accounts in de zijbalk"
+
+#~ msgid "In the footer"
+#~ msgstr "In de voettekst"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Afzender staat in Contacten"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Bijlagenbrowser weergeven"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Alle accounts"
 
 #, fuzzy
 #~ msgid "CalDAV Accounts"

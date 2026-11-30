@@ -188,29 +188,28 @@ impl AttachmentsGallery {
         }
     }
 
-    /// The size slider moved: one rebuild once the drag settles, not one
-    /// per pixel.
-    pub(super) fn on_set_thumb_width(&mut self, v: f64, sender: &ComponentSender<Self>) {
-        let width = (v.round() as i32).clamp(140, 380);
-        if width != self.thumb_width {
-            self.thumb_width = width;
+    /// The size slider settled: remember where.
+    pub(super) fn save_columns(&mut self) {
+        self.resize_timer = None;
+        crate::config::save_gallery_columns(self.columns);
+    }
+
+    /// The size slider moved: the grid lays out again at once (the cells
+    /// stay), and the count is saved once the drag settles, not at every
+    /// step.
+    pub(super) fn on_set_columns(&mut self, v: f64, sender: &ComponentSender<Self>) {
+        let columns = (v.round() as u32).clamp(1, crate::config::GALLERY_COLUMNS_MAX);
+        if columns != self.columns {
+            self.columns = columns;
             if let Some(id) = self.resize_timer.take() {
                 id.remove();
             }
             let s = sender.clone();
             self.resize_timer = Some(glib::timeout_add_local_once(
-                std::time::Duration::from_millis(150),
-                move || s.input(GalleryInput::ApplyThumbWidth),
+                std::time::Duration::from_millis(400),
+                move || s.input(GalleryInput::SaveColumns),
             ));
         }
-    }
-
-    pub(super) fn on_apply_thumb_width(&mut self, sender: &ComponentSender<Self>) {
-        self.resize_timer = None;
-        if !self.view_table {
-            self.rebuild_view(sender);
-        }
-        crate::config::save_gallery_thumb_width(self.thumb_width);
     }
 
     pub(super) fn on_set_accounts(

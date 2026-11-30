@@ -64,6 +64,7 @@ impl AppModel {
             Shortcut::Search if self.showing_contacts => {
                 self.contacts_page.emit(ContactsPageInput::FocusSearch)
             }
+            Shortcut::Search if self.open_module_search() => {}
             Shortcut::Search => self.message_list.emit(MessageListInput::FocusSearch),
             // The open message's own view, not the reader's first page,
             // which is the "No message selected" one and takes no focus.

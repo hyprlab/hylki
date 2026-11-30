@@ -160,11 +160,20 @@ impl AppModel {
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,
             show_accounts: self.show_accounts,
+            account_rail: self.account_rail,
+            account_rail_default_applied: true,
+            account_rail_notice: false,
             section_style: self.section_style,
             filtered_placement: self.filtered_placement,
             tags_placement: self.tags_placement,
             favorites_placement: self.favorites_placement,
-            contacts_placement: self.contacts_placement,
+            favorites_enabled: self.favorites_enabled,
+            filters_enabled: self.filters_enabled,
+            tags_enabled: self.tags_enabled,
+            // Contacts is not chosen a place any more: a button of the
+            // sidebar's foot, or the rail's.
+            contacts_placement: config::SectionPlacement::Footer,
+            contacts_enabled: self.contacts_enabled,
             contacts_footer_default_applied: true,
             chevrons_left: self.chevrons_left,
             account_click_folds: self.account_click_folds,
@@ -221,9 +230,6 @@ impl AppModel {
         self.push_list_bars();
         self.contacts_page.emit(ContactsPageInput::SetSearchPinned(
             self.contacts_search_open,
-        ));
-        self.contacts_page.emit(ContactsPageInput::SetBookPicker(
-            !self.contacts_placement_now().shown(),
         ));
         self.message_list.emit(MessageListInput::SetColumnWidths(
             self.list_column_widths.clone(),

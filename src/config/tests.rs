@@ -27,7 +27,8 @@ fn unified_placements_move_out() {
 }
 
 /// Contacts moves to the footer once, from wherever it was put
-/// unless it was off; afterwards it stays where it is put.
+/// unless it was off; afterwards it stays where it is put. Off becomes the
+/// switch, off, with Contacts back in the footer for when it is on.
 #[test]
 fn contacts_moves_to_the_footer_once() {
     use super::SectionPlacement::*;
@@ -38,9 +39,46 @@ fn contacts_moves_to_the_footer_once() {
     file.contacts_placement = BelowAccounts;
     super::apply_new_defaults(&mut file);
     assert_eq!(file.contacts_placement, BelowAccounts);
+    assert!(file.contacts_enabled);
     let mut off: PrivacyFile = toml::from_str("contacts_placement = \"off\"\n").unwrap();
     super::apply_new_defaults(&mut off);
-    assert_eq!(off.contacts_placement, Off);
+    assert_eq!(off.contacts_placement, Footer);
+    assert!(!off.contacts_enabled);
+    assert!(!super::apply_new_defaults(&mut off));
+}
+
+/// Favorites, Filters or Tags placed Off becomes its switch, off, and
+/// the placement goes back above the accounts.
+#[test]
+fn a_section_placed_off_becomes_its_switch() {
+    use super::SectionPlacement::*;
+    let mut file: PrivacyFile =
+        toml::from_str("tags_placement = \"off\"\nfavorites_placement = \"below_accounts\"\n")
+            .unwrap();
+    assert!(super::apply_new_defaults(&mut file));
+    assert_eq!(file.tags_placement, AboveAccounts);
+    assert!(!file.tags_enabled);
+    assert_eq!(file.favorites_placement, BelowAccounts);
+    assert!(file.favorites_enabled && file.filters_enabled);
+}
+
+/// The account rail comes on once for a file from before it, with the
+/// notice only where the layout changed; afterwards it stays as it is set,
+/// and a new install starts with it and no notice.
+#[test]
+fn the_account_rail_comes_on_once() {
+    let mut old: PrivacyFile = toml::from_str("show_accounts = true\n").unwrap();
+    assert!(super::apply_new_defaults(&mut old));
+    assert!(old.account_rail && old.account_rail_notice);
+    old.account_rail = false;
+    old.account_rail_notice = false;
+    assert!(!super::apply_new_defaults(&mut old));
+    assert!(!old.account_rail && !old.account_rail_notice);
+    let mut had_it: PrivacyFile = toml::from_str("account_rail = true\n").unwrap();
+    super::apply_new_defaults(&mut had_it);
+    assert!(had_it.account_rail && !had_it.account_rail_notice);
+    let fresh = PrivacyFile::default();
+    assert!(fresh.account_rail && !fresh.account_rail_notice);
 }
 
 /// The keyring thread runs what is queued in order, a call made from
@@ -245,10 +283,7 @@ fn a_missing_state_file_falls_back_to_the_declared_defaults() {
     let fresh: StateFile = toml::from_str("").expect("an empty state document must parse");
     assert!(fresh.gallery_archive);
     assert!(fresh.gallery_other);
-    assert_eq!(
-        fresh.gallery_thumb_width,
-        super::default_gallery_thumb_width()
-    );
+    assert_eq!(fresh.gallery_columns, super::default_gallery_columns());
     assert_eq!(fresh.list_pane_width, super::default_list_pane_width());
 }
 

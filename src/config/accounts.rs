@@ -670,6 +670,40 @@ pub(super) struct ConfigFile {
     pub(super) accounts: Vec<AccountConfig>,
 }
 
+/// The colors a new account is given from: the desktop's accent colors.
+const NEW_ACCOUNT_COLORS: [&str; 9] = [
+    "#3584e4", "#2190a4", "#3a944a", "#c88800", "#ed5b00", "#e62d42", "#d56199", "#9141ac",
+    "#6f8396",
+];
+
+/// A color for a new account, at random among those no account in
+/// `accounts` wears (its own, or the one the sidebar gives it), or among
+/// them all once every one is taken.
+pub(crate) fn fresh_account_color(accounts: &[AccountConfig]) -> String {
+    let worn: Vec<String> = accounts
+        .iter()
+        .enumerate()
+        .map(|(i, a)| {
+            a.color
+                .clone()
+                .unwrap_or_else(|| crate::worker::accent_for(i as u32 + 1).to_string())
+                .to_ascii_lowercase()
+        })
+        .collect();
+    let free: Vec<&str> = NEW_ACCOUNT_COLORS
+        .iter()
+        .copied()
+        .filter(|c| !worn.iter().any(|w| w == c))
+        .collect();
+    let from: &[&str] = if free.is_empty() {
+        &NEW_ACCOUNT_COLORS
+    } else {
+        &free
+    };
+    let pick = gtk::glib::random_int_range(0, from.len() as i32) as usize;
+    from[pick].to_string()
+}
+
 /// A fully-defaulted account for a new-account form to build on (the
 /// wizard's, Settings' and the providers'), and for tests.
 pub(crate) fn blank_account() -> AccountConfig {
@@ -906,6 +940,31 @@ fn write_config(accounts: &[AccountConfig]) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_new_account_gets_a_color_no_account_wears() {
+        let wearing = |c: &str| AccountConfig {
+            color: Some(c.into()),
+            ..super::blank_account()
+        };
+        // Every color but one is worn: that one is the pick, every time.
+        let accounts: Vec<_> = super::NEW_ACCOUNT_COLORS[1..]
+            .iter()
+            .map(|c| wearing(&c.to_uppercase()))
+            .collect();
+        for _ in 0..20 {
+            let pick = super::fresh_account_color(&accounts);
+            assert_eq!(pick, super::NEW_ACCOUNT_COLORS[0]);
+        }
+        // All worn: still one of them.
+        let all: Vec<_> = super::NEW_ACCOUNT_COLORS
+            .iter()
+            .copied()
+            .map(wearing)
+            .collect();
+        let pick = super::fresh_account_color(&all);
+        assert!(super::NEW_ACCOUNT_COLORS.contains(&pick.as_str()));
+    }
 
     #[test]
     fn a_blank_account_has_the_form_defaults() {

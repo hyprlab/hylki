@@ -85,6 +85,7 @@ impl AppModel {
             help: help_menu,
             undo: model_undo_menu,
             show_accounts_action,
+            account_rail_action,
             focus_action,
             reading_pane_action,
         } = main_menu;
@@ -301,6 +302,7 @@ impl AppModel {
                 s
             },
             sidebar_refresh_spinner: gtk::Spinner::new(),
+            sidebar_rail_head: super::account_rail::rail_head(),
             sidebar_collapsed: icon_only,
             sidebar_anim: None,
             auto_rail: false,
@@ -447,10 +449,15 @@ impl AppModel {
             filtered_placement: prefs.filtered_placement,
             tags_placement: prefs.tags_placement,
             favorites_placement: prefs.favorites_placement,
-            contacts_placement: prefs.contacts_placement,
+            favorites_enabled: prefs.favorites_enabled,
+            filters_enabled: prefs.filters_enabled,
+            tags_enabled: prefs.tags_enabled,
+            contacts_enabled: prefs.contacts_enabled,
             unified_kinds: prefs.unified_kinds,
             show_accounts,
             show_accounts_action,
+            account_rail: prefs.account_rail,
+            account_rail_action,
             focus,
             focus_action,
             reading_pane_action,
@@ -600,17 +607,13 @@ impl AppModel {
             showing_gallery: false,
             contacts_page,
             showing_contacts: false,
-            day_panel_revealer: {
-                let r = gtk::Revealer::new();
-                r.set_transition_type(gtk::RevealerTransitionType::SlideLeft);
-                r.set_child(Some(&calendar_page.model().panel_widget()));
-                r
-            },
             controls_headers: std::cell::OnceCell::new(),
             panel_controls: std::cell::Cell::new(None),
             calendar_page,
             showing_calendar: false,
             day_panel: crate::calendar::prefs::CalendarPrefs::load().day_panel,
+            day_panel_float: false,
+            day_panel_peek: false,
             showing_outbox: false,
             outbox_by_account: HashMap::new(),
             snoozed: super::snooze::load_snoozed(),

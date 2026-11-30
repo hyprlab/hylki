@@ -69,6 +69,7 @@ impl AppModel {
                 self.stage_unsubscribe();
                 self.stage_invite();
                 self.stage_unified();
+                self.stage_account_rail(sender);
                 self.stage_row_menu();
                 list::stage_apply_filters(sender);
                 list::stage_toolbar_gap(sender);

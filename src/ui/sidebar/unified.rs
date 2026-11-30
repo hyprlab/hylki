@@ -98,7 +98,9 @@ impl Sidebar {
             // The tree style (Settings → Sidebar → Sections): the caret
             // takes the icon's place, centred on the icon column above,
             // and the row has no chevron at its end.
-            let tree = self.as_heading(row_kind);
+            // A row always open has no chevron to show.
+            let fixed = self.row_fixed_open(row_kind);
+            let tree = self.as_heading(row_kind) && !fixed;
             row.add_css_class(match (self.chevrons_left, tree) {
                 (true, _) => "chev-left",
                 (false, false) => "chev-right",
@@ -155,6 +157,12 @@ impl Sidebar {
             badge = b;
             if tree {
                 // The caret leads already.
+            } else if fixed {
+                // Unseen, it still gives the row its usual height.
+                chev_btn.set_opacity(0.0);
+                chev_btn.set_can_target(false);
+                chev_btn.set_can_focus(false);
+                hbox.append(&chev_btn);
             } else if self.chevrons_left {
                 // Overlaid on the row's left edge rather than packed into
                 // the layout — the same trick as the rail's unread badges
@@ -174,6 +182,14 @@ impl Sidebar {
         }
         if row.child().is_none() {
             row.set_child(Some(&hbox));
+        }
+        // Contacts over its own sidebar is a heading, lit while every
+        // contact shows, but not for the pointer: the rail's Contacts
+        // button is every contact.
+        if self.row_fixed_open(row_kind) {
+            row.set_activatable(false);
+            row.set_can_target(false);
+            row.set_can_focus(false);
         }
         list.append(&row);
 

@@ -74,6 +74,22 @@ msgid "About"
 msgstr "关于"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "记住侧边栏布局"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "布局"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "无法读取密码"
 
@@ -244,6 +260,22 @@ msgstr "删除"
 msgid "Settings"
 msgstr "设置"
 
+msgid "Layout"
+msgstr "布局"
+
+msgid "Print Preview…"
+msgstr "打印预览…"
+
+msgid "Print Message…"
+msgstr "打印邮件…"
+
+msgid "Quit"
+msgstr "退出"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "账户"
+
 msgid "Show Accounts"
 msgstr "显示账户"
 
@@ -256,23 +288,14 @@ msgstr "下方"
 msgid "Reading Pane"
 msgstr "阅读窗格"
 
-msgid "Focus Mode"
-msgstr "专注模式"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "专注模式"
+
 msgid "Fullscreen"
 msgstr "全屏"
-
-msgid "Print Preview…"
-msgstr "打印预览…"
-
-msgid "Print Message…"
-msgstr "打印邮件…"
-
-msgid "Quit"
-msgstr "退出"
 
 msgid "Use Template"
 msgstr "使用模板"
@@ -3264,6 +3287,9 @@ msgstr "若不填文本，则任意标签都会匹配。"
 msgid "The preview each message has in the list"
 msgstr "每封邮件在列表中的预览"
 
+msgid "Accounts"
+msgstr "账户"
+
 msgid "Save All Attachments"
 msgstr "保存所有附件"
 
@@ -3389,6 +3415,10 @@ msgstr "类型"
 
 msgid "Folders to pull from"
 msgstr "要获取的文件夹"
+
+#, fuzzy
+msgid "Search Attachments"
+msgstr "有附件"
 
 msgid "File"
 msgstr "文件"
@@ -4169,6 +4199,23 @@ msgid "Add Calendar"
 msgstr "添加到日历"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "日历"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "阅读"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "区域"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 行"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "新建文件夹…"
 
@@ -4183,23 +4230,6 @@ msgstr "导入文件…"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "添加账户…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "区域"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 行"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "日历"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "阅读"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5312,6 +5342,10 @@ msgstr ""
 msgid "LDAP Directory"
 msgstr "LDAP 目录"
 
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "拖动可在侧边栏中重新排序。"
+
 msgid "Look again for address books"
 msgstr "重新查找地址簿"
 
@@ -5348,15 +5382,6 @@ msgid "Show the Reply-To sender"
 msgstr "显示 Reply-To 发件人"
 
 msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Layout"
-msgstr "布局"
-
-msgid "Contacts placement"
-msgstr "联系人位置"
-
-msgid "“In the footer” cannot be folded."
 msgstr ""
 
 msgid "Keep the search field open"
@@ -5406,9 +5431,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "使用其自身名称"
-
-msgid "All Address Books"
-msgstr "所有地址簿"
 
 msgid "Move Contact?"
 msgstr "移动联系人？"
@@ -5639,6 +5661,9 @@ msgstr "有公司"
 msgid "Not in a Group"
 msgstr "不在群组中"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "搜索联系人（Ctrl+F）"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -5714,9 +5739,6 @@ msgid ""
 msgstr ""
 "使用 + 按钮添加联系人，或导入 vCard、CSV 文件。联系人保存在 Hylki 自己的地址"
 "簿中，GNOME 联系人的地址簿也会列在这里。"
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "搜索联系人（Ctrl+F）"
 
 msgid "Edit contact"
 msgstr "编辑联系人"
@@ -6749,15 +6771,6 @@ msgstr "每 15 分钟"
 msgid "Every 30 minutes"
 msgstr "每 30 分钟"
 
-msgid "In the footer"
-msgstr "在页脚中"
-
-msgid "Above the accounts"
-msgstr "在账户上方"
-
-msgid "Below the accounts"
-msgstr "在账户下方"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "咔嗒"
@@ -6958,6 +6971,12 @@ msgstr "统一风格"
 
 msgid "Tree style"
 msgstr "树状风格"
+
+msgid "Above the accounts"
+msgstr "在账户上方"
+
+msgid "Below the accounts"
+msgstr "在账户下方"
 
 msgid "All Inboxes"
 msgstr "所有收件箱"
@@ -7551,16 +7570,35 @@ msgstr ""
 msgid "Encrypt"
 msgstr "加密"
 
-msgid "Open at startup"
-msgstr "启动时打开"
+#, fuzzy
+msgid "Account rail"
+msgstr "图标栏"
 
-msgid "Accounts in the sidebar"
-msgstr "侧边栏中的账户"
+#, fuzzy
+msgid "Show accounts"
+msgstr "显示账户"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
 msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
+
+msgid "Open at startup"
+msgstr "启动时打开"
+
+msgid "Remember the sidebar layout"
+msgstr "记住侧边栏布局"
+
+msgid "Off starts every launch folded up."
+msgstr "关闭则每次启动时都处于折叠状态。"
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr "悬停图标栏会浮出完整侧边栏。"
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "计数保留在工具提示中。"
 
 msgid "Folder order"
 msgstr "文件夹顺序"
@@ -7575,24 +7613,12 @@ msgstr "箭头位置"
 msgid "Off, only the chevron or a double click folds an account."
 msgstr "关闭时，只有其箭头或双击才会触发折叠。"
 
-msgid "Show Attachments Browser"
-msgstr "显示附件浏览器"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "在一处浏览所有账户的附件。"
+msgid "Show message totals"
+msgstr "显示邮件"
 
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr "悬停图标栏会浮出完整侧边栏。"
-
-msgid "Remember the sidebar layout"
-msgstr "记住侧边栏布局"
-
-msgid "Off starts every launch folded up."
-msgstr "关闭则每次启动时都处于折叠状态。"
-
-msgid "Remember icon rail state"
-msgstr "记住图标栏状态"
+msgid "Beside each folder's unread count."
+msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr "仅高亮新的未读邮件"
@@ -7600,13 +7626,6 @@ msgstr "仅高亮新的未读邮件"
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "查看过文件夹后，计数会变为灰色。"
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "显示邮件"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "仅在多于一个账户时显示。"
@@ -7620,26 +7639,39 @@ msgstr "在统一行折叠时对其显示。"
 msgid "Section style"
 msgstr "区域样式"
 
+msgid "Favorites placement"
+msgstr "收藏位置"
+
 msgid "Filters placement"
 msgstr "过滤规则位置"
 
 msgid "Tags placement"
 msgstr "标签位置"
 
-msgid "Favorites placement"
-msgstr "收藏位置"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "在一处浏览所有账户的附件。"
 
 msgid "Icon rail"
 msgstr "图标栏"
 
-msgid "The count stays in the tooltip."
-msgstr "计数保留在工具提示中。"
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "记住图标栏状态"
 
 msgid "Fold up expanded items"
 msgstr "折叠已展开的项目"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "下列项目在图标栏中初始为折叠状态。长按可展开其一。"
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -7707,18 +7739,21 @@ msgstr "搜索设置"
 msgid "No Results"
 msgstr "无结果"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "地址簿 目录 CardDAV LDAP 在线账户 Nextcloud iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "地址簿"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -8961,12 +8996,16 @@ msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "它的登录设置和联系人开关位于 GNOME 设置中。"
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr "发件人在联系人中"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr "它的登录设置和联系人开关位于 GNOME 设置中。"
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "显示账户"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9003,9 +9042,6 @@ msgstr[0] "{name} 上找到 {n} 个地址簿"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV 服务器"
-
-msgid "Accounts"
-msgstr "账户"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -9612,6 +9648,31 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "All Address Books"
+#~ msgstr "所有地址簿"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "联系人位置"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
+#~ msgstr "侧边栏中的账户"
+
+#~ msgid "In the footer"
+#~ msgstr "在页脚中"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "发件人在联系人中"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "显示附件浏览器"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "所有账户"
 
 #, fuzzy
 #~ msgid "CalDAV Accounts"

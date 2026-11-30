@@ -242,14 +242,15 @@ fn build_search_index(pages: &gtk::Stack) -> Vec<SearchHit> {
 }
 
 /// Words a category is found by beyond its name: what is on it but out of
-/// the index, such as the Contacts page's own list of address books, which
-/// took in the CardDAV and LDAP pages (#408).
+/// the index, such as the accounts' lists, which took in the CardDAV, LDAP
+/// and CalDAV pages (#408, #715).
 fn page_keywords(id: &str) -> String {
     match id {
-        // Translators: words the settings search finds the Contacts page by,
-        // separated by spaces; keep "CardDAV" and "LDAP".
-        "calendar" => i18n("calendar calendars week working hours events alert reminders declined CalDAV iCloud Nextcloud Fastmail Yahoo"),
-        "contacts" => i18n("address books CardDAV LDAP directory directories Online Accounts Nextcloud iCloud Google Microsoft vCard"),
+        // Translators: words the settings search finds the Accounts page by,
+        // separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+        "accounts" => i18n("mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"),
+        "calendar" => i18n("calendar calendars week working hours events alert reminders declined"),
+        "contacts" => i18n("address book vCard"),
         _ => String::new(),
     }
 }

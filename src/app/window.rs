@@ -85,21 +85,26 @@ const MIN_HEIGHT: i32 = 360;
 /// frame, so the floor is checked after every one: an unchanged measure
 /// comes from GTK's cache. In the phone layout the panes measure as they
 /// are laid out there, so the breakpoint stays where it was last seen.
+///
+/// The day panel is not part of the floor: where it does not fit beside
+/// the panes at theirs, it floats over them. Neither the room beside the
+/// sidebar nor the panes' floor depends on where the panel is, so the
+/// choice cannot go back and forth.
 fn follow_content_floor(
     root: &adw::ApplicationWindow,
     widgets: &AppModelWidgets,
     phone: std::rc::Rc<std::cell::Cell<bool>>,
     breakpoint: adw::Breakpoint,
+    sender: &ComponentSender<AppModel>,
 ) {
     use super::phone::{narrower_than, PHONE_HEIGHT, PHONE_WIDTH};
-    let Some(content) = widgets.content_stack.parent() else {
-        return;
-    };
-    let content = content.downgrade();
     let stack = widgets.content_stack.downgrade();
+    let split = widgets.day_split.downgrade();
     let floor = std::rc::Rc::new(std::cell::Cell::new(0));
+    let float = std::rc::Rc::new(std::cell::Cell::new(false));
+    let sender = sender.input_sender().clone();
     let fit = move |win: &adw::ApplicationWindow| {
-        let (Some(content), Some(stack)) = (content.upgrade(), stack.upgrade()) else {
+        let (Some(stack), Some(split)) = (stack.upgrade(), split.upgrade()) else {
             return;
         };
         // Every page has a phone layout that fits PHONE_WIDTH (#728); one
@@ -108,14 +113,24 @@ fn follow_content_floor(
         let mut width = PHONE_WIDTH;
         let height = if phone.get() {
             if stack.visible_child_name().as_deref() != Some("mail") {
-                width = width.max(content.measure(gtk::Orientation::Horizontal, -1).0);
+                width = width.max(stack.measure(gtk::Orientation::Horizontal, -1).0);
             }
             PHONE_HEIGHT
         } else {
-            let wide = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32
-                + content.measure(gtk::Orientation::Horizontal, -1).0;
+            let panes = stack.measure(gtk::Orientation::Horizontal, -1).0;
+            let wide = super::sidebar_peek::SIDEBAR_RAIL_WIDTH as i32 + panes;
             if floor.replace(wide) != wide {
                 breakpoint.set_condition(Some(&narrower_than(wide)));
+            }
+            // Not laid out yet: nothing to go by.
+            if split.width() > 0 {
+                let panel = split
+                    .sidebar()
+                    .map_or(0, |p| p.measure(gtk::Orientation::Horizontal, -1).0);
+                let no_room = split.width() < panes + panel;
+                if float.replace(no_room) != no_room {
+                    let _ = sender.send(AppMsg::DayPanelFloat(no_room));
+                }
             }
             MIN_HEIGHT
         };
@@ -195,7 +210,7 @@ impl AppModel {
         root.add_breakpoint(narrow.clone());
         root.add_breakpoint(phone.clone());
         let _ = self.phone.rail_breakpoint.set(narrow);
-        follow_content_floor(root, widgets, self.phone.applied.clone(), phone);
+        follow_content_floor(root, widgets, self.phone.applied.clone(), phone, sender);
         {
             let s = sender.clone();
             let guard = self.peek_transition.clone();
@@ -226,6 +241,7 @@ impl AppModel {
     ) {
         let app = relm4::main_application();
         app.add_action(&self.show_accounts_action);
+        app.add_action(&self.account_rail_action);
         app.add_action(&self.focus_action);
         app.add_action(&self.reading_pane_action);
         let window = root.clone();
@@ -285,6 +301,13 @@ impl AppModel {
             &app,
             "app.day-panel",
             &["<Ctrl><Shift>d"],
+        );
+        // Ctrl+Shift+L switches the account rail on and off (L for Layout,
+        // the menu it is in).
+        gtk::prelude::GtkApplicationExt::set_accels_for_action(
+            &app,
+            "app.account-rail",
+            &["<Ctrl><Shift>l"],
         );
         // Ctrl+Shift+F switches Focus Mode on and off.
         gtk::prelude::GtkApplicationExt::set_accels_for_action(

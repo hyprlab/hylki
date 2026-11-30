@@ -75,6 +75,22 @@ msgid "About"
 msgstr "О программе"
 
 #, fuzzy
+msgid "A New Sidebar Layout"
+msgstr "Запоминать состояние боковой панели"
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+#, fuzzy
+msgid "Use Old Layout"
+msgstr "Разметка"
+
+msgid "Keep New Layout"
+msgstr ""
+
+#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Не удалось прочитать пароль"
 
@@ -246,6 +262,22 @@ msgstr "Удалить"
 msgid "Settings"
 msgstr "Настройки"
 
+msgid "Layout"
+msgstr "Разметка"
+
+msgid "Print Preview…"
+msgstr "Предпросмотр печати…"
+
+msgid "Print Message…"
+msgstr "Печать сообщения…"
+
+msgid "Quit"
+msgstr "Выйти"
+
+#, fuzzy
+msgid "Account Rail"
+msgstr "Учётная запись"
+
 msgid "Show Accounts"
 msgstr "Показывать учётные записи"
 
@@ -258,23 +290,14 @@ msgstr "Снизу"
 msgid "Reading Pane"
 msgstr "Панель чтения"
 
-msgid "Focus Mode"
-msgstr "Режим фокусировки"
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr "Режим фокусировки"
+
 msgid "Fullscreen"
 msgstr "Полный экран"
-
-msgid "Print Preview…"
-msgstr "Предпросмотр печати…"
-
-msgid "Print Message…"
-msgstr "Печать сообщения…"
-
-msgid "Quit"
-msgstr "Выйти"
 
 msgid "Use Template"
 msgstr "Использовать шаблон"
@@ -3522,6 +3545,9 @@ msgstr "Если поле пустое, подходит любой ярлык."
 msgid "The preview each message has in the list"
 msgstr "Предварительный просмотр каждого сообщения в списке"
 
+msgid "Accounts"
+msgstr "Учётные записи"
+
 msgid "Save All Attachments"
 msgstr "Сохранить все вложения"
 
@@ -3655,6 +3681,10 @@ msgstr "Тип"
 
 msgid "Folders to pull from"
 msgstr "Папки для получения сообщений"
+
+#, fuzzy
+msgid "Search Attachments"
+msgstr "Имеет вложения"
 
 msgid "File"
 msgstr "Файл"
@@ -4489,6 +4519,25 @@ msgid "Add Calendar"
 msgstr "Добавить в Календарь"
 
 #, fuzzy
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] "Календарь"
+msgstr[1] "Календарь"
+msgstr[2] "Календарь"
+
+#, fuzzy
+msgid "Read-only"
+msgstr "Чтение"
+
+#, fuzzy
+msgid "Subscriptions"
+msgstr "Разделы"
+
+#, fuzzy
+msgid "Online"
+msgstr "1 строка"
+
+#, fuzzy
 msgid "New Calendar…"
 msgstr "Создать папку…"
 
@@ -4503,25 +4552,6 @@ msgstr "Сортировка контактов"
 #, fuzzy
 msgid "Add CalDAV Account…"
 msgstr "Добавить учётную запись…"
-
-#, fuzzy
-msgid "Subscriptions"
-msgstr "Разделы"
-
-#, fuzzy
-msgid "Online"
-msgstr "1 строка"
-
-#, fuzzy
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Календарь"
-msgstr[1] "Календарь"
-msgstr[2] "Календарь"
-
-#, fuzzy
-msgid "Read-only"
-msgstr "Чтение"
 
 #, fuzzy
 msgid "Show Only This Calendar"
@@ -5714,6 +5744,10 @@ msgstr ""
 msgid "LDAP Directory"
 msgstr "Каталог LDAP"
 
+#, fuzzy
+msgid "Off removes it from the sidebar."
+msgstr "Перетащите, чтобы изменить их порядок на боковой панели."
+
 msgid "Look again for address books"
 msgstr "Еще раз поищите адресные книги"
 
@@ -5751,15 +5785,6 @@ msgid "Show the Reply-To sender"
 msgstr "Показывать отправителя из поля «Кому ответить»"
 
 msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Layout"
-msgstr "Разметка"
-
-msgid "Contacts placement"
-msgstr "Размещение контактов"
-
-msgid "“In the footer” cannot be folded."
 msgstr ""
 
 msgid "Keep the search field open"
@@ -5810,9 +5835,6 @@ msgstr ""
 
 msgid "Use Its Own Name"
 msgstr "Использовать собственное имя"
-
-msgid "All Address Books"
-msgstr "Все адресные книги"
 
 msgid "Move Contact?"
 msgstr "Переместить контакт?"
@@ -6068,6 +6090,9 @@ msgstr "Имеет компанию"
 msgid "Not in a Group"
 msgstr "Не в группе"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Поиск контактов (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6164,9 +6189,6 @@ msgstr ""
 "Добавьте контакт с помощью кнопки «+» или импортируйте файлы vCard или CSV. "
 "Контакты хранятся в собственной адресной книге Hylki, а также здесь "
 "отображаются адресные книги приложения «Контакты» GNOME."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Поиск контактов (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Редактировать контакт"
@@ -7271,15 +7293,6 @@ msgstr "Каждые 15 минут"
 msgid "Every 30 minutes"
 msgstr "Каждые 30 минут"
 
-msgid "In the footer"
-msgstr "В нижнем колонтитуле"
-
-msgid "Above the accounts"
-msgstr "Над учётными записями"
-
-msgid "Below the accounts"
-msgstr "Под учётными записями"
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr "Клик"
@@ -7487,6 +7500,12 @@ msgstr "Единый стиль"
 
 msgid "Tree style"
 msgstr "Стиль дерева"
+
+msgid "Above the accounts"
+msgstr "Над учётными записями"
+
+msgid "Below the accounts"
+msgstr "Под учётными записями"
 
 msgid "All Inboxes"
 msgstr "Все входящие"
@@ -8103,11 +8122,13 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Зашифровать"
 
-msgid "Open at startup"
-msgstr "Открывать при запуске"
+#, fuzzy
+msgid "Account rail"
+msgstr "Полоса со значками"
 
-msgid "Accounts in the sidebar"
-msgstr "Учётные записи на боковой панели"
+#, fuzzy
+msgid "Show accounts"
+msgstr "Показывать учётные записи"
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
@@ -8115,6 +8136,25 @@ msgid ""
 msgstr ""
 "Выкл. оставляет только единый раздел. Переключитесь с помощью Ctrl+Shift+A "
 "или главного меню."
+
+msgid "Open at startup"
+msgstr "Открывать при запуске"
+
+msgid "Remember the sidebar layout"
+msgstr "Запоминать состояние боковой панели"
+
+msgid "Off starts every launch folded up."
+msgstr ""
+"Если отключено, при каждом запуске приложение будет открываться в свёрнутом "
+"виде."
+
+#, fuzzy
+msgid "Hovering either rail floats the full sidebar out."
+msgstr "При наведении курсора на панель значков выводится вся боковая панель."
+
+#, fuzzy
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgstr "Количество отображается во всплывающей подсказке."
 
 msgid "Folder order"
 msgstr "Порядок папок"
@@ -8131,26 +8171,12 @@ msgstr ""
 "В выключенном состоянии сворачивание активируется только шевроном или "
 "двойным щелчком мыши."
 
-msgid "Show Attachments Browser"
-msgstr "Показать браузер вложений"
-
 #, fuzzy
-msgid "Every account’s attachments in one place."
-msgstr "Просматривайте вложения каждой учётной записи в одном месте."
+msgid "Show message totals"
+msgstr "Показать сообщение"
 
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr "При наведении курсора на панель значков выводится вся боковая панель."
-
-msgid "Remember the sidebar layout"
-msgstr "Запоминать состояние боковой панели"
-
-msgid "Off starts every launch folded up."
+msgid "Beside each folder's unread count."
 msgstr ""
-"Если отключено, при каждом запуске приложение будет открываться в свёрнутом "
-"виде."
-
-msgid "Remember icon rail state"
-msgstr "Запоминать состояние панели со значками"
 
 msgid "Highlight only new unread mail"
 msgstr "Выделять только новые непрочитанные письма"
@@ -8158,13 +8184,6 @@ msgstr "Выделять только новые непрочитанные пи
 #, fuzzy
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Когда вы посмотрите на папку, счетчик станет серым."
-
-#, fuzzy
-msgid "Show message totals"
-msgstr "Показать сообщение"
-
-msgid "Beside each folder's unread count."
-msgstr ""
 
 msgid "Shown only with more than one account."
 msgstr "Отображается только при наличии более чем одной учётной записи."
@@ -8178,20 +8197,30 @@ msgstr "Показаны на объединенных рядах в сложе�
 msgid "Section style"
 msgstr "Стиль раздела"
 
+msgid "Favorites placement"
+msgstr "Расположение избранного"
+
 msgid "Filters placement"
 msgstr "Расположение фильтров"
 
 msgid "Tags placement"
 msgstr "Расположение тегов"
 
-msgid "Favorites placement"
-msgstr "Расположение избранного"
+msgid "Footer"
+msgstr ""
+
+#, fuzzy
+msgid "Every account’s attachments in one place."
+msgstr "Просматривайте вложения каждой учётной записи в одном месте."
 
 msgid "Icon rail"
 msgstr "Полоса со значками"
 
-msgid "The count stays in the tooltip."
-msgstr "Количество отображается во всплывающей подсказке."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
+msgstr "Запоминать состояние панели со значками"
 
 msgid "Fold up expanded items"
 msgstr "Сворачивать раскрытые элементы"
@@ -8200,6 +8229,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Элементы ниже изначально свёрнуты на боковой панели. Нажмите и удерживайте "
 "элемент, чтобы открыть его."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8272,19 +8304,22 @@ msgstr "Поиск по параметрам"
 msgid "No Results"
 msgstr "Ничего не найдено"
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+#, fuzzy
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
-msgstr ""
-
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 "адресные книги CardDAV Каталог LDAP Каталоги Онлайн-аккаунты Nextcloud "
 "iCloud Google Microsoft vCard"
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+#, fuzzy
+msgid "address book vCard"
+msgstr "Адресная книга"
 
 #, fuzzy
 msgid "System language ({language})"
@@ -9600,13 +9635,17 @@ msgstr ""
 "Вход в систему и переключатель «Контакты» находятся в настройках GNOME."
 
 #, fuzzy
-msgid "Set up in Settings → Contacts"
-msgstr "Настроить в «Параметрах»"
+msgid "Set up under Contacts"
+msgstr "Отправитель в Контактах"
 
 #, fuzzy
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 "Вход в систему и переключатель «Контакты» находятся в настройках GNOME."
+
+#, fuzzy
+msgid "Back to Accounts"
+msgstr "Показывать учётные записи"
 
 #, fuzzy
 msgid "Set up in Evolution"
@@ -9648,9 +9687,6 @@ msgstr[2] "Найдено {n} адресных книг на {name}"
 #, fuzzy
 msgid "CalDAV Server"
 msgstr "CardDAV-сервер"
-
-msgid "Accounts"
-msgstr "Учётные записи"
 
 #, fuzzy
 msgid "Look again for calendars"
@@ -10301,6 +10337,31 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "All Address Books"
+#~ msgstr "Все адресные книги"
+
+#, fuzzy
+#~ msgid "Contacts sidebar placement"
+#~ msgstr "Размещение контактов"
+
+#, fuzzy
+#~ msgid "Not in sidebar"
+#~ msgstr "Учётные записи на боковой панели"
+
+#~ msgid "In the footer"
+#~ msgstr "В нижнем колонтитуле"
+
+#, fuzzy
+#~ msgid "Set up in Settings → Contacts"
+#~ msgstr "Настроить в «Параметрах»"
+
+#~ msgid "Show Attachments Browser"
+#~ msgstr "Показать браузер вложений"
+
+#, fuzzy
+#~ msgid "All Accounts"
+#~ msgstr "Все учётные записи"
+
 #, fuzzy
 #~ msgid "CalDAV Accounts"
 #~ msgstr "Почтовые учётные записи"
@@ -10661,10 +10722,6 @@ msgstr "Hyprlab"
 
 #~ msgid "What this searches"
 #~ msgstr "Что это ищет"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Все учётные записи"
 
 #~ msgid "vCard and CSV files"
 #~ msgstr "Файлы vCard и CSV"

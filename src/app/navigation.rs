@@ -96,7 +96,7 @@ impl AppModel {
                 let shown = if self.focus.enabled {
                     self.focus.show_favorites
                 } else {
-                    self.favorites_placement.shown()
+                    self.favorites_placement_now().shown()
                 };
                 shown && !self.favorites.is_empty()
             }

@@ -3,7 +3,6 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
-use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::preferences::{PrefInput, PrefOutput};
 
 use super::model::AppModel;
@@ -78,6 +77,8 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetAccountRail(on) => self.on_account_rail_pref(on),
+
             PrefOutput::SetShowAccounts(show) => {
                 if pref!(self.show_accounts = show) {
                     self.rebuild_sidebar();
@@ -120,13 +121,26 @@ impl AppModel {
                 }
             }
 
-            PrefOutput::SetContactsPlacement(p) => {
-                if pref!(self.contacts_placement = p) {
-                    // Without its books under it in the sidebar, Contacts
-                    // picks them itself.
-                    self.contacts_page.emit(ContactsPageInput::SetBookPicker(
-                        !self.contacts_placement_now().shown(),
-                    ));
+            PrefOutput::SetFavoritesEnabled(on) => {
+                if pref!(self.favorites_enabled = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
+            PrefOutput::SetFiltersEnabled(on) => {
+                if pref!(self.filters_enabled = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
+            PrefOutput::SetTagsEnabled(on) => {
+                if pref!(self.tags_enabled = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
+            PrefOutput::SetContactsEnabled(on) => {
+                if pref!(self.contacts_enabled = on) {
                     self.rebuild_sidebar();
                 }
             }

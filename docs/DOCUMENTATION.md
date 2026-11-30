@@ -158,7 +158,7 @@ order**, for every account:
   lists labels.
 
 An account can have its own: **Folder order → Sort by** in the account's
-settings (Settings → Mail Accounts → the account), or the right-click menu
+settings (Settings → Accounts → the account), or the right-click menu
 of the account's **Folders** heading in the sidebar. **Follow Settings** goes back
 to the choice in Settings → Sidebar.
 
@@ -217,15 +217,38 @@ or **Empty Trash…**. The same item on the unified Junk or Trash row itself
 empties that folder in every account in the unified section at once, after
 a confirmation that lists them.
 
-**Settings → Sidebar → Sections** places Filters, Tags, Favorites and
-Contacts **Above the accounts**, **Below the accounts** or **Off**, which
-leaves it out of the sidebar. Contacts can also be **In the footer**, where
-it is by default: a row above Attachments, without its address books under
-it. The same Contacts placement is in **Settings → Contacts**. Wherever they are, they are rows like the
-unified section's, with a chevron that opens their list. **Section style**
-set to **Tree style** draws all four as a tree instead: the caret that
-opens and closes the list stands where the icon was, and the row has no
-chevron at its end. Clicking the name opens the combined view either way.
+**Settings → Sidebar → Unified** has a switch each for Favorites, Filters
+and Tags; off leaves it out of the sidebar, in either layout. In the old
+layout **Settings → Sidebar → Sections** places each **Above the
+accounts** or **Below the accounts**; with the account rail they are listed
+under the Inboxes button and the placements are greyed out. Wherever they are, they are rows like the unified
+section's, with a chevron that opens their list. **Section style** set to
+**Tree style** draws them, and Contacts placed among them, as a tree
+instead: the caret that opens and closes the list stands where the icon
+was, and the row has no chevron at its end. Clicking the name opens the
+combined view either way.
+
+**Settings → Sidebar → Footer** holds what sits at the sidebar's foot, or
+at the foot of the account rail's strip: **Attachments**, **Calendars**
+(the same switch as the first in **Settings → Calendars**) and
+**Contacts** (the same switch as the first in **Settings → Contacts**, which
+takes Contacts out of the sidebar). While it is switched on it is always in
+the footer. Without the account rail it is also the last row of the unified
+section, its address books under it, or with no unified section, a row
+below the folders. With the account rail it is a button of the rail's foot,
+and while it is open the sidebar lists its address books instead of the
+mail.
+
+With the account rail, **Attachments** has the sidebar to itself in the same
+way: under an **Attachments** heading come the gallery's controls, which
+otherwise sit in its footer (thumbnails or a list and their size, the
+account, the type, the order, and the folders it pulls from), with the
+count at the sidebar's foot. The size slider sets how many thumbnails go
+in a row: six in the middle, up to eleven toward its start and one at its
+end, fewer when the window is too narrow for them. With the rail, each module's search slides
+down under its heading in the sidebar: the magnifying glass on the
+Attachments, Calendar or Contacts heading, or <kbd>Ctrl+F</kbd>, opens
+it, and **Esc** closes it.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -233,6 +256,36 @@ mail in Trash and Junk is left out, and a Gmail message under several labels
 counts once. On Gmail, mail under the label named like the tag counts too,
 including mail labelled in Gmail itself, which Hylki fetches when the
 label's unread count changes.
+
+### The account rail
+
+**Main Menu → Layout → Account Rail**, <kbd>Ctrl+Shift+L</kbd>, or
+**Settings → Sidebar → Account rail**, puts a strip down the left of the sidebar. At its top are the Inboxes
+button, a circle in the desktop's accent color ringed in its accounts'
+colors, blending one into the next, then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
+while mail waits in it. The sidebar beside the strip lists only what is
+picked there. Under Inboxes it lists the unified section, Favorites, Filters,
+Tags and Smart Folders. Under an account it lists that account's folders, tags
+and labels, with its name and address at the top and its right-click menu on
+them.
+
+Clicking an account opens the folder last open in it, its Inbox the first
+time. Clicking the item already picked goes back to its Inbox, or to All
+Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
+Message**, the strip moves to that folder's account. Collapsed, the sidebar is
+the strip alone, with Refresh and New Message at its head. Focus Mode sets the
+sidebar out its own way and leaves the strip out while it is on.
+**Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
+Sidebar → Show accounts**) leaves the strip with the unified views alone, as
+it leaves the sidebar with the unified section; it is greyed out, the
+accounts shown, while there is no unified section to work from: one account,
+or every unified row switched off. With the strip on, **Fold accounts with
+one click** and the whole **Icon rail** group have no effect and are greyed
+out; the collapsed state is always remembered. **Expand the sidebar on hover** and **Unread dots instead
+of counts**, in **Settings → Sidebar → Layout**, apply to both rails. The rail is the
+sidebar's layout for every install. The first time an install from before it
+opens, a dialog says where the old layout is, with **Use Old Layout** to go
+back to it at once.
 
 ### Favorites
 
@@ -507,7 +560,7 @@ It is refused where it would not save space or would break the message:
 
 **Microsoft** signs in with Hylki's own app, with or without GNOME Online
 Accounts: pick *Microsoft 365 / Outlook* in the first-run wizard or in
-Settings → Mail Accounts, and sign in in the browser. The account's name and
+Settings → Accounts, and sign in in the browser. The account's name and
 address are filled in from the sign-in, and its mail is read and sent through
 Microsoft Graph. This also works where GNOME Online Accounts cannot add the
 account, as with personal accounts on GNOME 46 (Ubuntu 24.04, Linux Mint 22).
@@ -647,8 +700,8 @@ of the generated one.
 
 ### Address books
 
-**Settings → Contacts** lists every address book Hylki reads contacts from,
-one row each, as Mail Accounts lists mail accounts: the Hylki book, the books
+**Settings → Accounts → Contacts** lists every address book Hylki reads
+contacts from, one row each, as the Mail group above it lists mail accounts: the Hylki book, the books
 on this computer that GNOME Contacts and Evolution keep, each GNOME Online
 Accounts account that keeps contacts (Google, Microsoft 365, Nextcloud,
 iCloud), each [CardDAV account](#carddav-accounts) and each
@@ -742,12 +795,16 @@ address, a birthday or a company, or those in no group. The button turns
 the accent color while a filter is on, and **Clear Filters** shows
 everything again.
 
-**Contacts** is a row of the sidebar's footer, above Attachments, unless
-**Settings → Sidebar → Sections** places it elsewhere. In the footer, or
-with Contacts off, a dropdown over the list picks **All Address Books** or
-one of them, and a book lists its groups and then its contacts. Above or
-below the accounts, the row opens every contact, and its chevron opens the list beneath:
-the Hylki book first, then each account. An account with one address
+**Contacts** is a row of the sidebar's footer, or a button at the foot of
+the account rail. Without the rail it is also the last row of the unified
+section (below the folders with a single account), and its chevron opens
+the address books beneath it. With the rail, the sidebar lists the address
+books in place of the mail while Contacts is open, under a **Contacts**
+heading, and a click on an account circle or the unified circle goes back
+to the mail. The Hylki book comes first, then each account. The heading is
+lit while every contact shows; a click on the Contacts button again while
+Contacts is open shows them. Without the rail, a click on the **Contacts**
+row shows every contact. An account with one address
 book is that book's row, with the account or server it is kept by in
 small type under its name; an account with several is a row of its own,
 with how many contacts they hold together, and its books under it.
@@ -813,7 +870,7 @@ list also shows under the name when there is no email address. Every card
 in every book is listed, so someone kept in two books shows twice, each
 with its book named.
 
-The Hylki book's page in **Settings → Contacts** shows how many contacts it
+The Hylki book's page in **Settings → Accounts → Contacts** shows how many contacts it
 holds, and has **Import vCard or CSV files**, **Export as a vCard file** (one `.vcf`
 file with every contact, which other apps can import) and **Delete all
 contacts**, which asks first and leaves the other books alone. **Save new
@@ -985,7 +1042,7 @@ address condition with no text, which matches nothing.
 
 ### CardDAV accounts
 
-**Add Address Book…** in Settings → Contacts adds the address books on a
+**Add Address Book…** in Settings → Accounts → Contacts adds the address books on a
 CardDAV server, such as Nextcloud, iCloud, Fastmail, Radicale or a mail
 provider's, without GNOME Online Accounts or Evolution. Their contacts are listed in Contacts,
 in the book list above them, and suggested in the composer; a contact added
@@ -1047,7 +1104,7 @@ day panel and the reminders go. The launcher's **Calendar** action opens Hylki o
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with what is coming up in the
 week after it underneath. The calendar button at the right of the reader's
-toolbar, **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it; it
+toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
 a day at a time, the calendar button returns it to today, and its last
 button opens the calendar on that day. Events are made, moved, opened and
@@ -1057,7 +1114,10 @@ The header switches between **Day**, **Week**, **Month**, **Year** and
 **List**, and **Today**, the arrows and the keys below move through them.
 The calendar button in the header opens the calendars, grouped by account,
 each with a check that shows or hides it here; the button is tinted while
-any is hidden, and **Show All** brings them back. A calendar's ⋯ button (or
+any is hidden, and **Show All** brings them back. With the account rail
+the calendars are in the sidebar instead, under a **Calendar** heading, with
+the search under the heading and **Show All** and **Add Calendar** at its
+foot, and a click on an account circle goes back to the mail. A calendar's ⋯ button (or
 a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
@@ -1114,7 +1174,7 @@ what they say.
 
 ### CalDAV accounts
 
-**Settings → Calendars → Accounts** lists every account the calendars come
+**Settings → Accounts → Calendars** lists every account the calendars come
 from, each with a badge for where it was set up: **GOA** for GNOME Online
 Accounts, **Contacts** for a [CardDAV account](#carddav-accounts) with
 **Calendars** on, **Evolution** for one set up in Evolution or GNOME
@@ -1122,8 +1182,8 @@ Calendar, and **Hylki** for a CalDAV account added here. Each account's
 switch shows or hides all of its calendars in Hylki, as the calendar's
 Calendars menu does; other apps go on showing them. Its page has a switch
 for each calendar, and says where its sign-in is changed: **Open Online
-Accounts** for GNOME Online Accounts, **Open Contacts** for a CardDAV
-account.
+Accounts** for GNOME Online Accounts, its page under **Contacts** on the
+same Accounts page for a CardDAV account (**Back to Accounts**).
 
 Mail accounts set up in Hylki whose service keeps calendars (iCloud,
 Fastmail, Yahoo, Google and Microsoft 365), but whose calendars no account
@@ -1152,7 +1212,7 @@ the same page.
 ### LDAP directories
 
 The directories the composer looks recipients up in are added in Settings →
-Contacts, with **Add Address Book…** → **LDAP Directory**, and listed there
+Accounts → Contacts, with **Add Address Book…** → **LDAP Directory**, and listed there
 with the other address books. Once three characters of a name or address are typed in
 To, Cc or Bcc, each directory that is switched on is asked for people whose
 name, surname or address starts with them, and the answers join the
@@ -1196,7 +1256,7 @@ why not (a password it refused, a server it could not reach or find, TLS
 that could not start). The check gives up after 30 seconds. A directory
 that fails during a search, such as one that needs a password neither
 Hylki nor Evolution has, says why under **In Directories** in Contacts, once
-in the status bar of each composer, and in its row in Settings → Contacts. It is left alone for 30 seconds before it is asked again. The
+in the status bar of each composer, and in its row in Settings → Accounts → Contacts. It is left alone for 30 seconds before it is asked again. The
 console ([the status bar](#the-status-bar) with **Settings → System → Console
 mode** on) records each directory's answer to a search: how many entries it
 found and how many of them have an address, and **Export log** saves it. The Flatpak
@@ -1378,7 +1438,7 @@ Mail already downloaded shows its arrows once it is fetched again.
 ### Replies filed beside the original
 
 A copy of a sent reply goes with the rest of sent mail unless the account
-says otherwise. In **Mail Accounts → Edit → Special Folders**, **Save a copy
+says otherwise. In **Settings → Accounts → the account → Special Folders**, **Save a copy
 of replies in** has two other choices:
 
 - **Folder of the original** files the copy of a reply in the folder of the
@@ -2088,7 +2148,7 @@ mail, because nothing decrypted is kept between visits; the reader, a message
 window and a printout show the subject inside.
 
 Each account uses the key whose address matches. To use another key for an
-account, open the account in *Settings → Mail Accounts* and choose it under
+account, open the account in *Settings → Accounts* and choose it under
 *OpenPGP*.
 
 To sign everything an account sends, turn on **Sign messages by default**
@@ -2362,7 +2422,7 @@ Printing shows every message in full.
 
 ### Focus Mode
 
-<kbd>Ctrl+Shift+F</kbd> or the main menu turns Focus Mode on and off.
+<kbd>Ctrl+Shift+F</kbd> or **Main Menu → Layout → Focus Mode** turns Focus Mode on and off.
 **Settings → Focus Mode** holds everything about it. While it is on, that page
 decides the layout, and the settings on the other pages for the same things
 wait until it ends: the sidebar and its unified rows and sections, the message
@@ -2541,7 +2601,7 @@ that opens calendar files, as an invitation's **Add to Calendar** is.
 
 ### Message list layout
 
-**Main menu → Reading Pane** puts the reader **Right** of the list, **Below**
+**Main Menu → Layout → Reading Pane** puts the reader **Right** of the list, **Below**
 it or **Off**; <kbd>Ctrl+Alt+1</kbd>, <kbd>Ctrl+Alt+2</kbd> and
 <kbd>Ctrl+Alt+3</kbd> do the same. Below or off, the window's close button moves
 to the list's header, and replies, forwards and new messages open in a window

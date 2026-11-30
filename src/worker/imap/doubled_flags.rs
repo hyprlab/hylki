@@ -8,11 +8,13 @@
 //! taking `\\Seen` for `\Seen` would show unread mail as read, with no way
 //! to clear it from here.
 
+use super::list_attributes;
 use super::namespace::literal_len;
 
 /// Splits the bytes off the wire into lines and literals, and rewrites the
-/// lines that hold a flag with a doubled backslash. Literal bytes (message
-/// text) always pass through untouched.
+/// lines that hold a flag with a doubled backslash, and LIST replies whose
+/// attributes imap-proto cannot read (#730). Literal bytes (message text)
+/// always pass through untouched.
 #[derive(Debug, Default)]
 pub(super) struct DoubledFlags {
     /// The line being put together, up to its LF.
@@ -21,6 +23,8 @@ pub(super) struct DoubledFlags {
     literal: usize,
     /// Whether a drop has been logged on this connection yet.
     logged: bool,
+    /// The same, for LIST attributes (#730).
+    logged_list: bool,
 }
 
 impl DoubledFlags {
@@ -43,7 +47,12 @@ impl DoubledFlags {
             let text = self.line.strip_suffix(b"\n").unwrap_or(&self.line);
             let text = text.strip_suffix(b"\r").unwrap_or(text);
             self.literal = literal_len(text).unwrap_or(0);
-            if repair(&self.line, out) && !self.logged {
+            if list_attributes::is_list(&self.line) {
+                if list_attributes::repair(&self.line, out) && !self.logged_list {
+                    self.logged_list = true;
+                    tracing::info!("imap: dropped LIST attributes it cannot read (#730)");
+                }
+            } else if repair(&self.line, out) && !self.logged {
                 self.logged = true;
                 tracing::info!("imap: dropped flags with a doubled backslash (#672)");
             }
@@ -191,6 +200,14 @@ mod tests {
         let input: &[u8] = b"* OK [CAPABILITY IMAP4rev1] hi\r\n* 2 FETCH (FLAGS (\\Seen $Forwarded))\r\n+ idling\r\n* LIST (\\HasNoChildren) \"\\\\\" \"a\\\\b\"\r\n";
         assert_eq!(run(&[input]), input);
         assert_eq!(bytewise(input), input);
+    }
+
+    #[test]
+    fn list_replies_lose_the_attributes_imap_proto_cannot_read() {
+        let input: &[u8] = b"* LIST (\\HasChildren \\Archive \\ArchiveInbox \\Noselect) \"/\" {7}\r\nArchive\r\n* LIST (\\HasNoChildren) \"/\" INBOX\r\nA2 OK done\r\n";
+        let expected: &[u8] = b"* LIST (\\HasChildren \\Archive \\Noselect) \"/\" {7}\r\nArchive\r\n* LIST (\\HasNoChildren) \"/\" INBOX\r\nA2 OK done\r\n";
+        assert_eq!(run(&[input]), expected);
+        assert_eq!(bytewise(input), expected);
     }
 
     #[test]

@@ -2,6 +2,101 @@
 
 ## 1.51.0-beta.1 — 2026-11-28
 
+- **New: the account rail.** **Main Menu → Layout → Account Rail**,
+  Ctrl+Shift+L or **Settings → Sidebar → Account rail** puts a strip of
+  account circles down the left of the sidebar, under an Inboxes button
+  ringed in its accounts' colors, with Attachments,
+  Calendars, Contacts and the Outbox at its foot. The sidebar then lists
+  only what is picked in the strip: one account's folders, tags and labels,
+  or the unified views. Clicking an account opens the folder last open in
+  it. Collapsed, the sidebar is the strip alone. It is the layout for every
+  install; the first launch of an existing one says where the old layout
+  is, with **Use Old Layout** to go back at once. Set aside while Focus Mode
+  is on. See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
+
+- **Changed: the collapsed sidebar is 64px wide**, the account rail's own
+  width, in place of 80px, with the account rail or without it.
+
+- **Changed: Settings → Accounts.** Mail Accounts is now **Accounts**, and
+  lists every account by type: **Mail**, then **Contacts** (the address
+  books, CardDAV accounts and LDAP directories that were in Settings →
+  Contacts) and **Calendars** (the accounts that were in Settings →
+  Calendars). Their pages open over Accounts. Settings → Contacts and
+  Settings → Calendars keep their other settings.
+
+- **Changed: Show Accounts works with the account rail**, hiding the
+  account circles and leaving the unified views. It is greyed out, the
+  accounts shown, only while there is no unified section to work from: one
+  account, or every unified row off. Settings → Sidebar calls it **Show
+  accounts**.
+
+- **Changed: Contacts has an on/off switch**, at the top of Settings →
+  Contacts as Calendars has, and in Settings → Sidebar → Footer. A
+  placement left at Off becomes the switch, off.
+
+- **Changed: the attachments gallery's controls are in the sidebar beside
+  the account rail.** While Attachments is open, the sidebar shows the view,
+  account, type, sort and folder controls under an Attachments heading,
+  with the count at its foot. Without the rail the gallery keeps its footer
+  and search bar.
+
+- **Changed: the modules' searches slide down under their sidebar heading
+  beside the account rail.** Attachments, the calendar and Contacts open it
+  from the magnifying glass on their sidebar heading, or with Ctrl+F, as the
+  message list does.
+
+- **Changed: Favorites, Filters and Tags have a switch each** in
+  Settings → Sidebar → Unified, in place of the Off placement; a section
+  placed Off is switched off. The placements, which only the old layout
+  uses, are greyed out while the account rail is on.
+
+- **Changed: a new account gets a color of its own.** It is picked at
+  random from the desktop's accent colors, one no other account wears
+  while any is left, until it is changed in the account's settings. An
+  account opened in its settings without a color shows the one the sidebar
+  gives it, so saving it no longer turns it blue.
+
+- **Changed: the gallery's size slider sets how many thumbnails go in a
+  row.** It starts in the middle at six, goes up to eleven, and down to one
+  that fills the width. PDF thumbnails render at twice the width so a large
+  one stays sharp.
+
+- **Fixed: the gallery's Folders popover clipped its list's corners as it
+  scrolled.**
+
+- **Fixed: no folders on servers that send attributes such as
+  `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
+  `\Archive` and failed the whole folder list ("Could not list folders"),
+  as on Active24 (imap.websupport.cz). Attributes that begin with a
+  standard one's name are now left out of LIST replies before they are
+  read; Hylki uses none of them.
+
+- **Changed: the calendar's calendars are in the sidebar beside the
+  account rail.** While the calendar is open, the sidebar lists them under
+  a Calendar heading in place of the mail, with Show All and Add Calendar
+  at its foot, and the header's Calendars button is hidden. Without the
+  rail the popover stays.
+
+- **Changed: Contacts has a fixed place in the sidebar.** It is always in
+  the footer. Without the account rail it is also the last unified row,
+  its address books under it, or below the folders with a single account.
+  With the rail, the sidebar lists the address books in place of the mail
+  while Contacts is open. The Contacts placement setting and the address
+  book dropdown over the contact list are gone.
+
+- **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
+  rail, accounts in the sidebar, the view at startup, remembering the
+  layout, expanding on hover and unread dots, which apply to both rails),
+  **Folders**, **Unified**, **Sections** (Favorites, Filters, Tags), a new
+  **Footer** group with Attachments, Calendars and Contacts side by side,
+  and **Icon rail**, greyed out while the account rail is on. The Calendars
+  switch there is the same one as in Settings → Calendars. The icon rail's
+  Attachments, Calendars and Contacts are spaced as the account rail's.
+
+- **Changed: Main Menu → Layout.** Account Rail, Show Accounts, Reading
+  Pane, Day Panel, Focus Mode and Fullscreen are now in a Layout submenu of
+  the main menu, under Settings.
+
 - **New: compose windows can go behind the main window** (#729). A compose
   window stays above the main window, so going back to it to read other
   mail left the message being written on top. **Settings → Composing → Keep
@@ -27,7 +122,7 @@
 - **New: the day panel** (#715). One day's hours down the right of the
   window, with the week ahead under them, beside the mail, Contacts or the
   attachments. The calendar button at the right of the reader's toolbar,
-  **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it.
+  **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it.
 
 - **New: CalDAV accounts** (#715). The account form in Settings → Contacts
   (now **CalDAV and CardDAV Server**) has a **Calendars** switch, on by
@@ -67,6 +162,9 @@
   a bar along the bottom, a tapped contact opens over the contacts list,
   and the attachments gallery shows two thumbnails to a row. See
   [On a phone](docs/DOCUMENTATION.md#on-a-phone).
+
+- **Translations:** German (PR #731 by Samuel Edlmeier), 2815 of 2817
+  strings translated.
 
 ## 1.50.1 — 2026-11-27
 

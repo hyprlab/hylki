@@ -335,6 +335,9 @@ pub(crate) struct AppModel {
     /// The icon/spinner stack inside it, switched while any account syncs.
     pub(super) sidebar_refresh_stack: gtk::Stack,
     pub(super) sidebar_refresh_spinner: gtk::Spinner,
+    /// The header's column over the account rail: Refresh centred, and the
+    /// rail's dividing line carried up to the window's top edge.
+    pub(super) sidebar_rail_head: gtk::Box,
     /// Whether the sidebar is in icon-only (collapsed) mode.
     pub(super) sidebar_collapsed: bool,
     /// The narrow-window breakpoint is currently applied (window is too narrow
@@ -635,13 +638,19 @@ pub(crate) struct AppModel {
     pub(super) show_unified_pref: bool,
     /// Whether the collapsed "All Inboxes" row wears its total-unread chip.
     pub(super) unified_chips: config::UnifiedChips,
-    /// Where the Filters, Tags, Favorites and Contacts sections sit
-    /// (Settings → Sidebar), and how they are drawn.
+    /// Where the Filters, Tags and Favorites sections sit (Settings →
+    /// Sidebar), and how they are drawn.
     pub(super) section_style: config::SectionStyle,
     pub(super) filtered_placement: config::SectionPlacement,
     pub(super) tags_placement: config::SectionPlacement,
     pub(super) favorites_placement: config::SectionPlacement,
-    pub(super) contacts_placement: config::SectionPlacement,
+    /// Settings → Sidebar → Unified's switches for them: off, the section
+    /// is out of the sidebar wherever it is placed.
+    pub(super) favorites_enabled: bool,
+    pub(super) filters_enabled: bool,
+    pub(super) tags_enabled: bool,
+    /// Settings → Contacts' switch: off, Contacts is out of the sidebar.
+    pub(super) contacts_enabled: bool,
     /// The unified section's Starred / Sent / Drafts rows (Settings →
     /// Sidebar → Unified).
     pub(super) unified_kinds: config::UnifiedKinds,
@@ -650,6 +659,10 @@ pub(crate) struct AppModel {
     /// The main menu's "Show Accounts" check item, kept in step with the
     /// setting wherever it is changed.
     pub(super) show_accounts_action: gtk::gio::SimpleAction,
+    /// The account rail (Settings → Sidebar, main menu → Layout), and its
+    /// check item.
+    pub(super) account_rail: bool,
+    pub(super) account_rail_action: gtk::gio::SimpleAction,
     /// Focus Mode (main menu, Ctrl+Shift+F, Settings → Appearance): the
     /// master switch and the parts it strips. Applied on top of the ordinary
     /// settings, which it never changes — off, everything comes back.
@@ -920,8 +933,12 @@ pub(crate) struct AppModel {
     /// Whether the calendar's day panel is wanted on the window's right
     /// (it never shows over the calendar itself).
     pub(super) day_panel: bool,
-    /// The day panel's slide-in, beside the content area.
-    pub(super) day_panel_revealer: gtk::Revealer,
+    /// No room for the day panel beside the panes at their floors: it
+    /// floats over them, shown only while asked for.
+    pub(super) day_panel_float: bool,
+    /// The floating day panel is out. Never saved: the docked panel's
+    /// setting is `day_panel`.
+    pub(super) day_panel_peek: bool,
     /// The headers of the gallery and Contacts that carry the window's
     /// controls, which go to the day panel while it shows.
     pub(super) controls_headers: std::cell::OnceCell<Vec<adw::HeaderBar>>,

@@ -224,7 +224,7 @@ impl Component for AccountsWindow {
 
                 // ---- list page ----
                 add = &adw::NavigationPage {
-                    set_title: &i18n("Mail Accounts"),
+                    set_title: &i18n("Accounts"),
                     set_tag: Some("list"),
 
                     #[wrap(Some)]

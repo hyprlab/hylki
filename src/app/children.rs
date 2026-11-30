@@ -534,6 +534,41 @@ impl Children {
         let calendar_page = crate::ui::calendar_page::CalendarPage::builder()
             .launch(super::calendar::calendar_init(&boot.config))
             .forward(sender.input_sender(), AppMsg::Calendar);
+        // Each sidebar has its own copy of the Calendars list, for beside
+        // the account rail.
+        for sb in [&sidebar, &peek_sidebar] {
+            let (list, foot) = calendar_page.model().sidebar_calendars();
+            sb.state().get_mut().model.set_calendar_panel(list, foot);
+        }
+        // The modules' searches have one place each beside the rail: under
+        // the docked sidebar's heading.
+        {
+            use crate::ui::sidebar::Sel;
+            let mut state = sidebar.state().get_mut();
+            let search = calendar_page.model().sidebar_search();
+            state.model.set_module_search(Sel::Calendar, search);
+            let button = calendar_page.model().sidebar_search_button();
+            state.model.set_module_search_button(Sel::Calendar, button);
+            let search = contacts_page.model().sidebar_search();
+            state.model.set_module_search(Sel::Contacts, search);
+            let button = contacts_page.model().sidebar_search_button();
+            state.model.set_module_search_button(Sel::Contacts, button);
+        }
+        // The gallery's controls have one place to go beside the rail: the
+        // docked sidebar's.
+        {
+            let (search, list, foot) = gallery.model().sidebar_panel();
+            let mut state = sidebar.state().get_mut();
+            state.model.set_attachments_panel(list, foot);
+            state
+                .model
+                .set_module_search(crate::ui::sidebar::Sel::Attachments, search);
+            // Its search opens from the sidebar's heading.
+            let button = gallery.model().search_button().upcast();
+            state
+                .model
+                .set_module_search_button(crate::ui::sidebar::Sel::Attachments, button);
+        }
 
         let notifications = NotificationCenter::builder()
             .launch(())

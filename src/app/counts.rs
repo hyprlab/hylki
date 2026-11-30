@@ -96,7 +96,7 @@ impl AppModel {
         if self.focus.enabled {
             self.focus.show_filters
         } else {
-            self.filtered_placement.shown()
+            self.filtered_placement_now().shown()
         }
     }
 

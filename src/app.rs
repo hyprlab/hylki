@@ -35,6 +35,7 @@ macro_rules! pref {
 }
 
 mod about;
+mod account_rail;
 mod accounts;
 mod actions;
 mod assistant;
@@ -303,12 +304,41 @@ impl SimpleComponent for AppModel {
                         set_content = model.sidebar.widget(),
                     },
 
+                    // The calendar's day panel (#715) on the right of
+                    // whatever shows, never over the calendar itself. Docked
+                    // where the panes keep their floors beside it; in a
+                    // narrower window it floats over them, as the sidebar's
+                    // peek does over the rail, rather than push the window
+                    // into the phone layout.
                     #[wrap(Some)]
-                    set_content = &gtk::Box {
-                    set_orientation: gtk::Orientation::Horizontal,
+                    #[name = "day_split"]
+                    set_content = &adw::OverlaySplitView {
+                    add_css_class: "day-panel-split",
+                    set_sidebar_position: gtk::PackType::End,
+                    // Shown and hidden only by the model, never by the
+                    // split folding or unfolding.
+                    set_pin_sidebar: true,
+                    set_enable_show_gesture: false,
+                    // As wide as the panel asks to be: its edge sets that.
+                    set_min_sidebar_width: 0.0,
+                    set_max_sidebar_width: 0.0,
+                    set_sidebar_width_fraction: 0.0,
+                    set_sidebar: Some(&day_panel),
+                    #[watch]
+                    set_collapsed: model.day_panel_float,
+                    #[watch]
+                    set_show_sidebar: model.day_panel_shown(),
+                    // A click beside the floating panel, Escape or a swipe
+                    // puts it away.
+                    connect_show_sidebar_notify[sender] => move |split| {
+                        if !split.shows_sidebar() {
+                            sender.input(AppMsg::DayPanelDismissed);
+                        }
+                    },
 
+                    #[wrap(Some)]
                     #[name = "content_stack"]
-                    gtk::Stack {
+                    set_content = &gtk::Stack {
                         set_hexpand: true,
                         // Only the page on show asks for width: the
                         // gallery's columns would hold the window wide
@@ -512,7 +542,7 @@ impl SimpleComponent for AppModel {
                                     #[watch]
                                     set_visible: model.show_calendar && !model.phone.on,
                                     #[watch]
-                                    set_active: model.day_panel,
+                                    set_active: model.day_panel_shown(),
                                     connect_clicked[sender] => move |_| sender.input(AppMsg::ToggleDayPanel),
                                 },
                                 // Then the overflow ⋯ that stands in for the
@@ -871,13 +901,6 @@ impl SimpleComponent for AppModel {
                         },
                     },
                     },
-                    // The calendar's day panel (#715), right of whatever
-                    // shows, never over the calendar itself.
-                    #[local_ref]
-                    day_panel -> gtk::Revealer {
-                        #[watch]
-                        set_reveal_child: model.day_panel_shown(),
-                    },
                     },
                     },
                 },
@@ -905,12 +928,14 @@ impl SimpleComponent for AppModel {
         let children = Children::launch(&boot, &sender);
         let main_menu = build_main_menu(
             boot.prefs.show_accounts,
+            boot.prefs.account_rail,
             boot.prefs.reading_pane,
             &boot.focus,
             &sender,
         );
         let mut model = AppModel::new(&root, &sender, boot, children, main_menu);
         model.prime_and_connect(&sender);
+        model.offer_account_rail_notice(&sender);
         schedule_download_prune();
         text_search::prepare_text_search();
         model.withdraw_stale_notifications();
@@ -940,7 +965,7 @@ impl SimpleComponent for AppModel {
         let reader_tag_btn = model.reader_tag_btn.clone();
         let reader_move_btn = model.reader_move_btn.clone();
         let reader_snooze_btn = model.reader_snooze_btn.clone();
-        let day_panel = model.day_panel_revealer.clone();
+        let day_panel = model.calendar_page.model().panel_widget();
         let widgets = view_output!();
         let _ = model.reader_header.set(widgets.reader_header.clone());
         model.mail_split.wire(widgets.mail_split.clone(), &sender);

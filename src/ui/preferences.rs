@@ -37,9 +37,6 @@ mod system;
 
 use chips::{ColumnEditor, ToolbarEditor};
 pub(crate) use choices::language_choices;
-pub(crate) use choices::{
-    contacts_placement_from_index, contacts_placement_index, contacts_placement_model,
-};
 use choices::{
     files_action_index, files_large_index, link_browser_index, placement_from_index,
     placement_index, sound_index, sound_labels, APP_THEMES, CLOCK_STYLES, DATE_STYLES,
@@ -55,6 +52,23 @@ use pages::{
 };
 use rows::{compose_font_setup, middle_ellipsize, widen_combo_value, widen_page};
 pub(crate) use search::NOT_SEARCHED;
+
+/// The tags of the Contacts and Calendars accounts' pages, which open over
+/// Settings → Accounts beside the mail accounts' own.
+pub(crate) const CONTACTS_EDITOR: &str = "contacts-editor";
+pub(crate) const CALENDAR_EDITOR: &str = "calendar-editor";
+pub(crate) const HOSTED_EDITORS: [&str; 2] = [CONTACTS_EDITOR, CALENDAR_EDITOR];
+
+/// Take a group off the preferences page it is on, if any, to go on
+/// another.
+pub(crate) fn take_off_page(group: &adw::PreferencesGroup) {
+    if let Some(page) = group
+        .ancestor(adw::PreferencesPage::static_type())
+        .and_downcast::<adw::PreferencesPage>()
+    {
+        page.remove(group);
+    }
+}
 use search::{scroll_to, SettingsSearch};
 use spelling::{rebuild_personal_words, SpellLangRows};
 use system::hide_edit_icon;
@@ -84,6 +98,8 @@ pub(crate) struct Preferences {
     /// Mirrors the "Accounts in the sidebar" switch, which the main menu
     /// can flip too.
     show_accounts: bool,
+    show_accounts_allowed: bool,
+    account_rail: bool,
     /// The icon rail's fold-up switches, kept whole so each toggle can hand
     /// the app the full set.
     rail_fold: crate::config::RailFold,
@@ -147,9 +163,6 @@ pub(crate) struct Preferences {
     /// The content header bar; hidden while the accounts editor subpage is
     /// open, whose own header takes over.
     host_header: Option<adw::HeaderBar>,
-    /// Settings → Sidebar's Contacts placement row, kept in step with the
-    /// same row in Settings → Contacts.
-    contacts_placement_row: Option<adw::ComboRow>,
     /// The OpenPGP page (#133), kept alive with the window.
     pgp_keys: Option<Controller<crate::ui::pgp_keys::PgpKeys>>,
     /// (name, address) per enabled account and alias, the rows of the
@@ -447,6 +460,8 @@ impl Component for Preferences {
             unified_chips: init.unified_chips,
             print_options: init.print_options,
             show_accounts: init.show_accounts,
+            show_accounts_allowed: init.show_accounts_allowed,
+            account_rail: init.account_rail,
             rail_fold: init.rail_fold,
             swipe_enabled: init.swipe_enabled,
             hover_actions: init.hover_actions,
@@ -464,7 +479,6 @@ impl Component for Preferences {
             split: None,
             accounts_sender: init.accounts_sender.clone(),
             host_header: None,
-            contacts_placement_row: None,
             pgp_keys: None,
             identities: init.identities.clone(),
             cloud: None,
@@ -693,6 +707,7 @@ impl Component for Preferences {
                 sender: accounts,
             } => self.on_set_accounts_panel(panel, accounts),
             PrefInput::ToggleShowAccounts(on) => self.on_toggle_show_accounts(on, sender),
+            PrefInput::ToggleAccountRail(on) => self.on_toggle_account_rail(on, sender),
             PrefInput::ToggleFocus(part, on) => self.on_toggle_focus(part, on, sender),
             PrefInput::SetFocusLayout(index) => {
                 self.focus.layout = choices::list_layout_at(index);
@@ -708,6 +723,12 @@ impl Component for Preferences {
             PrefInput::SetShowAccounts(on) => {
                 self.show_accounts = on;
             }
+            PrefInput::SetAccountRail(on) => {
+                self.account_rail = on;
+            }
+            PrefInput::SetShowAccountsAllowed(on) => {
+                self.show_accounts_allowed = on;
+            }
             PrefInput::ChangeSectionStyle(idx) => self.on_change_section_style(idx, sender),
             PrefInput::ChangeFilteredPlacement(idx) => {
                 let _ = sender.output(PrefOutput::SetFilteredPlacement(placement_from_index(idx)));
@@ -717,9 +738,6 @@ impl Component for Preferences {
             }
             PrefInput::ChangeFavoritesPlacement(idx) => {
                 let _ = sender.output(PrefOutput::SetFavoritesPlacement(placement_from_index(idx)));
-            }
-            PrefInput::ChangeContactsPlacement(idx) => {
-                self.on_change_contacts_placement(idx, sender)
             }
             PrefInput::ChangeStartView(idx) => self.on_change_start_view(idx, sender),
             PrefInput::ChangeFolderSort(idx) => self.on_change_folder_sort(idx, sender),

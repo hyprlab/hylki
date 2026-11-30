@@ -27,7 +27,6 @@ impl Preferences {
             &widgets.sidebar.filtered_placement_row,
             &widgets.sidebar.tags_placement_row,
             &widgets.sidebar.favorites_placement_row,
-            &widgets.sidebar.contacts_placement_row,
             &widgets.sidebar.start_view_row,
             &widgets.sidebar.folder_sort_row,
         ] {
@@ -282,18 +281,16 @@ impl Preferences {
             row.set_model(Some(&gtk::StringList::new(&[
                 i18n("Above the accounts").as_str(),
                 i18n("Below the accounts").as_str(),
-                i18n("Off").as_str(),
             ])));
             row.set_selected(placement_index(placement));
         }
-        widgets
-            .sidebar
-            .contacts_placement_row
-            .set_model(Some(&contacts_placement_model()));
-        widgets
-            .sidebar
-            .contacts_placement_row
-            .set_selected(contacts_placement_index(init.contacts_placement));
+        for (row, on) in [
+            (&widgets.sidebar.favorites_row, init.favorites_enabled),
+            (&widgets.sidebar.filters_row, init.filters_enabled),
+            (&widgets.sidebar.tags_row, init.tags_enabled),
+        ] {
+            row.set_active(on);
+        }
         widgets
             .sidebar
             .start_view_row
@@ -881,7 +878,7 @@ impl Preferences {
             .settings_open_row
             .set_model(Some(&gtk::StringList::new(&[
                 i18n("Settings").as_str(),
-                i18n("Mail Accounts").as_str(),
+                i18n("Accounts").as_str(),
             ])));
         widgets
             .appearance

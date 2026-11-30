@@ -206,18 +206,6 @@ impl ContactsPage {
         Flow::Continue(())
     }
 
-    pub(super) fn on_set_book_picker(
-        &mut self,
-        widgets: &mut ContactsPageWidgets,
-        on: bool,
-    ) -> Flow {
-        if self.book_picker != on {
-            self.book_picker = on;
-            self.sync_book_picker(widgets);
-        }
-        Flow::Continue(())
-    }
-
     pub(super) fn on_set_search_pinned(&mut self, on: bool) -> Flow {
         self.search_pinned = on;
         Flow::Continue(())
@@ -261,18 +249,6 @@ impl ContactsPage {
         suggestions: Vec<crate::contacts::Suggestion>,
     ) -> Flow {
         *self.suggestions.borrow_mut() = suggestions;
-        Flow::Continue(())
-    }
-
-    pub(super) fn on_pick_book(&mut self, sender: ComponentSender<Self>, n: u32) -> Flow {
-        let scope = match (n as usize)
-            .checked_sub(1)
-            .and_then(|i| self.filter_books.get(i))
-        {
-            Some((uid, _)) => ContactScope::Book(uid.clone()),
-            None => ContactScope::All,
-        };
-        sender.input(ContactsPageInput::SetScope(scope));
         Flow::Continue(())
     }
 

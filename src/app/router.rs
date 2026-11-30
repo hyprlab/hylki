@@ -76,7 +76,11 @@ impl AppModel {
             | AppMsg::NotifyCount(..)
             | AppMsg::ToggleNotifications
             | AppMsg::StatusBarShown(..)) => self.on_notifications(msg, sender),
-            msg @ (AppMsg::ShowCalendar | AppMsg::Calendar(..) | AppMsg::ToggleDayPanel) => {
+            msg @ (AppMsg::ShowCalendar
+            | AppMsg::Calendar(..)
+            | AppMsg::ToggleDayPanel
+            | AppMsg::DayPanelFloat(..)
+            | AppMsg::DayPanelDismissed) => {
                 self.on_calendar(msg, sender)
             }
             msg @ (AppMsg::ShowAttachments
@@ -457,11 +461,15 @@ impl AppModel {
             | PrefOutput::SetUnifiedChips(..)
             | PrefOutput::SetUnifiedKinds(..)
             | PrefOutput::SetShowAccounts(..)
+            | PrefOutput::SetAccountRail(..)
             | PrefOutput::SetSectionStyle(..)
             | PrefOutput::SetFilteredPlacement(..)
             | PrefOutput::SetTagsPlacement(..)
             | PrefOutput::SetFavoritesPlacement(..)
-            | PrefOutput::SetContactsPlacement(..)
+            | PrefOutput::SetFavoritesEnabled(..)
+            | PrefOutput::SetFiltersEnabled(..)
+            | PrefOutput::SetTagsEnabled(..)
+            | PrefOutput::SetContactsEnabled(..)
             | PrefOutput::SetStartView(..)
             | PrefOutput::SetChevronsLeft(..)
             | PrefOutput::SetAccountClickFolds(..)) => self.on_prefs_sidebar_pref(pref),

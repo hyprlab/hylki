@@ -21,6 +21,9 @@ use super::sections::{
 };
 use super::{config_file, default_on, is_zero, save_private_toml, write_private};
 
+mod upgrade;
+pub(super) use upgrade::{apply_new_defaults, LegacySwitches};
+
 /// A sort a view keeps for itself: `SortOrder`'s key, and whether a heading
 /// turned it the other way.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
@@ -599,6 +602,20 @@ pub(crate) struct PrivacyFile {
     /// section alone, for those who only ever work from it.
     #[serde(default = "default_on")]
     pub(crate) show_accounts: bool,
+    /// The account rail: a fixed strip of account circles beside the
+    /// sidebar, which then lists one account (or the unified views) at a
+    /// time. Attachments, Calendars and Contacts move to the strip. The
+    /// layout for everyone since it came (see `apply_new_defaults`).
+    #[serde(default)]
+    pub(crate) account_rail: bool,
+    /// Whether the account rail has been turned on once for a file from
+    /// before it. A new install starts with this set.
+    #[serde(default)]
+    pub(crate) account_rail_default_applied: bool,
+    /// The rail was turned on for an install that had the old layout, and
+    /// the window has yet to say how to go back to it.
+    #[serde(default)]
+    pub(crate) account_rail_notice: bool,
     /// How Filters, Tags, Favorites and Contacts are drawn wherever they sit.
     #[serde(default)]
     pub(crate) section_style: SectionStyle,
@@ -612,9 +629,26 @@ pub(crate) struct PrivacyFile {
     /// Where Favorites sit, the same choices.
     #[serde(default)]
     pub(crate) favorites_placement: SectionPlacement,
-    /// Where Contacts sits, the same choices or the footer.
+    /// Whether Favorites, Filters and Tags are in the sidebar (Settings →
+    /// Sidebar → Unified). Off was once a placement: a file from then is
+    /// switched off here, its placement back above the accounts (see
+    /// `apply_new_defaults`).
+    #[serde(default = "default_on")]
+    pub(crate) favorites_enabled: bool,
+    #[serde(default = "default_on")]
+    pub(crate) filters_enabled: bool,
+    #[serde(default = "default_on")]
+    pub(crate) tags_enabled: bool,
+    /// Where Contacts sat, once a choice: always the footer now (a button
+    /// of the sidebar's foot or the account rail's). Kept so a file from
+    /// when it could be Off is read as Contacts switched off.
     #[serde(default)]
     pub(crate) contacts_placement: SectionPlacement,
+    /// Whether Contacts is in the app at all (Settings → Contacts' switch).
+    /// Off was once a placement: a file from then is switched off here,
+    /// its placement back in the footer (see `apply_new_defaults`).
+    #[serde(default = "default_on")]
+    pub(crate) contacts_enabled: bool,
     /// Whether the footer, Contacts' default since 1.45, has been applied
     /// once to a file that placed it above the accounts without anyone
     /// choosing that. A new install starts with this set.
@@ -729,11 +763,18 @@ impl Default for PrivacyFile {
             unified_chips: UnifiedChips::default(),
             unified_kinds: UnifiedKinds::default(),
             show_accounts: true,
+            account_rail: true,
+            account_rail_default_applied: true,
+            account_rail_notice: false,
             section_style: SectionStyle::default(),
             filtered_placement: SectionPlacement::AboveAccounts,
             tags_placement: SectionPlacement::AboveAccounts,
             favorites_placement: SectionPlacement::AboveAccounts,
+            favorites_enabled: true,
+            filters_enabled: true,
+            tags_enabled: true,
             contacts_placement: SectionPlacement::Footer,
+            contacts_enabled: true,
             contacts_footer_default_applied: true,
             chevrons_left: default_chevrons_left(),
             account_click_folds: false,
@@ -903,73 +944,13 @@ pub(crate) fn load_privacy() -> PrivacyFile {
     file
 }
 
-/// The switches that once kept Filters, Tags, Favorites and Contacts in
-/// the unified section. That section no longer holds them: a file from
-/// then has them placed above the accounts where their switch was on, and
-/// off where it was off.
-#[derive(serde::Deserialize)]
-pub(super) struct LegacySwitches {
-    #[serde(default = "default_on")]
-    unified_filtered: bool,
-    #[serde(default = "default_on")]
-    unified_tags: bool,
-    #[serde(default = "default_on")]
-    unified_favorites: bool,
-    #[serde(default = "default_on")]
-    show_contacts: bool,
-}
-
-impl LegacySwitches {
-    /// Whether any placement moved.
-    pub(super) fn place(&self, file: &mut PrivacyFile) -> bool {
-        let mut moved = false;
-        for (at, on) in [
-            (&mut file.filtered_placement, self.unified_filtered),
-            (&mut file.tags_placement, self.unified_tags),
-            (&mut file.favorites_placement, self.unified_favorites),
-            (&mut file.contacts_placement, self.show_contacts),
-        ] {
-            if *at == SectionPlacement::AllInboxes {
-                *at = if on {
-                    SectionPlacement::AboveAccounts
-                } else {
-                    SectionPlacement::Off
-                };
-                moved = true;
-            }
-        }
-        moved
+/// The account rail's notice has been shown: it is not shown again.
+pub(crate) fn clear_account_rail_notice() {
+    let mut file = load_privacy();
+    if file.account_rail_notice {
+        file.account_rail_notice = false;
+        save_privacy(file);
     }
-}
-
-/// Bring a file from before a default changed up to it, once: every save
-/// writes every key, so an older install carries the old value without
-/// anyone having chosen it. Whether anything changed.
-pub(super) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
-    let mut changed = false;
-    // The inset card for a lone message became the default on 2026-08-31
-    // (#153).
-    if !file.single_card_default_applied {
-        file.single_card_default_applied = true;
-        file.single_message_card = true;
-        changed = true;
-    }
-    // Grouping the list by date, the default since 1.44 (#435).
-    if !file.date_groups_default_applied {
-        file.date_groups_default_applied = true;
-        file.list_group_by_date = true;
-        changed = true;
-    }
-    // Contacts back in the footer, the default since 1.45; switched off
-    // stays off.
-    if !file.contacts_footer_default_applied {
-        file.contacts_footer_default_applied = true;
-        if file.contacts_placement != SectionPlacement::Off {
-            file.contacts_placement = SectionPlacement::Footer;
-        }
-        changed = true;
-    }
-    changed
 }
 
 impl PrivacyFile {

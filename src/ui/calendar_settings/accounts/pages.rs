@@ -51,11 +51,11 @@ impl Accounts {
                     Origin::Contacts => {
                         let w = self.weak();
                         info_group(
-                            &i18n("Set up in Settings → Contacts"),
-                            &i18n("Its sign-in and its Calendars switch are there."),
+                            &i18n("Set up under Contacts"),
+                            &i18n("Its sign-in and its Calendars switch are on its page there."),
                             Some((
-                                i18n("Open Contacts"),
-                                Rc::new(move || with(&w, |a| (a.0.calls.show_page)("contacts"))),
+                                i18n("Back to Accounts"),
+                                Rc::new(move || with(&w, |a| a.close_editor())),
                             )),
                         )
                     }

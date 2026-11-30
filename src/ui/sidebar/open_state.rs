@@ -139,6 +139,9 @@ impl Sidebar {
     /// last set to there, else folded when "Fold up expanded items" covers
     /// it, else its saved state. In the full sidebar: its saved state.
     pub(super) fn row_shown_open(&self, row: UnifiedRow) -> bool {
+        if self.row_fixed_open(row) {
+            return true;
+        }
         if !self.rows_temporary() {
             return self.row_open(row);
         }
@@ -148,9 +151,19 @@ impl Sidebar {
         }
     }
 
+    /// Whether a row is always open, with no chevron: Contacts, while the
+    /// sidebar beside the account rail is its own.
+    pub(super) fn row_fixed_open(&self, row: UnifiedRow) -> bool {
+        row == UnifiedRow::Contacts && self.contacts_view
+    }
+
     /// Whether an account's section shows folded: the same rule, with the
     /// rail-only state in `rail_open_accounts`.
     pub(super) fn account_shown_folded(&self, section: &SectionData) -> bool {
+        // The account rail lists one account, all of it.
+        if self.account_rail {
+            return false;
+        }
         if !self.collapsed {
             return section.collapsed;
         }
@@ -213,6 +226,9 @@ impl Sidebar {
     /// Open or fold a unified row's list in place (a click on its chevron,
     /// a long press in the rail), and report the section states.
     pub(super) fn toggle_row(&mut self, row: UnifiedRow, sender: &ComponentSender<Self>) {
+        if self.row_fixed_open(row) {
+            return;
+        }
         let open = !self.row_shown_open(row);
         if self.rows_temporary() {
             // Opened or folded for the rail alone: the saved state is
@@ -288,7 +304,7 @@ impl Sidebar {
         if self.unified_tags_shown() && self.tags_placement == at {
             rows.push(UnifiedRow::Tags);
         }
-        if self.contacts_shown() && self.contacts_placement == at {
+        if self.contacts_placement == at {
             rows.push(UnifiedRow::Contacts);
         }
         rows
@@ -299,15 +315,10 @@ impl Sidebar {
         !self.favorite_folders.is_empty() && self.favorites_placement.shown()
     }
 
-    /// Whether Contacts is a row of the scrolling sidebar, its books
-    /// under it.
-    fn contacts_shown(&self) -> bool {
-        self.contacts_placement.shown()
-    }
-
-    /// Whether Contacts is a row of the pinned footer.
+    /// Whether Contacts is a row of the pinned footer: whenever it is
+    /// switched on, wherever else it is listed.
     pub(super) fn contacts_in_footer(&self) -> bool {
-        self.contacts_placement == crate::config::SectionPlacement::Footer
+        self.contacts_placement != crate::config::SectionPlacement::Off
     }
 
     pub(super) fn tags_open(&self, slot: Slot) -> bool {

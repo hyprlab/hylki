@@ -18,6 +18,7 @@ impl Sidebar {
             show_unified,
             unified_kinds,
             show_accounts,
+            account_rail,
             unified_chips,
             chevrons_left,
             account_click_folds,
@@ -83,6 +84,20 @@ impl Sidebar {
         self.smart_folders = smart_folders;
         self.unified_kinds = unified_kinds;
         self.show_accounts = show_accounts;
+        if self.account_rail != account_rail {
+            // Picked afresh each time the rail comes up.
+            self.rail_pending = None;
+            self.rail_last.clear();
+        }
+        self.account_rail = account_rail;
+        // Contacts', the calendar's and the gallery's own sidebars are the
+        // rail's: the layout switched with one open, the sidebar follows.
+        self.contacts_view =
+            account_rail && self.selected.is_contacts() && self.contacts_in_footer();
+        let panel = [Sel::Calendar, Sel::Attachments]
+            .into_iter()
+            .find(|sel| self.selected == *sel && self.panel_of(sel).is_some());
+        self.set_panel_shown(panel.filter(|_| account_rail));
         self.fill_filtered_rows();
         self.settle_selection();
         self.rebuild(widgets, &sender);
@@ -166,14 +181,11 @@ impl Sidebar {
         if self.selected == Sel::UnifiedTags && !self.unified_tags_shown() {
             self.selected = Sel::None;
         }
-        // Contacts placed off takes its selection with it; in the
-        // footer, its one row is every scope.
-        if matches!(self.selected, Sel::Contacts | Sel::ContactScope(_)) {
-            if self.contacts_placement == crate::config::SectionPlacement::Off {
-                self.selected = Sel::None;
-            } else if self.contacts_in_footer() {
-                self.selected = Sel::Contacts;
-            }
+        // Contacts switched off takes its selection with it.
+        if self.selected.is_contacts()
+            && self.contacts_placement == crate::config::SectionPlacement::Off
+        {
+            self.selected = Sel::None;
         }
         // A folder picked in a switched-off row's account list is
         // still the open folder: carry the highlight to the
@@ -243,7 +255,6 @@ impl Sidebar {
         // itself (a book's New Contact opens that book).
         if matches!(self.selected, Sel::Contacts | Sel::ContactScope(_)) {
             self.selected = match &tree.scope {
-                _ if self.contacts_in_footer() => Sel::Contacts,
                 crate::ui::contacts_page::ContactScope::All => Sel::Contacts,
                 scope => Sel::ContactScope(scope.clone()),
             };
@@ -402,6 +413,7 @@ impl Sidebar {
                 label.set_visible(self.account_shown_folded(section) && n > 0);
             }
         }
+        self.update_rail_badges(&folders, unified);
         self.unified_unread = unified;
         self.restyle_seen();
         // Persist the fresh counts into `sections` as well. Otherwise the

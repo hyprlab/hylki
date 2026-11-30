@@ -325,8 +325,9 @@ pub(super) fn thumbnail_spinner() -> gtk::Spinner {
     spinner
 }
 
-/// Width thumbnails render at — soft would do, but sharp is cheap at 360px.
-const THUMB_RENDER_WIDTH: f64 = 360.0;
+/// Width thumbnails render at: sharp in a grid of one to a row on a usual
+/// window, still cheap to cache.
+const THUMB_RENDER_WIDTH: f64 = 720.0;
 /// Width the lightbox renders a PDF page at: sharp on a large window without
 /// tripping the decoder's pixel ceiling (A4 portrait at 1600 ≈ 3.6M pixels).
 const PREVIEW_RENDER_WIDTH: f64 = 1600.0;

@@ -157,11 +157,17 @@ pub(crate) struct PrefInit {
     pub(crate) unified_chips: crate::config::UnifiedChips,
     pub(crate) unified_kinds: crate::config::UnifiedKinds,
     pub(crate) show_accounts: bool,
+    /// Whether the accounts can be hidden (see `SetShowAccountsAllowed`).
+    pub(crate) show_accounts_allowed: bool,
+    pub(crate) account_rail: bool,
     pub(crate) section_style: crate::config::SectionStyle,
     pub(crate) filtered_placement: crate::config::SectionPlacement,
     pub(crate) tags_placement: crate::config::SectionPlacement,
     pub(crate) favorites_placement: crate::config::SectionPlacement,
-    pub(crate) contacts_placement: crate::config::SectionPlacement,
+    pub(crate) favorites_enabled: bool,
+    pub(crate) filters_enabled: bool,
+    pub(crate) tags_enabled: bool,
+    pub(crate) contacts_enabled: bool,
     pub(crate) chevrons_left: bool,
     pub(crate) account_click_folds: bool,
     pub(crate) start_view: crate::config::StartView,
@@ -327,6 +333,7 @@ pub(crate) enum PrefInput {
     ToggleUnifiedTrash(bool),
     ToggleUnifiedSnoozed(bool),
     ToggleShowAccounts(bool),
+    ToggleAccountRail(bool),
     /// One of Focus Mode's switches.
     ToggleFocus(crate::config::FocusPart, bool),
     /// Focus Mode's list layout, by its row in the combo.
@@ -337,6 +344,11 @@ pub(crate) enum PrefInput {
     SetFocusMode(crate::config::FocusMode),
     /// The main menu flipped "Show Accounts": the switch follows.
     SetShowAccounts(bool),
+    /// The main menu flipped "Account Rail": the switch follows.
+    SetAccountRail(bool),
+    /// Whether the accounts can be hidden: only with a unified section to
+    /// work from (more than one account, a unified row on).
+    SetShowAccountsAllowed(bool),
     ChangeChevronSide(u32),
     ChangeStartView(u32),
     ChangeFolderSort(u32),
@@ -344,7 +356,6 @@ pub(crate) enum PrefInput {
     ChangeFilteredPlacement(u32),
     ChangeTagsPlacement(u32),
     ChangeFavoritesPlacement(u32),
-    ChangeContactsPlacement(u32),
     /// A reader toolbar chip was dropped: `key` names the button, `side`
     /// the zone (None = not shown), `index` its place in that zone.
     ToolbarDrop {
@@ -542,6 +553,7 @@ pub(crate) enum PrefOutput {
     SetPrintOptions(crate::config::PrintOptions),
     SetUnifiedKinds(crate::config::UnifiedKinds),
     SetShowAccounts(bool),
+    SetAccountRail(bool),
     SetChevronsLeft(bool),
     SetAccountClickFolds(bool),
     SetStartView(crate::config::StartView),
@@ -550,7 +562,13 @@ pub(crate) enum PrefOutput {
     SetFilteredPlacement(crate::config::SectionPlacement),
     SetTagsPlacement(crate::config::SectionPlacement),
     SetFavoritesPlacement(crate::config::SectionPlacement),
-    SetContactsPlacement(crate::config::SectionPlacement),
+    /// Settings → Sidebar → Unified's switches for Favorites, Filters and
+    /// Tags, on or off.
+    SetFavoritesEnabled(bool),
+    SetFiltersEnabled(bool),
+    SetTagsEnabled(bool),
+    /// Settings → Contacts' switch, on or off.
+    SetContactsEnabled(bool),
     SetConsoleMode(bool),
     SetStatusBarTop(bool),
     SetReadMark(crate::config::ReadMark),

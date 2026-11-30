@@ -65,6 +65,20 @@ msgstr ""
 msgid "About"
 msgstr ""
 
+msgid "A New Sidebar Layout"
+msgstr ""
+
+msgid ""
+"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
+"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+msgstr ""
+
+msgid "Use Old Layout"
+msgstr ""
+
+msgid "Keep New Layout"
+msgstr ""
+
 msgid "Could Not Save Your Password"
 msgstr ""
 
@@ -233,6 +247,21 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
+msgid "Layout"
+msgstr ""
+
+msgid "Print Preview…"
+msgstr ""
+
+msgid "Print Message…"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Account Rail"
+msgstr ""
+
 msgid "Show Accounts"
 msgstr ""
 
@@ -245,22 +274,13 @@ msgstr ""
 msgid "Reading Pane"
 msgstr ""
 
-msgid "Focus Mode"
-msgstr ""
-
 msgid "Day Panel"
 msgstr ""
 
+msgid "Focus Mode"
+msgstr ""
+
 msgid "Fullscreen"
-msgstr ""
-
-msgid "Print Preview…"
-msgstr ""
-
-msgid "Print Message…"
-msgstr ""
-
-msgid "Quit"
 msgstr ""
 
 msgid "Use Template"
@@ -3191,6 +3211,9 @@ msgstr ""
 msgid "The preview each message has in the list"
 msgstr ""
 
+msgid "Accounts"
+msgstr ""
+
 msgid "Save All Attachments"
 msgstr ""
 
@@ -3308,6 +3331,9 @@ msgid "Type"
 msgstr ""
 
 msgid "Folders to pull from"
+msgstr ""
+
+msgid "Search Attachments"
 msgstr ""
 
 msgid "File"
@@ -4015,6 +4041,20 @@ msgstr ""
 msgid "Add Calendar"
 msgstr ""
 
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
 msgid "New Calendar…"
 msgstr ""
 
@@ -4025,20 +4065,6 @@ msgid "Import Events…"
 msgstr ""
 
 msgid "Add CalDAV Account…"
-msgstr ""
-
-msgid "Subscriptions"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Read-only"
 msgstr ""
 
 msgid "Show Only This Calendar"
@@ -5071,6 +5097,9 @@ msgstr ""
 msgid "LDAP Directory"
 msgstr ""
 
+msgid "Off removes it from the sidebar."
+msgstr ""
+
 msgid "Look again for address books"
 msgstr ""
 
@@ -5105,15 +5134,6 @@ msgid "Show the Reply-To sender"
 msgstr ""
 
 msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Layout"
-msgstr ""
-
-msgid "Contacts placement"
-msgstr ""
-
-msgid "“In the footer” cannot be folded."
 msgstr ""
 
 msgid "Keep the search field open"
@@ -5160,9 +5180,6 @@ msgid ""
 msgstr ""
 
 msgid "Use Its Own Name"
-msgstr ""
-
-msgid "All Address Books"
 msgstr ""
 
 msgid "Move Contact?"
@@ -5387,6 +5404,9 @@ msgstr ""
 msgid "Not in a Group"
 msgstr ""
 
+msgid "Search contacts (Ctrl+F)"
+msgstr ""
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -5462,9 +5482,6 @@ msgstr ""
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
-msgstr ""
-
-msgid "Search contacts (Ctrl+F)"
 msgstr ""
 
 msgid "Edit contact"
@@ -6478,15 +6495,6 @@ msgstr ""
 msgid "Every 30 minutes"
 msgstr ""
 
-msgid "In the footer"
-msgstr ""
-
-msgid "Above the accounts"
-msgstr ""
-
-msgid "Below the accounts"
-msgstr ""
-
 #. GNOME Settings' own names for its alert sounds.
 msgid "Click"
 msgstr ""
@@ -6684,6 +6692,12 @@ msgid "Unified style"
 msgstr ""
 
 msgid "Tree style"
+msgstr ""
+
+msgid "Above the accounts"
+msgstr ""
+
+msgid "Below the accounts"
 msgstr ""
 
 msgid "All Inboxes"
@@ -7257,15 +7271,30 @@ msgstr ""
 msgid "Encrypt"
 msgstr ""
 
-msgid "Open at startup"
+msgid "Account rail"
 msgstr ""
 
-msgid "Accounts in the sidebar"
+msgid "Show accounts"
 msgstr ""
 
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
+msgstr ""
+
+msgid "Open at startup"
+msgstr ""
+
+msgid "Remember the sidebar layout"
+msgstr ""
+
+msgid "Off starts every launch folded up."
+msgstr ""
+
+msgid "Hovering either rail floats the full sidebar out."
+msgstr ""
+
+msgid "In the account rail and the icon rail. The count stays in the tooltip."
 msgstr ""
 
 msgid "Folder order"
@@ -7280,34 +7309,16 @@ msgstr ""
 msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
 
-msgid "Show Attachments Browser"
+msgid "Show message totals"
 msgstr ""
 
-msgid "Every account’s attachments in one place."
-msgstr ""
-
-msgid "Hovering the icon rail floats the full sidebar out."
-msgstr ""
-
-msgid "Remember the sidebar layout"
-msgstr ""
-
-msgid "Off starts every launch folded up."
-msgstr ""
-
-msgid "Remember icon rail state"
+msgid "Beside each folder's unread count."
 msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr ""
 
 msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Show message totals"
-msgstr ""
-
-msgid "Beside each folder's unread count."
 msgstr ""
 
 msgid "Shown only with more than one account."
@@ -7322,25 +7333,37 @@ msgstr ""
 msgid "Section style"
 msgstr ""
 
+msgid "Favorites placement"
+msgstr ""
+
 msgid "Filters placement"
 msgstr ""
 
 msgid "Tags placement"
 msgstr ""
 
-msgid "Favorites placement"
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
 msgstr ""
 
 msgid "Icon rail"
 msgstr ""
 
-msgid "The count stays in the tooltip."
+msgid "Not used while the account rail is on."
+msgstr ""
+
+msgid "Remember icon rail state"
 msgstr ""
 
 msgid "Fold up expanded items"
 msgstr ""
 
 msgid "The items below start folded up in the rail. Long-press to open one."
+msgstr ""
+
+msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""
@@ -7403,16 +7426,17 @@ msgstr ""
 msgid "No Results"
 msgstr ""
 
-#. Translators: words the settings search finds the Contacts page by,
-#. separated by spaces; keep "CardDAV" and "LDAP".
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
 msgid ""
-"calendar calendars week working hours events alert reminders declined CalDAV "
-"iCloud Nextcloud Fastmail Yahoo"
+"mail contacts calendars address books CardDAV CalDAV LDAP directory "
+"directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
 
-msgid ""
-"address books CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
 msgstr ""
 
 msgid "System language ({language})"
@@ -8597,10 +8621,13 @@ msgstr ""
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 
-msgid "Set up in Settings → Contacts"
+msgid "Set up under Contacts"
 msgstr ""
 
-msgid "Its sign-in and its Calendars switch are there."
+msgid "Its sign-in and its Calendars switch are on its page there."
+msgstr ""
+
+msgid "Back to Accounts"
 msgstr ""
 
 msgid "Set up in Evolution"
@@ -8629,9 +8656,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "CalDAV Server"
-msgstr ""
-
-msgid "Accounts"
 msgstr ""
 
 msgid "Look again for calendars"

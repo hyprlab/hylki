@@ -17,6 +17,13 @@ impl Preferences {
         }
     }
 
+    pub(super) fn on_toggle_account_rail(&mut self, on: bool, sender: ComponentSender<Self>) {
+        if self.account_rail != on {
+            self.account_rail = on;
+            let _ = sender.output(PrefOutput::SetAccountRail(on));
+        }
+    }
+
     pub(super) fn on_toggle_focus(
         &mut self,
         part: crate::config::FocusPart,
@@ -32,14 +39,6 @@ impl Preferences {
     pub(super) fn on_change_section_style(&mut self, idx: u32, sender: ComponentSender<Self>) {
         let style = section_style_at(idx);
         let _ = sender.output(PrefOutput::SetSectionStyle(style));
-    }
-
-    pub(super) fn on_change_contacts_placement(&mut self, idx: u32, sender: ComponentSender<Self>) {
-        let placement = contacts_placement_from_index(idx);
-        if let Some(c) = &self.contacts {
-            c.emit(crate::ui::contact_sources::ContactSourcesInput::SetPlacement(placement));
-        }
-        let _ = sender.output(PrefOutput::SetContactsPlacement(placement));
     }
 
     pub(super) fn on_change_start_view(&mut self, idx: u32, sender: ComponentSender<Self>) {

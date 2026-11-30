@@ -146,9 +146,9 @@ fn privacy_toml() {
 /// Where `PrivacyFile::default()` (a new install) and an empty file (an
 /// upgrade from before every key) differ: the flags that record a default
 /// already applied, the section placements that `LegacySwitches` decides
-/// for an old file, and what is for a new install only (the toolbar's folded
-/// right group, single-key shortcuts, the Automatic list layout, the hover
-/// actions). The two default sets must keep exactly this difference.
+/// for an old file, and what is for a new install only (the account rail,
+/// the toolbar's folded right group, single-key shortcuts, the Automatic
+/// list layout, the hover actions). The two default sets must keep exactly this difference.
 #[test]
 fn privacy_defaults_differ_only_in_the_applied_flags() {
     let fresh = toml::Table::try_from(PrivacyFile::default()).unwrap();
@@ -362,7 +362,7 @@ drawer_height = 300
 drawer_list_view = true
 drawer_sort_desc = true
 gallery_table_view = true
-gallery_thumb_width = 200
+gallery_columns = 3
 gallery_sort = 3
 gallery_archive = false
 gallery_other = false

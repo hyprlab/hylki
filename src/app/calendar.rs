@@ -83,10 +83,16 @@ impl AppModel {
         }
     }
 
-    /// Whether the day panel is on screen: wanted, the calendar switched
-    /// on, the calendar itself not showing, and room for it beside the mail.
+    /// Whether the day panel is on screen: the calendar switched on, the
+    /// calendar itself not showing, not the phone layout, and asked for:
+    /// by the setting where it docks, for now where it floats.
     pub(super) fn day_panel_shown(&self) -> bool {
-        self.day_panel && self.show_calendar && !self.showing_calendar && !self.phone.on
+        let wanted = if self.day_panel_float {
+            self.day_panel_peek
+        } else {
+            self.day_panel
+        };
+        wanted && self.show_calendar && !self.showing_calendar && !self.phone.on
     }
 
     /// Show the calendar in place of the mail panes.
@@ -97,6 +103,7 @@ impl AppModel {
         self.leave_gallery();
         self.showing_contacts = false;
         self.showing_calendar = true;
+        self.day_panel_peek = false;
         let (me, organizer) = identities(self.effective_config());
         self.calendar_page.emit(CalendarInput::Identities {
             me,
@@ -141,12 +148,36 @@ impl AppModel {
                 if !self.show_calendar {
                     return;
                 }
-                self.day_panel = !self.day_panel;
-                let mut p = crate::calendar::prefs::CalendarPrefs::load();
-                p.day_panel = self.day_panel;
-                p.save();
+                if self.day_panel_float {
+                    self.day_panel_peek = !self.day_panel_peek;
+                } else {
+                    self.day_panel = !self.day_panel;
+                    let mut p = crate::calendar::prefs::CalendarPrefs::load();
+                    p.day_panel = self.day_panel;
+                    p.save();
+                }
                 if self.day_panel_shown() {
                     self.calendar_page.emit(CalendarInput::PanelShown);
+                }
+                return;
+            }
+            AppMsg::DayPanelFloat(float) => {
+                if self.day_panel_float != float {
+                    let was = self.day_panel_shown();
+                    self.day_panel_float = float;
+                    // A narrowed window puts the docked panel away, and a
+                    // widened one gives the setting back, as the sidebar
+                    // goes to its rail and back.
+                    self.day_panel_peek = false;
+                    if self.day_panel_shown() && !was {
+                        self.calendar_page.emit(CalendarInput::PanelShown);
+                    }
+                }
+                return;
+            }
+            AppMsg::DayPanelDismissed => {
+                if self.day_panel_float {
+                    self.day_panel_peek = false;
                 }
                 return;
             }

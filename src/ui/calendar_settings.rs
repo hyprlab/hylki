@@ -53,20 +53,18 @@ pub(crate) struct Hooks {
     pub(crate) accounts_changed: Box<dyn Fn()>,
     /// The calendars hidden now, saved.
     pub(crate) hidden: Box<dyn Fn(Vec<String>)>,
-    /// Show another category of Settings, by its ID.
-    pub(crate) show_page: Box<dyn Fn(&str)>,
 }
 
-/// The page, and its accounts' handle. `on` is whether the calendar is
+/// The page, its accounts' handle and the calendar's switch (Settings →
+/// Sidebar → Footer shows it too). `on` is whether the calendar is
 /// switched on.
-pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts) {
+pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::SwitchRow) {
     let Hooks {
         switched,
         changed,
         page_open,
         accounts_changed,
         hidden,
-        show_page,
     } = hooks;
     let changed: Rc<dyn Fn(CalendarPrefs)> = Rc::from(changed);
     let page = adw::PreferencesPage::new();
@@ -85,7 +83,6 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts) {
             page_open,
             changed: accounts_changed,
             hidden,
-            show_page,
         },
     );
     page.add(&servers);
@@ -302,5 +299,5 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts) {
         }
         switched(r.is_active());
     });
-    (root.upcast(), handle)
+    (root.upcast(), handle, enabled)
 }

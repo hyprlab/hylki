@@ -1,0 +1,157 @@
+//! The account rail (Settings → Sidebar, main menu → Layout): a fixed strip
+//! of account circles beside the sidebar, which then lists one account, or
+//! the unified views, at a time.
+
+use adw::prelude::*;
+use relm4::prelude::*;
+
+use crate::i18n::i18n;
+use crate::ui::preferences::{PrefInput, PrefOutput};
+
+use super::model::AppModel;
+use super::msg::AppMsg;
+use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
+
+/// The expanded sidebar's floor and ceiling without the rail.
+pub(super) const SIDEBAR_MIN_WIDTH: f64 = 180.0;
+pub(super) const SIDEBAR_MAX_WIDTH: f64 = 280.0;
+
+/// The header's column over the account rail (see
+/// `set_sidebar_header_compact`): a rail-wide box for Refresh, then the
+/// rail's dividing line.
+pub(super) fn rail_head() -> gtk::Box {
+    let head = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    head.add_css_class("account-rail-head");
+    let column = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    column.set_size_request(crate::ui::sidebar::ACCOUNT_RAIL_WIDTH, -1);
+    column.set_hexpand(false);
+    head.append(&column);
+    let line = gtk::Separator::new(gtk::Orientation::Vertical);
+    line.add_css_class("account-rail-sep");
+    head.append(&line);
+    head
+}
+
+impl AppModel {
+    /// Whether the rail is drawn: the setting, except in Focus Mode, which
+    /// decides its own layout.
+    pub(super) fn account_rail_now(&self) -> bool {
+        self.account_rail && !self.focus.enabled
+    }
+
+    /// The expanded sidebar's floor and ceiling. The rail takes its width
+    /// on top of them, so the folders keep the room they had.
+    pub(super) fn sidebar_width_bounds(&self) -> (f64, f64) {
+        let extra = if self.account_rail_now() {
+            f64::from(crate::ui::sidebar::ACCOUNT_RAIL_WIDTH)
+        } else {
+            0.0
+        };
+        (SIDEBAR_MIN_WIDTH + extra, SIDEBAR_MAX_WIDTH + extra)
+    }
+
+    /// Size the docked sidebar, collapsed or not, and the floating one for
+    /// the rail.
+    pub(super) fn apply_sidebar_widths(&self) {
+        let (min, max) = self.sidebar_width_bounds();
+        if let Some(peek) = &self.peek_split {
+            peek.set_min_sidebar_width(max);
+            peek.set_max_sidebar_width(max);
+        }
+        let (min, max) = if self.rail_active {
+            (SIDEBAR_RAIL_WIDTH, SIDEBAR_RAIL_WIDTH)
+        } else {
+            (min, max)
+        };
+        if let Some(split) = &self.sidebar_split {
+            split.set_min_sidebar_width(min);
+            split.set_max_sidebar_width(max);
+        }
+    }
+
+    /// The setting changed, in Settings or the main menu.
+    pub(super) fn on_account_rail_pref(&mut self, on: bool) {
+        if pref!(self.account_rail = on) {
+            self.apply_sidebar_widths();
+            self.compact_sidebar_header(self.rail_active);
+            self.rebuild_sidebar();
+        }
+        // Both places that offer the switch stay in step.
+        if self
+            .account_rail_action
+            .state()
+            .and_then(|v| v.get::<bool>())
+            != Some(on)
+        {
+            self.account_rail_action.set_state(&on.to_variant());
+        }
+        if let Some(p) = &self.prefs {
+            p.emit(PrefInput::SetAccountRail(on));
+        }
+    }
+
+    /// The first launch after the account rail became the layout, for an
+    /// install that had the old one: say what changed and how to go back,
+    /// once, a moment after the window is up. Going back is one button.
+    #[allow(deprecated)] // adw::MessageDialog, see `ui::dialog`
+    pub(super) fn offer_account_rail_notice(&self, sender: &ComponentSender<Self>) {
+        if !crate::config::load_privacy().account_rail_notice || self.effective_config().is_empty()
+        {
+            return;
+        }
+        crate::config::clear_account_rail_notice();
+        let window = self.window.clone();
+        let s = sender.clone();
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(1500), move || {
+            let dialog = crate::ui::dialog::message_dialog(
+                Some(&window),
+                Some(&i18n("A New Sidebar Layout")),
+                Some(&i18n(
+                    "Accounts now appear in a strip beside the sidebar. You can toggle layouts in Main Menu → Layout → Account Rail, and in Settings → Sidebar.",
+                )),
+            );
+            dialog.add_response("old", &i18n("Use Old Layout"));
+            dialog.add_response("keep", &i18n("Keep New Layout"));
+            dialog.set_response_appearance("keep", adw::ResponseAppearance::Suggested);
+            dialog.set_default_response(Some("keep"));
+            dialog.set_close_response("keep");
+            dialog.connect_response(None, move |_, response| {
+                if response == "old" {
+                    s.input(AppMsg::Pref(PrefOutput::SetAccountRail(false)));
+                }
+            });
+            dialog.present();
+        });
+    }
+
+    /// Whether the accounts can be hidden (Show Accounts): only with a
+    /// unified section to work from.
+    pub(super) fn show_accounts_allowed(&self) -> bool {
+        self.has_unified_section()
+    }
+
+    /// Whether the sidebar has a unified section: more than one account,
+    /// and a unified row switched on.
+    pub(super) fn has_unified_section(&self) -> bool {
+        self.multi_account()
+            && (self.show_unified_pref || !self.unified_kinds_listed().listed().is_empty())
+    }
+
+    /// Whether the accounts are shown: the setting, unless hiding them
+    /// would leave nothing to work from.
+    pub(super) fn show_accounts_now(&self) -> bool {
+        self.show_accounts || !self.show_accounts_allowed()
+    }
+
+    /// Grey Show Accounts out, in the main menu and Settings, while the
+    /// accounts cannot be hidden.
+    pub(super) fn sync_show_accounts_allowed(&self) {
+        let allowed = self.show_accounts_allowed();
+        if self.show_accounts_action.is_enabled() != allowed {
+            self.show_accounts_action.set_enabled(allowed);
+        }
+        if let Some(p) = &self.prefs {
+            p.emit(PrefInput::SetShowAccountsAllowed(allowed));
+        }
+    }
+}

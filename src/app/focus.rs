@@ -4,7 +4,6 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::config;
-use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
@@ -64,14 +63,16 @@ impl AppModel {
             self.message_list
                 .emit(MessageListInput::SetPillsBelow(self.list_pills_below_now()));
             self.sidebars_emit(SidebarInput::SetAttachmentsRow(self.attachments_row_now()));
-            self.contacts_page.emit(ContactsPageInput::SetBookPicker(
-                !self.contacts_placement_now().shown(),
-            ));
             let rail_moved = self.rail_wanted() != rail_before;
             if rail_moved || self.sidebar_shape() != shape_before {
                 // The dots (or counts) are drawn with the rows, so the
                 // sidebar is rebuilt before it folds.
                 self.rebuild_sidebar();
+            }
+            if prev.enabled != focus.enabled {
+                // The account rail stands down in Focus Mode.
+                self.apply_sidebar_widths();
+                self.compact_sidebar_header(self.rail_active);
             }
             if rail_moved {
                 self.sync_rail();
