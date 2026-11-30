@@ -70,6 +70,11 @@
   Attachments is open, and the search buttons of Attachments, the calendar
   and Contacts on their headings, as the docked sidebar does.
 
+- **Fixed: the collapsed sidebar was narrower than the account rail at a
+  text scale under 1.0**, cutting off the strip's circles. The sidebar's
+  widths are now measured in pixels: collapsed, it is always the strip's
+  64px, and expanded, the folders' share still follows the text size.
+
 - **Fixed: no folders on servers that send attributes such as
   `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
   `\Archive` and failed the whole folder list ("Could not list folders"),

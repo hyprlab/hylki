@@ -146,7 +146,8 @@ impl AppModel {
         // Where the split's own sizing settles once the animation hands
         // back to it: a fifth of the window, within the bounds.
         let (min, max) = self.sidebar_width_bounds();
-        let expanded = (0.2 * self.window.width() as f64).clamp(min.max(220.0), max);
+        let floor = 220.0 * super::account_rail::text_factor();
+        let expanded = (0.2 * self.window.width() as f64).clamp(min.max(floor).min(max), max);
         let to = if collapsing {
             SIDEBAR_RAIL_WIDTH
         } else {
@@ -285,6 +286,9 @@ impl AppModel {
 
             AppMsg::ToggleSidebar => self.toggle_sidebar(),
 
+            // The expanded widths follow the text; the rail's does not.
+            AppMsg::TextScaleChanged => self.apply_sidebar_widths(),
+
             AppMsg::SidebarPeekDismissed => {
                 tracing::info!("peek: dismissed (peek={})", self.sidebar_peek);
                 if self.sidebar_peek {
@@ -413,6 +417,12 @@ impl AppModel {
                 }
             });
             rail.add_controller(motion);
+        }
+        if let Some(settings) = gtk::Settings::default() {
+            let s = sender.input_sender().clone();
+            settings.connect_gtk_xft_dpi_notify(move |_| {
+                let _ = s.send(AppMsg::TextScaleChanged);
+            });
         }
     }
 }

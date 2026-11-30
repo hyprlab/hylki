@@ -234,6 +234,9 @@ pub(crate) enum AppMsg {
     /// The narrow-window breakpoint applied/unapplied — collapse the sidebar to
     /// its icon rail (and restore it) without touching the user's preference.
     AutoRail(bool),
+    /// The text size changed, here or on the desktop: the expanded
+    /// sidebar's widths follow it.
+    TextScaleChanged,
     /// The window passed a breakpoint: the rail's, or the phone layout's.
     WindowShape,
     /// The phone layout (#728) goes to the reader's page or back to the list.
