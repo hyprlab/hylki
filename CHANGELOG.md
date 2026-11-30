@@ -80,6 +80,11 @@
   that fills the width. PDF thumbnails render at twice the width so a large
   one stays sharp.
 
+- **Changed: a new-mail notification for several messages shows the
+  newest sender's face** (#693), the sender its text names, in place of the
+  app's icon. Mail waiting when Hylki starts is announced this way, so those
+  notifications had no face.
+
 - **Fixed: the gallery's Folders popover clipped its list's corners as it
   scrolled.**
 

@@ -145,10 +145,11 @@ pub(crate) fn new_mail(
         POSTED.with(|p| p.borrow_mut().insert(account_id, (folder_id, message_id)));
         sound_for_new_mail();
     };
-    // The sender's face (#693), only beside the sender's name: hidden
-    // content hides who wrote, and on a summary of several messages one face
-    // would say they all came from one person.
-    if show_content && others == 0 {
+    // The sender's face (#693), beside the sender's name: hidden content
+    // hides who wrote. A summary of several messages names its newest
+    // sender, so it wears that sender's face: mail waiting at startup comes
+    // as summaries, and was left faceless while the list showed faces.
+    if show_content {
         crate::desktop::notify_face::with_face(from_addr, post);
     } else {
         post(None);
