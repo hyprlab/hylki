@@ -19,7 +19,7 @@
   width, in place of 80px, with the account rail or without it.
 
 - **Changed: the sidebar keeps one width** as the window is resized, the
-  300px with the account rail and 236px without it, in place of a fifth
+  320px with the account rail and 256px without it, in place of a fifth
   of the window's.
   Below the width that leaves the list and the reader their room beside
   it, the sidebar goes to its rail, as it did below 1094px.

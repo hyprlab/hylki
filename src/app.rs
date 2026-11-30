@@ -226,8 +226,8 @@ impl SimpleComponent for AppModel {
                     // Pixels, as the account rail's strip is (see
                     // `AppModel::sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
-                    set_min_sidebar_width: 236.0,
-                    set_max_sidebar_width: 236.0,
+                    set_min_sidebar_width: 256.0,
+                    set_max_sidebar_width: 256.0,
                     // No edge-swipe to open: it would fight the message
                     // list's own swipe actions.
                     set_enable_show_gesture: false,
@@ -281,8 +281,8 @@ impl SimpleComponent for AppModel {
                     // width at any text size. One width, whatever the
                     // window's (see `sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
-                    set_min_sidebar_width: 236.0,
-                    set_max_sidebar_width: 236.0,
+                    set_min_sidebar_width: 256.0,
+                    set_max_sidebar_width: 256.0,
 
                     #[wrap(Some)]
                     set_sidebar = &adw::ToolbarView {
