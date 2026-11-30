@@ -533,6 +533,7 @@ impl Component for Sidebar {
         };
 
         let widgets = view_output!();
+        picks::watch_user_input(&root);
         model.freeze_frame = Some(widgets.freeze_frame.clone());
         widgets
             .body_overlay

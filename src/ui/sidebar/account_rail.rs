@@ -376,8 +376,8 @@ impl Sidebar {
         list.append(&row);
         let s = sender.clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if !quiet.get() && row.is_some() {
+        list.connect_row_selected(move |list, row| {
+            if !quiet.get() && !super::picks::stray_focus(list, row) && row.is_some() {
                 s.input(SidebarInput::OutboxRowSelected);
             }
         });

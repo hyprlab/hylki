@@ -653,8 +653,8 @@ impl Sidebar {
             let calendar_row = self.calendar_row.clone();
             let contacts_row = self.contacts_row.clone();
             let quiet = self.quiet.clone();
-            list.connect_row_selected(move |_, row| {
-                if quiet.get() {
+            list.connect_row_selected(move |list, row| {
+                if quiet.get() || super::picks::stray_focus(list, row) {
                     return;
                 }
                 let Some(row) = row else { return };
@@ -712,8 +712,8 @@ impl Sidebar {
 
             let s = sender.clone();
             let quiet = self.quiet.clone();
-            list.connect_row_selected(move |_, row| {
-                if quiet.get() {
+            list.connect_row_selected(move |list, row| {
+                if quiet.get() || super::picks::stray_focus(list, row) {
                     return;
                 }
                 if row.is_some() {

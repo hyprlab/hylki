@@ -725,8 +725,8 @@ impl Sidebar {
         let id = section.account.id;
         let s = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        list.connect_row_selected(move |list, row| {
+            if quiet.get() || super::picks::stray_focus(list, row) {
                 return;
             }
             if let Some(row) = row {

@@ -75,6 +75,12 @@
   widths are now measured in pixels: collapsed, it is always the strip's
   64px, and expanded, the folders' share still follows the text size.
 
+- **Fixed: snapping the window to half the screen opened Attachments.**
+  Narrowing the window hid the widget that had the keyboard focus, GTK
+  moved the focus on to the rail's Attachments button, and a sidebar list
+  took a row getting the focus for a click. The sidebar's lists now open a
+  view only for a click, a touch, a key or the app's own choice.
+
 - **Fixed: no folders on servers that send attributes such as
   `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
   `\Archive` and failed the whole folder list ("Could not list folders"),

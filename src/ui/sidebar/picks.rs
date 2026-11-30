@@ -1,7 +1,54 @@
 //! The user picking a row: each list's selection handler, keeping one
 //! selection across the sidebar and telling the app.
 
+use std::cell::Cell;
+
 use super::*;
+
+thread_local! {
+    /// A click, a touch or a key press is under way in a sidebar.
+    static USER_INPUT: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Note the sidebar's clicks and key presses as they happen, so that a
+/// row's selection can tell a pick from GTK moving the focus onto it.
+/// A raw controller in the capture phase: a gesture could be cancelled by
+/// the list's own before the release that selects the row.
+pub(super) fn watch_user_input(root: &impl IsA<gtk::Widget>) {
+    let input = gtk::EventControllerLegacy::new();
+    input.set_propagation_phase(gtk::PropagationPhase::Capture);
+    input.connect_event(|_, event| {
+        use gtk::gdk::EventType::*;
+        match event.event_type() {
+            ButtonPress | TouchBegin => USER_INPUT.set(true),
+            // The row is selected while this event is handled; the flag
+            // drops once it has been.
+            ButtonRelease | TouchEnd | TouchCancel | KeyPress => {
+                USER_INPUT.set(true);
+                gtk::glib::idle_add_local_once(|| USER_INPUT.set(false));
+            }
+            _ => {}
+        }
+        gtk::glib::Propagation::Proceed
+    });
+    root.add_controller(input);
+}
+
+/// Whether a row was selected only because GTK moved the focus onto it,
+/// with no click or key behind it: a list box selects the row that takes
+/// the focus, and GTK moves the focus on by itself when the widget holding
+/// it is hidden, as the narrow window's rail hides the sidebar's header
+/// (snapping the window opened Attachments). Such a selection is undone.
+pub(super) fn stray_focus(list: &gtk::ListBox, row: Option<&gtk::ListBoxRow>) -> bool {
+    let Some(row) = row else {
+        return false;
+    };
+    if USER_INPUT.get() || !row.state_flags().contains(gtk::StateFlags::FOCUS_WITHIN) {
+        return false;
+    }
+    list.unselect_row(row);
+    true
+}
 
 impl Sidebar {
     pub(super) fn on_unified_row_selected(&mut self, sender: ComponentSender<Self>) {

@@ -195,8 +195,8 @@ impl Sidebar {
 
         let s = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        list.connect_row_selected(move |list, row| {
+            if quiet.get() || super::picks::stray_focus(list, row) {
                 return;
             }
             if row.is_some() {
@@ -460,8 +460,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        list.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        list.connect_row_selected(move |list, row| {
+            if quiet.get() || super::picks::stray_focus(list, row) {
                 return;
             }
             if let Some(row) = row {
@@ -556,8 +556,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -679,8 +679,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -752,8 +752,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -811,8 +811,8 @@ impl Sidebar {
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
         let rows = self.tree_rows.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             let Some(row) = row else { return };
@@ -863,8 +863,8 @@ impl Sidebar {
             .insert(Slot::Unified, row_badges.clone());
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
@@ -925,8 +925,8 @@ impl Sidebar {
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
-        sub.connect_row_selected(move |_, row| {
-            if quiet.get() {
+        sub.connect_row_selected(move |sub, row| {
+            if quiet.get() || super::picks::stray_focus(sub, row) {
                 return;
             }
             if let Some(row) = row {
