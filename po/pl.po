@@ -1062,9 +1062,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Przenieś katalog"
 
-msgid "Attachments"
-msgstr "Załączniki"
-
 msgid "Toggle sidebar"
 msgstr "Przełącz panel boczny"
 
@@ -1438,6 +1435,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr ""
+
+msgid "Attachments"
+msgstr "Załączniki"
 
 #, fuzzy
 msgid "Preview the highlighted attachment"
@@ -3905,10 +3905,6 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr "Katalogi źródłowe"
 
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Brak załączników"
-
 msgid "File"
 msgstr ""
 
@@ -6362,10 +6358,6 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Lewa grupa"
 
-#, fuzzy
-msgid "Search contacts (Ctrl+F)"
-msgstr "Wyszukaj kontakty"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6452,6 +6444,10 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
 msgstr ""
+
+#, fuzzy
+msgid "Search contacts (Ctrl+F)"
+msgstr "Wyszukaj kontakty"
 
 msgid "Edit contact"
 msgstr "Modyfikuj kontakt"
@@ -10762,6 +10758,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Brak załączników"
 
 #, fuzzy
 #~ msgid "Leave the Message"

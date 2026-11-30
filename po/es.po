@@ -992,9 +992,6 @@ msgstr "No se puede mover una carpeta dentro de sí misma."
 msgid "Move Folder"
 msgstr "Mover carpeta"
 
-msgid "Attachments"
-msgstr "Archivos adjuntos"
-
 msgid "Toggle sidebar"
 msgstr "Mostrar/ocultar barra lateral"
 
@@ -1343,6 +1340,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Negrita, cursiva y subrayado"
+
+msgid "Attachments"
+msgstr "Archivos adjuntos"
 
 msgid "Preview the highlighted attachment"
 msgstr "Vista previa del archivo adjunto resaltado"
@@ -3681,10 +3681,6 @@ msgstr "Tipo"
 
 msgid "Folders to pull from"
 msgstr "Carpetas de origen"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Con archivos adjuntos"
 
 msgid "File"
 msgstr "Archivo"
@@ -6096,9 +6092,6 @@ msgstr "Tiene empresa"
 msgid "Not in a Group"
 msgstr "No pertenece a ningún grupo"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Buscar contactos (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6197,6 +6190,9 @@ msgstr ""
 "Añade un contacto con el botón + o importa archivos vCard. Los contactos se "
 "guardan en la libreta de direcciones de Hylki; también se muestran aquí las "
 "libretas de GNOME Contactos."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Buscar contactos (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Editar contacto"
@@ -10370,6 +10366,10 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Con archivos adjuntos"
 
 #, fuzzy
 #~ msgid "Leave the Message"

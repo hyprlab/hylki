@@ -1033,9 +1033,6 @@ msgstr "Ένας φάκελος δεν μπορεί να μετακινηθεί 
 msgid "Move Folder"
 msgstr "Μετακίνηση φακέλου"
 
-msgid "Attachments"
-msgstr "Συνημμένα"
-
 msgid "Toggle sidebar"
 msgstr "Εναλλαγή πλευρικής στήλης"
 
@@ -1380,6 +1377,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Έντονα, πλάγια, υπογραμμισμένα"
+
+msgid "Attachments"
+msgstr "Συνημμένα"
 
 msgid "Preview the highlighted attachment"
 msgstr "Προεπισκόπηση του επιλεγμένου συνημμένου"
@@ -3724,10 +3724,6 @@ msgstr "Τύπος"
 
 msgid "Folders to pull from"
 msgstr "Φάκελοι άντλησης"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Έχει συνημμένα"
 
 msgid "File"
 msgstr "Αρχείο"
@@ -6141,9 +6137,6 @@ msgstr "Έχει εταιρεία"
 msgid "Not in a Group"
 msgstr "Δεν ανήκει σε ομάδα"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Αναζήτηση επαφών (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6242,6 +6235,9 @@ msgstr ""
 "Προσθέστε μια επαφή με το κουμπί + ή εισαγάγετε αρχεία vCard. Οι επαφές "
 "διατηρούνται στο δικό του βιβλίο διευθύνσεων του Hylki, ενώ εδώ εμφανίζονται "
 "και τα βιβλία διευθύνσεων των Επαφών GNOME."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Αναζήτηση επαφών (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Επεξεργασία επαφής"
@@ -10442,6 +10438,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Έχει συνημμένα"
 
 #, fuzzy
 #~ msgid "Leave the Message"

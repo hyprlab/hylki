@@ -42,14 +42,17 @@
 
 - **Changed: the attachments gallery's controls are in the sidebar beside
   the account rail.** While Attachments is open, the sidebar shows the view,
-  account, type, sort and folder controls under an Attachments heading,
-  with the count at its foot. Without the rail the gallery keeps its footer
+  account, type, sort and folder controls under its search, with the count
+  at its foot. Without the rail the gallery keeps its footer
   and search bar.
 
-- **Changed: the modules' searches slide down under their sidebar heading
-  beside the account rail.** Attachments, the calendar and Contacts open it
-  from the magnifying glass on their sidebar heading, or with Ctrl+F, as the
-  message list does.
+- **Changed: the modules' searches are the top of their sidebar beside the
+  account rail.** Attachments, the calendar and Contacts each have a search
+  field there, always shown, in place of a heading with the module's name;
+  Ctrl+F puts the cursor in it and Esc empties it.
+
+- **Changed: Attachments and Contacts have no title in the header.** The
+  rail and the sidebar already say which is open.
 
 - **Changed: Favorites, Filters and Tags have a switch each** in
   Settings → Sidebar → Unified, in place of the Off placement; a section
@@ -91,8 +94,8 @@
 - **Fixed: the sidebar button showed the mail, not the Attachments
   controls, in a narrow window.** With the account rail, the sidebar that
   slides out over a narrow window now shows the gallery's controls while
-  Attachments is open, and the search buttons of Attachments, the calendar
-  and Contacts on their headings, as the docked sidebar does.
+  Attachments is open, and the searches of Attachments, the calendar and
+  Contacts, as the docked sidebar does.
 
 - **Fixed: the collapsed sidebar was narrower than the account rail at a
   text scale under 1.0**, cutting off the strip's circles. The sidebar's
@@ -114,7 +117,7 @@
 
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
-  a Calendar heading in place of the mail, with Show All and Add Calendar
+  its search in place of the mail, with Show All and Add Calendar
   at its foot, and the header's Calendars button is hidden. Without the
   rail the popover stays.
 

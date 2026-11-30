@@ -991,9 +991,6 @@ msgstr "Un dossier ne peut pas être déplacé dans lui-même."
 msgid "Move Folder"
 msgstr "Déplacer le dossier"
 
-msgid "Attachments"
-msgstr "Pièces jointes"
-
 msgid "Toggle sidebar"
 msgstr "Basculer la barre latérale"
 
@@ -1338,6 +1335,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Gras, italique, souligné"
+
+msgid "Attachments"
+msgstr "Pièces jointes"
 
 msgid "Preview the highlighted attachment"
 msgstr "Prévisualiser la pièce jointe sélectionnée"
@@ -3642,10 +3642,6 @@ msgstr "Type"
 
 msgid "Folders to pull from"
 msgstr "Dossiers à inclure"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Contient des pièces jointes"
 
 msgid "File"
 msgstr "Fichier"
@@ -6025,9 +6021,6 @@ msgstr "Avec entreprise"
 msgid "Not in a Group"
 msgstr "Sans groupe"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Rechercher des contacts (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6124,6 +6117,9 @@ msgid ""
 msgstr ""
 "Ajoutez un contact avec le bouton +, ou importez des fichiers vCard ou CSV. "
 "Les carnets d’adresses de Contacts GNOME sont aussi listés ici."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Rechercher des contacts (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Modifier le contact"
@@ -10220,6 +10216,10 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Contient des pièces jointes"
 
 #, fuzzy
 #~ msgid "Leave the Message"

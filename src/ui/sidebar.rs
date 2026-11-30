@@ -283,11 +283,9 @@ pub(crate) struct Sidebar {
     attachments_view: bool,
     attachments_panel: Option<gtk::Widget>,
     attachments_foot: Option<gtk::Widget>,
-    /// Each module's search, slid down under its heading (the docked
-    /// sidebar's alone): Contacts', the calendar's, the gallery's.
+    /// Each module's search, at the top of its sidebar: Contacts', the
+    /// calendar's, the gallery's.
     module_search: Vec<(Sel, gtk::Widget)>,
-    /// The buttons that open those searches, on the modules' headings.
-    module_search_buttons: Vec<(Sel, gtk::Widget)>,
     /// The strip's widgets of the last build: its list, each item's row,
     /// and the counts on them.
     rail_list: Option<gtk::ListBox>,
@@ -527,7 +525,6 @@ impl Component for Sidebar {
             attachments_panel: None,
             attachments_foot: None,
             module_search: Vec::new(),
-            module_search_buttons: Vec::new(),
             rail_list: None,
             rail_rows: Vec::new(),
             rail_badges: HashMap::new(),

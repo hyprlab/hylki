@@ -138,10 +138,6 @@ pub(crate) struct AttachmentsGallery {
     /// account rail, in these boxes (see `side`).
     in_sidebar: bool,
     side: side::SideSlots,
-    /// The header's search button, for the app to place (shown beside the
-    /// account rail), and whether it has the search bar open.
-    search_toggle: gtk::ToggleButton,
-    search_open: bool,
 }
 
 #[relm4::component(pub(crate))]
@@ -800,15 +796,13 @@ impl Component for AttachmentsGallery {
             deleting: Vec::new(),
             in_sidebar: false,
             side: side::SideSlots::new(),
-            search_toggle: side::search_toggle(&sender),
-            search_open: false,
         };
         let flow = &model.flow;
         let table = &model.table;
         let folder_list = &model.folder_list;
         let widgets = view_output!();
         crate::ui::context_menu::sheet_on_phone(&widgets.folders_button);
-        side::wire(&widgets, &model.search_toggle);
+        side::wire(&widgets);
         phone::wire(
             &widgets.filter_button,
             phone::FilterParts {
@@ -907,24 +901,9 @@ impl Component for AttachmentsGallery {
                 if self.in_sidebar != on {
                     self.in_sidebar = on;
                     self.side.hold(widgets, on);
-                    self.search_toggle.set_visible(on);
                 }
             }
             GalleryInput::OpenSearch => self.open_search(widgets),
-            GalleryInput::SetSearchOpen(on) => {
-                self.search_open = on;
-                self.reveal_side_search(on);
-                if on {
-                    // Once the revealer has mapped it.
-                    let entry = widgets.search_entry.clone();
-                    glib::idle_add_local_once(move || {
-                        entry.grab_focus();
-                    });
-                } else if !widgets.search_entry.text().is_empty() {
-                    // Closed, it no longer narrows what is shown.
-                    widgets.search_entry.set_text("");
-                }
-            }
             GalleryInput::SetColumns(v) => self.on_set_columns(v, &sender),
             GalleryInput::SaveColumns => self.save_columns(),
             GalleryInput::SetTypeFilter(bucket) => {

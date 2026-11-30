@@ -247,15 +247,14 @@ and while it is open the sidebar lists its address books instead of the
 mail.
 
 With the account rail, **Attachments** has the sidebar to itself in the same
-way: under an **Attachments** heading come the gallery's controls, which
+way: under its search come the gallery's controls, which
 otherwise sit in its footer (thumbnails or a list and their size, the
 account, the type, the order, and the folders it pulls from), with the
 count at the sidebar's foot. The size slider sets how many thumbnails go
 in a row: six in the middle, up to eleven toward its start and one at its
-end, fewer when the window is too narrow for them. With the rail, each module's search slides
-down under its heading in the sidebar: the magnifying glass on the
-Attachments, Calendar or Contacts heading, or <kbd>Ctrl+F</kbd>, opens
-it, and **Esc** closes it.
+end, fewer when the window is too narrow for them. With the rail, each
+module's sidebar starts with its search, always shown: <kbd>Ctrl+F</kbd>
+puts the cursor in it, and **Esc** empties it.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -1122,8 +1121,8 @@ The header switches between **Day**, **Week**, **Month**, **Year** and
 The calendar button in the header opens the calendars, grouped by account,
 each with a check that shows or hides it here; the button is tinted while
 any is hidden, and **Show All** brings them back. With the account rail
-the calendars are in the sidebar instead, under a **Calendar** heading, with
-the search under the heading and **Show All** and **Add Calendar** at its
+the calendars are in the sidebar instead, under the search, with
+**Show All** and **Add Calendar** at its
 foot, and a click on an account circle goes back to the mail. A calendar's ⋯ button (or
 a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete

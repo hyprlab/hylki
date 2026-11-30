@@ -38,10 +38,7 @@ pub(crate) enum GalleryInput {
     /// The search and the footer's controls move to the sidebar (beside
     /// the account rail), or back.
     ControlsInSidebar(bool),
-    /// The header's search button opened the search bar, or closed it.
-    SetSearchOpen(bool),
-    /// Ctrl+F: open the search (beside the account rail, under the
-    /// sidebar's heading) and put the cursor in it.
+    /// Ctrl+F: put the cursor in the search.
     OpenSearch,
     /// A page came back from the cache: `offset` 0 replaces the list, anything
     /// else appends. `total` is how many the query matches altogether.

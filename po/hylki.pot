@@ -912,9 +912,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr ""
 
-msgid "Attachments"
-msgstr ""
-
 msgid "Toggle sidebar"
 msgstr ""
 
@@ -1235,6 +1232,9 @@ msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
 msgstr ""
 
 msgid "Bold, italic, underline"
+msgstr ""
+
+msgid "Attachments"
 msgstr ""
 
 msgid "Preview the highlighted attachment"
@@ -3341,9 +3341,6 @@ msgstr ""
 msgid "Folders to pull from"
 msgstr ""
 
-msgid "Search Attachments"
-msgstr ""
-
 msgid "File"
 msgstr ""
 
@@ -5424,9 +5421,6 @@ msgstr ""
 msgid "Not in a Group"
 msgstr ""
 
-msgid "Search contacts (Ctrl+F)"
-msgstr ""
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -5502,6 +5496,9 @@ msgstr ""
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
+msgstr ""
+
+msgid "Search contacts (Ctrl+F)"
 msgstr ""
 
 msgid "Edit contact"

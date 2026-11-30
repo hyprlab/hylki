@@ -1031,9 +1031,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Mou la carpeta"
 
-msgid "Attachments"
-msgstr "Adjunts"
-
 msgid "Toggle sidebar"
 msgstr "Mostra o amaga la barra lateral"
 
@@ -1388,6 +1385,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Negreta, cursiva, subratllat"
+
+msgid "Attachments"
+msgstr "Adjunts"
 
 msgid "Preview the highlighted attachment"
 msgstr "Previsualitza l'adjunt ressaltat"
@@ -3735,10 +3735,6 @@ msgstr "Tipus"
 
 msgid "Folders to pull from"
 msgstr "Carpetes d'on extreure"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Té adjunts"
 
 msgid "File"
 msgstr "Fitxer"
@@ -6134,9 +6130,6 @@ msgstr "Té empresa"
 msgid "Not in a Group"
 msgstr "No és en cap grup"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Cerca contactes (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6235,6 +6228,9 @@ msgstr ""
 "Afegeix un contacte amb el botó +, o importa fitxers vCard. Els contactes es "
 "conserven a la llibreta d'adreces pròpia de l'Hylki, i les llibretes "
 "d'adreces dels contactes del GNOME també es llisten aquí."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Cerca contactes (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Edita el contacte"
@@ -10419,6 +10415,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Té adjunts"
 
 #, fuzzy
 #~ msgid "Leave the Message"

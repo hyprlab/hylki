@@ -967,9 +967,6 @@ msgstr "Bir klasör kendi içine taşınamaz."
 msgid "Move Folder"
 msgstr "Klasörü Taşı"
 
-msgid "Attachments"
-msgstr "Ekler"
-
 msgid "Toggle sidebar"
 msgstr "Kenar çubuğunu göster/gizle"
 
@@ -1317,6 +1314,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Kalın, italik, altı çizili"
+
+msgid "Attachments"
+msgstr "Ekler"
 
 msgid "Preview the highlighted attachment"
 msgstr "Seçili eki önizle"
@@ -3640,10 +3640,6 @@ msgstr "Tür"
 
 msgid "Folders to pull from"
 msgstr "Taranacak klasörler"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Ekleri Var"
 
 msgid "File"
 msgstr "Dosya"
@@ -6031,9 +6027,6 @@ msgstr "Şirket Bilgisi Var"
 msgid "Not in a Group"
 msgstr "Herhangi Bir Grupta Değil"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Kişilerde ara (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6129,6 +6122,9 @@ msgstr ""
 "+ düğmesiyle kişi ekleyin veya vCard ya da CSV dosyalarını içe aktarın. "
 "Kişiler Hylki'nin kendi adres defterinde saklanır. GNOME Kişiler'in adres "
 "defterleri de burada listelenir."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Kişilerde ara (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Kişiyi düzenle"
@@ -10212,6 +10208,10 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Ekleri Var"
 
 #, fuzzy
 #~ msgid "Leave the Message"

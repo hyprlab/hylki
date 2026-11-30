@@ -992,9 +992,6 @@ msgstr "Папку нельзя переместить в себя."
 msgid "Move Folder"
 msgstr "Переместить папку"
 
-msgid "Attachments"
-msgstr "Вложения"
-
 msgid "Toggle sidebar"
 msgstr "Показать/скрыть боковую панель"
 
@@ -1352,6 +1349,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Полужирный, курсив, подчёркнутый"
+
+msgid "Attachments"
+msgstr "Вложения"
 
 msgid "Preview the highlighted attachment"
 msgstr "Предпросмотр выделенного вложения"
@@ -3690,10 +3690,6 @@ msgstr "Тип"
 
 msgid "Folders to pull from"
 msgstr "Папки для получения сообщений"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Имеет вложения"
 
 msgid "File"
 msgstr "Файл"
@@ -6114,9 +6110,6 @@ msgstr "Имеет компанию"
 msgid "Not in a Group"
 msgstr "Не в группе"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Поиск контактов (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6213,6 +6206,9 @@ msgstr ""
 "Добавьте контакт с помощью кнопки «+» или импортируйте файлы vCard или CSV. "
 "Контакты хранятся в собственной адресной книге Hylki, а также здесь "
 "отображаются адресные книги приложения «Контакты» GNOME."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Поиск контактов (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Редактировать контакт"
@@ -10369,6 +10365,10 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Имеет вложения"
 
 #, fuzzy
 #~ msgid "Leave the Message"

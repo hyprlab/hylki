@@ -2,8 +2,7 @@
 //! account rail: the same widgets, moved into boxes the sidebar shows
 //! (handed over once, see [`AttachmentsGallery::sidebar_panel`]) and back
 //! to the gallery when the rail goes. Moving them keeps every binding and
-//! handler they have. The search slides down under the sidebar's heading
-//! from the header's search button, as the message list's does.
+//! handler they have. The search is the top of the sidebar, always shown.
 
 use adw::prelude::*;
 use gtk::glib;
@@ -14,9 +13,7 @@ use super::{AttachmentsGallery, AttachmentsGalleryWidgets};
 
 /// The sidebar's boxes the controls move into.
 pub(super) struct SideSlots {
-    /// The search, under the sidebar's heading: revealed by the header's
-    /// search button.
-    search: gtk::Revealer,
+    /// The search, at the top of the sidebar.
     search_row: gtk::Box,
     /// Everything but the status: each control under its caption.
     root: gtk::Box,
@@ -66,9 +63,6 @@ impl SideSlots {
         }
         let search_row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         search_row.add_css_class("list-search-row");
-        let search = gtk::Revealer::new();
-        search.set_transition_type(gtk::RevealerTransitionType::SlideDown);
-        search.set_child(Some(&search_row));
         let foot = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         foot.add_css_class("gallery-sidebar-footer");
         let foot_status = slot();
@@ -77,7 +71,6 @@ impl SideSlots {
         foot.append(&foot_status);
         foot.append(&foot_count);
         SideSlots {
-            search,
             search_row,
             root,
             view,
@@ -163,61 +156,28 @@ impl SideSlots {
     }
 }
 
-/// The header's search button: hidden until the controls go to the
-/// sidebar, where the search bar hides behind it.
-pub(super) fn search_toggle(
-    sender: &relm4::ComponentSender<AttachmentsGallery>,
-) -> gtk::ToggleButton {
-    let toggle = gtk::ToggleButton::new();
-    toggle.set_icon_name("system-search-symbolic");
-    toggle.set_tooltip_text(Some(&i18n("Search Attachments")));
-    toggle.set_visible(false);
-    let s = sender.input_sender().clone();
-    toggle.connect_toggled(move |t| {
-        let _ = s.send(super::GalleryInput::SetSearchOpen(t.is_active()));
-    });
-    toggle
-}
-
 impl AttachmentsGallery {
-    /// The header's search button, for the app to place.
-    pub(crate) fn search_button(&self) -> gtk::ToggleButton {
-        self.search_toggle.clone()
-    }
-
     /// The sidebar's boxes for the search, the controls, and its foot.
     pub(crate) fn sidebar_panel(&self) -> (gtk::Widget, gtk::Widget, gtk::Widget) {
         (
-            self.side.search.clone().upcast(),
+            self.side.search_row.clone().upcast(),
             self.side.root.clone().upcast(),
             self.side.foot.clone().upcast(),
         )
     }
 
-    /// Ctrl+F: the search, opened first when the sidebar holds it (its
-    /// button focuses it once shown).
+    /// Ctrl+F: the cursor in the search.
     pub(super) fn open_search(&self, w: &AttachmentsGalleryWidgets) {
-        if self.in_sidebar && !self.search_toggle.is_active() {
-            self.search_toggle.set_active(true);
-        } else {
-            w.search_entry.grab_focus();
-        }
-    }
-
-    /// Show or hide the search under the sidebar's heading.
-    pub(super) fn reveal_side_search(&self, on: bool) {
-        self.side.search.set_reveal_child(on);
+        w.search_entry.grab_focus();
     }
 }
 
-/// Wire the controls once: Escape closes the search the header's button
-/// opened, and the drop-downs shorten long names on their buttons.
-pub(super) fn wire(w: &AttachmentsGalleryWidgets, search_toggle: &gtk::ToggleButton) {
-    // Escape in the search closes it, where the header's button opened it.
-    let toggle = search_toggle.clone();
-    w.search_entry.connect_stop_search(move |_| {
-        if toggle.is_visible() {
-            toggle.set_active(false);
+/// Wire the controls once: Escape empties the search, and the drop-downs
+/// shorten long names on their buttons.
+pub(super) fn wire(w: &AttachmentsGalleryWidgets) {
+    w.search_entry.connect_stop_search(|e| {
+        if !e.text().is_empty() {
+            e.set_text("");
         }
     });
     // Long names shorten on the button rather than widen what holds it

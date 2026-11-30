@@ -174,8 +174,8 @@ impl AppModel {
     /// in turn, one a second from three seconds in: `u` the unified views,
     /// a number that account, `on` and `off` the setting itself, `fold`
     /// the sidebar's collapse button, `c` the Contacts button, `cal` the
-    /// Calendars button, `att` the Attachments button, `find` the gallery's
-    /// search button, `ctrlf` the window's Find action (Ctrl+F), `-`
+    /// Calendars button, `att` the Attachments button, `find` the open
+    /// module's search, `ctrlf` the window's Find action (Ctrl+F), `-`
     /// nothing.
     pub(super) fn stage_account_rail(&self, sender: &ComponentSender<Self>) {
         let Ok(picks) = std::env::var("HYLKI_SHOWCASE_ACCOUNT_RAIL") else {
@@ -206,13 +206,11 @@ impl AppModel {
             }
             if pick.trim() == "find" {
                 // Whichever module is open: each opens its own search.
-                let b = self.gallery.model().search_button();
+                let gallery = self.gallery.sender().clone();
                 let contacts = self.contacts_page.sender().clone();
                 let calendar = self.calendar_page.model().parts_search();
                 gtk::glib::timeout_add_seconds_local_once(at, move || {
-                    if b.is_mapped() {
-                        b.set_active(true);
-                    }
+                    let _ = gallery.send(crate::ui::attachments_gallery::GalleryInput::OpenSearch);
                     let _ = contacts.send(crate::ui::contacts_page::ContactsPageInput::FocusSearch);
                     calendar.set_search_mode(true);
                 });

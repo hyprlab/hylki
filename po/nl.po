@@ -976,9 +976,6 @@ msgstr "Een map kan niet naar zichzelf worden verplaatst."
 msgid "Move Folder"
 msgstr "Map verplaatsen"
 
-msgid "Attachments"
-msgstr "Bijlagen"
-
 msgid "Toggle sidebar"
 msgstr "Zijbalk schakelen"
 
@@ -1327,6 +1324,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Vet, cursief, onderstrepen"
+
+msgid "Attachments"
+msgstr "Bijlagen"
 
 msgid "Preview the highlighted attachment"
 msgstr "Bekijk een voorbeeld van de gemarkeerde bijlage"
@@ -3648,10 +3648,6 @@ msgstr "Typ"
 
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Heeft bijlagen"
 
 msgid "File"
 msgstr "Bestand"
@@ -6032,9 +6028,6 @@ msgstr "Heeft bedrijf"
 msgid "Not in a Group"
 msgstr "Niet in een groep"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Contacten zoeken (Ctrl+F)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6133,6 +6126,9 @@ msgstr ""
 "Voeg een contact toe met de + knop of importeer vCard- of CSV-bestanden. "
 "Contacten worden bewaard in Hylki's eigen adresboek, en de adresboeken van "
 "GNOME Contacten worden hier ook vermeld."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Contacten zoeken (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Contact bewerken"
@@ -10265,6 +10261,10 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Heeft bijlagen"
 
 #, fuzzy
 #~ msgid "Leave the Message"

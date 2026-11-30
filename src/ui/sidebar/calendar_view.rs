@@ -1,6 +1,6 @@
 //! The calendar's and the attachments gallery's own sidebars beside the
-//! account rail: while one is open the sidebar shows its panel under a
-//! heading, with its buttons or status at the foot, in place of the mail.
+//! account rail: while one is open the sidebar shows its search and its
+//! panel, with its buttons or status at the foot, in place of the mail.
 //! The calendar's is its list of calendars (see `calendar_page::side`),
 //! the gallery's its footer's controls (see `attachments_gallery::side`),
 //! each handed over once. Without the rail, the calendar keeps its
@@ -11,7 +11,6 @@
 //! only the instance on screen (`holds_modules`) puts them in its boxes:
 //! the docked sidebar, or the peek panel while it is open over the rail.
 
-use super::widgets::{pin_icon_size, ROW_LEFT_INSET};
 use super::*;
 
 impl Sidebar {
@@ -21,26 +20,15 @@ impl Sidebar {
         self.calendar_foot = Some(foot);
     }
 
-    /// A module's search, for under its heading.
+    /// A module's search, for the top of its sidebar.
     pub(crate) fn set_module_search(&mut self, sel: Sel, search: gtk::Widget) {
         self.module_search.retain(|(s, _)| *s != sel);
         self.module_search.push((sel, search));
     }
 
-    /// The button that opens a module's search, for its heading.
-    pub(crate) fn set_module_search_button(&mut self, sel: Sel, button: gtk::Widget) {
-        self.module_search_buttons.retain(|(s, _)| *s != sel);
-        self.module_search_buttons.push((sel, button));
-    }
-
-    /// Put a module's search under its heading: after `heading` in
-    /// `container`, or at its end.
-    pub(super) fn place_module_search(
-        &self,
-        sel: &Sel,
-        container: &gtk::Box,
-        heading: Option<&gtk::Widget>,
-    ) {
+    /// Put a module's search at the top of `container`, in place of a
+    /// heading.
+    pub(super) fn place_module_search(&self, sel: &Sel, container: &gtk::Box) {
         if !self.holds_modules {
             return;
         }
@@ -50,10 +38,7 @@ impl Sidebar {
         if let Some(parent) = search.parent().and_downcast::<gtk::Box>() {
             parent.remove(search);
         }
-        match heading {
-            Some(h) => container.insert_child_after(search, Some(h)),
-            None => container.append(search),
-        }
+        container.prepend(search);
     }
 
     /// The gallery's controls for this sidebar, and its foot.
@@ -159,18 +144,13 @@ impl Sidebar {
         }
     }
 
-    /// The sidebar while the calendar or the gallery is open: its heading,
+    /// The sidebar while the calendar or the gallery is open: its search,
     /// its panel, and the panel's foot.
     pub(super) fn build_panel_view(&mut self, container: &gtk::Box, footer: &gtk::Box) {
         let Some(sel) = self.panel_shown() else {
             return;
         };
-        let (icon, title) = match sel {
-            Sel::Calendar => ("x-office-calendar-symbolic", i18n("Calendar")),
-            _ => ("mail-attachment-symbolic", i18n("Attachments")),
-        };
-        self.build_module_heading(container, &sel, icon, &title);
-        self.place_module_search(&sel, container, None);
+        self.place_module_search(&sel, container);
         let Some((panel, foot)) = self.panel_of(&sel) else {
             return;
         };
@@ -186,96 +166,5 @@ impl Sidebar {
             }
             into.append(w);
         }
-    }
-
-    /// A module's heading over its own sidebar, drawn as a unified row
-    /// (see `build_unified_row`) and always lit, but not for the pointer.
-    /// The module's search button sits where the chevron would.
-    fn build_module_heading(&self, container: &gtk::Box, sel: &Sel, icon: &str, title: &str) {
-        let list = gtk::ListBox::new();
-        list.set_selection_mode(gtk::SelectionMode::Single);
-        list.add_css_class("navigation-sidebar");
-        list.add_css_class("unified-item");
-        list.add_css_class("unified-first");
-        let row = gtk::ListBoxRow::new();
-        row.add_css_class("unified-row");
-        row.add_css_class(if self.chevrons_left {
-            "chev-left"
-        } else {
-            "chev-right"
-        });
-        let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-        hbox.add_css_class("folder-row");
-        let img = gtk::Image::from_icon_name(icon);
-        img.add_css_class("folder-icon");
-        pin_icon_size(&img);
-        if self.chevrons_left {
-            img.set_margin_start(ROW_LEFT_INSET + 9);
-        }
-        hbox.append(&img);
-        let label = gtk::Label::new(Some(title));
-        label.set_halign(gtk::Align::Start);
-        label.set_hexpand(true);
-        label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        label.add_css_class("account-name");
-        if self.chevrons_left {
-            label.set_margin_start(-2);
-        }
-        hbox.append(&label);
-        // Unseen, a chevron's button gives the row the height of the
-        // others.
-        let room = gtk::Button::from_icon_name("pan-down-symbolic");
-        room.add_css_class("flat");
-        room.add_css_class("chevron-btn");
-        room.set_valign(gtk::Align::Center);
-        room.set_opacity(0.0);
-        hbox.append(&room);
-        row.set_child(Some(&hbox));
-        list.append(&row);
-        list.select_row(Some(&row));
-        row.set_activatable(false);
-        row.set_can_target(false);
-        row.set_can_focus(false);
-        container.append(&list);
-        self.lay_search_button(sel, &list, room.upcast_ref());
-    }
-
-    /// Lay a module's search button over its heading `list`, on the spot
-    /// of the row's unseen chevron `room`: the row takes no pointer, so
-    /// neither would a button inside it.
-    pub(super) fn lay_search_button(&self, sel: &Sel, list: &gtk::ListBox, room: &gtk::Widget) {
-        if !self.holds_modules {
-            return;
-        }
-        let Some((_, button)) = self.module_search_buttons.iter().find(|(s, _)| s == sel) else {
-            return;
-        };
-        let Some(container) = list.parent().and_downcast::<gtk::Box>() else {
-            return;
-        };
-        if let Some(parent) = button.parent() {
-            match parent.downcast_ref::<gtk::Overlay>() {
-                Some(o) => o.remove_overlay(button),
-                None => button.unparent(),
-            }
-        }
-        button.add_css_class("flat");
-        button.add_css_class("chevron-btn");
-        let before = list.prev_sibling();
-        container.remove(list);
-        let overlay = gtk::Overlay::new();
-        overlay.set_child(Some(list));
-        overlay.add_overlay(button);
-        let room = room.clone();
-        overlay.connect_get_child_position(move |o, _| {
-            let b = room.compute_bounds(o)?;
-            Some(gtk::gdk::Rectangle::new(
-                b.x().round() as i32,
-                b.y().round() as i32,
-                b.width().round() as i32,
-                b.height().round() as i32,
-            ))
-        });
-        container.insert_child_after(&overlay, before.as_ref());
     }
 }

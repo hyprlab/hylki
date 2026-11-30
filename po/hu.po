@@ -1041,9 +1041,6 @@ msgstr ""
 msgid "Move Folder"
 msgstr "Mappa áthelyezése"
 
-msgid "Attachments"
-msgstr "Mellékletek"
-
 msgid "Toggle sidebar"
 msgstr "Oldalsáv ki/bekapcsolása"
 
@@ -1406,6 +1403,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr ""
+
+msgid "Attachments"
+msgstr "Mellékletek"
 
 #, fuzzy
 msgid "Preview the highlighted attachment"
@@ -3831,10 +3831,6 @@ msgstr ""
 
 msgid "Folders to pull from"
 msgstr "Mappák melyekből lekérhető"
-
-#, fuzzy
-msgid "Search Attachments"
-msgstr "Nincsenek mellékletek"
 
 msgid "File"
 msgstr ""
@@ -6281,10 +6277,6 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Bal oldali csoport"
 
-#, fuzzy
-msgid "Search contacts (Ctrl+F)"
-msgstr "Névjegyek keresése"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6365,6 +6357,10 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
 msgstr ""
+
+#, fuzzy
+msgid "Search contacts (Ctrl+F)"
+msgstr "Névjegyek keresése"
 
 msgid "Edit contact"
 msgstr "Névjegy szerkesztése"
@@ -10653,6 +10649,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Search Attachments"
+#~ msgstr "Nincsenek mellékletek"
 
 #, fuzzy
 #~ msgid "Leave the Message"

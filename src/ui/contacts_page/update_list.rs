@@ -162,7 +162,7 @@ impl ContactsPage {
         widgets: &mut ContactsPageWidgets,
         sender: ComponentSender<Self>,
     ) -> Flow {
-        if self.search_pinned {
+        if self.search_fixed() {
             widgets.search.grab_focus();
         } else if self.search_open {
             sender.input(ContactsPageInput::CloseSearch);
@@ -186,7 +186,7 @@ impl ContactsPage {
         sender: ComponentSender<Self>,
     ) -> Flow {
         let had_focus = widgets.search.has_focus() || widgets.search.focus_child().is_some();
-        if !self.search_pinned {
+        if !self.search_fixed() {
             self.search_open = false;
             self.search_closed_at = Some(std::time::Instant::now());
         }

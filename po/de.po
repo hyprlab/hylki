@@ -992,9 +992,6 @@ msgstr "Ein Ordner kann nicht in sich selbst verschoben werden."
 msgid "Move Folder"
 msgstr "Ordner verschieben"
 
-msgid "Attachments"
-msgstr "Anhänge"
-
 msgid "Toggle sidebar"
 msgstr "Seitenleiste ein- oder ausblenden"
 
@@ -1340,6 +1337,9 @@ msgstr ""
 
 msgid "Bold, italic, underline"
 msgstr "Fett, kursiv, unterstrichen"
+
+msgid "Attachments"
+msgstr "Anhänge"
 
 msgid "Preview the highlighted attachment"
 msgstr "Vorschau des hervorgehobenen Anhangs anzeigen"
@@ -3643,9 +3643,6 @@ msgstr "Typ"
 
 msgid "Folders to pull from"
 msgstr "Ordner für Anhänge"
-
-msgid "Search Attachments"
-msgstr ""
 
 msgid "File"
 msgstr "Datei"
@@ -5957,9 +5954,6 @@ msgstr "Mit Unternehmen"
 msgid "Not in a Group"
 msgstr "In keiner Kontaktliste"
 
-msgid "Search contacts (Ctrl+F)"
-msgstr "Kontakte durchsuchen (»Strg+F«)"
-
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6055,6 +6049,9 @@ msgstr ""
 "Kontakte über die Schaltfläche »+« hinzufügen oder vCard- bzw. CSV-Dateien "
 "importieren. Die Adressbücher von »GNOME Kontakte« werden hier ebenfalls "
 "aufgeführt."
+
+msgid "Search contacts (Ctrl+F)"
+msgstr "Kontakte durchsuchen (»Strg+F«)"
 
 msgid "Edit contact"
 msgstr "Kontakt bearbeiten"

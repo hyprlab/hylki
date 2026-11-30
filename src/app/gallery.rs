@@ -227,9 +227,8 @@ impl AppModel {
         let gallery_tv = adw::ToolbarView::new();
         let gallery_hb = adw::HeaderBar::new();
         gallery_hb.add_css_class("flat");
-        let title = gtk::Label::new(Some(i18n("Attachments").as_str()));
-        title.add_css_class("pane-title");
-        gallery_hb.set_title_widget(Some(&title));
+        // No title: the sidebar and the rail already say where this is.
+        gallery_hb.set_title_widget(Some(&gtk::Label::new(None)));
         // Leftmost, same spot as the message list header's: the sidebar
         // collapse/expand toggle.
         let sidebar_btn = gtk::Button::from_icon_name("sidebar-show-symbolic");
