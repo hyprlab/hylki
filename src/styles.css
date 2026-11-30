@@ -269,9 +269,10 @@ headerbar.account-rail-header .account-rail-head {
   padding-bottom: 2px;
 }
 /* The rule between the unified button and the accounts: the foot's rule,
-   with the same room under it as over it. */
+   as far from the account circle under it as from the Inboxes ring over
+   it. */
 .account-rail .rail-divider {
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 /* The unified views' button: a disc the accounts' size in the desktop's
    accent color, ringed in its accounts' colors (drawn, see `ringed`); the
