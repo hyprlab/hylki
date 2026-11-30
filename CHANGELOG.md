@@ -163,6 +163,14 @@
   and the attachments gallery shows two thumbnails to a row. See
   [On a phone](docs/DOCUMENTATION.md#on-a-phone).
 
+- **Changed: the account rail marks the open item at the window's edge**,
+  with a bar beside it in place of a highlight behind it. A shorter bar
+  shows beside the item under the pointer.
+
+- **Fixed: opening the day panel in a window on half a screen switched to
+  the phone layout** (#715). Where the panes have no room for it, the panel
+  now floats over them and a click beside it puts it away.
+
 - **Translations:** German (PR #731 by Samuel Edlmeier), 2815 of 2817
   strings translated.
 
