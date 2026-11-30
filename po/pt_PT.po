@@ -1154,9 +1154,11 @@ msgstr "Limpar filtros"
 msgid "Dates"
 msgstr "Datas"
 
+msgctxt "time range"
 msgid "From"
 msgstr "De"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Para"
 
@@ -4963,6 +4965,9 @@ msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 "Escreva uma ação, uma pasta ou uma etiqueta, ou > para ver apenas ações"
 
+msgid "To"
+msgstr "Para"
+
 msgid "Cc"
 msgstr "Cc"
 
@@ -5451,6 +5456,9 @@ msgstr "Mostrar De, Para e Assunto"
 
 msgid "Download password for {name}: {password}"
 msgstr "Palavra-passe de transferência de {name}: {password}"
+
+msgid "From"
+msgstr "De"
 
 msgid "Reply-To"
 msgstr "Responder a"

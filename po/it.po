@@ -1153,9 +1153,11 @@ msgstr "Pulisci filtri"
 msgid "Dates"
 msgstr "Date"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Da"
 
+msgctxt "time range"
 msgid "To"
 msgstr "A"
 
@@ -4937,6 +4939,9 @@ msgstr "Palette comandi"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Digita un'azione, una cartella o un'etichetta, o > solo per le azioni"
 
+msgid "To"
+msgstr "A"
+
 msgid "Cc"
 msgstr "Cc"
 
@@ -5420,6 +5425,9 @@ msgstr "Mostra Da, A e Oggetto"
 
 msgid "Download password for {name}: {password}"
 msgstr "Password di download per {name}: {password}"
+
+msgid "From"
+msgstr "Da"
 
 msgid "Reply-To"
 msgstr "Rispondi a"

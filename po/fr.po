@@ -1164,9 +1164,11 @@ msgstr "Effacer les filtres"
 msgid "Dates"
 msgstr "Dates"
 
+msgctxt "time range"
 msgid "From"
 msgstr "De"
 
+msgctxt "time range"
 msgid "To"
 msgstr "À"
 
@@ -4924,6 +4926,9 @@ msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 "Saisissez une action, un dossier ou un tag, ou > pour les actions uniquement"
 
+msgid "To"
+msgstr "À"
+
 msgid "Cc"
 msgstr "Cc"
 
@@ -5409,6 +5414,9 @@ msgstr "Afficher l’expéditeur, le destinataire et l’objet"
 
 msgid "Download password for {name}: {password}"
 msgstr "Mot de passe de téléchargement pour {name} : {password}"
+
+msgid "From"
+msgstr "De"
 
 msgid "Reply-To"
 msgstr "Répondre à"

@@ -1068,9 +1068,11 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
+msgctxt "time range"
 msgid "From"
 msgstr ""
 
+msgctxt "time range"
 msgid "To"
 msgstr ""
 
@@ -4429,6 +4431,9 @@ msgstr ""
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 
+msgid "To"
+msgstr ""
+
 msgid "Cc"
 msgstr ""
 
@@ -4868,6 +4873,9 @@ msgid "Show From, To and Subject"
 msgstr ""
 
 msgid "Download password for {name}: {password}"
+msgstr ""
+
+msgid "From"
 msgstr ""
 
 msgid "Reply-To"

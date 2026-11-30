@@ -1080,9 +1080,11 @@ msgstr "清除过滤条件"
 msgid "Dates"
 msgstr "日期"
 
+msgctxt "time range"
 msgid "From"
 msgstr "发件人"
 
+msgctxt "time range"
 msgid "To"
 msgstr "收件人"
 
@@ -4643,6 +4645,9 @@ msgstr "命令面板"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "输入操作、文件夹或标签，或输入 > 仅查看操作"
 
+msgid "To"
+msgstr "收件人"
+
 msgid "Cc"
 msgstr "抄送"
 
@@ -5103,6 +5108,9 @@ msgstr "显示发件人、收件人和主题"
 
 msgid "Download password for {name}: {password}"
 msgstr "{name} 的下载密码：{password}"
+
+msgid "From"
+msgstr "发件人"
 
 msgid "Reply-To"
 msgstr "回复至"

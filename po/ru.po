@@ -1173,9 +1173,11 @@ msgstr "Очистить фильтры"
 msgid "Dates"
 msgstr "Даты"
 
+msgctxt "time range"
 msgid "From"
 msgstr "От"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Кому"
 
@@ -4991,6 +4993,9 @@ msgstr "Палитра команд"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Введите действие, папку или тег или нажмите > только для действий."
 
+msgid "To"
+msgstr "Кому"
+
 msgid "Cc"
 msgstr "Копия"
 
@@ -5478,6 +5483,9 @@ msgstr "Показать поля «От», «Кому» и «Тема»"
 
 msgid "Download password for {name}: {password}"
 msgstr "Пароль для скачивания {name}: {password}"
+
+msgid "From"
+msgstr "От"
 
 msgid "Reply-To"
 msgstr "Адрес для ответа"

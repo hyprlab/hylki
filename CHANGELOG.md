@@ -116,6 +116,12 @@
   standard one's name are now left out of LIST replies before they are
   read; Hylki uses none of them.
 
+- **Fixed: Working Hours and the list's date range ended "An" in German**
+  (#734), the recipient's word, in place of "Bis". "From" and "To" for a
+  time span are now strings of their own for translators, with the context
+  "time range", apart from a message's sender and recipients. Every other
+  language keeps the words it had until its translator changes them.
+
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   its search in place of the mail, with Show All and Add Calendar

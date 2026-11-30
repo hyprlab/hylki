@@ -1167,9 +1167,11 @@ msgstr "Quitar filtros"
 msgid "Dates"
 msgstr "Fechas"
 
+msgctxt "time range"
 msgid "From"
 msgstr "De"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Para"
 
@@ -4967,6 +4969,9 @@ msgstr ""
 "Escribe una acción, una carpeta o una etiqueta, o > para mostrar solo las "
 "acciones"
 
+msgid "To"
+msgstr "Para"
+
 msgid "Cc"
 msgstr "Cc"
 
@@ -5455,6 +5460,9 @@ msgstr "Mostrar De, Para y Asunto"
 
 msgid "Download password for {name}: {password}"
 msgstr "Contraseña de descarga para {name}: {password}"
+
+msgid "From"
+msgstr "De"
 
 msgid "Reply-To"
 msgstr "Responder a"

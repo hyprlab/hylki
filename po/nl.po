@@ -1150,9 +1150,11 @@ msgstr "Filters wissen"
 msgid "Dates"
 msgstr "Datums"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Van"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Aan"
 
@@ -4928,6 +4930,9 @@ msgstr "Commandopalet"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Typ een actie, een map of een tag, of > alleen voor acties"
 
+msgid "To"
+msgstr "Aan"
+
 msgid "Cc"
 msgstr "CC"
 
@@ -5416,6 +5421,9 @@ msgstr "Toon Van, Tot en Onderwerp"
 
 msgid "Download password for {name}: {password}"
 msgstr "Wachtwoord voor {name} downloaden: {password}"
+
+msgid "From"
+msgstr "Van"
 
 msgid "Reply-To"
 msgstr "Antwoord-aan"

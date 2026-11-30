@@ -7,7 +7,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use crate::config;
-use crate::i18n::{i18n, i18n_f, i18n_noop};
+use crate::i18n::{i18n, i18n_c, i18n_f, i18n_noop};
 use crate::ui::message_list::{DateBound, MessageListInput, QuickFilter, QuickFilters};
 use crate::ui::message_view::MessageViewInput;
 
@@ -446,8 +446,8 @@ impl SortFilterPopover {
         let range = DateRange::new(sender);
         for (row, (end, button, _)) in range.ends.iter().enumerate() {
             let label = gtk::Label::new(Some(&match end {
-                DateBound::From => i18n("From"),
-                DateBound::To => i18n("To"),
+                DateBound::From => i18n_c("time range", "From"),
+                DateBound::To => i18n_c("time range", "To"),
             }));
             label.set_xalign(0.0);
             dates.attach(&label, 0, row as i32, 1, 1);

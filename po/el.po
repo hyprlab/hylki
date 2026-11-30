@@ -1204,9 +1204,11 @@ msgstr "Εκκαθάριση φίλτρων"
 msgid "Dates"
 msgstr "Ημερομηνίες"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Από"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Προς"
 
@@ -5002,6 +5004,9 @@ msgstr ""
 "Πληκτρολογήστε μια ενέργεια, έναν φάκελο ή μια ετικέτα, ή > για μόνο "
 "ενέργειες"
 
+msgid "To"
+msgstr "Προς"
+
 msgid "Cc"
 msgstr "Κοιν."
 
@@ -5495,6 +5500,9 @@ msgstr "Εμφάνιση Από, Προς και Θέμα"
 
 msgid "Download password for {name}: {password}"
 msgstr "Κωδικός λήψης για {name}: {password}"
+
+msgid "From"
+msgstr "Από"
 
 msgid "Reply-To"
 msgstr "Απάντηση προς"

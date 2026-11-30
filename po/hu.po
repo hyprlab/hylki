@@ -1220,9 +1220,11 @@ msgstr "Keresési szűrők"
 msgid "Dates"
 msgstr ""
 
+msgctxt "time range"
 msgid "From"
 msgstr "Feladó"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Címzett"
 
@@ -5130,6 +5132,9 @@ msgstr ""
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 
+msgid "To"
+msgstr "Címzett"
+
 msgid "Cc"
 msgstr "Másolat (Cc)"
 
@@ -5633,6 +5638,9 @@ msgstr "Feladó, címzett és tárgy megjelenítése"
 
 msgid "Download password for {name}: {password}"
 msgstr "Letöltési jelszó ehhez: {name}: {password}"
+
+msgid "From"
+msgstr "Feladó"
 
 msgid "Reply-To"
 msgstr "Válaszcím"

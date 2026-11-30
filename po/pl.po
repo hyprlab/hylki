@@ -1250,9 +1250,11 @@ msgstr "Wyszukaj filtry"
 msgid "Dates"
 msgstr ""
 
+msgctxt "time range"
 msgid "From"
 msgstr "Od"
 
+msgctxt "time range"
 msgid "To"
 msgstr "Do"
 
@@ -5212,6 +5214,9 @@ msgstr ""
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr ""
 
+msgid "To"
+msgstr "Do"
+
 msgid "Cc"
 msgstr "DW"
 
@@ -5716,6 +5721,9 @@ msgstr "Wyświetl pola „Od”, „Do” i „Temat”"
 
 msgid "Download password for {name}: {password}"
 msgstr "Hasło do pobrania pliku {name}: {password}"
+
+msgid "From"
+msgstr "Od"
 
 msgid "Reply-To"
 msgstr "Odpowiedź do"

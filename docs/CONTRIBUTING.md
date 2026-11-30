@@ -29,7 +29,9 @@ Everyone whose work is in the app is named in
 - Build it and run it before opening the PR (`cargo build`, then the app).
   [BUILDING.md](BUILDING.md) has the dependencies.
 - Match the surrounding code: the codebase comments *why*, not *what*, and
-  user-facing strings go through `i18n()`.
+  user-facing strings go through `i18n()`. A word whose translation depends
+  on where it is used ("To" for a recipient, "To" ending a time span) goes
+  through `i18n_c()` with a context instead.
 - New or changed strings mean the template needs a refresh:
   `tools/update-pot.sh`.
 - There's no CLA. By opening a pull request you agree your contribution ships

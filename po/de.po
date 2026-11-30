@@ -1166,11 +1166,13 @@ msgstr "Filter zurücksetzen"
 msgid "Dates"
 msgstr "Datumsangaben"
 
+msgctxt "time range"
 msgid "From"
 msgstr "Von"
 
+msgctxt "time range"
 msgid "To"
-msgstr "An"
+msgstr "Bis"
 
 msgid "Sort and filter messages"
 msgstr "Nachrichten sortieren und filtern"
@@ -4847,6 +4849,9 @@ msgstr "Befehlspalette"
 msgid "Type an action, a folder or a tag, or > for actions only"
 msgstr "Aktion, Ordner oder Tag eingeben (oder > nur für Aktionen)"
 
+msgid "To"
+msgstr "An"
+
 msgid "Cc"
 msgstr "Cc"
 
@@ -5337,6 +5342,9 @@ msgstr "Von, An und Betreff anzeigen"
 
 msgid "Download password for {name}: {password}"
 msgstr "Download-Passwort für {name}: {password}"
+
+msgid "From"
+msgstr "Von"
 
 msgid "Reply-To"
 msgstr "Antwort an"
