@@ -45,6 +45,11 @@
   from the magnifying glass on their sidebar heading, or with Ctrl+F, as the
   message list does.
 
+- **Changed: Favorites, Filters and Tags have a switch each** in
+  Settings → Sidebar → Unified, in place of the Off placement; a section
+  placed Off is switched off. The placements, which only the old layout
+  uses, are greyed out while the account rail is on.
+
 - **Changed: a new account gets a color of its own.** It is picked at
   random from the desktop's accent colors, one no other account wears
   while any is left, until it is changed in the account's settings. An

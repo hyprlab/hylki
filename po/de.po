@@ -6031,6 +6031,9 @@ msgstr "Mit Unternehmen"
 msgid "Not in a Group"
 msgstr "In keiner Kontaktliste"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Kontakte durchsuchen (»Strg+F«)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6126,9 +6129,6 @@ msgstr ""
 "Kontakte über die Schaltfläche »+« hinzufügen oder vCard- bzw. CSV-Dateien "
 "importieren. Die Adressbücher von »GNOME Kontakte« werden hier ebenfalls "
 "aufgeführt."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Kontakte durchsuchen (»Strg+F«)"
 
 msgid "Edit contact"
 msgstr "Kontakt bearbeiten"
@@ -8132,6 +8132,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Die folgenden Einträge sind in der Leiste zu Beginn eingeklappt. Langes "
 "Drücken zum Öffnen."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "

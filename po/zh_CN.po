@@ -5661,6 +5661,9 @@ msgstr "有公司"
 msgid "Not in a Group"
 msgstr "不在群组中"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "搜索联系人（Ctrl+F）"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -5736,9 +5739,6 @@ msgid ""
 msgstr ""
 "使用 + 按钮添加联系人，或导入 vCard、CSV 文件。联系人保存在 Hylki 自己的地址"
 "簿中，GNOME 联系人的地址簿也会列在这里。"
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "搜索联系人（Ctrl+F）"
 
 msgid "Edit contact"
 msgstr "编辑联系人"
@@ -7669,6 +7669,9 @@ msgstr "折叠已展开的项目"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "下列项目在图标栏中初始为折叠状态。长按可展开其一。"
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""

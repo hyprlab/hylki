@@ -6012,6 +6012,9 @@ msgstr "Ha una compagnia"
 msgid "Not in a Group"
 msgstr "Non in un gruppo"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Ricerca contatti (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6101,9 +6104,6 @@ msgstr ""
 "Aggiungi un contatto con il pulsante +, o importa file vCard. I contatti "
 "vengono conservati nella rubrica di Hylki, e le rubriche di GNOME Contatti "
 "sono elencate qui."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Ricerca contatti (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Modifica contatto"
@@ -8112,6 +8112,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Gli elementi di seguito sono compressi all'avvio nella barra. Tenere premuto "
 "a lungo per aprirli."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "

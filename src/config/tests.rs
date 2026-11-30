@@ -47,6 +47,21 @@ fn contacts_moves_to_the_footer_once() {
     assert!(!super::apply_new_defaults(&mut off));
 }
 
+/// Favorites, Filters or Tags placed Off becomes its switch, off, and
+/// the placement goes back above the accounts.
+#[test]
+fn a_section_placed_off_becomes_its_switch() {
+    use super::SectionPlacement::*;
+    let mut file: PrivacyFile =
+        toml::from_str("tags_placement = \"off\"\nfavorites_placement = \"below_accounts\"\n")
+            .unwrap();
+    assert!(super::apply_new_defaults(&mut file));
+    assert_eq!(file.tags_placement, AboveAccounts);
+    assert!(!file.tags_enabled);
+    assert_eq!(file.favorites_placement, BelowAccounts);
+    assert!(file.favorites_enabled && file.filters_enabled);
+}
+
 /// The account rail comes on once for a file from before it, with the
 /// notice only where the layout changed; afterwards it stays as it is set,
 /// and a new install starts with it and no notice.

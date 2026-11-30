@@ -167,6 +167,9 @@ impl AppModel {
             filtered_placement: self.filtered_placement,
             tags_placement: self.tags_placement,
             favorites_placement: self.favorites_placement,
+            favorites_enabled: self.favorites_enabled,
+            filters_enabled: self.filters_enabled,
+            tags_enabled: self.tags_enabled,
             // Contacts is not chosen a place any more: a button of the
             // sidebar's foot, or the rail's.
             contacts_placement: config::SectionPlacement::Footer,

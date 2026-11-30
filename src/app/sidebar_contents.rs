@@ -131,12 +131,26 @@ impl AppModel {
                 message_totals: self.message_totals_now(),
                 rail_fold: self.rail_fold,
                 section_style: self.section_style,
-                filtered_placement: self.filtered_placement,
-                tags_placement: self.tags_placement,
-                favorites_placement: self.favorites_placement,
+                filtered_placement: self.filtered_placement_now(),
+                tags_placement: self.tags_placement_now(),
+                favorites_placement: self.favorites_placement_now(),
                 contacts_placement: self.contacts_placement_now(),
             }
         }
+    }
+
+    /// Where Filters is in the sidebar outside Focus Mode: nowhere while
+    /// its switch is off.
+    pub(super) fn filtered_placement_now(&self) -> config::SectionPlacement {
+        section_now(self.filters_enabled, self.filtered_placement)
+    }
+
+    pub(super) fn tags_placement_now(&self) -> config::SectionPlacement {
+        section_now(self.tags_enabled, self.tags_placement)
+    }
+
+    pub(super) fn favorites_placement_now(&self) -> config::SectionPlacement {
+        section_now(self.favorites_enabled, self.favorites_placement)
     }
 
     /// Whether folder rows show their message totals (#720): the setting,
@@ -360,5 +374,14 @@ impl AppModel {
             .collect();
         self.message_list
             .emit(MessageListInput::SetAccountNames { names, graph });
+    }
+}
+
+/// A section's place: `placement`, or none while its switch is off.
+fn section_now(on: bool, placement: config::SectionPlacement) -> config::SectionPlacement {
+    if on {
+        placement
+    } else {
+        config::SectionPlacement::Off
     }
 }

@@ -281,9 +281,15 @@ impl Preferences {
             row.set_model(Some(&gtk::StringList::new(&[
                 i18n("Above the accounts").as_str(),
                 i18n("Below the accounts").as_str(),
-                i18n("Off").as_str(),
             ])));
             row.set_selected(placement_index(placement));
+        }
+        for (row, on) in [
+            (&widgets.sidebar.favorites_row, init.favorites_enabled),
+            (&widgets.sidebar.filters_row, init.filters_enabled),
+            (&widgets.sidebar.tags_row, init.tags_enabled),
+        ] {
+            row.set_active(on);
         }
         widgets
             .sidebar

@@ -13,6 +13,9 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) start_view_row: adw::ComboRow,
     pub(in crate::ui::preferences) show_accounts_row: adw::SwitchRow,
     pub(in crate::ui::preferences) account_rail_row: adw::SwitchRow,
+    /// Its placements are the old layout's: greyed, and saying so, while
+    /// the account rail is on.
+    sections_group: adw::PreferencesGroup,
     pub(in crate::ui::preferences) folder_sort_row: adw::ComboRow,
     pub(in crate::ui::preferences) chevron_side_row: adw::ComboRow,
     pub(in crate::ui::preferences) account_click_row: adw::SwitchRow,
@@ -32,6 +35,9 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) unified_junk_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_trash_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_snoozed_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) favorites_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) filters_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) tags_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_chips_row: adw::ExpanderRow,
     pub(in crate::ui::preferences) unified_chip_all_inboxes_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_chip_starred_row: adw::SwitchRow,
@@ -247,6 +253,30 @@ impl SidebarPage {
                         },
                     },
 
+                    #[name = "favorites_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Favorites"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetFavoritesEnabled(row.is_active()));
+                        },
+                    },
+
+                    #[name = "filters_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Filters"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetFiltersEnabled(row.is_active()));
+                        },
+                    },
+
+                    #[name = "tags_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Tags"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetTagsEnabled(row.is_active()));
+                        },
+                    },
+
                     #[name = "unified_chips_row"]
                     adw::ExpanderRow {
                         set_title: &i18n("Unread counts"),
@@ -305,6 +335,7 @@ impl SidebarPage {
                     },
                 },
 
+                #[name = "sections_group"]
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Sections"),
 
@@ -479,6 +510,7 @@ impl SidebarPage {
             start_view_row,
             show_accounts_row,
             account_rail_row,
+            sections_group,
             folder_sort_row,
             chevron_side_row,
             account_click_row,
@@ -498,6 +530,9 @@ impl SidebarPage {
             unified_junk_row,
             unified_trash_row,
             unified_snoozed_row,
+            favorites_row,
+            filters_row,
+            tags_row,
             unified_chips_row,
             unified_chip_all_inboxes_row,
             unified_chip_starred_row,
@@ -536,5 +571,16 @@ impl SidebarPage {
         self.account_rail_row.set_active(model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);
+        for row in [
+            &self.favorites_placement_row,
+            &self.filtered_placement_row,
+            &self.tags_placement_row,
+        ] {
+            row.set_sensitive(!model.account_rail);
+        }
+        let note = model
+            .account_rail
+            .then(|| i18n("Placement is disabled while the account rail is enabled"));
+        self.sections_group.set_description(note.as_deref());
     }
 }

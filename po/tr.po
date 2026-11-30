@@ -6007,6 +6007,9 @@ msgstr "Şirket Bilgisi Var"
 msgid "Not in a Group"
 msgstr "Herhangi Bir Grupta Değil"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Kişilerde ara (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6102,9 +6105,6 @@ msgstr ""
 "+ düğmesiyle kişi ekleyin veya vCard ya da CSV dosyalarını içe aktarın. "
 "Kişiler Hylki'nin kendi adres defterinde saklanır. GNOME Kişiler'in adres "
 "defterleri de burada listelenir."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Kişilerde ara (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Kişiyi düzenle"
@@ -8106,6 +8106,9 @@ msgstr "Genişletilmiş öğeleri yukarı katla"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "Aşağıdaki öğeler şeritte katlanmış başlar. Açmak için uzun basın."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""

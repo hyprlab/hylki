@@ -164,6 +164,9 @@ pub(crate) struct PrefInit {
     pub(crate) filtered_placement: crate::config::SectionPlacement,
     pub(crate) tags_placement: crate::config::SectionPlacement,
     pub(crate) favorites_placement: crate::config::SectionPlacement,
+    pub(crate) favorites_enabled: bool,
+    pub(crate) filters_enabled: bool,
+    pub(crate) tags_enabled: bool,
     pub(crate) contacts_enabled: bool,
     pub(crate) chevrons_left: bool,
     pub(crate) account_click_folds: bool,
@@ -559,6 +562,11 @@ pub(crate) enum PrefOutput {
     SetFilteredPlacement(crate::config::SectionPlacement),
     SetTagsPlacement(crate::config::SectionPlacement),
     SetFavoritesPlacement(crate::config::SectionPlacement),
+    /// Settings → Sidebar → Unified's switches for Favorites, Filters and
+    /// Tags, on or off.
+    SetFavoritesEnabled(bool),
+    SetFiltersEnabled(bool),
+    SetTagsEnabled(bool),
     /// Settings → Contacts' switch, on or off.
     SetContactsEnabled(bool),
     SetConsoleMode(bool),

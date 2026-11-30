@@ -188,13 +188,13 @@ pub(super) const RENDERERS: [&str; 4] = ["", "vulkan", "gl", "cairo"];
 pub(super) const KEEP_DOWNLOADS_DAYS: [u32; 4] = [0, 365, 90, 30];
 
 /// The placement combos' rows. The unified section is not one: loading
-/// moves it above the accounts.
+/// moves it above the accounts. Nor is Off, a switch of its own (Settings
+/// → Sidebar → Unified).
 pub(super) fn placement_index(p: crate::config::SectionPlacement) -> u32 {
     use crate::config::SectionPlacement::*;
     match p {
-        AllInboxes | AboveAccounts | Footer => 0,
+        AllInboxes | AboveAccounts | Footer | Off => 0,
         BelowAccounts => 1,
-        Off => 2,
     }
 }
 
@@ -202,7 +202,6 @@ pub(super) fn placement_from_index(idx: u32) -> crate::config::SectionPlacement 
     use crate::config::SectionPlacement::*;
     match idx {
         1 => BelowAccounts,
-        2 => Off,
         _ => AboveAccounts,
     }
 }
@@ -495,10 +494,11 @@ mod tests {
         assert_eq!(placement_index(AboveAccounts), 0);
         assert_eq!(placement_index(Footer), 0);
         assert_eq!(placement_index(BelowAccounts), 1);
-        assert_eq!(placement_index(Off), 2);
+        // Off is a switch of its own now, not a row.
+        assert_eq!(placement_index(Off), 0);
         assert_eq!(placement_from_index(0), AboveAccounts);
         assert_eq!(placement_from_index(1), BelowAccounts);
-        assert_eq!(placement_from_index(2), Off);
+        assert_eq!(placement_from_index(2), AboveAccounts);
         assert_eq!(placement_from_index(9), AboveAccounts);
     }
 

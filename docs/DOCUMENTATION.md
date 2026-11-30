@@ -217,9 +217,11 @@ or **Empty Trash…**. The same item on the unified Junk or Trash row itself
 empties that folder in every account in the unified section at once, after
 a confirmation that lists them.
 
-**Settings → Sidebar → Sections** places Favorites, Filters and Tags
-**Above the accounts**, **Below the accounts** or **Off**, which leaves it
-out of the sidebar. Wherever they are, they are rows like the unified
+**Settings → Sidebar → Unified** has a switch each for Favorites, Filters
+and Tags; off leaves it out of the sidebar, in either layout. In the old
+layout **Settings → Sidebar → Sections** places each **Above the
+accounts** or **Below the accounts**; with the account rail they are listed
+under the Inboxes button and the placements are greyed out. Wherever they are, they are rows like the unified
 section's, with a chevron that opens their list. **Section style** set to
 **Tree style** draws them, and Contacts placed among them, as a tree
 instead: the caret that opens and closes the list stands where the icon

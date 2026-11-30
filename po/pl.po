@@ -6338,6 +6338,10 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Lewa grupa"
 
+#, fuzzy
+msgid "Search contacts (Ctrl+F)"
+msgstr "Wyszukaj kontakty"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6424,10 +6428,6 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
 msgstr ""
-
-#, fuzzy
-msgid "Search contacts (Ctrl+F)"
-msgstr "Wyszukaj kontakty"
 
 msgid "Edit contact"
 msgstr "Modyfikuj kontakt"
@@ -8560,6 +8560,9 @@ msgid "Fold up expanded items"
 msgstr "Zwijanie rozwiniętych elementów"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
+msgstr ""
+
+msgid "Placement is disabled while the account rail is enabled"
 msgstr ""
 
 msgid ""

@@ -6110,6 +6110,9 @@ msgstr "Té empresa"
 msgid "Not in a Group"
 msgstr "No és en cap grup"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Cerca contactes (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6208,9 +6211,6 @@ msgstr ""
 "Afegeix un contacte amb el botó +, o importa fitxers vCard. Els contactes es "
 "conserven a la llibreta d'adreces pròpia de l'Hylki, i les llibretes "
 "d'adreces dels contactes del GNOME també es llisten aquí."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Cerca contactes (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Edita el contacte"
@@ -8271,6 +8271,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Els elements de sota comencen replegats a la barra. Mantén premut per obrir-"
 "ne un."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""

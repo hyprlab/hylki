@@ -6025,6 +6025,9 @@ msgstr "Tem empresa"
 msgid "Not in a Group"
 msgstr "Não pertence a um grupo"
 
+msgid "Search contacts (Ctrl+F)"
+msgstr "Pesquisar contatos (Ctrl+F)"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6123,9 +6126,6 @@ msgstr ""
 "Adicione um contato com o botão + ou importe arquivos vCard ou CSV. Os "
 "contatos são mantidos no catálogo de endereços do Hylki, e os catálogos de "
 "endereços dos Contatos do GNOME também aparecem aqui."
-
-msgid "Search contacts (Ctrl+F)"
-msgstr "Pesquisar contatos (Ctrl+F)"
 
 msgid "Edit contact"
 msgstr "Editar contato"
@@ -8138,6 +8138,9 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Os itens abaixo começam recolhidos na barra. Pressione e segure para abrir "
 "um."
+
+msgid "Placement is disabled while the account rail is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""

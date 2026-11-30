@@ -121,6 +121,24 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetFavoritesEnabled(on) => {
+                if pref!(self.favorites_enabled = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
+            PrefOutput::SetFiltersEnabled(on) => {
+                if pref!(self.filters_enabled = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
+            PrefOutput::SetTagsEnabled(on) => {
+                if pref!(self.tags_enabled = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
             PrefOutput::SetContactsEnabled(on) => {
                 if pref!(self.contacts_enabled = on) {
                     self.rebuild_sidebar();
