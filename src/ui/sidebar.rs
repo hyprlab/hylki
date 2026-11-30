@@ -36,6 +36,7 @@ mod totals;
 mod tree;
 mod types;
 mod unified;
+mod unified_ring;
 mod widgets;
 
 pub(crate) use account_rail::{RailScope, ACCOUNT_RAIL_WIDTH};

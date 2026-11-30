@@ -4,7 +4,8 @@
 
 - **New: the account rail.** The sidebar's layout is now a strip of
   account circles down the left of the sidebar, under an Inboxes button
-  ringed in its accounts' colors, with Attachments,
+  ringed in its accounts' colors, which turns and glows under the
+  pointer, with Attachments,
   Calendars, Contacts and the Outbox at its foot. The sidebar then lists
   only what is picked in the strip: one account's folders, tags and labels,
   or the unified views. Clicking an account opens the folder last open in

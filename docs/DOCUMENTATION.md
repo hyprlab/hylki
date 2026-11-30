@@ -267,7 +267,8 @@ label's unread count changes.
 
 The sidebar's layout is a strip down its left, the account rail. At its top are the Inboxes
 button, a circle in the desktop's accent color ringed in its accounts'
-colors, blending one into the next, then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
+colors, blending one into the next, which turns and glows in them under the
+pointer; then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
 while mail waits in it. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
