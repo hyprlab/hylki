@@ -64,6 +64,13 @@
 - **Fixed: the gallery's Folders popover clipped its list's corners as it
   scrolled.**
 
+- **Fixed: no folders on servers that send attributes such as
+  `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
+  `\Archive` and failed the whole folder list ("Could not list folders"),
+  as on Active24 (imap.websupport.cz). Attributes that begin with a
+  standard one's name are now left out of LIST replies before they are
+  read; Hylki uses none of them.
+
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   a Calendar heading in place of the mail, with Show All and Add Calendar

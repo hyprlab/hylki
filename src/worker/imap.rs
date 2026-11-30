@@ -37,6 +37,7 @@ mod handle_write;
 mod idle;
 pub(super) mod keywords;
 mod ladder;
+mod list_attributes;
 #[cfg(test)]
 mod live_copy_tests;
 #[cfg(test)]
