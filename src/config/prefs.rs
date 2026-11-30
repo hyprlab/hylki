@@ -562,6 +562,29 @@ pub(crate) enum AfterCopy {
     Trash,
 }
 
+/// Which of the user's notification buttons gives way to Copy Code when
+/// all three are chosen: GNOME shows three at most (#244). Copy Code
+/// itself always comes first.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum CodeButtonSlot {
+    #[default]
+    Third,
+    Second,
+    First,
+}
+
+impl CodeButtonSlot {
+    /// The place, counted from 0, of the button that gives way.
+    pub(crate) fn index(self) -> usize {
+        match self {
+            CodeButtonSlot::First => 0,
+            CodeButtonSlot::Second => 1,
+            CodeButtonSlot::Third => 2,
+        }
+    }
+}
+
 /// Settings → General → Verification Codes: whether new mail is looked
 /// through for a one-time sign-in code to offer for copying, what a copy
 /// does to the message, and the senders left alone.
@@ -571,6 +594,9 @@ pub(crate) struct VerificationCodes {
     pub(crate) enabled: bool,
     #[serde(default)]
     pub(crate) after_copy: AfterCopy,
+    /// Which of three chosen buttons Copy Code takes the place of.
+    #[serde(default)]
+    pub(crate) replaces: CodeButtonSlot,
     /// Addresses (`ann@example.org`) or domains (`example.org`) whose mail
     /// is never looked through, lower case.
     #[serde(default)]
@@ -582,6 +608,7 @@ impl Default for VerificationCodes {
         Self {
             enabled: true,
             after_copy: AfterCopy::Keep,
+            replaces: CodeButtonSlot::Third,
             ignored_senders: Vec::new(),
         }
     }

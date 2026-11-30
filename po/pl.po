@@ -8360,6 +8360,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Czy zapisać wiadomość?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Adres e-mail"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Imię"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Wyślij wszystkie"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

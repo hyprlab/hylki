@@ -7481,6 +7481,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "保存邮件？"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "复制地址"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "名"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "第二个提醒"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

@@ -7895,6 +7895,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Enregistrer le message ?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Copier l’adresse"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Prénom"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Deuxième alarme"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

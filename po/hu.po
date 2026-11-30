@@ -8250,6 +8250,25 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Elmenti az üzenetet?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Hivatkozás másolása"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Keresztnév"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Összes küldése"
+
+#, fuzzy
+msgid "Third Button"
+msgstr "Archiválás"
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
@@ -12402,10 +12421,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Mark as Read button"
 #~ msgstr "Megjelölés olvasottként"
-
-#, fuzzy
-#~ msgid "Archive button"
-#~ msgstr "Archiválás"
 
 #, fuzzy
 #~ msgid "Delete button"

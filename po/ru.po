@@ -8023,6 +8023,25 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Сохранить сообщение?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Копировать адрес"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Имя"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Второй сигнал тревоги"
+
+#, fuzzy
+msgid "Third Button"
+msgstr "Кнопка «В архив»"
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
@@ -12298,9 +12317,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Mark as Read button"
 #~ msgstr "Кнопка «Отметить как прочитанное»"
-
-#~ msgid "Archive button"
-#~ msgstr "Кнопка «В архив»"
 
 #~ msgid "Delete button"
 #~ msgstr "Кнопка «Удалить»"

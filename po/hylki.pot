@@ -7179,6 +7179,21 @@ msgstr ""
 msgid "Leave the Message"
 msgstr ""
 
+msgid "Copy Code replaces"
+msgstr ""
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+msgid "First Button"
+msgstr ""
+
+msgid "Second Button"
+msgstr ""
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

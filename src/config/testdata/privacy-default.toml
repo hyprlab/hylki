@@ -171,6 +171,7 @@ folder_sort = "custom"
 [verification_codes]
 enabled = true
 after_copy = "keep"
+replaces = "third"
 ignored_senders = []
 
 [rail_fold]

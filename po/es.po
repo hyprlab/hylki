@@ -8008,6 +8008,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "¿Guardar el mensaje?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Copiar dirección"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Nombre"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Segunda alarma"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

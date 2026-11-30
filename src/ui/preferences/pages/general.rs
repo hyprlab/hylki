@@ -28,6 +28,7 @@ pub(in crate::ui::preferences) struct GeneralPage {
     pub(in crate::ui::preferences) notify_spam_row: adw::SwitchRow,
     pub(in crate::ui::preferences) codes_row: adw::SwitchRow,
     pub(in crate::ui::preferences) codes_after_copy_row: adw::ComboRow,
+    pub(in crate::ui::preferences) codes_replaces_row: adw::ComboRow,
     pub(in crate::ui::preferences) codes_ignored_row: adw::EntryRow,
 }
 
@@ -262,6 +263,22 @@ impl GeneralPage {
                         },
                     },
 
+                    // GNOME shows three buttons at most (#244): with
+                    // three chosen, one of them gives way to Copy Code.
+                    #[name = "codes_replaces_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Copy Code replaces"),
+                        set_subtitle: &i18n("When three notification buttons are chosen. Copy Code comes first."),
+                        set_model: Some(&gtk::StringList::new(&[
+                            &i18n("First Button"),
+                            &i18n("Second Button"),
+                            &i18n("Third Button"),
+                        ])),
+                        connect_selected_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetCodesReplaces(crate::ui::preferences::choices::code_slot_at(row.selected())));
+                        },
+                    },
+
                     // Saved on Apply, written back as the list keeps it.
                     #[name = "codes_ignored_row"]
                     adw::EntryRow {
@@ -278,9 +295,13 @@ impl GeneralPage {
                 },
             }
         }
-        // The two rows that only mean something while codes are looked for.
+        // The rows that only mean something while codes are looked for.
         codes_row
             .bind_property("active", &codes_after_copy_row, "sensitive")
+            .sync_create()
+            .build();
+        codes_row
+            .bind_property("active", &codes_replaces_row, "sensitive")
             .sync_create()
             .build();
         codes_row
@@ -307,6 +328,7 @@ impl GeneralPage {
             notify_spam_row,
             codes_row,
             codes_after_copy_row,
+            codes_replaces_row,
             codes_ignored_row,
         }
     }

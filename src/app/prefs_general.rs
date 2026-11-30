@@ -183,6 +183,12 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetCodesReplaces(slot) => {
+                if pref!(self.verification_codes.replaces = slot) {
+                    crate::mail::verification_code::set_settings(&self.verification_codes);
+                }
+            }
+
             PrefOutput::SetCodesIgnored(senders) => {
                 if pref!(self.verification_codes.ignored_senders = senders) {
                     crate::mail::verification_code::set_settings(&self.verification_codes);

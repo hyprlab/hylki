@@ -7927,6 +7927,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Het bericht opslaan?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Adres kopiëren"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Voornaam"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Tweede alarmsignaal"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

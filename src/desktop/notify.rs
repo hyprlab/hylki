@@ -164,7 +164,8 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
         in_place,
         ..
     } = notice;
-    let show_content = crate::config::load_privacy().notification_content;
+    let privacy = crate::config::load_privacy();
+    let show_content = privacy.notification_content;
     let (title, mut body) = compose_new_mail(&notice.from, &notice.subject, others, show_content);
     // Only on a notification about one message: on a summary of several,
     // which message the code is from would be anybody's guess.
@@ -186,9 +187,8 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
     n.set_priority(gio::NotificationPriority::Normal);
     let target = (account_id, folder_id, message_id).to_variant();
     n.set_default_action_and_target_value(&format!("app.{OPEN_MESSAGE_ACTION}"), Some(&target));
-    let mut room = crate::config::NotificationButtons::MAX;
-    // The code's button comes first and takes the place of the last of
-    // the user's three. It needs nothing of where the message is.
+    // The code's button comes first; which of the user's three gives way
+    // to it is theirs to say. It needs nothing of where the message is.
     if let Some(code) = code {
         let copy_target = (account_id, folder_id, message_id, code.to_string()).to_variant();
         n.add_button_with_target_value(
@@ -196,7 +196,6 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
             &format!("app.{COPY_CODE_ACTION}"),
             Some(&copy_target),
         );
-        room -= 1;
     }
     // Action buttons (#38), only when the notification covers exactly one
     // message — on a "3 new messages" summary, "Mark as Read" acting on just
@@ -206,11 +205,11 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
     if others == 0 && in_place {
         use crate::config::NotificationButton;
         let buttons = crate::config::load_notification_buttons();
-        for button in NotificationButton::ALL
+        let chosen: Vec<NotificationButton> = NotificationButton::ALL
             .into_iter()
             .filter(|b| buttons.get(*b))
-            .take(room)
-        {
+            .collect();
+        for button in shown_buttons(&chosen, code.is_some(), privacy.verification_codes.replaces) {
             let (label, action) = match button {
                 NotificationButton::MarkRead => (i18n("Mark as Read"), MARK_READ_ACTION),
                 NotificationButton::Archive => (i18n("Archive"), ARCHIVE_ACTION),
@@ -248,6 +247,22 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
     } else {
         post(None);
     }
+}
+
+/// The user's buttons a notification carries: those chosen, in their
+/// order, less the one Copy Code takes the place of when it comes and all
+/// three places are taken. With fewer chosen there is room for it.
+fn shown_buttons(
+    chosen: &[crate::config::NotificationButton],
+    with_code: bool,
+    replaces: crate::config::CodeButtonSlot,
+) -> Vec<crate::config::NotificationButton> {
+    let max = crate::config::NotificationButtons::MAX;
+    let mut shown: Vec<_> = chosen.iter().copied().take(max).collect();
+    if with_code && shown.len() >= max {
+        shown.remove(replaces.index().min(max - 1));
+    }
+    shown
 }
 
 thread_local! {
@@ -496,7 +511,29 @@ fn send(id: &str, notification: &gio::Notification) {
 
 #[cfg(test)]
 mod tests {
-    use super::compose_new_mail;
+    use super::{compose_new_mail, shown_buttons};
+    use crate::config::{CodeButtonSlot, NotificationButton as B};
+
+    #[test]
+    fn copy_code_takes_the_place_the_setting_names() {
+        let three = [B::MarkRead, B::Archive, B::Delete];
+        assert_eq!(shown_buttons(&three, false, CodeButtonSlot::Third), three);
+        assert_eq!(
+            shown_buttons(&three, true, CodeButtonSlot::Third),
+            [B::MarkRead, B::Archive]
+        );
+        assert_eq!(
+            shown_buttons(&three, true, CodeButtonSlot::Second),
+            [B::MarkRead, B::Delete]
+        );
+        assert_eq!(
+            shown_buttons(&three, true, CodeButtonSlot::First),
+            [B::Archive, B::Delete]
+        );
+        // Room to spare: nothing gives way.
+        let two = [B::Reply, B::Spam];
+        assert_eq!(shown_buttons(&two, true, CodeButtonSlot::First), two);
+    }
 
     #[test]
     fn single_message_shows_sender_and_subject() {

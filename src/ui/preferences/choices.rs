@@ -426,6 +426,25 @@ pub(super) fn after_copy_index(after: crate::config::AfterCopy) -> u32 {
     }
 }
 
+/// The Copy Code replaces row's choice at `index`, in the order it lists
+/// them.
+pub(super) fn code_slot_at(index: u32) -> crate::config::CodeButtonSlot {
+    match index {
+        0 => crate::config::CodeButtonSlot::First,
+        1 => crate::config::CodeButtonSlot::Second,
+        _ => crate::config::CodeButtonSlot::Third,
+    }
+}
+
+/// Where the Copy Code replaces row lists `slot`.
+pub(super) fn code_slot_index(slot: crate::config::CodeButtonSlot) -> u32 {
+    match slot {
+        crate::config::CodeButtonSlot::First => 0,
+        crate::config::CodeButtonSlot::Second => 1,
+        crate::config::CodeButtonSlot::Third => 2,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::system::link_group_description;

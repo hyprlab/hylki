@@ -546,6 +546,7 @@ pub(crate) enum PrefOutput {
     /// notification does, and the senders left alone.
     SetCodesEnabled(bool),
     SetCodesAfterCopy(crate::config::AfterCopy),
+    SetCodesReplaces(crate::config::CodeButtonSlot),
     SetCodesIgnored(Vec<String>),
     SetAttachmentsRow(bool),
     SetCalendarRow(bool),

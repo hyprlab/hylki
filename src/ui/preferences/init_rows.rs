@@ -152,6 +152,13 @@ impl Preferences {
             .set_selected(super::choices::after_copy_index(
                 init.verification_codes.after_copy,
             ));
+        no_truncate(&widgets.general.codes_replaces_row);
+        widgets
+            .general
+            .codes_replaces_row
+            .set_selected(super::choices::code_slot_index(
+                init.verification_codes.replaces,
+            ));
         widgets
             .general
             .codes_ignored_row

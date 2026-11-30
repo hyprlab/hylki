@@ -8052,6 +8052,25 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Να αποθηκευτεί το μήνυμα;"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Αντιγραφή διεύθυνσης"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Όνομα"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Δεύτερη υπενθύμιση"
+
+#, fuzzy
+msgid "Third Button"
+msgstr "Αρχειοθέτηση"
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
@@ -12492,9 +12511,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Mark as Read button"
 #~ msgstr "Σήμανση ως αναγνωσμένο"
-
-#~ msgid "Archive button"
-#~ msgstr "Αρχειοθέτηση"
 
 #~ msgid "Delete button"
 #~ msgstr "Διαγραφή επαφής;"

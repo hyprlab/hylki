@@ -7912,6 +7912,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "İleti kaydedilsin mi?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Adresi Kopyala"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Ad"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "İkinci alarm"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

@@ -8066,6 +8066,24 @@ msgstr ""
 msgid "Leave the Message"
 msgstr "Vols desar el missatge?"
 
+#, fuzzy
+msgid "Copy Code replaces"
+msgstr "Copia l'adreça de l'enllaç"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+
+#, fuzzy
+msgid "First Button"
+msgstr "Nom"
+
+#, fuzzy
+msgid "Second Button"
+msgstr "Envia-ho tot"
+
+msgid "Third Button"
+msgstr ""
+
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 

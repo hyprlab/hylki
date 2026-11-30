@@ -3195,7 +3195,9 @@ Sound Alerts turns that one off.
 A new message that delivers a one-time sign-in code ("Your verification code
 is 482913", "Ihr Bestätigungscode lautet: 482913") has the code in its
 notification, under the sender, and a **Copy Code** button in front of the
-other buttons, taking the place of the third. With **Show sender and subject**
+other buttons. GNOME shows three buttons at most, so with three chosen one of
+them gives way to it: the third, unless **Copy Code replaces** says the
+second or the first. With **Show sender and subject**
 off the code is not shown, since GNOME draws notifications on the lock screen,
 but the button is still there. When the code is only in the body, which
 arrives a moment after the notification, the notification is posted again
@@ -3216,7 +3218,8 @@ joined. Letters-only codes count only right after a label.
 **Settings → General → Verification Codes** turns this off, and says what
 copying from a notification does to the message afterwards: nothing (the
 default), mark it as read, or move it to Trash (with the usual undo in the
-window). **Ignore senders** takes addresses and domains, separated by commas;
+window). **Copy Code replaces** picks the button that gives way, as above.
+**Ignore senders** takes addresses and domains, separated by commas;
 a domain covers its subdomains. Stored as `[verification_codes]` in
 `privacy.toml`.
 

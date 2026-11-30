@@ -4604,7 +4604,9 @@ msgid "Code copied"
 msgstr "Code kopiert"
 
 msgid "The code could not be copied. Select it to copy it by hand."
-msgstr "Der Code konnte nicht kopiert werden. Markieren Sie ihn, um ihn von Hand zu kopieren."
+msgstr ""
+"Der Code konnte nicht kopiert werden. Markieren Sie ihn, um ihn von Hand zu "
+"kopieren."
 
 msgid "Service"
 msgstr "Dienst"
@@ -7804,19 +7806,38 @@ msgstr "Bestätigungscodes"
 msgid ""
 "A sign-in code in new mail can be copied from its notification, and from a "
 "banner above the message."
-msgstr "Ein Anmeldecode in neuer Mail lässt sich aus ihrer Benachrichtigung kopieren und aus einem Banner über der Nachricht."
+msgstr ""
+"Ein Anmeldecode in neuer Mail lässt sich aus ihrer Benachrichtigung kopieren "
+"und aus einem Banner über der Nachricht."
 
 msgid "Recognize verification codes"
 msgstr "Bestätigungscodes erkennen"
 
 msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr "Die Mail wird auf diesem Rechner gelesen. Nichts wird irgendwohin gesendet."
+msgstr ""
+"Die Mail wird auf diesem Rechner gelesen. Nichts wird irgendwohin gesendet."
 
 msgid "After copying from a notification"
 msgstr "Nach dem Kopieren aus einer Benachrichtigung"
 
 msgid "Leave the Message"
 msgstr "Nachricht belassen"
+
+msgid "Copy Code replaces"
+msgstr "„Code kopieren“ ersetzt"
+
+msgid "When three notification buttons are chosen. Copy Code comes first."
+msgstr ""
+"Wenn drei Schaltflächen gewählt sind. „Code kopieren“ steht an erster Stelle."
+
+msgid "First Button"
+msgstr "Erste Schaltfläche"
+
+msgid "Second Button"
+msgstr "Zweite Schaltfläche"
+
+msgid "Third Button"
+msgstr "Dritte Schaltfläche"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "Absender ignorieren (Adressen oder Domains)"

@@ -494,6 +494,7 @@ impl AppModel {
             | PrefOutput::SetNotificationButtons(..)
             | PrefOutput::SetCodesEnabled(..)
             | PrefOutput::SetCodesAfterCopy(..)
+            | PrefOutput::SetCodesReplaces(..)
             | PrefOutput::SetCodesIgnored(..)
             | PrefOutput::SetRunInBackground(..)
             | PrefOutput::SetAutostart(..)
