@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.51.0-beta.1 — 2026-11-28
+## 1.51.0-beta.2 — 2026-11-29
 
 - **New: the account rail.** **Main Menu → Layout → Account Rail**,
   Ctrl+Shift+L or **Settings → Sidebar → Account rail** puts a strip of
@@ -61,16 +61,6 @@
   that fills the width. PDF thumbnails render at twice the width so a large
   one stays sharp.
 
-- **Fixed: the gallery's Folders popover clipped its list's corners as it
-  scrolled.**
-
-- **Fixed: no folders on servers that send attributes such as
-  `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
-  `\Archive` and failed the whole folder list ("Could not list folders"),
-  as on Active24 (imap.websupport.cz). Attributes that begin with a
-  standard one's name are now left out of LIST replies before they are
-  read; Hylki uses none of them.
-
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   a Calendar heading in place of the mail, with Show All and Add Calendar
@@ -97,6 +87,29 @@
   Pane, Day Panel, Focus Mode and Fullscreen are now in a Layout submenu of
   the main menu, under Settings.
 
+- **Changed: the account rail marks the open item at the window's edge**,
+  with a bar beside it in place of a highlight behind it. A shorter bar
+  shows beside the item under the pointer.
+
+- **Fixed: the gallery's Folders popover clipped its list's corners as it
+  scrolled.**
+
+- **Fixed: no folders on servers that send attributes such as
+  `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
+  `\Archive` and failed the whole folder list ("Could not list folders"),
+  as on Active24 (imap.websupport.cz). Attributes that begin with a
+  standard one's name are now left out of LIST replies before they are
+  read; Hylki uses none of them.
+
+- **Fixed: opening the day panel in a window on half a screen switched to
+  the phone layout** (#715). Where the panes have no room for it, the panel
+  now floats over them and a click beside it puts it away.
+
+- **Translations:** German (PR #731 by Samuel Edlmeier), 2815 of 2817
+  strings translated.
+
+## 1.51.0-beta.1 — 2026-11-28
+
 - **New: compose windows can go behind the main window** (#729). A compose
   window stays above the main window, so going back to it to read other
   mail left the message being written on top. **Settings → Composing → Keep
@@ -122,7 +135,7 @@
 - **New: the day panel** (#715). One day's hours down the right of the
   window, with the week ahead under them, beside the mail, Contacts or the
   attachments. The calendar button at the right of the reader's toolbar,
-  **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it.
+  **Main Menu → Day Panel** or Ctrl+Shift+D shows and hides it.
 
 - **New: CalDAV accounts** (#715). The account form in Settings → Contacts
   (now **CalDAV and CardDAV Server**) has a **Calendars** switch, on by
@@ -162,17 +175,6 @@
   a bar along the bottom, a tapped contact opens over the contacts list,
   and the attachments gallery shows two thumbnails to a row. See
   [On a phone](docs/DOCUMENTATION.md#on-a-phone).
-
-- **Changed: the account rail marks the open item at the window's edge**,
-  with a bar beside it in place of a highlight behind it. A shorter bar
-  shows beside the item under the pointer.
-
-- **Fixed: opening the day panel in a window on half a screen switched to
-  the phone layout** (#715). Where the panes have no room for it, the panel
-  now floats over them and a click beside it puts it away.
-
-- **Translations:** German (PR #731 by Samuel Edlmeier), 2815 of 2817
-  strings translated.
 
 ## 1.50.1 — 2026-11-27
 

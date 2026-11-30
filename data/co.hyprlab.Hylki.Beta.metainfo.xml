@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.51.0-beta.2" date="2026-11-29" type="development">
+      <description>
+        <p>An account rail puts a circle per account beside the sidebar, and Calendar, Contacts and Attachments use the sidebar beside it. Settings → Accounts lists every kind of account, and the main menu has a Layout submenu. Servers that send attributes such as \ArchiveInbox list their folders again. German is updated.</p>
+      </description>
+    </release>
     <release version="1.51.0-beta.1" date="2026-11-28" type="development">
       <description>
         <p>A calendar with a day panel and CalDAV accounts, a one-pane layout for phones, message totals in the sidebar, a question before sending without a subject, and compose windows that can go behind the main window.</p>
