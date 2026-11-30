@@ -1,5 +1,84 @@
 # Changelog
 
+## 2.0.0-beta.1 — 2026-11-30
+
+The release that 1.51.0-beta.1 to beta.3 were building toward is 2.0.0: the
+account rail replaces the sidebar's layout on every existing install.
+
+- **Changed: the account rail is the layout for every install**, existing
+  ones included, with no dialog on the first launch. The old layout is
+  **Main Menu → Layout → Classic Layout**, Ctrl+Shift+L or **Settings →
+  Sidebar → Classic layout**, off by default. The Inboxes button turns and
+  glows under the pointer.
+
+- **New: verification codes** (#723, PR #733 by Slomo). A new message that
+  delivers a one-time sign-in code has the code in its notification, with a
+  **Copy Code** button in place of the third button, and the message shows
+  it in a banner with **Copy Code** for a day after it arrived. The code is
+  found on the computer, from text already downloaded. **Settings →
+  General → Verification Codes** turns it off, says what a copy from a
+  notification does to the message (nothing, mark it as read, or move it
+  to Trash) and lists senders to ignore. Detection is adapted from the
+  Vericode add-on for Thunderbird (MIT). See
+  [Verification codes](docs/DOCUMENTATION.md#verification-codes).
+
+- **New: Settings → Sidebar → Unified → Show unified section** turns the
+  unified section off, as with one account, in every layout. Favorites,
+  Filters and Tags across accounts go with it, and beside the account rail
+  the Inboxes button does; each account then lists its own Favorites, Tags
+  and filter folders. Off, the group's other switches are greyed out; with
+  one account, the whole group is, the new switch included.
+
+- **New: a Starred row for every account.** An account that keeps a star
+  as a flag, with no Starred folder (most servers but Gmail and Proton
+  Bridge), has one after its Inbox all the same, listing its starred mail
+  wherever it is filed, whatever the unified section shows.
+
+- **Changed: Favorites, Filters and Tags have a switch each** in
+  Settings → Sidebar → Unified, in place of the Off placement; a section
+  placed Off is switched off. They are always rows of the unified section,
+  above the accounts: the Sections group, with its placements and Section
+  style, is gone.
+
+- **Changed: the sidebar keeps one width** as the window is resized, the
+  300px with the account rail and 236px without it, in place of a fifth
+  of the window's. Below the width that leaves the list and the reader
+  their room beside it, the sidebar goes to its rail, as it did below
+  1094px.
+
+- **Changed: the modules' searches are the top of their sidebar beside the
+  account rail.** Attachments, the calendar and Contacts each have a search
+  field there, always shown, in place of a heading with the module's name;
+  Ctrl+F puts the cursor in it and Esc empties it. Attachments and Contacts
+  have no title in the header: the rail and the sidebar already say which
+  is open.
+
+- **Changed: a folded folder counts the unread mail it hides** (#722). A
+  folder folded over its sub-folders adds their unread counts to its own,
+  and a folded Folders heading shows the unread count of every folder under
+  it. Junk, Trash, Drafts and Sent are left out.
+
+- **Changed: a new-mail notification for several messages shows the
+  newest sender's face** (#693), the sender its text names, in place of the
+  app's icon. Mail waiting when Hylki starts is announced this way, so those
+  notifications had no face.
+
+- **Fixed: snapping the window to half the screen opened Attachments.**
+  Narrowing the window hid the widget that had the keyboard focus, GTK
+  moved the focus on to the rail's Attachments button, and a sidebar list
+  took a row getting the focus for a click. The sidebar's lists now open a
+  view only for a click, a touch, a key or the app's own choice.
+
+- **Fixed: Working Hours and the list's date range ended "An" in German**
+  (#734), the recipient's word, in place of "Bis". "From" and "To" for a
+  time span are now strings of their own for translators, with the context
+  "time range", apart from a message's sender and recipients. Every other
+  language keeps the words it had until its translator changes them.
+
+- **Fixed: a GLib critical in the log on every read of a desktop setting**
+  (#732), `g_variant_get_variant: assertion failed`. Values from the
+  settings portal are now unboxed only while they are boxed.
+
 ## 1.51.0-beta.3 — 2026-11-29
 
 - **Fixed: the sidebar button showed the mail, not the Attachments

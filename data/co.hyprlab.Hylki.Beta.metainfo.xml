@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.0.0-beta.1" date="2026-11-30" type="development">
+      <description>
+        <p>The account rail is the layout for every install, with Classic layout to go back. New mail with a sign-in code offers Copy Code on its notification and above the message. The unified section can be switched off, every account has a Starred row, and folded folders count the unread mail they hide. German time ranges say Bis again.</p>
+      </description>
+    </release>
     <release version="1.51.0-beta.3" date="2026-11-29" type="development">
       <description>
         <p>The sidebar that slides out over a narrow window shows the Attachments controls, and the collapsed sidebar keeps the account rail's width at a smaller text size.</p>
