@@ -379,7 +379,11 @@ impl AppModel {
                         slot.goa_id = account.goa_id.clone();
                     }
                 } else {
-                    self.config.push(*account);
+                    let mut account = *account;
+                    if account.color.is_none() {
+                        account.color = Some(config::fresh_account_color(&self.config));
+                    }
+                    self.config.push(account);
                 }
                 match config::save(&self.config) {
                     Ok(()) => self.reconnect_all(&sender),
@@ -648,8 +652,15 @@ impl AppModel {
                     }
                 }
             }
-            // Adding a new account.
-            None => self.config.push(account),
+            // Adding a new account: one without a color of its own is
+            // given one no other account wears.
+            None => {
+                let mut account = account;
+                if account.color.is_none() {
+                    account.color = Some(config::fresh_account_color(&self.config));
+                }
+                self.config.push(account);
+            }
         }
     }
 

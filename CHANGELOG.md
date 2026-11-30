@@ -45,6 +45,12 @@
   from the magnifying glass on their sidebar heading, or with Ctrl+F, as the
   message list does.
 
+- **Changed: a new account gets a color of its own.** It is picked at
+  random from the desktop's accent colors, one no other account wears
+  while any is left, until it is changed in the account's settings. An
+  account opened in its settings without a color shows the one the sidebar
+  gives it, so saving it no longer turns it blue.
+
 - **Changed: the gallery's size slider sets how many thumbnails go in a
   row.** It starts in the middle at six, goes up to eleven, and down to one
   that fills the width. PDF thumbnails render at twice the width so a large
