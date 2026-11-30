@@ -154,6 +154,11 @@ pub(crate) struct PrefInit {
     pub(crate) show_attachments: bool,
     pub(crate) show_calendar: bool,
     pub(crate) show_unified: bool,
+    /// Settings → Sidebar → Unified's own switch.
+    pub(crate) unified_enabled: bool,
+    /// Whether there is more than one account to merge (see
+    /// `SetUnifiedAvailable`).
+    pub(crate) unified_available: bool,
     pub(crate) unified_chips: crate::config::UnifiedChips,
     pub(crate) unified_kinds: crate::config::UnifiedKinds,
     pub(crate) show_accounts: bool,
@@ -315,6 +320,7 @@ pub(crate) enum PrefInput {
     SoundChosen(std::path::PathBuf),
     PlaySound,
     ToggleShowUnified(bool),
+    ToggleUnifiedEnabled(bool),
     ToggleUnifiedChipAllInboxes(bool),
     TogglePrintPageNumbers(bool),
     TogglePrintDate(bool),
@@ -349,6 +355,9 @@ pub(crate) enum PrefInput {
     /// Whether the accounts can be hidden: only with a unified section to
     /// work from (more than one account, a unified row on).
     SetShowAccountsAllowed(bool),
+    /// Whether there is a unified section to set up: more than one account
+    /// in it. With one, the Unified group is greyed out.
+    SetUnifiedAvailable(bool),
     ChangeChevronSide(u32),
     ChangeStartView(u32),
     ChangeFolderSort(u32),
@@ -549,6 +558,8 @@ pub(crate) enum PrefOutput {
     /// Settings → Calendars showed or hid calendars: these are hidden now.
     SetCalendarsHidden(Vec<String>),
     SetShowUnified(bool),
+    /// Settings → Sidebar → Unified's own switch, on or off.
+    SetUnifiedEnabled(bool),
     SetUnifiedChips(crate::config::UnifiedChips),
     SetPrintOptions(crate::config::PrintOptions),
     SetUnifiedKinds(crate::config::UnifiedKinds),

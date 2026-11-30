@@ -140,6 +140,7 @@ launcher_count = true
 show_remote_banner = true
 show_spoof_banner = true
 show_unified = true
+unified_enabled = true
 unified_chip = true
 show_accounts = true
 account_rail = true

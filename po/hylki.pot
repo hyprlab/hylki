@@ -7324,6 +7324,9 @@ msgstr ""
 msgid "Shown only with more than one account."
 msgstr ""
 
+msgid "Show unified section"
+msgstr ""
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
 

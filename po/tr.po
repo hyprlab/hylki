@@ -8067,6 +8067,10 @@ msgstr "Klasöre baktığınızda sayı griye döner."
 msgid "Shown only with more than one account."
 msgstr "Yalnızca birden fazla hesap varken gösterilir."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Birleştirilmiş bölümdekiler."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Yalnızca postalar ertelenmişken gösterilir."
 
@@ -10311,9 +10315,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} ileti"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Birleştirilmiş bölümdekiler."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Bu anahtar daha önce içe aktarılmış."

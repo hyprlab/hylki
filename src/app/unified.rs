@@ -443,7 +443,7 @@ impl AppModel {
             AppMsg::PrebuildViews => {
                 self.prebuild_due = false;
                 let mut views: Vec<UnifiedView> = Vec::new();
-                if self.multi_account() {
+                if self.unified_on() {
                     if self.unified_inboxes_shown() {
                         views.push(UnifiedView::Kind(FolderKind::Inbox));
                     }

@@ -88,10 +88,11 @@ impl AppModel {
         // single-account — its default selection then landed on that account's
         // inbox (possibly inside a collapsed section, so nothing visibly
         // highlighted) instead of the "All Inboxes" the app should open with.
-        let multi_account = self.multi_account();
+        let unified_on = self.unified_on();
         let show_unified = self.unified_inboxes_shown();
-        // The other unified rows are as pointless with one account.
-        let unified_kinds = if multi_account {
+        // The other unified rows are as pointless with one account, and
+        // go with the section when its switch is off.
+        let unified_kinds = if unified_on {
             self.unified_kinds_listed()
         } else {
             config::UnifiedKinds::NONE

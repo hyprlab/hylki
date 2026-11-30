@@ -636,6 +636,8 @@ pub(crate) struct AppModel {
     pub(super) reader_find_bottom: bool,
     /// Whether the sidebar offers the unified "All Inboxes" section at all.
     pub(super) show_unified_pref: bool,
+    /// Settings → Sidebar → Unified's own switch: off, no unified section.
+    pub(super) unified_enabled: bool,
     /// Whether the collapsed "All Inboxes" row wears its total-unread chip.
     pub(super) unified_chips: config::UnifiedChips,
     /// Where the Filters, Tags and Favorites sections sit (Settings →

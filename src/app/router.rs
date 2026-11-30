@@ -459,6 +459,7 @@ impl AppModel {
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
+            | PrefOutput::SetUnifiedEnabled(..)
             | PrefOutput::SetUnifiedChips(..)
             | PrefOutput::SetUnifiedKinds(..)
             | PrefOutput::SetShowAccounts(..)

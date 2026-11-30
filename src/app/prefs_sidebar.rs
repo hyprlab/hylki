@@ -65,6 +65,14 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetUnifiedEnabled(on) => {
+                if pref!(self.unified_enabled = on) {
+                    // Rebuilds the sidebar with or without the unified
+                    // section; one of its views left open moves to an inbox.
+                    self.rebuild_sidebar();
+                }
+            }
+
             PrefOutput::SetUnifiedChips(chips) => {
                 if pref!(self.unified_chips = chips) {
                     self.rebuild_sidebar();

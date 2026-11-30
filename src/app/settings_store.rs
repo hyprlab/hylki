@@ -156,6 +156,7 @@ impl AppModel {
             text_scale: self.text_scale,
             theme: self.theme.clone(),
             show_unified: self.show_unified_pref,
+            unified_enabled: self.unified_enabled,
             unified_chip: self.unified_chips.all_inboxes,
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,

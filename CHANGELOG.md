@@ -51,9 +51,15 @@
   message list does.
 
 - **Changed: Favorites, Filters and Tags have a switch each** in
-  Settings → Sidebar → Unified, in place of the Off placement; a section
-  placed Off is switched off. The placements, which only the old layout
-  uses, are greyed out while the account rail is on.
+  Settings → Sidebar → Sections, each above its placement, in place of the
+  Off placement; a section placed Off is switched off. The placements,
+  which only the old layout uses, are greyed out while the account rail is
+  on.
+
+- **New: Settings → Sidebar → Unified → Show unified section** turns the
+  unified section off, as with one account, in every layout. Off, the
+  group's other switches are greyed out; with one account, the whole group
+  is, the new switch included.
 
 - **Changed: a new account gets a color of its own.** It is picked at
   random from the desktop's accent colors, one no other account wears

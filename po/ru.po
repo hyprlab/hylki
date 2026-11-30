@@ -8188,6 +8188,10 @@ msgstr "Когда вы посмотрите на папку, счетчик с�
 msgid "Shown only with more than one account."
 msgstr "Отображается только при наличии более чем одной учётной записи."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Те, что в едином разделе."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Отображается только тогда, когда почта отложена."
 
@@ -10471,9 +10475,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} сообщений"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Те, что в едином разделе."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Этот ключ был импортирован ранее."

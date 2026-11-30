@@ -48,11 +48,17 @@ impl AppModel {
     /// landed on that account's inbox (possibly inside a collapsed section,
     /// so nothing visibly highlighted) instead of the "All Inboxes" the app
     /// should open with.
-    pub(super) fn multi_account(&self) -> bool {
+    pub(super) fn unified_accounts(&self) -> bool {
         self.config.iter().filter(|c| c.enabled && c.in_unified).count() > 1
             // The demo has no config-file accounts, but its mock accounts
             // deserve the same All Inboxes opening as a real multi-account setup.
             || (demo_mode() && self.accounts.iter().filter(|a| self.in_unified(a.id)).count() > 1)
+    }
+
+    /// The unified section is on: its switch in Settings → Sidebar →
+    /// Unified, in every layout, and more than one account to merge.
+    pub(super) fn unified_on(&self) -> bool {
+        self.unified_enabled && self.unified_accounts()
     }
 
     /// The sidebar has an Inboxes row: the preference is on and there is
@@ -63,7 +69,7 @@ impl AppModel {
         } else {
             self.show_unified_pref
         };
-        wanted && self.multi_account()
+        wanted && self.unified_on()
     }
 
     /// An account joined or left the unified section (#267): the unified
@@ -89,7 +95,7 @@ impl AppModel {
         let listed = match view {
             UnifiedView::Kind(FolderKind::Inbox) => self.unified_inboxes_shown(),
             UnifiedView::Kind(kind) => {
-                self.multi_account() && self.unified_kinds_listed().has(kind)
+                self.unified_on() && self.unified_kinds_listed().has(kind)
             }
             UnifiedView::Filtered => self.filtered_shown(),
             UnifiedView::Favorites => {

@@ -8072,6 +8072,10 @@ msgstr ""
 msgid "Shown only with more than one account."
 msgstr "Visibile solo se esistono più account."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Quelli nella sezione unificata."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Visibile solo se c'è della posta posticipata."
 
@@ -10858,9 +10862,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Edit the signature's HTML source"
 #~ msgstr "Modifica il sorgente HTML della firma"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Quelli nella sezione unificata."
 
 #~ msgid ""
 #~ "The key is in your keyring now. Trust it under Settings, OpenPGP, once "

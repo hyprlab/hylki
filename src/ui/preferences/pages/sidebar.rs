@@ -27,6 +27,7 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) remember_rail_row: adw::SwitchRow,
     pub(in crate::ui::preferences) seen_counts_row: adw::SwitchRow,
     pub(in crate::ui::preferences) message_totals_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) unified_enabled_row: adw::SwitchRow,
     pub(in crate::ui::preferences) show_unified_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_starred_row: adw::SwitchRow,
     pub(in crate::ui::preferences) unified_sent_row: adw::SwitchRow,
@@ -188,6 +189,14 @@ impl SidebarPage {
                         &i18n("Shown only with more than one account."),
                     ),
 
+                    #[name = "unified_enabled_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Show unified section"),
+                        connect_active_notify[sender] => move |row| {
+                            sender.input(PrefInput::ToggleUnifiedEnabled(row.is_active()));
+                        },
+                    },
+
                     #[name = "show_unified_row"]
                     adw::SwitchRow {
                         set_title: &i18n("Inboxes"),
@@ -250,30 +259,6 @@ impl SidebarPage {
                         set_subtitle: &i18n("Shown only while mail is snoozed."),
                         connect_active_notify[sender] => move |row| {
                             sender.input(PrefInput::ToggleUnifiedSnoozed(row.is_active()));
-                        },
-                    },
-
-                    #[name = "favorites_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Favorites"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetFavoritesEnabled(row.is_active()));
-                        },
-                    },
-
-                    #[name = "filters_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Filters"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetFiltersEnabled(row.is_active()));
-                        },
-                    },
-
-                    #[name = "tags_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Tags"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetTagsEnabled(row.is_active()));
                         },
                     },
 
@@ -347,6 +332,14 @@ impl SidebarPage {
                         },
                     },
 
+                    #[name = "favorites_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Favorites"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetFavoritesEnabled(row.is_active()));
+                        },
+                    },
+
                     #[name = "favorites_placement_row"]
                     adw::ComboRow {
                         set_title: &i18n("Favorites placement"),
@@ -355,11 +348,27 @@ impl SidebarPage {
                         },
                     },
 
+                    #[name = "filters_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Filters"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetFiltersEnabled(row.is_active()));
+                        },
+                    },
+
                     #[name = "filtered_placement_row"]
                     adw::ComboRow {
                         set_title: &i18n("Filters placement"),
                         connect_selected_notify[sender] => move |row| {
                             sender.input(PrefInput::ChangeFilteredPlacement(row.selected()));
+                        },
+                    },
+
+                    #[name = "tags_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Tags"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetTagsEnabled(row.is_active()));
                         },
                     },
 
@@ -522,6 +531,7 @@ impl SidebarPage {
             remember_rail_row,
             seen_counts_row,
             message_totals_row,
+            unified_enabled_row,
             show_unified_row,
             unified_starred_row,
             unified_sent_row,
@@ -582,5 +592,24 @@ impl SidebarPage {
             .account_rail
             .then(|| i18n("Placement is disabled while the account rail is enabled"));
         self.sections_group.set_description(note.as_deref());
+        // The Unified group: its switch greyed out with one account, and
+        // its rows with it, or while it is off.
+        self.unified_enabled_row.set_active(model.unified_enabled);
+        self.unified_enabled_row
+            .set_sensitive(model.unified_available);
+        let rows_on = model.unified_available && model.unified_enabled;
+        for row in [
+            self.show_unified_row.upcast_ref::<gtk::Widget>(),
+            self.unified_starred_row.upcast_ref(),
+            self.unified_sent_row.upcast_ref(),
+            self.unified_drafts_row.upcast_ref(),
+            self.unified_archive_row.upcast_ref(),
+            self.unified_junk_row.upcast_ref(),
+            self.unified_trash_row.upcast_ref(),
+            self.unified_snoozed_row.upcast_ref(),
+            self.unified_chips_row.upcast_ref(),
+        ] {
+            row.set_sensitive(rows_on);
+        }
     }
 }

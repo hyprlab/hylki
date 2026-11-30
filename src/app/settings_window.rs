@@ -126,6 +126,8 @@ impl AppModel {
             show_attachments: self.show_attachments,
             show_calendar: self.show_calendar,
             show_unified: self.show_unified_pref,
+            unified_enabled: self.unified_enabled,
+            unified_available: self.unified_accounts(),
             unified_chips: self.unified_chips,
             unified_kinds: self.unified_kinds,
             show_accounts: self.show_accounts,

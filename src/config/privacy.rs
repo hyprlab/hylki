@@ -584,6 +584,10 @@ pub(crate) struct PrivacyFile {
     /// (it only ever appears with more than one enabled account).
     #[serde(default = "default_on")]
     pub(crate) show_unified: bool,
+    /// Whether the sidebar has a unified section at all (Settings →
+    /// Sidebar → Unified): off, its rows are left out as with one account.
+    #[serde(default = "default_on")]
+    pub(crate) unified_enabled: bool,
     /// The old single switch for All Inboxes' unread chip, kept so a file
     /// written before `unified_chips` still reads as it was set.
     #[serde(default = "default_on")]
@@ -759,6 +763,7 @@ impl Default for PrivacyFile {
             show_remote_banner: true,
             show_spoof_banner: true,
             show_unified: true,
+            unified_enabled: true,
             unified_chip: true,
             unified_chips: UnifiedChips::default(),
             unified_kinds: UnifiedKinds::default(),

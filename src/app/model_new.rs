@@ -444,6 +444,7 @@ impl AppModel {
             pgp_labels: prefs.pgp_labels,
             reader_find_bottom: prefs.reader_find_bottom,
             show_unified_pref: prefs.show_unified,
+            unified_enabled: prefs.unified_enabled,
             unified_chips: config::load_unified_chips(),
             section_style: prefs.section_style,
             filtered_placement: prefs.filtered_placement,

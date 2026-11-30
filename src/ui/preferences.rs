@@ -87,6 +87,10 @@ pub(crate) struct Preferences {
     /// The custom sound file, a copy in the data directory.
     custom_sound: Option<std::path::PathBuf>,
     show_unified: bool,
+    /// The Unified group's own switch, and whether there is more than one
+    /// account for it: either off greys the group's rows out.
+    unified_enabled: bool,
+    unified_available: bool,
     /// The unified Starred / Sent / Drafts switches, kept whole so each
     /// toggle can hand the app the full set.
     unified_kinds: crate::config::UnifiedKinds,
@@ -456,6 +460,8 @@ impl Component for Preferences {
             columns_group: None,
             list_single_possible: init.list_layout != crate::config::ListLayout::Cards,
             show_unified: init.show_unified,
+            unified_enabled: init.unified_enabled,
+            unified_available: init.unified_available,
             unified_kinds: init.unified_kinds,
             unified_chips: init.unified_chips,
             print_options: init.print_options,
@@ -653,6 +659,12 @@ impl Component for Preferences {
             PrefInput::ToggleSoundFocused(on) => self.on_toggle_sound_focused(on),
             PrefInput::ChangeSound(index) => self.on_change_sound(index, sender),
             PrefInput::ToggleShowUnified(on) => self.on_toggle_show_unified(on, sender),
+            PrefInput::ToggleUnifiedEnabled(on) => {
+                if self.unified_enabled != on {
+                    self.unified_enabled = on;
+                    let _ = sender.output(PrefOutput::SetUnifiedEnabled(on));
+                }
+            }
             PrefInput::TogglePrintPageNumbers(on) => {
                 self.set_print_option(|s| &mut s.page_numbers, on, sender)
             }
@@ -728,6 +740,9 @@ impl Component for Preferences {
             }
             PrefInput::SetShowAccountsAllowed(on) => {
                 self.show_accounts_allowed = on;
+            }
+            PrefInput::SetUnifiedAvailable(on) => {
+                self.unified_available = on;
             }
             PrefInput::ChangeSectionStyle(idx) => self.on_change_section_style(idx, sender),
             PrefInput::ChangeFilteredPlacement(idx) => {

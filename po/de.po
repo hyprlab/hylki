@@ -7987,6 +7987,10 @@ msgstr "Nach dem Öffnen des Ordners färbt sich die Anzahl grau."
 msgid "Shown only with more than one account."
 msgstr "Wird nur angezeigt, wenn mehr als ein Konto eingerichtet ist."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Im gemeinsamen Bereich"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Anzeige nur bei zurückgestellten Nachrichten"
 
@@ -10224,9 +10228,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} Nachrichten"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Im gemeinsamen Bereich"
 
 #~ msgid "That key was imported before."
 #~ msgstr "Dieser Schlüssel wurde zuvor importiert."

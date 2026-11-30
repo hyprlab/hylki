@@ -207,8 +207,11 @@ account's avatar opens that account's Inbox, and a long press or a double
 click opens or closes its folders; with **Fold accounts with one click** on,
 a click opens or closes them instead.
 
-**Settings → Sidebar → Unified** chooses the unified section's rows.
-Inboxes, Starred, Sent, Drafts, Archive and Snoozed are on until switched
+**Settings → Sidebar → Unified → Show unified section** turns the unified
+section off, as if there were one account, in every layout; **Open at
+startup: All Inboxes** then opens the first account's Inbox. With one
+account the whole group is greyed out. The group's other switches choose
+the unified section's rows. Inboxes, Starred, Sent, Drafts, Archive and Snoozed are on until switched
 off, and Snoozed is listed only while mail is snoozed; Junk and Trash are off
 until switched on. In the unified Junk and Trash, **Not
 Spam** and **Move to Inbox** send each message to its own account's Inbox,
@@ -217,11 +220,12 @@ or **Empty Trash…**. The same item on the unified Junk or Trash row itself
 empties that folder in every account in the unified section at once, after
 a confirmation that lists them.
 
-**Settings → Sidebar → Unified** has a switch each for Favorites, Filters
-and Tags; off leaves it out of the sidebar, in either layout. In the old
-layout **Settings → Sidebar → Sections** places each **Above the
-accounts** or **Below the accounts**; with the account rail they are listed
-under the Inboxes button and the placements are greyed out. Wherever they are, they are rows like the unified
+**Settings → Sidebar → Sections** has a switch each for Favorites, Filters
+and Tags; off leaves it out of the sidebar, in either layout. They are not
+part of the unified section, and stay with it switched off or with one
+account. In the old layout each switch has a placement under it, **Above
+the accounts** or **Below the accounts**; with the account rail they are
+listed under the Inboxes button and the placements are greyed out. Wherever they are, they are rows like the unified
 section's, with a chevron that opens their list. **Section style** set to
 **Tree style** draws them, and Contacts placed among them, as a tree
 instead: the caret that opens and closes the list stands where the icon

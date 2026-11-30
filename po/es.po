@@ -8174,6 +8174,10 @@ msgstr "El contador se vuelve gris cuando ya has consultado la carpeta."
 msgid "Shown only with more than one account."
 msgstr "Solo se muestra si hay más de una cuenta."
 
+#, fuzzy
+msgid "Show unified section"
+msgstr "Las de la sección unificada."
+
 msgid "Shown only while mail is snoozed."
 msgstr "Solo se muestra mientras haya mensajes pospuestos."
 
@@ -10468,9 +10472,6 @@ msgstr "Hyprlab"
 
 #~ msgid "{n} messages"
 #~ msgstr "{n} mensajes"
-
-#~ msgid "Those in the unified section."
-#~ msgstr "Las de la sección unificada."
 
 #~ msgid "That key was imported before."
 #~ msgstr "Esa clave ya se había importado."

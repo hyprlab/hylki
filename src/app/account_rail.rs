@@ -146,7 +146,7 @@ impl AppModel {
     /// Whether the sidebar has a unified section: more than one account,
     /// and a unified row switched on.
     pub(super) fn has_unified_section(&self) -> bool {
-        self.multi_account()
+        self.unified_on()
             && (self.show_unified_pref || !self.unified_kinds_listed().listed().is_empty())
     }
 
@@ -165,6 +165,8 @@ impl AppModel {
         }
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetShowAccountsAllowed(allowed));
+            // The Unified group's rows, greyed out with one account.
+            p.emit(PrefInput::SetUnifiedAvailable(self.unified_accounts()));
         }
     }
 }
