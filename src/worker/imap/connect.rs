@@ -11,6 +11,7 @@ use crate::worker::imap::folders::list_folder_metadata;
 use crate::worker::imap::gmail::note_gmail_account;
 use crate::worker::imap::namespace::read_hierarchy;
 use crate::worker::imap::stream::ImapIo;
+use crate::worker::imap::wire::identify;
 use crate::worker::imap::ImapSession;
 use crate::worker::tls::{is_loopback_host, tls_connector};
 use crate::worker::{forget_access_token, offline_text, WorkerEvent};
@@ -247,7 +248,7 @@ async fn connect_inner(
         client
     };
     // The sign-in for the console: mechanism and user, never the secret.
-    let session = if account.oauth {
+    let mut session = if account.oauth {
         // XOAUTH2 with a fresh access token (from GOA or a native refresh token).
         tracing::debug!(target: "hylki::imap", "> AUTHENTICATE XOAUTH2 {}", oauth_user(account));
         let token = match fetch_oauth_token(account).await {
@@ -290,6 +291,10 @@ async fn connect_inner(
         }
         r?
     };
+    // NetEase's 163/126/yeah.net refuse SELECT and EXAMINE with "Unsafe
+    // Login" until the client has sent ID (RFC 2971), though LOGIN and LIST
+    // work without it: folders list, then none of them opens.
+    identify(&mut session).await;
     Ok(session)
 }
 
