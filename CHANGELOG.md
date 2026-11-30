@@ -94,6 +94,17 @@
   app's icon. Mail waiting when Hylki starts is announced this way, so those
   notifications had no face.
 
+- **New: verification codes** (#723, PR #733 by Slomo). A new message that
+  delivers a one-time sign-in code has the code in its notification, with a
+  **Copy Code** button in place of the third button, and the message shows
+  it in a banner with **Copy Code** for a day after it arrived. The code is
+  found on the computer, from text already downloaded. **Settings →
+  General → Verification Codes** turns it off, says what a copy from a
+  notification does to the message (nothing, mark it as read, or move it
+  to Trash) and lists senders to ignore. Detection is adapted from the
+  Vericode add-on for Thunderbird (MIT). See
+  [Verification codes](docs/DOCUMENTATION.md#verification-codes).
+
 - **Fixed: the gallery's Folders popover clipped its list's corners as it
   scrolled.**
 
@@ -126,6 +137,10 @@
   time span are now strings of their own for translators, with the context
   "time range", apart from a message's sender and recipients. Every other
   language keeps the words it had until its translator changes them.
+
+- **Fixed: a GLib critical in the log on every read of a desktop setting**
+  (#732), `g_variant_get_variant: assertion failed`. Values from the
+  settings portal are now unboxed only while they are boxed.
 
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
@@ -227,7 +242,7 @@
   the phone layout** (#715). Where the panes have no room for it, the panel
   now floats over them and a click beside it puts it away.
 
-- **Translations:** German (PR #731 by Samuel Edlmeier), 2815 of 2817
+- **Translations:** German (PR #731 by Samuel Edlmeier), 2817 of 2821
   strings translated.
 
 ## 1.50.1 — 2026-11-27
