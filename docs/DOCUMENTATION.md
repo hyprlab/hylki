@@ -2938,6 +2938,16 @@ is open. Reading mail elsewhere lowers the mark with the count. What was
 unread when the setting was turned on counts as seen. The marks are kept in
 `state.toml`, and the setting is `seen_counts` in `privacy.toml`.
 
+### Unread counts on folded folders
+
+A folder folded over its sub-folders counts their unread mail with its own,
+and an account's folded **Folders** heading counts the unread mail of every
+folder under it, so mail a server-side filter files deep in the tree shows
+without opening anything. Junk, Trash, Drafts and Sent are left out of these
+sums. Opened again, each row shows its own count. With **Highlight only new
+unread mail** on, the sum is in the accent color while any folder in it has
+new mail.
+
 ### Message totals
 
 **Settings → Sidebar → Show message totals** puts how many messages each

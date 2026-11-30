@@ -25,6 +25,7 @@ mod calendar_view;
 mod contacts_view;
 mod contents;
 mod dnd;
+mod fold_counts;
 mod menus;
 mod messages;
 mod open_state;
@@ -184,6 +185,9 @@ pub(crate) struct Sidebar {
     fresh: Option<std::collections::HashSet<(u32, u32)>>,
     /// Unread badge labels by (account_id, folder_id), updated in place.
     folder_badges: HashMap<(u32, u32), gtk::Label>,
+    /// The Folders heading's unread chip by account, shown while the
+    /// heading is folded (#722).
+    heading_badges: HashMap<u32, gtk::Label>,
     /// Message total labels by (account_id, folder_id) (#720), the same
     /// way: a folder can be on several rows (its account, a unified row,
     /// Favorites, Filters).
@@ -466,6 +470,7 @@ impl Component for Sidebar {
             unified_unread: 0,
             fresh: None,
             folder_badges: HashMap::new(),
+            heading_badges: HashMap::new(),
             folder_totals: HashMap::new(),
             header_totals: Vec::new(),
             unified_badge: None,

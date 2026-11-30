@@ -7,7 +7,8 @@ use super::tree::{hidden_by_collapse, is_main_row, nests_in_inbox, path_is_under
 use super::types::chevron_icon;
 use super::widgets::{
     account_gravatar, build_folder_row, filter_icon, fold_on_double_click, heading_chevron,
-    section_heading, with_unread_overlay, wrap_row_in_revealer, FolderRow, ROW_LEFT_INSET,
+    section_heading, style_badge, with_unread_overlay, wrap_row_in_revealer, FolderRow,
+    ROW_LEFT_INSET,
 };
 use super::*;
 
@@ -566,9 +567,14 @@ impl Sidebar {
             let hb = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             hb.add_css_class("folder-row");
             let mut folders_chevron: Option<gtk::Button> = None;
-            if self.collapsed {
+            // While folded, the heading counts the unread mail of the
+            // folders it hides (#722); `refresh_fold_chips` fills it in.
+            let heading_badge = if self.collapsed {
                 hb.set_halign(gtk::Align::Center);
-                hb.append(&gtk::Image::from_icon_name("folder-symbolic"));
+                let (overlay, badge) =
+                    with_unread_overlay(&gtk::Image::from_icon_name("folder-symbolic"), 0);
+                hb.append(&overlay);
+                badge
             } else {
                 if self.chevrons_left {
                     // A chevron glyph's ink sits further into its canvas
@@ -599,7 +605,13 @@ impl Sidebar {
                 lbl.set_halign(gtk::Align::Start);
                 lbl.set_hexpand(true);
                 hb.append(&lbl);
-            }
+                let badge = gtk::Label::new(None);
+                style_badge(&badge, 5);
+                badge.set_visible(false);
+                hb.append(&badge);
+                badge
+            };
+            self.heading_badges.insert(id, heading_badge);
             let folders_toggle = section_heading(
                 &hb,
                 folders_chevron.as_ref(),

@@ -417,7 +417,6 @@ impl Sidebar {
         }
         self.update_rail_badges(&folders, unified);
         self.unified_unread = unified;
-        self.restyle_seen();
         // Persist the fresh counts into `sections` as well. Otherwise the
         // next rebuild_normal (e.g. toggling the sidebar collapse) recreates
         // every badge from the folder unread values captured at the last
@@ -432,6 +431,9 @@ impl Sidebar {
                 }
             }
         }
+        // The folded rows add up what they hide, from that mirror (#722).
+        self.refresh_fold_chips();
+        self.restyle_seen();
     }
 
     pub(super) fn on_set_attachments_row(

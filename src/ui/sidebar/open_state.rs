@@ -32,6 +32,8 @@ impl Sidebar {
             }
         }
         self.apply_tree_visibility(account_id);
+        self.refresh_fold_chips();
+        self.restyle_seen();
         let _ = sender.output(SidebarOutput::FolderNodeCollapsed {
             account_id,
             path,
@@ -510,6 +512,8 @@ impl Sidebar {
             if let Some(s) = self.sections.iter_mut().find(|s| s.account.id == id) {
                 s.custom_expanded = expanded;
             }
+            self.refresh_fold_chips();
+            self.restyle_seen();
             let _ = sender.output(SidebarOutput::ToggleCustomFolders(id));
         }
     }

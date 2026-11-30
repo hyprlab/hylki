@@ -84,6 +84,11 @@
   that fills the width. PDF thumbnails render at twice the width so a large
   one stays sharp.
 
+- **Changed: a folded folder counts the unread mail it hides** (#722). A
+  folder folded over its sub-folders adds their unread counts to its own,
+  and a folded Folders heading shows the unread count of every folder under
+  it. Junk, Trash, Drafts and Sent are left out.
+
 - **Changed: a new-mail notification for several messages shows the
   newest sender's face** (#693), the sender its text names, in place of the
   app's icon. Mail waiting when Hylki starts is announced this way, so those
