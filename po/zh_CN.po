@@ -2053,6 +2053,15 @@ msgstr[0] "有 {n} 封未读邮件"
 msgid "New message"
 msgstr "新邮件"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "复制地址"
+
 msgid "Message ready to send"
 msgstr "邮件已准备好发送"
 
@@ -4633,6 +4642,21 @@ msgstr "受密码保护"
 msgid "Offer this account in the composer"
 msgstr "在撰写窗口中提供此账户"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "通知"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "正在检查连接…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "已复制"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "命令面板"
 
@@ -6074,6 +6098,15 @@ msgstr "未选择草稿"
 msgid "No message selected"
 msgstr "未选择邮件"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
 
@@ -6325,9 +6358,6 @@ msgstr "忽略"
 
 msgid "Sends nothing and stops asking"
 msgstr "不发送任何内容，并且不再询问"
-
-msgid "Copied"
-msgstr "已复制"
 
 msgid "Trust This Key?"
 msgstr "信任此密钥？"
@@ -7422,6 +7452,31 @@ msgstr "通知按钮"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "关于一封邮件的通知上最多有三个按钮。"
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "通知"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "两步验证码（如已启用）"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "本机的邮件不会被发送，也没有草稿"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "另存为 PDF"
+
+msgid "Mark as read"
+msgstr "标记为已读"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "显示发件人头像"
@@ -9251,9 +9306,6 @@ msgstr "已添加的单词"
 msgid "Applies after app restarts."
 msgstr "重新启动后生效。"
 
-msgid "Mark as read"
-msgstr "标记为已读"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"
 
@@ -9630,6 +9682,10 @@ msgstr "浅色模式下的统一收件箱"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "保存邮件？"
+
 #~ msgid "Unified style"
 #~ msgstr "统一风格"
 
@@ -9943,9 +9999,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "将邮件归入同一会话"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "本机的邮件不会被发送，也没有草稿"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "没有可用于添加联系人的地址簿"

@@ -168,6 +168,11 @@ link_browser = ""
 start_view = "all_inboxes"
 folder_sort = "custom"
 
+[verification_codes]
+enabled = true
+after_copy = "keep"
+ignored_senders = []
+
 [rail_fold]
 enabled = true
 accounts = true

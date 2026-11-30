@@ -2217,6 +2217,15 @@ msgstr[1] "{n} mensajes sin leer"
 msgid "New message"
 msgstr "Mensaje nuevo"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Copiar dirección"
+
 msgid "Message ready to send"
 msgstr "Mensaje listo para enviar"
 
@@ -4955,6 +4964,21 @@ msgstr "protegido con contraseña"
 msgid "Offer this account in the composer"
 msgstr "Ofrecer esta cuenta en el redactor"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Notificaciones"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Comprobando la conexión…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Copiado"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Paleta de comandos"
 
@@ -6539,6 +6563,15 @@ msgstr "No hay ningún borrador seleccionado"
 msgid "No message selected"
 msgstr "No hay ningún mensaje seleccionado"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Las acciones de encima de la lista se aplican a todos ellos."
 
@@ -6804,9 +6837,6 @@ msgstr "Ignorar"
 
 msgid "Sends nothing and stops asking"
 msgstr "No envía nada y deja de preguntar"
-
-msgid "Copied"
-msgstr "Copiado"
 
 msgid "Trust This Key?"
 msgstr "¿Confiar en esta clave?"
@@ -7949,6 +7979,31 @@ msgstr "Botones de notificación"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Hasta tres botones en una notificación de un mensaje."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Notificaciones"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Código de verificación en dos pasos (si se utiliza)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "El correo de este equipo no se envía y no admite borradores"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Guardar como PDF"
+
+msgid "Mark as read"
+msgstr "Marcar como leído"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Mostrar avatares de los remitentes"
@@ -9900,9 +9955,6 @@ msgstr "Palabras añadidas"
 msgid "Applies after app restarts."
 msgstr "Se aplica después de reiniciar."
 
-msgid "Mark as read"
-msgstr "Marcar como leído"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "En las conversaciones, cada mensaje se marca al aparecer en pantalla."
 
@@ -10319,6 +10371,10 @@ msgstr "La bandeja de entrada unificada en modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "¿Guardar el mensaje?"
+
 #~ msgid "Unified style"
 #~ msgstr "Estilo unificado"
 
@@ -10663,9 +10719,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Agrupar mensajes en hilos"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "El correo de este equipo no se envía y no admite borradores"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr ""

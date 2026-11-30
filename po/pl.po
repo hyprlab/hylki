@@ -2377,6 +2377,15 @@ msgstr[2] "{n} nieprzeczytanych wiadomości"
 msgid "New message"
 msgstr "Nowa wiadomość"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Adres e-mail"
+
 msgid "Message ready to send"
 msgstr "Wiadomość gotowa do wysłania"
 
@@ -5202,6 +5211,21 @@ msgstr "ochrona hasłem"
 msgid "Offer this account in the composer"
 msgstr "Proponuj to konto w oknie tworzenia wiadomości"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Powiadomienia"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Sprawdzanie połączenia…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Skopiowano"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr ""
 
@@ -6829,6 +6853,15 @@ msgstr "Nie zaznaczono szkicu"
 msgid "No message selected"
 msgstr "Nie zaznaczono wiadomości"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Skopiowano"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -7111,9 +7144,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Skopiowano"
 
 msgid "Trust This Key?"
 msgstr "Czy zaufać temu kluczowi?"
@@ -8301,6 +8331,31 @@ msgstr "Przyciski powiadomień"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Maksymalnie trzy przyciski w powiadomieniu o pojedynczej wiadomości."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Powiadomienia"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Kod weryfikacji dwuetapowej, jeśli konto jej używa"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Na tym komputerze"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Zapisz jako PDF"
+
+msgid "Mark as read"
+msgstr "Oznacz jako przeczytane"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 #, fuzzy
 msgid "Show sender avatars"
@@ -10289,9 +10344,6 @@ msgstr "Dodane słowa"
 msgid "Applies after app restarts."
 msgstr ""
 
-msgid "Mark as read"
-msgstr "Oznacz jako przeczytane"
-
 #, fuzzy
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
@@ -10710,6 +10762,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Czy zapisać wiadomość?"
 
 #, fuzzy
 #~ msgid "Unified style"

@@ -65,6 +65,7 @@ impl AppModel {
             notifications: self.notifications_enabled,
             notification_content: self.notification_content,
             notification_buttons: self.notification_buttons.to_list(),
+            verification_codes: self.verification_codes.clone(),
             show_attachments: self.show_attachments,
             show_calendar: self.show_calendar,
             settings_open_accounts: self.settings_open_accounts,
@@ -206,6 +207,7 @@ impl AppModel {
             .emit(MessageListInput::SetSenderLogos(self.sender_logos));
         crate::ui::message_view::set_face_tiers(self.gravatar, self.sender_logos);
         crate::ui::message_view::set_clean_links(self.clean_links);
+        crate::mail::verification_code::set_settings(&self.verification_codes);
         crate::desktop::previewer::set_pictures(self.previewer_pictures);
         crate::datefmt::set_style(self.date_style, self.clock_style);
         crate::ui::print_preview::set_options(self.print_options);

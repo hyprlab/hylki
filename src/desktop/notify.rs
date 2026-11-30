@@ -5,7 +5,7 @@
 //! ([`PRESENT_ACTION`], [`OPEN_MESSAGE_ACTION`]) are registered on the application
 //! in `app/notifications.rs` (they need the app's message channel to navigate).
 
-use crate::i18n::i18n;
+use crate::i18n::{i18n, i18n_f};
 use gtk::gio;
 use gtk::prelude::*;
 
@@ -23,6 +23,10 @@ pub(crate) const DELETE_ACTION: &str = "notify-delete";
 pub(crate) const REPLY_ACTION: &str = "notify-reply";
 pub(crate) const FORWARD_ACTION: &str = "notify-forward";
 pub(crate) const SPAM_ACTION: &str = "notify-spam";
+/// The verification code's button: copies the code from a small window of
+/// its own (`crate::ui::code_copied`), not the main one. Its target is
+/// `(account_id, folder_id, message_id, code)`, `(uuus)`.
+pub(crate) const COPY_CODE_ACTION: &str = "notify-copy-code";
 /// App action (bare name) that raises the window and the newest composer:
 /// the click on a "message ready" alert ([`compose_ready`]).
 pub(crate) const PRESENT_COMPOSE_ACTION: &str = "present-compose";
@@ -83,25 +87,98 @@ fn mail_id(account_id: u32) -> String {
     format!("hylki-mail-{account_id}")
 }
 
-/// Post (or replace) the new-mail notification for an account. Clicking it opens
-/// the newest message (`folder_id` + `message_id`) in the main window.
-///
-/// `in_place` says the anchor message still sits in `folder_id` (as opposed to
-/// having been filed elsewhere by a mail filter, where `folder_id` is only the
-/// folder to show); the action buttons need that to act on the right message.
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn new_mail(
-    account_id: u32,
-    folder_id: u32,
-    message_id: u32,
-    from: &str,
-    from_addr: &str,
-    subject: &str,
-    others: usize,
-    in_place: bool,
-) {
+/// What a new-mail notification is about: the newest message, and how many
+/// came with it.
+#[derive(Clone, Debug)]
+pub(crate) struct MailNotice {
+    pub(crate) account_id: u32,
+    /// The folder the click opens, and the buttons act in.
+    pub(crate) folder_id: u32,
+    pub(crate) message_id: u32,
+    /// The message's UID in that folder: its body, fetched after the
+    /// notification went up, is matched by it.
+    pub(crate) uid: u32,
+    pub(crate) from: String,
+    pub(crate) from_addr: String,
+    pub(crate) subject: String,
+    /// How many *other* new messages arrived with it.
+    pub(crate) others: usize,
+    /// Whether the message still sits in `folder_id` (as opposed to having
+    /// been filed elsewhere by a mail filter, where `folder_id` is only the
+    /// folder to show); the action buttons need that to act on the right
+    /// message.
+    pub(crate) in_place: bool,
+    /// The verification code it delivers, when one was found.
+    pub(crate) code: Option<String>,
+}
+
+thread_local! {
+    /// The notification up for each account, as it was posted: the body
+    /// of its message may still bring a verification code, and the
+    /// notification is then posted again with it.
+    static NOTICES: std::cell::RefCell<std::collections::HashMap<u32, MailNotice>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
+/// Post (or replace) the new-mail notification for an account. Clicking it
+/// opens the newest message in the main window.
+pub(crate) fn new_mail(notice: MailNotice) {
+    post_mail(notice, true);
+}
+
+/// The message whose body may still bring a code for the notification up
+/// for this account, as `(folder_id, uid, from_addr, subject)`: only a
+/// notification about one message, that has no code yet.
+pub(crate) fn code_wanted(account_id: u32) -> Option<(u32, u32, String, String)> {
+    NOTICES.with(|n| {
+        n.borrow()
+            .get(&account_id)
+            .filter(|n| n.others == 0 && n.code.is_none())
+            .map(|n| (n.folder_id, n.uid, n.from_addr.clone(), n.subject.clone()))
+    })
+}
+
+/// The body of the notified message brought a verification code: post the
+/// notification again, with the code and its button, and without a second
+/// sound.
+pub(crate) fn add_code(account_id: u32, folder_id: u32, uid: u32, code: String) {
+    let notice = NOTICES.with(|n| {
+        n.borrow()
+            .get(&account_id)
+            .filter(|n| n.folder_id == folder_id && n.uid == uid && n.code.is_none())
+            .cloned()
+    });
+    if let Some(mut notice) = notice {
+        tracing::info!("notification: a verification code turned up in the body");
+        notice.code = Some(code);
+        post_mail(notice, false);
+    }
+}
+
+fn post_mail(notice: MailNotice, with_sound: bool) {
+    let MailNotice {
+        account_id,
+        folder_id,
+        message_id,
+        others,
+        in_place,
+        ..
+    } = notice;
     let show_content = crate::config::load_privacy().notification_content;
-    let (title, body) = compose_new_mail(from, subject, others, show_content);
+    let (title, mut body) = compose_new_mail(&notice.from, &notice.subject, others, show_content);
+    // Only on a notification about one message: on a summary of several,
+    // which message the code is from would be anybody's guess.
+    let code = notice.code.as_deref().filter(|_| others == 0);
+    if let Some(code) = code.filter(|_| show_content) {
+        // First, where a banner cut short still shows it. Hidden with the
+        // rest of the content: GNOME draws notifications on the lock screen.
+        let line = i18n_f("Verification code: {code}", &[("code", code)]);
+        body = if body.is_empty() {
+            line
+        } else {
+            format!("{line}\n{body}")
+        };
+    }
     let n = gio::Notification::new(&title);
     if !body.is_empty() {
         n.set_body(Some(&body));
@@ -109,6 +186,18 @@ pub(crate) fn new_mail(
     n.set_priority(gio::NotificationPriority::Normal);
     let target = (account_id, folder_id, message_id).to_variant();
     n.set_default_action_and_target_value(&format!("app.{OPEN_MESSAGE_ACTION}"), Some(&target));
+    let mut room = crate::config::NotificationButtons::MAX;
+    // The code's button comes first and takes the place of the last of
+    // the user's three. It needs nothing of where the message is.
+    if let Some(code) = code {
+        let copy_target = (account_id, folder_id, message_id, code.to_string()).to_variant();
+        n.add_button_with_target_value(
+            &i18n("Copy Code"),
+            &format!("app.{COPY_CODE_ACTION}"),
+            Some(&copy_target),
+        );
+        room -= 1;
+    }
     // Action buttons (#38), only when the notification covers exactly one
     // message — on a "3 new messages" summary, "Mark as Read" acting on just
     // the newest would do less than it says — and only when that message is
@@ -120,6 +209,7 @@ pub(crate) fn new_mail(
         for button in NotificationButton::ALL
             .into_iter()
             .filter(|b| buttons.get(*b))
+            .take(room)
         {
             let (label, action) = match button {
                 NotificationButton::MarkRead => (i18n("Mark as Read"), MARK_READ_ACTION),
@@ -132,6 +222,8 @@ pub(crate) fn new_mail(
             n.add_button_with_target_value(&label, &format!("app.{action}"), Some(&target));
         }
     }
+    let face_addr = notice.from_addr.clone();
+    NOTICES.with(|m| m.borrow_mut().insert(account_id, notice));
     let serial = next_mail_serial(account_id);
     let post = move |icon: Option<gio::Icon>| {
         // A later batch, or the mail read meanwhile, has the last word.
@@ -143,14 +235,16 @@ pub(crate) fn new_mail(
         }
         send(&mail_id(account_id), &n);
         POSTED.with(|p| p.borrow_mut().insert(account_id, (folder_id, message_id)));
-        sound_for_new_mail();
+        if with_sound {
+            sound_for_new_mail();
+        }
     };
     // The sender's face (#693), beside the sender's name: hidden content
     // hides who wrote. A summary of several messages names its newest
     // sender, so it wears that sender's face: mail waiting at startup comes
     // as summaries, and was left faceless while the list showed faces.
     if show_content {
-        crate::desktop::notify_face::with_face(from_addr, post);
+        crate::desktop::notify_face::with_face(&face_addr, post);
     } else {
         post(None);
     }
@@ -299,6 +393,7 @@ pub(crate) fn withdraw_mail(account_id: u32) {
     next_mail_serial(account_id);
     relm4::main_application().withdraw_notification(&mail_id(account_id));
     POSTED.with(|p| p.borrow_mut().remove(&account_id));
+    NOTICES.with(|n| n.borrow_mut().remove(&account_id));
 }
 
 /// Post a genuine error alert (e.g. send/auth failure).

@@ -2014,6 +2014,14 @@ msgstr[1] ""
 msgid "New message"
 msgstr ""
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+msgid "Copy Code"
+msgstr ""
+
 msgid "Message ready to send"
 msgstr ""
 
@@ -4420,6 +4428,18 @@ msgstr ""
 msgid "Offer this account in the composer"
 msgstr ""
 
+msgid "Verification Code"
+msgstr ""
+
+msgid "Copying the code…"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr ""
 
@@ -5822,6 +5842,15 @@ msgstr ""
 msgid "No message selected"
 msgstr ""
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -6062,9 +6091,6 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
-msgstr ""
-
-msgid "Copied"
 msgstr ""
 
 msgid "Trust This Key?"
@@ -7127,6 +7153,27 @@ msgid "Notification Buttons"
 msgstr ""
 
 msgid "Up to three buttons on a notification about one message."
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave as is"
+msgstr ""
+
+msgid "Mark as read"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
 msgid "Show sender avatars"
@@ -8849,9 +8896,6 @@ msgid "Added words"
 msgstr ""
 
 msgid "Applies after app restarts."
-msgstr ""
-
-msgid "Mark as read"
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."

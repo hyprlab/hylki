@@ -2234,6 +2234,15 @@ msgstr[2] "{n} непрочитанных сообщений"
 msgid "New message"
 msgstr "Новое сообщение"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Копировать адрес"
+
 msgid "Message ready to send"
 msgstr "Сообщение готово к отправке"
 
@@ -4981,6 +4990,21 @@ msgstr "защищено паролем"
 msgid "Offer this account in the composer"
 msgstr "Предлагать эту учётную запись в редакторе"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Уведомления"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Проверка соединения…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Скопировано"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Палитра команд"
 
@@ -6559,6 +6583,15 @@ msgstr "Сообщение не выбрано"
 msgid "No message selected"
 msgstr "Сообщение не выбрано"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Действия над списком применимы ко всем из них."
 
@@ -6828,9 +6861,6 @@ msgstr "Игнорировать"
 
 msgid "Sends nothing and stops asking"
 msgstr "Ничего не отправляет и перестает спрашивать"
-
-msgid "Copied"
-msgstr "Скопировано"
 
 msgid "Trust This Key?"
 msgstr "Отметить этот ключ как доверенный?"
@@ -7964,6 +7994,31 @@ msgstr "Кнопки в уведомлениях"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "До трёх кнопок в уведомлении об одном сообщении."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Уведомления"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Код двухэтапной проверки (если используется)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Сохранить как PDF"
+
+msgid "Mark as read"
+msgstr "Отметить как прочитанное"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Показать аватары отправителей"
@@ -9907,9 +9962,6 @@ msgstr "Добавленные слова"
 msgid "Applies after app restarts."
 msgstr "Применяется после перезагрузки."
 
-msgid "Mark as read"
-msgstr "Отметить как прочитанное"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "В переписке каждое сообщение отмечается прочитанным, когда появляется на "
@@ -10318,6 +10370,10 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Сохранить сообщение?"
+
 #~ msgid "Unified style"
 #~ msgstr "Единый стиль"
 
@@ -10666,9 +10722,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Группировать сообщения в цепочки"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Нет адресной книги для добавления контактов"

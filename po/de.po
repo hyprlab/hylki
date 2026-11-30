@@ -2189,6 +2189,14 @@ msgstr[1] "{n} ungelesene Nachrichten"
 msgid "New message"
 msgstr "Neue Nachricht"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr "Bestätigungscode: {code}"
+
+msgid "Copy Code"
+msgstr "Code kopieren"
+
 msgid "Message ready to send"
 msgstr "Nachricht bereit zum Versenden"
 
@@ -4838,6 +4846,20 @@ msgstr "Passwortgeschützt"
 msgid "Offer this account in the composer"
 msgstr "Dieses Konto im Verfassen-Fenster anbieten"
 
+msgid "Verification Code"
+msgstr "Bestätigungscode"
+
+msgid "Copying the code…"
+msgstr "Code wird kopiert…"
+
+msgid "Code copied"
+msgstr "Code kopiert"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+"Der Code konnte nicht kopiert werden. Markieren Sie ihn, um ihn von Hand zu "
+"kopieren."
+
 msgid "Command Palette"
 msgstr "Befehlspalette"
 
@@ -6383,6 +6405,15 @@ msgstr "Kein Entwurf ausgewählt"
 msgid "No message selected"
 msgstr "Keine Nachricht ausgewählt"
 
+msgid "Verification code:"
+msgstr "Bestätigungscode:"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Puts the code on the clipboard"
+msgstr "Legt den Code in die Zwischenablage"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Die Aktionen oberhalb der Liste gelten für alle Einträge."
 
@@ -6632,9 +6663,6 @@ msgstr "ignorieren"
 
 msgid "Sends nothing and stops asking"
 msgstr "Sendet keine Lesebestätigung und unterdrückt künftige Anfragen"
-
-msgid "Copied"
-msgstr "Kopiert"
 
 msgid "Trust This Key?"
 msgstr "Diesem Schlüssel vertrauen?"
@@ -7767,6 +7795,28 @@ msgstr "Schaltflächen in Benachrichtigungen"
 msgid "Up to three buttons on a notification about one message."
 msgstr ""
 "Bis zu drei Schaltflächen bei einer Benachrichtigung über eine Nachricht."
+
+msgid "Verification Codes"
+msgstr "Bestätigungscodes"
+
+msgid "Recognize verification codes"
+msgstr "Bestätigungscodes erkennen"
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+"Die Mail wird auf diesem Rechner gelesen. Nichts wird irgendwohin gesendet."
+
+msgid "After copying from a notification"
+msgstr "Nach dem Kopieren aus einer Benachrichtigung"
+
+msgid "Leave as is"
+msgstr "Unverändert lassen"
+
+msgid "Mark as read"
+msgstr "Als gelesen markieren"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr "Absender ignorieren (Adressen oder Domains)"
 
 msgid "Show sender avatars"
 msgstr "Absender-Avatare anzeigen"
@@ -9675,9 +9725,6 @@ msgstr "Hinzugefügte Wörter"
 msgid "Applies after app restarts."
 msgstr "Wirksam nach einem Neustart der Anwendung."
 
-msgid "Mark as read"
-msgstr "Als gelesen markieren"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "Gespräche markieren jede Nachricht als gelesen, sobald sie im Sichtbereich "
@@ -10097,6 +10144,16 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid ""
+#~ "A sign-in code in new mail can be copied from its notification, and from "
+#~ "a banner above the message."
+#~ msgstr ""
+#~ "Ein Anmeldecode in neuer Mail lässt sich aus ihrer Benachrichtigung "
+#~ "kopieren und aus einem Banner über der Nachricht."
+
+#~ msgid "Leave the Message"
+#~ msgstr "Nachricht belassen"
+
 #~ msgid "Unified style"
 #~ msgstr "Vereinte Ansicht"
 
@@ -10416,11 +10473,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Nachrichten in Threads gruppieren"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr ""
-#~ "Lokale Nachrichten werden nicht versendet; es sind keine Entwürfe "
-#~ "vorhanden."
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Kein Adressbuch verfügbar, um Kontakte hinzuzufügen"

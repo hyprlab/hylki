@@ -171,6 +171,24 @@ impl AppModel {
                 pref!(self.notification_buttons = buttons);
             }
 
+            PrefOutput::SetCodesEnabled(on) => {
+                if pref!(self.verification_codes.enabled = on) {
+                    crate::mail::verification_code::set_settings(&self.verification_codes);
+                }
+            }
+
+            PrefOutput::SetCodesAfterCopy(after) => {
+                if pref!(self.verification_codes.after_copy = after) {
+                    crate::mail::verification_code::set_settings(&self.verification_codes);
+                }
+            }
+
+            PrefOutput::SetCodesIgnored(senders) => {
+                if pref!(self.verification_codes.ignored_senders = senders) {
+                    crate::mail::verification_code::set_settings(&self.verification_codes);
+                }
+            }
+
             PrefOutput::SetRunInBackground(on) => {
                 if self.run_in_background.get() != on {
                     self.run_in_background.set(on);

@@ -216,6 +216,10 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Notifications** that open the message they are about, with up to three
   buttons of your choice: Mark as Read, Archive, Delete, Reply, Forward or
   Mark as Spam, and a sound if you want one: built in, or a file of your own.
+- **Verification codes:** a sign-in code in new mail is shown in its
+  notification with a Copy Code button, and in a banner above the message.
+  Recognized on your computer, in English, German, French, Spanish, Italian,
+  Dutch and Chinese mail. See [Verification codes](DOCUMENTATION.md#verification-codes).
 - **GNOME Contacts:** names and photos from your address book, optional.
 - **Hylki address book:** a book of your own, beside the ones Evolution Data
   Server keeps, with vCard (`.vcf`) and CSV import, and import straight from

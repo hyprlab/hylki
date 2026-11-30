@@ -84,6 +84,14 @@ pub(crate) enum AppMsg {
         folder_id: u32,
         message_id: u32,
     },
+    /// A notification's Copy Code button put the message's verification
+    /// code on the clipboard: what Settings asks to happen to the message
+    /// now.
+    NotificationCopiedCode {
+        account_id: u32,
+        folder_id: u32,
+        message_id: u32,
+    },
     /// A notification's Reply button (#244): the message opens as a click on
     /// the notification opens it, and a reply follows once its body is in.
     NotificationReply {

@@ -123,6 +123,7 @@ impl AppModel {
             notification_content: self.notification_content,
             notify_receipts: self.notify_receipts,
             notification_buttons: self.notification_buttons,
+            verification_codes: self.verification_codes.clone(),
             show_attachments: self.show_attachments,
             show_calendar: self.show_calendar,
             show_unified: self.show_unified_pref,

@@ -2249,6 +2249,15 @@ msgstr[1] "{n} μη αναγνωσμένα μηνύματα"
 msgid "New message"
 msgstr "Νέο μήνυμα"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Αντιγραφή διεύθυνσης"
+
 msgid "Message ready to send"
 msgstr "Το μήνυμα είναι έτοιμο για αποστολή"
 
@@ -4990,6 +4999,21 @@ msgstr "προστασία με κωδικό πρόσβασης"
 msgid "Offer this account in the composer"
 msgstr "Προσφορά αυτού του λογαριασμού στο παράθυρο σύνταξης"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Ειδοποιήσεις"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "Έλεγχος σύνδεσης…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Αντιγράφηκε"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Παλέτα εντολών"
 
@@ -6580,6 +6604,15 @@ msgstr "Δεν έχει επιλεγεί πρόχειρο"
 msgid "No message selected"
 msgstr "Δεν έχει επιλεγεί μήνυμα"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Οι ενέργειες πάνω από τη λίστα εφαρμόζονται σε όλα."
 
@@ -6844,9 +6877,6 @@ msgstr "Παράβλεψη"
 
 msgid "Sends nothing and stops asking"
 msgstr "Δεν αποστέλλει τίποτα και σταματά τις ερωτήσεις"
-
-msgid "Copied"
-msgstr "Αντιγράφηκε"
 
 msgid "Trust This Key?"
 msgstr "Να θεωρηθεί έμπιστο αυτό το κλειδί;"
@@ -7993,6 +8023,31 @@ msgstr "Κουμπιά ειδοποιήσεων"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Έως τρία κουμπιά σε μια ειδοποίηση για ένα μήνυμα."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Ειδοποιήσεις"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Κωδικός επαλήθευσης δύο βημάτων (αν χρησιμοποιείται)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Η τοπική αλληλογραφία δεν αποστέλλεται και δεν διαθέτει πρόχειρα"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Αποθήκευση ως PDF"
+
+msgid "Mark as read"
+msgstr "Σήμανση ως αναγνωσμένο"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Εμφάνιση εικόνων αποστολέων"
@@ -9970,9 +10025,6 @@ msgstr "Λέξεις που προστέθηκαν"
 msgid "Applies after app restarts."
 msgstr "Εφαρμόζεται μετά από επανεκκίνηση."
 
-msgid "Mark as read"
-msgstr "Σήμανση ως αναγνωσμένο"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "Οι συζητήσεις σημειώνουν κάθε μήνυμα ως αναγνωσμένο καθώς εμφανίζεται."
 
@@ -10391,6 +10443,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Να αποθηκευτεί το μήνυμα;"
+
 #~ msgid "Unified style"
 #~ msgstr "Ενοποιημένο στυλ"
 
@@ -10723,9 +10779,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Group messages into threads"
 #~ msgstr "Ομαδοποίηση μηνυμάτων σε νήματα"
-
-#~ msgid "Mail on this computer is not sent, and has no drafts"
-#~ msgstr "Η τοπική αλληλογραφία δεν αποστέλλεται και δεν διαθέτει πρόχειρα"
 
 #~ msgid "No address book available to add contacts"
 #~ msgstr "Δεν υπάρχει διαθέσιμο βιβλίο διευθύνσεων για προσθήκη επαφών"

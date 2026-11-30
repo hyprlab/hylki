@@ -2255,6 +2255,15 @@ msgstr[1] "{n} missatges no llegits"
 msgid "New message"
 msgstr "Missatge nou"
 
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Code"
+msgstr "Copia l'adreça de l'enllaç"
+
 msgid "Message ready to send"
 msgstr "Missatge a punt per enviar"
 
@@ -5004,6 +5013,21 @@ msgstr "protegit amb contrasenya"
 msgid "Offer this account in the composer"
 msgstr "Ofereix aquest compte al redactor"
 
+#, fuzzy
+msgid "Verification Code"
+msgstr "Notificacions"
+
+#, fuzzy
+msgid "Copying the code…"
+msgstr "S'està comprovant la connexió…"
+
+#, fuzzy
+msgid "Code copied"
+msgstr "Copiat"
+
+msgid "The code could not be copied. Select it to copy it by hand."
+msgstr ""
+
 msgid "Command Palette"
 msgstr "Paleta d'ordres"
 
@@ -6585,6 +6609,15 @@ msgstr "No s'ha seleccionat cap esborrany"
 msgid "No message selected"
 msgstr "No s'ha seleccionat cap missatge"
 
+msgid "Verification code:"
+msgstr ""
+
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr "Les accions de sobre de la llista s'apliquen a tots."
 
@@ -6851,9 +6884,6 @@ msgstr ""
 
 msgid "Sends nothing and stops asking"
 msgstr ""
-
-msgid "Copied"
-msgstr "Copiat"
 
 msgid "Trust This Key?"
 msgstr "Confies en aquesta clau?"
@@ -8007,6 +8037,31 @@ msgstr "Botons de notificació"
 
 msgid "Up to three buttons on a notification about one message."
 msgstr "Fins a tres botons en una notificació sobre un missatge."
+
+#, fuzzy
+msgid "Verification Codes"
+msgstr "Notificacions"
+
+#, fuzzy
+msgid "Recognize verification codes"
+msgstr "Codi de verificació en dos passos (si s'utilitza)"
+
+#, fuzzy
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr "Hylki, en aquest ordinador"
+
+msgid "After copying from a notification"
+msgstr ""
+
+#, fuzzy
+msgid "Leave as is"
+msgstr "Desa com a PDF"
+
+msgid "Mark as read"
+msgstr "Marca com a llegit"
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
 
 msgid "Show sender avatars"
 msgstr "Mostra els avatars dels remitents"
@@ -9954,9 +10009,6 @@ msgstr "Paraules afegides"
 msgid "Applies after app restarts."
 msgstr "S'aplica després d'un reinici."
 
-msgid "Mark as read"
-msgstr "Marca com a llegit"
-
 msgid "Conversations mark each message as it comes into view."
 msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
 
@@ -10367,6 +10419,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave the Message"
+#~ msgstr "Vols desar el missatge?"
 
 #~ msgid "Unified style"
 #~ msgstr "Estil unificat"

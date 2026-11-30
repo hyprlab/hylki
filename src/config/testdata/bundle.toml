@@ -172,6 +172,11 @@ link_browser = ""
 start_view = "all_inboxes"
 folder_sort = "custom"
 
+[privacy.verification_codes]
+enabled = true
+after_copy = "keep"
+ignored_senders = []
+
 [privacy.rail_fold]
 enabled = true
 accounts = true

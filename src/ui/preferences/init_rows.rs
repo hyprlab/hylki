@@ -141,6 +141,21 @@ impl Preferences {
             .general
             .notify_receipts_row
             .set_active(init.notify_receipts);
+        widgets
+            .general
+            .codes_row
+            .set_active(init.verification_codes.enabled);
+        no_truncate(&widgets.general.codes_after_copy_row);
+        widgets
+            .general
+            .codes_after_copy_row
+            .set_selected(super::choices::after_copy_index(
+                init.verification_codes.after_copy,
+            ));
+        widgets
+            .general
+            .codes_ignored_row
+            .set_text(&init.verification_codes.senders_text());
         // Set before the handlers can act on it: the self already holds
         // these values, so the echo is ignored rather than played.
         widgets.general.sound_row.set_active(self.sound.enabled);

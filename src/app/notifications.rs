@@ -8,6 +8,7 @@ use crate::ui::message_list::MessageListInput;
 use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
+use super::conversation::BodyKey;
 use super::demo::demo_mode;
 use super::flags::read_label;
 use super::model::AppModel;
@@ -62,31 +63,80 @@ impl AppModel {
     /// sound, while the window is in the background or closed; the sound
     /// alone while it is in front, when Settings asks for that (#337).
     /// GNOME shows no banner for the app in front, and neither does Hylki.
-    #[allow(clippy::too_many_arguments)]
-    pub(super) fn announce_new_mail(
-        &self,
-        account_id: u32,
-        folder_id: u32,
-        message_id: u32,
-        from: &str,
-        from_addr: &str,
-        subject: &str,
-        others: usize,
-        in_place: bool,
-    ) {
+    pub(super) fn announce_new_mail(&self, notice: crate::desktop::notify::MailNotice) {
         // HYLKI_SHOWCASE_IN_FRONT (demo) stands in for the focus, which a
         // window opened from a script never gets.
         let in_front = self.window.is_active()
             || (demo_mode() && std::env::var_os("HYLKI_SHOWCASE_IN_FRONT").is_some());
         if !in_front {
-            crate::desktop::notify::new_mail(
-                account_id, folder_id, message_id, from, from_addr, subject, others, in_place,
-            );
+            crate::desktop::notify::new_mail(notice);
         } else if crate::config::sound_when_focused() {
             tracing::info!("new mail with the window in front: the sound alone");
             crate::desktop::notify::sound_for_new_mail();
         } else {
             tracing::debug!("new mail with the window in front: no notification, no sound");
+        }
+    }
+
+    /// The new-mail notification's account, folder and message, with the
+    /// verification code the message delivers when the text already here
+    /// shows one: the body, when it is in (prefetched, or from before),
+    /// or else the subject and the list's preview. A body that comes in
+    /// later is looked through by [`Self::offer_code_from_body`].
+    pub(super) fn mail_notice(
+        &self,
+        m: &Message,
+        folder_id: u32,
+        others: usize,
+        in_place: bool,
+    ) -> crate::desktop::notify::MailNotice {
+        use crate::mail::verification_code::for_message;
+        let code = if others > 0 {
+            None
+        } else if let Some(body) = self.body_cache.get(&(m.account_id, m.folder_id, m.uid)) {
+            for_message(&m.from_addr, &m.subject, body, true)
+        } else {
+            for_message(&m.from_addr, &m.subject, &m.preview, false)
+        };
+        crate::desktop::notify::MailNotice {
+            account_id: m.account_id,
+            folder_id,
+            message_id: m.id,
+            uid: m.uid,
+            from: m.shown_from_name().into_owned(),
+            from_addr: m.face_addr().into_owned(),
+            subject: m.subject.clone(),
+            others,
+            in_place,
+            code,
+        }
+    }
+
+    /// A body came in: when it is the body of the message the account's
+    /// notification is about, and that notification has no code yet, a code
+    /// in it goes onto the notification.
+    pub(super) fn offer_code_from_body(&self, key: Option<BodyKey>, body: &str) {
+        let Some((account_id, folder_id, uid)) = key else {
+            return;
+        };
+        let Some((n_folder, n_uid, from_addr, subject)) =
+            crate::desktop::notify::code_wanted(account_id)
+        else {
+            return;
+        };
+        if (n_folder, n_uid) != (folder_id, uid) {
+            return;
+        }
+        // The address the codes setting is about is the real sender's,
+        // not the face's; the notice keeps the face's, so ask the cache.
+        let from = self
+            .message_cache
+            .get(&(account_id, folder_id))
+            .and_then(|msgs| msgs.iter().find(|m| m.uid == uid))
+            .map_or(from_addr, |m| m.from_addr.clone());
+        if let Some(code) = crate::mail::verification_code::for_message(&from, &subject, body, true)
+        {
+            crate::desktop::notify::add_code(account_id, folder_id, uid, code);
         }
     }
 
@@ -156,6 +206,32 @@ impl AppModel {
                 {
                     self.mark_spam_msg(m);
                     crate::desktop::notify::withdraw_mail(account_id);
+                }
+            }
+
+            // The code is on the clipboard already (the action put it there
+            // before anything else could take the moment); now the message.
+            AppMsg::NotificationCopiedCode {
+                account_id,
+                folder_id,
+                message_id,
+            } => {
+                crate::desktop::notify::withdraw_mail(account_id);
+                let after = self.verification_codes.after_copy;
+                if after == crate::config::AfterCopy::Keep {
+                    return;
+                }
+                if let Some(m) = notified_message(account_id, folder_id, message_id, &self.folders)
+                {
+                    match after {
+                        crate::config::AfterCopy::MarkRead => {
+                            self.user_set_flags(read_label(true), &[m], FlagKind::Read, true);
+                        }
+                        // The same path as the Delete key: to Trash, with
+                        // the usual undo.
+                        crate::config::AfterCopy::Trash => self.delete_messages(vec![m], &sender),
+                        crate::config::AfterCopy::Keep => {}
+                    }
                 }
             }
 
@@ -349,6 +425,7 @@ impl AppModel {
         self.install_open_message_action(sender, ty);
         install_quiet_message_actions(sender, ty);
         self.install_windowed_message_actions(sender, ty);
+        install_copy_code_action(sender);
     }
 
     /// Present (a click on an alert) and the "message ready" alerts'
@@ -466,6 +543,35 @@ impl AppModel {
             crate::desktop::notify::withdraw_mail(a.id);
         }
     }
+}
+
+/// The verification code's button: the code onto the clipboard from a
+/// small window of its own (see `crate::ui::code_copied`), and then what
+/// Settings asks for the message. The main window stays where it is.
+fn install_copy_code_action(sender: &ComponentSender<AppModel>) {
+    let app = relm4::main_application();
+    let ty = <(u32, u32, u32, String)>::static_variant_type();
+    let act = gtk::gio::SimpleAction::new(crate::desktop::notify::COPY_CODE_ACTION, Some(&*ty));
+    let asender = sender.clone();
+    act.connect_activate(move |_, param| {
+        let Some((account_id, folder_id, message_id, code)) =
+            param.and_then(|v| v.get::<(u32, u32, u32, String)>())
+        else {
+            crate::desktop::startup::complete();
+            return;
+        };
+        // A window of its own, presented now, while the click's activation
+        // token is still ours: GNOME gives the clipboard only to the
+        // program whose window has the keyboard. Presenting it spends the
+        // token, which ends the launch as well.
+        crate::ui::code_copied::copy_with_window(&code);
+        asender.input(AppMsg::NotificationCopiedCode {
+            account_id,
+            folder_id,
+            message_id,
+        });
+    });
+    app.add_action(&act);
 }
 
 /// The alert buttons that act on the message where it lies.
