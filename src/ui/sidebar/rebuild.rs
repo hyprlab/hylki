@@ -642,6 +642,9 @@ impl Sidebar {
             }
             rows.sort_by_key(|(place, _)| *place);
             for (_, row) in &rows {
+                if self.account_rail {
+                    super::account_rail::edge_marked(row);
+                }
                 list.append(row);
             }
 

@@ -204,6 +204,40 @@ headerbar.rail-header {
   padding: 6px 0;
   margin: 0 8px 4px;
 }
+/* The strip's items run to the window's edge, where the marker of the
+   item on screen sits; the item takes no highlight behind it. */
+.account-rail-list > row.account-rail-row,
+.account-rail .sidebar-footer.account-rail-list > row {
+  margin-left: 0;
+  margin-right: 0;
+}
+.account-rail-list > row,
+.account-rail-list > row:hover,
+.account-rail-list > row:active,
+.account-rail-list > row:selected,
+.account-rail-list > row:selected:hover {
+  background-color: transparent;
+  background-image: none;
+}
+.rail-edge-marker {
+  min-width: 4px;
+  min-height: 0;
+  border-radius: 0 4px 4px 0;
+  background-color: currentColor;
+  opacity: 0;
+  transition: min-height 200ms ease-out, opacity 200ms ease-out;
+}
+.rail-edge-marker:dir(rtl) {
+  border-radius: 4px 0 0 4px;
+}
+.account-rail-list > row:hover .rail-edge-marker {
+  min-height: 16px;
+  opacity: 1;
+}
+.account-rail-list > row:selected .rail-edge-marker {
+  min-height: 34px;
+  opacity: 1;
+}
 .account-rail .account-circle {
   min-width: 34px;
   min-height: 34px;

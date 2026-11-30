@@ -372,7 +372,8 @@ impl Sidebar {
         let (overlay, badge) = with_unread_overlay(&img, self.outbox_count);
         badge.add_css_class("outbox-count");
         self.rail_outbox_badge = Some(badge);
-        list.append(&rail_row(&overlay, &i18n("Outbox")));
+        let row = rail_row(&overlay, &i18n("Outbox"));
+        list.append(&row);
         let s = sender.clone();
         let quiet = self.quiet.clone();
         list.connect_row_selected(move |_, row| {
@@ -523,5 +524,24 @@ fn rail_row(child: &impl IsA<gtk::Widget>, tip: &str) -> gtk::ListBoxRow {
     child.set_valign(gtk::Align::Center);
     row.set_child(Some(child));
     row.set_tooltip_text(Some(tip));
+    edge_marked(&row);
     row
+}
+
+/// Give a strip item the marker at the window's edge that shows the item
+/// on screen, in place of a highlight behind it: a bar that grows out of
+/// the edge, short under the pointer and long while the item is picked
+/// (see `.rail-edge-marker`).
+pub(super) fn edge_marked(row: &gtk::ListBoxRow) {
+    let Some(child) = row.child() else { return };
+    row.set_child(None::<&gtk::Widget>);
+    let overlay = gtk::Overlay::new();
+    overlay.set_child(Some(&child));
+    let marker = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    marker.add_css_class("rail-edge-marker");
+    marker.set_halign(gtk::Align::Start);
+    marker.set_valign(gtk::Align::Center);
+    marker.set_can_target(false);
+    overlay.add_overlay(&marker);
+    row.set_child(Some(&overlay));
 }
