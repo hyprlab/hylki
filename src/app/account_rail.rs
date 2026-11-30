@@ -13,7 +13,7 @@ use super::msg::AppMsg;
 use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
 
 /// The expanded sidebar's width without the rail, at a text scale of 1.0.
-pub(super) const SIDEBAR_WIDTH: f64 = 256.0;
+pub(super) const SIDEBAR_WIDTH: f64 = 236.0;
 
 /// The header's column over the account rail (see
 /// `set_sidebar_header_compact`): a rail-wide box for Refresh, then the
