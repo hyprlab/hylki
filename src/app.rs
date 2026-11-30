@@ -224,7 +224,7 @@ impl SimpleComponent for AppModel {
                     set_collapsed: true,
                     set_show_sidebar: false,
                     // Pixels, as the account rail's strip is (see
-                    // `AppModel::sidebar_width_bounds`).
+                    // `AppModel::sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
                     set_min_sidebar_width: 280.0,
                     set_max_sidebar_width: 280.0,
@@ -278,13 +278,11 @@ impl SimpleComponent for AppModel {
                     set_content = &adw::OverlaySplitView {
                     set_vexpand: true,
                     // Pixels: the collapsed sidebar is exactly the strip's
-                    // width at any text size (see `sidebar_width_bounds`).
+                    // width at any text size. One width, whatever the
+                    // window's (see `sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
+                    set_min_sidebar_width: 280.0,
                     set_max_sidebar_width: 280.0,
-                    // Low enough (with the panes' own minimums) that the whole
-                    // window fits half of a 1920px screen — see READER_MIN_WIDTH.
-                    set_min_sidebar_width: 180.0,
-                    set_sidebar_width_fraction: 0.2,
 
                     #[wrap(Some)]
                     set_sidebar = &adw::ToolbarView {

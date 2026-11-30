@@ -17,6 +17,11 @@
 - **Changed: the collapsed sidebar is 64px wide**, the account rail's own
   width, in place of 80px, with the account rail or without it.
 
+- **Changed: the sidebar keeps one width** as the window is resized, the
+  width it had in a wide window, in place of a fifth of the window's.
+  Below the width that leaves the list and the reader their room beside
+  it, the sidebar goes to its rail, as it did below 1094px.
+
 - **Changed: Settings → Accounts.** Mail Accounts is now **Accounts**, and
   lists every account by type: **Mail**, then **Contacts** (the address
   books, CardDAV accounts and LDAP directories that were in Settings →

@@ -143,15 +143,10 @@ impl AppModel {
             } else {
                 SIDEBAR_RAIL_WIDTH
             });
-        // Where the split's own sizing settles once the animation hands
-        // back to it: a fifth of the window, within the bounds.
-        let (min, max) = self.sidebar_width_bounds();
-        let floor = 220.0 * super::account_rail::text_factor();
-        let expanded = (0.2 * self.window.width() as f64).clamp(min.max(floor).min(max), max);
         let to = if collapsing {
             SIDEBAR_RAIL_WIDTH
         } else {
-            expanded
+            self.sidebar_width()
         };
 
         let s = split.clone();
@@ -161,15 +156,6 @@ impl AppModel {
         });
         let anim = adw::TimedAnimation::new(&split, from, to, 200, target);
         anim.set_easing(adw::Easing::EaseOutCubic);
-        if !collapsing {
-            // Restore responsive sizing once expanded, so window resizes track again.
-            let s2 = split.clone();
-            anim.connect_done(move |_| {
-                s2.set_min_sidebar_width(min);
-                s2.set_max_sidebar_width(max);
-                s2.set_sidebar_width_fraction(0.2);
-            });
-        }
         anim.play();
         self.sidebar_anim = Some(anim);
     }

@@ -12,9 +12,8 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
 
-/// The expanded sidebar's floor and ceiling without the rail.
-pub(super) const SIDEBAR_MIN_WIDTH: f64 = 180.0;
-pub(super) const SIDEBAR_MAX_WIDTH: f64 = 280.0;
+/// The expanded sidebar's width without the rail, at a text scale of 1.0.
+pub(super) const SIDEBAR_WIDTH: f64 = 280.0;
 
 /// The header's column over the account rail (see
 /// `set_sidebar_header_compact`): a rail-wide box for Refresh, then the
@@ -47,41 +46,39 @@ impl AppModel {
         self.account_rail && !self.focus.enabled
     }
 
-    /// The expanded sidebar's floor and ceiling, in pixels. The split views
-    /// measure in pixels because the rail's strip is a fixed 64 of them:
-    /// libadwaita's default unit follows the text size, and at a text
-    /// scale under 1.0 squeezed the collapsed sidebar below the strip. The
-    /// folders' share still follows the text, as it did; the rail takes its
-    /// width on top of it, so the folders keep the room they had.
-    pub(super) fn sidebar_width_bounds(&self) -> (f64, f64) {
+    /// The expanded sidebar's width, in pixels. It stays the same whatever
+    /// the window's width: below the width that leaves the panes their
+    /// room beside it, the sidebar goes to its rail instead (see
+    /// `follow_content_floor`). The split views measure in pixels because
+    /// the rail's strip is a fixed 64 of them: libadwaita's default unit
+    /// follows the text size, and at a text scale under 1.0 squeezed the
+    /// collapsed sidebar below the strip. The folders' share still follows
+    /// the text; the rail takes its width on top of it.
+    pub(super) fn sidebar_width(&self) -> f64 {
         let extra = if self.account_rail_now() {
             f64::from(crate::ui::sidebar::ACCOUNT_RAIL_WIDTH)
         } else {
             0.0
         };
-        let text = text_factor();
-        (
-            SIDEBAR_MIN_WIDTH * text + extra,
-            SIDEBAR_MAX_WIDTH * text + extra,
-        )
+        (SIDEBAR_WIDTH * text_factor()).round() + extra
     }
 
     /// Size the docked sidebar, collapsed or not, and the floating one for
     /// the rail.
     pub(super) fn apply_sidebar_widths(&self) {
-        let (min, max) = self.sidebar_width_bounds();
+        let width = self.sidebar_width();
         if let Some(peek) = &self.peek_split {
-            peek.set_min_sidebar_width(max);
-            peek.set_max_sidebar_width(max);
+            peek.set_min_sidebar_width(width);
+            peek.set_max_sidebar_width(width);
         }
-        let (min, max) = if self.rail_active {
-            (SIDEBAR_RAIL_WIDTH, SIDEBAR_RAIL_WIDTH)
+        let width = if self.rail_active {
+            SIDEBAR_RAIL_WIDTH
         } else {
-            (min, max)
+            width
         };
         if let Some(split) = &self.sidebar_split {
-            split.set_min_sidebar_width(min);
-            split.set_max_sidebar_width(max);
+            split.set_min_sidebar_width(width);
+            split.set_max_sidebar_width(width);
         }
     }
 
