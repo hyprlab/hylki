@@ -163,6 +163,9 @@
   and the attachments gallery shows two thumbnails to a row. See
   [On a phone](docs/DOCUMENTATION.md#on-a-phone).
 
+- **Translations:** German (PR #731 by Samuel Edlmeier), 2815 of 2817
+  strings translated.
+
 ## 1.50.1 — 2026-11-27
 
 A patch release with four fixes and a translation: mail in Sent leads
