@@ -12,6 +12,8 @@ pub(crate) enum SidebarInput {
     SetContents {
         sections: Vec<SectionData>,
         show_unified: bool,
+        /// Settings → Sidebar → Unified → Show unified section.
+        unified_enabled: bool,
         /// The unified Starred / Sent / Drafts rows to show (already
         /// narrowed by the app to a multi-account setup).
         unified_kinds: crate::config::UnifiedKinds,

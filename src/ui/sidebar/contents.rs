@@ -5,7 +5,7 @@ use super::widgets::show_total;
 use super::*;
 
 impl Sidebar {
-    /// `msg` is the `SetContents` the router hands over whole: its nineteen
+    /// `msg` is the `SetContents` the router hands over whole: its
     /// fields are the sidebar's contents and configuration.
     pub(super) fn on_set_contents(
         &mut self,
@@ -16,6 +16,7 @@ impl Sidebar {
         let SidebarInput::SetContents {
             mut sections,
             show_unified,
+            unified_enabled,
             unified_kinds,
             show_accounts,
             account_rail,
@@ -61,6 +62,7 @@ impl Sidebar {
             .collect();
         self.sections = sections;
         self.show_unified = show_unified;
+        self.unified_enabled = unified_enabled;
         self.unified_chips = unified_chips;
         self.chevrons_left = chevrons_left;
         self.account_click_folds = account_click_folds;

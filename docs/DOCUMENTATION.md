@@ -209,7 +209,9 @@ a click opens or closes them instead.
 
 **Settings → Sidebar → Unified → Show unified section** turns the unified
 section off, as if there were one account, in every layout; **Open at
-startup: All Inboxes** then opens the first account's Inbox. With one
+startup: All Inboxes** then opens the first account's Inbox. Beside the
+account rail the Inboxes button goes too, and with it Favorites, Filters
+and Tags, which are listed under it. With one
 account the whole group is greyed out. The group's other switches choose
 the unified section's rows. Inboxes, Starred, Sent, Drafts, Archive and Snoozed are on until switched
 off, and Snoozed is listed only while mail is snoozed; Junk and Trash are off

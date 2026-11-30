@@ -18,7 +18,8 @@
   width, in place of 80px, with the account rail or without it.
 
 - **Changed: the sidebar keeps one width** as the window is resized, the
-  width it had in a wide window, in place of a fifth of the window's.
+  320px with the account rail and 256px without it, in place of a fifth
+  of the window's.
   Below the width that leaves the list and the reader their room beside
   it, the sidebar goes to its rail, as it did below 1094px.
 
@@ -59,7 +60,8 @@
 - **New: Settings → Sidebar → Unified → Show unified section** turns the
   unified section off, as with one account, in every layout. Off, the
   group's other switches are greyed out; with one account, the whole group
-  is, the new switch included.
+  is, the new switch included. Beside the account rail, the Inboxes button
+  goes too, and with it Favorites, Filters and Tags.
 
 - **Changed: a new account gets a color of its own.** It is picked at
   random from the desktop's accent colors, one no other account wears

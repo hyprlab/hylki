@@ -236,6 +236,7 @@ impl AppModel {
         self.sidebars_emit(SidebarInput::SetContents {
             sections,
             show_unified: shape.show_unified,
+            unified_enabled: self.unified_enabled,
             unified_kinds: shape.unified_kinds,
             show_accounts: shape.show_accounts,
             account_rail: shape.account_rail,
