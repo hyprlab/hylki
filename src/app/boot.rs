@@ -282,13 +282,14 @@ pub(super) fn build_main_menu(
 fn layout_menu() -> gtk::gio::Menu {
     let layout = gtk::gio::Menu::new();
 
-    // The sidebar: the account rail, and the accounts in it or in the
-    // sidebar (also Settings → Sidebar). Show Accounts greys out while
-    // there is no unified section to work from without them.
+    // The sidebar: the classic layout (no account rail), and the
+    // accounts in the rail or in the sidebar (also Settings → Sidebar).
+    // Show Accounts greys out while there is no unified section to work
+    // from without them.
     let sidebar = gtk::gio::Menu::new();
     sidebar.append_item(&keyed_item(
-        &i18n("Account Rail"),
-        "app.account-rail",
+        &i18n("Classic Layout"),
+        "app.classic-layout",
         "<Ctrl><Shift>l",
     ));
     sidebar.append_item(&keyed_item(
@@ -330,19 +331,22 @@ fn layout_menu() -> gtk::gio::Menu {
     layout
 }
 
-/// The "account-rail" check item's action; flipping it is the Settings
-/// switch's message.
+/// The "classic-layout" check item's action, its state the account rail
+/// being off; flipping it is the Settings switch's message.
 fn account_rail_action(
     account_rail: bool,
     sender: &ComponentSender<AppModel>,
 ) -> gtk::gio::SimpleAction {
-    let action =
-        gtk::gio::SimpleAction::new_stateful("account-rail", None, &account_rail.to_variant());
+    let action = gtk::gio::SimpleAction::new_stateful(
+        "classic-layout",
+        None,
+        &(!account_rail).to_variant(),
+    );
     let s = sender.clone();
     action.connect_change_state(move |action, value| {
-        if let Some(on) = value.and_then(|v| v.get::<bool>()) {
-            action.set_state(&on.to_variant());
-            s.input(AppMsg::Pref(PrefOutput::SetAccountRail(on)));
+        if let Some(classic) = value.and_then(|v| v.get::<bool>()) {
+            action.set_state(&classic.to_variant());
+            s.input(AppMsg::Pref(PrefOutput::SetAccountRail(!classic)));
         }
     });
     action

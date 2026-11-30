@@ -76,23 +76,6 @@ msgstr "© 2026 Hyprlab"
 msgid "About"
 msgstr "Über"
 
-msgid "A New Sidebar Layout"
-msgstr "Neues Seitenleistenlayout"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-"Konten werden nun in einer Leiste neben der Seitenleiste angezeigt. Layouts "
-"können in »Hauptmenü → Layout → Kontoleiste« und in »Einstellungen → "
-"Seitenleiste« umgeschaltet werden."
-
-msgid "Use Old Layout"
-msgstr "Bisheriges Layout verwenden"
-
-msgid "Keep New Layout"
-msgstr "Beim neuen Layout bleiben"
-
 msgid "Could Not Save Your Password"
 msgstr "Passwort konnte nicht gespeichert werden"
 
@@ -306,8 +289,9 @@ msgstr "Nachricht drucken…"
 msgid "Quit"
 msgstr "Beenden"
 
-msgid "Account Rail"
-msgstr "Kontoleiste"
+#, fuzzy
+msgid "Classic Layout"
+msgstr "Klassisch"
 
 msgid "Show Accounts"
 msgstr "Konten anzeigen"
@@ -7962,8 +7946,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Verschlüsseln"
 
-msgid "Account rail"
-msgstr "Kontoleiste"
+#, fuzzy
+msgid "Classic layout"
+msgstr "Klassisch"
 
 msgid "Show accounts"
 msgstr "Konten anzeigen"
@@ -10140,6 +10125,36 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
+#~ "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das "
+#~ "Hauptmenü."
+
+#~ msgid "Account Rail"
+#~ msgstr "Kontoleiste"
+
+#~ msgid "Account rail"
+#~ msgstr "Kontoleiste"
+
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Neues Seitenleistenlayout"
+
+#~ msgid ""
+#~ "Accounts now appear in a strip beside the sidebar. You can toggle layouts "
+#~ "in Main Menu → Layout → Account Rail, and in Settings → Sidebar."
+#~ msgstr ""
+#~ "Konten werden nun in einer Leiste neben der Seitenleiste angezeigt. "
+#~ "Layouts können in »Hauptmenü → Layout → Kontoleiste« und in "
+#~ "»Einstellungen → Seitenleiste« umgeschaltet werden."
+
+#~ msgid "Use Old Layout"
+#~ msgstr "Bisheriges Layout verwenden"
+
+#~ msgid "Keep New Layout"
+#~ msgstr "Beim neuen Layout bleiben"
 
 #~ msgid ""
 #~ "A sign-in code in new mail can be copied from its notification, and from "

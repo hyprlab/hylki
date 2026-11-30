@@ -2,17 +2,17 @@
 
 ## Unreleased
 
-- **New: the account rail.** **Main Menu → Layout → Account Rail**,
-  Ctrl+Shift+L or **Settings → Sidebar → Account rail** puts a strip of
+- **New: the account rail.** The sidebar's layout is now a strip of
   account circles down the left of the sidebar, under an Inboxes button
   ringed in its accounts' colors, with Attachments,
   Calendars, Contacts and the Outbox at its foot. The sidebar then lists
   only what is picked in the strip: one account's folders, tags and labels,
   or the unified views. Clicking an account opens the folder last open in
   it. Collapsed, the sidebar is the strip alone. It is the layout for every
-  install; the first launch of an existing one says where the old layout
-  is, with **Use Old Layout** to go back at once. Set aside while Focus Mode
-  is on. See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
+  install, existing ones included, with no dialog on the first launch.
+  **Main Menu → Layout → Classic Layout**, Ctrl+Shift+L or **Settings →
+  Sidebar → Classic layout**, off by default, goes back to the old layout.
+  Set aside while Focus Mode is on. See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
 
 - **Changed: the collapsed sidebar is 64px wide**, the account rail's own
   width, in place of 80px, with the account rail or without it.

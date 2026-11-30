@@ -661,8 +661,8 @@ pub(crate) struct AppModel {
     /// The main menu's "Show Accounts" check item, kept in step with the
     /// setting wherever it is changed.
     pub(super) show_accounts_action: gtk::gio::SimpleAction,
-    /// The account rail (Settings → Sidebar, main menu → Layout), and its
-    /// check item.
+    /// The account rail, and the check item of its opposite, Classic
+    /// Layout (Settings → Sidebar, main menu → Layout).
     pub(super) account_rail: bool,
     pub(super) account_rail_action: gtk::gio::SimpleAction,
     /// Focus Mode (main menu, Ctrl+Shift+F, Settings → Appearance): the

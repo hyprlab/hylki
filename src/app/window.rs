@@ -322,11 +322,11 @@ impl AppModel {
             "app.day-panel",
             &["<Ctrl><Shift>d"],
         );
-        // Ctrl+Shift+L switches the account rail on and off (L for Layout,
-        // the menu it is in).
+        // Ctrl+Shift+L switches the classic layout on and off (L for
+        // Layout, the menu it is in).
         gtk::prelude::GtkApplicationExt::set_accels_for_action(
             &app,
-            "app.account-rail",
+            "app.classic-layout",
             &["<Ctrl><Shift>l"],
         );
         // Ctrl+Shift+F switches Focus Mode on and off.

@@ -75,22 +75,6 @@ msgid "About"
 msgstr "Over Hylki"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Onthoud de lay-out van de zijbalk"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Indeling"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Kan het wachtwoord niet lezen"
 
@@ -275,8 +259,8 @@ msgid "Quit"
 msgstr "Afsluiten"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Account"
+msgid "Classic Layout"
+msgstr "Klassiek"
 
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
@@ -8063,8 +8047,8 @@ msgid "Encrypt"
 msgstr "Versleutelen"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Icoonrail"
+msgid "Classic layout"
+msgstr "Klassiek"
 
 #, fuzzy
 msgid "Show accounts"
@@ -10261,6 +10245,28 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of "
+#~ "via het hoofdmenu."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Account"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Icoonrail"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Onthoud de lay-out van de zijbalk"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Indeling"
 
 #, fuzzy
 #~ msgid "Search Attachments"

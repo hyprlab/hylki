@@ -620,10 +620,6 @@ pub(crate) struct PrivacyFile {
     /// before it. A new install starts with this set.
     #[serde(default)]
     pub(crate) account_rail_default_applied: bool,
-    /// The rail was turned on for an install that had the old layout, and
-    /// the window has yet to say how to go back to it.
-    #[serde(default)]
-    pub(crate) account_rail_notice: bool,
     /// How Filters, Tags, Favorites and Contacts are drawn wherever they sit.
     #[serde(default)]
     pub(crate) section_style: SectionStyle,
@@ -774,7 +770,6 @@ impl Default for PrivacyFile {
             show_accounts: true,
             account_rail: true,
             account_rail_default_applied: true,
-            account_rail_notice: false,
             section_style: SectionStyle::default(),
             filtered_placement: SectionPlacement::AboveAccounts,
             tags_placement: SectionPlacement::AboveAccounts,
@@ -952,15 +947,6 @@ pub(crate) fn load_privacy() -> PrivacyFile {
         }
     }
     file
-}
-
-/// The account rail's notice has been shown: it is not shown again.
-pub(crate) fn clear_account_rail_notice() {
-    let mut file = load_privacy();
-    if file.account_rail_notice {
-        file.account_rail_notice = false;
-        save_privacy(file);
-    }
 }
 
 impl PrivacyFile {

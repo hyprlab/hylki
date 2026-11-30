@@ -265,8 +265,7 @@ label's unread count changes.
 
 ### The account rail
 
-**Main Menu → Layout → Account Rail**, <kbd>Ctrl+Shift+L</kbd>, or
-**Settings → Sidebar → Account rail**, puts a strip down the left of the sidebar. At its top are the Inboxes
+The sidebar's layout is a strip down its left, the account rail. At its top are the Inboxes
 button, a circle in the desktop's accent color ringed in its accounts'
 colors, blending one into the next, then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
 while mail waits in it. The sidebar beside the strip lists only what is
@@ -289,9 +288,10 @@ or every unified row switched off. With the strip on, **Fold accounts with
 one click** and the whole **Icon rail** group have no effect and are greyed
 out; the collapsed state is always remembered. **Expand the sidebar on hover** and **Unread dots instead
 of counts**, in **Settings → Sidebar → Layout**, apply to both rails. The rail is the
-sidebar's layout for every install. The first time an install from before it
-opens, a dialog says where the old layout is, with **Use Old Layout** to go
-back to it at once.
+sidebar's layout for every install, an existing one included. **Main Menu →
+Layout → Classic Layout**, <kbd>Ctrl+Shift+L</kbd>, or **Settings → Sidebar →
+Classic layout** goes back to the sidebar from before it, with the accounts
+in the sidebar and no strip; it is off by default.
 
 ### Favorites
 

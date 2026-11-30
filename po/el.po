@@ -79,22 +79,6 @@ msgid "About"
 msgstr "Σχετικά"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Απομνημόνευση διάταξης πλευρικής στήλης"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Διάταξη"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Το Hylki δεν μπόρεσε να αποθηκεύσει τον κωδικό πρόσβασής σας"
 
@@ -304,8 +288,8 @@ msgid "Quit"
 msgstr "Έξοδος"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Λογαριασμός"
+msgid "Classic Layout"
+msgstr "Κλασικό"
 
 msgid "Show Accounts"
 msgstr "Εμφάνιση λογαριασμών"
@@ -8193,8 +8177,8 @@ msgid "Encrypt"
 msgstr "Κρυπτογραφημένο"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Γραμμή εικονιδίων"
+msgid "Classic layout"
+msgstr "Κλασικό"
 
 #, fuzzy
 msgid "Show accounts"
@@ -10438,6 +10422,28 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Ανενεργό: εμφανίζεται μόνο η ενοποιημένη ενότητα. Εναλλαγή με "
+#~ "Ctrl+Shift+A ή από το κύριο μενού."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Λογαριασμός"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Γραμμή εικονιδίων"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Απομνημόνευση διάταξης πλευρικής στήλης"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Διάταξη"
 
 #, fuzzy
 #~ msgid "Search Attachments"

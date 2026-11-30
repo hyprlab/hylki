@@ -164,7 +164,6 @@ impl AppModel {
             show_accounts: self.show_accounts,
             account_rail: self.account_rail,
             account_rail_default_applied: true,
-            account_rail_notice: false,
             // Favorites, Filters and Tags are not given a style or a place
             // any more: above the accounts, drawn like the unified rows.
             section_style: config::SectionStyle::Unified,

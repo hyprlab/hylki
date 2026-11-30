@@ -65,20 +65,6 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-msgid "A New Sidebar Layout"
-msgstr ""
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-msgid "Use Old Layout"
-msgstr ""
-
-msgid "Keep New Layout"
-msgstr ""
-
 msgid "Could Not Save Your Password"
 msgstr ""
 
@@ -259,7 +245,7 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-msgid "Account Rail"
+msgid "Classic Layout"
 msgstr ""
 
 msgid "Show Accounts"
@@ -7303,7 +7289,7 @@ msgstr ""
 msgid "Encrypt"
 msgstr ""
 
-msgid "Account rail"
+msgid "Classic layout"
 msgstr ""
 
 msgid "Show accounts"

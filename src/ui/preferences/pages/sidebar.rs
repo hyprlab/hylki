@@ -69,13 +69,15 @@ impl SidebarPage {
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Layout"),
 
+                    // The account rail is the layout; this switch is the
+                    // way back to the sidebar from before it.
                     #[name = "account_rail_row"]
                     adw::SwitchRow {
                         // Kept current by update_view.
-                        set_active: model.account_rail,
-                        set_title: &i18n("Account rail"),
+                        set_active: !model.account_rail,
+                        set_title: &i18n("Classic layout"),
                         connect_active_notify[sender] => move |row| {
-                            sender.input(PrefInput::ToggleAccountRail(row.is_active()));
+                            sender.input(PrefInput::ToggleAccountRail(!row.is_active()));
                         },
                     },
 
@@ -531,7 +533,7 @@ impl SidebarPage {
         self.show_accounts_row.set_active(model.show_accounts);
         self.show_accounts_row
             .set_sensitive(model.show_accounts_allowed);
-        self.account_rail_row.set_active(model.account_rail);
+        self.account_rail_row.set_active(!model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);
         // The unified section's switch: off, or with one account, it greys

@@ -5,11 +5,9 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
-use crate::i18n::i18n;
-use crate::ui::preferences::{PrefInput, PrefOutput};
+use crate::ui::preferences::PrefInput;
 
 use super::model::AppModel;
-use super::msg::AppMsg;
 use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
 
 /// The expanded sidebar's width without the rail, at a text scale of 1.0.
@@ -89,52 +87,19 @@ impl AppModel {
             self.compact_sidebar_header(self.rail_active);
             self.rebuild_sidebar();
         }
-        // Both places that offer the switch stay in step.
+        // Both places that offer the switch stay in step; the menu's
+        // Classic Layout is the rail off.
         if self
             .account_rail_action
             .state()
             .and_then(|v| v.get::<bool>())
-            != Some(on)
+            != Some(!on)
         {
-            self.account_rail_action.set_state(&on.to_variant());
+            self.account_rail_action.set_state(&(!on).to_variant());
         }
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetAccountRail(on));
         }
-    }
-
-    /// The first launch after the account rail became the layout, for an
-    /// install that had the old one: say what changed and how to go back,
-    /// once, a moment after the window is up. Going back is one button.
-    #[allow(deprecated)] // adw::MessageDialog, see `ui::dialog`
-    pub(super) fn offer_account_rail_notice(&self, sender: &ComponentSender<Self>) {
-        if !crate::config::load_privacy().account_rail_notice || self.effective_config().is_empty()
-        {
-            return;
-        }
-        crate::config::clear_account_rail_notice();
-        let window = self.window.clone();
-        let s = sender.clone();
-        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(1500), move || {
-            let dialog = crate::ui::dialog::message_dialog(
-                Some(&window),
-                Some(&i18n("A New Sidebar Layout")),
-                Some(&i18n(
-                    "Accounts now appear in a strip beside the sidebar. You can toggle layouts in Main Menu → Layout → Account Rail, and in Settings → Sidebar.",
-                )),
-            );
-            dialog.add_response("old", &i18n("Use Old Layout"));
-            dialog.add_response("keep", &i18n("Keep New Layout"));
-            dialog.set_response_appearance("keep", adw::ResponseAppearance::Suggested);
-            dialog.set_default_response(Some("keep"));
-            dialog.set_close_response("keep");
-            dialog.connect_response(None, move |_, response| {
-                if response == "old" {
-                    s.input(AppMsg::Pref(PrefOutput::SetAccountRail(false)));
-                }
-            });
-            dialog.present();
-        });
     }
 
     /// Whether the accounts can be hidden (Show Accounts): only with a

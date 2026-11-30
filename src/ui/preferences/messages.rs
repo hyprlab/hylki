@@ -348,7 +348,7 @@ pub(crate) enum PrefInput {
     SetFocusMode(crate::config::FocusMode),
     /// The main menu flipped "Show Accounts": the switch follows.
     SetShowAccounts(bool),
-    /// The main menu flipped "Account Rail": the switch follows.
+    /// The main menu flipped "Classic Layout": the switch follows.
     SetAccountRail(bool),
     /// Whether the accounts can be hidden: only with a unified section to
     /// work from (more than one account, a unified row on).

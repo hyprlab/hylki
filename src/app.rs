@@ -939,7 +939,6 @@ impl SimpleComponent for AppModel {
         );
         let mut model = AppModel::new(&root, &sender, boot, children, main_menu);
         model.prime_and_connect(&sender);
-        model.offer_account_rail_notice(&sender);
         schedule_download_prune();
         text_search::prepare_text_search();
         model.withdraw_stale_notifications();

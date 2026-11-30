@@ -74,22 +74,6 @@ msgid "About"
 msgstr "关于"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "记住侧边栏布局"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "布局"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "无法读取密码"
 
@@ -273,8 +257,8 @@ msgid "Quit"
 msgstr "退出"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "账户"
+msgid "Classic Layout"
+msgstr "经典"
 
 msgid "Show Accounts"
 msgstr "显示账户"
@@ -7610,8 +7594,8 @@ msgid "Encrypt"
 msgstr "加密"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "图标栏"
+msgid "Classic layout"
+msgstr "经典"
 
 #, fuzzy
 msgid "Show accounts"
@@ -9677,6 +9661,26 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "账户"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "图标栏"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "记住侧边栏布局"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "布局"
 
 #, fuzzy
 #~ msgid "Search Attachments"

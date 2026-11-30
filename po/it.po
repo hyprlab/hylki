@@ -77,22 +77,6 @@ msgid "About"
 msgstr "Informazioni"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Ricorda la disposizione della barra laterale"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Disposizione"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Proteggi con una password"
 
@@ -277,8 +261,8 @@ msgid "Quit"
 msgstr "Esci"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Account"
+msgid "Classic Layout"
+msgstr "Classico"
 
 msgid "Show Accounts"
 msgstr "Mostra account"
@@ -8053,8 +8037,8 @@ msgid "Encrypt"
 msgstr "Crittografa"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Barra icone"
+msgid "Classic layout"
+msgstr "Classico"
 
 #, fuzzy
 msgid "Show accounts"
@@ -10235,6 +10219,28 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Se disattivato, resta solo la sezione unificata. Si attiva con "
+#~ "Maiusc+Ctrl+A o dal menu principale."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Account"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Barra icone"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Ricorda la disposizione della barra laterale"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Disposizione"
 
 #, fuzzy
 #~ msgid "Search Attachments"

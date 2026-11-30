@@ -141,7 +141,6 @@ unified_chip = true
 show_accounts = true
 account_rail = true
 account_rail_default_applied = true
-account_rail_notice = false
 section_style = "unified"
 filtered_placement = "above_accounts"
 tags_placement = "above_accounts"

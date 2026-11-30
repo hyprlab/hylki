@@ -76,22 +76,6 @@ msgid "About"
 msgstr "Quant a"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Recorda la disposició de la barra lateral"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Disposició"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Introdueix la contrasenya."
 
@@ -302,8 +286,8 @@ msgid "Quit"
 msgstr "Surt"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Compte"
+msgid "Classic Layout"
+msgstr "Clàssic"
 
 msgid "Show Accounts"
 msgstr "Mostra els comptes"
@@ -8206,8 +8190,8 @@ msgid "Encrypt"
 msgstr "Xifrat"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Barra d'icones"
+msgid "Classic layout"
+msgstr "Clàssic"
 
 #, fuzzy
 msgid "Show accounts"
@@ -10415,6 +10399,28 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el "
+#~ "menú principal."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Compte"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Barra d'icones"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Recorda la disposició de la barra lateral"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Disposició"
 
 #, fuzzy
 #~ msgid "Search Attachments"

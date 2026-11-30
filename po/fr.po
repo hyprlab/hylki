@@ -74,22 +74,6 @@ msgstr "© 2026 Hyprlab"
 msgid "About"
 msgstr "À propos"
 
-#, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Mémoriser la disposition de la barre latérale"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Disposition"
-
-msgid "Keep New Layout"
-msgstr ""
-
 msgid "Could Not Save Your Password"
 msgstr "Impossible d’enregistrer votre mot de passe"
 
@@ -304,8 +288,8 @@ msgid "Quit"
 msgstr "Quitter"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Compte"
+msgid "Classic Layout"
+msgstr "Classique"
 
 msgid "Show Accounts"
 msgstr "Afficher les comptes"
@@ -8032,8 +8016,8 @@ msgid "Encrypt"
 msgstr "Chiffrer"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Barre d’icônes"
+msgid "Classic layout"
+msgstr "Classique"
 
 #, fuzzy
 msgid "Show accounts"
@@ -10216,6 +10200,28 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Désactivé, seule la section unifiée reste affichée. Basculez avec "
+#~ "Ctrl+Maj+A ou le menu principal."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Compte"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Barre d’icônes"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Mémoriser la disposition de la barre latérale"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Disposition"
 
 #, fuzzy
 #~ msgid "Search Attachments"

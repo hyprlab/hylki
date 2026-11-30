@@ -75,22 +75,6 @@ msgid "About"
 msgstr "О программе"
 
 #, fuzzy
-msgid "A New Sidebar Layout"
-msgstr "Запоминать состояние боковой панели"
-
-msgid ""
-"Accounts now appear in a strip beside the sidebar. You can toggle layouts in "
-"Main Menu → Layout → Account Rail, and in Settings → Sidebar."
-msgstr ""
-
-#, fuzzy
-msgid "Use Old Layout"
-msgstr "Разметка"
-
-msgid "Keep New Layout"
-msgstr ""
-
-#, fuzzy
 msgid "Could Not Save Your Password"
 msgstr "Не удалось прочитать пароль"
 
@@ -275,8 +259,8 @@ msgid "Quit"
 msgstr "Выйти"
 
 #, fuzzy
-msgid "Account Rail"
-msgstr "Учётная запись"
+msgid "Classic Layout"
+msgstr "Классический"
 
 msgid "Show Accounts"
 msgstr "Показывать учётные записи"
@@ -8162,8 +8146,8 @@ msgid "Encrypt"
 msgstr "Зашифровать"
 
 #, fuzzy
-msgid "Account rail"
-msgstr "Полоса со значками"
+msgid "Classic layout"
+msgstr "Классический"
 
 #, fuzzy
 msgid "Show accounts"
@@ -10365,6 +10349,28 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
+#~ msgstr ""
+#~ "Выкл. оставляет только единый раздел. Переключитесь с помощью "
+#~ "Ctrl+Shift+A или главного меню."
+
+#, fuzzy
+#~ msgid "Account Rail"
+#~ msgstr "Учётная запись"
+
+#, fuzzy
+#~ msgid "Account rail"
+#~ msgstr "Полоса со значками"
+
+#, fuzzy
+#~ msgid "A New Sidebar Layout"
+#~ msgstr "Запоминать состояние боковой панели"
+
+#, fuzzy
+#~ msgid "Use Old Layout"
+#~ msgstr "Разметка"
 
 #, fuzzy
 #~ msgid "Search Attachments"
