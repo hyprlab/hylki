@@ -240,7 +240,11 @@ headerbar.account-rail-header .account-rail-head {
   margin-bottom: 4px;
 }
 /* The unified views' button: a disc the accounts' size in the desktop's
-   accent color, without their ring. */
+   accent color, ringed in its accounts' colors (drawn, see `ringed`); the
+   ring's room is given back so it sits where the accounts' circles do. */
+.account-rail .rail-unified-ring {
+  margin: -3px;
+}
 .account-rail .rail-unified-circle {
   background-color: @accent_bg_color;
   color: @accent_fg_color;

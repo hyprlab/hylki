@@ -259,8 +259,8 @@ label's unread count changes.
 
 **Main Menu → Layout → Account Rail**, <kbd>Ctrl+Shift+L</kbd>, or
 **Settings → Sidebar → Account rail**, puts a strip down the left of the sidebar. At its top are the Inboxes
-button, a circle in the desktop's accent color, then a circle for each
-account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
+button, a circle in the desktop's accent color ringed in its accounts'
+colors, blending one into the next, then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
 while mail waits in it. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
