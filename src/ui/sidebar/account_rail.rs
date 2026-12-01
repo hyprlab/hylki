@@ -599,13 +599,14 @@ fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h
     let _ = cr.stroke();
 }
 
-/// Where a strip item's circle or icon lies in its row, give or take a
-/// pixel: the child the edge marker's overlay holds.
+/// Where a strip item's circle or icon lies in its row, with a little air
+/// either side for the hover label's arrow: the child the edge marker's
+/// overlay holds.
 fn item_bounds(row: &gtk::ListBoxRow) -> Option<gtk::gdk::Rectangle> {
     let overlay = row.child().and_downcast::<gtk::Overlay>()?;
     let item = overlay.child()?;
     let b = item.compute_bounds(row)?;
-    let gap = 2.0;
+    let gap = 6.0;
     Some(gtk::gdk::Rectangle::new(
         (b.x() - gap) as i32,
         b.y() as i32,

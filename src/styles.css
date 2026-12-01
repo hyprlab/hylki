@@ -224,6 +224,9 @@ headerbar.rail-header {
 .rail-hover-label > contents {
   padding: 0;
   border: none;
+  /* The popover clips its child to this: square, so the bubble's own
+     corners are the only ones. */
+  border-radius: 0;
   background: none;
   box-shadow: none;
 }
