@@ -254,7 +254,6 @@ impl Sidebar {
         }
         for (class, on) in [
             ("rail-dots", self.rail_dots),
-            ("no-unread-counts", !self.unread_counts),
             ("rail-collapsed", self.collapsed),
         ] {
             if on {
@@ -601,9 +600,15 @@ fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h
         cr.close_path();
     };
     // Widening strokes of a faint black, stacked: darkest at the edge and
-    // fading out over LABEL_SHADOW pixels.
+    // fading out over LABEL_SHADOW pixels. Half as strong on a light
+    // ground, where the same black reads heavier.
     trace(1.0);
-    cr.set_source_rgba(0.0, 0.0, 0.0, 0.04);
+    let shade = if adw::StyleManager::default().is_dark() {
+        0.04
+    } else {
+        0.02
+    };
+    cr.set_source_rgba(0.0, 0.0, 0.0, shade);
     for i in (1..=LABEL_SHADOW as i32).rev() {
         cr.set_line_width(2.0 * f64::from(i));
         let _ = cr.stroke_preserve();
