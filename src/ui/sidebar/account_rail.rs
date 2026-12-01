@@ -493,9 +493,13 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     row.update_property(&[gtk::accessible::Property::Label(tip)]);
     let mut lines = tip.lines();
     let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    // The popover stands at least as tall as its arrow needs: a single
+    // line sits in the middle of that, not at the top.
+    body.set_valign(gtk::Align::Center);
     if let Some(name) = lines.next() {
         let label = gtk::Label::new(Some(name));
-        label.add_css_class("rail-hover-name");
+        // Bold, at the size of the address under it.
+        label.add_css_class("caption-heading");
         label.set_halign(gtk::Align::Start);
         body.append(&label);
     }

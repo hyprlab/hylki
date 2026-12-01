@@ -220,11 +220,11 @@ headerbar.rail-header {
   background-image: none;
 }
 /* The name beside a strip item under the pointer (see hover_label). */
+/* Squarer than a menu, and outlined, the arrow with it. */
 .rail-hover-label > contents {
   padding: 6px 10px;
-}
-.rail-hover-name {
-  font-weight: bold;
+  border-radius: 6px;
+  border: 1px solid alpha(currentColor, 0.15);
 }
 .rail-edge-marker {
   min-width: 4px;
