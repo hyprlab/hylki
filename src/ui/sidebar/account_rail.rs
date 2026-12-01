@@ -311,6 +311,8 @@ impl Sidebar {
                 format!("{name}\n{}", section.account.email)
             };
             let row = rail_row(&overlay, &tip);
+            // The account's menu, as its header has in the classic layout.
+            super::account_section::attach_account_menu(&row, section, true, true, sender);
             list.append(&row);
             self.rail_rows.push((RailScope::Account(id), row));
         }
@@ -549,16 +551,31 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     let p = pop.clone();
     let r = row.downgrade();
     motion.connect_enter(move |_, _, _| {
+        let Some(row) = r.upgrade() else {
+            return;
+        };
+        // Not over the item's own menu: opening one takes a grab, and GTK
+        // reports the pointer entering the row again as it does.
+        if menu_open(&row, &p) {
+            return;
+        }
         // At the circle or icon itself, not the row's far edge: the arrow
         // all but touches it.
-        if let Some(row) = r.upgrade() {
-            p.set_pointing_to(item_bounds(&row).as_ref());
-        }
+        p.set_pointing_to(item_bounds(&row).as_ref());
         p.popup();
     });
     let p = pop.clone();
     motion.connect_leave(move |_| p.popdown());
     row.add_controller(motion);
+    // Any press on the item puts the label away: a pick moves on, and a
+    // right click or a hold opens the item's menu, which the label would
+    // sit on top of.
+    let press = gtk::GestureClick::new();
+    press.set_button(0);
+    press.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let p = pop.clone();
+    press.connect_pressed(move |_, _, _, _| p.popdown());
+    row.add_controller(press);
     // The strip is rebuilt under the pointer (a pick, a count): the label
     // goes with the row it named.
     let p = pop.clone();
@@ -566,10 +583,48 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     row.connect_destroy(move |_| pop.unparent());
 }
 
+/// Where a menu on a strip item (`row`, a strip row) points: its arrow's
+/// tip where the hover label's is, [`LABEL_TIP_GAP`] from the circle or
+/// icon and level with its middle. GTK puts the tip on the edge of this.
+pub(super) fn item_rect(row: &gtk::Widget) -> Option<gtk::gdk::Rectangle> {
+    let overlay = row.first_child().filter(|c| c.is::<gtk::Overlay>()).or_else(|| {
+        row.downcast_ref::<gtk::ListBoxRow>()
+            .and_then(|r| r.child())
+            .filter(|c| c.is::<gtk::Overlay>())
+    })?;
+    let item = overlay.downcast_ref::<gtk::Overlay>()?.child()?;
+    let b = item.compute_bounds(row)?;
+    // GTK draws its arrow's tip a pixel inside the edge it points from,
+    // where the label's own drawing reaches the gap in full.
+    let gap = LABEL_TIP_GAP + 1.0;
+    Some(gtk::gdk::Rectangle::new(
+        (b.x() - gap) as i32,
+        b.y() as i32,
+        (b.width() + 2.0 * gap).ceil() as i32,
+        b.height().ceil() as i32,
+    ))
+}
+
+/// Whether a menu of the row's, any popover besides its hover `label`, is
+/// open.
+fn menu_open(row: &gtk::ListBoxRow, label: &gtk::Popover) -> bool {
+    let mut child = row.first_child();
+    while let Some(c) = child {
+        if c.is::<gtk::Popover>() && c != *label.upcast_ref::<gtk::Widget>() && c.is_visible() {
+            return true;
+        }
+        child = c.next_sibling();
+    }
+    false
+}
+
 /// How far the hover label's arrow reaches out of it, and how tall it is
 /// where it meets it.
 const LABEL_ARROW_DEPTH: f64 = 7.0;
 const LABEL_ARROW_HEIGHT: f64 = 14.0;
+/// How far the hover label's arrow tip, and a strip item's menu's, stands
+/// from the circle or icon.
+const LABEL_TIP_GAP: f32 = 5.0;
 /// Room left round the hover label for its shadow.
 const LABEL_SHADOW: f64 = 4.0;
 
@@ -642,9 +697,9 @@ fn item_bounds(row: &gtk::ListBoxRow) -> Option<gtk::gdk::Rectangle> {
     let overlay = row.child().and_downcast::<gtk::Overlay>()?;
     let item = overlay.child()?;
     let b = item.compute_bounds(row)?;
-    // Five pixels from the circle, less the shadow's room the arrow
+    // LABEL_TIP_GAP from the circle, less the shadow's room the arrow
     // stands in.
-    let gap = 5.0 - LABEL_SHADOW as f32;
+    let gap = LABEL_TIP_GAP - LABEL_SHADOW as f32;
     Some(gtk::gdk::Rectangle::new(
         (b.x() - gap) as i32,
         b.y() as i32,

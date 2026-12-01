@@ -290,7 +290,8 @@ and labels, with its name and address at the top and its right-click menu on
 them.
 
 Clicking an account opens the folder last open in it, its Inbox the first
-time. Clicking the item already picked goes back to its Inbox, or to All
+time. Right-clicking its circle, or holding it on a touch screen,
+opens the account's menu, as its header has in the classic layout. Clicking the item already picked goes back to its Inbox, or to All
 Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
 Message**, the strip moves to that folder's account. Collapsed, the sidebar is
 the strip alone, with Refresh at its head. Focus Mode keeps the strip and
