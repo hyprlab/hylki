@@ -203,6 +203,9 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**Slomo**](https://github.com/Slomo17) ([#723](https://github.com/hyprlab/hylki/issues/723),
   [#733](https://github.com/hyprlab/hylki/pull/733)): verification codes in
   new mail, offered for copying from the notification and above the message.
+- [**Jeremy Langer**](https://github.com/jeremylanger) ([#737](https://github.com/hyprlab/hylki/pull/737)):
+  an idle cache that no longer writes to disk, after finding where the writes
+  went.
 
 ## Reports, design and ideas
 

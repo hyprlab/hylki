@@ -105,6 +105,12 @@
   Vericode add-on for Thunderbird (MIT). See
   [Verification codes](docs/DOCUMENTATION.md#verification-codes).
 
+- **Fixed: an idle Hylki wrote to its cache all day** (#737, fixed by
+  jeremylanger), as much as 3 GB an hour with no mail arriving. Every sync
+  saved again the headers the cache already held, and each save rewrote the
+  message's index entries even when nothing had changed. A header that has
+  not changed is now left alone.
+
 - **Fixed: the gallery's Folders popover clipped its list's corners as it
   scrolled.**
 

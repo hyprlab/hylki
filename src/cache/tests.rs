@@ -594,6 +594,69 @@ fn a_folder_saved_whole_keeps_its_previews() {
     assert_eq!(c.load_messages(1, "Inbox", 2), [m]);
 }
 
+/// Every sync re-saves headers the cache already holds. Rewriting a row
+/// that had not changed still deleted and re-added its index entries, and
+/// the Message-ID index, in random order, went back to disk whole each time.
+#[test]
+fn re_saving_unchanged_headers_leaves_the_rows_alone() {
+    let c = Cache::in_memory().unwrap();
+    c.conn
+        .execute_batch(
+            "CREATE TEMP TABLE rewrites (n INTEGER); INSERT INTO rewrites VALUES (0);
+             CREATE TEMP TRIGGER count_rewrites AFTER UPDATE ON messages
+             BEGIN UPDATE rewrites SET n = n + 1; END;",
+        )
+        .unwrap();
+    let rewrites = |c: &Cache| -> i64 {
+        c.conn
+            .query_row("SELECT n FROM rewrites", [], |r| r.get(0))
+            .unwrap()
+    };
+    let m = Message {
+        id: 5,
+        account_id: 1,
+        folder_id: 1,
+        uid: 5,
+        from_name: "Ada".into(),
+        from_addr: "ada@example.com".into(),
+        reply_to: String::new(),
+        reply_to_name: String::new(),
+        to: "me@example.com".into(),
+        cc: String::new(),
+        bcc: String::new(),
+        subject: "Hello".into(),
+        preview: "The first line".into(),
+        body: String::new(),
+        date: String::new(),
+        timestamp: 1,
+        unread: true,
+        starred: false,
+        answered: false,
+        forwarded: false,
+        keywords: vec!["Work".into()],
+        has_attachment: false,
+        message_id: "m5@x".into(),
+        references: String::new(),
+        importance: Default::default(),
+        due: 0,
+        labels: vec!["Inbox".into()],
+    };
+    c.upsert_messages(1, "INBOX", std::slice::from_ref(&m));
+    c.upsert_messages(1, "INBOX", std::slice::from_ref(&m));
+    // The backfill asks for no preview, and an empty one keeps the stored one.
+    let backfilled = Message {
+        preview: String::new(),
+        ..m.clone()
+    };
+    c.upsert_messages(1, "INBOX", std::slice::from_ref(&backfilled));
+    assert_eq!(rewrites(&c), 0, "nothing changed, so nothing is written");
+    assert_eq!(c.load_messages(1, "INBOX", 1)[0].preview, m.preview);
+
+    c.upsert_messages(1, "INBOX", &[Message { starred: true, ..m }]);
+    assert_eq!(rewrites(&c), 1, "a change is still saved");
+    assert!(c.load_messages(1, "INBOX", 1)[0].starred);
+}
+
 /// Replied and forwarded come back from the cache, by every query that
 /// reads a row, and a reply sent from here marks its original (#454).
 #[test]
