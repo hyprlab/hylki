@@ -9502,10 +9502,8 @@ msgstr "Nie udało się usunąć wiadomości: {e}"
 msgid "The connection stopped after an internal error."
 msgstr ""
 
-msgid "Could not delete message: {e}"
-msgstr "Nie udało się usunąć wiadomości: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Konta POP3 nie obsługują katalogów"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10750,6 +10748,9 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Nie udało się usunąć wiadomości: {e}"
 
 #, fuzzy
 #~ msgid "Account Rail"

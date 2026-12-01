@@ -8200,10 +8200,7 @@ msgstr ""
 msgid "The connection stopped after an internal error."
 msgstr ""
 
-msgid "Could not delete message: {e}"
-msgstr ""
-
-msgid "POP3 accounts do not support folders"
+msgid "POP3 accounts do not keep drafts"
 msgstr ""
 
 msgid "A POP3 account cannot receive mail from another account"

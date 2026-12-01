@@ -8557,10 +8557,8 @@ msgstr "无法安排该邮件的发送时间。"
 msgid "The connection stopped after an internal error."
 msgstr "连接因内部错误而中断。"
 
-msgid "Could not delete message: {e}"
-msgstr "无法删除邮件：{e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "POP3 账户不支持文件夹"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -9669,6 +9667,9 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "无法删除邮件：{e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

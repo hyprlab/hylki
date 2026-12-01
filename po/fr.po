@@ -9003,10 +9003,8 @@ msgstr "Impossible de programmer le message."
 msgid "The connection stopped after an internal error."
 msgstr "La connexion s’est arrêtée à la suite d’une erreur interne."
 
-msgid "Could not delete message: {e}"
-msgstr "Impossible de supprimer le message : {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Les comptes POP3 ne prennent pas en charge les dossiers"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10208,6 +10206,9 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Impossible de supprimer le message : {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

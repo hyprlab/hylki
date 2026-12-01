@@ -105,6 +105,13 @@
   Vericode add-on for Thunderbird (MIT). See
   [Verification codes](docs/DOCUMENTATION.md#verification-codes).
 
+- **New: POP3 accounts have folders** (PR #736 by lancelee25): Trash, Archive
+  and Junk, and any folder made with New Folder, kept on this computer.
+  Deleting a message on a POP3 account failed with "No Trash folder
+  available", and Archive and Junk had nowhere to go. Delete now moves mail to
+  Trash, and a message leaves the server when Trash or Junk is emptied or it
+  is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
+
 - **Fixed: an idle Hylki wrote to its cache all day** (#737, fixed by
   jeremylanger), as much as 3 GB an hour with no mail arriving. Every sync
   saved again the headers the cache already held, and each save rewrote the

@@ -8943,10 +8943,8 @@ msgstr "Zeitgesteuerter Nachrichtenversand konnte nicht geplant werden."
 msgid "The connection stopped after an internal error."
 msgstr "Die Verbindung wurde nach einem internen Fehler unterbrochen."
 
-msgid "Could not delete message: {e}"
-msgstr "Nachricht konnte nicht gelöscht werden: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "POP3-Konten unterstützen keine Ordner"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10133,6 +10131,9 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Nachricht konnte nicht gelöscht werden: {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

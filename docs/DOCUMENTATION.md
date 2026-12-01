@@ -134,6 +134,20 @@ the account has `protocol = "jmap"`, the server in `imap_host`, and
 where a password would be. An account made from the JMAP Server entry has
 `jmap_generic = true`.
 
+### POP3 folders
+
+A POP3 server has only an inbox. A POP3 account also has Trash, Archive and
+Junk, and any folder made with **New Folder…**, all kept on this computer.
+Deleting, archiving, marking as spam and moving mail between them happen
+here, and can be undone. The mail stays on the server, and the next download
+leaves it in the folder it was filed in.
+
+A message leaves the server only when it is erased: **Empty Trash**, **Empty
+Junk**, Shift+Delete, or deleting a folder without moving its mail to Trash.
+When the server cannot be reached, nothing is erased and the mail stays where
+it was. These folders live in Hylki's cache, so clearing the cache puts the
+mail still on the server back in the inbox and loses the folders.
+
 ### Folder order
 
 An account's main folders (Inbox, Drafts, Sent, Archive, Junk, Trash) come
@@ -416,7 +430,7 @@ or to an account without a Trash folder cannot be undone.
 IMAP and JMAP accounts can receive mail this way, and so can
 [On This Computer](#on-this-computer). A Microsoft account and a POP3 account
 can be moved from but not into: Microsoft files a message added to a folder
-as a draft, and POP3 has only an inbox.
+as a draft, and a POP3 server has only an inbox.
 
 ### Copying mail to another folder
 

@@ -9053,10 +9053,8 @@ msgstr "Kan het bericht niet plannen."
 msgid "The connection stopped after an internal error."
 msgstr "De verbinding is verbroken na een interne fout."
 
-msgid "Could not delete message: {e}"
-msgstr "Kan bericht niet verwijderen: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "POP3-accounts ondersteunen geen mappen"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10253,6 +10251,9 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Kan bericht niet verwijderen: {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

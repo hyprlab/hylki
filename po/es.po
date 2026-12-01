@@ -9142,10 +9142,8 @@ msgstr "No se pudo programar el mensaje."
 msgid "The connection stopped after an internal error."
 msgstr "La conexión IMAP ha dejado de avanzar"
 
-msgid "Could not delete message: {e}"
-msgstr "No se pudo eliminar el mensaje: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Las cuentas POP3 no admiten carpetas"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10358,6 +10356,9 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "No se pudo eliminar el mensaje: {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

@@ -90,17 +90,6 @@ impl FolderHierarchy {
         }
     }
 
-    /// POP3's: the Inbox and nothing else.
-    pub(crate) fn inbox_only() -> Self {
-        Self {
-            delimiter: None,
-            prefix: String::new(),
-            names: NameStyle::Utf8,
-            top_level: false,
-            prefix_said: true,
-        }
-    }
-
     /// The tree as the paths suggest it, for drawing an account whose
     /// server hasn't said yet: an IMAP account cached before its hierarchy
     /// was, until it connects. Never used to make a path.
@@ -260,13 +249,10 @@ mod tests {
     }
 
     #[test]
-    fn no_personal_namespace_or_pop3_makes_nothing_at_the_top() {
+    fn no_personal_namespace_makes_nothing_at_the_top() {
         let shared_only = FolderHierarchy::imap(Some('/'), None);
         assert_eq!(shared_only.child("", "Work"), None);
         assert_eq!(shared_only.child("Work", "Q1").as_deref(), Some("Work/Q1"));
-        let pop3 = FolderHierarchy::inbox_only();
-        assert_eq!(pop3.child("", "Work"), None);
-        assert_eq!(pop3.child("INBOX", "Work"), None);
     }
 
     #[test]
