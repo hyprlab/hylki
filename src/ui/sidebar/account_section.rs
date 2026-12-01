@@ -2,7 +2,7 @@
 //! custom folders under a Folders heading, and Add Folder.
 
 use super::dnd::{attach_folder_list_drop, folder_drag_source, folder_drop_target, with_drop_line};
-use super::menus::{attach_folder_context_menu, folder_sort_menu, show_sidebar_menu};
+use super::menus::{attach_folder_context_menu, folder_sort_menu};
 use super::tree::{hidden_by_collapse, is_main_row, nests_in_inbox, path_is_under};
 use super::types::chevron_icon;
 use super::widgets::{
@@ -315,7 +315,8 @@ impl Sidebar {
             press.connect_cancel(move |_, _| armed.set(false));
             header.add_controller(press);
         }
-        attach_account_menu(&header, section, sender);
+        // The rail's avatar folds on a hold already (above).
+        attach_account_menu(&header, section, !self.collapsed, false, sender);
         attach_drop_hover(&header, id, sender);
         // The first account sits 10px further below the unified block
         // above it (when there is one), so the two read as separate
@@ -356,7 +357,7 @@ impl Sidebar {
             vbox.append(&email);
         }
         header.set_child(Some(&vbox));
-        attach_account_menu(&header, section, sender);
+        attach_account_menu(&header, section, true, false, sender);
         attach_drop_hover(&header, section.account.id, sender);
         let chevron = gtk::Image::from_icon_name(chevron_icon(true));
         (header, chevron, false)
@@ -644,6 +645,7 @@ impl Sidebar {
                     folder_sort_menu(&section_c, &cs),
                 );
             });
+            crate::ui::context_menu::hold_for_menu(&folders_toggle, &click);
             folders_toggle.add_controller(click);
             // Dropping a folder on the section header moves it to the
             // account's top level ("" — resolved to the namespace root).
@@ -837,6 +839,9 @@ pub(super) fn account_circle(section: &SectionData, name_str: &str, size: i32) -
         (None, None, Some(em)) if !em.is_empty() => {
             crate::ui::initials::glyph_picture(em, &section.color, 0.55, size).upcast()
         }
+        _ if section.account.is_local() => {
+            crate::ui::initials::computer_glyph(&section.color, size).upcast()
+        }
         _ => crate::ui::initials::glyph_picture(
             &account_initials(name_str, &section.account.email),
             &section.color,
@@ -849,10 +854,15 @@ pub(super) fn account_circle(section: &SectionData, name_str: &str, size: i32) -
     circle
 }
 
-/// Right-click an account: act on the account / its inbox.
-fn attach_account_menu(
-    header: &gtk::Button,
+/// Right-click an account, its header or its circle in the account rail:
+/// act on the account or its inbox. `hold` adds a long press for touch.
+/// `beside` opens the menu to the right of the circle, pointing at it, in
+/// place of at the click.
+pub(super) fn attach_account_menu(
+    header: &impl IsA<gtk::Widget>,
     section: &SectionData,
+    hold: bool,
+    beside: bool,
     sender: &ComponentSender<Sidebar>,
 ) {
     let id = section.account.id;
@@ -866,7 +876,7 @@ fn attach_account_menu(
     let click = gtk::GestureClick::new();
     click.set_button(gtk::gdk::BUTTON_SECONDARY);
     let cs = sender.clone();
-    let header_w = header.clone();
+    let header_w = header.clone().upcast::<gtk::Widget>();
     click.connect_pressed(move |_, _, x, y| {
         let mut items: Vec<(&str, CtxAction)> = Vec::new();
         if let Some(fid) = inbox_id {
@@ -905,8 +915,18 @@ fn attach_account_menu(
             CtxAction::OpenAccountSettings(id),
         ));
         items.push((i18n_noop("Remove Account…"), CtxAction::RemoveAccount(id)));
-        show_sidebar_menu(&header_w, x, y, items, &cs);
+        let anchor = beside
+            .then(|| super::account_rail::item_rect(&header_w))
+            .flatten()
+            .map_or(
+                crate::ui::context_menu::MenuAnchor::Point(x, y),
+                crate::ui::context_menu::MenuAnchor::Beside,
+            );
+        super::menus::show_sidebar_menu_at(&header_w, anchor, items, &cs);
     });
+    if hold {
+        crate::ui::context_menu::hold_for_menu(header, &click);
+    }
     header.add_controller(click);
 }
 

@@ -113,8 +113,7 @@ impl SidebarPage {
 
                     #[name = "sidebar_hover_expand_row"]
                     adw::SwitchRow {
-                        set_title: &i18n("Expand the sidebar on hover"),
-                        set_subtitle: &i18n("Hovering either rail floats the full sidebar out."),
+                        set_title: &i18n("Show the sidebar when hovering its button"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetSidebarHoverExpand(row.is_active()));
                         },
@@ -122,8 +121,7 @@ impl SidebarPage {
 
                     #[name = "rail_dots_row"]
                     adw::SwitchRow {
-                        set_title: &i18n("Unread dots instead of counts"),
-                        set_subtitle: &i18n("In the account rail and the icon rail. The count stays in the tooltip."),
+                        set_title: &i18n("Unread dots instead of counts on rail"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetRailDots(row.is_active()));
                         },
@@ -371,7 +369,7 @@ impl SidebarPage {
                 #[name = "icon_rail_group"]
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Icon rail"),
-                    set_description: Some(&i18n("Not used while the account rail is on.")),
+                    set_description: Some(&i18n("Only used when Classic Layout is enabled.")),
                     // The account rail takes the icon rail's place.
                     set_sensitive: !model.account_rail,
 

@@ -316,15 +316,19 @@ pub(crate) struct AppModel {
     /// while its window is open: Save as File, View Source and Copy To
     /// have no server to ask (#398).
     pub(super) file_raws: HashMap<(u32, u32), Vec<u8>>,
-    /// The `ExportRaw` tokens of Save as File, with the name to offer.
-    pub(super) pending_saves: HashMap<u64, String>,
+    /// Saves as File waiting on their messages, by their first `ExportRaw`
+    /// token, and every token of theirs to that one (#398).
+    pub(super) pending_saves: HashMap<u64, super::save_file::PendingSave>,
+    pub(super) save_tokens: HashMap<u64, u64>,
     /// How the moves to other accounts under way are going, for the status
     /// line and the one report at the end.
     pub(super) transfer_tally: TransferTally,
     /// The account-list split view, narrowed to icon-only width when collapsed.
     pub(super) sidebar_split: Option<adw::OverlaySplitView>,
-    /// The "Hylki" title label, hidden while the sidebar is collapsed.
-    pub(super) app_title: Option<gtk::Label>,
+    /// The docked and the floating sidebar's headings (see `focus_title`);
+    /// the docked one is hidden while the sidebar is collapsed.
+    pub(super) sidebar_title: gtk::Stack,
+    pub(super) peek_title: gtk::Stack,
     /// Sidebar header. In the icon-only rail its window-control buttons are
     /// hidden so the header stops forcing a minimum width wider than the rail.
     pub(super) sidebar_header: Option<adw::HeaderBar>,
@@ -368,8 +372,24 @@ pub(crate) struct AppModel {
     pub(super) phone: super::phone::Phone,
     /// The icon/spinner stack in the peek panel's own Refresh button.
     pub(super) peek_refresh_stack: gtk::Stack,
+    /// The peek panel's header and its Refresh button, and the column over
+    /// the account rail they share, as the docked sidebar's header has.
+    pub(super) peek_header: Option<(adw::HeaderBar, gtk::Button)>,
+    pub(super) peek_rail_head: gtk::Box,
+    /// The sidebar button that rides just past the edge of a peek opened by
+    /// hovering, where the list's own button lands once the sidebar is
+    /// pinned: a click on it pins the sidebar. Over the whole window, and
+    /// how far right of the panel's edge and down it sits.
+    pub(super) peek_button: gtk::Button,
+    pub(super) peek_button_at: std::rc::Rc<std::cell::Cell<[f32; 2]>>,
+    /// Whether the open peek came from resting on a sidebar button, so the
+    /// pointer leaving it folds it away again.
+    pub(super) peek_by_hover: bool,
+    /// When the hover last floated the peek out: a click on the button as
+    /// the panel slides over it is the same wish, not a second one.
+    pub(super) peek_hover_at: Option<std::time::Instant>,
     pub(super) peek_refresh_spinner: gtk::Spinner,
-    /// Preference: hovering the icon rail opens the peek by itself.
+    /// Preference: resting on the sidebar button opens the peek by itself.
     pub(super) sidebar_hover_expand: bool,
     /// Preference: accounts, folders and sections reopen as they were left.
     pub(super) remember_sidebar: bool,
@@ -665,6 +685,10 @@ pub(crate) struct AppModel {
     /// Layout (Settings → Sidebar, main menu → Layout).
     pub(super) account_rail: bool,
     pub(super) account_rail_action: gtk::gio::SimpleAction,
+    /// Main menu → Layout's sidebar group, and which way its first item,
+    /// Collapse Sidebar or Expand Sidebar, last said the sidebar was.
+    pub(super) sidebar_section: gtk::gio::Menu,
+    pub(super) sidebar_menu_folded: Option<bool>,
     /// Focus Mode (main menu, Ctrl+Shift+F, Settings → Appearance): the
     /// master switch and the parts it strips. Applied on top of the ordinary
     /// settings, which it never changes — off, everything comes back.

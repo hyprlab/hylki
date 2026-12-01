@@ -304,6 +304,52 @@ impl Cache {
             .map_or(0, |n| n as usize)
     }
 
+    /// How many messages a folder holds, and how many are unread: the numbers
+    /// a folder's sidebar chip shows.
+    pub(crate) fn folder_counts(&self, account_id: u32, folder_path: &str) -> (u32, u32) {
+        self.conn
+            .query_row(
+                "SELECT COUNT(*), COALESCE(SUM(CASE WHEN unread THEN 1 ELSE 0 END), 0) \
+                 FROM messages WHERE account_id = ?1 AND folder_path = ?2",
+                params![account_id, folder_path],
+                |r| Ok((r.get::<_, i64>(0)? as u32, r.get::<_, i64>(1)? as u32)),
+            )
+            .unwrap_or((0, 0))
+    }
+
+    /// The UIDs cached for an account anywhere but `folder_path`: a POP3
+    /// message moved to a local folder out of the inbox is still listed by the
+    /// server, and must not be downloaded again (#736).
+    pub(crate) fn uids_outside(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+    ) -> std::collections::HashSet<u32> {
+        let run = || -> rusqlite::Result<std::collections::HashSet<u32>> {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT uid FROM messages WHERE account_id = ?1 AND folder_path <> ?2")?;
+            let rows =
+                stmt.query_map(params![account_id, folder_path], |row| row.get::<_, u32>(0))?;
+            rows.collect()
+        };
+        run().unwrap_or_default()
+    }
+
+    /// Every folder path an account has a message in. A POP3 account's local
+    /// folders exist only here and in its folder list, which leaves hidden
+    /// folders out: this finds them again.
+    pub(crate) fn message_folder_paths(&self, account_id: u32) -> Vec<String> {
+        let run = || -> rusqlite::Result<Vec<String>> {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT DISTINCT folder_path FROM messages WHERE account_id = ?1")?;
+            let rows = stmt.query_map(params![account_id], |row| row.get::<_, String>(0))?;
+            rows.collect()
+        };
+        run().unwrap_or_default()
+    }
+
     /// A folder's `limit` newest messages, newest first: what a list shows
     /// at once while the whole folder is read.
     pub(crate) fn load_newest(
@@ -422,31 +468,17 @@ impl Cache {
                     params![lower, exact],
                 )?;
             }
+            let list = |each: fn(&str) -> String| REFRESHED.map(each).join(", ");
+            // A row that has not changed is left alone: rewriting it still
+            // deletes and re-adds its index entries, and every sync sent the
+            // whole Message-ID index back to disk.
             let upsert = format!(
                 "{INSERT_MESSAGE} \
-                 ON CONFLICT(account_id, folder_path, uid) DO UPDATE SET \
-                 from_name = excluded.from_name, \
-                 from_addr = excluded.from_addr, \
-                 subject = excluded.subject, \
-                 date = excluded.date, \
-                 ts = excluded.ts, \
-                 unread = excluded.unread, \
-                 starred = excluded.starred, \
-                 has_attachment = excluded.has_attachment, \
-                 recipients = excluded.recipients, \
-                 cc = excluded.cc, \
-                 message_id = excluded.message_id, \
-                 references_ = excluded.references_, \
-                 preview = CASE WHEN excluded.preview = '' THEN messages.preview ELSE excluded.preview END, \
-                 reply_to = excluded.reply_to, \
-                 keywords = excluded.keywords, \
-                 importance = excluded.importance, \
-                 due = excluded.due, \
-                 gmail_labels = excluded.gmail_labels, \
-                 answered = excluded.answered, \
-                 forwarded = excluded.forwarded, \
-                 bcc = excluded.bcc, \
-                 reply_to_name = excluded.reply_to_name"
+                 ON CONFLICT(account_id, folder_path, uid) DO UPDATE SET {}, preview = {KEPT_PREVIEW} \
+                 WHERE ({}, messages.preview) IS NOT ({}, {KEPT_PREVIEW})",
+                list(|c| format!("{c} = excluded.{c}")),
+                list(|c| format!("messages.{c}")),
+                list(|c| format!("excluded.{c}")),
             );
             for m in messages {
                 // Upsert rather than REPLACE so an empty preview cannot erase one
@@ -731,6 +763,36 @@ const INSERT_MESSAGE: &str = "INSERT INTO messages \
      importance, due, gmail_labels, answered, forwarded, bcc, reply_to_name) \
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, \
      ?19, ?20, ?21, ?22, ?23, ?24, ?25)";
+
+/// The summary columns a re-sync takes from the server; `preview` is set
+/// apart as [`KEPT_PREVIEW`].
+const REFRESHED: [&str; 21] = [
+    "from_name",
+    "from_addr",
+    "subject",
+    "date",
+    "ts",
+    "unread",
+    "starred",
+    "has_attachment",
+    "recipients",
+    "cc",
+    "message_id",
+    "references_",
+    "reply_to",
+    "keywords",
+    "importance",
+    "due",
+    "gmail_labels",
+    "answered",
+    "forwarded",
+    "bcc",
+    "reply_to_name",
+];
+
+/// A re-synced preview: an empty one keeps the one already stored.
+const KEPT_PREVIEW: &str =
+    "CASE WHEN excluded.preview = '' THEN messages.preview ELSE excluded.preview END";
 
 /// Runs `sql`, an [`INSERT_MESSAGE`] (with or without a conflict clause),
 /// for one message.

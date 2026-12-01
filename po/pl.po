@@ -983,6 +983,14 @@ msgid "Close"
 msgstr "Zamknij"
 
 #, fuzzy
+msgid "Disable"
+msgstr "Wyłączone"
+
+#, fuzzy
+msgid "Turn Focus Mode Off"
+msgstr "Tryb skupienia"
+
+#, fuzzy
 msgid "Create a folder inside {name}."
 msgstr "Utwórz nowy katalog na tym koncie."
 
@@ -1459,6 +1467,10 @@ msgid "Check for new mail"
 msgstr "Sprawdzanie nowej poczty"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Zwiń panel boczny"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Włącz lub wyłącz tryb skupienia"
 
@@ -1676,10 +1688,6 @@ msgstr "O aplikacji"
 
 #, fuzzy
 msgid "Turn Focus Mode On"
-msgstr "Tryb skupienia"
-
-#, fuzzy
-msgid "Turn Focus Mode Off"
 msgstr "Tryb skupienia"
 
 msgid "All accounts"
@@ -1989,6 +1997,17 @@ msgid "Close find"
 msgstr "Zamknij wyszukiwanie"
 
 #, fuzzy
+msgid "Expand Sidebar"
+msgstr "Rozwiń panel boczny"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Zwiń panel boczny"
+
+msgid "Expand sidebar"
+msgstr "Rozwiń panel boczny"
+
+#, fuzzy
 msgid "Delete “{name}”?"
 msgstr "Czy opróżnić katalog „{name}”?"
 
@@ -2214,9 +2233,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Menu główne"
-
-msgid "Expand sidebar"
-msgstr "Rozwiń panel boczny"
 
 msgid "Collapse sidebar"
 msgstr "Zwiń panel boczny"
@@ -7921,6 +7937,8 @@ msgstr "Ogólne"
 msgid "Appearance"
 msgstr "Wygląd"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Panel boczny"
 
@@ -8168,58 +8186,18 @@ msgid "Clock"
 msgstr "Zegar"
 
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
 msgid "Start in Focus Mode"
 msgstr "Uruchamianie w trybie skupienia"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Zwijanie panelu bocznego do paska ikon"
-
-msgid "Unread counts"
-msgstr "Liczniki nieprzeczytanych"
-
-msgid "Unread dots instead of counts"
-msgstr "Kropki zamiast liczników nieprzeczytanych"
-
-msgid "Expand the sidebar on hover"
-msgstr "Rozwijanie panelu bocznego po najechaniu kursorem"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Ukrywanie kont w panelu bocznym"
-
-msgid "Only the unified section stays."
-msgstr "Pozostaje tylko sekcja zbiorcza."
-
 #, fuzzy
-msgid "Fold up the accounts"
-msgstr "Nad kontami"
+msgid "Fold the sidebar"
+msgstr "Przełącz panel boczny"
 
-msgid "Collapses expanded accounts into their avatars"
-msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr ""
-
-msgid "Fold up the unified rows"
-msgstr "Zwijanie widoków zbiorczych"
-
-msgid "Unified"
-msgstr "Widoki zbiorcze"
-
-msgid "Inboxes"
-msgstr "Skrzynki odbiorcze"
-
-msgid "Snoozed"
-msgstr ""
-
-#, fuzzy
-msgid "Sections"
-msgstr "Działania"
-
-msgid "Favorites"
+msgid "Everything else follows Settings → Sidebar."
 msgstr ""
 
 #, fuzzy
@@ -8515,11 +8493,12 @@ msgstr "Zapamiętywanie układu panelu bocznego"
 msgid "Off starts every launch folded up."
 msgstr ""
 
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
 
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr ""
+#, fuzzy
+msgid "Unread dots instead of counts on rail"
+msgstr "Kropki zamiast liczników nieprzeczytanych"
 
 msgid "Folder order"
 msgstr "Kolejność katalogów"
@@ -8529,6 +8508,9 @@ msgstr ""
 
 msgid "Chevron placement"
 msgstr "Położenie strzałek rozwijania"
+
+msgid "Fold accounts with one click"
+msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
@@ -8546,6 +8528,9 @@ msgstr ""
 msgid "A count turns gray once you have looked at the folder."
 msgstr ""
 
+msgid "Unified"
+msgstr "Widoki zbiorcze"
+
 #, fuzzy
 msgid "Shown only with more than one account."
 msgstr "Wyświetl tylko to konto"
@@ -8554,8 +8539,20 @@ msgstr "Wyświetl tylko to konto"
 msgid "Show unified section"
 msgstr "W sekcji widoków zbiorczych"
 
+msgid "Inboxes"
+msgstr "Skrzynki odbiorcze"
+
+msgid "Snoozed"
+msgstr ""
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Unread counts"
+msgstr "Liczniki nieprzeczytanych"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
@@ -8569,7 +8566,7 @@ msgstr ""
 msgid "Icon rail"
 msgstr "Pasek ikon"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -9502,10 +9499,8 @@ msgstr "Nie udało się usunąć wiadomości: {e}"
 msgid "The connection stopped after an internal error."
 msgstr ""
 
-msgid "Could not delete message: {e}"
-msgstr "Nie udało się usunąć wiadomości: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Konta POP3 nie obsługują katalogów"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10750,6 +10745,32 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Zwijanie panelu bocznego do paska ikon"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Ukrywanie kont w panelu bocznym"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Pozostaje tylko sekcja zbiorcza."
+
+#, fuzzy
+#~ msgid "Fold up the accounts"
+#~ msgstr "Nad kontami"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Zwijanie widoków zbiorczych"
+
+#, fuzzy
+#~ msgid "Sections"
+#~ msgstr "Działania"
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Rozwijanie panelu bocznego po najechaniu kursorem"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Nie udało się usunąć wiadomości: {e}"
 
 #, fuzzy
 #~ msgid "Account Rail"

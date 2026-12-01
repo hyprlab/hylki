@@ -141,6 +141,7 @@ unified_chip = true
 show_accounts = true
 account_rail = false
 account_rail_default_applied = false
+hover_button_default_applied = false
 section_style = "unified"
 filtered_placement = "all_inboxes"
 tags_placement = "all_inboxes"

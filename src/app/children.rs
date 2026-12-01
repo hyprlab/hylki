@@ -250,6 +250,7 @@ fn contacts_page_output_msg(out: ContactsPageOutput) -> AppMsg {
         ContactsPageOutput::Compose(email) => AppMsg::ComposeTo(email),
         ContactsPageOutput::ComposeBcc(field) => AppMsg::ComposeBcc(field),
         ContactsPageOutput::ToggleSidebar => AppMsg::ToggleSidebar,
+        ContactsPageOutput::SidebarButtonRest(w) => AppMsg::SidebarButtonRest(w),
         ContactsPageOutput::SaveContact { book_uid, vcard } => {
             AppMsg::SaveContact { book_uid, vcard }
         }
@@ -468,11 +469,7 @@ pub(super) struct Children {
 impl Children {
     /// Launches every child with its output forwarded to the root.
     pub(super) fn launch(boot: &Boot, sender: &ComponentSender<AppModel>) -> Self {
-        let show_attachments = if boot.focus.enabled {
-            boot.focus.show_attachments
-        } else {
-            boot.prefs.show_attachments
-        };
+        let show_attachments = boot.prefs.show_attachments;
         let start = start_target(boot.prefs.start_view, &boot.config);
         let sidebar = Sidebar::builder()
             .launch(sidebar_init(

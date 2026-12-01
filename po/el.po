@@ -958,6 +958,13 @@ msgstr "Τα φίλτρα εφαρμόστηκαν"
 msgid "Close"
 msgstr "Κλείσιμο"
 
+#, fuzzy
+msgid "Disable"
+msgstr "Απενεργοποιημένο"
+
+msgid "Turn Focus Mode Off"
+msgstr "Απενεργοποίηση λειτουργίας συγκέντρωσης"
+
 msgid "Create a folder inside {name}."
 msgstr "Δημιουργία φακέλου μέσα στο {name}."
 
@@ -1403,6 +1410,10 @@ msgid "Check for new mail"
 msgstr "Έλεγχος για νέα μηνύματα"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Σύμπτυξη πλευρικής στήλης"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτουργίας συγκέντρωσης"
 
@@ -1589,9 +1600,6 @@ msgstr "Σχετικά με το Hylki"
 
 msgid "Turn Focus Mode On"
 msgstr "Ενεργοποίηση λειτουργίας συγκέντρωσης"
-
-msgid "Turn Focus Mode Off"
-msgstr "Απενεργοποίηση λειτουργίας συγκέντρωσης"
 
 msgid "All accounts"
 msgstr "Όλοι οι λογαριασμοί"
@@ -1888,6 +1896,17 @@ msgstr "Επόμενη αντιστοιχία"
 msgid "Close find"
 msgstr "Κλείσιμο εύρεσης"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Ανάπτυξη πλευρικής στήλης"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Σύμπτυξη πλευρικής στήλης"
+
+msgid "Expand sidebar"
+msgstr "Ανάπτυξη πλευρικής στήλης"
+
 msgid "Delete “{name}”?"
 msgstr "Διαγραφή του «{name}»;"
 
@@ -2097,9 +2116,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Κύριο μενού"
-
-msgid "Expand sidebar"
-msgstr "Ανάπτυξη πλευρικής στήλης"
 
 msgid "Collapse sidebar"
 msgstr "Σύμπτυξη πλευρικής στήλης"
@@ -7616,6 +7632,8 @@ msgstr "Γενικά"
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Πλευρική στήλη"
 
@@ -7862,58 +7880,19 @@ msgid "Clock"
 msgstr "Ρολόι"
 
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
 msgid "Start in Focus Mode"
 msgstr "Έναρξη σε Λειτουργία συγκέντρωσης"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Σύμπτυξη της πλευρικής στήλης σε λωρίδα εικονιδίων"
-
-msgid "Unread counts"
-msgstr "Πλήθος μη αναγνωσμένων"
-
-msgid "Unread dots instead of counts"
-msgstr "Κουκκίδες αντί για πλήθος μη αναγνωσμένων"
-
-msgid "Expand the sidebar on hover"
-msgstr "Ανάπτυξη πλευρικής στήλης κατά την αιώρηση"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Απόκρυψη των λογαριασμών στην πλευρική στήλη"
-
-msgid "Only the unified section stays."
-msgstr "Παραμένει μόνο η ενοποιημένη ενότητα."
-
 #, fuzzy
-msgid "Fold up the accounts"
-msgstr "Πάνω από τους λογαριασμούς"
+msgid "Fold the sidebar"
+msgstr "Εναλλαγή πλευρικής στήλης"
 
-msgid "Collapses expanded accounts into their avatars"
+msgid "Everything else follows Settings → Sidebar."
 msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr "Σύμπτυξη λογαριασμών με ένα κλικ"
-
-msgid "Fold up the unified rows"
-msgstr "Σύμπτυξη των ενοποιημένων γραμμών"
-
-msgid "Unified"
-msgstr "Ενοποιημένα"
-
-msgid "Inboxes"
-msgstr "Εισερχόμενα"
-
-msgid "Snoozed"
-msgstr "Σε αναβολή"
-
-msgid "Sections"
-msgstr "Ενότητες"
-
-msgid "Favorites"
-msgstr "Αγαπημένα"
 
 msgid "Show column headings"
 msgstr "Εμφάνιση επικεφαλίδων στηλών"
@@ -8208,15 +8187,12 @@ msgstr "Απομνημόνευση διάταξης πλευρικής στήλ�
 msgid "Off starts every launch folded up."
 msgstr "Ανενεργό: κάθε εκκίνηση ξεκινά με τις ενότητες συμπτυγμένες."
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
-"Με το πέρασμα πάνω από τη λωρίδα εικονιδίων, εμφανίζεται ολόκληρη η πλευρική "
-"στήλη."
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "Ο αριθμός παραμένει στην επεξήγηση εργαλείου."
+msgid "Unread dots instead of counts on rail"
+msgstr "Κουκκίδες αντί για πλήθος μη αναγνωσμένων"
 
 msgid "Folder order"
 msgstr "Σειρά φακέλων"
@@ -8226,6 +8202,9 @@ msgstr "Η μεταφορά φακέλου ενεργοποιεί την προ�
 
 msgid "Chevron placement"
 msgstr "Τοποθέτηση βέλους"
+
+msgid "Fold accounts with one click"
+msgstr "Σύμπτυξη λογαριασμών με ένα κλικ"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -8247,6 +8226,9 @@ msgstr "Επισήμανση μόνο νέας μη αναγνωσμένης α�
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Ο αριθμός γίνεται γκρίζος μόλις ανοίξετε τον φάκελο."
 
+msgid "Unified"
+msgstr "Ενοποιημένα"
+
 msgid "Shown only with more than one account."
 msgstr "Εμφανίζεται μόνο όταν υπάρχουν περισσότεροι από ένας λογαριασμοί."
 
@@ -8254,8 +8236,20 @@ msgstr "Εμφανίζεται μόνο όταν υπάρχουν περισσό
 msgid "Show unified section"
 msgstr "Αυτά που βρίσκονται στην ενοποιημένη ενότητα."
 
+msgid "Inboxes"
+msgstr "Εισερχόμενα"
+
+msgid "Snoozed"
+msgstr "Σε αναβολή"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Εμφανίζεται μόνο όσο η αλληλογραφία βρίσκεται σε αναβολή."
+
+msgid "Favorites"
+msgstr "Αγαπημένα"
+
+msgid "Unread counts"
+msgstr "Πλήθος μη αναγνωσμένων"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Εμφανίζεται στις ενοποιημένες γραμμές όταν είναι συμπτυγμένες."
@@ -8270,7 +8264,7 @@ msgstr "Περιήγηση στα συνημμένα όλων των λογαρ�
 msgid "Icon rail"
 msgstr "Γραμμή εικονιδίων"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -9198,10 +9192,8 @@ msgstr "Δεν ήταν δυνατός ο προγραμματισμός του 
 msgid "The connection stopped after an internal error."
 msgstr "Η σύνδεση IMAP σταμάτησε να προχωρά"
 
-msgid "Could not delete message: {e}"
-msgstr "Δεν ήταν δυνατή η διαγραφή του μηνύματος: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Οι λογαριασμοί POP3 δεν υποστηρίζουν φακέλους"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10430,6 +10422,42 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Σύμπτυξη της πλευρικής στήλης σε λωρίδα εικονιδίων"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Απόκρυψη των λογαριασμών στην πλευρική στήλη"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Παραμένει μόνο η ενοποιημένη ενότητα."
+
+#, fuzzy
+#~ msgid "Fold up the accounts"
+#~ msgstr "Πάνω από τους λογαριασμούς"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Σύμπτυξη των ενοποιημένων γραμμών"
+
+#~ msgid "Sections"
+#~ msgstr "Ενότητες"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "Ο αριθμός παραμένει στην επεξήγηση εργαλείου."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Ανάπτυξη πλευρικής στήλης κατά την αιώρηση"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr ""
+#~ "Με το πέρασμα πάνω από τη λωρίδα εικονιδίων, εμφανίζεται ολόκληρη η "
+#~ "πλευρική στήλη."
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Δεν ήταν δυνατή η διαγραφή του μηνύματος: {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

@@ -918,6 +918,13 @@ msgstr "Фильтры применены"
 msgid "Close"
 msgstr "Закрыть"
 
+#, fuzzy
+msgid "Disable"
+msgstr "Отключено"
+
+msgid "Turn Focus Mode Off"
+msgstr "Выключить режим фокусировки"
+
 msgid "Create a folder inside {name}."
 msgstr "Создайте папку внутри {name}."
 
@@ -1372,6 +1379,10 @@ msgid "Check for new mail"
 msgstr "Проверка новой почты"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Свернуть боковую панель"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Включить или выключить режим концентрации"
 
@@ -1557,9 +1568,6 @@ msgstr "О Хюльках"
 
 msgid "Turn Focus Mode On"
 msgstr "Включить режим фокусировки"
-
-msgid "Turn Focus Mode Off"
-msgstr "Выключить режим фокусировки"
 
 msgid "All accounts"
 msgstr "Все учётные записи"
@@ -1867,6 +1875,17 @@ msgstr "Следующее совпадение"
 msgid "Close find"
 msgstr "Закрыть поиск"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Развернуть боковую панель"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Свернуть боковую панель"
+
+msgid "Expand sidebar"
+msgstr "Развернуть боковую панель"
+
 msgid "Delete “{name}”?"
 msgstr "Удалить «{name}»?"
 
@@ -2081,9 +2100,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Главное меню"
-
-msgid "Expand sidebar"
-msgstr "Развернуть боковую панель"
 
 msgid "Collapse sidebar"
 msgstr "Свернуть боковую панель"
@@ -7593,6 +7609,8 @@ msgstr "Основные"
 msgid "Appearance"
 msgstr "Внешний вид"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Боковая панель"
 
@@ -7835,9 +7853,10 @@ msgstr "Формат даты"
 msgid "Clock"
 msgstr "Часы"
 
+#, fuzzy
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 "Пока он включен, эта страница определяет макет вместо других настроек. "
 "Ctrl+Shift+F или главное меню включает его."
@@ -7845,50 +7864,12 @@ msgstr ""
 msgid "Start in Focus Mode"
 msgstr "Запускать в режиме концентрации"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Сворачивать боковую панель в панель значков"
+#, fuzzy
+msgid "Fold the sidebar"
+msgstr "Показать/скрыть боковую панель"
 
-msgid "Unread counts"
-msgstr "Счётчики непрочитанного"
-
-msgid "Unread dots instead of counts"
-msgstr "Точки непрочитанного вместо счётчиков"
-
-msgid "Expand the sidebar on hover"
-msgstr "Раскрывать боковую панель при наведении"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Скрывать учётные записи на боковой панели"
-
-msgid "Only the unified section stays."
-msgstr "Остаётся только общий раздел."
-
-msgid "Fold up the accounts"
-msgstr "Сложите счета"
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr "Сворачивает развёрнутые учётные записи до аватаров"
-
-msgid "Fold accounts with one click"
-msgstr "Сворачивать учётные записи одним щелчком"
-
-msgid "Fold up the unified rows"
-msgstr "Сворачивать строки общего раздела"
-
-msgid "Unified"
-msgstr "Общие"
-
-msgid "Inboxes"
-msgstr "Входящие"
-
-msgid "Snoozed"
-msgstr "Отложенные"
-
-msgid "Sections"
-msgstr "Разделы"
-
-msgid "Favorites"
-msgstr "Избранное"
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
 
 msgid "Show column headings"
 msgstr "Показать заголовки столбцов"
@@ -8179,13 +8160,12 @@ msgstr ""
 "Если отключено, при каждом запуске приложение будет открываться в свёрнутом "
 "виде."
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
-msgstr "При наведении курсора на панель значков выводится вся боковая панель."
+msgid "Show the sidebar when hovering its button"
+msgstr ""
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "Количество отображается во всплывающей подсказке."
+msgid "Unread dots instead of counts on rail"
+msgstr "Точки непрочитанного вместо счётчиков"
 
 msgid "Folder order"
 msgstr "Порядок папок"
@@ -8195,6 +8175,9 @@ msgstr "Перетаскивание папки переключает в реж
 
 msgid "Chevron placement"
 msgstr "Расположение стрелок сворачивания"
+
+msgid "Fold accounts with one click"
+msgstr "Сворачивать учётные записи одним щелчком"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -8216,6 +8199,9 @@ msgstr "Выделять только новые непрочитанные пи
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Когда вы посмотрите на папку, счетчик станет серым."
 
+msgid "Unified"
+msgstr "Общие"
+
 msgid "Shown only with more than one account."
 msgstr "Отображается только при наличии более чем одной учётной записи."
 
@@ -8223,8 +8209,20 @@ msgstr "Отображается только при наличии более �
 msgid "Show unified section"
 msgstr "Те, что в едином разделе."
 
+msgid "Inboxes"
+msgstr "Входящие"
+
+msgid "Snoozed"
+msgstr "Отложенные"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Отображается только тогда, когда почта отложена."
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Unread counts"
+msgstr "Счётчики непрочитанного"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Показаны на объединенных рядах в сложенном виде."
@@ -8239,7 +8237,7 @@ msgstr "Просматривайте вложения каждой учётно�
 msgid "Icon rail"
 msgstr "Полоса со значками"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -9159,10 +9157,8 @@ msgstr "Не удалось запланировать отправку сооб
 msgid "The connection stopped after an internal error."
 msgstr "Соединение IMAP перестало отвечать"
 
-msgid "Could not delete message: {e}"
-msgstr "Не удалось удалить сообщение: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "Учётные записи POP3 не поддерживают папки"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10357,6 +10353,43 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Сворачивать боковую панель в панель значков"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Скрывать учётные записи на боковой панели"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Остаётся только общий раздел."
+
+#~ msgid "Fold up the accounts"
+#~ msgstr "Сложите счета"
+
+#~ msgid "Collapses expanded accounts into their avatars"
+#~ msgstr "Сворачивает развёрнутые учётные записи до аватаров"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Сворачивать строки общего раздела"
+
+#~ msgid "Sections"
+#~ msgstr "Разделы"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "Количество отображается во всплывающей подсказке."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Раскрывать боковую панель при наведении"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr ""
+#~ "При наведении курсора на панель значков выводится вся боковая панель."
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Не удалось удалить сообщение: {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

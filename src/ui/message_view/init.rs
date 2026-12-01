@@ -235,7 +235,10 @@ impl MessageView {
         {
             let point = std::rc::Rc::new(std::cell::Cell::new((0.0f64, 0.0f64)));
             let click = gtk::GestureClick::new();
-            click.set_button(3);
+            // Every press, a touch's too: WebKit opens the same menu on a
+            // touch held on the page (#728), and the card is found from
+            // where it began.
+            click.set_button(0);
             click.set_propagation_phase(gtk::PropagationPhase::Capture);
             {
                 let point = point.clone();

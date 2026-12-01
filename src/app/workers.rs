@@ -813,7 +813,7 @@ impl AppModel {
         if self.rail_active || self.account_rail_now() {
             set_sidebar_header_compact(
                 &widgets.sidebar_header,
-                &widgets.app_title,
+                &self.sidebar_title,
                 &widgets.sidebar_menu,
                 &self.sidebar_refresh,
                 &self.sidebar_rail_head,

@@ -19,8 +19,11 @@
 use gtk::gdk;
 use gtk::prelude::*;
 
+// The account rail's hover label is left out: its popover is a bare
+// carrier, square and clear, for a bubble drawn by hand, and a background
+// here filled the carrier in as a dark box round the bubble.
 const CSS: &str = "\
-popover > contents, popover > arrow { \
+popover:not(.rail-hover-label) > contents, popover:not(.rail-hover-label) > arrow { \
   background-color: color-mix(in srgb, var(--popover-bg-color) 99.5%, transparent); } \
 window.background:not(.maximized):not(.fullscreen) { \
   background-color: color-mix(in srgb, var(--window-bg-color) 99.5%, transparent); } \

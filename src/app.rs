@@ -66,6 +66,7 @@ mod filter_run;
 mod filters;
 mod flags;
 mod focus;
+mod focus_title;
 mod folder_menu;
 mod folders;
 mod gallery;
@@ -109,6 +110,7 @@ mod receipts_returned;
 mod release_notes;
 mod removal;
 mod router;
+mod save_file;
 mod search;
 mod selection;
 mod send;
@@ -226,8 +228,8 @@ impl SimpleComponent for AppModel {
                     // Pixels, as the account rail's strip is (see
                     // `AppModel::sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
-                    set_min_sidebar_width: 236.0,
-                    set_max_sidebar_width: 236.0,
+                    set_min_sidebar_width: 256.0,
+                    set_max_sidebar_width: 256.0,
                     // No edge-swipe to open: it would fight the message
                     // list's own swipe actions.
                     set_enable_show_gesture: false,
@@ -236,15 +238,15 @@ impl SimpleComponent for AppModel {
                     set_sidebar = &adw::ToolbarView {
                         // Laid out like the expanded sidebar's header: Refresh
                         // top-left, the title centred, the menu top-right.
+                        #[name = "peek_header"]
                         add_top_bar = &adw::HeaderBar {
                             add_css_class: "flat",
                             set_show_start_title_buttons: false,
                             set_show_end_title_buttons: false,
-                            #[wrap(Some)]
-                            set_title_widget = &gtk::Label {
-                                set_label: crate::APP_NAME,
-                                add_css_class: "app-title",
-                            },
+                            set_title_widget: Some(&model.peek_title),
+                            // Moved over the strip with the account rail
+                            // (see `arrange_peek_header`).
+                            #[name = "peek_refresh"]
                             pack_start = &gtk::Button {
                                 set_tooltip_text: Some(i18n("Refresh, or long-press for the status bar").as_str()),
                                 add_css_class: "flat",
@@ -281,20 +283,15 @@ impl SimpleComponent for AppModel {
                     // width at any text size. One width, whatever the
                     // window's (see `sidebar_width`).
                     set_sidebar_width_unit: adw::LengthUnit::Px,
-                    set_min_sidebar_width: 236.0,
-                    set_max_sidebar_width: 236.0,
+                    set_min_sidebar_width: 256.0,
+                    set_max_sidebar_width: 256.0,
 
                     #[wrap(Some)]
                     set_sidebar = &adw::ToolbarView {
                         #[name = "sidebar_header"]
                         add_top_bar = &adw::HeaderBar {
                             add_css_class: "flat",
-                            #[wrap(Some)]
-                            #[name = "app_title"]
-                            set_title_widget = &gtk::Label {
-                                set_label: crate::APP_NAME,
-                                add_css_class: "app-title",
-                            },
+                            set_title_widget: Some(&model.sidebar_title),
                             pack_start: &model.sidebar_refresh,
                             #[name = "sidebar_menu"]
                             pack_end = &gtk::MenuButton {
@@ -419,6 +416,7 @@ impl SimpleComponent for AppModel {
                                 // Leftmost, mirroring the pane it acts on: the
                                 // sidebar expand/collapse toggle (moved here from
                                 // the sidebar's own footer).
+                                #[name = "list_sidebar_btn"]
                                 pack_start = &gtk::Button {
                                     set_icon_name: "sidebar-show-symbolic",
                                     #[watch]
@@ -988,9 +986,12 @@ impl SimpleComponent for AppModel {
         model.init_hover_peek(&widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());
-        model.app_title = Some(widgets.app_title.clone());
         model.sidebar_header = Some(widgets.sidebar_header.clone());
         model.sidebar_menu = Some(widgets.sidebar_menu.clone());
+        model.peek_header = Some((widgets.peek_header.clone(), widgets.peek_refresh.clone()));
+        model.arrange_peek_header();
+        model.init_focus_titles(&sender);
+        model.sync_sidebar_menu_item();
         model.init_refresh_buttons(&widgets, &sender);
 
         model.install_app_actions(&root, &sender);
@@ -1034,6 +1035,7 @@ impl SimpleComponent for AppModel {
 
     fn update(&mut self, msg: Self::Input, sender: ComponentSender<Self>) {
         self.route(msg, sender);
+        self.sync_sidebar_menu_item();
         self.sync_window_controls();
         self.sync_phone_chrome();
     }

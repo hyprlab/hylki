@@ -146,6 +146,7 @@ impl RichEditor {
             image_policy,
             dark_pick,
             preview_html: std::rc::Rc::new(std::cell::RefCell::new(String::new())),
+            source_pictures: Default::default(),
             zoom: std::rc::Rc::new(std::cell::Cell::new(1.0)),
         }
     }

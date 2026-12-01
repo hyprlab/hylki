@@ -203,6 +203,12 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**Slomo**](https://github.com/Slomo17) ([#723](https://github.com/hyprlab/hylki/issues/723),
   [#733](https://github.com/hyprlab/hylki/pull/733)): verification codes in
   new mail, offered for copying from the notification and above the message.
+- [**Jeremy Langer**](https://github.com/jeremylanger) ([#737](https://github.com/hyprlab/hylki/pull/737)):
+  an idle cache that no longer writes to disk, after finding where the writes
+  went.
+- [**lancelee25**](https://github.com/lancelee25) ([#735](https://github.com/hyprlab/hylki/pull/735), [#736](https://github.com/hyprlab/hylki/pull/736)):
+  NetEase accounts that open their folders, Trash, Archive, Junk and folders
+  of your own on a POP3 account, and the Simplified Chinese translation.
 
 ## Reports, design and ideas
 

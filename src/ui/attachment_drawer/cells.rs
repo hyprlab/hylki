@@ -198,6 +198,7 @@ pub(super) fn build_cell(
         s.input_sender()
             .emit(AttachmentDrawerInput::ContextMenu { index, x, y });
     });
+    crate::ui::context_menu::hold_for_menu(&child, &right);
     child.add_controller(right);
     add_double_click_open(&child, index, sender);
 
@@ -297,6 +298,7 @@ pub(super) fn build_list_row(
         s.input_sender()
             .emit(AttachmentDrawerInput::ContextMenu { index, x, y });
     });
+    crate::ui::context_menu::hold_for_menu(&child, &right);
     child.add_controller(right);
     add_double_click_open(&child, index, sender);
 

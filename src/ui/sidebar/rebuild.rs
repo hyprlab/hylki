@@ -41,8 +41,8 @@ impl Sidebar {
         }
 
         // With the account rail, the sidebar lists what the rail has
-        // picked, and the rail holds the compose button (collapsed), the
-        // Outbox and the footer's rows.
+        // picked, and the rail holds Refresh (collapsed), the Outbox and
+        // the footer's rows.
         let rail = self.account_rail;
         let unified = self.unified_listed();
         let sections = self.sections.clone();
@@ -94,40 +94,19 @@ impl Sidebar {
                 .iter()
                 .filter(|s| Some(s.account.id) == self.rail_account())
                 .collect()
-        } else if self.show_accounts && !self.focus_hide_accounts {
+        } else if self.show_accounts {
             sections.iter().collect()
         } else {
             Vec::new()
         };
-        // Every account section goes in one revealer, so Focus Mode can
-        // slide them all away together (and back).
         let accounts_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        let accounts_revealer = gtk::Revealer::new();
-        accounts_revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
-        accounts_revealer.set_transition_duration(0);
-        accounts_revealer.set_reveal_child(!self.reveal_accounts_late);
-        accounts_revealer.set_child(Some(&accounts_box));
         let any_accounts = !account_sections.is_empty();
         for (section_idx, section) in account_sections.into_iter().enumerate() {
             self.build_account_section(section_idx, section, &accounts_box, container, sender);
         }
-
         if any_accounts {
-            container.append(&accounts_revealer);
-            if std::mem::take(&mut self.reveal_accounts_late) {
-                // Slide them in once the rebuild's freeze-frame has lifted
-                // (80ms), so the whole of the motion is seen.
-                let r = accounts_revealer.clone();
-                gtk::glib::timeout_add_local_once(
-                    std::time::Duration::from_millis(90),
-                    move || {
-                        r.set_transition_duration(crate::ui::FOCUS_ANIM_MS);
-                        r.set_reveal_child(true);
-                    },
-                );
-            }
+            container.append(&accounts_box);
         }
-        self.accounts_revealer = any_accounts.then_some(accounts_revealer);
 
         // And those placed after the last account.
         let rows_below = if unified {
@@ -261,14 +240,6 @@ impl Sidebar {
                 w.add_css_class("rail-dots");
             } else {
                 w.remove_css_class("rail-dots");
-            }
-            // The same way, for every count in the sidebar: their visibility
-            // is set in many places as the numbers change, and all of those
-            // may stay unaware of this switch.
-            if self.unread_counts {
-                w.remove_css_class("no-unread-counts");
-            } else {
-                w.add_css_class("no-unread-counts");
             }
         }
     }
@@ -408,6 +379,12 @@ impl Sidebar {
                 self.sync_stack = Some(stack);
                 self.sync_spinner = Some(spinner);
             }
+            // The account rail's strip, collapsed, is the accounts alone:
+            // New Message is in the sidebar it floats out, and on Ctrl+N.
+            if self.account_rail && self.collapsed {
+                pinned.append(&bar);
+                return;
+            }
 
             // The compose button, drawn like a row so it matches the
             // sidebar's look. Expanded: full width like the rows below, icon
@@ -499,6 +476,7 @@ impl Sidebar {
                 };
                 compose_menu(&widget, x, y);
             });
+            crate::ui::context_menu::hold_for_menu(&row, &right_click);
             row.add_controller(right_click);
             list.append(&row);
             let s = sender.clone();
@@ -610,6 +588,7 @@ impl Sidebar {
                         .icon("adw-external-link-symbolic")]],
                     );
                 });
+                crate::ui::context_menu::hold_for_menu(&row, &right_click);
                 row.add_controller(right_click);
                 // Clicked again while Contacts is open: every contact.
                 let again = gtk::GestureClick::new();

@@ -4,6 +4,23 @@
   font-weight: 700;
 }
 
+/* The sidebar heading's way out of Focus Mode, in place of its name under
+   the pointer: an accent-tinted pill no taller than the name's line. */
+button.focus-disable-pill {
+  min-height: 24px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: @accent_color;
+  background-color: alpha(@accent_bg_color, 0.15);
+}
+button.focus-disable-pill:hover {
+  background-color: alpha(@accent_bg_color, 0.25);
+}
+button.focus-disable-pill:active {
+  background-color: alpha(@accent_bg_color, 0.35);
+}
+
 /* ---- Switches ---- */
 
 /* A smaller switch than libadwaita's 20px knob, everywhere. GTK sizes the
@@ -155,6 +172,29 @@ headerbar.rail-header {
   color: #fff;
 }
 
+/* The On This Computer account's computer icon (#552), in the color that
+   reads on its disc, as initials are. */
+.account-glyph-light {
+  color: #ffffff;
+}
+.account-glyph-dark {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+/* The sidebar button on the edge of a hovered-open sidebar: the pane's own
+   ground behind it, the size of its hover pill, so whatever the panel
+   slides over does not show through. The hover and press shades go on
+   top as an image, since the ground takes the background color. */
+button.flat.peek-sidebar-button {
+  background-color: @window_bg_color;
+}
+button.flat.peek-sidebar-button:hover {
+  background-image: image(alpha(currentColor, 0.07));
+}
+button.flat.peek-sidebar-button:active {
+  background-image: image(alpha(currentColor, 0.16));
+}
+
 /* Version pill on the About window. */
 .about-version-chip {
   background-color: alpha(@accent_color, 0.15);
@@ -219,6 +259,20 @@ headerbar.rail-header {
   background-color: transparent;
   background-image: none;
 }
+/* The name beside a strip item under the pointer: hover_label draws
+   the bubble and its arrow itself, and the popover only carries it. */
+.rail-hover-label > contents {
+  padding: 0;
+  border: none;
+  /* The popover clips its child to this: square, so the bubble's own
+     corners are the only ones. */
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.rail-hover-shape {
+  color: @popover_bg_color;
+}
 .rail-edge-marker {
   min-width: 4px;
   min-height: 0;
@@ -234,7 +288,8 @@ headerbar.rail-header {
   min-height: 16px;
   opacity: 1;
 }
-.account-rail-list > row:selected .rail-edge-marker {
+.account-rail-list > row:selected .rail-edge-marker,
+.account-rail-list > row.rail-picked .rail-edge-marker {
   min-height: 34px;
   opacity: 1;
 }
@@ -816,7 +871,7 @@ flowbox.attach-flow > flowboxchild {
   font-weight: 700;
 }
 
-/* Icon rail, "Unread dots instead of counts": every mini chip becomes a dot
+/* Icon rail, "Unread dots instead of counts on rail": every mini chip becomes a dot
    in the accent color. The number is still the label's text (the in-place
    count updates keep working) — just unreadably small and transparent; the
    count itself lives in the row's tooltip. */
@@ -898,19 +953,6 @@ flowbox.attach-flow > flowboxchild {
 .unread-badge-mini:dir(rtl) {
   margin-right: 0;
   margin-left: -14px;
-}
-
-/* Focus Mode with Unread counts off. The Outbox count is not an unread count:
-   it says mail has not left yet. */
-.no-unread-counts label.unread-badge:not(.outbox-count) {
-  opacity: 0;
-  background: none;
-  box-shadow: none;
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  margin: 0;
-  font-size: 1px;
 }
 
 /* ---- Message list ---- */
@@ -2956,15 +2998,6 @@ scrolledwindow.merge-dialog-scroll {
 }
 .calendar-popover-row > checkbutton:hover {
   background-color: alpha(currentColor, 0.07);
-}
-.calendar-popover-more {
-  min-width: 24px;
-  min-height: 24px;
-  padding: 0;
-  opacity: 0.55;
-}
-.calendar-popover-row:hover .calendar-popover-more {
-  opacity: 1;
 }
 .calendar-popover-footer {
   padding: 4px;

@@ -223,8 +223,7 @@ impl Sidebar {
     }
 
     /// Fill the strip, or empty and hide it while the rail is off. The
-    /// collapsed sidebar is the strip alone, the compose button and Refresh
-    /// at its head.
+    /// collapsed sidebar is the strip alone, Refresh at its head.
     pub(super) fn build_account_rail(
         &mut self,
         widgets: &SidebarWidgets,
@@ -255,7 +254,6 @@ impl Sidebar {
         }
         for (class, on) in [
             ("rail-dots", self.rail_dots),
-            ("no-unread-counts", !self.unread_counts),
             ("rail-collapsed", self.collapsed),
         ] {
             if on {
@@ -272,7 +270,10 @@ impl Sidebar {
         }
 
         let list = gtk::ListBox::new();
-        list.set_selection_mode(gtk::SelectionMode::Single);
+        // Picks come by activation alone: GTK's own selection follows the
+        // focus too, and a menu closing hands the focus back to its row,
+        // which would move the marker with no pick (`rail-picked` below).
+        list.set_selection_mode(gtk::SelectionMode::None);
         list.add_css_class("navigation-sidebar");
         list.add_css_class("account-rail-list");
         if self.rail_has_unified() {
@@ -313,6 +314,8 @@ impl Sidebar {
                 format!("{name}\n{}", section.account.email)
             };
             let row = rail_row(&overlay, &tip);
+            // The account's menu, as its header has in the classic layout.
+            super::account_section::attach_account_menu(&row, section, true, true, sender);
             list.append(&row);
             self.rail_rows.push((RailScope::Account(id), row));
         }
@@ -340,13 +343,12 @@ impl Sidebar {
         });
         // Contacts, the calendar or the gallery open, the sidebar lists
         // none of them.
-        self.quiet.set(true);
         if let Some((_, row)) = self.rail_rows.iter().find(|(s, _)| {
             *s == self.rail_scope && !self.contacts_view && self.panel_shown().is_none()
         }) {
-            list.select_row(Some(row));
+            row.add_css_class("rail-picked");
+            row.update_state(&[gtk::accessible::State::Selected(Some(true))]);
         }
-        self.quiet.set(false);
 
         let scroller = gtk::ScrolledWindow::new();
         scroller.set_vexpand(true);
@@ -481,4 +483,229 @@ pub(super) fn edge_marked(row: &gtk::ListBoxRow) {
     marker.set_can_target(false);
     overlay.add_overlay(&marker);
     row.set_child(Some(&overlay));
+    if let Some(tip) = row.tooltip_text() {
+        hover_label(row, &tip);
+    }
+}
+
+/// Name a strip item beside it the moment the pointer is on it, in place
+/// of a tooltip's wait: the strip is icons alone, read by pointing along
+/// it. The first line is the name, any after it (an address) dimmer.
+fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
+    row.set_has_tooltip(false);
+    row.update_property(&[gtk::accessible::Property::Label(tip)]);
+    let mut lines = tip.lines();
+    let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    body.set_valign(gtk::Align::Center);
+    let pad = LABEL_SHADOW as i32;
+    body.set_margin_start(pad + LABEL_ARROW_DEPTH as i32 + 10);
+    body.set_margin_end(pad + 10);
+    body.set_margin_top(pad + 6);
+    body.set_margin_bottom(pad + 6);
+    if let Some(name) = lines.next() {
+        let label = gtk::Label::new(Some(name));
+        // Bold, at the size of the address under it.
+        label.add_css_class("caption-heading");
+        label.set_halign(gtk::Align::Start);
+        body.append(&label);
+    }
+    for line in lines {
+        let label = gtk::Label::new(Some(line));
+        label.add_css_class("dim-label");
+        label.add_css_class("caption");
+        label.set_halign(gtk::Align::Start);
+        body.append(&label);
+    }
+    // GTK's own arrow has a fixed size, larger than this wants: the bubble
+    // and a smaller arrow are drawn as one shape behind the text.
+    let shape = gtk::DrawingArea::new();
+    shape.add_css_class("rail-hover-shape");
+    shape.set_draw_func(draw_hover_shape);
+    let content = gtk::Overlay::new();
+    content.set_child(Some(&shape));
+    content.add_overlay(&body);
+    content.set_measure_overlay(&body, true);
+    let pop = gtk::Popover::new();
+    pop.add_css_class("rail-hover-label");
+    pop.set_has_arrow(false);
+    pop.set_child(Some(&content));
+    pop.set_position(gtk::PositionType::Right);
+    // Shown and hidden by the pointer alone: it takes no grab, no focus
+    // and no clicks, so the strip under it works as ever.
+    pop.set_autohide(false);
+    pop.set_can_focus(false);
+    pop.set_can_target(false);
+    pop.set_parent(row);
+    // can_target alone leaves the popover's surface taking the pointer,
+    // and it reaches back over the row (the arrow's air, the shadow's
+    // room): the row would see the pointer leave, hide the label, see it
+    // come back and show it, over and over. An empty input region lets
+    // the pointer through to the strip. GTK sets the region itself at
+    // each layout, so it is cleared again after GTK's own handler.
+    pop.connect_realize(|p| {
+        if let Some(surface) = p.surface() {
+            surface.connect_layout(|surface, _, _| {
+                surface.set_input_region(&gtk::cairo::Region::create());
+            });
+        }
+    });
+    let motion = gtk::EventControllerMotion::new();
+    let p = pop.clone();
+    let r = row.downgrade();
+    motion.connect_enter(move |_, _, _| {
+        let Some(row) = r.upgrade() else {
+            return;
+        };
+        // Not over the item's own menu: opening one takes a grab, and GTK
+        // reports the pointer entering the row again as it does.
+        if menu_open(&row, &p) {
+            return;
+        }
+        // At the circle or icon itself, not the row's far edge: the arrow
+        // all but touches it.
+        p.set_pointing_to(item_bounds(&row).as_ref());
+        p.popup();
+    });
+    let p = pop.clone();
+    motion.connect_leave(move |_| p.popdown());
+    row.add_controller(motion);
+    // Any press on the item puts the label away: a pick moves on, and a
+    // right click or a hold opens the item's menu, which the label would
+    // sit on top of.
+    let press = gtk::GestureClick::new();
+    press.set_button(0);
+    press.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let p = pop.clone();
+    press.connect_pressed(move |_, _, _, _| p.popdown());
+    row.add_controller(press);
+    // The strip is rebuilt under the pointer (a pick, a count): the label
+    // goes with the row it named.
+    let p = pop.clone();
+    row.connect_unmap(move |_| p.popdown());
+    row.connect_destroy(move |_| pop.unparent());
+}
+
+/// Where a menu on a strip item (`row`, a strip row) points: its arrow's
+/// tip where the hover label's is, [`LABEL_TIP_GAP`] from the circle or
+/// icon and level with its middle. GTK puts the tip on the edge of this.
+pub(super) fn item_rect(row: &gtk::Widget) -> Option<gtk::gdk::Rectangle> {
+    let overlay = row.first_child().filter(|c| c.is::<gtk::Overlay>()).or_else(|| {
+        row.downcast_ref::<gtk::ListBoxRow>()
+            .and_then(|r| r.child())
+            .filter(|c| c.is::<gtk::Overlay>())
+    })?;
+    let item = overlay.downcast_ref::<gtk::Overlay>()?.child()?;
+    let b = item.compute_bounds(row)?;
+    // GTK draws its arrow's tip a pixel inside the edge it points from,
+    // where the label's own drawing reaches the gap in full.
+    let gap = LABEL_TIP_GAP + 1.0;
+    Some(gtk::gdk::Rectangle::new(
+        (b.x() - gap) as i32,
+        b.y() as i32,
+        (b.width() + 2.0 * gap).ceil() as i32,
+        b.height().ceil() as i32,
+    ))
+}
+
+/// Whether a menu of the row's, any popover besides its hover `label`, is
+/// open.
+fn menu_open(row: &gtk::ListBoxRow, label: &gtk::Popover) -> bool {
+    let mut child = row.first_child();
+    while let Some(c) = child {
+        if c.is::<gtk::Popover>() && c != *label.upcast_ref::<gtk::Widget>() && c.is_visible() {
+            return true;
+        }
+        child = c.next_sibling();
+    }
+    false
+}
+
+/// How far the hover label's arrow reaches out of it, and how tall it is
+/// where it meets it.
+const LABEL_ARROW_DEPTH: f64 = 7.0;
+const LABEL_ARROW_HEIGHT: f64 = 14.0;
+/// How far the hover label's arrow tip, and a strip item's menu's, stands
+/// from the circle or icon.
+const LABEL_TIP_GAP: f32 = 5.0;
+/// Room left round the hover label for its shadow.
+const LABEL_SHADOW: f64 = 4.0;
+
+/// The hover label's bubble and arrow, one outline: filled in the popover
+/// ground (the shape's own CSS color) and edged in the popover's text color,
+/// faint, as a popover's border is, over a soft shadow a pixel lower.
+/// The shadow is drawn here rather than by a CSS drop-shadow filter, which
+/// GTK only has from 4.20.
+fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h: i32) {
+    use std::f64::consts::{FRAC_PI_2, PI};
+    let (w, h) = (f64::from(w), f64::from(h));
+    // Half a pixel in, so the 1px edge falls on whole pixels.
+    let pad = LABEL_SHADOW + 0.5;
+    let (tip, top, right, bottom) = (pad, pad, w - pad, h - pad);
+    let left = tip + LABEL_ARROW_DEPTH;
+    let r = 6.0_f64.min((bottom - top) / 2.0);
+    let mid = h / 2.0;
+    let half = LABEL_ARROW_HEIGHT / 2.0;
+    let trace = |dy: f64| {
+        cr.new_path();
+        cr.move_to(left, mid - half + dy);
+        cr.line_to(tip, mid + dy);
+        cr.line_to(left, mid + half + dy);
+        cr.arc_negative(left + r, bottom - r + dy, r, PI, FRAC_PI_2);
+        cr.arc_negative(right - r, bottom - r + dy, r, FRAC_PI_2, 0.0);
+        cr.arc_negative(right - r, top + r + dy, r, 0.0, -FRAC_PI_2);
+        cr.arc_negative(left + r, top + r + dy, r, -FRAC_PI_2, -PI);
+        cr.close_path();
+    };
+    // Widening strokes of a faint black, stacked: darkest at the edge and
+    // fading out over LABEL_SHADOW pixels. Half as strong on a light
+    // ground, where the same black reads heavier.
+    trace(1.0);
+    let shade = if adw::StyleManager::default().is_dark() {
+        0.04
+    } else {
+        0.02
+    };
+    cr.set_source_rgba(0.0, 0.0, 0.0, shade);
+    for i in (1..=LABEL_SHADOW as i32).rev() {
+        cr.set_line_width(2.0 * f64::from(i));
+        let _ = cr.stroke_preserve();
+    }
+    trace(0.0);
+    let fill = area.color();
+    cr.set_source_rgba(
+        f64::from(fill.red()),
+        f64::from(fill.green()),
+        f64::from(fill.blue()),
+        f64::from(fill.alpha()),
+    );
+    let _ = cr.fill_preserve();
+    let edge = area
+        .ancestor(gtk::Popover::static_type())
+        .map_or_else(|| area.color(), |p| p.color());
+    cr.set_source_rgba(
+        f64::from(edge.red()),
+        f64::from(edge.green()),
+        f64::from(edge.blue()),
+        f64::from(edge.alpha()) * 0.15,
+    );
+    cr.set_line_width(1.0);
+    let _ = cr.stroke();
+}
+
+/// Where a strip item's circle or icon lies in its row, with a little air
+/// either side for the hover label's arrow: the child the edge marker's
+/// overlay holds.
+fn item_bounds(row: &gtk::ListBoxRow) -> Option<gtk::gdk::Rectangle> {
+    let overlay = row.child().and_downcast::<gtk::Overlay>()?;
+    let item = overlay.child()?;
+    let b = item.compute_bounds(row)?;
+    // LABEL_TIP_GAP from the circle, less the shadow's room the arrow
+    // stands in.
+    let gap = LABEL_TIP_GAP - LABEL_SHADOW as f32;
+    Some(gtk::gdk::Rectangle::new(
+        (b.x() - gap) as i32,
+        b.y() as i32,
+        (b.width() + 2.0 * gap).ceil() as i32,
+        b.height().ceil() as i32,
+    ))
 }

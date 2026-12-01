@@ -64,6 +64,7 @@ impl Component for ContactsPage {
                     set_title_widget = &gtk::Label {
                         set_label: "",
                     },
+                    #[name = "empty_sidebar_btn"]
                     pack_start = &gtk::Button {
                         set_icon_name: "sidebar-show-symbolic",
                         set_tooltip_text: Some(i18n("Toggle sidebar").as_str()),
@@ -152,6 +153,7 @@ impl Component for ContactsPage {
                         },
                         // Leftmost, mirroring the pane it acts on — same spot
                         // as in the message list's header.
+                        #[name = "sidebar_btn"]
                         pack_start = &gtk::Button {
                             set_icon_name: "sidebar-show-symbolic",
                             set_tooltip_text: Some(i18n("Toggle sidebar").as_str()),
@@ -365,6 +367,12 @@ impl Component for ContactsPage {
         };
         let widgets = view_output!();
         crate::ui::context_menu::sheet_on_phone(&widgets.filter_btn);
+        for btn in [&widgets.empty_sidebar_btn, &widgets.sidebar_btn] {
+            let s = sender.output_sender().clone();
+            crate::ui::sidebar::on_sidebar_button_rest(btn, move |w| {
+                let _ = s.send(ContactsPageOutput::SidebarButtonRest(w));
+            });
+        }
         crate::ui::cover_slot::mount(&widgets.detail_overlay, &compose_slot, None);
 
         // Delete on the list asks to remove the contact being looked at. The

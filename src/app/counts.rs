@@ -93,11 +93,7 @@ impl AppModel {
 
     /// Whether the Filters section is in the sidebar.
     pub(super) fn filtered_shown(&self) -> bool {
-        if self.focus.enabled {
-            self.focus.show_filters && self.unified_on()
-        } else {
-            self.filtered_placement_now().shown()
-        }
+        self.filtered_placement_now().shown()
     }
 
     /// The folders the unified "Filtered Folders" section lists: the

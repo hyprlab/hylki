@@ -75,6 +75,42 @@ pub(crate) fn eml_file_name(subject: &str) -> String {
     }
 }
 
+/// A file name for a conversation saved as one mbox file (#398).
+pub(crate) fn mbox_file_name(subject: &str) -> String {
+    let stem = eml_stem(subject);
+    if stem.is_empty() {
+        "conversation.mbox".to_string()
+    } else {
+        format!("{stem}.mbox")
+    }
+}
+
+/// Messages, each with its time in seconds, as one mboxrd file (#398): a
+/// `From ` line before each, and `>` before any body line that would read
+/// as one, which the importer of On This Computer takes off again.
+pub(crate) fn mbox_of(messages: &[(i64, Vec<u8>)]) -> Vec<u8> {
+    let mut out = Vec::new();
+    for (time, raw) in messages {
+        let date = chrono::DateTime::from_timestamp(*time, 0)
+            .unwrap_or_default()
+            .format("%a %b %e %H:%M:%S %Y");
+        out.extend_from_slice(format!("From MAILER-DAEMON {date}\n").as_bytes());
+        for line in raw.split_inclusive(|b| *b == b'\n') {
+            let quoted = line.iter().take_while(|b| **b == b'>').count();
+            if line[quoted..].starts_with(b"From ") {
+                out.push(b'>');
+            }
+            out.extend_from_slice(line);
+        }
+        if !raw.ends_with(b"\n") {
+            out.extend_from_slice(if raw.contains(&b'\r') { b"\r\n" } else { b"\n" });
+        }
+        // The blank line that parts one message from the next.
+        out.push(b'\n');
+    }
+    out
+}
+
 fn eml_stem(subject: &str) -> String {
     let stem: String = subject
         .chars()
@@ -130,6 +166,23 @@ mod tests {
         );
         assert_eq!(eml_file_name("   "), "message.eml");
         assert_eq!(eml_file_name("..."), "message.eml");
+    }
+
+    #[test]
+    fn writes_mboxrd() {
+        let mbox = mbox_of(&[
+            (0, b"From: a@b\r\nSubject: one\r\n\r\nFrom here\r\n>From there".to_vec()),
+            (86_400, b"From: c@d\n\nsecond\n".to_vec()),
+        ]);
+        assert_eq!(
+            String::from_utf8(mbox).unwrap(),
+            "From MAILER-DAEMON Thu Jan  1 00:00:00 1970\n\
+             From: a@b\r\nSubject: one\r\n\r\n>From here\r\n>>From there\r\n\n\
+             From MAILER-DAEMON Fri Jan  2 00:00:00 1970\n\
+             From: c@d\n\nsecond\n\n"
+        );
+        assert_eq!(mbox_file_name("Re: plans"), "Re- plans.mbox");
+        assert_eq!(mbox_file_name(""), "conversation.mbox");
     }
 
     #[test]

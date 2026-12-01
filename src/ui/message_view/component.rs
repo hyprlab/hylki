@@ -19,7 +19,9 @@ impl Component for MessageView {
 
     view! {
         gtk::Stack {
-            set_transition_type: gtk::StackTransitionType::Crossfade,
+            // No fade between the empty pane and a message: the reader cuts,
+            // as it does from one message to the next.
+            set_transition_type: gtk::StackTransitionType::None,
 
             add_named[Some("empty")] = &adw::StatusPage {
                 // Drafts open in the editor, so the empty pane says so there.

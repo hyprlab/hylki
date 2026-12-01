@@ -128,8 +128,15 @@ fn follow_content_floor(
             }
             // The sidebar keeps one width (the floating one's), so without
             // room for it beside the panes' floor it goes to its rail
-            // rather than squeeze them.
-            let expanded = peek.max_sidebar_width().ceil() as i32 + panes;
+            // rather than squeeze them. The mail's floor counts whatever
+            // page is up: Calendar's and Contacts' are far narrower, and
+            // following them alone docked the full sidebar in a half-screen
+            // window the moment one opened, where the mail and the gallery
+            // keep the rail and float the sidebar over the page.
+            let mail = stack
+                .child_by_name("mail")
+                .map_or(0, |m| m.measure(gtk::Orientation::Horizontal, -1).0);
+            let expanded = peek.max_sidebar_width().ceil() as i32 + panes.max(mail);
             if rail_floor.replace(expanded) != expanded {
                 rail_breakpoint.set_condition(Some(&narrower_than(expanded)));
             }
@@ -321,6 +328,17 @@ impl AppModel {
             &app,
             "app.day-panel",
             &["<Ctrl><Shift>d"],
+        );
+        // F9 folds or opens the sidebar, as the sidebar button does: GNOME's
+        // key for a sidebar (Files, Text Editor, Builder).
+        let toggle_sidebar = gtk::gio::SimpleAction::new("toggle-sidebar", None);
+        let s = sender.clone();
+        toggle_sidebar.connect_activate(move |_, _| s.input(AppMsg::ToggleSidebar));
+        app.add_action(&toggle_sidebar);
+        gtk::prelude::GtkApplicationExt::set_accels_for_action(
+            &app,
+            "app.toggle-sidebar",
+            &["F9"],
         );
         // Ctrl+Shift+L switches the classic layout on and off (L for
         // Layout, the menu it is in).

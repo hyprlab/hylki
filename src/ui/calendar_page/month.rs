@@ -640,6 +640,7 @@ impl MonthGrid {
                 anchor: Anchor::new(&this.body, x, y, 1.0, 1.0),
             });
         });
+        crate::ui::context_menu::hold_for_menu(&self.body, &menu);
         self.body.add_controller(menu);
 
         // The wheel turns the months.

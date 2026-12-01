@@ -336,6 +336,7 @@ fn account_circle(acc: &AccountConfig, account_id: u32, css: &mut String) -> gtk
         (None, None, Some(em)) if !em.is_empty() => {
             crate::ui::initials::glyph_picture(em, &color, 0.55, 30).upcast()
         }
+        _ if acc.is_local() => crate::ui::initials::computer_glyph(&color, 30).upcast(),
         _ => crate::ui::initials::glyph_picture(
             &crate::ui::sidebar::account_initials(&shown, &acc.email),
             &color,

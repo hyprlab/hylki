@@ -107,7 +107,8 @@ impl AppModel {
             | AppMsg::TextScaleChanged
             | AppMsg::ToggleSidebar
             | AppMsg::SidebarPeekDismissed
-            | AppMsg::SidebarHoverEnter) => self.on_sidebar_peek(msg),
+            | AppMsg::SidebarButtonRest(_)
+            | AppMsg::SidebarPeekLeft) => self.on_sidebar_peek(msg),
             AppMsg::WindowShape => self.on_window_shape(),
             AppMsg::PhonePage { reading } => self.set_phone_page(reading),
             msg @ (AppMsg::SidebarContext(..)
@@ -340,6 +341,7 @@ impl AppModel {
             | AppMsg::WantIdentities(..)) => self.on_settings_window(msg, sender),
             msg @ (AppMsg::OpenMessageFile(..)
             | AppMsg::PickMessageFile
+            | AppMsg::SaveAsFileCurrent
             | AppMsg::OpenMid(..)
             | AppMsg::MidLocated { .. }) => self.on_uri_queue(msg, sender),
             msg @ (AppMsg::FindTags

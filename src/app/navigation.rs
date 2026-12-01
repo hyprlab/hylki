@@ -64,12 +64,7 @@ impl AppModel {
     /// The sidebar has an Inboxes row: the preference is on and there is
     /// more than one account to merge.
     pub(super) fn unified_inboxes_shown(&self) -> bool {
-        let wanted = if self.focus.enabled {
-            self.focus.show_inboxes
-        } else {
-            self.show_unified_pref
-        };
-        wanted && self.unified_on()
+        self.show_unified_pref && self.unified_on()
     }
 
     /// An account joined or left the unified section (#267): the unified
@@ -106,12 +101,7 @@ impl AppModel {
             }
             UnifiedView::Filtered => self.filtered_shown(),
             UnifiedView::Favorites => {
-                let shown = if self.focus.enabled {
-                    self.focus.show_favorites && self.unified_on()
-                } else {
-                    self.favorites_placement_now().shown()
-                };
-                shown && !self.favorites.is_empty()
+                self.favorites_placement_now().shown() && !self.favorites.is_empty()
             }
         };
         if listed {

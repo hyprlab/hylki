@@ -49,6 +49,26 @@ fn an_mbox_splits_on_its_from_lines_and_reads_its_flags() {
     assert!(read_item(&items[2].source).unwrap().is_none());
 }
 
+/// A conversation saved as a file (#398) reads back message for message.
+#[test]
+fn a_saved_conversation_imports_byte_for_byte() {
+    let one = b"From: a@x\r\nSubject: one\r\n\r\nFrom here\r\n>From there\r\n".to_vec();
+    let two = b"From: b@x\nSubject: two\n\nFrom me\n".to_vec();
+    let dir = Scratch::new();
+    let file = dir.path().join("Plans.mbox");
+    std::fs::write(
+        &file,
+        crate::mail::message_file::mbox_of(&[(0, one.clone()), (60, two.clone())]),
+    )
+    .unwrap();
+    let items = plan_mbox(&file).unwrap();
+    assert_eq!(items.len(), 2);
+    let (raw, _, _) = read_item(&items[0].source).unwrap().unwrap();
+    assert_eq!(raw, one);
+    let (raw, _, _) = read_item(&items[1].source).unwrap().unwrap();
+    assert_eq!(raw, two);
+}
+
 #[test]
 fn thunderbird_folders_nest_by_their_sbd_directories() {
     let dir = Scratch::new();

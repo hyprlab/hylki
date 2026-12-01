@@ -902,6 +902,13 @@ msgstr "Filters toegepast"
 msgid "Close"
 msgstr "Sluiten"
 
+#, fuzzy
+msgid "Disable"
+msgstr "Uitgeschakeld"
+
+msgid "Turn Focus Mode Off"
+msgstr "Schakel de scherpstelmodus uit"
+
 msgid "Create a folder inside {name}."
 msgstr "Maak een map binnen {name}."
 
@@ -1347,6 +1354,10 @@ msgid "Check for new mail"
 msgstr "Controleren op nieuwe mail"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Zijbalk samenvouwen"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Focusmodus aan of uit"
 
@@ -1532,9 +1543,6 @@ msgstr "Over Hylki"
 
 msgid "Turn Focus Mode On"
 msgstr "Schakel de focusmodus in"
-
-msgid "Turn Focus Mode Off"
-msgstr "Schakel de scherpstelmodus uit"
 
 msgid "All accounts"
 msgstr "Alle accounts"
@@ -1831,6 +1839,17 @@ msgstr "Volgende overeenkomst"
 msgid "Close find"
 msgstr "Zoekbalk sluiten"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Vouw zijbalk uit"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Zijbalk samenvouwen"
+
+msgid "Expand sidebar"
+msgstr "Vouw zijbalk uit"
+
 msgid "Delete “{name}”?"
 msgstr "“{name}” verwijderen?"
 
@@ -2044,9 +2063,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Hoofdmenu"
-
-msgid "Expand sidebar"
-msgstr "Vouw zijbalk uit"
 
 msgid "Collapse sidebar"
 msgstr "Zijbalk samenvouwen"
@@ -7491,6 +7507,8 @@ msgstr "Algemeen"
 msgid "Appearance"
 msgstr "Uiterlijk"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Zijbalk"
 
@@ -7736,9 +7754,10 @@ msgstr "Datumformaat"
 msgid "Clock"
 msgstr "Klok"
 
+#, fuzzy
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 "Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
 "andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
@@ -7746,50 +7765,12 @@ msgstr ""
 msgid "Start in Focus Mode"
 msgstr "Opstarten in focusmodus"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Vouw de zijbalk naar de iconenrail"
+#, fuzzy
+msgid "Fold the sidebar"
+msgstr "Zijbalk schakelen"
 
-msgid "Unread counts"
-msgstr "Aantal ongelezen berichten"
-
-msgid "Unread dots instead of counts"
-msgstr "Ongelezen punten in plaats van tellingen"
-
-msgid "Expand the sidebar on hover"
-msgstr "Vouw de zijbalk uit tijdens het zweven"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Verberg de accounts in de zijbalk"
-
-msgid "Only the unified section stays."
-msgstr "Alleen het verenigde gedeelte blijft bestaan."
-
-msgid "Fold up the accounts"
-msgstr "Vouw de accounts op"
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr "Vouwt uitgebreide accounts samen in hun avatars"
-
-msgid "Fold accounts with one click"
-msgstr "Vouw accounts met één klik"
-
-msgid "Fold up the unified rows"
-msgstr "Vouw de verenigde rijen omhoog"
-
-msgid "Unified"
-msgstr "Verenigd"
-
-msgid "Inboxes"
-msgstr "Postvakken IN"
-
-msgid "Snoozed"
-msgstr "Uitgesteld"
-
-msgid "Sections"
-msgstr "Secties"
-
-msgid "Favorites"
-msgstr "Favorieten"
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
 
 msgid "Show column headings"
 msgstr "Toon kolomkoppen"
@@ -8078,15 +8059,12 @@ msgstr "Onthoud de lay-out van de zijbalk"
 msgid "Off starts every launch folded up."
 msgstr "Off begint elke lancering opgevouwen."
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
-"Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
-"buiten."
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "De telling blijft in de tooltip staan."
+msgid "Unread dots instead of counts on rail"
+msgstr "Ongelezen punten in plaats van tellingen"
 
 msgid "Folder order"
 msgstr "Mapvolgorde"
@@ -8096,6 +8074,9 @@ msgstr "Door een map te slepen, wordt overgeschakeld naar Aangepaste volgorde."
 
 msgid "Chevron placement"
 msgstr "Chevron-plaatsing"
+
+msgid "Fold accounts with one click"
+msgstr "Vouw accounts met één klik"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -8117,6 +8098,9 @@ msgstr "Markeer alleen nieuwe, ongelezen e-mail"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Een telling wordt grijs zodra je de map hebt bekeken."
 
+msgid "Unified"
+msgstr "Verenigd"
+
 msgid "Shown only with more than one account."
 msgstr "Alleen weergegeven met meer dan één account."
 
@@ -8124,8 +8108,20 @@ msgstr "Alleen weergegeven met meer dan één account."
 msgid "Show unified section"
 msgstr "Degenen in de verenigde sectie."
 
+msgid "Inboxes"
+msgstr "Postvakken IN"
+
+msgid "Snoozed"
+msgstr "Uitgesteld"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Wordt alleen weergegeven als e-mail is gesnoozed."
+
+msgid "Favorites"
+msgstr "Favorieten"
+
+msgid "Unread counts"
+msgstr "Aantal ongelezen berichten"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Getoond op de verenigde rijen terwijl ze zijn opgevouwen."
@@ -8140,7 +8136,7 @@ msgstr "Blader door de bijlagen van elk account op één plek."
 msgid "Icon rail"
 msgstr "Icoonrail"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -9053,10 +9049,8 @@ msgstr "Kan het bericht niet plannen."
 msgid "The connection stopped after an internal error."
 msgstr "De verbinding is verbroken na een interne fout."
 
-msgid "Could not delete message: {e}"
-msgstr "Kan bericht niet verwijderen: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "POP3-accounts ondersteunen geen mappen"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10253,6 +10247,44 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Vouw de zijbalk naar de iconenrail"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Verberg de accounts in de zijbalk"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Alleen het verenigde gedeelte blijft bestaan."
+
+#~ msgid "Fold up the accounts"
+#~ msgstr "Vouw de accounts op"
+
+#~ msgid "Collapses expanded accounts into their avatars"
+#~ msgstr "Vouwt uitgebreide accounts samen in hun avatars"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Vouw de verenigde rijen omhoog"
+
+#~ msgid "Sections"
+#~ msgstr "Secties"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "De telling blijft in de tooltip staan."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Vouw de zijbalk uit tijdens het zweven"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr ""
+#~ "Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
+#~ "buiten."
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Kan bericht niet verwijderen: {e}"
 
 #, fuzzy
 #~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."

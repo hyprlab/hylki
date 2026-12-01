@@ -962,6 +962,14 @@ msgid "Close"
 msgstr "Bezárás"
 
 #, fuzzy
+msgid "Disable"
+msgstr "Letiltva"
+
+#, fuzzy
+msgid "Turn Focus Mode Off"
+msgstr "Fókusz mód"
+
+#, fuzzy
 msgid "Create a folder inside {name}."
 msgstr "Új mappa létrehozása ehhez a fiókhoz."
 
@@ -1429,6 +1437,10 @@ msgid "Check for new mail"
 msgstr "Új levelek keresése"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Oldalsáv összecsukása"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
@@ -1647,10 +1659,6 @@ msgstr "Névjegy"
 
 #, fuzzy
 msgid "Turn Focus Mode On"
-msgstr "Fókusz mód"
-
-#, fuzzy
-msgid "Turn Focus Mode Off"
 msgstr "Fókusz mód"
 
 msgid "All accounts"
@@ -1946,6 +1954,17 @@ msgid "Close find"
 msgstr "Keresés bezárása"
 
 #, fuzzy
+msgid "Expand Sidebar"
+msgstr "Oldalsáv kibontása"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Oldalsáv összecsukása"
+
+msgid "Expand sidebar"
+msgstr "Oldalsáv kibontása"
+
+#, fuzzy
 msgid "Delete “{name}”?"
 msgstr "Kiüríti ezt: „{name}”?"
 
@@ -2162,9 +2181,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Főmenü"
-
-msgid "Expand sidebar"
-msgstr "Oldalsáv kibontása"
 
 msgid "Collapse sidebar"
 msgstr "Oldalsáv összecsukása"
@@ -7808,6 +7824,8 @@ msgstr "Általános"
 msgid "Appearance"
 msgstr "Megjelenés"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Oldalsáv"
 
@@ -8058,58 +8076,18 @@ msgid "Clock"
 msgstr "Óra"
 
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
 msgid "Start in Focus Mode"
 msgstr "Indítás fókusz módban"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Oldalsáv behajtása ikonsávra"
-
-msgid "Unread counts"
-msgstr "Olvasatlanok száma"
-
-msgid "Unread dots instead of counts"
-msgstr "Olvasatlan pontok a számok helyett"
-
-msgid "Expand the sidebar on hover"
-msgstr "Oldalsáv kibontása rámutatáskor"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "A fiókok elrejtése az oldalsávban"
-
-msgid "Only the unified section stays."
-msgstr "Csak az összevont szakasz marad meg."
-
 #, fuzzy
-msgid "Fold up the accounts"
-msgstr "A fiókok felett"
+msgid "Fold the sidebar"
+msgstr "Oldalsáv ki/bekapcsolása"
 
-msgid "Collapses expanded accounts into their avatars"
-msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr ""
-
-msgid "Fold up the unified rows"
-msgstr "Hajtsd össze az összevont sorokat"
-
-msgid "Unified"
-msgstr "Egységes"
-
-msgid "Inboxes"
-msgstr "Beérkezett üzenetek"
-
-msgid "Snoozed"
-msgstr ""
-
-#, fuzzy
-msgid "Sections"
-msgstr "Műveletek"
-
-msgid "Favorites"
+msgid "Everything else follows Settings → Sidebar."
 msgstr ""
 
 #, fuzzy
@@ -8405,11 +8383,12 @@ msgstr "Megjegyzés a oldalsáv layout"
 msgid "Off starts every launch folded up."
 msgstr ""
 
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
 
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr ""
+#, fuzzy
+msgid "Unread dots instead of counts on rail"
+msgstr "Olvasatlan pontok a számok helyett"
 
 msgid "Folder order"
 msgstr "Mappák sorrendje"
@@ -8419,6 +8398,9 @@ msgstr ""
 
 msgid "Chevron placement"
 msgstr "Nyíl elhelyezése"
+
+msgid "Fold accounts with one click"
+msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
@@ -8436,6 +8418,9 @@ msgstr ""
 msgid "A count turns gray once you have looked at the folder."
 msgstr ""
 
+msgid "Unified"
+msgstr "Egységes"
+
 #, fuzzy
 msgid "Shown only with more than one account."
 msgstr "Csak ezt a fiókot mutasd"
@@ -8444,8 +8429,20 @@ msgstr "Csak ezt a fiókot mutasd"
 msgid "Show unified section"
 msgstr "Az összevont részben"
 
+msgid "Inboxes"
+msgstr "Beérkezett üzenetek"
+
+msgid "Snoozed"
+msgstr ""
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Unread counts"
+msgstr "Olvasatlanok száma"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr ""
@@ -8459,7 +8456,7 @@ msgstr ""
 msgid "Icon rail"
 msgstr "Ikonok sora"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -9393,10 +9390,8 @@ msgstr "Az üzenet nem törölhető: {e}"
 msgid "The connection stopped after an internal error."
 msgstr ""
 
-msgid "Could not delete message: {e}"
-msgstr "Az üzenet nem törölhető: {e}"
-
-msgid "POP3 accounts do not support folders"
+#, fuzzy
+msgid "POP3 accounts do not keep drafts"
 msgstr "A POP3-fiókok nem támogatják a mappákat"
 
 msgid "A POP3 account cannot receive mail from another account"
@@ -10641,6 +10636,32 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Oldalsáv behajtása ikonsávra"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "A fiókok elrejtése az oldalsávban"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Csak az összevont szakasz marad meg."
+
+#, fuzzy
+#~ msgid "Fold up the accounts"
+#~ msgstr "A fiókok felett"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Hajtsd össze az összevont sorokat"
+
+#, fuzzy
+#~ msgid "Sections"
+#~ msgstr "Műveletek"
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Oldalsáv kibontása rámutatáskor"
+
+#~ msgid "Could not delete message: {e}"
+#~ msgstr "Az üzenet nem törölhető: {e}"
 
 #, fuzzy
 #~ msgid "Account Rail"

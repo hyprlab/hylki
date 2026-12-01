@@ -88,7 +88,10 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             .filter(|(path, uid)| !offline.was_tried(path, *uid))
             .map(|(_, uid)| uid)
             .collect();
-        let cached: HashSet<u32> = c.cached_uid_times(account_id, INBOX).into_keys().collect();
+        let mut cached: HashSet<u32> = c.cached_uid_times(account_id, INBOX).into_keys().collect();
+        // Mail the user filed into a local folder is still on the server but
+        // no longer in the inbox: it must not be downloaded here as if new.
+        cached.extend(c.uids_outside(account_id, INBOX));
 
         let mut current = None;
         let result: Result<(), String> = async {
@@ -210,7 +213,7 @@ mod tests {
             .unwrap();
         let cache = Cache::in_memory().expect("cache");
         // As the worker lists it on start: only listed folders are kept.
-        cache.save_folders(1, &super::super::pop3_folders(1));
+        cache.save_folders(1, &super::super::seed_folders(1, None, &[]));
         let events = RefCell::new(Vec::new());
         rt.block_on(async {
             // What the inbox holds already is cached, as a sync leaves it.
@@ -244,6 +247,7 @@ mod tests {
                 cache: Some(cache),
                 emit: |e| events.borrow_mut().push(e),
                 offline: Offline::default(),
+                folders: Vec::new(),
             };
             for _ in 0..20 {
                 if worker.offline.wait().is_some() {

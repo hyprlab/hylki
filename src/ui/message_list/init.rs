@@ -179,6 +179,7 @@ pub(super) fn watch_heading_menu(area: &gtk::Widget, sender: &ComponentSender<Me
             .icon("view-list-bullet-symbolic");
         crate::ui::context_menu::show_context_menu(&anchor, x, y, vec![vec![entry]]);
     });
+    crate::ui::context_menu::hold_for_menu(area, &click);
     area.add_controller(click);
 }
 

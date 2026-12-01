@@ -129,6 +129,7 @@ impl Sidebar {
                 show_sidebar_menu(&list_w, x, y, items, &cs);
             }
         });
+        crate::ui::context_menu::hold_for_menu(&list, &click);
         list.add_controller(click);
 
         let revealer = gtk::Revealer::new();

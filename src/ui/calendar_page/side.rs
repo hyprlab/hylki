@@ -321,12 +321,18 @@ impl Side {
     /// Open the popover and the first calendar's menu (a showcase).
     pub(crate) fn showcase_menu(&self) {
         self.button.popup();
-        let columns = self.columns.clone();
+        let (columns, last, on) = (self.columns.clone(), self.last.clone(), self.on.clone());
         gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
+            let last = last.borrow();
+            let Some(info) = groups(&last.0).first().and_then(|(_, v)| v.first().copied()).cloned()
+            else {
+                return;
+            };
             let mut stack = vec![columns.upcast::<gtk::Widget>()];
             while let Some(w) = stack.pop() {
-                if let Some(b) = w.downcast_ref::<gtk::Button>().filter(|b| b.has_css_class("calendar-popover-more")) {
-                    b.emit_clicked();
+                if w.has_css_class("calendar-popover-row") {
+                    let (x, y) = (f64::from(w.width()) / 2.0, f64::from(w.height()));
+                    calendar_menu(&w, x, y, &info, on);
                     return;
                 }
                 let mut c = w.last_child();
@@ -384,17 +390,8 @@ impl Side {
             lock.set_margin_end(4);
             row.append(&lock);
         }
-        let more = gtk::Button::from_icon_name("view-more-symbolic");
-        more.add_css_class("flat");
-        more.add_css_class("calendar-popover-more");
-        more.set_valign(gtk::Align::Center);
-        more.set_tooltip_text(Some(&i18n("More")));
-        let (info, on) = (c.clone(), self.on.clone());
-        more.connect_clicked(move |b| {
-            let (w, h) = (f64::from(b.width()), f64::from(b.height()));
-            calendar_menu(b.upcast_ref(), w / 2.0, h, &info, on.clone());
-        });
-        row.append(&more);
+        // The menu is a right click away, or a touch held on the row: no
+        // button of its own on every row.
         let menu = gtk::GestureClick::new();
         menu.set_button(3);
         let (info, on) = (c.clone(), self.on.clone());
@@ -403,6 +400,7 @@ impl Side {
                 calendar_menu(&w, x, y, &info, on.clone());
             }
         });
+        crate::ui::context_menu::hold_for_menu(&row, &menu);
         row.add_controller(menu);
         row
     }

@@ -21,6 +21,7 @@ use crate::ui::context_menu::{show_context_menu, show_context_menu_with_header, 
 mod account_favorites;
 mod account_rail;
 mod account_section;
+mod button_hover;
 mod calendar_view;
 mod contacts_view;
 mod contents;
@@ -41,6 +42,7 @@ mod unified_ring;
 mod widgets;
 
 pub(crate) use account_rail::{RailScope, ACCOUNT_RAIL_WIDTH};
+pub(crate) use button_hover::on_sidebar_button_rest;
 pub(crate) use messages::{CtxAction, SidebarInput, SidebarOutput, TagUnread};
 pub(crate) use tree::{
     container_ancestors, folder_depth, order_folders, placed_run, TREE_EXPANDER_WIDTH,
@@ -70,8 +72,6 @@ pub(crate) struct Sidebar {
     account_click_folds: bool,
     /// Icon rail: a dot for unread mail in place of the count.
     rail_dots: bool,
-    /// Whether unread counts show at all (Settings → Focus Mode).
-    unread_counts: bool,
     /// Whether each folder row shows how many messages it holds beside
     /// its unread chip (#720, Settings → Sidebar).
     message_totals: bool,
@@ -303,18 +303,6 @@ pub(crate) struct Sidebar {
     tags_placement: crate::config::SectionPlacement,
     favorites_placement: crate::config::SectionPlacement,
     contacts_placement: crate::config::SectionPlacement,
-    /// Focus Mode: the account sections are hidden.
-    focus_hide_accounts: bool,
-    /// Focus Mode: the unified rows show folded, whatever their saved
-    /// state; a click opens one for the mode alone (`rail_open`), the way
-    /// the icon rail does.
-    focus_fold_unified: bool,
-    /// The revealer holding every account section, so Focus Mode can slide
-    /// them away as one and bring them back the same way.
-    accounts_revealer: Option<gtk::Revealer>,
-    /// The next rebuild draws the accounts folded away and slides them in
-    /// (Focus Mode has just given them back).
-    reveal_accounts_late: bool,
 }
 
 #[relm4::component(pub(crate))]
@@ -423,7 +411,6 @@ impl Component for Sidebar {
             chevrons_left: false,
             account_click_folds: false,
             rail_dots: false,
-            unread_counts: true,
             message_totals: false,
             rail_fold: crate::config::RailFold::default(),
             revealers: HashMap::new(),
@@ -540,10 +527,6 @@ impl Component for Sidebar {
             tags_placement: crate::config::SectionPlacement::AboveAccounts,
             favorites_placement: crate::config::SectionPlacement::AboveAccounts,
             contacts_placement: crate::config::SectionPlacement::AboveAccounts,
-            focus_hide_accounts: false,
-            focus_fold_unified: false,
-            accounts_revealer: None,
-            reveal_accounts_late: false,
         };
 
         let widgets = view_output!();
@@ -684,12 +667,6 @@ impl Sidebar {
             SidebarInput::HoldModules(on) => self.on_hold_modules(on, widgets, &sender),
             SidebarInput::SetBusy(busy) => self.on_set_busy(busy),
             SidebarInput::SetOffline(offline) => self.on_set_offline(offline),
-            SidebarInput::SetFocus {
-                hide_accounts,
-                fold_unified,
-                animate,
-            } => self.on_set_focus(hide_accounts, fold_unified, animate, widgets, sender),
-            SidebarInput::FocusSettled => self.on_focus_settled(widgets, sender),
             SidebarInput::SetCollapsed(collapsed) => {
                 self.on_set_collapsed(collapsed, widgets, sender)
             }

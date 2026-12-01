@@ -21,7 +21,7 @@ use super::msg::AppMsg;
 /// dividing line meets the rail's own.
 pub(super) fn set_sidebar_header_compact(
     header: &adw::HeaderBar,
-    title: &gtk::Label,
+    title: &gtk::Stack,
     menu: &gtk::MenuButton,
     refresh: &gtk::Button,
     rail_head: &gtk::Box,

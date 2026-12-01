@@ -24,7 +24,6 @@ pub(super) struct SidebarShape {
     unified_chips: config::UnifiedChips,
     account_click_folds: bool,
     rail_dots: bool,
-    unread_counts: bool,
     message_totals: bool,
     rail_fold: config::RailFold,
     filtered_placement: config::SectionPlacement,
@@ -98,47 +97,21 @@ impl AppModel {
             config::UnifiedKinds::NONE
         };
         let rail_dots = self.rail_dots_now();
-        let focus = &self.focus;
-        if focus.enabled {
-            // Favorites, Filters and Tags across accounts go with the
-            // unified section; each account keeps its own.
-            let placed = |on: bool| config::FocusMode::section_placement(on && unified_on);
-            SidebarShape {
-                show_unified,
-                unified_on,
-                unified_kinds,
-                // Its own switch hides them, by the sliding way (`SetFocus`).
-                show_accounts: true,
-                account_rail: false,
-                unified_chips: focus.unified_chips(),
-                account_click_folds: focus.click_folds,
-                rail_dots,
-                unread_counts: focus.unread_counts,
-                message_totals: self.message_totals_now(),
-                rail_fold: focus.rail_fold(),
-                filtered_placement: placed(focus.show_filters),
-                tags_placement: placed(focus.show_tags),
-                favorites_placement: placed(focus.show_favorites),
-                contacts_placement: self.contacts_placement_now(),
-            }
-        } else {
-            SidebarShape {
-                show_unified,
-                unified_on,
-                unified_kinds,
-                show_accounts: self.show_accounts_now(),
-                account_rail: self.account_rail,
-                unified_chips: self.unified_chips,
-                account_click_folds: self.account_click_folds,
-                rail_dots,
-                unread_counts: true,
-                message_totals: self.message_totals_now(),
-                rail_fold: self.rail_fold,
-                filtered_placement: self.filtered_placement_now(),
-                tags_placement: self.tags_placement_now(),
-                favorites_placement: self.favorites_placement_now(),
-                contacts_placement: self.contacts_placement_now(),
-            }
+        SidebarShape {
+            show_unified,
+            unified_on,
+            unified_kinds,
+            show_accounts: self.show_accounts_now(),
+            account_rail: self.account_rail,
+            unified_chips: self.unified_chips,
+            account_click_folds: self.account_click_folds,
+            rail_dots,
+            message_totals: self.message_totals_now(),
+            rail_fold: self.rail_fold,
+            filtered_placement: self.filtered_placement_now(),
+            tags_placement: self.tags_placement_now(),
+            favorites_placement: self.favorites_placement_now(),
+            contacts_placement: self.contacts_placement_now(),
         }
     }
 
@@ -157,22 +130,19 @@ impl AppModel {
         section_now(self.favorites_enabled && self.unified_on())
     }
 
-    /// Whether folder rows show their message totals (#720): the setting,
-    /// except in Focus Mode, which decides its own layout and offers none.
+    /// Whether folder rows show their message totals (#720).
     pub(super) fn message_totals_now(&self) -> bool {
-        self.message_totals && !self.focus.enabled
+        self.message_totals
     }
 
     /// Where Contacts is in the sidebar, besides the footer it is always
     /// in: with the account rail, nowhere else (the sidebar lists its books
     /// while it is open); otherwise last in the unified section, or with
-    /// none, below the folders. Focus Mode decides its own.
+    /// none, below the folders.
     pub(super) fn contacts_placement_now(&self) -> config::SectionPlacement {
         if !self.contacts_enabled {
             // Switched off in Settings → Contacts: nowhere, in any layout.
             config::SectionPlacement::Off
-        } else if self.focus.enabled {
-            self.focus.contacts_placement()
         } else if self.account_rail {
             config::SectionPlacement::Footer
         } else if self.has_unified_section() {
@@ -182,14 +152,9 @@ impl AppModel {
         }
     }
 
-    /// Whether the Attachments row shows: Focus Mode's switch while it is on,
-    /// else the setting.
+    /// Whether the Attachments row shows.
     pub(super) fn attachments_row_now(&self) -> bool {
-        if self.focus.enabled {
-            self.focus.show_attachments
-        } else {
-            self.show_attachments
-        }
+        self.show_attachments
     }
 
     /// Ctrl+F in the gallery or the calendar: its own search opens, not
@@ -247,7 +212,6 @@ impl AppModel {
             chevrons_left: self.chevrons_left,
             account_click_folds: shape.account_click_folds,
             rail_dots: shape.rail_dots,
-            unread_counts: shape.unread_counts,
             message_totals: shape.message_totals,
             rail_fold: shape.rail_fold,
             unified_unread,

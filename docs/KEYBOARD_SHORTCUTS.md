@@ -199,6 +199,7 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+Z</kbd> <kbd>Ctrl+Y</kbd> | Redo it |
 | <kbd>F5</kbd> | Check for new mail, as Refresh does |
 | <kbd>Ctrl+Shift+S</kbd> | Reveal the status bar (also: long-press Refresh) |
+| <kbd>F9</kbd> | Collapse or expand the sidebar, as the sidebar button does (in Focus Mode, slide it out over the panes) |
 | <kbd>Ctrl+Shift+L</kbd> | Turn the classic layout (no account rail) on or off |
 | <kbd>Ctrl+Shift+A</kbd> | Show or hide the accounts in the sidebar |
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |

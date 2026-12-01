@@ -186,6 +186,7 @@ impl AppModel {
         };
         match out {
             CalendarOutput::ToggleSidebar => sender.input(AppMsg::ToggleSidebar),
+            CalendarOutput::SidebarButtonRest(w) => sender.input(AppMsg::SidebarButtonRest(w)),
             CalendarOutput::Notice { text, error } => {
                 if error {
                     self.notice_error(text);

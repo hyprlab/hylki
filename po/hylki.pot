@@ -842,6 +842,12 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+msgid "Disable"
+msgstr ""
+
+msgid "Turn Focus Mode Off"
+msgstr ""
+
 msgid "Create a folder inside {name}."
 msgstr ""
 
@@ -1255,6 +1261,9 @@ msgstr ""
 msgid "Check for new mail"
 msgstr ""
 
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
 msgid "Turn Focus Mode on or off"
 msgstr ""
 
@@ -1429,9 +1438,6 @@ msgid "About Hylki"
 msgstr ""
 
 msgid "Turn Focus Mode On"
-msgstr ""
-
-msgid "Turn Focus Mode Off"
 msgstr ""
 
 msgid "All accounts"
@@ -1689,6 +1695,15 @@ msgstr ""
 msgid "Close find"
 msgstr ""
 
+msgid "Expand Sidebar"
+msgstr ""
+
+msgid "Collapse Sidebar"
+msgstr ""
+
+msgid "Expand sidebar"
+msgstr ""
+
 msgid "Delete “{name}”?"
 msgstr ""
 
@@ -1866,9 +1881,6 @@ msgid ""
 msgstr ""
 
 msgid "Main Menu"
-msgstr ""
-
-msgid "Expand sidebar"
 msgstr ""
 
 msgid "Collapse sidebar"
@@ -6783,6 +6795,8 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr ""
 
@@ -7004,56 +7018,17 @@ msgid "Clock"
 msgstr ""
 
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
 msgid "Start in Focus Mode"
 msgstr ""
 
-msgid "Fold the sidebar to the icon rail"
+msgid "Fold the sidebar"
 msgstr ""
 
-msgid "Unread counts"
-msgstr ""
-
-msgid "Unread dots instead of counts"
-msgstr ""
-
-msgid "Expand the sidebar on hover"
-msgstr ""
-
-msgid "Hide the accounts in the sidebar"
-msgstr ""
-
-msgid "Only the unified section stays."
-msgstr ""
-
-msgid "Fold up the accounts"
-msgstr ""
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr ""
-
-msgid "Fold up the unified rows"
-msgstr ""
-
-msgid "Unified"
-msgstr ""
-
-msgid "Inboxes"
-msgstr ""
-
-msgid "Snoozed"
-msgstr ""
-
-msgid "Sections"
-msgstr ""
-
-msgid "Favorites"
+msgid "Everything else follows Settings → Sidebar."
 msgstr ""
 
 msgid "Show column headings"
@@ -7317,10 +7292,10 @@ msgstr ""
 msgid "Off starts every launch folded up."
 msgstr ""
 
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
 
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
+msgid "Unread dots instead of counts on rail"
 msgstr ""
 
 msgid "Folder order"
@@ -7330,6 +7305,9 @@ msgid "Dragging a folder switches to Custom Order."
 msgstr ""
 
 msgid "Chevron placement"
+msgstr ""
+
+msgid "Fold accounts with one click"
 msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
@@ -7347,13 +7325,28 @@ msgstr ""
 msgid "A count turns gray once you have looked at the folder."
 msgstr ""
 
+msgid "Unified"
+msgstr ""
+
 msgid "Shown only with more than one account."
 msgstr ""
 
 msgid "Show unified section"
 msgstr ""
 
+msgid "Inboxes"
+msgstr ""
+
+msgid "Snoozed"
+msgstr ""
+
 msgid "Shown only while mail is snoozed."
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Unread counts"
 msgstr ""
 
 msgid "Shown on the unified rows while they are folded up."
@@ -7368,7 +7361,7 @@ msgstr ""
 msgid "Icon rail"
 msgstr ""
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -8200,10 +8193,7 @@ msgstr ""
 msgid "The connection stopped after an internal error."
 msgstr ""
 
-msgid "Could not delete message: {e}"
-msgstr ""
-
-msgid "POP3 accounts do not support folders"
+msgid "POP3 accounts do not keep drafts"
 msgstr ""
 
 msgid "A POP3 account cannot receive mail from another account"

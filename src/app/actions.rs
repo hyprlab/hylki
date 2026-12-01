@@ -7,7 +7,6 @@ use crate::config;
 use crate::models::{FolderKind, Message};
 use crate::ui::message_list::{BulkAction, MessageListInput, RowAction};
 use crate::ui::notifications::NotifyInput;
-use crate::worker::MailRequest;
 
 use super::flags::{read_label, star_label};
 use super::hand_off::HandOffFiles;
@@ -15,7 +14,6 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::prefill::{reply_all_prefill, reply_prefill};
 use super::undo::FlagKind;
-use crate::mail::message_file::eml_file_name;
 
 impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).
@@ -365,7 +363,7 @@ impl AppModel {
             RowAction::MoveToInbox => self.move_to(m, FolderKind::Inbox),
             RowAction::Delete => self.delete_messages(vec![m], &sender),
             RowAction::ViewSource => self.request_source(&m),
-            RowAction::SaveAsFile => self.save_as_file(&m),
+            RowAction::SaveAsFile => self.save_as_file(&m, conversation),
             RowAction::AddContact => {
                 self.show_add_contact_dialog(&m.from_name, &m.from_addr, &sender);
             }
@@ -391,35 +389,6 @@ impl AppModel {
                 }
                 self.snooze_choice(messages, choice, &sender);
             }
-        }
-    }
-
-    /// Save as File: the whole message as the server keeps it, asked for
-    /// first; the save dialog opens once it is here.
-    fn save_as_file(&mut self, m: &Message) {
-        // A message open from a file is saved from the bytes it was read
-        // from, over its own window.
-        if let Some(raw) = self.file_raw(m) {
-            let parent = self
-                .popouts
-                .get(&(m.account_id, m.id))
-                .map(|p| gtk::prelude::Cast::upcast(p.window.clone()));
-            self.save_message_file(eml_file_name(&m.subject), raw.clone(), parent);
-            return;
-        }
-        if let Some(path) = self.resolve_folder_path(m) {
-            let token = self.next_transfer;
-            self.next_transfer += 1;
-            self.pending_saves.insert(token, eml_file_name(&m.subject));
-            self.send_to(
-                m.account_id,
-                MailRequest::ExportRaw {
-                    token,
-                    path,
-                    uid: m.uid,
-                    for_reader: true,
-                },
-            );
         }
     }
 
