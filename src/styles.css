@@ -288,7 +288,8 @@ button.flat.peek-sidebar-button:active {
   min-height: 16px;
   opacity: 1;
 }
-.account-rail-list > row:selected .rail-edge-marker {
+.account-rail-list > row:selected .rail-edge-marker,
+.account-rail-list > row.rail-picked .rail-edge-marker {
   min-height: 34px;
   opacity: 1;
 }

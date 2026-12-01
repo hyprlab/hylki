@@ -270,7 +270,10 @@ impl Sidebar {
         }
 
         let list = gtk::ListBox::new();
-        list.set_selection_mode(gtk::SelectionMode::Single);
+        // Picks come by activation alone: GTK's own selection follows the
+        // focus too, and a menu closing hands the focus back to its row,
+        // which would move the marker with no pick (`rail-picked` below).
+        list.set_selection_mode(gtk::SelectionMode::None);
         list.add_css_class("navigation-sidebar");
         list.add_css_class("account-rail-list");
         if self.rail_has_unified() {
@@ -340,13 +343,12 @@ impl Sidebar {
         });
         // Contacts, the calendar or the gallery open, the sidebar lists
         // none of them.
-        self.quiet.set(true);
         if let Some((_, row)) = self.rail_rows.iter().find(|(s, _)| {
             *s == self.rail_scope && !self.contacts_view && self.panel_shown().is_none()
         }) {
-            list.select_row(Some(row));
+            row.add_css_class("rail-picked");
+            row.update_state(&[gtk::accessible::State::Selected(Some(true))]);
         }
-        self.quiet.set(false);
 
         let scroller = gtk::ScrolledWindow::new();
         scroller.set_vexpand(true);
