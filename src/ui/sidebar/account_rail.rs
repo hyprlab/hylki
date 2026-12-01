@@ -480,4 +480,51 @@ pub(super) fn edge_marked(row: &gtk::ListBoxRow) {
     marker.set_can_target(false);
     overlay.add_overlay(&marker);
     row.set_child(Some(&overlay));
+    if let Some(tip) = row.tooltip_text() {
+        hover_label(row, &tip);
+    }
+}
+
+/// Name a strip item beside it the moment the pointer is on it, in place
+/// of a tooltip's wait: the strip is icons alone, read by pointing along
+/// it. The first line is the name, any after it (an address) dimmer.
+fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
+    row.set_has_tooltip(false);
+    row.update_property(&[gtk::accessible::Property::Label(tip)]);
+    let mut lines = tip.lines();
+    let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    if let Some(name) = lines.next() {
+        let label = gtk::Label::new(Some(name));
+        label.add_css_class("rail-hover-name");
+        label.set_halign(gtk::Align::Start);
+        body.append(&label);
+    }
+    for line in lines {
+        let label = gtk::Label::new(Some(line));
+        label.add_css_class("dim-label");
+        label.add_css_class("caption");
+        label.set_halign(gtk::Align::Start);
+        body.append(&label);
+    }
+    let pop = gtk::Popover::new();
+    pop.add_css_class("rail-hover-label");
+    pop.set_child(Some(&body));
+    pop.set_position(gtk::PositionType::Right);
+    // Shown and hidden by the pointer alone: it takes no grab, no focus
+    // and no clicks, so the strip under it works as ever.
+    pop.set_autohide(false);
+    pop.set_can_focus(false);
+    pop.set_can_target(false);
+    pop.set_parent(row);
+    let motion = gtk::EventControllerMotion::new();
+    let p = pop.clone();
+    motion.connect_enter(move |_, _, _| p.popup());
+    let p = pop.clone();
+    motion.connect_leave(move |_| p.popdown());
+    row.add_controller(motion);
+    // The strip is rebuilt under the pointer (a pick, a count): the label
+    // goes with the row it named.
+    let p = pop.clone();
+    row.connect_unmap(move |_| p.popdown());
+    row.connect_destroy(move |_| pop.unparent());
 }

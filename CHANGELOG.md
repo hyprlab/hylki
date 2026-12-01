@@ -152,6 +152,10 @@
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 
+- **Changed: the account rail names an item the moment the pointer is on
+  it**, beside the strip, in place of a tooltip after a wait: an account's
+  name and address, or Inboxes, Outbox, Attachments, Calendars or Contacts.
+
 - **Changed: the reader cuts from one message to the next** in place of
   an 80ms fade, and from the empty pane to the first message.
 

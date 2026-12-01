@@ -219,6 +219,13 @@ headerbar.rail-header {
   background-color: transparent;
   background-image: none;
 }
+/* The name beside a strip item under the pointer (see hover_label). */
+.rail-hover-label > contents {
+  padding: 6px 10px;
+}
+.rail-hover-name {
+  font-weight: bold;
+}
 .rail-edge-marker {
   min-width: 4px;
   min-height: 0;
