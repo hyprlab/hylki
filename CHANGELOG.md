@@ -112,6 +112,12 @@
   Trash, and a message leaves the server when Trash or Junk is emptied or it
   is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
 
+- **Fixed: a reply edited in the Outbox went out as a new conversation**
+  (#741). Opening a queued message from the Outbox dropped its In-Reply-To
+  and References headers, so the edited reply was not threaded under the
+  message it answered, and mailing list archives filed it under the
+  conversation's first message. The edited message now keeps both.
+
 - **Fixed: NetEase accounts (163.com, 126.com, yeah.net) opened no folder**
   (PR #735 by lancelee25). The server answered "Unsafe Login" to every folder
   until the client had identified itself, though signing in and listing the

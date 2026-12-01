@@ -98,10 +98,11 @@ impl AppModel {
             subject: editable.subject,
             body_html: editable.body_html,
             attachments,
-            // Re-editing a queued message: it keeps whatever thread it was
-            // already part of (carried in the raw MIME it was built from).
-            in_reply_to: String::new(),
-            references: String::new(),
+            // The edited message is built again from the composer's fields,
+            // so the threading headers have to come along through them: left
+            // empty, a reply edited here went out as a new conversation (#741).
+            in_reply_to: editable.in_reply_to,
+            references: editable.references,
             forwards: item.forwards.clone(),
             draft_origin: None,
             encrypt: false,
