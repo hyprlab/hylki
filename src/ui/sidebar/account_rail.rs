@@ -533,6 +533,19 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     pop.set_can_focus(false);
     pop.set_can_target(false);
     pop.set_parent(row);
+    // can_target alone leaves the popover's surface taking the pointer,
+    // and it reaches back over the row (the arrow's air, the shadow's
+    // room): the row would see the pointer leave, hide the label, see it
+    // come back and show it, over and over. An empty input region lets
+    // the pointer through to the strip. GTK sets the region itself at
+    // each layout, so it is cleared again after GTK's own handler.
+    pop.connect_realize(|p| {
+        if let Some(surface) = p.surface() {
+            surface.connect_layout(|surface, _, _| {
+                surface.set_input_region(&gtk::cairo::Region::create());
+            });
+        }
+    });
     let motion = gtk::EventControllerMotion::new();
     let p = pop.clone();
     let r = row.downgrade();
