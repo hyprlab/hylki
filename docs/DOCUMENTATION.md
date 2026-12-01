@@ -279,7 +279,7 @@ Clicking an account opens the folder last open in it, its Inbox the first
 time. Clicking the item already picked goes back to its Inbox, or to All
 Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
 Message**, the strip moves to that folder's account. Collapsed, the sidebar is
-the strip alone, with Refresh and New Message at its head. Focus Mode sets the
+the strip alone, with Refresh at its head. Focus Mode sets the
 sidebar out its own way and leaves the strip out while it is on.
 **Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
 Sidebar → Show accounts**) leaves the strip with the unified views alone, as

@@ -223,8 +223,7 @@ impl Sidebar {
     }
 
     /// Fill the strip, or empty and hide it while the rail is off. The
-    /// collapsed sidebar is the strip alone, the compose button and Refresh
-    /// at its head.
+    /// collapsed sidebar is the strip alone, Refresh at its head.
     pub(super) fn build_account_rail(
         &mut self,
         widgets: &SidebarWidgets,

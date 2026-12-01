@@ -41,8 +41,8 @@ impl Sidebar {
         }
 
         // With the account rail, the sidebar lists what the rail has
-        // picked, and the rail holds the compose button (collapsed), the
-        // Outbox and the footer's rows.
+        // picked, and the rail holds Refresh (collapsed), the Outbox and
+        // the footer's rows.
         let rail = self.account_rail;
         let unified = self.unified_listed();
         let sections = self.sections.clone();
@@ -407,6 +407,12 @@ impl Sidebar {
                 self.sync_button = Some(refresh);
                 self.sync_stack = Some(stack);
                 self.sync_spinner = Some(spinner);
+            }
+            // The account rail's strip, collapsed, is the accounts alone:
+            // New Message is in the sidebar it floats out, and on Ctrl+N.
+            if self.account_rail && self.collapsed {
+                pinned.append(&bar);
+                return;
             }
 
             // The compose button, drawn like a row so it matches the
