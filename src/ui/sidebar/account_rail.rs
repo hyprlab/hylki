@@ -494,10 +494,11 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     let mut lines = tip.lines();
     let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
     body.set_valign(gtk::Align::Center);
-    body.set_margin_start(LABEL_ARROW_DEPTH as i32 + 10);
-    body.set_margin_end(10);
-    body.set_margin_top(6);
-    body.set_margin_bottom(6);
+    let pad = LABEL_SHADOW as i32;
+    body.set_margin_start(pad + LABEL_ARROW_DEPTH as i32 + 10);
+    body.set_margin_end(pad + 10);
+    body.set_margin_top(pad + 6);
+    body.set_margin_bottom(pad + 6);
     if let Some(name) = lines.next() {
         let label = gtk::Label::new(Some(name));
         // Bold, at the size of the address under it.
@@ -557,27 +558,44 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
 /// where it meets it.
 const LABEL_ARROW_DEPTH: f64 = 7.0;
 const LABEL_ARROW_HEIGHT: f64 = 14.0;
+/// Room left round the hover label for its shadow.
+const LABEL_SHADOW: f64 = 4.0;
 
 /// The hover label's bubble and arrow, one outline: filled in the popover
 /// ground (the shape's own CSS color) and edged in the popover's text color,
-/// faint, as a popover's border is.
+/// faint, as a popover's border is, over a soft shadow a pixel lower.
+/// The shadow is drawn here rather than by a CSS drop-shadow filter, which
+/// GTK only has from 4.20.
 fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h: i32) {
     use std::f64::consts::{FRAC_PI_2, PI};
     let (w, h) = (f64::from(w), f64::from(h));
     // Half a pixel in, so the 1px edge falls on whole pixels.
-    let (left, top, right, bottom) = (LABEL_ARROW_DEPTH + 0.5, 0.5, w - 0.5, h - 0.5);
+    let pad = LABEL_SHADOW + 0.5;
+    let (tip, top, right, bottom) = (pad, pad, w - pad, h - pad);
+    let left = tip + LABEL_ARROW_DEPTH;
     let r = 6.0_f64.min((bottom - top) / 2.0);
     let mid = h / 2.0;
     let half = LABEL_ARROW_HEIGHT / 2.0;
-    cr.new_path();
-    cr.move_to(left, mid - half);
-    cr.line_to(0.5, mid);
-    cr.line_to(left, mid + half);
-    cr.arc_negative(left + r, bottom - r, r, PI, FRAC_PI_2);
-    cr.arc_negative(right - r, bottom - r, r, FRAC_PI_2, 0.0);
-    cr.arc_negative(right - r, top + r, r, 0.0, -FRAC_PI_2);
-    cr.arc_negative(left + r, top + r, r, -FRAC_PI_2, -PI);
-    cr.close_path();
+    let trace = |dy: f64| {
+        cr.new_path();
+        cr.move_to(left, mid - half + dy);
+        cr.line_to(tip, mid + dy);
+        cr.line_to(left, mid + half + dy);
+        cr.arc_negative(left + r, bottom - r + dy, r, PI, FRAC_PI_2);
+        cr.arc_negative(right - r, bottom - r + dy, r, FRAC_PI_2, 0.0);
+        cr.arc_negative(right - r, top + r + dy, r, 0.0, -FRAC_PI_2);
+        cr.arc_negative(left + r, top + r + dy, r, -FRAC_PI_2, -PI);
+        cr.close_path();
+    };
+    // Widening strokes of a faint black, stacked: darkest at the edge and
+    // fading out over LABEL_SHADOW pixels.
+    trace(1.0);
+    cr.set_source_rgba(0.0, 0.0, 0.0, 0.04);
+    for i in (1..=LABEL_SHADOW as i32).rev() {
+        cr.set_line_width(2.0 * f64::from(i));
+        let _ = cr.stroke_preserve();
+    }
+    trace(0.0);
     let fill = area.color();
     cr.set_source_rgba(
         f64::from(fill.red()),
@@ -606,7 +624,9 @@ fn item_bounds(row: &gtk::ListBoxRow) -> Option<gtk::gdk::Rectangle> {
     let overlay = row.child().and_downcast::<gtk::Overlay>()?;
     let item = overlay.child()?;
     let b = item.compute_bounds(row)?;
-    let gap = 5.0;
+    // Five pixels from the circle, less the shadow's room the arrow
+    // stands in.
+    let gap = 5.0 - LABEL_SHADOW as f32;
     Some(gtk::gdk::Rectangle::new(
         (b.x() - gap) as i32,
         b.y() as i32,
