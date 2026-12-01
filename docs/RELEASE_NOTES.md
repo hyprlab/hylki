@@ -2,6 +2,34 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.0.0-beta.2
+
+### New features:
+
+- The sidebar slides out when the pointer rests on its button
+- Focus Mode keeps the sidebar's layout and folds it
+- The account menu on the account rail's circles
+- A touch held opens every right-click menu - (#728)
+- Trash, Archive and Junk folders for POP3 accounts by @lancelee25 - (#736)
+- A computer icon for On This Computer - (#552)
+
+### Fixes:
+
+- calendar search missing events more than a year back - (#739)
+- a reply edited in the Outbox starting a new conversation - (#741)
+- a forward not sent from the alias the mail came to - (#157)
+- Save as File on a conversation saving one message - (#398)
+- NetEase accounts opening no folder by @lancelee25 - (#735)
+- an idle Hylki writing to its cache all day by @jeremylanger - (#737)
+- slow typing in Markdown or HTML source with a picture - (#738)
+- about 200 MB held for an unopened emoji chooser
+- Calendar and Contacts docking the full sidebar in a narrow window
+- the About window opening with a scroll bar
+
+### Translations:
+
+- French by @frenchy82
+
 ## What's new in 2.0.0-beta.1
 
 ### New features:

@@ -1,5 +1,133 @@
 # Changelog
 
+## 2.0.0-beta.2 — 2026-12-01
+
+- **New: the sidebar slides out from its button.** Resting the pointer on
+  the folded sidebar's button for half a second floats the full sidebar
+  over the panes, with the button on its edge to keep it open; it folds
+  again once the pointer leaves. **Settings → Sidebar → Layout → Show the
+  sidebar when hovering its button**, on for every install, replaces
+  expanding on hover over the rail. F9 and **Main Menu → Layout → Collapse
+  Sidebar** do what the button does.
+
+- **New: the account rail's circles have the account menu**, on a right
+  click or a touch held, as the account's heading has in the classic
+  layout.
+
+- **New: a touch held on anything with a right-click menu opens it**, as
+  it already did on a message in the list (#728): folders, accounts and the
+  unified rows in the sidebar, Favorites, contacts and address books,
+  calendars, events and the calendar's grid, files in the gallery, the
+  attachment drawer and the composer, recipients, and the list's column
+  headings. The card's menu in the reader is placed by where the touch
+  began.
+
+- **New: POP3 accounts have folders** (PR #736 by lancelee25): Trash, Archive
+  and Junk, and any folder made with New Folder, kept on this computer.
+  Deleting a message on a POP3 account failed with "No Trash folder
+  available", and Archive and Junk had nowhere to go. Delete now moves mail to
+  Trash, and a message leaves the server when Trash or Junk is emptied or it
+  is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
+
+- **Changed: Focus Mode keeps the sidebar's layout.** The account rail or
+  the classic layout and Settings → Sidebar stay as they are; **Fold the
+  sidebar** folds it while the mode is on, and the button only slides it
+  out over the panes. The sidebar's heading reads Focus Mode and turns into
+  a Disable button under the pointer.
+
+- **Changed: the account rail names an item the moment the pointer is on
+  it**, beside the strip, in place of a tooltip after a wait: an account's
+  name and address, or Inboxes, Outbox, Attachments, Calendars or Contacts.
+
+- **Changed: the collapsed account rail has no New Message button.** It is
+  in the sidebar the rail floats out, and on Ctrl+N.
+
+- **Changed: the calendar list has no More button on each calendar.** Its menu
+  is on a right click, or a touch held on the calendar.
+
+- **Changed: the reader cuts from one message to the next** in place of
+  an 80ms fade, and from the empty pane to the first message.
+
+- **Changed: On This Computer shows a computer icon** in its circle, in
+  the sidebar, the account rail and Settings, in place of initials (#552).
+  A picture or emoji picked for it still comes first.
+
+- **Changed: the sidebar is 320px wide beside the account rail again**, and
+  256px without it, in place of the 300px and 236px of 2.0.0-beta.1.
+
+- **Fixed: calendar search missed events more than a year back** (#739).
+  It covered a year back and two ahead, and stopped at 300 results. It now
+  reads every event; a series that repeats for ever stops two years ahead.
+  Upcoming events come first, then past ones, latest first, and a date
+  outside this year shows the year.
+
+- **Fixed: a reply edited in the Outbox went out as a new conversation**
+  (#741). Opening a queued message from the Outbox dropped its In-Reply-To
+  and References headers, so the edited reply was not threaded under the
+  message it answered, and mailing list archives filed it under the
+  conversation's first message. The edited message now keeps both.
+
+- **Fixed: a forward started from the account's address** (#157). Mail
+  sent to one of the account's aliases is now forwarded from that alias,
+  as a reply to it is answered from it.
+
+- **Fixed: Save as File on a conversation saved one of its messages**
+  (#398). A conversation's row in the list saved its first message alone.
+  It now saves every message of the conversation, oldest first, as one mbox
+  file, which **Settings → Accounts → On This Computer → Import** reads
+  back. The
+  command palette has **Save as File…** too, for the message or
+  conversation open in the reader.
+
+- **Fixed: NetEase accounts (163.com, 126.com, yeah.net) opened no folder**
+  (PR #735 by lancelee25). The server answered "Unsafe Login" to every folder
+  until the client had identified itself, though signing in and listing the
+  folders worked. Hylki now sends the IMAP ID command (RFC 2971) after
+  signing in to a server that offers it.
+
+- **Fixed: an idle Hylki wrote to its cache all day** (#737, fixed by
+  jeremylanger), as much as 3 GB an hour with no mail arriving. Every sync
+  saved again the headers the cache already held, and each save rewrote the
+  message's index entries even when nothing had changed. A header that has
+  not changed is now left alone.
+
+- **Fixed: typing in a Markdown or HTML source message took seconds per
+  key when it held a picture** (#738), such as one quoted from the message
+  replied to. The picture's base64 sat in the field as one line of
+  megabytes, which WebKit laid out again on every key. The field now shows
+  a short `hylki-inline:` address in its place, and the picture goes back
+  in whenever the text is read: to send, to save a draft, to preview or to
+  switch format.
+
+- **Fixed: Hylki held about 200 MB for an emoji chooser nobody opened.**
+  Settings was built at startup with the account editor's emoji chooser in
+  it, and a chooser draws every emoji there is when it is made. Choosers
+  are now made when first opened, and five minutes after the last one
+  closed they are let go of with the glyphs they drew, which with a color
+  emoji font such as Noto Color Emoji came to 200 to 600 MB.
+
+- **Fixed: the Appearance icon took 28 MB.** It carried nine full-size
+  pictures left over from the tool that drew it, none of them visible,
+  which GTK decoded at startup. It is now the drawing alone, and looks the
+  same.
+
+- **Fixed: Calendar and Contacts docked the full sidebar in a narrow
+  window**, such as one tiled to half the screen, where the mail and
+  Attachments keep the rail and float the sidebar over the page. The width
+  at which the sidebar goes to its rail followed the page on show, and
+  theirs are far narrower than the mail's. It now goes by the mail's
+  whichever page is up.
+
+- **Fixed: the floating sidebar's header ignored the account rail.** Refresh
+  now sits centred over the strip, and the strip's line runs up to the top
+  edge, as in the docked sidebar.
+
+- **Fixed: the About window opened with a scroll bar.** It now takes the
+  height of its page, up to the screen's.
+
+- **Translations:** French (PR #740 by frenchy82), 2806 of 2817 strings
+  translated.
+
 ## 2.0.0-beta.1 — 2026-11-30
 
 The release that 1.51.0-beta.1 to beta.3 were building toward is 2.0.0: the
