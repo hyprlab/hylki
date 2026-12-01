@@ -13,7 +13,7 @@
   install, existing ones included, with no dialog on the first launch.
   **Main Menu → Layout → Classic Layout**, Ctrl+Shift+L or **Settings →
   Sidebar → Classic layout**, off by default, goes back to the old layout.
-  Set aside while Focus Mode is on. See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
+  See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
 
 - **Changed: the collapsed sidebar is 64px wide**, the account rail's own
   width, in place of 80px, with the account rail or without it.
@@ -231,6 +231,37 @@
   now sits centred over the strip, and the strip's line runs up to the top
   edge, as in the docked sidebar.
 
+- **New: the sidebar slides out from its button.** Resting the pointer on
+  the folded sidebar's button for half a second floats the full sidebar
+  over the panes, with the button on its edge to keep it open; it folds
+  again once the pointer leaves. **Settings → Sidebar → Layout → Show the
+  sidebar when hovering its button**, on for every install, replaces
+  expanding on hover over the rail. F9 and **Main Menu → Layout → Collapse
+  Sidebar** do what the button does.
+
+- **Changed: Focus Mode keeps the sidebar's layout.** The account rail or
+  the classic layout and Settings → Sidebar stay as they are; **Fold the
+  sidebar** folds it while the mode is on, and the button only slides it
+  out over the panes. The sidebar's heading reads Focus Mode and turns into
+  a Disable button under the pointer.
+
+- **New: the account rail's circles have the account menu**, on a right
+  click or a touch held, as the account's heading has in the classic
+  layout.
+
+- **Changed: On This Computer shows a computer icon** in its circle, in
+  the sidebar, the account rail and Settings, in place of initials (#552).
+  A picture or emoji picked for it still comes first.
+
+- **Fixed: calendar search missed events more than a year back** (#739).
+  It covered a year back and two ahead, and stopped at 300 results. It now
+  reads every event; a series that repeats for ever stops two years ahead.
+  Upcoming events come first, then past ones, latest first, and a date
+  outside this year shows the year.
+
+- **Fixed: the About window opened with a scroll bar.** It now takes the
+  height of its page, up to the screen's.
+
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   its search in place of the mail, with Show All and Add Calendar
@@ -246,7 +277,7 @@
 
 - **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
   rail, accounts in the sidebar, the view at startup, remembering the
-  layout, expanding on hover and unread dots, which apply to both rails),
+  layout, showing the sidebar from its button and unread dots on both rails),
   **Folders**, **Unified** (with Favorites, Filters and Tags), a new
   **Footer** group with Attachments, Calendars and Contacts side by side,
   and **Icon rail**, greyed out while the account rail is on. The Calendars
