@@ -50,6 +50,9 @@ pub(super) struct RichEditor {
     /// Which source language the editor currently holds, if it is in source
     /// mode rather than rich mode.
     source: std::rc::Rc<std::cell::Cell<Option<SourceKind>>>,
+    /// The pictures the source text holds as short `hylki-inline:` URLs
+    /// in place of their `data:` URIs, put back whenever it is read (#738).
+    source_pictures: crate::services::inline_images::SourcePictures,
     /// Whether the rich document is showing the message as plain text
     /// (#424): flattened to what is sent, in the monospace font, taking
     /// only text. Read by every load of the document and by whatever puts
@@ -234,9 +237,10 @@ impl RichEditor {
     pub(super) fn set_source(&self, kind: SourceKind, text: &str) {
         self.source.set(Some(kind));
         self.show_preview(None);
+        let text = self.source_pictures.lift(text);
         crate::desktop::web_fonts::load_html(
             &self.webview,
-            &source_document(text, &self.webview, self.is_dark()),
+            &source_document(&text, &self.webview, self.is_dark()),
             Some("https://hylki.localhost/editor"),
         );
     }
@@ -272,12 +276,21 @@ impl RichEditor {
         self.source.get()
     }
 
-    /// Read the source text back, exactly as typed.
+    /// Read the source text back, exactly as typed, with its pictures.
     pub(super) fn extract_source(&self, cb: impl FnOnce(String) + 'static) {
+        let pictures = self.source_pictures.clone();
         self.eval(
             "window.__hylkiSourceText ? window.__hylkiSourceText() : ''",
-            cb,
+            move |text| cb(pictures.restore(&text)),
         );
+    }
+
+    /// `text` as the source field holds it: its large `data:` pictures as
+    /// short URLs, which [`RichEditor::extract_source`] puts back. Text
+    /// written into the field by script goes through here, and so does text
+    /// looked for in it.
+    pub(super) fn source_text(&self, text: &str) -> String {
+        self.source_pictures.lift(text)
     }
 
     /// Show `html` rendered in place of the editor, or go back to editing.
@@ -386,7 +399,11 @@ impl RichEditor {
     /// Type `text` into the body at the caret, as if it were typed: in the
     /// document or in a source message's field, with the history's undo.
     pub(super) fn insert_at_caret(&self, text: &str) {
-        put_at_caret(&self.webview, text);
+        if self.source.get().is_some() {
+            put_at_caret(&self.webview, &self.source_text(text));
+        } else {
+            put_at_caret(&self.webview, text);
+        }
     }
 
     /// Run a JavaScript snippet against the editor document (e.g. to swap the

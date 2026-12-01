@@ -149,6 +149,14 @@
   theirs are far narrower than the mail's. It now goes by the mail's
   whichever page is up.
 
+- **Fixed: typing in a Markdown or HTML source message took seconds per
+  key when it held a picture** (#738), such as one quoted from the message
+  replied to. The picture's base64 sat in the field as one line of
+  megabytes, which WebKit laid out again on every key. The field now shows
+  a short `hylki-inline:` address in its place, and the picture goes back
+  in whenever the text is read: to send, to save a draft, to preview or to
+  switch format.
+
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 

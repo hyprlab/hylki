@@ -314,8 +314,12 @@ impl Compose {
         format!(
             "{},{},{}",
             kind == SourceKind::Html,
-            js(&sig_source(kind, &self.current_sig, self.sig_dashes)),
-            js(&sig_source(kind, &self.current_sig, !self.sig_dashes)),
+            js(&self
+                .editor
+                .source_text(&sig_source(kind, &self.current_sig, self.sig_dashes))),
+            js(&self
+                .editor
+                .source_text(&sig_source(kind, &self.current_sig, !self.sig_dashes))),
         )
     }
 

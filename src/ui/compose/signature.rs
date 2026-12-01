@@ -103,9 +103,15 @@ impl Compose {
             // The old block is looked for with and without its
             // `-- ` line: a draft keeps the form it was written in,
             // whatever the setting says now.
-            let old = sig_source(kind, &self.current_sig, self.sig_dashes);
-            let old_other = sig_source(kind, &self.current_sig, !self.sig_dashes);
-            let new = sig_source(kind, &new_sig, self.sig_dashes);
+            let old =
+                self.editor
+                    .source_text(&sig_source(kind, &self.current_sig, self.sig_dashes));
+            let old_other =
+                self.editor
+                    .source_text(&sig_source(kind, &self.current_sig, !self.sig_dashes));
+            let new = self
+                .editor
+                .source_text(&sig_source(kind, &new_sig, self.sig_dashes));
             // With no old block to replace (the previous account had
             // none), the new one goes where the setting puts it: at
             // the end, or above the quoted original (#237), which
@@ -205,9 +211,15 @@ impl Compose {
             SigPlace::End => "end",
         };
         if let Some(kind) = self.editor.source_kind() {
-            let old = sig_source(kind, &self.current_sig, self.sig_dashes);
-            let old_other = sig_source(kind, &self.current_sig, !self.sig_dashes);
-            let new = sig_source(kind, &sig, self.sig_dashes);
+            let old =
+                self.editor
+                    .source_text(&sig_source(kind, &self.current_sig, self.sig_dashes));
+            let old_other =
+                self.editor
+                    .source_text(&sig_source(kind, &self.current_sig, !self.sig_dashes));
+            let new = self
+                .editor
+                .source_text(&sig_source(kind, &sig, self.sig_dashes));
             // A caret only counts while the field has focus: a fresh
             // composer's field reports 0, which is the top, not a choice.
             let js = r#"(function(){var t=document.getElementById('src');if(!t)return;

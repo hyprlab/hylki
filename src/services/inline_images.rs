@@ -13,9 +13,16 @@
 //! A picture copied out of the reader with the text around it keeps that URL,
 //! and the composer turns it back into a `data:` URI as it lands, as it does a
 //! pasted `blob:` image, so what is sent carries its own bytes.
+//!
+//! A composer writing Markdown or HTML source holds its pictures the same way
+//! ([`SourcePictures`]), for the same reason in a different place: in a text
+//! field a `data:` URI is one line of megabytes, and WebKit lays it out again
+//! on every key pressed (#738).
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
+use std::rc::Rc;
 use std::sync::Arc;
 
 use gtk::{gio, glib};
@@ -76,7 +83,7 @@ pub(crate) fn lift(html: String) -> String {
     let mut out = String::new();
     let mut copied = 0;
     let mut from = 0;
-    while let Some(found) = find_data_image(&html, from) {
+    while let Some(found) = find_data_image(&html, from, true) {
         from = found.end;
         if found.payload.len() < LIFT_FROM {
             continue;
@@ -92,10 +99,12 @@ pub(crate) fn lift(html: String) -> String {
     out
 }
 
-/// The first `data:image/…;base64,…` URI in `html` from `from` on. Only one
-/// that ends cleanly is taken, at a quote, a bracket or an entity: base64
-/// broken over lines stays in the page, where it works as it always did.
-fn find_data_image(html: &str, mut from: usize) -> Option<DataImage<'_>> {
+/// The first `data:image/…;base64,…` URI in `html` from `from` on. When
+/// `strict`, only one that ends cleanly is taken, at a quote, a bracket or an
+/// entity: base64 broken over lines stays in the page, where it works as it
+/// always did. Otherwise any base64 `data:` URI is, up to where its base64
+/// stops, since text that is only put back as it was cannot be broken by it.
+fn find_data_image(html: &str, mut from: usize, strict: bool) -> Option<DataImage<'_>> {
     loop {
         let start = from + html.get(from..)?.find("data:")?;
         from = start + "data:".len();
@@ -115,7 +124,7 @@ fn find_data_image(html: &str, mut from: usize) -> Option<DataImage<'_>> {
         let plain_mime = mime
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'/' | b'+' | b'-' | b'.'));
-        if !(is_image && is_base64 && plain_mime) {
+        if !((is_image || !strict) && is_base64 && plain_mime) {
             continue;
         }
         let payload_start = from + comma + 1;
@@ -124,7 +133,7 @@ fn find_data_image(html: &str, mut from: usize) -> Option<DataImage<'_>> {
             .take_while(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'/' | b'='))
             .count();
         let end = payload_start + len;
-        if !matches!(html.as_bytes().get(end), Some(b'"' | b'\'' | b')' | b'&')) {
+        if strict && !matches!(html.as_bytes().get(end), Some(b'"' | b'\'' | b')' | b'&')) {
             continue;
         }
         return Some(DataImage {
@@ -174,6 +183,78 @@ pub(crate) fn picture(url: &str) -> Option<(String, Vec<u8>)> {
     let picture = stored(url)?;
     let bytes = crate::encoding::base64_decode(&picture.base64)?;
     Some((picture.mime, bytes))
+}
+
+/// The large `data:` URIs of one composer's source text, held aside while it
+/// is edited. Its own, not the reader's store: that one lets pictures go when
+/// it is full, and one let go from here would be gone from the message.
+/// Clones share the same pictures.
+#[derive(Clone, Default)]
+pub(crate) struct SourcePictures(Rc<RefCell<HashMap<u64, Rc<str>>>>);
+
+impl SourcePictures {
+    /// `text` with each large base64 `data:` URI in it held here and
+    /// replaced by a `hylki-inline:` URL. The same picture always gets the
+    /// same URL, so text lifted apart (a signature looked for in the body)
+    /// still matches.
+    pub(crate) fn lift(&self, text: &str) -> String {
+        let mut out = String::new();
+        let mut copied = 0;
+        let mut from = 0;
+        while let Some(found) = find_data_image(text, from, false) {
+            from = found.end;
+            if found.payload.len() < LIFT_FROM {
+                continue;
+            }
+            let uri = &text[found.start..found.end];
+            let mut hasher = DefaultHasher::new();
+            uri.hash(&mut hasher);
+            let key = hasher.finish();
+            self.0.borrow_mut().entry(key).or_insert_with(|| uri.into());
+            out.push_str(&text[copied..found.start]);
+            out.push_str(&url(key));
+            copied = found.end;
+        }
+        if copied == 0 {
+            return text.to_string();
+        }
+        out.push_str(&text[copied..]);
+        out
+    }
+
+    /// `text` with every `hylki-inline:` URL whose picture is held here, or
+    /// in the reader's store (one pasted from a message), made a `data:` URI
+    /// again. One neither knows is left as it is.
+    pub(crate) fn restore(&self, text: &str) -> String {
+        let mut out = String::new();
+        let mut copied = 0;
+        let mut from = 0;
+        while let Some(at) = text.get(from..).and_then(|rest| rest.find(PREFIX)) {
+            let start = from + at;
+            let end = start + PREFIX.len() + 16;
+            from = start + PREFIX.len();
+            let Some(key) = text.get(start..end).and_then(key_of) else {
+                continue;
+            };
+            let held = self.0.borrow().get(&key).map(|uri| uri.to_string());
+            let uri = match held {
+                Some(uri) => uri,
+                None => match STORE.with(|store| store.borrow().get(&key).cloned()) {
+                    Some(p) => format!("data:{};base64,{}", p.mime, p.base64),
+                    None => continue,
+                },
+            };
+            out.push_str(&text[copied..start]);
+            out.push_str(&uri);
+            copied = end;
+            from = end;
+        }
+        if copied == 0 {
+            return text.to_string();
+        }
+        out.push_str(&text[copied..]);
+        out
+    }
 }
 
 /// Serve lifted pictures on `ctx`. Marked secure, or the `https` pages would
@@ -305,6 +386,45 @@ mod tests {
             .collect();
         assert_eq!(urls.len(), 2);
         assert_eq!(urls[0], urls[1]);
+    }
+
+    #[test]
+    fn source_pictures_come_back_exactly() {
+        let pictures = SourcePictures::default();
+        let b64 = payload(4096);
+        for text in [
+            format!("Hi\n\n![image.png](data:image/png;base64,{b64})\n\n> quote"),
+            format!("![x](data:application/octet-stream;name=x.png;base64,{b64} \"t\")"),
+            format!("<img src=\"data:image/png;base64,{b64}\n{b64}\">"),
+        ] {
+            let lifted = pictures.lift(&text);
+            assert!(
+                lifted.contains(PREFIX) && !lifted.contains("base64,"),
+                "{lifted}"
+            );
+            assert_eq!(pictures.restore(&lifted), text);
+        }
+        let small = format!("![i](data:image/gif;base64,{})", payload(64));
+        assert_eq!(pictures.lift(&small), small);
+    }
+
+    #[test]
+    fn source_pictures_lift_alike_and_leave_strangers() {
+        let pictures = SourcePictures::default();
+        let sig = format!("-- \n![logo](data:image/png;base64,{})", payload(4096));
+        let body = pictures.lift(&format!("Hello\n\n{sig}\n"));
+        assert!(body.contains(&pictures.lift(&sig)));
+        let unknown = format!("see {PREFIX}{:016x} and {PREFIX}xyz", 7);
+        assert_eq!(pictures.restore(&unknown), unknown);
+    }
+
+    #[test]
+    fn source_pictures_take_one_pasted_from_the_reader() {
+        let b64 = payload(4096);
+        let lifted = lift(format!(r#"<img src="data:image/jpeg;base64,{b64}">"#));
+        let url = lifted.split('"').find(|s| s.starts_with(PREFIX)).unwrap();
+        let restored = SourcePictures::default().restore(&format!("![p]({url})"));
+        assert_eq!(restored, format!("![p](data:image/jpeg;base64,{b64})"));
     }
 
     #[test]
