@@ -3,6 +3,7 @@
 //! the command and its verdict.
 
 use async_imap::types::Fetch;
+use async_imap::Session;
 use futures::TryStreamExt;
 
 // ---------------------------------------------------------------------------
@@ -14,6 +15,7 @@ use futures::TryStreamExt;
 // carries it after the fact; stderr sees only the failures.
 use crate::worker::imap::fetch_mode::compact_parse_error;
 
+use crate::worker::imap::stream::ImapIo;
 use crate::worker::imap::ImapSession;
 
 pub(in crate::worker) fn wire(cmd: &str) {
@@ -194,7 +196,10 @@ pub(super) async fn search_uids<S: AsRef<str>>(
 
 /// Whether the server lists `name` among its capabilities, read once per
 /// connection; `None` when it would not say.
-pub(super) async fn has_capability(session: &mut ImapSession, name: &str) -> Option<bool> {
+pub(super) async fn has_capability<S>(session: &mut Session<ImapIo<S>>, name: &str) -> Option<bool>
+where
+    S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin + std::fmt::Debug + Send,
+{
     if session.as_mut().capabilities().is_none() {
         let cmd = "CAPABILITY";
         wire(cmd);
@@ -213,6 +218,31 @@ pub(super) async fn has_capability(session: &mut ImapSession, name: &str) -> Opt
     }
     let caps = session.as_mut().capabilities()?;
     Some(caps.iter().any(|c| c.eq_ignore_ascii_case(name)))
+}
+
+/// Tell the server who we are (RFC 2971) when it offers `ID`. NetEase's
+/// 163/126/yeah.net accounts answer `SELECT` and `EXAMINE` with "Unsafe
+/// Login" until the client has sent it, while `LOGIN` and `LIST` work
+/// without it, so the account lists its folders and then fails to open any
+/// of them. Asked only of servers that advertise `ID`, once per connection.
+pub(super) async fn identify<S>(session: &mut Session<ImapIo<S>>)
+where
+    S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin + std::fmt::Debug + Send,
+{
+    if has_capability(session, "ID").await != Some(true) {
+        return;
+    }
+    let version = env!("CARGO_PKG_VERSION");
+    let cmd = format!("ID (\"name\" \"Hylki\" \"version\" \"{version}\" \"vendor\" \"Hyprlab\")");
+    wire(&cmd);
+    let r = session
+        .id([
+            ("name", Some("Hylki")),
+            ("version", Some(version)),
+            ("vendor", Some("Hyprlab")),
+        ])
+        .await;
+    wired(&cmd, &r);
 }
 
 /// How many messages in the selected mailbox match `query`, counted by the
@@ -528,5 +558,106 @@ mod esearch_tests {
         assert_eq!(esearch_count(b"* ESEARCH (TAG \"A1\") UID\r\n"), Some(0));
         assert_eq!(esearch_count(b""), Some(0));
         assert_eq!(esearch_count(b"* ESEARCH UID COUNT many\r\n"), None);
+    }
+}
+
+#[cfg(test)]
+mod identify_tests {
+    use super::identify;
+    use crate::worker::imap::stream::ImapIo;
+
+    use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader, DuplexStream};
+
+    /// A session on a duplex stream, past the LOGIN handshake.
+    async fn logged_in() -> (
+        async_imap::Session<ImapIo<DuplexStream>>,
+        BufReader<DuplexStream>,
+    ) {
+        let (client, server) = tokio::io::duplex(1024);
+        let login = tokio::spawn(async move {
+            async_imap::Client::new(ImapIo::new(client))
+                .login("test", "test")
+                .await
+                .unwrap()
+        });
+        let mut server = BufReader::new(server);
+        let (tag, _) = read_command(&mut server).await;
+        server
+            .get_mut()
+            .write_all(format!("{tag} OK logged in\r\n").as_bytes())
+            .await
+            .unwrap();
+        (login.await.unwrap(), server)
+    }
+
+    /// The next command the server sees: its tag, and the line.
+    async fn read_command(server: &mut BufReader<DuplexStream>) -> (String, String) {
+        let mut line = String::new();
+        server.read_line(&mut line).await.unwrap();
+        let tag = line
+            .split_whitespace()
+            .next()
+            .unwrap_or_default()
+            .to_string();
+        (tag, line)
+    }
+
+    #[tokio::test]
+    async fn id_is_sent_when_the_server_offers_it() {
+        let (mut session, mut server) = logged_in().await;
+        let client = tokio::spawn(async move {
+            identify(&mut session).await;
+            session
+        });
+
+        let (tag, line) = read_command(&mut server).await;
+        assert!(line.contains("CAPABILITY"), "{line:?}");
+        server
+            .get_mut()
+            .write_all(format!("* CAPABILITY IMAP4rev1 ID\r\n{tag} OK done\r\n").as_bytes())
+            .await
+            .unwrap();
+
+        let (tag, line) = read_command(&mut server).await;
+        assert!(line.contains("ID ("), "{line:?}");
+        assert!(line.contains("\"name\" \"Hylki\""), "{line:?}");
+        assert!(line.contains("\"version\""), "{line:?}");
+        server
+            .get_mut()
+            .write_all(format!("{tag} OK ID completed\r\n").as_bytes())
+            .await
+            .unwrap();
+
+        drop(client.await.unwrap());
+    }
+
+    #[tokio::test]
+    async fn nothing_is_sent_when_the_server_does_not_offer_id() {
+        let (mut session, mut server) = logged_in().await;
+        let client = tokio::spawn(async move {
+            identify(&mut session).await;
+            session
+        });
+
+        let (tag, line) = read_command(&mut server).await;
+        assert!(line.contains("CAPABILITY"), "{line:?}");
+        server
+            .get_mut()
+            .write_all(format!("* CAPABILITY IMAP4rev1\r\n{tag} OK done\r\n").as_bytes())
+            .await
+            .unwrap();
+
+        let mut extra = String::new();
+        let quiet = tokio::time::timeout(
+            std::time::Duration::from_millis(200),
+            server.read_line(&mut extra),
+        )
+        .await;
+        assert!(
+            quiet.is_err(),
+            "unexpected command after CAPABILITY: {extra:?}"
+        );
+
+        drop(client.await.unwrap());
     }
 }

@@ -112,6 +112,12 @@
   Trash, and a message leaves the server when Trash or Junk is emptied or it
   is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
 
+- **Fixed: NetEase accounts (163.com, 126.com, yeah.net) opened no folder**
+  (PR #735 by lancelee25). The server answered "Unsafe Login" to every folder
+  until the client had identified itself, though signing in and listing the
+  folders worked. Hylki now sends the IMAP ID command (RFC 2971) after
+  signing in to a server that offers it.
+
 - **Fixed: an idle Hylki wrote to its cache all day** (#737, fixed by
   jeremylanger), as much as 3 GB an hour with no mail arriving. Every sync
   saved again the headers the cache already held, and each save rewrote the
