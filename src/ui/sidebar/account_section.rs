@@ -839,6 +839,9 @@ pub(super) fn account_circle(section: &SectionData, name_str: &str, size: i32) -
         (None, None, Some(em)) if !em.is_empty() => {
             crate::ui::initials::glyph_picture(em, &section.color, 0.55, size).upcast()
         }
+        _ if section.account.is_local() => {
+            crate::ui::initials::computer_glyph(&section.color, size).upcast()
+        }
         _ => crate::ui::initials::glyph_picture(
             &account_initials(name_str, &section.account.email),
             &section.color,

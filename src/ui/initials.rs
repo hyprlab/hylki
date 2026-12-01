@@ -238,6 +238,25 @@ pub(super) fn glyph_picture(text: &str, bg_hex: &str, scale: f64, size: i32) -> 
     picture
 }
 
+/// The On This Computer account's glyph (#552) in place of initials: the
+/// computer icon, in the color that reads on `bg_hex`, centred in a `size`
+/// px square. An icon rather than letters, since the account is a place on
+/// this machine and has no name of its own to abbreviate.
+pub(crate) fn computer_glyph(bg_hex: &str, size: i32) -> gtk::Image {
+    let image = gtk::Image::from_icon_name("computer-symbolic");
+    image.set_pixel_size((f64::from(size) * 0.55).round() as i32);
+    let light = crate::color::readable_text(bg_hex) == "#ffffff";
+    image.add_css_class(if light {
+        "account-glyph-light"
+    } else {
+        "account-glyph-dark"
+    });
+    image.set_size_request(size, size);
+    image.set_halign(gtk::Align::Center);
+    image.set_valign(gtk::Align::Center);
+    image
+}
+
 thread_local! {
     /// Account avatar pictures already loaded, by path and modification
     /// time: the sidebar rebuilds often and must not read the file each

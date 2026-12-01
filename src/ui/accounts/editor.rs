@@ -529,6 +529,9 @@ impl AccountsWindow {
             (None, None, Some(em)) => {
                 crate::ui::initials::glyph_picture(em, &color, 0.55, 72).upcast()
             }
+            _ if trimmed(&widgets.form.email_row) == crate::config::LOCAL_ACCOUNT => {
+                crate::ui::initials::computer_glyph(&color, 72).upcast()
+            }
             _ => initials().upcast(),
         };
         disc.append(&glyph);

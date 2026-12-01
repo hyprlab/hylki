@@ -155,6 +155,15 @@ headerbar.rail-header {
   color: #fff;
 }
 
+/* The On This Computer account's computer icon (#552), in the color that
+   reads on its disc, as initials are. */
+.account-glyph-light {
+  color: #ffffff;
+}
+.account-glyph-dark {
+  color: rgba(0, 0, 0, 0.85);
+}
+
 /* Version pill on the About window. */
 .about-version-chip {
   background-color: alpha(@accent_color, 0.15);

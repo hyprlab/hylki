@@ -168,6 +168,9 @@ pub(super) fn build_unified_inbox_row(
         (None, None, Some(em)) if !em.is_empty() => {
             crate::ui::initials::glyph_picture(em, &section.color, 0.6, 21).upcast()
         }
+        _ if section.account.is_local() => {
+            crate::ui::initials::computer_glyph(&section.color, 21).upcast()
+        }
         _ => crate::ui::initials::glyph_picture(
             &account_initials(label, &section.account.email),
             &section.color,
