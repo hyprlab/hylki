@@ -4,6 +4,7 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
+use crate::i18n::i18n;
 use crate::ui::sidebar::SidebarInput;
 
 use super::model::AppModel;
@@ -17,11 +18,13 @@ pub(super) const SIDEBAR_RAIL_WIDTH: f64 = crate::ui::sidebar::ACCOUNT_RAIL_WIDT
 
 impl AppModel {
     /// Pin the floating hover-peek open as the normal side-by-side sidebar:
-    /// the arrow inside the peek, clicked at a width that can host the full
+    /// the button on its edge, clicked at a width that can host the full
     /// sidebar, persists the expanded state: drop the panel, expand the
     /// docked sidebar's rows, and save.
     fn pin_sidebar_from_peek(&mut self) {
         tracing::info!("peek: pinned to side-by-side");
+        // The list's own button takes over the spot.
+        self.peek_button.set_visible(false);
         self.sidebar_peek = false;
         if !self.sidebar_layout_borrowed() {
             self.sidebar_collapsed = false;
@@ -29,13 +32,31 @@ impl AppModel {
         self.rail_active = false;
         if let Some(peek) = self.peek_split.clone() {
             self.peek_transition.set(true);
+            // At once, not slid away: the docked sidebar takes the panel's
+            // place at the same width in the same frame, and the list's
+            // button the floating one's spot, so nothing moves. libadwaita
+            // animates the panel unless animations are off, so they are,
+            // for this one change.
+            let settings = gtk::Settings::default().filter(|s| s.is_gtk_enable_animations());
+            if let Some(settings) = &settings {
+                settings.set_gtk_enable_animations(false);
+            }
             peek.set_show_sidebar(false);
+            if let Some(settings) = &settings {
+                settings.set_gtk_enable_animations(true);
+            }
             self.peek_transition.set(false);
         }
         self.sync_module_holder();
         self.sidebar.emit(SidebarInput::SetCollapsed(false));
-        // Side-by-side again: settle at the normal expanded width.
-        self.animate_sidebar(false);
+        // Side-by-side again, at the panel's width outright.
+        if let Some(anim) = self.sidebar_anim.take() {
+            anim.skip();
+        }
+        if let Some(split) = &self.sidebar_split {
+            split.set_min_sidebar_width(self.sidebar_width());
+            split.set_max_sidebar_width(self.sidebar_width());
+        }
         self.compact_sidebar_header(false);
         if !self.sidebar_layout_borrowed() {
             self.save_sidebar_state();
@@ -56,14 +77,11 @@ impl AppModel {
     /// Hide or show the sidebar header's title and window controls (icon
     /// rail), and give the account rail its column in the header.
     pub(super) fn compact_sidebar_header(&self, compact: bool) {
-        if let (Some(header), Some(title), Some(menu)) = (
-            self.sidebar_header.as_ref(),
-            self.app_title.as_ref(),
-            self.sidebar_menu.as_ref(),
-        ) {
+        if let (Some(header), Some(menu)) = (self.sidebar_header.as_ref(), self.sidebar_menu.as_ref())
+        {
             set_sidebar_header_compact(
                 header,
-                title,
+                &self.sidebar_title,
                 menu,
                 &self.sidebar_refresh,
                 &self.sidebar_rail_head,
@@ -127,6 +145,7 @@ impl AppModel {
             peek.shows_sidebar()
         );
         self.sidebar_peek = open;
+        self.peek_by_hover = false;
         // The notify our own transition emits must not read as a dismissal.
         self.peek_transition.set(true);
         peek.set_show_sidebar(open);
@@ -199,43 +218,50 @@ impl AppModel {
     }
 
     /// Whether the icon rail marks unread folders with a dot instead of a
-    /// count: Focus Mode's switch while it is on, else the setting.
+    /// count: the setting, in and out of Focus Mode.
     pub(super) fn rail_dots_now(&self) -> bool {
-        if self.focus.enabled {
-            self.focus.rail_dots
-        } else {
-            self.rail_dots
-        }
+        self.rail_dots
     }
 
-    /// Whether the rail belongs on screen: the window is too narrow for the
-    /// full sidebar, or Focus Mode's switch says so while it is on, or else
-    /// the user collapsed it themselves. Only the last of those is ever saved.
+    /// Whether the docked sidebar is folded to its rail. `rail_active` says
+    /// no while the floating peek is out, since the expanded sidebar is then
+    /// on screen, but the docked one under the panel is still the rail, and
+    /// what sizes or lays out the docked one must not open it.
+    pub(super) fn docked_rail(&self) -> bool {
+        self.rail_active || (self.sidebar_peek && !self.phone.on)
+    }
+
+    /// Whether the sidebar is folded on screen, to the account rail's strip
+    /// or the icon rail: the window is too narrow for the full sidebar, or
+    /// Focus Mode folds it while it is on, or else the user folded it
+    /// themselves. Only the last of those is ever saved.
     pub(super) fn rail_wanted(&self) -> bool {
-        self.auto_rail
-            || if self.focus.enabled {
-                self.focus.rail_sidebar
-            } else {
-                self.sidebar_collapsed
-            }
+        self.auto_rail || self.sidebar_layout_borrowed() || self.sidebar_collapsed
     }
 
-    /// Whether the sidebar's layout is Focus Mode's for the while: collapsing
-    /// or expanding it is a look for as long as the mode lasts and never the
+    /// Whether the sidebar's fold is Focus Mode's for the while: folding or
+    /// opening it is a look for as long as the mode lasts and never the
     /// layout the user keeps. Nothing is saved while this holds, and ending
-    /// the mode gives back exactly the sidebar it took over — whatever was
+    /// the mode gives back exactly the sidebar it took over, whatever was
     /// done to it meanwhile.
     fn sidebar_layout_borrowed(&self) -> bool {
-        self.focus.enabled
+        self.focus.active(crate::config::FocusPart::RailSidebar)
     }
 
     /// Put the rail up or take it down to match [`Self::rail_wanted`],
     /// animating the split the way the toggle does. Persists nothing.
     pub(super) fn sync_rail(&mut self) {
         let want = self.rail_wanted();
-        // A floating peek is the expanded sidebar by another name: fold it
-        // before the rail goes up under it.
-        if want && self.sidebar_peek {
+        // A floating peek is the expanded sidebar by another name, over the
+        // rail. With the rail still wanted it folds away; with the sidebar
+        // to open (Focus Mode ending) the docked one takes its place at
+        // once, as a pin does, rather than open under it.
+        if self.sidebar_peek {
+            if !want {
+                self.pin_sidebar_from_peek();
+                return;
+            }
+            self.rail_active = true;
             self.set_sidebar_peek(false, true);
         }
         if want != self.rail_active {
@@ -321,21 +347,33 @@ impl AppModel {
                 }
             }
 
-            AppMsg::SidebarHoverEnter => {
-                // Hover-expand (preference): the icon rail floats the full
-                // sidebar out without a click — whether the rail comes from
+            AppMsg::SidebarButtonRest(bounds) => {
+                // The setting: resting on the sidebar button floats the full
+                // sidebar out without a click, whether the rail comes from
                 // the narrow-window breakpoint or the user's own collapse.
-                // The same peek the expand button opens, dismissed the same
-                // ways (navigation, or a click outside the panel).
-                let rail_up = self.rail_wanted();
-                let hover_expand = if self.focus.enabled {
-                    self.focus.hover_expand
-                } else {
-                    self.sidebar_hover_expand
-                };
-                if hover_expand && rail_up && !self.sidebar_peek {
+                // The same peek the button opens in a narrow window,
+                // dismissed the same ways (navigation, or a click outside
+                // the panel); the button on its edge pins it.
+                if self.sidebar_hover_expand && self.rail_wanted() && !self.sidebar_peek && !self.phone.on {
                     self.rail_active = false;
                     self.set_sidebar_peek(true, true);
+                    self.peek_by_hover = true;
+                    self.peek_hover_at = Some(std::time::Instant::now());
+                    // Where there is room to pin it, a button rides out on
+                    // the panel's edge; in a narrow window the panel is all
+                    // the sidebar there is, and Focus Mode never pins it.
+                    if !self.auto_rail && !self.focus.enabled {
+                        self.show_peek_button(bounds);
+                    }
+                }
+            }
+            AppMsg::SidebarPeekLeft => {
+                // Only a peek the hover opened folds away by itself; one
+                // opened with a click waits for a click outside it.
+                if self.sidebar_peek && self.peek_by_hover {
+                    tracing::info!("peek: pointer left");
+                    self.rail_active = true;
+                    self.set_sidebar_peek(false, true);
                 }
             }
             _ => unreachable!("not routed to on_sidebar_peek"),
@@ -359,6 +397,30 @@ impl AppModel {
             let open = !self.sidebar_peek;
             self.rail_active = !open;
             self.set_sidebar_peek(open, true);
+            return;
+        }
+        // Focus Mode never docks the sidebar beside the panes, which would
+        // undo the mode: the button floats it out over them, as resting on
+        // the button does, and folds it away again. Once the mode ends the
+        // button docks it as ever. A sidebar the mode left docked (its fold
+        // switch off) still folds with a click.
+        if self.focus.enabled && (self.sidebar_peek || self.rail_active) {
+            let just_hovered = self
+                .peek_hover_at
+                .is_some_and(|at| at.elapsed() < std::time::Duration::from_millis(500));
+            if self.sidebar_peek && just_hovered {
+                // The click reached the button while the panel the hover
+                // opened was still sliding over it.
+                return;
+            }
+            if self.sidebar_peek {
+                self.rail_active = true;
+                self.set_sidebar_peek(false, true);
+            } else {
+                self.rail_active = false;
+                self.set_sidebar_peek(true, true);
+                self.peek_by_hover = true;
+            }
             return;
         }
         // Self-healing: with no peek open, the split should always be
@@ -409,39 +471,99 @@ impl AppModel {
         }
     }
 
-    /// Pointer tracking drives the hover peek: with the hover-expand
-    /// preference on, moving the pointer over the docked rail floats the
-    /// panel out. The peek never folds back on its own — the pointer
-    /// leaving used to arm a one-second dismissal, but the panel's menu
-    /// popover is its own surface, so merely opening it counted as
-    /// leaving and the panel slid away under the menu. Now only a click
-    /// outside the panel (the scrim), a swipe, or a navigation closes it.
-    /// The handler fires in every mode — the guards in the AppMsg handler
-    /// keep it meaningless outside a rail.
+    /// Head Main Menu → Layout's sidebar group with what F9 and the sidebar
+    /// button would do now: Expand Sidebar while it is folded, else
+    /// Collapse Sidebar (a floating one included, which they fold away).
+    /// A menu item's label is fixed, so the item is replaced when that
+    /// changes.
+    pub(super) fn sync_sidebar_menu_item(&mut self) {
+        let folded = self.rail_active;
+        if self.sidebar_menu_folded == Some(folded) {
+            return;
+        }
+        if self.sidebar_menu_folded.is_some() {
+            self.sidebar_section.remove(0);
+        }
+        self.sidebar_menu_folded = Some(folded);
+        let label = if folded {
+            i18n("Expand Sidebar")
+        } else {
+            i18n("Collapse Sidebar")
+        };
+        let item = super::palette::keyed_item(&label, "app.toggle-sidebar", "F9");
+        self.sidebar_section.insert_item(0, &item);
+    }
+
+    /// The button on the edge of a peek opened by hovering: as far right
+    /// of the panel's edge, and as far down, as the rested-on button
+    /// (`bounds`, across the window) is from the folded sidebar's edge,
+    /// which is where the list's button lands once the sidebar is pinned.
+    fn show_peek_button(&self, bounds: [f32; 4]) {
+        let (Some(split), Some(overlay)) = (self.sidebar_split.as_ref(), self.peek_button.parent())
+        else {
+            return;
+        };
+        let (Some(root), Some(docked)) = (overlay.root(), split.sidebar()) else {
+            return;
+        };
+        let (Some(edge), Some(origin)) = (
+            docked.compute_bounds(&root),
+            overlay.compute_point(&root, &gtk::graphene::Point::zero()),
+        ) else {
+            return;
+        };
+        self.peek_button_at
+            .set([bounds[0] - (edge.x() + edge.width()), bounds[1] - origin.y()]);
+        self.peek_button.set_visible(true);
+    }
+
+    /// The sidebar buttons' hover: with the setting on, resting on the
+    /// message list's sidebar button floats the peek panel out (the other
+    /// pages wire their buttons themselves), and a button on the panel's
+    /// edge, following it in and out, pins it.
     pub(super) fn init_hover_peek(
         &self,
         widgets: &AppModelWidgets,
         sender: &ComponentSender<Self>,
     ) {
-        if let Some(rail) = widgets.sidebar_split.sidebar() {
-            let motion = gtk::EventControllerMotion::new();
-            let armed = std::rc::Rc::new(std::cell::Cell::new(false));
-            {
-                let armed = armed.clone();
-                motion.connect_enter(move |_, _, _| armed.set(true));
-            }
-            // Hover-open waits for the pointer to actually move over the
-            // rail. GTK also synthesises an "enter" when the rail reappears
-            // under a resting pointer as the panel slides away — opening on
-            // that would fold and float forever.
-            let s = sender.input_sender().clone();
-            motion.connect_motion(move |_, _, _| {
-                if armed.replace(false) {
-                    let _ = s.send(AppMsg::SidebarHoverEnter);
+        let s = sender.input_sender().clone();
+        crate::ui::sidebar::on_sidebar_button_rest(&widgets.list_sidebar_btn, move |b| {
+            let _ = s.send(AppMsg::SidebarButtonRest(b));
+        });
+        let button = &self.peek_button;
+        button.set_tooltip_text(Some(&i18n("Expand sidebar")));
+        button.add_css_class("flat");
+        button.add_css_class("peek-sidebar-button");
+        button.set_halign(gtk::Align::Start);
+        button.set_valign(gtk::Align::Start);
+        button.set_visible(false);
+        let s = sender.input_sender().clone();
+        button.connect_clicked(move |_| {
+            let _ = s.send(AppMsg::ToggleSidebar);
+        });
+        widgets.window_overlay.add_overlay(button);
+        watch_peek_leave(widgets, button, sender);
+        // Each frame it is shown, the button keeps to the panel's edge as
+        // the panel slides, and goes once a closing panel is out of sight.
+        let peek = widgets.peek_split.clone();
+        let overlay = widgets.window_overlay.clone();
+        let at = self.peek_button_at.clone();
+        button.add_tick_callback(move |button, _| {
+            let edge = peek
+                .sidebar()
+                .filter(|panel| panel.is_child_visible())
+                .and_then(|panel| panel.compute_bounds(&overlay))
+                .map(|b| b.x() + b.width());
+            match edge {
+                Some(edge) if peek.shows_sidebar() || edge > 0.5 => {
+                    let [dx, dy] = at.get();
+                    button.set_margin_start((edge + dx).round().max(0.0) as i32);
+                    button.set_margin_top(dy.round().max(0.0) as i32);
                 }
-            });
-            rail.add_controller(motion);
-        }
+                _ => button.set_visible(false),
+            }
+            gtk::glib::ControlFlow::Continue
+        });
         if let Some(settings) = gtk::Settings::default() {
             let s = sender.input_sender().clone();
             settings.connect_gtk_xft_dpi_notify(move |_| {
@@ -449,4 +571,87 @@ impl AppModel {
             });
         }
     }
+}
+
+/// How long the pointer stays off a hovered-open peek before it folds away.
+const LEAVE_MS: u64 = 500;
+
+/// Fold a hovered-open peek away once the pointer has been off it, and off
+/// the button on its edge, for [`LEAVE_MS`]. A menu open in the panel holds
+/// it: a menu is a surface of its own, so opening one reads as the pointer
+/// leaving, and the panel once slid away under its own menu. The check
+/// comes back while one is open, and folds the panel once it is closed
+/// with the pointer still away.
+fn watch_peek_leave(widgets: &AppModelWidgets, button: &gtk::Button, sender: &ComponentSender<AppModel>) {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    let Some(panel) = widgets.peek_split.sidebar() else {
+        return;
+    };
+    let on_panel = gtk::EventControllerMotion::new();
+    let on_button = gtk::EventControllerMotion::new();
+    let pending: Rc<RefCell<Option<gtk::glib::SourceId>>> = Rc::default();
+
+    // A check LEAVE_MS from now, in place of any already waiting.
+    let schedule: Rc<dyn Fn()> = {
+        let pending = pending.clone();
+        let peek = widgets.peek_split.clone();
+        let panel = panel.downgrade();
+        let (on_panel, on_button) = (on_panel.clone(), on_button.clone());
+        let s = sender.input_sender().clone();
+        Rc::new(move || {
+            let pending_in = pending.clone();
+            let peek = peek.clone();
+            let panel = panel.clone();
+            let (on_panel, on_button) = (on_panel.clone(), on_button.clone());
+            let s = s.clone();
+            let id = gtk::glib::timeout_add_local(
+                std::time::Duration::from_millis(LEAVE_MS),
+                move || {
+                    let Some(panel) = panel.upgrade() else {
+                        pending_in.take();
+                        return gtk::glib::ControlFlow::Break;
+                    };
+                    if !peek.shows_sidebar() || on_panel.contains_pointer() || on_button.contains_pointer() {
+                        pending_in.take();
+                        return gtk::glib::ControlFlow::Break;
+                    }
+                    if has_open_popover(panel.upcast_ref()) {
+                        return gtk::glib::ControlFlow::Continue;
+                    }
+                    pending_in.take();
+                    let _ = s.send(AppMsg::SidebarPeekLeft);
+                    gtk::glib::ControlFlow::Break
+                },
+            );
+            if let Some(old) = pending.replace(Some(id)) {
+                old.remove();
+            }
+        })
+    };
+    for motion in [&on_panel, &on_button] {
+        let pending = pending.clone();
+        motion.connect_enter(move |_, _, _| {
+            if let Some(id) = pending.take() {
+                id.remove();
+            }
+        });
+        let schedule = schedule.clone();
+        motion.connect_leave(move |_| schedule());
+    }
+    panel.add_controller(on_panel);
+    button.add_controller(on_button);
+}
+
+/// Whether a menu (any popover) under `widget` is showing.
+fn has_open_popover(widget: &gtk::Widget) -> bool {
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        if (c.is::<gtk::Popover>() && c.is_visible()) || has_open_popover(&c) {
+            return true;
+        }
+        child = c.next_sibling();
+    }
+    false
 }

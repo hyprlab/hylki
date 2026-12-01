@@ -28,9 +28,6 @@ pub(crate) enum SidebarInput {
         /// A click anywhere on an account's header folds it.
         account_click_folds: bool,
         rail_dots: bool,
-        /// Off, no unread count shows anywhere in the sidebar (Settings →
-        /// Focus Mode → Unread counts).
-        unread_counts: bool,
         /// How many messages each folder holds, beside its unread chip
         /// (#720).
         message_totals: bool,
@@ -52,16 +49,6 @@ pub(crate) enum SidebarInput {
         /// The smart folders (#417) as (id, name).
         smart_folders: Vec<(String, String)>,
     },
-    /// Focus Mode's sidebar parts: hide the accounts, fold the unified
-    /// rows. `animate` slides what goes (or comes back) and rebuilds once it
-    /// has gone; off, the rebuild is immediate (launch).
-    SetFocus {
-        hide_accounts: bool,
-        fold_unified: bool,
-        animate: bool,
-    },
-    /// The Focus Mode slide finished: draw the sidebar as it now is.
-    FocusSettled,
     /// A tag row in a Tags section was chosen.
     TagRowSelected {
         slot: Slot,

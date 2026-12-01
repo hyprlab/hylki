@@ -103,11 +103,7 @@ fn load_sidebar_layout(
         focus.enabled = focus.start_focused;
         config::save_focus_mode(&focus);
     }
-    let rail_now = if focus.enabled {
-        focus.rail_sidebar
-    } else {
-        icon_only
-    };
+    let rail_now = focus.active(config::FocusPart::RailSidebar) || icon_only;
     if !prefs.remember_sidebar {
         // The layout starts fresh; the order things were put in stays.
         sidebar_state = config::SidebarState {
@@ -227,6 +223,9 @@ pub(super) struct MainMenu {
     pub(super) account_rail_action: gtk::gio::SimpleAction,
     pub(super) focus_action: gtk::gio::SimpleAction,
     pub(super) reading_pane_action: gtk::gio::SimpleAction,
+    /// Layout's sidebar group, which `sync_sidebar_menu_item` heads with
+    /// Collapse Sidebar or Expand Sidebar as the sidebar is.
+    pub(super) sidebar_section: gtk::gio::Menu,
 }
 
 /// Sectioned: undo / settings & layout / printing / help / quit.
@@ -237,6 +236,7 @@ pub(super) fn build_main_menu(
     focus: &config::FocusMode,
     sender: &ComponentSender<AppModel>,
 ) -> MainMenu {
+    let sidebar_section = gtk::gio::Menu::new();
     let menu = gtk::gio::Menu::new();
     let help_menu = gtk::gio::Menu::new();
     let model_undo_menu = gtk::gio::Menu::new();
@@ -248,7 +248,7 @@ pub(super) fn build_main_menu(
 
         let settings = gtk::gio::Menu::new();
         settings.append(Some(i18n("Settings").as_str()), Some("win.accounts"));
-        settings.append_submenu(Some(i18n("Layout").as_str()), &layout_menu());
+        settings.append_submenu(Some(i18n("Layout").as_str()), &layout_menu(&sidebar_section));
         menu.append_section(None, &settings);
 
         let printing = gtk::gio::Menu::new();
@@ -267,6 +267,7 @@ pub(super) fn build_main_menu(
         menu.append_section(None, &quit);
     }
     MainMenu {
+        sidebar_section,
         menu,
         help: help_menu,
         undo: model_undo_menu,
@@ -279,14 +280,14 @@ pub(super) fn build_main_menu(
 
 /// Main menu → Layout: how the window is laid out, in three groups: the
 /// sidebar, the panes beside the list, and the window as a whole.
-fn layout_menu() -> gtk::gio::Menu {
+fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
     let layout = gtk::gio::Menu::new();
 
-    // The sidebar: the classic layout (no account rail), and the
-    // accounts in the rail or in the sidebar (also Settings → Sidebar).
+    // The sidebar: folding it (F9, the item put in first once the app
+    // knows which way it is), the classic layout (no account rail), and
+    // the accounts in the rail or in the sidebar (also Settings → Sidebar).
     // Show Accounts greys out while there is no unified section to work
     // from without them.
-    let sidebar = gtk::gio::Menu::new();
     sidebar.append_item(&keyed_item(
         &i18n("Classic Layout"),
         "app.classic-layout",
@@ -297,7 +298,7 @@ fn layout_menu() -> gtk::gio::Menu {
         "app.show-accounts",
         "<Ctrl><Shift>a",
     ));
-    layout.append_section(None, &sidebar);
+    layout.append_section(None, sidebar);
 
     // Where the reader sits (#475). Off, the list takes the window and
     // messages open in their own. Ctrl+Alt+1, 2 and 3 choose too.

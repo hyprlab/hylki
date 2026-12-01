@@ -329,6 +329,17 @@ impl AppModel {
             "app.day-panel",
             &["<Ctrl><Shift>d"],
         );
+        // F9 folds or opens the sidebar, as the sidebar button does: GNOME's
+        // key for a sidebar (Files, Text Editor, Builder).
+        let toggle_sidebar = gtk::gio::SimpleAction::new("toggle-sidebar", None);
+        let s = sender.clone();
+        toggle_sidebar.connect_activate(move |_, _| s.input(AppMsg::ToggleSidebar));
+        app.add_action(&toggle_sidebar);
+        gtk::prelude::GtkApplicationExt::set_accels_for_action(
+            &app,
+            "app.toggle-sidebar",
+            &["F9"],
+        );
         // Ctrl+Shift+L switches the classic layout on and off (L for
         // Layout, the menu it is in).
         gtk::prelude::GtkApplicationExt::set_accels_for_action(

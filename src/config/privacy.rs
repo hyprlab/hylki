@@ -389,8 +389,10 @@ pub(crate) struct PrivacyFile {
     /// Empty = follow the session locale (WebKit's own default).
     #[serde(default)]
     pub(crate) spellcheck_langs: String,
-    /// Hovering the icon rail (narrow-window or user-collapsed) floats the
-    /// full sidebar out over the panes without needing the expand button.
+    /// Resting the pointer on the sidebar button while the sidebar is
+    /// folded (narrow window or user-collapsed) floats the full sidebar
+    /// out over the panes without a click. On for everyone since 2.0 (see
+    /// `apply_new_defaults`).
     #[serde(default)]
     pub(crate) sidebar_hover_expand: bool,
     /// Reopen with the accounts, folders and sections as they were left.
@@ -620,6 +622,10 @@ pub(crate) struct PrivacyFile {
     /// before it. A new install starts with this set.
     #[serde(default)]
     pub(crate) account_rail_default_applied: bool,
+    /// Whether the sidebar button's hover has been turned on once for a
+    /// file from before it. A new install starts with this set.
+    #[serde(default)]
+    pub(crate) hover_button_default_applied: bool,
     /// How Filters, Tags, Favorites and Contacts are drawn wherever they sit.
     #[serde(default)]
     pub(crate) section_style: SectionStyle,
@@ -770,6 +776,7 @@ impl Default for PrivacyFile {
             show_accounts: true,
             account_rail: true,
             account_rail_default_applied: true,
+            hover_button_default_applied: true,
             section_style: SectionStyle::default(),
             filtered_placement: SectionPlacement::AboveAccounts,
             tags_placement: SectionPlacement::AboveAccounts,
@@ -877,7 +884,7 @@ impl Default for PrivacyFile {
             attachment_keywords: None,
             spellcheck: true,
             spellcheck_langs: String::new(),
-            sidebar_hover_expand: false,
+            sidebar_hover_expand: true,
             remember_sidebar: true,
             remember_rail: true,
             rail_dots: true,

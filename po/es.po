@@ -918,6 +918,13 @@ msgstr "Filtros aplicados"
 msgid "Close"
 msgstr "Cerrar"
 
+#, fuzzy
+msgid "Disable"
+msgstr "Desactivado"
+
+msgid "Turn Focus Mode Off"
+msgstr "Desactivar el modo de concentración"
+
 msgid "Create a folder inside {name}."
 msgstr "Crear una carpeta dentro de {name}."
 
@@ -1362,6 +1369,10 @@ msgid "Check for new mail"
 msgstr "Comprobar correo nuevo"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Contraer barra lateral"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Activar o desactivar el modo de concentración"
 
@@ -1551,9 +1562,6 @@ msgstr "Acerca de Hylki"
 
 msgid "Turn Focus Mode On"
 msgstr "Activar el modo de concentración"
-
-msgid "Turn Focus Mode Off"
-msgstr "Desactivar el modo de concentración"
 
 msgid "All accounts"
 msgstr "Todas las cuentas"
@@ -1856,6 +1864,17 @@ msgstr "Coincidencia siguiente"
 msgid "Close find"
 msgstr "Cerrar búsqueda"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Expandir barra lateral"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Contraer barra lateral"
+
+msgid "Expand sidebar"
+msgstr "Expandir barra lateral"
+
 msgid "Delete “{name}”?"
 msgstr "¿Eliminar «{name}»?"
 
@@ -2065,9 +2084,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Menú principal"
-
-msgid "Expand sidebar"
-msgstr "Expandir barra lateral"
 
 msgid "Collapse sidebar"
 msgstr "Contraer barra lateral"
@@ -7573,6 +7589,8 @@ msgstr "General"
 msgid "Appearance"
 msgstr "Apariencia"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Barra lateral"
 
@@ -7816,9 +7834,10 @@ msgstr "Formato de fecha"
 msgid "Clock"
 msgstr "Reloj"
 
+#, fuzzy
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 "Mientras esté activado, esta página controlará la disposición en lugar de "
 "los demás ajustes. Puedes activarlo con Ctrl+Mayús+F o desde el menú "
@@ -7827,50 +7846,12 @@ msgstr ""
 msgid "Start in Focus Mode"
 msgstr "Iniciar en modo de concentración"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Contraer la barra lateral a la barra de iconos"
+#, fuzzy
+msgid "Fold the sidebar"
+msgstr "Mostrar/ocultar barra lateral"
 
-msgid "Unread counts"
-msgstr "Contadores de no leídos"
-
-msgid "Unread dots instead of counts"
-msgstr "Puntos de no leídos en lugar de contadores"
-
-msgid "Expand the sidebar on hover"
-msgstr "Expandir la barra lateral al pasar el cursor"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Ocultar las cuentas en la barra lateral"
-
-msgid "Only the unified section stays."
-msgstr "Solo permanece la sección unificada."
-
-msgid "Fold up the accounts"
-msgstr "Contraer las cuentas"
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr "Contrae las cuentas desplegadas hasta mostrar solo sus avatares"
-
-msgid "Fold accounts with one click"
-msgstr "Expandir o contraer cuentas con un clic"
-
-msgid "Fold up the unified rows"
-msgstr "Contraer las filas unificadas"
-
-msgid "Unified"
-msgstr "Unificado"
-
-msgid "Inboxes"
-msgstr "Bandejas de entrada"
-
-msgid "Snoozed"
-msgstr "Pospuestos"
-
-msgid "Sections"
-msgstr "Secciones"
-
-msgid "Favorites"
-msgstr "Favoritos"
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
 
 msgid "Show column headings"
 msgstr "Mostrar encabezados de columna"
@@ -8163,15 +8144,12 @@ msgstr "Recordar el diseño de la barra lateral"
 msgid "Off starts every launch folded up."
 msgstr "Al desactivarlo, cada inicio comienza con la barra contraída."
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
-"Al pasar el puntero por la barra de iconos, aparece flotando la barra "
-"lateral completa."
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "El contador permanece en la información emergente."
+msgid "Unread dots instead of counts on rail"
+msgstr "Puntos de no leídos en lugar de contadores"
 
 msgid "Folder order"
 msgstr "Orden de las carpetas"
@@ -8181,6 +8159,9 @@ msgstr "Al arrastrar una carpeta se activa el orden personalizado."
 
 msgid "Chevron placement"
 msgstr "Posición de los indicadores"
+
+msgid "Fold accounts with one click"
+msgstr "Expandir o contraer cuentas con un clic"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -8202,6 +8183,9 @@ msgstr "Resaltar solo el correo nuevo sin leer"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "El contador se vuelve gris cuando ya has consultado la carpeta."
 
+msgid "Unified"
+msgstr "Unificado"
+
 msgid "Shown only with more than one account."
 msgstr "Solo se muestra si hay más de una cuenta."
 
@@ -8209,8 +8193,20 @@ msgstr "Solo se muestra si hay más de una cuenta."
 msgid "Show unified section"
 msgstr "Las de la sección unificada."
 
+msgid "Inboxes"
+msgstr "Bandejas de entrada"
+
+msgid "Snoozed"
+msgstr "Pospuestos"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Solo se muestra mientras haya mensajes pospuestos."
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "Unread counts"
+msgstr "Contadores de no leídos"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Se muestra en las filas unificadas mientras están contraídas."
@@ -8225,7 +8221,7 @@ msgstr "Explora en un solo lugar los adjuntos de todas las cuentas."
 msgid "Icon rail"
 msgstr "Barra de iconos"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -10356,6 +10352,41 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Contraer la barra lateral a la barra de iconos"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Ocultar las cuentas en la barra lateral"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Solo permanece la sección unificada."
+
+#~ msgid "Fold up the accounts"
+#~ msgstr "Contraer las cuentas"
+
+#~ msgid "Collapses expanded accounts into their avatars"
+#~ msgstr "Contrae las cuentas desplegadas hasta mostrar solo sus avatares"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Contraer las filas unificadas"
+
+#~ msgid "Sections"
+#~ msgstr "Secciones"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "El contador permanece en la información emergente."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Expandir la barra lateral al pasar el cursor"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr ""
+#~ "Al pasar el puntero por la barra de iconos, aparece flotando la barra "
+#~ "lateral completa."
 
 #~ msgid "Could not delete message: {e}"
 #~ msgstr "No se pudo eliminar el mensaje: {e}"

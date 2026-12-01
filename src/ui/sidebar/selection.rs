@@ -274,7 +274,7 @@ impl Sidebar {
             .iter()
             .find(|s| !s.folders.is_empty())
             .map(|s| s.account.id)
-            .filter(|_| self.show_accounts && !self.focus_hide_accounts)
+            .filter(|_| self.show_accounts)
         {
             self.select_folder_index(acc, 0);
         }
@@ -365,7 +365,7 @@ impl Sidebar {
             .or_else(|| inbox.clone())?;
         // The account rail lists the launch view's account (see
         // `settle_rail_scope`), its inbox among its folders.
-        let accounts_shown = self.account_rail || (self.show_accounts && !self.focus_hide_accounts);
+        let accounts_shown = self.account_rail || self.show_accounts;
         let in_inboxes = !self.account_rail
             && self.show_unified
             && self.unified_inboxes.iter().any(|r| r.account_id == acc);

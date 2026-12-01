@@ -38,10 +38,10 @@ pub(super) fn text_factor() -> f64 {
 }
 
 impl AppModel {
-    /// Whether the rail is drawn: the setting, except in Focus Mode, which
-    /// decides its own layout.
+    /// Whether the rail is drawn: the setting, in and out of Focus Mode,
+    /// which keeps the layout the user has.
     pub(super) fn account_rail_now(&self) -> bool {
-        self.account_rail && !self.focus.enabled
+        self.account_rail
     }
 
     /// The expanded sidebar's width, in pixels. It stays the same whatever
@@ -69,7 +69,7 @@ impl AppModel {
             peek.set_min_sidebar_width(width);
             peek.set_max_sidebar_width(width);
         }
-        let width = if self.rail_active {
+        let width = if self.docked_rail() {
             SIDEBAR_RAIL_WIDTH
         } else {
             width
@@ -84,7 +84,7 @@ impl AppModel {
     pub(super) fn on_account_rail_pref(&mut self, on: bool) {
         if pref!(self.account_rail = on) {
             self.apply_sidebar_widths();
-            self.compact_sidebar_header(self.rail_active);
+            self.compact_sidebar_header(self.docked_rail());
             self.rebuild_sidebar();
         }
         // Both places that offer the switch stay in step; the menu's

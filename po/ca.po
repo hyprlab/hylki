@@ -955,6 +955,13 @@ msgid "Close"
 msgstr "Tanca"
 
 #, fuzzy
+msgid "Disable"
+msgstr "Desactivat"
+
+msgid "Turn Focus Mode Off"
+msgstr "Desactiva el mode d'enfocament"
+
+#, fuzzy
 msgid "Create a folder inside {name}."
 msgstr "Crea una carpeta nova per a aquest compte."
 
@@ -1408,6 +1415,10 @@ msgid "Check for new mail"
 msgstr "Comprova si hi ha correu nou"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Replega la barra lateral"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
@@ -1593,9 +1604,6 @@ msgstr "Quant a l'Hylki"
 
 msgid "Turn Focus Mode On"
 msgstr "Activa el mode d'enfocament"
-
-msgid "Turn Focus Mode Off"
-msgstr "Desactiva el mode d'enfocament"
 
 msgid "All accounts"
 msgstr "Tots els comptes"
@@ -1887,6 +1895,17 @@ msgstr "Coincidència següent"
 msgid "Close find"
 msgstr "Tanca la cerca"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Expandeix la barra lateral"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Replega la barra lateral"
+
+msgid "Expand sidebar"
+msgstr "Expandeix la barra lateral"
+
 msgid "Delete “{name}”?"
 msgstr "Vols suprimir «{name}»?"
 
@@ -2098,9 +2117,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Menú principal"
-
-msgid "Expand sidebar"
-msgstr "Expandeix la barra lateral"
 
 msgid "Collapse sidebar"
 msgstr "Replega la barra lateral"
@@ -7635,6 +7651,8 @@ msgstr "General"
 msgid "Appearance"
 msgstr "Aparença"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Barra lateral"
 
@@ -7879,58 +7897,19 @@ msgid "Clock"
 msgstr "Rellotge"
 
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
 msgid "Start in Focus Mode"
 msgstr "Comença en mode d'enfocament"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Replega la barra lateral a la barra d'icones"
-
-msgid "Unread counts"
-msgstr "Recomptes de no llegits"
-
-msgid "Unread dots instead of counts"
-msgstr "Punts de no llegit en lloc de recomptes"
-
-msgid "Expand the sidebar on hover"
-msgstr "Expandeix la barra lateral en passar-hi per sobre"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Amaga els comptes a la barra lateral"
-
-msgid "Only the unified section stays."
-msgstr "Només queda la secció unificada."
-
 #, fuzzy
-msgid "Fold up the accounts"
-msgstr "A sobre dels comptes"
+msgid "Fold the sidebar"
+msgstr "Mostra o amaga la barra lateral"
 
-msgid "Collapses expanded accounts into their avatars"
+msgid "Everything else follows Settings → Sidebar."
 msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr "Replega els comptes amb un clic"
-
-msgid "Fold up the unified rows"
-msgstr "Replega les files unificades"
-
-msgid "Unified"
-msgstr "Unificat"
-
-msgid "Inboxes"
-msgstr "Bústies d'entrada"
-
-msgid "Snoozed"
-msgstr ""
-
-msgid "Sections"
-msgstr "Seccions"
-
-msgid "Favorites"
-msgstr "Preferits"
 
 msgid "Show column headings"
 msgstr "Mostra els encapçalaments de columna"
@@ -8221,14 +8200,12 @@ msgstr "Recorda la disposició de la barra lateral"
 msgid "Off starts every launch folded up."
 msgstr "Desactivat comença cada iniciada amb tot replegat."
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
-"Passar per sobre de la barra d'icones fa surar la barra lateral sencera."
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "El recompte es manté a l'informació emergent."
+msgid "Unread dots instead of counts on rail"
+msgstr "Punts de no llegit en lloc de recomptes"
 
 msgid "Folder order"
 msgstr "Ordre de carpetes"
@@ -8238,6 +8215,9 @@ msgstr "Arrossegar una carpeta canvia a «Ordre personalitzat»."
 
 msgid "Chevron placement"
 msgstr "Col·locació del xevró"
+
+msgid "Fold accounts with one click"
+msgstr "Replega els comptes amb un clic"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -8258,6 +8238,9 @@ msgstr "Ressalta només el correu no llegit nou"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "El recompte es torna gris un cop has mirat la carpeta."
 
+msgid "Unified"
+msgstr "Unificat"
+
 msgid "Shown only with more than one account."
 msgstr "Només es mostra amb més d'un compte."
 
@@ -8265,8 +8248,20 @@ msgstr "Només es mostra amb més d'un compte."
 msgid "Show unified section"
 msgstr "Els de la secció unificada."
 
+msgid "Inboxes"
+msgstr "Bústies d'entrada"
+
+msgid "Snoozed"
+msgstr ""
+
 msgid "Shown only while mail is snoozed."
 msgstr ""
+
+msgid "Favorites"
+msgstr "Preferits"
+
+msgid "Unread counts"
+msgstr "Recomptes de no llegits"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Es mostren a les files unificades mentre estan replegades."
@@ -8281,7 +8276,7 @@ msgstr "Navega pels adjunts de cada compte en un sol lloc."
 msgid "Icon rail"
 msgstr "Barra d'icones"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -10405,6 +10400,38 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Replega la barra lateral a la barra d'icones"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Amaga els comptes a la barra lateral"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Només queda la secció unificada."
+
+#, fuzzy
+#~ msgid "Fold up the accounts"
+#~ msgstr "A sobre dels comptes"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Replega les files unificades"
+
+#~ msgid "Sections"
+#~ msgstr "Seccions"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "El recompte es manté a l'informació emergent."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Expandeix la barra lateral en passar-hi per sobre"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr ""
+#~ "Passar per sobre de la barra d'icones fa surar la barra lateral sencera."
 
 #~ msgid "Could not delete message: {e}"
 #~ msgstr "No s'ha pogut suprimir el missatge: {e}"

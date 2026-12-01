@@ -24,7 +24,6 @@ impl Sidebar {
             chevrons_left,
             account_click_folds,
             rail_dots,
-            unread_counts,
             message_totals,
             rail_fold,
             unified_unread,
@@ -67,7 +66,6 @@ impl Sidebar {
         self.chevrons_left = chevrons_left;
         self.account_click_folds = account_click_folds;
         self.rail_dots = rail_dots;
-        self.unread_counts = unread_counts;
         self.message_totals = message_totals;
         // "Fold up expanded items" is a view of the rail, not a
         // change to what is saved: the rebuild below draws the

@@ -88,6 +88,7 @@ impl AppModel {
             account_rail_action,
             focus_action,
             reading_pane_action,
+            sidebar_section,
         } = main_menu;
         crate::ui::keymap::set_key_mode(prefs.single_key_shortcuts, prefs.gmail_keys);
         let launcher_badge = prefs.launcher_badge();
@@ -287,7 +288,8 @@ impl AppModel {
             pending_saves: HashMap::new(),
             transfer_tally: TransferTally::default(),
             sidebar_split: None,
-            app_title: None,
+            sidebar_title: super::focus_title::sidebar_title(),
+            peek_title: super::focus_title::sidebar_title(),
             sidebar_menu: None,
             sidebar_header: None,
             sidebar_refresh: {
@@ -320,6 +322,10 @@ impl AppModel {
             peek_refresh_spinner: gtk::Spinner::new(),
             peek_header: None,
             peek_rail_head: super::account_rail::rail_head(),
+            peek_button: gtk::Button::from_icon_name("sidebar-show-symbolic"),
+            peek_button_at: std::rc::Rc::default(),
+            peek_by_hover: false,
+            peek_hover_at: None,
             sidebar_hover_expand: prefs.sidebar_hover_expand,
             remember_sidebar,
             remember_rail,
@@ -462,6 +468,8 @@ impl AppModel {
             focus,
             focus_action,
             reading_pane_action,
+            sidebar_section,
+            sidebar_menu_folded: None,
             list_header_widgets: std::cell::OnceCell::new(),
             chevrons_left: prefs.chevrons_left,
             account_click_folds: prefs.account_click_folds,

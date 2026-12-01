@@ -48,13 +48,6 @@ impl AppModel {
                         .set_visible(self.reader_overflow_wanted());
                 }
             }
-            if changed(F::HideAccounts) || changed(F::FoldUnified) {
-                self.sidebars_emit(SidebarInput::SetFocus {
-                    hide_accounts: focus.active(F::HideAccounts),
-                    fold_unified: focus.active(F::FoldUnified),
-                    animate: true,
-                });
-            }
             // Each of these changes nothing when its value did not.
             self.push_list_look(true);
             self.push_single_line();
@@ -69,16 +62,14 @@ impl AppModel {
                 // sidebar is rebuilt before it folds.
                 self.rebuild_sidebar();
             }
-            if prev.enabled != focus.enabled {
-                // The account rail stands down in Focus Mode.
-                self.apply_sidebar_widths();
-                self.compact_sidebar_header(self.rail_active);
-            }
             if rail_moved {
                 self.sync_rail();
             }
             if prev.enabled != focus.enabled || changed(F::ReaderView) {
                 self.push_reader_focus();
+            }
+            if prev.enabled != focus.enabled {
+                self.sync_focus_title();
             }
         }
         // The menu's check item and Settings stay in step wherever the

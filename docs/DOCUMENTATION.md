@@ -293,16 +293,24 @@ Clicking an account opens the folder last open in it, its Inbox the first
 time. Clicking the item already picked goes back to its Inbox, or to All
 Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
 Message**, the strip moves to that folder's account. Collapsed, the sidebar is
-the strip alone, with Refresh at its head. Focus Mode sets the
-sidebar out its own way and leaves the strip out while it is on.
+the strip alone, with Refresh at its head. Focus Mode keeps the strip and
+folds the sidebar down to it while it is on.
 **Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
 Sidebar → Show accounts**) leaves the strip with the unified views alone, as
 it leaves the sidebar with the unified section; it is greyed out, the
 accounts shown, while there is no unified section to work from: one account,
 or every unified row switched off. With the strip on, **Fold accounts with
 one click** and the whole **Icon rail** group have no effect and are greyed
-out; the collapsed state is always remembered. **Expand the sidebar on hover** and **Unread dots instead
-of counts**, in **Settings → Sidebar → Layout**, apply to both rails. The rail is the
+out; the collapsed state is always remembered. **Unread dots instead of
+counts on rail**, in **Settings → Sidebar → Layout**, applies to both rails.
+**Main Menu → Layout → Collapse Sidebar** (**Expand Sidebar** while it is
+folded), or <kbd>F9</kbd>, does what the sidebar button does. With
+**Show the sidebar when hovering its button**, in the same group, resting the
+pointer on the sidebar button for half a second while the sidebar is folded
+slides the full sidebar out over the panes, with the button on its edge
+where it will be once the sidebar is open beside them; a click on it keeps
+the sidebar open. A click before the half second opens it beside them
+straight away. It is on by default. The rail is the
 sidebar's layout for every install, an existing one included. **Main Menu →
 Layout → Classic Layout**, <kbd>Ctrl+Shift+L</kbd>, or **Settings → Sidebar →
 Classic layout** goes back to the sidebar from before it, with the accounts
@@ -2445,14 +2453,20 @@ Printing shows every message in full.
 
 <kbd>Ctrl+Shift+F</kbd> or **Main Menu → Layout → Focus Mode** turns Focus Mode on and off.
 **Settings → Focus Mode** holds everything about it. While it is on, that page
-decides the layout, and the settings on the other pages for the same things
-wait until it ends: the sidebar and its unified rows and sections, the message
-list's layout, column headings, avatars, preview lines, subjects, stars and
-attachment icons, and Reader View. Favorites, Filters and Tags sit above the
-accounts, and Contacts and Attachments in the footer. What is changed from the
-window while it is on, such as folding the sidebar, lasts as long as it does.
-**Unread counts** off takes every unread count and dot out of the sidebar, on
-avatars and folders too. The Outbox keeps its count.
+decides the message list's layout, column headings, avatars, preview lines,
+subjects, stars and attachment icons, and Reader View, and the settings on the
+other pages for the same things wait until it ends.
+
+The sidebar keeps the layout it has, the account rail or the classic layout,
+and everything set in **Settings → Sidebar**. **Fold the sidebar**, on by
+default, folds it while Focus Mode is on: to the strip of account circles, or
+to the icon rail in the classic layout. While the mode is on, the sidebar
+button never opens the sidebar beside the panes: a click slides it out over
+them, as resting the pointer on the button does, and it folds away again once
+the pointer leaves it. The sidebar's heading reads **Focus Mode** in place of
+the app's name, and turns into a **Disable** button under the pointer, which
+ends the mode. When the mode ends the sidebar comes back as it was, and the
+button opens it beside the panes again.
 
 On a new install the message list uses the **Automatic** layout, with subjects,
 stars and attachment icons hidden. An existing Focus Mode setup is left as it
@@ -2969,7 +2983,7 @@ folder holds beside its unread count, in gray; hovering the number says it in
 words. The unified rows (Inboxes, Sent, Favorites, Filters and the others)
 show the total of the folders listed under them, and each of those folders
 its own. Drafts has none, since its count is already every draft, and the
-icon rail and Focus Mode show none. The number is the server's: IMAP's STATUS and
+icon rail shows none. The number is the server's: IMAP's STATUS and
 EXAMINE (and an ESEARCH count, where the server has it, after each sync),
 JMAP's `totalEmails`, Microsoft Graph's `totalItemCount`, and the files of an
 On This Computer folder. For a POP3 account it is the mail Hylki has

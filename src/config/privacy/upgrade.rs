@@ -98,5 +98,13 @@ pub(in crate::config) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
         file.account_rail = true;
         changed = true;
     }
+    // The sidebar button's hover, which replaced hovering the rail in 2.0,
+    // for everyone once: it was off by default before, so an older file
+    // carries an off nobody chose.
+    if !file.hover_button_default_applied {
+        file.hover_button_default_applied = true;
+        file.sidebar_hover_expand = true;
+        changed = true;
+    }
     changed
 }

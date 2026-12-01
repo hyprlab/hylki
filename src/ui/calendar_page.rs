@@ -146,6 +146,8 @@ impl From<Cmd> for CalendarInput {
 #[derive(Debug)]
 pub(crate) enum CalendarOutput {
     ToggleSidebar,
+    /// The pointer rested on the sidebar button.
+    SidebarButtonRest([f32; 4]),
     Notice { text: String, error: bool },
     /// Mail the organizer the user's answer.
     Answer {
@@ -423,6 +425,10 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     let s = sender.clone();
     sidebar_btn.connect_clicked(move |_| {
         let _ = s.output(CalendarOutput::ToggleSidebar);
+    });
+    let s = sender.output_sender().clone();
+    crate::ui::sidebar::on_sidebar_button_rest(&sidebar_btn, move |w| {
+        let _ = s.send(CalendarOutput::SidebarButtonRest(w));
     });
     header.pack_start(&sidebar_btn);
     let today = gtk::Button::with_label(&i18n("Today"));

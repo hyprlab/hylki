@@ -459,6 +459,8 @@ pub(crate) enum ContactsPageOutput {
     ComposeBcc(String),
     /// The header's sidebar button (same spot as the message list's).
     ToggleSidebar,
+    /// The pointer rested on that button.
+    SidebarButtonRest([f32; 4]),
     /// Persist an edit: the patched vCard back to its book.
     SaveContact { book_uid: String, vcard: String },
     /// Create a brand-new contact in the book picked in the editor

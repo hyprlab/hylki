@@ -6,7 +6,6 @@ use crate::config;
 use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
-use crate::ui::sidebar::SidebarInput;
 
 use super::model::AppModel;
 
@@ -164,6 +163,7 @@ impl AppModel {
             show_accounts: self.show_accounts,
             account_rail: self.account_rail,
             account_rail_default_applied: true,
+            hover_button_default_applied: true,
             // Favorites, Filters and Tags are not given a style or a place
             // any more: above the accounts, drawn like the unified rows.
             section_style: config::SectionStyle::Unified,
@@ -239,11 +239,6 @@ impl AppModel {
             self.list_column_widths.clone(),
         ));
         self.apply_view_sort();
-        self.sidebars_emit(SidebarInput::SetFocus {
-            hide_accounts: self.focus.active(config::FocusPart::HideAccounts),
-            fold_unified: self.focus.active(config::FocusPart::FoldUnified),
-            animate: false,
-        });
         self.message_list
             .emit(MessageListInput::SetThreading(self.threading));
         self.message_list

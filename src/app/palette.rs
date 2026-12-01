@@ -157,6 +157,7 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
                 i18n_noop("Show or hide the accounts in the sidebar"),
             ),
             ("F5", i18n_noop("Check for new mail")),
+            ("F9", i18n_noop("Collapse or expand the sidebar")),
             ("Ctrl+Shift+F", i18n_noop("Turn Focus Mode on or off")),
             ("F11", i18n_noop("Turn fullscreen on or off")),
             (
@@ -323,7 +324,7 @@ impl AppModel {
         add(i18n("Search Messages"), &action, "Ctrl+F", || {
             AppMsg::OpenListSearch
         });
-        add(i18n("Expand or Collapse the Sidebar"), &action, "", || {
+        add(i18n("Expand or Collapse the Sidebar"), &action, "F9", || {
             AppMsg::ToggleSidebar
         });
         add(i18n("Show Reading Pane on the Right"), &action, "Ctrl+Alt+1", || {

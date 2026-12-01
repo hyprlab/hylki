@@ -849,6 +849,13 @@ msgstr "过滤规则已应用"
 msgid "Close"
 msgstr "关闭"
 
+#, fuzzy
+msgid "Disable"
+msgstr "禁用"
+
+msgid "Turn Focus Mode Off"
+msgstr "关闭专注模式"
+
 msgid "Create a folder inside {name}."
 msgstr "在 {name} 中创建文件夹。"
 
@@ -1268,6 +1275,10 @@ msgid "Check for new mail"
 msgstr "检查新邮件"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "折叠侧边栏"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "开启或关闭专注模式"
 
@@ -1451,9 +1462,6 @@ msgstr "关于 Hylki"
 
 msgid "Turn Focus Mode On"
 msgstr "开启专注模式"
-
-msgid "Turn Focus Mode Off"
-msgstr "关闭专注模式"
 
 msgid "All accounts"
 msgstr "所有账户"
@@ -1718,6 +1726,17 @@ msgstr "下一个匹配项"
 msgid "Close find"
 msgstr "关闭查找"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "展开侧边栏"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "折叠侧边栏"
+
+msgid "Expand sidebar"
+msgstr "展开侧边栏"
+
 msgid "Delete “{name}”?"
 msgstr "删除“{name}”？"
 
@@ -1904,9 +1923,6 @@ msgstr "与 {account} 的连接反复因内部错误而中断。请重新启动 
 
 msgid "Main Menu"
 msgstr "主菜单"
-
-msgid "Expand sidebar"
-msgstr "展开侧边栏"
 
 msgid "Collapse sidebar"
 msgstr "折叠侧边栏"
@@ -7062,6 +7078,8 @@ msgstr "常规"
 msgid "Appearance"
 msgstr "外观"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "侧边栏"
 
@@ -7296,59 +7314,22 @@ msgstr "日期格式"
 msgid "Clock"
 msgstr "时钟"
 
+#, fuzzy
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 "开启后，此页面将代替其他设置决定布局。Ctrl+Shift+F 或主菜单可将其开启。"
 
 msgid "Start in Focus Mode"
 msgstr "启动时进入专注模式"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "将侧边栏折叠为图标栏"
+#, fuzzy
+msgid "Fold the sidebar"
+msgstr "切换侧边栏"
 
-msgid "Unread counts"
-msgstr "未读计数"
-
-msgid "Unread dots instead of counts"
-msgstr "用圆点代替计数显示未读"
-
-msgid "Expand the sidebar on hover"
-msgstr "悬停时展开侧边栏"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "隐藏侧边栏中的账户"
-
-msgid "Only the unified section stays."
-msgstr "仅保留统一区域。"
-
-msgid "Fold up the accounts"
-msgstr "折叠账户"
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr "将展开的账户收拢为头像"
-
-msgid "Fold accounts with one click"
-msgstr "单击即折叠账户"
-
-msgid "Fold up the unified rows"
-msgstr "折叠统一行"
-
-msgid "Unified"
-msgstr "统一"
-
-msgid "Inboxes"
-msgstr "收件箱"
-
-msgid "Snoozed"
-msgstr "已稍后处理"
-
-msgid "Sections"
-msgstr "区域"
-
-msgid "Favorites"
-msgstr "收藏"
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
 
 msgid "Show column headings"
 msgstr "显示列标题"
@@ -7623,13 +7604,12 @@ msgstr "记住侧边栏布局"
 msgid "Off starts every launch folded up."
 msgstr "关闭则每次启动时都处于折叠状态。"
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
-msgstr "悬停图标栏会浮出完整侧边栏。"
+msgid "Show the sidebar when hovering its button"
+msgstr ""
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "计数保留在工具提示中。"
+msgid "Unread dots instead of counts on rail"
+msgstr "用圆点代替计数显示未读"
 
 msgid "Folder order"
 msgstr "文件夹顺序"
@@ -7639,6 +7619,9 @@ msgstr "拖动文件夹会切换到自定义顺序。"
 
 msgid "Chevron placement"
 msgstr "箭头位置"
+
+msgid "Fold accounts with one click"
+msgstr "单击即折叠账户"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -7658,6 +7641,9 @@ msgstr "仅高亮新的未读邮件"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "查看过文件夹后，计数会变为灰色。"
 
+msgid "Unified"
+msgstr "统一"
+
 msgid "Shown only with more than one account."
 msgstr "仅在多于一个账户时显示。"
 
@@ -7665,8 +7651,20 @@ msgstr "仅在多于一个账户时显示。"
 msgid "Show unified section"
 msgstr "联合部分中的那些。"
 
+msgid "Inboxes"
+msgstr "收件箱"
+
+msgid "Snoozed"
+msgstr "已稍后处理"
+
 msgid "Shown only while mail is snoozed."
 msgstr "仅在邮件被稍后处理期间显示。"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Unread counts"
+msgstr "未读计数"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "在统一行折叠时对其显示。"
@@ -7681,7 +7679,7 @@ msgstr "在一处浏览所有账户的附件。"
 msgid "Icon rail"
 msgstr "图标栏"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -9667,6 +9665,39 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "将侧边栏折叠为图标栏"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "隐藏侧边栏中的账户"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "仅保留统一区域。"
+
+#~ msgid "Fold up the accounts"
+#~ msgstr "折叠账户"
+
+#~ msgid "Collapses expanded accounts into their avatars"
+#~ msgstr "将展开的账户收拢为头像"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "折叠统一行"
+
+#~ msgid "Sections"
+#~ msgstr "区域"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "计数保留在工具提示中。"
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "悬停时展开侧边栏"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr "悬停图标栏会浮出完整侧边栏。"
 
 #~ msgid "Could not delete message: {e}"
 #~ msgstr "无法删除邮件：{e}"

@@ -258,9 +258,13 @@ pub(crate) enum AppMsg {
     /// The floating sidebar overlay was dismissed from outside (a click on the
     /// dimmed content, an Escape) rather than via the sidebar's own button.
     SidebarPeekDismissed,
-    /// The cursor entered the sidebar pane — open the hover peek (rail +
-    /// preference permitting).
-    SidebarHoverEnter,
+    /// The pointer rested on a sidebar button: float the sidebar out over
+    /// the panes, the rail and the setting permitting. The button's bounds
+    /// across the window.
+    SidebarButtonRest([f32; 4]),
+    /// The pointer has been off the peek and its edge button for half a
+    /// second, with none of the panel's menus open.
+    SidebarPeekLeft,
 
     // ---- on_folder_menu (folder_menu.rs) ----
     /// A choice from a sidebar row's right-click menu.

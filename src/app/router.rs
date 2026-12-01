@@ -107,7 +107,8 @@ impl AppModel {
             | AppMsg::TextScaleChanged
             | AppMsg::ToggleSidebar
             | AppMsg::SidebarPeekDismissed
-            | AppMsg::SidebarHoverEnter) => self.on_sidebar_peek(msg),
+            | AppMsg::SidebarButtonRest(_)
+            | AppMsg::SidebarPeekLeft) => self.on_sidebar_peek(msg),
             AppMsg::WindowShape => self.on_window_shape(),
             AppMsg::PhonePage { reading } => self.set_phone_page(reading),
             msg @ (AppMsg::SidebarContext(..)

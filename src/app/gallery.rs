@@ -238,6 +238,10 @@ impl AppModel {
         sidebar_btn.connect_clicked(move |_| {
             let _ = s.send(AppMsg::ToggleSidebar);
         });
+        let s = sender.input_sender().clone();
+        crate::ui::sidebar::on_sidebar_button_rest(&sidebar_btn, move |w| {
+            let _ = s.send(AppMsg::SidebarButtonRest(w));
+        });
         gallery_hb.pack_start(&sidebar_btn);
         gallery_tv.add_top_bar(&gallery_hb);
         gallery_tv.set_content(Some(self.gallery.widget()));

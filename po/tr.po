@@ -893,6 +893,13 @@ msgstr "Filtreler Uygulandı"
 msgid "Close"
 msgstr "Kapat"
 
+#, fuzzy
+msgid "Disable"
+msgstr "Devre dışı"
+
+msgid "Turn Focus Mode Off"
+msgstr "Odak Modunu Kapat"
+
 msgid "Create a folder inside {name}."
 msgstr "{name} içinde bir klasör oluşturun."
 
@@ -1336,6 +1343,10 @@ msgid "Check for new mail"
 msgstr "Yeni e-postaları kontrol et"
 
 #, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Kenar çubuğunu daralt"
+
+#, fuzzy
 msgid "Turn Focus Mode on or off"
 msgstr "Odak Modu'nu aç veya kapat"
 
@@ -1521,9 +1532,6 @@ msgstr "Hylki Hakkında"
 
 msgid "Turn Focus Mode On"
 msgstr "Odak Modunu Aç"
-
-msgid "Turn Focus Mode Off"
-msgstr "Odak Modunu Kapat"
 
 msgid "All accounts"
 msgstr "Tüm hesaplar"
@@ -1820,6 +1828,17 @@ msgstr "Sonraki eşleşme"
 msgid "Close find"
 msgstr "Aramayı kapat"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Kenar çubuğunu genişlet"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Kenar çubuğunu daralt"
+
+msgid "Expand sidebar"
+msgstr "Kenar çubuğunu genişlet"
+
 msgid "Delete “{name}”?"
 msgstr "“{name}” silinsin mi?"
 
@@ -2032,9 +2051,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Ana Menü"
-
-msgid "Expand sidebar"
-msgstr "Kenar çubuğunu genişlet"
 
 msgid "Collapse sidebar"
 msgstr "Kenar çubuğunu daralt"
@@ -7486,6 +7502,8 @@ msgstr "Genel"
 msgid "Appearance"
 msgstr "Görünüm"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Kenar Çubuğu"
 
@@ -7726,9 +7744,10 @@ msgstr "Tarih biçimi"
 msgid "Clock"
 msgstr "Saat"
 
+#, fuzzy
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 "Açıkken diğer ayarların yerine yerleşimi bu sayfa belirler. Ctrl+Shift+F "
 "veya ana menü açar."
@@ -7736,50 +7755,12 @@ msgstr ""
 msgid "Start in Focus Mode"
 msgstr "Odak Kipinde başlat"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Kenar çubuğunu simge şeridine katla"
+#, fuzzy
+msgid "Fold the sidebar"
+msgstr "Kenar çubuğunu göster/gizle"
 
-msgid "Unread counts"
-msgstr "Okunmamış sayıları"
-
-msgid "Unread dots instead of counts"
-msgstr "Sayılar yerine okunmamış noktaları"
-
-msgid "Expand the sidebar on hover"
-msgstr "Üzerine gelindiğinde kenar çubuğunu genişlet"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Kenar çubuğundaki hesapları gizle"
-
-msgid "Only the unified section stays."
-msgstr "Yalnızca birleşik bölüm kalır."
-
-msgid "Fold up the accounts"
-msgstr "Hesapları yukarı katla"
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr "Genişletilmiş hesapları avatarlarına daraltır"
-
-msgid "Fold accounts with one click"
-msgstr "Hesapları tek tıklamayla katla"
-
-msgid "Fold up the unified rows"
-msgstr "Birleşik satırları yukarı katla"
-
-msgid "Unified"
-msgstr "Birleşik"
-
-msgid "Inboxes"
-msgstr "Gelen Kutuları"
-
-msgid "Snoozed"
-msgstr "Ertelenmiş"
-
-msgid "Sections"
-msgstr "Bölümler"
-
-msgid "Favorites"
-msgstr "Sık Kullanılanlar"
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
 
 msgid "Show column headings"
 msgstr "Sütun başlıklarını göster"
@@ -8059,13 +8040,12 @@ msgstr "Kenar çubuğu yerleşimini hatırla"
 msgid "Off starts every launch folded up."
 msgstr "Kapalıyken her açılış katlanmış olarak başlar."
 
-#, fuzzy
-msgid "Hovering either rail floats the full sidebar out."
-msgstr "Simge şeridinin üzerine gelmek tam kenar çubuğunu açar."
+msgid "Show the sidebar when hovering its button"
+msgstr ""
 
 #, fuzzy
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "Sayı araç ipucunda kalır."
+msgid "Unread dots instead of counts on rail"
+msgstr "Sayılar yerine okunmamış noktaları"
 
 msgid "Folder order"
 msgstr "Klasör sırası"
@@ -8075,6 +8055,9 @@ msgstr "Bir klasörü sürüklemek Özel Sıraya geçer."
 
 msgid "Chevron placement"
 msgstr "Açılır ok yerleşimi"
+
+msgid "Fold accounts with one click"
+msgstr "Hesapları tek tıklamayla katla"
 
 #, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
@@ -8095,6 +8078,9 @@ msgstr "Yalnızca yeni okunmamış postaları vurgula"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Klasöre baktığınızda sayı griye döner."
 
+msgid "Unified"
+msgstr "Birleşik"
+
 msgid "Shown only with more than one account."
 msgstr "Yalnızca birden fazla hesap varken gösterilir."
 
@@ -8102,8 +8088,20 @@ msgstr "Yalnızca birden fazla hesap varken gösterilir."
 msgid "Show unified section"
 msgstr "Birleştirilmiş bölümdekiler."
 
+msgid "Inboxes"
+msgstr "Gelen Kutuları"
+
+msgid "Snoozed"
+msgstr "Ertelenmiş"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Yalnızca postalar ertelenmişken gösterilir."
+
+msgid "Favorites"
+msgstr "Sık Kullanılanlar"
+
+msgid "Unread counts"
+msgstr "Okunmamış sayıları"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Birleşik satırlar katlanmış durumdayken üzerlerinde gösterilir."
@@ -8118,7 +8116,7 @@ msgstr "Her hesabın eklerine tek bir yerden göz atın."
 msgid "Icon rail"
 msgstr "Simge şeridi"
 
-msgid "Not used while the account rail is on."
+msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
 msgid "Remember icon rail state"
@@ -10198,6 +10196,39 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Kenar çubuğunu simge şeridine katla"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Kenar çubuğundaki hesapları gizle"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Yalnızca birleşik bölüm kalır."
+
+#~ msgid "Fold up the accounts"
+#~ msgstr "Hesapları yukarı katla"
+
+#~ msgid "Collapses expanded accounts into their avatars"
+#~ msgstr "Genişletilmiş hesapları avatarlarına daraltır"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Birleşik satırları yukarı katla"
+
+#~ msgid "Sections"
+#~ msgstr "Bölümler"
+
+#, fuzzy
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr "Sayı araç ipucunda kalır."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Üzerine gelindiğinde kenar çubuğunu genişlet"
+
+#, fuzzy
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr "Simge şeridinin üzerine gelmek tam kenar çubuğunu açar."
 
 #~ msgid "Could not delete message: {e}"
 #~ msgstr "İleti silinemedi: {e}"

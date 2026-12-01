@@ -918,6 +918,13 @@ msgstr "Filter angewendet"
 msgid "Close"
 msgstr "Schließen"
 
+#, fuzzy
+msgid "Disable"
+msgstr "Deaktiviert"
+
+msgid "Turn Focus Mode Off"
+msgstr "Fokusmodus aus"
+
 msgid "Create a folder inside {name}."
 msgstr "Einen Ordner in »{name}« erstellen"
 
@@ -1357,6 +1364,10 @@ msgstr "Konten in der Seitenleiste ein- oder ausblenden"
 msgid "Check for new mail"
 msgstr "Auf neue Nachrichten prüfen"
 
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Seitenleiste einklappen"
+
 msgid "Turn Focus Mode on or off"
 msgstr "Fokusmodus ein- oder ausschalten"
 
@@ -1535,9 +1546,6 @@ msgstr "Über Hylki"
 
 msgid "Turn Focus Mode On"
 msgstr "Fokusmodus ein"
-
-msgid "Turn Focus Mode Off"
-msgstr "Fokusmodus aus"
 
 msgid "All accounts"
 msgstr "Alle Konten"
@@ -1829,6 +1837,17 @@ msgstr "Nächster Treffer"
 msgid "Close find"
 msgstr "Suche schließen"
 
+#, fuzzy
+msgid "Expand Sidebar"
+msgstr "Seitenleiste ausklappen"
+
+#, fuzzy
+msgid "Collapse Sidebar"
+msgstr "Seitenleiste einklappen"
+
+msgid "Expand sidebar"
+msgstr "Seitenleiste ausklappen"
+
 msgid "Delete “{name}”?"
 msgstr "Lösche »{name}«?"
 
@@ -2038,9 +2057,6 @@ msgstr ""
 
 msgid "Main Menu"
 msgstr "Hauptmenü"
-
-msgid "Expand sidebar"
-msgstr "Seitenleiste ausklappen"
 
 msgid "Collapse sidebar"
 msgstr "Seitenleiste einklappen"
@@ -7394,6 +7410,8 @@ msgstr "Allgemein"
 msgid "Appearance"
 msgstr "Aussehen"
 
+#. The sidebar keeps the user's layout and settings; the mode only
+#. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
 msgstr "Seitenleiste"
 
@@ -7631,9 +7649,10 @@ msgstr "Datumsformat"
 msgid "Clock"
 msgstr "Uhr"
 
+#, fuzzy
 msgid ""
-"While it is on, this page decides the layout in place of the other settings. "
-"Ctrl+Shift+F or the main menu turns it on."
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 "Bei Aktivierung ersetzt diese Seite die Standard-Layout-Einstellungen. "
 "Umschalten mittels »Strg+Umschalt+F« oder über das Hauptmenü."
@@ -7641,50 +7660,12 @@ msgstr ""
 msgid "Start in Focus Mode"
 msgstr "Im Fokusmodus starten"
 
-msgid "Fold the sidebar to the icon rail"
-msgstr "Seitenleiste zur Symbolleiste einklappen"
+#, fuzzy
+msgid "Fold the sidebar"
+msgstr "Seitenleiste ein- oder ausblenden"
 
-msgid "Unread counts"
-msgstr "Zähler ungelesener Nachrichten"
-
-msgid "Unread dots instead of counts"
-msgstr "Punkte statt Zahlen für ungelesene Nachrichten"
-
-msgid "Expand the sidebar on hover"
-msgstr "Seitenleiste beim Darüberfahren ausklappen"
-
-msgid "Hide the accounts in the sidebar"
-msgstr "Konten in der Seitenleiste ausblenden"
-
-msgid "Only the unified section stays."
-msgstr "Nur der einheitliche Abschnitt bleibt bestehen."
-
-msgid "Fold up the accounts"
-msgstr "Konten einklappen"
-
-msgid "Collapses expanded accounts into their avatars"
-msgstr "Klappt ausgeklappte Konten auf ihre Avatare zusammen"
-
-msgid "Fold accounts with one click"
-msgstr "Konten mit einem Klick zuklappen"
-
-msgid "Fold up the unified rows"
-msgstr "Gemeinsame Zeilen einklappen"
-
-msgid "Unified"
-msgstr "Zusammengefasst"
-
-msgid "Inboxes"
-msgstr "Posteingänge"
-
-msgid "Snoozed"
-msgstr "Zurückgestellt"
-
-msgid "Sections"
-msgstr "Abschnitte"
-
-msgid "Favorites"
-msgstr "Favoriten"
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
 
 msgid "Show column headings"
 msgstr "Spaltentitel anzeigen"
@@ -7977,13 +7958,12 @@ msgstr "Layout der Seitenleiste merken"
 msgid "Off starts every launch folded up."
 msgstr "Bei Deaktivierung startet das Programm mit eingeklappter Seitenleiste."
 
-msgid "Hovering either rail floats the full sidebar out."
+msgid "Show the sidebar when hovering its button"
 msgstr ""
-"Beim Bewegen des Zeigers über eine der beiden Leisten klappt die gesamte "
-"Seitenleiste heraus."
 
-msgid "In the account rail and the icon rail. The count stays in the tooltip."
-msgstr "In der Kontoleiste und der Symbolleiste. Die Anzahl bleibt im Tooltip."
+#, fuzzy
+msgid "Unread dots instead of counts on rail"
+msgstr "Punkte statt Zahlen für ungelesene Nachrichten"
 
 msgid "Folder order"
 msgstr "Ordnerreihenfolge"
@@ -7994,6 +7974,9 @@ msgstr ""
 
 msgid "Chevron placement"
 msgstr "Position der Ausklapp-Pfeile"
+
+msgid "Fold accounts with one click"
+msgstr "Konten mit einem Klick zuklappen"
 
 msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
@@ -8012,6 +7995,9 @@ msgstr "Nur neue, ungelesene Nachrichten hervorheben"
 msgid "A count turns gray once you have looked at the folder."
 msgstr "Nach dem Öffnen des Ordners färbt sich die Anzahl grau."
 
+msgid "Unified"
+msgstr "Zusammengefasst"
+
 msgid "Shown only with more than one account."
 msgstr "Wird nur angezeigt, wenn mehr als ein Konto eingerichtet ist."
 
@@ -8019,8 +8005,20 @@ msgstr "Wird nur angezeigt, wenn mehr als ein Konto eingerichtet ist."
 msgid "Show unified section"
 msgstr "Im gemeinsamen Bereich"
 
+msgid "Inboxes"
+msgstr "Posteingänge"
+
+msgid "Snoozed"
+msgstr "Zurückgestellt"
+
 msgid "Shown only while mail is snoozed."
 msgstr "Anzeige nur bei zurückgestellten Nachrichten"
+
+msgid "Favorites"
+msgstr "Favoriten"
+
+msgid "Unread counts"
+msgstr "Zähler ungelesener Nachrichten"
 
 msgid "Shown on the unified rows while they are folded up."
 msgstr "Anzeige auf zusammengefassten Einträgen im eingeklappten Zustand."
@@ -8035,8 +8033,8 @@ msgstr "Dateianhänge aller Konten an einem zentralen Ort."
 msgid "Icon rail"
 msgstr "Symbolleiste"
 
-msgid "Not used while the account rail is on."
-msgstr "Wird nicht verwendet, solange die Kontoleiste aktiv ist."
+msgid "Only used when Classic Layout is enabled."
+msgstr ""
 
 msgid "Remember icon rail state"
 msgstr "Zustand der Symbolleiste merken"
@@ -10131,6 +10129,43 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Fold the sidebar to the icon rail"
+#~ msgstr "Seitenleiste zur Symbolleiste einklappen"
+
+#~ msgid "Hide the accounts in the sidebar"
+#~ msgstr "Konten in der Seitenleiste ausblenden"
+
+#~ msgid "Only the unified section stays."
+#~ msgstr "Nur der einheitliche Abschnitt bleibt bestehen."
+
+#~ msgid "Fold up the accounts"
+#~ msgstr "Konten einklappen"
+
+#~ msgid "Collapses expanded accounts into their avatars"
+#~ msgstr "Klappt ausgeklappte Konten auf ihre Avatare zusammen"
+
+#~ msgid "Fold up the unified rows"
+#~ msgstr "Gemeinsame Zeilen einklappen"
+
+#~ msgid "Sections"
+#~ msgstr "Abschnitte"
+
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr ""
+#~ "In der Kontoleiste und der Symbolleiste. Die Anzahl bleibt im Tooltip."
+
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Seitenleiste beim Darüberfahren ausklappen"
+
+#~ msgid "Hovering either rail floats the full sidebar out."
+#~ msgstr ""
+#~ "Beim Bewegen des Zeigers über eine der beiden Leisten klappt die gesamte "
+#~ "Seitenleiste heraus."
+
+#~ msgid "Not used while the account rail is on."
+#~ msgstr "Wird nicht verwendet, solange die Kontoleiste aktiv ist."
 
 #~ msgid "Could not delete message: {e}"
 #~ msgstr "Nachricht konnte nicht gelöscht werden: {e}"
