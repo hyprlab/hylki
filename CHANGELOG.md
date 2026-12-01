@@ -112,6 +112,11 @@
   Trash, and a message leaves the server when Trash or Junk is emptied or it
   is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
 
+- **Fixed: the Appearance icon took 28 MB.** It carried nine full-size
+  pictures left over from the tool that drew it, none of them visible,
+  which GTK decoded at startup. It is now the drawing alone, and looks the
+  same.
+
 - **Fixed: Hylki held about 200 MB for an emoji chooser nobody opened.**
   Settings was built at startup with the account editor's emoji chooser in
   it, and a chooser draws every emoji there is when it is made. Choosers
