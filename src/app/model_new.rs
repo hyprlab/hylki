@@ -318,6 +318,8 @@ impl AppModel {
                 s
             },
             peek_refresh_spinner: gtk::Spinner::new(),
+            peek_header: None,
+            peek_rail_head: super::account_rail::rail_head(),
             sidebar_hover_expand: prefs.sidebar_hover_expand,
             remember_sidebar,
             remember_rail,

@@ -236,6 +236,7 @@ impl SimpleComponent for AppModel {
                     set_sidebar = &adw::ToolbarView {
                         // Laid out like the expanded sidebar's header: Refresh
                         // top-left, the title centred, the menu top-right.
+                        #[name = "peek_header"]
                         add_top_bar = &adw::HeaderBar {
                             add_css_class: "flat",
                             set_show_start_title_buttons: false,
@@ -245,6 +246,9 @@ impl SimpleComponent for AppModel {
                                 set_label: crate::APP_NAME,
                                 add_css_class: "app-title",
                             },
+                            // Moved over the strip with the account rail
+                            // (see `arrange_peek_header`).
+                            #[name = "peek_refresh"]
                             pack_start = &gtk::Button {
                                 set_tooltip_text: Some(i18n("Refresh, or long-press for the status bar").as_str()),
                                 add_css_class: "flat",
@@ -991,6 +995,8 @@ impl SimpleComponent for AppModel {
         model.app_title = Some(widgets.app_title.clone());
         model.sidebar_header = Some(widgets.sidebar_header.clone());
         model.sidebar_menu = Some(widgets.sidebar_menu.clone());
+        model.peek_header = Some((widgets.peek_header.clone(), widgets.peek_refresh.clone()));
+        model.arrange_peek_header();
         model.init_refresh_buttons(&widgets, &sender);
 
         model.install_app_actions(&root, &sender);

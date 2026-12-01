@@ -368,6 +368,10 @@ pub(crate) struct AppModel {
     pub(super) phone: super::phone::Phone,
     /// The icon/spinner stack in the peek panel's own Refresh button.
     pub(super) peek_refresh_stack: gtk::Stack,
+    /// The peek panel's header and its Refresh button, and the column over
+    /// the account rail they share, as the docked sidebar's header has.
+    pub(super) peek_header: Option<(adw::HeaderBar, gtk::Button)>,
+    pub(super) peek_rail_head: gtk::Box,
     pub(super) peek_refresh_spinner: gtk::Spinner,
     /// Preference: hovering the icon rail opens the peek by itself.
     pub(super) sidebar_hover_expand: bool,

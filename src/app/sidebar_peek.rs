@@ -71,6 +71,44 @@ impl AppModel {
                 self.account_rail_now(),
             );
         }
+        self.arrange_peek_header();
+    }
+
+    /// The peek panel's header, which never folds to the rail: Refresh at
+    /// the start, or with the account rail centred in a column over the
+    /// strip whose line meets the strip's, as in the docked header.
+    pub(super) fn arrange_peek_header(&self) {
+        let Some((header, refresh)) = self.peek_header.as_ref() else {
+            return;
+        };
+        let head = &self.peek_rail_head;
+        let Some(column) = head.first_child().and_downcast::<gtk::Box>() else {
+            return;
+        };
+        let rail = self.account_rail_now();
+        if refresh.parent().as_ref() == Some(column.upcast_ref()) {
+            if rail {
+                return;
+            }
+            column.remove(refresh);
+            header.remove(head);
+        } else if !rail {
+            return;
+        } else {
+            header.remove(refresh);
+        }
+        if rail {
+            refresh.set_hexpand(true);
+            refresh.set_halign(gtk::Align::Center);
+            column.append(refresh);
+            header.add_css_class("account-rail-header");
+            header.pack_start(head);
+        } else {
+            refresh.set_hexpand(false);
+            refresh.set_halign(gtk::Align::Fill);
+            header.remove_css_class("account-rail-header");
+            header.pack_start(refresh);
+        }
     }
 
     /// Open or close the narrow-window sidebar *peek*: the expanded panel
