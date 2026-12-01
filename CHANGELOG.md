@@ -153,7 +153,7 @@
   is on a right click, or a touch held on the calendar.
 
 - **Changed: the reader cuts from one message to the next** in place of
-  an 80ms fade.
+  an 80ms fade, and from the empty pane to the first message.
 
 - **New: a touch held on anything with a right-click menu opens it**, as
   it already did on a message in the list (#728): folders, accounts and the
