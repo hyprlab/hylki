@@ -149,6 +149,16 @@
   theirs are far narrower than the mail's. It now goes by the mail's
   whichever page is up.
 
+- **Changed: the calendar list has no More button on each calendar.** Its menu
+  is on a right click, or a touch held on the calendar.
+
+- **Changed: the collapsed account rail has no New Message button.** It is
+  in the sidebar the rail floats out, and on Ctrl+N.
+
+- **Fixed: the floating sidebar's header ignored the account rail.** Refresh
+  now sits centred over the strip, and the strip's line runs up to the top
+  edge, as in the docked sidebar.
+
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   its search in place of the mail, with Show All and Add Calendar
