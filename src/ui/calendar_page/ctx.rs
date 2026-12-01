@@ -188,9 +188,14 @@ pub(crate) fn month_name(day: NaiveDate) -> String {
     fmt(day, "%B")
 }
 
-/// "Friday, 27 November" in the order the locale writes it.
+/// "Friday, 27 November" in the order the locale writes it, with the year
+/// when it is not this one: a search reaches back years (#739).
 pub(crate) fn long_day(day: NaiveDate) -> String {
-    let date = crate::datefmt::day_month(noon(day));
+    let date = if day.year() == chrono::Local::now().year() {
+        crate::datefmt::day_month(noon(day))
+    } else {
+        crate::datefmt::day_month_year(noon(day))
+    };
     format!("{}, {date}", fmt(day, "%A"))
 }
 

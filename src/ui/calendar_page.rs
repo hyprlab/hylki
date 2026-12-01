@@ -785,10 +785,10 @@ impl CalendarPage {
         let to = crate::calendar::time::day_start(first + Duration::days(n));
         self.refresh_panel();
         if !self.search.is_empty() {
-            let found = self.search_results();
-            self.shown = Rc::new(found.clone());
+            let found = Rc::new(self.search_results());
+            self.shown = found.clone();
             self.parts.views.set_visible_child_name("agenda");
-            self.parts.agenda.results(&found);
+            self.parts.agenda.results(found);
             return;
         }
         let occs = Rc::new(self.occurrences(from, to));
@@ -837,6 +837,8 @@ impl CalendarPage {
 
     /// Events whose title, place, notes or people hold every word, from a
     /// year back to two years on.
+    /// Every occurrence the search's words are all in, from each event's
+    /// first on: nothing is left out for being long ago.
     fn search_results(&mut self) -> Vec<Occ> {
         let words: Vec<String> = self
             .search
@@ -844,35 +846,55 @@ impl CalendarPage {
             .split_whitespace()
             .map(str::to_string)
             .collect();
+        let wanted = |c: &crate::calendar::model::Comp| {
+            let hay = format!(
+                "{} {} {} {} {}",
+                c.summary,
+                c.location,
+                c.description,
+                c.categories.join(" "),
+                c.attendees
+                    .iter()
+                    .map(|a| format!("{} {}", a.name, a.email))
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            )
+            .to_lowercase();
+            words.iter().all(|w| hay.contains(w))
+        };
         let today = chrono::Local::now().date_naive();
-        let from = crate::calendar::time::day_start(today - Duration::days(365));
-        let to = crate::calendar::time::day_start(today + Duration::days(730));
-        let mut found: Vec<Occ> = self
-            .occurrences(from, to)
-            .into_iter()
-            .filter(|o| {
-                let c = &o.comp;
-                let hay = format!(
-                    "{} {} {} {} {}",
-                    c.summary,
-                    c.location,
-                    c.description,
-                    c.categories.join(" "),
-                    c.attendees
-                        .iter()
-                        .map(|a| format!("{} {}", a.name, a.email))
-                        .collect::<Vec<_>>()
-                        .join(" ")
-                )
-                .to_lowercase();
-                words.iter().all(|w| hay.contains(w))
-            })
-            .collect();
-        // What is coming first, then what has been, nearest first.
+        let horizon = crate::calendar::time::day_start(today + Duration::days(730));
+        let me = self.ctx.borrow().me.clone();
+        let mut found = Vec::new();
+        for (uid, l) in self.loaded.iter_mut() {
+            if self.hidden.contains(uid) {
+                continue;
+            }
+            found.extend(
+                l.book
+                    .search(uid, &mut l.zones, &wanted, horizon)
+                    .into_iter()
+                    // A series matches if any of its components does; each
+                    // occurrence still has to.
+                    .filter(|o| wanted(&o.comp)),
+            );
+        }
+        if !self.prefs.show_declined {
+            found.retain(|o| o.comp.my_status(&me) != Some("DECLINED"));
+        }
+        // What is coming first, soonest first, then what has been, the
+        // latest day first: a long past would otherwise bury the next one.
         let now = crate::datefmt::now();
-        found.sort_by_key(|o| (o.end < now, if o.end < now { -o.start } else { o.start }));
-        found.truncate(300);
-        found.sort_by_key(|o| o.start);
+        found.sort_by(|a, b| {
+            let (pa, pb) = (a.end < now, b.end < now);
+            pa.cmp(&pb).then_with(|| {
+                if pa {
+                    b.first_day.cmp(&a.first_day).then(a.start.cmp(&b.start))
+                } else {
+                    a.start.cmp(&b.start)
+                }
+            })
+        });
         found
     }
 

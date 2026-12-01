@@ -365,11 +365,56 @@ impl Book {
     ) -> Vec<Occ> {
         let mut out = Vec::new();
         for series in self.series.values() {
-            expand_series(calendar, series, zones, from, to, &mut out);
+            expand_series(calendar, series, zones, from, to, SERIES_LIMIT, &mut out);
+        }
+        out
+    }
+
+    /// Every occurrence of every series one of whose components `wanted`
+    /// takes, from its first on: what a search looks through. A series that
+    /// ends is read to its end; one that repeats for ever stops at
+    /// `horizon`, or two years after it begins if that is later.
+    pub(crate) fn search(
+        &self,
+        calendar: &str,
+        zones: &mut Zones,
+        wanted: &dyn Fn(&Comp) -> bool,
+        horizon: i64,
+    ) -> Vec<Occ> {
+        let mut out = Vec::new();
+        for series in self.series.values() {
+            let comps = || series.master.iter().chain(series.changed.iter());
+            if !comps().any(|c| wanted(c)) {
+                continue;
+            }
+            let Some(first) = comps()
+                .filter_map(|c| c.anchor().cloned())
+                .map(|a| zones.unix(&a))
+                .min()
+            else {
+                continue;
+            };
+            let endless = series
+                .master
+                .as_ref()
+                .and_then(|m| m.rrule.as_ref())
+                .is_some_and(|r| r.count.is_none() && r.until.is_none());
+            let to = if endless {
+                horizon.max(first + 2 * 365 * 86_400)
+            } else {
+                SEARCH_END
+            };
+            // The recurrence walk's own guards still stop a rule that
+            // repeats every second; nothing else is cut.
+            expand_series(calendar, series, zones, first - 86_400, to, usize::MAX, &mut out);
         }
         out
     }
 }
+
+/// Where a search stops reading a series that ends: 1 January 9000 UTC,
+/// past any real UNTIL and inside what GLib's dates can hold.
+const SEARCH_END: i64 = 221_845_392_000;
 
 /// The occurrences of one series in `[from, to)`.
 fn expand_series(
@@ -378,6 +423,7 @@ fn expand_series(
     zones: &mut Zones,
     from: i64,
     to: i64,
+    limit: usize,
     out: &mut Vec<Occ>,
 ) {
     // The changed occurrences stand in for the ones they replace, wherever
@@ -427,7 +473,7 @@ fn expand_series(
         };
         match &master.rrule {
             Some(rule) => {
-                recur::expand(rule, start.wall(), from_wall, to_wall, &to_utc, SERIES_LIMIT)
+                recur::expand(rule, start.wall(), from_wall, to_wall, &to_utc, limit)
             }
             None => vec![start.wall()],
         }
@@ -608,5 +654,32 @@ mod tests {
         let occ = b.occurrences("c", &mut z, day(2026, 11, 1), day(2026, 11, 30));
         assert_eq!(occ[0].first_day, occ[0].last_day);
         assert!(!occ[0].in_day_row());
+    }
+
+    #[test]
+    fn a_search_reads_every_year_and_every_repeat() {
+        let (b, mut z) = book(
+            "BEGIN:VCALENDAR\n\
+             BEGIN:VEVENT\nUID:old\nSUMMARY:Dentist\nDTSTART:19990301T090000Z\nDTEND:19990301T100000Z\nEND:VEVENT\n\
+             BEGIN:VEVENT\nUID:far\nSUMMARY:Dentist\nDTSTART:20400301T090000Z\nDTEND:20400301T100000Z\nEND:VEVENT\n\
+             BEGIN:VEVENT\nUID:daily\nSUMMARY:Standup\nDTSTART:20100104T090000Z\nDTEND:20100104T091500Z\n\
+             RRULE:FREQ=DAILY;UNTIL=20201231T235959Z\nEND:VEVENT\n\
+             BEGIN:VEVENT\nUID:yearly\nSUMMARY:Birthday\nDTSTART;VALUE=DATE:19800510\nRRULE:FREQ=YEARLY\nEND:VEVENT\n\
+             BEGIN:VEVENT\nUID:other\nSUMMARY:Lunch\nDTSTART:20261102T120000Z\nEND:VEVENT\n\
+             END:VCALENDAR\n",
+        );
+        let horizon = day(2028, 1, 1);
+        let find = |b: &Book, z: &mut Zones, word: &str| {
+            b.search("c", z, &|c: &Comp| c.summary.contains(word), horizon)
+        };
+        assert_eq!(find(&b, &mut z, "Dentist").len(), 2);
+        // Past the 2,000 a view reads at most of one series.
+        let standups = find(&b, &mut z, "Standup").len();
+        assert_eq!(standups, 4015);
+        // Every year since it began, up to the horizon.
+        let birthdays = find(&b, &mut z, "Birthday");
+        assert_eq!(birthdays.first().map(|o| o.first_day.year()), Some(1980));
+        assert_eq!(birthdays.len(), 2027 - 1980 + 1);
+        assert!(find(&b, &mut z, "Nothing").is_empty());
     }
 }

@@ -2,6 +2,7 @@
 //! shows search results, and one day's events for the month view's
 //! "N more".
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -19,7 +20,14 @@ pub(crate) struct Agenda {
     ctx: Shared,
     /// Narrow: the day panel's list, its times one column of start times.
     compact: bool,
+    /// Bumped each time the list is refilled, so a search's rows still
+    /// being added stop when the next search or view takes the list.
+    fill: Rc<Cell<u64>>,
 }
+
+/// Search rows added at a time: a search that finds thousands keeps the
+/// window answering while the rest come in.
+const BATCH: usize = 150;
 
 impl Agenda {
     pub(crate) fn new(ctx: Shared) -> Agenda {
@@ -59,6 +67,15 @@ impl Agenda {
             empty,
             ctx,
             compact,
+            fill: Rc::new(Cell::new(0)),
+        }
+    }
+
+    /// Empty the list, and stop any search rows still being added.
+    fn clear(&self) {
+        self.fill.set(self.fill.get() + 1);
+        while let Some(row) = self.list.first_child() {
+            self.list.remove(&row);
         }
     }
 
@@ -66,9 +83,7 @@ impl Agenda {
     /// event over several days is listed on each day it takes, up to
     /// `days` days.
     pub(crate) fn set(&self, occs: &[Occ], from: NaiveDate, days: i64, empty: (&str, &str)) {
-        while let Some(row) = self.list.first_child() {
-            self.list.remove(&row);
-        }
+        self.clear();
         let mut any = false;
         for i in 0..days {
             let day = from + Duration::days(i);
@@ -92,23 +107,43 @@ impl Agenda {
             .set_visible_child_name(if any { "list" } else { "empty" });
     }
 
-    /// Search results: each occurrence once, under its own day.
-    pub(crate) fn results(&self, occs: &[Occ]) {
-        while let Some(row) = self.list.first_child() {
-            self.list.remove(&row);
-        }
-        let mut last: Option<NaiveDate> = None;
-        for o in occs {
-            if last != Some(o.first_day) {
-                self.list.append(&day_heading(o.first_day));
-                last = Some(o.first_day);
-            }
-            self.list.append(&event_row(&self.ctx, o, None, self.compact));
-        }
+    /// Search results, in the order given: each occurrence once, under its
+    /// own day. The first rows show at once and the rest follow in batches.
+    pub(crate) fn results(&self, occs: Rc<Vec<Occ>>) {
+        self.clear();
+        let fill = self.fill.get();
         self.empty.set_title(&i18n("No Events Found"));
         self.empty.set_description(Some(&i18n("Try other words.")));
         self.root
             .set_visible_child_name(if occs.is_empty() { "empty" } else { "list" });
+        let this = self.clone();
+        let mut next = 0;
+        let mut last: Option<NaiveDate> = None;
+        // Whether rows are left to add.
+        let mut add = move || {
+            if this.fill.get() != fill {
+                return false;
+            }
+            let end = (next + BATCH).min(occs.len());
+            for o in &occs[next..end] {
+                if last != Some(o.first_day) {
+                    this.list.append(&day_heading(o.first_day));
+                    last = Some(o.first_day);
+                }
+                this.list.append(&event_row(&this.ctx, o, None, this.compact));
+            }
+            next = end;
+            next < occs.len()
+        };
+        if add() {
+            gtk::glib::idle_add_local(move || {
+                if add() {
+                    gtk::glib::ControlFlow::Continue
+                } else {
+                    gtk::glib::ControlFlow::Break
+                }
+            });
+        }
     }
 }
 
