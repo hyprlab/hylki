@@ -1126,6 +1126,9 @@ pub(crate) enum AppMsg {
     OpenMessageFile(std::path::PathBuf),
     /// Choose a message file to read (#398).
     PickMessageFile,
+    /// Save the message or conversation open in the reader as a file
+    /// (#398), from the command palette.
+    SaveAsFileCurrent,
     /// A `mid:` link (RFC 2392) from anywhere on the system (#130): open the
     /// message with that Message-ID.
     OpenMid(String),

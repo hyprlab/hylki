@@ -286,6 +286,9 @@ impl AppModel {
             add(i18n("View Source"), &action, "Ctrl+U", || {
                 AppMsg::ViewSource
             });
+            add(i18n("Save as File…"), &action, "", || {
+                AppMsg::SaveAsFileCurrent
+            });
             add(i18n("Print Message…"), &action, "Ctrl+P", || AppMsg::PrintMessage);
             add(i18n("Print Preview"), &action, "Ctrl+Shift+P", || {
                 AppMsg::PrintPreview

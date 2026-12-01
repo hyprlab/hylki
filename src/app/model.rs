@@ -316,8 +316,10 @@ pub(crate) struct AppModel {
     /// while its window is open: Save as File, View Source and Copy To
     /// have no server to ask (#398).
     pub(super) file_raws: HashMap<(u32, u32), Vec<u8>>,
-    /// The `ExportRaw` tokens of Save as File, with the name to offer.
-    pub(super) pending_saves: HashMap<u64, String>,
+    /// Saves as File waiting on their messages, by their first `ExportRaw`
+    /// token, and every token of theirs to that one (#398).
+    pub(super) pending_saves: HashMap<u64, super::save_file::PendingSave>,
+    pub(super) save_tokens: HashMap<u64, u64>,
     /// How the moves to other accounts under way are going, for the status
     /// line and the one report at the end.
     pub(super) transfer_tally: TransferTally,

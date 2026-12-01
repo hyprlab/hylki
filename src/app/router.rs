@@ -341,6 +341,7 @@ impl AppModel {
             | AppMsg::WantIdentities(..)) => self.on_settings_window(msg, sender),
             msg @ (AppMsg::OpenMessageFile(..)
             | AppMsg::PickMessageFile
+            | AppMsg::SaveAsFileCurrent
             | AppMsg::OpenMid(..)
             | AppMsg::MidLocated { .. }) => self.on_uri_queue(msg, sender),
             msg @ (AppMsg::FindTags

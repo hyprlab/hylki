@@ -2526,7 +2526,11 @@ read; the window stays open.
 
 **Save as File…**, under **More** in a message's right-click menu in the list
 or on its card, saves the message whole, as the server keeps it, under its subject with
-`.eml` on the end. In a message window, the same menu also has **Copy To…**.
+`.eml` on the end. On a conversation's row it saves every message of the
+conversation, oldest first, as one `.mbox` file, which On This Computer
+imports again (see [Importing from another program](#importing-from-another-program)). The command palette's **Save as
+File…** saves the message or conversation open in the reader. In a message
+window, the same menu also has **Copy To…**.
 
 A `.msg` keeps the headers the mail server sent when Outlook has them, and
 otherwise its sender, recipients, subject and date are read from the file.

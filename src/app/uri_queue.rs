@@ -370,6 +370,7 @@ impl AppModel {
         match msg {
             AppMsg::OpenMessageFile(path) => self.open_message_file(&path, &sender),
             AppMsg::PickMessageFile => self.pick_message_file(&sender),
+            AppMsg::SaveAsFileCurrent => self.save_open_as_file(),
 
             AppMsg::OpenMid(uri) => self.open_mid(uri, sender),
 

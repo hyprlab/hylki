@@ -124,6 +124,14 @@
   closed they are let go of with the glyphs they drew, which with a color
   emoji font such as Noto Color Emoji came to 200 to 600 MB.
 
+- **Fixed: Save as File on a conversation saved one of its messages**
+  (#398). A conversation's row in the list saved its first message alone.
+  It now saves every message of the conversation, oldest first, as one mbox
+  file, which **Settings → Accounts → On This Computer → Import** reads
+  back. The
+  command palette has **Save as File…** too, for the message or
+  conversation open in the reader.
+
 - **Fixed: a forward started from the account's address** (#157). Mail
   sent to one of the account's aliases is now forwarded from that alias,
   as a reply to it is answered from it.

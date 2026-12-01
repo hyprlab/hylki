@@ -648,12 +648,7 @@ impl AppModel {
                 if self.keep_fetched_draft(token, &raw) {
                     return;
                 }
-                if let Some(name) = self.pending_saves.remove(&token) {
-                    match raw {
-                        Ok(raw) => self.save_message_file(name, raw, None),
-                        Err(e) => self
-                            .notice_error(i18n_f("Could not save the message: {e}", &[("e", &e)])),
-                    }
+                if self.take_saved_raw(token, &raw) {
                     return;
                 }
                 if self.pending_draft_token == Some(token) {
