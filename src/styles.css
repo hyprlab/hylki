@@ -219,12 +219,16 @@ headerbar.rail-header {
   background-color: transparent;
   background-image: none;
 }
-/* The name beside a strip item under the pointer (see hover_label). */
-/* Squarer than a menu, and outlined, the arrow with it. */
+/* The name beside a strip item under the pointer: hover_label draws
+   the bubble and its arrow itself, and the popover only carries it. */
 .rail-hover-label > contents {
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid alpha(currentColor, 0.15);
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.rail-hover-shape {
+  color: @popover_bg_color;
 }
 .rail-edge-marker {
   min-width: 4px;

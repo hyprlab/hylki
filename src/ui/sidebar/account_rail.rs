@@ -493,9 +493,11 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     row.update_property(&[gtk::accessible::Property::Label(tip)]);
     let mut lines = tip.lines();
     let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    // The popover stands at least as tall as its arrow needs: a single
-    // line sits in the middle of that, not at the top.
     body.set_valign(gtk::Align::Center);
+    body.set_margin_start(LABEL_ARROW_DEPTH as i32 + 10);
+    body.set_margin_end(10);
+    body.set_margin_top(6);
+    body.set_margin_bottom(6);
     if let Some(name) = lines.next() {
         let label = gtk::Label::new(Some(name));
         // Bold, at the size of the address under it.
@@ -510,9 +512,19 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
         label.set_halign(gtk::Align::Start);
         body.append(&label);
     }
+    // GTK's own arrow has a fixed size, larger than this wants: the bubble
+    // and a smaller arrow are drawn as one shape behind the text.
+    let shape = gtk::DrawingArea::new();
+    shape.add_css_class("rail-hover-shape");
+    shape.set_draw_func(draw_hover_shape);
+    let content = gtk::Overlay::new();
+    content.set_child(Some(&shape));
+    content.add_overlay(&body);
+    content.set_measure_overlay(&body, true);
     let pop = gtk::Popover::new();
     pop.add_css_class("rail-hover-label");
-    pop.set_child(Some(&body));
+    pop.set_has_arrow(false);
+    pop.set_child(Some(&content));
     pop.set_position(gtk::PositionType::Right);
     // Shown and hidden by the pointer alone: it takes no grab, no focus
     // and no clicks, so the strip under it works as ever.
@@ -522,7 +534,15 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     pop.set_parent(row);
     let motion = gtk::EventControllerMotion::new();
     let p = pop.clone();
-    motion.connect_enter(move |_, _, _| p.popup());
+    let r = row.downgrade();
+    motion.connect_enter(move |_, _, _| {
+        // At the circle or icon itself, not the row's far edge: the arrow
+        // all but touches it.
+        if let Some(row) = r.upgrade() {
+            p.set_pointing_to(item_bounds(&row).as_ref());
+        }
+        p.popup();
+    });
     let p = pop.clone();
     motion.connect_leave(move |_| p.popdown());
     row.add_controller(motion);
@@ -531,4 +551,65 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     let p = pop.clone();
     row.connect_unmap(move |_| p.popdown());
     row.connect_destroy(move |_| pop.unparent());
+}
+
+/// How far the hover label's arrow reaches out of it, and how tall it is
+/// where it meets it.
+const LABEL_ARROW_DEPTH: f64 = 7.0;
+const LABEL_ARROW_HEIGHT: f64 = 14.0;
+
+/// The hover label's bubble and arrow, one outline: filled in the popover
+/// ground (the shape's own CSS color) and edged in the popover's text color,
+/// faint, as a popover's border is.
+fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h: i32) {
+    use std::f64::consts::{FRAC_PI_2, PI};
+    let (w, h) = (f64::from(w), f64::from(h));
+    // Half a pixel in, so the 1px edge falls on whole pixels.
+    let (left, top, right, bottom) = (LABEL_ARROW_DEPTH + 0.5, 0.5, w - 0.5, h - 0.5);
+    let r = 6.0_f64.min((bottom - top) / 2.0);
+    let mid = h / 2.0;
+    let half = LABEL_ARROW_HEIGHT / 2.0;
+    cr.new_path();
+    cr.move_to(left, mid - half);
+    cr.line_to(0.5, mid);
+    cr.line_to(left, mid + half);
+    cr.arc_negative(left + r, bottom - r, r, PI, FRAC_PI_2);
+    cr.arc_negative(right - r, bottom - r, r, FRAC_PI_2, 0.0);
+    cr.arc_negative(right - r, top + r, r, 0.0, -FRAC_PI_2);
+    cr.arc_negative(left + r, top + r, r, -FRAC_PI_2, -PI);
+    cr.close_path();
+    let fill = area.color();
+    cr.set_source_rgba(
+        f64::from(fill.red()),
+        f64::from(fill.green()),
+        f64::from(fill.blue()),
+        f64::from(fill.alpha()),
+    );
+    let _ = cr.fill_preserve();
+    let edge = area
+        .ancestor(gtk::Popover::static_type())
+        .map_or_else(|| area.color(), |p| p.color());
+    cr.set_source_rgba(
+        f64::from(edge.red()),
+        f64::from(edge.green()),
+        f64::from(edge.blue()),
+        f64::from(edge.alpha()) * 0.15,
+    );
+    cr.set_line_width(1.0);
+    let _ = cr.stroke();
+}
+
+/// Where a strip item's circle or icon lies in its row, give or take a
+/// pixel: the child the edge marker's overlay holds.
+fn item_bounds(row: &gtk::ListBoxRow) -> Option<gtk::gdk::Rectangle> {
+    let overlay = row.child().and_downcast::<gtk::Overlay>()?;
+    let item = overlay.child()?;
+    let b = item.compute_bounds(row)?;
+    let gap = 2.0;
+    Some(gtk::gdk::Rectangle::new(
+        (b.x() - gap) as i32,
+        b.y() as i32,
+        (b.width() + 2.0 * gap).ceil() as i32,
+        b.height().ceil() as i32,
+    ))
 }
