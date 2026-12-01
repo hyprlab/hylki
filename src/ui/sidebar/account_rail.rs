@@ -606,7 +606,7 @@ fn item_bounds(row: &gtk::ListBoxRow) -> Option<gtk::gdk::Rectangle> {
     let overlay = row.child().and_downcast::<gtk::Overlay>()?;
     let item = overlay.child()?;
     let b = item.compute_bounds(row)?;
-    let gap = 6.0;
+    let gap = 5.0;
     Some(gtk::gdk::Rectangle::new(
         (b.x() - gap) as i32,
         b.y() as i32,
