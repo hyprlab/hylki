@@ -284,9 +284,9 @@ impl AppModel {
             .modal(false)
             .title(format!("{} {}", i18n("About"), crate::APP_NAME).as_str())
             .default_width(460)
-            // Remembered vertical size (tall by default) — resizing sticks
-            // across restarts via the save on close below.
-            .default_height(config::load_about_height())
+            // The height is set once the page is built (see
+            // `about_height`); a taller size the user gives it sticks across
+            // restarts via the save on close below.
             .build();
         win.connect_close_request(|w| {
             config::save_about_height(w.height());
@@ -332,6 +332,7 @@ impl AppModel {
         nav.add(&credits_page());
 
         win.set_content(Some(&nav));
+        win.set_default_size(460, self.about_height(&main_header, &clamp));
         win.present();
 
         // Screenshot hook: HYLKI_SHOWCASE_SCROLL runs the page down by that
@@ -346,6 +347,22 @@ impl AppModel {
                 vadj.set_value(vadj.lower() + (vadj.upper() - vadj.page_size()) * frac);
             });
         }
+    }
+
+    /// The About window's height: tall enough for the whole page without a
+    /// scroll bar, or the user's own taller size, but never past the
+    /// screen, where the page scrolls after all.
+    fn about_height(&self, header: &adw::HeaderBar, page: &adw::Clamp) -> i32 {
+        let header = header.measure(gtk::Orientation::Vertical, 460).1;
+        let page = page.measure(gtk::Orientation::Vertical, 460).1;
+        let screen = self
+            .window
+            .surface()
+            .and_then(|surface| surface.display().monitor_at_surface(&surface))
+            .map_or(i32::MAX, |monitor| monitor.geometry().height() - 48);
+        config::load_about_height()
+            .max(header + page)
+            .min(screen)
     }
 
     /// The messages the router sends here (see `AppModel::route`).
