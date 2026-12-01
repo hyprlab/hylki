@@ -152,6 +152,9 @@
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 
+- **Changed: the reader cuts from one message to the next** in place of
+  an 80ms fade.
+
 - **New: a touch held on anything with a right-click menu opens it**, as
   it already did on a message in the list (#728): folders, accounts and the
   unified rows in the sidebar, Favorites, contacts and address books,
