@@ -496,12 +496,6 @@ impl EditorForm {
                         add_suffix = &gtk::MenuButton {
                             set_valign: gtk::Align::Center,
                             set_label: &i18n("Choose…"),
-                            #[wrap(Some)]
-                            set_popover = &gtk::EmojiChooser {
-                                connect_emoji_picked[sender] => move |_, text| {
-                                    sender.input_sender().emit(AccountsInput::SetEmoji(text.to_string()));
-                                },
-                            },
                         },
                         #[name = "emoji_clear_btn"]
                         add_suffix = &gtk::Button {
@@ -874,6 +868,13 @@ impl EditorForm {
                 },
             }
         }
+        // Made when first opened, not with the form: a chooser draws every
+        // emoji there is, and held about 190 MB from the moment the Settings
+        // window was built, whether or not anyone opened it.
+        let emoji_sender = sender.input_sender().clone();
+        crate::ui::emoji::lazy_button(&emoji_btn, move |emoji| {
+            emoji_sender.emit(AccountsInput::SetEmoji(emoji.to_string()));
+        });
         Self {
             page,
             provider_mark,

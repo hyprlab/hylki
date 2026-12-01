@@ -112,6 +112,13 @@
   Trash, and a message leaves the server when Trash or Junk is emptied or it
   is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
 
+- **Fixed: Hylki held about 200 MB for an emoji chooser nobody opened.**
+  Settings was built at startup with the account editor's emoji chooser in
+  it, and a chooser draws every emoji there is when it is made. Choosers
+  are now made when first opened, and five minutes after the last one
+  closed they are let go of with the glyphs they drew, which with a color
+  emoji font such as Noto Color Emoji came to 200 to 600 MB.
+
 - **Fixed: a reply edited in the Outbox went out as a new conversation**
   (#741). Opening a queued message from the Outbox dropped its In-Reply-To
   and References headers, so the edited reply was not threaded under the

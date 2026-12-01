@@ -36,6 +36,7 @@ impl AppModel {
         probes::probe_inbox(sender);
         self.probe_list_search();
         probes::probe_notify(sender);
+        probes::probe_emoji();
     }
 
     /// Screenshot showcase (HYLKI_DEMO + HYLKI_SHOWCASE=/path.png): stage

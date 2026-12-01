@@ -13,6 +13,11 @@
 //!
 //! Multi-line text views place their own at the cursor already, and the
 //! composer's body has its own (`rich_editor`, #348).
+//!
+//! However they were made, choosers are let go of a while after the last
+//! one closed: see [`release`].
+
+mod release;
 
 use gtk::glib;
 use gtk::prelude::*;
@@ -24,6 +29,7 @@ const KEY: &std::ffi::CStr = c"gtk-emoji-chooser";
 /// to come. Not every window is the application's (Settings is not), so
 /// this goes by GTK's list of all of them.
 pub(crate) fn follow_all() {
+    release::install();
     let windows = gtk::Window::toplevels();
     let each = |model: &gtk::gio::ListModel, from: u32, count: u32| {
         for i in from..from + count {
@@ -119,10 +125,10 @@ fn ready(text: &gtk::Text) {
     )));
 }
 
-/// The chooser on `text`, whoever made it.
-fn stored(text: &gtk::Text) -> Option<gtk::EmojiChooser> {
+/// The chooser stored on a text field or text view, whoever made it.
+fn stored(owner: &impl IsA<glib::Object>) -> Option<gtk::EmojiChooser> {
     use glib::translate::{FromGlibPtrNone, ToGlibPtr};
-    let obj: *mut glib::gobject_ffi::GObject = text.upcast_ref::<glib::Object>().to_glib_none().0;
+    let obj: *mut glib::gobject_ffi::GObject = owner.upcast_ref::<glib::Object>().to_glib_none().0;
     let ptr = unsafe { glib::gobject_ffi::g_object_get_data(obj, KEY.as_ptr()) };
     if ptr.is_null() {
         return None;
@@ -151,4 +157,34 @@ fn make(text: &gtk::Text) -> gtk::EmojiChooser {
         text.set_position(pos);
     });
     chooser
+}
+
+/// Build `text`'s chooser without showing it, as the account form used to
+/// at startup, for the memory probe: opening one from a timer is not
+/// possible on Wayland, where a popup answers to a key press or click.
+pub(crate) fn build_on(text: &gtk::Text) {
+    ready(text);
+}
+
+/// Start the wait after which unused choosers are let go of, as a chooser
+/// closing does, for the memory probe.
+pub(crate) fn release_later() {
+    release::schedule();
+}
+
+/// Give `button` an emoji chooser made only when it is opened, so that one
+/// nobody opens costs nothing, and that [`release`] may take back once it
+/// has gone unused. `on_pick` gets the emoji chosen.
+pub(crate) fn lazy_button(button: &gtk::MenuButton, on_pick: impl Fn(&str) + 'static) {
+    let on_pick = std::rc::Rc::new(on_pick);
+    button.set_create_popup_func(move |btn| {
+        if btn.popover().is_some() {
+            return;
+        }
+        let chooser = gtk::EmojiChooser::new();
+        let on_pick = on_pick.clone();
+        chooser.connect_emoji_picked(move |_, emoji| on_pick(emoji));
+        btn.set_popover(Some(&chooser));
+    });
+    unsafe { button.set_data(release::LAZY, true) };
 }
