@@ -579,5 +579,6 @@ fn add_open_and_menu(
             );
         });
     }
+    crate::ui::context_menu::hold_for_menu(chip, &right);
     chip.add_controller(right);
 }

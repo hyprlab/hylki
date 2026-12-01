@@ -210,6 +210,7 @@ pub(super) fn add_item_gestures(
     right.connect_pressed(move |_, _, x, y| {
         s.input(GalleryInput::ContextMenu { index, x, y });
     });
+    crate::ui::context_menu::hold_for_menu(widget, &right);
     widget.add_controller(right);
 
     let dbl = gtk::GestureClick::new();

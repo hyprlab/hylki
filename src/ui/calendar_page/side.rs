@@ -390,8 +390,8 @@ impl Side {
             lock.set_margin_end(4);
             row.append(&lock);
         }
-        // The menu is a right click away, or a touch held on the row, a
-        // phone's right click (#728): no button of its own on every row.
+        // The menu is a right click away, or a touch held on the row: no
+        // button of its own on every row.
         let menu = gtk::GestureClick::new();
         menu.set_button(3);
         let (info, on) = (c.clone(), self.on.clone());
@@ -400,20 +400,8 @@ impl Side {
                 calendar_menu(&w, x, y, &info, on.clone());
             }
         });
+        crate::ui::context_menu::hold_for_menu(&row, &menu);
         row.add_controller(menu);
-        // In the capture phase, so claiming it keeps the check from
-        // toggling on the release.
-        let hold = gtk::GestureLongPress::new();
-        hold.set_touch_only(true);
-        hold.set_propagation_phase(gtk::PropagationPhase::Capture);
-        let (info, on) = (c.clone(), self.on.clone());
-        hold.connect_pressed(move |g, x, y| {
-            g.set_state(gtk::EventSequenceState::Claimed);
-            if let Some(w) = g.widget() {
-                calendar_menu(&w, x, y, &info, on.clone());
-            }
-        });
-        row.add_controller(hold);
         row
     }
 }

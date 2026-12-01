@@ -480,6 +480,7 @@ fn menu_on(row: &gtk::ListBoxRow, sections: impl Fn() -> Vec<Vec<MenuEntry>> + '
             show_context_menu(&widget, x, y, sections());
         }
     });
+    crate::ui::context_menu::hold_for_menu(row, &click);
     row.add_controller(click);
 }
 

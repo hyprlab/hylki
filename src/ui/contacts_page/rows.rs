@@ -389,6 +389,7 @@ pub(super) fn row_factory(
                     y: at.y().into(),
                 });
             });
+            crate::ui::context_menu::hold_for_menu(&row.root, &right_click);
             row.root.add_controller(right_click);
             // Dragged to a book or group in the sidebar: this contact, or
             // every contact selected with it.

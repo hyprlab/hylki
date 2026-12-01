@@ -233,6 +233,7 @@ pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: b
             anchor: Anchor::new(&w, x, y, 1.0, 1.0),
         });
     });
+    crate::ui::context_menu::hold_for_menu(&row, &menu);
     row.add_controller(menu);
     row
 }

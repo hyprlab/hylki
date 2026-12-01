@@ -207,6 +207,7 @@ pub(super) fn attach_tag_context_menu(
             );
         }
     });
+    crate::ui::context_menu::hold_for_menu(list, &click);
     list.add_controller(click);
 }
 
@@ -250,6 +251,7 @@ pub(super) fn attach_folder_context_menu(
             show_sidebar_menu(&list_w, x, y, items, &cs);
         }
     });
+    crate::ui::context_menu::hold_for_menu(list, &click);
     list.add_controller(click);
 }
 

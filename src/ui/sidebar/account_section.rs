@@ -315,7 +315,8 @@ impl Sidebar {
             press.connect_cancel(move |_, _| armed.set(false));
             header.add_controller(press);
         }
-        attach_account_menu(&header, section, sender);
+        // The rail's avatar folds on a hold already (above).
+        attach_account_menu(&header, section, !self.collapsed, sender);
         attach_drop_hover(&header, id, sender);
         // The first account sits 10px further below the unified block
         // above it (when there is one), so the two read as separate
@@ -356,7 +357,7 @@ impl Sidebar {
             vbox.append(&email);
         }
         header.set_child(Some(&vbox));
-        attach_account_menu(&header, section, sender);
+        attach_account_menu(&header, section, true, sender);
         attach_drop_hover(&header, section.account.id, sender);
         let chevron = gtk::Image::from_icon_name(chevron_icon(true));
         (header, chevron, false)
@@ -644,6 +645,7 @@ impl Sidebar {
                     folder_sort_menu(&section_c, &cs),
                 );
             });
+            crate::ui::context_menu::hold_for_menu(&folders_toggle, &click);
             folders_toggle.add_controller(click);
             // Dropping a folder on the section header moves it to the
             // account's top level ("" — resolved to the namespace root).
@@ -853,6 +855,7 @@ pub(super) fn account_circle(section: &SectionData, name_str: &str, size: i32) -
 fn attach_account_menu(
     header: &gtk::Button,
     section: &SectionData,
+    hold: bool,
     sender: &ComponentSender<Sidebar>,
 ) {
     let id = section.account.id;
@@ -907,6 +910,9 @@ fn attach_account_menu(
         items.push((i18n_noop("Remove Account…"), CtxAction::RemoveAccount(id)));
         show_sidebar_menu(&header_w, x, y, items, &cs);
     });
+    if hold {
+        crate::ui::context_menu::hold_for_menu(header, &click);
+    }
     header.add_controller(click);
 }
 

@@ -167,6 +167,27 @@ impl MenuEntry {
     }
 }
 
+/// A touch held on `widget` opens what `click`, its right-click gesture,
+/// opens: a touchscreen has no second button (#728). The hold replays the
+/// gesture's own `pressed` handler at the finger, so each menu keeps one
+/// piece of code for both. In the capture phase, where a button takes its
+/// click, and claimed there, the hold keeps the release from also counting
+/// as a tap on the row or button under it. Call it before `click` is handed
+/// to the widget.
+pub(crate) fn hold_for_menu(widget: &impl IsA<gtk::Widget>, click: &gtk::GestureClick) {
+    let hold = gtk::GestureLongPress::new();
+    hold.set_touch_only(true);
+    hold.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let click = click.downgrade();
+    hold.connect_pressed(move |g, x, y| {
+        g.set_state(gtk::EventSequenceState::Claimed);
+        if let Some(click) = click.upgrade() {
+            click.emit_by_name::<()>("pressed", &[&1i32, &x, &y]);
+        }
+    });
+    widget.add_controller(hold);
+}
+
 /// Build and pop up a HIG-style context menu anchored at `(x, y)` in
 /// `parent`'s own coordinate space (typically the exact widget the
 /// right-click landed on, so no coordinate translation is needed). `sections`

@@ -94,6 +94,7 @@ pub(super) fn add_toolbar_end_buttons(
             g.set_state(gtk::EventSequenceState::Claimed);
             let _ = s.send(ComposeInput::SignatureMenu);
         });
+        crate::ui::context_menu::hold_for_menu(&signature_btn, &right);
         signature_btn.add_controller(right);
     }
     // Mail merge fields (#447), at the caret: in every format, since a

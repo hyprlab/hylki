@@ -505,6 +505,7 @@ impl Sidebar {
                 };
                 compose_menu(&widget, x, y);
             });
+            crate::ui::context_menu::hold_for_menu(&row, &right_click);
             row.add_controller(right_click);
             list.append(&row);
             let s = sender.clone();
@@ -616,6 +617,7 @@ impl Sidebar {
                         .icon("adw-external-link-symbolic")]],
                     );
                 });
+                crate::ui::context_menu::hold_for_menu(&row, &right_click);
                 row.add_controller(right_click);
                 // Clicked again while Contacts is open: every contact.
                 let again = gtk::GestureClick::new();

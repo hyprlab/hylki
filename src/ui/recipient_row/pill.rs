@@ -201,6 +201,7 @@ impl RecipientRow {
             pill.grab_focus();
             row.pill_menu(&pill, x, y);
         });
+        crate::ui::context_menu::hold_for_menu(pill, &menu);
         pill.add_controller(menu);
 
         let keys = gtk::EventControllerKey::new();

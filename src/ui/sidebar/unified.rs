@@ -207,6 +207,10 @@ impl Sidebar {
                     &cs,
                 );
             });
+            // Collapsed, a hold folds the list instead (below).
+            if !self.collapsed {
+                crate::ui::context_menu::hold_for_menu(&list, &click);
+            }
             list.add_controller(click);
         } else if let UnifiedRow::Kind(kind @ (FolderKind::Trash | FolderKind::Junk)) = row_kind {
             // Right-click the merged Trash or Junk: empty every account's
@@ -223,6 +227,10 @@ impl Sidebar {
             click.connect_pressed(move |_, _, x, y| {
                 show_sidebar_menu(&list_w, x, y, vec![(label, CtxAction::EmptyAll(kind))], &cs);
             });
+            // Collapsed, a hold folds the list instead (below).
+            if !self.collapsed {
+                crate::ui::context_menu::hold_for_menu(&list, &click);
+            }
             list.add_controller(click);
         } else if row_kind == UnifiedRow::Smart {
             let click = gtk::GestureClick::new();
@@ -238,6 +246,10 @@ impl Sidebar {
                     &cs,
                 );
             });
+            // Collapsed, a hold folds the list instead (below).
+            if !self.collapsed {
+                crate::ui::context_menu::hold_for_menu(&list, &click);
+            }
             list.add_controller(click);
         }
         parent.append(&list);
@@ -617,6 +629,7 @@ impl Sidebar {
                 show_sidebar_menu(&sub_w, x, y, items, &cs);
             }
         });
+        crate::ui::context_menu::hold_for_menu(sub, &click);
         sub.add_controller(click);
     }
 
@@ -704,6 +717,7 @@ impl Sidebar {
                 show_sidebar_menu(&sub_w, x, y, items, &cs);
             }
         });
+        crate::ui::context_menu::hold_for_menu(sub, &click);
         sub.add_controller(click);
     }
 
@@ -774,6 +788,7 @@ impl Sidebar {
                 show_sidebar_menu(&sub_w, x, y, items, &cs);
             }
         });
+        crate::ui::context_menu::hold_for_menu(sub, &click);
         sub.add_controller(click);
     }
 
@@ -887,6 +902,7 @@ impl Sidebar {
                 show_sidebar_menu(&sub_w, x, y, items, &cs);
             }
         });
+        crate::ui::context_menu::hold_for_menu(sub, &click);
         sub.add_controller(click);
     }
 

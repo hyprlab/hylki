@@ -688,6 +688,7 @@ impl AppModel {
             g.set_state(gtk::EventSequenceState::Claimed);
             let _ = s.send(AppMsg::ReaderToolbarMenu { x, y });
         });
+        crate::ui::context_menu::hold_for_menu(&widgets.reader_header, &click);
         widgets.reader_header.add_controller(click);
     }
 

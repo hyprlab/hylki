@@ -152,6 +152,14 @@
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 
+- **New: a touch held on anything with a right-click menu opens it**, as
+  it already did on a message in the list (#728): folders, accounts and the
+  unified rows in the sidebar, Favorites, contacts and address books,
+  calendars, events and the calendar's grid, files in the gallery, the
+  attachment drawer and the composer, recipients, and the list's column
+  headings. The card's menu in the reader is placed by where the touch
+  began.
+
 - **Changed: the collapsed account rail has no New Message button.** It is
   in the sidebar the rail floats out, and on Ctrl+N.
 
