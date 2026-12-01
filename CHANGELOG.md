@@ -124,6 +124,10 @@
   closed they are let go of with the glyphs they drew, which with a color
   emoji font such as Noto Color Emoji came to 200 to 600 MB.
 
+- **Fixed: a forward started from the account's address** (#157). Mail
+  sent to one of the account's aliases is now forwarded from that alias,
+  as a reply to it is answered from it.
+
 - **Fixed: a reply edited in the Outbox went out as a new conversation**
   (#741). Opening a queued message from the Outbox dropped its In-Reply-To
   and References headers, so the edited reply was not threaded under the

@@ -202,6 +202,8 @@ pub(super) fn forward_prefill(m: &Message) -> ComposePrefill {
         body_html,
         original: Original::of(&m.body),
         forwards: m.message_id.clone(),
+        // Mail to an alias goes on from that alias, as a reply does (#157).
+        reply_addressed_to: format!("{}, {}", m.to, m.cc),
         ..Default::default()
     }
 }
@@ -397,6 +399,17 @@ mod tests {
     }
 
     /// Without a Reply-To the sender's own address is still the reply target.
+    #[test]
+    fn a_forward_goes_from_the_address_it_came_to() {
+        let mut m = msg(1, 1, 10);
+        m.to = "Me <alias@example.com>".into();
+        m.cc = "team@example.com".into();
+        let prefill = forward_prefill(&m);
+        assert!(prefill.reply_addressed_to.contains("alias@example.com"));
+        assert!(prefill.reply_addressed_to.contains("team@example.com"));
+        assert!(prefill.to.is_empty() && prefill.in_reply_to.is_empty());
+    }
+
     #[test]
     fn reply_falls_back_to_the_sender() {
         let mut m = msg(1, 1, 10);

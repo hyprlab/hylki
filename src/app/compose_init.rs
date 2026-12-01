@@ -164,8 +164,9 @@ fn account_identities(
     identities
 }
 
-/// Default identity: for a reply, whichever of the account's addresses
-/// the original was sent to — mail to an alias is answered as the alias.
+/// Default identity: for a reply or a forward (#157), whichever of the
+/// account's addresses the original was sent to — mail to an alias is
+/// answered or sent on as the alias.
 /// For a new message, the default sender chosen in Settings (#157), if
 /// it is one of this account's addresses. Otherwise (and when nothing
 /// matches) the alias the account marks as its default, else the

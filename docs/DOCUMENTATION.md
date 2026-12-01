@@ -1734,7 +1734,8 @@ An alias can be the account's default From address: **Default From
 address** in the alias's settings. A new message from the account starts
 from it, and so does a reply to mail that was not sent to one of the
 account's addresses, such as a mailing list's. A reply to mail sent to an
-address still answers from that address, and **Settings → Composing → Send
+address still answers from that address, a forward of it goes on from that
+address, and **Settings → Composing → Send
 new messages from** still comes first when it names an address.
 
 Several aliases can share one address under different names, such as a

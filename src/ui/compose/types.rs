@@ -104,8 +104,9 @@ pub(crate) struct ComposePrefill {
     pub(crate) importance: crate::models::Importance,
     /// When editing a queued Outbox message, the row this replaces.
     pub(crate) outbox_origin: Option<u32>,
-    /// For a reply: the original's To+Cc, so the composer can answer from the
-    /// alias the mail was addressed to (#34). Empty otherwise.
+    /// For a reply or a forward: the original's To+Cc, so the composer
+    /// writes from the alias the mail was addressed to (#34, #157). Empty
+    /// otherwise.
     pub(crate) reply_addressed_to: String,
     /// A From of the user's own making (#347): a draft saved from an address
     /// that is no identity, or a reply to a `+tag` address. "Name <addr>"
