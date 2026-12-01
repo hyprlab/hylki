@@ -128,8 +128,15 @@ fn follow_content_floor(
             }
             // The sidebar keeps one width (the floating one's), so without
             // room for it beside the panes' floor it goes to its rail
-            // rather than squeeze them.
-            let expanded = peek.max_sidebar_width().ceil() as i32 + panes;
+            // rather than squeeze them. The mail's floor counts whatever
+            // page is up: Calendar's and Contacts' are far narrower, and
+            // following them alone docked the full sidebar in a half-screen
+            // window the moment one opened, where the mail and the gallery
+            // keep the rail and float the sidebar over the page.
+            let mail = stack
+                .child_by_name("mail")
+                .map_or(0, |m| m.measure(gtk::Orientation::Horizontal, -1).0);
+            let expanded = peek.max_sidebar_width().ceil() as i32 + panes.max(mail);
             if rail_floor.replace(expanded) != expanded {
                 rail_breakpoint.set_condition(Some(&narrower_than(expanded)));
             }

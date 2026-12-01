@@ -142,6 +142,13 @@
   (#732), `g_variant_get_variant: assertion failed`. Values from the
   settings portal are now unboxed only while they are boxed.
 
+- **Fixed: Calendar and Contacts docked the full sidebar in a narrow
+  window**, such as one tiled to half the screen, where the mail and
+  Attachments keep the rail and float the sidebar over the page. The width
+  at which the sidebar goes to its rail followed the page on show, and
+  theirs are far narrower than the mail's. It now goes by the mail's
+  whichever page is up.
+
 - **Changed: the calendar's calendars are in the sidebar beside the
   account rail.** While the calendar is open, the sidebar lists them under
   its search in place of the mail, with Show All and Add Calendar
