@@ -487,13 +487,15 @@ impl SimpleComponent for AppModel {
                                     // New Message while the sidebar is folded:
                                     // its own button is then out of reach or
                                     // gone, the account rail's strip having
-                                    // none.
+                                    // none. A sidebar floated out over the
+                                    // panes leaves the docked one folded, so
+                                    // the header holds still under it.
                                     #[name = "lh_compose"]
                                     gtk::Revealer {
                                         set_transition_type: gtk::RevealerTransitionType::SlideLeft,
                                         set_transition_duration: FOCUS_ANIM_MS,
                                         #[watch]
-                                        set_reveal_child: model.rail_active,
+                                        set_reveal_child: model.rail_active || model.sidebar_peek,
                                         gtk::Button {
                                             set_icon_name: "list-add-symbolic",
                                             set_tooltip_text: Some(i18n("New Message").as_str()),
