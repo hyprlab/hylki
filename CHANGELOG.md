@@ -112,6 +112,14 @@
   Trash, and a message leaves the server when Trash or Junk is emptied or it
   is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
 
+- **Fixed: Hylki closed when the message list changed under date headings**
+  (#449, reported by 3v1n0). Switching to a folder or All Inboxes, or a
+  rebuild after new mail, could change which heading the rows on screen
+  sat under without telling GTK until the list's length changed, and GTK
+  4.22 aborted when it walked a heading that was no longer there. The
+  list now tells GTK of each change in the order it makes them. GTK 4.24
+  did not abort.
+
 - **Fixed: the Appearance icon took 28 MB.** It carried nine full-size
   pictures left over from the tool that drew it, none of them visible,
   which GTK decoded at startup. It is now the drawing alone, and looks the

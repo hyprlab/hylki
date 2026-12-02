@@ -4,7 +4,7 @@
 //! replacing them. A hot path: the diff and the swap thresholds are tuned.
 
 use super::row::Row;
-use super::{RowData, Slot};
+use super::{DaySection, RowData, Slot};
 use adw::prelude::*;
 use gtk::glib;
 use gtk::subclass::prelude::ObjectSubclassIsExt;
@@ -114,6 +114,10 @@ mod model_imp {
         /// view's question is a short search however long the list.
         sections: RefCell<Vec<u32>>,
         sections_stale: Cell<bool>,
+        /// Rows the view is told sit under another heading than their own,
+        /// for the length of one change (`super::MessageModel::changed`):
+        /// the first row, how many, and the heading.
+        pub(super) posing: Cell<Option<(usize, usize, super::DaySection)>>,
     }
 
     impl MessageModel {
@@ -165,7 +169,16 @@ mod model_imp {
                 return (n, u32::MAX);
             }
             if self.sections_stale.replace(false) || self.sections.borrow().is_empty() {
-                *self.sections.borrow_mut() = super::section_starts(&rows);
+                *self.sections.borrow_mut() = match self.posing.get() {
+                    None => super::section_starts(&rows),
+                    Some((at, n, pose)) => super::starts_of(rows.len(), |i| {
+                        if (at..at + n).contains(&i) {
+                            pose
+                        } else {
+                            rows[i].section
+                        }
+                    }),
+                };
             }
             let starts = self.sections.borrow();
             let i = starts.partition_point(|&s| s <= position);
@@ -176,10 +189,15 @@ mod model_imp {
 
 /// The first row of each run of rows under one heading: 0 first.
 pub(crate) fn section_starts(rows: &[Rc<RowData>]) -> Vec<u32> {
+    starts_of(rows.len(), |i| rows[i].section)
+}
+
+/// `section_starts` for `n` rows whose headings `heading` gives.
+fn starts_of(n: usize, heading: impl Fn(usize) -> DaySection) -> Vec<u32> {
     let mut starts = vec![0];
-    for (i, pair) in rows.windows(2).enumerate() {
-        if pair[0].section != pair[1].section {
-            starts.push(i as u32 + 1);
+    for i in 1..n {
+        if heading(i - 1) != heading(i) {
+            starts.push(i as u32);
         }
     }
     starts
@@ -324,7 +342,13 @@ impl MessageModel {
         let old: Vec<Slot> = self.imp().rows.borrow().iter().map(|r| r.slot()).collect();
         let keys: Vec<Slot> = new.iter().map(|r| r.slot()).collect();
         let (edits, tail) = row_edits(&old, &keys);
-        if swap_wanted(&edits, old.len(), tail, new.len()) {
+        // A kept row under another heading goes by swap: changed in place
+        // between runs, it would leave the view's headings out of step when
+        // the next run's signal reached it, and changed after them it would
+        // stand among the new rows under its old heading, out of order, and
+        // two runs of one heading meeting abort GTK (#449).
+        let moves_heading = self.keeps_move_heading(&edits, &new);
+        if moves_heading || swap_wanted(&edits, old.len(), tail, new.len()) {
             self.swap(new, stale);
             return true;
         }
@@ -337,18 +361,18 @@ impl MessageModel {
         let flush = |start: usize, removed: &mut usize, added: &mut Vec<Rc<RowData>>| -> usize {
             let n = added.len();
             if *removed > 0 || n > 0 {
-                self.imp()
+                let gone: Vec<Rc<RowData>> = self
+                    .imp()
                     .rows
                     .borrow_mut()
-                    .splice(start..start + *removed, std::mem::take(added));
-                self.imp().touch();
-                self.items_changed(start as u32, *removed as u32, n as u32);
+                    .splice(start..start + *removed, std::mem::take(added))
+                    .collect();
+                self.changed(start, &gone, n);
             }
             *removed = 0;
             n
         };
         let mut in_run = false;
-        let mut moved_section = false;
         for edit in edits {
             match edit {
                 RowEdit::Keep => {
@@ -356,7 +380,7 @@ impl MessageModel {
                         pos = start + flush(start, &mut removed, &mut added);
                         in_run = false;
                     }
-                    moved_section |= self.put_row(pos, new[i].clone());
+                    self.put_row(pos, new[i].clone());
                     pos += 1;
                     i += 1;
                 }
@@ -389,8 +413,25 @@ impl MessageModel {
             .items
             .borrow_mut()
             .retain(|_, w| w.upgrade().is_some());
-        if moved_section {
-            self.resection();
+        false
+    }
+
+    /// Whether a row `edits` keeps is under another heading in `new`.
+    fn keeps_move_heading(&self, edits: &[RowEdit], new: &[Rc<RowData>]) -> bool {
+        let rows = self.imp().rows.borrow();
+        let (mut i, mut j) = (0, 0);
+        for edit in edits {
+            match edit {
+                RowEdit::Keep => {
+                    if rows[j].section != new[i].section {
+                        return true;
+                    }
+                    i += 1;
+                    j += 1;
+                }
+                RowEdit::Insert(_) => i += 1,
+                RowEdit::Remove => j += 1,
+            }
         }
         false
     }
@@ -446,15 +487,77 @@ impl MessageModel {
         }
     }
 
+    /// Tell the view that `gone` left the rows at `start` and the `added`
+    /// rows now there came in, the rows already changed.
+    /// GTK 4.22 aborts on a change that joins two runs of one heading or
+    /// parts one: it keeps the boundary it held, and a later walk over the
+    /// rows meets it (#449). So for the length of the change the rows taken
+    /// out and put in pose under the heading of the row above them (below,
+    /// at the top): GTK sees the change inside one run, and a refresh of
+    /// every section either side gives it the real headings. Nothing is
+    /// drawn in between. Over the whole list only: a partial range made GTK
+    /// 4.24 crash.
+    fn changed(&self, start: usize, gone: &[Rc<RowData>], added: usize) {
+        let imp = self.imp();
+        let pose = {
+            let rows = imp.rows.borrow();
+            start
+                .checked_sub(1)
+                .or((start + added < rows.len()).then_some(start + added))
+                .map(|i| rows[i].section)
+        };
+        let Some(pose) = pose else {
+            // Nothing either side: no run to join or part.
+            imp.touch();
+            self.items_changed(start as u32, gone.len() as u32, added as u32);
+            return;
+        };
+        if gone.iter().any(|r| r.section != pose) {
+            // The rows going out first take the heading, while still in.
+            let rows = imp.rows.replace(Vec::new());
+            let n = rows.len() - added + gone.len();
+            let mut before: Vec<Rc<RowData>> = Vec::with_capacity(n);
+            before.extend_from_slice(&rows[..start]);
+            before.extend_from_slice(gone);
+            before.extend_from_slice(&rows[start + added..]);
+            imp.rows.replace(before);
+            imp.posing.set(Some((start, gone.len(), pose)));
+            imp.touch();
+            self.sections_changed(0, n as u32);
+            imp.rows.replace(rows);
+        }
+        let differs = {
+            let rows = imp.rows.borrow();
+            rows[start..start + added].iter().any(|r| r.section != pose)
+        };
+        imp.posing.set(Some((start, added, pose)));
+        imp.touch();
+        self.items_changed(start as u32, gone.len() as u32, added as u32);
+        imp.posing.set(None);
+        imp.touch();
+        if differs {
+            self.resection();
+        }
+    }
+
     /// Put `new` in place of the rows by position, for a list that is
     /// mostly or wholly another (a folder switch). The view keeps the items
     /// it holds, each now standing for the new row at its place, so it keeps
     /// its row widgets too: new items would have it destroy every one and
     /// build and style them again, a third of a second at a folder's size
     /// (#401).
+    /// Each signal tells the view of everything changed since the last, so
+    /// it never walks headings it was not told moved (#449): a shorter list
+    /// loses its end before the rows change, a longer one gains its end
+    /// after. Either way no message stands at two places in between.
     fn swap(&self, new: Vec<Rc<RowData>>, stale: bool) {
         let imp = self.imp();
-        let old = imp.rows.replace(new.clone());
+        let kept = imp.rows.borrow().len().min(new.len());
+        let gone: Vec<Rc<RowData>> = imp.rows.borrow_mut().split_off(kept);
+        if !gone.is_empty() {
+            self.changed(kept, &gone, 0);
+        }
+        let old = imp.rows.replace(new[..kept].to_vec());
         imp.touch();
         let moved_section = old
             .iter()
@@ -482,14 +585,12 @@ impl MessageModel {
                 item.imp().data.replace(Some(data));
             }
         }
-        let kept = old.len().min(new.len()) as u32;
-        if old.len() > new.len() {
-            self.items_changed(kept, old.len() as u32 - kept, 0);
-        } else if new.len() > old.len() {
-            self.items_changed(kept, 0, new.len() as u32 - kept);
-        }
         if moved_section {
             self.resection();
+        }
+        if new.len() > kept {
+            imp.rows.borrow_mut().extend(new[kept..].iter().cloned());
+            self.changed(kept, &[], new.len() - kept);
         }
     }
 
@@ -503,11 +604,12 @@ impl MessageModel {
 
     pub(crate) fn splice(&self, pos: usize, removed: usize, added: Vec<Rc<RowData>>) {
         let n = added.len();
-        self.imp()
+        let gone: Vec<Rc<RowData>> = self
+            .imp()
             .rows
             .borrow_mut()
-            .splice(pos..pos + removed, added);
-        self.imp().touch();
-        self.items_changed(pos as u32, removed as u32, n as u32);
+            .splice(pos..pos + removed, added)
+            .collect();
+        self.changed(pos, &gone, n);
     }
 }
