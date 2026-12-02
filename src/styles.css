@@ -1665,6 +1665,14 @@ headerbar box.list-tools button.image-button {
   padding-left: 3px;
   padding-right: 3px;
 }
+/* The list header's sort and filter button, New Message and Focus Mode's
+   ⋯, as far apart as the count and the filter button beside them
+   (measured: 18px between the icons). */
+headerbar box.list-header-buttons button.image-button {
+  min-width: 28px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
 headerbar box.list-tools.compact {
   border-spacing: 0;
 }

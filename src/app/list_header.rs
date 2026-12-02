@@ -768,6 +768,20 @@ impl AppModel {
             .list_filter_btn
             .insert_action_group("sortmenu", Some(&sort_group));
 
+        for revealer in [
+            &widgets.lh_search,
+            &widgets.lh_filter,
+            &widgets.lh_count,
+            &widgets.lh_overflow,
+            &widgets.lh_compose,
+        ] {
+            gone_when_folded(revealer);
+        }
+        widgets.lh_buttons.set_visible(
+            [&widgets.lh_filter, &widgets.lh_compose, &widgets.lh_overflow]
+                .iter()
+                .any(|r| r.get_visible()),
+        );
         let _ = self.list_header_widgets.set(ListHeaderWidgets {
             revealers: vec![
                 widgets.lh_search.clone(),
@@ -796,4 +810,46 @@ impl AppModel {
         self.reader_overflow_btn
             .set_visible(self.reader_overflow_wanted());
     }
+}
+
+/// Hide a header revealer once it has folded away, and show it again before
+/// it slides out. A folded revealer is still a child of the header, which
+/// puts its spacing on each side of nothing: two of them pushed the sort
+/// and filter button 12px further from the pane's edge than the sidebar
+/// button is from the other.
+fn gone_when_folded(revealer: &gtk::Revealer) {
+    revealer.set_visible(revealer.reveals_child());
+    // GTK notifies the new target before it decides between sliding and
+    // jumping, which it does by whether the revealer is mapped: shown here,
+    // it slides.
+    revealer.connect_reveal_child_notify(|r| {
+        if r.reveals_child() {
+            r.set_visible(true);
+            follow_children(r);
+        }
+    });
+    revealer.connect_child_revealed_notify(|r| {
+        if !r.reveals_child() && !r.is_child_revealed() {
+            r.set_visible(false);
+            follow_children(r);
+        }
+    });
+}
+
+/// A box of header revealers goes with them, for the same reason: empty,
+/// it still took the header's gap.
+fn follow_children(revealer: &gtk::Revealer) {
+    let Some(parent) = revealer
+        .parent()
+        .filter(|p| p.has_css_class("list-header-buttons"))
+    else {
+        return;
+    };
+    let mut child = parent.first_child();
+    let mut any = false;
+    while let Some(c) = child {
+        any |= c.get_visible();
+        child = c.next_sibling();
+    }
+    parent.set_visible(any);
 }

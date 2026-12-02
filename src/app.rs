@@ -461,37 +461,63 @@ impl SimpleComponent for AppModel {
                                     #[watch]
                                     set_visible: model.toolbar_in_list() && !model.many_selected(),
                                 },
-                                // Focus Mode: the ⋯ that stands in for the
-                                // search, filters, count and sort while they
-                                // are folded away.
-                                #[name = "lh_overflow"]
-                                pack_end = &gtk::Revealer {
-                                    set_transition_type: gtk::RevealerTransitionType::SlideLeft,
-                                    set_transition_duration: FOCUS_ANIM_MS,
-                                    add_css_class: "focus-fade",
-                                    set_reveal_child: false,
-                                    gtk::Button {
-                                        set_icon_name: "view-more-horizontal-symbolic",
-                                        set_tooltip_text: Some(i18n("Search, filters and sort").as_str()),
-                                        set_valign: gtk::Align::Center,
-                                        add_css_class: "flat",
-                                        connect_clicked[sender] => move |_| sender.input(AppMsg::ListOverflowMenu),
+                                // The sort and filter button, New Message and
+                                // Focus Mode's ⋯, as close together as the
+                                // count and the filter button: the header's
+                                // own gap set them further apart than that.
+                                #[name = "lh_buttons"]
+                                pack_end = &gtk::Box {
+                                    add_css_class: "list-header-buttons",
+                                    // The sort orders and every quick filter
+                                    // share one popover (#441): a button each
+                                    // would crowd the header.
+                                    #[name = "lh_filter"]
+                                    gtk::Revealer {
+                                        set_transition_type: gtk::RevealerTransitionType::SlideLeft,
+                                        set_transition_duration: FOCUS_ANIM_MS,
+                                        add_css_class: "focus-fade",
+                                        #[name = "list_filter_btn"]
+                                        gtk::MenuButton {
+                                            set_icon_name: "filter-symbolic",
+                                            set_tooltip_text: Some(i18n("Sort and filter messages").as_str()),
+                                            set_valign: gtk::Align::Center,
+                                            add_css_class: "flat",
+                                        },
                                     },
-                                },
-                                // The sort orders and every quick filter share
-                                // one popover (#441): a button each would crowd
-                                // the header.
-                                #[name = "lh_filter"]
-                                pack_end = &gtk::Revealer {
-                                    set_transition_type: gtk::RevealerTransitionType::SlideLeft,
-                                    set_transition_duration: FOCUS_ANIM_MS,
-                                    add_css_class: "focus-fade",
-                                    #[name = "list_filter_btn"]
-                                    gtk::MenuButton {
-                                        set_icon_name: "filter-symbolic",
-                                        set_tooltip_text: Some(i18n("Sort and filter messages").as_str()),
-                                        set_valign: gtk::Align::Center,
-                                        add_css_class: "flat",
+                                    // New Message while the sidebar is folded:
+                                    // its own button is then out of reach or
+                                    // gone, the account rail's strip having
+                                    // none.
+                                    #[name = "lh_compose"]
+                                    gtk::Revealer {
+                                        set_transition_type: gtk::RevealerTransitionType::SlideLeft,
+                                        set_transition_duration: FOCUS_ANIM_MS,
+                                        #[watch]
+                                        set_reveal_child: model.rail_active,
+                                        gtk::Button {
+                                            set_icon_name: "list-add-symbolic",
+                                            set_tooltip_text: Some(i18n("New Message").as_str()),
+                                            set_valign: gtk::Align::Center,
+                                            add_css_class: "flat",
+                                            connect_clicked[sender] => move |_| sender.input(AppMsg::Compose),
+                                        },
+                                    },
+                                    // Focus Mode: the ⋯ that stands in for the
+                                    // search, filters, count and sort while they
+                                    // are folded away.
+                                    #[name = "lh_overflow"]
+                                    gtk::Revealer {
+                                        set_transition_type: gtk::RevealerTransitionType::SlideLeft,
+                                        set_transition_duration: FOCUS_ANIM_MS,
+                                        add_css_class: "focus-fade",
+                                        set_reveal_child: false,
+                                        gtk::Button {
+                                            set_icon_name: "view-more-horizontal-symbolic",
+                                            set_tooltip_text: Some(i18n("Search, filters and sort").as_str()),
+                                            set_valign: gtk::Align::Center,
+                                            add_css_class: "flat",
+                                            connect_clicked[sender] => move |_| sender.input(AppMsg::ListOverflowMenu),
+                                        },
                                     },
                                 },
 

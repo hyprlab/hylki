@@ -306,7 +306,9 @@ one click** and the whole **Icon rail** group have no effect and are greyed
 out; the collapsed state is always remembered. **Unread dots instead of
 counts on rail**, in **Settings → Sidebar → Layout**, applies to both rails.
 **Main Menu → Layout → Collapse Sidebar** (**Expand Sidebar** while it is
-folded), or <kbd>F9</kbd>, does what the sidebar button does. With
+folded), or <kbd>F9</kbd>, does what the sidebar button does. While the
+sidebar is folded, a **+** at the end of the message list's header starts a
+new message. With
 **Show the sidebar when hovering its button**, in the same group, resting the
 pointer on the sidebar button for half a second while the sidebar is folded
 slides the full sidebar out over the panes, with the button on its edge

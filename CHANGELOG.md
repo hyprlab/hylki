@@ -233,6 +233,14 @@
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 
+- **New: New Message in the list's header while the sidebar is folded.**
+  A **+** after the sort and filter button starts a new message, as the
+  sidebar's New Message does. It is not there while the sidebar is open.
+
+- **Fixed: the list's sort and filter button stood off the pane's edge.**
+  The hidden Focus Mode button still took a gap beside it; the button now
+  sits as far from the edge as the sidebar button does from the other.
+
 - **New: Settings in the account rail.** A gear at the foot of the
   strip, under a rule of its own, opens Settings, as **Main Menu →
   Settings** does.
