@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-29 20:21+0100\n"
+"PO-Revision-Date: 2026-12-02 22:16+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -289,9 +289,8 @@ msgstr "Nachricht drucken…"
 msgid "Quit"
 msgstr "Beenden"
 
-#, fuzzy
 msgid "Classic Layout"
-msgstr "Klassisch"
+msgstr "Klassisches Layout"
 
 msgid "Show Accounts"
 msgstr "Konten anzeigen"
@@ -918,9 +917,8 @@ msgstr "Filter angewendet"
 msgid "Close"
 msgstr "Schließen"
 
-#, fuzzy
 msgid "Disable"
-msgstr "Deaktiviert"
+msgstr "Deaktivieren"
 
 msgid "Turn Focus Mode Off"
 msgstr "Fokusmodus aus"
@@ -1364,9 +1362,8 @@ msgstr "Konten in der Seitenleiste ein- oder ausblenden"
 msgid "Check for new mail"
 msgstr "Auf neue Nachrichten prüfen"
 
-#, fuzzy
 msgid "Collapse or expand the sidebar"
-msgstr "Seitenleiste einklappen"
+msgstr "Seitenleiste ein- oder ausklappen"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Fokusmodus ein- oder ausschalten"
@@ -1792,8 +1789,8 @@ msgid ""
 "They will be erased from the server instead of going to Trash. This cannot "
 "be undone."
 msgstr ""
-"Werden vom Server gelöscht, anstatt in den Papierkorb verschoben zu werden. "
-"Dies kann nicht rückgängig gemacht werden."
+"Diese werden vom Server gelöscht, anstatt in den Papierkorb verschoben zu "
+"werden. Das kann nicht rückgängig gemacht werden."
 
 msgid "No {v1} folder available"
 msgstr "Kein Ordner für {v1} verfügbar"
@@ -1840,11 +1837,9 @@ msgstr "Nächster Treffer"
 msgid "Close find"
 msgstr "Suche schließen"
 
-#, fuzzy
 msgid "Expand Sidebar"
 msgstr "Seitenleiste ausklappen"
 
-#, fuzzy
 msgid "Collapse Sidebar"
 msgstr "Seitenleiste einklappen"
 
@@ -2194,7 +2189,7 @@ msgstr "Neue Nachricht"
 #. First, where a banner cut short still shows it. Hidden with the
 #. rest of the content: GNOME draws notifications on the lock screen.
 msgid "Verification code: {code}"
-msgstr "Bestätigungscode: {code}"
+msgstr "Verifizierungscode: {code}"
 
 msgid "Copy Code"
 msgstr "Code kopieren"
@@ -4035,18 +4030,16 @@ msgstr "Morgen"
 msgid "Repeats"
 msgstr "Wiederholung"
 
-#, fuzzy
 msgid "Loading the calendar list"
-msgstr "Kalender werden gesucht…"
+msgstr "Kalenderliste wird geladen"
 
 msgid "Could not read the calendars: {e}"
 msgstr "Die Kalender konnten nicht gelesen werden: {e}"
 
-#, fuzzy
 msgid "Loading calendar: {names}"
 msgid_plural "Loading calendars: {names}"
-msgstr[0] "{n} Kalender auf {name} gefunden"
-msgstr[1] "{n} Kalender auf {name} gefunden"
+msgstr[0] "Kalender wird geladen: {names}"
+msgstr[1] "Kalender werden geladen: {names}"
 
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""
@@ -4470,7 +4463,7 @@ msgid "Month"
 msgstr "Monat"
 
 msgid "Year"
-msgstr "Geburtsjahr"
+msgstr "Jahr"
 
 # Kontext prüfen
 msgid "List"
@@ -4856,7 +4849,7 @@ msgid "Offer this account in the composer"
 msgstr "Dieses Konto im Verfassen-Fenster anbieten"
 
 msgid "Verification Code"
-msgstr "Bestätigungscode"
+msgstr "Verifizierungscode"
 
 msgid "Copying the code…"
 msgstr "Code wird kopiert…"
@@ -4866,7 +4859,7 @@ msgstr "Code kopiert"
 
 msgid "The code could not be copied. Select it to copy it by hand."
 msgstr ""
-"Der Code konnte nicht kopiert werden. Markieren Sie ihn, um ihn von Hand zu "
+"Der Code konnte nicht kopiert werden. Den Code auswählen, um ihn manuell zu "
 "kopieren."
 
 msgid "Command Palette"
@@ -6421,13 +6414,13 @@ msgid "No message selected"
 msgstr "Keine Nachricht ausgewählt"
 
 msgid "Verification code:"
-msgstr "Bestätigungscode:"
+msgstr "Verifizierungscode:"
 
 msgid "Copied"
 msgstr "Kopiert"
 
 msgid "Puts the code on the clipboard"
-msgstr "Legt den Code in die Zwischenablage"
+msgstr "Kopiert den Code in die Zwischenablage"
 
 msgid "The actions above the list apply to all of them."
 msgstr "Die Aktionen oberhalb der Liste gelten für alle Einträge."
@@ -7659,23 +7652,23 @@ msgstr "Datumsformat"
 msgid "Clock"
 msgstr "Uhr"
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
-"Bei Aktivierung ersetzt diese Seite die Standard-Layout-Einstellungen. "
-"Umschalten mittels »Strg+Umschalt+F« oder über das Hauptmenü."
+"Ist diese Option aktiv, übernehmen Nachrichtenliste und Lesebereich die "
+"Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
+"»Strg+Umschalt+F« oder das Hauptmenü."
 
 msgid "Start in Focus Mode"
 msgstr "Im Fokusmodus starten"
 
-#, fuzzy
 msgid "Fold the sidebar"
-msgstr "Seitenleiste ein- oder ausblenden"
+msgstr "Seitenleiste einklappen"
 
 msgid "Everything else follows Settings → Sidebar."
 msgstr ""
+"Alle übrigen Einstellungen richten sich nach »Einstellungen → Seitenleiste«."
 
 msgid "Show column headings"
 msgstr "Spaltentitel anzeigen"
@@ -7777,21 +7770,20 @@ msgstr ""
 "Bis zu drei Schaltflächen bei einer Benachrichtigung über eine Nachricht."
 
 msgid "Verification Codes"
-msgstr "Bestätigungscodes"
+msgstr "Verifizierungscodes"
 
 msgid "Recognize verification codes"
-msgstr "Bestätigungscodes erkennen"
+msgstr "Verifizierungscodes erkennen"
 
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr ""
-"Die Mail wird auf diesem Rechner gelesen. Nichts wird irgendwohin gesendet."
+"Nachrichten werden auf diesem Gerät gelesen. Es werden keine Daten gesendet."
 
 msgid "Always notify about codes"
-msgstr ""
+msgstr "Immer über Verifizierungscodes benachrichtigen"
 
-#, fuzzy
 msgid "Even with desktop notifications off."
-msgstr "Desktop-Benachrichtigungen"
+msgstr "Auch wenn Desktop-Benachrichtigungen deaktiviert sind."
 
 msgid "After copying from a notification"
 msgstr "Nach dem Kopieren aus einer Benachrichtigung"
@@ -7803,7 +7795,7 @@ msgid "Mark as read"
 msgstr "Als gelesen markieren"
 
 msgid "Ignore senders (addresses or domains)"
-msgstr "Absender ignorieren (Adressen oder Domains)"
+msgstr "Absender (Adressen oder Domains) ignorieren"
 
 msgid "Show sender avatars"
 msgstr "Absender-Avatare anzeigen"
@@ -7952,9 +7944,8 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Verschlüsseln"
 
-#, fuzzy
 msgid "Classic layout"
-msgstr "Klassisch"
+msgstr "Klassisches Layout"
 
 msgid "Show accounts"
 msgstr "Konten anzeigen"
@@ -7976,11 +7967,10 @@ msgid "Off starts every launch folded up."
 msgstr "Bei Deaktivierung startet das Programm mit eingeklappter Seitenleiste."
 
 msgid "Show the sidebar when hovering its button"
-msgstr ""
+msgstr "Seitenleiste beim Überfahren der zugehörigen Schaltfläche einblenden"
 
-#, fuzzy
 msgid "Unread dots instead of counts on rail"
-msgstr "Punkte statt Zahlen für ungelesene Nachrichten"
+msgstr "Punkte statt Zahlen für ungelesene Nachrichten in der Leiste"
 
 msgid "Folder order"
 msgstr "Ordnerreihenfolge"
@@ -8018,9 +8008,8 @@ msgstr "Zusammengefasst"
 msgid "Shown only with more than one account."
 msgstr "Wird nur angezeigt, wenn mehr als ein Konto eingerichtet ist."
 
-#, fuzzy
 msgid "Show unified section"
-msgstr "Im gemeinsamen Bereich"
+msgstr "Gemeinsamen Bereich anzeigen"
 
 msgid "Inboxes"
 msgstr "Posteingänge"
@@ -8051,7 +8040,7 @@ msgid "Icon rail"
 msgstr "Symbolleiste"
 
 msgid "Only used when Classic Layout is enabled."
-msgstr ""
+msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
 
 msgid "Remember icon rail state"
 msgstr "Zustand der Symbolleiste merken"
@@ -8288,9 +8277,8 @@ msgstr "Link einfügen"
 msgid "Insert"
 msgstr "Einfügen"
 
-#, fuzzy
 msgid "Show or hide favorites"
-msgstr "Filter ein- oder ausblenden"
+msgstr "Favoriten ein- oder ausblenden"
 
 msgid "Show or hide folders"
 msgstr "Ordner anzeigen oder ausblenden"
@@ -8958,9 +8946,8 @@ msgstr "Zeitgesteuerter Nachrichtenversand konnte nicht geplant werden."
 msgid "The connection stopped after an internal error."
 msgstr "Die Verbindung wurde nach einem internen Fehler unterbrochen."
 
-#, fuzzy
 msgid "POP3 accounts do not keep drafts"
-msgstr "POP3-Konten unterstützen keine Ordner"
+msgstr "POP3-Konten unterstützen keine Entwürfe"
 
 msgid "A POP3 account cannot receive mail from another account"
 msgstr ""
@@ -10154,6 +10141,9 @@ msgstr "Hyprlab"
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Seitenleiste zur Symbolleiste einklappen"
 
+#~ msgid "Expand the sidebar on hover"
+#~ msgstr "Seitenleiste beim Darüberfahren ausklappen"
+
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Konten in der Seitenleiste ausblenden"
 
@@ -10172,37 +10162,21 @@ msgstr "Hyprlab"
 #~ msgid "Sections"
 #~ msgstr "Abschnitte"
 
-#~ msgid ""
-#~ "In the account rail and the icon rail. The count stays in the tooltip."
-#~ msgstr ""
-#~ "In der Kontoleiste und der Symbolleiste. Die Anzahl bleibt im Tooltip."
-
-#~ msgid "Expand the sidebar on hover"
-#~ msgstr "Seitenleiste beim Darüberfahren ausklappen"
-
 #~ msgid "Hovering either rail floats the full sidebar out."
 #~ msgstr ""
 #~ "Beim Bewegen des Zeigers über eine der beiden Leisten klappt die gesamte "
 #~ "Seitenleiste heraus."
+
+#~ msgid ""
+#~ "In the account rail and the icon rail. The count stays in the tooltip."
+#~ msgstr ""
+#~ "In der Kontoleiste und der Symbolleiste. Die Anzahl bleibt im Tooltip."
 
 #~ msgid "Not used while the account rail is on."
 #~ msgstr "Wird nicht verwendet, solange die Kontoleiste aktiv ist."
 
 #~ msgid "Could not delete message: {e}"
 #~ msgstr "Nachricht konnte nicht gelöscht werden: {e}"
-
-#, fuzzy
-#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
-#~ msgstr ""
-#~ "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
-#~ "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das "
-#~ "Hauptmenü."
-
-#~ msgid "Account Rail"
-#~ msgstr "Kontoleiste"
-
-#~ msgid "Account rail"
-#~ msgstr "Kontoleiste"
 
 #~ msgid "A New Sidebar Layout"
 #~ msgstr "Neues Seitenleistenlayout"
@@ -10216,20 +10190,13 @@ msgstr "Hyprlab"
 #~ "»Einstellungen → Seitenleiste« umgeschaltet werden."
 
 #~ msgid "Use Old Layout"
-#~ msgstr "Bisheriges Layout verwenden"
+#~ msgstr "Beim bisherigen Layout bleiben"
 
 #~ msgid "Keep New Layout"
-#~ msgstr "Beim neuen Layout bleiben"
+#~ msgstr "Neues Layout verwenden"
 
-#~ msgid ""
-#~ "A sign-in code in new mail can be copied from its notification, and from "
-#~ "a banner above the message."
-#~ msgstr ""
-#~ "Ein Anmeldecode in neuer Mail lässt sich aus ihrer Benachrichtigung "
-#~ "kopieren und aus einem Banner über der Nachricht."
-
-#~ msgid "Leave the Message"
-#~ msgstr "Nachricht belassen"
+#~ msgid "Account Rail"
+#~ msgstr "Kontoleiste"
 
 #~ msgid "Unified style"
 #~ msgstr "Vereinte Ansicht"
@@ -10242,6 +10209,9 @@ msgstr "Hyprlab"
 
 #~ msgid "Below the accounts"
 #~ msgstr "Unterhalb der Konten"
+
+#~ msgid "Account rail"
+#~ msgstr "Kontoleiste"
 
 #~ msgid "Section style"
 #~ msgstr "Abschnittsstil"

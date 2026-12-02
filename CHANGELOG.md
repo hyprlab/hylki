@@ -403,8 +403,8 @@
   the phone layout** (#715). Where the panes have no room for it, the panel
   now floats over them and a click beside it puts it away.
 
-- **Translations:** German (PR #731 by Samuel Edlmeier), 2817 of 2821
-  strings translated. French (PRs #740 and #743 by frenchy82), 2817 of
+- **Translations:** German (PRs #731 and #745 by Samuel Edlmeier), 2821
+  of 2822 strings translated. French (PRs #740 and #743 by frenchy82), 2817 of
   2819 strings translated.
 
 ## 1.50.1 — 2026-11-27
