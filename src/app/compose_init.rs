@@ -273,14 +273,21 @@ impl AppModel {
         if want.is_empty() {
             return (fallback, prefill);
         }
-        let owner = self.config.iter().enumerate().find(|(_, c)| {
+        // A JMAP server's own identity can be the default too (#742).
+        let on_server = |idx: usize| {
+            self.server_identities
+                .get(&(idx as u32 + 1))
+                .is_some_and(|ids| ids.iter().any(|(_, a)| a.eq_ignore_ascii_case(want)))
+        };
+        let owner = self.config.iter().enumerate().find(|(idx, c)| {
             c.enabled
                 && (c.email.eq_ignore_ascii_case(want)
                     || c.aliases.iter().any(|al| {
                         crate::config::split_identity(&al.identity)
                             .1
                             .eq_ignore_ascii_case(want)
-                    }))
+                    })
+                    || on_server(*idx))
         });
         match owner {
             Some((idx, _)) => {

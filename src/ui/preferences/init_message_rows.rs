@@ -257,37 +257,9 @@ impl Preferences {
         init: &PrefInit,
         sender: &ComponentSender<Self>,
     ) {
-        // "Send new messages from": the open folder's account, then every
-        // enabled account and alias, labelled as the composer's From row
-        // labels them. Only meaningful with more than one identity.
-        {
-            let mut labels: Vec<String> = vec![i18n("Account of the current folder")];
-            labels.extend(self.identities.iter().map(|(name, addr)| {
-                if name.trim().is_empty() {
-                    addr.clone()
-                } else {
-                    format!("{name} <{addr}>")
-                }
-            }));
-            let refs: Vec<&str> = labels.iter().map(String::as_str).collect();
-            widgets
-                .composing
-                .default_from_row
-                .set_model(Some(&gtk::StringList::new(&refs)));
-            let want = init.compose_default_from.trim();
-            let sel = self
-                .identities
-                .iter()
-                .position(|(_, addr)| addr.eq_ignore_ascii_case(want))
-                .map(|i| i + 1)
-                .unwrap_or(0);
-            widgets.composing.default_from_row.set_selected(sel as u32);
-            widgets
-                .composing
-                .default_from_row
-                .set_visible(self.identities.len() > 1);
-            middle_ellipsize(&widgets.composing.default_from_row);
-        }
+        self.default_from_row = Some(widgets.composing.default_from_row.clone());
+        self.fill_default_from_row();
+        middle_ellipsize(&widgets.composing.default_from_row);
         widgets
             .composing
             .paste_plain_row

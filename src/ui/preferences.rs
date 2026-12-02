@@ -171,6 +171,10 @@ pub(crate) struct Preferences {
     /// (name, address) per enabled account and alias, the rows of the
     /// "Send new messages from" combo after its first (#157).
     identities: Vec<(String, String)>,
+    /// That combo and the address it stands for, to refill it when the
+    /// identities change.
+    default_from_row: Option<adw::ComboRow>,
+    compose_default_from: String,
     /// The Cloud Storage page (#144), likewise.
     cloud: Option<Controller<crate::ui::cloud_accounts::CloudAccounts>>,
     /// The Contacts page (#408): every address book, CardDAV accounts and
@@ -486,6 +490,8 @@ impl Component for Preferences {
             host_header: None,
             pgp_keys: None,
             identities: init.identities.clone(),
+            default_from_row: None,
+            compose_default_from: init.compose_default_from.trim().to_string(),
             cloud: None,
             contacts: None,
             contacts_open: false,
@@ -805,6 +811,7 @@ impl Component for Preferences {
             PrefInput::ChangePreviewLines(index) => self.on_change_preview_lines(index, sender),
             PrefInput::ChangeAppTheme(index) => self.on_change_app_theme(index, sender),
             PrefInput::ChangeSearchStart(index) => self.on_change_search_start(index, sender),
+            PrefInput::SetIdentities(identities) => self.on_set_identities(identities),
             PrefInput::SetLoneAccount(lone) => {
                 if self.lone_account != lone {
                     self.lone_account = lone;

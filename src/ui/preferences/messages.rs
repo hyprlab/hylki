@@ -412,6 +412,10 @@ pub(crate) enum PrefInput {
     /// Whether Hylki has one account only, sent as the window opens: the
     /// "Search starts in" row then leaves "Everywhere" out (#699).
     SetLoneAccount(bool),
+    /// Every identity mail can go from, sent whenever it may have
+    /// changed: the window is kept between opens, and a JMAP server
+    /// names its identities after connecting (#742).
+    SetIdentities(Vec<(String, String)>),
     ChangeTextScale(u32),
     ChangeSettingsOpen(u32),
     /// Switch the window to the Accounts panel (true) or Preferences (false).

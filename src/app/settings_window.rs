@@ -224,35 +224,64 @@ impl AppModel {
         }
     }
 
-    /// Every enabled account's identities, its own address and then its
-    /// aliases, in sidebar order so the list reads like the accounts do
-    /// (#261). An alias without a name of its own takes the account's.
+    /// Every enabled account's identities, its own address, its aliases
+    /// and then its JMAP server's own identities (#742), in sidebar order
+    /// so the list reads like the accounts do (#261). An identity without
+    /// a name of its own takes the account's. The server's are left out
+    /// when the account already lists the address, and a catch-all
+    /// (`*@domain`) is no address, as in the composer's From list.
     fn identities_in_sidebar_order(&self) -> Vec<(String, String)> {
-        let mut enabled: Vec<&AccountConfig> = self.config.iter().filter(|a| a.enabled).collect();
-        enabled.sort_by_key(|a| {
+        // Account ids are positions in the config, counted from 1.
+        let mut enabled: Vec<(u32, &AccountConfig)> = self
+            .config
+            .iter()
+            .enumerate()
+            .filter(|(_, a)| a.enabled)
+            .map(|(i, a)| (i as u32 + 1, a))
+            .collect();
+        enabled.sort_by_key(|(_, a)| {
             self.account_order
                 .iter()
                 .position(|e| *e == a.email)
                 .unwrap_or(usize::MAX)
         });
-        enabled
-            .into_iter()
-            .flat_map(|a| {
-                std::iter::once((a.name.clone(), a.email.clone())).chain(a.aliases.iter().map(
-                    |al| {
-                        let (name, addr) = crate::config::split_identity(&al.identity);
-                        (
-                            if name.is_empty() {
-                                a.name.clone()
-                            } else {
-                                name
-                            },
-                            addr,
-                        )
-                    },
-                ))
-            })
-            .collect()
+        let mut out: Vec<(String, String)> = Vec::new();
+        for (id, a) in enabled {
+            let named = |name: String| {
+                if name.trim().is_empty() {
+                    a.name.clone()
+                } else {
+                    name
+                }
+            };
+            let mut own = vec![(a.name.clone(), a.email.clone())];
+            own.extend(a.aliases.iter().map(|al| {
+                let (name, addr) = crate::config::split_identity(&al.identity);
+                (named(name), addr)
+            }));
+            for (name, addr) in self.server_identities.get(&id).into_iter().flatten() {
+                if addr.starts_with("*@") || own.iter().any(|(_, e)| e.eq_ignore_ascii_case(addr)) {
+                    continue;
+                }
+                let name = if name.eq_ignore_ascii_case(addr) {
+                    String::new()
+                } else {
+                    name.clone()
+                };
+                own.push((named(name), addr.clone()));
+            }
+            out.extend(own);
+        }
+        out
+    }
+
+    /// Bring Settings' identities up to date. The window is kept between
+    /// opens, accounts and aliases change while it is up, and a JMAP
+    /// server names its identities only once connected (#742).
+    pub(super) fn push_settings_identities(&self) {
+        if let Some(p) = &self.prefs {
+            p.emit(PrefInput::SetIdentities(self.identities_in_sidebar_order()));
+        }
     }
 
     /// Showcase hooks for the Settings window (demo only), each a beat
@@ -490,6 +519,7 @@ impl AppModel {
                 p.emit(PrefInput::ShowAccounts(true));
             }
         }
+        self.push_settings_identities();
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetLoneAccount(self.accounts.len() == 1));
             if !p.widget().is_visible() {
@@ -643,6 +673,7 @@ impl AppModel {
                     });
                 }
                 self.server_identities.insert(account_id, identities);
+                self.push_settings_identities();
             }
             AppMsg::WantIdentities(email) => {
                 let Some(id) = self

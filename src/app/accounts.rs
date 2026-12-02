@@ -474,6 +474,9 @@ impl AppModel {
             }
             _ => unreachable!("not routed to on_accounts"),
         }
+        // A saved, added, removed or switched-off account changes what
+        // mail can go from; Settings may be up and showing the old list.
+        self.push_settings_identities();
     }
 
     /// An account added or edited in Settings or the welcome wizard.
