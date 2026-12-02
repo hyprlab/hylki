@@ -9765,6 +9765,10 @@ msgstr "Voor rijke tekst, in punten."
 msgid "Default zoom"
 msgstr "Standaardzoom"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Weergave van bericht"
+
 msgid "Signature in replies"
 msgstr "Handtekening in antwoorden"
 

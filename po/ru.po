@@ -9875,6 +9875,10 @@ msgstr "Для форматированного текста в пунктах."
 msgid "Default zoom"
 msgstr "Масштаб по умолчанию"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Оформление сообщений"
+
 msgid "Signature in replies"
 msgstr "Подпись в ответах"
 

@@ -579,6 +579,7 @@ impl AppModel {
             compose_font: prefs.compose_font,
             compose_font_size: prefs.compose_font_size,
             compose_zoom: prefs.compose_zoom,
+            composer_theme: prefs.composer_theme,
             print_options: prefs.print,
             compose_format: config::load_compose_format(),
             follow_plain: prefs.follow_plain,

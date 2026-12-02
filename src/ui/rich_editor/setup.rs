@@ -26,12 +26,22 @@ impl RichEditor {
     /// pictures): opening a reply must not fetch what reading the message
     /// did not (#295). The markup keeps every address, so the recipient
     /// gets the quote whole.
-    pub(crate) fn new(initial_html: &str, remote_images: Option<&[String]>, plain: bool) -> Self {
+    ///
+    /// `dark_pick` is the scheme it opens in, `None` for the system's (see
+    /// [`RichEditor::set_dark_pick`]): given here, the first document is
+    /// drawn in it rather than re-grounded once loaded (#746).
+    pub(crate) fn new(
+        initial_html: &str,
+        remote_images: Option<&[String]>,
+        plain: bool,
+        dark_pick: Option<bool>,
+    ) -> Self {
         let plain = std::rc::Rc::new(std::cell::Cell::new(plain));
         let image_policy: std::rc::Rc<str> = image_policy_meta(remote_images).into();
+        let dark = dark_pick.unwrap_or_else(|| adw::StyleManager::default().is_dark());
         let dark_pick: std::rc::Rc<std::cell::Cell<Option<bool>>> =
-            std::rc::Rc::new(std::cell::Cell::new(None));
-        let (webview, ucm) = editor_view();
+            std::rc::Rc::new(std::cell::Cell::new(dark_pick));
+        let (webview, ucm) = editor_view(dark);
         let spinner = loading_spinner(&webview);
         crate::desktop::web_fonts::load_html(
             &webview,
@@ -40,7 +50,7 @@ impl RichEditor {
                 &webview,
                 &image_policy,
                 plain.get(),
-                adw::StyleManager::default().is_dark(),
+                dark,
             ),
             Some("https://hylki.localhost/editor"),
         );
@@ -154,7 +164,7 @@ impl RichEditor {
 
 /// The editor's web view, on the shared context, with its message
 /// handlers and settings.
-fn editor_view() -> (webkit6::WebView, webkit6::UserContentManager) {
+fn editor_view(dark: bool) -> (webkit6::WebView, webkit6::UserContentManager) {
     // The shared document-viewer context (issue #106): a default-context
     // view would bring up a second web process with browser-sized caches.
     // Spell checking rides the same context; refreshing it here keeps a
@@ -204,10 +214,7 @@ fn editor_view() -> (webkit6::WebView, webkit6::UserContentManager) {
     // (#665). The view sits at opacity 0 until its fade-in, and the
     // document paints this same ground (see `document()` in documents.rs),
     // so the first visible frame is unchanged.
-    let (ground, _, _) = crate::ui::message_view::theme_grounds_for(
-        &webview,
-        adw::StyleManager::default().is_dark(),
-    );
+    let (ground, _, _) = crate::ui::message_view::theme_grounds_for(&webview, dark);
     webview.set_background_color(&crate::ui::message_view::ground_rgba(&ground));
     // The document paints asynchronously: the host panel slides in
     // smoothly and the editor's content would land a beat later as a

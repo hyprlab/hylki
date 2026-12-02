@@ -9221,6 +9221,10 @@ msgstr "用于富文本，单位为磅。"
 msgid "Default zoom"
 msgstr "默认缩放"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "邮件外观"
+
 msgid "Signature in replies"
 msgstr "回复中的签名"
 

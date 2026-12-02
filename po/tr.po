@@ -9721,6 +9721,10 @@ msgstr "Zengin metin için, punto cinsinden."
 msgid "Default zoom"
 msgstr "Varsayılan yakınlaştırma"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "İleti görünümü"
+
 msgid "Signature in replies"
 msgstr "Yanıtlarda imza"
 

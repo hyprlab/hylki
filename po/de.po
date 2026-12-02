@@ -9635,6 +9635,10 @@ msgstr "Für formatierten Text (in Pt)."
 msgid "Default zoom"
 msgstr "Standard-Zoom"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Darstellung der Nachricht"
+
 msgid "Signature in replies"
 msgstr "Signatur in Antworten"
 

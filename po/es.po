@@ -9862,6 +9862,10 @@ msgstr "Para texto con formato, en puntos."
 msgid "Default zoom"
 msgstr "Zoom predeterminado"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Apariencia de los mensajes"
+
 msgid "Signature in replies"
 msgstr "Firma en las respuestas"
 

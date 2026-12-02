@@ -72,6 +72,7 @@ single_card_default_applied = false
 paste_plain = true
 return_paragraph = false
 toolbar_expanded = false
+composer_theme = "system"
 compose_plain = false
 follow_plain = false
 ask_plain_switch = true

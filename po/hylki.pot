@@ -8810,6 +8810,9 @@ msgstr ""
 msgid "Default zoom"
 msgstr ""
 
+msgid "Composer appearance"
+msgstr ""
+
 msgid "Signature in replies"
 msgstr ""
 

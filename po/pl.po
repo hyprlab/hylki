@@ -10252,6 +10252,10 @@ msgstr ""
 msgid "Default zoom"
 msgstr "Domyślne powiększenie"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Wygląd wiadomości"
+
 msgid "Signature in replies"
 msgstr "Podpis w odpowiedziach"
 

@@ -348,6 +348,28 @@ impl Preferences {
                 let _ = sender.output(PrefOutput::SetComposeZoom(zoom));
             });
         }
+        {
+            // The reader's Message appearance choices, for the editor (#746).
+            let row = &widgets.composing.composer_theme_row;
+            let names: Vec<String> = MESSAGE_THEMES.iter().map(|(l, _)| i18n(l)).collect();
+            row.set_model(Some(&gtk::StringList::new(
+                &names.iter().map(String::as_str).collect::<Vec<_>>(),
+            )));
+            no_truncate(row);
+            let at = MESSAGE_THEMES
+                .iter()
+                .position(|(_, t)| *t == init.composer_theme)
+                .unwrap_or(0);
+            row.set_selected(at as u32);
+            let sender = sender.clone();
+            row.connect_selected_notify(move |row| {
+                let theme = MESSAGE_THEMES
+                    .get(row.selected() as usize)
+                    .map(|(_, t)| *t)
+                    .unwrap_or_default();
+                let _ = sender.output(PrefOutput::SetComposerTheme(theme));
+            });
+        }
         widgets
             .composing
             .follow_plain_row

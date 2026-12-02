@@ -105,6 +105,8 @@ pub(crate) struct PrefInit {
     pub(crate) compose_font_size: u32,
     /// Settings → Composing → Default zoom; 0 = the reader's.
     pub(crate) compose_zoom: u32,
+    /// Settings → Composing → Composer appearance (#746).
+    pub(crate) composer_theme: crate::config::MessageTheme,
     /// Settings → Reading → Printing (#359).
     pub(crate) print_options: crate::config::PrintOptions,
     pub(crate) spellcheck: bool,
@@ -537,6 +539,7 @@ pub(crate) enum PrefOutput {
     SetComposeFont(String),
     SetComposeFontSize(u32),
     SetComposeZoom(u32),
+    SetComposerTheme(crate::config::MessageTheme),
     SetSpellcheck(bool),
     SetSpellcheckLangs(String),
     SetFetchInterval(u64),

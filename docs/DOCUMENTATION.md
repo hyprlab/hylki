@@ -1823,7 +1823,10 @@ own look, and text given its own font or size in the message keeps it. **Other F
 installed font. Default, for both, leaves the recipient's own font and size
 in charge. **Settings → Composing → Default zoom** is the size the
 composer shows a new message at, on screen only: Same as reading pane zoom, the
-default, follows **Settings → Reading → Default zoom**. When the composer is narrow, the
+default, follows **Settings → Reading → Default zoom**. **Settings →
+Composing → Composer appearance** draws the text of a new message light,
+dark or as the system is, on screen only; the Light / Dark Mode switch in
+the toolbar starts from it. When the composer is narrow, the
 toolbar wraps onto a second row, the chevron staying beside the tools it
 shows wherever the row has room for it.
 

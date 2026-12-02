@@ -9915,6 +9915,10 @@ msgstr "Per al text enriquit, en punts."
 msgid "Default zoom"
 msgstr "Zoom per defecte"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Aparença dels missatges"
+
 msgid "Signature in replies"
 msgstr "Signatura a les respostes"
 

@@ -593,6 +593,7 @@ impl AppModel {
             | PrefOutput::SetComposeFont(..)
             | PrefOutput::SetComposeFontSize(..)
             | PrefOutput::SetComposeZoom(..)
+            | PrefOutput::SetComposerTheme(..)
             | PrefOutput::SetPrintOptions(..)
             | PrefOutput::SetSpellcheck(..)
             | PrefOutput::SetSpellcheckLangs(..)

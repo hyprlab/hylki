@@ -9929,6 +9929,10 @@ msgstr "Για εμπλουτισμένο κείμενο, σε στιγμές (p
 msgid "Default zoom"
 msgstr "Προεπιλεγμένη μεγέθυνση"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Εμφάνιση μηνυμάτων"
+
 msgid "Signature in replies"
 msgstr "Υπογραφή στις απαντήσεις"
 

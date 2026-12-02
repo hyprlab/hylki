@@ -10140,6 +10140,10 @@ msgstr ""
 msgid "Default zoom"
 msgstr "Alapértelmezett nagyítás"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Üzenet megjelenése"
+
 msgid "Signature in replies"
 msgstr "Aláírás a válaszokban"
 

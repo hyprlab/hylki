@@ -9554,6 +9554,10 @@ msgstr "Pour le texte enrichi, en points."
 msgid "Default zoom"
 msgstr "Zoom par défaut"
 
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Apparence du message"
+
 msgid "Signature in replies"
 msgstr "Signature dans les réponses"
 

@@ -173,6 +173,7 @@ impl AppModel {
             compose_font: self.compose_font.clone(),
             compose_font_size: self.compose_font_size,
             compose_zoom: self.compose_zoom,
+            composer_theme: self.composer_theme,
             print_options: self.print_options,
             spellcheck: self.spellcheck,
             spellcheck_langs: self.spellcheck_langs.clone(),

@@ -487,6 +487,7 @@ impl Component for Compose {
             &content,
             remote_images.as_deref(),
             format == ComposeFormat::Plain,
+            crate::config::load_privacy().composer_theme.dark_override(),
         );
         editor.set_formatting_visible(format == ComposeFormat::Rich);
         editor.set_zoom(session_zoom());
@@ -845,6 +846,7 @@ impl Component for Compose {
                 ComposeInput::Zoom(step) => self.on_zoom(step),
                 ComposeInput::EditorDark(on) => self.on_editor_dark(on),
                 ComposeInput::SetThemeSwitchShown(on) => self.theme_switch.set_visible(on),
+                ComposeInput::SetEditorTheme(pick) => self.on_set_editor_theme(pick),
 
                 ComposeInput::History { redo } => {
                     self.history_step(redo, widgets, &sender);

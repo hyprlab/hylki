@@ -26,6 +26,7 @@ pub(in crate::ui::preferences) struct ComposingPage {
     pub(in crate::ui::preferences) compose_font_row: adw::ComboRow,
     pub(in crate::ui::preferences) compose_size_row: adw::ComboRow,
     pub(in crate::ui::preferences) compose_zoom_row: adw::ComboRow,
+    pub(in crate::ui::preferences) composer_theme_row: adw::ComboRow,
     pub(in crate::ui::preferences) follow_plain_row: adw::SwitchRow,
     pub(in crate::ui::preferences) ask_plain_switch_row: adw::SwitchRow,
     pub(in crate::ui::preferences) signature_position_row: adw::ComboRow,
@@ -174,6 +175,11 @@ impl ComposingPage {
                     #[name = "compose_zoom_row"]
                     adw::ComboRow {
                         set_title: &i18n("Default zoom"),
+                    },
+
+                    #[name = "composer_theme_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Composer appearance"),
                     },
 
                     #[name = "signature_position_row"]
@@ -357,6 +363,7 @@ impl ComposingPage {
             compose_font_row,
             compose_size_row,
             compose_zoom_row,
+            composer_theme_row,
             follow_plain_row,
             ask_plain_switch_row,
             signature_position_row,

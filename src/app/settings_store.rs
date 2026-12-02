@@ -84,6 +84,7 @@ impl AppModel {
             compose_font: self.compose_font.clone(),
             compose_font_size: self.compose_font_size,
             compose_zoom: self.compose_zoom,
+            composer_theme: self.composer_theme,
             print: self.print_options,
             // Both are written: the boolean is what an older version reads.
             compose_plain: self.compose_format == config::ComposeFormat::Plain,

@@ -241,6 +241,11 @@
   The hidden Focus Mode button still took a gap beside it; the button now
   sits as far from the edge as the sidebar button does from the other.
 
+- **New: Settings → Composing → Composer appearance** (#746): Light, Dark
+  or System, the default, for the text of a new message on screen. It sets
+  where the composer's Light / Dark Mode switch starts, and changing it
+  redraws open composers too. The message sent is not affected.
+
 - **New: Settings in the account rail.** A gear at the foot of the
   strip, under a rule of its own, opens Settings, as **Main Menu →
   Settings** does.
