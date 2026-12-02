@@ -281,6 +281,7 @@ impl AppModel {
             pending_answers: HashMap::new(),
             dropped_unread: Default::default(),
             pending_moves: std::cell::RefCell::new(HashMap::new()),
+            pending_into: std::cell::RefCell::new(HashMap::new()),
             transfers: HashMap::new(),
             next_transfer: 0,
             next_local_id: u32::MAX - 1,

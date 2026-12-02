@@ -145,6 +145,7 @@ impl AppModel {
                 path,
                 uids,
             } => {
+                self.settle_arrivals(account_id, &path, &uids);
                 let mut pending = self.pending_moves.borrow_mut();
                 for uid in uids {
                     pending.remove(&(account_id, path.clone(), uid));
@@ -345,6 +346,24 @@ impl AppModel {
         folder_id: u32,
         total: Option<u32>,
     ) -> bool {
+        // Mail moved in is counted by the app until its move settles; a
+        // count from another connection may already hold it (#676).
+        let arriving = self
+            .folder_path(account_id, folder_id)
+            .is_some_and(|p| self.arriving_in(account_id, &p) > 0);
+        !arriving && self.take_counted_total(account_id, folder_id, total)
+    }
+
+    /// A count the worker made in turn with its moves (`CountFolder`, #676):
+    /// every move sent before it has run, so only mail taken out since
+    /// holds it back. Mail moved in since is added on top by
+    /// [`Self::shown_total`].
+    pub(super) fn take_counted_total(
+        &mut self,
+        account_id: u32,
+        folder_id: u32,
+        total: Option<u32>,
+    ) -> bool {
         let Some(total) = total else {
             return false;
         };
@@ -364,6 +383,20 @@ impl AppModel {
         let moved = f.total != total;
         f.total = total;
         moved
+    }
+
+    /// The total the sidebar shows for a folder: the last count, with the
+    /// mail on its way in by moves not yet settled (#676).
+    pub(super) fn shown_total(&self, account_id: u32, folder_id: u32) -> Option<u32> {
+        let f = self
+            .folders
+            .get(&account_id)?
+            .iter()
+            .find(|f| f.id == folder_id)?;
+        Some(
+            f.total
+                .saturating_add(self.arriving_in(account_id, &f.path)),
+        )
     }
 
     /// The app's own change to a folder's total (#720), ahead of the

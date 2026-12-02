@@ -1,8 +1,10 @@
 //! Empty Trash / Empty Junk ask first, and say how much will go (#676). The
-//! cache gives each folder's count at once; the servers are asked as well,
-//! and their answer replaces it. A busy account answers late (a slow server
-//! can hold the request behind a sync already under way), so the question
-//! opens with the cached number and takes the server's when it arrives.
+//! question opens with the total the sidebar shows (the cache's count when
+//! there is none); the servers are asked as well, and their answer becomes
+//! the sidebar's total and the question's number alike, so the two never
+//! disagree. A busy account answers late (a slow server can hold the
+//! request behind a sync already under way), so the question takes the
+//! server's number when it arrives.
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -138,7 +140,10 @@ impl AppModel {
             return;
         }
         for t in &mut targets {
-            t.count = self.cached_count(t.account_id, &t.path);
+            t.count = self
+                .shown_total(t.account_id, t.folder_id)
+                .filter(|n| *n > 0)
+                .or_else(|| self.cached_count(t.account_id, &t.path));
             let asked = self.workers.get(&t.account_id).is_some_and(|w| {
                 w.send(MailRequest::CountFolder {
                     path: t.path.clone(),
@@ -185,6 +190,19 @@ impl AppModel {
                 path,
                 count,
             } => {
+                // The server's count is the sidebar's total too, and the
+                // question says what the sidebar says: the count, with the
+                // mail moved in since (#676).
+                let folder_id = self.folder_by_path(account_id, &path).map(|f| f.id);
+                if let Some(folder_id) = folder_id {
+                    if self.take_counted_total(account_id, folder_id, count) {
+                        self.push_unread_counts();
+                    }
+                }
+                let count = match (count, folder_id) {
+                    (Some(_), Some(folder_id)) => self.shown_total(account_id, folder_id),
+                    _ => count,
+                };
                 let Some(ask) = self.empty_ask.as_mut() else {
                     return;
                 };

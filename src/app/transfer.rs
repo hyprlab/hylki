@@ -361,6 +361,9 @@ impl AppModel {
         self.pending_moves
             .borrow_mut()
             .remove(&(t.src_account, t.src_path.clone(), t.uid));
+        self.pending_into
+            .borrow_mut()
+            .remove(&(t.src_account, t.src_path.clone(), t.uid));
         self.send_to(
             t.src_account,
             MailRequest::SyncFolder {

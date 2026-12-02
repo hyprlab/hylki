@@ -122,7 +122,14 @@ impl AppModel {
         }
         self.folders
             .iter()
-            .flat_map(|(a, fs)| fs.iter().map(move |f| ((*a, f.id), f.total)))
+            .flat_map(|(a, fs)| {
+                fs.iter().map(move |f| {
+                    (
+                        (*a, f.id),
+                        f.total.saturating_add(self.arriving_in(*a, &f.path)),
+                    )
+                })
+            })
             .collect()
     }
 

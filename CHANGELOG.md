@@ -112,6 +112,15 @@
   Trash, and a message leaves the server when Trash or Junk is emptied or it
   is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
 
+- **Fixed: Empty Trash counted more mail than the sidebar showed** (#676,
+  reported by DarkStarCrashes123). Mail moved to Trash or Junk was taken
+  off its old folder's total at once but added to the new folder's only
+  when the server next counted it, so Trash could read 90 while Empty
+  Trash, counting on the server, said 96. A move now adds to its
+  destination's total as it is sent, Undo counts both folders again, and
+  the Empty question opens with the sidebar's number; the server's count,
+  when it arrives, sets both.
+
 - **Fixed: Hylki closed when the message list changed under date headings**
   (#449, reported by 3v1n0). Switching to a folder or All Inboxes, or a
   rebuild after new mail, could change which heading the rows on screen
