@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-01 18:15+0100\n"
+"PO-Revision-Date: 2026-12-02 17:41+0100\n"
 "Last-Translator: cartes <cartes341@free.fr>\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -913,7 +913,7 @@ msgid "Close"
 msgstr "Fermer"
 
 msgid "Disable"
-msgstr ""
+msgstr "Désactiver"
 
 msgid "Turn Focus Mode Off"
 msgstr "Désactiver le mode Focus"
@@ -1359,7 +1359,7 @@ msgid "Check for new mail"
 msgstr "Vérifier s’il y a de nouveaux messages"
 
 msgid "Collapse or expand the sidebar"
-msgstr ""
+msgstr "Réduire ou développer la barre latérale"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Activer ou désactiver le mode Focus"
@@ -1830,10 +1830,10 @@ msgid "Close find"
 msgstr "Fermer la recherche"
 
 msgid "Expand Sidebar"
-msgstr ""
+msgstr "Développer la barre latérale"
 
 msgid "Collapse Sidebar"
-msgstr ""
+msgstr "Réduire la barre latérale"
 
 msgid "Expand sidebar"
 msgstr "Déplier la barre latérale"
@@ -7605,15 +7605,18 @@ msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
+"Tant qu’il est activé, la liste des messages et le lecteur suivent cette "
+"page à la place de leurs propres paramètres. Ctrl+Maj+F ou le menu principal "
+"l’active."
 
 msgid "Start in Focus Mode"
 msgstr "Démarrer en mode Focus"
 
 msgid "Fold the sidebar"
-msgstr ""
+msgstr "Replier la barre latérale"
 
 msgid "Everything else follows Settings → Sidebar."
-msgstr ""
+msgstr "Tout le reste suit Paramètres → Barre latérale."
 
 msgid "Show column headings"
 msgstr "Afficher les en-têtes de colonnes"
@@ -7896,10 +7899,10 @@ msgid "Off starts every launch folded up."
 msgstr "Désactivé, chaque lancement démarre replié."
 
 msgid "Show the sidebar when hovering its button"
-msgstr ""
+msgstr "Afficher la barre latérale au survol de son bouton"
 
 msgid "Unread dots instead of counts on rail"
-msgstr ""
+msgstr "Pastilles de non-lus au lieu des compteurs dans la barre d’icônes"
 
 msgid "Folder order"
 msgstr "Ordre des dossiers"
@@ -7965,7 +7968,7 @@ msgid "Icon rail"
 msgstr "Barre d’icônes"
 
 msgid "Only used when Classic Layout is enabled."
-msgstr ""
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
 
 msgid "Remember icon rail state"
 msgstr "Mémoriser l’état de la barre d’icônes"
@@ -8866,7 +8869,7 @@ msgid "The connection stopped after an internal error."
 msgstr "La connexion s’est arrêtée à la suite d’une erreur interne."
 
 msgid "POP3 accounts do not keep drafts"
-msgstr ""
+msgstr "Les comptes POP3 ne conservent pas les brouillons"
 
 msgid "A POP3 account cannot receive mail from another account"
 msgstr "Un compte POP3 ne peut pas recevoir de courrier d’un autre compte"
@@ -10090,36 +10093,6 @@ msgstr "Hyprlab"
 #~ msgid "POP3 accounts do not support folders"
 #~ msgstr "Les comptes POP3 ne prennent pas en charge les dossiers"
 
-#, fuzzy
-#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
-#~ msgstr ""
-#~ "Désactivé, seule la section unifiée reste affichée. Basculez avec "
-#~ "Ctrl+Maj+A ou le menu principal."
-
-#, fuzzy
-#~ msgid "Account Rail"
-#~ msgstr "Compte"
-
-#, fuzzy
-#~ msgid "Account rail"
-#~ msgstr "Barre d’icônes"
-
-#, fuzzy
-#~ msgid "A New Sidebar Layout"
-#~ msgstr "Mémoriser la disposition de la barre latérale"
-
-#, fuzzy
-#~ msgid "Use Old Layout"
-#~ msgstr "Disposition"
-
-#, fuzzy
-#~ msgid "Search Attachments"
-#~ msgstr "Contient des pièces jointes"
-
-#, fuzzy
-#~ msgid "Leave the Message"
-#~ msgstr "Enregistrer le message ?"
-
 #~ msgid "Unified style"
 #~ msgstr "Style unifié"
 
@@ -10147,46 +10120,14 @@ msgstr "Hyprlab"
 #~ msgid "All Address Books"
 #~ msgstr "Tous les carnets d’adresses"
 
-#, fuzzy
-#~ msgid "Contacts sidebar placement"
-#~ msgstr "Emplacement des contacts"
-
-#, fuzzy
-#~ msgid "Not in sidebar"
-#~ msgstr "Comptes dans la barre latérale"
-
 #~ msgid "“In the footer” cannot be folded."
 #~ msgstr "« En pied de page » ne peut pas être replié."
 
 #~ msgid "In the footer"
 #~ msgstr "Dans le pied de page"
 
-#, fuzzy
-#~ msgid "Set up in Settings → Contacts"
-#~ msgstr "Configurer dans les paramètres"
-
 #~ msgid "Show Attachments Browser"
 #~ msgstr "Afficher le panneau de pièces jointes"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Tous les comptes"
-
-#, fuzzy
-#~ msgid "CalDAV Accounts"
-#~ msgstr "Comptes e-mail"
-
-#, fuzzy
-#~ msgid "No CalDAV accounts"
-#~ msgstr "Ajouter un compte…"
-
-#, fuzzy
-#~ msgid "CalDAV Account"
-#~ msgstr "Ajouter un compte…"
-
-#, fuzzy
-#~ msgid "Add CalDAV Account"
-#~ msgstr "Ajouter un compte…"
 
 #~ msgid "Contributors and translators"
 #~ msgstr "Contributeurs et traducteurs"
