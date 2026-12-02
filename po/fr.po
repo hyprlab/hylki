@@ -4019,8 +4019,18 @@ msgstr "Demain"
 msgid "Repeats"
 msgstr "Se répète"
 
+#, fuzzy
+msgid "Loading the calendar list"
+msgstr "Recherche d’agendas…"
+
 msgid "Could not read the calendars: {e}"
 msgstr "Impossible de lire les agendas : {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{n} agenda trouvé sur {name}"
+msgstr[1] "{n} agendas trouvés sur {name}"
 
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Impossible d’enregistrer la modification dans {calendar} : {e}"

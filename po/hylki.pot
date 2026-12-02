@@ -3694,8 +3694,16 @@ msgstr ""
 msgid "Repeats"
 msgstr ""
 
+msgid "Loading the calendar list"
+msgstr ""
+
 msgid "Could not read the calendars: {e}"
 msgstr ""
+
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""

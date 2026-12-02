@@ -4035,8 +4035,18 @@ msgstr "Morgen"
 msgid "Repeats"
 msgstr "Wiederholung"
 
+#, fuzzy
+msgid "Loading the calendar list"
+msgstr "Kalender werden gesucht…"
+
 msgid "Could not read the calendars: {e}"
 msgstr "Die Kalender konnten nicht gelesen werden: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{n} Kalender auf {name} gefunden"
+msgstr[1] "{n} Kalender auf {name} gefunden"
 
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""

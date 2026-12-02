@@ -3802,8 +3802,17 @@ msgid "Repeats"
 msgstr "重复"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "正在查找地址簿…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "无法添加任务：{e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{name} 上找到 {n} 个地址簿"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

@@ -4080,8 +4080,18 @@ msgid "Repeats"
 msgstr "Se repite"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Buscando libretas de direcciones…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "No se pudo añadir la tarea: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Se ha encontrado {n} libreta de direcciones en {name}"
+msgstr[1] "Se han encontrado {n} libretas de direcciones en {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

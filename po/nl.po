@@ -4052,8 +4052,18 @@ msgid "Repeats"
 msgstr "Herhalingen"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Adresboeken zoeken…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{n} adresboek gevonden op {name}"
+msgstr[1] "{n} adresboeken gevonden op {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

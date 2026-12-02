@@ -4297,8 +4297,19 @@ msgid "Repeats"
 msgstr "Powtarza się"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Wyszukiwanie klucza dla adresu {addr}…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Przenieś do katalogu {name}"
+msgstr[1] "Przenieś do katalogu {name}"
+msgstr[2] "Przenieś do katalogu {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

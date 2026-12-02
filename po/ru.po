@@ -4098,8 +4098,19 @@ msgid "Repeats"
 msgstr "Повторяется"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Ищем адресные книги…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Не удалось добавить задачу: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Найдена {n} адресная книга на {name}"
+msgstr[1] "Найдены {n} адресные книги на {name}"
+msgstr[2] "Найдено {n} адресных книг на {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

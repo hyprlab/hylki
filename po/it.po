@@ -4051,8 +4051,18 @@ msgid "Repeats"
 msgstr "Si ripete"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Ricerca di rubriche…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Impossibile aggiungere l'impegno: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Trovata {n} rubrica in {name}"
+msgstr[1] "Trovate {n} rubriche in {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

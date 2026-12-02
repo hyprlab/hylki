@@ -4132,8 +4132,18 @@ msgid "Repeats"
 msgstr "Es repeteix"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "S'estan cercant llibretes d'adreces…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "No s'ha pogut canviar la destacat: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "S'ha trobat {n} llibreta d'adreces a {name}"
+msgstr[1] "S'han trobat {n} llibretes d'adreces a {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

@@ -4042,8 +4042,18 @@ msgid "Repeats"
 msgstr "Tekrarlanma"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Kişi defterleri aranıyor…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Görev eklenemedi: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{name} üzerinde {n} adres defteri bulundu"
+msgstr[1] "{name} üzerinde {n} adres defteri bulundu"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

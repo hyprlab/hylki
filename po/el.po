@@ -4105,8 +4105,18 @@ msgid "Repeats"
 msgstr "Επαναλαμβάνεται"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Αναζήτηση καταλόγων διευθύνσεων…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη της εργασίας: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Βρέθηκε {n} κατάλογος διευθύνσεων για {name}"
+msgstr[1] "Βρέθηκαν {n} κατάλογοι διευθύνσεων για {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"

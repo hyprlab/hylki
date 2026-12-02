@@ -4229,8 +4229,18 @@ msgid "Repeats"
 msgstr "Ismétlődik"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Kapcsolódva erre: {name}"
+msgstr[1] "Kapcsolódva erre: {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
