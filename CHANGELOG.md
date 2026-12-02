@@ -387,8 +387,8 @@
   now floats over them and a click beside it puts it away.
 
 - **Translations:** German (PR #731 by Samuel Edlmeier), 2817 of 2821
-  strings translated. French (PR #740 by frenchy82), 2806 of 2817 strings
-  translated.
+  strings translated. French (PRs #740 and #743 by frenchy82), 2817 of
+  2819 strings translated.
 
 ## 1.50.1 — 2026-11-27
 
