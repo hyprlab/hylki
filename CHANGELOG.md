@@ -233,6 +233,10 @@
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 
+- **New: Settings in the account rail.** A gear at the foot of the
+  strip, under a rule of its own, opens Settings, as **Main Menu →
+  Settings** does.
+
 - **Changed: the account rail names an item the moment the pointer is on
   it**, beside the strip, in place of a tooltip after a wait: an account's
   name and address, or Inboxes, Outbox, Attachments, Calendars or Contacts.

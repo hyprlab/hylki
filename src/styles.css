@@ -329,6 +329,12 @@ headerbar.account-rail-header .account-rail-head {
 .account-rail .rail-divider {
   margin-bottom: 8px;
 }
+/* The rule over Settings, as far from the gear as from the foot's last
+   icon over it (measured): the list over it already ends on its padding. */
+.account-rail .rail-settings-rule {
+  margin-top: 0;
+  margin-bottom: 3px;
+}
 /* The unified views' button: a disc the accounts' size in the desktop's
    accent color, ringed in its accounts' colors (drawn, see `ringed`); the
    ring's room is given back so it sits where the accounts' circles do. */
