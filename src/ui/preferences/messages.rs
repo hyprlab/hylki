@@ -546,9 +546,11 @@ pub(crate) enum PrefOutput {
     SetNotificationContent(bool),
     SetNotifyReceipts(bool),
     SetNotificationButtons(crate::config::NotificationButtons),
-    /// Verification codes: looked for at all, what a copy from the
-    /// notification does, and the senders left alone.
+    /// Verification codes: looked for at all, notified while other mail
+    /// is not, what a copy from the notification does, and the senders
+    /// left alone.
     SetCodesEnabled(bool),
+    SetCodesAlwaysNotify(bool),
     SetCodesAfterCopy(crate::config::AfterCopy),
     SetCodesIgnored(Vec<String>),
     SetAttachmentsRow(bool),

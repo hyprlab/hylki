@@ -563,12 +563,17 @@ pub(crate) enum AfterCopy {
 }
 
 /// Settings → General → Verification Codes: whether new mail is looked
-/// through for a one-time sign-in code to offer for copying, what a copy
+/// through for a one-time sign-in code to offer for copying, whether mail
+/// with one is notified while new-mail notifications are off, what a copy
 /// does to the message, and the senders left alone.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct VerificationCodes {
     #[serde(default = "default_on")]
     pub(crate) enabled: bool,
+    /// A notification for mail that brings a code, Copy Code on it, while
+    /// the Desktop notifications switch keeps every other one away.
+    #[serde(default = "default_on")]
+    pub(crate) always_notify: bool,
     #[serde(default)]
     pub(crate) after_copy: AfterCopy,
     /// Addresses (`ann@example.org`) or domains (`example.org`) whose mail
@@ -581,6 +586,7 @@ impl Default for VerificationCodes {
     fn default() -> Self {
         Self {
             enabled: true,
+            always_notify: true,
             after_copy: AfterCopy::Keep,
             ignored_senders: Vec::new(),
         }

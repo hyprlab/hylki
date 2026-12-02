@@ -1866,6 +1866,9 @@ msgstr "Δεν υπάρχει φάκελος Εισερχομένων για α�
 msgid "No {v1} folder available for some messages"
 msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1} για ορισμένα μηνύματα"
 
+msgid "Could not save the message: {e}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
+
 msgid "Remove Account?"
 msgstr "Αφαίρεση λογαριασμού;"
 
@@ -1959,9 +1962,6 @@ msgid ""
 msgstr ""
 "{foreign} μηνύματα παρέμειναν στη θέση τους: αυτός ο λογαριασμός δεν μπορεί "
 "να δεχτεί αλληλογραφία από άλλον λογαριασμό"
-
-msgid "Could not save the message: {e}"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
 
 #, fuzzy
 msgid "Could not decrypt the draft: {e}"
@@ -7370,6 +7370,9 @@ msgstr "Αιώρα"
 msgid "Custom File"
 msgstr "Προσαρμοσμένο αρχείο"
 
+msgid "Account of the current folder"
+msgstr "Λογαριασμός του τρέχοντος φακέλου"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Λήψη: {done} από {total}"
 
@@ -7507,9 +7510,6 @@ msgstr "Μεταφόρτωση στην αποθήκευση cloud και προ
 
 msgid "System default"
 msgstr "Προεπιλογή συστήματος"
-
-msgid "Account of the current folder"
-msgstr "Λογαριασμός του τρέχοντος φακέλου"
 
 msgid "Same as reading pane zoom"
 msgstr "Ίδια μεγέθυνση με το παράθυρο ανάγνωσης"
@@ -8002,6 +8002,13 @@ msgstr "Κωδικός επαλήθευσης δύο βημάτων (αν χρη
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Η τοπική αλληλογραφία δεν αποστέλλεται και δεν διαθέτει πρόχειρα"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Ειδοποιήσεις επιφάνειας εργασίας"
 
 msgid "After copying from a notification"
 msgstr ""

@@ -170,6 +170,7 @@ folder_sort = "custom"
 
 [verification_codes]
 enabled = true
+always_notify = true
 after_copy = "keep"
 ignored_senders = []
 

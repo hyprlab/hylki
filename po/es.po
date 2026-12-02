@@ -1834,6 +1834,9 @@ msgstr "No hay ninguna Bandeja de entrada disponible para esta cuenta"
 msgid "No {v1} folder available for some messages"
 msgstr "No hay ninguna carpeta {v1} disponible para algunos mensajes"
 
+msgid "Could not save the message: {e}"
+msgstr "No se pudo guardar el mensaje: {e}"
+
 msgid "Remove Account?"
 msgstr "¿Eliminar cuenta?"
 
@@ -1926,9 +1929,6 @@ msgid ""
 msgstr ""
 "{foreign} mensajes no se movieron: esta cuenta no puede recibir correo de "
 "otra cuenta"
-
-msgid "Could not save the message: {e}"
-msgstr "No se pudo guardar el mensaje: {e}"
 
 #, fuzzy
 msgid "Could not decrypt the draft: {e}"
@@ -7328,6 +7328,9 @@ msgstr "Swing"
 msgid "Custom File"
 msgstr "Archivo personalizado"
 
+msgid "Account of the current folder"
+msgstr "Cuenta de la carpeta actual"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Descargando: {done} de {total}"
 
@@ -7464,9 +7467,6 @@ msgstr "Subirlos al almacenamiento en la nube y enlazarlos"
 
 msgid "System default"
 msgstr "Predeterminado del sistema"
-
-msgid "Account of the current folder"
-msgstr "Cuenta de la carpeta actual"
 
 msgid "Same as reading pane zoom"
 msgstr "Igual que el zoom del panel de lectura"
@@ -7960,6 +7960,13 @@ msgstr "Código de verificación en dos pasos (si se utiliza)"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "El correo de este equipo no se envía y no admite borradores"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Notificaciones del escritorio"
 
 msgid "After copying from a notification"
 msgstr ""

@@ -145,6 +145,10 @@ impl Preferences {
             .general
             .codes_row
             .set_active(init.verification_codes.enabled);
+        widgets
+            .general
+            .codes_notify_row
+            .set_active(init.verification_codes.always_notify);
         no_truncate(&widgets.general.codes_after_copy_row);
         widgets
             .general

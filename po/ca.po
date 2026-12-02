@@ -1865,6 +1865,9 @@ msgstr "No hi ha cap bústia d'entrada disponible per a aquest compte"
 msgid "No {v1} folder available for some messages"
 msgstr "No hi ha cap carpeta {v1} disponible per a alguns missatges"
 
+msgid "Could not save the message: {e}"
+msgstr "No s'ha pogut desar el missatge: {e}"
+
 msgid "Remove Account?"
 msgstr "Vols eliminar el compte?"
 
@@ -1961,9 +1964,6 @@ msgid ""
 msgstr ""
 "{foreign} missatges s'han quedat on eren: aquest compte no pot rebre correu "
 "d'un altre"
-
-msgid "Could not save the message: {e}"
-msgstr "No s'ha pogut desar el missatge: {e}"
 
 #, fuzzy
 msgid "Could not decrypt the draft: {e}"
@@ -7379,6 +7379,9 @@ msgstr "Balanceig"
 msgid "Custom File"
 msgstr "Fitxer personalitzat"
 
+msgid "Account of the current folder"
+msgstr "Compte de la carpeta actual"
+
 #, fuzzy
 msgid "Downloading: {done} of {total}"
 msgstr "Carpeta {done} de {total}"
@@ -7525,9 +7528,6 @@ msgstr "Puja'ls a l'emmagatzematge al núvol i enllaça'ls"
 
 msgid "System default"
 msgstr "Per defecte del sistema"
-
-msgid "Account of the current folder"
-msgstr "Compte de la carpeta actual"
 
 #, fuzzy
 msgid "Same as reading pane zoom"
@@ -8016,6 +8016,13 @@ msgstr "Codi de verificació en dos passos (si s'utilitza)"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Hylki, en aquest ordinador"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Notificacions d'escriptori"
 
 msgid "After copying from a notification"
 msgstr ""

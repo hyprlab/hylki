@@ -362,7 +362,9 @@ impl AppModel {
     /// it is new mail even though it never lands in the inbox list.
     /// Mail filed into Trash or Junk does not (see announces_filed).
     /// With the window in front, the sound alone, when Settings asks
-    /// for it there (#337): see announce_new_mail.
+    /// for it there (#337): see announce_new_mail. With Desktop
+    /// notifications off, mail with a verification code may still be
+    /// notified: see notify_codes_only.
     fn notify_new_mail(
         &self,
         account_id: u32,
@@ -370,48 +372,100 @@ impl AppModel {
         messages: &[Message],
         filed: &[(Message, String)],
     ) {
-        if self.notifications_enabled
-            && (!self.window.is_active() || crate::config::sound_when_focused())
-        {
-            let is_inbox = self.folder_kind(account_id, folder_id) == Some(FolderKind::Inbox);
-            if let (true, Some(old)) = (is_inbox, self.message_cache.get(&(account_id, folder_id)))
-            {
-                let old_uids: std::collections::HashSet<u32> = old.iter().map(|m| m.uid).collect();
-                let fresh: Vec<&Message> = messages
-                    .iter()
-                    .filter(|m| m.unread && !old_uids.contains(&m.uid))
-                    .collect();
-                let fresh_filed: Vec<&(Message, String)> = filed
-                    .iter()
-                    .filter(|(m, _)| m.unread && !old_uids.contains(&m.uid))
-                    .filter(|(_, dest)| {
-                        announces_filed(self.folder_by_path(account_id, dest).map(|f| f.kind))
-                    })
-                    .collect();
-                let others = (fresh.len() + fresh_filed.len()).saturating_sub(1);
-                let newest = fresh.iter().max_by_key(|m| m.timestamp);
-                let newest_filed = fresh_filed.iter().max_by_key(|(m, _)| m.timestamp);
-                match (newest, newest_filed) {
-                    // The newest arrival is still in the inbox: anchor
-                    // there. Ties go to the inbox copy — its click
-                    // target and action buttons actually work.
-                    (Some(m), nf) if nf.is_none_or(|(f, _)| f.timestamp <= m.timestamp) => {
-                        self.announce_new_mail(self.mail_notice(m, folder_id, others, true));
-                    }
-                    // The newest arrival was filed by a filter: anchor
-                    // the notification on its destination folder so a
-                    // click lands where the mail went. Its buttons stay
-                    // off — the message is no longer where Mark as
-                    // Read/Archive would look for it.
-                    (_, Some((m, dest_path))) => {
-                        let dest_id = self
-                            .folder_by_path(account_id, dest_path)
-                            .map_or(folder_id, |f| f.id);
-                        self.announce_new_mail(self.mail_notice(m, dest_id, others, false));
-                    }
-                    _ => {}
-                }
+        let in_back = !self.window.is_active();
+        let all_mail =
+            self.notifications_enabled && (in_back || crate::config::sound_when_focused());
+        let codes = self.verification_codes.enabled && self.verification_codes.always_notify;
+        let codes_only = !self.notifications_enabled && codes && in_back;
+        if !all_mail && !codes_only {
+            return;
+        }
+        let is_inbox = self.folder_kind(account_id, folder_id) == Some(FolderKind::Inbox);
+        let (true, Some(old)) = (is_inbox, self.message_cache.get(&(account_id, folder_id))) else {
+            return;
+        };
+        let old_uids: std::collections::HashSet<u32> = old.iter().map(|m| m.uid).collect();
+        let fresh: Vec<&Message> = messages
+            .iter()
+            .filter(|m| m.unread && !old_uids.contains(&m.uid))
+            .collect();
+        let fresh_filed: Vec<&(Message, String)> = filed
+            .iter()
+            .filter(|(m, _)| m.unread && !old_uids.contains(&m.uid))
+            .filter(|(_, dest)| {
+                announces_filed(self.folder_by_path(account_id, dest).map(|f| f.kind))
+            })
+            .collect();
+        if codes_only {
+            self.notify_codes_only(account_id, folder_id, &fresh, &fresh_filed);
+            return;
+        }
+        let others = (fresh.len() + fresh_filed.len()).saturating_sub(1);
+        let newest = fresh.iter().max_by_key(|m| m.timestamp);
+        let newest_filed = fresh_filed.iter().max_by_key(|(m, _)| m.timestamp);
+        match (newest, newest_filed) {
+            // The newest arrival is still in the inbox: anchor
+            // there. Ties go to the inbox copy — its click
+            // target and action buttons actually work.
+            (Some(m), nf) if nf.is_none_or(|(f, _)| f.timestamp <= m.timestamp) => {
+                self.announce_new_mail(self.mail_notice(m, folder_id, others, true));
             }
+            // The newest arrival was filed by a filter: anchor
+            // the notification on its destination folder so a
+            // click lands where the mail went. Its buttons stay
+            // off — the message is no longer where Mark as
+            // Read/Archive would look for it.
+            (_, Some((m, dest_path))) => {
+                let dest_id = self
+                    .folder_by_path(account_id, dest_path)
+                    .map_or(folder_id, |f| f.id);
+                self.announce_new_mail(self.mail_notice(m, dest_id, others, false));
+            }
+            _ => {}
+        }
+    }
+
+    /// Desktop notifications are off, but Settings asks for mail with a
+    /// verification code to be notified all the same: the newest new
+    /// message with a code in what is downloaded of it, or else the newest
+    /// few held until their bodies show whether they bring one. No
+    /// summary of several: the code is about one message.
+    fn notify_codes_only(
+        &self,
+        account_id: u32,
+        folder_id: u32,
+        fresh: &[&Message],
+        fresh_filed: &[&(Message, String)],
+    ) {
+        /// A batch larger than this is a sync catching up, not someone
+        /// waiting for a code.
+        const AWAIT_AT_MOST: usize = 5;
+        let mut arrived: Vec<(&Message, u32, bool)> = fresh
+            .iter()
+            .map(|m| (*m, folder_id, true))
+            .chain(fresh_filed.iter().map(|(m, dest)| {
+                let dest_id = self
+                    .folder_by_path(account_id, dest)
+                    .map_or(folder_id, |f| f.id);
+                (m, dest_id, false)
+            }))
+            .collect();
+        arrived.sort_by_key(|(m, _, _)| std::cmp::Reverse(m.timestamp));
+        let notices: Vec<_> = arrived
+            .into_iter()
+            .take(AWAIT_AT_MOST)
+            .map(|(m, folder, in_place)| {
+                let mut notice = self.mail_notice(m, folder, 0, in_place);
+                notice.code_only = true;
+                notice
+            })
+            .collect();
+        if let Some(notice) = notices.iter().find(|n| n.code.is_some()) {
+            crate::desktop::notify::new_mail(notice.clone());
+        } else {
+            notices
+                .into_iter()
+                .for_each(crate::desktop::notify::await_code);
         }
     }
 

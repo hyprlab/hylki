@@ -1807,6 +1807,9 @@ msgstr "Kein Posteingangsordner für dieses Konto verfügbar"
 msgid "No {v1} folder available for some messages"
 msgstr "Für einige Nachrichten ist kein Ordner für {v1} verfügbar"
 
+msgid "Could not save the message: {e}"
+msgstr "Nachricht konnte nicht gespeichert werden: {e}"
+
 msgid "Remove Account?"
 msgstr "Konto entfernen?"
 
@@ -1898,9 +1901,6 @@ msgid ""
 msgstr ""
 "{foreign} Nachrichten wurden nicht verschoben: Dieses Konto kann keine "
 "Nachrichten aus einem anderen Konto übernehmen."
-
-msgid "Could not save the message: {e}"
-msgstr "Nachricht konnte nicht gespeichert werden: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Entwurf konnte nicht entschlüsselt werden: {e}"
@@ -7152,6 +7152,9 @@ msgstr "Schwung"
 msgid "Custom File"
 msgstr "Eigene Datei"
 
+msgid "Account of the current folder"
+msgstr "Konto des aktuellen Ordners"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Download: {done} von {total}"
 
@@ -7285,9 +7288,6 @@ msgstr "In Cloud-Speicher hochladen und verlinken"
 
 msgid "System default"
 msgstr "Systemstandard"
-
-msgid "Account of the current folder"
-msgstr "Konto des aktuellen Ordners"
 
 msgid "Same as reading pane zoom"
 msgstr "Identisch mit der Zoomstufe des Lesebereichs"
@@ -7775,6 +7775,13 @@ msgstr "Bestätigungscodes erkennen"
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr ""
 "Die Mail wird auf diesem Rechner gelesen. Nichts wird irgendwohin gesendet."
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Desktop-Benachrichtigungen"
 
 msgid "After copying from a notification"
 msgstr "Nach dem Kopieren aus einer Benachrichtigung"

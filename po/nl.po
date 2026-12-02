@@ -1809,6 +1809,9 @@ msgstr "Er is geen map Inbox beschikbaar voor dit account"
 msgid "No {v1} folder available for some messages"
 msgstr "Voor sommige berichten is geen {v1}-map beschikbaar"
 
+msgid "Could not save the message: {e}"
+msgstr "Kon het bericht niet opslaan: {e}"
+
 msgid "Remove Account?"
 msgstr "Account verwijderen?"
 
@@ -1901,9 +1904,6 @@ msgid ""
 msgstr ""
 "{foreign}-berichten bleven staan: dit account kan geen e-mail van een ander "
 "account aannemen"
-
-msgid "Could not save the message: {e}"
-msgstr "Kon het bericht niet opslaan: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Kon het concept niet ontsleutelen: {e}"
@@ -7249,6 +7249,9 @@ msgstr "Zwaai"
 msgid "Custom File"
 msgstr "Aangepast bestand"
 
+msgid "Account of the current folder"
+msgstr "Account van de huidige map"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Downloaden: {done} of {total}"
 
@@ -7382,9 +7385,6 @@ msgstr "Upload naar cloudopslag en koppel ze"
 
 msgid "System default"
 msgstr "Systeemstandaard"
-
-msgid "Account of the current folder"
-msgstr "Account van de huidige map"
 
 msgid "Same as reading pane zoom"
 msgstr "Hetzelfde als zoom in het leesvenster"
@@ -7879,6 +7879,13 @@ msgstr "Tweestapsverificatiecode (indien gebruikt)"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "E-mail op deze computer wordt niet verzonden en bevat geen concepten"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Bureaubladmeldingen"
 
 msgid "After copying from a notification"
 msgstr ""

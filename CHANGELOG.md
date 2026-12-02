@@ -105,6 +105,13 @@
   Vericode add-on for Thunderbird (MIT). See
   [Verification codes](docs/DOCUMENTATION.md#verification-codes).
 
+- **New: verification codes are notified with desktop notifications off.**
+  **Settings → General → Verification Codes → Always notify about codes**,
+  on by default, posts a notification for new mail with a code, with **Copy
+  Code** and no sound, while **Desktop notifications** keeps every other one
+  away. A code that is only in the body is notified once the body is in, up
+  to 15 minutes after the mail arrived.
+
 - **New: POP3 accounts have folders** (PR #736 by lancelee25): Trash, Archive
   and Junk, and any folder made with New Folder, kept on this computer.
   Deleting a message on a POP3 account failed with "No Trash folder

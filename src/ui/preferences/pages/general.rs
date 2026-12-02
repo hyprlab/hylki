@@ -27,6 +27,7 @@ pub(in crate::ui::preferences) struct GeneralPage {
     pub(in crate::ui::preferences) notify_forward_row: adw::SwitchRow,
     pub(in crate::ui::preferences) notify_spam_row: adw::SwitchRow,
     pub(in crate::ui::preferences) codes_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) codes_notify_row: adw::SwitchRow,
     pub(in crate::ui::preferences) codes_after_copy_row: adw::ComboRow,
     pub(in crate::ui::preferences) codes_ignored_row: adw::EntryRow,
 }
@@ -79,8 +80,6 @@ impl GeneralPage {
 
                     #[name = "notification_content_row"]
                     adw::SwitchRow {
-                        // Kept current by update_view.
-                        set_sensitive: model.notifications,
                         set_title: &i18n("Show sender and subject"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetNotificationContent(row.is_active()));
@@ -235,7 +234,8 @@ impl GeneralPage {
 
                 // A one-time sign-in code in new mail: a Copy Code
                 // button on its notification, first of the three, and
-                // a banner above the message in the reader.
+                // a banner above the message in the reader. Its
+                // notification can stay when the rest are switched off.
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Verification Codes"),
 
@@ -245,6 +245,15 @@ impl GeneralPage {
                         set_subtitle: &i18n("Mail is read on this computer. Nothing is sent anywhere."),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetCodesEnabled(row.is_active()));
+                        },
+                    },
+
+                    #[name = "codes_notify_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Always notify about codes"),
+                        set_subtitle: &i18n("Even with desktop notifications off."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetCodesAlwaysNotify(row.is_active()));
                         },
                     },
 
@@ -277,15 +286,34 @@ impl GeneralPage {
                 },
             }
         }
-        // The two rows that only mean something while codes are looked for.
-        codes_row
-            .bind_property("active", &codes_after_copy_row, "sensitive")
-            .sync_create()
-            .build();
-        codes_row
-            .bind_property("active", &codes_ignored_row, "sensitive")
-            .sync_create()
-            .build();
+        // The rows that only mean something while codes are looked for,
+        // and those that only mean something while a notification can
+        // come: for all mail, or for mail with a code.
+        let follow = {
+            let (notifications, codes, always) = (
+                notifications_row.clone(),
+                codes_row.clone(),
+                codes_notify_row.clone(),
+            );
+            let (content, after_copy, ignored) = (
+                notification_content_row.clone(),
+                codes_after_copy_row.clone(),
+                codes_ignored_row.clone(),
+            );
+            std::rc::Rc::new(move || {
+                let codes_on = codes.is_active();
+                let code_notices = codes_on && (notifications.is_active() || always.is_active());
+                always.set_sensitive(codes_on);
+                ignored.set_sensitive(codes_on);
+                after_copy.set_sensitive(code_notices);
+                content.set_sensitive(notifications.is_active() || code_notices);
+            })
+        };
+        for row in [&notifications_row, &codes_row, &codes_notify_row] {
+            let follow = follow.clone();
+            row.connect_active_notify(move |_| follow());
+        }
+        follow();
         Self {
             page,
             fetch_row,
@@ -305,6 +333,7 @@ impl GeneralPage {
             notify_forward_row,
             notify_spam_row,
             codes_row,
+            codes_notify_row,
             codes_after_copy_row,
             codes_ignored_row,
         }
@@ -313,8 +342,8 @@ impl GeneralPage {
     /// The view's `#[watch]` setters for this page, in the order the
     /// view had them (see the module comment of `pages`).
     pub(in crate::ui::preferences) fn update_view(&self, model: &Preferences) {
-        self.notification_content_row
-            .set_sensitive(model.notifications);
+        // notification_content_row follows the switches themselves (see
+        // build): mail with a code can be notified with the rest off.
         self.notify_receipts_row.set_sensitive(model.notifications);
         self.sound_row.set_sensitive(model.notifications);
         self.sound_choice_row

@@ -1799,6 +1799,9 @@ msgstr "Aucun dossier de réception disponible pour ce compte"
 msgid "No {v1} folder available for some messages"
 msgstr "Aucun dossier {v1} disponible pour certains messages"
 
+msgid "Could not save the message: {e}"
+msgstr "Impossible d’enregistrer le message : {e}"
+
 msgid "Remove Account?"
 msgstr "Supprimer le compte ?"
 
@@ -1887,9 +1890,6 @@ msgid ""
 msgstr ""
 "{foreign} messages n’ont pas été déplacés : ce compte ne peut pas recevoir "
 "de courrier d’un autre compte"
-
-msgid "Could not save the message: {e}"
-msgstr "Impossible d’enregistrer le message : {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Impossible de déchiffrer le brouillon : {e}"
@@ -7104,6 +7104,9 @@ msgstr "Balançoire"
 msgid "Custom File"
 msgstr "Fichier personnalisé"
 
+msgid "Account of the current folder"
+msgstr "Compte du dossier actuel"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Téléchargement : {done} sur {total}"
 
@@ -7238,9 +7241,6 @@ msgstr "Les téléverser vers le stockage en ligne et partager un lien"
 
 msgid "System default"
 msgstr "Système par défaut"
-
-msgid "Account of the current folder"
-msgstr "Compte du dossier actuel"
 
 msgid "Same as reading pane zoom"
 msgstr "Identique au zoom du volet de lecture"
@@ -7717,6 +7717,13 @@ msgstr "Reconnaître les codes de vérification"
 
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Le courrier est lu sur cet ordinateur. Rien n’est envoyé ailleurs."
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Notifications du bureau"
 
 msgid "After copying from a notification"
 msgstr "Après la copie depuis une notification"

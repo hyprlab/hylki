@@ -1806,6 +1806,9 @@ msgstr "Nessuna cartella Posta in arrivo disponibile per questo account"
 msgid "No {v1} folder available for some messages"
 msgstr "Nessuna cartella {v1} disponibile per alcuni messaggi"
 
+msgid "Could not save the message: {e}"
+msgstr "Impossibile salvare il messaggio: {e}"
+
 msgid "Remove Account?"
 msgstr "Rimuovere l'account?"
 
@@ -1899,9 +1902,6 @@ msgid ""
 msgstr ""
 "{foreign} messaggi sono rimasti al loro posto: questo account non può "
 "ricevere posta da un altro"
-
-msgid "Could not save the message: {e}"
-msgstr "Impossibile salvare il messaggio: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Impossibile decriptare la bozza: {e}"
@@ -7248,6 +7248,9 @@ msgstr "Oscillazione"
 msgid "Custom File"
 msgstr "File personalizzato"
 
+msgid "Account of the current folder"
+msgstr "Account della cartella corrente"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Scaricamento: {done} di {total}"
 
@@ -7382,9 +7385,6 @@ msgstr "Carica nell'archivio cloud e collegali"
 
 msgid "System default"
 msgstr "Predefinito di sistema"
-
-msgid "Account of the current folder"
-msgstr "Account della cartella corrente"
 
 msgid "Same as reading pane zoom"
 msgstr "Come nel pannello di lettura"
@@ -7866,6 +7866,13 @@ msgstr "Codice di verifica in due passaggi (se usato)"
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr ""
 "Le email su questo dispositivo non vengono inviate e non sono presenti bozze"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Notifiche desktop"
 
 msgid "After copying from a notification"
 msgstr ""

@@ -3260,7 +3260,15 @@ joined. Letters-only codes count only right after a label.
 **Settings → General → Verification Codes** turns this off, and says what
 copying from a notification does to the message afterwards: nothing (the
 default), mark it as read, or move it to Trash (with the usual undo in the
-window). **Ignore senders** takes addresses and domains, separated by commas;
+window).
+
+**Always notify about codes**, on by default, keeps the notification for mail
+with a code when **Settings → General → Desktop notifications** is off. Only
+mail with a code is notified then, with **Copy Code** as its only button and
+without the new-mail sound; **Show sender and subject** still applies. When
+the code is only in the body, the notification comes once the body is in,
+for mail that arrived up to 15 minutes before and is still unread. With the
+window in front there is none; the reader's banner shows the code. **Ignore senders** takes addresses and domains, separated by commas;
 a domain covers its subdomains. Stored as `[verification_codes]` in
 `privacy.toml`.
 

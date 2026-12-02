@@ -177,6 +177,12 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetCodesAlwaysNotify(on) => {
+                if pref!(self.verification_codes.always_notify = on) {
+                    crate::mail::verification_code::set_settings(&self.verification_codes);
+                }
+            }
+
             PrefOutput::SetCodesAfterCopy(after) => {
                 if pref!(self.verification_codes.after_copy = after) {
                     crate::mail::verification_code::set_settings(&self.verification_codes);

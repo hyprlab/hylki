@@ -1809,6 +1809,9 @@ msgstr "Não existe uma pasta Caixa de entrada disponível para esta conta"
 msgid "No {v1} folder available for some messages"
 msgstr "Não está disponível nenhuma pasta {v1} para algumas mensagens"
 
+msgid "Could not save the message: {e}"
+msgstr "Não foi possível salvar a mensagem: {e}"
+
 msgid "Remove Account?"
 msgstr "Remover conta?"
 
@@ -1900,9 +1903,6 @@ msgid ""
 msgstr ""
 "Não foram movidas {foreign} mensagens — não é possível mover email entre "
 "contas"
-
-msgid "Could not save the message: {e}"
-msgstr "Não foi possível salvar a mensagem: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Não foi possível descriptografar o rascunho: {e}"
@@ -7262,6 +7262,9 @@ msgstr "Balanço"
 msgid "Custom File"
 msgstr "Arquivo personalizado"
 
+msgid "Account of the current folder"
+msgstr "Conta da pasta atual"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Baixando: {done} de {total}"
 
@@ -7395,9 +7398,6 @@ msgstr "Enviar para o armazenamento na nuvem e criar links"
 
 msgid "System default"
 msgstr "Padrão do sistema"
-
-msgid "Account of the current folder"
-msgstr "Conta da pasta atual"
 
 msgid "Same as reading pane zoom"
 msgstr "Mesmo zoom do painel de leitura"
@@ -7887,6 +7887,13 @@ msgstr "Código de verificação em duas etapas (se usado)"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Não é possível enviar emails ou salvar rascunhos em Neste computador"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Notificações da área de trabalho"
 
 msgid "After copying from a notification"
 msgstr ""
