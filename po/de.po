@@ -298,6 +298,10 @@ msgstr "Klassisches Layout"
 msgid "Show Accounts"
 msgstr "Konten anzeigen"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Neue Nachricht"
+
 msgid "Right"
 msgstr "Rechts"
 
@@ -1204,6 +1208,9 @@ msgstr "Filter"
 
 msgid "Sort"
 msgstr "Sortieren"
+
+msgid "New Message from Template…"
+msgstr "Aus Vorlage erstellen…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -8010,6 +8017,10 @@ msgstr ""
 "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
 "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das Hauptmenü."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Nachricht anzeigen"
+
 msgid "Open at startup"
 msgstr "Beim Start öffnen"
 
@@ -8413,9 +8424,6 @@ msgstr "Erstes Konto hinzufügen"
 
 msgid "No accounts yet"
 msgstr "Noch keine Konten"
-
-msgid "New Message from Template…"
-msgstr "Aus Vorlage erstellen…"
 
 msgid "Show each inbox"
 msgstr "Jeden Posteingang anzeigen"
@@ -10219,6 +10227,15 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
+#~ "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das "
+#~ "Hauptmenü."
 
 #~ msgid "Copying the code…"
 #~ msgstr "Code wird kopiert…"

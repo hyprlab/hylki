@@ -542,6 +542,9 @@ impl AppModel {
                     None if keyval == gtk::gdk::Key::a => {
                         relm4::main_application().activate_action("show-accounts", None)
                     }
+                    None if keyval == gtk::gdk::Key::b => {
+                        relm4::main_application().activate_action("compose-button", None)
+                    }
                     None => sender.input(AppMsg::OpenConsole),
                 }
             }

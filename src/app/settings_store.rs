@@ -153,6 +153,7 @@ impl AppModel {
             rail_dots: self.rail_dots,
             seen_counts: self.seen_counts,
             message_totals: self.message_totals,
+            compose_button: self.compose_button,
             rail_fold: self.rail_fold,
             app_theme: self.app_theme,
             text_scale: self.text_scale,

@@ -273,6 +273,10 @@ msgstr "Clássico"
 msgid "Show Accounts"
 msgstr "Mostrar contas"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Nova mensagem"
+
 msgid "Right"
 msgstr "Direita"
 
@@ -1194,6 +1198,9 @@ msgstr "Filtro"
 
 msgid "Sort"
 msgstr "Ordenar"
+
+msgid "New Message from Template…"
+msgstr "Nova mensagem a partir de um modelo…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -8154,6 +8161,10 @@ msgstr ""
 "Desativado, mantém apenas a secção unificada. Alterne com Ctrl+Shift+A ou "
 "pelo menu principal."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Mostrar mensagem"
+
 msgid "Open at startup"
 msgstr "Abrir no arranque"
 
@@ -8563,9 +8574,6 @@ msgstr "Adicionar a primeira conta"
 
 msgid "No accounts yet"
 msgstr "Ainda não existem contas"
-
-msgid "New Message from Template…"
-msgstr "Nova mensagem a partir de um modelo…"
 
 msgid "Show each inbox"
 msgstr "Mostrar cada caixa de entrada"
@@ -10407,6 +10415,14 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Desativado, mantém apenas a secção unificada. Alterne com Ctrl+Shift+A ou "
+#~ "pelo menu principal."
 
 #, fuzzy
 #~ msgid "Copying the code…"

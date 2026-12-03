@@ -268,6 +268,10 @@ msgstr "Классический"
 msgid "Show Accounts"
 msgstr "Показывать учётные записи"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Новое сообщение"
+
 msgid "Right"
 msgstr "Справа"
 
@@ -1213,6 +1217,9 @@ msgstr "Фильтр"
 
 msgid "Sort"
 msgstr "Сортировать"
+
+msgid "New Message from Template…"
+msgstr "Новое сообщение из шаблона…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -8223,6 +8230,10 @@ msgstr ""
 "Выкл. оставляет только единый раздел. Переключитесь с помощью Ctrl+Shift+A "
 "или главного меню."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Показать сообщение"
+
 msgid "Open at startup"
 msgstr "Открывать при запуске"
 
@@ -8636,9 +8647,6 @@ msgstr "Добавить первую учётную запись"
 
 msgid "No accounts yet"
 msgstr "Учётные записи пока не добавлены"
-
-msgid "New Message from Template…"
-msgstr "Новое сообщение из шаблона…"
 
 msgid "Show each inbox"
 msgstr "Показывать каждую папку «Входящие»"
@@ -10460,6 +10468,14 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Выкл. оставляет только единый раздел. Переключитесь с помощью "
+#~ "Ctrl+Shift+A или главного меню."
 
 #, fuzzy
 #~ msgid "Copying the code…"

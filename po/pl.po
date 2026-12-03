@@ -297,6 +297,10 @@ msgstr "Klasyczna"
 msgid "Show Accounts"
 msgstr "Wyświetlanie kont"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Nowa wiadomość"
+
 msgid "Right"
 msgstr "Po prawej"
 
@@ -1295,6 +1299,9 @@ msgstr "Filtry"
 
 msgid "Sort"
 msgstr "Sortuj"
+
+msgid "New Message from Template…"
+msgstr ""
 
 #, fuzzy
 msgid "Sending {n} message…"
@@ -8558,6 +8565,10 @@ msgid ""
 "menu."
 msgstr ""
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Wyświetl w wiadomości"
+
 msgid "Open at startup"
 msgstr "Widok po uruchomieniu"
 
@@ -8976,9 +8987,6 @@ msgstr "Dodaj pierwsze konto"
 
 msgid "No accounts yet"
 msgstr "Brak kont"
-
-msgid "New Message from Template…"
-msgstr ""
 
 msgid "Show each inbox"
 msgstr "Wyświetl poszczególne skrzynki odbiorcze"

@@ -295,6 +295,10 @@ msgstr "Clàssic"
 msgid "Show Accounts"
 msgstr "Mostra els comptes"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Missatge nou"
+
 msgid "Right"
 msgstr "Dreta"
 
@@ -1246,6 +1250,9 @@ msgstr "Filtra"
 
 msgid "Sort"
 msgstr "Ordena"
+
+msgid "New Message from Template…"
+msgstr "Missatge nou a partir d'una plantilla…"
 
 #, fuzzy
 msgid "Sending {n} message…"
@@ -8263,6 +8270,10 @@ msgstr ""
 "Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el menú "
 "principal."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Mostra al missatge"
+
 msgid "Open at startup"
 msgstr "Obre en iniciar"
 
@@ -8673,9 +8684,6 @@ msgstr "Afegeix el primer compte"
 
 msgid "No accounts yet"
 msgstr "Encara no hi ha comptes"
-
-msgid "New Message from Template…"
-msgstr "Missatge nou a partir d'una plantilla…"
 
 msgid "Show each inbox"
 msgstr "Mostra cada bústia d'entrada"
@@ -10505,6 +10513,14 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el "
+#~ "menú principal."
 
 #, fuzzy
 #~ msgid "Copying the code…"

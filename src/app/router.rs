@@ -467,6 +467,7 @@ impl AppModel {
             | PrefOutput::SetRememberRail(..)
             | PrefOutput::SetSeenCounts(..)
             | PrefOutput::SetMessageTotals(..)
+            | PrefOutput::SetComposeButton(..)
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)

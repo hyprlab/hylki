@@ -433,6 +433,11 @@ pub(crate) struct AppModel {
     /// Preference: each folder row shows how many messages it holds
     /// (#720).
     pub(super) message_totals: bool,
+    /// Preference: the sidebar's New Message button (#750); off, the list
+    /// header's + is always there instead.
+    pub(super) compose_button: bool,
+    /// Main menu → Layout → New Message Button, its state the preference.
+    pub(super) compose_button_action: gtk::gio::SimpleAction,
     /// Each folder's unread count when last looked at, keyed as in
     /// state.toml ("address␟path").
     pub(super) unread_seen: std::cell::RefCell<std::collections::BTreeMap<String, u32>>,

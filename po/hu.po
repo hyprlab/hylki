@@ -298,6 +298,10 @@ msgstr "Klasszikus"
 msgid "Show Accounts"
 msgstr "Fiókok megjelenítése"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Új üzenet"
+
 msgid "Right"
 msgstr "Jobbra"
 
@@ -1265,6 +1269,9 @@ msgstr "Szűrők"
 
 msgid "Sort"
 msgstr "Rendezés"
+
+msgid "New Message from Template…"
+msgstr ""
 
 #, fuzzy
 msgid "Sending {n} message…"
@@ -8446,6 +8453,10 @@ msgid ""
 "menu."
 msgstr ""
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Megjelenítés az üzenetben"
+
 msgid "Open at startup"
 msgstr "Automatikus indítás rendszerindításkor"
 
@@ -8868,9 +8879,6 @@ msgstr "Első fiók hozzáadása"
 
 msgid "No accounts yet"
 msgstr "Még nincsenek fiókok"
-
-msgid "New Message from Template…"
-msgstr ""
 
 msgid "Show each inbox"
 msgstr "Minden beérkezett megjelenítése"

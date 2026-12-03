@@ -269,6 +269,10 @@ msgstr "Klasik"
 msgid "Show Accounts"
 msgstr "Hesapları Göster"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Yeni İleti"
+
 msgid "Right"
 msgstr "Sağda"
 
@@ -1182,6 +1186,9 @@ msgstr "Filtrele"
 
 msgid "Sort"
 msgstr "Sırala"
+
+msgid "New Message from Template…"
+msgstr "Şablondan Yeni İleti…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -8103,6 +8110,10 @@ msgstr ""
 "Kapalıyken yalnızca birleşik bölüm kalır. Ctrl+Shift+A veya ana menüyle "
 "değiştirin."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "İletiyi Göster"
+
 msgid "Open at startup"
 msgstr "Başlangıçta aç"
 
@@ -8509,9 +8520,6 @@ msgstr "İlk hesabı ekle"
 
 msgid "No accounts yet"
 msgstr "Henüz hesap yok"
-
-msgid "New Message from Template…"
-msgstr "Şablondan Yeni İleti…"
 
 msgid "Show each inbox"
 msgstr "Her gelen kutusunu göster"
@@ -10301,6 +10309,14 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Kapalıyken yalnızca birleşik bölüm kalır. Ctrl+Shift+A veya ana menüyle "
+#~ "değiştirin."
 
 #, fuzzy
 #~ msgid "Copying the code…"

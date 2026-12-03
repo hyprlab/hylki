@@ -188,6 +188,7 @@ pub(crate) struct PrefInit {
     pub(crate) rail_dots: bool,
     pub(crate) seen_counts: bool,
     pub(crate) message_totals: bool,
+    pub(crate) compose_button: bool,
     pub(crate) rail_fold: crate::config::RailFold,
     /// The reader header's buttons, per side and in order.
     pub(crate) reader_toolbar: ReaderToolbar,
@@ -342,6 +343,7 @@ pub(crate) enum PrefInput {
     ToggleUnifiedTrash(bool),
     ToggleUnifiedSnoozed(bool),
     ToggleShowAccounts(bool),
+    ToggleComposeButton(bool),
     ToggleAccountRail(bool),
     /// One of Focus Mode's switches.
     ToggleFocus(crate::config::FocusPart, bool),
@@ -353,6 +355,9 @@ pub(crate) enum PrefInput {
     SetFocusMode(crate::config::FocusMode),
     /// The main menu flipped "Show Accounts": the switch follows.
     SetShowAccounts(bool),
+    /// The main menu or Ctrl+Shift+B flipped "New Message Button": the
+    /// switch follows.
+    SetComposeButton(bool),
     /// The main menu flipped "Classic Layout": the switch follows.
     SetAccountRail(bool),
     /// Whether the accounts can be hidden: only with a unified section to
@@ -575,6 +580,8 @@ pub(crate) enum PrefOutput {
     SetPrintOptions(crate::config::PrintOptions),
     SetUnifiedKinds(crate::config::UnifiedKinds),
     SetShowAccounts(bool),
+    /// The sidebar's New Message button (#750).
+    SetComposeButton(bool),
     SetAccountRail(bool),
     SetChevronsLeft(bool),
     SetAccountClickFolds(bool),

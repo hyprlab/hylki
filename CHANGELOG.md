@@ -203,6 +203,15 @@
   in the keyring, not in the address, and deleting the calendar removes
   the password.
 
+- **New: hiding the sidebar's New Message button** (#750, requested by
+  neonmaus). **Settings → Sidebar → Show New Message button**, on by
+  default, **Main Menu → Layout → New Message Button** or Ctrl+Shift+B
+  turn it off, and the **+** at the end of the message list's header,
+  until now shown only while the sidebar is folded, is then always there
+  to start a new message. Right-clicking or holding the **+** offers
+  **New Message from Template…**, as the button does. In a composer,
+  Ctrl+Shift+B still goes to Bcc.
+
 - **Fixed: Reply to a message you sent was addressed to you** (#749,
   reported by martin-ribot). It now goes to the message's To recipients,
   or its first Cc recipient when it had no To, as Reply All already did.

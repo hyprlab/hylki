@@ -268,6 +268,7 @@ impl AppModel {
     ) {
         let app = relm4::main_application();
         app.add_action(&self.show_accounts_action);
+        app.add_action(&self.compose_button_action);
         app.add_action(&self.account_rail_action);
         app.add_action(&self.focus_action);
         app.add_action(&self.reading_pane_action);
@@ -284,9 +285,10 @@ impl AppModel {
         });
         app.add_action(&quit);
         gtk::prelude::GtkApplicationExt::set_accels_for_action(&app, "app.quit", &["<Ctrl>q"]);
-        // Ctrl+Shift+A shows or hides the sidebar's account sections and
-        // Ctrl+Shift+C opens the console, but in a composer they are
-        // Thunderbird's Attach and Cc (#490, #491). An application key
+        // Ctrl+Shift+A shows or hides the sidebar's account sections,
+        // Ctrl+Shift+B its New Message button (#750) and Ctrl+Shift+C opens
+        // the console, but in a composer they are Thunderbird's Attach, Bcc
+        // and Cc (#490, #491). An application key
         // reaches the main window before the composer in it, so the two
         // belong to actions of their own that ask where the focus is
         // (AppMsg::ComposerKey). The menus keep the real actions, with
@@ -294,6 +296,7 @@ impl AppModel {
         // composer that had the focus before.
         for (name, keyval, accel) in [
             ("accounts-key", gtk::gdk::Key::a, "<Ctrl><Shift>a"),
+            ("compose-button-key", gtk::gdk::Key::b, "<Ctrl><Shift>b"),
             ("console-key", gtk::gdk::Key::c, "<Ctrl><Shift>c"),
         ] {
             let action = gtk::gio::SimpleAction::new(name, None);

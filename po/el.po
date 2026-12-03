@@ -297,6 +297,10 @@ msgstr "Κλασικό"
 msgid "Show Accounts"
 msgstr "Εμφάνιση λογαριασμών"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Νέο μήνυμα"
+
 msgid "Right"
 msgstr "Δεξιά"
 
@@ -1244,6 +1248,9 @@ msgstr "Φίλτρο"
 
 msgid "Sort"
 msgstr "Ταξινόμηση"
+
+msgid "New Message from Template…"
+msgstr "Νέο μήνυμα από πρότυπο…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -8250,6 +8257,10 @@ msgstr ""
 "Ανενεργό: εμφανίζεται μόνο η ενοποιημένη ενότητα. Εναλλαγή με Ctrl+Shift+A ή "
 "από το κύριο μενού."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Εμφάνιση στο μήνυμα"
+
 msgid "Open at startup"
 msgstr "Άνοιγμα κατά την εκκίνηση"
 
@@ -8662,9 +8673,6 @@ msgstr "Προσθήκη πρώτου λογαριασμού"
 
 msgid "No accounts yet"
 msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
-
-msgid "New Message from Template…"
-msgstr "Νέο μήνυμα από πρότυπο…"
 
 msgid "Show each inbox"
 msgstr "Εμφάνιση κάθε φακέλου εισερχομένων"
@@ -10527,6 +10535,14 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Ανενεργό: εμφανίζεται μόνο η ενοποιημένη ενότητα. Εναλλαγή με "
+#~ "Ctrl+Shift+A ή από το κύριο μενού."
 
 #, fuzzy
 #~ msgid "Copying the code…"

@@ -268,6 +268,10 @@ msgstr "Klassiek"
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "Nieuw bericht"
+
 msgid "Right"
 msgstr "Rechts"
 
@@ -1190,6 +1194,9 @@ msgstr "Filter"
 
 msgid "Sort"
 msgstr "Sorteren"
+
+msgid "New Message from Template…"
+msgstr "Nieuw bericht van sjabloon…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -8122,6 +8129,10 @@ msgstr ""
 "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
 "het hoofdmenu."
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Toon bericht"
+
 msgid "Open at startup"
 msgstr "Openen bij opstarten"
 
@@ -8531,9 +8542,6 @@ msgstr "Eerste account toevoegen"
 
 msgid "No accounts yet"
 msgstr "Nog geen accounts"
-
-msgid "New Message from Template…"
-msgstr "Nieuw bericht van sjabloon…"
 
 msgid "Show each inbox"
 msgstr "Toon elke inbox"
@@ -10352,6 +10360,14 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of "
+#~ "via het hoofdmenu."
 
 #, fuzzy
 #~ msgid "Copying the code…"

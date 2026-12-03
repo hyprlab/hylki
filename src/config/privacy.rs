@@ -423,6 +423,10 @@ pub(crate) struct PrivacyFile {
     /// by default.
     #[serde(default)]
     pub(crate) message_totals: bool,
+    /// The sidebar's New Message button (#750). Off, the + in the message
+    /// list header stands in for it all the time.
+    #[serde(default = "default_on")]
+    pub(crate) compose_button: bool,
     /// Icon rail: the sections folded up by themselves when the sidebar
     /// collapses, one switch each.
     #[serde(default)]
@@ -899,6 +903,7 @@ impl Default for PrivacyFile {
             rail_dots: true,
             seen_counts: false,
             message_totals: false,
+            compose_button: true,
             rail_fold: RailFold::default(),
             app_theme: AppTheme::default(),
             text_scale: default_text_scale(),

@@ -254,6 +254,9 @@ msgstr ""
 msgid "Show Accounts"
 msgstr ""
 
+msgid "New Message Button"
+msgstr ""
+
 msgid "Right"
 msgstr ""
 
@@ -1104,6 +1107,9 @@ msgid "Filter"
 msgstr ""
 
 msgid "Sort"
+msgstr ""
+
+msgid "New Message from Template…"
 msgstr ""
 
 msgid "Sending {n} message…"
@@ -7341,6 +7347,9 @@ msgid ""
 "menu."
 msgstr ""
 
+msgid "Show New Message button"
+msgstr ""
+
 msgid "Open at startup"
 msgstr ""
 
@@ -7724,9 +7733,6 @@ msgid "Add first account"
 msgstr ""
 
 msgid "No accounts yet"
-msgstr ""
-
-msgid "New Message from Template…"
 msgstr ""
 
 msgid "Show each inbox"

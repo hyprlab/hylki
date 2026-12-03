@@ -31,6 +31,8 @@ pub(crate) enum SidebarInput {
         /// How many messages each folder holds, beside its unread chip
         /// (#720).
         message_totals: bool,
+        /// The New Message button (#750, Settings → Sidebar).
+        compose_button: bool,
         rail_fold: crate::config::RailFold,
         unified_unread: u32,
         /// Filter-rule folders to list inside All Inboxes (already

@@ -266,6 +266,10 @@ msgstr "经典"
 msgid "Show Accounts"
 msgstr "显示账户"
 
+#, fuzzy
+msgid "New Message Button"
+msgstr "新邮件"
+
 msgid "Right"
 msgstr "右侧"
 
@@ -1120,6 +1124,9 @@ msgstr "过滤"
 
 msgid "Sort"
 msgstr "排序"
+
+msgid "New Message from Template…"
+msgstr "从模板新建邮件…"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -7665,6 +7672,10 @@ msgid ""
 "menu."
 msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
 
+#, fuzzy
+msgid "Show New Message button"
+msgstr "显示邮件"
+
 msgid "Open at startup"
 msgstr "启动时打开"
 
@@ -8066,9 +8077,6 @@ msgstr "添加第一个账户"
 
 msgid "No accounts yet"
 msgstr "还没有账户"
-
-msgid "New Message from Template…"
-msgstr "从模板新建邮件…"
 
 msgid "Show each inbox"
 msgstr "分别显示每个收件箱"
@@ -9768,6 +9776,12 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
 
 #, fuzzy
 #~ msgid "Copying the code…"

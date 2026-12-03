@@ -492,13 +492,16 @@ impl SimpleComponent for AppModel {
                                     // gone, the account rail's strip having
                                     // none. A sidebar floated out over the
                                     // panes leaves the docked one folded, so
-                                    // the header holds still under it.
+                                    // the header holds still under it. With
+                                    // the sidebar's button switched off
+                                    // (#750), always.
                                     #[name = "lh_compose"]
                                     gtk::Revealer {
                                         set_transition_type: gtk::RevealerTransitionType::SlideLeft,
                                         set_transition_duration: FOCUS_ANIM_MS,
                                         #[watch]
-                                        set_reveal_child: model.rail_active || model.sidebar_peek,
+                                        set_reveal_child: model.rail_active || model.sidebar_peek || !model.compose_button,
+                                        #[name = "lh_compose_btn"]
                                         gtk::Button {
                                             set_icon_name: "list-add-symbolic",
                                             set_tooltip_text: Some(i18n("New Message").as_str()),
@@ -961,6 +964,7 @@ impl SimpleComponent for AppModel {
         let children = Children::launch(&boot, &sender);
         let main_menu = build_main_menu(
             boot.prefs.show_accounts,
+            boot.prefs.compose_button,
             boot.prefs.account_rail,
             boot.prefs.reading_pane,
             &boot.focus,
@@ -1042,6 +1046,7 @@ impl SimpleComponent for AppModel {
         model.stage_showcase(&root, &widgets, &sender);
 
         model.init_list_sort_menu(&widgets, &sender);
+        list_header::compose_button_menu(&widgets.lh_compose_btn, &sender);
 
         model.rebuild_help_menu();
         model.undo_action = Some(undo_action);
