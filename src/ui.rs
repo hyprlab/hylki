@@ -29,6 +29,7 @@ pub(crate) mod dialog;
 pub(crate) mod drag_card;
 pub(crate) mod drop_zones;
 pub(crate) mod emoji;
+pub(crate) mod file_list;
 mod fade_label;
 pub(crate) mod flat_calendar;
 pub(crate) mod folder_picker;

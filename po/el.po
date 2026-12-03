@@ -278,6 +278,9 @@ msgstr "Ρυθμίσεις"
 msgid "Layout"
 msgstr "Διάταξη"
 
+msgid "Open Message File…"
+msgstr "Άνοιγμα αρχείου μηνύματος…"
+
 msgid "Print Preview…"
 msgstr "Προεπισκόπηση εκτύπωσης…"
 
@@ -1257,6 +1260,33 @@ msgstr ""
 msgid "Show Outbox"
 msgstr ""
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "δεν είναι μήνυμα Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Επεξεργασία αυτού του μηνύματος"
+
+msgid "Save Message"
+msgstr "Αποθήκευση μηνύματος"
+
+msgid "Could not save the message: {e}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
+
+msgid "Open Message File"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
+msgid "Email messages"
+msgstr "Μηνύματα email"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Άνοιγμα αρχείου μηνύματος…"
+
+msgid "Could not open {file}: {e}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του {file}: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Ενέργειες"
@@ -1433,6 +1463,10 @@ msgstr "Μεγέθυνση ή σμίκρυνση του μηνύματος"
 msgid "Reset the message zoom"
 msgstr "Διαγραφή αυτού του μηνύματος"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
 msgid "Search the Settings window, when it is open"
 msgstr "Αναζήτηση στο παράθυρο Ρυθμίσεων, όταν είναι ανοιχτό"
 
@@ -1557,9 +1591,6 @@ msgstr "Σήμανση ως αναγνωσμένου ή μη αναγνωσμέ�
 
 msgid "Move to Folder"
 msgstr "Μετακίνηση σε φάκελο"
-
-msgid "Open Message File…"
-msgstr "Άνοιγμα αρχείου μηνύματος…"
 
 msgid "Redo"
 msgstr "Επανάληψη"
@@ -1866,9 +1897,6 @@ msgstr "Δεν υπάρχει φάκελος Εισερχομένων για α�
 msgid "No {v1} folder available for some messages"
 msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1} για ορισμένα μηνύματα"
 
-msgid "Could not save the message: {e}"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
-
 msgid "Remove Account?"
 msgstr "Αφαίρεση λογαριασμού;"
 
@@ -2074,22 +2102,6 @@ msgstr "Καταργήθηκε η εγγραφή από τη λίστα {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 "Η σελίδα διαγραφής από τη λίστα είναι ανοιχτή στο πρόγραμμα περιήγησής σας."
-
-msgid "Save Message"
-msgstr "Αποθήκευση μηνύματος"
-
-msgid "Open Message File"
-msgstr "Άνοιγμα αρχείου μηνύματος"
-
-msgid "Email messages"
-msgstr "Μηνύματα email"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "δεν είναι μήνυμα Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "Δεν ήταν δυνατό το άνοιγμα του {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Δεν βρέθηκε μήνυμα με αναγνωριστικό {id}"
@@ -6330,6 +6342,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Έναρξη μηνύματος με σύνδεσμο λήψης"
 msgstr[1] "Έναρξη μηνύματος με σύνδεσμο λήψης"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Νέο μήνυμα"
+msgstr[1] "Νέο μήνυμα"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Αντιγραφή σε…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Εμφάνιση αποστολέα και θέματος"
+
+msgid "No Results"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Αναζήτηση φακέλων"
 
@@ -7482,6 +7514,21 @@ msgstr "Μηνύματα που έχουν ήδη αναγνωστεί"
 msgid "All but the newest"
 msgstr "Όλα εκτός από το νεότερο"
 
+msgid "Above the messages"
+msgstr "Πάνω από τα μηνύματα"
+
+msgid "Below the messages"
+msgstr "Κάτω από τα μηνύματα"
+
+msgid "Follows the reading order"
+msgstr "Ακολουθεί τη σειρά ανάγνωσης"
+
+msgid "When displayed"
+msgstr "Κατά την εμφάνιση"
+
+msgid "After two seconds"
+msgstr "Μετά από δύο δευτερόλεπτα"
+
 msgid "Top of the message"
 msgstr "Στην κορυφή του μηνύματος"
 
@@ -7500,27 +7547,6 @@ msgstr "Προβολή ανάγνωσης ανενεργή"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Ερώτηση κάθε φορά"
-
-msgid "A new message"
-msgstr "Νέο μήνυμα"
-
-msgid "A draft you pick"
-msgstr "Πρόχειρο που επιλέγετε"
-
-msgid "A reply to a message you pick"
-msgstr "Απάντηση σε μήνυμα που επιλέγετε"
-
-msgid "Attach them anyway"
-msgstr "Επισύναψή τους ούτως ή άλλως"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Μεταφόρτωση στην αποθήκευση cloud και προσθήκη συνδέσμων"
-
-msgid "System default"
-msgstr "Προεπιλογή συστήματος"
-
 msgid "Same as reading pane zoom"
 msgstr "Ίδια μεγέθυνση με το παράθυρο ανάγνωσης"
 
@@ -7534,15 +7560,6 @@ msgid "{n} second"
 msgid_plural "{n} seconds"
 msgstr[0] "{n} δευτερόλεπτο"
 msgstr[1] "{n} δευτερόλεπτα"
-
-msgid "Above the messages"
-msgstr "Πάνω από τα μηνύματα"
-
-msgid "Below the messages"
-msgstr "Κάτω από τα μηνύματα"
-
-msgid "Follows the reading order"
-msgstr "Ακολουθεί τη σειρά ανάγνωσης"
 
 msgid "System language"
 msgstr "Γλώσσα συστήματος"
@@ -7558,9 +7575,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Προσθήκη λέξης"
-
-msgid "Software"
-msgstr "Λογισμικό"
 
 msgid "All Inboxes"
 msgstr "Όλα τα Εισερχόμενα"
@@ -7603,6 +7617,12 @@ msgstr ""
 "Ο εκκινητής εμφανίζει ένα σύνολο εικονιδίων που ορίζεται αλλού. Αν επιλέξετε "
 "ένα εδώ, το αντικαθιστά."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "Λογισμικό"
+
 msgid "A year"
 msgstr "Ένα έτος"
 
@@ -7618,14 +7638,26 @@ msgstr "Στο κάτω μέρος του παραθύρου"
 msgid "Top of the window"
 msgstr "Στο επάνω μέρος του παραθύρου"
 
-msgid "When displayed"
-msgstr "Κατά την εμφάνιση"
+msgid "Ask each time"
+msgstr "Ερώτηση κάθε φορά"
 
-msgid "After two seconds"
-msgstr "Μετά από δύο δευτερόλεπτα"
+msgid "A new message"
+msgstr "Νέο μήνυμα"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Πρόχειρο που επιλέγετε"
+
+msgid "A reply to a message you pick"
+msgstr "Απάντηση σε μήνυμα που επιλέγετε"
+
+msgid "Attach them anyway"
+msgstr "Επισύναψή τους ούτως ή άλλως"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Μεταφόρτωση στην αποθήκευση cloud και προσθήκη συνδέσμων"
+
+msgid "System default"
+msgstr "Προεπιλογή συστήματος"
 
 msgid "Filters"
 msgstr "Φίλτρα"
@@ -8363,9 +8395,6 @@ msgstr "Αναζήτηση στις Ρυθμίσεις"
 
 msgid "Search settings"
 msgstr "Αναζήτηση ρυθμίσεων"
-
-msgid "No Results"
-msgstr "Δεν βρέθηκαν αποτελέσματα"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10444,6 +10473,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Μετακίνηση αυτού του μηνύματος σε φάκελο"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Σύμπτυξη της πλευρικής στήλης σε λωρίδα εικονιδίων"
 
@@ -11005,9 +11038,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Προώθηση αυτού του μηνύματος"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Μετακίνηση αυτού του μηνύματος σε φάκελο"
 
 #~ msgid "Archive this message"
 #~ msgstr "Αρχειοθέτηση αυτού του μηνύματος"

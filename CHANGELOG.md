@@ -162,6 +162,19 @@
   command palette has **Save as File…** too, for the message or
   conversation open in the reader.
 
+- **New: mbox files open in Hylki** (#398, requested by 3v1n0). A `.mbox`
+  file, such as a conversation saved with Save as File, or a Thunderbird
+  folder, opens from GNOME Files, the command line or **Open Message
+  File…**. Up to 50 messages show as one conversation, oldest first; a
+  bigger file opens as a searchable list of its messages, each rendered
+  when it is opened. The file is read off the main loop, so a folder of
+  thousands opens without the window stopping. **Copy All To…** stores
+  every message in a folder of any account, read and starred as the file
+  marks them. Messages the file marks as deleted are left out.
+
+- **New: Open Message File… in the main menu, and Ctrl+O** (#398). It was
+  only in the command palette.
+
 - **Fixed: a forward started from the account's address** (#157). Mail
   sent to one of the account's aliases is now forwarded from that alias,
   as a reply to it is answered from it.

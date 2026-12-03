@@ -250,6 +250,9 @@ msgstr "Ayarlar"
 msgid "Layout"
 msgstr "Yerleşim"
 
+msgid "Open Message File…"
+msgstr "İleti Dosyasını Aç…"
+
 msgid "Print Preview…"
 msgstr "Yazdırma Önizlemesi…"
 
@@ -1195,6 +1198,33 @@ msgstr "Durdur"
 msgid "Show Outbox"
 msgstr "Giden Kutusu'nu Göster"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "bu bir Outlook iletisi değil"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Bu iletiyi düzenle"
+
+msgid "Save Message"
+msgstr "İletiyi Kaydet"
+
+msgid "Could not save the message: {e}"
+msgstr "İleti kaydedilemedi: {e}"
+
+msgid "Open Message File"
+msgstr "İleti Dosyasını Aç"
+
+msgid "Email messages"
+msgstr "E-posta iletileri"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "İleti Dosyasını Aç…"
+
+msgid "Could not open {file}: {e}"
+msgstr "{file} açılamadı: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "İşlemler"
@@ -1365,6 +1395,10 @@ msgstr "İleti görünümünü yakınlaştır veya uzaklaştır"
 msgid "Reset the message zoom"
 msgstr "İletilerin üstünde"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "İleti Dosyasını Aç"
+
 msgid "Search the Settings window, when it is open"
 msgstr "Açıksa Ayarlar penceresinde ara"
 
@@ -1489,9 +1523,6 @@ msgstr "Okundu veya Okunmadı Olarak İşaretle"
 
 msgid "Move to Folder"
 msgstr "Klasöre Taşı"
-
-msgid "Open Message File…"
-msgstr "İleti Dosyasını Aç…"
 
 msgid "Redo"
 msgstr "Yinele"
@@ -1798,9 +1829,6 @@ msgstr "Bu hesap için kullanılabilir Gelen Kutusu klasörü yok"
 msgid "No {v1} folder available for some messages"
 msgstr "Bazı iletiler için kullanılabilir {v1} klasörü yok"
 
-msgid "Could not save the message: {e}"
-msgstr "İleti kaydedilemedi: {e}"
-
 msgid "Remove Account?"
 msgstr "Hesap Kaldırılsın mı?"
 
@@ -2000,22 +2028,6 @@ msgstr "{name} aboneliğinden çıkıldı."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Listenin abonelikten çıkma sayfası tarayıcınızda açık."
-
-msgid "Save Message"
-msgstr "İletiyi Kaydet"
-
-msgid "Open Message File"
-msgstr "İleti Dosyasını Aç"
-
-msgid "Email messages"
-msgstr "E-posta iletileri"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "bu bir Outlook iletisi değil"
-
-msgid "Could not open {file}: {e}"
-msgstr "{file} açılamadı: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "{id} kimliğine sahip ileti bulunamadı"
@@ -6218,6 +6230,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Bir indirme bağlantısı içeren yeni bir ileti oluştur"
 msgstr[1] "İndirme bağlantıları içeren yeni bir ileti oluştur"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Yeni bir ileti"
+msgstr[1] "Yeni bir ileti"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Şuraya Kopyala…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Göndereni ve konuyu göster"
+
+msgid "No Results"
+msgstr "Sonuç Yok"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Klasörlerde ara"
 
@@ -7352,6 +7384,21 @@ msgstr "Zaten okunmuş iletiler"
 msgid "All but the newest"
 msgstr "En yeni ileti dışındakilerin tümü"
 
+msgid "Above the messages"
+msgstr "İletilerin üstünde"
+
+msgid "Below the messages"
+msgstr "İletilerin altında"
+
+msgid "Follows the reading order"
+msgstr "Okuma sırasını izler"
+
+msgid "When displayed"
+msgstr "Görüntülendiğinde"
+
+msgid "After two seconds"
+msgstr "İki saniye sonra"
+
 msgid "Top of the message"
 msgstr "İletinin başı"
 
@@ -7370,27 +7417,6 @@ msgstr "Okuyucu Görünümü kapalı"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "GNOME dosya önizleyicisi Sushi gereklidir."
 
-msgid "Ask each time"
-msgstr "Her seferinde sor"
-
-msgid "A new message"
-msgstr "Yeni bir ileti"
-
-msgid "A draft you pick"
-msgstr "Seçtiğiniz bir taslak"
-
-msgid "A reply to a message you pick"
-msgstr "Seçtiğiniz bir iletiye yanıt"
-
-msgid "Attach them anyway"
-msgstr "Yine de ekle"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Bulut depolamaya yükle ve bağlantı ver"
-
-msgid "System default"
-msgstr "Sistem varsayılanı"
-
 msgid "Same as reading pane zoom"
 msgstr "Okuma bölmesi yakınlaştırmasıyla aynı"
 
@@ -7404,15 +7430,6 @@ msgid "{n} second"
 msgid_plural "{n} seconds"
 msgstr[0] "{n} saniye"
 msgstr[1] "{n} saniye"
-
-msgid "Above the messages"
-msgstr "İletilerin üstünde"
-
-msgid "Below the messages"
-msgstr "İletilerin altında"
-
-msgid "Follows the reading order"
-msgstr "Okuma sırasını izler"
 
 msgid "System language"
 msgstr "Sistem dili"
@@ -7428,9 +7445,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Sözcük ekle"
-
-msgid "Software"
-msgstr "Yazılım"
 
 msgid "All Inboxes"
 msgstr "Tüm Gelen Kutuları"
@@ -7473,6 +7487,12 @@ msgstr ""
 "Başlatıcı başka yerde ayarlanmış bir simge gösterir. Buradan seçmek onun "
 "yerini alır."
 
+msgid "{percent}%"
+msgstr "%{percent}"
+
+msgid "Software"
+msgstr "Yazılım"
+
 msgid "A year"
 msgstr "Bir yıl"
 
@@ -7488,14 +7508,26 @@ msgstr "Pencerenin altı"
 msgid "Top of the window"
 msgstr "Pencerenin üstü"
 
-msgid "When displayed"
-msgstr "Görüntülendiğinde"
+msgid "Ask each time"
+msgstr "Her seferinde sor"
 
-msgid "After two seconds"
-msgstr "İki saniye sonra"
+msgid "A new message"
+msgstr "Yeni bir ileti"
 
-msgid "{percent}%"
-msgstr "%{percent}"
+msgid "A draft you pick"
+msgstr "Seçtiğiniz bir taslak"
+
+msgid "A reply to a message you pick"
+msgstr "Seçtiğiniz bir iletiye yanıt"
+
+msgid "Attach them anyway"
+msgstr "Yine de ekle"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Bulut depolamaya yükle ve bağlantı ver"
+
+msgid "System default"
+msgstr "Sistem varsayılanı"
 
 msgid "Filters"
 msgstr "Süzgeçler"
@@ -8210,9 +8242,6 @@ msgstr "Ayarlarda Ara"
 
 msgid "Search settings"
 msgstr "Ayarlarda ara"
-
-msgid "No Results"
-msgstr "Sonuç Yok"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10218,6 +10247,10 @@ msgstr "Açık kipte birleşik gelen kutusu"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Tüm ekleri bir klasöre kaydet"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Kenar çubuğunu simge şeridine katla"
 
@@ -10448,9 +10481,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Sorted A to Z — switch to Z to A"
 #~ msgstr "A'dan Z'ye sıralandı — Z'den A'ya sıralamak için değiştir"
-
-#~ msgid "Save every attachment to a folder"
-#~ msgstr "Tüm ekleri bir klasöre kaydet"
 
 #~ msgid "Thumbnail grid"
 #~ msgstr "Küçük resim ızgarası"

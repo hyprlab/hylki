@@ -318,7 +318,9 @@ pub(crate) struct AppModel {
     /// The bytes of each message open from a file, by (account, id), kept
     /// while its window is open: Save as File, View Source and Copy To
     /// have no server to ask (#398).
-    pub(super) file_raws: HashMap<(u32, u32), Vec<u8>>,
+    pub(super) file_raws: HashMap<(u32, u32), super::message_files::FileMessage>,
+    /// Mbox files open as a list of their messages, by path (#398).
+    pub(super) file_lists: super::message_files::FileLists,
     /// Saves as File waiting on their messages, by their first `ExportRaw`
     /// token, and every token of theirs to that one (#398).
     pub(super) pending_saves: HashMap<u64, super::save_file::PendingSave>,

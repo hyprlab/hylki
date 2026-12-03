@@ -247,6 +247,9 @@ msgstr "设置"
 msgid "Layout"
 msgstr "布局"
 
+msgid "Open Message File…"
+msgstr "打开邮件文件…"
+
 msgid "Print Preview…"
 msgstr "打印预览…"
 
@@ -1130,6 +1133,33 @@ msgstr "停止"
 msgid "Show Outbox"
 msgstr "显示发件箱"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "这不是 Outlook 邮件"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "编辑此邮件"
+
+msgid "Save Message"
+msgstr "保存邮件"
+
+msgid "Could not save the message: {e}"
+msgstr "无法保存邮件：{e}"
+
+msgid "Open Message File"
+msgstr "打开邮件文件"
+
+msgid "Email messages"
+msgstr "电子邮件"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "打开邮件文件…"
+
+msgid "Could not open {file}: {e}"
+msgstr "无法打开 {file}：{e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "操作"
@@ -1297,6 +1327,10 @@ msgstr "放大或缩小邮件"
 msgid "Reset the message zoom"
 msgstr "在邮件上方"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "打开邮件文件"
+
 msgid "Search the Settings window, when it is open"
 msgstr "搜索设置窗口（当其打开时）"
 
@@ -1419,9 +1453,6 @@ msgstr "标记为已读或未读"
 
 msgid "Move to Folder"
 msgstr "移动到文件夹"
-
-msgid "Open Message File…"
-msgstr "打开邮件文件…"
 
 msgid "Redo"
 msgstr "重做"
@@ -1696,9 +1727,6 @@ msgstr "此账户没有可用的收件箱文件夹"
 msgid "No {v1} folder available for some messages"
 msgstr "部分邮件没有可用的 {v1} 文件夹"
 
-msgid "Could not save the message: {e}"
-msgstr "无法保存邮件：{e}"
-
 msgid "Remove Account?"
 msgstr "移除账户？"
 
@@ -1877,22 +1905,6 @@ msgstr "已退订 {name}。"
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "邮件列表的退订页面已在你的浏览器中打开。"
-
-msgid "Save Message"
-msgstr "保存邮件"
-
-msgid "Open Message File"
-msgstr "打开邮件文件"
-
-msgid "Email messages"
-msgstr "电子邮件"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "这不是 Outlook 邮件"
-
-msgid "Could not open {file}: {e}"
-msgstr "无法打开 {file}：{e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "未找到 ID 为 {id} 的邮件"
@@ -5841,6 +5853,25 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "开始撰写一封带有下载链接的邮件"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "新邮件"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "复制到…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "显示发件人和主题"
+
+msgid "No Results"
+msgstr "无结果"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "搜索文件夹"
 
@@ -6930,6 +6961,21 @@ msgstr "已读的邮件"
 msgid "All but the newest"
 msgstr "除最新一封以外的所有邮件"
 
+msgid "Above the messages"
+msgstr "在邮件上方"
+
+msgid "Below the messages"
+msgstr "在邮件下方"
+
+msgid "Follows the reading order"
+msgstr "跟随阅读顺序"
+
+msgid "When displayed"
+msgstr "显示时"
+
+msgid "After two seconds"
+msgstr "两秒后"
+
 msgid "Top of the message"
 msgstr "邮件顶部"
 
@@ -6948,27 +6994,6 @@ msgstr "关闭阅读视图"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "需要 GNOME 文件预览器 Sushi。"
 
-msgid "Ask each time"
-msgstr "每次询问"
-
-msgid "A new message"
-msgstr "新邮件"
-
-msgid "A draft you pick"
-msgstr "你选择的草稿"
-
-msgid "A reply to a message you pick"
-msgstr "对你所选邮件的回复"
-
-msgid "Attach them anyway"
-msgstr "仍然附加"
-
-msgid "Upload to cloud storage and link them"
-msgstr "上传到云存储并添加链接"
-
-msgid "System default"
-msgstr "系统默认"
-
 msgid "Same as reading pane zoom"
 msgstr "与阅读窗格缩放相同"
 
@@ -6981,15 +7006,6 @@ msgstr "在引用邮件下方"
 msgid "{n} second"
 msgid_plural "{n} seconds"
 msgstr[0] "{n} 秒"
-
-msgid "Above the messages"
-msgstr "在邮件上方"
-
-msgid "Below the messages"
-msgstr "在邮件下方"
-
-msgid "Follows the reading order"
-msgstr "跟随阅读顺序"
 
 msgid "System language"
 msgstr "系统语言"
@@ -7005,9 +7021,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "添加单词"
-
-msgid "Software"
-msgstr "软件"
 
 msgid "All Inboxes"
 msgstr "所有收件箱"
@@ -7048,6 +7061,12 @@ msgstr "主题"
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr "启动器在其他位置显示了一套图标。在此处选择一套会替换它。"
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "软件"
+
 msgid "A year"
 msgstr "一年"
 
@@ -7063,14 +7082,26 @@ msgstr "窗口底部"
 msgid "Top of the window"
 msgstr "窗口顶部"
 
-msgid "When displayed"
-msgstr "显示时"
+msgid "Ask each time"
+msgstr "每次询问"
 
-msgid "After two seconds"
-msgstr "两秒后"
+msgid "A new message"
+msgstr "新邮件"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "你选择的草稿"
+
+msgid "A reply to a message you pick"
+msgstr "对你所选邮件的回复"
+
+msgid "Attach them anyway"
+msgstr "仍然附加"
+
+msgid "Upload to cloud storage and link them"
+msgstr "上传到云存储并添加链接"
+
+msgid "System default"
+msgstr "系统默认"
 
 msgid "Filters"
 msgstr "过滤规则"
@@ -7769,9 +7800,6 @@ msgstr "搜索设置"
 
 msgid "Search settings"
 msgstr "搜索设置"
-
-msgid "No Results"
-msgstr "无结果"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -9686,6 +9714,10 @@ msgstr "浅色模式下的统一收件箱"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "将所有附件保存到文件夹"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "将侧边栏折叠为图标栏"
 
@@ -9908,9 +9940,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Sorted A to Z — switch to Z to A"
 #~ msgstr "已按 A 到 Z 排序 — 切换到 Z 到 A"
-
-#~ msgid "Save every attachment to a folder"
-#~ msgstr "将所有附件保存到文件夹"
 
 #~ msgid "Thumbnail grid"
 #~ msgstr "缩略图网格"

@@ -276,6 +276,9 @@ msgstr "Paràmetres"
 msgid "Layout"
 msgstr "Disposició"
 
+msgid "Open Message File…"
+msgstr "Obre un fitxer de missatge…"
+
 msgid "Print Preview…"
 msgstr "Previsualització d'impressió…"
 
@@ -1263,6 +1266,33 @@ msgstr ""
 msgid "Show Outbox"
 msgstr "Bústia de sortida"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "no és un missatge de l'Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Edita aquest missatge"
+
+msgid "Save Message"
+msgstr "Desa el missatge"
+
+msgid "Could not save the message: {e}"
+msgstr "No s'ha pogut desar el missatge: {e}"
+
+msgid "Open Message File"
+msgstr "Obre un fitxer de missatge"
+
+msgid "Email messages"
+msgstr "Missatges de correu"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Obre un fitxer de missatge…"
+
+msgid "Could not open {file}: {e}"
+msgstr "No s'ha pogut obrir {file}: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Accions"
@@ -1437,6 +1467,10 @@ msgstr "Amplia o redueix el missatge"
 msgid "Reset the message zoom"
 msgstr "Suprimeix aquest missatge"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Obre un fitxer de missatge"
+
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca a la finestra de paràmetres, quan és oberta"
 
@@ -1561,9 +1595,6 @@ msgstr "Marca com a llegit o no llegit"
 
 msgid "Move to Folder"
 msgstr "Mou a una carpeta"
-
-msgid "Open Message File…"
-msgstr "Obre un fitxer de missatge…"
 
 msgid "Redo"
 msgstr "Refés"
@@ -1865,9 +1896,6 @@ msgstr "No hi ha cap bústia d'entrada disponible per a aquest compte"
 msgid "No {v1} folder available for some messages"
 msgstr "No hi ha cap carpeta {v1} disponible per a alguns missatges"
 
-msgid "Could not save the message: {e}"
-msgstr "No s'ha pogut desar el missatge: {e}"
-
 msgid "Remove Account?"
 msgstr "Vols eliminar el compte?"
 
@@ -2075,22 +2103,6 @@ msgstr "T'has donat de baixa de {name}."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pàgina de baixa de la llista s'ha obert al navegador."
-
-msgid "Save Message"
-msgstr "Desa el missatge"
-
-msgid "Open Message File"
-msgstr "Obre un fitxer de missatge"
-
-msgid "Email messages"
-msgstr "Missatges de correu"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "no és un missatge de l'Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "No s'ha pogut obrir {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "No s'ha trobat cap missatge amb l'ID {id}"
@@ -6324,6 +6336,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Comença un missatge amb un enllaç de descàrrega"
 msgstr[1] "Comença un missatge amb enllaços de descàrrega"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Un missatge nou"
+msgstr[1] "Un missatge nou"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Mou a…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Mostra el remitent i l'assumpte"
+
+msgid "No Results"
+msgstr "No hi ha resultats"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Cerca carpetes"
 
@@ -7498,6 +7530,21 @@ msgstr "Missatges ja llegits"
 msgid "All but the newest"
 msgstr "Tots menys el més nou"
 
+msgid "Above the messages"
+msgstr "A sobre dels missatges"
+
+msgid "Below the messages"
+msgstr "A sota dels missatges"
+
+msgid "Follows the reading order"
+msgstr "Segueix l'ordre de lectura"
+
+msgid "When displayed"
+msgstr "Quan es mostra"
+
+msgid "After two seconds"
+msgstr "Després de dos segons"
+
 #, fuzzy
 msgid "Top of the message"
 msgstr "A la part superior de la llista"
@@ -7518,27 +7565,6 @@ msgstr "Vista de lector desactivada"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Pregunta cada vegada"
-
-msgid "A new message"
-msgstr "Un missatge nou"
-
-msgid "A draft you pick"
-msgstr "Un esborrany que triïs"
-
-msgid "A reply to a message you pick"
-msgstr "Una resposta a un missatge que triïs"
-
-msgid "Attach them anyway"
-msgstr "Adjunta'ls igualment"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Puja'ls a l'emmagatzematge al núvol i enllaça'ls"
-
-msgid "System default"
-msgstr "Per defecte del sistema"
-
 #, fuzzy
 msgid "Same as reading pane zoom"
 msgstr "Al panell de lectura."
@@ -7554,15 +7580,6 @@ msgid_plural "{n} seconds"
 msgstr[0] "{n} segon"
 msgstr[1] "{n} segons"
 
-msgid "Above the messages"
-msgstr "A sobre dels missatges"
-
-msgid "Below the messages"
-msgstr "A sota dels missatges"
-
-msgid "Follows the reading order"
-msgstr "Segueix l'ordre de lectura"
-
 msgid "System language"
 msgstr "Idioma del sistema"
 
@@ -7577,9 +7594,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Afegeix una paraula"
-
-msgid "Software"
-msgstr "Programari"
 
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
@@ -7622,6 +7636,12 @@ msgstr ""
 "El llançador mostra un conjunt d'icones en un altre lloc. Triar-ne un aquí "
 "el substitueix."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "Programari"
+
 msgid "A year"
 msgstr "Un any"
 
@@ -7637,14 +7657,26 @@ msgstr "A la part inferior de la finestra"
 msgid "Top of the window"
 msgstr "A la part superior de la finestra"
 
-msgid "When displayed"
-msgstr "Quan es mostra"
+msgid "Ask each time"
+msgstr "Pregunta cada vegada"
 
-msgid "After two seconds"
-msgstr "Després de dos segons"
+msgid "A new message"
+msgstr "Un missatge nou"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Un esborrany que triïs"
+
+msgid "A reply to a message you pick"
+msgstr "Una resposta a un missatge que triïs"
+
+msgid "Attach them anyway"
+msgstr "Adjunta'ls igualment"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Puja'ls a l'emmagatzematge al núvol i enllaça'ls"
+
+msgid "System default"
+msgstr "Per defecte del sistema"
 
 msgid "Filters"
 msgstr "Filtres"
@@ -8374,9 +8406,6 @@ msgstr "Cerca als paràmetres"
 
 msgid "Search settings"
 msgstr "Cerca als paràmetres"
-
-msgid "No Results"
-msgstr "No hi ha resultats"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10422,6 +10451,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Mou aquest missatge a una carpeta"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Replega la barra lateral a la barra d'icones"
 
@@ -10960,9 +10993,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Reenvia aquest missatge"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Mou aquest missatge a una carpeta"
 
 #~ msgid "Archive this message"
 #~ msgstr "Arxiva aquest missatge"

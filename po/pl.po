@@ -277,6 +277,10 @@ msgstr "Ustawienia"
 msgid "Layout"
 msgstr ""
 
+#, fuzzy
+msgid "Open Message File…"
+msgstr "Drukuj wiadomość…"
+
 msgid "Print Preview…"
 msgstr "Podgląd wydruku…"
 
@@ -1314,6 +1318,39 @@ msgstr ""
 msgid "Show Outbox"
 msgstr "Skrzynka nadawcza"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+#, fuzzy
+msgid "it is not an Outlook message"
+msgstr "Nie udało się podpisać wiadomości za pomocą programu gpg."
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Modyfikuj tę wiadomość"
+
+#, fuzzy
+msgid "Save Message"
+msgstr "Nowa wiadomość"
+
+#, fuzzy
+msgid "Could not save the message: {e}"
+msgstr "Nie udało się zaktualizować wiadomości: {e}"
+
+#, fuzzy
+msgid "Open Message File"
+msgstr "Nowa wiadomość"
+
+#, fuzzy
+msgid "Email messages"
+msgstr "wiadomości: {n}"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Drukuj wiadomość…"
+
+#, fuzzy
+msgid "Could not open {file}: {e}"
+msgstr "Nie udało się przenieść katalogu: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Działania"
@@ -1489,6 +1526,10 @@ msgstr "Powiększ lub pomniejsz wiadomość"
 msgid "Reset the message zoom"
 msgstr "Usuń tę wiadomość"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Nowa wiadomość"
+
 msgid "Search the Settings window, when it is open"
 msgstr ""
 
@@ -1640,10 +1681,6 @@ msgstr "Oznacz jako przeczytane lub nieprzeczytane"
 #, fuzzy
 msgid "Move to Folder"
 msgstr "Przenieś katalog"
-
-#, fuzzy
-msgid "Open Message File…"
-msgstr "Drukuj wiadomość…"
 
 msgid "Redo"
 msgstr "Ponów"
@@ -1965,10 +2002,6 @@ msgstr "To konto nie ma skrzynki odbiorczej"
 msgid "No {v1} folder available for some messages"
 msgstr "Brak katalogu {v1} dla części wiadomości"
 
-#, fuzzy
-msgid "Could not save the message: {e}"
-msgstr "Nie udało się zaktualizować wiadomości: {e}"
-
 msgid "Remove Account?"
 msgstr "Czy usunąć konto?"
 
@@ -2186,27 +2219,6 @@ msgstr "Wypisano z listy {name}."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Otwarto w przeglądarce stronę wypisania z listy."
-
-#, fuzzy
-msgid "Save Message"
-msgstr "Nowa wiadomość"
-
-#, fuzzy
-msgid "Open Message File"
-msgstr "Nowa wiadomość"
-
-#, fuzzy
-msgid "Email messages"
-msgstr "wiadomości: {n}"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-#, fuzzy
-msgid "it is not an Outlook message"
-msgstr "Nie udało się podpisać wiadomości za pomocą programu gpg."
-
-#, fuzzy
-msgid "Could not open {file}: {e}"
-msgstr "Nie udało się przenieść katalogu: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Nie odnaleziono wiadomości o identyfikatorze {id}"
@@ -6549,6 +6561,27 @@ msgstr[0] "Utwórz wiadomość z odnośnikiem do pobrania"
 msgstr[1] "Utwórz wiadomość z odnośnikami do pobrania"
 msgstr[2] "Utwórz wiadomość z odnośnikami do pobrania"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Nowa wiadomość"
+msgstr[1] "Nowa wiadomość"
+msgstr[2] "Nowa wiadomość"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Przenieś do…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Wyświetlanie nadawcy i tematu"
+
+msgid "No Results"
+msgstr "Brak wyników"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Wyszukaj katalogi"
 
@@ -7776,6 +7809,21 @@ msgstr "Wiadomość gotowa do wysłania"
 msgid "All but the newest"
 msgstr ""
 
+msgid "Above the messages"
+msgstr "Nad wiadomościami"
+
+msgid "Below the messages"
+msgstr "Pod wiadomościami"
+
+msgid "Follows the reading order"
+msgstr "Zgodnie z kolejnością czytania"
+
+msgid "When displayed"
+msgstr "Po wyświetleniu"
+
+msgid "After two seconds"
+msgstr "Po dwóch sekundach"
+
 #, fuzzy
 msgid "Top of the message"
 msgstr "Pisanie w oknie głównym"
@@ -7796,27 +7844,6 @@ msgstr "Widok czytania wyłączony"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Pytaj za każdym razem"
-
-msgid "A new message"
-msgstr "Nowa wiadomość"
-
-msgid "A draft you pick"
-msgstr "Wybrany szkic"
-
-msgid "A reply to a message you pick"
-msgstr "Odpowiedź na wybraną wiadomość"
-
-msgid "Attach them anyway"
-msgstr "Załącz mimo to"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Prześlij do chmury i dołącz odnośniki"
-
-msgid "System default"
-msgstr "Domyślna systemowa"
-
 #, fuzzy
 msgid "Same as reading pane zoom"
 msgstr "Zwijanie paska narzędzi panelu czytania"
@@ -7834,15 +7861,6 @@ msgstr[0] "{n} odbiorca"
 msgstr[1] "{n} odbiorców"
 msgstr[2] "{n} odbiorców"
 
-msgid "Above the messages"
-msgstr "Nad wiadomościami"
-
-msgid "Below the messages"
-msgstr "Pod wiadomościami"
-
-msgid "Follows the reading order"
-msgstr "Zgodnie z kolejnością czytania"
-
 #, fuzzy
 msgid "System language"
 msgstr "Język systemu – {language}"
@@ -7856,9 +7874,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Dodaj słowo"
-
-msgid "Software"
-msgstr ""
 
 msgid "All Inboxes"
 msgstr "Wszystkie skrzynki odbiorcze"
@@ -7905,6 +7920,12 @@ msgstr ""
 "Program uruchamiający wyświetla ikonę ustawioną poza aplikacją Hylki. "
 "Wybranie ikony w tym miejscu ją zastąpi."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr ""
+
 #, fuzzy
 msgid "A year"
 msgstr "1 rok"
@@ -7923,14 +7944,26 @@ msgstr "Pisanie w oknie głównym"
 msgid "Top of the window"
 msgstr "Pisanie w oknie głównym"
 
-msgid "When displayed"
-msgstr "Po wyświetleniu"
+msgid "Ask each time"
+msgstr "Pytaj za każdym razem"
 
-msgid "After two seconds"
-msgstr "Po dwóch sekundach"
+msgid "A new message"
+msgstr "Nowa wiadomość"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Wybrany szkic"
+
+msgid "A reply to a message you pick"
+msgstr "Odpowiedź na wybraną wiadomość"
+
+msgid "Attach them anyway"
+msgstr "Załącz mimo to"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Prześlij do chmury i dołącz odnośniki"
+
+msgid "System default"
+msgstr "Domyślna systemowa"
 
 msgid "Filters"
 msgstr "Filtry"
@@ -8658,9 +8691,6 @@ msgstr "Wyszukaj ustawienia"
 
 msgid "Search settings"
 msgstr "Wyszukaj ustawienia"
-
-msgid "No Results"
-msgstr "Brak wyników"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10768,6 +10798,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Przenieś tę wiadomość do katalogu"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Zwijanie panelu bocznego do paska ikon"
 
@@ -11171,9 +11205,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Przekaż dalej tę wiadomość"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Przenieś tę wiadomość do katalogu"
 
 #~ msgid "Archive this message"
 #~ msgstr "Archiwizuj tę wiadomość"

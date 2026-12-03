@@ -206,6 +206,7 @@ These work with or without single-key shortcuts too:
 | <kbd>F11</kbd> | Turn fullscreen on or off |
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
 | <kbd>Alt+←</kbd> | In the [phone layout](DOCUMENTATION.md#on-a-phone), back from a message to the list, as <kbd>Esc</kbd> and the mouse's back button do |
+| <kbd>Ctrl+O</kbd> | Open a message file: a `.eml`, an Outlook `.msg` or an mbox file |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |
 | <kbd>Ctrl+Q</kbd> | Quit Hylki |

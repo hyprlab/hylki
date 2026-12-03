@@ -278,6 +278,10 @@ msgstr "Beállítások"
 msgid "Layout"
 msgstr ""
 
+#, fuzzy
+msgid "Open Message File…"
+msgstr "Nyomtatás…"
+
 msgid "Print Preview…"
 msgstr "Nyomtatási előnézet…"
 
@@ -1281,6 +1285,39 @@ msgstr ""
 msgid "Show Outbox"
 msgstr "Kimenő"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+#, fuzzy
+msgid "it is not an Outlook message"
+msgstr "A gpg nem írta alá az üzenetet."
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Üzenet szerkesztése"
+
+#, fuzzy
+msgid "Save Message"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Could not save the message: {e}"
+msgstr "Az üzenet nem frissíthető: {e}"
+
+#, fuzzy
+msgid "Open Message File"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Email messages"
+msgstr "{n} db üzenet"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Nyomtatás…"
+
+#, fuzzy
+msgid "Could not open {file}: {e}"
+msgstr "A mappa nem helyezhető át: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Műveletek"
@@ -1459,6 +1496,10 @@ msgstr "Üzenet nagyítása vagy kicsinyítése"
 msgid "Reset the message zoom"
 msgstr "Üzenet törlése"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Új üzenet"
+
 msgid "Search the Settings window, when it is open"
 msgstr ""
 
@@ -1611,10 +1652,6 @@ msgstr "Megjelölés olvasottként vagy olvasatlanként"
 #, fuzzy
 msgid "Move to Folder"
 msgstr "Mappa áthelyezése"
-
-#, fuzzy
-msgid "Open Message File…"
-msgstr "Nyomtatás…"
 
 msgid "Redo"
 msgstr "Újra"
@@ -1922,10 +1959,6 @@ msgstr "Ehhez a fiókhoz nem érhető el Beérkezett üzenetek mappa"
 msgid "No {v1} folder available for some messages"
 msgstr "Néhány üzenethez nem érhető el {v1} mappa"
 
-#, fuzzy
-msgid "Could not save the message: {e}"
-msgstr "Az üzenet nem frissíthető: {e}"
-
 msgid "Remove Account?"
 msgstr "Eltávolítja a fiókot?"
 
@@ -2134,27 +2167,6 @@ msgstr "Leiratkozva innen: {name}."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "A lista leiratkozási oldala megnyílik a böngészőben."
-
-#, fuzzy
-msgid "Save Message"
-msgstr "Új üzenet"
-
-#, fuzzy
-msgid "Open Message File"
-msgstr "Új üzenet"
-
-#, fuzzy
-msgid "Email messages"
-msgstr "{n} db üzenet"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-#, fuzzy
-msgid "it is not an Outlook message"
-msgstr "A gpg nem írta alá az üzenetet."
-
-#, fuzzy
-msgid "Could not open {file}: {e}"
-msgstr "A mappa nem helyezhető át: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Nem található üzenet ezzel az azonosítóval: {id}"
@@ -6454,6 +6466,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Üzenet kezdése letöltési hivatkozással"
 msgstr[1] "Üzenet kezdése letöltési hivatkozásaival"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Új üzenet"
+msgstr[1] "Új üzenet"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Áthelyezés ide…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Feladó és tárgy megjelenítése"
+
+msgid "No Results"
+msgstr "Nincs találat"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Keresés a mappákban"
 
@@ -7663,6 +7695,21 @@ msgstr "Az üzenet elküldésre kész"
 msgid "All but the newest"
 msgstr ""
 
+msgid "Above the messages"
+msgstr "Az üzenetek felett"
+
+msgid "Below the messages"
+msgstr "Az üzenetek alatt"
+
+msgid "Follows the reading order"
+msgstr "Az olvasási sorrendet követi"
+
+msgid "When displayed"
+msgstr "Megjelenítés ideje"
+
+msgid "After two seconds"
+msgstr "Két másodperc után"
+
 #, fuzzy
 msgid "Top of the message"
 msgstr "Levélírás a főablakban"
@@ -7683,27 +7730,6 @@ msgstr "Olvasói nézet Ki"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Mindig kérdezz"
-
-msgid "A new message"
-msgstr "Új üzenet"
-
-msgid "A draft you pick"
-msgstr "Egy kiválasztható piszkozat"
-
-msgid "A reply to a message you pick"
-msgstr "Válasz egy általad kiválasztott üzenetre"
-
-msgid "Attach them anyway"
-msgstr "Mindenképpen csatold őket"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Töltsd fel őket a felhőbe, és hozd létre hozzájuk a linkeket"
-
-msgid "System default"
-msgstr "Rendszer alapértelmezés"
-
 #, fuzzy
 msgid "Same as reading pane zoom"
 msgstr "Az olvasópanel eszköztárának összecsukása"
@@ -7720,15 +7746,6 @@ msgid_plural "{n} seconds"
 msgstr[0] "{n} címzett"
 msgstr[1] "{n} címzett"
 
-msgid "Above the messages"
-msgstr "Az üzenetek felett"
-
-msgid "Below the messages"
-msgstr "Az üzenetek alatt"
-
-msgid "Follows the reading order"
-msgstr "Az olvasási sorrendet követi"
-
 #, fuzzy
 msgid "System language"
 msgstr "Rendszer nyelve — {language}"
@@ -7742,9 +7759,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Szó hozzáadása"
-
-msgid "Software"
-msgstr ""
 
 msgid "All Inboxes"
 msgstr "Összes beérkezett"
@@ -7791,6 +7805,12 @@ msgstr ""
 "Az indítóprogram egy, a Hylki-n kívüli ikonkészletet jelenít meg. Ha itt "
 "kiválasztasz egyet, az felváltja a jelenlegit."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr ""
+
 #, fuzzy
 msgid "A year"
 msgstr "1 év"
@@ -7809,14 +7829,26 @@ msgstr "Levélírás a főablakban"
 msgid "Top of the window"
 msgstr "Levélírás a főablakban"
 
-msgid "When displayed"
-msgstr "Megjelenítés ideje"
+msgid "Ask each time"
+msgstr "Mindig kérdezz"
 
-msgid "After two seconds"
-msgstr "Két másodperc után"
+msgid "A new message"
+msgstr "Új üzenet"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Egy kiválasztható piszkozat"
+
+msgid "A reply to a message you pick"
+msgstr "Válasz egy általad kiválasztott üzenetre"
+
+msgid "Attach them anyway"
+msgstr "Mindenképpen csatold őket"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Töltsd fel őket a felhőbe, és hozd létre hozzájuk a linkeket"
+
+msgid "System default"
+msgstr "Rendszer alapértelmezés"
 
 msgid "Filters"
 msgstr "Szűrők"
@@ -8551,9 +8583,6 @@ msgstr "Keresési Beállítások"
 
 msgid "Search settings"
 msgstr "Keresési beállítások"
-
-msgid "No Results"
-msgstr "Nincs találat"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10658,6 +10687,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Üzenet mappába helyezése"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Oldalsáv behajtása ikonsávra"
 
@@ -11080,9 +11113,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Üzenet továbbítása"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Üzenet mappába helyezése"
 
 #~ msgid "Archive this message"
 #~ msgstr "Üzenet archiválása"

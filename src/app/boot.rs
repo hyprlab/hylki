@@ -228,7 +228,7 @@ pub(super) struct MainMenu {
     pub(super) sidebar_section: gtk::gio::Menu,
 }
 
-/// Sectioned: undo / settings & layout / printing / help / quit.
+/// Sectioned: undo / settings & layout / files and printing / help / quit.
 pub(super) fn build_main_menu(
     show_accounts: bool,
     account_rail: bool,
@@ -251,7 +251,12 @@ pub(super) fn build_main_menu(
         settings.append_submenu(Some(i18n("Layout").as_str()), &layout_menu(&sidebar_section));
         menu.append_section(None, &settings);
 
+        // Files: a message file opened (#398), the message printed.
         let printing = gtk::gio::Menu::new();
+        printing.append(
+            Some(i18n("Open Message File…").as_str()),
+            Some("win.open-message-file"),
+        );
         printing.append(
             Some(i18n("Print Preview…").as_str()),
             Some("win.print-preview"),

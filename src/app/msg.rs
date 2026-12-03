@@ -1120,12 +1120,39 @@ pub(crate) enum AppMsg {
     /// keeps, from the last connect (#346).
     WantIdentities(String),
 
-    // ---- on_uri_queue (uri_queue.rs) ----
-    /// A message file (.eml) handed in from a file manager or the command
-    /// line, or picked with Open Message File (#398).
+    // ---- on_message_files (message_files.rs) ----
+    /// A message file (.eml, .msg or mbox) handed in from a file manager or
+    /// the command line, or picked with Open Message File (#398).
     OpenMessageFile(std::path::PathBuf),
     /// Choose a message file to read (#398).
     PickMessageFile,
+    /// A message file is read, off the main loop.
+    MessageFileRead {
+        path: std::path::PathBuf,
+        read: Result<Vec<super::message_files::ReadMessage>, String>,
+    },
+    /// Open one message of an mbox file's list, by its index there.
+    OpenFileListMessage {
+        path: std::path::PathBuf,
+        index: usize,
+    },
+    /// An mbox file's list window closed.
+    FileListClosed(std::path::PathBuf),
+    /// Copy All To… in an mbox file's list, its button at (`x`, `y`).
+    FileListCopyAll {
+        path: std::path::PathBuf,
+        x: f64,
+        y: f64,
+    },
+    /// Copy messages open from a file into `dest`, with the read and
+    /// starred state their file gave them.
+    CopyFilesTo {
+        keys: Vec<(u32, u32)>,
+        account_id: u32,
+        dest: String,
+    },
+
+    // ---- on_uri_queue (uri_queue.rs) ----
     /// Save the message or conversation open in the reader as a file
     /// (#398), from the command palette.
     SaveAsFileCurrent,

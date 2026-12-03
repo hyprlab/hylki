@@ -249,6 +249,9 @@ msgstr "Настройки"
 msgid "Layout"
 msgstr "Разметка"
 
+msgid "Open Message File…"
+msgstr "Открыть файл сообщения…"
+
 msgid "Print Preview…"
 msgstr "Предпросмотр печати…"
 
@@ -1229,6 +1232,33 @@ msgstr "Остановить"
 msgid "Show Outbox"
 msgstr "Показать исходящие"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "это не сообщение Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Редактировать сообщение"
+
+msgid "Save Message"
+msgstr "Сохранить сообщение"
+
+msgid "Could not save the message: {e}"
+msgstr "Не удалось сохранить сообщение: {e}"
+
+msgid "Open Message File"
+msgstr "Открыть файл сообщения"
+
+msgid "Email messages"
+msgstr "Сообщения электронной почты"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Открыть файл сообщения…"
+
+msgid "Could not open {file}: {e}"
+msgstr "Не удалось открыть {file}: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Действия"
@@ -1401,6 +1431,10 @@ msgstr "Увеличить или уменьшить масштаб сообще
 msgid "Reset the message zoom"
 msgstr "Удалить это сообщение"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Открыть файл сообщения"
+
 msgid "Search the Settings window, when it is open"
 msgstr "Поиск в окне «Параметры», когда оно открыто"
 
@@ -1525,9 +1559,6 @@ msgstr "Отметить как прочитанное или непрочита
 
 msgid "Move to Folder"
 msgstr "Переместить в папку"
-
-msgid "Open Message File…"
-msgstr "Открыть файл сообщения…"
 
 msgid "Redo"
 msgstr "Повторить"
@@ -1845,9 +1876,6 @@ msgstr "Для этой учётной записи недоступна пап�
 msgid "No {v1} folder available for some messages"
 msgstr "Для некоторых сообщений нет доступной папки {v1}"
 
-msgid "Could not save the message: {e}"
-msgstr "Не удалось сохранить сообщение: {e}"
-
 msgid "Remove Account?"
 msgstr "Удалить учётную запись?"
 
@@ -2058,22 +2086,6 @@ msgstr "Вы отписались от «{name}»."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Страница отписки этого списка рассылки открыта в вашем браузере."
-
-msgid "Save Message"
-msgstr "Сохранить сообщение"
-
-msgid "Open Message File"
-msgstr "Открыть файл сообщения"
-
-msgid "Email messages"
-msgstr "Сообщения электронной почты"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "это не сообщение Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "Не удалось открыть {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Ни одного сообщения с ID {id} не найдено"
@@ -6310,6 +6322,27 @@ msgstr[0] "Написать письмо со ссылкой на скачива
 msgstr[1] "Написать письмо со ссылками на скачивание"
 msgstr[2] "Написать письмо со ссылками на скачивание"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Новое сообщение"
+msgstr[1] "Новое сообщение"
+msgstr[2] "Новое сообщение"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Копировать в…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Показывать отправителя и тему"
+
+msgid "No Results"
+msgstr "Ничего не найдено"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Папки поиска"
 
@@ -7459,6 +7492,21 @@ msgstr "Уже прочитанные сообщения"
 msgid "All but the newest"
 msgstr "Все, кроме последнего"
 
+msgid "Above the messages"
+msgstr "Над сообщениями"
+
+msgid "Below the messages"
+msgstr "Под сообщениями"
+
+msgid "Follows the reading order"
+msgstr "Соответствует порядку чтения"
+
+msgid "When displayed"
+msgstr "При отображении"
+
+msgid "After two seconds"
+msgstr "Через две секунды"
+
 msgid "Top of the message"
 msgstr "Начало сообщения"
 
@@ -7477,27 +7525,6 @@ msgstr "Режим чтения: выключен"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Требуется Sushi — средство предпросмотра файлов GNOME."
 
-msgid "Ask each time"
-msgstr "Спрашивать каждый раз"
-
-msgid "A new message"
-msgstr "Новое сообщение"
-
-msgid "A draft you pick"
-msgstr "Выбранный черновик"
-
-msgid "A reply to a message you pick"
-msgstr "Ответ на выбранное сообщение"
-
-msgid "Attach them anyway"
-msgstr "Всё равно прикрепить"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Загрузить в облачное хранилище и добавить ссылки"
-
-msgid "System default"
-msgstr "Системное по умолчанию"
-
 msgid "Same as reading pane zoom"
 msgstr "То же, что и масштабирование области чтения."
 
@@ -7513,15 +7540,6 @@ msgstr[0] "{n} секунда"
 msgstr[1] "{n} секунды"
 msgstr[2] "{n} секунд"
 
-msgid "Above the messages"
-msgstr "Над сообщениями"
-
-msgid "Below the messages"
-msgstr "Под сообщениями"
-
-msgid "Follows the reading order"
-msgstr "Соответствует порядку чтения"
-
 msgid "System language"
 msgstr "Системный язык"
 
@@ -7536,9 +7554,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Добавить слово"
-
-msgid "Software"
-msgstr "ПО"
 
 msgid "All Inboxes"
 msgstr "Все входящие"
@@ -7581,6 +7596,12 @@ msgstr ""
 "В панели запуска отображается значок, установленный в другом месте. Выбор "
 "одного здесь заменяет его."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "ПО"
+
 msgid "A year"
 msgstr "Год"
 
@@ -7596,14 +7617,26 @@ msgstr "Нижняя часть окна"
 msgid "Top of the window"
 msgstr "Верхняя часть окна"
 
-msgid "When displayed"
-msgstr "При отображении"
+msgid "Ask each time"
+msgstr "Спрашивать каждый раз"
 
-msgid "After two seconds"
-msgstr "Через две секунды"
+msgid "A new message"
+msgstr "Новое сообщение"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Выбранный черновик"
+
+msgid "A reply to a message you pick"
+msgstr "Ответ на выбранное сообщение"
+
+msgid "Attach them anyway"
+msgstr "Всё равно прикрепить"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Загрузить в облачное хранилище и добавить ссылки"
+
+msgid "System default"
+msgstr "Системное по умолчанию"
 
 msgid "Filters"
 msgstr "Фильтры"
@@ -8336,9 +8369,6 @@ msgstr "Поиск по параметрам"
 
 msgid "Search settings"
 msgstr "Поиск по параметрам"
-
-msgid "No Results"
-msgstr "Ничего не найдено"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10376,6 +10406,10 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Переместить это сообщение в папку"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Сворачивать боковую панель в панель значков"
 
@@ -10946,9 +10980,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Переслать это сообщение"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Переместить это сообщение в папку"
 
 #~ msgid "Archive this message"
 #~ msgstr "Архивировать это сообщение"

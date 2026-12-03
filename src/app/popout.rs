@@ -320,7 +320,7 @@ impl AppModel {
             drawer_enabled: self.drawer_enabled,
             card_attachments: self.card_attachments,
             // A message from a file is in no folder: there is nothing to
-            // star, file or delete on a server.
+            // star or delete on a server, and Move To copies it into one.
             toolbar: if init_from_file {
                 config::ReaderToolbar {
                     left: vec![
@@ -328,7 +328,11 @@ impl AppModel {
                         config::ToolbarItem::ReplyAll,
                         config::ToolbarItem::Forward,
                     ],
-                    right: vec![config::ToolbarItem::Find, config::ToolbarItem::Print],
+                    right: vec![
+                        config::ToolbarItem::MoveTo,
+                        config::ToolbarItem::Find,
+                        config::ToolbarItem::Print,
+                    ],
                 }
             } else {
                 self.reader_toolbar.clone()
@@ -336,6 +340,7 @@ impl AppModel {
             toolbar_fold_right: self.toolbar_fold_right,
             in_junk: folder_kind == Some(FolderKind::Junk),
             restorable: matches!(folder_kind, Some(FolderKind::Trash | FolderKind::Junk)),
+            from_file: init_from_file,
             snooze: if init_from_file {
                 None
             } else {
@@ -382,8 +387,14 @@ impl AppModel {
             }
 
             AppMsg::PopoutClosed(key) => {
-                self.popouts.remove(&key);
-                self.file_raws.remove(&key);
+                // Every message of an mbox file was kept (#398), and one
+                // its list still shows stays.
+                let members = self.popouts.remove(&key).map(|p| p.members);
+                for member in members.into_iter().flatten().map(|(_, k)| k).chain([key]) {
+                    if !self.listed_in_file(member) {
+                        self.file_raws.remove(&member);
+                    }
+                }
             }
 
             AppMsg::AddContactFrom { name, email } => {
@@ -394,6 +405,17 @@ impl AppModel {
                 let Some(window) = self.popouts.get(&key).map(|p| p.window.clone()) else {
                     return;
                 };
+                // A message from a file has nowhere to move from: the
+                // button copies every message of the window (#398).
+                if message.folder_id == FILE_FOLDER {
+                    let keys = self
+                        .popouts
+                        .get(&key)
+                        .map(|p| p.members.iter().map(|(_, k)| *k).collect())
+                        .unwrap_or_default();
+                    self.pick_file_copy(&window, x, y, keys, &sender);
+                    return;
+                }
                 let accounts =
                     self.picker_accounts(message.account_id, self.resolve_folder_path(&message));
                 if accounts.is_empty() {

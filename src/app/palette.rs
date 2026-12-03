@@ -166,6 +166,7 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
             ),
             ("Ctrl++  /  Ctrl+-", i18n_noop("Zoom the message in or out")),
             ("Ctrl+0", i18n_noop("Reset the message zoom")),
+            ("Ctrl+O", i18n_noop("Open a message or mbox file")),
             ("Ctrl+,", i18n_noop("Settings")),
             (
                 "Ctrl+F",
@@ -316,7 +317,7 @@ impl AppModel {
             add(i18n("Move to Folder"), &action, "", || AppMsg::MoveToMenu);
             add(i18n("Tags"), &action, "", || AppMsg::ReaderTagMenu);
         }
-        add(i18n("Open Message File…"), &action, "", || {
+        add(i18n("Open Message File…"), &action, "Ctrl+O", || {
             AppMsg::PickMessageFile
         });
         add(i18n("Undo"), &action, "Ctrl+Z", || AppMsg::Undo);

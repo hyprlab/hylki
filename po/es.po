@@ -249,6 +249,9 @@ msgstr "Ajustes"
 msgid "Layout"
 msgstr "Diseño"
 
+msgid "Open Message File…"
+msgstr "Abrir archivo de mensaje…"
+
 msgid "Print Preview…"
 msgstr "Vista previa de impresión…"
 
@@ -1220,6 +1223,33 @@ msgstr "Detener"
 msgid "Show Outbox"
 msgstr "Mostrar Bandeja de salida"
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "no es un mensaje de Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Editar este mensaje"
+
+msgid "Save Message"
+msgstr "Guardar mensaje"
+
+msgid "Could not save the message: {e}"
+msgstr "No se pudo guardar el mensaje: {e}"
+
+msgid "Open Message File"
+msgstr "Abrir archivo de mensaje"
+
+msgid "Email messages"
+msgstr "Mensajes de correo electrónico"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Abrir archivo de mensaje…"
+
+msgid "Could not open {file}: {e}"
+msgstr "No se pudo abrir {file}: {e}"
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Acciones"
@@ -1392,6 +1422,10 @@ msgstr "Acercar o alejar el mensaje"
 msgid "Reset the message zoom"
 msgstr "Eliminar este mensaje"
 
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Abrir archivo de mensaje"
+
 msgid "Search the Settings window, when it is open"
 msgstr "Buscar en la ventana de Ajustes cuando esté abierta"
 
@@ -1519,9 +1553,6 @@ msgstr "Marcar como leído o no leído"
 
 msgid "Move to Folder"
 msgstr "Mover a carpeta"
-
-msgid "Open Message File…"
-msgstr "Abrir archivo de mensaje…"
 
 msgid "Redo"
 msgstr "Rehacer"
@@ -1834,9 +1865,6 @@ msgstr "No hay ninguna Bandeja de entrada disponible para esta cuenta"
 msgid "No {v1} folder available for some messages"
 msgstr "No hay ninguna carpeta {v1} disponible para algunos mensajes"
 
-msgid "Could not save the message: {e}"
-msgstr "No se pudo guardar el mensaje: {e}"
-
 msgid "Remove Account?"
 msgstr "¿Eliminar cuenta?"
 
@@ -2042,22 +2070,6 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 "La página para cancelar la suscripción de la lista está abierta en tu "
 "navegador."
-
-msgid "Save Message"
-msgstr "Guardar mensaje"
-
-msgid "Open Message File"
-msgstr "Abrir archivo de mensaje"
-
-msgid "Email messages"
-msgstr "Mensajes de correo electrónico"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "no es un mensaje de Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "No se pudo abrir {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "No se encontró ningún mensaje con el ID {id}"
@@ -6285,6 +6297,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Iniciar un mensaje con un enlace de descarga"
 msgstr[1] "Iniciar un mensaje con enlaces de descarga"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Un mensaje nuevo"
+msgstr[1] "Un mensaje nuevo"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Copiar a…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Mostrar remitente y asunto"
+
+msgid "No Results"
+msgstr "Sin resultados"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Buscar carpetas"
 
@@ -7439,6 +7471,21 @@ msgstr "Mensajes ya leídos"
 msgid "All but the newest"
 msgstr "Todos excepto el más reciente"
 
+msgid "Above the messages"
+msgstr "Encima de los mensajes"
+
+msgid "Below the messages"
+msgstr "Debajo de los mensajes"
+
+msgid "Follows the reading order"
+msgstr "Seguir el orden de lectura"
+
+msgid "When displayed"
+msgstr "Al mostrarse"
+
+msgid "After two seconds"
+msgstr "Después de dos segundos"
+
 msgid "Top of the message"
 msgstr "Parte superior del mensaje"
 
@@ -7457,27 +7504,6 @@ msgstr "Vista de lectura desactivada"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Preguntar cada vez"
-
-msgid "A new message"
-msgstr "Un mensaje nuevo"
-
-msgid "A draft you pick"
-msgstr "Un borrador que elijas"
-
-msgid "A reply to a message you pick"
-msgstr "Una respuesta a un mensaje que elijas"
-
-msgid "Attach them anyway"
-msgstr "Adjuntarlos de todos modos"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Subirlos al almacenamiento en la nube y enlazarlos"
-
-msgid "System default"
-msgstr "Predeterminado del sistema"
-
 msgid "Same as reading pane zoom"
 msgstr "Igual que el zoom del panel de lectura"
 
@@ -7491,15 +7517,6 @@ msgid "{n} second"
 msgid_plural "{n} seconds"
 msgstr[0] "{n} segundo"
 msgstr[1] "{n} segundos"
-
-msgid "Above the messages"
-msgstr "Encima de los mensajes"
-
-msgid "Below the messages"
-msgstr "Debajo de los mensajes"
-
-msgid "Follows the reading order"
-msgstr "Seguir el orden de lectura"
 
 msgid "System language"
 msgstr "Idioma del sistema"
@@ -7515,9 +7532,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Añadir una palabra"
-
-msgid "Software"
-msgstr "Software"
 
 msgid "All Inboxes"
 msgstr "Todas las bandejas de entrada"
@@ -7560,6 +7574,12 @@ msgstr ""
 "El lanzador muestra un icono configurado en otro lugar. Elegir uno aquí lo "
 "sustituye."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "Software"
+
 msgid "A year"
 msgstr "Un año"
 
@@ -7575,14 +7595,26 @@ msgstr "Parte inferior de la ventana"
 msgid "Top of the window"
 msgstr "Parte superior de la ventana"
 
-msgid "When displayed"
-msgstr "Al mostrarse"
+msgid "Ask each time"
+msgstr "Preguntar cada vez"
 
-msgid "After two seconds"
-msgstr "Después de dos segundos"
+msgid "A new message"
+msgstr "Un mensaje nuevo"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Un borrador que elijas"
+
+msgid "A reply to a message you pick"
+msgstr "Una respuesta a un mensaje que elijas"
+
+msgid "Attach them anyway"
+msgstr "Adjuntarlos de todos modos"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Subirlos al almacenamiento en la nube y enlazarlos"
+
+msgid "System default"
+msgstr "Predeterminado del sistema"
 
 msgid "Filters"
 msgstr "Filtros"
@@ -8320,9 +8352,6 @@ msgstr "Buscar en Ajustes"
 
 msgid "Search settings"
 msgstr "Buscar ajustes"
-
-msgid "No Results"
-msgstr "Sin resultados"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -10374,6 +10403,10 @@ msgstr "La bandeja de entrada unificada en modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Mover este mensaje a una carpeta"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Contraer la barra lateral a la barra de iconos"
 
@@ -10954,9 +10987,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Reenviar este mensaje"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Mover este mensaje a una carpeta"
 
 #~ msgid "Archive this message"
 #~ msgstr "Archivar este mensaje"

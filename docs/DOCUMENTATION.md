@@ -2517,18 +2517,27 @@ gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
 
-### Message files (.eml and .msg)
+### Message files (.eml, .msg and .mbox)
 
 A message saved whole, as a `.eml` file or Outlook's `.msg`, opens in a
 window of its own:
 double-click it in GNOME Files (Hylki is offered for email files), pass it to
-`hylki` on the command line, or pick **Open Message File…** in the command
-palette (**Ctrl+K**). It is drawn as mail from a server is, with its
-attachments in the drawer, and **Reply**, **Reply All** and **Forward**
-write from the account in view. It belongs to no folder, so there is nothing
-to star, move or delete. **Copy To…** in its right-click menu stores it in
-a folder of any account that takes mail, On This Computer included, marked
-read; the window stays open.
+`hylki` on the command line, or pick **Main Menu → Open Message File…**
+(**Ctrl+O**, also in the command palette). It is drawn as mail from a server
+is, with its attachments in the drawer, and **Reply**, **Reply All** and
+**Forward** write from the account in view. It belongs to no folder, so
+there is nothing to star, move or delete. **Copy To…**, in the window's
+toolbar and in its right-click menu, stores it in a folder of any account
+that takes mail, On This Computer included, marked read; the window stays
+open.
+
+An mbox file, such as a conversation saved by Hylki or a Thunderbird folder,
+opens the same way. Up to 50 messages show as one conversation, oldest
+first. A bigger file opens as a list of its messages, newest first, with a
+search over senders and subjects, and a message opens in a window of its
+own when it is clicked. **Copy All To…**, in the toolbar of either window,
+stores every message of the file in a folder, read and starred as the file
+marks them. Messages the file marks as deleted are left out.
 
 **Save as File…**, under **More** in a message's right-click menu in the list
 or on its card, saves the message whole, as the server keeps it, under its subject with

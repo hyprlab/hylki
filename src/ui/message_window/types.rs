@@ -34,6 +34,9 @@ pub(crate) struct MessageWindowInit {
     /// (Move to Inbox is offered).
     pub(crate) in_junk: bool,
     pub(crate) restorable: bool,
+    /// Read from a file (#398): Move To copies the window's messages into
+    /// a mailbox instead.
+    pub(crate) from_file: bool,
     /// Whether Snooze is offered (#527), and Unsnooze (`Some(true)`).
     pub(crate) snooze: Option<bool>,
     /// Message-content theme override (`None` follows the system).

@@ -236,6 +236,9 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
+msgid "Open Message File…"
+msgstr ""
+
 msgid "Print Preview…"
 msgstr ""
 
@@ -1120,6 +1123,31 @@ msgstr ""
 msgid "Show Outbox"
 msgstr ""
 
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr ""
+
+msgid "it holds no messages"
+msgstr ""
+
+msgid "Save Message"
+msgstr ""
+
+msgid "Could not save the message: {e}"
+msgstr ""
+
+msgid "Open Message File"
+msgstr ""
+
+msgid "Email messages"
+msgstr ""
+
+msgid "Opening {file}…"
+msgstr ""
+
+msgid "Could not open {file}: {e}"
+msgstr ""
+
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr ""
@@ -1279,6 +1307,9 @@ msgstr ""
 msgid "Reset the message zoom"
 msgstr ""
 
+msgid "Open a message or mbox file"
+msgstr ""
+
 msgid "Search the Settings window, when it is open"
 msgstr ""
 
@@ -1399,9 +1430,6 @@ msgid "Mark as Read or Unread"
 msgstr ""
 
 msgid "Move to Folder"
-msgstr ""
-
-msgid "Open Message File…"
 msgstr ""
 
 msgid "Redo"
@@ -1665,9 +1693,6 @@ msgstr ""
 msgid "No {v1} folder available for some messages"
 msgstr ""
 
-msgid "Could not save the message: {e}"
-msgstr ""
-
 msgid "Remove Account?"
 msgstr ""
 
@@ -1839,22 +1864,6 @@ msgid "Unsubscribed from {name}."
 msgstr ""
 
 msgid "The list’s unsubscribe page is open in your browser."
-msgstr ""
-
-msgid "Save Message"
-msgstr ""
-
-msgid "Open Message File"
-msgstr ""
-
-msgid "Email messages"
-msgstr ""
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr ""
-
-msgid "Could not open {file}: {e}"
 msgstr ""
 
 msgid "No message with the ID {id} was found"
@@ -5586,6 +5595,23 @@ msgid_plural "Start a message with download links"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Copy All To…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "No Results"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr ""
 
@@ -6647,6 +6673,21 @@ msgstr ""
 msgid "All but the newest"
 msgstr ""
 
+msgid "Above the messages"
+msgstr ""
+
+msgid "Below the messages"
+msgstr ""
+
+msgid "Follows the reading order"
+msgstr ""
+
+msgid "When displayed"
+msgstr ""
+
+msgid "After two seconds"
+msgstr ""
+
 msgid "Top of the message"
 msgstr ""
 
@@ -6665,27 +6706,6 @@ msgstr ""
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr ""
-
-msgid "A new message"
-msgstr ""
-
-msgid "A draft you pick"
-msgstr ""
-
-msgid "A reply to a message you pick"
-msgstr ""
-
-msgid "Attach them anyway"
-msgstr ""
-
-msgid "Upload to cloud storage and link them"
-msgstr ""
-
-msgid "System default"
-msgstr ""
-
 msgid "Same as reading pane zoom"
 msgstr ""
 
@@ -6700,15 +6720,6 @@ msgid_plural "{n} seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Above the messages"
-msgstr ""
-
-msgid "Below the messages"
-msgstr ""
-
-msgid "Follows the reading order"
-msgstr ""
-
 msgid "System language"
 msgstr ""
 
@@ -6720,9 +6731,6 @@ msgid ""
 msgstr ""
 
 msgid "Add a word"
-msgstr ""
-
-msgid "Software"
 msgstr ""
 
 msgid "All Inboxes"
@@ -6764,6 +6772,12 @@ msgstr ""
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 
+msgid "{percent}%"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
 msgid "A year"
 msgstr ""
 
@@ -6779,13 +6793,25 @@ msgstr ""
 msgid "Top of the window"
 msgstr ""
 
-msgid "When displayed"
+msgid "Ask each time"
 msgstr ""
 
-msgid "After two seconds"
+msgid "A new message"
 msgstr ""
 
-msgid "{percent}%"
+msgid "A draft you pick"
+msgstr ""
+
+msgid "A reply to a message you pick"
+msgstr ""
+
+msgid "Attach them anyway"
+msgstr ""
+
+msgid "Upload to cloud storage and link them"
+msgstr ""
+
+msgid "System default"
 msgstr ""
 
 msgid "Filters"
@@ -7442,9 +7468,6 @@ msgid "Search Settings"
 msgstr ""
 
 msgid "Search settings"
-msgstr ""
-
-msgid "No Results"
 msgstr ""
 
 #. Translators: words the settings search finds the Accounts page by,

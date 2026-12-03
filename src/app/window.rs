@@ -11,8 +11,8 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::{
     AboutAction, AccountsAction, AppModelWidgets, ConsoleAction, FindAction, FullscreenAction,
-    PreferencesAction, PrintAction, PrintPreviewAction, RedoAction, ShortcutsAction,
-    StatusBarAction, UndoAction, WindowActionGroup,
+    OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction, RedoAction,
+    ShortcutsAction, StatusBarAction, UndoAction, WindowActionGroup,
 };
 
 /// Saves the window's size and maximized state. Only the geometry: on
@@ -438,6 +438,10 @@ pub(super) fn install_window_actions(
     group.add_action(RelmAction::<PrintPreviewAction>::new_stateless(move |_| {
         preview_sender.input(AppMsg::PrintPreview);
     }));
+    let open_sender = sender.clone();
+    group.add_action(RelmAction::<OpenFileAction>::new_stateless(move |_| {
+        open_sender.input(AppMsg::PickMessageFile);
+    }));
     // The status bar reveals itself for errors; this is the manual path
     // (the dedicated button is gone from the sidebar).
     let status_sender = sender.clone();
@@ -501,6 +505,9 @@ pub(super) fn install_window_actions(
     relm4::main_application().set_accelerators_for_action::<PrintAction>(&["<Ctrl>p"]);
     relm4::main_application()
         .set_accelerators_for_action::<PrintPreviewAction>(&["<Ctrl><Shift>p"]);
+    // A window action, so Ctrl+O opens a message file from the main window
+    // and does nothing in a composer or message window (#398).
+    relm4::main_application().set_accelerators_for_action::<OpenFileAction>(&["<Ctrl>o"]);
     relm4::main_application().set_accelerators_for_action::<StatusBarAction>(&["<Ctrl><Shift>s"]);
     relm4::main_application().set_accelerators_for_action::<FindAction>(&["<Ctrl>f"]);
     relm4::main_application().set_accelerators_for_action::<FullscreenAction>(&["F11"]);
