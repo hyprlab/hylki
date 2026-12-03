@@ -1,5 +1,73 @@
 # Changelog
 
+## 2.0.0-beta.4 — 2026-12-03
+
+- **New: mbox files open in Hylki** (#398, requested by 3v1n0). A `.mbox`
+  file, such as a conversation saved with Save as File, or a Thunderbird
+  folder, opens from GNOME Files, the command line or **Open Message
+  File…**. Up to 50 messages show as one conversation, oldest first; a
+  bigger file opens as a searchable list of its messages, each rendered
+  when it is opened. The file is read off the main loop, so a folder of
+  thousands opens without the window stopping. **Copy All To…** stores
+  every message in a folder of any account, read and starred as the file
+  marks them. Messages the file marks as deleted are left out.
+
+- **New: Open Message File… in the main menu, and Ctrl+O** (#398). It was
+  only in the command palette.
+
+- **New: plain text in the reader** (#747, requested by 3v1n0). A message
+  sent with both a formatted and a plain-text version has **Show Plain
+  Text** under **View** in its menu, which shows the plain-text version in
+  its card, and **Show Formatted Text** goes back; Ctrl+Shift+T switches
+  between them. A message sent without one shows the text of its
+  formatted version. **Settings → Reading → Always display in plain
+  text**, off by default, shows every message that has a plain-text
+  version as that version. Off, messages render as before, once
+  each. See [Plain text](docs/DOCUMENTATION.md#plain-text).
+
+- **New: subscribing to a calendar behind a password** (PR #751 by
+  bjesus). A `webcal://` or `.ics` address with a user name and password
+  in it, as in `https://name:password@example.com/calendar.ics`, now signs
+  in with them. The user name is kept with the calendar and the password
+  in the keyring, not in the address, and deleting the calendar removes
+  the password.
+
+- **New: hiding the sidebar's New Message button** (#750, requested by
+  neonmaus). **Settings → Sidebar → Show New Message button**, on by
+  default, **Main Menu → Layout → New Message Button** or Ctrl+Shift+B
+  turn it off, and the **+** at the end of the message list's header,
+  until now shown only while the sidebar is folded, is then always there
+  to start a new message. Right-clicking or holding the **+** offers
+  **New Message from Template…**, as the button does. In a composer,
+  Ctrl+Shift+B still goes to Bcc.
+
+- **New: a conversation's row names everyone who wrote in it** (#752,
+  requested by 3v1n0), in place of only who wrote last: by first name, who
+  started it first, then the others in the order they last wrote, as in
+  "Ann, Bob, me". When the row has no room for them all, or more than five
+  wrote, the middle gives way to an ellipsis, "Ann … Carol, me", keeping
+  as many of the latest as fit, and the tooltip names everyone in full and
+  who started it. Those with unread mail in the folder are in bold. **Settings → Conversations →
+  Show all senders**, on by default, switched off, goes back to the last
+  sender alone. See
+  [Message list layout](docs/DOCUMENTATION.md#message-list-layout).
+
+- **Changed: Copy Code in a notification says Code copied in a pill at the
+  top of the screen**, drawn as a toast, in place of a window in the middle
+  of it.
+
+- **Changed: Message List, Conversations, Reading and Composing in
+  Settings are split into groups** in place of one long list each:
+  Avatars and Tags, Search and Selection and Swipe Actions; Message List,
+  Reading Pane and Attachments; Message Header, Fonts and Colors and Plain
+  Text; Composer, Formatting, Replies and Signatures, Sending and Read
+  Receipts. The settings themselves are unchanged.
+
+- **Fixed: Reply to a message you sent was addressed to you** (#749,
+  reported by martin-ribot). It now goes to the message's To recipients,
+  or its first Cc recipient when it had no To, as Reply All already did.
+  A message sent only to yourself is still answered to you.
+
 ## 2.0.0-beta.3 — 2026-12-02
 
 - **New: Settings in the account rail.** A gear at the foot of the
