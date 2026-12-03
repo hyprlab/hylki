@@ -122,6 +122,66 @@ pub(crate) fn extract_body(raw: &[u8]) -> String {
     wrap_fragment(&inner)
 }
 
+/// What marks a body as the plain-text version of a formatted message
+/// (#747): the reader offers the formatted one back, and switching off
+/// Prefer plain text drops the cached bodies carrying it.
+pub(crate) const PLAIN_VERSION_MARK: &str = "data-hylki-alt=\"1\"";
+
+/// Whether `body` is the plain-text version of a formatted message.
+pub(crate) fn is_plain_version(body: &str) -> bool {
+    body.contains(PLAIN_VERSION_MARK)
+}
+
+/// The plain-text version a sender wrote beside a formatted message, as the
+/// reader shows plain mail (#747). `None` for a message with no HTML part,
+/// or one sent without a text part. Each text part is a `.hylki-plain`
+/// block, so the monospace preference (#181) reaches it.
+pub(crate) fn extract_plain(raw: &[u8]) -> Option<String> {
+    use mail_parser::{MessageParser, PartType};
+
+    let parsed = MessageParser::default().parse(raw)?;
+    let legacy = crate::mail::pgp::legacy_display_part(&parsed);
+    let formatted = parsed
+        .html_body
+        .iter()
+        .filter(|&&id| Some(id) != legacy)
+        .filter_map(|&id| parsed.part(id))
+        .any(|p| matches!(p.body, PartType::Html(_)));
+    if !formatted {
+        return None;
+    }
+    let mut texts = Vec::new();
+    // An HTML part in `text_body` is mail_parser standing in for a text
+    // part the sender left out: converting it is not the sender's text.
+    for part in parsed
+        .text_body
+        .iter()
+        .filter(|&&id| Some(id) != legacy)
+        .filter_map(|&id| parsed.part(id))
+    {
+        if let PartType::Text(text) = &part.body {
+            if !text.trim().is_empty() {
+                texts.push(crate::mail::flowed::readable(part, text));
+            }
+        }
+    }
+    (!texts.is_empty()).then(|| {
+        wrap_fragment(&format!(
+            "<div class=\"hylki-plain\" {PLAIN_VERSION_MARK}>{}</div>",
+            linkify(&texts.join("\n"))
+        ))
+    })
+}
+
+/// Text as the reader shows a plain-text part: escaped, linked, and in a
+/// `.hylki-plain` block.
+pub(crate) fn plain_document(text: &str) -> String {
+    wrap_fragment(&format!(
+        "<div class=\"hylki-plain\">{}</div>",
+        linkify(text)
+    ))
+}
+
 /// Rewrite `cid:` resource references in `html` to `data:` URIs built from the
 /// message's own parts.
 ///

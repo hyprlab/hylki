@@ -2490,8 +2490,9 @@ Mode.
 The ⋯ at the end of a message's header opens the same menu as a right click on
 the message. It acts on that message, and has **Show Sender's Fonts and Colors**
 under **View** while **Settings → Reading → Use my own font** or **Use my own
-colors** is on. The menu's first page holds replying, where the message
-goes, then starring, read state and tags; **Create**, **View** and **More**
+colors** is on, and **Show Plain Text** or **Show Formatted Text** (see
+[Plain text](#plain-text)). The menu's first page holds replying, where the
+message goes, then starring, read state and tags; **Create**, **View** and **More**
 hold the rest.
 
 The buttons above the message are in two groups. The left group, up to seven
@@ -2552,6 +2553,24 @@ otherwise its sender, recipients, subject and date are read from the file.
 Its HTML or plain text, its attachments and the pictures in its text all
 come through. A message whose text Outlook kept only as RTF shows no text,
 and a message attached to it is left out.
+
+### Plain text
+
+Most formatted mail also carries a plain-text version written by the
+sender. **View → Show Plain Text** in a message's menu shows that version
+in the message's card, and **Show Formatted Text** goes back.
+<kbd>Ctrl+Shift+T</kbd> does the same for the message you are reading, or in
+a conversation for the card selected, else the newest. A message sent
+without a plain-text version shows the text of its formatted one. The choice
+holds until Hylki is closed.
+
+**Settings → Reading → Prefer plain text**, off by default, shows every
+message that has a plain-text version as that version, and **Show Formatted
+Text** brings back one message's formatting. Mail sent formatted alone stays
+formatted. Changing the setting renders the messages read so far again the
+next time they are opened: switched on, every formatted message, as which of
+them have a plain-text version was not kept; switched off, only those shown
+as plain text. Mail kept offline is downloaded again.
 
 ### One message light or dark
 

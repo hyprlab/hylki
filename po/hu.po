@@ -362,6 +362,14 @@ msgid "Show Sender’s Fonts and Colors"
 msgstr "Feladó betűtípusainak és színeinek megjelenítése"
 
 #, fuzzy
+msgid "Show Plain Text"
+msgstr "Beillesztés egyszerű szövegként"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Távoli tartalom megjelenítése"
+
+#, fuzzy
 msgid "Create Event from Selection…"
 msgstr "Nyomtatás…"
 
@@ -1397,6 +1405,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Minden címke eltávolítása"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Olvasott üzenet nyomtatása"
 
@@ -1759,6 +1770,10 @@ msgstr "Keresés feladó, tárgy vagy fiók szerint"
 
 msgid "(no subject)"
 msgstr "(nincs tárgy)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "A piszkozat nem menthető: {e}"
 
 #, fuzzy
 msgid "Forwarded message"
@@ -10312,6 +10327,13 @@ msgid "Use my own colors"
 msgstr "Saját színek használata"
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Egyszerű szöveg"
+
+msgid "Mail sent with a plain-text version shows that version."
 msgstr ""
 
 msgid "Plain-text messages in monospace"

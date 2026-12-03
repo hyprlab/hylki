@@ -355,6 +355,14 @@ msgstr "Eigene Schriftarten und Farben verwenden"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Schriftarten und Farben des Absenders anzeigen"
 
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Zu reinem Text wechseln?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Zitierten Text anzeigen"
+
 msgid "Create Event from Selection…"
 msgstr "Termin aus Auswahl erstellen…"
 
@@ -1321,6 +1329,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Alle Tags entfernen"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Geöffnete Nachricht drucken"
 
@@ -1628,6 +1639,10 @@ msgstr "Suche nach Absender, Betreff oder Konto"
 
 msgid "(no subject)"
 msgstr "(kein Betreff)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Fehler beim Laden der Vorlage."
 
 msgid "Forwarded message"
 msgstr "Weitergeleitete Nachricht"
@@ -9795,6 +9810,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Ignorieren von Absenderfarben. Bilder bleiben bestehen; Links nutzen die "
 "Akzentfarbe."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Nur Text"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Reinen Text in Festbreitenschrift anzeigen"

@@ -326,6 +326,14 @@ msgstr "Yazı Tiplerime ve Renklerime Geri Dön"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Gönderenin Yazı Tiplerini ve Renklerini Göster"
 
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Düz metne geçilsin mi?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Alıntılanan metni göster"
+
 msgid "Create Event from Selection…"
 msgstr "Seçimden Etkinlik Oluştur…"
 
@@ -1300,6 +1308,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Tüm etiketleri kaldır"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Okuduğun iletiyi yazdır"
 
@@ -1621,6 +1632,10 @@ msgstr "Gönderen, konu veya hesaba göre ara"
 
 msgid "(no subject)"
 msgstr "(konu yok)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Şablon yüklenemedi."
 
 msgid "Forwarded message"
 msgstr "İletilen ileti"
@@ -9888,6 +9903,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Gönderenin renklerini yok sayar. Resimler kalır; bağlantılar vurgu rengini "
 "kullanır."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Düz metin"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Düz metin iletiler eş aralıklı yazı tipinde"

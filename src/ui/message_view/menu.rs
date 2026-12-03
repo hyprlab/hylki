@@ -27,6 +27,30 @@ pub(crate) struct MenuHit {
     /// The sender's own fonts and colors (#56), while the reader's are on:
     /// whether this message shows the sender's, and the reader to tell.
     pub(crate) sender_style: Option<(bool, relm4::Sender<MessageViewInput>)>,
+    /// Show Plain Text (#747), for a message with formatting to leave out.
+    pub(crate) plain_text: Option<PlainTextEntry>,
+}
+
+/// Show Plain Text or Show Formatted Text in a message's menu (#747).
+#[derive(Clone)]
+pub(crate) struct PlainTextEntry {
+    /// The card shows its other version now: the entry goes back.
+    pub(crate) swapped: bool,
+    /// Show Plain Text, rather than Show Formatted Text.
+    pub(crate) to_plain: bool,
+    /// Decrypted only in the reader: the plain text is made from the body
+    /// on screen, as the raw message would need decrypting again.
+    pub(crate) encrypted: bool,
+    pub(crate) reader: relm4::Sender<MessageViewInput>,
+}
+
+impl std::fmt::Debug for PlainTextEntry {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PlainTextEntry")
+            .field("swapped", &self.swapped)
+            .field("to_plain", &self.to_plain)
+            .finish()
+    }
 }
 
 /// Translate, Show Original or Show Translation in a message's menu, sent

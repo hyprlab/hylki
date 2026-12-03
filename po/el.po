@@ -357,6 +357,14 @@ msgid "Show Sender’s Fonts and Colors"
 msgstr "Εμφάνιση των γραμματοσειρών και των χρωμάτων του αποστολέα"
 
 #, fuzzy
+msgid "Show Plain Text"
+msgstr "Μετάβαση σε απλό κείμενο;"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Εμφάνιση παρατιθέμενου κειμένου"
+
+#, fuzzy
 msgid "Create Event from Selection…"
 msgstr "Δημιουργία συμβάντος…"
 
@@ -1362,6 +1370,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Αφαίρεση όλων των ετικετών"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Εκτύπωση του μηνύματος που διαβάζετε"
 
@@ -1689,6 +1700,10 @@ msgstr "Αναζήτηση κατά αποστολέα, θέμα ή λογαρι
 
 msgid "(no subject)"
 msgstr "(χωρίς θέμα)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Δεν ήταν δυνατή η αποθήκευση του προτύπου: {e}"
 
 msgid "Forwarded message"
 msgstr "Προωθημένο μήνυμα"
@@ -10103,6 +10118,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Αγνοεί τα χρώματα του αποστολέα. Οι εικόνες διατηρούνται· οι σύνδεσμοι "
 "χρησιμοποιούν το χρώμα έμφασης."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Απλό κείμενο"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Μηνύματα απλού κειμένου με γραμματοσειρά σταθερού πλάτους"

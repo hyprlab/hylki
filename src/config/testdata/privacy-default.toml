@@ -43,6 +43,7 @@ override_fonts = false
 reader_font = ""
 override_colors = false
 plain_monospace = false
+prefer_plain = false
 plain_font = ""
 notifications = true
 notification_content = true

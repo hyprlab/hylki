@@ -103,6 +103,7 @@ fn popout_output_msg(key: (u32, u32), out: MessageWindowOutput) -> AppMsg {
             hit,
             popout: Some(key),
         },
+        MessageWindowOutput::PlainText { message, entry } => AppMsg::PlainText { message, entry },
         MessageWindowOutput::Closed => AppMsg::PopoutClosed(key),
     }
 }
@@ -483,6 +484,13 @@ impl AppModel {
                 if let Some(m) = self.current.clone() {
                     self.request_source(&m);
                 }
+            }
+            // The card the toolbar acts on; in a conversation with none
+            // highlighted, the reader picks the newest.
+            AppMsg::TogglePlainText => {
+                let key = self.reply_target().map(|m| (m.account_id, m.id));
+                self.message_view
+                    .emit(crate::ui::message_view::MessageViewInput::TogglePlainText(key));
             }
             _ => unreachable!("not routed to on_popout"),
         }

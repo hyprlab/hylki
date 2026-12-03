@@ -590,6 +590,9 @@ impl Component for MessageView {
             MessageViewInput::ToggleSenderStyle { account_id, id } => {
                 self.on_toggle_sender_style(account_id, id)
             }
+            MessageViewInput::ShowPlainText { key, body } => self.on_show_plain_text(key, body),
+            MessageViewInput::ForgetPlainText => self.plain_text.clear(),
+            MessageViewInput::TogglePlainText(key) => self.on_toggle_plain_text(key, &sender),
             MessageViewInput::SetSenderCheck(check) => {
                 self.sender_check = Some(*check);
             }

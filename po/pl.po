@@ -361,6 +361,14 @@ msgid "Show Sender’s Fonts and Colors"
 msgstr "Wyświetl czcionki i kolory nadawcy"
 
 #, fuzzy
+msgid "Show Plain Text"
+msgstr "Wklejanie jako zwykły tekst"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Wyświetl zdalne treści"
+
+#, fuzzy
 msgid "Create Event from Selection…"
 msgstr "Drukuj wiadomość…"
 
@@ -1429,6 +1437,9 @@ msgstr "Dodaj lub usuń etykietę (pierwsze dziewięć, w kolejności z ustawie�
 msgid "Remove every tag"
 msgstr "Usuń wszystkie etykiety"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Drukuj czytaną wiadomość"
 
@@ -1786,6 +1797,10 @@ msgstr "Wyszukaj według nadawcy, tematu lub konta"
 
 msgid "(no subject)"
 msgstr "(bez tematu)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Nie udało się zapisać szkicu: {e}"
 
 #, fuzzy
 msgid "Forwarded message"
@@ -10425,6 +10440,13 @@ msgid "Use my own colors"
 msgstr "Własne kolory"
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Zwykły tekst"
+
+msgid "Mail sent with a plain-text version shows that version."
 msgstr ""
 
 msgid "Plain-text messages in monospace"

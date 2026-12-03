@@ -353,6 +353,14 @@ msgstr "Revenir à mes polices et couleurs"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Afficher les polices et couleurs de l’expéditeur"
 
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Passer en texte brut ?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Afficher le texte cité"
+
 msgid "Create Event from Selection…"
 msgstr "Créer un événement à partir de la sélection…"
 
@@ -1315,6 +1323,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Supprimer tous les tags"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Imprimer le message en cours de lecture"
 
@@ -1626,6 +1637,10 @@ msgstr "Rechercher par expéditeur, objet ou compte"
 
 msgid "(no subject)"
 msgstr "(sans objet)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Impossible de charger le modèle."
 
 msgid "Forwarded message"
 msgstr "Message transféré"
@@ -9725,6 +9740,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Ignore les couleurs de l’expéditeur. Les images restent ; les liens "
 "utilisent la couleur d’accentuation."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Texte brut"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Messages en texte brut en monospace"

@@ -217,6 +217,9 @@ pub(crate) struct PrivacyFile {
     /// Show plain-text messages in a monospace font (#181).
     #[serde(default)]
     pub(crate) plain_monospace: bool,
+    /// Show mail sent with a plain-text version as that version (#747).
+    #[serde(default)]
+    pub(crate) prefer_plain: bool,
     /// That font, as a Pango description; empty = the desktop's monospace font.
     #[serde(default)]
     pub(crate) plain_font: String,
@@ -848,6 +851,7 @@ impl Default for PrivacyFile {
             reader_font: String::new(),
             override_colors: false,
             plain_monospace: false,
+            prefer_plain: false,
             plain_font: String::new(),
             notifications: true,
             notification_content: true,

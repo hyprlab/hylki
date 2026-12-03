@@ -356,6 +356,14 @@ msgid "Show Sender’s Fonts and Colors"
 msgstr "Mostra les fonts i colors del remitent"
 
 #, fuzzy
+msgid "Show Plain Text"
+msgstr "Vols canviar a text pla?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Mostra el text citat"
+
+#, fuzzy
 msgid "Create Event from Selection…"
 msgstr "Crea un filtre a partir del missatge…"
 
@@ -1370,6 +1378,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Treu totes les etiquetes"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Imprimeix el missatge que estàs llegint"
 
@@ -1693,6 +1704,10 @@ msgstr "Cerca per remitent, assumpte o compte"
 
 msgid "(no subject)"
 msgstr "(sense assumpte)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "No s'ha pogut desar la plantilla: {e}"
 
 #, fuzzy
 msgid "Forwarded message"
@@ -10088,6 +10103,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Ignora els colors del remitent. Les imatges es conserven; els enllaços usen "
 "el color d'accent."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Text pla"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Missatges de text pla en monoespaiat"

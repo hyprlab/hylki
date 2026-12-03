@@ -325,6 +325,14 @@ msgstr "Terug naar Mijn lettertypen en kleuren"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Toon de lettertypen en kleuren van de afzender"
 
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Overstappen op platte tekst?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Geciteerde tekst tonen"
+
 msgid "Create Event from Selection…"
 msgstr "Evenement maken op basis van selectie…"
 
@@ -1309,6 +1317,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr "Verwijder elke tag"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Druk het bericht af dat je aan het lezen bent"
 
@@ -1632,6 +1643,10 @@ msgstr "Zoek op afzender, onderwerp of account"
 
 msgid "(no subject)"
 msgstr "(geen onderwerp)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Kan de sjabloon niet laden."
 
 msgid "Forwarded message"
 msgstr "Doorgestuurd bericht"
@@ -9934,6 +9949,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Negeert de kleuren van de afzender. Foto's blijven; links gebruiken de "
 "accentkleur."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Platte tekst"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Berichten in platte tekst in monospace"

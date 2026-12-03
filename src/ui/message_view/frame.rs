@@ -167,6 +167,10 @@ thread_local! {
     /// shows instead of its message, if it shows one. Empty in tests.
     pub(super) static LIVE_TRANSLATE: std::cell::RefCell<TranslationsShown> =
         std::cell::RefCell::new(std::collections::HashMap::new());
+    /// The plain-text version a card shows in place of its HTML (#747).
+    /// Empty in tests.
+    pub(super) static LIVE_PLAIN: std::cell::RefCell<std::collections::HashMap<(u32, u32), String>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
     /// Each card's folded bar (#326), already rendered. Empty in tests.
     pub(super) static LIVE_FOLDBAR: std::cell::RefCell<std::collections::HashMap<(u32, u32), String>> =
         std::cell::RefCell::new(std::collections::HashMap::new());

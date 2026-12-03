@@ -53,8 +53,8 @@ pub(crate) use faces::set_face_tiers;
 pub(crate) use frame::ground_rgba;
 pub(crate) use frame::theme_grounds_for;
 pub(crate) use links::set_clean_links;
-pub(crate) use menu::MenuHit;
 pub(crate) use menu::{hit_menu_entries, strip_navigation_items};
+pub(crate) use menu::{MenuHit, PlainTextEntry};
 pub(crate) use remote::remote_urls;
 pub(crate) use types::{
     CardAttachment, ChipAction, InviteAction, MessageViewInput, MessageViewOutput, SelectMode,
@@ -115,6 +115,9 @@ pub(crate) struct MessageView {
     /// despite `reader_style` (the card's "sender's formatting" toggle).
     /// Kept for the session, so a thread reopened keeps the choice.
     sender_style: std::collections::HashSet<(u32, u32)>,
+    /// Messages shown as their plain-text version (#747), by the body that
+    /// stands in for the HTML one. Kept for the session, like `sender_style`.
+    plain_text: std::collections::HashMap<(u32, u32), String>,
     /// Reader View: every message on screen stripped to its content and set
     /// in the reader's own uniform sheet (see `crate::mail::reader`). The header's
     /// toggle; applies to the whole conversation at once.

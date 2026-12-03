@@ -323,6 +323,14 @@ msgstr "返回我的字体和颜色"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "显示发件人的字体和颜色"
 
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "切换到纯文本？"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "显示引用文本"
+
 msgid "Create Event from Selection…"
 msgstr "从所选内容创建事件…"
 
@@ -1233,6 +1241,9 @@ msgstr "添加或移除标签（前九个，按设置中的顺序）"
 msgid "Remove every tag"
 msgstr "移除所有标签"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "打印正在阅读的邮件"
 
@@ -1547,6 +1558,10 @@ msgstr "按发件人、主题或账户搜索"
 
 msgid "(no subject)"
 msgstr "（无主题）"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "无法加载模板。"
 
 msgid "Forwarded message"
 msgstr "转发的邮件"
@@ -9381,6 +9396,13 @@ msgstr "使用我自己的颜色"
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr "忽略发件人的颜色。图片保留；链接使用强调色。"
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "纯文本"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "纯文本邮件使用等宽字体"

@@ -158,6 +158,15 @@ pub(crate) enum MessageWindowInput {
     /// A zoom step (or the chip's reset, 0) asked for in this window.
     Zoom(i8),
     SetReaderSwitchShown(bool),
+    /// Prefer plain text changed (#747): the cards forget their versions.
+    ForgetPlainText,
+    /// Ctrl+Shift+T: the selected card's other version (#747).
+    TogglePlainText,
+    /// The view's card asks for its other version: handed to the app.
+    PlainText {
+        message: Box<Message>,
+        entry: crate::ui::message_view::PlainTextEntry,
+    },
     SetThemeSwitchShown(bool),
     SetAccountChipShown(bool),
     SetReaderDefault(crate::config::ReaderDefault),
@@ -328,6 +337,11 @@ pub(crate) enum MessageWindowOutput {
         x: f64,
         y: f64,
         hit: crate::ui::message_view::MenuHit,
+    },
+    /// A card's other version (#747), fetched by the app.
+    PlainText {
+        message: Box<Message>,
+        entry: crate::ui::message_view::PlainTextEntry,
     },
     /// The window was closed.
     Closed,

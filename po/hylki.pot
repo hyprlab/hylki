@@ -311,6 +311,12 @@ msgstr ""
 msgid "Show Sender’s Fonts and Colors"
 msgstr ""
 
+msgid "Show Plain Text"
+msgstr ""
+
+msgid "Show Formatted Text"
+msgstr ""
+
 msgid "Create Event from Selection…"
 msgstr ""
 
@@ -1220,6 +1226,9 @@ msgstr ""
 msgid "Remove every tag"
 msgstr ""
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr ""
 
@@ -1517,6 +1526,9 @@ msgid "Search by sender, subject or account"
 msgstr ""
 
 msgid "(no subject)"
+msgstr ""
+
+msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "Forwarded message"
@@ -8959,6 +8971,12 @@ msgid "Use my own colors"
 msgstr ""
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
+msgid "Prefer plain text"
+msgstr ""
+
+msgid "Mail sent with a plain-text version shows that version."
 msgstr ""
 
 msgid "Plain-text messages in monospace"

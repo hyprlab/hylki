@@ -144,8 +144,10 @@ from a [template](DOCUMENTATION.md#templates), <kbd>Ctrl+R</kbd> replies,
 <kbd>Ctrl+Shift+R</kbd> replies to all and <kbd>Ctrl+U</kbd> shows the
 message's source in the reader, with or without single-key shortcuts.
 <kbd>Ctrl+U</kbd> again, <kbd>Esc</kbd> or **Show Message** goes back to the
-message. While you are writing, the composer keeps them: there
-<kbd>Ctrl+U</kbd> underlines.
+message. <kbd>Ctrl+Shift+T</kbd> switches the message between its
+[plain text](DOCUMENTATION.md#plain-text) and its formatted text, in the main
+window or a message's own. While you are writing, the composer keeps them:
+there <kbd>Ctrl+U</kbd> underlines and <kbd>Ctrl+Shift+T</kbd> goes to To.
 
 <kbd>Ctrl+Enter</kbd> sends the message you are writing, from the body or
 any of its address rows. It does what the Send button does, so a message with

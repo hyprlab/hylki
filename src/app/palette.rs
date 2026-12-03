@@ -95,6 +95,10 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
             ),
             ("0", i18n_noop("Remove every tag")),
             ("Ctrl+U", i18n_noop("View Source")),
+            (
+                "Ctrl+Shift+T",
+                i18n_noop("Show the plain text or the formatted text"),
+            ),
             ("Ctrl+P", i18n_noop("Print the message you are reading")),
             ("Ctrl+Shift+P", i18n_noop("Preview before printing")),
         ],
@@ -640,6 +644,7 @@ mod tests {
             "R  or  Ctrl+Shift+R",
             "c  or  Ctrl+N",
             "Ctrl+U",
+            "Ctrl+Shift+T",
             "a",
             "d  or  Delete",
             "w",

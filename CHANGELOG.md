@@ -175,6 +175,16 @@
 - **New: Open Message File… in the main menu, and Ctrl+O** (#398). It was
   only in the command palette.
 
+- **New: plain text in the reader** (#747, requested by 3v1n0). A message
+  sent with both a formatted and a plain-text version has **Show Plain
+  Text** under **View** in its menu, which shows the plain-text version in
+  its card, and **Show Formatted Text** goes back; Ctrl+Shift+T switches
+  between them. A message sent without one shows the text of its
+  formatted version. **Settings → Reading →
+  Prefer plain text**, off by default, shows every message that has a
+  plain-text version as that version. Off, messages render as before, once
+  each. See [Plain text](docs/DOCUMENTATION.md#plain-text).
+
 - **Fixed: a forward started from the account's address** (#157). Mail
   sent to one of the account's aliases is now forwarded from that alias,
   as a reply to it is answered from it.

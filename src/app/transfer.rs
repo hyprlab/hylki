@@ -678,6 +678,9 @@ impl AppModel {
                 if self.take_saved_raw(token, &raw) {
                     return;
                 }
+                if self.take_plain_raw(token, &raw) {
+                    return;
+                }
                 if self.pending_draft_token == Some(token) {
                     self.pending_draft_token = None;
                     let Some((m, inline, extra)) = self.pending_draft.take() else {

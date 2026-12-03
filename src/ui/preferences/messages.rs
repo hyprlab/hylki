@@ -122,6 +122,8 @@ pub(crate) struct PrefInit {
     /// desktop's monospace font).
     pub(crate) plain_monospace: bool,
     pub(crate) plain_font: String,
+    /// Mail sent with a plain-text version shows that version (#747).
+    pub(crate) prefer_plain: bool,
     /// New messages start as plain text (#180).
     pub(crate) compose_format: crate::config::ComposeFormat,
     /// Replies and forwards to plain-text mail are written in plain text (#436).
@@ -658,6 +660,7 @@ pub(crate) enum PrefOutput {
     SetOverrideColors(bool),
     SetPlainMonospace(bool),
     SetPlainFont(String),
+    SetPreferPlain(bool),
     SetComposeFormat(crate::config::ComposeFormat),
     SetFollowPlain(bool),
     SetAskPlainSwitch(bool),

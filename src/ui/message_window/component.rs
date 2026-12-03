@@ -210,6 +210,15 @@ impl Component for MessageWindow {
             MessageWindowInput::SetReaderMode(on) => {
                 self.view.emit(MessageViewInput::SetReaderMode(on));
             }
+            MessageWindowInput::ForgetPlainText => {
+                self.view.emit(MessageViewInput::ForgetPlainText);
+            }
+            MessageWindowInput::TogglePlainText => {
+                self.view.emit(MessageViewInput::TogglePlainText(None));
+            }
+            MessageWindowInput::PlainText { message, entry } => {
+                let _ = sender.output(MessageWindowOutput::PlainText { message, entry });
+            }
             MessageWindowInput::SetReaderSwitchShown(on) => {
                 self.view.emit(MessageViewInput::SetReaderSwitchShown(on));
             }
@@ -429,6 +438,9 @@ fn from_reader(out: MessageViewOutput) -> MessageWindowInput {
         }
         MessageViewOutput::CardMenu { message, x, y, hit } => {
             MessageWindowInput::CardMenu { message, x, y, hit }
+        }
+        MessageViewOutput::PlainText { message, entry } => {
+            MessageWindowInput::PlainText { message, entry }
         }
         MessageViewOutput::SelectCards(_) => MessageWindowInput::Ignore,
         MessageViewOutput::AttachmentAction {

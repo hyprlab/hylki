@@ -96,6 +96,7 @@ mod palette;
 mod pending;
 mod phone;
 mod picker;
+mod plain_text;
 mod popout;
 mod prefill;
 mod prefs_compose;

@@ -463,6 +463,9 @@ pub(crate) enum AppMsg {
     },
     /// Show the source of the open message.
     ViewSource,
+    /// Ctrl+Shift+T: the open message's plain text, or its formatted text
+    /// (#747).
+    TogglePlainText,
 
     // ---- on_attachments (attachments.rs) ----
     /// Download a specific message's attachments (from a popout window).
@@ -1156,6 +1159,14 @@ pub(crate) enum AppMsg {
     /// Save the message or conversation open in the reader as a file
     /// (#398), from the command palette.
     SaveAsFileCurrent,
+    /// A card's Show Plain Text or Show Formatted Text (#747).
+    PlainText {
+        message: Box<crate::models::Message>,
+        entry: crate::ui::message_view::PlainTextEntry,
+    },
+    /// Prefer plain text changed and the cache dropped the bodies it would
+    /// render otherwise (#747).
+    PlainBodiesDropped,
     /// A `mid:` link (RFC 2392) from anywhere on the system (#130): open the
     /// message with that Message-ID.
     OpenMid(String),

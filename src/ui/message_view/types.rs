@@ -150,6 +150,17 @@ pub(crate) enum MessageViewInput {
         account_id: u32,
         id: u32,
     },
+    /// The card's Show Plain Text (#747): the message's plain-text version
+    /// to show in place of its HTML, or `None` to go back to the HTML.
+    ShowPlainText {
+        key: (u32, u32),
+        body: Option<String>,
+    },
+    /// Prefer plain text changed: every card goes back to its own body.
+    ForgetPlainText,
+    /// Ctrl+Shift+T: a card's other version, as its menu offers it; with
+    /// no key, the card selected or the newest.
+    TogglePlainText(Option<(u32, u32)>),
     /// Reader View on or off (the header's toggle): re-renders the whole
     /// conversation stripped to its content, or back as sent.
     SetReaderMode(bool),
@@ -493,6 +504,12 @@ pub(crate) enum MessageViewOutput {
         x: f64,
         y: f64,
         hit: MenuHit,
+    },
+    /// Ctrl+Shift+T on a card with another version: the app fetches it,
+    /// as the card menu's entry does.
+    PlainText {
+        message: Box<Message>,
+        entry: super::menu::PlainTextEntry,
     },
     /// Show this picture from a message body in the app's lightbox.
     ShowImage(crate::models::Attachment),

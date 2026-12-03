@@ -19,6 +19,7 @@ pub(in crate::ui::preferences) struct ReadingPage {
     pub(in crate::ui::preferences) reader_font_row: adw::ActionRow,
     pub(in crate::ui::preferences) reader_font_button: gtk::FontDialogButton,
     pub(in crate::ui::preferences) override_colors_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) prefer_plain_row: adw::SwitchRow,
     pub(in crate::ui::preferences) plain_mono_row: adw::SwitchRow,
     pub(in crate::ui::preferences) plain_font_row: adw::ActionRow,
     pub(in crate::ui::preferences) plain_font_button: gtk::FontDialogButton,
@@ -128,6 +129,15 @@ impl ReadingPage {
                         set_subtitle: &i18n("Ignores the sender’s colors. Pictures stay; links use the accent color."),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetOverrideColors(row.is_active()));
+                        },
+                    },
+
+                    #[name = "prefer_plain_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Prefer plain text"),
+                        set_subtitle: &i18n("Mail sent with a plain-text version shows that version."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetPreferPlain(row.is_active()));
                         },
                     },
 
@@ -270,6 +280,7 @@ impl ReadingPage {
             reader_font_row,
             reader_font_button,
             override_colors_row,
+            prefer_plain_row,
             plain_mono_row,
             plain_font_row,
             plain_font_button,

@@ -325,6 +325,8 @@ pub(crate) struct AppModel {
     /// token, and every token of theirs to that one (#398).
     pub(super) pending_saves: HashMap<u64, super::save_file::PendingSave>,
     pub(super) save_tokens: HashMap<u64, u64>,
+    /// Show Plain Text's asks for a message's bytes (#747), by token.
+    pub(super) plain_tokens: HashMap<u64, super::plain_text::PendingPlain>,
     /// How the moves to other accounts under way are going, for the status
     /// line and the one report at the end.
     pub(super) transfer_tally: TransferTally,
@@ -929,6 +931,8 @@ pub(crate) struct AppModel {
     /// desktop's monospace font).
     pub(super) plain_monospace: bool,
     pub(super) plain_font: String,
+    /// Mail sent with a plain-text version shows that version (#747).
+    pub(super) prefer_plain: bool,
     /// The repeating auto-fetch timer, if armed.
     pub(super) auto_fetch_source: Option<gtk::glib::SourceId>,
     /// When the last wake from sleep was handled, so the second report of

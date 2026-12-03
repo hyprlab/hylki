@@ -325,6 +325,14 @@ msgstr "Вернуться к Моим шрифтам и цветам"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Показать шрифты и цвета отправителя"
 
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Переключиться на обычный текст?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Показать цитируемый текст"
+
 msgid "Create Event from Selection…"
 msgstr "Создать событие из выделенного текста…"
 
@@ -1334,6 +1342,9 @@ msgstr "Добавить или удалить тег (первые девять
 msgid "Remove every tag"
 msgstr "Удалить все теги"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Печать открытого сообщения"
 
@@ -1657,6 +1668,10 @@ msgstr "Поиск по отправителю, теме или учётной �
 
 msgid "(no subject)"
 msgstr "(без темы)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Не удалось загрузить шаблон."
 
 msgid "Forwarded message"
 msgstr "Пересланное сообщение"
@@ -10047,6 +10062,13 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 "Игнорирует цвета отправителя. Картинки остаются; ссылки используют акцентный "
 "цвет."
+
+#, fuzzy
+msgid "Prefer plain text"
+msgstr "Обычный текст"
+
+msgid "Mail sent with a plain-text version shows that version."
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Моноширинный шрифт для обычного текста"

@@ -60,6 +60,7 @@ impl AppModel {
             reader_font: self.reader_font.clone(),
             override_colors: self.override_colors,
             plain_monospace: self.plain_monospace,
+            prefer_plain: self.prefer_plain,
             plain_font: self.plain_font.clone(),
             notifications: self.notifications_enabled,
             notification_content: self.notification_content,

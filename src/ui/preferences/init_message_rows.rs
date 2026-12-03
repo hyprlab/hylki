@@ -149,6 +149,7 @@ impl Preferences {
             });
         }
         p.plain_mono_row.set_active(init.plain_monospace);
+        p.prefer_plain_row.set_active(init.prefer_plain);
     }
 
     /// Settings → Composing, spelling included.

@@ -128,6 +128,7 @@ impl AppModel {
             override_colors: self.override_colors,
             plain_monospace: self.plain_monospace,
             plain_font: self.plain_font.clone(),
+            prefer_plain: self.prefer_plain,
             compose_format: self.compose_format,
             follow_plain: self.follow_plain,
             ask_plain_switch: self.ask_plain_switch,

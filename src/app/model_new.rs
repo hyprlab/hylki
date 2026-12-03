@@ -91,6 +91,7 @@ impl AppModel {
             sidebar_section,
         } = main_menu;
         crate::ui::keymap::set_key_mode(prefs.single_key_shortcuts, prefs.gmail_keys);
+        crate::worker::set_prefer_plain(prefs.prefer_plain);
         let launcher_badge = prefs.launcher_badge();
         let remember_sidebar = prefs.remember_sidebar;
         let remember_rail = prefs.remember_rail;
@@ -289,6 +290,7 @@ impl AppModel {
             file_lists: HashMap::new(),
             pending_saves: HashMap::new(),
             save_tokens: HashMap::new(),
+            plain_tokens: HashMap::new(),
             transfer_tally: TransferTally::default(),
             sidebar_split: None,
             sidebar_title: super::focus_title::sidebar_title(),
@@ -603,6 +605,7 @@ impl AppModel {
             override_colors: reader_override.2,
             plain_monospace: plain_style.0,
             plain_font: plain_style.1,
+            prefer_plain: prefs.prefer_plain,
             auto_fetch_source: None,
             last_wake: None,
             notifications,

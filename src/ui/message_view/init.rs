@@ -67,6 +67,7 @@ impl MessageView {
             no_autoread: std::collections::HashSet::new(),
             reader_style: crate::config::ReaderStyle::NONE,
             sender_style: std::collections::HashSet::new(),
+            plain_text: std::collections::HashMap::new(),
             reader_mode: false,
             reader_switch_shown: true,
             theme_switch_shown: false,
@@ -267,6 +268,7 @@ impl MessageView {
                     translate: None,
                     folds: None,
                     sender_style: None,
+                    plain_text: None,
                 };
                 let selected = hit.context_is_selection();
                 let (x, y) = point.get();

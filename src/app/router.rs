@@ -153,7 +153,8 @@ impl AppModel {
             | AppMsg::PopoutMoveTo { .. }
             | AppMsg::PopoutCopyTo { .. }
             | AppMsg::PopoutShortcut { .. }
-            | AppMsg::ViewSource) => self.on_popout(msg, sender),
+            | AppMsg::ViewSource
+            | AppMsg::TogglePlainText) => self.on_popout(msg, sender),
             msg @ (AppMsg::SetReadingPane(..)
             | AppMsg::SetListFold { .. }
             | AppMsg::PopoutSeen { .. }) => self.on_reading_pane(msg),
@@ -349,6 +350,8 @@ impl AppModel {
             msg @ (AppMsg::SaveAsFileCurrent | AppMsg::OpenMid(..) | AppMsg::MidLocated { .. }) => {
                 self.on_uri_queue(msg, sender)
             }
+            AppMsg::PlainText { message, entry } => self.show_plain_text(*message, entry),
+            AppMsg::PlainBodiesDropped => self.reload_for_prefer_plain(),
             msg @ (AppMsg::FindTags
             | AppMsg::WantQuota(..)
             | AppMsg::QuotaFound { .. }
@@ -559,6 +562,7 @@ impl AppModel {
             | PrefOutput::SetPlainMonospace(..)
             | PrefOutput::SetPlainFont(..)
             | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref),
+            PrefOutput::SetPreferPlain(on) => self.set_prefer_plain(on, &sender),
             pref @ (PrefOutput::SetListLayout(..)
             | PrefOutput::SetListHeadings(..)
             | PrefOutput::SetListColumnScroll(..)
