@@ -1815,6 +1815,9 @@ msgstr "Não existe uma pasta Caixa de entrada disponível para esta conta"
 msgid "No {v1} folder available for some messages"
 msgstr "Não está disponível nenhuma pasta {v1} para algumas mensagens"
 
+msgid "Could not save the message: {e}"
+msgstr "Não foi possível guardar a mensagem: {e}"
+
 msgid "Remove Account?"
 msgstr "Remover conta?"
 
@@ -1907,9 +1910,6 @@ msgid ""
 msgstr ""
 "Não foram movidas {foreign} mensagens — não é possível mover correio entre "
 "contas"
-
-msgid "Could not save the message: {e}"
-msgstr "Não foi possível guardar a mensagem: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Não foi possível desencriptar o rascunho: {e}"
@@ -4078,8 +4078,18 @@ msgid "Repeats"
 msgstr "Repete-se"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "A procurar livros de endereços…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Não foi possível adicionar a tarefa: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Encontrado {n} livro de endereços em {name}"
+msgstr[1] "Encontrados {n} livros de endereços em {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
@@ -7283,6 +7293,9 @@ msgstr "Balanço"
 msgid "Custom File"
 msgstr "Ficheiro personalizado"
 
+msgid "Account of the current folder"
+msgstr "Conta da pasta atual"
+
 msgid "Downloading: {done} of {total}"
 msgstr "A descarregar: {done} de {total}"
 
@@ -7417,9 +7430,6 @@ msgstr "Carregar para o armazenamento na nuvem e criar ligações"
 
 msgid "System default"
 msgstr "Predefinição do sistema"
-
-msgid "Account of the current folder"
-msgstr "Conta da pasta atual"
 
 msgid "Same as reading pane zoom"
 msgstr "Mesma ampliação do painel de leitura"
@@ -7909,6 +7919,13 @@ msgstr "Código de verificação em dois passos (se utilizado)"
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr ""
 "O correio neste computador não permite enviar mensagens nem guardar rascunhos"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Notificações do ambiente de trabalho"
 
 msgid "After copying from a notification"
 msgstr ""
@@ -9803,6 +9820,10 @@ msgstr "Para texto formatado, em pontos."
 
 msgid "Default zoom"
 msgstr "Zoom predefinido"
+
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Aspeto das mensagens"
 
 msgid "Signature in replies"
 msgstr "Assinatura nas respostas"

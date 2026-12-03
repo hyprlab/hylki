@@ -123,6 +123,10 @@ pub(super) fn theme_switch(editor: &RichEditor, sender: &ComponentSender<Compose
     let sw = gtk::Switch::new();
     sw.set_valign(gtk::Align::Center);
     sw.update_property(&[gtk::accessible::Property::Label(&i18n("Light / Dark Mode"))]);
+    // On from the start when Composer appearance picks the other scheme
+    // (#746); set before the handler, so it only reports a flip.
+    let system = adw::StyleManager::default().is_dark();
+    sw.set_active(editor.scheme_pick().get().is_some_and(|dark| dark != system));
     bx.append(&sw);
 
     let s = sender.input_sender().clone();
@@ -205,6 +209,16 @@ impl Compose {
         let system = adw::StyleManager::default().is_dark();
         if (self.editor.is_dark() != system) != on {
             self.editor.set_dark_pick(on.then_some(!system));
+        }
+    }
+
+    /// Handles [`ComposeInput::SetEditorTheme`]: Settings picked a scheme
+    /// for the editor, which replaces one picked with the switch (#746).
+    pub(super) fn on_set_editor_theme(&mut self, pick: Option<bool>) {
+        self.editor.set_dark_pick(pick);
+        let system = adw::StyleManager::default().is_dark();
+        if let Some(sw) = self.theme_switch.last_child().and_downcast::<gtk::Switch>() {
+            sw.set_active(pick.is_some_and(|dark| dark != system));
         }
     }
 

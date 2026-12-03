@@ -56,6 +56,7 @@ impl AppModel {
                             others: 0,
                             in_place: true,
                             code: None,
+                            code_only: false,
                         })
                 });
                 match newest {

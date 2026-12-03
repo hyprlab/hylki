@@ -329,6 +329,12 @@ headerbar.account-rail-header .account-rail-head {
 .account-rail .rail-divider {
   margin-bottom: 8px;
 }
+/* The rule over Settings, as far from the gear as from the foot's last
+   icon over it (measured): the list over it already ends on its padding. */
+.account-rail .rail-settings-rule {
+  margin-top: 0;
+  margin-bottom: 3px;
+}
 /* The unified views' button: a disc the accounts' size in the desktop's
    accent color, ringed in its accounts' colors (drawn, see `ringed`); the
    ring's room is given back so it sits where the accounts' circles do. */
@@ -1658,6 +1664,14 @@ headerbar box.list-tools button.image-button {
   min-width: 28px;
   padding-left: 3px;
   padding-right: 3px;
+}
+/* The list header's sort and filter button, New Message and Focus Mode's
+   ⋯, as far apart as the count and the filter button beside them
+   (measured: 18px between the icons). */
+headerbar box.list-header-buttons button.image-button {
+  min-width: 28px;
+  padding-left: 2px;
+  padding-right: 2px;
 }
 headerbar box.list-tools.compact {
   border-spacing: 0;

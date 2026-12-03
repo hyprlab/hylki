@@ -247,6 +247,9 @@ impl AppModel {
                 // zero count confirm it, or an error says why not.
                 self.message_cache.remove(&(account_id, folder_id));
                 self.folder_unread.insert((account_id, folder_id), 0);
+                self.forget_arrivals_in(account_id, &path);
+                let total = self.shown_total(account_id, folder_id).unwrap_or(0);
+                self.bump_folder_total(account_id, folder_id, -i64::from(total));
                 if self
                     .selected
                     .as_ref()

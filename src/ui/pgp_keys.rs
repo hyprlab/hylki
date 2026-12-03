@@ -76,6 +76,9 @@ pub(super) enum PgpKeysInput {
     TrustConfirmed(String),
     /// Take back a Send Anyway, so Send asks about the key again.
     AskAgain(crate::config::AcceptedKey),
+    /// The identities keys can be made for, changed since the page was
+    /// built: an account or alias saved, a JMAP server's own (#742).
+    SetIdentities(Vec<(String, String)>),
 }
 
 #[derive(Debug)]
@@ -339,6 +342,7 @@ impl Component for PgpKeys {
     fn update(&mut self, message: Self::Input, sender: ComponentSender<Self>, _root: &Self::Root) {
         match message {
             PgpKeysInput::Refresh => self.reload(&sender),
+            PgpKeysInput::SetIdentities(identities) => self.identities = identities,
             PgpKeysInput::SearchOthers(query) => {
                 self.others_query = query;
                 self.filter_others();

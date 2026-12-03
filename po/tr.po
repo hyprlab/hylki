@@ -1798,6 +1798,9 @@ msgstr "Bu hesap için kullanılabilir Gelen Kutusu klasörü yok"
 msgid "No {v1} folder available for some messages"
 msgstr "Bazı iletiler için kullanılabilir {v1} klasörü yok"
 
+msgid "Could not save the message: {e}"
+msgstr "İleti kaydedilemedi: {e}"
+
 msgid "Remove Account?"
 msgstr "Hesap Kaldırılsın mı?"
 
@@ -1887,9 +1890,6 @@ msgstr "Bir ileti taşınmadı: Bu hesap başka bir hesaptan ileti alamaz"
 msgid ""
 "{foreign} messages were not moved: this account cannot take mail from another"
 msgstr "{foreign} ileti taşınmadı: Bu hesap başka bir hesaptan ileti alamaz"
-
-msgid "Could not save the message: {e}"
-msgstr "İleti kaydedilemedi: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Taslağın şifresi çözülemedi: {e}"
@@ -4042,8 +4042,18 @@ msgid "Repeats"
 msgstr "Tekrarlanma"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Kişi defterleri aranıyor…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Görev eklenemedi: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{name} üzerinde {n} adres defteri bulundu"
+msgstr[1] "{name} üzerinde {n} adres defteri bulundu"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
@@ -7243,6 +7253,9 @@ msgstr "Salınım"
 msgid "Custom File"
 msgstr "Özel Dosya"
 
+msgid "Account of the current folder"
+msgstr "Geçerli klasörün hesabı"
+
 msgid "Downloading: {done} of {total}"
 msgstr "İndiriliyor: {done} / {total}"
 
@@ -7377,9 +7390,6 @@ msgstr "Bulut depolamaya yükle ve bağlantı ver"
 
 msgid "System default"
 msgstr "Sistem varsayılanı"
-
-msgid "Account of the current folder"
-msgstr "Geçerli klasörün hesabı"
 
 msgid "Same as reading pane zoom"
 msgstr "Okuma bölmesi yakınlaştırmasıyla aynı"
@@ -7864,6 +7874,13 @@ msgstr "İki adımlı doğrulama kodu (kullanılıyorsa)"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Bu bilgisayardaki postalar gönderilmez ve taslakları yoktur"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Masaüstü bildirimleri"
 
 msgid "After copying from a notification"
 msgstr ""
@@ -9703,6 +9720,10 @@ msgstr "Zengin metin için, punto cinsinden."
 
 msgid "Default zoom"
 msgstr "Varsayılan yakınlaştırma"
+
+#, fuzzy
+msgid "Composer appearance"
+msgstr "İleti görünümü"
 
 msgid "Signature in replies"
 msgstr "Yanıtlarda imza"

@@ -334,7 +334,7 @@ impl AppModel {
             | AppMsg::OpenPreferences
             | AppMsg::ClosePreferences
             | AppMsg::DebugCloseSettings
-            | AppMsg::PrewarmSettings
+            | AppMsg::SettingsWantAccounts
             | AppMsg::SettingsEditorOpen(..)
             | AppMsg::SettingsLeaveEditor { .. }
             | AppMsg::ServerIdentities { .. }
@@ -495,6 +495,7 @@ impl AppModel {
             | PrefOutput::SetNotifyReceipts(..)
             | PrefOutput::SetNotificationButtons(..)
             | PrefOutput::SetCodesEnabled(..)
+            | PrefOutput::SetCodesAlwaysNotify(..)
             | PrefOutput::SetCodesAfterCopy(..)
             | PrefOutput::SetCodesIgnored(..)
             | PrefOutput::SetRunInBackground(..)
@@ -592,6 +593,7 @@ impl AppModel {
             | PrefOutput::SetComposeFont(..)
             | PrefOutput::SetComposeFontSize(..)
             | PrefOutput::SetComposeZoom(..)
+            | PrefOutput::SetComposerTheme(..)
             | PrefOutput::SetPrintOptions(..)
             | PrefOutput::SetSpellcheck(..)
             | PrefOutput::SetSpellcheckLangs(..)

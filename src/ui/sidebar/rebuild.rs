@@ -813,7 +813,7 @@ impl Sidebar {
 
     /// A row of the pinned footer: an icon and a name, the icon alone
     /// (the name in its tooltip) on the rail.
-    fn footer_row(&self, icon: &str, name: &str, compact: bool) -> gtk::ListBoxRow {
+    pub(super) fn footer_row(&self, icon: &str, name: &str, compact: bool) -> gtk::ListBoxRow {
         let row = gtk::ListBoxRow::new();
         let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
         hbox.add_css_class("folder-row");

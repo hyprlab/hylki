@@ -283,7 +283,8 @@ The sidebar's layout is a strip down its left, the account rail. At its top are 
 button, a circle in the desktop's accent color ringed in its accounts'
 colors, blending one into the next, which turns and glows in them under the
 pointer; then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
-while mail waits in it. The sidebar beside the strip lists only what is
+while mail waits in it, and last, under a rule of its own, a gear that opens
+Settings. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
 and labels, with its name and address at the top and its right-click menu on
@@ -305,7 +306,9 @@ one click** and the whole **Icon rail** group have no effect and are greyed
 out; the collapsed state is always remembered. **Unread dots instead of
 counts on rail**, in **Settings → Sidebar → Layout**, applies to both rails.
 **Main Menu → Layout → Collapse Sidebar** (**Expand Sidebar** while it is
-folded), or <kbd>F9</kbd>, does what the sidebar button does. With
+folded), or <kbd>F9</kbd>, does what the sidebar button does. While the
+sidebar is folded, a **+** at the end of the message list's header starts a
+new message. With
 **Show the sidebar when hovering its button**, in the same group, resting the
 pointer on the sidebar button for half a second while the sidebar is folded
 slides the full sidebar out over the panes, with the button on its edge
@@ -1820,7 +1823,10 @@ own look, and text given its own font or size in the message keeps it. **Other F
 installed font. Default, for both, leaves the recipient's own font and size
 in charge. **Settings → Composing → Default zoom** is the size the
 composer shows a new message at, on screen only: Same as reading pane zoom, the
-default, follows **Settings → Reading → Default zoom**. When the composer is narrow, the
+default, follows **Settings → Reading → Default zoom**. **Settings →
+Composing → Composer appearance** draws the text of a new message light,
+dark or as the system is, on screen only; the Light / Dark Mode switch in
+the toolbar starts from it. When the composer is narrow, the
 toolbar wraps onto a second row, the chevron staying beside the tools it
 shows wherever the row has room for it.
 
@@ -3260,7 +3266,15 @@ joined. Letters-only codes count only right after a label.
 **Settings → General → Verification Codes** turns this off, and says what
 copying from a notification does to the message afterwards: nothing (the
 default), mark it as read, or move it to Trash (with the usual undo in the
-window). **Ignore senders** takes addresses and domains, separated by commas;
+window).
+
+**Always notify about codes**, on by default, keeps the notification for mail
+with a code when **Settings → General → Desktop notifications** is off. Only
+mail with a code is notified then, with **Copy Code** as its only button and
+without the new-mail sound; **Show sender and subject** still applies. When
+the code is only in the body, the notification comes once the body is in,
+for mail that arrived up to 15 minutes before and is still unread. With the
+window in front there is none; the reader's banner shows the code. **Ignore senders** takes addresses and domains, separated by commas;
 a domain covers its subdomains. Stored as `[verification_codes]` in
 `privacy.toml`.
 

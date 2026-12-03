@@ -403,26 +403,35 @@ impl AppModel {
     /// A request that takes mail out of a folder is recorded in
     /// `pending_moves` and followed by a [`MailRequest::Settle`], so the
     /// mail stays off that folder's list until the worker has run it,
-    /// whichever of the many move paths sent it.
+    /// whichever of the many move paths sent it. Where the mail goes is kept
+    /// in `pending_into`, so the destination's total counts it at once.
     pub(super) fn send_to(&self, account_id: u32, req: MailRequest) {
         let Some(worker) = self.workers.get(&account_id) else {
             return;
         };
         let taken = match &req {
-            MailRequest::MoveMessage { path, uid, .. }
-            | MailRequest::MarkSpam { path, uid, .. }
-            | MailRequest::MarkHam { path, uid, .. } => Some((path.clone(), vec![*uid])),
-            MailRequest::MoveMessages { path, uids, .. }
-            | MailRequest::MarkHamMany { path, uids, .. }
-            | MailRequest::PurgeMessages { path, uids } => Some((path.clone(), uids.clone())),
+            MailRequest::MoveMessage { path, uid, dest }
+            | MailRequest::MarkSpam { path, uid, dest }
+            | MailRequest::MarkHam { path, uid, dest } => {
+                Some((path.clone(), vec![*uid], Some(dest.clone())))
+            }
+            MailRequest::MoveMessages { path, uids, dest }
+            | MailRequest::MarkHamMany { path, uids, dest } => {
+                Some((path.clone(), uids.clone(), Some(dest.clone())))
+            }
+            MailRequest::PurgeMessages { path, uids } => Some((path.clone(), uids.clone(), None)),
             _ => None,
         };
         let _ = worker.send(req);
-        if let Some((path, uids)) = taken {
+        if let Some((path, uids, dest)) = taken {
             let now = std::time::Instant::now();
             let mut pending = self.pending_moves.borrow_mut();
+            let mut into = self.pending_into.borrow_mut();
             for uid in &uids {
                 pending.insert((account_id, path.clone(), *uid), now);
+                if let Some(dest) = &dest {
+                    into.insert((account_id, path.clone(), *uid), dest.clone());
+                }
             }
             let _ = worker.send(MailRequest::Settle { path, uids });
         }

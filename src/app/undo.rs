@@ -529,6 +529,12 @@ impl AppModel {
                     },
                 );
                 self.follow_undo_move(account_id, from, to, message_ids);
+                // The worker finds the mail by Message-ID, so the app cannot
+                // tell how much moves: both folders are counted afresh once
+                // it has, and the totals take those counts (#676).
+                for path in [from, to] {
+                    self.send_to(account_id, MailRequest::CountFolder { path: path.clone() });
+                }
                 // Finding, moving and reloading the messages takes a few round
                 // trips — spin the refresh indicator until the worker's
                 // BulkComplete says it has landed.

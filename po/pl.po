@@ -1965,6 +1965,10 @@ msgstr "To konto nie ma skrzynki odbiorczej"
 msgid "No {v1} folder available for some messages"
 msgstr "Brak katalogu {v1} dla części wiadomości"
 
+#, fuzzy
+msgid "Could not save the message: {e}"
+msgstr "Nie udało się zaktualizować wiadomości: {e}"
+
 msgid "Remove Account?"
 msgstr "Czy usunąć konto?"
 
@@ -2067,10 +2071,6 @@ msgid ""
 msgstr ""
 "Nie przeniesiono wiadomości ({foreign}): to konto nie może przyjmować poczty "
 "z innego konta"
-
-#, fuzzy
-msgid "Could not save the message: {e}"
-msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
 #, fuzzy
 msgid "Could not decrypt the draft: {e}"
@@ -4297,8 +4297,19 @@ msgid "Repeats"
 msgstr "Powtarza się"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Wyszukiwanie klucza dla adresu {addr}…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Przenieś do katalogu {name}"
+msgstr[1] "Przenieś do katalogu {name}"
+msgstr[2] "Przenieś do katalogu {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
@@ -7655,6 +7666,9 @@ msgstr "Ciach"
 msgid "Custom File"
 msgstr "Własny plik"
 
+msgid "Account of the current folder"
+msgstr "Konto bieżącego katalogu"
+
 #, fuzzy
 msgid "Downloading: {done} of {total}"
 msgstr "Katalog {done} z {total}"
@@ -7802,9 +7816,6 @@ msgstr "Prześlij do chmury i dołącz odnośniki"
 
 msgid "System default"
 msgstr "Domyślna systemowa"
-
-msgid "Account of the current folder"
-msgstr "Konto bieżącego katalogu"
 
 #, fuzzy
 msgid "Same as reading pane zoom"
@@ -8309,6 +8320,13 @@ msgstr "Kod weryfikacji dwuetapowej, jeśli konto jej używa"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Na tym komputerze"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Powiadomienia pulpitu"
 
 msgid "After copying from a notification"
 msgstr ""
@@ -10233,6 +10251,10 @@ msgstr ""
 
 msgid "Default zoom"
 msgstr "Domyślne powiększenie"
+
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Wygląd wiadomości"
 
 msgid "Signature in replies"
 msgstr "Podpis w odpowiedziach"

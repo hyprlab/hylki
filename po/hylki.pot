@@ -1665,6 +1665,9 @@ msgstr ""
 msgid "No {v1} folder available for some messages"
 msgstr ""
 
+msgid "Could not save the message: {e}"
+msgstr ""
+
 msgid "Remove Account?"
 msgstr ""
 
@@ -1746,9 +1749,6 @@ msgstr ""
 
 msgid ""
 "{foreign} messages were not moved: this account cannot take mail from another"
-msgstr ""
-
-msgid "Could not save the message: {e}"
 msgstr ""
 
 msgid "Could not decrypt the draft: {e}"
@@ -3694,8 +3694,16 @@ msgstr ""
 msgid "Repeats"
 msgstr ""
 
+msgid "Loading the calendar list"
+msgstr ""
+
 msgid "Could not read the calendars: {e}"
 msgstr ""
+
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""
@@ -6543,6 +6551,9 @@ msgstr ""
 msgid "Custom File"
 msgstr ""
 
+msgid "Account of the current folder"
+msgstr ""
+
 msgid "Downloading: {done} of {total}"
 msgstr ""
 
@@ -6673,9 +6684,6 @@ msgid "Upload to cloud storage and link them"
 msgstr ""
 
 msgid "System default"
-msgstr ""
-
-msgid "Account of the current folder"
 msgstr ""
 
 msgid "Same as reading pane zoom"
@@ -7128,6 +7136,12 @@ msgid "Recognize verification codes"
 msgstr ""
 
 msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "Always notify about codes"
+msgstr ""
+
+msgid "Even with desktop notifications off."
 msgstr ""
 
 msgid "After copying from a notification"
@@ -8794,6 +8808,9 @@ msgid "For rich text, in points."
 msgstr ""
 
 msgid "Default zoom"
+msgstr ""
+
+msgid "Composer appearance"
 msgstr ""
 
 msgid "Signature in replies"

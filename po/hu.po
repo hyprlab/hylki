@@ -1922,6 +1922,10 @@ msgstr "Ehhez a fiókhoz nem érhető el Beérkezett üzenetek mappa"
 msgid "No {v1} folder available for some messages"
 msgstr "Néhány üzenethez nem érhető el {v1} mappa"
 
+#, fuzzy
+msgid "Could not save the message: {e}"
+msgstr "Az üzenet nem frissíthető: {e}"
+
 msgid "Remove Account?"
 msgstr "Eltávolítja a fiókot?"
 
@@ -2018,10 +2022,6 @@ msgid ""
 msgstr ""
 "{foreign} üzenetek a helyükön maradtak: ez a fiók nem fogadhat leveleket más "
 "fiókból"
-
-#, fuzzy
-msgid "Could not save the message: {e}"
-msgstr "Az üzenet nem frissíthető: {e}"
 
 #, fuzzy
 msgid "Could not decrypt the draft: {e}"
@@ -4229,8 +4229,18 @@ msgid "Repeats"
 msgstr "Ismétlődik"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Kulcs keresése ehhez: {addr}…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Kapcsolódva erre: {name}"
+msgstr[1] "Kapcsolódva erre: {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
@@ -7543,6 +7553,9 @@ msgstr "Megváltozik"
 msgid "Custom File"
 msgstr "Egyéni fájl"
 
+msgid "Account of the current folder"
+msgstr "A jelenlegi mappa fiókja"
+
 #, fuzzy
 msgid "Downloading: {done} of {total}"
 msgstr "{done} mappa a {total} közül"
@@ -7690,9 +7703,6 @@ msgstr "Töltsd fel őket a felhőbe, és hozd létre hozzájuk a linkeket"
 
 msgid "System default"
 msgstr "Rendszer alapértelmezés"
-
-msgid "Account of the current folder"
-msgstr "A jelenlegi mappa fiókja"
 
 #, fuzzy
 msgid "Same as reading pane zoom"
@@ -8199,6 +8209,13 @@ msgstr "Kétlépcsős (2FA) azonosítási kód, ha a fiók használ ilyet"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Ezen a számítógépen"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Asztali értesítések"
 
 msgid "After copying from a notification"
 msgstr ""
@@ -10122,6 +10139,10 @@ msgstr ""
 
 msgid "Default zoom"
 msgstr "Alapértelmezett nagyítás"
+
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Üzenet megjelenése"
 
 msgid "Signature in replies"
 msgstr "Aláírás a válaszokban"

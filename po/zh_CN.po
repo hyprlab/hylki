@@ -1696,6 +1696,9 @@ msgstr "此账户没有可用的收件箱文件夹"
 msgid "No {v1} folder available for some messages"
 msgstr "部分邮件没有可用的 {v1} 文件夹"
 
+msgid "Could not save the message: {e}"
+msgstr "无法保存邮件：{e}"
+
 msgid "Remove Account?"
 msgstr "移除账户？"
 
@@ -1779,9 +1782,6 @@ msgstr "1 封邮件未能移动：此账户无法接收来自其他账户的邮�
 msgid ""
 "{foreign} messages were not moved: this account cannot take mail from another"
 msgstr "{foreign} 封邮件未能移动：此账户无法接收来自其他账户的邮件"
-
-msgid "Could not save the message: {e}"
-msgstr "无法保存邮件：{e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "无法解密草稿：{e}"
@@ -3802,8 +3802,17 @@ msgid "Repeats"
 msgstr "重复"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "正在查找地址簿…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "无法添加任务：{e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "{name} 上找到 {n} 个地址簿"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
@@ -6824,6 +6833,9 @@ msgstr "摇摆"
 msgid "Custom File"
 msgstr "自定义文件"
 
+msgid "Account of the current folder"
+msgstr "当前文件夹所属的账户"
+
 msgid "Downloading: {done} of {total}"
 msgstr "正在下载：{done} / {total}"
 
@@ -6956,9 +6968,6 @@ msgstr "上传到云存储并添加链接"
 
 msgid "System default"
 msgstr "系统默认"
-
-msgid "Account of the current folder"
-msgstr "当前文件夹所属的账户"
 
 msgid "Same as reading pane zoom"
 msgstr "与阅读窗格缩放相同"
@@ -7433,6 +7442,13 @@ msgstr "两步验证码（如已启用）"
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "本机的邮件不会被发送，也没有草稿"
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "桌面通知"
 
 msgid "After copying from a notification"
 msgstr ""
@@ -9204,6 +9220,10 @@ msgstr "用于富文本，单位为磅。"
 
 msgid "Default zoom"
 msgstr "默认缩放"
+
+#, fuzzy
+msgid "Composer appearance"
+msgstr "邮件外观"
 
 msgid "Signature in replies"
 msgstr "回复中的签名"

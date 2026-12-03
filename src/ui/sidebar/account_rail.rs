@@ -1,8 +1,8 @@
 //! The account rail: a fixed strip beside the sidebar holding the unified
 //! views' button and a circle per account at the top, the Outbox while
-//! anything waits, and Attachments, Calendars and Contacts at the foot. The
-//! sidebar then lists only what the rail has picked: one account's folders,
-//! tags and filters, or the views across every account.
+//! anything waits, and Attachments, Calendars, Contacts and Settings at the
+//! foot. The sidebar then lists only what the rail has picked: one
+//! account's folders, tags and filters, or the views across every account.
 
 use super::account_section::{account_circle, account_display_name};
 use super::widgets::{pin_icon_size, with_unread_overlay};
@@ -359,6 +359,29 @@ impl Sidebar {
 
         self.build_rail_outbox(rail, sender);
         self.build_footer(rail, true, sender);
+        self.build_rail_settings(rail);
+    }
+
+    /// Settings, last in the strip under a rule of its own: the strip has
+    /// no Main Menu beside it, and the menu is a click further.
+    fn build_rail_settings(&self, rail: &gtk::Box) {
+        let sep = gtk::Separator::new(gtk::Orientation::Horizontal);
+        sep.add_css_class("footer-separator");
+        sep.add_css_class("rail-settings-rule");
+        rail.append(&sep);
+        let list = gtk::ListBox::new();
+        // Settings opens a window: there is nothing on screen to mark.
+        list.set_selection_mode(gtk::SelectionMode::None);
+        list.add_css_class("navigation-sidebar");
+        list.add_css_class("sidebar-footer");
+        list.add_css_class("account-rail-list");
+        let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
+        edge_marked(&row);
+        list.append(&row);
+        list.connect_row_activated(|list, _| {
+            let _ = list.activate_action("win.accounts", None);
+        });
+        rail.append(&list);
     }
 
     /// The Outbox, while anything waits in it: an icon with its count.

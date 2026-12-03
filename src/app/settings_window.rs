@@ -20,6 +20,7 @@ fn prefs_output_msg(out: PrefOutput) -> AppMsg {
         PrefOutput::SetThemeSwitch(on) => AppMsg::SetThemeSwitchShown(on),
         PrefOutput::SetReaderZoom(z) => AppMsg::SetZoomDefault(z),
         PrefOutput::PageShown(id) => AppMsg::SettingsPageShown(id),
+        PrefOutput::WantAccountsPanel => AppMsg::SettingsWantAccounts,
         PrefOutput::Closed => AppMsg::ClosePreferences,
         // Every other output is a setting, which AppMsg::Pref applies.
         other => AppMsg::Pref(other),
@@ -27,36 +28,59 @@ fn prefs_output_msg(out: PrefOutput) -> AppMsg {
 }
 
 impl AppModel {
-    /// Build the Settings window and its accounts panel, hidden. It is
-    /// kept for the life of the app once built: `open_settings_window`
-    /// presents it, and closing it hides it, so opening never waits on
-    /// hundreds of rows being built and laid out again.
+    /// Build the Settings window when it is first opened. It is kept for
+    /// the life of the app once built: `open_settings_window` presents it,
+    /// and closing it hides it. Only the page it opens on is built now,
+    /// the others when first shown; the accounts panel too, unless the
+    /// window opens on it.
     fn build_settings_window(&mut self, sender: &ComponentSender<Self>, on_accounts: bool) {
         let t_open = std::time::Instant::now();
-        // Pass accounts in display order. Passwords stay in the keyring until
-        // an account's editor opens (the panel fetches them then, off the
-        // main thread): reading every account's secrets up front cost a
-        // keyring round trip or three per account, which is what made this
-        // window slow to appear.
-        let init = self.accounts_panel_init();
-        self.accounts_seed = Some(format!("{init:?}"));
-        let accounts = Self::launch_accounts_panel(init, sender);
-        let init = self.pref_init(&accounts, on_accounts);
+        let accounts = on_accounts.then(|| self.new_accounts_panel(sender));
+        let init = self.pref_init(accounts.as_ref(), on_accounts);
         let prefs = Preferences::builder()
             .transient_for(&self.window)
             .launch(init)
             .forward(sender.input_sender(), prefs_output_msg);
-        accounts.emit(crate::ui::accounts::AccountsInput::SetFolderChoices(
-            self.folder_choice_map(),
-        ));
-        self.arm_settings_showcase(&accounts, sender);
-        self.accounts_win = Some(accounts);
+        self.accounts_win = accounts;
         tracing::debug!("settings window: built in {:?}", t_open.elapsed());
         self.prefs = Some(prefs);
     }
 
+    /// A new accounts panel over the accounts as they are. Passwords stay
+    /// in the keyring until an account's editor opens (the panel fetches
+    /// them then, off the main thread): reading every account's secrets up
+    /// front cost a keyring round trip or three per account.
+    fn new_accounts_panel(&mut self, sender: &ComponentSender<Self>) -> Controller<AccountsWindow> {
+        let init = self.accounts_panel_init();
+        self.accounts_seed = Some(format!("{init:?}"));
+        let accounts = Self::launch_accounts_panel(init, sender);
+        // A fresh panel knows no folders until told: without this the
+        // filter editor's "Move to" list held only "Leave in Inbox".
+        accounts.emit(crate::ui::accounts::AccountsInput::SetFolderChoices(
+            self.folder_choice_map(),
+        ));
+        self.arm_settings_showcase(&accounts, sender);
+        accounts
+    }
+
+    /// Build the accounts panel, the first time an account page is shown,
+    /// and hand it to the Settings window.
+    fn ensure_accounts_panel(&mut self, sender: &ComponentSender<Self>) {
+        if self.accounts_win.is_some() {
+            return;
+        }
+        let accounts = self.new_accounts_panel(sender);
+        if let Some(p) = &self.prefs {
+            p.emit(PrefInput::SetAccountsPanel {
+                panel: accounts.widget().clone().upcast(),
+                sender: accounts.sender().clone(),
+            });
+        }
+        self.accounts_win = Some(accounts);
+    }
+
     /// The Settings window's first values: every setting as it stands.
-    fn pref_init(&self, accounts: &Controller<AccountsWindow>, on_accounts: bool) -> PrefInit {
+    fn pref_init(&self, accounts: Option<&Controller<AccountsWindow>>, on_accounts: bool) -> PrefInit {
         PrefInit {
             auto_remote_content: self.auto_remote_content,
             remote_ahead: self.remote_ahead,
@@ -173,6 +197,7 @@ impl AppModel {
             compose_font: self.compose_font.clone(),
             compose_font_size: self.compose_font_size,
             compose_zoom: self.compose_zoom,
+            composer_theme: self.composer_theme,
             print_options: self.print_options,
             spellcheck: self.spellcheck,
             spellcheck_langs: self.spellcheck_langs.clone(),
@@ -211,8 +236,8 @@ impl AppModel {
             assistant_status: self.assistant_status_text(),
             assistant_activity: self.assistant_activity_lines(),
             app_icon: self.app_icon.clone(),
-            accounts_panel: accounts.widget().clone().upcast::<gtk::Widget>(),
-            accounts_sender: accounts.sender().clone(),
+            accounts_panel: accounts.map(|a| a.widget().clone().upcast::<gtk::Widget>()),
+            accounts_sender: accounts.map(|a| a.sender().clone()),
             // Sidebar order, so the list reads like the accounts do (#261).
             identities: self.identities_in_sidebar_order(),
             start_on_accounts: on_accounts,
@@ -224,35 +249,64 @@ impl AppModel {
         }
     }
 
-    /// Every enabled account's identities, its own address and then its
-    /// aliases, in sidebar order so the list reads like the accounts do
-    /// (#261). An alias without a name of its own takes the account's.
+    /// Every enabled account's identities, its own address, its aliases
+    /// and then its JMAP server's own identities (#742), in sidebar order
+    /// so the list reads like the accounts do (#261). An identity without
+    /// a name of its own takes the account's. The server's are left out
+    /// when the account already lists the address, and a catch-all
+    /// (`*@domain`) is no address, as in the composer's From list.
     fn identities_in_sidebar_order(&self) -> Vec<(String, String)> {
-        let mut enabled: Vec<&AccountConfig> = self.config.iter().filter(|a| a.enabled).collect();
-        enabled.sort_by_key(|a| {
+        // Account ids are positions in the config, counted from 1.
+        let mut enabled: Vec<(u32, &AccountConfig)> = self
+            .config
+            .iter()
+            .enumerate()
+            .filter(|(_, a)| a.enabled)
+            .map(|(i, a)| (i as u32 + 1, a))
+            .collect();
+        enabled.sort_by_key(|(_, a)| {
             self.account_order
                 .iter()
                 .position(|e| *e == a.email)
                 .unwrap_or(usize::MAX)
         });
-        enabled
-            .into_iter()
-            .flat_map(|a| {
-                std::iter::once((a.name.clone(), a.email.clone())).chain(a.aliases.iter().map(
-                    |al| {
-                        let (name, addr) = crate::config::split_identity(&al.identity);
-                        (
-                            if name.is_empty() {
-                                a.name.clone()
-                            } else {
-                                name
-                            },
-                            addr,
-                        )
-                    },
-                ))
-            })
-            .collect()
+        let mut out: Vec<(String, String)> = Vec::new();
+        for (id, a) in enabled {
+            let named = |name: String| {
+                if name.trim().is_empty() {
+                    a.name.clone()
+                } else {
+                    name
+                }
+            };
+            let mut own = vec![(a.name.clone(), a.email.clone())];
+            own.extend(a.aliases.iter().map(|al| {
+                let (name, addr) = crate::config::split_identity(&al.identity);
+                (named(name), addr)
+            }));
+            for (name, addr) in self.server_identities.get(&id).into_iter().flatten() {
+                if addr.starts_with("*@") || own.iter().any(|(_, e)| e.eq_ignore_ascii_case(addr)) {
+                    continue;
+                }
+                let name = if name.eq_ignore_ascii_case(addr) {
+                    String::new()
+                } else {
+                    name.clone()
+                };
+                own.push((named(name), addr.clone()));
+            }
+            out.extend(own);
+        }
+        out
+    }
+
+    /// Bring Settings' identities up to date. The window is kept between
+    /// opens, accounts and aliases change while it is up, and a JMAP
+    /// server names its identities only once connected (#742).
+    pub(super) fn push_settings_identities(&self) {
+        if let Some(p) = &self.prefs {
+            p.emit(PrefInput::SetIdentities(self.identities_in_sidebar_order()));
+        }
     }
 
     /// Showcase hooks for the Settings window (demo only), each a beat
@@ -265,8 +319,7 @@ impl AppModel {
         // Showcase hook: HYLKI_SHOWCASE_EDIT_FILTER=<index> opens that
         // filter rule's editor once the panel is up, for a capture.
         // Sent through the app so it reaches whichever panel is current
-        // when it fires: an open right after the pre-warm may have swapped
-        // in a fresh one.
+        // when it fires: a reopen may have swapped in a fresh one.
         if let Some(Ok(i)) = std::env::var("HYLKI_SHOWCASE_EDIT_FILTER")
             .ok()
             .map(|v| v.parse::<usize>())
@@ -448,9 +501,24 @@ impl AppModel {
         } else if hidden {
             // Accounts, filters, tags and senders may have changed since: a
             // fresh panel over today's state — or the kept one, when
-            // nothing did, with any editor it was left in closed.
-            let init = self.accounts_panel_init();
-            let seed = format!("{init:?}");
+            // nothing did, with any editor it was left in closed. Without
+            // a panel yet, the first account page shown builds one.
+            if self.accounts_win.is_some() {
+                let seed = format!("{:?}", self.accounts_panel_init());
+                if self.accounts_seed.as_deref() == Some(seed.as_str()) {
+                    if let Some(a) = &self.accounts_win {
+                        a.emit(crate::ui::accounts::AccountsInput::CloseEditor);
+                    }
+                } else {
+                    // The window holds the old panel: a new one replaces
+                    // it, as it would have been shown before.
+                    self.accounts_win = None;
+                    self.ensure_accounts_panel(sender);
+                }
+            }
+            if on_accounts {
+                self.ensure_accounts_panel(sender);
+            }
             let page = if on_accounts {
                 "accounts".to_string()
             } else {
@@ -458,27 +526,6 @@ impl AppModel {
                     .clone()
                     .unwrap_or_else(|| "general".to_string())
             };
-            if self.accounts_seed.as_deref() == Some(seed.as_str()) {
-                if let Some(a) = &self.accounts_win {
-                    a.emit(crate::ui::accounts::AccountsInput::CloseEditor);
-                }
-            } else {
-                let accounts = Self::launch_accounts_panel(init, sender);
-                // A fresh panel knows no folders until told: without this
-                // the filter editor's "Move to" list held only "Leave in
-                // Inbox" whenever Settings reopened after a change.
-                accounts.emit(crate::ui::accounts::AccountsInput::SetFolderChoices(
-                    self.folder_choice_map(),
-                ));
-                self.accounts_seed = Some(seed);
-                if let Some(p) = &self.prefs {
-                    p.emit(PrefInput::SetAccountsPanel {
-                        panel: accounts.widget().clone().upcast(),
-                        sender: accounts.sender().clone(),
-                    });
-                }
-                self.accounts_win = Some(accounts);
-            }
             if let Some(p) = &self.prefs {
                 p.emit(PrefInput::EditorOpen(None));
                 p.emit(PrefInput::ShowPageById(page));
@@ -486,10 +533,12 @@ impl AppModel {
         } else if on_accounts {
             // Already showing: switch to Accounts if asked, else leave the
             // window on whatever category it is showing.
+            self.ensure_accounts_panel(sender);
             if let Some(p) = &self.prefs {
                 p.emit(PrefInput::ShowAccounts(true));
             }
         }
+        self.push_settings_identities();
         if let Some(p) = &self.prefs {
             p.emit(PrefInput::SetLoneAccount(self.accounts.len() == 1));
             if !p.widget().is_visible() {
@@ -593,28 +642,13 @@ impl AppModel {
                 }
             }
 
-            // Build the Settings window ahead of its first open, hidden and
-            // realized, a moment after startup: its first appearance is
-            // then a present() rather than a build, a layout and a paint.
             AppMsg::DebugCloseSettings => {
                 if let Some(p) = &self.prefs {
                     p.widget().close();
                 }
             }
 
-            AppMsg::PrewarmSettings => {
-                if self.prefs.is_none() {
-                    self.build_settings_window(&sender, self.settings_open_accounts);
-                    if let Some(p) = &self.prefs {
-                        let w = p.widget();
-                        WidgetExt::realize(w);
-                        // Measuring runs the first CSS pass and Pango layouts
-                        // now, so the first frame after present has less to do.
-                        let _ = w.measure(gtk::Orientation::Horizontal, -1);
-                        let _ = w.measure(gtk::Orientation::Vertical, 920);
-                    }
-                }
-            }
+            AppMsg::SettingsWantAccounts => self.ensure_accounts_panel(&sender),
 
             AppMsg::SettingsEditorOpen(open) => {
                 if let Some(p) = &self.prefs {
@@ -643,6 +677,7 @@ impl AppModel {
                     });
                 }
                 self.server_identities.insert(account_id, identities);
+                self.push_settings_identities();
             }
             AppMsg::WantIdentities(email) => {
                 let Some(id) = self

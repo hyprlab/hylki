@@ -109,6 +109,7 @@ impl AppModel {
             others,
             in_place,
             code,
+            code_only: false,
         }
     }
 
@@ -119,6 +120,10 @@ impl AppModel {
         let Some((account_id, folder_id, uid)) = key else {
             return;
         };
+        if let Some(notice) = crate::desktop::notify::take_awaited(account_id, folder_id, uid) {
+            self.notify_awaited_code(notice, body);
+            return;
+        }
         let Some((n_folder, n_uid, from_addr, subject)) =
             crate::desktop::notify::code_wanted(account_id)
         else {
@@ -137,6 +142,31 @@ impl AppModel {
         if let Some(code) = crate::mail::verification_code::for_message(&from, &subject, body, true)
         {
             crate::desktop::notify::add_code(account_id, folder_id, uid, code);
+        }
+    }
+
+    /// New mail that waited, Desktop notifications being off, for its body
+    /// to show whether it brings a code: a notification for the code, while
+    /// the mail is still unread and the window is not in front (where the
+    /// reader's banner shows it).
+    fn notify_awaited_code(&self, mut notice: crate::desktop::notify::MailNotice, body: &str) {
+        if self.window.is_active() {
+            return;
+        }
+        let m = self
+            .message_cache
+            .get(&(notice.account_id, notice.folder_id))
+            .and_then(|msgs| msgs.iter().find(|m| m.uid == notice.uid));
+        if m.is_some_and(|m| !m.unread) {
+            return;
+        }
+        // The codes setting is about the real sender, not the face.
+        let from = m.map_or(notice.from_addr.as_str(), |m| m.from_addr.as_str());
+        notice.code =
+            crate::mail::verification_code::for_message(from, &notice.subject, body, true);
+        if notice.code.is_some() {
+            tracing::info!("notification: a verification code turned up in the body of new mail");
+            crate::desktop::notify::new_mail(notice);
         }
     }
 

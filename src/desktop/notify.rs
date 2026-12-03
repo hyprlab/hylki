@@ -110,6 +110,9 @@ pub(crate) struct MailNotice {
     pub(crate) in_place: bool,
     /// The verification code it delivers, when one was found.
     pub(crate) code: Option<String>,
+    /// Posted for its code alone, Desktop notifications being off: no
+    /// sound and none of the user's buttons, which that switch dims.
+    pub(crate) code_only: bool,
 }
 
 thread_local! {
@@ -138,6 +141,39 @@ pub(crate) fn code_wanted(account_id: u32) -> Option<(u32, u32, String, String)>
     })
 }
 
+/// How long a message waits for its body to bring a code worth a
+/// notification of its own: codes expire within minutes.
+const AWAIT_CODE_FOR: std::time::Duration = std::time::Duration::from_secs(15 * 60);
+
+thread_local! {
+    /// New mail with no code in what was downloaded yet, Desktop
+    /// notifications being off: a code in its body, when the body comes
+    /// in, is notified then. By (account, folder, UID).
+    static AWAITED: std::cell::RefCell<std::collections::HashMap<(u32, u32, u32), (MailNotice, std::time::Instant)>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
+/// Keep a new message whose body may yet bring a code (see [`AWAITED`]).
+pub(crate) fn await_code(notice: MailNotice) {
+    AWAITED.with(|a| {
+        let mut a = a.borrow_mut();
+        a.retain(|_, (_, since)| since.elapsed() < AWAIT_CODE_FOR);
+        a.insert(
+            (notice.account_id, notice.folder_id, notice.uid),
+            (notice, std::time::Instant::now()),
+        );
+    });
+}
+
+/// The message whose body just came in, if it was waiting for a code: it
+/// waits no longer either way.
+pub(crate) fn take_awaited(account_id: u32, folder_id: u32, uid: u32) -> Option<MailNotice> {
+    AWAITED
+        .with(|a| a.borrow_mut().remove(&(account_id, folder_id, uid)))
+        .filter(|(_, since)| since.elapsed() < AWAIT_CODE_FOR)
+        .map(|(notice, _)| notice)
+}
+
 /// The body of the notified message brought a verification code: post the
 /// notification again, with the code and its button, and without a second
 /// sound.
@@ -164,6 +200,7 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
         in_place,
         ..
     } = notice;
+    let with_sound = with_sound && !notice.code_only;
     let show_content = crate::config::load_privacy().notification_content;
     let (title, mut body) = compose_new_mail(&notice.from, &notice.subject, others, show_content);
     // Only on a notification about one message: on a summary of several,
@@ -203,7 +240,7 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
     // the newest would do less than it says — and only when that message is
     // still where the buttons will look for it. Which appear, up to three,
     // is the user's choice (#244).
-    if others == 0 && in_place {
+    if others == 0 && in_place && !notice.code_only {
         use crate::config::NotificationButton;
         let buttons = crate::config::load_notification_buttons();
         for button in NotificationButton::ALL

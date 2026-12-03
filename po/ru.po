@@ -1845,6 +1845,9 @@ msgstr "Для этой учётной записи недоступна пап�
 msgid "No {v1} folder available for some messages"
 msgstr "Для некоторых сообщений нет доступной папки {v1}"
 
+msgid "Could not save the message: {e}"
+msgstr "Не удалось сохранить сообщение: {e}"
+
 msgid "Remove Account?"
 msgstr "Удалить учётную запись?"
 
@@ -1942,9 +1945,6 @@ msgid ""
 msgstr ""
 "Сообщений осталось на месте ({foreign}): эта учётная запись не принимает "
 "почту из другой"
-
-msgid "Could not save the message: {e}"
-msgstr "Не удалось сохранить сообщение: {e}"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Не удалось расшифровать черновик: {e}"
@@ -4098,8 +4098,19 @@ msgid "Repeats"
 msgstr "Повторяется"
 
 #, fuzzy
+msgid "Loading the calendar list"
+msgstr "Ищем адресные книги…"
+
+#, fuzzy
 msgid "Could not read the calendars: {e}"
 msgstr "Не удалось добавить задачу: {e}"
+
+#, fuzzy
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] "Найдена {n} адресная книга на {name}"
+msgstr[1] "Найдены {n} адресные книги на {name}"
+msgstr[2] "Найдено {n} адресных книг на {name}"
 
 #, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
@@ -7346,6 +7357,9 @@ msgstr "Свинг"
 msgid "Custom File"
 msgstr "Другой файл"
 
+msgid "Account of the current folder"
+msgstr "Учётная запись текущей папки"
+
 msgid "Downloading: {done} of {total}"
 msgstr "Загрузка: {done} из {total}"
 
@@ -7483,9 +7497,6 @@ msgstr "Загрузить в облачное хранилище и добав�
 
 msgid "System default"
 msgstr "Системное по умолчанию"
-
-msgid "Account of the current folder"
-msgstr "Учётная запись текущей папки"
 
 msgid "Same as reading pane zoom"
 msgstr "То же, что и масштабирование области чтения."
@@ -7975,6 +7986,13 @@ msgstr "Код двухэтапной проверки (если использ�
 #, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Почта на этом компьютере не отправляется и не имеет черновиков."
+
+msgid "Always notify about codes"
+msgstr ""
+
+#, fuzzy
+msgid "Even with desktop notifications off."
+msgstr "Уведомления на рабочем столе"
 
 msgid "After copying from a notification"
 msgstr ""
@@ -9856,6 +9874,10 @@ msgstr "Для форматированного текста в пунктах."
 
 msgid "Default zoom"
 msgstr "Масштаб по умолчанию"
+
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Оформление сообщений"
 
 msgid "Signature in replies"
 msgstr "Подпись в ответах"

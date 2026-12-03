@@ -306,6 +306,9 @@ pub(crate) struct AppModel {
     /// a request that had already run (#255). Filled by [`Self::send_to`],
     /// which every such request goes through.
     pub(super) pending_moves: std::cell::RefCell<HashMap<(u32, String, u32), std::time::Instant>>,
+    /// Where each of those moves takes its mail (#676), by the same key:
+    /// the destination's total shows it before the server counts it.
+    pub(super) pending_into: std::cell::RefCell<HashMap<(u32, String, u32), String>>,
     /// Messages on their way to another account (#265), by token.
     pub(super) transfers: HashMap<u64, Transfer>,
     pub(super) next_transfer: u64,
@@ -878,6 +881,8 @@ pub(crate) struct AppModel {
     pub(super) compose_font_size: u32,
     /// Settings → Composing → Default zoom; 0 = the reader's (#535).
     pub(super) compose_zoom: u32,
+    /// Settings → Composing → Composer appearance (#746).
+    pub(super) composer_theme: config::MessageTheme,
     /// What a printed page carries besides the message (#359).
     pub(super) print_options: config::PrintOptions,
     /// New messages start as plain text (#180).

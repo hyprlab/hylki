@@ -323,6 +323,10 @@ pub(crate) struct PrivacyFile {
     /// reader's `reader_zoom` (#535).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub(crate) compose_zoom: u32,
+    /// Light or dark for the editor of a new message, or the system's
+    /// (#746). The message sent carries no scheme either way.
+    #[serde(default)]
+    pub(crate) composer_theme: MessageTheme,
     /// New messages start as plain text, without formatting (#180). Kept
     /// written so a version that predates `compose_format` still opens its
     /// composer the way this one was left.
@@ -869,6 +873,7 @@ impl Default for PrivacyFile {
             compose_font: String::new(),
             compose_font_size: 0,
             compose_zoom: 0,
+            composer_theme: MessageTheme::default(),
             compose_plain: false,
             compose_format: None,
             follow_plain: false,

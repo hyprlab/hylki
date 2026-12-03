@@ -13,7 +13,7 @@ use super::{CalendarInput, CalendarOutput, CalendarPage, Cmd};
 use crate::calendar::edit::Change;
 use crate::calendar::model::Comp;
 use crate::calendar::store::{self, CalInfo, Loaded};
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::{i18n, i18n_f, ni18n_f};
 
 /// What undoes the last change: the changes that put things back, in the
 /// calendar they go to.
@@ -47,6 +47,7 @@ impl CalendarPage {
             self.loaded.clear();
         }
         self.parts.spinner.set_visible(true);
+        self.parts.spinner.set_tooltip_text(Some(&i18n("Loading the calendar list")));
         let backend = self.backend;
         let names = self.names.clone();
         let s = sender.command_sender().clone();
@@ -97,17 +98,15 @@ impl CalendarPage {
                 .collect();
         }
         self.parts.side.set_calendars(&self.calendars, &self.hidden);
-        let mut pending = 0;
+        let mut pending = Vec::new();
         for c in self.calendars.clone() {
             if self.loaded.contains_key(&c.uid) {
                 continue;
             }
-            pending += 1;
             self.load(&c, sender);
+            pending.push(c.name);
         }
-        if pending == 0 {
-            self.parts.spinner.set_visible(false);
-        }
+        self.show_loading(&pending);
         if first_time {
             // Ask the servers once a visit's first read is in.
             let backend = self.backend;
@@ -156,12 +155,32 @@ impl CalendarPage {
                 self.errors.insert(uid, e);
             }
         }
-        let waiting = self
+        let waiting: Vec<String> = self
             .calendars
             .iter()
-            .any(|c| !self.loaded.contains_key(&c.uid) && !self.errors.contains_key(&c.uid));
-        self.parts.spinner.set_visible(waiting);
+            .filter(|c| !self.loaded.contains_key(&c.uid) && !self.errors.contains_key(&c.uid))
+            .map(|c| c.name.clone())
+            .collect();
+        self.show_loading(&waiting);
         self.refresh();
+    }
+
+    /// The spinner stays while any calendar is still being read, and its
+    /// tooltip names them, so a slow calendar can be told from a stuck one.
+    fn show_loading(&self, names: &[String]) {
+        let spinner = &self.parts.spinner;
+        spinner.set_visible(!names.is_empty());
+        if names.is_empty() {
+            spinner.set_tooltip_text(None);
+            return;
+        }
+        let n = u32::try_from(names.len()).unwrap_or(u32::MAX);
+        spinner.set_tooltip_text(Some(&ni18n_f(
+            "Loading calendar: {names}",
+            "Loading calendars: {names}",
+            n,
+            &[("names", &names.join(", "))],
+        )));
     }
 
     /// Listen for the calendar's revision moving.

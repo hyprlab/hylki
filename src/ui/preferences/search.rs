@@ -329,11 +329,15 @@ fn index_widget(page: &'static str, w: &gtk::Widget, place: &str, out: &mut Vec<
 fn shown_in_page(w: &gtk::Widget) -> bool {
     let mut cur = Some(w.clone());
     while let Some(c) = cur {
-        if !c.is_visible() {
-            return false;
-        }
         if c.is::<gtk::Stack>() {
             return true;
+        }
+        // A page is hidden while another is shown (`show_only`), so its
+        // own visibility says nothing; and `is_visible` would ask the
+        // page's too, so each widget's own flag is read.
+        let page = c.parent().is_some_and(|p| p.is::<gtk::Stack>());
+        if !page && !c.get_visible() {
+            return false;
         }
         cur = c.parent();
     }
@@ -377,8 +381,8 @@ pub(super) fn scroll_to(w: &gtk::Widget) {
 
 impl Preferences {
     pub(super) fn on_search(&mut self, text: String) {
-        // Every page has to be in the stack to be searched.
-        self.mount_pages();
+        // Every page has to be built to be searched.
+        self.ensure_all_pages();
         if let (Some(search), Some(stack)) = (&self.search, &self.panels_stack) {
             search.show(&text, stack);
         }

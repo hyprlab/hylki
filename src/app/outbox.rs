@@ -249,12 +249,5 @@ impl AppModel {
                 gtk::glib::ControlFlow::Continue
             });
         }
-        {
-            // Settings, built hidden a moment after startup (see PrewarmSettings).
-            let s = sender.clone();
-            gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(1500), move || {
-                s.input(AppMsg::PrewarmSettings);
-            });
-        }
     }
 }

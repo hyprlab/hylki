@@ -91,6 +91,16 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetComposerTheme(theme) => {
+                if pref!(self.composer_theme = theme) {
+                    let pick = theme.dark_override();
+                    let composers = self.reader_compose.iter().map(|r| &r.controller);
+                    for c in composers.chain(self.composers.iter().map(|h| &h.controller)) {
+                        c.emit(crate::ui::compose::ComposeInput::SetEditorTheme(pick));
+                    }
+                }
+            }
+
             PrefOutput::SetPrintOptions(options) => {
                 if pref!(self.print_options = options) {
                     crate::ui::print_preview::set_options(options);

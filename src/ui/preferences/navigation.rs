@@ -252,8 +252,8 @@ impl Preferences {
                             let _ =
                                 c.send(crate::ui::cloud_accounts::CloudAccountsInput::SaveClicked);
                         }
-                    } else {
-                        let _ = accounts.send(crate::ui::accounts::AccountsInput::SaveOpenPage);
+                    } else if let Some(a) = &accounts {
+                        let _ = a.send(crate::ui::accounts::AccountsInput::SaveOpenPage);
                     }
                     s.input(PrefInput::LeaveEditorTo(id.clone()));
                 }
@@ -272,8 +272,8 @@ impl Preferences {
                             let _ =
                                 c.send(crate::ui::cloud_accounts::CloudAccountsInput::CloseEditor);
                         }
-                    } else {
-                        let _ = accounts.send(crate::ui::accounts::AccountsInput::CloseEditor);
+                    } else if let Some(a) = &accounts {
+                        let _ = a.send(crate::ui::accounts::AccountsInput::CloseEditor);
                     }
                     s.input(PrefInput::LeaveEditorTo(id.clone()));
                 }
@@ -284,29 +284,17 @@ impl Preferences {
         dialog.present();
     }
 
-    /// Return the deferred pages to the stack (see `deferred_pages`).
-    pub(super) fn mount_pages(&self) {
-        let pages = std::mem::take(&mut *self.deferred_pages.borrow_mut());
-        if let Some(stack) = &self.panels_stack {
-            for (name, child) in pages {
-                stack.add_named(&child, Some(&name));
-            }
-        }
-    }
-
-    /// Show a category: the accounts component's page, or one of ours.
-    fn show_page(&self, id: &str) {
+    /// Show a category: the accounts component's page, or one of ours,
+    /// built first if this is its first showing.
+    pub(super) fn show_page(&mut self, id: &str, sender: &ComponentSender<Self>) {
         let Some(page) = side_page(id) else { return };
-        self.mount_pages();
+        if page.accounts {
+            self.ensure_accounts(id, sender);
+        } else {
+            self.ensure_page(id);
+        }
         if let Some(stack) = &self.panels_stack {
-            if page.accounts {
-                stack.set_visible_child_name("accounts");
-                let _ = self
-                    .accounts_sender
-                    .send(crate::ui::accounts::AccountsInput::ShowPage(id.to_string()));
-            } else {
-                stack.set_visible_child_name(id);
-            }
+            super::lazy::show_only(stack, if page.accounts { "accounts" } else { id });
         }
         if let Some(cp) = &self.content_page {
             cp.set_title(&i18n(page.title));
@@ -325,7 +313,12 @@ impl Preferences {
         panel: gtk::Widget,
         accounts: relm4::Sender<crate::ui::accounts::AccountsInput>,
     ) {
-        self.accounts_sender = accounts;
+        self.ensure_contacts();
+        self.ensure_calendar();
+        if let Some(page) = self.pending_accounts_page.take() {
+            let _ = accounts.send(crate::ui::accounts::AccountsInput::ShowPage(page));
+        }
+        self.accounts_sender = Some(accounts);
         self.host_account_groups(&panel);
     }
 
@@ -390,13 +383,11 @@ impl Preferences {
             // always asked about.
             if matches!(self.editor_page, "cloud" | "contacts" | "calendar") {
                 self.ask_to_leave_editor(&id, &sender);
-            } else {
-                let _ = self
-                    .accounts_sender
-                    .send(crate::ui::accounts::AccountsInput::LeaveRequest(id));
+            } else if let Some(accounts) = &self.accounts_sender {
+                let _ = accounts.send(crate::ui::accounts::AccountsInput::LeaveRequest(id));
             }
         } else {
-            self.show_page(&id);
+            self.show_page(&id, &sender);
             if id == "system" {
                 sender.input(PrefInput::NautilusRefresh);
                 sender.input(PrefInput::MeasureStorage);
@@ -406,6 +397,7 @@ impl Preferences {
     }
 
     pub(super) fn on_reveal_columns(&mut self) {
+        self.ensure_page("list");
         self.select_row("list");
         // Once the page is shown and laid out, which the selection
         // sets going, can the group be scrolled to.
@@ -421,7 +413,7 @@ impl Preferences {
         // click selected it before any of this — so re-selecting it
         // emits nothing and the page has to be shown outright.
         self.select_row(&id);
-        self.show_page(&id);
+        self.show_page(&id, &sender);
         if id == "system" {
             sender.input(PrefInput::NautilusRefresh);
         }

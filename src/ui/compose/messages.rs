@@ -273,6 +273,9 @@ pub(crate) enum ComposeInput {
     EditorDark(bool),
     /// Settings showed or hid the Light / Dark Mode switches.
     SetThemeSwitchShown(bool),
+    /// Settings → Composing → Composer appearance changed (#746): the
+    /// scheme to draw the editor in, `None` for the system's.
+    SetEditorTheme(Option<bool>),
     /// The body's text history changed: WebKit gained or lost a step. The
     /// flag is whether it now has anything to take back.
     BodyHistory(bool),
