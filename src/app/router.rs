@@ -334,7 +334,7 @@ impl AppModel {
             | AppMsg::OpenPreferences
             | AppMsg::ClosePreferences
             | AppMsg::DebugCloseSettings
-            | AppMsg::PrewarmSettings
+            | AppMsg::SettingsWantAccounts
             | AppMsg::SettingsEditorOpen(..)
             | AppMsg::SettingsLeaveEditor { .. }
             | AppMsg::ServerIdentities { .. }

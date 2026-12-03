@@ -25,6 +25,7 @@ mod hover_editor;
 mod init_layout;
 mod init_message_rows;
 mod init_rows;
+mod lazy;
 mod messages;
 mod navigation;
 mod pages;
@@ -149,10 +150,34 @@ pub(crate) struct Preferences {
     panels_stack: Option<gtk::Stack>,
     /// The accounts panel's slot, for the fresh panel each open brings.
     accounts_slot: Option<adw::Bin>,
-    /// Pages taken out of the stack until after the window's first paint:
-    /// only the page shown is laid out and styled for it, the rest come
-    /// back a moment later (or at once, should one be asked for first).
-    deferred_pages: std::cell::RefCell<Vec<(String, gtk::Widget)>>,
+    /// The category pages, each built the first time it is shown (see
+    /// `lazy`): building every one of them was most of the wait for the
+    /// window to open.
+    general: Option<GeneralPage>,
+    appearance: Option<AppearancePage>,
+    sidebar: Option<SidebarPage>,
+    list: Option<ListPage>,
+    conversations: Option<ConversationsPage>,
+    reading: Option<ReadingPage>,
+    composing: Option<ComposingPage>,
+    privacy: Option<PrivacyPage>,
+    assistants: Option<AssistantsPage>,
+    datetime: Option<DateTimePage>,
+    system: Option<SystemPage>,
+    backup: Option<BackupPage>,
+    focus_mode: Option<FocusPage>,
+    /// Whether Translation's page is in its slot yet.
+    translation_built: bool,
+    /// Settings → Calendars' first switch, until it is bound to Settings →
+    /// Sidebar's (see `bind_footer_switches`); Contacts' likewise.
+    calendar_switch: Option<adw::SwitchRow>,
+    contacts_bound: bool,
+    /// The values the window opened with, for the pages built later.
+    init: Option<Box<PrefInit>>,
+    /// What the pages' handlers report through (see `ViewSender`).
+    view_sender: Option<ViewSender>,
+    /// An account page asked for before the accounts panel was there.
+    pending_accounts_page: Option<String>,
     /// The sidebar list, for selecting a category from update().
     side_list: Option<gtk::ListBox>,
     /// The settings search in the sidebar (#260).
@@ -161,8 +186,9 @@ pub(crate) struct Preferences {
     content_page: Option<adw::NavigationPage>,
     /// The split view, to bring the content forward when collapsed.
     split: Option<adw::NavigationSplitView>,
-    /// The accounts component, told which of its pages the sidebar chose.
-    accounts_sender: relm4::Sender<crate::ui::accounts::AccountsInput>,
+    /// The accounts component, told which of its pages the sidebar chose;
+    /// `None` until an account page is first shown.
+    accounts_sender: Option<relm4::Sender<crate::ui::accounts::AccountsInput>>,
     /// The content header bar; hidden while the accounts editor subpage is
     /// open, whose own header takes over.
     host_header: Option<adw::HeaderBar>,
@@ -207,7 +233,7 @@ pub(crate) struct Preferences {
     /// do this" changes the preference while the window is up. Set only
     /// when they differ: a combo row set to its current value is a no-op,
     /// but one set from `#[watch]` on every update hung GTK's list-item
-    /// manager in the pre-warmed (unmapped) window.
+    /// manager in an unmapped window.
     files_rows: Option<(adw::ComboRow, adw::ComboRow, adw::SpinRow)>,
     /// Composing → Spelling → Languages, kept to follow a change made from
     /// a composer's right-click menu (#365).
@@ -223,11 +249,11 @@ pub(crate) struct Preferences {
 /// The `sender` the view's handlers report through. Setting a row's initial
 /// value fires the same signal a change by hand does: a combo row's model
 /// going in moves its selection to the first entry, and the saved value then
-/// moves it again. Built hidden a moment after startup (`AppMsg::PrewarmSettings`),
-/// the window so reported every choice twice, the first time wrong: the tray
-/// item was taken down and published again for each, which Cinnamon's status
-/// applet answered by crashing (#275). Nothing is reported until `ready` is
-/// set, at the end of `init`, once the saved values are in.
+/// moves it again. The window so reported every choice twice, the first
+/// time wrong: the tray item was taken down and published again for each,
+/// which Cinnamon's status applet answered by crashing (#275). Nothing is
+/// reported while a page's rows are being set (`ready` is false), at the
+/// window's `init` and again as each page is built (`lazy`).
 #[derive(Clone)]
 struct ViewSender {
     inner: ComponentSender<Preferences>,
@@ -254,24 +280,6 @@ impl Component for Preferences {
     type Input = PrefInput;
     type Output = PrefOutput;
     type CommandOutput = ();
-
-    // The category pages, built by `pages` before the view and placed in
-    // the stack below with `#[local_ref]`.
-    additional_fields! {
-        general: GeneralPage,
-        appearance: AppearancePage,
-        sidebar: SidebarPage,
-        list: ListPage,
-        conversations: ConversationsPage,
-        reading: ReadingPage,
-        composing: ComposingPage,
-        privacy: PrivacyPage,
-        assistants: AssistantsPage,
-        datetime: DateTimePage,
-        system: SystemPage,
-        backup: BackupPage,
-        focus_mode: FocusPage,
-    }
 
     view! {
         adw::Window {
@@ -386,44 +394,8 @@ impl Component for Preferences {
                             #[name = "calendar_slot"]
                             add_named[Some("calendar")] = &adw::Bin {},
 
-                            #[local_ref]
-                            add_named[Some("general")] = general_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("appearance")] = appearance_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("sidebar")] = sidebar_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("list")] = list_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("conversations")] = conversations_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("reading")] = reading_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("composing")] = composing_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("privacy")] = privacy_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("assistants")] = assistants_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("datetime")] = datetime_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("system")] = system_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("backup")] = backup_page -> adw::PreferencesPage {},
-
-                            #[local_ref]
-                            add_named[Some("focus")] = focus_page -> adw::PreferencesPage {},
+                            // The category pages join the stack as they are
+                            // first shown (`lazy`).
                         },
                     },
                 },
@@ -481,7 +453,25 @@ impl Component for Preferences {
             avatars: init.avatars,
             panels_stack: None,
             accounts_slot: None,
-            deferred_pages: std::cell::RefCell::new(Vec::new()),
+            general: None,
+            appearance: None,
+            sidebar: None,
+            list: None,
+            conversations: None,
+            reading: None,
+            composing: None,
+            privacy: None,
+            assistants: None,
+            datetime: None,
+            system: None,
+            backup: None,
+            focus_mode: None,
+            translation_built: false,
+            calendar_switch: None,
+            contacts_bound: false,
+            init: None,
+            view_sender: None,
+            pending_accounts_page: None,
             side_list: None,
             search: None,
             content_page: None,
@@ -508,83 +498,19 @@ impl Component for Preferences {
             inner: component_sender.clone(),
             ready: Rc::new(std::cell::Cell::new(false)),
         };
-        let general = GeneralPage::build(&model, &sender);
-        let general_page = &general.page;
-        let appearance = AppearancePage::build(&sender);
-        let appearance_page = &appearance.page;
-        let sidebar = SidebarPage::build(&model, &sender);
-        let sidebar_page = &sidebar.page;
-        let list = ListPage::build(&model, &sender);
-        let list_page = &list.page;
-        let conversations = ConversationsPage::build(&model, &sender);
-        let conversations_page = &conversations.page;
-        let reading = ReadingPage::build(&sender);
-        let reading_page = &reading.page;
-        let composing = ComposingPage::build(&sender);
-        let composing_page = &composing.page;
-        let privacy = PrivacyPage::build(&sender);
-        let privacy_page = &privacy.page;
-        let assistants = AssistantsPage::build(&model, &sender);
-        let assistants_page = &assistants.page;
-        let datetime = DateTimePage::build(&sender);
-        let datetime_page = &datetime.page;
-        let system = SystemPage::build(&model, &sender);
-        let system_page = &system.page;
-        let backup = BackupPage::build(&sender);
-        let backup_page = &backup.page;
-        let focus_mode = FocusPage::build(&model, &sender);
-        let focus_page = &focus_mode.page;
         let widgets = view_output!();
         let ready = sender.ready.clone();
+        model.view_sender = Some(sender);
         let sender = component_sender;
         tracing::debug!(
             "settings window: preferences view built in {:?}",
             t_init.elapsed()
         );
 
-        model.make_combos_whole(&widgets);
-        model.init_general_rows(&widgets, &init);
-        model.init_notification_rows(&widgets, &init);
-        model.init_sidebar_rows(&widgets, &init);
-        model.init_list_rows(&widgets, &init);
-        model.init_background_and_galleries(&widgets, &init, &sender);
-        tracing::debug!(
-            "settings window: preferences icon strip done at {:?}",
-            t_init.elapsed()
-        );
-
-        model.init_tray_rows(&widgets, &init);
-        tracing::debug!(
-            "settings window: prefs tail A (tray) at {:?}",
-            t_init.elapsed()
-        );
-        model.init_keyboard_and_system_rows(&widgets, &init);
-        model.init_conversation_and_reading_rows(&widgets, &init);
-        model.init_files_and_links_rows(&widgets, &init, &sender);
-        model.init_composing_rows(&widgets, &init, &sender);
-        tracing::debug!(
-            "settings window: prefs tail B (words) at {:?}",
-            t_init.elapsed()
-        );
-
-        model.init_date_and_theme_rows(&widgets, &init);
-        tracing::debug!(
-            "settings window: prefs tail C (themes) at {:?}",
-            t_init.elapsed()
-        );
-
-        model.init_reader_fonts_and_gestures(&widgets, &init);
-        model.mount_hosted_pages(&widgets, &init, &sender);
-        tracing::debug!(
-            "settings window: prefs tail D (before sidebar rows) at {:?}",
-            t_init.elapsed()
-        );
-        model.init_side_list_and_editors(&widgets, &sender, &root);
-        tracing::debug!(
-            "settings window: prefs tail E (sidebar rows built) at {:?}",
-            t_init.elapsed()
-        );
-        model.init_search_and_first_page(&widgets, &init, &sender, &root);
+        model.panels_stack = Some(widgets.panels_stack.clone());
+        model.accounts_slot = Some(widgets.accounts_slot.clone());
+        model.init_side_list(&widgets, &root);
+        model.init_search_and_first_page(&widgets, init, &sender, &root);
 
         tracing::debug!("settings window: preferences init {:?}", t_init.elapsed());
         // From here on a row's signal is the user's doing.
@@ -595,13 +521,27 @@ impl Component for Preferences {
     /// The pages' `#[watch]` setters, in the order the single view had
     /// them; the view itself has none left.
     fn pre_view() {
-        general.update_view(model);
-        focus_mode.update_view(model);
-        sidebar.update_view(model);
-        list.update_view(model);
-        conversations.update_view(model);
-        assistants.update_view(model);
-        system.update_view(model);
+        if let Some(p) = &model.general {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.focus_mode {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.sidebar {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.list {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.conversations {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.assistants {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.system {
+            p.update_view(model);
+        }
     }
 
     fn update(&mut self, message: Self::Input, sender: ComponentSender<Self>, root: &Self::Root) {
@@ -715,7 +655,6 @@ impl Component for Preferences {
             PrefInput::ToggleUnifiedSnoozed(on) => {
                 self.set_unified_kind(|s| &mut s.snoozed, on, sender)
             }
-            PrefInput::MountPages => self.mount_pages(),
             PrefInput::Search(text) => self.on_search(text),
             PrefInput::SearchPick(i) => self.on_search_pick(i, sender),
             PrefInput::ToggleSearch => self.on_toggle_search(),
@@ -834,6 +773,7 @@ impl Component for Preferences {
             PrefInput::CloudEditorOpen(open) => self.on_cloud_editor_open(open),
             PrefInput::CalendarPageOpen { open, form } => self.on_calendar_page_open(open, form),
             PrefInput::AddCalendarAccount => {
+                self.ensure_calendar();
                 if let Some(c) = &self.calendar_accounts {
                     c.add();
                 }

@@ -1104,8 +1104,8 @@ pub(crate) enum AppMsg {
     /// Close the Settings window as the user would (the showcase's reopen
     /// timing).
     DebugCloseSettings,
-    /// Build the Settings window ahead of its first open (see the handler).
-    PrewarmSettings,
+    /// Settings is showing an account page and has no accounts panel yet.
+    SettingsWantAccounts,
     /// The accounts editor subpage opened/closed in the settings window.
     SettingsEditorOpen(Option<&'static str>),
     /// A settings editor was asked whether it can be left: `ask` when it

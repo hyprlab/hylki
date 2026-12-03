@@ -1,42 +1,70 @@
-//! The window's structure at build time: the hosted pages, the category
-//! sidebar and the search, and the first page shown.
+//! The window's structure at build time: the category sidebar and the
+//! search, and the first page shown. The pages that are components of
+//! their own (OpenPGP, Cloud Storage, Translation, Calendars, Contacts and
+//! the accounts panel) are built when first shown, here too.
 
 use super::*;
 
 impl Preferences {
-    /// The pages that are components of their own: Accounts, OpenPGP, Cloud
-    /// Storage and Contacts.
-    pub(super) fn mount_hosted_pages(
-        &mut self,
-        widgets: &PreferencesWidgets,
-        init: &PrefInit,
-        sender: &ComponentSender<Self>,
-    ) {
+    /// Settings → OpenPGP (#133).
+    pub(super) fn ensure_pgp(&mut self) {
+        if self.pgp_keys.is_some() {
+            return;
+        }
         let pgp = crate::ui::pgp_keys::PgpKeys::builder()
             .launch(crate::ui::pgp_keys::PgpKeysInit {
-                identities: init.identities.clone(),
+                identities: self.identities.clone(),
             })
             .detach();
-        widgets.pgp_slot.set_child(Some(pgp.widget()));
+        self.slot("openpgp").set_child(Some(pgp.widget()));
         self.pgp_keys = Some(pgp);
+    }
+
+    /// Settings → Cloud Storage (#144).
+    pub(super) fn ensure_cloud(&mut self) {
+        if self.cloud.is_some() {
+            return;
+        }
+        let Some(input) = self
+            .view_sender
+            .as_ref()
+            .map(|s| s.inner.input_sender().clone())
+        else {
+            return;
+        };
         let cloud = crate::ui::cloud_accounts::CloudAccounts::builder()
             .launch(())
-            .forward(sender.input_sender(), |o| match o {
+            .forward(&input, |o| match o {
                 crate::ui::cloud_accounts::CloudAccountsOutput::EditorOpen(open) => {
                     PrefInput::CloudEditorOpen(open)
                 }
             });
-        widgets.cloud_slot.set_child(Some(cloud.widget()));
-        widgets
-            .translation_slot
+        self.slot("cloud").set_child(Some(cloud.widget()));
+        self.cloud = Some(cloud);
+    }
+
+    /// Settings → Translation (#327).
+    pub(super) fn ensure_translation(&mut self) {
+        if self.translation_built {
+            return;
+        }
+        self.translation_built = true;
+        self.slot("translation")
             .set_child(Some(&crate::ui::translation_page::build()));
-        let (out, out2, out3, out4) = (
-            sender.output_sender().clone(),
-            sender.output_sender().clone(),
-            sender.output_sender().clone(),
-            sender.output_sender().clone(),
-        );
-        let input = sender.input_sender().clone();
+    }
+
+    /// Settings → Calendars (#715). Its first switch is Settings → Sidebar
+    /// → Footer's Calendars one too.
+    pub(super) fn ensure_calendar(&mut self) {
+        if self.calendar_accounts.is_some() {
+            return;
+        }
+        let (Some(view), Some(init)) = (self.view_sender.as_ref(), self.init.as_ref()) else {
+            return;
+        };
+        let out = view.inner.output_sender().clone();
+        let (out2, out3, out4) = (out.clone(), out.clone(), out.clone());
+        let input = view.inner.input_sender().clone();
         let (calendar, accounts, calendar_switch) = crate::ui::calendar_settings::build(
             init.show_calendar,
             crate::ui::calendar_settings::Hooks {
@@ -57,16 +85,21 @@ impl Preferences {
                 }),
             },
         );
-        widgets.calendar_slot.set_child(Some(&calendar));
-        // Settings → Sidebar → Footer has the same switch: the two are one,
-        // and the Calendars page's tells the app.
-        calendar_switch
-            .bind_property("active", &widgets.sidebar.show_calendar_row, "active")
-            .bidirectional()
-            .sync_create()
-            .build();
+        self.slot("calendar").set_child(Some(&calendar));
         self.calendar_accounts = Some(accounts);
-        self.cloud = Some(cloud);
+        self.calendar_switch = Some(calendar_switch);
+        self.bind_footer_switches();
+    }
+
+    /// Settings → Contacts (#408). Its first switch is Settings → Sidebar
+    /// → Footer's Contacts one too.
+    pub(super) fn ensure_contacts(&mut self) {
+        if self.contacts.is_some() {
+            return;
+        }
+        let (Some(view), Some(init)) = (self.view_sender.as_ref(), self.init.as_ref()) else {
+            return;
+        };
         let contacts = crate::ui::contact_sources::ContactSources::builder()
             .launch(crate::ui::contact_sources::ContactSourcesInit {
                 search_open: init.contacts_search_open,
@@ -75,35 +108,74 @@ impl Preferences {
                 duck_addresses: init.duck_addresses,
                 enabled: init.contacts_enabled,
             })
-            .forward(sender.input_sender(), PrefInput::Contacts);
-        widgets.contacts_slot.set_child(Some(contacts.widget()));
+            .forward(view.inner.input_sender(), PrefInput::Contacts);
+        self.slot("contacts").set_child(Some(contacts.widget()));
         self.contacts = Some(contacts);
-        // Settings → Sidebar → Footer has Contacts' switch too, one with
-        // Settings → Contacts' own, which tells the app.
-        if let Some(c) = &self.contacts {
-            c.state()
-                .get()
-                .model
-                .enabled_row()
-                .bind_property("active", &widgets.sidebar.show_contacts_row, "active")
+        self.bind_footer_switches();
+    }
+
+    /// Settings → Sidebar → Footer has the Calendars and Contacts pages'
+    /// switches too: the two of each are one, and the pages' own tell the
+    /// app. Bound once both ends are built.
+    pub(super) fn bind_footer_switches(&mut self) {
+        let Some(sidebar) = &self.sidebar else { return };
+        if let Some(switch) = self.calendar_switch.take() {
+            switch
+                .bind_property("active", &sidebar.show_calendar_row, "active")
                 .bidirectional()
                 .sync_create()
                 .build();
         }
-        // Once Contacts and Calendars are built: Settings → Accounts lists
-        // their accounts under the mail ones.
-        self.accounts_slot = Some(widgets.accounts_slot.clone());
-        self.host_account_groups(&init.accounts_panel);
+        if !self.contacts_bound {
+            if let Some(c) = &self.contacts {
+                self.contacts_bound = true;
+                c.state()
+                    .get()
+                    .model
+                    .enabled_row()
+                    .bind_property("active", &sidebar.show_contacts_row, "active")
+                    .bidirectional()
+                    .sync_create()
+                    .build();
+            }
+        }
+    }
+
+    /// The accounts panel: asked of the app the first time an account page
+    /// is shown, and put in its slot when it comes (`host_account_groups`).
+    pub(super) fn ensure_accounts(&mut self, page: &str, sender: &ComponentSender<Self>) {
+        // Settings → Accounts lists the Contacts and Calendars accounts
+        // under the mail ones.
+        self.ensure_contacts();
+        self.ensure_calendar();
+        match &self.accounts_sender {
+            Some(accounts) => {
+                let _ = accounts.send(crate::ui::accounts::AccountsInput::ShowPage(
+                    page.to_string(),
+                ));
+            }
+            None => {
+                let first = self.pending_accounts_page.is_none();
+                self.pending_accounts_page = Some(page.to_string());
+                if first {
+                    let _ = sender.output(PrefOutput::WantAccountsPanel);
+                }
+            }
+        }
+    }
+
+    /// The stack's empty slot for a hosted page.
+    fn slot(&self, name: &str) -> adw::Bin {
+        self.panels_stack
+            .as_ref()
+            .and_then(|s| s.child_by_name(name))
+            .and_downcast::<adw::Bin>()
+            .unwrap_or_default()
     }
 
     /// The category sidebar (#141): a heading per section, a row per
-    /// category; then the narrow-window breakpoint and the chip editors.
-    pub(super) fn init_side_list_and_editors(
-        &mut self,
-        widgets: &PreferencesWidgets,
-        sender: &ComponentSender<Self>,
-        root: &adw::Window,
-    ) {
+    /// category; then the narrow-window breakpoint.
+    pub(super) fn init_side_list(&mut self, widgets: &PreferencesWidgets, root: &adw::Window) {
         for (section, pages) in SIDE_PAGES {
             let heading = gtk::ListBoxRow::new();
             heading.set_selectable(false);
@@ -136,36 +208,20 @@ impl Preferences {
         narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
         // One pane, the categories' header is the window's own: it carries
         // the close button the content's header has beside it (#728).
-        narrow.add_setter(&widgets.side_header, "show-end-title-buttons", Some(&true.to_value()));
-        root.add_breakpoint(narrow);
-        self.panels_stack = Some(widgets.panels_stack.clone());
-        self.accounts_slot = Some(widgets.accounts_slot.clone());
-        self.toolbar_editor = Some(ToolbarEditor::build(
-            &widgets.appearance.toolbar_editor_box,
-            sender,
-        ));
-        let editor_box = &widgets.appearance.toolbar_editor_box;
-        editor_box.reorder_child_after(
-            &widgets.appearance.toolbar_fold_list,
-            editor_box.last_child().as_ref(),
+        narrow.add_setter(
+            &widgets.side_header,
+            "show-end-title-buttons",
+            Some(&true.to_value()),
         );
-        // The toolbar editor's zones want a row of seven chips: the page's
-        // column is 40px wider than the stock preferences clamp allows.
-        widen_page(widgets.appearance_page.upcast_ref(), 640);
-        self.rebuild_toolbar_chips();
-        self.column_editor = Some(ColumnEditor::build(&widgets.list.column_editor_box, sender));
-        self.columns_group = Some(widgets.list.columns_group.clone().upcast());
-        self.rebuild_column_chips();
-        self.hover_editor = Some(HoverEditor::build(&widgets.list.hover_editor_box, sender));
-        self.rebuild_hover_chips();
+        root.add_breakpoint(narrow);
     }
 
-    /// The search, the close key, the first page shown, and the other pages
-    /// detached until the first paint.
+    /// The search, the close key, and the first page shown: the only one
+    /// built until another is asked for.
     pub(super) fn init_search_and_first_page(
         &mut self,
         widgets: &PreferencesWidgets,
-        init: &PrefInit,
+        init: PrefInit,
         sender: &ComponentSender<Self>,
         root: &adw::Window,
     ) {
@@ -207,43 +263,27 @@ impl Preferences {
         }
         self.content_page = Some(widgets.content_page.clone());
         self.split = Some(widgets.split.clone());
+        self.host_header = Some(widgets.host_header.clone());
         let first = init
             .start_page
-            .as_deref()
+            .clone()
             .filter(|id| side_page(id).is_some())
-            .unwrap_or(if init.start_on_accounts {
-                "accounts"
-            } else {
-                "general"
-            });
-        self.select_row(first);
-        // Every page but the one shown leaves the stack until after the
-        // first paint: laid out and styled together, the pages' hundreds of
-        // rows were most of the wait for the window to appear.
-        {
-            let stack = &widgets.panels_stack;
-            let shown = stack.visible_child_name().map(|n| n.to_string());
-            let pages = stack.pages();
-            let mut deferred = Vec::new();
-            for i in 0..pages.n_items() {
-                let Some(page) = pages.item(i).and_downcast::<gtk::StackPage>() else {
-                    continue;
-                };
-                let name = page.name().map(|n| n.to_string()).unwrap_or_default();
-                if Some(&name) != shown.as_ref() {
-                    deferred.push((name, page.child()));
+            .unwrap_or_else(|| {
+                if init.start_on_accounts {
+                    "accounts"
+                } else {
+                    "general"
                 }
-            }
-            for (_, child) in &deferred {
-                stack.remove(child);
-            }
-            *self.deferred_pages.borrow_mut() = deferred;
-            let s = sender.clone();
-            gtk::glib::idle_add_local_full(gtk::glib::Priority::LOW, move || {
-                s.input(PrefInput::MountPages);
-                gtk::glib::ControlFlow::Break
+                .to_string()
             });
+        let panel = init.accounts_panel.clone();
+        self.init = Some(Box::new(init));
+        if let Some(panel) = panel {
+            self.ensure_contacts();
+            self.ensure_calendar();
+            self.host_account_groups(&panel);
         }
-        self.host_header = Some(widgets.host_header.clone());
+        self.select_row(&first);
+        self.show_page(&first, sender);
     }
 }

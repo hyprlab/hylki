@@ -1,4 +1,5 @@
-//! Filling the reading, files and composing rows when the window is built.
+//! Filling the conversations, reading and composing pages' rows when
+//! they are first built (see `lazy`).
 
 use super::choices::{
     compose_format_index, fold_messages_index, read_mark_index, reader_default_index,
@@ -8,296 +9,187 @@ use super::rows::no_truncate;
 use super::*;
 
 impl Preferences {
-    /// Settings → Conversations and Reading, and Printing.
-    pub(super) fn init_conversation_and_reading_rows(
-        &self,
-        widgets: &PreferencesWidgets,
-        init: &PrefInit,
-    ) {
-        no_truncate(&widgets.reading.read_mark_row);
-        widgets
-            .reading
-            .read_mark_row
-            .set_selected(read_mark_index(init.read_mark));
-        widgets
-            .conversations
-            .threading_row
-            .set_active(init.threading);
-        widgets
-            .conversations
-            .threads_expanded_row
-            .set_active(init.threads_expanded);
-        widgets
-            .conversations
-            .thread_newest_first_row
+    /// Settings → Conversations.
+    pub(super) fn init_conversations_page(&mut self, p: &ConversationsPage, init: &PrefInit) {
+        p.threading_row.set_active(init.threading);
+        p.threads_expanded_row.set_active(init.threads_expanded);
+        p.thread_newest_first_row
             .set_active(init.thread_newest_first);
-        widgets
-            .conversations
-            .fold_messages_row
-            .set_model(Some(&gtk::StringList::new(&[
-                &i18n("Never"),
-                &i18n("Messages already read"),
-                &i18n("All but the newest"),
-            ])));
-        no_truncate(&widgets.conversations.fold_messages_row);
-        widgets
-            .conversations
-            .fold_messages_row
+        p.fold_messages_row.set_model(Some(&gtk::StringList::new(&[
+            &i18n("Never"),
+            &i18n("Messages already read"),
+            &i18n("All but the newest"),
+        ])));
+        no_truncate(&p.fold_messages_row);
+        p.fold_messages_row
             .set_selected(fold_messages_index(init.fold_messages));
-        widgets
-            .reading
-            .always_show_recipients_row
+        p.card_attachments_row.set_active(init.card_attachments);
+        p.attachment_drawer_row.set_active(init.attachment_drawer);
+        p.thread_expansion_row.set_active(init.thread_expansion);
+        p.thread_row_newest_row.set_active(init.thread_row_newest);
+        p.confirm_thread_delete_row
+            .set_active(init.confirm_thread_delete);
+        p.reply_position_row.set_model(Some(&gtk::StringList::new(&[
+            &i18n("Above the messages"),
+            &i18n("Below the messages"),
+            &i18n("Follows the reading order"),
+        ])));
+        no_truncate(&p.reply_position_row);
+        p.reply_position_row
+            .set_selected(reply_position_index(init.reply_position));
+    }
+
+    /// Settings → Reading: the reader, its fonts and colors, and Printing.
+    pub(super) fn init_reading_page(&mut self, p: &ReadingPage, init: &PrefInit) {
+        no_truncate(&p.message_theme_row);
+        p.read_mark_row.set_model(Some(&gtk::StringList::new(&[
+            i18n("When displayed").as_str(),
+            i18n("After two seconds").as_str(),
+            i18n("Manually").as_str(),
+        ])));
+        no_truncate(&p.read_mark_row);
+        p.read_mark_row
+            .set_selected(read_mark_index(init.read_mark));
+        p.always_show_recipients_row
             .set_active(init.always_show_recipients);
-        widgets.reading.pgp_labels_row.set_active(init.pgp_labels);
-        widgets.reading.fit_wide_row.set_active(init.fit_wide_mail);
-        let find_place = &widgets.reading.find_place_row;
+        p.pgp_labels_row.set_active(init.pgp_labels);
+        p.fit_wide_row.set_active(init.fit_wide_mail);
+        let find_place = &p.find_place_row;
         find_place.set_model(Some(&gtk::StringList::new(&[
             &i18n("Top of the message"),
             &i18n("Bottom of the message"),
         ])));
         find_place.set_selected(u32::from(init.reader_find_bottom));
         no_truncate(find_place);
-        widgets
-            .reading
-            .print_page_numbers_row
+        p.print_page_numbers_row
             .set_active(init.print_options.page_numbers);
-        widgets
-            .reading
-            .print_date_row
-            .set_active(init.print_options.date);
-        widgets
-            .reading
-            .print_punch_margin_row
+        p.print_date_row.set_active(init.print_options.date);
+        p.print_punch_margin_row
             .set_active(init.print_options.punch_margin);
-        widgets
-            .reading
-            .single_message_card_row
+        p.single_message_card_row
             .set_active(init.single_message_card);
-        widgets
-            .reading
-            .reader_switch_row
-            .set_active(init.reader_switch);
-        widgets
-            .reading
-            .theme_switch_row
-            .set_active(init.theme_switch);
-        widgets
-            .reading
-            .account_chip_row
-            .set_active(init.account_chip);
-        widgets
-            .appearance
-            .desktop_icons_row
-            .set_active(init.desktop_icons);
-        widgets
-            .appearance
-            .toolbar_fold_row
-            .set_active(init.toolbar_fold_right);
-        widgets
-            .reading
-            .reader_default_row
-            .set_model(Some(&gtk::StringList::new(&[
-                &i18n("Remember the last choice"),
-                &i18n("Reader View on"),
-                &i18n("Reader View off"),
-            ])));
-        no_truncate(&widgets.reading.reader_default_row);
-        widgets
-            .reading
-            .reader_default_row
+        p.reader_switch_row.set_active(init.reader_switch);
+        p.theme_switch_row.set_active(init.theme_switch);
+        p.account_chip_row.set_active(init.account_chip);
+        p.reader_default_row.set_model(Some(&gtk::StringList::new(&[
+            &i18n("Remember the last choice"),
+            &i18n("Reader View on"),
+            &i18n("Reader View off"),
+        ])));
+        no_truncate(&p.reader_default_row);
+        p.reader_default_row
             .set_selected(reader_default_index(init.reader_default));
         let zoom_labels: Vec<String> = crate::config::READER_ZOOM_STEPS
             .iter()
             .map(|z| format!("{z}%"))
             .collect();
         let zoom_labels: Vec<&str> = zoom_labels.iter().map(String::as_str).collect();
-        widgets
-            .reading
-            .reader_zoom_row
+        p.reader_zoom_row
             .set_model(Some(&gtk::StringList::new(&zoom_labels)));
-        no_truncate(&widgets.reading.reader_zoom_row);
-        widgets.reading.reader_zoom_row.set_selected(
+        no_truncate(&p.reader_zoom_row);
+        p.reader_zoom_row.set_selected(
             crate::config::READER_ZOOM_STEPS
                 .iter()
                 .position(|&z| z == init.reader_zoom)
                 .unwrap_or(5) as u32,
         );
-        widgets
-            .conversations
-            .card_attachments_row
-            .set_active(init.card_attachments);
-        widgets
-            .conversations
-            .attachment_drawer_row
-            .set_active(init.attachment_drawer);
-        widgets
-            .reading
-            .previewer_pictures_row
-            .set_active(init.previewer_pictures);
+        p.previewer_pictures_row.set_active(init.previewer_pictures);
         if !crate::desktop::previewer::available() {
-            let row = &widgets.reading.previewer_pictures_row;
+            let row = &p.previewer_pictures_row;
             row.set_sensitive(false);
             row.set_subtitle(&i18n("Needs Sushi, the GNOME file previewer."));
         }
-        widgets
-            .conversations
-            .thread_expansion_row
-            .set_active(init.thread_expansion);
-        widgets
-            .conversations
-            .thread_row_newest_row
-            .set_active(init.thread_row_newest);
-        widgets
-            .conversations
-            .confirm_thread_delete_row
-            .set_active(init.confirm_thread_delete);
-        widgets
-            .list
-            .swipe_enabled_row
-            .set_active(init.swipe_enabled);
-        widgets
-            .list
-            .swipe_reversed_row
-            .set_active(init.swipe_reversed);
-        widgets
-            .list
-            .hover_actions_row
-            .set_active(init.hover_actions);
-        widgets
-            .composing
-            .compose_inline_row
-            .set_active(init.compose_inline);
-        widgets
-            .composing
-            .compose_window_above_row
-            .set_active(init.compose_window_above);
-        widgets
-            .composing
-            .reply_inline_row
-            .set_active(init.reply_inline);
-        widgets
-            .composing
-            .reply_fields_row
-            .set_active(init.reply_fields);
-    }
 
-    /// Settings → System → Files and Links.
-    pub(super) fn init_files_and_links_rows(
-        &mut self,
-        widgets: &PreferencesWidgets,
-        init: &PrefInit,
-        sender: &ComponentSender<Self>,
-    ) {
-        widgets
-            .system
-            .files_action_row
-            .set_model(Some(&gtk::StringList::new(&[
-                i18n("Ask each time").as_str(),
-                i18n("A new message").as_str(),
-                i18n("A draft you pick").as_str(),
-                i18n("A reply to a message you pick").as_str(),
-            ])));
-        no_truncate(&widgets.system.files_action_row);
-        widgets
-            .system
-            .files_action_row
-            .set_selected(files_action_index(init.files.action));
-        widgets
-            .system
-            .files_large_row
-            .set_model(Some(&gtk::StringList::new(&[
-                i18n("Ask each time").as_str(),
-                i18n("Attach them anyway").as_str(),
-                i18n("Upload to cloud storage and link them").as_str(),
-            ])));
-        no_truncate(&widgets.system.files_large_row);
-        widgets
-            .system
-            .files_large_row
-            .set_selected(files_large_index(init.files.large));
-        widgets
-            .system
-            .files_limit_row
-            .set_value(init.files.limit_mb as f64);
-        self.files_rows = Some((
-            widgets.system.files_action_row.clone(),
-            widgets.system.files_large_row.clone(),
-            widgets.system.files_limit_row.clone(),
-        ));
-        // The links combo: the desktop's own default, the chooser, then every
-        // browser this process can launch.
+        let theme_labels_owned: Vec<String> = MESSAGE_THEMES.iter().map(|(l, _)| i18n(l)).collect();
+        let theme_labels: Vec<&str> = theme_labels_owned.iter().map(String::as_str).collect();
+        p.message_theme_row
+            .set_model(Some(&gtk::StringList::new(&theme_labels)));
+        let theme_sel = MESSAGE_THEMES
+            .iter()
+            .position(|(_, t)| *t == init.message_theme)
+            .unwrap_or(0);
+        p.message_theme_row.set_selected(theme_sel as u32);
+        // The reader's font override (#56): the button shows the chosen font,
+        // or the interface font when none was chosen yet (so what it shows is
+        // what the reader will use); the row only responds while the switch
+        // is on.
         {
-            let mut labels: Vec<String> = vec![i18n("System default"), i18n("Ask each time")];
-            labels.extend(self.browsers.iter().map(|b| b.name.clone()));
-            let refs: Vec<&str> = labels.iter().map(String::as_str).collect();
-            widgets
-                .system
-                .link_browser_row
-                .set_model(Some(&gtk::StringList::new(&refs)));
-            no_truncate(&widgets.system.link_browser_row);
-            widgets
-                .system
-                .link_browser_row
-                .set_selected(link_browser_index(&self.browsers, &init.link_browser));
-            widen_combo_value(&widgets.system.link_browser_row, 50);
-            let s = sender.clone();
-            widgets
-                .system
-                .link_browser_row
-                .connect_selected_notify(move |row| {
-                    s.input(PrefInput::ChangeLinkBrowser(row.selected()));
-                });
+            let desc = if init.reader_font.trim().is_empty() {
+                gtk::Settings::default()
+                    .and_then(|s| s.gtk_font_name())
+                    .map(|f| f.to_string())
+                    .unwrap_or_else(|| "Cantarell 11".to_string())
+            } else {
+                init.reader_font.clone()
+            };
+            p.reader_font_button
+                .set_font_desc(&gtk::pango::FontDescription::from_string(&desc));
+            p.reader_font_row.set_sensitive(init.override_fonts);
+            let font_row = p.reader_font_row.clone();
+            p.override_fonts_row.connect_active_notify(move |row| {
+                font_row.set_sensitive(row.is_active());
+            });
         }
+        p.override_fonts_row.set_active(init.override_fonts);
+        p.override_colors_row.set_active(init.override_colors);
+        // Plain-text messages in monospace (#181): the font button shows
+        // the desktop's monospace font until another is chosen.
+        {
+            let desc = if init.plain_font.trim().is_empty() {
+                crate::desktop::session::monospace_font()
+            } else {
+                init.plain_font.clone()
+            };
+            p.plain_font_button
+                .set_font_desc(&gtk::pango::FontDescription::from_string(&desc));
+            p.plain_font_row.set_sensitive(init.plain_monospace);
+            let font_row = p.plain_font_row.clone();
+            p.plain_mono_row.connect_active_notify(move |row| {
+                font_row.set_sensitive(row.is_active());
+            });
+        }
+        p.plain_mono_row.set_active(init.plain_monospace);
     }
 
     /// Settings → Composing, spelling included.
-    pub(super) fn init_composing_rows(
+    pub(super) fn init_composing_page(
         &mut self,
-        widgets: &PreferencesWidgets,
+        p: &ComposingPage,
         init: &PrefInit,
         sender: &ComponentSender<Self>,
     ) {
-        self.default_from_row = Some(widgets.composing.default_from_row.clone());
+        p.request_receipts_row.set_active(init.request_receipts);
+        no_truncate(&p.returned_receipts_row);
+        p.returned_receipts_row
+            .set_selected(super::choices::returned_receipts_index(
+                init.returned_receipts,
+            ));
+        p.compose_inline_row.set_active(init.compose_inline);
+        p.compose_window_above_row
+            .set_active(init.compose_window_above);
+        p.reply_inline_row.set_active(init.reply_inline);
+        p.reply_fields_row.set_active(init.reply_fields);
+        self.default_from_row = Some(p.default_from_row.clone());
         self.fill_default_from_row();
-        middle_ellipsize(&widgets.composing.default_from_row);
-        widgets
-            .composing
-            .paste_plain_row
-            .set_active(init.paste_plain);
-        widgets
-            .composing
-            .return_paragraph_row
-            .set_active(init.return_paragraph);
+        middle_ellipsize(&p.default_from_row);
+        p.paste_plain_row.set_active(init.paste_plain);
+        p.return_paragraph_row.set_active(init.return_paragraph);
         // "Always collapsed" in full, not ellipsized beside the description.
-        widgets
-            .composing
-            .toolbar_row
+        p.toolbar_row
             .set_factory(Some(&crate::ui::accounts::non_ellipsizing_factory()));
-        widgets
-            .composing
-            .toolbar_row
-            .set_selected(u32::from(init.toolbar_expanded));
-        widgets
-            .composing
-            .compose_format_row
-            .set_model(Some(&gtk::StringList::new(&[
-                &i18n("Rich text"),
-                &i18n("Markdown"),
-                &i18n("HTML source"),
-                &i18n("Plain text"),
-            ])));
-        no_truncate(&widgets.composing.compose_format_row);
-        widgets
-            .composing
-            .compose_format_row
+        p.toolbar_row.set_selected(u32::from(init.toolbar_expanded));
+        p.compose_format_row.set_model(Some(&gtk::StringList::new(&[
+            &i18n("Rich text"),
+            &i18n("Markdown"),
+            &i18n("HTML source"),
+            &i18n("Plain text"),
+        ])));
+        no_truncate(&p.compose_format_row);
+        p.compose_format_row
             .set_selected(compose_format_index(init.compose_format));
-        compose_font_setup(
-            &widgets.composing.compose_font_row,
-            &init.compose_font,
-            sender.clone(),
-        );
+        compose_font_setup(&p.compose_font_row, &init.compose_font, sender.clone());
         {
-            let row = &widgets.composing.compose_size_row;
+            let row = &p.compose_size_row;
             let sizes = crate::ui::rich_editor::SIZES;
             let names: Vec<String> = std::iter::once(i18n("Default"))
                 .chain(sizes.iter().map(|pt| pt.to_string()))
@@ -323,7 +215,7 @@ impl Preferences {
         }
         {
             // "Same as reading pane zoom" first: 0, the reader's default zoom.
-            let row = &widgets.composing.compose_zoom_row;
+            let row = &p.compose_zoom_row;
             let steps = crate::config::READER_ZOOM_STEPS;
             let names: Vec<String> = std::iter::once(i18n("Same as reading pane zoom"))
                 .chain(steps.iter().map(|z| format!("{z}%")))
@@ -350,7 +242,7 @@ impl Preferences {
         }
         {
             // The reader's Message appearance choices, for the editor (#746).
-            let row = &widgets.composing.composer_theme_row;
+            let row = &p.composer_theme_row;
             let names: Vec<String> = MESSAGE_THEMES.iter().map(|(l, _)| i18n(l)).collect();
             row.set_model(Some(&gtk::StringList::new(
                 &names.iter().map(String::as_str).collect::<Vec<_>>(),
@@ -370,43 +262,22 @@ impl Preferences {
                 let _ = sender.output(PrefOutput::SetComposerTheme(theme));
             });
         }
-        widgets
-            .composing
-            .follow_plain_row
-            .set_active(init.follow_plain);
-        widgets
-            .composing
-            .ask_plain_switch_row
-            .set_active(init.ask_plain_switch);
-        widgets
-            .composing
-            .signature_position_row
+        p.follow_plain_row.set_active(init.follow_plain);
+        p.ask_plain_switch_row.set_active(init.ask_plain_switch);
+        p.signature_position_row
             .set_model(Some(&gtk::StringList::new(&[
                 &i18n("Above the quoted message"),
                 &i18n("Below the quoted message"),
             ])));
-        no_truncate(&widgets.composing.signature_position_row);
-        widgets
-            .composing
-            .signature_position_row
+        no_truncate(&p.signature_position_row);
+        p.signature_position_row
             .set_selected(signature_position_index(init.signature_position));
-        widgets
-            .composing
-            .signature_dashes_row
-            .set_active(init.signature_dashes);
-        widgets.composing.fold_quote_row.set_active(init.fold_quote);
-        widgets
-            .composing
-            .discard_notice_row
-            .set_active(init.discard_notice);
-        widgets
-            .composing
-            .ask_empty_subject_row
-            .set_active(init.ask_empty_subject);
-        widgets.composing.set_reply_header(&init.reply_header);
-        widgets
-            .composing
-            .set_attachment_keywords(&init.attachment_keywords);
+        p.signature_dashes_row.set_active(init.signature_dashes);
+        p.fold_quote_row.set_active(init.fold_quote);
+        p.discard_notice_row.set_active(init.discard_notice);
+        p.ask_empty_subject_row.set_active(init.ask_empty_subject);
+        p.set_reply_header(&init.reply_header);
+        p.set_attachment_keywords(&init.attachment_keywords);
         let undo_labels: Vec<String> = crate::config::UNDO_SEND_CHOICES
             .iter()
             .map(|&secs| match secs {
@@ -415,46 +286,28 @@ impl Preferences {
             })
             .collect();
         let undo_labels: Vec<&str> = undo_labels.iter().map(String::as_str).collect();
-        widgets
-            .composing
-            .undo_send_row
+        p.undo_send_row
             .set_model(Some(&gtk::StringList::new(&undo_labels)));
-        no_truncate(&widgets.composing.undo_send_row);
+        no_truncate(&p.undo_send_row);
         // A delay set by hand in the file shows as the nearest one offered.
         let nearest = crate::config::UNDO_SEND_CHOICES
             .iter()
             .enumerate()
             .min_by_key(|(_, &secs)| secs.abs_diff(init.undo_send_secs))
             .map_or(0, |(i, _)| i as u32);
-        widgets.composing.undo_send_row.set_selected(nearest);
-        widgets
-            .conversations
-            .reply_position_row
-            .set_model(Some(&gtk::StringList::new(&[
-                &i18n("Above the messages"),
-                &i18n("Below the messages"),
-                &i18n("Follows the reading order"),
-            ])));
-        no_truncate(&widgets.conversations.reply_position_row);
-        widgets
-            .conversations
-            .reply_position_row
-            .set_selected(reply_position_index(init.reply_position));
-        widgets.composing.spellcheck_row.set_active(init.spellcheck);
+        p.undo_send_row.set_selected(nearest);
+        p.spellcheck_row.set_active(init.spellcheck);
         // The language switches offer exactly what checking can use: the
         // installed dictionaries, behind a "System language" default. Typed
         // codes are gone — a language nobody has a dictionary for silently
         // checks nothing, so only real options are offered (#114). Any
         // number of them can be on at once (#365).
         {
-            let rows = SpellLangRows::new(
-                widgets.composing.spell_lang_row.clone(),
-                init.spellcheck_langs.clone(),
-            );
+            let rows = SpellLangRows::new(p.spell_lang_row.clone(), init.spellcheck_langs.clone());
             self.spell_langs = Some(rows.clone());
             // Listing the installed dictionaries reads several directories;
             // done a moment after the window is up, not before it.
-            let spelling_group = widgets.composing.spelling_group.clone();
+            let spelling_group = p.spelling_group.clone();
             let sender = sender.clone();
             gtk::glib::idle_add_local_full(gtk::glib::Priority::LOW, move || {
                 let dicts = crate::desktop::spell::installed_dictionaries();
@@ -506,7 +359,7 @@ impl Preferences {
         {
             // The learned-words list manages itself entirely in widget-land:
             // the rows call the spell module directly and rebuild in place.
-            let exp = widgets.composing.spell_words_row.clone();
+            let exp = p.spell_words_row.clone();
             let add = adw::EntryRow::builder().title(i18n("Add a word")).build();
             add.set_show_apply_button(true);
             {

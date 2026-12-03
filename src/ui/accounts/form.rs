@@ -721,7 +721,9 @@ pub(super) fn form_protocol(widgets: &AccountsWindowWidgets) -> Protocol {
 pub(super) fn apply_protocol(widgets: &AccountsWindowWidgets) {
     let jmap = form_protocol(widgets) == Protocol::Jmap;
     // Only where the servers are shown at all (OAuth providers hide them).
-    let servers_shown = widgets.form.host_row.is_visible();
+    // The rows' own flags: Settings hides the whole panel while another
+    // page is shown.
+    let servers_shown = widgets.form.host_row.get_visible();
     widgets.form.smtp_row.set_visible(servers_shown && !jmap);
     widgets
         .form
@@ -730,15 +732,15 @@ pub(super) fn apply_protocol(widgets: &AccountsWindowWidgets) {
     widgets
         .form
         .smtp_separate_row
-        .set_visible(widgets.form.protocol_row.is_visible() && !jmap);
+        .set_visible(widgets.form.protocol_row.get_visible() && !jmap);
     // JMAP runs over a different TLS stack (rustls), which offers no such waiver.
     widgets
         .form
         .tls_mismatch_row
-        .set_visible(widgets.form.protocol_row.is_visible() && !jmap);
+        .set_visible(widgets.form.protocol_row.get_visible() && !jmap);
     // A token stands in for the username and password (#356); the rows
     // only change where the password is asked for at all.
-    let password_shown = widgets.form.pass_row.is_visible();
+    let password_shown = widgets.form.pass_row.get_visible();
     widgets
         .form
         .jmap_token_row

@@ -228,8 +228,9 @@ pub(crate) struct PrefInit {
     /// The chosen app icon (an `app_icon::catalog` id).
     pub(crate) app_icon: String,
     /// The accounts panel (built by the AccountsWindow component), shown
-    /// behind the window's "Accounts" tab.
-    pub(crate) accounts_panel: gtk::Widget,
+    /// behind the window's "Accounts" tab. `None` until an account page
+    /// is first asked for (`PrefOutput::WantAccountsPanel`).
+    pub(crate) accounts_panel: Option<gtk::Widget>,
     /// Open showing the Accounts tab instead of Preferences.
     pub(crate) start_on_accounts: bool,
     /// The category to open on, when the app remembers one from earlier
@@ -238,7 +239,7 @@ pub(crate) struct PrefInit {
     /// The persisted "this window opens to" choice (true = Accounts).
     pub(crate) settings_open_accounts: bool,
     /// The accounts component's inbox, for the sidebar to pick its pages.
-    pub(crate) accounts_sender: relm4::Sender<crate::ui::accounts::AccountsInput>,
+    pub(crate) accounts_sender: Option<relm4::Sender<crate::ui::accounts::AccountsInput>>,
     /// (name, address) per account and alias, for the OpenPGP page's
     /// key generator.
     pub(crate) identities: Vec<(String, String)>,
@@ -422,9 +423,6 @@ pub(crate) enum PrefInput {
     ChangeSettingsOpen(u32),
     /// Switch the window to the Accounts panel (true) or Preferences (false).
     ShowAccounts(bool),
-    /// Put the deferred pages back into the stack (scheduled after the
-    /// first paint).
-    MountPages,
     /// The settings search (#260): the text typed, and a result picked.
     Search(String),
     SearchPick(usize),
@@ -479,6 +477,9 @@ pub(crate) enum PrefOutput {
     ContactSourcesChanged,
     /// A category was shown, so the app can reopen the window on it.
     PageShown(String),
+    /// An account page is to be shown and there is no accounts panel yet:
+    /// the app builds one and hands it in with `SetAccountsPanel`.
+    WantAccountsPanel,
     SetAutoRemoteContent(bool),
     SetRemoteAhead(bool),
     SetCleanLinks(bool),
