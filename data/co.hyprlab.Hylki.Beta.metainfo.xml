@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.0.0-beta.3" date="2026-12-02" type="development">
+      <description>
+        <p>The account rail has a Settings gear, the list's header has New Message while the sidebar is folded, and the composer has a default light or dark appearance. Verification codes are notified with notifications off. Fixes a crash when the list changed under date headings, and Settings opens faster.</p>
+      </description>
+    </release>
     <release version="2.0.0-beta.2" date="2026-12-01" type="development">
       <description>
         <p>The sidebar slides out when the pointer rests on its button, Focus Mode keeps the sidebar's layout, and the account rail's circles have the account menu. POP3 accounts have Trash, Archive and Junk folders. Calendar search finds every event, and an idle Hylki no longer rewrites its cache.</p>

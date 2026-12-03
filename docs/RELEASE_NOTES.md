@@ -2,6 +2,29 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.0.0-beta.3
+
+### New features:
+
+- A Settings gear at the foot of the account rail
+- New Message in the list's header while the sidebar is folded
+- A default light or dark appearance for the composer - (#746)
+- Verification codes notified with desktop notifications off
+- The calendar's loading spinner names what it is reading
+
+### Fixes:
+
+- Hylki closing when the list changed under date headings - (#449)
+- Empty Trash counting more mail than the sidebar showed - (#676)
+- a JMAP server's identities missing from Settings - (#742)
+- Settings taking up to half a second to open
+- the list's sort and filter button standing off the pane's edge
+
+### Translations:
+
+- German by @samuel-edlmeier - (#745)
+- French by @frenchy82 - (#743)
+
 ## What's new in 2.0.0-beta.2
 
 ### New features:

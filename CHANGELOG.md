@@ -1,5 +1,65 @@
 # Changelog
 
+## 2.0.0-beta.3 — 2026-12-02
+
+- **New: Settings in the account rail.** A gear at the foot of the
+  strip, under a rule of its own, opens Settings, as **Main Menu →
+  Settings** does.
+
+- **New: New Message in the list's header while the sidebar is folded.**
+  A **+** after the sort and filter button starts a new message, as the
+  sidebar's New Message does. It is not there while the sidebar is open.
+
+- **New: Settings → Composing → Composer appearance** (#746): Light, Dark
+  or System, the default, for the text of a new message on screen. It sets
+  where the composer's Light / Dark Mode switch starts, and changing it
+  redraws open composers too. The message sent is not affected.
+
+- **New: verification codes are notified with desktop notifications off.**
+  **Settings → General → Verification Codes → Always notify about codes**,
+  on by default, posts a notification for new mail with a code, with **Copy
+  Code** and no sound, while **Desktop notifications** keeps every other one
+  away. A code that is only in the body is notified once the body is in, up
+  to 15 minutes after the mail arrived.
+
+- **New: the calendar's loading spinner says what it is reading.** Its
+  tooltip names the calendars still loading, or the calendar list.
+
+- **Fixed: Hylki closed when the message list changed under date headings**
+  (#449, reported by 3v1n0). Switching to a folder or All Inboxes, or a
+  rebuild after new mail, could change which heading the rows on screen
+  sat under without telling GTK until the list's length changed, and GTK
+  4.22 aborted when it walked a heading that was no longer there. The
+  list now tells GTK of each change in the order it makes them. GTK 4.24
+  did not abort.
+
+- **Fixed: Empty Trash counted more mail than the sidebar showed** (#676,
+  reported by DarkStarCrashes123). Mail moved to Trash or Junk was taken
+  off its old folder's total at once but added to the new folder's only
+  when the server next counted it, so Trash could read 90 while Empty
+  Trash, counting on the server, said 96. A move now adds to its
+  destination's total as it is sent, Undo counts both folders again, and
+  the Empty question opens with the sidebar's number; the server's count,
+  when it arrives, sets both.
+
+- **Fixed: a JMAP server's own identities were missing from Settings**
+  (#742, reported by Michael-Zebratrix). OpenPGP's **Generate** and
+  **Settings → Composing → Send new messages from** listed only accounts
+  and their aliases; they now list the server's identities too, and follow
+  account changes made while Settings is open.
+
+- **Fixed: Settings took up to half a second to open**, and Hylki paused
+  for about 300ms soon after launch to build it ahead of time. Each page of
+  Settings is now built the first time it is shown.
+
+- **Fixed: the list's sort and filter button stood off the pane's edge.**
+  The hidden Focus Mode button still took a gap beside it; the button now
+  sits as far from the edge as the sidebar button does from the other.
+
+- **Translations:** German (PR #745 by Samuel Edlmeier), 2821 of 2822
+  strings translated. French (PR #743 by frenchy82), 2817 of 2819 strings
+  translated.
+
 ## 2.0.0-beta.2 — 2026-12-01
 
 - **New: the sidebar slides out from its button.** Resting the pointer on
