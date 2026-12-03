@@ -128,6 +128,12 @@
   the Empty question opens with the sidebar's number; the server's count,
   when it arrives, sets both.
 
+- **Fixed: a JMAP server's own identities were missing from Settings**
+  (#742, reported by Michael-Zebratrix). OpenPGP's **Generate** and
+  **Settings → Composing → Send new messages from** listed only accounts
+  and their aliases; they now list the server's identities too, and follow
+  account changes made while Settings is open.
+
 - **Fixed: Hylki closed when the message list changed under date headings**
   (#449, reported by 3v1n0). Switching to a folder or All Inboxes, or a
   rebuild after new mail, could change which heading the rows on screen
@@ -233,6 +239,9 @@
 - **Changed: the calendar list has no More button on each calendar.** Its menu
   is on a right click, or a touch held on the calendar.
 
+- **New: the calendar's loading spinner says what it is reading.** Its
+  tooltip names the calendars still loading, or the calendar list.
+
 - **New: New Message in the list's header while the sidebar is folded.**
   A **+** after the sort and filter button starts a new message, as the
   sidebar's New Message does. It is not there while the sidebar is open.
@@ -249,6 +258,10 @@
 - **New: Settings in the account rail.** A gear at the foot of the
   strip, under a rule of its own, opens Settings, as **Main Menu →
   Settings** does.
+
+- **Fixed: Settings took up to half a second to open**, and Hylki paused
+  for about 300ms soon after launch to build it ahead of time. Each page of
+  Settings is now built the first time it is shown.
 
 - **Changed: the account rail names an item the moment the pointer is on
   it**, beside the strip, in place of a tooltip after a wait: an account's
