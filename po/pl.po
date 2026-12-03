@@ -5252,15 +5252,12 @@ msgid "Verification Code"
 msgstr "Powiadomienia"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Sprawdzanie połączenia…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Skopiowano"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Nie udało się otworzyć pliku"
 
 msgid "Command Palette"
 msgstr ""
@@ -10855,6 +10852,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Sprawdzanie połączenia…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

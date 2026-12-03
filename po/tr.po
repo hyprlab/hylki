@@ -4961,15 +4961,12 @@ msgid "Verification Code"
 msgstr "Bildirimler"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Bağlantı denetleniyor…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Kopyalandı"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Dosya açılamadı"
 
 msgid "Command Palette"
 msgstr "Komut Paleti"
@@ -10304,6 +10301,10 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Bağlantı denetleniyor…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

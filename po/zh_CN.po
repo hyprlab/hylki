@@ -4681,15 +4681,12 @@ msgid "Verification Code"
 msgstr "通知"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "正在检查连接…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "已复制"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "无法打开该文件"
 
 msgid "Command Palette"
 msgstr "命令面板"
@@ -9771,6 +9768,10 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "正在检查连接…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

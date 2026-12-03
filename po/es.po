@@ -5004,15 +5004,12 @@ msgid "Verification Code"
 msgstr "Notificaciones"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Comprobando la conexión…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Copiado"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "No se pudo abrir el archivo"
 
 msgid "Command Palette"
 msgstr "Paleta de comandos"
@@ -10460,6 +10457,10 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Comprobando la conexión…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

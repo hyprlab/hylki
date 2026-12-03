@@ -4976,15 +4976,12 @@ msgid "Verification Code"
 msgstr "Notifiche"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Verifica della connessione in corso…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Copiato"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Impossibile aprire il file"
 
 msgid "Command Palette"
 msgstr "Palette comandi"
@@ -10331,6 +10328,10 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Verifica della connessione in corso…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

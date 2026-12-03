@@ -5039,15 +5039,12 @@ msgid "Verification Code"
 msgstr "Ειδοποιήσεις"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Έλεγχος σύνδεσης…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Αντιγράφηκε"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
 msgid "Command Palette"
 msgstr "Παλέτα εντολών"
@@ -10530,6 +10527,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Έλεγχος σύνδεσης…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

@@ -4967,15 +4967,12 @@ msgid "Verification Code"
 msgstr "Meldingen"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "De verbinding controleren…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Gekopieerd"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Het bestand kon niet worden geopend"
 
 msgid "Command Palette"
 msgstr "Commandopalet"
@@ -10355,6 +10352,10 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "De verbinding controleren…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

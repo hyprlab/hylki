@@ -119,6 +119,10 @@
   away. A code that is only in the body is notified once the body is in, up
   to 15 minutes after the mail arrived.
 
+- **Changed: Copy Code in a notification says Code copied in a pill at the
+  top of the screen**, drawn as a toast, in place of a window in the middle
+  of it.
+
 - **New: POP3 accounts have folders** (PR #736 by lancelee25): Trash, Archive
   and Junk, and any folder made with New Folder, kept on this computer.
   Deleting a message on a POP3 account failed with "No Trash folder

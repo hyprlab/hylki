@@ -5031,15 +5031,12 @@ msgid "Verification Code"
 msgstr "Уведомления"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Проверка соединения…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Скопировано"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Не удалось открыть файл"
 
 msgid "Command Palette"
 msgstr "Палитра команд"
@@ -10463,6 +10460,10 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Проверка соединения…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

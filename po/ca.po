@@ -5053,15 +5053,12 @@ msgid "Verification Code"
 msgstr "Notificacions"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "S'està comprovant la connexió…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Copiat"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "No s'ha pogut obrir el fitxer"
 
 msgid "Command Palette"
 msgstr "Paleta d'ordres"
@@ -10508,6 +10505,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "S'està comprovant la connexió…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

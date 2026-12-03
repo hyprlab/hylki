@@ -4878,16 +4878,11 @@ msgstr "Dieses Konto im Verfassen-Fenster anbieten"
 msgid "Verification Code"
 msgstr "Verifizierungscode"
 
-msgid "Copying the code…"
-msgstr "Code wird kopiert…"
-
 msgid "Code copied"
 msgstr "Code kopiert"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
-"Der Code konnte nicht kopiert werden. Den Code auswählen, um ihn manuell zu "
-"kopieren."
+msgid "The code could not be copied"
+msgstr "Der Code konnte nicht kopiert werden"
 
 msgid "Command Palette"
 msgstr "Befehlspalette"
@@ -10224,6 +10219,14 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copying the code…"
+#~ msgstr "Code wird kopiert…"
+
+#~ msgid "The code could not be copied. Select it to copy it by hand."
+#~ msgstr ""
+#~ "Der Code konnte nicht kopiert werden. Den Code auswählen, um ihn manuell "
+#~ "zu kopieren."
 
 #, fuzzy
 #~ msgid "Prefer plain text"

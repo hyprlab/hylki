@@ -3307,11 +3307,11 @@ a domain covers its subdomains. Stored as `[verification_codes]` in
 `privacy.toml`.
 
 GNOME gives the clipboard only to the program whose window has the keyboard,
-so **Copy Code** in a notification opens a small window that copies the code,
-says so, and closes again a moment later; the window you were in gets the
-keyboard back, and the main window stays where it was. Should the desktop not
-let the small window have the keyboard, it stays open with the code, to be
-selected and copied by hand.
+so **Copy Code** in a notification takes the keyboard for a moment to copy the
+code, says **Code copied** in a pill at the top of the screen, and gives the
+keyboard back to the window you were in; the main window stays where it was.
+Should the desktop not let it have the keyboard, the pill stays for ten
+seconds with the code and a **Copy** button, and a click on it copies the code.
 
 ### The status bar
 

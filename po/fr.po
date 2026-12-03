@@ -4849,15 +4849,11 @@ msgstr "Proposer ce compte dans la fenêtre de rédaction"
 msgid "Verification Code"
 msgstr "Code de vérification"
 
-msgid "Copying the code…"
-msgstr "Copie du code…"
-
 msgid "Code copied"
 msgstr "Code copié"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
-"Le code n’a pas pu être copié. Sélectionnez-le pour le copier à la main."
+msgid "The code could not be copied"
+msgstr "Le code n’a pas pu être copié"
 
 msgid "Command Palette"
 msgstr "Palette de commandes"
@@ -10146,6 +10142,13 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copying the code…"
+#~ msgstr "Copie du code…"
+
+#~ msgid "The code could not be copied. Select it to copy it by hand."
+#~ msgstr ""
+#~ "Le code n’a pas pu être copié. Sélectionnez-le pour le copier à la main."
 
 #, fuzzy
 #~ msgid "Prefer plain text"

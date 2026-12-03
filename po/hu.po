@@ -5169,15 +5169,12 @@ msgid "Verification Code"
 msgstr "Értesítések"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Kapcsolat ellenőrzése…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Másolva"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "A fájl nem megnyitható"
 
 msgid "Command Palette"
 msgstr ""
@@ -10744,6 +10741,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Kapcsolat ellenőrzése…"
 
 #, fuzzy
 #~ msgid "Prefer plain text"

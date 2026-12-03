@@ -4457,13 +4457,10 @@ msgstr ""
 msgid "Verification Code"
 msgstr ""
 
-msgid "Copying the code…"
-msgstr ""
-
 msgid "Code copied"
 msgstr ""
 
-msgid "The code could not be copied. Select it to copy it by hand."
+msgid "The code could not be copied"
 msgstr ""
 
 msgid "Command Palette"
