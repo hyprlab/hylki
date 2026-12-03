@@ -7849,6 +7849,15 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Expandir conversaciones de forma predeterminada"
 
+msgid "Show your own replies in the message list"
+msgstr "Mostrar tus propias respuestas en la lista de mensajes"
+
+msgid "Off shows the last message that arrived."
+msgstr "Desactivado muestra el último mensaje recibido."
+
+msgid "Confirm conversation deletion"
+msgstr "Confirmar eliminación de conversaciones"
+
 msgid "Newest message first"
 msgstr "Mensaje más reciente primero"
 
@@ -7861,12 +7870,6 @@ msgstr "Contraer mensajes anteriores"
 msgid "The newest always opens."
 msgstr "Siempre se abre el más reciente."
 
-msgid "Show your own replies in the message list"
-msgstr "Mostrar tus propias respuestas en la lista de mensajes"
-
-msgid "Off shows the last message that arrived."
-msgstr "Desactivado muestra el último mensaje recibido."
-
 msgid "Reply editor position"
 msgstr "Posición del editor de respuestas"
 
@@ -7878,9 +7881,6 @@ msgstr "Archivos adjuntos en cada mensaje"
 
 msgid "Attachment drawer"
 msgstr "Panel de archivos adjuntos"
-
-msgid "Confirm conversation deletion"
-msgstr "Confirmar eliminación de conversaciones"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "Las fechas siguen el formato del sistema salvo que elijas otro aquí."
@@ -8038,15 +8038,6 @@ msgstr "Marcar como leído"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Mostrar avatares de los remitentes"
-
-msgid "Sent mail uses your account circle"
-msgstr "El correo enviado usa el círculo de tu cuenta"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "La imagen o el emoji de la cuenta, como en la barra lateral."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "El modo automático utiliza una sola línea en ventanas anchas."
 
@@ -8062,8 +8053,30 @@ msgstr "Al desactivarlo, también deja de descargar vistas previas."
 msgid "Group by date"
 msgstr "Agrupar por fecha"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Mostrar avatares de los remitentes"
+
+msgid "Sent mail uses your account circle"
+msgstr "El correo enviado usa el círculo de tu cuenta"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "La imagen o el emoji de la cuenta, como en la barra lateral."
+
 msgid "Gives the subject its full width."
 msgstr "Deja todo el ancho disponible para el asunto."
+
+msgid "Tint tagged messages"
+msgstr "Colorear mensajes etiquetados"
+
+msgid "In the color of its first tag."
+msgstr "Con el color de su primera etiqueta."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Borrar selección"
 
 msgid "Search field position"
 msgstr "Posición del campo de búsqueda"
@@ -8075,11 +8088,9 @@ msgstr "Buscar ajustes"
 msgid "Selection bar position"
 msgstr "Posición de la barra de selección"
 
-msgid "Tint tagged messages"
-msgstr "Colorear mensajes etiquetados"
-
-msgid "In the color of its first tag."
-msgstr "Con el color de su primera etiqueta."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Acciones al deslizar"
 
 msgid "Swipe actions"
 msgstr "Acciones al deslizar"
@@ -9830,6 +9841,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Agrupar siempre el grupo derecho en ⋯"
 
+#, fuzzy
+msgid "Composer"
+msgstr "Redactar"
+
 msgid "Compose in the main window"
 msgstr "Redactar en la ventana principal"
 
@@ -9849,23 +9864,27 @@ msgstr "Mostrar De, Para y Asunto en el panel de respuesta"
 msgid "Off folds them behind a button."
 msgstr "Al desactivarlo, se agrupan detrás de un botón."
 
-msgid "Send new messages from"
-msgstr "Enviar mensajes nuevos desde"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Apariencia de los mensajes"
 
-msgid "Replies answer from the address they were sent to."
-msgstr "Las respuestas se envían desde la dirección a la que llegó el mensaje."
+msgid "Default zoom"
+msgstr "Zoom predeterminado"
 
-msgid "Paste as plain text"
-msgstr "Pegar como texto sin formato"
+#, fuzzy
+msgid "Formatting"
+msgstr "Barra de herramientas de formato"
 
-msgid "Right-clicking the editor offers both either way."
-msgstr "El menú contextual del editor ofrece ambas opciones en cualquier caso."
+msgid "Start new messages in"
+msgstr "Empezar los mensajes nuevos en"
 
-msgid "Return starts a new paragraph"
-msgstr "Intro inicia un párrafo nuevo"
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr ""
+"Para texto con formato. La opción predeterminada deja que el destinatario "
+"utilice su propia fuente."
 
-msgid "Shift+Return does the other."
-msgstr "Shift+Intro realiza la otra acción."
+msgid "For rich text, in points."
+msgstr "Para texto con formato, en puntos."
 
 msgid "Formatting toolbar"
 msgstr "Barra de herramientas de formato"
@@ -9881,12 +9900,6 @@ msgstr "Siempre contraídos"
 msgid "Always expanded"
 msgstr "Siempre expandidos"
 
-msgid "Start new messages in"
-msgstr "Empezar los mensajes nuevos en"
-
-msgid "Reply in the original’s format"
-msgstr "Responder en el formato original"
-
 #, fuzzy
 msgid "Ask before switching to plain text"
 msgstr "¿Cambiar a texto sin formato?"
@@ -9895,20 +9908,32 @@ msgstr "¿Cambiar a texto sin formato?"
 msgid "Only when formatting, images or links would be removed."
 msgstr "Se eliminarán el formato, las imágenes y los enlaces."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr ""
-"Para texto con formato. La opción predeterminada deja que el destinatario "
-"utilice su propia fuente."
+msgid "Paste as plain text"
+msgstr "Pegar como texto sin formato"
 
-msgid "For rich text, in points."
-msgstr "Para texto con formato, en puntos."
+msgid "Right-clicking the editor offers both either way."
+msgstr "El menú contextual del editor ofrece ambas opciones en cualquier caso."
 
-msgid "Default zoom"
-msgstr "Zoom predeterminado"
+msgid "Return starts a new paragraph"
+msgstr "Intro inicia un párrafo nuevo"
+
+msgid "Shift+Return does the other."
+msgstr "Shift+Intro realiza la otra acción."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Apariencia de los mensajes"
+msgid "Replies and Signatures"
+msgstr "Eliminar firma"
+
+msgid "Reply in the original’s format"
+msgstr "Responder en el formato original"
+
+msgid "Fold quoted text"
+msgstr "Contraer texto citado"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+"Las respuestas y los reenvíos se abren con el mensaje original oculto tras "
+"•••."
 
 msgid "Signature in replies"
 msgstr "Firma en las respuestas"
@@ -9919,13 +9944,24 @@ msgstr "Línea separadora sobre la firma"
 msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr "La línea estándar «-- » que reconocen otras aplicaciones de correo."
 
-msgid "Fold quoted text"
-msgstr "Contraer texto citado"
+msgid "Reply Header"
+msgstr "Encabezado de respuesta"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
-"Las respuestas y los reenvíos se abren con el mensaje original oculto tras "
-"•••."
+"{name}, {address}, {date} y {time} se rellenan a partir del mensaje original."
+
+msgid "Line above the quoted message"
+msgstr "Línea encima del mensaje citado"
+
+msgid "Restore Default"
+msgstr "Restaurar valor predeterminado"
+
+msgid "Send new messages from"
+msgstr "Enviar mensajes nuevos desde"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "Las respuestas se envían desde la dirección a la que llegó el mensaje."
 
 msgid "Undo Send"
 msgstr "Deshacer envío"
@@ -9943,6 +9979,23 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "¿Cambiar a texto sin formato?"
 
+msgid "Attachment Reminder"
+msgstr "Recordatorio de archivos adjuntos"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Antes de enviar, se mostrará un aviso si el mensaje menciona alguna de estas "
+"palabras y no tiene ningún archivo adjunto."
+
+msgid "Words, separated by commas"
+msgstr "Palabras separadas por comas"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Confirmaciones de lectura"
+
 msgid "Request read receipts"
 msgstr "Solicitar confirmaciones de lectura"
 
@@ -9956,32 +10009,6 @@ msgstr ""
 
 msgid "Keep in Inbox"
 msgstr "Mantener en la Bandeja de entrada"
-
-msgid "Reply Header"
-msgstr "Encabezado de respuesta"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-"{name}, {address}, {date} y {time} se rellenan a partir del mensaje original."
-
-msgid "Line above the quoted message"
-msgstr "Línea encima del mensaje citado"
-
-msgid "Restore Default"
-msgstr "Restaurar valor predeterminado"
-
-msgid "Attachment Reminder"
-msgstr "Recordatorio de archivos adjuntos"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Antes de enviar, se mostrará un aviso si el mensaje menciona alguna de estas "
-"palabras y no tiene ningún archivo adjunto."
-
-msgid "Words, separated by commas"
-msgstr "Palabras separadas por comas"
 
 msgid "Spelling"
 msgstr "Ortografía"
@@ -10005,8 +10032,43 @@ msgstr "Se aplica después de reiniciar."
 msgid "Conversations mark each message as it comes into view."
 msgstr "En las conversaciones, cada mensaje se marca al aparecer en pantalla."
 
-msgid "Message appearance"
-msgstr "Apariencia de los mensajes"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 restablece el valor predeterminado."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Incluir esta firma al iniciar los mensajes"
+
+msgid "Single messages as cards"
+msgstr "Mensajes individuales como tarjetas"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Al desactivarlo, el contenido ocupa todo el ancho del panel."
+
+msgid "Find bar position"
+msgstr "Posición de la barra de búsqueda"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Mensaje preparado"
+
+msgid "Show account in message header"
+msgstr "Mostrar la cuenta en la cabecera del mensaje"
+
+msgid "The account a message is in, above its subject."
+msgstr "La cuenta a la que pertenece el mensaje, encima de su asunto."
+
+msgid "Always show recipients"
+msgstr "Mostrar siempre los destinatarios"
+
+msgid "Name the OpenPGP result"
+msgstr "Describir el estado de OpenPGP"
+
+msgid "Off shows the icons alone."
+msgstr "Al desactivarlo, solo se muestran los iconos."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -10018,18 +10080,12 @@ msgstr ""
 "Mostrar el interruptor en la cabecera del mensaje junto al nombre de la "
 "cuenta."
 
-msgid "Show account in message header"
-msgstr "Mostrar la cuenta en la cabecera del mensaje"
-
-msgid "The account a message is in, above its subject."
-msgstr "La cuenta a la que pertenece el mensaje, encima de su asunto."
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 restablece el valor predeterminado."
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Incluir esta firma al iniciar los mensajes"
+msgid "Fonts and Colors"
+msgstr "Volver a mis fuentes y colores"
+
+msgid "Message appearance"
+msgstr "Apariencia de los mensajes"
 
 msgid "Use my own font"
 msgstr "Usar mi propia fuente"
@@ -10052,6 +10108,10 @@ msgstr ""
 "utilizan el color de acento."
 
 #, fuzzy
+msgid "Plain Text"
+msgstr "Texto sin formato"
+
+#, fuzzy
 msgid "Always display in plain text"
 msgstr "Pegar como texto sin formato"
 
@@ -10066,27 +10126,6 @@ msgstr "Fuente monoespaciada"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "La fuente monoespaciada del sistema, salvo que se elija otra."
-
-msgid "Single messages as cards"
-msgstr "Mensajes individuales como tarjetas"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Al desactivarlo, el contenido ocupa todo el ancho del panel."
-
-msgid "Always show recipients"
-msgstr "Mostrar siempre los destinatarios"
-
-msgid "Name the OpenPGP result"
-msgstr "Describir el estado de OpenPGP"
-
-msgid "Off shows the icons alone."
-msgstr "Al desactivarlo, solo se muestran los iconos."
-
-msgid "Find bar position"
-msgstr "Posición de la barra de búsqueda"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""

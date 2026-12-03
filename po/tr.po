@@ -7759,6 +7759,15 @@ msgstr "Kapalıyken konuşma iletileri yalnızca okuma bölmesinde görünür."
 msgid "Expand conversations by default"
 msgstr "Konuşmaları varsayılan olarak genişlet"
 
+msgid "Show your own replies in the message list"
+msgstr "Kendi yanıtlarınızı ileti listesinde göster"
+
+msgid "Off shows the last message that arrived."
+msgstr "Kapalıyken gelen son ileti gösterilir."
+
+msgid "Confirm conversation deletion"
+msgstr "Konuşma silmeyi onayla"
+
 msgid "Newest message first"
 msgstr "En yeni ileti önce"
 
@@ -7771,12 +7780,6 @@ msgstr "Önceki iletileri katla"
 msgid "The newest always opens."
 msgstr "En yenisi her zaman açılır."
 
-msgid "Show your own replies in the message list"
-msgstr "Kendi yanıtlarınızı ileti listesinde göster"
-
-msgid "Off shows the last message that arrived."
-msgstr "Kapalıyken gelen son ileti gösterilir."
-
 msgid "Reply editor position"
 msgstr "Yanıt düzenleyici konumu"
 
@@ -7788,9 +7791,6 @@ msgstr "Her iletideki ekler"
 
 msgid "Attachment drawer"
 msgstr "Ek çekmecesi"
-
-msgid "Confirm conversation deletion"
-msgstr "Konuşma silmeyi onayla"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "Burada bir biçim seçilmedikçe tarihler sistemi izler."
@@ -7942,15 +7942,6 @@ msgstr "Okundu olarak işaretle"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Gönderen avatarlarını göster"
-
-msgid "Sent mail uses your account circle"
-msgstr "Gönderilen postalar hesap çemberinizi kullanır"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "Kenar çubuğundaki gibi hesabın resmi veya emojisi."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "Otomatik, geniş pencerelerde tek satır kullanır."
 
@@ -7966,8 +7957,30 @@ msgstr "Kapalıyken önizlemelerin indirilmesi de durur."
 msgid "Group by date"
 msgstr "Tarihe göre grupla"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Gönderen avatarlarını göster"
+
+msgid "Sent mail uses your account circle"
+msgstr "Gönderilen postalar hesap çemberinizi kullanır"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "Kenar çubuğundaki gibi hesabın resmi veya emojisi."
+
 msgid "Gives the subject its full width."
 msgstr "Konuya tam genişliğini verir."
+
+msgid "Tint tagged messages"
+msgstr "Etiketli iletileri renklendir"
+
+msgid "In the color of its first tag."
+msgstr "İlk etiketinin renginde."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Seçimi temizle"
 
 msgid "Search field position"
 msgstr "Arama alanı konumu"
@@ -7978,11 +7991,9 @@ msgstr "Aramanın başlayacağı yer"
 msgid "Selection bar position"
 msgstr "Seçim çubuğu konumu"
 
-msgid "Tint tagged messages"
-msgstr "Etiketli iletileri renklendir"
-
-msgid "In the color of its first tag."
-msgstr "İlk etiketinin renginde."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Kaydırma eylemleri"
 
 msgid "Swipe actions"
 msgstr "Kaydırma eylemleri"
@@ -9695,6 +9706,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Sağ grubu her zaman ⋯ menüsüne katla"
 
+#, fuzzy
+msgid "Composer"
+msgstr "Yeni İleti Oluştur"
+
 msgid "Compose in the main window"
 msgstr "Ana pencerede yaz"
 
@@ -9714,23 +9729,25 @@ msgstr "Yanıt panelinde Kimden, Kime ve Konu alanlarını göster"
 msgid "Off folds them behind a button."
 msgstr "Kapalıyken bir düğmenin arkasına katlanırlar."
 
-msgid "Send new messages from"
-msgstr "Yeni iletileri şuradan gönder"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "İleti görünümü"
 
-msgid "Replies answer from the address they were sent to."
-msgstr "Yanıtlar gönderildikleri adresten cevaplanır."
+msgid "Default zoom"
+msgstr "Varsayılan yakınlaştırma"
 
-msgid "Paste as plain text"
-msgstr "Düz metin olarak yapıştır"
+#, fuzzy
+msgid "Formatting"
+msgstr "Biçimlendirme araç çubuğu"
 
-msgid "Right-clicking the editor offers both either way."
-msgstr "Düzenleyiciye sağ tıklamak her iki seçeneği de sunar."
+msgid "Start new messages in"
+msgstr "Yeni iletilere şu biçimde başla"
 
-msgid "Return starts a new paragraph"
-msgstr "Enter yeni bir paragraf başlatır"
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr "Zengin metin için. Varsayılan, alıcının kendi yazı tipine bırakır."
 
-msgid "Shift+Return does the other."
-msgstr "Shift+Enter diğerini yapar."
+msgid "For rich text, in points."
+msgstr "Zengin metin için, punto cinsinden."
 
 msgid "Formatting toolbar"
 msgstr "Biçimlendirme araç çubuğu"
@@ -9744,30 +9761,37 @@ msgstr "Her zaman daraltılmış"
 msgid "Always expanded"
 msgstr "Her zaman genişletilmiş"
 
-msgid "Start new messages in"
-msgstr "Yeni iletilere şu biçimde başla"
-
-msgid "Reply in the original’s format"
-msgstr "Özgün biçiminde yanıtla"
-
 msgid "Ask before switching to plain text"
 msgstr "Düz metne geçmeden önce sor"
 
 msgid "Only when formatting, images or links would be removed."
 msgstr "Yalnızca biçimlendirme, resimler veya bağlantılar kaldırılacaksa."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr "Zengin metin için. Varsayılan, alıcının kendi yazı tipine bırakır."
+msgid "Paste as plain text"
+msgstr "Düz metin olarak yapıştır"
 
-msgid "For rich text, in points."
-msgstr "Zengin metin için, punto cinsinden."
+msgid "Right-clicking the editor offers both either way."
+msgstr "Düzenleyiciye sağ tıklamak her iki seçeneği de sunar."
 
-msgid "Default zoom"
-msgstr "Varsayılan yakınlaştırma"
+msgid "Return starts a new paragraph"
+msgstr "Enter yeni bir paragraf başlatır"
+
+msgid "Shift+Return does the other."
+msgstr "Shift+Enter diğerini yapar."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "İleti görünümü"
+msgid "Replies and Signatures"
+msgstr "İmzayı Sil"
+
+msgid "Reply in the original’s format"
+msgstr "Özgün biçiminde yanıtla"
+
+msgid "Fold quoted text"
+msgstr "Alıntılanan metni katla"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+"Yanıtlar ve iletmeler özgün ileti ••• arkasına gizlenmiş olarak açılır."
 
 msgid "Signature in replies"
 msgstr "Yanıtlarda imza"
@@ -9778,12 +9802,23 @@ msgstr "İmzanın üstünde ayırıcı çizgi"
 msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr "Diğer posta uygulamalarının da tanıdığı standart “-- ” satırı."
 
-msgid "Fold quoted text"
-msgstr "Alıntılanan metni katla"
+msgid "Reply Header"
+msgstr "Yanıt Başlığı"
 
-msgid "Replies and forwards open with the original behind •••."
-msgstr ""
-"Yanıtlar ve iletmeler özgün ileti ••• arkasına gizlenmiş olarak açılır."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr "{name}, {address}, {date} ve {time} özgün iletiden doldurulur."
+
+msgid "Line above the quoted message"
+msgstr "Alıntılanan iletinin üstündeki satır"
+
+msgid "Restore Default"
+msgstr "Varsayılanı Geri Yükle"
+
+msgid "Send new messages from"
+msgstr "Yeni iletileri şuradan gönder"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "Yanıtlar gönderildikleri adresten cevaplanır."
 
 msgid "Undo Send"
 msgstr "Gönderimi Geri Al"
@@ -9801,31 +9836,6 @@ msgstr "Bir bildirim iletiyi geri sunar. Ctrl+Z her iki durumda da çalışır."
 msgid "Ask before sending without a subject"
 msgstr "Düz metne geçmeden önce sor"
 
-msgid "Request read receipts"
-msgstr "Okundu bilgisi iste"
-
-msgid "Returned receipts"
-msgstr "Dönen okundu bilgileri"
-
-msgid "Sent mail shows who read it; the receipt goes here."
-msgstr ""
-"Gönderilen posta kimin okuduğunu gösterir; okundu bilgisi buraya gider."
-
-msgid "Keep in Inbox"
-msgstr "Gelen Kutusunda tut"
-
-msgid "Reply Header"
-msgstr "Yanıt Başlığı"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr "{name}, {address}, {date} ve {time} özgün iletiden doldurulur."
-
-msgid "Line above the quoted message"
-msgstr "Alıntılanan iletinin üstündeki satır"
-
-msgid "Restore Default"
-msgstr "Varsayılanı Geri Yükle"
-
 msgid "Attachment Reminder"
 msgstr "Ek Hatırlatıcısı"
 
@@ -9838,6 +9848,23 @@ msgstr ""
 
 msgid "Words, separated by commas"
 msgstr "Virgülle ayrılmış sözcükler"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Okundu bilgileri"
+
+msgid "Request read receipts"
+msgstr "Okundu bilgisi iste"
+
+msgid "Returned receipts"
+msgstr "Dönen okundu bilgileri"
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+"Gönderilen posta kimin okuduğunu gösterir; okundu bilgisi buraya gider."
+
+msgid "Keep in Inbox"
+msgstr "Gelen Kutusunda tut"
 
 msgid "Spelling"
 msgstr "Yazım Denetimi"
@@ -9861,8 +9888,43 @@ msgstr "Yeniden başlatmadan sonra uygulanır."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."
 
-msgid "Message appearance"
-msgstr "İleti görünümü"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 varsayılana döndürür."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "İletilere bu imzayla başla"
+
+msgid "Single messages as cards"
+msgstr "Tek iletiler kart olarak"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Kapalıyken bölmeyi kenardan kenara doldurur."
+
+msgid "Find bar position"
+msgstr "Bul çubuğu konumu"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr "Boşluk tuşu resimleri ve PDF'leri Sushi'de gösterir"
+
+#, fuzzy
+msgid "Message Header"
+msgstr "İleti hazır"
+
+msgid "Show account in message header"
+msgstr "İleti başlığında hesabı göster"
+
+msgid "The account a message is in, above its subject."
+msgstr "Konusunun üstünde iletinin bulunduğu hesap."
+
+msgid "Always show recipients"
+msgstr "Alıcıları her zaman göster"
+
+msgid "Name the OpenPGP result"
+msgstr "OpenPGP sonucunu adlandır"
+
+msgid "Off shows the icons alone."
+msgstr "Kapalıyken yalnızca simgeler gösterilir."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -9871,18 +9933,12 @@ msgstr "Açık / Koyu Kip anahtarı"
 msgid "Shown in the message header and the composer."
 msgstr "İleti başlığında ve ileti düzenleyicide gösterilir."
 
-msgid "Show account in message header"
-msgstr "İleti başlığında hesabı göster"
-
-msgid "The account a message is in, above its subject."
-msgstr "Konusunun üstünde iletinin bulunduğu hesap."
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 varsayılana döndürür."
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "İletilere bu imzayla başla"
+msgid "Fonts and Colors"
+msgstr "Yazı Tiplerime ve Renklerime Geri Dön"
+
+msgid "Message appearance"
+msgstr "İleti görünümü"
 
 msgid "Use my own font"
 msgstr "Kendi yazı tipimi kullan"
@@ -9905,6 +9961,10 @@ msgstr ""
 "kullanır."
 
 #, fuzzy
+msgid "Plain Text"
+msgstr "Düz metin"
+
+#, fuzzy
 msgid "Always display in plain text"
 msgstr "Düz metin olarak yapıştır"
 
@@ -9919,27 +9979,6 @@ msgstr "Eş aralıklı yazı tipi"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "Başka biri seçilmedikçe sistemin eş aralıklı yazı tipi kullanılır."
-
-msgid "Single messages as cards"
-msgstr "Tek iletiler kart olarak"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Kapalıyken bölmeyi kenardan kenara doldurur."
-
-msgid "Always show recipients"
-msgstr "Alıcıları her zaman göster"
-
-msgid "Name the OpenPGP result"
-msgstr "OpenPGP sonucunu adlandır"
-
-msgid "Off shows the icons alone."
-msgstr "Kapalıyken yalnızca simgeler gösterilir."
-
-msgid "Find bar position"
-msgstr "Bul çubuğu konumu"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr "Boşluk tuşu resimleri ve PDF'leri Sushi'de gösterir"
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""

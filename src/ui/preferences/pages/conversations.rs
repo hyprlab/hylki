@@ -1,4 +1,5 @@
-//! Settings → Conversations: threading and how conversations unfold.
+//! Settings → Conversations: threading in the list, how a conversation
+//! unfolds in the reading pane, and its attachments.
 
 use adw::prelude::*;
 
@@ -26,7 +27,7 @@ impl ConversationsPage {
         relm4::view! {
             page = adw::PreferencesPage {
                 add = &adw::PreferencesGroup {
-                    set_title: &i18n("Conversations"),
+                    set_title: &i18n("Message List"),
 
                     #[name = "threading_row"]
                     adw::SwitchRow {
@@ -57,6 +58,29 @@ impl ConversationsPage {
                         },
                     },
 
+                    #[name = "thread_row_newest_row"]
+                    adw::SwitchRow {
+                        // Kept current by update_view.
+                        set_sensitive: model.threading,
+                        set_title: &i18n("Show your own replies in the message list"),
+                        set_subtitle: &i18n("Off shows the last message that arrived."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetThreadRowNewest(row.is_active()));
+                        },
+                    },
+
+                    #[name = "confirm_thread_delete_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Confirm conversation deletion"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetConfirmThreadDelete(row.is_active()));
+                        },
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Reading Pane"),
+
                     #[name = "thread_newest_first_row"]
                     adw::SwitchRow {
                         set_title: &i18n("Newest message first"),
@@ -75,17 +99,6 @@ impl ConversationsPage {
                         },
                     },
 
-                    #[name = "thread_row_newest_row"]
-                    adw::SwitchRow {
-                        // Kept current by update_view.
-                        set_sensitive: model.threading,
-                        set_title: &i18n("Show your own replies in the message list"),
-                        set_subtitle: &i18n("Off shows the last message that arrived."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetThreadRowNewest(row.is_active()));
-                        },
-                    },
-
                     #[name = "reply_position_row"]
                     adw::ComboRow {
                         set_title: &i18n("Reply editor position"),
@@ -94,6 +107,10 @@ impl ConversationsPage {
                             sender.input(PrefInput::ChangeReplyPosition(row.selected()));
                         },
                     },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Attachments"),
 
                     #[name = "card_attachments_row"]
                     adw::SwitchRow {
@@ -108,14 +125,6 @@ impl ConversationsPage {
                         set_title: &i18n("Attachment drawer"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetAttachmentDrawer(row.is_active()));
-                        },
-                    },
-
-                    #[name = "confirm_thread_delete_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Confirm conversation deletion"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetConfirmThreadDelete(row.is_active()));
                         },
                     },
                 },

@@ -7768,6 +7768,15 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Vouw gesprekken standaard uit"
 
+msgid "Show your own replies in the message list"
+msgstr "Toon je eigen antwoorden in de berichtenlijst"
+
+msgid "Off shows the last message that arrived."
+msgstr "Uit toont het laatste bericht dat is binnengekomen."
+
+msgid "Confirm conversation deletion"
+msgstr "Bevestig het verwijderen van het gesprek"
+
 msgid "Newest message first"
 msgstr "Nieuwste bericht eerst"
 
@@ -7779,12 +7788,6 @@ msgstr "Vouw eerdere berichten"
 
 msgid "The newest always opens."
 msgstr "De nieuwste wordt altijd geopend."
-
-msgid "Show your own replies in the message list"
-msgstr "Toon je eigen antwoorden in de berichtenlijst"
-
-msgid "Off shows the last message that arrived."
-msgstr "Uit toont het laatste bericht dat is binnengekomen."
 
 msgid "Reply editor position"
 msgstr "Positie van antwoordredacteur"
@@ -7798,9 +7801,6 @@ msgstr "Bijlagen bij elk bericht"
 
 msgid "Attachment drawer"
 msgstr "Bijlagelade"
-
-msgid "Confirm conversation deletion"
-msgstr "Bevestig het verwijderen van het gesprek"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "Datums volgen het systeem, tenzij hier een formaat wordt gekozen."
@@ -7957,15 +7957,6 @@ msgstr "Markeren als gelezen"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Toon afzenderavatars"
-
-msgid "Sent mail uses your account circle"
-msgstr "Verzonden e-mail gebruikt je accountkring"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "De foto of emoji van het account, zoals in de zijbalk."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatisch maakt gebruik van enkele lijnen in brede vensters."
 
@@ -7981,8 +7972,30 @@ msgstr "Uit stopt ook met het downloaden van voorbeelden."
 msgid "Group by date"
 msgstr "Groepeer op datum"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Toon afzenderavatars"
+
+msgid "Sent mail uses your account circle"
+msgstr "Verzonden e-mail gebruikt je accountkring"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "De foto of emoji van het account, zoals in de zijbalk."
+
 msgid "Gives the subject its full width."
 msgstr "Geeft het onderwerp de volledige breedte."
+
+msgid "Tint tagged messages"
+msgstr "Tint getagde berichten"
+
+msgid "In the color of its first tag."
+msgstr "In de kleur van het eerste label."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Selectie wissen"
 
 msgid "Search field position"
 msgstr "Zoekveldpositie"
@@ -7993,11 +8006,9 @@ msgstr "Zoeken begint over"
 msgid "Selection bar position"
 msgstr "Positie van de selectiebalk"
 
-msgid "Tint tagged messages"
-msgstr "Tint getagde berichten"
-
-msgid "In the color of its first tag."
-msgstr "In de kleur van het eerste label."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Veeg acties"
 
 msgid "Swipe actions"
 msgstr "Veeg acties"
@@ -9734,6 +9745,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Vouw de rechtergroep altijd in tot ⋯"
 
+#, fuzzy
+msgid "Composer"
+msgstr "Opstellen"
+
 msgid "Compose in the main window"
 msgstr "Opstellen in het hoofdvenster"
 
@@ -9753,25 +9768,27 @@ msgstr "Toon Van, Aan en Onderwerp in het antwoordpaneel"
 msgid "Off folds them behind a button."
 msgstr "Off vouwt ze achter een knoopje."
 
-msgid "Send new messages from"
-msgstr "Stuur nieuwe berichten van"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Weergave van bericht"
 
-msgid "Replies answer from the address they were sent to."
+msgid "Default zoom"
+msgstr "Standaardzoom"
+
+#, fuzzy
+msgid "Formatting"
+msgstr "Werkbalk Opmaak"
+
+msgid "Start new messages in"
+msgstr "Begin nieuwe berichten in"
+
+msgid "For rich text. Default leaves it to the recipient’s own font."
 msgstr ""
-"Antwoorden worden beantwoord vanaf het adres waarnaar ze zijn verzonden."
+"Voor rijke tekst. Standaard wordt dit aan het eigen lettertype van de "
+"ontvanger overgelaten."
 
-msgid "Paste as plain text"
-msgstr "Plakken als platte tekst"
-
-msgid "Right-clicking the editor offers both either way."
-msgstr ""
-"Als je met de rechtermuisknop op de editor klikt, kun je beide kanten op."
-
-msgid "Return starts a new paragraph"
-msgstr "Return begint een nieuwe paragraaf"
-
-msgid "Shift+Return does the other."
-msgstr "Shift+Return doet het andere."
+msgid "For rich text, in points."
+msgstr "Voor rijke tekst, in punten."
 
 msgid "Formatting toolbar"
 msgstr "Werkbalk Opmaak"
@@ -9786,32 +9803,39 @@ msgstr "Altijd ingestort"
 msgid "Always expanded"
 msgstr "Altijd uitgebreid"
 
-msgid "Start new messages in"
-msgstr "Begin nieuwe berichten in"
-
-msgid "Reply in the original’s format"
-msgstr "Reageer in het origineelformaat"
-
 msgid "Ask before switching to plain text"
 msgstr "Vraag ernaar voordat je overschakelt naar platte tekst"
 
 msgid "Only when formatting, images or links would be removed."
 msgstr "Alleen bij opmaak worden afbeeldingen of links verwijderd."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
+msgid "Paste as plain text"
+msgstr "Plakken als platte tekst"
+
+msgid "Right-clicking the editor offers both either way."
 msgstr ""
-"Voor rijke tekst. Standaard wordt dit aan het eigen lettertype van de "
-"ontvanger overgelaten."
+"Als je met de rechtermuisknop op de editor klikt, kun je beide kanten op."
 
-msgid "For rich text, in points."
-msgstr "Voor rijke tekst, in punten."
+msgid "Return starts a new paragraph"
+msgstr "Return begint een nieuwe paragraaf"
 
-msgid "Default zoom"
-msgstr "Standaardzoom"
+msgid "Shift+Return does the other."
+msgstr "Shift+Return doet het andere."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Weergave van bericht"
+msgid "Replies and Signatures"
+msgstr "Handtekening verwijderen"
+
+msgid "Reply in the original’s format"
+msgstr "Reageer in het origineelformaat"
+
+msgid "Fold quoted text"
+msgstr "Vouw de geciteerde tekst om"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+"Antwoorden en doorgestuurde berichten worden geopend met het origineel "
+"erachter •••."
 
 msgid "Signature in replies"
 msgstr "Handtekening in antwoorden"
@@ -9822,13 +9846,25 @@ msgstr "Scheidingslijn boven de handtekening"
 msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr "De standaard “--” regel, die andere mail-apps herkennen."
 
-msgid "Fold quoted text"
-msgstr "Vouw de geciteerde tekst om"
+msgid "Reply Header"
+msgstr "Antwoordkop"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
-"Antwoorden en doorgestuurde berichten worden geopend met het origineel "
-"erachter •••."
+"{name}, {address}, {date} en {time} zijn ingevuld vanuit het origineel."
+
+msgid "Line above the quoted message"
+msgstr "Lijn boven het geciteerde bericht"
+
+msgid "Restore Default"
+msgstr "Standaard herstellen"
+
+msgid "Send new messages from"
+msgstr "Stuur nieuwe berichten van"
+
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+"Antwoorden worden beantwoord vanaf het adres waarnaar ze zijn verzonden."
 
 msgid "Undo Send"
 msgstr "Versturen ongedaan maken"
@@ -9846,32 +9882,6 @@ msgstr "Een bericht biedt het bericht terug. Ctrl+Z werkt in beide richtingen."
 msgid "Ask before sending without a subject"
 msgstr "Vraag ernaar voordat je overschakelt naar platte tekst"
 
-msgid "Request read receipts"
-msgstr "Vraag leesbevestigingen aan"
-
-msgid "Returned receipts"
-msgstr "Geretourneerde bonnen"
-
-msgid "Sent mail shows who read it; the receipt goes here."
-msgstr ""
-"Verzonden e-mail laat zien wie deze heeft gelezen; de bon gaat hierheen."
-
-msgid "Keep in Inbox"
-msgstr "Bewaar in Postvak IN"
-
-msgid "Reply Header"
-msgstr "Antwoordkop"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-"{name}, {address}, {date} en {time} zijn ingevuld vanuit het origineel."
-
-msgid "Line above the quoted message"
-msgstr "Lijn boven het geciteerde bericht"
-
-msgid "Restore Default"
-msgstr "Standaard herstellen"
-
 msgid "Attachment Reminder"
 msgstr "Herinnering bijlage"
 
@@ -9884,6 +9894,23 @@ msgstr ""
 
 msgid "Words, separated by commas"
 msgstr "Woorden, gescheiden door komma's"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Leesbevestigingen"
+
+msgid "Request read receipts"
+msgstr "Vraag leesbevestigingen aan"
+
+msgid "Returned receipts"
+msgstr "Geretourneerde bonnen"
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+"Verzonden e-mail laat zien wie deze heeft gelezen; de bon gaat hierheen."
+
+msgid "Keep in Inbox"
+msgstr "Bewaar in Postvak IN"
 
 msgid "Spelling"
 msgstr "Spelling"
@@ -9907,8 +9934,43 @@ msgstr "Geldt na een herstart."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 
-msgid "Message appearance"
-msgstr "Weergave van bericht"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 keert terug naar de standaardwaarde."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Begin berichten met deze handtekening"
+
+msgid "Single messages as cards"
+msgstr "Enkele berichten als kaarten"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Uit vult het venster van rand tot rand."
+
+msgid "Find bar position"
+msgstr "Zoek de positie van de staaf"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr "Space toont afbeeldingen en pdf's in Sushi"
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Bericht klaar"
+
+msgid "Show account in message header"
+msgstr "Toon account in berichtkop"
+
+msgid "The account a message is in, above its subject."
+msgstr "Het account waarin een bericht zich bevindt, boven het onderwerp."
+
+msgid "Always show recipients"
+msgstr "Toon altijd ontvangers"
+
+msgid "Name the OpenPGP result"
+msgstr "Geef het OpenPGP-resultaat een naam"
+
+msgid "Off shows the icons alone."
+msgstr "Uit toont alleen de pictogrammen."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -9917,18 +9979,12 @@ msgstr "Licht/donker modusschakelaar"
 msgid "Shown in the message header and the composer."
 msgstr "Weergegeven in de berichtkop en de opsteller."
 
-msgid "Show account in message header"
-msgstr "Toon account in berichtkop"
-
-msgid "The account a message is in, above its subject."
-msgstr "Het account waarin een bericht zich bevindt, boven het onderwerp."
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 keert terug naar de standaardwaarde."
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Begin berichten met deze handtekening"
+msgid "Fonts and Colors"
+msgstr "Terug naar Mijn lettertypen en kleuren"
+
+msgid "Message appearance"
+msgstr "Weergave van bericht"
 
 msgid "Use my own font"
 msgstr "Gebruik mijn eigen lettertype"
@@ -9951,6 +10007,10 @@ msgstr ""
 "accentkleur."
 
 #, fuzzy
+msgid "Plain Text"
+msgstr "Platte tekst"
+
+#, fuzzy
 msgid "Always display in plain text"
 msgstr "Plakken als platte tekst"
 
@@ -9967,27 +10027,6 @@ msgid "The system’s monospace font unless another is chosen."
 msgstr ""
 "Het monospace-lettertype van het systeem, tenzij een ander lettertype wordt "
 "gekozen."
-
-msgid "Single messages as cards"
-msgstr "Enkele berichten als kaarten"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Uit vult het venster van rand tot rand."
-
-msgid "Always show recipients"
-msgstr "Toon altijd ontvangers"
-
-msgid "Name the OpenPGP result"
-msgstr "Geef het OpenPGP-resultaat een naam"
-
-msgid "Off shows the icons alone."
-msgstr "Uit toont alleen de pictogrammen."
-
-msgid "Find bar position"
-msgstr "Zoek de positie van de staaf"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr "Space toont afbeeldingen en pdf's in Sushi"
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""

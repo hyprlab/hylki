@@ -7327,6 +7327,15 @@ msgstr "关闭时，会话中的邮件只在阅读窗格中显示。"
 msgid "Expand conversations by default"
 msgstr "默认展开会话"
 
+msgid "Show your own replies in the message list"
+msgstr "在邮件列表中显示你自己的回复"
+
+msgid "Off shows the last message that arrived."
+msgstr "关闭时显示最后到达的邮件。"
+
+msgid "Confirm conversation deletion"
+msgstr "确认删除会话"
+
 msgid "Newest message first"
 msgstr "最新邮件在前"
 
@@ -7339,12 +7348,6 @@ msgstr "折叠较早的邮件"
 msgid "The newest always opens."
 msgstr "最新的邮件始终会展开。"
 
-msgid "Show your own replies in the message list"
-msgstr "在邮件列表中显示你自己的回复"
-
-msgid "Off shows the last message that arrived."
-msgstr "关闭时显示最后到达的邮件。"
-
 msgid "Reply editor position"
 msgstr "回复编辑器位置"
 
@@ -7356,9 +7359,6 @@ msgstr "每封邮件上的附件"
 
 msgid "Attachment drawer"
 msgstr "附件抽屉"
-
-msgid "Confirm conversation deletion"
-msgstr "确认删除会话"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "除非在此选择格式，否则日期遵循系统设置。"
@@ -7509,15 +7509,6 @@ msgstr "标记为已读"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "显示发件人头像"
-
-msgid "Sent mail uses your account circle"
-msgstr "已发送邮件使用你的账户圆圈头像"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "账户的图片或表情符号，与侧边栏中一致。"
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "自动模式在宽窗口中采用单行显示。"
 
@@ -7533,8 +7524,30 @@ msgstr "关闭后也会停止下载预览。"
 msgid "Group by date"
 msgstr "按日期分组"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "显示发件人头像"
+
+msgid "Sent mail uses your account circle"
+msgstr "已发送邮件使用你的账户圆圈头像"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "账户的图片或表情符号，与侧边栏中一致。"
+
 msgid "Gives the subject its full width."
 msgstr "让主题占满整个宽度。"
+
+msgid "Tint tagged messages"
+msgstr "为带标签的邮件着色"
+
+msgid "In the color of its first tag."
+msgstr "使用其第一个标签的颜色。"
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "清除选择"
 
 msgid "Search field position"
 msgstr "搜索框位置"
@@ -7545,11 +7558,9 @@ msgstr "搜索起始于"
 msgid "Selection bar position"
 msgstr "选择栏位置"
 
-msgid "Tint tagged messages"
-msgstr "为带标签的邮件着色"
-
-msgid "In the color of its first tag."
-msgstr "使用其第一个标签的颜色。"
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "滑动手势操作"
 
 msgid "Swipe actions"
 msgstr "滑动手势操作"
@@ -9194,6 +9205,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "始终将右侧组折叠进 ⋯"
 
+#, fuzzy
+msgid "Composer"
+msgstr "撰写"
+
 msgid "Compose in the main window"
 msgstr "在主窗口中撰写"
 
@@ -9213,23 +9228,25 @@ msgstr "在回复面板中显示发件人、收件人和主题"
 msgid "Off folds them behind a button."
 msgstr "关闭时将它们折叠到一个按钮后面。"
 
-msgid "Send new messages from"
-msgstr "发送新邮件时使用"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "邮件外观"
 
-msgid "Replies answer from the address they were sent to."
-msgstr "回复时使用邮件原本发送到的地址。"
+msgid "Default zoom"
+msgstr "默认缩放"
 
-msgid "Paste as plain text"
-msgstr "以纯文本粘贴"
+#, fuzzy
+msgid "Formatting"
+msgstr "格式工具栏"
 
-msgid "Right-clicking the editor offers both either way."
-msgstr "无论何种设置，右键单击编辑器都会提供这两种选项。"
+msgid "Start new messages in"
+msgstr "新邮件初始格式"
 
-msgid "Return starts a new paragraph"
-msgstr "回车开始新段落"
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr "用于富文本。默认使用收件人自己的字体。"
 
-msgid "Shift+Return does the other."
-msgstr "Shift+回车则执行另一种操作。"
+msgid "For rich text, in points."
+msgstr "用于富文本，单位为磅。"
 
 msgid "Formatting toolbar"
 msgstr "格式工具栏"
@@ -9243,30 +9260,36 @@ msgstr "始终折叠"
 msgid "Always expanded"
 msgstr "始终展开"
 
-msgid "Start new messages in"
-msgstr "新邮件初始格式"
-
-msgid "Reply in the original’s format"
-msgstr "按原邮件格式回复"
-
 msgid "Ask before switching to plain text"
 msgstr "切换到纯文本前询问"
 
 msgid "Only when formatting, images or links would be removed."
 msgstr "仅在会移除格式、图片或链接时。"
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr "用于富文本。默认使用收件人自己的字体。"
+msgid "Paste as plain text"
+msgstr "以纯文本粘贴"
 
-msgid "For rich text, in points."
-msgstr "用于富文本，单位为磅。"
+msgid "Right-clicking the editor offers both either way."
+msgstr "无论何种设置，右键单击编辑器都会提供这两种选项。"
 
-msgid "Default zoom"
-msgstr "默认缩放"
+msgid "Return starts a new paragraph"
+msgstr "回车开始新段落"
+
+msgid "Shift+Return does the other."
+msgstr "Shift+回车则执行另一种操作。"
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "邮件外观"
+msgid "Replies and Signatures"
+msgstr "删除签名"
+
+msgid "Reply in the original’s format"
+msgstr "按原邮件格式回复"
+
+msgid "Fold quoted text"
+msgstr "折叠引用文本"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr "回复和转发打开时，原邮件折叠在 ••• 之后。"
 
 msgid "Signature in replies"
 msgstr "回复中的签名"
@@ -9277,11 +9300,23 @@ msgstr "签名上方的分隔线"
 msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr "其他邮件应用可识别的标准“-- ”行。"
 
-msgid "Fold quoted text"
-msgstr "折叠引用文本"
+msgid "Reply Header"
+msgstr "回复标头"
 
-msgid "Replies and forwards open with the original behind •••."
-msgstr "回复和转发打开时，原邮件折叠在 ••• 之后。"
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr "{name}、{address}、{date} 和 {time} 会从原邮件中填入。"
+
+msgid "Line above the quoted message"
+msgstr "引用邮件上方的行"
+
+msgid "Restore Default"
+msgstr "恢复默认值"
+
+msgid "Send new messages from"
+msgstr "发送新邮件时使用"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "回复时使用邮件原本发送到的地址。"
 
 msgid "Undo Send"
 msgstr "撤销发送"
@@ -9299,6 +9334,21 @@ msgstr "会有通知提供恢复该邮件的选项。无论何种情况，Ctrl+Z
 msgid "Ask before sending without a subject"
 msgstr "切换到纯文本前询问"
 
+msgid "Attachment Reminder"
+msgstr "附件提醒"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr "当邮件提到这些词之一且没有附加任何内容时，发送前会先询问。"
+
+msgid "Words, separated by commas"
+msgstr "词语，以逗号分隔"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "已读回执"
+
 msgid "Request read receipts"
 msgstr "请求已读回执"
 
@@ -9310,29 +9360,6 @@ msgstr "已发送邮件会显示谁已阅读；回执会存入此处。"
 
 msgid "Keep in Inbox"
 msgstr "保留在收件箱"
-
-msgid "Reply Header"
-msgstr "回复标头"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr "{name}、{address}、{date} 和 {time} 会从原邮件中填入。"
-
-msgid "Line above the quoted message"
-msgstr "引用邮件上方的行"
-
-msgid "Restore Default"
-msgstr "恢复默认值"
-
-msgid "Attachment Reminder"
-msgstr "附件提醒"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr "当邮件提到这些词之一且没有附加任何内容时，发送前会先询问。"
-
-msgid "Words, separated by commas"
-msgstr "词语，以逗号分隔"
 
 msgid "Spelling"
 msgstr "拼写"
@@ -9356,8 +9383,43 @@ msgstr "重新启动后生效。"
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"
 
-msgid "Message appearance"
-msgstr "邮件外观"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 恢复默认值。"
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "新邮件以此签名开头"
+
+msgid "Single messages as cards"
+msgstr "单封邮件显示为卡片"
+
+msgid "Off fills the pane edge to edge."
+msgstr "关闭时内容会填满整个窗格。"
+
+msgid "Find bar position"
+msgstr "查找栏位置"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr "空格键在 Sushi 中显示图片和 PDF"
+
+#, fuzzy
+msgid "Message Header"
+msgstr "邮件已就绪"
+
+msgid "Show account in message header"
+msgstr "在邮件标头中显示账户"
+
+msgid "The account a message is in, above its subject."
+msgstr "邮件所属的账户，显示在主题上方。"
+
+msgid "Always show recipients"
+msgstr "始终显示收件人"
+
+msgid "Name the OpenPGP result"
+msgstr "标明 OpenPGP 结果"
+
+msgid "Off shows the icons alone."
+msgstr "关闭时仅显示图标。"
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -9366,18 +9428,12 @@ msgstr "浅色 / 深色模式切换"
 msgid "Shown in the message header and the composer."
 msgstr "显示在邮件标头和撰写窗口中。"
 
-msgid "Show account in message header"
-msgstr "在邮件标头中显示账户"
-
-msgid "The account a message is in, above its subject."
-msgstr "邮件所属的账户，显示在主题上方。"
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 恢复默认值。"
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "新邮件以此签名开头"
+msgid "Fonts and Colors"
+msgstr "返回我的字体和颜色"
+
+msgid "Message appearance"
+msgstr "邮件外观"
 
 msgid "Use my own font"
 msgstr "使用我自己的字体"
@@ -9398,6 +9454,10 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr "忽略发件人的颜色。图片保留；链接使用强调色。"
 
 #, fuzzy
+msgid "Plain Text"
+msgstr "纯文本"
+
+#, fuzzy
 msgid "Always display in plain text"
 msgstr "以纯文本粘贴"
 
@@ -9412,27 +9472,6 @@ msgstr "等宽字体"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "未选择其他字体时使用系统的等宽字体。"
-
-msgid "Single messages as cards"
-msgstr "单封邮件显示为卡片"
-
-msgid "Off fills the pane edge to edge."
-msgstr "关闭时内容会填满整个窗格。"
-
-msgid "Always show recipients"
-msgstr "始终显示收件人"
-
-msgid "Name the OpenPGP result"
-msgstr "标明 OpenPGP 结果"
-
-msgid "Off shows the icons alone."
-msgstr "关闭时仅显示图标。"
-
-msgid "Find bar position"
-msgstr "查找栏位置"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr "空格键在 Sushi 中显示图片和 PDF"
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr "仅显示邮件的文字，不含发件人的布局、颜色和字体。"

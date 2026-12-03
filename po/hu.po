@@ -8086,6 +8086,15 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Beszélgetések kibontása alapértelmezés szerint"
 
+msgid "Show your own replies in the message list"
+msgstr "Jelenítse meg saját válaszait az üzenetlistában"
+
+msgid "Off shows the last message that arrived."
+msgstr "A legutóbb beérkezett üzenetet jeleníti meg."
+
+msgid "Confirm conversation deletion"
+msgstr "Beszélgetés törlésének megerősítése"
+
 msgid "Newest message first"
 msgstr "Legújabb üzenet elöl"
 
@@ -8100,12 +8109,6 @@ msgstr "Keresés az üzenetben"
 msgid "The newest always opens."
 msgstr ""
 
-msgid "Show your own replies in the message list"
-msgstr "Jelenítse meg saját válaszait az üzenetlistában"
-
-msgid "Off shows the last message that arrived."
-msgstr "A legutóbb beérkezett üzenetet jeleníti meg."
-
 #, fuzzy
 msgid "Reply editor position"
 msgstr "Válasz szerkesztő"
@@ -8119,9 +8122,6 @@ msgstr "Mellékletek az egyes üzenetekhez"
 
 msgid "Attachment drawer"
 msgstr "Csatolmány tároló"
-
-msgid "Confirm conversation deletion"
-msgstr "Beszélgetés törlésének megerősítése"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr ""
@@ -8277,19 +8277,6 @@ msgstr "Megjelölés olvasottként"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-#, fuzzy
-msgid "Show sender avatars"
-msgstr "A feladók avatárjai"
-
-msgid "Sent mail uses your account circle"
-msgstr "A kiküldött levelek a fiókod körét használják"
-
-#, fuzzy
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr ""
-"Az általad elküldött üzenetek a fiók Gravatar-képét, fotóját vagy emojiját "
-"jelenítik meg, ahogyan az oldalsávban található kör is."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr ""
 
@@ -8305,8 +8292,35 @@ msgstr ""
 msgid "Group by date"
 msgstr ""
 
+msgid "Avatars and Tags"
+msgstr ""
+
+#, fuzzy
+msgid "Show sender avatars"
+msgstr "A feladók avatárjai"
+
+msgid "Sent mail uses your account circle"
+msgstr "A kiküldött levelek a fiókod körét használják"
+
+#, fuzzy
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr ""
+"Az általad elküldött üzenetek a fiók Gravatar-képét, fotóját vagy emojiját "
+"jelenítik meg, ahogyan az oldalsávban található kör is."
+
 msgid "Gives the subject its full width."
 msgstr ""
+
+#, fuzzy
+msgid "Tint tagged messages"
+msgstr "{n} db üzenet címkézve"
+
+msgid "In the color of its first tag."
+msgstr ""
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Kijelölés törlése"
 
 #, fuzzy
 msgid "Search field position"
@@ -8321,11 +8335,8 @@ msgid "Selection bar position"
 msgstr "Műveletek"
 
 #, fuzzy
-msgid "Tint tagged messages"
-msgstr "{n} db üzenet címkézve"
-
-msgid "In the color of its first tag."
-msgstr ""
+msgid "Swipe Actions"
+msgstr "Csúsztatási műveletek"
 
 msgid "Swipe actions"
 msgstr "Csúsztatási műveletek"
@@ -10104,6 +10115,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr ""
 
+#, fuzzy
+msgid "Composer"
+msgstr "Levélírás"
+
 msgid "Compose in the main window"
 msgstr "Levélírás a főablakban"
 
@@ -10124,25 +10139,25 @@ msgstr "A „Tól”, „Kinek” és „Tárgy” mezők megjelenítése a vál
 msgid "Off folds them behind a button."
 msgstr ""
 
-msgid "Send new messages from"
-msgstr "Új üzenetek küldése a következő helyről:"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Üzenet megjelenése"
+
+msgid "Default zoom"
+msgstr "Alapértelmezett nagyítás"
 
 #, fuzzy
-msgid "Replies answer from the address they were sent to."
+msgid "Formatting"
+msgstr "Egyáltalán nincs formázás"
+
+#, fuzzy
+msgid "Start new messages in"
+msgstr "Írj üzeneteket a"
+
+msgid "For rich text. Default leaves it to the recipient’s own font."
 msgstr ""
-"A válaszok továbbra is abból a címből érkeznek, ahová az eredeti üzenetet "
-"elküldték."
 
-msgid "Paste as plain text"
-msgstr "Beillesztés egyszerű szövegként"
-
-msgid "Right-clicking the editor offers both either way."
-msgstr ""
-
-msgid "Return starts a new paragraph"
-msgstr "A „Vissza” gomb megnyomásával új bekezdés kezdődik"
-
-msgid "Shift+Return does the other."
+msgid "For rich text, in points."
 msgstr ""
 
 #, fuzzy
@@ -10161,32 +10176,38 @@ msgid "Always expanded"
 msgstr "Feladó mindig engedélyezve"
 
 #, fuzzy
-msgid "Start new messages in"
-msgstr "Írj üzeneteket a"
-
-#, fuzzy
-msgid "Reply in the original’s format"
-msgstr "Válasz ezekkel a fájlokkal"
-
-#, fuzzy
 msgid "Ask before switching to plain text"
 msgstr "Beillesztés egyszerű szövegként"
 
 msgid "Only when formatting, images or links would be removed."
 msgstr ""
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
+msgid "Paste as plain text"
+msgstr "Beillesztés egyszerű szövegként"
+
+msgid "Right-clicking the editor offers both either way."
 msgstr ""
 
-msgid "For rich text, in points."
-msgstr ""
+msgid "Return starts a new paragraph"
+msgstr "A „Vissza” gomb megnyomásával új bekezdés kezdődik"
 
-msgid "Default zoom"
-msgstr "Alapértelmezett nagyítás"
+msgid "Shift+Return does the other."
+msgstr ""
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Üzenet megjelenése"
+msgid "Replies and Signatures"
+msgstr "Aláírás importálása"
+
+#, fuzzy
+msgid "Reply in the original’s format"
+msgstr "Válasz ezekkel a fájlokkal"
+
+#, fuzzy
+msgid "Fold quoted text"
+msgstr "Távoli tartalom megjelenítése"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
 
 msgid "Signature in replies"
 msgstr "Aláírás a válaszokban"
@@ -10198,11 +10219,28 @@ msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr ""
 
 #, fuzzy
-msgid "Fold quoted text"
-msgstr "Távoli tartalom megjelenítése"
+msgid "Reply Header"
+msgstr "Válaszcím"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
+
+#, fuzzy
+msgid "Line above the quoted message"
+msgstr "Az idézett üzenet felett"
+
+#, fuzzy
+msgid "Restore Default"
+msgstr "Alapértelmezett beállítások visszaállítása"
+
+msgid "Send new messages from"
+msgstr "Új üzenetek küldése a következő helyről:"
+
+#, fuzzy
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+"A válaszok továbbra is abból a címből érkeznek, ahová az eredeti üzenetet "
+"elküldték."
 
 #, fuzzy
 msgid "Undo Send"
@@ -10221,6 +10259,22 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Beillesztés egyszerű szövegként"
 
+#, fuzzy
+msgid "Attachment Reminder"
+msgstr "Csatolmány tároló"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Címzettek elrejtése"
+
 msgid "Request read receipts"
 msgstr ""
 
@@ -10234,33 +10288,6 @@ msgstr ""
 #, fuzzy
 msgid "Keep in Inbox"
 msgstr "Hagyja a Beérkezett levelekben"
-
-#, fuzzy
-msgid "Reply Header"
-msgstr "Válaszcím"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-
-#, fuzzy
-msgid "Line above the quoted message"
-msgstr "Az idézett üzenet felett"
-
-#, fuzzy
-msgid "Restore Default"
-msgstr "Alapértelmezett beállítások visszaállítása"
-
-#, fuzzy
-msgid "Attachment Reminder"
-msgstr "Csatolmány tároló"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
 
 msgid "Spelling"
 msgstr "Helyesírás"
@@ -10287,8 +10314,45 @@ msgstr ""
 "Amikor a megnyitott üzenet olvasottnak számít. A beszélgetésekben minden "
 "üzenet megjelölésre kerül, amint az láthatóvá válik."
 
-msgid "Message appearance"
-msgstr "Üzenet megjelenése"
+msgid "Ctrl+0 returns to the default."
+msgstr ""
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Üzenet indítása a melléklet csatolásával"
+
+msgid "Single messages as cards"
+msgstr "Önálló üzenetek kártyaként"
+
+msgid "Off fills the pane edge to edge."
+msgstr ""
+
+#, fuzzy
+msgid "Find bar position"
+msgstr "Műveletek"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Üzenet betűtípusa"
+
+#, fuzzy
+msgid "Show account in message header"
+msgstr "„Olvasói nézet” kapcsoló"
+
+msgid "The account a message is in, above its subject."
+msgstr ""
+
+msgid "Always show recipients"
+msgstr "Címzettek mindig jelenjenek meg"
+
+msgid "Name the OpenPGP result"
+msgstr "Nevezze el az OpenPGP eredményt"
+
+msgid "Off shows the icons alone."
+msgstr ""
 
 msgid "Show Light / Dark Mode switch"
 msgstr ""
@@ -10298,18 +10362,11 @@ msgid "Shown in the message header and the composer."
 msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
 
 #, fuzzy
-msgid "Show account in message header"
-msgstr "„Olvasói nézet” kapcsoló"
+msgid "Fonts and Colors"
+msgstr "Vissza a saját betűtípusaimhoz és színeimhez"
 
-msgid "The account a message is in, above its subject."
-msgstr ""
-
-msgid "Ctrl+0 returns to the default."
-msgstr ""
-
-#, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Üzenet indítása a melléklet csatolásával"
+msgid "Message appearance"
+msgstr "Üzenet megjelenése"
 
 msgid "Use my own font"
 msgstr "Saját betűtípus használata"
@@ -10330,6 +10387,10 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 
 #, fuzzy
+msgid "Plain Text"
+msgstr "Egyszerű szöveg"
+
+#, fuzzy
 msgid "Always display in plain text"
 msgstr "Beillesztés egyszerű szövegként"
 
@@ -10345,28 +10406,6 @@ msgstr "Fix szélességű betűtípus"
 msgid "The system’s monospace font unless another is chosen."
 msgstr ""
 "A rendszer fix szélességű betűtípusa, amennyiben nincs másik választva."
-
-msgid "Single messages as cards"
-msgstr "Önálló üzenetek kártyaként"
-
-msgid "Off fills the pane edge to edge."
-msgstr ""
-
-msgid "Always show recipients"
-msgstr "Címzettek mindig jelenjenek meg"
-
-msgid "Name the OpenPGP result"
-msgstr "Nevezze el az OpenPGP eredményt"
-
-msgid "Off shows the icons alone."
-msgstr ""
-
-#, fuzzy
-msgid "Find bar position"
-msgstr "Műveletek"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
 
 #, fuzzy
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
