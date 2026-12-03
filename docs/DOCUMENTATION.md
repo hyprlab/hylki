@@ -1155,7 +1155,9 @@ a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
 to a published calendar (a `webcal://` or `.ics` address, read again every
-hour), imports an `.ics` file, or adds a [CalDAV account](#caldav-accounts).
+hour; one behind a password is given as `https://name:password@host/…`, and
+the password goes to the keyring), imports an `.ics` file, or adds a
+[CalDAV account](#caldav-accounts).
 
 Making an event:
 

@@ -196,6 +196,13 @@
   version as that version. Off, messages render as before, once
   each. See [Plain text](docs/DOCUMENTATION.md#plain-text).
 
+- **New: subscribing to a calendar behind a password** (PR #751 by
+  bjesus). A `webcal://` or `.ics` address with a user name and password
+  in it, as in `https://name:password@example.com/calendar.ics`, now signs
+  in with them. The user name is kept with the calendar and the password
+  in the keyring, not in the address, and deleting the calendar removes
+  the password.
+
 - **Fixed: Reply to a message you sent was addressed to you** (#749,
   reported by martin-ribot). It now goes to the message's To recipients,
   or its first Cc recipient when it had no To, as Reply All already did.
