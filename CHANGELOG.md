@@ -57,7 +57,7 @@
   sits as far from the edge as the sidebar button does from the other.
 
 - **Translations:** German (PR #745 by Samuel Edlmeier), 2821 of 2822
-  strings translated. French (PR #743 by frenchy82), 2817 of 2819 strings
+  strings translated. French (PR #743 by frenchy82), 2817 of 2822 strings
   translated.
 
 ## 2.0.0-beta.2 — 2026-12-01
