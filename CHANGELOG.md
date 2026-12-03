@@ -31,6 +31,13 @@
   Calendars). Their pages open over Accounts. Settings → Contacts and
   Settings → Calendars keep their other settings.
 
+- **Changed: Message List, Conversations, Reading and Composing in
+  Settings are split into groups** in place of one long list each:
+  Avatars and Tags, Search and Selection and Swipe Actions; Message List,
+  Reading Pane and Attachments; Message Header, Fonts and Colors and Plain
+  Text; Composer, Formatting, Replies and Signatures, Sending and Read
+  Receipts. The settings themselves are unchanged.
+
 - **Changed: Show Accounts works with the account rail**, hiding the
   account circles and leaving the unified views. It is greyed out, the
   accounts shown, only while there is no unified section to work from: one
