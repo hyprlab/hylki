@@ -9924,11 +9924,8 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Testo normale"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Incolla come testo normale"
 
 msgid "Plain-text messages in monospace"
 msgstr "Testo non formattato in spaziatura singola"
@@ -10295,6 +10292,10 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Testo normale"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

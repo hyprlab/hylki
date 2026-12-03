@@ -10443,11 +10443,8 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Zwykły tekst"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Wklejanie jako zwykły tekst"
 
 msgid "Plain-text messages in monospace"
 msgstr "Wiadomości tekstowe czcionką o stałej szerokości"
@@ -10819,6 +10816,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Zwykły tekst"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

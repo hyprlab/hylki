@@ -9905,11 +9905,8 @@ msgstr ""
 "kullanır."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Düz metin"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Düz metin olarak yapıştır"
 
 msgid "Plain-text messages in monospace"
 msgstr "Düz metin iletiler eş aralıklı yazı tipinde"
@@ -10268,6 +10265,10 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Düz metin"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

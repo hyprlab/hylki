@@ -9398,11 +9398,8 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr "忽略发件人的颜色。图片保留；链接使用强调色。"
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "纯文本"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "以纯文本粘贴"
 
 msgid "Plain-text messages in monospace"
 msgstr "纯文本邮件使用等宽字体"
@@ -9735,6 +9732,10 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "纯文本"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

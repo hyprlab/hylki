@@ -9812,11 +9812,8 @@ msgstr ""
 "Akzentfarbe."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Nur Text"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Als reinen Text einfügen"
 
 msgid "Plain-text messages in monospace"
 msgstr "Reinen Text in Festbreitenschrift anzeigen"
@@ -10188,6 +10185,10 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Nur Text"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

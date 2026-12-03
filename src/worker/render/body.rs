@@ -124,7 +124,7 @@ pub(crate) fn extract_body(raw: &[u8]) -> String {
 
 /// What marks a body as the plain-text version of a formatted message
 /// (#747): the reader offers the formatted one back, and switching off
-/// Prefer plain text drops the cached bodies carrying it.
+/// Always display in plain text drops the cached bodies carrying it.
 pub(crate) const PLAIN_VERSION_MARK: &str = "data-hylki-alt=\"1\"";
 
 /// Whether `body` is the plain-text version of a formatted message.

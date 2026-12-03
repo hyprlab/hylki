@@ -156,7 +156,7 @@ pub(crate) enum MessageViewInput {
         key: (u32, u32),
         body: Option<String>,
     },
-    /// Prefer plain text changed: every card goes back to its own body.
+    /// Always display in plain text changed: every card goes back to its own body.
     ForgetPlainText,
     /// Ctrl+Shift+T: a card's other version, as its menu offers it; with
     /// no key, the card selected or the newest.

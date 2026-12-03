@@ -10105,11 +10105,8 @@ msgstr ""
 "el color d'accent."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Text pla"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Enganxa com a text pla"
 
 msgid "Plain-text messages in monospace"
 msgstr "Missatges de text pla en monoespaiat"
@@ -10472,6 +10469,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Text pla"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

@@ -1,6 +1,6 @@
 //! Plain text in the reader (#747). A card's Show Plain Text puts the
 //! message's plain-text version in place of its HTML, and Show Formatted
-//! Text the HTML in place of a plain-text version Prefer plain text chose.
+//! Text the HTML in place of a plain-text version Always display in plain text chose.
 //! The reader holds only the body it shows, so the message is asked of its
 //! server again, as Save as File asks.
 
@@ -120,7 +120,7 @@ impl AppModel {
         });
     }
 
-    /// Settings → Reading → Prefer plain text. The cached bodies it would
+    /// Settings → Reading → Always display in plain text. The cached bodies it would
     /// now render otherwise are dropped off the main loop; then whatever is
     /// open is loaded again.
     pub(super) fn set_prefer_plain(&mut self, on: bool, sender: &ComponentSender<Self>) {

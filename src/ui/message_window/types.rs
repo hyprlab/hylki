@@ -158,7 +158,7 @@ pub(crate) enum MessageWindowInput {
     /// A zoom step (or the chip's reset, 0) asked for in this window.
     Zoom(i8),
     SetReaderSwitchShown(bool),
-    /// Prefer plain text changed (#747): the cards forget their versions.
+    /// Always display in plain text changed (#747): the cards forget their versions.
     ForgetPlainText,
     /// Ctrl+Shift+T: the selected card's other version (#747).
     TogglePlainText,

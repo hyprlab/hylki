@@ -140,7 +140,7 @@ impl Cache {
         );
     }
 
-    /// Drop the cached bodies Prefer plain text (#747) would now render
+    /// Drop the cached bodies Always display in plain text (#747) would now render
     /// otherwise, so the next open renders them afresh: switched on, the
     /// formatted ones, as which of them came with a text version was not
     /// recorded; switched off, the plain-text versions alone. Plain mail
@@ -159,7 +159,7 @@ impl Cache {
             self.conn.execute(sql, [crate::worker::PLAIN_VERSION_MARK])
         };
         done.unwrap_or_else(|e| {
-            tracing::warn!("cache: could not drop bodies for Prefer plain text: {e}");
+            tracing::warn!("cache: could not drop bodies for Always display in plain text: {e}");
             0
         })
     }
@@ -402,7 +402,7 @@ impl Cache {
 mod tests {
     use crate::cache::Cache;
 
-    /// Prefer plain text (#747): on drops the formatted bodies, off only the
+    /// Always display in plain text (#747): on drops the formatted bodies, off only the
     /// plain-text versions of formatted mail; plain mail stays both ways.
     #[test]
     fn prefer_plain_drops_only_what_renders_otherwise() {

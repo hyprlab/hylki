@@ -86,7 +86,7 @@ impl MessageView {
     }
 
     /// A message's other version (#747): plain text for formatted mail,
-    /// formatted for the plain-text version Prefer plain text chose, and
+    /// formatted for the plain-text version Always display in plain text chose, and
     /// back to the one it opened with. Plain mail has no other.
     fn plain_text_entry(
         &self,

@@ -134,8 +134,7 @@ impl ReadingPage {
 
                     #[name = "prefer_plain_row"]
                     adw::SwitchRow {
-                        set_title: &i18n("Prefer plain text"),
-                        set_subtitle: &i18n("Mail sent with a plain-text version shows that version."),
+                        set_title: &i18n("Always display in plain text"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetPreferPlain(row.is_active()));
                         },

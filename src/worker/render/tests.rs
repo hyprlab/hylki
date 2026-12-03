@@ -648,7 +648,7 @@ fn plain_version_is_the_senders_text_part() {
     assert_eq!(extract_plain(text_only.as_bytes()), None);
 }
 
-/// Prefer plain text (#747): the text version where there is one, the
+/// Always display in plain text (#747): the text version where there is one, the
 /// message as it is otherwise; off, the HTML as always.
 #[test]
 fn prefer_plain_takes_the_text_version_where_there_is_one() {

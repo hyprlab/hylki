@@ -9951,11 +9951,8 @@ msgstr ""
 "accentkleur."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Platte tekst"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Plakken als platte tekst"
 
 msgid "Plain-text messages in monospace"
 msgstr "Berichten in platte tekst in monospace"
@@ -10319,6 +10316,10 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Platte tekst"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

@@ -10120,11 +10120,8 @@ msgstr ""
 "χρησιμοποιούν το χρώμα έμφασης."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Απλό κείμενο"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Επικόλληση ως απλό κείμενο"
 
 msgid "Plain-text messages in monospace"
 msgstr "Μηνύματα απλού κειμένου με γραμματοσειρά σταθερού πλάτους"
@@ -10494,6 +10491,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Απλό κείμενο"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

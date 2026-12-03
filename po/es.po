@@ -10052,11 +10052,8 @@ msgstr ""
 "utilizan el color de acento."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Texto sin formato"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Pegar como texto sin formato"
 
 msgid "Plain-text messages in monospace"
 msgstr "Mensajes de texto sin formato en monoespaciado"
@@ -10424,6 +10421,10 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Texto sin formato"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

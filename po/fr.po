@@ -9742,11 +9742,8 @@ msgstr ""
 "utilisent la couleur d’accentuation."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Texte brut"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Coller comme texte brut"
 
 msgid "Plain-text messages in monospace"
 msgstr "Messages en texte brut en monospace"
@@ -10110,6 +10107,10 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Texte brut"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

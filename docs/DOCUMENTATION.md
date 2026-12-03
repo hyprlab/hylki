@@ -2564,9 +2564,9 @@ a conversation for the card selected, else the newest. A message sent
 without a plain-text version shows the text of its formatted one. The choice
 holds until Hylki is closed.
 
-**Settings → Reading → Prefer plain text**, off by default, shows every
-message that has a plain-text version as that version, and **Show Formatted
-Text** brings back one message's formatting. Mail sent formatted alone stays
+**Settings → Reading → Always display in plain text**, off by default, shows
+every message that has a plain-text version as that version, and **Show
+Formatted Text** brings back one message's formatting. Mail sent formatted alone stays
 formatted. Changing the setting renders the messages read so far again the
 next time they are opened: switched on, every formatted message, as which of
 them have a plain-text version was not kept; switched off, only those shown

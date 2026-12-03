@@ -12,7 +12,7 @@ pub(super) mod body;
 #[cfg(test)]
 mod tests;
 
-/// Settings → Reading → Prefer plain text (#747): mail sent with a
+/// Settings → Reading → Always display in plain text (#747): mail sent with a
 /// plain-text version renders as that. Off, nothing else is parsed.
 static PREFER_PLAIN: AtomicBool = AtomicBool::new(false);
 

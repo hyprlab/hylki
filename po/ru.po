@@ -10064,11 +10064,8 @@ msgstr ""
 "цвет."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Обычный текст"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Вставлять как обычный текст"
 
 msgid "Plain-text messages in monospace"
 msgstr "Моноширинный шрифт для обычного текста"
@@ -10427,6 +10424,10 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Обычный текст"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

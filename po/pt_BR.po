@@ -9973,11 +9973,8 @@ msgstr ""
 "destaque."
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Texto simples"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Colar como texto sem formatação"
 
 msgid "Plain-text messages in monospace"
 msgstr "Mensagens sem formatação em fonte monoespaçada"
@@ -10337,6 +10334,10 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Texto simples"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

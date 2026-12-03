@@ -180,9 +180,9 @@
   Text** under **View** in its menu, which shows the plain-text version in
   its card, and **Show Formatted Text** goes back; Ctrl+Shift+T switches
   between them. A message sent without one shows the text of its
-  formatted version. **Settings → Reading →
-  Prefer plain text**, off by default, shows every message that has a
-  plain-text version as that version. Off, messages render as before, once
+  formatted version. **Settings → Reading → Always display in plain
+  text**, off by default, shows every message that has a plain-text
+  version as that version. Off, messages render as before, once
   each. See [Plain text](docs/DOCUMENTATION.md#plain-text).
 
 - **Fixed: a forward started from the account's address** (#157). Mail

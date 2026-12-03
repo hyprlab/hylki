@@ -10330,11 +10330,8 @@ msgid "Ignores the sender’s colors. Pictures stay; links use the accent color.
 msgstr ""
 
 #, fuzzy
-msgid "Prefer plain text"
-msgstr "Egyszerű szöveg"
-
-msgid "Mail sent with a plain-text version shows that version."
-msgstr ""
+msgid "Always display in plain text"
+msgstr "Beillesztés egyszerű szövegként"
 
 msgid "Plain-text messages in monospace"
 msgstr "Egyszerű szöveges üzenetek monospace betűtípussal"
@@ -10708,6 +10705,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Egyszerű szöveg"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"

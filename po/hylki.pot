@@ -8973,10 +8973,7 @@ msgstr ""
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr ""
 
-msgid "Prefer plain text"
-msgstr ""
-
-msgid "Mail sent with a plain-text version shows that version."
+msgid "Always display in plain text"
 msgstr ""
 
 msgid "Plain-text messages in monospace"

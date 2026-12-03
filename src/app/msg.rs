@@ -1164,7 +1164,7 @@ pub(crate) enum AppMsg {
         message: Box<crate::models::Message>,
         entry: crate::ui::message_view::PlainTextEntry,
     },
-    /// Prefer plain text changed and the cache dropped the bodies it would
+    /// Always display in plain text changed and the cache dropped the bodies it would
     /// render otherwise (#747).
     PlainBodiesDropped,
     /// A `mid:` link (RFC 2392) from anywhere on the system (#130): open the
