@@ -6505,6 +6505,10 @@ msgstr "ben"
 msgid "Show conversation"
 msgstr "Konuşmayı göster"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} kaydedildi"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 "Yeniden boyutlandırmak için sürükleyin, varsayılan genişlik için çift "
@@ -7768,6 +7772,13 @@ msgstr "Kendi yanıtlarınızı ileti listesinde göster"
 
 msgid "Off shows the last message that arrived."
 msgstr "Kapalıyken gelen son ileti gösterilir."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Gönderen logolarını göster"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Konuşma silmeyi onayla"

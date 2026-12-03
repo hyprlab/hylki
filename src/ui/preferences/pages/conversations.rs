@@ -16,6 +16,7 @@ pub(in crate::ui::preferences) struct ConversationsPage {
     pub(in crate::ui::preferences) thread_newest_first_row: adw::SwitchRow,
     pub(in crate::ui::preferences) fold_messages_row: adw::ComboRow,
     pub(in crate::ui::preferences) thread_row_newest_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) thread_senders_row: adw::SwitchRow,
     pub(in crate::ui::preferences) reply_position_row: adw::ComboRow,
     pub(in crate::ui::preferences) card_attachments_row: adw::SwitchRow,
     pub(in crate::ui::preferences) attachment_drawer_row: adw::SwitchRow,
@@ -66,6 +67,17 @@ impl ConversationsPage {
                         set_subtitle: &i18n("Off shows the last message that arrived."),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetThreadRowNewest(row.is_active()));
+                        },
+                    },
+
+                    #[name = "thread_senders_row"]
+                    adw::SwitchRow {
+                        // Kept current by update_view.
+                        set_sensitive: model.threading,
+                        set_title: &i18n("Show all senders"),
+                        set_subtitle: &i18n("Off shows only who wrote last."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetThreadSenders(row.is_active()));
                         },
                     },
 
@@ -138,6 +150,7 @@ impl ConversationsPage {
             thread_newest_first_row,
             fold_messages_row,
             thread_row_newest_row,
+            thread_senders_row,
             reply_position_row,
             card_attachments_row,
             attachment_drawer_row,
@@ -152,5 +165,6 @@ impl ConversationsPage {
         self.threads_expanded_row
             .set_sensitive(model.threading && model.thread_expansion);
         self.thread_row_newest_row.set_sensitive(model.threading);
+        self.thread_senders_row.set_sensitive(model.threading);
     }
 }

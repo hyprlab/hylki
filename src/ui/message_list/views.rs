@@ -138,7 +138,7 @@ impl MessageList {
         let mut graph: Vec<&u32> = self.graph_accounts.iter().collect();
         graph.sort();
         format!(
-            "{:?}{}{}{}{}{}{:?}{:?}{:?}{}{:?}{:?}{:?}{}",
+            "{:?}{}{}{}{}{}{:?}{:?}{:?}{}{}{:?}{:?}{:?}{}",
             sort,
             reversed,
             self.threading,
@@ -149,6 +149,7 @@ impl MessageList {
             self.columns,
             self.quick,
             self.thread_row_newest,
+            self.thread_senders,
             expanded,
             own,
             graph,

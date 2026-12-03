@@ -6630,6 +6630,10 @@ msgstr "jo"
 msgid "Show conversation"
 msgstr "Mostra la conversa"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "S'ha desat {name}"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Arrossega per redimensionar, doble clic per a l'amplada habitual"
 
@@ -7920,6 +7924,13 @@ msgstr "Mostra les teves pròpies respostes a la llista de missatges"
 
 msgid "Off shows the last message that arrived."
 msgstr "Desactivat mostra l'últim missatge que ha arribat."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Mostra els logotips dels remitents"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Confirma la supressió de converses"

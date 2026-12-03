@@ -18,6 +18,7 @@ threading = true
 threads_expanded = false
 thread_expansion = false
 thread_row_newest = false
+thread_senders = true
 thread_newest_first = false
 fold_messages = "never"
 always_show_recipients = false

@@ -6505,6 +6505,10 @@ msgstr "io"
 msgid "Show conversation"
 msgstr "Mostra conversazione"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} salvato"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Trascina per ridimensionare, doppio clic per la larghezza normale"
 
@@ -7763,6 +7767,13 @@ msgstr "Includere le risposte nell'elenco messaggi"
 
 msgid "Off shows the last message that arrived."
 msgstr "Se disattivato, è visibile l'ultimo messaggio arrivato."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Mostra loghi mittenti"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Conferma eliminazione conversazione"

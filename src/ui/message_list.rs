@@ -37,6 +37,7 @@ mod sort;
 mod threading;
 mod types;
 mod views;
+mod writers;
 
 pub(crate) use filters::{CheckFilter, DateBound, QuickFilter, QuickFilters};
 pub(crate) use layout::after_next_paint;
@@ -200,6 +201,9 @@ pub(crate) struct MessageList {
     /// Off by default: the row describes the newest message this folder holds,
     /// as it always has. The sizes on the badges are not affected either way.
     thread_row_newest: bool,
+    /// Whether a conversation's row names everyone who wrote in it rather
+    /// than only who wrote last (#752). On by default.
+    thread_senders: bool,
     /// Every address you send from, lower case: with `thread_row_newest`
     /// off, the mail you sent is not nested under a conversation's row
     /// either (#388).

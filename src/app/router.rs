@@ -543,6 +543,7 @@ impl AppModel {
             | PrefOutput::SetThreading(..)
             | PrefOutput::SetThreadExpansion(..)
             | PrefOutput::SetThreadRowNewest(..)
+            | PrefOutput::SetThreadSenders(..)
             | PrefOutput::SetConfirmThreadDelete(..)
             | PrefOutput::SetThreadsExpanded(..)
             | PrefOutput::SetThreadNewestFirst(..)

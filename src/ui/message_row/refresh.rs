@@ -1,7 +1,7 @@
 //! Filling a bound row from its data: text, columns, flags, tags and the
 //! classes its host widget wears. Runs on every bind; kept cheap.
 
-use super::faces::recipient_names;
+use super::faces::{recipient_names, writers_lines, writers_tip};
 use super::headings::{due_label, pill_label};
 use super::row::Row;
 use super::shared::{RowLook, RowShared};
@@ -143,12 +143,24 @@ impl Row {
         });
 
         w.name_col.set_visible(col(ListColumn::Sender));
-        w.name.set_label(&self.name_line(data, look));
-        w.name.set_css_classes(if unread {
-            &["message-sender", "unread"]
+        // A conversation names everyone who wrote in it (#752), bold only
+        // where something they wrote is unread, so the label's own weight
+        // stays the read one. A Sent folder names who the mail went to.
+        let writers = Some(&meta.writers).filter(|w| !look.show_recipient && !w.is_empty());
+        if let Some(writers) = writers {
+            let lines = writers_lines(writers, if single { 700 } else { 800 });
+            w.name.set_lines(&lines, true);
+            w.name.set_tooltip_text(Some(&writers_tip(writers)));
+            w.name.set_line_classes(&["message-sender"]);
         } else {
-            &["message-sender"]
-        });
+            w.name.set_text(&self.name_line(data, look));
+            w.name.set_tooltip_text(None);
+            w.name.set_line_classes(if unread {
+                &["message-sender", "unread"]
+            } else {
+                &["message-sender"]
+            });
+        }
         // On one line an icon keeps its column whether lit or not, so the
         // columns after it line up.
         w.clip.set_visible(if single {

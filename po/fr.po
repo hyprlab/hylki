@@ -6383,6 +6383,10 @@ msgstr "moi"
 msgid "Show conversation"
 msgstr "Afficher la conversation"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} enregistré"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 "Faites glisser pour redimensionner, double-cliquez pour la largeur habituelle"
@@ -7624,6 +7628,13 @@ msgstr "Afficher vos propres réponses dans la liste des messages"
 
 msgid "Off shows the last message that arrived."
 msgstr "Désactivé, affiche le dernier message reçu."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Afficher les rappels"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Confirmer la suppression d’une conversation"

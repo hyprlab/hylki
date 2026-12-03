@@ -6509,6 +6509,10 @@ msgstr "ik"
 msgid "Show conversation"
 msgstr "Gesprek tonen"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} opgeslagen"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 "Sleep om het formaat te wijzigen, dubbelklik voor de gebruikelijke breedte"
@@ -7777,6 +7781,13 @@ msgstr "Toon je eigen antwoorden in de berichtenlijst"
 
 msgid "Off shows the last message that arrived."
 msgstr "Uit toont het laatste bericht dat is binnengekomen."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Toon afzenderlogo's"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Bevestig het verwijderen van het gesprek"

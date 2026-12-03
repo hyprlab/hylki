@@ -852,6 +852,8 @@ pub(crate) struct AppModel {
     /// Whether a conversation's row speaks for the newest message anywhere in
     /// the account, the replies you sent included (#236). Off by default.
     pub(super) thread_row_newest: bool,
+    /// Whether a conversation's row names everyone who wrote in it (#752).
+    pub(super) thread_senders: bool,
     /// Whether deleting a whole selected conversation asks for confirmation.
     pub(super) confirm_thread_delete: bool,
     /// Whether the current `list_selection` came from card clicks in the

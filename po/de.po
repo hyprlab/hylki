@@ -6419,6 +6419,10 @@ msgstr "ich"
 msgid "Show conversation"
 msgstr "Unterhaltung anzeigen"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} gespeichert"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Ziehen zum Anpassen der Größe, Doppelklick für die Standardbreite"
 
@@ -7660,6 +7664,13 @@ msgstr "Eigene Antworten in der Nachrichtenliste anzeigen"
 
 msgid "Off shows the last message that arrived."
 msgstr "Wenn deaktiviert, wird die zuletzt eingegangene Nachricht angezeigt."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Erinnerungen anzeigen"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Löschen von Unterhaltungen bestätigen"

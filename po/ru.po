@@ -6603,6 +6603,10 @@ msgstr "я"
 msgid "Show conversation"
 msgstr "Показать переписку"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "Сохранено: {name}"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 "Потяните, чтобы изменить размер, или дважды нажмите для восстановления "
@@ -7879,6 +7883,13 @@ msgstr "Отображать ваши ответы в списке сообще�
 
 msgid "Off shows the last message that arrived."
 msgstr "Если отключено, отображается последнее полученное сообщение."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Показывать логотипы отправителей"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Подтверждать удаление обсуждения"

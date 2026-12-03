@@ -98,14 +98,13 @@ pub(super) fn build_widgets() -> RowWidgets {
     main.append(&text);
 
     let top = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-    let name = gtk::Label::new(None);
+    let name = super::name_fit::NameFit::new();
     // All the room it is given, not just its measured width: that can be out
     // of date once a row goes from one line back to a card, and it cut short
     // names that had space to spare.
     name.set_xalign(0.0);
     name.set_hexpand(true);
-    name.set_ellipsize(gtk::pango::EllipsizeMode::End);
-    name.add_css_class("message-sender");
+    name.set_line_classes(&["message-sender"]);
     top.append(&name);
     let answer = gtk::Box::new(gtk::Orientation::Horizontal, 2);
     let replied = gtk::Image::from_icon_name("mail-reply-sender-symbolic");

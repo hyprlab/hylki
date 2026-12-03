@@ -6867,6 +6867,10 @@ msgstr "Nazwa"
 msgid "Show conversation"
 msgstr "Wyświetl rozmowę"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "Usunięto konto {name}"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 
@@ -8207,6 +8211,13 @@ msgstr "Wyświetlanie własnych odpowiedzi na liście wiadomości"
 
 msgid "Off shows the last message that arrived."
 msgstr "Po wyłączeniu wyświetlana jest ostatnia otrzymana wiadomość."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Logo nadawców"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Potwierdzanie usuwania rozmów"

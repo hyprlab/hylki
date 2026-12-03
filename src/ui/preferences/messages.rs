@@ -68,6 +68,8 @@ pub(crate) struct PrefInit {
     /// A conversation's row speaks for the newest message anywhere in the
     /// account, the replies you sent included (#236).
     pub(crate) thread_row_newest: bool,
+    /// A conversation's row names everyone who wrote in it (#752).
+    pub(crate) thread_senders: bool,
     /// Deleting a whole selected conversation asks for confirmation.
     pub(crate) confirm_thread_delete: bool,
     /// Message rows take a sideways swipe to archive / delete (#92).
@@ -526,6 +528,7 @@ pub(crate) enum PrefOutput {
     SetPreviewerPictures(bool),
     SetThreadExpansion(bool),
     SetThreadRowNewest(bool),
+    SetThreadSenders(bool),
     SetConfirmThreadDelete(bool),
     SetSwipeEnabled(bool),
     /// Whether rows show their hover actions, and which.

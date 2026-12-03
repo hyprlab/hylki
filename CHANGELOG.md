@@ -212,6 +212,17 @@
   **New Message from Template…**, as the button does. In a composer,
   Ctrl+Shift+B still goes to Bcc.
 
+- **New: a conversation's row names everyone who wrote in it** (#752,
+  requested by 3v1n0), in place of only who wrote last: by first name, who
+  started it first, then the others in the order they last wrote, as in
+  "Ann, Bob, me". When the row has no room for them all, or more than five
+  wrote, the middle gives way to an ellipsis, "Ann … Carol, me", keeping
+  as many of the latest as fit, and the tooltip names everyone in full and
+  who started it. Those with unread mail in the folder are in bold. **Settings → Conversations →
+  Show all senders**, on by default, switched off, goes back to the last
+  sender alone. See
+  [Message list layout](docs/DOCUMENTATION.md#message-list-layout).
+
 - **Fixed: Reply to a message you sent was addressed to you** (#749,
   reported by martin-ribot). It now goes to the message's To recipients,
   or its first Cc recipient when it had no To, as Reply All already did.

@@ -185,6 +185,13 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetThreadSenders(on) => {
+                if pref!(self.thread_senders = on) {
+                    self.message_list
+                        .emit(MessageListInput::SetThreadSenders(on));
+                }
+            }
+
             PrefOutput::SetConfirmThreadDelete(on) => {
                 pref!(self.confirm_thread_delete = on);
             }

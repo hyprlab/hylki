@@ -325,6 +325,20 @@ impl MessageList {
             .columns
             .contains(&crate::config::ListColumn::Correspondents)
             .then(|| self.people_of(key, &msgs));
+        // Everyone who wrote, for the name line (#752): this folder's own
+        // messages, whose unread names go bold, and the parts filed elsewhere.
+        let writers = if self.threading && self.thread_senders {
+            let mut all: Vec<(&Message, bool)> = msgs.iter().map(|m| (&**m, m.unread)).collect();
+            all.extend(
+                summary
+                    .iter()
+                    .flat_map(|s| s.members.iter())
+                    .map(|m| (m, false)),
+            );
+            super::writers::thread_writers(&all)
+        } else {
+            Vec::new()
+        };
         // `expanded_threads` stores toggles away from the default state. With
         // expansion disabled no thread ever opens in the list; the stored
         // toggles survive for when it is re-enabled.
@@ -369,6 +383,7 @@ impl MessageList {
             answered,
             forwarded,
             people,
+            writers,
             revealed: true,
             group: self.threading.then(|| key.clone()),
             ..Default::default()

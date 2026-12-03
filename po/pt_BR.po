@@ -6523,6 +6523,10 @@ msgstr "eu"
 msgid "Show conversation"
 msgstr "Mostrar conversa"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} salvo"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 "Arraste para redimensionar; clique duas vezes para restaurar a largura "
@@ -7787,6 +7791,13 @@ msgstr "Mostrar suas próprias respostas na lista de mensagens"
 
 msgid "Off shows the last message that arrived."
 msgstr "Se estiver desativado, mostra a última mensagem recebida."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Mostrar logotipos dos remetentes"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Confirmar a exclusão de conversas"

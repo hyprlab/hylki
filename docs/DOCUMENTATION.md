@@ -2721,6 +2721,15 @@ line a row does not swipe, as sideways is how
 the list scrolls to its columns; the right-click menu and keyboard shortcuts
 do the same things.
 
+A conversation's row names everyone who wrote in it by first name, each
+once and you as "me": who started it first, then the others in the order
+they last wrote, so the last name is who wrote last. When the row has no
+room for them all, or more than five wrote, the middle gives way to an
+ellipsis, as in "Ann … Carol, me", keeping as many of the latest as fit.
+The name's tooltip lists everyone in full and who started the
+conversation. The names of those with unread mail in the folder are bold. **Settings → Conversations → Show all senders**, on
+by default, switched off, shows only who wrote last.
+
 **Settings → Message List → Columns** chooses what a single line shows and
 in what order: drag a column between **Shown** and **Not shown**, or along
 the row. Any number of columns can be shown. The subject always stays, and
@@ -2730,7 +2739,7 @@ the conversation's size rides at its end. The columns are:
 | --- | --- |
 | Star | The star, lit when the message is starred |
 | Replied | An arrow when the message was replied to, another when it was forwarded |
-| Sender | Who it is from; in Sent, who it went to |
+| Sender | Who it is from, or everyone who wrote in a conversation; in Sent, who it went to |
 | Recipients | Who it went to |
 | Correspondents | Everyone who wrote in the conversation, newest first, you as "me" |
 | Subject | The subject, with the start of the text dimmed after it |

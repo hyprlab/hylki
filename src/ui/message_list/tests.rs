@@ -7,9 +7,11 @@ use super::threading::{
     compute_thread_keys, heads_its_row, latest_elsewhere, nested_members, reader_conversation,
     row_for_reader_key, thread_slot, unasked_threads,
 };
+use super::writers::thread_writers;
 use crate::models::Message;
 use crate::ui::message_row::{
-    row_edits, swap_wanted, swipe_progress_px, DaySection, RowData, RowEdit, SWIPE_ARM, SWIPE_MAX,
+    row_edits, swap_wanted, swipe_progress_px, writers_lines, writers_tip, DaySection, RowData,
+    RowEdit, SWIPE_ARM, SWIPE_MAX,
 };
 use std::rc::Rc;
 
@@ -241,6 +243,80 @@ fn correspondents_name_each_writer_once() {
     assert_eq!(correspondents(&[&a, &b]), "b@example.com, Ann");
     assert_eq!(correspondents(&[&a]), "Ann");
     assert_eq!(correspondents(&[]), "");
+}
+
+/// #752: a conversation's row names who started it first and who wrote
+/// last at the end, each once, bold where something they wrote is unread.
+#[test]
+fn a_conversation_names_everyone_who_wrote() {
+    let from = |id, name: &str, addr: &str, ts| Message {
+        from_name: name.into(),
+        from_addr: addr.into(),
+        timestamp: ts,
+        ..msg(id, "", "")
+    };
+    let (ann, bob, carol, ann2, dave) = (
+        from(1, "Ann Lee", "a@example.com", 10),
+        from(2, "Bob", "b@example.com", 20),
+        from(3, "", "c@example.com", 30),
+        from(4, "Ann Lee", "A@example.com", 40),
+        from(5, "Smith, Dave", "d@example.com", 50),
+    );
+    let names =
+        |w: &[crate::ui::message_row::Writer]| w.iter().map(|w| w.name.clone()).collect::<Vec<_>>();
+    // Given out of order; Ann started it, and the rest go by when they last
+    // wrote, so Dave, who wrote last, ends the line.
+    let all = thread_writers(&[
+        (&dave, true),
+        (&ann2, false),
+        (&bob, false),
+        (&ann, false),
+        (&carol, true),
+    ]);
+    assert_eq!(
+        names(&all),
+        ["Ann Lee", "Bob", "c@example.com", "Smith, Dave"]
+    );
+    assert_eq!(
+        all.iter().map(|w| w.unread).collect::<Vec<_>>(),
+        [false, false, true, true]
+    );
+    // Longest first, for the row to show the first that fits.
+    let bold = |n: &str| format!("<span weight=\"800\">{n}</span>");
+    assert_eq!(
+        writers_lines(&all, 800),
+        [
+            format!("Ann, Bob, {}, {}", bold("c"), bold("Dave")),
+            format!("Ann … {}, {}", bold("c"), bold("Dave")),
+            format!("Ann … {}", bold("Dave")),
+        ]
+    );
+    assert!(writers_tip(&all).starts_with("Ann Lee, Bob, c@example.com, Smith, Dave\n"));
+    // Three fit whole; one person writing alone is left to the plain line.
+    let three = thread_writers(&[(&ann, false), (&bob, false), (&ann2, false)]);
+    assert_eq!(names(&three), ["Ann Lee", "Bob"]);
+    assert_eq!(writers_lines(&three, 800), ["Ann, Bob"]);
+    assert!(thread_writers(&[(&ann, true), (&ann2, true)]).is_empty());
+    let escaped = thread_writers(&[
+        (&from(6, "R&D Team", "rd@example.com", 1), false),
+        (&bob, false),
+    ]);
+    assert_eq!(writers_lines(&escaped, 700), ["R&amp;D, Bob"]);
+    // Past five, the line always skips the middle.
+    let six: Vec<Message> = (0..6)
+        .map(|i| {
+            from(
+                10 + i,
+                &format!("P{i}"),
+                &format!("p{i}@example.com"),
+                i64::from(i),
+            )
+        })
+        .collect();
+    let six: Vec<(&Message, bool)> = six.iter().map(|m| (m, false)).collect();
+    let lines = writers_lines(&thread_writers(&six), 800);
+    assert_eq!(lines.first().unwrap(), "P0 … P2, P3, P4, P5");
+    assert_eq!(lines.last().unwrap(), "P0 … P5");
 }
 
 /// #309: a conversation opens out into its parts in other folders, but

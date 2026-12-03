@@ -5851,6 +5851,9 @@ msgstr ""
 msgid "Show conversation"
 msgstr ""
 
+msgid "Started by {name}"
+msgstr ""
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 
@@ -7028,6 +7031,12 @@ msgid "Show your own replies in the message list"
 msgstr ""
 
 msgid "Off shows the last message that arrived."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
 msgstr ""
 
 msgid "Confirm conversation deletion"

@@ -6120,6 +6120,10 @@ msgstr "我"
 msgid "Show conversation"
 msgstr "显示会话"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "已保存 {name}"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr "拖动以调整大小，双击恢复默认宽度"
 
@@ -7336,6 +7340,13 @@ msgstr "在邮件列表中显示你自己的回复"
 
 msgid "Off shows the last message that arrived."
 msgstr "关闭时显示最后到达的邮件。"
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "显示发件人徽标"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "确认删除会话"

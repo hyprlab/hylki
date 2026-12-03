@@ -6767,6 +6767,10 @@ msgstr "Név"
 msgid "Show conversation"
 msgstr "Beszélgetés megjelenítése"
 
+#, fuzzy
+msgid "Started by {name}"
+msgstr "Eltávolítva: {name}"
+
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
 
@@ -8095,6 +8099,13 @@ msgstr "Jelenítse meg saját válaszait az üzenetlistában"
 
 msgid "Off shows the last message that arrived."
 msgstr "A legutóbb beérkezett üzenetet jeleníti meg."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Feladói logók megjelenítése"
+
+msgid "Off shows only who wrote last."
+msgstr ""
 
 msgid "Confirm conversation deletion"
 msgstr "Beszélgetés törlésének megerősítése"
