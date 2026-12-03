@@ -196,6 +196,11 @@
   version as that version. Off, messages render as before, once
   each. See [Plain text](docs/DOCUMENTATION.md#plain-text).
 
+- **Fixed: Reply to a message you sent was addressed to you** (#749,
+  reported by martin-ribot). It now goes to the message's To recipients,
+  or its first Cc recipient when it had no To, as Reply All already did.
+  A message sent only to yourself is still answered to you.
+
 - **Fixed: a forward started from the account's address** (#157). Mail
   sent to one of the account's aliases is now forwarded from that alias,
   as a reply to it is answered from it.
