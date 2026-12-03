@@ -302,7 +302,7 @@ pub(crate) fn subscribe(url: &str, name: &str, color: &str) -> Result<String, St
         .or_else(|| url.strip_prefix("webcals://"))
         .map(|rest| format!("https://{rest}"))
         .unwrap_or_else(|| url.to_string());
-    let parsed = glib::Uri::parse(&url, glib::UriFlags::NONE)
+    let parsed = glib::Uri::parse(&url, glib::UriFlags::HAS_PASSWORD)
         .map_err(|_| crate::i18n::i18n("That is not a web address."))?;
     let scheme = parsed.scheme().to_lowercase();
     if scheme != "https" && scheme != "http" {
@@ -332,6 +332,13 @@ pub(crate) fn subscribe(url: &str, name: &str, color: &str) -> Result<String, St
     kf.set_boolean("Calendar", "Selected", true);
     kf.set_string("Authentication", "Host", &host);
     kf.set_integer("Authentication", "Port", port);
+    let user = parsed.user().filter(|u| !u.is_empty());
+    let password = parsed.password().filter(|p| !p.is_empty());
+    if let Some(u) = &user {
+        kf.set_string("Authentication", "User", u.as_str());
+        kf.set_string("Authentication", "Method", "plain/password");
+        kf.set_boolean("Authentication", "RememberPassword", true);
+    }
     kf.set_string("Security", "Method", if tls { "tls" } else { "none" });
     kf.set_string("WebDAV Backend", "ResourcePath", parsed.path().as_str());
     if let Some(q) = parsed.query() {
@@ -341,6 +348,9 @@ pub(crate) fn subscribe(url: &str, name: &str, color: &str) -> Result<String, St
     kf.set_integer("Refresh", "IntervalMinutes", 60);
     kf.set_boolean("Offline", "StaySynchronized", true);
     let uid = new_source_uid();
+    if let Some(pw) = &password {
+        crate::config::store_eds_password(&uid, &title, pw.as_str()).map_err(|e| e.to_string())?;
+    }
     let c = bus()?;
     create_source(&c, &registry()?, &uid, kf.to_data().to_string())?;
     Ok(uid)
@@ -376,7 +386,9 @@ pub(crate) fn delete(cal: &CalInfo) -> Result<(), String> {
         o.remove(&cal.uid);
     }
     let c = bus()?;
-    remove_source(&c, &registry()?, &path)
+    remove_source(&c, &registry()?, &path)?;
+    crate::config::delete_eds_password(&cal.uid);
+    Ok(())
 }
 
 #[cfg(test)]
