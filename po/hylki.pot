@@ -236,6 +236,9 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
+msgid "Open Message File…"
+msgstr ""
+
 msgid "Print Preview…"
 msgstr ""
 
@@ -249,6 +252,9 @@ msgid "Classic Layout"
 msgstr ""
 
 msgid "Show Accounts"
+msgstr ""
+
+msgid "New Message Button"
 msgstr ""
 
 msgid "Right"
@@ -306,6 +312,12 @@ msgid "Back to My Fonts and Colors"
 msgstr ""
 
 msgid "Show Sender’s Fonts and Colors"
+msgstr ""
+
+msgid "Show Plain Text"
+msgstr ""
+
+msgid "Show Formatted Text"
 msgstr ""
 
 msgid "Create Event from Selection…"
@@ -1097,6 +1109,9 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
+msgid "New Message from Template…"
+msgstr ""
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] ""
@@ -1118,6 +1133,31 @@ msgid "Stop"
 msgstr ""
 
 msgid "Show Outbox"
+msgstr ""
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr ""
+
+msgid "it holds no messages"
+msgstr ""
+
+msgid "Save Message"
+msgstr ""
+
+msgid "Could not save the message: {e}"
+msgstr ""
+
+msgid "Open Message File"
+msgstr ""
+
+msgid "Email messages"
+msgstr ""
+
+msgid "Opening {file}…"
+msgstr ""
+
+msgid "Could not open {file}: {e}"
 msgstr ""
 
 #. Rightmost, beside the window controls, as in the main window.
@@ -1190,6 +1230,9 @@ msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 
 msgid "Remove every tag"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
 msgstr ""
 
 msgid "Print the message you are reading"
@@ -1277,6 +1320,9 @@ msgid "Zoom the message in or out"
 msgstr ""
 
 msgid "Reset the message zoom"
+msgstr ""
+
+msgid "Open a message or mbox file"
 msgstr ""
 
 msgid "Search the Settings window, when it is open"
@@ -1401,9 +1447,6 @@ msgstr ""
 msgid "Move to Folder"
 msgstr ""
 
-msgid "Open Message File…"
-msgstr ""
-
 msgid "Redo"
 msgstr ""
 
@@ -1489,6 +1532,9 @@ msgid "Search by sender, subject or account"
 msgstr ""
 
 msgid "(no subject)"
+msgstr ""
+
+msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "Forwarded message"
@@ -1665,9 +1711,6 @@ msgstr ""
 msgid "No {v1} folder available for some messages"
 msgstr ""
 
-msgid "Could not save the message: {e}"
-msgstr ""
-
 msgid "Remove Account?"
 msgstr ""
 
@@ -1839,22 +1882,6 @@ msgid "Unsubscribed from {name}."
 msgstr ""
 
 msgid "The list’s unsubscribe page is open in your browser."
-msgstr ""
-
-msgid "Save Message"
-msgstr ""
-
-msgid "Open Message File"
-msgstr ""
-
-msgid "Email messages"
-msgstr ""
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr ""
-
-msgid "Could not open {file}: {e}"
 msgstr ""
 
 msgid "No message with the ID {id} was found"
@@ -4436,13 +4463,10 @@ msgstr ""
 msgid "Verification Code"
 msgstr ""
 
-msgid "Copying the code…"
-msgstr ""
-
 msgid "Code copied"
 msgstr ""
 
-msgid "The code could not be copied. Select it to copy it by hand."
+msgid "The code could not be copied"
 msgstr ""
 
 msgid "Command Palette"
@@ -5586,6 +5610,23 @@ msgid_plural "Start a message with download links"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Copy All To…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "No Results"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr ""
 
@@ -5808,6 +5849,9 @@ msgid "me"
 msgstr ""
 
 msgid "Show conversation"
+msgstr ""
+
+msgid "Started by {name}"
 msgstr ""
 
 msgid "Drag to resize, double-click for the usual width"
@@ -6647,6 +6691,21 @@ msgstr ""
 msgid "All but the newest"
 msgstr ""
 
+msgid "Above the messages"
+msgstr ""
+
+msgid "Below the messages"
+msgstr ""
+
+msgid "Follows the reading order"
+msgstr ""
+
+msgid "When displayed"
+msgstr ""
+
+msgid "After two seconds"
+msgstr ""
+
 msgid "Top of the message"
 msgstr ""
 
@@ -6665,27 +6724,6 @@ msgstr ""
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr ""
-
-msgid "A new message"
-msgstr ""
-
-msgid "A draft you pick"
-msgstr ""
-
-msgid "A reply to a message you pick"
-msgstr ""
-
-msgid "Attach them anyway"
-msgstr ""
-
-msgid "Upload to cloud storage and link them"
-msgstr ""
-
-msgid "System default"
-msgstr ""
-
 msgid "Same as reading pane zoom"
 msgstr ""
 
@@ -6700,15 +6738,6 @@ msgid_plural "{n} seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Above the messages"
-msgstr ""
-
-msgid "Below the messages"
-msgstr ""
-
-msgid "Follows the reading order"
-msgstr ""
-
 msgid "System language"
 msgstr ""
 
@@ -6720,9 +6749,6 @@ msgid ""
 msgstr ""
 
 msgid "Add a word"
-msgstr ""
-
-msgid "Software"
 msgstr ""
 
 msgid "All Inboxes"
@@ -6764,6 +6790,12 @@ msgstr ""
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 
+msgid "{percent}%"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
 msgid "A year"
 msgstr ""
 
@@ -6779,13 +6811,25 @@ msgstr ""
 msgid "Top of the window"
 msgstr ""
 
-msgid "When displayed"
+msgid "Ask each time"
 msgstr ""
 
-msgid "After two seconds"
+msgid "A new message"
 msgstr ""
 
-msgid "{percent}%"
+msgid "A draft you pick"
+msgstr ""
+
+msgid "A reply to a message you pick"
+msgstr ""
+
+msgid "Attach them anyway"
+msgstr ""
+
+msgid "Upload to cloud storage and link them"
+msgstr ""
+
+msgid "System default"
 msgstr ""
 
 msgid "Filters"
@@ -6983,6 +7027,21 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr ""
 
+msgid "Show your own replies in the message list"
+msgstr ""
+
+msgid "Off shows the last message that arrived."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Confirm conversation deletion"
+msgstr ""
+
 msgid "Newest message first"
 msgstr ""
 
@@ -6995,12 +7054,6 @@ msgstr ""
 msgid "The newest always opens."
 msgstr ""
 
-msgid "Show your own replies in the message list"
-msgstr ""
-
-msgid "Off shows the last message that arrived."
-msgstr ""
-
 msgid "Reply editor position"
 msgstr ""
 
@@ -7011,9 +7064,6 @@ msgid "Attachments on each message"
 msgstr ""
 
 msgid "Attachment drawer"
-msgstr ""
-
-msgid "Confirm conversation deletion"
 msgstr ""
 
 msgid "Dates follow the system unless a format is chosen here."
@@ -7156,15 +7206,6 @@ msgstr ""
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr ""
-
-msgid "Sent mail uses your account circle"
-msgstr ""
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr ""
-
 msgid "Automatic uses single lines in wide windows."
 msgstr ""
 
@@ -7180,7 +7221,28 @@ msgstr ""
 msgid "Group by date"
 msgstr ""
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr ""
+
+msgid "Sent mail uses your account circle"
+msgstr ""
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr ""
+
 msgid "Gives the subject its full width."
+msgstr ""
+
+msgid "Tint tagged messages"
+msgstr ""
+
+msgid "In the color of its first tag."
+msgstr ""
+
+msgid "Search and Selection"
 msgstr ""
 
 msgid "Search field position"
@@ -7192,10 +7254,7 @@ msgstr ""
 msgid "Selection bar position"
 msgstr ""
 
-msgid "Tint tagged messages"
-msgstr ""
-
-msgid "In the color of its first tag."
+msgid "Swipe Actions"
 msgstr ""
 
 msgid "Swipe actions"
@@ -7295,6 +7354,9 @@ msgstr ""
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
+msgstr ""
+
+msgid "Show New Message button"
 msgstr ""
 
 msgid "Open at startup"
@@ -7442,9 +7504,6 @@ msgid "Search Settings"
 msgstr ""
 
 msgid "Search settings"
-msgstr ""
-
-msgid "No Results"
 msgstr ""
 
 #. Translators: words the settings search finds the Accounts page by,
@@ -7683,9 +7742,6 @@ msgid "Add first account"
 msgstr ""
 
 msgid "No accounts yet"
-msgstr ""
-
-msgid "New Message from Template…"
 msgstr ""
 
 msgid "Show each inbox"
@@ -8741,6 +8797,9 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr ""
 
+msgid "Composer"
+msgstr ""
+
 msgid "Compose in the main window"
 msgstr ""
 
@@ -8759,22 +8818,22 @@ msgstr ""
 msgid "Off folds them behind a button."
 msgstr ""
 
-msgid "Send new messages from"
+msgid "Composer appearance"
 msgstr ""
 
-msgid "Replies answer from the address they were sent to."
+msgid "Default zoom"
 msgstr ""
 
-msgid "Paste as plain text"
+msgid "Formatting"
 msgstr ""
 
-msgid "Right-clicking the editor offers both either way."
+msgid "Start new messages in"
 msgstr ""
 
-msgid "Return starts a new paragraph"
+msgid "For rich text. Default leaves it to the recipient’s own font."
 msgstr ""
 
-msgid "Shift+Return does the other."
+msgid "For rich text, in points."
 msgstr ""
 
 msgid "Formatting toolbar"
@@ -8789,28 +8848,34 @@ msgstr ""
 msgid "Always expanded"
 msgstr ""
 
-msgid "Start new messages in"
-msgstr ""
-
-msgid "Reply in the original’s format"
-msgstr ""
-
 msgid "Ask before switching to plain text"
 msgstr ""
 
 msgid "Only when formatting, images or links would be removed."
 msgstr ""
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
+msgid "Paste as plain text"
 msgstr ""
 
-msgid "For rich text, in points."
+msgid "Right-clicking the editor offers both either way."
 msgstr ""
 
-msgid "Default zoom"
+msgid "Return starts a new paragraph"
 msgstr ""
 
-msgid "Composer appearance"
+msgid "Shift+Return does the other."
+msgstr ""
+
+msgid "Replies and Signatures"
+msgstr ""
+
+msgid "Reply in the original’s format"
+msgstr ""
+
+msgid "Fold quoted text"
+msgstr ""
+
+msgid "Replies and forwards open with the original behind •••."
 msgstr ""
 
 msgid "Signature in replies"
@@ -8822,10 +8887,22 @@ msgstr ""
 msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr ""
 
-msgid "Fold quoted text"
+msgid "Reply Header"
 msgstr ""
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr ""
+
+msgid "Line above the quoted message"
+msgstr ""
+
+msgid "Restore Default"
+msgstr ""
+
+msgid "Send new messages from"
+msgstr ""
+
+msgid "Replies answer from the address they were sent to."
 msgstr ""
 
 msgid "Undo Send"
@@ -8843,6 +8920,20 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
 msgid "Request read receipts"
 msgstr ""
 
@@ -8853,29 +8944,6 @@ msgid "Sent mail shows who read it; the receipt goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
-msgstr ""
-
-msgid "Reply Header"
-msgstr ""
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-
-msgid "Line above the quoted message"
-msgstr ""
-
-msgid "Restore Default"
-msgstr ""
-
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
 msgstr ""
 
 msgid "Spelling"
@@ -8899,13 +8967,25 @@ msgstr ""
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 
-msgid "Message appearance"
+msgid "Ctrl+0 returns to the default."
 msgstr ""
 
-msgid "Show Light / Dark Mode switch"
+msgid "Scale wide messages to fit the reading pane"
 msgstr ""
 
-msgid "Shown in the message header and the composer."
+msgid "Single messages as cards"
+msgstr ""
+
+msgid "Off fills the pane edge to edge."
+msgstr ""
+
+msgid "Find bar position"
+msgstr ""
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+msgid "Message Header"
 msgstr ""
 
 msgid "Show account in message header"
@@ -8914,10 +8994,25 @@ msgstr ""
 msgid "The account a message is in, above its subject."
 msgstr ""
 
-msgid "Ctrl+0 returns to the default."
+msgid "Always show recipients"
 msgstr ""
 
-msgid "Scale wide messages to fit the reading pane"
+msgid "Name the OpenPGP result"
+msgstr ""
+
+msgid "Off shows the icons alone."
+msgstr ""
+
+msgid "Show Light / Dark Mode switch"
+msgstr ""
+
+msgid "Shown in the message header and the composer."
+msgstr ""
+
+msgid "Fonts and Colors"
+msgstr ""
+
+msgid "Message appearance"
 msgstr ""
 
 msgid "Use my own font"
@@ -8938,6 +9033,12 @@ msgstr ""
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr ""
 
+msgid "Plain Text"
+msgstr ""
+
+msgid "Always display in plain text"
+msgstr ""
+
 msgid "Plain-text messages in monospace"
 msgstr ""
 
@@ -8948,27 +9049,6 @@ msgid "Monospace font"
 msgstr ""
 
 msgid "The system’s monospace font unless another is chosen."
-msgstr ""
-
-msgid "Single messages as cards"
-msgstr ""
-
-msgid "Off fills the pane edge to edge."
-msgstr ""
-
-msgid "Always show recipients"
-msgstr ""
-
-msgid "Name the OpenPGP result"
-msgstr ""
-
-msgid "Off shows the icons alone."
-msgstr ""
-
-msgid "Find bar position"
-msgstr ""
-
-msgid "Space shows pictures and PDFs in Sushi"
 msgstr ""
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."

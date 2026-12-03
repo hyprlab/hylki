@@ -249,6 +249,9 @@ msgstr "Instellingen"
 msgid "Layout"
 msgstr "Indeling"
 
+msgid "Open Message File…"
+msgstr "Berichtenbestand openen…"
+
 msgid "Print Preview…"
 msgstr "Afdrukvoorbeeld…"
 
@@ -264,6 +267,10 @@ msgstr "Klassiek"
 
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
+
+#, fuzzy
+msgid "New Message Button"
+msgstr "Nieuw bericht"
 
 msgid "Right"
 msgstr "Rechts"
@@ -321,6 +328,14 @@ msgstr "Terug naar Mijn lettertypen en kleuren"
 
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Toon de lettertypen en kleuren van de afzender"
+
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Overstappen op platte tekst?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Geciteerde tekst tonen"
 
 msgid "Create Event from Selection…"
 msgstr "Evenement maken op basis van selectie…"
@@ -1180,6 +1195,9 @@ msgstr "Filter"
 msgid "Sort"
 msgstr "Sorteren"
 
+msgid "New Message from Template…"
+msgstr "Nieuw bericht van sjabloon…"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} bericht aan het versturen…"
@@ -1202,6 +1220,33 @@ msgstr "Stop"
 
 msgid "Show Outbox"
 msgstr "Toon Postvak UIT"
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "het is geen Outlook-bericht"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Bewerk dit bericht"
+
+msgid "Save Message"
+msgstr "Bericht opslaan"
+
+msgid "Could not save the message: {e}"
+msgstr "Kon het bericht niet opslaan: {e}"
+
+msgid "Open Message File"
+msgstr "Berichtenbestand openen"
+
+msgid "Email messages"
+msgstr "E-mailberichten"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Berichtenbestand openen…"
+
+msgid "Could not open {file}: {e}"
+msgstr "Kon {file}: {e} niet openen"
 
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
@@ -1278,6 +1323,9 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Verwijder elke tag"
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Druk het bericht af dat je aan het lezen bent"
@@ -1375,6 +1423,10 @@ msgstr "Bericht in- of uitzoomen"
 #, fuzzy
 msgid "Reset the message zoom"
 msgstr "Boven de berichten"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Berichtenbestand openen"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Zoek in het venster Instellingen wanneer dit geopend is"
@@ -1501,9 +1553,6 @@ msgstr "Markeren als gelezen of ongelezen"
 msgid "Move to Folder"
 msgstr "Verplaatsen naar map"
 
-msgid "Open Message File…"
-msgstr "Berichtenbestand openen…"
-
 msgid "Redo"
 msgstr "Opnieuw uitvoeren"
 
@@ -1601,6 +1650,10 @@ msgstr "Zoek op afzender, onderwerp of account"
 
 msgid "(no subject)"
 msgstr "(geen onderwerp)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Kan de sjabloon niet laden."
 
 msgid "Forwarded message"
 msgstr "Doorgestuurd bericht"
@@ -1809,9 +1862,6 @@ msgstr "Er is geen map Inbox beschikbaar voor dit account"
 msgid "No {v1} folder available for some messages"
 msgstr "Voor sommige berichten is geen {v1}-map beschikbaar"
 
-msgid "Could not save the message: {e}"
-msgstr "Kon het bericht niet opslaan: {e}"
-
 msgid "Remove Account?"
 msgstr "Account verwijderen?"
 
@@ -2012,22 +2062,6 @@ msgstr "Afgemeld bij {name}."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "De afmeldpagina van de lijst is geopend in je browser."
-
-msgid "Save Message"
-msgstr "Bericht opslaan"
-
-msgid "Open Message File"
-msgstr "Berichtenbestand openen"
-
-msgid "Email messages"
-msgstr "E-mailberichten"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "het is geen Outlook-bericht"
-
-msgid "Could not open {file}: {e}"
-msgstr "Kon {file}: {e} niet openen"
 
 msgid "No message with the ID {id} was found"
 msgstr "Er is geen bericht met ID {id} gevonden"
@@ -4940,15 +4974,12 @@ msgid "Verification Code"
 msgstr "Meldingen"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "De verbinding controleren…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Gekopieerd"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Het bestand kon niet worden geopend"
 
 msgid "Command Palette"
 msgstr "Commandopalet"
@@ -6222,6 +6253,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Start een bericht met een downloadlink"
 msgstr[1] "Start een bericht met downloadlinks"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Een nieuw bericht"
+msgstr[1] "Een nieuw bericht"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Kopiëren naar…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Toon afzender en onderwerp"
+
+msgid "No Results"
+msgstr "Geen resultaten"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Zoek in mappen"
 
@@ -6457,6 +6508,10 @@ msgstr "ik"
 
 msgid "Show conversation"
 msgstr "Gesprek tonen"
+
+#, fuzzy
+msgid "Started by {name}"
+msgstr "{name} opgeslagen"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
@@ -7357,6 +7412,21 @@ msgstr "Berichten al gelezen"
 msgid "All but the newest"
 msgstr "Alles behalve de nieuwste"
 
+msgid "Above the messages"
+msgstr "Boven de berichten"
+
+msgid "Below the messages"
+msgstr "Hieronder de berichten"
+
+msgid "Follows the reading order"
+msgstr "Volgt de leesvolgorde"
+
+msgid "When displayed"
+msgstr "Wanneer weergegeven"
+
+msgid "After two seconds"
+msgstr "Na twee seconden"
+
 msgid "Top of the message"
 msgstr "Bovenaan het bericht"
 
@@ -7375,27 +7445,6 @@ msgstr "Leesweergave uit"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Heeft Sushi nodig, de GNOME-bestandspreviewer."
 
-msgid "Ask each time"
-msgstr "Vraag het elke keer"
-
-msgid "A new message"
-msgstr "Een nieuw bericht"
-
-msgid "A draft you pick"
-msgstr "Een ontwerp dat je kiest"
-
-msgid "A reply to a message you pick"
-msgstr "Een antwoord op een bericht dat je kiest"
-
-msgid "Attach them anyway"
-msgstr "Toch bijvoegen"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Upload naar cloudopslag en koppel ze"
-
-msgid "System default"
-msgstr "Systeemstandaard"
-
 msgid "Same as reading pane zoom"
 msgstr "Hetzelfde als zoom in het leesvenster"
 
@@ -7409,15 +7458,6 @@ msgid "{n} second"
 msgid_plural "{n} seconds"
 msgstr[0] "{n} seconde"
 msgstr[1] "{n} seconden"
-
-msgid "Above the messages"
-msgstr "Boven de berichten"
-
-msgid "Below the messages"
-msgstr "Hieronder de berichten"
-
-msgid "Follows the reading order"
-msgstr "Volgt de leesvolgorde"
 
 msgid "System language"
 msgstr "Systeemtaal"
@@ -7433,9 +7473,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Voeg een woord toe"
-
-msgid "Software"
-msgstr "Software"
 
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
@@ -7478,6 +7515,12 @@ msgstr ""
 "Het opstartprogramma toont een pictogram dat elders is ingesteld. Als je er "
 "hier één kiest, wordt deze vervangen."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "Software"
+
 msgid "A year"
 msgstr "Een jaar"
 
@@ -7493,14 +7536,26 @@ msgstr "Onderkant van het venster"
 msgid "Top of the window"
 msgstr "Bovenkant van het venster"
 
-msgid "When displayed"
-msgstr "Wanneer weergegeven"
+msgid "Ask each time"
+msgstr "Vraag het elke keer"
 
-msgid "After two seconds"
-msgstr "Na twee seconden"
+msgid "A new message"
+msgstr "Een nieuw bericht"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Een ontwerp dat je kiest"
+
+msgid "A reply to a message you pick"
+msgstr "Een antwoord op een bericht dat je kiest"
+
+msgid "Attach them anyway"
+msgstr "Toch bijvoegen"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Upload naar cloudopslag en koppel ze"
+
+msgid "System default"
+msgstr "Systeemstandaard"
 
 msgid "Filters"
 msgstr "Filters"
@@ -7721,6 +7776,22 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Vouw gesprekken standaard uit"
 
+msgid "Show your own replies in the message list"
+msgstr "Toon je eigen antwoorden in de berichtenlijst"
+
+msgid "Off shows the last message that arrived."
+msgstr "Uit toont het laatste bericht dat is binnengekomen."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Toon afzenderlogo's"
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Confirm conversation deletion"
+msgstr "Bevestig het verwijderen van het gesprek"
+
 msgid "Newest message first"
 msgstr "Nieuwste bericht eerst"
 
@@ -7732,12 +7803,6 @@ msgstr "Vouw eerdere berichten"
 
 msgid "The newest always opens."
 msgstr "De nieuwste wordt altijd geopend."
-
-msgid "Show your own replies in the message list"
-msgstr "Toon je eigen antwoorden in de berichtenlijst"
-
-msgid "Off shows the last message that arrived."
-msgstr "Uit toont het laatste bericht dat is binnengekomen."
 
 msgid "Reply editor position"
 msgstr "Positie van antwoordredacteur"
@@ -7751,9 +7816,6 @@ msgstr "Bijlagen bij elk bericht"
 
 msgid "Attachment drawer"
 msgstr "Bijlagelade"
-
-msgid "Confirm conversation deletion"
-msgstr "Bevestig het verwijderen van het gesprek"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "Datums volgen het systeem, tenzij hier een formaat wordt gekozen."
@@ -7910,15 +7972,6 @@ msgstr "Markeren als gelezen"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Toon afzenderavatars"
-
-msgid "Sent mail uses your account circle"
-msgstr "Verzonden e-mail gebruikt je accountkring"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "De foto of emoji van het account, zoals in de zijbalk."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatisch maakt gebruik van enkele lijnen in brede vensters."
 
@@ -7934,8 +7987,30 @@ msgstr "Uit stopt ook met het downloaden van voorbeelden."
 msgid "Group by date"
 msgstr "Groepeer op datum"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Toon afzenderavatars"
+
+msgid "Sent mail uses your account circle"
+msgstr "Verzonden e-mail gebruikt je accountkring"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "De foto of emoji van het account, zoals in de zijbalk."
+
 msgid "Gives the subject its full width."
 msgstr "Geeft het onderwerp de volledige breedte."
+
+msgid "Tint tagged messages"
+msgstr "Tint getagde berichten"
+
+msgid "In the color of its first tag."
+msgstr "In de kleur van het eerste label."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Selectie wissen"
 
 msgid "Search field position"
 msgstr "Zoekveldpositie"
@@ -7946,11 +8021,9 @@ msgstr "Zoeken begint over"
 msgid "Selection bar position"
 msgstr "Positie van de selectiebalk"
 
-msgid "Tint tagged messages"
-msgstr "Tint getagde berichten"
-
-msgid "In the color of its first tag."
-msgstr "In de kleur van het eerste label."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Veeg acties"
 
 msgid "Swipe actions"
 msgstr "Veeg acties"
@@ -8066,6 +8139,10 @@ msgid ""
 msgstr ""
 "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
 "het hoofdmenu."
+
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Toon bericht"
 
 msgid "Open at startup"
 msgstr "Openen bij opstarten"
@@ -8232,9 +8309,6 @@ msgstr "Instellingen zoeken"
 
 msgid "Search settings"
 msgstr "Instellingen zoeken"
-
-msgid "No Results"
-msgstr "Geen resultaten"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -8479,9 +8553,6 @@ msgstr "Eerste account toevoegen"
 
 msgid "No accounts yet"
 msgstr "Nog geen accounts"
-
-msgid "New Message from Template…"
-msgstr "Nieuw bericht van sjabloon…"
 
 msgid "Show each inbox"
 msgstr "Toon elke inbox"
@@ -9690,6 +9761,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Vouw de rechtergroep altijd in tot ⋯"
 
+#, fuzzy
+msgid "Composer"
+msgstr "Opstellen"
+
 msgid "Compose in the main window"
 msgstr "Opstellen in het hoofdvenster"
 
@@ -9709,25 +9784,27 @@ msgstr "Toon Van, Aan en Onderwerp in het antwoordpaneel"
 msgid "Off folds them behind a button."
 msgstr "Off vouwt ze achter een knoopje."
 
-msgid "Send new messages from"
-msgstr "Stuur nieuwe berichten van"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Weergave van bericht"
 
-msgid "Replies answer from the address they were sent to."
+msgid "Default zoom"
+msgstr "Standaardzoom"
+
+#, fuzzy
+msgid "Formatting"
+msgstr "Werkbalk Opmaak"
+
+msgid "Start new messages in"
+msgstr "Begin nieuwe berichten in"
+
+msgid "For rich text. Default leaves it to the recipient’s own font."
 msgstr ""
-"Antwoorden worden beantwoord vanaf het adres waarnaar ze zijn verzonden."
+"Voor rijke tekst. Standaard wordt dit aan het eigen lettertype van de "
+"ontvanger overgelaten."
 
-msgid "Paste as plain text"
-msgstr "Plakken als platte tekst"
-
-msgid "Right-clicking the editor offers both either way."
-msgstr ""
-"Als je met de rechtermuisknop op de editor klikt, kun je beide kanten op."
-
-msgid "Return starts a new paragraph"
-msgstr "Return begint een nieuwe paragraaf"
-
-msgid "Shift+Return does the other."
-msgstr "Shift+Return doet het andere."
+msgid "For rich text, in points."
+msgstr "Voor rijke tekst, in punten."
 
 msgid "Formatting toolbar"
 msgstr "Werkbalk Opmaak"
@@ -9742,32 +9819,39 @@ msgstr "Altijd ingestort"
 msgid "Always expanded"
 msgstr "Altijd uitgebreid"
 
-msgid "Start new messages in"
-msgstr "Begin nieuwe berichten in"
-
-msgid "Reply in the original’s format"
-msgstr "Reageer in het origineelformaat"
-
 msgid "Ask before switching to plain text"
 msgstr "Vraag ernaar voordat je overschakelt naar platte tekst"
 
 msgid "Only when formatting, images or links would be removed."
 msgstr "Alleen bij opmaak worden afbeeldingen of links verwijderd."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
+msgid "Paste as plain text"
+msgstr "Plakken als platte tekst"
+
+msgid "Right-clicking the editor offers both either way."
 msgstr ""
-"Voor rijke tekst. Standaard wordt dit aan het eigen lettertype van de "
-"ontvanger overgelaten."
+"Als je met de rechtermuisknop op de editor klikt, kun je beide kanten op."
 
-msgid "For rich text, in points."
-msgstr "Voor rijke tekst, in punten."
+msgid "Return starts a new paragraph"
+msgstr "Return begint een nieuwe paragraaf"
 
-msgid "Default zoom"
-msgstr "Standaardzoom"
+msgid "Shift+Return does the other."
+msgstr "Shift+Return doet het andere."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Weergave van bericht"
+msgid "Replies and Signatures"
+msgstr "Handtekening verwijderen"
+
+msgid "Reply in the original’s format"
+msgstr "Reageer in het origineelformaat"
+
+msgid "Fold quoted text"
+msgstr "Vouw de geciteerde tekst om"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+"Antwoorden en doorgestuurde berichten worden geopend met het origineel "
+"erachter •••."
 
 msgid "Signature in replies"
 msgstr "Handtekening in antwoorden"
@@ -9778,13 +9862,25 @@ msgstr "Scheidingslijn boven de handtekening"
 msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr "De standaard “--” regel, die andere mail-apps herkennen."
 
-msgid "Fold quoted text"
-msgstr "Vouw de geciteerde tekst om"
+msgid "Reply Header"
+msgstr "Antwoordkop"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
-"Antwoorden en doorgestuurde berichten worden geopend met het origineel "
-"erachter •••."
+"{name}, {address}, {date} en {time} zijn ingevuld vanuit het origineel."
+
+msgid "Line above the quoted message"
+msgstr "Lijn boven het geciteerde bericht"
+
+msgid "Restore Default"
+msgstr "Standaard herstellen"
+
+msgid "Send new messages from"
+msgstr "Stuur nieuwe berichten van"
+
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+"Antwoorden worden beantwoord vanaf het adres waarnaar ze zijn verzonden."
 
 msgid "Undo Send"
 msgstr "Versturen ongedaan maken"
@@ -9802,32 +9898,6 @@ msgstr "Een bericht biedt het bericht terug. Ctrl+Z werkt in beide richtingen."
 msgid "Ask before sending without a subject"
 msgstr "Vraag ernaar voordat je overschakelt naar platte tekst"
 
-msgid "Request read receipts"
-msgstr "Vraag leesbevestigingen aan"
-
-msgid "Returned receipts"
-msgstr "Geretourneerde bonnen"
-
-msgid "Sent mail shows who read it; the receipt goes here."
-msgstr ""
-"Verzonden e-mail laat zien wie deze heeft gelezen; de bon gaat hierheen."
-
-msgid "Keep in Inbox"
-msgstr "Bewaar in Postvak IN"
-
-msgid "Reply Header"
-msgstr "Antwoordkop"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-"{name}, {address}, {date} en {time} zijn ingevuld vanuit het origineel."
-
-msgid "Line above the quoted message"
-msgstr "Lijn boven het geciteerde bericht"
-
-msgid "Restore Default"
-msgstr "Standaard herstellen"
-
 msgid "Attachment Reminder"
 msgstr "Herinnering bijlage"
 
@@ -9840,6 +9910,23 @@ msgstr ""
 
 msgid "Words, separated by commas"
 msgstr "Woorden, gescheiden door komma's"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Leesbevestigingen"
+
+msgid "Request read receipts"
+msgstr "Vraag leesbevestigingen aan"
+
+msgid "Returned receipts"
+msgstr "Geretourneerde bonnen"
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+"Verzonden e-mail laat zien wie deze heeft gelezen; de bon gaat hierheen."
+
+msgid "Keep in Inbox"
+msgstr "Bewaar in Postvak IN"
 
 msgid "Spelling"
 msgstr "Spelling"
@@ -9863,8 +9950,43 @@ msgstr "Geldt na een herstart."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 
-msgid "Message appearance"
-msgstr "Weergave van bericht"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 keert terug naar de standaardwaarde."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Begin berichten met deze handtekening"
+
+msgid "Single messages as cards"
+msgstr "Enkele berichten als kaarten"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Uit vult het venster van rand tot rand."
+
+msgid "Find bar position"
+msgstr "Zoek de positie van de staaf"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr "Space toont afbeeldingen en pdf's in Sushi"
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Bericht klaar"
+
+msgid "Show account in message header"
+msgstr "Toon account in berichtkop"
+
+msgid "The account a message is in, above its subject."
+msgstr "Het account waarin een bericht zich bevindt, boven het onderwerp."
+
+msgid "Always show recipients"
+msgstr "Toon altijd ontvangers"
+
+msgid "Name the OpenPGP result"
+msgstr "Geef het OpenPGP-resultaat een naam"
+
+msgid "Off shows the icons alone."
+msgstr "Uit toont alleen de pictogrammen."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -9873,18 +9995,12 @@ msgstr "Licht/donker modusschakelaar"
 msgid "Shown in the message header and the composer."
 msgstr "Weergegeven in de berichtkop en de opsteller."
 
-msgid "Show account in message header"
-msgstr "Toon account in berichtkop"
-
-msgid "The account a message is in, above its subject."
-msgstr "Het account waarin een bericht zich bevindt, boven het onderwerp."
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 keert terug naar de standaardwaarde."
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Begin berichten met deze handtekening"
+msgid "Fonts and Colors"
+msgstr "Terug naar Mijn lettertypen en kleuren"
+
+msgid "Message appearance"
+msgstr "Weergave van bericht"
 
 msgid "Use my own font"
 msgstr "Gebruik mijn eigen lettertype"
@@ -9906,6 +10022,14 @@ msgstr ""
 "Negeert de kleuren van de afzender. Foto's blijven; links gebruiken de "
 "accentkleur."
 
+#, fuzzy
+msgid "Plain Text"
+msgstr "Platte tekst"
+
+#, fuzzy
+msgid "Always display in plain text"
+msgstr "Plakken als platte tekst"
+
 msgid "Plain-text messages in monospace"
 msgstr "Berichten in platte tekst in monospace"
 
@@ -9919,27 +10043,6 @@ msgid "The system’s monospace font unless another is chosen."
 msgstr ""
 "Het monospace-lettertype van het systeem, tenzij een ander lettertype wordt "
 "gekozen."
-
-msgid "Single messages as cards"
-msgstr "Enkele berichten als kaarten"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Uit vult het venster van rand tot rand."
-
-msgid "Always show recipients"
-msgstr "Toon altijd ontvangers"
-
-msgid "Name the OpenPGP result"
-msgstr "Geef het OpenPGP-resultaat een naam"
-
-msgid "Off shows the icons alone."
-msgstr "Uit toont alleen de pictogrammen."
-
-msgid "Find bar position"
-msgstr "Zoek de positie van de staaf"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr "Space toont afbeeldingen en pdf's in Sushi"
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""
@@ -10269,6 +10372,26 @@ msgstr "De uniforme inbox in lichte modus"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of "
+#~ "via het hoofdmenu."
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "De verbinding controleren…"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Platte tekst"
+
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Bewaar elke bijlage in een map"
+
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Vouw de zijbalk naar de iconenrail"
 
@@ -10502,9 +10625,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Sorted A to Z — switch to Z to A"
 #~ msgstr "Gesorteerd van A tot Z — schakel over naar Z tot A"
-
-#~ msgid "Save every attachment to a folder"
-#~ msgstr "Bewaar elke bijlage in een map"
 
 #~ msgid "Thumbnail grid"
 #~ msgstr "Miniatuurraster"

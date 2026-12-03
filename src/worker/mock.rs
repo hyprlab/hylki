@@ -342,8 +342,14 @@ pub(super) async fn run_mock(
                 raw: crate::backend::demo_raw(uid)
                     .or_else(|| {
                         crate::backend::MockBackend::new().message(uid).map(|m| {
+                            let kind = if crate::mail::quote::body_is_plain_text(&m.body) {
+                                "plain"
+                            } else {
+                                "html"
+                            };
                             format!(
-                                "From: {} <{}>\r\nSubject: {}\r\nDate: {}\r\n\r\n{}\r\n",
+                                "From: {} <{}>\r\nSubject: {}\r\nDate: {}\r\n\
+                                 Content-Type: text/{kind}; charset=utf-8\r\n\r\n{}\r\n",
                                 m.from_name, m.from_addr, m.subject, m.date, m.body
                             )
                         })

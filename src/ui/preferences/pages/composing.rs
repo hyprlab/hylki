@@ -1,5 +1,5 @@
-//! Settings → Composing: format, reply and signature placement, undo
-//! send, spelling and grammar.
+//! Settings → Composing: the composer, formatting, replies and signatures,
+//! sending, read receipts, spelling and grammar.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl ComposingPage {
         relm4::view! {
             page = adw::PreferencesPage {
                 add = &adw::PreferencesGroup {
-                    set_title: &i18n("Composing"),
+                    set_title: &i18n("Composer"),
 
                     #[name = "compose_inline_row"]
                     adw::SwitchRow {
@@ -92,12 +92,62 @@ impl ComposingPage {
                         },
                     },
 
-                    #[name = "default_from_row"]
+                    #[name = "composer_theme_row"]
                     adw::ComboRow {
-                        set_title: &i18n("Send new messages from"),
-                        set_subtitle: &i18n("Replies answer from the address they were sent to."),
+                        set_title: &i18n("Composer appearance"),
+                    },
+
+                    #[name = "compose_zoom_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Default zoom"),
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Formatting"),
+
+                    #[name = "compose_format_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Start new messages in"),
                         connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeComposeDefaultFrom(row.selected()));
+                            sender.input(PrefInput::ChangeComposeFormat(row.selected()));
+                        },
+                    },
+
+                    // Filled and connected in init: the
+                    // list grows with the fonts picked
+                    // through Other Font….
+                    #[name = "compose_font_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Font"),
+                        set_subtitle: &i18n("For rich text. Default leaves it to the recipient’s own font."),
+                    },
+
+                    #[name = "compose_size_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Font size"),
+                        set_subtitle: &i18n("For rich text, in points."),
+                    },
+
+                    #[name = "toolbar_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Formatting toolbar"),
+                        set_subtitle: &i18n("For new messages. The toolbar’s chevron toggles it."),
+                        set_model: Some(&gtk::StringList::new(&[
+                            &i18n("Always collapsed"),
+                            &i18n("Always expanded"),
+                        ])),
+                        connect_selected_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetToolbarExpanded(row.selected() == 1));
+                        },
+                    },
+
+                    #[name = "ask_plain_switch_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Ask before switching to plain text"),
+                        set_subtitle: &i18n("Only when formatting, images or links would be removed."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetAskPlainSwitch(row.is_active()));
                         },
                     },
 
@@ -118,27 +168,10 @@ impl ComposingPage {
                             let _ = sender.output(PrefOutput::SetReturnParagraph(row.is_active()));
                         },
                     },
+                },
 
-                    #[name = "toolbar_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Formatting toolbar"),
-                        set_subtitle: &i18n("For new messages. The toolbar’s chevron toggles it."),
-                        set_model: Some(&gtk::StringList::new(&[
-                            &i18n("Always collapsed"),
-                            &i18n("Always expanded"),
-                        ])),
-                        connect_selected_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetToolbarExpanded(row.selected() == 1));
-                        },
-                    },
-
-                    #[name = "compose_format_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Start new messages in"),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeComposeFormat(row.selected()));
-                        },
-                    },
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Replies and Signatures"),
 
                     #[name = "follow_plain_row"]
                     adw::SwitchRow {
@@ -148,38 +181,13 @@ impl ComposingPage {
                         },
                     },
 
-                    #[name = "ask_plain_switch_row"]
+                    #[name = "fold_quote_row"]
                     adw::SwitchRow {
-                        set_title: &i18n("Ask before switching to plain text"),
-                        set_subtitle: &i18n("Only when formatting, images or links would be removed."),
+                        set_title: &i18n("Fold quoted text"),
+                        set_subtitle: &i18n("Replies and forwards open with the original behind •••."),
                         connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetAskPlainSwitch(row.is_active()));
+                            let _ = sender.output(PrefOutput::SetFoldQuote(row.is_active()));
                         },
-                    },
-
-                    // Filled and connected in init: the
-                    // list grows with the fonts picked
-                    // through Other Font….
-                    #[name = "compose_font_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Font"),
-                        set_subtitle: &i18n("For rich text. Default leaves it to the recipient’s own font."),
-                    },
-
-                    #[name = "compose_size_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Font size"),
-                        set_subtitle: &i18n("For rich text, in points."),
-                    },
-
-                    #[name = "compose_zoom_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Default zoom"),
-                    },
-
-                    #[name = "composer_theme_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Composer appearance"),
                     },
 
                     #[name = "signature_position_row"]
@@ -198,13 +206,36 @@ impl ComposingPage {
                             let _ = sender.output(PrefOutput::SetSignatureDashes(row.is_active()));
                         },
                     },
+                },
 
-                    #[name = "fold_quote_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Fold quoted text"),
-                        set_subtitle: &i18n("Replies and forwards open with the original behind •••."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetFoldQuote(row.is_active()));
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Reply Header"),
+                    set_description: Some(&i18n("{name}, {address}, {date} and {time} are filled in from the original.")),
+
+                    // Saved on Apply; the text is set and wired in build
+                    // below, beside the button that restores the default.
+                    #[name = "reply_header_row"]
+                    adw::EntryRow {
+                        set_title: &i18n("Line above the quoted message"),
+                        set_show_apply_button: true,
+                        add_suffix: reply_header_reset = &gtk::Button {
+                            set_icon_name: "edit-undo-symbolic",
+                            set_valign: gtk::Align::Center,
+                            set_tooltip_text: Some(i18n("Restore Default").as_str()),
+                            add_css_class: "flat",
+                        },
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Sending"),
+
+                    #[name = "default_from_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Send new messages from"),
+                        set_subtitle: &i18n("Replies answer from the address they were sent to."),
+                        connect_selected_notify[sender] => move |row| {
+                            sender.input(PrefInput::ChangeComposeDefaultFrom(row.selected()));
                         },
                     },
 
@@ -233,6 +264,29 @@ impl ComposingPage {
                             let _ = sender.output(PrefOutput::SetAskEmptySubject(row.is_active()));
                         },
                     },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Attachment Reminder"),
+                    set_description: Some(&i18n("Send asks first when the message mentions one of these words and nothing is attached.")),
+
+                    // Saved on Apply; the text is set and wired in build
+                    // below, beside the button that restores the default.
+                    #[name = "attachment_keywords_row"]
+                    adw::EntryRow {
+                        set_title: &i18n("Words, separated by commas"),
+                        set_show_apply_button: true,
+                        add_suffix: attachment_keywords_reset = &gtk::Button {
+                            set_icon_name: "edit-undo-symbolic",
+                            set_valign: gtk::Align::Center,
+                            set_tooltip_text: Some(i18n("Restore Default").as_str()),
+                            add_css_class: "flat",
+                        },
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Read Receipts"),
 
                     #[name = "request_receipts_row"]
                     adw::SwitchRow {
@@ -256,44 +310,6 @@ impl ComposingPage {
                             let _ = sender.output(PrefOutput::SetReturnedReceipts(
                                 crate::ui::preferences::choices::returned_receipts_at(row.selected()),
                             ));
-                        },
-                    },
-                },
-
-                add = &adw::PreferencesGroup {
-                    set_title: &i18n("Reply Header"),
-                    set_description: Some(&i18n("{name}, {address}, {date} and {time} are filled in from the original.")),
-
-                    // Saved on Apply; the text is set and wired in build
-                    // below, beside the button that restores the default.
-                    #[name = "reply_header_row"]
-                    adw::EntryRow {
-                        set_title: &i18n("Line above the quoted message"),
-                        set_show_apply_button: true,
-                        add_suffix: reply_header_reset = &gtk::Button {
-                            set_icon_name: "edit-undo-symbolic",
-                            set_valign: gtk::Align::Center,
-                            set_tooltip_text: Some(i18n("Restore Default").as_str()),
-                            add_css_class: "flat",
-                        },
-                    },
-                },
-
-                add = &adw::PreferencesGroup {
-                    set_title: &i18n("Attachment Reminder"),
-                    set_description: Some(&i18n("Send asks first when the message mentions one of these words and nothing is attached.")),
-
-                    // Saved on Apply; the text is set and wired in build
-                    // below, beside the button that restores the default.
-                    #[name = "attachment_keywords_row"]
-                    adw::EntryRow {
-                        set_title: &i18n("Words, separated by commas"),
-                        set_show_apply_button: true,
-                        add_suffix: attachment_keywords_reset = &gtk::Button {
-                            set_icon_name: "edit-undo-symbolic",
-                            set_valign: gtk::Align::Center,
-                            set_tooltip_text: Some(i18n("Restore Default").as_str()),
-                            add_css_class: "flat",
                         },
                     },
                 },

@@ -278,6 +278,9 @@ msgstr "Ρυθμίσεις"
 msgid "Layout"
 msgstr "Διάταξη"
 
+msgid "Open Message File…"
+msgstr "Άνοιγμα αρχείου μηνύματος…"
+
 msgid "Print Preview…"
 msgstr "Προεπισκόπηση εκτύπωσης…"
 
@@ -293,6 +296,10 @@ msgstr "Κλασικό"
 
 msgid "Show Accounts"
 msgstr "Εμφάνιση λογαριασμών"
+
+#, fuzzy
+msgid "New Message Button"
+msgstr "Νέο μήνυμα"
 
 msgid "Right"
 msgstr "Δεξιά"
@@ -352,6 +359,14 @@ msgstr "Επιστροφή στις γραμματοσειρές και τα χ�
 #, fuzzy
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Εμφάνιση των γραμματοσειρών και των χρωμάτων του αποστολέα"
+
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Μετάβαση σε απλό κείμενο;"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Εμφάνιση παρατιθέμενου κειμένου"
 
 #, fuzzy
 msgid "Create Event from Selection…"
@@ -1234,6 +1249,9 @@ msgstr "Φίλτρο"
 msgid "Sort"
 msgstr "Ταξινόμηση"
 
+msgid "New Message from Template…"
+msgstr "Νέο μήνυμα από πρότυπο…"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Αποστολή {n} μηνύματος…"
@@ -1256,6 +1274,33 @@ msgstr ""
 
 msgid "Show Outbox"
 msgstr ""
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "δεν είναι μήνυμα Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Επεξεργασία αυτού του μηνύματος"
+
+msgid "Save Message"
+msgstr "Αποθήκευση μηνύματος"
+
+msgid "Could not save the message: {e}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
+
+msgid "Open Message File"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
+msgid "Email messages"
+msgstr "Μηνύματα email"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Άνοιγμα αρχείου μηνύματος…"
+
+msgid "Could not open {file}: {e}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του {file}: {e}"
 
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
@@ -1331,6 +1376,9 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Αφαίρεση όλων των ετικετών"
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Εκτύπωση του μηνύματος που διαβάζετε"
@@ -1432,6 +1480,10 @@ msgstr "Μεγέθυνση ή σμίκρυνση του μηνύματος"
 #, fuzzy
 msgid "Reset the message zoom"
 msgstr "Διαγραφή αυτού του μηνύματος"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Άνοιγμα αρχείου μηνύματος"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Αναζήτηση στο παράθυρο Ρυθμίσεων, όταν είναι ανοιχτό"
@@ -1558,9 +1610,6 @@ msgstr "Σήμανση ως αναγνωσμένου ή μη αναγνωσμέ�
 msgid "Move to Folder"
 msgstr "Μετακίνηση σε φάκελο"
 
-msgid "Open Message File…"
-msgstr "Άνοιγμα αρχείου μηνύματος…"
-
 msgid "Redo"
 msgstr "Επανάληψη"
 
@@ -1658,6 +1707,10 @@ msgstr "Αναζήτηση κατά αποστολέα, θέμα ή λογαρι
 
 msgid "(no subject)"
 msgstr "(χωρίς θέμα)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Δεν ήταν δυνατή η αποθήκευση του προτύπου: {e}"
 
 msgid "Forwarded message"
 msgstr "Προωθημένο μήνυμα"
@@ -1866,9 +1919,6 @@ msgstr "Δεν υπάρχει φάκελος Εισερχομένων για α�
 msgid "No {v1} folder available for some messages"
 msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1} για ορισμένα μηνύματα"
 
-msgid "Could not save the message: {e}"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
-
 msgid "Remove Account?"
 msgstr "Αφαίρεση λογαριασμού;"
 
@@ -2074,22 +2124,6 @@ msgstr "Καταργήθηκε η εγγραφή από τη λίστα {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 "Η σελίδα διαγραφής από τη λίστα είναι ανοιχτή στο πρόγραμμα περιήγησής σας."
-
-msgid "Save Message"
-msgstr "Αποθήκευση μηνύματος"
-
-msgid "Open Message File"
-msgstr "Άνοιγμα αρχείου μηνύματος"
-
-msgid "Email messages"
-msgstr "Μηνύματα email"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "δεν είναι μήνυμα Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "Δεν ήταν δυνατό το άνοιγμα του {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Δεν βρέθηκε μήνυμα με αναγνωριστικό {id}"
@@ -5012,15 +5046,12 @@ msgid "Verification Code"
 msgstr "Ειδοποιήσεις"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Έλεγχος σύνδεσης…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Αντιγράφηκε"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
 msgid "Command Palette"
 msgstr "Παλέτα εντολών"
@@ -6330,6 +6361,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Έναρξη μηνύματος με σύνδεσμο λήψης"
 msgstr[1] "Έναρξη μηνύματος με σύνδεσμο λήψης"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Νέο μήνυμα"
+msgstr[1] "Νέο μήνυμα"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Αντιγραφή σε…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Εμφάνιση αποστολέα και θέματος"
+
+msgid "No Results"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Αναζήτηση φακέλων"
 
@@ -6574,6 +6625,10 @@ msgstr "εγώ"
 
 msgid "Show conversation"
 msgstr "Εμφάνιση συζήτησης"
+
+#, fuzzy
+msgid "Started by {name}"
+msgstr "Αποθηκεύτηκε το {name}"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Σύρετε για αλλαγή μεγέθους, κάντε διπλό κλικ για το συνηθισμένο πλάτος"
@@ -7482,6 +7537,21 @@ msgstr "Μηνύματα που έχουν ήδη αναγνωστεί"
 msgid "All but the newest"
 msgstr "Όλα εκτός από το νεότερο"
 
+msgid "Above the messages"
+msgstr "Πάνω από τα μηνύματα"
+
+msgid "Below the messages"
+msgstr "Κάτω από τα μηνύματα"
+
+msgid "Follows the reading order"
+msgstr "Ακολουθεί τη σειρά ανάγνωσης"
+
+msgid "When displayed"
+msgstr "Κατά την εμφάνιση"
+
+msgid "After two seconds"
+msgstr "Μετά από δύο δευτερόλεπτα"
+
 msgid "Top of the message"
 msgstr "Στην κορυφή του μηνύματος"
 
@@ -7500,27 +7570,6 @@ msgstr "Προβολή ανάγνωσης ανενεργή"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Ερώτηση κάθε φορά"
-
-msgid "A new message"
-msgstr "Νέο μήνυμα"
-
-msgid "A draft you pick"
-msgstr "Πρόχειρο που επιλέγετε"
-
-msgid "A reply to a message you pick"
-msgstr "Απάντηση σε μήνυμα που επιλέγετε"
-
-msgid "Attach them anyway"
-msgstr "Επισύναψή τους ούτως ή άλλως"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Μεταφόρτωση στην αποθήκευση cloud και προσθήκη συνδέσμων"
-
-msgid "System default"
-msgstr "Προεπιλογή συστήματος"
-
 msgid "Same as reading pane zoom"
 msgstr "Ίδια μεγέθυνση με το παράθυρο ανάγνωσης"
 
@@ -7534,15 +7583,6 @@ msgid "{n} second"
 msgid_plural "{n} seconds"
 msgstr[0] "{n} δευτερόλεπτο"
 msgstr[1] "{n} δευτερόλεπτα"
-
-msgid "Above the messages"
-msgstr "Πάνω από τα μηνύματα"
-
-msgid "Below the messages"
-msgstr "Κάτω από τα μηνύματα"
-
-msgid "Follows the reading order"
-msgstr "Ακολουθεί τη σειρά ανάγνωσης"
 
 msgid "System language"
 msgstr "Γλώσσα συστήματος"
@@ -7558,9 +7598,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Προσθήκη λέξης"
-
-msgid "Software"
-msgstr "Λογισμικό"
 
 msgid "All Inboxes"
 msgstr "Όλα τα Εισερχόμενα"
@@ -7603,6 +7640,12 @@ msgstr ""
 "Ο εκκινητής εμφανίζει ένα σύνολο εικονιδίων που ορίζεται αλλού. Αν επιλέξετε "
 "ένα εδώ, το αντικαθιστά."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "Λογισμικό"
+
 msgid "A year"
 msgstr "Ένα έτος"
 
@@ -7618,14 +7661,26 @@ msgstr "Στο κάτω μέρος του παραθύρου"
 msgid "Top of the window"
 msgstr "Στο επάνω μέρος του παραθύρου"
 
-msgid "When displayed"
-msgstr "Κατά την εμφάνιση"
+msgid "Ask each time"
+msgstr "Ερώτηση κάθε φορά"
 
-msgid "After two seconds"
-msgstr "Μετά από δύο δευτερόλεπτα"
+msgid "A new message"
+msgstr "Νέο μήνυμα"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Πρόχειρο που επιλέγετε"
+
+msgid "A reply to a message you pick"
+msgstr "Απάντηση σε μήνυμα που επιλέγετε"
+
+msgid "Attach them anyway"
+msgstr "Επισύναψή τους ούτως ή άλλως"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Μεταφόρτωση στην αποθήκευση cloud και προσθήκη συνδέσμων"
+
+msgid "System default"
+msgstr "Προεπιλογή συστήματος"
 
 msgid "Filters"
 msgstr "Φίλτρα"
@@ -7845,6 +7900,22 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Ανάπτυξη συζητήσεων από προεπιλογή"
 
+msgid "Show your own replies in the message list"
+msgstr "Εμφάνιση των δικών σας απαντήσεων στη λίστα μηνυμάτων"
+
+msgid "Off shows the last message that arrived."
+msgstr "Ανενεργό: εμφανίζεται το τελευταίο μήνυμα που έφτασε."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Εμφάνιση λογοτύπων αποστολέων"
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Confirm conversation deletion"
+msgstr "Επιβεβαίωση διαγραφής συζήτησης"
+
 msgid "Newest message first"
 msgstr "Νεότερο μήνυμα πρώτο"
 
@@ -7857,12 +7928,6 @@ msgstr "Σύμπτυξη παλαιότερων μηνυμάτων"
 msgid "The newest always opens."
 msgstr "Ανοίγει πάντα το νεότερο μήνυμα."
 
-msgid "Show your own replies in the message list"
-msgstr "Εμφάνιση των δικών σας απαντήσεων στη λίστα μηνυμάτων"
-
-msgid "Off shows the last message that arrived."
-msgstr "Ανενεργό: εμφανίζεται το τελευταίο μήνυμα που έφτασε."
-
 msgid "Reply editor position"
 msgstr "Θέση επεξεργαστή απάντησης"
 
@@ -7874,9 +7939,6 @@ msgstr "Συνημμένα σε κάθε μήνυμα"
 
 msgid "Attachment drawer"
 msgstr "Συρτάρι συνημμένων"
-
-msgid "Confirm conversation deletion"
-msgstr "Επιβεβαίωση διαγραφής συζήτησης"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr ""
@@ -8033,15 +8095,6 @@ msgstr "Σήμανση ως αναγνωσμένο"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Εμφάνιση εικόνων αποστολέων"
-
-msgid "Sent mail uses your account circle"
-msgstr "Τα απεσταλμένα χρησιμοποιούν τον κύκλο του λογαριασμού σας"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "Η εικόνα ή το emoji του λογαριασμού, όπως στην πλευρική στήλη."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "Η αυτόματη επιλογή χρησιμοποιεί μονές γραμμές σε πλατιά παράθυρα."
 
@@ -8057,8 +8110,30 @@ msgstr "Ανενεργό: σταματά επίσης τη λήψη προεπι
 msgid "Group by date"
 msgstr "Ομαδοποίηση κατά ημερομηνία"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Εμφάνιση εικόνων αποστολέων"
+
+msgid "Sent mail uses your account circle"
+msgstr "Τα απεσταλμένα χρησιμοποιούν τον κύκλο του λογαριασμού σας"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "Η εικόνα ή το emoji του λογαριασμού, όπως στην πλευρική στήλη."
+
 msgid "Gives the subject its full width."
 msgstr "Δίνει στο θέμα όλο το διαθέσιμο πλάτος."
+
+msgid "Tint tagged messages"
+msgstr "Χρωματισμός μηνυμάτων με ετικέτα"
+
+msgid "In the color of its first tag."
+msgstr "Στο χρώμα της πρώτης ετικέτας του."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Εκκαθάριση επιλογής"
 
 msgid "Search field position"
 msgstr "Θέση πεδίου αναζήτησης"
@@ -8070,11 +8145,9 @@ msgstr "Αναζήτηση ρυθμίσεων"
 msgid "Selection bar position"
 msgstr "Θέση γραμμής επιλογής"
 
-msgid "Tint tagged messages"
-msgstr "Χρωματισμός μηνυμάτων με ετικέτα"
-
-msgid "In the color of its first tag."
-msgstr "Στο χρώμα της πρώτης ετικέτας του."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Ενέργειες σάρωσης"
 
 msgid "Swipe actions"
 msgstr "Ενέργειες σάρωσης"
@@ -8194,6 +8267,10 @@ msgid ""
 msgstr ""
 "Ανενεργό: εμφανίζεται μόνο η ενοποιημένη ενότητα. Εναλλαγή με Ctrl+Shift+A ή "
 "από το κύριο μενού."
+
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Εμφάνιση στο μήνυμα"
 
 msgid "Open at startup"
 msgstr "Άνοιγμα κατά την εκκίνηση"
@@ -8363,9 +8440,6 @@ msgstr "Αναζήτηση στις Ρυθμίσεις"
 
 msgid "Search settings"
 msgstr "Αναζήτηση ρυθμίσεων"
-
-msgid "No Results"
-msgstr "Δεν βρέθηκαν αποτελέσματα"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -8610,9 +8684,6 @@ msgstr "Προσθήκη πρώτου λογαριασμού"
 
 msgid "No accounts yet"
 msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
-
-msgid "New Message from Template…"
-msgstr "Νέο μήνυμα από πρότυπο…"
 
 msgid "Show each inbox"
 msgstr "Εμφάνιση κάθε φακέλου εισερχομένων"
@@ -9853,6 +9924,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Πάντα σύμπτυξη της δεξιάς ομάδας στο ⋯"
 
+#, fuzzy
+msgid "Composer"
+msgstr "Σύνταξη"
+
 msgid "Compose in the main window"
 msgstr "Σύνταξη στο κύριο παράθυρο"
 
@@ -9872,23 +9947,27 @@ msgstr "Εμφάνιση Από, Προς και Θέματος στον πίν�
 msgid "Off folds them behind a button."
 msgstr "Ανενεργό: τα συμπτύσσει πίσω από ένα κουμπί."
 
-msgid "Send new messages from"
-msgstr "Αποστολή νέων μηνυμάτων από"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Εμφάνιση μηνυμάτων"
 
-msgid "Replies answer from the address they were sent to."
-msgstr "Οι απαντήσεις αποστέλλονται από τη διεύθυνση στην οποία στάλθηκαν."
+msgid "Default zoom"
+msgstr "Προεπιλεγμένη μεγέθυνση"
 
-msgid "Paste as plain text"
-msgstr "Επικόλληση ως απλό κείμενο"
+#, fuzzy
+msgid "Formatting"
+msgstr "Γραμμή εργαλείων μορφοποίησης"
 
-msgid "Right-clicking the editor offers both either way."
-msgstr "Το μενού δεξιού κλικ στον επεξεργαστή προσφέρει και τις δύο επιλογές."
+msgid "Start new messages in"
+msgstr "Έναρξη νέων μηνυμάτων σε"
 
-msgid "Return starts a new paragraph"
-msgstr "Το Enter ξεκινά νέα παράγραφο"
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr ""
+"Για εμπλουτισμένο κείμενο. Από προεπιλογή χρησιμοποιείται η γραμματοσειρά "
+"του παραλήπτη."
 
-msgid "Shift+Return does the other."
-msgstr "Το Shift+Return κάνει το αντίθετο."
+msgid "For rich text, in points."
+msgstr "Για εμπλουτισμένο κείμενο, σε στιγμές (pt)."
 
 msgid "Formatting toolbar"
 msgstr "Γραμμή εργαλείων μορφοποίησης"
@@ -9904,12 +9983,6 @@ msgstr "Πάντα συμπτυγμένο"
 msgid "Always expanded"
 msgstr "Πάντα ανεπτυγμένο"
 
-msgid "Start new messages in"
-msgstr "Έναρξη νέων μηνυμάτων σε"
-
-msgid "Reply in the original’s format"
-msgstr "Απάντηση με τη μορφοποίηση του αρχικού"
-
 #, fuzzy
 msgid "Ask before switching to plain text"
 msgstr "Μετάβαση σε απλό κείμενο;"
@@ -9918,20 +9991,32 @@ msgstr "Μετάβαση σε απλό κείμενο;"
 msgid "Only when formatting, images or links would be removed."
 msgstr "Η μορφοποίηση, οι εικόνες και οι σύνδεσμοι θα αφαιρεθούν."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr ""
-"Για εμπλουτισμένο κείμενο. Από προεπιλογή χρησιμοποιείται η γραμματοσειρά "
-"του παραλήπτη."
+msgid "Paste as plain text"
+msgstr "Επικόλληση ως απλό κείμενο"
 
-msgid "For rich text, in points."
-msgstr "Για εμπλουτισμένο κείμενο, σε στιγμές (pt)."
+msgid "Right-clicking the editor offers both either way."
+msgstr "Το μενού δεξιού κλικ στον επεξεργαστή προσφέρει και τις δύο επιλογές."
 
-msgid "Default zoom"
-msgstr "Προεπιλεγμένη μεγέθυνση"
+msgid "Return starts a new paragraph"
+msgstr "Το Enter ξεκινά νέα παράγραφο"
+
+msgid "Shift+Return does the other."
+msgstr "Το Shift+Return κάνει το αντίθετο."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Εμφάνιση μηνυμάτων"
+msgid "Replies and Signatures"
+msgstr "Διαγραφή υπογραφής"
+
+msgid "Reply in the original’s format"
+msgstr "Απάντηση με τη μορφοποίηση του αρχικού"
+
+msgid "Fold quoted text"
+msgstr "Σύμπτυξη παρατιθέμενου κειμένου"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+"Οι απαντήσεις και οι προωθήσεις ανοίγουν με το αρχικό μήνυμα κρυμμένο πίσω "
+"από το •••."
 
 msgid "Signature in replies"
 msgstr "Υπογραφή στις απαντήσεις"
@@ -9943,13 +10028,24 @@ msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr ""
 "Η τυπική γραμμή «-- », την οποία αναγνωρίζουν άλλες εφαρμογές αλληλογραφίας."
 
-msgid "Fold quoted text"
-msgstr "Σύμπτυξη παρατιθέμενου κειμένου"
+msgid "Reply Header"
+msgstr "Κεφαλίδα απάντησης"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
-"Οι απαντήσεις και οι προωθήσεις ανοίγουν με το αρχικό μήνυμα κρυμμένο πίσω "
-"από το •••."
+"Τα {name}, {address}, {date} και {time} συμπληρώνονται από το αρχικό μήνυμα."
+
+msgid "Line above the quoted message"
+msgstr "Γραμμή πάνω από το παρατιθέμενο μήνυμα"
+
+msgid "Restore Default"
+msgstr "Επαναφορά προεπιλογής"
+
+msgid "Send new messages from"
+msgstr "Αποστολή νέων μηνυμάτων από"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "Οι απαντήσεις αποστέλλονται από τη διεύθυνση στην οποία στάλθηκαν."
 
 msgid "Undo Send"
 msgstr "Αναίρεση αποστολής"
@@ -9967,6 +10063,23 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Μετάβαση σε απλό κείμενο;"
 
+#, fuzzy
+msgid "Attachment Reminder"
+msgstr "Συρτάρι συνημμένων"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+
+#, fuzzy
+msgid "Words, separated by commas"
+msgstr "Διευθύνσεις χωρισμένες με κόμματα"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Επιβεβαιώσεις ανάγνωσης"
+
 msgid "Request read receipts"
 msgstr "Αίτημα επιβεβαιώσεων ανάγνωσης"
 
@@ -9980,32 +10093,6 @@ msgstr ""
 
 msgid "Keep in Inbox"
 msgstr "Διατήρηση στα Εισερχόμενα"
-
-msgid "Reply Header"
-msgstr "Κεφαλίδα απάντησης"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-"Τα {name}, {address}, {date} και {time} συμπληρώνονται από το αρχικό μήνυμα."
-
-msgid "Line above the quoted message"
-msgstr "Γραμμή πάνω από το παρατιθέμενο μήνυμα"
-
-msgid "Restore Default"
-msgstr "Επαναφορά προεπιλογής"
-
-#, fuzzy
-msgid "Attachment Reminder"
-msgstr "Συρτάρι συνημμένων"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-#, fuzzy
-msgid "Words, separated by commas"
-msgstr "Διευθύνσεις χωρισμένες με κόμματα"
 
 msgid "Spelling"
 msgstr "Ορθογραφία"
@@ -10029,8 +10116,43 @@ msgstr "Εφαρμόζεται μετά από επανεκκίνηση."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Οι συζητήσεις σημειώνουν κάθε μήνυμα ως αναγνωσμένο καθώς εμφανίζεται."
 
-msgid "Message appearance"
-msgstr "Εμφάνιση μηνυμάτων"
+msgid "Ctrl+0 returns to the default."
+msgstr "Το Ctrl+0 επαναφέρει την προεπιλογή."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Έναρξη μηνυμάτων με αυτήν την υπογραφή"
+
+msgid "Single messages as cards"
+msgstr "Μεμονωμένα μηνύματα ως κάρτες"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Ανενεργό: το περιεχόμενο καταλαμβάνει όλο το πλάτος του πλαισίου."
+
+msgid "Find bar position"
+msgstr "Θέση γραμμής αναζήτησης"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Σώμα μηνύματος"
+
+msgid "Show account in message header"
+msgstr "Εμφάνιση λογαριασμού στην κεφαλίδα μηνύματος"
+
+msgid "The account a message is in, above its subject."
+msgstr "Ο λογαριασμός στον οποίο βρίσκεται το μήνυμα, πάνω από το θέμα του."
+
+msgid "Always show recipients"
+msgstr "Να εμφανίζονται πάντα οι παραλήπτες"
+
+msgid "Name the OpenPGP result"
+msgstr "Ονομασία του αποτελέσματος OpenPGP"
+
+msgid "Off shows the icons alone."
+msgstr "Ανενεργό: εμφανίζονται μόνο τα εικονίδια."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -10042,18 +10164,12 @@ msgstr ""
 "Εμφάνιση του διακόπτη στην κεφαλίδα του μηνύματος, δίπλα στο όνομα του "
 "λογαριασμού."
 
-msgid "Show account in message header"
-msgstr "Εμφάνιση λογαριασμού στην κεφαλίδα μηνύματος"
-
-msgid "The account a message is in, above its subject."
-msgstr "Ο λογαριασμός στον οποίο βρίσκεται το μήνυμα, πάνω από το θέμα του."
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Το Ctrl+0 επαναφέρει την προεπιλογή."
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Έναρξη μηνυμάτων με αυτήν την υπογραφή"
+msgid "Fonts and Colors"
+msgstr "Επιστροφή στις γραμματοσειρές και τα χρώματά μου"
+
+msgid "Message appearance"
+msgstr "Εμφάνιση μηνυμάτων"
 
 msgid "Use my own font"
 msgstr "Χρήση δικής μου γραμματοσειράς"
@@ -10075,6 +10191,14 @@ msgstr ""
 "Αγνοεί τα χρώματα του αποστολέα. Οι εικόνες διατηρούνται· οι σύνδεσμοι "
 "χρησιμοποιούν το χρώμα έμφασης."
 
+#, fuzzy
+msgid "Plain Text"
+msgstr "Απλό κείμενο"
+
+#, fuzzy
+msgid "Always display in plain text"
+msgstr "Επικόλληση ως απλό κείμενο"
+
 msgid "Plain-text messages in monospace"
 msgstr "Μηνύματα απλού κειμένου με γραμματοσειρά σταθερού πλάτους"
 
@@ -10086,27 +10210,6 @@ msgstr "Γραμματοσειρά σταθερού πλάτους"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "Η γραμματοσειρά monospace του συστήματος, εκτός αν επιλεγεί άλλη."
-
-msgid "Single messages as cards"
-msgstr "Μεμονωμένα μηνύματα ως κάρτες"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Ανενεργό: το περιεχόμενο καταλαμβάνει όλο το πλάτος του πλαισίου."
-
-msgid "Always show recipients"
-msgstr "Να εμφανίζονται πάντα οι παραλήπτες"
-
-msgid "Name the OpenPGP result"
-msgstr "Ονομασία του αποτελέσματος OpenPGP"
-
-msgid "Off shows the icons alone."
-msgstr "Ανενεργό: εμφανίζονται μόνο τα εικονίδια."
-
-msgid "Find bar position"
-msgstr "Θέση γραμμής αναζήτησης"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""
@@ -10443,6 +10546,26 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Ανενεργό: εμφανίζεται μόνο η ενοποιημένη ενότητα. Εναλλαγή με "
+#~ "Ctrl+Shift+A ή από το κύριο μενού."
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Έλεγχος σύνδεσης…"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Απλό κείμενο"
+
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Μετακίνηση αυτού του μηνύματος σε φάκελο"
 
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Σύμπτυξη της πλευρικής στήλης σε λωρίδα εικονιδίων"
@@ -11005,9 +11128,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Προώθηση αυτού του μηνύματος"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Μετακίνηση αυτού του μηνύματος σε φάκελο"
 
 #~ msgid "Archive this message"
 #~ msgstr "Αρχειοθέτηση αυτού του μηνύματος"

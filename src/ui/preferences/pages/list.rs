@@ -1,5 +1,5 @@
-//! Settings → Message List: avatars, layout, preview lines, swipes and
-//! the single-line columns.
+//! Settings → Message List: layout, avatars and tags, search and the
+//! selection bar, swipes, hover actions and the single-line columns.
 
 use adw::prelude::*;
 
@@ -40,27 +40,6 @@ impl ListPage {
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Message List"),
 
-                    #[name = "avatars_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Show sender avatars"),
-                        connect_active_notify[sender] => move |row| {
-                            sender.input(PrefInput::ToggleAvatars(row.is_active()));
-                        },
-                    },
-
-                    // Your own mail (#189): its mailbox's
-                    // face, or the circle any sender gets.
-                    #[name = "own_mailbox_face_row"]
-                    adw::SwitchRow {
-                        // Kept current by update_view.
-                        set_sensitive: model.avatars,
-                        set_title: &i18n("Sent mail uses your account circle"),
-                        set_subtitle: &i18n("The account’s picture or emoji, as in the sidebar."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetOwnMailboxFace(row.is_active()));
-                        },
-                    },
-
                     #[name = "list_layout_row"]
                     adw::ComboRow {
                         set_title: &i18n("Layout"),
@@ -97,6 +76,31 @@ impl ListPage {
                             let _ = sender.output(PrefOutput::SetGroupByDate(row.is_active()));
                         },
                     },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Avatars and Tags"),
+
+                    #[name = "avatars_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Show sender avatars"),
+                        connect_active_notify[sender] => move |row| {
+                            sender.input(PrefInput::ToggleAvatars(row.is_active()));
+                        },
+                    },
+
+                    // Your own mail (#189): its mailbox's
+                    // face, or the circle any sender gets.
+                    #[name = "own_mailbox_face_row"]
+                    adw::SwitchRow {
+                        // Kept current by update_view.
+                        set_sensitive: model.avatars,
+                        set_title: &i18n("Sent mail uses your account circle"),
+                        set_subtitle: &i18n("The account’s picture or emoji, as in the sidebar."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetOwnMailboxFace(row.is_active()));
+                        },
+                    },
 
                     #[name = "pills_below_row"]
                     adw::SwitchRow {
@@ -106,6 +110,19 @@ impl ListPage {
                             let _ = sender.output(PrefOutput::SetPillsBelow(row.is_active()));
                         },
                     },
+
+                    #[name = "tag_row_tint_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Tint tagged messages"),
+                        set_subtitle: &i18n("In the color of its first tag."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetTagRowTint(row.is_active()));
+                        },
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Search and Selection"),
 
                     #[name = "list_search_open_row"]
                     adw::SwitchRow {
@@ -138,15 +155,10 @@ impl ListPage {
                             let _ = sender.output(PrefOutput::SetListBulkBarBottom(row.selected() == 1));
                         },
                     },
+                },
 
-                    #[name = "tag_row_tint_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Tint tagged messages"),
-                        set_subtitle: &i18n("In the color of its first tag."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetTagRowTint(row.is_active()));
-                        },
-                    },
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Swipe Actions"),
 
                     #[name = "swipe_enabled_row"]
                     adw::SwitchRow {

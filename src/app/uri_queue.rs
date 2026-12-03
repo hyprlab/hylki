@@ -1,16 +1,14 @@
 //! Mail handed in from outside before or after the window exists: mailto: and
-//! mid: links, .eml files and files to attach. Each is queued until the app
+//! mid: links, message files and files to attach. Each is queued until the app
 //! can take it, then sent on as an AppMsg.
 
 use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::desktop::single_instance::StartView;
-use crate::i18n::{i18n, i18n_f};
-use crate::ui::notifications::NotifyInput;
+use crate::i18n::i18n_f;
 use crate::worker::MailRequest;
 
-use super::conversation::body_key;
 use super::model::AppModel;
 use super::AppMsg;
 
@@ -251,125 +249,9 @@ impl AppModel {
         }
     }
 
-    /// Ask where to put a message's bytes, and write them there (#398),
-    /// over `parent` (a message window) or else the main window.
-    pub(super) fn save_message_file(
-        &self,
-        name: String,
-        raw: Vec<u8>,
-        parent: Option<gtk::Window>,
-    ) {
-        let dialog = gtk::FileDialog::new();
-        dialog.set_title(&i18n("Save Message"));
-        dialog.set_initial_name(Some(&name));
-        let notifications = self.notifications.sender().clone();
-        let parent = parent.unwrap_or_else(|| self.window.clone().upcast());
-        dialog.save(
-            Some(&parent),
-            gtk::gio::Cancellable::NONE,
-            move |res| {
-                let Ok(file) = res else { return };
-                let Some(path) = file.path() else { return };
-                if let Err(e) = std::fs::write(&path, &raw) {
-                    tracing::warn!("save {}: {e}", path.display());
-                    let _ = notifications.send(NotifyInput::Push {
-                        text: i18n_f("Could not save the message: {e}", &[("e", &e.to_string())]),
-                        error: true,
-                        connectivity: false,
-                    });
-                }
-            },
-        );
-    }
-
-    /// The bytes of a message open from a file (#398); `None` for mail on
-    /// a server.
-    pub(super) fn file_raw(&self, m: &crate::models::Message) -> Option<&Vec<u8>> {
-        if m.folder_id != FILE_FOLDER {
-            return None;
-        }
-        self.file_raws.get(&(m.account_id, m.id))
-    }
-
-    /// Pick a message file to read (#398).
-    fn pick_message_file(&self, sender: &ComponentSender<Self>) {
-        let dialog = gtk::FileDialog::new();
-        dialog.set_title(&i18n("Open Message File"));
-        let filter = gtk::FileFilter::new();
-        filter.set_name(Some(&i18n("Email messages")));
-        filter.add_mime_type("message/rfc822");
-        filter.add_mime_type("application/vnd.ms-outlook");
-        filter.add_suffix("eml");
-        filter.add_suffix("msg");
-        let filters = gtk::gio::ListStore::new::<gtk::FileFilter>();
-        filters.append(&filter);
-        dialog.set_filters(Some(&filters));
-        let s = sender.input_sender().clone();
-        dialog.open(
-            Some(&self.window),
-            gtk::gio::Cancellable::NONE,
-            move |res| {
-                if let Some(path) = res.ok().and_then(|f| f.path()) {
-                    let _ = s.send(AppMsg::OpenMessageFile(path));
-                }
-            },
-        );
-    }
-
-    /// Read a message file in a window of its own (#398), rendered as the
-    /// reader renders mail from a server. It belongs to the account in view,
-    /// which is where Reply and Forward send from, and to no folder.
-    fn open_message_file(&mut self, path: &std::path::Path, sender: &ComponentSender<Self>) {
-        // An Outlook .msg is turned into a message first (see outlook_msg).
-        let read = std::fs::read(path).and_then(|bytes| {
-            let outlook = path
-                .extension()
-                .is_some_and(|e| e.eq_ignore_ascii_case("msg"));
-            if crate::mail::outlook_msg::is_msg(&bytes) {
-                crate::mail::outlook_msg::to_eml(&bytes).map_err(std::io::Error::other)
-            } else if outlook {
-                // Other programs name files .msg too (Tcl's catalogues).
-                Err(std::io::Error::other(i18n("it is not an Outlook message")))
-            } else {
-                Ok(bytes)
-            }
-        });
-        let raw = match read {
-            Ok(raw) => raw,
-            Err(e) => {
-                tracing::warn!("open {}: {e}", path.display());
-                self.notice_error(i18n_f(
-                    "Could not open {file}: {e}",
-                    &[("file", &path.display().to_string()), ("e", &e.to_string())],
-                ));
-                return;
-            }
-        };
-        let id = self.next_local_id;
-        self.next_local_id -= 1;
-        let mut m = crate::worker::summary_from_raw(self.active_account(), FILE_FOLDER, id, &raw);
-        let (body, mut check, has_attachment) = crate::worker::render_raw(&raw);
-        // A file's sender checks were made by nobody this account knows:
-        // it could be anyone's, headers and all.
-        self.vouchers.gate(None, &mut check);
-        m.unread = false;
-        m.has_attachment = has_attachment;
-        m.body = body.clone();
-        let key = body_key(&m);
-        self.body_cache.insert(key, body);
-        self.attachment_cache
-            .insert(key, crate::worker::extract_attachments_of(&raw));
-        self.sender_cache.insert(key, Box::new(check));
-        tracing::info!("open: {} as a message", path.display());
-        self.file_raws.insert((m.account_id, m.id), raw);
-        self.open_message_window(m, Vec::new(), sender);
-    }
-
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_uri_queue(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
-            AppMsg::OpenMessageFile(path) => self.open_message_file(&path, &sender),
-            AppMsg::PickMessageFile => self.pick_message_file(&sender),
             AppMsg::SaveAsFileCurrent => self.save_open_as_file(),
 
             AppMsg::OpenMid(uri) => self.open_mid(uri, sender),

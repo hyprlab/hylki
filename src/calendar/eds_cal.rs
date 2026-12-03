@@ -302,7 +302,7 @@ pub(crate) fn subscribe(url: &str, name: &str, color: &str) -> Result<String, St
         .or_else(|| url.strip_prefix("webcals://"))
         .map(|rest| format!("https://{rest}"))
         .unwrap_or_else(|| url.to_string());
-    let parsed = glib::Uri::parse(&url, glib::UriFlags::NONE)
+    let parsed = glib::Uri::parse(&url, glib::UriFlags::HAS_PASSWORD)
         .map_err(|_| crate::i18n::i18n("That is not a web address."))?;
     let scheme = parsed.scheme().to_lowercase();
     if scheme != "https" && scheme != "http" {
@@ -332,6 +332,19 @@ pub(crate) fn subscribe(url: &str, name: &str, color: &str) -> Result<String, St
     kf.set_boolean("Calendar", "Selected", true);
     kf.set_string("Authentication", "Host", &host);
     kf.set_integer("Authentication", "Port", port);
+    // A feed behind a password is published as https://user:password@host/…;
+    // the user goes in the source and the password in the keyring, as for a
+    // CardDAV account, so neither stays in the address EDS keeps.
+    let user = parsed.user().filter(|u| !u.is_empty());
+    let password = user
+        .as_ref()
+        .and(parsed.password())
+        .filter(|p| !p.is_empty());
+    if let Some(u) = &user {
+        kf.set_string("Authentication", "User", u.as_str());
+        kf.set_string("Authentication", "Method", "plain/password");
+        kf.set_boolean("Authentication", "RememberPassword", true);
+    }
     kf.set_string("Security", "Method", if tls { "tls" } else { "none" });
     kf.set_string("WebDAV Backend", "ResourcePath", parsed.path().as_str());
     if let Some(q) = parsed.query() {
@@ -341,9 +354,16 @@ pub(crate) fn subscribe(url: &str, name: &str, color: &str) -> Result<String, St
     kf.set_integer("Refresh", "IntervalMinutes", 60);
     kf.set_boolean("Offline", "StaySynchronized", true);
     let uid = new_source_uid();
-    let c = bus()?;
-    create_source(&c, &registry()?, &uid, kf.to_data().to_string())?;
-    Ok(uid)
+    // In the keyring before the source exists, so EDS finds it the moment
+    // it first looks.
+    if let Some(pw) = &password {
+        crate::config::store_eds_password(&uid, &title, pw.as_str()).map_err(|e| e.to_string())?;
+    }
+    let made = bus().and_then(|c| create_source(&c, &registry()?, &uid, kf.to_data().to_string()));
+    if made.is_err() && password.is_some() {
+        crate::config::delete_eds_password(&uid);
+    }
+    made.map(|_| uid)
 }
 
 /// The registry's object path and key file for a source.
@@ -376,7 +396,9 @@ pub(crate) fn delete(cal: &CalInfo) -> Result<(), String> {
         o.remove(&cal.uid);
     }
     let c = bus()?;
-    remove_source(&c, &registry()?, &path)
+    remove_source(&c, &registry()?, &path)?;
+    crate::config::delete_eds_password(&cal.uid);
+    Ok(())
 }
 
 #[cfg(test)]
@@ -497,5 +519,72 @@ mod tests {
         assert_eq!(s.kind, CalKind::Subscription);
         delete(s).expect("unsubscribed");
         delete(&again).expect("calendar removed");
+    }
+
+    /// A subscription behind a password, against a feed served with Basic
+    /// auth in the sealed rig: `HYLKI_WEBCAL_RIG` is the feed's address with
+    /// the user and password in it, `HYLKI_WEBCAL_BAD` the same with a
+    /// wrong password.
+    #[test]
+    #[ignore]
+    fn live_rig_webcal_password() {
+        let Ok(url) = std::env::var("HYLKI_WEBCAL_RIG") else {
+            return;
+        };
+        let listed = |uid: &str| {
+            for _ in 0..50 {
+                std::thread::sleep(std::time::Duration::from_millis(100));
+                if let Some(c) = crate::calendar::eds::calendars(AccountNames::default())
+                    .unwrap_or_default()
+                    .into_iter()
+                    .find(|c| c.uid == uid)
+                {
+                    return c;
+                }
+            }
+            panic!("calendar {uid} not listed");
+        };
+        let events = |cal: &CalInfo| {
+            for i in 0..40 {
+                if i % 10 == 0 {
+                    refresh(cal);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(250));
+                let n = load(cal)
+                    .map(|mut l| {
+                        let day = |d: u32| crate::calendar::time::day_start(NaiveDate::from_ymd_opt(2026, 11, d).unwrap());
+                        l.book.occurrences(&cal.uid, &mut l.zones, day(1), day(30)).len()
+                    })
+                    .unwrap_or(0);
+                if n > 0 {
+                    return n;
+                }
+            }
+            0
+        };
+
+        let uid = subscribe(&url, "Rig feed", "#3584e4").expect("subscribed");
+        let cal = listed(&uid);
+        assert_eq!(cal.kind, CalKind::Subscription);
+        let (_, data) = source(&uid).expect("source");
+        eprintln!("source:\n{data}");
+        assert!(!data.contains("rigsecret"), "the password is not in the source");
+        assert!(data.contains("User=rigu@ser"), "the user is decoded into the source");
+        assert!(crate::config::has_eds_password(&uid), "the password is in the keyring");
+        let n = events(&cal);
+        eprintln!("with the password: {n} events");
+        assert!(n > 0, "the feed was read with the password");
+
+        delete(&cal).expect("deleted");
+        assert!(!crate::config::has_eds_password(&uid), "the password left with the calendar");
+
+        if let Ok(bad) = std::env::var("HYLKI_WEBCAL_BAD") {
+            let uid = subscribe(&bad, "Rig feed, wrong password", "#3584e4").expect("subscribed");
+            let cal = listed(&uid);
+            let n = events(&cal);
+            eprintln!("with a wrong password: {n} events");
+            assert_eq!(n, 0, "the server refused the wrong password");
+            delete(&cal).expect("deleted");
+        }
     }
 }

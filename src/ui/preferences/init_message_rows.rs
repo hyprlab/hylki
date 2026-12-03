@@ -27,6 +27,7 @@ impl Preferences {
         p.attachment_drawer_row.set_active(init.attachment_drawer);
         p.thread_expansion_row.set_active(init.thread_expansion);
         p.thread_row_newest_row.set_active(init.thread_row_newest);
+        p.thread_senders_row.set_active(init.thread_senders);
         p.confirm_thread_delete_row
             .set_active(init.confirm_thread_delete);
         p.reply_position_row.set_model(Some(&gtk::StringList::new(&[
@@ -149,6 +150,7 @@ impl Preferences {
             });
         }
         p.plain_mono_row.set_active(init.plain_monospace);
+        p.prefer_plain_row.set_active(init.prefer_plain);
     }
 
     /// Settings → Composing, spelling included.

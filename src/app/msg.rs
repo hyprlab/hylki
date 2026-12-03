@@ -463,6 +463,9 @@ pub(crate) enum AppMsg {
     },
     /// Show the source of the open message.
     ViewSource,
+    /// Ctrl+Shift+T: the open message's plain text, or its formatted text
+    /// (#747).
+    TogglePlainText,
 
     // ---- on_attachments (attachments.rs) ----
     /// Download a specific message's attachments (from a popout window).
@@ -1120,15 +1123,50 @@ pub(crate) enum AppMsg {
     /// keeps, from the last connect (#346).
     WantIdentities(String),
 
-    // ---- on_uri_queue (uri_queue.rs) ----
-    /// A message file (.eml) handed in from a file manager or the command
-    /// line, or picked with Open Message File (#398).
+    // ---- on_message_files (message_files.rs) ----
+    /// A message file (.eml, .msg or mbox) handed in from a file manager or
+    /// the command line, or picked with Open Message File (#398).
     OpenMessageFile(std::path::PathBuf),
     /// Choose a message file to read (#398).
     PickMessageFile,
+    /// A message file is read, off the main loop.
+    MessageFileRead {
+        path: std::path::PathBuf,
+        read: Result<Vec<super::message_files::ReadMessage>, String>,
+    },
+    /// Open one message of an mbox file's list, by its index there.
+    OpenFileListMessage {
+        path: std::path::PathBuf,
+        index: usize,
+    },
+    /// An mbox file's list window closed.
+    FileListClosed(std::path::PathBuf),
+    /// Copy All To… in an mbox file's list, its button at (`x`, `y`).
+    FileListCopyAll {
+        path: std::path::PathBuf,
+        x: f64,
+        y: f64,
+    },
+    /// Copy messages open from a file into `dest`, with the read and
+    /// starred state their file gave them.
+    CopyFilesTo {
+        keys: Vec<(u32, u32)>,
+        account_id: u32,
+        dest: String,
+    },
+
+    // ---- on_uri_queue (uri_queue.rs) ----
     /// Save the message or conversation open in the reader as a file
     /// (#398), from the command palette.
     SaveAsFileCurrent,
+    /// A card's Show Plain Text or Show Formatted Text (#747).
+    PlainText {
+        message: Box<crate::models::Message>,
+        entry: crate::ui::message_view::PlainTextEntry,
+    },
+    /// Always display in plain text changed and the cache dropped the bodies it would
+    /// render otherwise (#747).
+    PlainBodiesDropped,
     /// A `mid:` link (RFC 2392) from anywhere on the system (#130): open the
     /// message with that Message-ID.
     OpenMid(String),

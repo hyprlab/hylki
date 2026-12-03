@@ -85,12 +85,14 @@ impl AppModel {
             help: help_menu,
             undo: model_undo_menu,
             show_accounts_action,
+            compose_button_action,
             account_rail_action,
             focus_action,
             reading_pane_action,
             sidebar_section,
         } = main_menu;
         crate::ui::keymap::set_key_mode(prefs.single_key_shortcuts, prefs.gmail_keys);
+        crate::worker::set_prefer_plain(prefs.prefer_plain);
         let launcher_badge = prefs.launcher_badge();
         let remember_sidebar = prefs.remember_sidebar;
         let remember_rail = prefs.remember_rail;
@@ -286,8 +288,10 @@ impl AppModel {
             next_transfer: 0,
             next_local_id: u32::MAX - 1,
             file_raws: HashMap::new(),
+            file_lists: HashMap::new(),
             pending_saves: HashMap::new(),
             save_tokens: HashMap::new(),
+            plain_tokens: HashMap::new(),
             transfer_tally: TransferTally::default(),
             sidebar_split: None,
             sidebar_title: super::focus_title::sidebar_title(),
@@ -351,6 +355,8 @@ impl AppModel {
             rail_dots: prefs.rail_dots,
             seen_counts: prefs.seen_counts,
             message_totals: prefs.message_totals,
+            compose_button: prefs.compose_button,
+            compose_button_action,
             unread_seen: std::cell::RefCell::new(config::load_unread_seen()),
             rail_fold: prefs.rail_fold,
             app_theme: prefs.app_theme,
@@ -561,6 +567,7 @@ impl AppModel {
             previewer_pictures: prefs.previewer_pictures,
             thread_expansion: prefs.thread_expansion,
             thread_row_newest: prefs.thread_row_newest,
+            thread_senders: prefs.thread_senders,
             confirm_thread_delete: prefs.confirm_thread_delete,
             selection_from_cards: false,
             swipe_enabled: prefs.swipe_enabled,
@@ -602,6 +609,7 @@ impl AppModel {
             override_colors: reader_override.2,
             plain_monospace: plain_style.0,
             plain_font: plain_style.1,
+            prefer_plain: prefs.prefer_plain,
             auto_fetch_source: None,
             last_wake: None,
             notifications,

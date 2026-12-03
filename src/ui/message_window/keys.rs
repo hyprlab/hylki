@@ -88,7 +88,8 @@ impl MessageWindow {
         }
     }
 }
-/// Ctrl+P prints and Ctrl+F finds, matching the main window. This
+/// Ctrl+P prints, Ctrl+F finds and Ctrl+Shift+T shows a message's other
+/// version (#747), matching the main window. This
 /// window has no menu bar to hang an action off, so the accelerators
 /// are wired directly. The single keys are the main window's too
 /// (#392), read through the same maps, so the two cannot drift.
@@ -124,6 +125,10 @@ pub(super) fn key_controller(
             }
             if keyval == Key::f {
                 s.input_sender().emit(MessageWindowInput::Find);
+                return gtk::glib::Propagation::Stop;
+            }
+            if shift && matches!(keyval, Key::t | Key::T) {
+                s.input_sender().emit(MessageWindowInput::TogglePlainText);
                 return gtk::glib::Propagation::Stop;
             }
             if keyval == Key::z && !shift && !crate::ui::keymap::focus_is_text(&window) {

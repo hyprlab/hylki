@@ -81,6 +81,7 @@ impl MessageList {
             source_threads: std::cell::RefCell::new(None),
             thread_summaries: std::collections::HashMap::new(),
             thread_row_newest: false,
+            thread_senders: true,
             own_addresses: Default::default(),
             gmail_keys: crate::config::load_privacy().gmail_keys,
             groups: std::collections::HashMap::new(),

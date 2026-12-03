@@ -1,5 +1,5 @@
-//! A message kept as a file: a `.eml` saved whole, an Outlook `.msg`, or a
-//! message attached to another one (#398, #622).
+//! A message kept as a file: a `.eml` saved whole, an Outlook `.msg`, an
+//! mbox file of several, or a message attached to another one (#398, #622).
 
 /// Whether a file name says it holds a message: `.eml`, the usual name for a
 /// message saved whole, or Outlook's `.msg`.
@@ -13,7 +13,8 @@ pub(crate) fn has_message_suffix(name: &str) -> bool {
 /// Whether a file is a message to read, by its name or, for a name with no
 /// suffix at all, by its first lines. An attached message saved before
 /// #622 is called `attachment-1`, and the desktop hands such a file back to
-/// the app it sniffed as mail, so the name alone cannot decide.
+/// the app it sniffed as mail, so the name alone cannot decide. Thunderbird
+/// keeps its folders as mbox files with no suffix either.
 pub(crate) fn is_message(name: &str, data: &[u8]) -> bool {
     let suffix = std::path::Path::new(name)
         .extension()
@@ -23,9 +24,121 @@ pub(crate) fn is_message(name: &str, data: &[u8]) -> bool {
         // Other programs name files .msg too (Tcl's catalogues), so only an
         // Outlook compound file counts.
         Some(e) if e.eq_ignore_ascii_case("msg") => crate::mail::outlook_msg::is_msg(data),
+        Some(e) if MBOX_SUFFIXES.iter().any(|m| e.eq_ignore_ascii_case(m)) => is_mbox(data),
         Some(_) => false,
-        None => starts_with_headers(data),
+        None => starts_with_headers(data) || is_mbox(data),
     }
+}
+
+/// The suffixes mbox files go by: Hylki's and Apple Mail's `.mbox`,
+/// Eudora's `.mbx`, Pegasus's `.mbs`.
+pub(crate) const MBOX_SUFFIXES: [&str; 3] = ["mbox", "mbx", "mbs"];
+
+/// Whether bytes are an mbox file: a `From ` line, then a message's headers.
+pub(crate) fn is_mbox(data: &[u8]) -> bool {
+    data.starts_with(b"From ")
+        && data
+            .iter()
+            .position(|b| *b == b'\n')
+            .is_some_and(|n| starts_with_headers(&data[n + 1..]))
+}
+
+/// The messages of an mbox file, in the file's order (#398). A message the
+/// file marks as deleted, which Thunderbird keeps until the folder is
+/// compacted, is left out.
+pub(crate) fn mbox_messages(data: &[u8]) -> Vec<Vec<u8>> {
+    let mut starts = Vec::new();
+    let mut offset = 0;
+    let mut blank_before = true;
+    for line in data.split_inclusive(|b| *b == b'\n') {
+        if blank_before && line.starts_with(b"From ") {
+            starts.push((offset + line.len(), offset));
+        }
+        blank_before = line == b"\n" || line == b"\r\n";
+        offset += line.len();
+    }
+    starts
+        .iter()
+        .enumerate()
+        .filter_map(|(i, (start, _))| {
+            let end = starts.get(i + 1).map_or(data.len(), |next| next.1);
+            let raw = mbox_entry(&data[*start..end]);
+            mbox_flags(&raw).map(|_| raw)
+        })
+        .collect()
+}
+
+/// One message of an mbox file from the bytes after its `From ` line.
+pub(crate) fn mbox_entry(stretch: &[u8]) -> Vec<u8> {
+    // The blank line before the next `From ` is the separator's.
+    let raw = stretch
+        .strip_suffix(b"\r\n")
+        .or_else(|| stretch.strip_suffix(b"\n"))
+        .unwrap_or(stretch);
+    unescape_from(raw)
+}
+
+/// An mbox body line `>From ` (or `>>From `…) loses one `>`: the writer
+/// added it so the line would not read as the next message.
+fn unescape_from(raw: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(raw.len());
+    for line in raw.split_inclusive(|b| *b == b'\n') {
+        let quoted = line.iter().take_while(|b| **b == b'>').count();
+        if quoted > 0 && line[quoted..].starts_with(b"From ") {
+            out.extend_from_slice(&line[1..]);
+        } else {
+            out.extend_from_slice(line);
+        }
+    }
+    out
+}
+
+/// The Maildir flags an mbox message's headers give: `Status` and
+/// `X-Status` as mutt and Evolution write them, Thunderbird's
+/// `X-Mozilla-Status`. `None` when they mark it deleted.
+pub(crate) fn mbox_flags(raw: &[u8]) -> Option<String> {
+    let mut flags = std::collections::BTreeSet::new();
+    let header_end = raw
+        .windows(2)
+        .position(|w| w == b"\n\n")
+        .or_else(|| raw.windows(4).position(|w| w == b"\r\n\r\n"))
+        .unwrap_or(raw.len());
+    let head = String::from_utf8_lossy(&raw[..header_end]);
+    for line in head.lines() {
+        let Some((name, value)) = line.split_once(':') else {
+            continue;
+        };
+        let value = value.trim();
+        match name.trim().to_ascii_lowercase().as_str() {
+            "status" if value.contains('R') => {
+                flags.insert('S');
+            }
+            "x-status" => {
+                if value.contains('D') {
+                    return None;
+                }
+                if value.contains('F') {
+                    flags.insert('F');
+                }
+                if value.contains('A') {
+                    flags.insert('R');
+                }
+            }
+            "x-mozilla-status" => {
+                let bits = u16::from_str_radix(value, 16).unwrap_or(0);
+                if bits & 0x0008 != 0 {
+                    return None;
+                }
+                for (bit, flag) in [(0x0001, 'S'), (0x0002, 'R'), (0x0004, 'F'), (0x1000, 'P')] {
+                    if bits & bit != 0 {
+                        flags.insert(flag);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    Some(flags.into_iter().collect())
 }
 
 /// Whether bytes open with a mail header block that has a `From:` in it.
@@ -183,6 +296,32 @@ mod tests {
         );
         assert_eq!(mbox_file_name("Re: plans"), "Re- plans.mbox");
         assert_eq!(mbox_file_name(""), "conversation.mbox");
+    }
+
+    #[test]
+    fn reads_back_what_it_writes() {
+        let one = b"From: a@b\r\nSubject: one\r\n\r\nFrom here\r\n>From there".to_vec();
+        let two = b"From: c@d\nSubject: two\n\nsecond\n".to_vec();
+        let mbox = mbox_of(&[(0, one.clone()), (86_400, two.clone())]);
+        let mut one_ended = one.clone();
+        one_ended.extend_from_slice(b"\r\n");
+        assert_eq!(mbox_messages(&mbox), vec![one_ended, two]);
+        assert!(is_message("Re- plans.mbox", &mbox));
+        assert!(is_message("Inbox", &mbox));
+        assert!(!is_message("notes.mbox", b"From me, with love\n"));
+        assert!(!is_message("Inbox", b"From me, with love\n"));
+    }
+
+    #[test]
+    fn leaves_out_messages_marked_deleted() {
+        let mbox = b"From - Mon Nov  9 09:00:00 2026\n\
+                     From: a@b\nX-Mozilla-Status: 0009\n\ngone\n\n\
+                     From - Mon Nov  9 09:00:00 2026\n\
+                     From: c@d\nX-Mozilla-Status: 0001\n\nkept\n";
+        assert_eq!(
+            mbox_messages(mbox),
+            vec![b"From: c@d\nX-Mozilla-Status: 0001\n\nkept".to_vec()]
+        );
     }
 
     #[test]

@@ -853,3 +853,35 @@ fn follow_children(revealer: &gtk::Revealer) {
     }
     parent.set_visible(any);
 }
+
+/// The header's + offers what the sidebar's New Message button does on a
+/// right-click or a hold: a blank message or one from a template (#360),
+/// so nothing is lost with that button switched off (#750).
+pub(super) fn compose_button_menu(button: &gtk::Button, sender: &ComponentSender<AppModel>) {
+    use crate::ui::context_menu::{hold_for_menu, show_context_menu, MenuEntry};
+    let click = gtk::GestureClick::new();
+    click.set_button(gtk::gdk::BUTTON_SECONDARY);
+    let sender = sender.clone();
+    click.connect_pressed(move |gesture, _, x, y| {
+        let Some(widget) = gesture.widget() else {
+            return;
+        };
+        gesture.set_state(gtk::EventSequenceState::Claimed);
+        let (blank, from_template) = (sender.clone(), sender.clone());
+        show_context_menu(
+            &widget,
+            x,
+            y,
+            vec![vec![
+                MenuEntry::new(i18n("New Message"), move || blank.input(AppMsg::Compose))
+                    .icon("mail-message-new-symbolic"),
+                MenuEntry::new(i18n("New Message from Template…"), move || {
+                    from_template.input(AppMsg::NewFromTemplate)
+                })
+                .icon("folder-templates-symbolic"),
+            ]],
+        );
+    });
+    hold_for_menu(button, &click);
+    button.add_controller(click);
+}

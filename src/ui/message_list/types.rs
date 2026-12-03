@@ -104,6 +104,8 @@ pub(crate) enum MessageListInput {
     /// Whether a conversation's row speaks for the newest message anywhere in
     /// the account, the replies you sent included (#236).
     SetThreadRowNewest(bool),
+    /// Whether a conversation's row names everyone who wrote in it (#752).
+    SetThreadSenders(bool),
     /// Gmail's keys (#392): Enter on a row the cursor is on opens it in the
     /// reader rather than a window of its own.
     SetGmailKeys(bool),

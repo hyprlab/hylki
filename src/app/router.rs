@@ -153,7 +153,8 @@ impl AppModel {
             | AppMsg::PopoutMoveTo { .. }
             | AppMsg::PopoutCopyTo { .. }
             | AppMsg::PopoutShortcut { .. }
-            | AppMsg::ViewSource) => self.on_popout(msg, sender),
+            | AppMsg::ViewSource
+            | AppMsg::TogglePlainText) => self.on_popout(msg, sender),
             msg @ (AppMsg::SetReadingPane(..)
             | AppMsg::SetListFold { .. }
             | AppMsg::PopoutSeen { .. }) => self.on_reading_pane(msg),
@@ -341,9 +342,16 @@ impl AppModel {
             | AppMsg::WantIdentities(..)) => self.on_settings_window(msg, sender),
             msg @ (AppMsg::OpenMessageFile(..)
             | AppMsg::PickMessageFile
-            | AppMsg::SaveAsFileCurrent
-            | AppMsg::OpenMid(..)
-            | AppMsg::MidLocated { .. }) => self.on_uri_queue(msg, sender),
+            | AppMsg::MessageFileRead { .. }
+            | AppMsg::OpenFileListMessage { .. }
+            | AppMsg::FileListClosed(..)
+            | AppMsg::FileListCopyAll { .. }
+            | AppMsg::CopyFilesTo { .. }) => self.on_message_files(msg, sender),
+            msg @ (AppMsg::SaveAsFileCurrent | AppMsg::OpenMid(..) | AppMsg::MidLocated { .. }) => {
+                self.on_uri_queue(msg, sender)
+            }
+            AppMsg::PlainText { message, entry } => self.show_plain_text(*message, entry),
+            AppMsg::PlainBodiesDropped => self.reload_for_prefer_plain(),
             msg @ (AppMsg::FindTags
             | AppMsg::WantQuota(..)
             | AppMsg::QuotaFound { .. }
@@ -459,6 +467,7 @@ impl AppModel {
             | PrefOutput::SetRememberRail(..)
             | PrefOutput::SetSeenCounts(..)
             | PrefOutput::SetMessageTotals(..)
+            | PrefOutput::SetComposeButton(..)
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
@@ -534,6 +543,7 @@ impl AppModel {
             | PrefOutput::SetThreading(..)
             | PrefOutput::SetThreadExpansion(..)
             | PrefOutput::SetThreadRowNewest(..)
+            | PrefOutput::SetThreadSenders(..)
             | PrefOutput::SetConfirmThreadDelete(..)
             | PrefOutput::SetThreadsExpanded(..)
             | PrefOutput::SetThreadNewestFirst(..)
@@ -554,6 +564,7 @@ impl AppModel {
             | PrefOutput::SetPlainMonospace(..)
             | PrefOutput::SetPlainFont(..)
             | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref),
+            PrefOutput::SetPreferPlain(on) => self.set_prefer_plain(on, &sender),
             pref @ (PrefOutput::SetListLayout(..)
             | PrefOutput::SetListHeadings(..)
             | PrefOutput::SetListColumnScroll(..)

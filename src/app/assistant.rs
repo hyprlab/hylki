@@ -390,7 +390,7 @@ impl AppModel {
                 let prefill = if all {
                     reply_all_prefill(&m, &self.own_identities(m.account_id), &self.reply_header)
                 } else {
-                    reply_prefill(&m, &self.reply_header)
+                    reply_prefill(&m, &self.own_identities(m.account_id), &self.reply_header)
                 };
                 let mut prefill = self.reply_context(&m, prefill);
                 prefill.to = with_more(&prefill.to, &draft.to);

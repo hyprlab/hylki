@@ -75,9 +75,9 @@ use mock::run_mock;
 pub(crate) use outbox::{answered_copies, keep_after_stop, park_for_next_launch, reply_copy_path};
 use pop3::run_pop3;
 pub(crate) use render::attachments::{extract_attachments_of, guess_mime};
-pub(crate) use render::body::extract_body;
-pub(crate) use render::body::wrap_plain;
-pub(crate) use render::render_raw;
+pub(crate) use render::body::{extract_body, extract_plain, plain_document, wrap_plain};
+pub(crate) use render::body::{is_plain_version, PLAIN_VERSION_MARK};
+pub(crate) use render::{render_raw, set_prefer_plain};
 pub(crate) use summary::summary_from_raw;
 pub(crate) use tls::is_hostname_mismatch;
 

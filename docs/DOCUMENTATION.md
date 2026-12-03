@@ -308,7 +308,11 @@ counts on rail**, in **Settings → Sidebar → Layout**, applies to both rails.
 **Main Menu → Layout → Collapse Sidebar** (**Expand Sidebar** while it is
 folded), or <kbd>F9</kbd>, does what the sidebar button does. While the
 sidebar is folded, a **+** at the end of the message list's header starts a
-new message. With
+new message. **Show New Message button** off, in the same group (or **Main
+Menu → Layout → New Message Button**, or <kbd>Ctrl+Shift+B</kbd>), takes the
+button out of the sidebar, and the **+** stays in the header whether the
+sidebar is folded or not. Right-clicking or holding the **+** offers **New
+Message from Template…**, as the button does. With
 **Show the sidebar when hovering its button**, in the same group, resting the
 pointer on the sidebar button for half a second while the sidebar is folded
 slides the full sidebar out over the panes, with the button on its edge
@@ -1155,7 +1159,9 @@ a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
 to a published calendar (a `webcal://` or `.ics` address, read again every
-hour), imports an `.ics` file, or adds a [CalDAV account](#caldav-accounts).
+hour; one behind a password is given as `https://name:password@host/…`, and
+the password goes to the keyring), imports an `.ics` file, or adds a
+[CalDAV account](#caldav-accounts).
 
 Making an event:
 
@@ -2490,8 +2496,9 @@ Mode.
 The ⋯ at the end of a message's header opens the same menu as a right click on
 the message. It acts on that message, and has **Show Sender's Fonts and Colors**
 under **View** while **Settings → Reading → Use my own font** or **Use my own
-colors** is on. The menu's first page holds replying, where the message
-goes, then starring, read state and tags; **Create**, **View** and **More**
+colors** is on, and **Show Plain Text** or **Show Formatted Text** (see
+[Plain text](#plain-text)). The menu's first page holds replying, where the
+message goes, then starring, read state and tags; **Create**, **View** and **More**
 hold the rest.
 
 The buttons above the message are in two groups. The left group, up to seven
@@ -2517,18 +2524,27 @@ gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
 
-### Message files (.eml and .msg)
+### Message files (.eml, .msg and .mbox)
 
 A message saved whole, as a `.eml` file or Outlook's `.msg`, opens in a
 window of its own:
 double-click it in GNOME Files (Hylki is offered for email files), pass it to
-`hylki` on the command line, or pick **Open Message File…** in the command
-palette (**Ctrl+K**). It is drawn as mail from a server is, with its
-attachments in the drawer, and **Reply**, **Reply All** and **Forward**
-write from the account in view. It belongs to no folder, so there is nothing
-to star, move or delete. **Copy To…** in its right-click menu stores it in
-a folder of any account that takes mail, On This Computer included, marked
-read; the window stays open.
+`hylki` on the command line, or pick **Main Menu → Open Message File…**
+(**Ctrl+O**, also in the command palette). It is drawn as mail from a server
+is, with its attachments in the drawer, and **Reply**, **Reply All** and
+**Forward** write from the account in view. It belongs to no folder, so
+there is nothing to star, move or delete. **Copy To…**, in the window's
+toolbar and in its right-click menu, stores it in a folder of any account
+that takes mail, On This Computer included, marked read; the window stays
+open.
+
+An mbox file, such as a conversation saved by Hylki or a Thunderbird folder,
+opens the same way. Up to 50 messages show as one conversation, oldest
+first. A bigger file opens as a list of its messages, newest first, with a
+search over senders and subjects, and a message opens in a window of its
+own when it is clicked. **Copy All To…**, in the toolbar of either window,
+stores every message of the file in a folder, read and starred as the file
+marks them. Messages the file marks as deleted are left out.
 
 **Save as File…**, under **More** in a message's right-click menu in the list
 or on its card, saves the message whole, as the server keeps it, under its subject with
@@ -2543,6 +2559,24 @@ otherwise its sender, recipients, subject and date are read from the file.
 Its HTML or plain text, its attachments and the pictures in its text all
 come through. A message whose text Outlook kept only as RTF shows no text,
 and a message attached to it is left out.
+
+### Plain text
+
+Most formatted mail also carries a plain-text version written by the
+sender. **View → Show Plain Text** in a message's menu shows that version
+in the message's card, and **Show Formatted Text** goes back.
+<kbd>Ctrl+Shift+T</kbd> does the same for the message you are reading, or in
+a conversation for the card selected, else the newest. A message sent
+without a plain-text version shows the text of its formatted one. The choice
+holds until Hylki is closed.
+
+**Settings → Reading → Always display in plain text**, off by default, shows
+every message that has a plain-text version as that version, and **Show
+Formatted Text** brings back one message's formatting. Mail sent formatted alone stays
+formatted. Changing the setting renders the messages read so far again the
+next time they are opened: switched on, every formatted message, as which of
+them have a plain-text version was not kept; switched off, only those shown
+as plain text. Mail kept offline is downloaded again.
 
 ### One message light or dark
 
@@ -2687,6 +2721,15 @@ line a row does not swipe, as sideways is how
 the list scrolls to its columns; the right-click menu and keyboard shortcuts
 do the same things.
 
+A conversation's row names everyone who wrote in it by first name, each
+once and you as "me": who started it first, then the others in the order
+they last wrote, so the last name is who wrote last. When the row has no
+room for them all, or more than five wrote, the middle gives way to an
+ellipsis, as in "Ann … Carol, me", keeping as many of the latest as fit.
+The name's tooltip lists everyone in full and who started the
+conversation. The names of those with unread mail in the folder are bold. **Settings → Conversations → Show all senders**, on
+by default, switched off, shows only who wrote last.
+
 **Settings → Message List → Columns** chooses what a single line shows and
 in what order: drag a column between **Shown** and **Not shown**, or along
 the row. Any number of columns can be shown. The subject always stays, and
@@ -2696,7 +2739,7 @@ the conversation's size rides at its end. The columns are:
 | --- | --- |
 | Star | The star, lit when the message is starred |
 | Replied | An arrow when the message was replied to, another when it was forwarded |
-| Sender | Who it is from; in Sent, who it went to |
+| Sender | Who it is from, or everyone who wrote in a conversation; in Sent, who it went to |
 | Recipients | Who it went to |
 | Correspondents | Everyone who wrote in the conversation, newest first, you as "me" |
 | Subject | The subject, with the start of the text dimmed after it |
@@ -3279,11 +3322,11 @@ a domain covers its subdomains. Stored as `[verification_codes]` in
 `privacy.toml`.
 
 GNOME gives the clipboard only to the program whose window has the keyboard,
-so **Copy Code** in a notification opens a small window that copies the code,
-says so, and closes again a moment later; the window you were in gets the
-keyboard back, and the main window stays where it was. Should the desktop not
-let the small window have the keyboard, it stays open with the code, to be
-selected and copied by hand.
+so **Copy Code** in a notification takes the keyboard for a moment to copy the
+code, says **Code copied** in a pill at the top of the screen, and gives the
+keyboard back to the window you were in; the main window stays where it was.
+Should the desktop not let it have the keyboard, the pill stays for ten
+seconds with the code and a **Copy** button, and a click on it copies the code.
 
 ### The status bar
 

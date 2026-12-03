@@ -59,7 +59,7 @@ pub(super) struct RowWidgets {
     pub(super) name_col: ColumnBin,
     pub(super) subject_col: ColumnBin,
     pub(super) date_col: ColumnBin,
-    pub(super) name: gtk::Label,
+    pub(super) name: super::name_fit::NameFit,
     /// The replied and forwarded arrows (#454), and the box that keeps them
     /// together.
     pub(super) answer: gtk::Box,

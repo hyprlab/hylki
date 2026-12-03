@@ -318,11 +318,15 @@ pub(crate) struct AppModel {
     /// The bytes of each message open from a file, by (account, id), kept
     /// while its window is open: Save as File, View Source and Copy To
     /// have no server to ask (#398).
-    pub(super) file_raws: HashMap<(u32, u32), Vec<u8>>,
+    pub(super) file_raws: HashMap<(u32, u32), super::message_files::FileMessage>,
+    /// Mbox files open as a list of their messages, by path (#398).
+    pub(super) file_lists: super::message_files::FileLists,
     /// Saves as File waiting on their messages, by their first `ExportRaw`
     /// token, and every token of theirs to that one (#398).
     pub(super) pending_saves: HashMap<u64, super::save_file::PendingSave>,
     pub(super) save_tokens: HashMap<u64, u64>,
+    /// Show Plain Text's asks for a message's bytes (#747), by token.
+    pub(super) plain_tokens: HashMap<u64, super::plain_text::PendingPlain>,
     /// How the moves to other accounts under way are going, for the status
     /// line and the one report at the end.
     pub(super) transfer_tally: TransferTally,
@@ -429,6 +433,11 @@ pub(crate) struct AppModel {
     /// Preference: each folder row shows how many messages it holds
     /// (#720).
     pub(super) message_totals: bool,
+    /// Preference: the sidebar's New Message button (#750); off, the list
+    /// header's + is always there instead.
+    pub(super) compose_button: bool,
+    /// Main menu → Layout → New Message Button, its state the preference.
+    pub(super) compose_button_action: gtk::gio::SimpleAction,
     /// Each folder's unread count when last looked at, keyed as in
     /// state.toml ("address␟path").
     pub(super) unread_seen: std::cell::RefCell<std::collections::BTreeMap<String, u32>>,
@@ -843,6 +852,8 @@ pub(crate) struct AppModel {
     /// Whether a conversation's row speaks for the newest message anywhere in
     /// the account, the replies you sent included (#236). Off by default.
     pub(super) thread_row_newest: bool,
+    /// Whether a conversation's row names everyone who wrote in it (#752).
+    pub(super) thread_senders: bool,
     /// Whether deleting a whole selected conversation asks for confirmation.
     pub(super) confirm_thread_delete: bool,
     /// Whether the current `list_selection` came from card clicks in the
@@ -927,6 +938,8 @@ pub(crate) struct AppModel {
     /// desktop's monospace font).
     pub(super) plain_monospace: bool,
     pub(super) plain_font: String,
+    /// Mail sent with a plain-text version shows that version (#747).
+    pub(super) prefer_plain: bool,
     /// The repeating auto-fetch timer, if armed.
     pub(super) auto_fetch_source: Option<gtk::glib::SourceId>,
     /// When the last wake from sleep was handled, so the second report of

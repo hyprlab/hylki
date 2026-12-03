@@ -277,6 +277,10 @@ msgstr "Ustawienia"
 msgid "Layout"
 msgstr ""
 
+#, fuzzy
+msgid "Open Message File…"
+msgstr "Drukuj wiadomość…"
+
 msgid "Print Preview…"
 msgstr "Podgląd wydruku…"
 
@@ -292,6 +296,10 @@ msgstr "Klasyczna"
 
 msgid "Show Accounts"
 msgstr "Wyświetlanie kont"
+
+#, fuzzy
+msgid "New Message Button"
+msgstr "Nowa wiadomość"
 
 msgid "Right"
 msgstr "Po prawej"
@@ -355,6 +363,14 @@ msgstr "Przywróć własne czcionki i kolory"
 #, fuzzy
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Wyświetl czcionki i kolory nadawcy"
+
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Wklejanie jako zwykły tekst"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Wyświetl zdalne treści"
 
 #, fuzzy
 msgid "Create Event from Selection…"
@@ -1284,6 +1300,9 @@ msgstr "Filtry"
 msgid "Sort"
 msgstr "Sortuj"
 
+msgid "New Message from Template…"
+msgstr ""
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1313,6 +1332,39 @@ msgstr ""
 #, fuzzy
 msgid "Show Outbox"
 msgstr "Skrzynka nadawcza"
+
+#. Other programs name files .msg too (Tcl's catalogues).
+#, fuzzy
+msgid "it is not an Outlook message"
+msgstr "Nie udało się podpisać wiadomości za pomocą programu gpg."
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Modyfikuj tę wiadomość"
+
+#, fuzzy
+msgid "Save Message"
+msgstr "Nowa wiadomość"
+
+#, fuzzy
+msgid "Could not save the message: {e}"
+msgstr "Nie udało się zaktualizować wiadomości: {e}"
+
+#, fuzzy
+msgid "Open Message File"
+msgstr "Nowa wiadomość"
+
+#, fuzzy
+msgid "Email messages"
+msgstr "wiadomości: {n}"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Drukuj wiadomość…"
+
+#, fuzzy
+msgid "Could not open {file}: {e}"
+msgstr "Nie udało się przenieść katalogu: {e}"
 
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
@@ -1391,6 +1443,9 @@ msgstr "Dodaj lub usuń etykietę (pierwsze dziewięć, w kolejności z ustawie�
 
 msgid "Remove every tag"
 msgstr "Usuń wszystkie etykiety"
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Drukuj czytaną wiadomość"
@@ -1488,6 +1543,10 @@ msgstr "Powiększ lub pomniejsz wiadomość"
 #, fuzzy
 msgid "Reset the message zoom"
 msgstr "Usuń tę wiadomość"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Nowa wiadomość"
 
 msgid "Search the Settings window, when it is open"
 msgstr ""
@@ -1641,10 +1700,6 @@ msgstr "Oznacz jako przeczytane lub nieprzeczytane"
 msgid "Move to Folder"
 msgstr "Przenieś katalog"
 
-#, fuzzy
-msgid "Open Message File…"
-msgstr "Drukuj wiadomość…"
-
 msgid "Redo"
 msgstr "Ponów"
 
@@ -1749,6 +1804,10 @@ msgstr "Wyszukaj według nadawcy, tematu lub konta"
 
 msgid "(no subject)"
 msgstr "(bez tematu)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Nie udało się zapisać szkicu: {e}"
 
 #, fuzzy
 msgid "Forwarded message"
@@ -1964,10 +2023,6 @@ msgstr "To konto nie ma skrzynki odbiorczej"
 
 msgid "No {v1} folder available for some messages"
 msgstr "Brak katalogu {v1} dla części wiadomości"
-
-#, fuzzy
-msgid "Could not save the message: {e}"
-msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
 msgid "Remove Account?"
 msgstr "Czy usunąć konto?"
@@ -2186,27 +2241,6 @@ msgstr "Wypisano z listy {name}."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Otwarto w przeglądarce stronę wypisania z listy."
-
-#, fuzzy
-msgid "Save Message"
-msgstr "Nowa wiadomość"
-
-#, fuzzy
-msgid "Open Message File"
-msgstr "Nowa wiadomość"
-
-#, fuzzy
-msgid "Email messages"
-msgstr "wiadomości: {n}"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-#, fuzzy
-msgid "it is not an Outlook message"
-msgstr "Nie udało się podpisać wiadomości za pomocą programu gpg."
-
-#, fuzzy
-msgid "Could not open {file}: {e}"
-msgstr "Nie udało się przenieść katalogu: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Nie odnaleziono wiadomości o identyfikatorze {id}"
@@ -5225,15 +5259,12 @@ msgid "Verification Code"
 msgstr "Powiadomienia"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Sprawdzanie połączenia…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Skopiowano"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Nie udało się otworzyć pliku"
 
 msgid "Command Palette"
 msgstr ""
@@ -6549,6 +6580,27 @@ msgstr[0] "Utwórz wiadomość z odnośnikiem do pobrania"
 msgstr[1] "Utwórz wiadomość z odnośnikami do pobrania"
 msgstr[2] "Utwórz wiadomość z odnośnikami do pobrania"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Nowa wiadomość"
+msgstr[1] "Nowa wiadomość"
+msgstr[2] "Nowa wiadomość"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Przenieś do…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Wyświetlanie nadawcy i tematu"
+
+msgid "No Results"
+msgstr "Brak wyników"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Wyszukaj katalogi"
 
@@ -6814,6 +6866,10 @@ msgstr "Nazwa"
 
 msgid "Show conversation"
 msgstr "Wyświetl rozmowę"
+
+#, fuzzy
+msgid "Started by {name}"
+msgstr "Usunięto konto {name}"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
@@ -7776,6 +7832,21 @@ msgstr "Wiadomość gotowa do wysłania"
 msgid "All but the newest"
 msgstr ""
 
+msgid "Above the messages"
+msgstr "Nad wiadomościami"
+
+msgid "Below the messages"
+msgstr "Pod wiadomościami"
+
+msgid "Follows the reading order"
+msgstr "Zgodnie z kolejnością czytania"
+
+msgid "When displayed"
+msgstr "Po wyświetleniu"
+
+msgid "After two seconds"
+msgstr "Po dwóch sekundach"
+
 #, fuzzy
 msgid "Top of the message"
 msgstr "Pisanie w oknie głównym"
@@ -7796,27 +7867,6 @@ msgstr "Widok czytania wyłączony"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Pytaj za każdym razem"
-
-msgid "A new message"
-msgstr "Nowa wiadomość"
-
-msgid "A draft you pick"
-msgstr "Wybrany szkic"
-
-msgid "A reply to a message you pick"
-msgstr "Odpowiedź na wybraną wiadomość"
-
-msgid "Attach them anyway"
-msgstr "Załącz mimo to"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Prześlij do chmury i dołącz odnośniki"
-
-msgid "System default"
-msgstr "Domyślna systemowa"
-
 #, fuzzy
 msgid "Same as reading pane zoom"
 msgstr "Zwijanie paska narzędzi panelu czytania"
@@ -7834,15 +7884,6 @@ msgstr[0] "{n} odbiorca"
 msgstr[1] "{n} odbiorców"
 msgstr[2] "{n} odbiorców"
 
-msgid "Above the messages"
-msgstr "Nad wiadomościami"
-
-msgid "Below the messages"
-msgstr "Pod wiadomościami"
-
-msgid "Follows the reading order"
-msgstr "Zgodnie z kolejnością czytania"
-
 #, fuzzy
 msgid "System language"
 msgstr "Język systemu – {language}"
@@ -7856,9 +7897,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Dodaj słowo"
-
-msgid "Software"
-msgstr ""
 
 msgid "All Inboxes"
 msgstr "Wszystkie skrzynki odbiorcze"
@@ -7905,6 +7943,12 @@ msgstr ""
 "Program uruchamiający wyświetla ikonę ustawioną poza aplikacją Hylki. "
 "Wybranie ikony w tym miejscu ją zastąpi."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr ""
+
 #, fuzzy
 msgid "A year"
 msgstr "1 rok"
@@ -7923,14 +7967,26 @@ msgstr "Pisanie w oknie głównym"
 msgid "Top of the window"
 msgstr "Pisanie w oknie głównym"
 
-msgid "When displayed"
-msgstr "Po wyświetleniu"
+msgid "Ask each time"
+msgstr "Pytaj za każdym razem"
 
-msgid "After two seconds"
-msgstr "Po dwóch sekundach"
+msgid "A new message"
+msgstr "Nowa wiadomość"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Wybrany szkic"
+
+msgid "A reply to a message you pick"
+msgstr "Odpowiedź na wybraną wiadomość"
+
+msgid "Attach them anyway"
+msgstr "Załącz mimo to"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Prześlij do chmury i dołącz odnośniki"
+
+msgid "System default"
+msgstr "Domyślna systemowa"
 
 msgid "Filters"
 msgstr "Filtry"
@@ -8150,6 +8206,22 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Domyślne rozwijanie rozmów"
 
+msgid "Show your own replies in the message list"
+msgstr "Wyświetlanie własnych odpowiedzi na liście wiadomości"
+
+msgid "Off shows the last message that arrived."
+msgstr "Po wyłączeniu wyświetlana jest ostatnia otrzymana wiadomość."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Logo nadawców"
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Confirm conversation deletion"
+msgstr "Potwierdzanie usuwania rozmów"
+
 msgid "Newest message first"
 msgstr "Najnowsza wiadomość na początku"
 
@@ -8164,12 +8236,6 @@ msgstr "Znajdź w wiadomości"
 msgid "The newest always opens."
 msgstr ""
 
-msgid "Show your own replies in the message list"
-msgstr "Wyświetlanie własnych odpowiedzi na liście wiadomości"
-
-msgid "Off shows the last message that arrived."
-msgstr "Po wyłączeniu wyświetlana jest ostatnia otrzymana wiadomość."
-
 #, fuzzy
 msgid "Reply editor position"
 msgstr "Edytor odpowiedzi"
@@ -8183,9 +8249,6 @@ msgstr "Załączniki przy każdej wiadomości"
 
 msgid "Attachment drawer"
 msgstr "Szuflada załączników"
-
-msgid "Confirm conversation deletion"
-msgstr "Potwierdzanie usuwania rozmów"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr ""
@@ -8341,19 +8404,6 @@ msgstr "Oznacz jako przeczytane"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-#, fuzzy
-msgid "Show sender avatars"
-msgstr "Awatary nadawców"
-
-msgid "Sent mail uses your account circle"
-msgstr "Kółko konta przy wysłanej poczcie"
-
-#, fuzzy
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr ""
-"Wysłane wiadomości mają awatar z serwisu Gravatar, obraz lub emoji konta, "
-"tak jak jego kółko w panelu bocznym."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr ""
 
@@ -8369,8 +8419,35 @@ msgstr ""
 msgid "Group by date"
 msgstr ""
 
+msgid "Avatars and Tags"
+msgstr ""
+
+#, fuzzy
+msgid "Show sender avatars"
+msgstr "Awatary nadawców"
+
+msgid "Sent mail uses your account circle"
+msgstr "Kółko konta przy wysłanej poczcie"
+
+#, fuzzy
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr ""
+"Wysłane wiadomości mają awatar z serwisu Gravatar, obraz lub emoji konta, "
+"tak jak jego kółko w panelu bocznym."
+
 msgid "Gives the subject its full width."
 msgstr ""
+
+#, fuzzy
+msgid "Tint tagged messages"
+msgstr "Oznaczono etykietą {n} wiadomość"
+
+msgid "In the color of its first tag."
+msgstr ""
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Wyczyść zaznaczenie"
 
 #, fuzzy
 msgid "Search field position"
@@ -8385,11 +8462,8 @@ msgid "Selection bar position"
 msgstr "Działania"
 
 #, fuzzy
-msgid "Tint tagged messages"
-msgstr "Oznaczono etykietą {n} wiadomość"
-
-msgid "In the color of its first tag."
-msgstr ""
+msgid "Swipe Actions"
+msgstr "Gesty przesuwania"
 
 msgid "Swipe actions"
 msgstr "Gesty przesuwania"
@@ -8501,6 +8575,10 @@ msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
 msgstr ""
+
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Wyświetl w wiadomości"
 
 msgid "Open at startup"
 msgstr "Widok po uruchomieniu"
@@ -8658,9 +8736,6 @@ msgstr "Wyszukaj ustawienia"
 
 msgid "Search settings"
 msgstr "Wyszukaj ustawienia"
-
-msgid "No Results"
-msgstr "Brak wyników"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -8923,9 +8998,6 @@ msgstr "Dodaj pierwsze konto"
 
 msgid "No accounts yet"
 msgstr "Brak kont"
-
-msgid "New Message from Template…"
-msgstr ""
 
 msgid "Show each inbox"
 msgstr "Wyświetl poszczególne skrzynki odbiorcze"
@@ -10172,6 +10244,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr ""
 
+#, fuzzy
+msgid "Composer"
+msgstr "Napisz nową wiadomość"
+
 msgid "Compose in the main window"
 msgstr "Pisanie w oknie głównym"
 
@@ -10192,25 +10268,25 @@ msgstr "Pola „Od”, „Do” i „Temat” w panelu odpowiedzi"
 msgid "Off folds them behind a button."
 msgstr ""
 
-msgid "Send new messages from"
-msgstr "Nadawca nowych wiadomości"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Wygląd wiadomości"
+
+msgid "Default zoom"
+msgstr "Domyślne powiększenie"
 
 #, fuzzy
-msgid "Replies answer from the address they were sent to."
+msgid "Formatting"
+msgstr "Bez żadnego formatowania"
+
+#, fuzzy
+msgid "Start new messages in"
+msgstr "Format pisania wiadomości"
+
+msgid "For rich text. Default leaves it to the recipient’s own font."
 msgstr ""
-"Odpowiedzi są nadal wysyłane z adresu, na który przyszła oryginalna "
-"wiadomość."
 
-msgid "Paste as plain text"
-msgstr "Wklejanie jako zwykły tekst"
-
-msgid "Right-clicking the editor offers both either way."
-msgstr ""
-
-msgid "Return starts a new paragraph"
-msgstr "Enter rozpoczyna nowy akapit"
-
-msgid "Shift+Return does the other."
+msgid "For rich text, in points."
 msgstr ""
 
 #, fuzzy
@@ -10229,32 +10305,38 @@ msgid "Always expanded"
 msgstr "Zawsze zezwalaj temu nadawcy"
 
 #, fuzzy
-msgid "Start new messages in"
-msgstr "Format pisania wiadomości"
-
-#, fuzzy
-msgid "Reply in the original’s format"
-msgstr "Odpowiedz z plikami"
-
-#, fuzzy
 msgid "Ask before switching to plain text"
 msgstr "Wklejanie jako zwykły tekst"
 
 msgid "Only when formatting, images or links would be removed."
 msgstr ""
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
+msgid "Paste as plain text"
+msgstr "Wklejanie jako zwykły tekst"
+
+msgid "Right-clicking the editor offers both either way."
 msgstr ""
 
-msgid "For rich text, in points."
-msgstr ""
+msgid "Return starts a new paragraph"
+msgstr "Enter rozpoczyna nowy akapit"
 
-msgid "Default zoom"
-msgstr "Domyślne powiększenie"
+msgid "Shift+Return does the other."
+msgstr ""
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Wygląd wiadomości"
+msgid "Replies and Signatures"
+msgstr "Importuj podpis"
+
+#, fuzzy
+msgid "Reply in the original’s format"
+msgstr "Odpowiedz z plikami"
+
+#, fuzzy
+msgid "Fold quoted text"
+msgstr "Wyświetl zdalne treści"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
 
 msgid "Signature in replies"
 msgstr "Podpis w odpowiedziach"
@@ -10266,11 +10348,28 @@ msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr ""
 
 #, fuzzy
-msgid "Fold quoted text"
-msgstr "Wyświetl zdalne treści"
+msgid "Reply Header"
+msgstr "Odpowiedź do"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
+
+#, fuzzy
+msgid "Line above the quoted message"
+msgstr "Nad cytowaną wiadomością"
+
+#, fuzzy
+msgid "Restore Default"
+msgstr "Przywróć domyślne"
+
+msgid "Send new messages from"
+msgstr "Nadawca nowych wiadomości"
+
+#, fuzzy
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+"Odpowiedzi są nadal wysyłane z adresu, na który przyszła oryginalna "
+"wiadomość."
 
 #, fuzzy
 msgid "Undo Send"
@@ -10289,6 +10388,22 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Wklejanie jako zwykły tekst"
 
+#, fuzzy
+msgid "Attachment Reminder"
+msgstr "Szuflada załączników"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Ukryj odbiorców"
+
 msgid "Request read receipts"
 msgstr ""
 
@@ -10302,33 +10417,6 @@ msgstr ""
 #, fuzzy
 msgid "Keep in Inbox"
 msgstr "Pozostaw w skrzynce odbiorczej"
-
-#, fuzzy
-msgid "Reply Header"
-msgstr "Odpowiedź do"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-
-#, fuzzy
-msgid "Line above the quoted message"
-msgstr "Nad cytowaną wiadomością"
-
-#, fuzzy
-msgid "Restore Default"
-msgstr "Przywróć domyślne"
-
-#, fuzzy
-msgid "Attachment Reminder"
-msgstr "Szuflada załączników"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
 
 msgid "Spelling"
 msgstr "Pisownia"
@@ -10355,8 +10443,45 @@ msgstr ""
 "Kiedy otwarta wiadomość jest uznawana za przeczytaną. Rozmowy oznaczają "
 "każdą wiadomość, gdy pojawi się na ekranie."
 
-msgid "Message appearance"
-msgstr "Wygląd wiadomości"
+msgid "Ctrl+0 returns to the default."
+msgstr ""
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Utwórz wiadomość z załączonym plikiem"
+
+msgid "Single messages as cards"
+msgstr "Pojedyncze wiadomości jako karty"
+
+msgid "Off fills the pane edge to edge."
+msgstr ""
+
+#, fuzzy
+msgid "Find bar position"
+msgstr "Działania"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Czcionka wiadomości"
+
+#, fuzzy
+msgid "Show account in message header"
+msgstr "Przełącznik widoku czytania"
+
+msgid "The account a message is in, above its subject."
+msgstr ""
+
+msgid "Always show recipients"
+msgstr "Stałe wyświetlanie odbiorców"
+
+msgid "Name the OpenPGP result"
+msgstr ""
+
+msgid "Off shows the icons alone."
+msgstr ""
 
 msgid "Show Light / Dark Mode switch"
 msgstr ""
@@ -10366,18 +10491,11 @@ msgid "Shown in the message header and the composer."
 msgstr "Wyświetla przełącznik w nagłówku wiadomości, obok nazwy konta."
 
 #, fuzzy
-msgid "Show account in message header"
-msgstr "Przełącznik widoku czytania"
+msgid "Fonts and Colors"
+msgstr "Przywróć własne czcionki i kolory"
 
-msgid "The account a message is in, above its subject."
-msgstr ""
-
-msgid "Ctrl+0 returns to the default."
-msgstr ""
-
-#, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Utwórz wiadomość z załączonym plikiem"
+msgid "Message appearance"
+msgstr "Wygląd wiadomości"
 
 msgid "Use my own font"
 msgstr "Własna czcionka"
@@ -10397,6 +10515,14 @@ msgstr "Własne kolory"
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr ""
 
+#, fuzzy
+msgid "Plain Text"
+msgstr "Zwykły tekst"
+
+#, fuzzy
+msgid "Always display in plain text"
+msgstr "Wklejanie jako zwykły tekst"
+
 msgid "Plain-text messages in monospace"
 msgstr "Wiadomości tekstowe czcionką o stałej szerokości"
 
@@ -10408,28 +10534,6 @@ msgstr "Czcionka o stałej szerokości"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "Systemowa czcionka o stałej szerokości, o ile nie wybrano innej."
-
-msgid "Single messages as cards"
-msgstr "Pojedyncze wiadomości jako karty"
-
-msgid "Off fills the pane edge to edge."
-msgstr ""
-
-msgid "Always show recipients"
-msgstr "Stałe wyświetlanie odbiorców"
-
-msgid "Name the OpenPGP result"
-msgstr ""
-
-msgid "Off shows the icons alone."
-msgstr ""
-
-#, fuzzy
-msgid "Find bar position"
-msgstr "Działania"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
 
 #, fuzzy
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
@@ -10767,6 +10871,18 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Sprawdzanie połączenia…"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Zwykły tekst"
+
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Przenieś tę wiadomość do katalogu"
 
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Zwijanie panelu bocznego do paska ikon"
@@ -11171,9 +11287,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Przekaż dalej tę wiadomość"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Przenieś tę wiadomość do katalogu"
 
 #~ msgid "Archive this message"
 #~ msgstr "Archiwizuj tę wiadomość"

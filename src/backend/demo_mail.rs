@@ -29,8 +29,33 @@ const DEMO_HEADERS: &[(u32, &str, &str)] = &[
      List-Unsubscribe: <mailto:leave@this-week-in-rust.org?subject=unsubscribe>, \
      <https://this-week-in-rust.org/unsubscribe/612/abc>\r\n\
      List-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n\
-     Subject: This Week in Rust #612\r\n\r\n",
-        "",
+     Subject: This Week in Rust #612\r\n\
+     MIME-Version: 1.0\r\n\
+     Content-Type: multipart/alternative; boundary=\"hylki-demo-digest\"\r\n\r\n\
+     --hylki-demo-digest\r\n\
+     Content-Type: text/plain; charset=utf-8\r\n\r\n\
+     THIS WEEK IN RUST #612\r\n\
+     ======================\r\n\r\n\
+     Welcome to another issue of This Week in Rust!\r\n\r\n\
+     This week: async closures stabilize on stable, a deep dive into\r\n\
+     zero-copy parsing, and 14 new crates worth your attention.\r\n\r\n\
+     CRATE OF THE WEEK\r\n\
+     zerocopy-parse: parse without copying a byte.\r\n\
+     https://example.com/crate\r\n\r\n\
+     RFCS\r\n\
+     Three RFCs entered final comment period this week, including the\r\n\
+     one on async closures.\r\n\r\n\
+     Crate            Downloads\r\n\
+     ---------------  ---------\r\n\
+     zerocopy-parse      41,200\r\n\
+     tokio-tap           12,844\r\n\r\n\
+     Read the full digest: https://example.com/digest/612\r\n\r\n\
+     --\r\n\
+     You are receiving this because you subscribed.\r\n\
+     Unsubscribe: https://example.com/unsubscribe\r\n\
+     --hylki-demo-digest\r\n\
+     Content-Type: text/html; charset=utf-8\r\n\r\n",
+        "\r\n--hylki-demo-digest--\r\n",
     ),
     // A sensitivity label (#411), as Outlook writes one for a tenant that
     // uses Microsoft Purview: the reader shows it as a pill.

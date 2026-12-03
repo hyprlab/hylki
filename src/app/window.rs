@@ -11,8 +11,8 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::{
     AboutAction, AccountsAction, AppModelWidgets, ConsoleAction, FindAction, FullscreenAction,
-    PreferencesAction, PrintAction, PrintPreviewAction, RedoAction, ShortcutsAction,
-    StatusBarAction, UndoAction, WindowActionGroup,
+    OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction, RedoAction,
+    ShortcutsAction, StatusBarAction, UndoAction, WindowActionGroup,
 };
 
 /// Saves the window's size and maximized state. Only the geometry: on
@@ -268,6 +268,7 @@ impl AppModel {
     ) {
         let app = relm4::main_application();
         app.add_action(&self.show_accounts_action);
+        app.add_action(&self.compose_button_action);
         app.add_action(&self.account_rail_action);
         app.add_action(&self.focus_action);
         app.add_action(&self.reading_pane_action);
@@ -284,9 +285,10 @@ impl AppModel {
         });
         app.add_action(&quit);
         gtk::prelude::GtkApplicationExt::set_accels_for_action(&app, "app.quit", &["<Ctrl>q"]);
-        // Ctrl+Shift+A shows or hides the sidebar's account sections and
-        // Ctrl+Shift+C opens the console, but in a composer they are
-        // Thunderbird's Attach and Cc (#490, #491). An application key
+        // Ctrl+Shift+A shows or hides the sidebar's account sections,
+        // Ctrl+Shift+B its New Message button (#750) and Ctrl+Shift+C opens
+        // the console, but in a composer they are Thunderbird's Attach, Bcc
+        // and Cc (#490, #491). An application key
         // reaches the main window before the composer in it, so the two
         // belong to actions of their own that ask where the focus is
         // (AppMsg::ComposerKey). The menus keep the real actions, with
@@ -294,6 +296,7 @@ impl AppModel {
         // composer that had the focus before.
         for (name, keyval, accel) in [
             ("accounts-key", gtk::gdk::Key::a, "<Ctrl><Shift>a"),
+            ("compose-button-key", gtk::gdk::Key::b, "<Ctrl><Shift>b"),
             ("console-key", gtk::gdk::Key::c, "<Ctrl><Shift>c"),
         ] {
             let action = gtk::gio::SimpleAction::new(name, None);
@@ -438,6 +441,10 @@ pub(super) fn install_window_actions(
     group.add_action(RelmAction::<PrintPreviewAction>::new_stateless(move |_| {
         preview_sender.input(AppMsg::PrintPreview);
     }));
+    let open_sender = sender.clone();
+    group.add_action(RelmAction::<OpenFileAction>::new_stateless(move |_| {
+        open_sender.input(AppMsg::PickMessageFile);
+    }));
     // The status bar reveals itself for errors; this is the manual path
     // (the dedicated button is gone from the sidebar).
     let status_sender = sender.clone();
@@ -501,6 +508,9 @@ pub(super) fn install_window_actions(
     relm4::main_application().set_accelerators_for_action::<PrintAction>(&["<Ctrl>p"]);
     relm4::main_application()
         .set_accelerators_for_action::<PrintPreviewAction>(&["<Ctrl><Shift>p"]);
+    // A window action, so Ctrl+O opens a message file from the main window
+    // and does nothing in a composer or message window (#398).
+    relm4::main_application().set_accelerators_for_action::<OpenFileAction>(&["<Ctrl>o"]);
     relm4::main_application().set_accelerators_for_action::<StatusBarAction>(&["<Ctrl><Shift>s"]);
     relm4::main_application().set_accelerators_for_action::<FindAction>(&["<Ctrl>f"]);
     relm4::main_application().set_accelerators_for_action::<FullscreenAction>(&["F11"]);

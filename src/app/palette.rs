@@ -95,6 +95,10 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
             ),
             ("0", i18n_noop("Remove every tag")),
             ("Ctrl+U", i18n_noop("View Source")),
+            (
+                "Ctrl+Shift+T",
+                i18n_noop("Show the plain text or the formatted text"),
+            ),
             ("Ctrl+P", i18n_noop("Print the message you are reading")),
             ("Ctrl+Shift+P", i18n_noop("Preview before printing")),
         ],
@@ -166,6 +170,7 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
             ),
             ("Ctrl++  /  Ctrl+-", i18n_noop("Zoom the message in or out")),
             ("Ctrl+0", i18n_noop("Reset the message zoom")),
+            ("Ctrl+O", i18n_noop("Open a message or mbox file")),
             ("Ctrl+,", i18n_noop("Settings")),
             (
                 "Ctrl+F",
@@ -316,7 +321,7 @@ impl AppModel {
             add(i18n("Move to Folder"), &action, "", || AppMsg::MoveToMenu);
             add(i18n("Tags"), &action, "", || AppMsg::ReaderTagMenu);
         }
-        add(i18n("Open Message File…"), &action, "", || {
+        add(i18n("Open Message File…"), &action, "Ctrl+O", || {
             AppMsg::PickMessageFile
         });
         add(i18n("Undo"), &action, "Ctrl+Z", || AppMsg::Undo);
@@ -639,6 +644,7 @@ mod tests {
             "R  or  Ctrl+Shift+R",
             "c  or  Ctrl+N",
             "Ctrl+U",
+            "Ctrl+Shift+T",
             "a",
             "d  or  Delete",
             "w",

@@ -87,6 +87,19 @@ impl AppModel {
 
             PrefOutput::SetAccountRail(on) => self.on_account_rail_pref(on),
 
+            PrefOutput::SetComposeButton(on) => {
+                if pref!(self.compose_button = on) {
+                    self.rebuild_sidebar();
+                }
+                // The menu item and the Settings switch stay in step.
+                if self.compose_button_action.state().and_then(|v| v.get::<bool>()) != Some(on) {
+                    self.compose_button_action.set_state(&on.to_variant());
+                }
+                if let Some(p) = &self.prefs {
+                    p.emit(PrefInput::SetComposeButton(on));
+                }
+            }
+
             PrefOutput::SetShowAccounts(show) => {
                 if pref!(self.show_accounts = show) {
                     self.rebuild_sidebar();

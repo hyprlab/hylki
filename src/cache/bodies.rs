@@ -140,6 +140,30 @@ impl Cache {
         );
     }
 
+    /// Drop the cached bodies Always display in plain text (#747) would now render
+    /// otherwise, so the next open renders them afresh: switched on, the
+    /// formatted ones, as which of them came with a text version was not
+    /// recorded; switched off, the plain-text versions alone. Plain mail
+    /// stays either way. How many went.
+    pub(crate) fn drop_bodies_for_prefer_plain(&self, prefer_plain: bool) -> usize {
+        let sql = if prefer_plain {
+            "DELETE FROM bodies \
+             WHERE instr(body, 'class=\"hylki-plain\"') = 0 \
+               AND instr(body, 'sans-serif;white-space:pre-wrap') = 0"
+        } else {
+            "DELETE FROM bodies WHERE instr(body, ?1) > 0"
+        };
+        let done = if prefer_plain {
+            self.conn.execute(sql, [])
+        } else {
+            self.conn.execute(sql, [crate::worker::PLAIN_VERSION_MARK])
+        };
+        done.unwrap_or_else(|e| {
+            tracing::warn!("cache: could not drop bodies for Always display in plain text: {e}");
+            0
+        })
+    }
+
     /// Store a message's rendered body, and its words for search (#509).
     pub(crate) fn save_body(&self, account_id: u32, folder_path: &str, uid: u32, body: &str) {
         let run = || -> rusqlite::Result<()> {
@@ -371,5 +395,49 @@ impl Cache {
                 |_| Ok(()),
             )
             .is_ok()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::cache::Cache;
+
+    /// Always display in plain text (#747): on drops the formatted bodies, off only the
+    /// plain-text versions of formatted mail; plain mail stays both ways.
+    #[test]
+    fn prefer_plain_drops_only_what_renders_otherwise() {
+        let both = concat!(
+            "Content-Type: multipart/alternative; boundary=b\r\n\r\n",
+            "--b\r\nContent-Type: text/plain\r\n\r\nPlain words\r\n",
+            "--b\r\nContent-Type: text/html\r\n\r\n<p>Bold words</p>\r\n",
+            "--b--\r\n",
+        );
+        let version = crate::worker::extract_plain(both.as_bytes()).unwrap();
+        let fill = |c: &Cache| {
+            c.save_body(1, "INBOX", 1, &crate::worker::wrap_plain("plain mail"));
+            c.save_body(1, "INBOX", 2, "<html><body><p>formatted</p></body></html>");
+            c.save_body(1, "INBOX", 3, &version);
+            c.save_body(
+                1,
+                "INBOX",
+                4,
+                &crate::worker::extract_body(b"Content-Type: text/plain\r\n\r\nparts\r\n"),
+            );
+        };
+        let kept = |c: &Cache| {
+            (1..=4)
+                .map(|uid| c.load_body(1, "INBOX", uid).is_some())
+                .collect::<Vec<_>>()
+        };
+
+        let c = Cache::in_memory().unwrap();
+        fill(&c);
+        assert_eq!(c.drop_bodies_for_prefer_plain(true), 1);
+        assert_eq!(kept(&c), [true, false, true, true]);
+
+        let c = Cache::in_memory().unwrap();
+        fill(&c);
+        assert_eq!(c.drop_bodies_for_prefer_plain(false), 1);
+        assert_eq!(kept(&c), [true, true, false, true]);
     }
 }

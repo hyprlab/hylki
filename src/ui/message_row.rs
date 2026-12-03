@@ -21,6 +21,7 @@ mod fold;
 mod headings;
 mod hover;
 mod model;
+mod name_fit;
 mod refresh;
 mod row;
 mod shared;
@@ -35,6 +36,8 @@ pub(crate) use shared::{
 };
 pub(crate) use swipe::SwipeSurface;
 // The row diff and the swipe math are tested from the list's tests.
+#[cfg(test)]
+pub(crate) use faces::{writers_lines, writers_tip};
 #[cfg(test)]
 pub(crate) use model::{row_edits, section_starts, swap_wanted, RowEdit};
 #[cfg(test)]
@@ -192,6 +195,10 @@ pub(crate) struct RowMeta {
     /// Who took part in the conversation, for the Correspondents column
     /// (#334); worked out only while that column is shown.
     pub(super) people: Option<String>,
+    /// Who wrote in the conversation, for the name line (#752): whoever
+    /// started it first, the one who wrote last at the end. Empty unless at
+    /// least two people wrote and Settings shows them all.
+    pub(super) writers: Vec<Writer>,
     /// The row's height is open. False only while a reply slides shut
     /// before it is taken out of the list.
     pub(super) revealed: bool,
@@ -207,6 +214,18 @@ pub(crate) struct RowMeta {
     /// A folded date heading standing in for its section (#659): how many
     /// conversations it holds, and how many of those are unread.
     pub(super) folded: Option<(usize, usize)>,
+}
+
+/// One person in a conversation's name line (#752).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Writer {
+    /// The name in full, for the tooltip.
+    pub(crate) name: String,
+    /// The first name, which the row shows: a line of full names left room
+    /// for one or two.
+    pub(crate) short: String,
+    /// Something they wrote is unread in this folder: their name is bold.
+    pub(crate) unread: bool,
 }
 
 /// The date heading a row sits under while the list is grouped by date

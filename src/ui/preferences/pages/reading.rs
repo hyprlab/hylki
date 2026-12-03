@@ -1,4 +1,5 @@
-//! Settings → Reading: the reading pane, Reader View and printing.
+//! Settings → Reading: what opening a message does, the message header,
+//! fonts and colors, plain text, Reader View and printing.
 
 use adw::prelude::*;
 
@@ -19,6 +20,7 @@ pub(in crate::ui::preferences) struct ReadingPage {
     pub(in crate::ui::preferences) reader_font_row: adw::ActionRow,
     pub(in crate::ui::preferences) reader_font_button: gtk::FontDialogButton,
     pub(in crate::ui::preferences) override_colors_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) prefer_plain_row: adw::SwitchRow,
     pub(in crate::ui::preferences) plain_mono_row: adw::SwitchRow,
     pub(in crate::ui::preferences) plain_font_row: adw::ActionRow,
     pub(in crate::ui::preferences) plain_font_button: gtk::FontDialogButton,
@@ -50,32 +52,6 @@ impl ReadingPage {
                         },
                     },
 
-                    #[name = "message_theme_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Message appearance"),
-                        connect_selected_notify[sender] => move |row| {
-                            sender.input(PrefInput::ChangeMessageTheme(row.selected()));
-                        },
-                    },
-
-                    #[name = "theme_switch_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Show Light / Dark Mode switch"),
-                        set_subtitle: &i18n("Shown in the message header and the composer."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetThemeSwitch(row.is_active()));
-                        },
-                    },
-
-                    #[name = "account_chip_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Show account in message header"),
-                        set_subtitle: &i18n("The account a message is in, above its subject."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetAccountChip(row.is_active()));
-                        },
-                    },
-
                     #[name = "reader_zoom_row"]
                     adw::ComboRow {
                         set_title: &i18n("Default zoom"),
@@ -90,6 +66,85 @@ impl ReadingPage {
                         set_title: &i18n("Scale wide messages to fit the reading pane"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetFitWideMail(row.is_active()));
+                        },
+                    },
+
+                    #[name = "single_message_card_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Single messages as cards"),
+                        set_subtitle: &i18n("Off fills the pane edge to edge."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetSingleMessageCard(row.is_active()));
+                        },
+                    },
+
+                    #[name = "find_place_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Find bar position"),
+                        connect_selected_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetReaderFindBottom(row.selected() == 1));
+                        },
+                    },
+
+                    // Off, Space shows pictures and PDFs in the full-window
+                    // preview, as a click does; other files go to Sushi
+                    // either way (#625).
+                    #[name = "previewer_pictures_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Space shows pictures and PDFs in Sushi"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetPreviewerPictures(row.is_active()));
+                        },
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Message Header"),
+
+                    #[name = "account_chip_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Show account in message header"),
+                        set_subtitle: &i18n("The account a message is in, above its subject."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetAccountChip(row.is_active()));
+                        },
+                    },
+
+                    #[name = "always_show_recipients_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Always show recipients"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetAlwaysShowRecipients(row.is_active()));
+                        },
+                    },
+
+                    #[name = "pgp_labels_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Name the OpenPGP result"),
+                        set_subtitle: &i18n("Off shows the icons alone."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetPgpLabels(row.is_active()));
+                        },
+                    },
+
+                    #[name = "theme_switch_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Show Light / Dark Mode switch"),
+                        set_subtitle: &i18n("Shown in the message header and the composer."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetThemeSwitch(row.is_active()));
+                        },
+                    },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Fonts and Colors"),
+
+                    #[name = "message_theme_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Message appearance"),
+                        connect_selected_notify[sender] => move |row| {
+                            sender.input(PrefInput::ChangeMessageTheme(row.selected()));
                         },
                     },
 
@@ -130,6 +185,18 @@ impl ReadingPage {
                             let _ = sender.output(PrefOutput::SetOverrideColors(row.is_active()));
                         },
                     },
+                },
+
+                add = &adw::PreferencesGroup {
+                    set_title: &i18n("Plain Text"),
+
+                    #[name = "prefer_plain_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Always display in plain text"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetPreferPlain(row.is_active()));
+                        },
+                    },
 
                     #[name = "plain_mono_row"]
                     adw::SwitchRow {
@@ -157,51 +224,6 @@ impl ReadingPage {
                                     .unwrap_or_default();
                                 let _ = sender.output(PrefOutput::SetPlainFont(font));
                             },
-                        },
-                    },
-
-                    #[name = "single_message_card_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Single messages as cards"),
-                        set_subtitle: &i18n("Off fills the pane edge to edge."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetSingleMessageCard(row.is_active()));
-                        },
-                    },
-
-                    #[name = "always_show_recipients_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Always show recipients"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetAlwaysShowRecipients(row.is_active()));
-                        },
-                    },
-
-                    #[name = "pgp_labels_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Name the OpenPGP result"),
-                        set_subtitle: &i18n("Off shows the icons alone."),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetPgpLabels(row.is_active()));
-                        },
-                    },
-
-                    #[name = "find_place_row"]
-                    adw::ComboRow {
-                        set_title: &i18n("Find bar position"),
-                        connect_selected_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetReaderFindBottom(row.selected() == 1));
-                        },
-                    },
-
-                    // Off, Space shows pictures and PDFs in the full-window
-                    // preview, as a click does; other files go to Sushi
-                    // either way (#625).
-                    #[name = "previewer_pictures_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Space shows pictures and PDFs in Sushi"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetPreviewerPictures(row.is_active()));
                         },
                     },
                 },
@@ -270,6 +292,7 @@ impl ReadingPage {
             reader_font_row,
             reader_font_button,
             override_colors_row,
+            prefer_plain_row,
             plain_mono_row,
             plain_font_row,
             plain_font_button,

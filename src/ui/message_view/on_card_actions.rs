@@ -1,7 +1,7 @@
 //! What a card asks of the app: its menus, templates, and the addresses in
 //! its header.
 
-use super::menu::{MenuHit, TranslateEntry};
+use super::menu::{MenuHit, PlainTextEntry, TranslateEntry};
 use super::types::{MessageViewInput, MessageViewOutput, TrState};
 use super::MessageView;
 use crate::i18n::i18n;
@@ -62,6 +62,7 @@ impl MessageView {
                 sender.input_sender().clone(),
             ));
         }
+        hit.plain_text = self.plain_text_entry(&m, sender);
         if self.thread.len() > 1 {
             let folded = self.folded_cards();
             hit.folds = Some((
@@ -82,6 +83,60 @@ impl MessageView {
             y: wy,
             hit,
         });
+    }
+
+    /// A message's other version (#747): plain text for formatted mail,
+    /// formatted for the plain-text version Always display in plain text chose, and
+    /// back to the one it opened with. Plain mail has no other.
+    fn plain_text_entry(
+        &self,
+        m: &crate::models::Message,
+        sender: &ComponentSender<Self>,
+    ) -> Option<PlainTextEntry> {
+        let key = (m.account_id, m.id);
+        let swapped = self.plain_text.contains_key(&key);
+        let encrypted = self.encrypted(key);
+        let version = crate::worker::is_plain_version(&m.body);
+        let to_plain = match (swapped, version) {
+            (true, opened_plain) => Some(opened_plain),
+            // Decrypted only for the reader: the formatted version would
+            // need decrypting again.
+            (false, true) => (!encrypted).then_some(false),
+            (false, false) => (!m.body.trim().is_empty()
+                && !crate::mail::quote::body_is_plain_text(&m.body))
+            .then_some(true),
+        }?;
+        Some(PlainTextEntry {
+            swapped,
+            to_plain,
+            encrypted,
+            reader: sender.input_sender().clone(),
+        })
+    }
+
+    /// Ctrl+Shift+T: the card menu's Show Plain Text or Show Formatted
+    /// Text for `key`, or with none for the one card selected, the lone
+    /// message, or else the newest.
+    pub(super) fn on_toggle_plain_text(
+        &mut self,
+        key: Option<(u32, u32)>,
+        sender: &ComponentSender<Self>,
+    ) {
+        let find = |(a, i): (u32, u32)| self.thread.iter().find(|m| m.account_id == a && m.id == i);
+        let m = key
+            .and_then(find)
+            .or_else(|| match self.selected_cards.as_slice() {
+                [only] => find(*only),
+                _ => None,
+            })
+            .or_else(|| self.thread.iter().max_by_key(|m| m.timestamp));
+        let Some(m) = m.cloned() else { return };
+        if let Some(entry) = self.plain_text_entry(&m, sender) {
+            let _ = sender.output(MessageViewOutput::PlainText {
+                message: Box::new(m),
+                entry,
+            });
+        }
     }
 
     pub(super) fn on_card_menu_from(

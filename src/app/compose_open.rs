@@ -485,7 +485,14 @@ impl AppModel {
                 if let Some(m) = self.compose_target() {
                     self.open_reply(
                         m.account_id,
-                        self.reply_context(&m, reply_prefill(&m, &self.reply_header)),
+                        self.reply_context(
+                            &m,
+                            reply_prefill(
+                                &m,
+                                &self.own_identities(m.account_id),
+                                &self.reply_header,
+                            ),
+                        ),
                         (m.account_id, m.id),
                         &sender,
                     );
@@ -524,7 +531,11 @@ impl AppModel {
                 WindowCompose::Reply | WindowCompose::ReplyAll => {
                     if let Some(m) = self.compose_target() {
                         let prefill = if what == WindowCompose::Reply {
-                            reply_prefill(&m, &self.reply_header)
+                            reply_prefill(
+                                &m,
+                                &self.own_identities(m.account_id),
+                                &self.reply_header,
+                            )
                         } else {
                             reply_all_prefill(
                                 &m,

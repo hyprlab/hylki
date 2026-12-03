@@ -34,6 +34,9 @@ pub(crate) struct MessageWindowInit {
     /// (Move to Inbox is offered).
     pub(crate) in_junk: bool,
     pub(crate) restorable: bool,
+    /// Read from a file (#398): Move To copies the window's messages into
+    /// a mailbox instead.
+    pub(crate) from_file: bool,
     /// Whether Snooze is offered (#527), and Unsnooze (`Some(true)`).
     pub(crate) snooze: Option<bool>,
     /// Message-content theme override (`None` follows the system).
@@ -155,6 +158,15 @@ pub(crate) enum MessageWindowInput {
     /// A zoom step (or the chip's reset, 0) asked for in this window.
     Zoom(i8),
     SetReaderSwitchShown(bool),
+    /// Always display in plain text changed (#747): the cards forget their versions.
+    ForgetPlainText,
+    /// Ctrl+Shift+T: the selected card's other version (#747).
+    TogglePlainText,
+    /// The view's card asks for its other version: handed to the app.
+    PlainText {
+        message: Box<Message>,
+        entry: crate::ui::message_view::PlainTextEntry,
+    },
     SetThemeSwitchShown(bool),
     SetAccountChipShown(bool),
     SetReaderDefault(crate::config::ReaderDefault),
@@ -325,6 +337,11 @@ pub(crate) enum MessageWindowOutput {
         x: f64,
         y: f64,
         hit: crate::ui::message_view::MenuHit,
+    },
+    /// A card's other version (#747), fetched by the app.
+    PlainText {
+        message: Box<Message>,
+        entry: crate::ui::message_view::PlainTextEntry,
     },
     /// The window was closed.
     Closed,

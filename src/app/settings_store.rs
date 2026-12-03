@@ -35,6 +35,7 @@ impl AppModel {
             threads_expanded: self.threads_expanded,
             thread_expansion: self.thread_expansion,
             thread_row_newest: self.thread_row_newest,
+            thread_senders: self.thread_senders,
             thread_newest_first: self.thread_newest_first,
             fold_messages: self.fold_messages,
             always_show_recipients: self.always_show_recipients,
@@ -60,6 +61,7 @@ impl AppModel {
             reader_font: self.reader_font.clone(),
             override_colors: self.override_colors,
             plain_monospace: self.plain_monospace,
+            prefer_plain: self.prefer_plain,
             plain_font: self.plain_font.clone(),
             notifications: self.notifications_enabled,
             notification_content: self.notification_content,
@@ -152,6 +154,7 @@ impl AppModel {
             rail_dots: self.rail_dots,
             seen_counts: self.seen_counts,
             message_totals: self.message_totals,
+            compose_button: self.compose_button,
             rail_fold: self.rail_fold,
             app_theme: self.app_theme,
             text_scale: self.text_scale,
@@ -246,6 +249,8 @@ impl AppModel {
             .emit(MessageListInput::SetThreadExpansion(self.thread_expansion));
         self.message_list
             .emit(MessageListInput::SetThreadRowNewest(self.thread_row_newest));
+        self.message_list
+            .emit(MessageListInput::SetThreadSenders(self.thread_senders));
         self.message_list
             .emit(MessageListInput::SetThreadsExpanded(self.threads_expanded));
         self.message_view.emit(MessageViewInput::SetContentTheme(

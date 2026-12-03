@@ -12,6 +12,7 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) page: adw::PreferencesPage,
     pub(in crate::ui::preferences) start_view_row: adw::ComboRow,
     pub(in crate::ui::preferences) show_accounts_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) compose_button_row: adw::SwitchRow,
     pub(in crate::ui::preferences) account_rail_row: adw::SwitchRow,
     /// Its placements are the old layout's: greyed, and saying so, while
     /// the account rail is on.
@@ -91,6 +92,16 @@ impl SidebarPage {
                         set_subtitle: &i18n("Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main menu."),
                         connect_active_notify[sender] => move |row| {
                             sender.input(PrefInput::ToggleShowAccounts(row.is_active()));
+                        },
+                    },
+
+                    #[name = "compose_button_row"]
+                    adw::SwitchRow {
+                        // Kept current by update_view.
+                        set_active: model.compose_button,
+                        set_title: &i18n("Show New Message button"),
+                        connect_active_notify[sender] => move |row| {
+                            sender.input(PrefInput::ToggleComposeButton(row.is_active()));
                         },
                     },
 
@@ -476,6 +487,7 @@ impl SidebarPage {
             page,
             start_view_row,
             show_accounts_row,
+            compose_button_row,
             account_rail_row,
             folder_sort_row,
             chevron_side_row,
@@ -531,6 +543,7 @@ impl SidebarPage {
         self.show_accounts_row.set_active(model.show_accounts);
         self.show_accounts_row
             .set_sensitive(model.show_accounts_allowed);
+        self.compose_button_row.set_active(model.compose_button);
         self.account_rail_row.set_active(!model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);

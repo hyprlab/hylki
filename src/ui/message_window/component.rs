@@ -101,6 +101,13 @@ impl Component for MessageWindow {
         swap.set_pane(drawer.widget());
         let lightbox = Lightbox::builder().launch(()).detach();
 
+        let copy_label = init.from_file.then(|| {
+            if init.thread.len() > 1 {
+                crate::i18n::i18n("Copy All To…")
+            } else {
+                crate::i18n::i18n("Copy To…")
+            }
+        });
         let thread = if init.thread.is_empty() {
             vec![init.message.clone()]
         } else {
@@ -124,6 +131,7 @@ impl Component for MessageWindow {
             toolbar: init.toolbar,
             in_junk: init.in_junk,
             restorable: init.restorable,
+            copy_label,
             snooze: init.snooze,
             collapsed: false,
             fold_right: init.toolbar_fold_right,
@@ -145,6 +153,10 @@ impl Component for MessageWindow {
 
         let widgets = view_output!();
         model.bar = build_toolbar(&widgets.header, &sender);
+        let move_to = model.button(crate::config::ToolbarItem::MoveTo);
+        if let (Some(label), Some(b)) = (&model.copy_label, move_to) {
+            b.set_tooltip_text(Some(label));
+        }
         model.content = widgets.content.clone();
         {
             let s = sender.input_sender().clone();
@@ -197,6 +209,15 @@ impl Component for MessageWindow {
             }
             MessageWindowInput::SetReaderMode(on) => {
                 self.view.emit(MessageViewInput::SetReaderMode(on));
+            }
+            MessageWindowInput::ForgetPlainText => {
+                self.view.emit(MessageViewInput::ForgetPlainText);
+            }
+            MessageWindowInput::TogglePlainText => {
+                self.view.emit(MessageViewInput::TogglePlainText(None));
+            }
+            MessageWindowInput::PlainText { message, entry } => {
+                let _ = sender.output(MessageWindowOutput::PlainText { message, entry });
             }
             MessageWindowInput::SetReaderSwitchShown(on) => {
                 self.view.emit(MessageViewInput::SetReaderSwitchShown(on));
@@ -417,6 +438,9 @@ fn from_reader(out: MessageViewOutput) -> MessageWindowInput {
         }
         MessageViewOutput::CardMenu { message, x, y, hit } => {
             MessageWindowInput::CardMenu { message, x, y, hit }
+        }
+        MessageViewOutput::PlainText { message, entry } => {
+            MessageWindowInput::PlainText { message, entry }
         }
         MessageViewOutput::SelectCards(_) => MessageWindowInput::Ignore,
         MessageViewOutput::AttachmentAction {

@@ -4,8 +4,8 @@
 
 use super::frame::{
     theme_colors_for, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS,
-    LIVE_INVITE, LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES,
-    LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
+    LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS,
+    LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
 };
 use super::types::TrState;
 use super::MessageView;
@@ -172,6 +172,7 @@ impl MessageView {
             m.datetime_full().hash(&mut h);
             self.no_autoread.contains(&key).hash(&mut h);
             self.sender_style.contains(&key).hash(&mut h);
+            self.plain_text.get(&key).hash(&mut h);
             self.folder_labels.get(&key).hash(&mut h);
             self.sent.contains(&key).hash(&mut h);
             self.template_folders
@@ -263,6 +264,7 @@ impl MessageView {
                 .map(|m| ((m.account_id, m.id), self.card_marks_html(m)))
                 .collect()
         });
+        LIVE_PLAIN.with(|p| *p.borrow_mut() = self.plain_text.clone());
         let translation = crate::services::translate::load();
         LIVE_TRANSLATE_ON.with(|on| on.set(translation.enabled()));
         LIVE_TRANSLATE.with(|t| {

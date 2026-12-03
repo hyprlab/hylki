@@ -12,6 +12,7 @@ use std::rc::Rc;
 use super::maildir::{decode_name, keywords_of, read_keywords, split_name, INBOX};
 use super::LocalWorker;
 use crate::i18n::i18n_f;
+use crate::mail::message_file;
 use crate::worker::WorkerEvent;
 
 /// Messages stored a step.
@@ -311,10 +312,10 @@ fn mbox_folder(file: &Path) -> String {
         .file_name()
         .and_then(|n| n.to_str())
         .unwrap_or("Imported");
-    let stem = [".mbox", ".mbx", ".mbs"]
-        .iter()
-        .find_map(|ext| stem.strip_suffix(ext))
-        .unwrap_or(stem);
+    let stem = stem
+        .rsplit_once('.')
+        .filter(|(_, ext)| message_file::MBOX_SUFFIXES.contains(ext))
+        .map_or(stem, |(stem, _)| stem);
     let mut levels = vec![stem.replace('/', "∕")];
     let mut parent = file.parent();
     while let Some(dir) = parent {
@@ -353,79 +354,10 @@ fn read_item(source: &Source) -> std::io::Result<ReadItem> {
             f.seek(std::io::SeekFrom::Start(*start))?;
             let mut raw = vec![0; end.saturating_sub(*start) as usize];
             f.read_exact(&mut raw)?;
-            // The blank line before the next `From ` is the separator's.
-            if raw.ends_with(b"\r\n") {
-                raw.truncate(raw.len() - 2);
-            } else if raw.ends_with(b"\n") {
-                raw.truncate(raw.len() - 1);
-            }
-            let raw = unescape_from(&raw);
-            Ok(mbox_flags(&raw).map(|flags| (raw, flags, Vec::new())))
+            let raw = message_file::mbox_entry(&raw);
+            Ok(message_file::mbox_flags(&raw).map(|flags| (raw, flags, Vec::new())))
         }
     }
-}
-
-/// An mbox body line `>From ` (or `>>From `…) loses one `>`: the writer
-/// added it so the line would not read as the next message.
-fn unescape_from(raw: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(raw.len());
-    for line in raw.split_inclusive(|b| *b == b'\n') {
-        let quoted = line.iter().take_while(|b| **b == b'>').count();
-        if quoted > 0 && line[quoted..].starts_with(b"From ") {
-            out.extend_from_slice(&line[1..]);
-        } else {
-            out.extend_from_slice(line);
-        }
-    }
-    out
-}
-
-/// The Maildir flags an mbox message's headers give: `Status` and
-/// `X-Status` as mutt and Evolution write them, Thunderbird's
-/// `X-Mozilla-Status`. `None` when they mark it deleted.
-fn mbox_flags(raw: &[u8]) -> Option<String> {
-    let mut flags = BTreeSet::new();
-    let header_end = raw
-        .windows(2)
-        .position(|w| w == b"\n\n")
-        .or_else(|| raw.windows(4).position(|w| w == b"\r\n\r\n"))
-        .unwrap_or(raw.len());
-    let head = String::from_utf8_lossy(&raw[..header_end]);
-    for line in head.lines() {
-        let Some((name, value)) = line.split_once(':') else {
-            continue;
-        };
-        let value = value.trim();
-        match name.trim().to_ascii_lowercase().as_str() {
-            "status" if value.contains('R') => {
-                flags.insert('S');
-            }
-            "x-status" => {
-                if value.contains('D') {
-                    return None;
-                }
-                if value.contains('F') {
-                    flags.insert('F');
-                }
-                if value.contains('A') {
-                    flags.insert('R');
-                }
-            }
-            "x-mozilla-status" => {
-                let bits = u16::from_str_radix(value, 16).unwrap_or(0);
-                if bits & 0x0008 != 0 {
-                    return None;
-                }
-                for (bit, flag) in [(0x0001, 'S'), (0x0002, 'R'), (0x0004, 'F'), (0x1000, 'P')] {
-                    if bits & bit != 0 {
-                        flags.insert(flag);
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
-    Some(flags.into_iter().collect())
 }
 
 /// A message's Message-ID as the cache keys it: no brackets, lower case.

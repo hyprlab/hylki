@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::worker::render::attachments::INLINE_ATTACHMENT_MIN;
-use crate::worker::render::body::{image_mime, linkify};
+use crate::worker::render::body::{extract_plain, image_mime, linkify};
 
 /// Issue #9's message: an Apple Mail PDF marked `inline` with a filename and
 /// no Content-ID, inside a top-level multipart/mixed.
@@ -616,4 +616,50 @@ fn an_attached_message_is_named_eml() {
         &found[0].name,
         &found[0].data
     ));
+}
+
+/// View → Show Plain Text (#747): the text part a sender wrote beside the
+/// HTML, linked like plain mail; none when the HTML came alone.
+#[test]
+fn plain_version_is_the_senders_text_part() {
+    let both = concat!(
+        "Content-Type: multipart/alternative; boundary=b\r\n\r\n",
+        "--b\r\nContent-Type: text/plain\r\n\r\nHello <you>, see https://example.org\r\n",
+        "--b\r\nContent-Type: text/html\r\n\r\n<p><b>Hello</b></p>\r\n",
+        "--b--\r\n",
+    );
+    let plain = extract_plain(both.as_bytes()).expect("a text part");
+    assert!(
+        plain.contains("<div class=\"hylki-plain\" data-hylki-alt=\"1\">Hello &lt;you&gt;"),
+        "{plain}"
+    );
+    assert!(
+        plain.contains("<a href=\"https://example.org\">"),
+        "{plain}"
+    );
+    assert!(!plain.contains("<b>"), "{plain}");
+    assert!(crate::mail::quote::body_is_plain_text(&plain), "{plain}");
+    assert!(crate::worker::is_plain_version(&plain), "{plain}");
+
+    let html_only = "Content-Type: text/html\r\n\r\n<p>Hello</p>\r\n";
+    assert_eq!(extract_plain(html_only.as_bytes()), None);
+    // Plain mail has no other version: it is not marked as one.
+    let text_only = "Content-Type: text/plain\r\n\r\nHello\r\n";
+    assert_eq!(extract_plain(text_only.as_bytes()), None);
+}
+
+/// Always display in plain text (#747): the text version where there is one, the
+/// message as it is otherwise; off, the HTML as always.
+#[test]
+fn prefer_plain_takes_the_text_version_where_there_is_one() {
+    let both = concat!(
+        "Content-Type: multipart/alternative; boundary=b\r\n\r\n",
+        "--b\r\nContent-Type: text/plain\r\n\r\nPlain words\r\n",
+        "--b\r\nContent-Type: text/html\r\n\r\n<p><b>Bold words</b></p>\r\n",
+        "--b--\r\n",
+    );
+    let html_only = "Content-Type: text/html\r\n\r\n<p><b>Bold words</b></p>\r\n";
+    assert!(super::reader_body(both.as_bytes(), true).contains("Plain words"));
+    assert!(super::reader_body(both.as_bytes(), false).contains("<b>Bold words</b>"));
+    assert!(super::reader_body(html_only.as_bytes(), true).contains("<b>Bold words</b>"));
 }

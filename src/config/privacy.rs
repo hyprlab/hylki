@@ -118,6 +118,10 @@ pub(crate) struct PrivacyFile {
     /// default, so the row goes on describing the last mail that arrived.
     #[serde(default)]
     pub(crate) thread_row_newest: bool,
+    /// Whether a conversation's row names everyone who wrote in it, as
+    /// "Ann … Carol, me", rather than only who wrote last (#752).
+    #[serde(default = "default_on")]
+    pub(crate) thread_senders: bool,
     /// Whether the reading pane shows a conversation newest-message-first.
     #[serde(default)]
     pub(crate) thread_newest_first: bool,
@@ -217,6 +221,9 @@ pub(crate) struct PrivacyFile {
     /// Show plain-text messages in a monospace font (#181).
     #[serde(default)]
     pub(crate) plain_monospace: bool,
+    /// Show mail sent with a plain-text version as that version (#747).
+    #[serde(default)]
+    pub(crate) prefer_plain: bool,
     /// That font, as a Pango description; empty = the desktop's monospace font.
     #[serde(default)]
     pub(crate) plain_font: String,
@@ -420,6 +427,10 @@ pub(crate) struct PrivacyFile {
     /// by default.
     #[serde(default)]
     pub(crate) message_totals: bool,
+    /// The sidebar's New Message button (#750). Off, the + in the message
+    /// list header stands in for it all the time.
+    #[serde(default = "default_on")]
+    pub(crate) compose_button: bool,
     /// Icon rail: the sections folded up by themselves when the sidebar
     /// collapses, one switch each.
     #[serde(default)]
@@ -823,6 +834,7 @@ impl Default for PrivacyFile {
             threads_expanded: false,
             thread_expansion: default_thread_expansion(),
             thread_row_newest: false,
+            thread_senders: true,
             thread_newest_first: false,
             fold_messages: FoldMessages::Never,
             always_show_recipients: false,
@@ -848,6 +860,7 @@ impl Default for PrivacyFile {
             reader_font: String::new(),
             override_colors: false,
             plain_monospace: false,
+            prefer_plain: false,
             plain_font: String::new(),
             notifications: true,
             notification_content: true,
@@ -895,6 +908,7 @@ impl Default for PrivacyFile {
             rail_dots: true,
             seen_counts: false,
             message_totals: false,
+            compose_button: true,
             rail_fold: RailFold::default(),
             app_theme: AppTheme::default(),
             text_scale: default_text_scale(),

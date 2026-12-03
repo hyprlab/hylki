@@ -381,8 +381,12 @@ impl Sidebar {
             }
             // The account rail's strip, collapsed, is the accounts alone:
             // New Message is in the sidebar it floats out, and on Ctrl+N.
-            if self.account_rail && self.collapsed {
-                pinned.append(&bar);
+            // With the button switched off (#750) it is the list header's
+            // +, and the folded classic sidebar keeps its Refresh.
+            if (self.account_rail && self.collapsed) || !self.compose_button {
+                if self.collapsed {
+                    pinned.append(&bar);
+                }
                 return;
             }
 

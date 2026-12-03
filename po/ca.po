@@ -276,6 +276,9 @@ msgstr "Paràmetres"
 msgid "Layout"
 msgstr "Disposició"
 
+msgid "Open Message File…"
+msgstr "Obre un fitxer de missatge…"
+
 msgid "Print Preview…"
 msgstr "Previsualització d'impressió…"
 
@@ -291,6 +294,10 @@ msgstr "Clàssic"
 
 msgid "Show Accounts"
 msgstr "Mostra els comptes"
+
+#, fuzzy
+msgid "New Message Button"
+msgstr "Missatge nou"
 
 msgid "Right"
 msgstr "Dreta"
@@ -351,6 +358,14 @@ msgstr "Torna a les meves fonts i colors"
 #, fuzzy
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Mostra les fonts i colors del remitent"
+
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Vols canviar a text pla?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Mostra el text citat"
 
 #, fuzzy
 msgid "Create Event from Selection…"
@@ -1236,6 +1251,9 @@ msgstr "Filtra"
 msgid "Sort"
 msgstr "Ordena"
 
+msgid "New Message from Template…"
+msgstr "Missatge nou a partir d'una plantilla…"
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1262,6 +1280,33 @@ msgstr ""
 #, fuzzy
 msgid "Show Outbox"
 msgstr "Bústia de sortida"
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "no és un missatge de l'Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Edita aquest missatge"
+
+msgid "Save Message"
+msgstr "Desa el missatge"
+
+msgid "Could not save the message: {e}"
+msgstr "No s'ha pogut desar el missatge: {e}"
+
+msgid "Open Message File"
+msgstr "Obre un fitxer de missatge"
+
+msgid "Email messages"
+msgstr "Missatges de correu"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Obre un fitxer de missatge…"
+
+msgid "Could not open {file}: {e}"
+msgstr "No s'ha pogut obrir {file}: {e}"
 
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
@@ -1339,6 +1384,9 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Treu totes les etiquetes"
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Imprimeix el missatge que estàs llegint"
@@ -1436,6 +1484,10 @@ msgstr "Amplia o redueix el missatge"
 #, fuzzy
 msgid "Reset the message zoom"
 msgstr "Suprimeix aquest missatge"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Obre un fitxer de missatge"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca a la finestra de paràmetres, quan és oberta"
@@ -1562,9 +1614,6 @@ msgstr "Marca com a llegit o no llegit"
 msgid "Move to Folder"
 msgstr "Mou a una carpeta"
 
-msgid "Open Message File…"
-msgstr "Obre un fitxer de missatge…"
-
 msgid "Redo"
 msgstr "Refés"
 
@@ -1662,6 +1711,10 @@ msgstr "Cerca per remitent, assumpte o compte"
 
 msgid "(no subject)"
 msgstr "(sense assumpte)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "No s'ha pogut desar la plantilla: {e}"
 
 #, fuzzy
 msgid "Forwarded message"
@@ -1864,9 +1917,6 @@ msgstr "No hi ha cap bústia d'entrada disponible per a aquest compte"
 
 msgid "No {v1} folder available for some messages"
 msgstr "No hi ha cap carpeta {v1} disponible per a alguns missatges"
-
-msgid "Could not save the message: {e}"
-msgstr "No s'ha pogut desar el missatge: {e}"
 
 msgid "Remove Account?"
 msgstr "Vols eliminar el compte?"
@@ -2075,22 +2125,6 @@ msgstr "T'has donat de baixa de {name}."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pàgina de baixa de la llista s'ha obert al navegador."
-
-msgid "Save Message"
-msgstr "Desa el missatge"
-
-msgid "Open Message File"
-msgstr "Obre un fitxer de missatge"
-
-msgid "Email messages"
-msgstr "Missatges de correu"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "no és un missatge de l'Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "No s'ha pogut obrir {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "No s'ha trobat cap missatge amb l'ID {id}"
@@ -5026,15 +5060,12 @@ msgid "Verification Code"
 msgstr "Notificacions"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "S'està comprovant la connexió…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Copiat"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "No s'ha pogut obrir el fitxer"
 
 msgid "Command Palette"
 msgstr "Paleta d'ordres"
@@ -6324,6 +6355,26 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Comença un missatge amb un enllaç de descàrrega"
 msgstr[1] "Comença un missatge amb enllaços de descàrrega"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Un missatge nou"
+msgstr[1] "Un missatge nou"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Mou a…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Mostra el remitent i l'assumpte"
+
+msgid "No Results"
+msgstr "No hi ha resultats"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Cerca carpetes"
 
@@ -6578,6 +6629,10 @@ msgstr "jo"
 
 msgid "Show conversation"
 msgstr "Mostra la conversa"
+
+#, fuzzy
+msgid "Started by {name}"
+msgstr "S'ha desat {name}"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Arrossega per redimensionar, doble clic per a l'amplada habitual"
@@ -7498,6 +7553,21 @@ msgstr "Missatges ja llegits"
 msgid "All but the newest"
 msgstr "Tots menys el més nou"
 
+msgid "Above the messages"
+msgstr "A sobre dels missatges"
+
+msgid "Below the messages"
+msgstr "A sota dels missatges"
+
+msgid "Follows the reading order"
+msgstr "Segueix l'ordre de lectura"
+
+msgid "When displayed"
+msgstr "Quan es mostra"
+
+msgid "After two seconds"
+msgstr "Després de dos segons"
+
 #, fuzzy
 msgid "Top of the message"
 msgstr "A la part superior de la llista"
@@ -7518,27 +7588,6 @@ msgstr "Vista de lector desactivada"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
-msgid "Ask each time"
-msgstr "Pregunta cada vegada"
-
-msgid "A new message"
-msgstr "Un missatge nou"
-
-msgid "A draft you pick"
-msgstr "Un esborrany que triïs"
-
-msgid "A reply to a message you pick"
-msgstr "Una resposta a un missatge que triïs"
-
-msgid "Attach them anyway"
-msgstr "Adjunta'ls igualment"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Puja'ls a l'emmagatzematge al núvol i enllaça'ls"
-
-msgid "System default"
-msgstr "Per defecte del sistema"
-
 #, fuzzy
 msgid "Same as reading pane zoom"
 msgstr "Al panell de lectura."
@@ -7554,15 +7603,6 @@ msgid_plural "{n} seconds"
 msgstr[0] "{n} segon"
 msgstr[1] "{n} segons"
 
-msgid "Above the messages"
-msgstr "A sobre dels missatges"
-
-msgid "Below the messages"
-msgstr "A sota dels missatges"
-
-msgid "Follows the reading order"
-msgstr "Segueix l'ordre de lectura"
-
 msgid "System language"
 msgstr "Idioma del sistema"
 
@@ -7577,9 +7617,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Afegeix una paraula"
-
-msgid "Software"
-msgstr "Programari"
 
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
@@ -7622,6 +7659,12 @@ msgstr ""
 "El llançador mostra un conjunt d'icones en un altre lloc. Triar-ne un aquí "
 "el substitueix."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "Programari"
+
 msgid "A year"
 msgstr "Un any"
 
@@ -7637,14 +7680,26 @@ msgstr "A la part inferior de la finestra"
 msgid "Top of the window"
 msgstr "A la part superior de la finestra"
 
-msgid "When displayed"
-msgstr "Quan es mostra"
+msgid "Ask each time"
+msgstr "Pregunta cada vegada"
 
-msgid "After two seconds"
-msgstr "Després de dos segons"
+msgid "A new message"
+msgstr "Un missatge nou"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Un esborrany que triïs"
+
+msgid "A reply to a message you pick"
+msgstr "Una resposta a un missatge que triïs"
+
+msgid "Attach them anyway"
+msgstr "Adjunta'ls igualment"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Puja'ls a l'emmagatzematge al núvol i enllaça'ls"
+
+msgid "System default"
+msgstr "Per defecte del sistema"
 
 msgid "Filters"
 msgstr "Filtres"
@@ -7864,6 +7919,22 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Expandeix les converses per defecte"
 
+msgid "Show your own replies in the message list"
+msgstr "Mostra les teves pròpies respostes a la llista de missatges"
+
+msgid "Off shows the last message that arrived."
+msgstr "Desactivat mostra l'últim missatge que ha arribat."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Mostra els logotips dels remitents"
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Confirm conversation deletion"
+msgstr "Confirma la supressió de converses"
+
 msgid "Newest message first"
 msgstr "Missatge més nou primer"
 
@@ -7876,12 +7947,6 @@ msgstr "Replega els missatges anteriors"
 msgid "The newest always opens."
 msgstr "El més nou sempre s'obre."
 
-msgid "Show your own replies in the message list"
-msgstr "Mostra les teves pròpies respostes a la llista de missatges"
-
-msgid "Off shows the last message that arrived."
-msgstr "Desactivat mostra l'últim missatge que ha arribat."
-
 msgid "Reply editor position"
 msgstr "Posició de l'editor de respostes"
 
@@ -7893,9 +7958,6 @@ msgstr "Adjunts a cada missatge"
 
 msgid "Attachment drawer"
 msgstr "Calaix d'adjunts"
-
-msgid "Confirm conversation deletion"
-msgstr "Confirma la supressió de converses"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "Les dates segueixen el sistema tret que es triï un format aquí."
@@ -8047,15 +8109,6 @@ msgstr "Marca com a llegit"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Mostra els avatars dels remitents"
-
-msgid "Sent mail uses your account circle"
-msgstr "El correu enviat utilitza el cercle del teu compte"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "La imatge o l'emoji del compte, com a la barra lateral."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automàtic utilitza línies individuals en finestres amples."
 
@@ -8071,8 +8124,30 @@ msgstr "Desactivat també atura la baixada de previsualitzacions."
 msgid "Group by date"
 msgstr "Agrupa per data"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Mostra els avatars dels remitents"
+
+msgid "Sent mail uses your account circle"
+msgstr "El correu enviat utilitza el cercle del teu compte"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "La imatge o l'emoji del compte, com a la barra lateral."
+
 msgid "Gives the subject its full width."
 msgstr "Dona a l'assumpte tota l'amplada."
+
+msgid "Tint tagged messages"
+msgstr "Acoloreix els missatges etiquetats"
+
+msgid "In the color of its first tag."
+msgstr "Amb el color de la seva primera etiqueta."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Desselecciona-ho tot"
 
 msgid "Search field position"
 msgstr "Posició del camp de cerca"
@@ -8084,11 +8159,9 @@ msgstr "Cerca als paràmetres"
 msgid "Selection bar position"
 msgstr "Posició de la barra de selecció"
 
-msgid "Tint tagged messages"
-msgstr "Acoloreix els missatges etiquetats"
-
-msgid "In the color of its first tag."
-msgstr "Amb el color de la seva primera etiqueta."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Accions de lliscament"
 
 msgid "Swipe actions"
 msgstr "Accions de lliscament"
@@ -8207,6 +8280,10 @@ msgid ""
 msgstr ""
 "Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el menú "
 "principal."
+
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Mostra al missatge"
 
 msgid "Open at startup"
 msgstr "Obre en iniciar"
@@ -8374,9 +8451,6 @@ msgstr "Cerca als paràmetres"
 
 msgid "Search settings"
 msgstr "Cerca als paràmetres"
-
-msgid "No Results"
-msgstr "No hi ha resultats"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -8621,9 +8695,6 @@ msgstr "Afegeix el primer compte"
 
 msgid "No accounts yet"
 msgstr "Encara no hi ha comptes"
-
-msgid "New Message from Template…"
-msgstr "Missatge nou a partir d'una plantilla…"
 
 msgid "Show each inbox"
 msgstr "Mostra cada bústia d'entrada"
@@ -9843,6 +9914,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr ""
 
+#, fuzzy
+msgid "Composer"
+msgstr "Redacta"
+
 msgid "Compose in the main window"
 msgstr "Redacta a la finestra principal"
 
@@ -9862,23 +9937,25 @@ msgstr "Mostra De, A i Assumpte al panell de resposta"
 msgid "Off folds them behind a button."
 msgstr "Desactivat els replega darrere d'un botó."
 
-msgid "Send new messages from"
-msgstr "Envia missatges nous des de"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Aparença dels missatges"
 
-msgid "Replies answer from the address they were sent to."
-msgstr "Les respostes responen des de l'adreça a la qual es van enviar."
+msgid "Default zoom"
+msgstr "Zoom per defecte"
 
-msgid "Paste as plain text"
-msgstr "Enganxa com a text pla"
+#, fuzzy
+msgid "Formatting"
+msgstr "Barra d'eines de format"
 
-msgid "Right-clicking the editor offers both either way."
-msgstr "Fer clic dret a l'editor ofereix les dues opcions de totes maneres."
+msgid "Start new messages in"
+msgstr "Comença els missatges nous en"
 
-msgid "Return starts a new paragraph"
-msgstr "Retorn comença un paràgraf nou"
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr "Per al text enriquit. Per defecte deixa la font del destinatari."
 
-msgid "Shift+Return does the other."
-msgstr "Maj+Retorn fa l'altra cosa."
+msgid "For rich text, in points."
+msgstr "Per al text enriquit, en punts."
 
 msgid "Formatting toolbar"
 msgstr "Barra d'eines de format"
@@ -9892,12 +9969,6 @@ msgstr "Sempre replegat"
 msgid "Always expanded"
 msgstr "Sempre expandit"
 
-msgid "Start new messages in"
-msgstr "Comença els missatges nous en"
-
-msgid "Reply in the original’s format"
-msgstr "Respon en el format de l'original"
-
 #, fuzzy
 msgid "Ask before switching to plain text"
 msgstr "Vols canviar a text pla?"
@@ -9906,18 +9977,31 @@ msgstr "Vols canviar a text pla?"
 msgid "Only when formatting, images or links would be removed."
 msgstr "El format, les imatges i els enllaços s'eliminen."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr "Per al text enriquit. Per defecte deixa la font del destinatari."
+msgid "Paste as plain text"
+msgstr "Enganxa com a text pla"
 
-msgid "For rich text, in points."
-msgstr "Per al text enriquit, en punts."
+msgid "Right-clicking the editor offers both either way."
+msgstr "Fer clic dret a l'editor ofereix les dues opcions de totes maneres."
 
-msgid "Default zoom"
-msgstr "Zoom per defecte"
+msgid "Return starts a new paragraph"
+msgstr "Retorn comença un paràgraf nou"
+
+msgid "Shift+Return does the other."
+msgstr "Maj+Retorn fa l'altra cosa."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Aparença dels missatges"
+msgid "Replies and Signatures"
+msgstr "Suprimeix la signatura"
+
+msgid "Reply in the original’s format"
+msgstr "Respon en el format de l'original"
+
+#, fuzzy
+msgid "Fold quoted text"
+msgstr "Mostra el text citat"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
 
 msgid "Signature in replies"
 msgstr "Signatura a les respostes"
@@ -9929,11 +10013,25 @@ msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr "La línia estàndard «-- », que altres aplicacions de correu reconeixen."
 
 #, fuzzy
-msgid "Fold quoted text"
-msgstr "Mostra el text citat"
+msgid "Reply Header"
+msgstr "Adreça de resposta"
 
-msgid "Replies and forwards open with the original behind •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
+
+#, fuzzy
+msgid "Line above the quoted message"
+msgstr "A sobre del missatge citat"
+
+#, fuzzy
+msgid "Restore Default"
+msgstr "Restaura els valors per defecte"
+
+msgid "Send new messages from"
+msgstr "Envia missatges nous des de"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "Les respostes responen des de l'adreça a la qual es van enviar."
 
 msgid "Undo Send"
 msgstr "Desfés l'enviament"
@@ -9951,6 +10049,22 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Vols canviar a text pla?"
 
+#, fuzzy
+msgid "Attachment Reminder"
+msgstr "Calaix d'adjunts"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Amaga els destinataris"
+
 msgid "Request read receipts"
 msgstr ""
 
@@ -9964,33 +10078,6 @@ msgstr ""
 #, fuzzy
 msgid "Keep in Inbox"
 msgstr "Deixa-ho a la bústia d'entrada"
-
-#, fuzzy
-msgid "Reply Header"
-msgstr "Adreça de resposta"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr ""
-
-#, fuzzy
-msgid "Line above the quoted message"
-msgstr "A sobre del missatge citat"
-
-#, fuzzy
-msgid "Restore Default"
-msgstr "Restaura els valors per defecte"
-
-#, fuzzy
-msgid "Attachment Reminder"
-msgstr "Calaix d'adjunts"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
 
 msgid "Spelling"
 msgstr "Ortografia"
@@ -10014,8 +10101,46 @@ msgstr "S'aplica després d'un reinici."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
 
-msgid "Message appearance"
-msgstr "Aparença dels missatges"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 torna al valor per defecte."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Comença els missatges amb aquesta signatura"
+
+msgid "Single messages as cards"
+msgstr "Missatges individuals com a targetes"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Desactivat omple el panell d'extrem a extrem."
+
+#, fuzzy
+msgid "Find bar position"
+msgstr "Posició de la barra de selecció"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Cos del missatge"
+
+#, fuzzy
+msgid "Show account in message header"
+msgstr ""
+"Mostra l'interruptor de la vista de lector a l'encapçalament del missatge"
+
+msgid "The account a message is in, above its subject."
+msgstr ""
+
+msgid "Always show recipients"
+msgstr "Mostra sempre els destinataris"
+
+msgid "Name the OpenPGP result"
+msgstr "Anomena el resultat OpenPGP"
+
+msgid "Off shows the icons alone."
+msgstr "Desactivat mostra només les icones."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -10026,19 +10151,11 @@ msgid "Shown in the message header and the composer."
 msgstr "Es mostra a l'encapçalament de cada missatge."
 
 #, fuzzy
-msgid "Show account in message header"
-msgstr ""
-"Mostra l'interruptor de la vista de lector a l'encapçalament del missatge"
+msgid "Fonts and Colors"
+msgstr "Torna a les meves fonts i colors"
 
-msgid "The account a message is in, above its subject."
-msgstr ""
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 torna al valor per defecte."
-
-#, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Comença els missatges amb aquesta signatura"
+msgid "Message appearance"
+msgstr "Aparença dels missatges"
 
 msgid "Use my own font"
 msgstr "Utilitza la meva pròpia font"
@@ -10060,6 +10177,14 @@ msgstr ""
 "Ignora els colors del remitent. Les imatges es conserven; els enllaços usen "
 "el color d'accent."
 
+#, fuzzy
+msgid "Plain Text"
+msgstr "Text pla"
+
+#, fuzzy
+msgid "Always display in plain text"
+msgstr "Enganxa com a text pla"
+
 msgid "Plain-text messages in monospace"
 msgstr "Missatges de text pla en monoespaiat"
 
@@ -10071,28 +10196,6 @@ msgstr "Font monoespaiada"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "La font monoespaiada del sistema tret que se n'esculli una altra."
-
-msgid "Single messages as cards"
-msgstr "Missatges individuals com a targetes"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Desactivat omple el panell d'extrem a extrem."
-
-msgid "Always show recipients"
-msgstr "Mostra sempre els destinataris"
-
-msgid "Name the OpenPGP result"
-msgstr "Anomena el resultat OpenPGP"
-
-msgid "Off shows the icons alone."
-msgstr "Desactivat mostra només les icones."
-
-#, fuzzy
-msgid "Find bar position"
-msgstr "Posició de la barra de selecció"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""
@@ -10421,6 +10524,26 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el "
+#~ "menú principal."
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "S'està comprovant la connexió…"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Text pla"
+
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Mou aquest missatge a una carpeta"
 
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Replega la barra lateral a la barra d'icones"
@@ -10960,9 +11083,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Reenvia aquest missatge"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Mou aquest missatge a una carpeta"
 
 #~ msgid "Archive this message"
 #~ msgstr "Arxiva aquest missatge"

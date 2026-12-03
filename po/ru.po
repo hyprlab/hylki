@@ -249,6 +249,9 @@ msgstr "Настройки"
 msgid "Layout"
 msgstr "Разметка"
 
+msgid "Open Message File…"
+msgstr "Открыть файл сообщения…"
+
 msgid "Print Preview…"
 msgstr "Предпросмотр печати…"
 
@@ -264,6 +267,10 @@ msgstr "Классический"
 
 msgid "Show Accounts"
 msgstr "Показывать учётные записи"
+
+#, fuzzy
+msgid "New Message Button"
+msgstr "Новое сообщение"
 
 msgid "Right"
 msgstr "Справа"
@@ -321,6 +328,14 @@ msgstr "Вернуться к Моим шрифтам и цветам"
 
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Показать шрифты и цвета отправителя"
+
+#, fuzzy
+msgid "Show Plain Text"
+msgstr "Переключиться на обычный текст?"
+
+#, fuzzy
+msgid "Show Formatted Text"
+msgstr "Показать цитируемый текст"
 
 msgid "Create Event from Selection…"
 msgstr "Создать событие из выделенного текста…"
@@ -1203,6 +1218,9 @@ msgstr "Фильтр"
 msgid "Sort"
 msgstr "Сортировать"
 
+msgid "New Message from Template…"
+msgstr "Новое сообщение из шаблона…"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Отправка {n} сообщения…"
@@ -1228,6 +1246,33 @@ msgstr "Остановить"
 
 msgid "Show Outbox"
 msgstr "Показать исходящие"
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr "это не сообщение Outlook"
+
+#, fuzzy
+msgid "it holds no messages"
+msgstr "Редактировать сообщение"
+
+msgid "Save Message"
+msgstr "Сохранить сообщение"
+
+msgid "Could not save the message: {e}"
+msgstr "Не удалось сохранить сообщение: {e}"
+
+msgid "Open Message File"
+msgstr "Открыть файл сообщения"
+
+msgid "Email messages"
+msgstr "Сообщения электронной почты"
+
+#, fuzzy
+msgid "Opening {file}…"
+msgstr "Открыть файл сообщения…"
+
+msgid "Could not open {file}: {e}"
+msgstr "Не удалось открыть {file}: {e}"
 
 #. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
@@ -1303,6 +1348,9 @@ msgstr "Добавить или удалить тег (первые девять
 
 msgid "Remove every tag"
 msgstr "Удалить все теги"
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Печать открытого сообщения"
@@ -1400,6 +1448,10 @@ msgstr "Увеличить или уменьшить масштаб сообще
 #, fuzzy
 msgid "Reset the message zoom"
 msgstr "Удалить это сообщение"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Открыть файл сообщения"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Поиск в окне «Параметры», когда оно открыто"
@@ -1526,9 +1578,6 @@ msgstr "Отметить как прочитанное или непрочита
 msgid "Move to Folder"
 msgstr "Переместить в папку"
 
-msgid "Open Message File…"
-msgstr "Открыть файл сообщения…"
-
 msgid "Redo"
 msgstr "Повторить"
 
@@ -1626,6 +1675,10 @@ msgstr "Поиск по отправителю, теме или учётной �
 
 msgid "(no subject)"
 msgstr "(без темы)"
+
+#, fuzzy
+msgid "Could not load the formatted message."
+msgstr "Не удалось загрузить шаблон."
 
 msgid "Forwarded message"
 msgstr "Пересланное сообщение"
@@ -1845,9 +1898,6 @@ msgstr "Для этой учётной записи недоступна пап�
 msgid "No {v1} folder available for some messages"
 msgstr "Для некоторых сообщений нет доступной папки {v1}"
 
-msgid "Could not save the message: {e}"
-msgstr "Не удалось сохранить сообщение: {e}"
-
 msgid "Remove Account?"
 msgstr "Удалить учётную запись?"
 
@@ -2058,22 +2108,6 @@ msgstr "Вы отписались от «{name}»."
 
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Страница отписки этого списка рассылки открыта в вашем браузере."
-
-msgid "Save Message"
-msgstr "Сохранить сообщение"
-
-msgid "Open Message File"
-msgstr "Открыть файл сообщения"
-
-msgid "Email messages"
-msgstr "Сообщения электронной почты"
-
-#. Other programs name files .msg too (Tcl's catalogues).
-msgid "it is not an Outlook message"
-msgstr "это не сообщение Outlook"
-
-msgid "Could not open {file}: {e}"
-msgstr "Не удалось открыть {file}: {e}"
 
 msgid "No message with the ID {id} was found"
 msgstr "Ни одного сообщения с ID {id} не найдено"
@@ -5004,15 +5038,12 @@ msgid "Verification Code"
 msgstr "Уведомления"
 
 #, fuzzy
-msgid "Copying the code…"
-msgstr "Проверка соединения…"
-
-#, fuzzy
 msgid "Code copied"
 msgstr "Скопировано"
 
-msgid "The code could not be copied. Select it to copy it by hand."
-msgstr ""
+#, fuzzy
+msgid "The code could not be copied"
+msgstr "Не удалось открыть файл"
 
 msgid "Command Palette"
 msgstr "Палитра команд"
@@ -6310,6 +6341,27 @@ msgstr[0] "Написать письмо со ссылкой на скачива
 msgstr[1] "Написать письмо со ссылками на скачивание"
 msgstr[2] "Написать письмо со ссылками на скачивание"
 
+#, fuzzy
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] "Новое сообщение"
+msgstr[1] "Новое сообщение"
+msgstr[2] "Новое сообщение"
+
+#, fuzzy
+msgid "Copy All To…"
+msgstr "Копировать в…"
+
+#, fuzzy
+msgid "Search senders and subjects"
+msgstr "Показывать отправителя и тему"
+
+msgid "No Results"
+msgstr "Ничего не найдено"
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Search folders"
 msgstr "Папки поиска"
 
@@ -6550,6 +6602,10 @@ msgstr "я"
 
 msgid "Show conversation"
 msgstr "Показать переписку"
+
+#, fuzzy
+msgid "Started by {name}"
+msgstr "Сохранено: {name}"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
@@ -7459,6 +7515,21 @@ msgstr "Уже прочитанные сообщения"
 msgid "All but the newest"
 msgstr "Все, кроме последнего"
 
+msgid "Above the messages"
+msgstr "Над сообщениями"
+
+msgid "Below the messages"
+msgstr "Под сообщениями"
+
+msgid "Follows the reading order"
+msgstr "Соответствует порядку чтения"
+
+msgid "When displayed"
+msgstr "При отображении"
+
+msgid "After two seconds"
+msgstr "Через две секунды"
+
 msgid "Top of the message"
 msgstr "Начало сообщения"
 
@@ -7477,27 +7548,6 @@ msgstr "Режим чтения: выключен"
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Требуется Sushi — средство предпросмотра файлов GNOME."
 
-msgid "Ask each time"
-msgstr "Спрашивать каждый раз"
-
-msgid "A new message"
-msgstr "Новое сообщение"
-
-msgid "A draft you pick"
-msgstr "Выбранный черновик"
-
-msgid "A reply to a message you pick"
-msgstr "Ответ на выбранное сообщение"
-
-msgid "Attach them anyway"
-msgstr "Всё равно прикрепить"
-
-msgid "Upload to cloud storage and link them"
-msgstr "Загрузить в облачное хранилище и добавить ссылки"
-
-msgid "System default"
-msgstr "Системное по умолчанию"
-
 msgid "Same as reading pane zoom"
 msgstr "То же, что и масштабирование области чтения."
 
@@ -7513,15 +7563,6 @@ msgstr[0] "{n} секунда"
 msgstr[1] "{n} секунды"
 msgstr[2] "{n} секунд"
 
-msgid "Above the messages"
-msgstr "Над сообщениями"
-
-msgid "Below the messages"
-msgstr "Под сообщениями"
-
-msgid "Follows the reading order"
-msgstr "Соответствует порядку чтения"
-
 msgid "System language"
 msgstr "Системный язык"
 
@@ -7536,9 +7577,6 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Добавить слово"
-
-msgid "Software"
-msgstr "ПО"
 
 msgid "All Inboxes"
 msgstr "Все входящие"
@@ -7581,6 +7619,12 @@ msgstr ""
 "В панели запуска отображается значок, установленный в другом месте. Выбор "
 "одного здесь заменяет его."
 
+msgid "{percent}%"
+msgstr "{percent}%"
+
+msgid "Software"
+msgstr "ПО"
+
 msgid "A year"
 msgstr "Год"
 
@@ -7596,14 +7640,26 @@ msgstr "Нижняя часть окна"
 msgid "Top of the window"
 msgstr "Верхняя часть окна"
 
-msgid "When displayed"
-msgstr "При отображении"
+msgid "Ask each time"
+msgstr "Спрашивать каждый раз"
 
-msgid "After two seconds"
-msgstr "Через две секунды"
+msgid "A new message"
+msgstr "Новое сообщение"
 
-msgid "{percent}%"
-msgstr "{percent}%"
+msgid "A draft you pick"
+msgstr "Выбранный черновик"
+
+msgid "A reply to a message you pick"
+msgstr "Ответ на выбранное сообщение"
+
+msgid "Attach them anyway"
+msgstr "Всё равно прикрепить"
+
+msgid "Upload to cloud storage and link them"
+msgstr "Загрузить в облачное хранилище и добавить ссылки"
+
+msgid "System default"
+msgstr "Системное по умолчанию"
 
 msgid "Filters"
 msgstr "Фильтры"
@@ -7822,6 +7878,22 @@ msgstr "Выключено: сообщения переписки отображ
 msgid "Expand conversations by default"
 msgstr "Раскрывать обсуждения по умолчанию"
 
+msgid "Show your own replies in the message list"
+msgstr "Отображать ваши ответы в списке сообщений"
+
+msgid "Off shows the last message that arrived."
+msgstr "Если отключено, отображается последнее полученное сообщение."
+
+#, fuzzy
+msgid "Show all senders"
+msgstr "Показывать логотипы отправителей"
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Confirm conversation deletion"
+msgstr "Подтверждать удаление обсуждения"
+
 msgid "Newest message first"
 msgstr "Сначала новые сообщения"
 
@@ -7834,12 +7906,6 @@ msgstr "Сворачивать предыдущие сообщения"
 msgid "The newest always opens."
 msgstr "Всегда открывается самое новое."
 
-msgid "Show your own replies in the message list"
-msgstr "Отображать ваши ответы в списке сообщений"
-
-msgid "Off shows the last message that arrived."
-msgstr "Если отключено, отображается последнее полученное сообщение."
-
 msgid "Reply editor position"
 msgstr "Позиция редактора ответа"
 
@@ -7851,9 +7917,6 @@ msgstr "Вложения в каждом сообщении"
 
 msgid "Attachment drawer"
 msgstr "Панель вложений"
-
-msgid "Confirm conversation deletion"
-msgstr "Подтверждать удаление обсуждения"
 
 msgid "Dates follow the system unless a format is chosen here."
 msgstr "Даты соответствуют системе, если здесь не выбран формат."
@@ -8007,15 +8070,6 @@ msgstr "Отметить как прочитанное"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-msgid "Show sender avatars"
-msgstr "Показать аватары отправителей"
-
-msgid "Sent mail uses your account circle"
-msgstr "В отправленных письмах используется значок вашей учётной записи"
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr "Изображение или эмодзи учётной записи, как на боковой панели."
-
 msgid "Automatic uses single lines in wide windows."
 msgstr "Автоматически использует одиночные линии в широких окнах."
 
@@ -8031,8 +8085,30 @@ msgstr "Выкл. также останавливает загрузку пре�
 msgid "Group by date"
 msgstr "Группировать по дате"
 
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr "Показать аватары отправителей"
+
+msgid "Sent mail uses your account circle"
+msgstr "В отправленных письмах используется значок вашей учётной записи"
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr "Изображение или эмодзи учётной записи, как на боковой панели."
+
 msgid "Gives the subject its full width."
 msgstr "Придает объекту полную ширину."
+
+msgid "Tint tagged messages"
+msgstr "Оттенок сообщений с тегами"
+
+msgid "In the color of its first tag."
+msgstr "В цвете своей первой бирки."
+
+#, fuzzy
+msgid "Search and Selection"
+msgstr "Снять выделение"
 
 msgid "Search field position"
 msgstr "Положение поля поиска"
@@ -8044,11 +8120,9 @@ msgstr "Поиск по параметрам"
 msgid "Selection bar position"
 msgstr "Положение панели выбора"
 
-msgid "Tint tagged messages"
-msgstr "Оттенок сообщений с тегами"
-
-msgid "In the color of its first tag."
-msgstr "В цвете своей первой бирки."
+#, fuzzy
+msgid "Swipe Actions"
+msgstr "Действия свайпом"
 
 msgid "Swipe actions"
 msgstr "Действия свайпом"
@@ -8166,6 +8240,10 @@ msgid ""
 msgstr ""
 "Выкл. оставляет только единый раздел. Переключитесь с помощью Ctrl+Shift+A "
 "или главного меню."
+
+#, fuzzy
+msgid "Show New Message button"
+msgstr "Показать сообщение"
 
 msgid "Open at startup"
 msgstr "Открывать при запуске"
@@ -8336,9 +8414,6 @@ msgstr "Поиск по параметрам"
 
 msgid "Search settings"
 msgstr "Поиск по параметрам"
-
-msgid "No Results"
-msgstr "Ничего не найдено"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -8583,9 +8658,6 @@ msgstr "Добавить первую учётную запись"
 
 msgid "No accounts yet"
 msgstr "Учётные записи пока не добавлены"
-
-msgid "New Message from Template…"
-msgstr "Новое сообщение из шаблона…"
 
 msgid "Show each inbox"
 msgstr "Показывать каждую папку «Входящие»"
@@ -9802,6 +9874,10 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Всегда сворачивать правую группу в ⋯"
 
+#, fuzzy
+msgid "Composer"
+msgstr "Написать"
+
 msgid "Compose in the main window"
 msgstr "Создание писем в основном окне"
 
@@ -9821,23 +9897,27 @@ msgstr "Показывать поля «От», «Кому» и «Тема» в 
 msgid "Off folds them behind a button."
 msgstr "Если выключено, кнопки скрываются за кнопкой."
 
-msgid "Send new messages from"
-msgstr "Отправлять новые сообщения с адреса"
+#, fuzzy
+msgid "Composer appearance"
+msgstr "Оформление сообщений"
 
-msgid "Replies answer from the address they were sent to."
-msgstr "Ответы отвечают с адреса, на который они были отправлены."
+msgid "Default zoom"
+msgstr "Масштаб по умолчанию"
 
-msgid "Paste as plain text"
-msgstr "Вставлять как обычный текст"
+#, fuzzy
+msgid "Formatting"
+msgstr "Панель форматирования"
 
-msgid "Right-clicking the editor offers both either way."
-msgstr "Щелчок правой кнопкой мыши по редактору предлагает оба варианта."
+msgid "Start new messages in"
+msgstr "Начать новые сообщения в"
 
-msgid "Return starts a new paragraph"
-msgstr "Клавиша Enter создаёт новый абзац"
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr ""
+"Для насыщенного текста. По умолчанию это оставляется на усмотрение "
+"собственного шрифта получателя."
 
-msgid "Shift+Return does the other."
-msgstr "Shift+Return делает другое."
+msgid "For rich text, in points."
+msgstr "Для форматированного текста в пунктах."
 
 msgid "Formatting toolbar"
 msgstr "Панель форматирования"
@@ -9851,12 +9931,6 @@ msgstr "Всегда свёрнута"
 msgid "Always expanded"
 msgstr "Всегда развёрнута"
 
-msgid "Start new messages in"
-msgstr "Начать новые сообщения в"
-
-msgid "Reply in the original’s format"
-msgstr "Ответ в формате оригинала"
-
 msgid "Ask before switching to plain text"
 msgstr "Спрашивать перед переключением на обычный текст"
 
@@ -9864,20 +9938,30 @@ msgid "Only when formatting, images or links would be removed."
 msgstr ""
 "Только если при этом будут удалены форматирование, изображения или ссылки."
 
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr ""
-"Для насыщенного текста. По умолчанию это оставляется на усмотрение "
-"собственного шрифта получателя."
+msgid "Paste as plain text"
+msgstr "Вставлять как обычный текст"
 
-msgid "For rich text, in points."
-msgstr "Для форматированного текста в пунктах."
+msgid "Right-clicking the editor offers both either way."
+msgstr "Щелчок правой кнопкой мыши по редактору предлагает оба варианта."
 
-msgid "Default zoom"
-msgstr "Масштаб по умолчанию"
+msgid "Return starts a new paragraph"
+msgstr "Клавиша Enter создаёт новый абзац"
+
+msgid "Shift+Return does the other."
+msgstr "Shift+Return делает другое."
 
 #, fuzzy
-msgid "Composer appearance"
-msgstr "Оформление сообщений"
+msgid "Replies and Signatures"
+msgstr "Удалить подпись"
+
+msgid "Reply in the original’s format"
+msgstr "Ответ в формате оригинала"
+
+msgid "Fold quoted text"
+msgstr "Свернуть цитируемый текст"
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr "Ответы и пересылки открываются с оригиналом позади •••."
 
 msgid "Signature in replies"
 msgstr "Подпись в ответах"
@@ -9889,11 +9973,23 @@ msgid "The standard “-- ” line, which other mail apps recognize."
 msgstr ""
 "Стандартная строка «--», которую распознают другие почтовые приложения."
 
-msgid "Fold quoted text"
-msgstr "Свернуть цитируемый текст"
+msgid "Reply Header"
+msgstr "Заголовок ответа"
 
-msgid "Replies and forwards open with the original behind •••."
-msgstr "Ответы и пересылки открываются с оригиналом позади •••."
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr "{name}, {address}, {date} и {time} заполняются из оригинала."
+
+msgid "Line above the quoted message"
+msgstr "Строка над цитируемым сообщением"
+
+msgid "Restore Default"
+msgstr "Восстановить настройки по умолчанию"
+
+msgid "Send new messages from"
+msgstr "Отправлять новые сообщения с адреса"
+
+msgid "Replies answer from the address they were sent to."
+msgstr "Ответы отвечают с адреса, на который они были отправлены."
 
 msgid "Undo Send"
 msgstr "Отменить отправку"
@@ -9911,31 +10007,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Спрашивать перед переключением на обычный текст"
 
-msgid "Request read receipts"
-msgstr "Запрашивать уведомления о прочтении"
-
-msgid "Returned receipts"
-msgstr "Возвращенные квитанции"
-
-msgid "Sent mail shows who read it; the receipt goes here."
-msgstr ""
-"В отправленной почте видно, кто прочитал письмо; уведомления приходят сюда."
-
-msgid "Keep in Inbox"
-msgstr "Сохранить во Входящих"
-
-msgid "Reply Header"
-msgstr "Заголовок ответа"
-
-msgid "{name}, {address}, {date} and {time} are filled in from the original."
-msgstr "{name}, {address}, {date} и {time} заполняются из оригинала."
-
-msgid "Line above the quoted message"
-msgstr "Строка над цитируемым сообщением"
-
-msgid "Restore Default"
-msgstr "Восстановить настройки по умолчанию"
-
 msgid "Attachment Reminder"
 msgstr "Напоминание о вложении"
 
@@ -9948,6 +10019,23 @@ msgstr ""
 
 msgid "Words, separated by commas"
 msgstr "Слова, разделенные запятыми"
+
+#, fuzzy
+msgid "Read Receipts"
+msgstr "Чтение квитанций"
+
+msgid "Request read receipts"
+msgstr "Запрашивать уведомления о прочтении"
+
+msgid "Returned receipts"
+msgstr "Возвращенные квитанции"
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+"В отправленной почте видно, кто прочитал письмо; уведомления приходят сюда."
+
+msgid "Keep in Inbox"
+msgstr "Сохранить во Входящих"
 
 msgid "Spelling"
 msgstr "Орфография"
@@ -9973,8 +10061,43 @@ msgstr ""
 "В переписке каждое сообщение отмечается прочитанным, когда появляется на "
 "экране."
 
-msgid "Message appearance"
-msgstr "Оформление сообщений"
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 возвращает значение по умолчанию."
+
+#, fuzzy
+msgid "Scale wide messages to fit the reading pane"
+msgstr "Начинать сообщения с этой подписью"
+
+msgid "Single messages as cards"
+msgstr "Одиночные сообщения в виде карточек"
+
+msgid "Off fills the pane edge to edge."
+msgstr "Выкл. заполняет панель от края до края."
+
+msgid "Find bar position"
+msgstr "Положение панели поиска"
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr "Клавиша пробела открывает изображения и файлы PDF в Sushi"
+
+#, fuzzy
+msgid "Message Header"
+msgstr "Сообщение готово"
+
+msgid "Show account in message header"
+msgstr "Показывать учётную запись в заголовке сообщения"
+
+msgid "The account a message is in, above its subject."
+msgstr "Учётная запись, в которой находится сообщение, указана над его темой."
+
+msgid "Always show recipients"
+msgstr "Всегда показывать получателей"
+
+msgid "Name the OpenPGP result"
+msgstr "Подписывать статус OpenPGP текстом"
+
+msgid "Off shows the icons alone."
+msgstr "Выкл. отображает только значки."
 
 #, fuzzy
 msgid "Show Light / Dark Mode switch"
@@ -9985,18 +10108,12 @@ msgid "Shown in the message header and the composer."
 msgstr ""
 "Отображать переключатель в заголовке сообщения рядом с именем учётной записи."
 
-msgid "Show account in message header"
-msgstr "Показывать учётную запись в заголовке сообщения"
-
-msgid "The account a message is in, above its subject."
-msgstr "Учётная запись, в которой находится сообщение, указана над его темой."
-
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 возвращает значение по умолчанию."
-
 #, fuzzy
-msgid "Scale wide messages to fit the reading pane"
-msgstr "Начинать сообщения с этой подписью"
+msgid "Fonts and Colors"
+msgstr "Вернуться к Моим шрифтам и цветам"
+
+msgid "Message appearance"
+msgstr "Оформление сообщений"
 
 msgid "Use my own font"
 msgstr "Использовать свой шрифт"
@@ -10018,6 +10135,14 @@ msgstr ""
 "Игнорирует цвета отправителя. Картинки остаются; ссылки используют акцентный "
 "цвет."
 
+#, fuzzy
+msgid "Plain Text"
+msgstr "Обычный текст"
+
+#, fuzzy
+msgid "Always display in plain text"
+msgstr "Вставлять как обычный текст"
+
 msgid "Plain-text messages in monospace"
 msgstr "Моноширинный шрифт для обычного текста"
 
@@ -10029,27 +10154,6 @@ msgstr "Моноширинный шрифт"
 
 msgid "The system’s monospace font unless another is chosen."
 msgstr "Системный моноширинный шрифт, если не выбран другой."
-
-msgid "Single messages as cards"
-msgstr "Одиночные сообщения в виде карточек"
-
-msgid "Off fills the pane edge to edge."
-msgstr "Выкл. заполняет панель от края до края."
-
-msgid "Always show recipients"
-msgstr "Всегда показывать получателей"
-
-msgid "Name the OpenPGP result"
-msgstr "Подписывать статус OpenPGP текстом"
-
-msgid "Off shows the icons alone."
-msgstr "Выкл. отображает только значки."
-
-msgid "Find bar position"
-msgstr "Положение панели поиска"
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr "Клавиша пробела открывает изображения и файлы PDF в Sushi"
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr "Только текст сообщения, без макета, цветов и шрифтов отправителя."
@@ -10375,6 +10479,26 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
+#~ "the main menu."
+#~ msgstr ""
+#~ "Выкл. оставляет только единый раздел. Переключитесь с помощью "
+#~ "Ctrl+Shift+A или главного меню."
+
+#, fuzzy
+#~ msgid "Copying the code…"
+#~ msgstr "Проверка соединения…"
+
+#, fuzzy
+#~ msgid "Prefer plain text"
+#~ msgstr "Обычный текст"
+
+#, fuzzy
+#~ msgid "Copy every message to a folder"
+#~ msgstr "Переместить это сообщение в папку"
 
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Сворачивать боковую панель в панель значков"
@@ -10946,9 +11070,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Forward this message"
 #~ msgstr "Переслать это сообщение"
-
-#~ msgid "Move this message to a folder"
-#~ msgstr "Переместить это сообщение в папку"
 
 #~ msgid "Archive this message"
 #~ msgstr "Архивировать это сообщение"

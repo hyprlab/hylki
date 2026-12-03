@@ -144,8 +144,10 @@ from a [template](DOCUMENTATION.md#templates), <kbd>Ctrl+R</kbd> replies,
 <kbd>Ctrl+Shift+R</kbd> replies to all and <kbd>Ctrl+U</kbd> shows the
 message's source in the reader, with or without single-key shortcuts.
 <kbd>Ctrl+U</kbd> again, <kbd>Esc</kbd> or **Show Message** goes back to the
-message. While you are writing, the composer keeps them: there
-<kbd>Ctrl+U</kbd> underlines.
+message. <kbd>Ctrl+Shift+T</kbd> switches the message between its
+[plain text](DOCUMENTATION.md#plain-text) and its formatted text, in the main
+window or a message's own. While you are writing, the composer keeps them:
+there <kbd>Ctrl+U</kbd> underlines and <kbd>Ctrl+Shift+T</kbd> goes to To.
 
 <kbd>Ctrl+Enter</kbd> sends the message you are writing, from the body or
 any of its address rows. It does what the Send button does, so a message with
@@ -157,8 +159,8 @@ and Bcc, showing the row if it is hidden, as in Thunderbird.
 <kbd>Ctrl+Shift+M</kbd> opens the list of
 [mail merge](DOCUMENTATION.md#mail-merge) fields at the cursor, in To, the
 Subject or the body. Outside the
-composer, <kbd>Ctrl+Shift+A</kbd> and <kbd>Ctrl+Shift+C</kbd> keep the
-meanings below.
+composer, <kbd>Ctrl+Shift+A</kbd>, <kbd>Ctrl+Shift+B</kbd> and
+<kbd>Ctrl+Shift+C</kbd> keep the meanings below.
 
 In To, Cc and Bcc, a space after an address, <kbd>Return</kbd> or a comma
 makes it a pill, and <kbd>Backspace</kbd> on an empty field turns the last
@@ -202,10 +204,12 @@ These work with or without single-key shortcuts too:
 | <kbd>F9</kbd> | Collapse or expand the sidebar, as the sidebar button does (in Focus Mode, slide it out over the panes) |
 | <kbd>Ctrl+Shift+L</kbd> | Turn the classic layout (no account rail) on or off |
 | <kbd>Ctrl+Shift+A</kbd> | Show or hide the accounts in the sidebar |
+| <kbd>Ctrl+Shift+B</kbd> | Show or hide the sidebar's New Message button; off, the **+** in the message list's header starts a new message |
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |
 | <kbd>F11</kbd> | Turn fullscreen on or off |
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
 | <kbd>Alt+←</kbd> | In the [phone layout](DOCUMENTATION.md#on-a-phone), back from a message to the list, as <kbd>Esc</kbd> and the mouse's back button do |
+| <kbd>Ctrl+O</kbd> | Open a message file: a `.eml`, an Outlook `.msg` or an mbox file |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |
 | <kbd>Ctrl+Q</kbd> | Quit Hylki |

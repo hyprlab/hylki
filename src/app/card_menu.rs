@@ -147,6 +147,31 @@ fn sender_style_entry(hit: &crate::ui::message_view::MenuHit, m: &Message) -> Op
     )
 }
 
+/// Show Plain Text or Show Formatted Text (#747).
+fn plain_text_entry(
+    hit: &crate::ui::message_view::MenuHit,
+    m: &Message,
+    sender: &ComponentSender<AppModel>,
+) -> Option<MenuEntry> {
+    let entry = hit.plain_text.clone()?;
+    let label = if entry.to_plain {
+        i18n("Show Plain Text")
+    } else {
+        i18n("Show Formatted Text")
+    };
+    let (s, message) = (sender.input_sender().clone(), m.clone());
+    Some(
+        MenuEntry::new(label, move || {
+            let _ = s.send(AppMsg::PlainText {
+                message: Box::new(message.clone()),
+                entry: entry.clone(),
+            });
+        })
+        .icon("text-x-generic-symbolic")
+        .keys(Some("<Control><Shift>t")),
+    )
+}
+
 /// Create Event and Create Task from the text selected in the card (#637):
 /// the item starts from the date and times written in it.
 fn selection_calendar_entries(
@@ -323,6 +348,7 @@ impl AppModel {
     ) -> Vec<Vec<MenuEntry>> {
         let mut content = vec![self.card_remote_entry(m, sender)];
         content.extend(sender_style_entry(hit, m));
+        content.extend(plain_text_entry(hit, m, sender));
         let mut sections = vec![content];
         sections.extend(fold_entries(hit));
         sections

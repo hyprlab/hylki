@@ -8,8 +8,8 @@ use super::wrapper_css::wrapper_css;
 use super::code_banner::code_row_html;
 use super::frame::{
     message_frame, ThemeColors, CHROME, GROUND, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR,
-    LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_READ, LIVE_RECEIPT, LIVE_SENT,
-    LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
+    LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ, LIVE_RECEIPT,
+    LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
 };
 use super::html::attr_escape;
 use super::invite::invite_row_html;
@@ -288,11 +288,14 @@ fn card_body(cards: &Cards<'_>, m: &Message) -> String {
                 .and_then(|(_, shown)| shown.clone())
         })
         .map_or((None, false), |(html, reader)| (Some(html), reader));
-    let body = if m.body.trim().is_empty() && translated.is_none() {
+    // Or its plain-text version (#747).
+    let shown =
+        translated.or_else(|| LIVE_PLAIN.with(|p| p.borrow().get(&(m.account_id, m.id)).cloned()));
+    let body = if m.body.trim().is_empty() && shown.is_none() {
         "<div class=\"hylki-loading\">Loading…</div>".to_string()
     } else {
         message_frame(
-            translated.as_deref().unwrap_or(&m.body),
+            shown.as_deref().unwrap_or(&m.body),
             restrict,
             dark,
             (m.account_id, m.id),

@@ -164,6 +164,7 @@ fn message_view_output_msg(out: MessageViewOutput) -> AppMsg {
             hit,
             popout: None,
         },
+        MessageViewOutput::PlainText { message, entry } => AppMsg::PlainText { message, entry },
         MessageViewOutput::MarkSeen { account_id, id } => {
             AppMsg::ThreadMessageSeen { account_id, id }
         }

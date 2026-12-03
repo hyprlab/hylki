@@ -103,6 +103,9 @@ pub(crate) struct Preferences {
     /// can flip too.
     show_accounts: bool,
     show_accounts_allowed: bool,
+    /// Mirrors "Show New Message button", which the main menu and
+    /// Ctrl+Shift+B flip too.
+    compose_button: bool,
     account_rail: bool,
     /// The icon rail's fold-up switches, kept whole so each toggle can hand
     /// the app the full set.
@@ -442,6 +445,7 @@ impl Component for Preferences {
             print_options: init.print_options,
             show_accounts: init.show_accounts,
             show_accounts_allowed: init.show_accounts_allowed,
+            compose_button: init.compose_button,
             account_rail: init.account_rail,
             rail_fold: init.rail_fold,
             swipe_enabled: init.swipe_enabled,
@@ -663,6 +667,12 @@ impl Component for Preferences {
                 sender: accounts,
             } => self.on_set_accounts_panel(panel, accounts),
             PrefInput::ToggleShowAccounts(on) => self.on_toggle_show_accounts(on, sender),
+            PrefInput::ToggleComposeButton(on) => {
+                if self.compose_button != on {
+                    self.compose_button = on;
+                    let _ = sender.output(PrefOutput::SetComposeButton(on));
+                }
+            }
             PrefInput::ToggleAccountRail(on) => self.on_toggle_account_rail(on, sender),
             PrefInput::ToggleFocus(part, on) => self.on_toggle_focus(part, on, sender),
             PrefInput::SetFocusLayout(index) => {
@@ -678,6 +688,9 @@ impl Component for Preferences {
             }
             PrefInput::SetShowAccounts(on) => {
                 self.show_accounts = on;
+            }
+            PrefInput::SetComposeButton(on) => {
+                self.compose_button = on;
             }
             PrefInput::SetAccountRail(on) => {
                 self.account_rail = on;

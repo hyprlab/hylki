@@ -317,10 +317,11 @@ impl MessageView {
             .enumerate()
             .map(|(n, m)| {
                 // Reader View prints what it shows: the content alone.
+                let body = self.shown_body(m);
                 let doc = if self.reader_mode {
-                    crate::mail::reader::render(&m.body, false, &self.accent_hex())
+                    crate::mail::reader::render(body, false, &self.accent_hex())
                 } else {
-                    body_html(&m.body)
+                    body_html(body)
                 };
                 let doc = if self.remote_allowed {
                     route_remote(&doc)

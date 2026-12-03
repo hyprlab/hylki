@@ -220,6 +220,7 @@ pub(super) struct MainMenu {
     pub(super) help: gtk::gio::Menu,
     pub(super) undo: gtk::gio::Menu,
     pub(super) show_accounts_action: gtk::gio::SimpleAction,
+    pub(super) compose_button_action: gtk::gio::SimpleAction,
     pub(super) account_rail_action: gtk::gio::SimpleAction,
     pub(super) focus_action: gtk::gio::SimpleAction,
     pub(super) reading_pane_action: gtk::gio::SimpleAction,
@@ -228,9 +229,10 @@ pub(super) struct MainMenu {
     pub(super) sidebar_section: gtk::gio::Menu,
 }
 
-/// Sectioned: undo / settings & layout / printing / help / quit.
+/// Sectioned: undo / settings & layout / files and printing / help / quit.
 pub(super) fn build_main_menu(
     show_accounts: bool,
+    compose_button: bool,
     account_rail: bool,
     reading_pane: config::ReadingPane,
     focus: &config::FocusMode,
@@ -251,7 +253,12 @@ pub(super) fn build_main_menu(
         settings.append_submenu(Some(i18n("Layout").as_str()), &layout_menu(&sidebar_section));
         menu.append_section(None, &settings);
 
+        // Files: a message file opened (#398), the message printed.
         let printing = gtk::gio::Menu::new();
+        printing.append(
+            Some(i18n("Open Message File…").as_str()),
+            Some("win.open-message-file"),
+        );
         printing.append(
             Some(i18n("Print Preview…").as_str()),
             Some("win.print-preview"),
@@ -272,6 +279,7 @@ pub(super) fn build_main_menu(
         help: help_menu,
         undo: model_undo_menu,
         show_accounts_action: show_accounts_action(show_accounts, sender),
+        compose_button_action: compose_button_action(compose_button, sender),
         account_rail_action: account_rail_action(account_rail, sender),
         focus_action: focus_mode_action(focus, sender),
         reading_pane_action: reading_pane_action(reading_pane, sender),
@@ -285,9 +293,9 @@ fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
 
     // The sidebar: folding it (F9, the item put in first once the app
     // knows which way it is), the classic layout (no account rail), and
-    // the accounts in the rail or in the sidebar (also Settings → Sidebar).
-    // Show Accounts greys out while there is no unified section to work
-    // from without them.
+    // the accounts in the rail or in the sidebar (also Settings → Sidebar),
+    // and the New Message button (#750). Show Accounts greys out while
+    // there is no unified section to work from without them.
     sidebar.append_item(&keyed_item(
         &i18n("Classic Layout"),
         "app.classic-layout",
@@ -297,6 +305,11 @@ fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
         &i18n("Show Accounts"),
         "app.show-accounts",
         "<Ctrl><Shift>a",
+    ));
+    sidebar.append_item(&keyed_item(
+        &i18n("New Message Button"),
+        "app.compose-button",
+        "<Ctrl><Shift>b",
     ));
     layout.append_section(None, sidebar);
 
@@ -394,6 +407,24 @@ fn show_accounts_action(
         });
     }
     show_accounts_action
+}
+
+/// The "compose-button" check item's action (#750); flipping it is the
+/// Settings switch's message.
+fn compose_button_action(
+    compose_button: bool,
+    sender: &ComponentSender<AppModel>,
+) -> gtk::gio::SimpleAction {
+    let action =
+        gtk::gio::SimpleAction::new_stateful("compose-button", None, &compose_button.to_variant());
+    let s = sender.clone();
+    action.connect_change_state(move |action, value| {
+        if let Some(on) = value.and_then(|v| v.get::<bool>()) {
+            action.set_state(&on.to_variant());
+            s.input(AppMsg::Pref(PrefOutput::SetComposeButton(on)));
+        }
+    });
+    action
 }
 
 /// The "focus-mode" check item's action: turns Focus Mode on or off with

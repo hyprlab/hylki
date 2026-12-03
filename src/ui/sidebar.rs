@@ -75,6 +75,9 @@ pub(crate) struct Sidebar {
     /// Whether each folder row shows how many messages it holds beside
     /// its unread chip (#720, Settings → Sidebar).
     message_totals: bool,
+    /// Whether the New Message button is drawn (#750); off, the message
+    /// list header's + takes its place.
+    compose_button: bool,
     /// Icon rail: the sections that fold up by themselves when the sidebar
     /// collapses (Settings → Sidebar → Icon rail).
     rail_fold: crate::config::RailFold,
@@ -412,6 +415,7 @@ impl Component for Sidebar {
             account_click_folds: false,
             rail_dots: false,
             message_totals: false,
+            compose_button: true,
             rail_fold: crate::config::RailFold::default(),
             revealers: HashMap::new(),
             chevrons: HashMap::new(),
