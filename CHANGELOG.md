@@ -500,8 +500,8 @@
   the phone layout** (#715). Where the panes have no room for it, the panel
   now floats over them and a click beside it puts it away.
 
-- **Translations:** German (PRs #731 and #745 by Samuel Edlmeier), 2821
-  of 2822 strings translated. French (PRs #740, #743 and #754 by frenchy82),
+- **Translations:** German (PRs #731, #745 and #755 by Samuel Edlmeier),
+  2848 of 2854 strings translated. French (PRs #740, #743 and #754 by frenchy82),
   complete at 2848. Danish (PR #753 by Anders), new, 2848 of 2848
   strings translated.
 
