@@ -14,7 +14,7 @@ use crate::worker::imap::gmail::{
 };
 use crate::worker::imap::mutate::{
     create_folder, delete_folder, import_flags, mark_all_read, mark_ham, mark_spam, move_message,
-    move_messages, purge_messages, rename_folder, store_flag, store_keyword,
+    move_messages, purge_messages, rename_folder, store_flag, store_flags, store_keyword,
 };
 use crate::worker::imap::namespace::inside_inbox;
 use crate::worker::imap::retry::load_messages_retry;
@@ -22,7 +22,7 @@ use crate::worker::imap::snooze::find_by_message_ids;
 use crate::worker::imap::strip_attachment::strip_imap_attachment;
 use crate::worker::imap::wire::{append_msg, search_uids, sel, uid_set};
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{has_gmail_labels, WorkerEvent};
+use crate::worker::{has_gmail_labels, MailFlag, WorkerEvent};
 
 /// Whether a refused move is a draft on its way to Trash. Deleting a
 /// draft means it should be gone, and some servers take it out of Drafts
@@ -83,6 +83,41 @@ impl<E: Emit> ImapWorker<E> {
         }
         emit(WorkerEvent::SeenSettled { path, uid });
         After::lost_if(lost)
+    }
+
+    /// A chunk of a sweeping read or star change: one STORE, one cache
+    /// transaction, one answer.
+    pub(super) async fn on_set_flags(
+        &mut self,
+        path: String,
+        uids: Vec<u32>,
+        flag: MailFlag,
+        on: bool,
+    ) -> After {
+        let account_id = self.account_id;
+        let sess = ensured(&mut self.session);
+        let ok = match store_flags(sess, &path, &uids, flag.imap(), on).await {
+            Ok(()) => {
+                if let Some(c) = self.cache.as_ref() {
+                    c.set_flag_many(account_id, &path, &uids, flag, on);
+                }
+                true
+            }
+            Err(e) => {
+                (self.emit)(WorkerEvent::error(i18n_f(
+                    "Could not update messages: {e}",
+                    &[("e", &(e).to_string())],
+                )));
+                false
+            }
+        };
+        (self.emit)(WorkerEvent::FlagsSettled {
+            path,
+            uids,
+            flag,
+            ok,
+        });
+        After::lost_if(!ok)
     }
 
     /// Star a message or remove its star.

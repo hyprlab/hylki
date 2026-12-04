@@ -1909,6 +1909,36 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Zurückstellen bis"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
+msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "{n} Nachricht als gelesen markiert"
+msgstr[1] "{n} Nachrichten als gelesen markiert"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "{n} Nachricht als gelesen markiert"
+msgstr[1] "{n} Nachrichten als gelesen markiert"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Sende {n} Nachricht…"
+msgstr[1] "Sende {n} Nachrichten…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Filterregel aus Nachricht erstellen…"
+msgstr[1] "Filterregel aus Nachricht erstellen…"
+
 msgid "Could not add the event: {e}"
 msgstr "Termin konnte nicht erstellt werden: {e}"
 
@@ -8891,6 +8921,10 @@ msgstr ""
 "Nachricht gesendet, aber Speichern im Ordner »Gesendet« fehlgeschlagen: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
 
 msgid "Could not change the star: {e}"

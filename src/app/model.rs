@@ -1153,6 +1153,9 @@ pub(crate) struct AppModel {
     /// Outstanding server-side bulk operations; while > 0 the refresh spinner
     /// spins and the status bar narrates.
     pub(super) bulk_pending: usize,
+    /// Read or star changes too big to send a message at a time, going to
+    /// the servers in chunks (see `sweep.rs`).
+    pub(super) sweeps: Vec<super::sweep::Sweep>,
     /// Ids handed to conversation messages pulled in from another folder,
     /// allocated downwards from the top of the range. A message's id is its UID,
     /// which is only unique within its own folder — and the reader keys bodies by

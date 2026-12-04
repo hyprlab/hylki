@@ -1502,6 +1502,14 @@ pub(crate) enum AppMsg {
         path: String,
         uid: u32,
     },
+    /// A chunk of a sweeping read or star change was stored, or failed.
+    FlagsSettled {
+        account_id: u32,
+        path: String,
+        uids: Vec<u32>,
+        flag: crate::worker::MailFlag,
+        ok: bool,
+    },
     /// A message was replied to or forwarded, and the server told (#454).
     Answered {
         account_id: u32,

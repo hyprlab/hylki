@@ -1860,6 +1860,36 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Udskyd til"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
+msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "markerede {n} meddelelse som læst"
+msgstr[1] "markerede {n} meddelelser som læst"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "markerede {n} meddelelse som læst"
+msgstr[1] "markerede {n} meddelelser som læst"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Sender {n} meddelelse…"
+msgstr[1] "Sender {n} meddelelser…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Opret filter fra meddelelse…"
+msgstr[1] "Opret filter fra meddelelse…"
+
 msgid "Could not add the event: {e}"
 msgstr "Kunne ikke tilføje begivenheden: {e}"
 
@@ -8647,6 +8677,10 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Meddelelsen er sendt, men kunne ikke gemmes i Sendt: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "Kunne ikke opdatere meddelelsen: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "Kunne ikke opdatere meddelelsen: {e}"
 
 msgid "Could not change the star: {e}"

@@ -13,11 +13,11 @@ use crate::worker::jmap::folders::{
 use crate::worker::jmap::index::jmap_load_folder;
 use crate::worker::jmap::ops::{
     jmap_all_ids_in, jmap_destroy_all, jmap_import, jmap_move_uids, jmap_patch_all,
-    jmap_patch_message, jmap_purge_uids, jmap_strip_attachment, jmap_undo_move,
+    jmap_patch_message, jmap_patch_uids, jmap_purge_uids, jmap_strip_attachment, jmap_undo_move,
 };
 use crate::worker::jmap::wire::{args, call, jmap_call, jmap_session, CAP_CORE, CAP_MAIL};
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{blocking, WorkerEvent};
+use crate::worker::{blocking, MailFlag, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     /// Mark a message read or unread.
@@ -35,6 +35,52 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             jmap_patch_message(&s, state, &path, uid, patch).await;
         }
         emit(WorkerEvent::SeenSettled { path, uid });
+    }
+
+    /// A chunk of a sweeping read or star change, in one Email/set.
+    pub(super) async fn on_set_flags(
+        &mut self,
+        path: String,
+        uids: Vec<u32>,
+        flag: MailFlag,
+        on: bool,
+    ) {
+        let keyword = match flag {
+            MailFlag::Seen => "keywords/$seen",
+            MailFlag::Flagged => "keywords/$flagged",
+        };
+        let value = if on {
+            serde_json::Value::Bool(true)
+        } else {
+            serde_json::Value::Null
+        };
+        let ok = match jmap_session(&self.account, &mut self.state, &self.emit).await {
+            Some(s) => {
+                let patch = serde_json::json!({ keyword: value });
+                match jmap_patch_uids(&s, &mut self.state, &path, &uids, patch).await {
+                    Ok(()) => true,
+                    Err(e) => {
+                        (self.emit)(WorkerEvent::error(i18n_f(
+                            "Could not update messages: {e}",
+                            &[("e", &e)],
+                        )));
+                        false
+                    }
+                }
+            }
+            None => false,
+        };
+        if ok {
+            if let Some(c) = self.cache.as_ref() {
+                c.set_flag_many(self.account_id, &path, &uids, flag, on);
+            }
+        }
+        (self.emit)(WorkerEvent::FlagsSettled {
+            path,
+            uids,
+            flag,
+            ok,
+        });
     }
 
     /// Flag a message or clear its flag.

@@ -1,7 +1,7 @@
 //! Undo and redo (#200): the steps recorded for each action and applying
 //! them, instantly on screen when the action was recent.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -16,6 +16,7 @@ use super::compose_host::ReaderCompose;
 use super::conversation::{body_key, CARRIED_BODY_LIMIT};
 use super::model::AppModel;
 use super::msg::AppMsg;
+use super::sweep::SWEEP_FROM;
 
 /// Which flag a recorded change touched (#200).
 #[derive(Clone, Debug, PartialEq)]
@@ -149,6 +150,18 @@ const INSTANT_UNDO: std::time::Duration = std::time::Duration::from_secs(10);
 impl AppModel {
     /// Sets or clears one kind of flag on a message, through the setter
     /// for that kind.
+    /// [`set_flag`](Self::set_flag) on each of `msgs`, or as one sweep when
+    /// there are many (see `sweep.rs`). The messages are ones that change.
+    fn set_flags(&mut self, msgs: &[Message], kind: &FlagKind, value: bool) {
+        if msgs.len() >= SWEEP_FROM && !matches!(kind, FlagKind::Tag(_)) {
+            self.sweep_flags(msgs, kind, value);
+            return;
+        }
+        for m in msgs {
+            self.set_flag(m, kind, value);
+        }
+    }
+
     fn set_flag(&mut self, m: &Message, kind: &FlagKind, value: bool) {
         match kind {
             FlagKind::Read => self.set_read(m, value),
@@ -545,21 +558,27 @@ impl AppModel {
             UndoStep::Flags(changes) => {
                 let mut touched = 0usize;
                 for change in changes {
+                    // Each folder looked through once: an undone sweep can
+                    // cover 20,000 messages of a folder holding 50,000.
+                    let mut wanted: HashMap<u32, HashSet<(u32, u32)>> = HashMap::new();
                     for item in &change.items {
-                        let Some(m) = self
-                            .message_cache
-                            .get(&(account_id, item.folder_id))
-                            .and_then(|msgs| {
-                                msgs.iter()
-                                    .find(|m| m.uid == item.uid && m.id == item.id)
-                                    .cloned()
-                            })
-                        else {
-                            continue;
-                        };
-                        touched += 1;
-                        self.set_flag(&m, &change.kind, change.value);
+                        wanted
+                            .entry(item.folder_id)
+                            .or_default()
+                            .insert((item.uid, item.id));
                     }
+                    let mut found: Vec<Message> = Vec::new();
+                    for (folder_id, keys) in &wanted {
+                        if let Some(msgs) = self.message_cache.get(&(account_id, *folder_id)) {
+                            found.extend(
+                                msgs.iter()
+                                    .filter(|m| keys.contains(&(m.uid, m.id)))
+                                    .cloned(),
+                            );
+                        }
+                    }
+                    touched += found.len();
+                    self.set_flags(&found, &change.kind, change.value);
                 }
                 if touched == 0 {
                     tracing::info!("undo: those messages are no longer here, dropping the step");
@@ -666,6 +685,7 @@ impl AppModel {
         value: bool,
     ) {
         let mut by_account: HashMap<u32, Vec<FlagRef>> = HashMap::new();
+        let mut changing: Vec<Message> = Vec::new();
         for m in msgs {
             let changes = match &kind {
                 // A draft is neither read nor unread, and a queued message
@@ -688,8 +708,9 @@ impl AppModel {
                 uid: m.uid,
                 id: m.id,
             });
-            self.set_flag(m, &kind, value);
+            changing.push(m.clone());
         }
+        self.set_flags(&changing, &kind, value);
         // One entry per account: undo sends its requests to one worker.
         for (account_id, items) in by_account {
             self.push_undo(

@@ -1761,6 +1761,31 @@ msgstr ""
 msgid "Snooze until"
 msgstr ""
 
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Could not add the event: {e}"
 msgstr ""
 
@@ -8151,6 +8176,9 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr ""
 
 msgid "Could not update message: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
 msgstr ""
 
 msgid "Could not change the star: {e}"

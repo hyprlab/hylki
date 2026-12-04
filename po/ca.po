@@ -1974,6 +1974,36 @@ msgid "Snooze until"
 msgstr ""
 
 #, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
+msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "S'ha arxivat {n} missatge"
+msgstr[1] "S'han arxivat {n} missatges"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "S'ha arxivat {n} missatge"
+msgstr[1] "S'han arxivat {n} missatges"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "S'està enviant el missatge…"
+msgstr[1] "S'està enviant el missatge…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Crea un filtre a partir del missatge…"
+msgstr[1] "Crea un filtre a partir del missatge…"
+
+#, fuzzy
 msgid "Could not add the event: {e}"
 msgstr "No s'ha pogut desar el missatge: {e}"
 
@@ -9152,6 +9182,10 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Missatge enviat, però desar-lo a Enviats ha fallat: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "No s'ha pogut actualitzar el missatge: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "No s'ha pogut actualitzar el missatge: {e}"
 
 msgid "Could not change the star: {e}"

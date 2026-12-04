@@ -157,6 +157,18 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             path,
             uid,
         },
+        WorkerEvent::FlagsSettled {
+            path,
+            uids,
+            flag,
+            ok,
+        } => AppMsg::FlagsSettled {
+            account_id,
+            path,
+            uids,
+            flag,
+            ok,
+        },
         WorkerEvent::Answered {
             path,
             uid,
@@ -553,6 +565,9 @@ impl AppModel {
     /// account is configured).
     fn spawn_workers(&mut self, sender: &ComponentSender<Self>) {
         self.workers.clear();
+        // Account ids can shift with the accounts changed: what is left of a
+        // sweeping change is not sent on to whoever holds its id now.
+        self.drop_sweeps();
         self.message_list
             .emit(MessageListInput::SetOwnAddresses(self.own_addresses()));
         // account_id is the config index + 1 (a load-bearing invariant), so we keep

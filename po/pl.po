@@ -2079,6 +2079,42 @@ msgid "Snooze until"
 msgstr ""
 
 #, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "Przeniesiono {n} wiadomość"
+msgstr[1] "Przeniesiono {n} wiadomości"
+msgstr[2] "Przeniesiono {n} wiadomości"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "Przeniesiono {n} wiadomość"
+msgstr[1] "Przeniesiono {n} wiadomości"
+msgstr[2] "Przeniesiono {n} wiadomości"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Indeksowanie wiadomości ({n})…"
+msgstr[1] "Indeksowanie wiadomości ({n})…"
+msgstr[2] "Indeksowanie wiadomości ({n})…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Drukuj wiadomość…"
+msgstr[1] "Drukuj wiadomość…"
+msgstr[2] "Drukuj wiadomość…"
+
+#, fuzzy
 msgid "Could not add the event: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
@@ -9448,6 +9484,10 @@ msgstr ""
 "Wysłano wiadomość, ale nie udało się jej zapisać w katalogu „Wysłane”: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "Nie udało się zaktualizować wiadomości: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
 #, fuzzy

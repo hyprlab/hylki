@@ -563,6 +563,9 @@ impl SimpleComponent for MessageList {
                 self.update_message(|m| thread_slot(m) == slot, |m| m.unread = !read);
                 self.refresh_thread_head(slot);
             }
+            MessageListInput::SetFlagMany { slots, flag, on } => {
+                self.on_set_flag_many(slots, flag, on)
+            }
             MessageListInput::SetStarred { slot, starred } => {
                 self.update_message(|m| thread_slot(m) == slot, |m| m.starred = starred);
                 self.refresh_thread_head(slot);

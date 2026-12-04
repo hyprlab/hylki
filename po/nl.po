@@ -1916,6 +1916,36 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Snoozen tot"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "{n} bericht gemarkeerd als gelezen"
+msgstr[1] "{n} berichten gemarkeerd als gelezen"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "{n} bericht gemarkeerd als gelezen"
+msgstr[1] "{n} berichten gemarkeerd als gelezen"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "{n} bericht aan het versturen…"
+msgstr[1] "{n} berichten aan het versturen…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Filter maken op basis van bericht…"
+msgstr[1] "Filter maken op basis van bericht…"
+
 msgid "Could not add the event: {e}"
 msgstr "Kon de gebeurtenis niet toevoegen: {e}"
 
@@ -9011,6 +9041,10 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Bericht verzonden, maar opslaan in Verzonden mislukt: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "Kan bericht niet bijwerken: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "Kan bericht niet bijwerken: {e}"
 
 msgid "Could not change the star: {e}"

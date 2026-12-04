@@ -316,7 +316,9 @@ pub(super) async fn delete_folder(
     Ok(())
 }
 
-/// Mark every message in a folder as read (`\Seen`) in one STORE.
+/// Mark every message in a folder as read (`\Seen`) in one STORE. Silent:
+/// on a folder of 50,000 the server's FETCH for each message was most of
+/// the time the command took.
 pub(super) async fn mark_all_read(
     session: &mut ImapSession,
     path: &str,
@@ -325,7 +327,32 @@ pub(super) async fn mark_all_read(
     if mailbox.exists == 0 {
         return Ok(());
     }
-    let _: Vec<Fetch> = store_uids(session, "1:*", "+FLAGS (\\Seen)")
+    let _: Vec<Fetch> = store_uids(session, "1:*", "+FLAGS.SILENT (\\Seen)")
+        .await?
+        .try_collect()
+        .await?;
+    Ok(())
+}
+
+/// Set or clear `flag` on many messages in one silent UID STORE: a chunk
+/// of a sweeping change.
+pub(super) async fn store_flags(
+    session: &mut ImapSession,
+    path: &str,
+    uids: &[u32],
+    flag: &str,
+    add: bool,
+) -> Result<(), async_imap::error::Error> {
+    if uids.is_empty() {
+        return Ok(());
+    }
+    select_for_write(session, path).await?;
+    let op = if add {
+        "+FLAGS.SILENT"
+    } else {
+        "-FLAGS.SILENT"
+    };
+    let _: Vec<Fetch> = store_uids(session, uid_set(uids), format!("{op} ({flag})"))
         .await?
         .try_collect()
         .await?;

@@ -223,6 +223,19 @@
   sender alone. See
   [Message list layout](docs/DOCUMENTATION.md#message-list-layout).
 
+- **Fixed: marking thousands of messages read froze the window.** Mark
+  as Read on a folder, or read and star changes on a selection of 100
+  messages or more, now change the list, the counts and the reader at
+  once, and go to the server in chunks of 500 (20 on Microsoft 365), two
+  at a time per account, so opening a message or another folder waits
+  for one chunk at most. The refresh button spins and the status bar
+  counts, as in "Marking messages as read: 5500 of 20000…", until the
+  last is stored. A chunk the server refuses stops the rest, says how
+  many messages were left unchanged, and the folder shows what the
+  server holds. Each chunk is one silent IMAP STORE and one cache
+  transaction; a whole-folder Mark as Read no longer has the server
+  answer for every message.
+
 - **Fixed: Reply to a message you sent was addressed to you** (#749,
   reported by martin-ribot). It now goes to the message's To recipients,
   or its first Cc recipient when it had no To, as Reply All already did.

@@ -131,6 +131,7 @@ fn leaves_alone(ahead: &MailRequest, path: &str, uids: &[u32]) -> bool {
     let untouched = |p: &str, moved: &[u32]| p != path || !moved.iter().any(|u| uids.contains(u));
     match ahead {
         MailRequest::SetSeen { .. }
+        | MailRequest::SetFlags { .. }
         | MailRequest::SetFlagged { .. }
         | MailRequest::SetKeyword { .. }
         | MailRequest::MarkAllRead { .. }

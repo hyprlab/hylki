@@ -125,6 +125,12 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             }
 
             MailRequest::SetSeen { path, uid, seen } => self.on_set_seen(path, uid, seen),
+            MailRequest::SetFlags {
+                path,
+                uids,
+                flag,
+                on,
+            } => self.on_set_flags(path, uids, flag, on),
             MailRequest::SetFlagged { path, uid, flagged } => {
                 self.on_set_flagged(path, uid, flagged)
             }
