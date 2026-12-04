@@ -260,6 +260,7 @@ report, all in 1.38; and to everyone who files issues and ideas.
 Every language Hylki speaks was given to it by somebody:
 
 - **Catalan:** [jolupa](https://github.com/jolupa)
+- **Danish:** [Anders](https://github.com/aoedk)
 - **Dutch:** [BastianC](https://github.com/bastiancolpaert)
 - **French:** [frenchy82](https://github.com/frenchy82)
 - **German:** [Christian Lauinger](https://github.com/ChrisLauinger77) and

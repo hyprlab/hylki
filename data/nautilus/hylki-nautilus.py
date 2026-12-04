@@ -48,6 +48,10 @@ _TRANSLATIONS = {
         "label": "Envia amb l'Hylki",
         "tip": "Adjunta els fitxers seleccionats a un missatge nou a l'Hylki",
     },
+    "da": {
+        "label": "Send med Hylki",
+        "tip": "Vedhæft de valgte filer til en ny meddelelse i Hylki",
+    },
     "es": {
         "label": "Enviar con Hylki",
         "tip": "Adjuntar los archivos seleccionados a un nuevo mensaje en Hylki",
