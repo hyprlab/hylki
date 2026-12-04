@@ -225,3 +225,20 @@ pub(super) fn watch_bottom(scroller: &gtk::ScrolledWindow, sender: &ComponentSen
     adj.connect_value_changed(move |a| c(a));
     adj.connect_changed(move |a| check(a));
 }
+
+/// Ctrl+A selects the whole list. GtkListView's own select-all takes only
+/// the rows put on screen so far: an Archive of 20,867 unread, filtered to
+/// Unread, had 5,948 selected.
+pub(super) fn watch_select_all(list_view: &gtk::ListView, sender: &ComponentSender<MessageList>) {
+    let keys = gtk::ShortcutController::new();
+    keys.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let input = sender.input_sender().clone();
+    keys.add_shortcut(gtk::Shortcut::new(
+        gtk::ShortcutTrigger::parse_string("<Control>a"),
+        Some(gtk::CallbackAction::new(move |_, _| {
+            let _ = input.send(MessageListInput::SelectAllShown);
+            gtk::glib::Propagation::Stop
+        })),
+    ));
+    list_view.add_controller(keys);
+}

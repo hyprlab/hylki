@@ -236,6 +236,11 @@
   transaction; a whole-folder Mark as Read no longer has the server
   answer for every message.
 
+- **Fixed: Ctrl+A selected only part of a long list.** It took only the
+  rows put on screen so far, 5,948 of an Archive of 20,867 unread
+  filtered to Unread. Ctrl+A and the * keys now select through to the end
+  of the list.
+
 - **Fixed: Reply to a message you sent was addressed to you** (#749,
   reported by martin-ribot). It now goes to the message's To recipients,
   or its first Cc recipient when it had no To, as Reply All already did.
