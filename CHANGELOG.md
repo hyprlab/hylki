@@ -483,8 +483,8 @@
   now floats over them and a click beside it puts it away.
 
 - **Translations:** German (PRs #731 and #745 by Samuel Edlmeier), 2821
-  of 2822 strings translated. French (PRs #740 and #743 by frenchy82), 2817 of
-  2822 strings translated. Danish (PR #753 by Anders), new, 2848 of 2848
+  of 2822 strings translated. French (PRs #740, #743 and #754 by frenchy82),
+  complete at 2848. Danish (PR #753 by Anders), new, 2848 of 2848
   strings translated.
 
 ## 1.50.1 — 2026-11-27
