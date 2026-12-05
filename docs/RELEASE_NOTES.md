@@ -2,6 +2,66 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.0.0
+
+### New features:
+
+- The account rail is the sidebar's layout for every install, with a Classic layout switch
+- A calendar beside the mail, with a day panel - (#715)
+- CalDAV accounts - (#715)
+- Calendar subscriptions behind a password by @bjesus - (#751)
+- A one-pane layout for phones - (#728)
+- A touch held opens every right-click menu - (#728)
+- Settings → Accounts lists mail, contacts and calendar accounts
+- Calendar, Contacts and Attachments use the sidebar beside the account rail
+- A Layout submenu in the main menu
+- The sidebar slides out when the pointer rests on its button
+- Focus Mode keeps the sidebar's layout and folds it
+- A switch for the unified section in Settings → Sidebar
+- A Starred row for every account
+- A new account gets a color no other account wears
+- Copy Code for sign-in codes in notifications and messages by @Slomo17 - (#723)
+- Opening mbox files and copying their mail to a folder - (#398)
+- Plain text in the reader - (#747)
+- Conversation rows name everyone who wrote in them - (#752)
+- Message totals beside the unread counts in the sidebar - (#720)
+- Folded folders count the unread mail they hide - (#722)
+- The newest sender's face on a notification for several messages - (#693)
+- Send asks before sending without a subject - (#726)
+- Compose windows can go behind the main window - (#729)
+- A default light or dark appearance for the composer - (#746)
+- A switch to hide the sidebar's New Message button - (#750)
+- Trash, Archive and Junk folders for POP3 accounts by @lancelee25 - (#736)
+- The long Settings pages split into groups
+
+### Fixes:
+
+- marking thousands of messages read froze the window
+- Ctrl+A selected only part of a long list
+- Hylki closing when the list changed under date headings - (#449)
+- no folders on servers that send attributes such as \ArchiveInbox - (#730)
+- calendar search missing events more than a year back - (#739)
+- a reply edited in the Outbox starting a new conversation - (#741)
+- Reply to your own sent mail addressed to you - (#749)
+- a forward not sent from the alias the mail came to - (#157)
+- Empty Trash counting more mail than the sidebar showed - (#676)
+- a JMAP server's identities missing from Settings - (#742)
+- NetEase accounts opening no folder by @lancelee25 - (#735)
+- an idle Hylki writing to its cache all day by @jeremylanger - (#737)
+- slow typing in Markdown or HTML source with a picture - (#738)
+- Save as File on a conversation saving one message - (#398)
+- "An" in place of "Bis" in German time ranges - (#734)
+- a GLib critical in the log on every read of a desktop setting - (#732)
+- about 200 MB held for an unopened emoji chooser
+- Settings taking up to half a second to open
+- the About window opening with a scroll bar
+
+### Translations:
+
+- Danish by @aoedk
+- German by @samuel-edlmeier
+- French by @frenchy82
+
 ## What's new in 1.50.1
 
 ### Fixes:

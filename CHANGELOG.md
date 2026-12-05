@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 — 2026-12-04
+
+Everything from 1.51.0-beta.1 to 2.0.0-beta.5. A major release because the
+account rail becomes the sidebar's layout on every install, existing ones
+included; Classic layout goes back to the old one. Also a calendar beside the
+mail with CalDAV accounts, a one-pane layout for phones, verification codes
+with Copy Code, mbox files, plain text in the reader, conversation rows that
+name everyone who wrote, and the Danish translation.
 
 - **New: the account rail.** The sidebar's layout is now a strip of
   account circles down the left of the sidebar, under an Inboxes button
@@ -500,10 +507,9 @@
   the phone layout** (#715). Where the panes have no room for it, the panel
   now floats over them and a click beside it puts it away.
 
-- **Translations:** German (PRs #731, #745 and #755 by Samuel Edlmeier),
-  2848 of 2854 strings translated. French (PRs #740, #743 and #754 by frenchy82),
-  complete at 2848. Danish (PR #753 by Anders), new, 2848 of 2848
-  strings translated.
+- **Translations:** Danish (PR #753 by Anders), new. German (PRs #731,
+  #745 and #755 by Samuel Edlmeier) and French (PRs #740, #743 and #754 by
+  frenchy82) updated. Each has 2848 of 2854 strings translated.
 
 ## 1.50.1 — 2026-11-27
 
