@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.0.0-beta.5 — 2026-12-04
+
+- **Fixed: marking thousands of messages read froze the window.** Mark
+  as Read on a folder, or read and star changes on a selection of 100
+  messages or more, now change the list, the counts and the reader at
+  once, and go to the server in chunks of 500 (20 on Microsoft 365), two
+  at a time per account, so opening a message or another folder waits
+  for one chunk at most. The refresh button spins and the status bar
+  counts, as in "Marking messages as read: 5500 of 20000…", until the
+  last is stored. A chunk the server refuses stops the rest, says how
+  many messages were left unchanged, and the folder shows what the
+  server holds. Each chunk is one silent IMAP STORE and one cache
+  transaction; a whole-folder Mark as Read no longer has the server
+  answer for every message.
+
+- **Fixed: Ctrl+A selected only part of a long list.** It took only the
+  rows put on screen so far, 5,948 of an Archive of 20,867 unread
+  filtered to Unread. Ctrl+A and the * keys now select through to the end
+  of the list.
+
+- **Translations:** Danish (PR #753 by Anders), new. German (PR #755 by
+  Samuel Edlmeier) and French (PR #754 by frenchy82) updated. Each has 2848
+  of 2854 strings translated.
+
 ## 2.0.0-beta.4 — 2026-12-03
 
 - **New: mbox files open in Hylki** (#398, requested by 3v1n0). A `.mbox`
