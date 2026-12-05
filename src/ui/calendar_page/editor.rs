@@ -111,6 +111,25 @@ pub(crate) fn open(
         cal_row.set_selected(i as u32);
     }
     cal_group.append(&cal_row);
+    let picked = calendars.get(cal_row.selected() as usize);
+    let color_row = super::event_color::ColorRow::new(
+        draft.color.as_deref(),
+        picked.map_or("", |c| c.color.as_str()),
+        picked.and_then(|c| c.drops_event_color.as_deref()),
+    );
+    cal_group.append(&color_row.row);
+    {
+        let looks: Vec<(String, Option<String>)> = calendars
+            .iter()
+            .map(|c| (c.color.clone(), c.drops_event_color.clone()))
+            .collect();
+        let color_row = color_row.clone();
+        cal_row.connect_selected_notify(move |r| {
+            if let Some((color, drops)) = looks.get(r.selected() as usize) {
+                color_row.set_calendar(color, drops.as_deref());
+            }
+        });
+    }
     page.append(&cal_group);
 
     // When.
@@ -523,6 +542,7 @@ pub(crate) fn open(
             _ => Status::Confirmed,
         };
         out.private = private.is_active();
+        out.color = color_row.color();
         out.attendees = invitees.borrow().clone();
         if !out.attendees.is_empty() && out.organizer.is_none() {
             out.organizer = me.clone();

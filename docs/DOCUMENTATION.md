@@ -1185,12 +1185,18 @@ hours taller or shorter. A change to a repeating event asks whether it is
 for that event only, that one and the ones after it, or all of them. A
 deleted event can be put back with **Undo** in the notice that follows.
 
-The editor has the title, place, calendar, start and end, **Repeat** (every
+The editor has the title, place, calendar, its color, start and end, **Repeat** (every
 day, weekday, week, two weeks, month or year, or **Custom…** for every so
 many days, weeks, months or years, on chosen weekdays, or on the first or
 last Tuesday of the month), how a repeat ends, two alerts, whether the time
 shows as busy or free, the status, **Private**, the people invited, a link
 and notes. Moving an event to another calendar moves its whole series.
+An event's **Color** is its calendar's until another is picked: one of the
+palette's, or any color from the last disc. It is kept in the event (the
+iCalendar `COLOR` property), where Evolution and other apps that read it
+show it too. iCloud, Nextcloud and Fastmail keep it; Google, Microsoft 365
+and Exchange drop it, so on their calendars the row is greyed out and says
+so.
 People added under **Invitees** get an invitation by mail when it is saved,
 from the account whose address is the organizer's, and a notice when it is
 cancelled. Their answers update the event when they come back to the

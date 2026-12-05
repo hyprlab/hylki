@@ -644,9 +644,50 @@ pub(crate) fn swatch_widget(color: &str, on: bool) -> gtk::DrawingArea {
     area
 }
 
+/// The "any color" disc of a color picker (#147): a hue wheel while no custom
+/// color is chosen, the chosen color as a filled disc once one is.
+pub(crate) fn custom_swatch_widget(color: Option<&str>) -> gtk::DrawingArea {
+    if let Some(c) = color {
+        return swatch_widget(c, true);
+    }
+    let area = gtk::DrawingArea::new();
+    area.set_content_width(16);
+    area.set_content_height(16);
+    area.set_valign(gtk::Align::Center);
+    area.set_draw_func(|_, cr, w, h| {
+        let (cx, cy) = (w as f64 / 2.0, h as f64 / 2.0);
+        let steps = 12;
+        for i in 0..steps {
+            let a0 = i as f64 / steps as f64 * std::f64::consts::TAU;
+            let a1 = (i + 1) as f64 / steps as f64 * std::f64::consts::TAU;
+            let (r, g, b) = hue_rgb(i as f64 / steps as f64);
+            cr.set_source_rgb(r, g, b);
+            cr.move_to(cx, cy);
+            cr.arc(cx, cy, 6.0, a0 - 0.02, a1 + 0.02);
+            cr.close_path();
+            let _ = cr.fill();
+        }
+    });
+    area
+}
+
+/// A fully saturated color at hue `h` (0..1) as RGB in 0..1.
+fn hue_rgb(h: f64) -> (f64, f64, f64) {
+    let h6 = h * 6.0;
+    let x = 1.0 - ((h6 % 2.0) - 1.0).abs();
+    match h6 as u32 {
+        0 => (1.0, x, 0.0),
+        1 => (x, 1.0, 0.0),
+        2 => (0.0, 1.0, x),
+        3 => (0.0, x, 1.0),
+        4 => (x, 0.0, 1.0),
+        _ => (1.0, 0.0, x),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::fitted_y;
+    use super::{fitted_y, hue_rgb};
 
     #[test]
     fn a_menu_that_fits_either_way_stays_at_its_point() {
@@ -669,5 +710,13 @@ mod tests {
     fn a_menu_taller_than_the_window_is_cut_to_it() {
         // Capped at 800 - 12, so 812 tall: it lands at the top.
         assert_eq!(fitted_y(300.0, 300.0, 800, 5000), 0.0);
+    }
+
+    #[test]
+    fn hue_rgb_walks_the_colour_wheel() {
+        assert_eq!(hue_rgb(0.0), (1.0, 0.0, 0.0));
+        assert_eq!(hue_rgb(0.25), (0.5, 1.0, 0.0));
+        assert_eq!(hue_rgb(0.5), (0.0, 1.0, 1.0));
+        assert_eq!(hue_rgb(1.0), (1.0, 0.0, 0.0));
     }
 }

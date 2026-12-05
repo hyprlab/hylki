@@ -28,6 +28,7 @@ mod agenda;
 mod ctx;
 mod data;
 mod editor;
+mod event_color;
 mod grid;
 mod grid_draw;
 mod inspect;

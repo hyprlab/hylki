@@ -4122,6 +4122,13 @@ msgstr "fjerde"
 msgid "fifth"
 msgstr "femte"
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Kalender"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr "heldags"
 

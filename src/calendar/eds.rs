@@ -123,11 +123,13 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 continue;
             }
             let backend = kf.string(section, "BackendName").unwrap_or_default().to_string();
-            let account = match collection(data, registry) {
+            let collection = collection(data, registry);
+            let account = match &collection {
                 Some(Collection { enabled: false, .. }) => continue,
                 Some(c) => Some(c.name(names, |i| identities.get(i).copied().unwrap_or(0) > 1)),
                 None => None,
             };
+            let provider = collection.and_then(|c| c.provider);
             let kind = match backend.as_str() {
                 "local" => CalKind::Local,
                 "contacts" => CalKind::Birthdays,
@@ -154,6 +156,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 tasks,
                 kind,
                 parent: keyfile_value(data, "Data Source", "Parent").unwrap_or_default(),
+                drops_event_color: drops_event_color(&backend, data, provider.as_deref()),
             });
         }
     }
@@ -249,6 +252,24 @@ fn collection(data: &str, registry: &HashMap<String, String>) -> Option<Collecti
         current = parent_data;
     }
     None
+}
+
+/// Who drops an event's own color, for a calendar whose server does. Tried
+/// on 2026-12-05 (#756): Google's CalDAV gives the event back without
+/// `COLOR`, named or `#rrggbb`. The Microsoft 365 and Exchange backends
+/// carry only the fields they map, `COLOR` not among them, and read the
+/// event back from the server after a save. iCloud and Nextcloud 34 keep
+/// it, and Cyrus (Fastmail) stores it.
+fn drops_event_color(backend: &str, data: &str, provider: Option<&str>) -> Option<String> {
+    let host = keyfile_value(data, "Authentication", "Host").unwrap_or_default();
+    match backend {
+        "microsoft365" => Some("Microsoft 365".into()),
+        "ews" => Some("Exchange".into()),
+        _ if provider == Some("Google") || host.ends_with("googleusercontent.com") || host.ends_with("google.com") => {
+            Some("Google".into())
+        }
+        _ => None,
+    }
 }
 
 /// The provider of an account collection, by its backend, or for a
@@ -505,6 +526,41 @@ mod tests {
         let holidays = cals.iter().find(|c| c.uid == "holidays").unwrap();
         assert_eq!(holidays.kind, CalKind::Subscription);
         assert!(cals.iter().find(|c| c.uid == "reminders").unwrap().tasks);
+    }
+
+    #[test]
+    fn google_and_microsoft_calendars_drop_an_events_color() {
+        let mut registry = registry();
+        registry.insert(
+            "google".into(),
+            "[Data Source]\nDisplayName=Google\nEnabled=true\n\
+             [Collection]\nBackendName=google\nIdentity=ada@gmail.com\n"
+                .into(),
+        );
+        registry.insert(
+            "m365".into(),
+            "[Data Source]\nDisplayName=Microsoft 365\nEnabled=true\n\
+             [Collection]\nBackendName=microsoft365\nIdentity=ada@outlook.com\n"
+                .into(),
+        );
+        registry.insert(
+            "m365-cal".into(),
+            "[Data Source]\nDisplayName=Calendar\nEnabled=true\nParent=m365\n\
+             [Calendar]\nBackendName=microsoft365\n"
+                .into(),
+        );
+        let cals = calendars_from(&registry, &AccountNames::default());
+        let drops = |uid: &str| {
+            cals.iter()
+                .find(|c| c.uid == uid)
+                .unwrap()
+                .drops_event_color
+                .clone()
+        };
+        assert_eq!(drops("gcal").as_deref(), Some("Google"));
+        assert_eq!(drops("m365-cal").as_deref(), Some("Microsoft 365"));
+        assert_eq!(drops("work"), None);
+        assert_eq!(drops("system-calendar"), None);
     }
 
     #[test]

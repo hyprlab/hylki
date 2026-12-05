@@ -3884,6 +3884,12 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+msgid "Calendar color"
+msgstr ""
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 

@@ -50,6 +50,8 @@ pub(crate) struct Draft {
     pub(crate) organizer: Option<InvitePerson>,
     pub(crate) attendees: Vec<InvitePerson>,
     pub(crate) categories: Vec<String>,
+    /// Its own color (RFC 7986 `COLOR`); `None` draws it in its calendar's.
+    pub(crate) color: Option<String>,
     pub(crate) completed: bool,
 }
 
@@ -72,6 +74,7 @@ impl Draft {
             organizer: None,
             attendees: Vec::new(),
             categories: Vec::new(),
+            color: None,
             completed: false,
         }
     }
@@ -118,6 +121,7 @@ impl Draft {
             organizer: c.organizer.clone(),
             attendees: c.attendees.clone(),
             categories: c.categories.clone(),
+            color: c.color.clone(),
             completed: c.status == Status::Completed,
         }
     }
@@ -208,6 +212,10 @@ pub(crate) fn apply(node: &mut Node, draft: &Draft, was: Option<&Comp>) {
     } else {
         let cats: Vec<String> = draft.categories.iter().map(|c| escape(c)).collect();
         node.replace(format!("CATEGORIES:{}", cats.join(",")));
+    }
+    match draft.color.as_deref().map(str::trim).filter(|c| !c.is_empty()) {
+        Some(c) => node.replace(format!("COLOR:{c}")),
+        None => node.remove("COLOR"),
     }
     set_people(node, draft);
     set_alarms(node, &draft.alarms, &draft.summary);
@@ -685,6 +693,33 @@ mod tests {
         assert_eq!(node.text("UID"), "x");
         // Same times: the sequence stays.
         assert_eq!(node.text("SEQUENCE"), "2");
+    }
+
+    #[test]
+    fn an_events_own_color_is_kept_set_and_cleared() {
+        let mut zones = Zones::default();
+        let book = Book::read(
+            &["BEGIN:VEVENT\nUID:x\nSUMMARY:Old\nCOLOR:turquoise\n\
+               DTSTART:20261102T090000Z\nDTEND:20261102T100000Z\nEND:VEVENT\n"
+                .into()],
+            &mut zones,
+        );
+        let occ = book
+            .occurrences("c", &mut zones, day_start(ymd(2026, 11, 1)), day_start(ymd(2026, 11, 3)))
+            .remove(0);
+        let write = |d: &Draft, zones: &mut Zones| {
+            let changes = edit(&occ, None, d, Scope::All, zones);
+            let Change::Replace(node) = &changes[0] else {
+                panic!()
+            };
+            node.text("COLOR")
+        };
+        let mut d = Draft::from_occ(&occ, None, &mut zones);
+        assert_eq!(write(&d, &mut zones), "turquoise");
+        d.color = Some("#e66100".into());
+        assert_eq!(write(&d, &mut zones), "#e66100");
+        d.color = None;
+        assert_eq!(write(&d, &mut zones), "");
     }
 
     fn series() -> (Book, Zones) {

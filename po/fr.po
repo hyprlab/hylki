@@ -4216,6 +4216,13 @@ msgstr "quatrième"
 msgid "fifth"
 msgstr "cinquième"
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Agenda"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr "toute la journée"
 
