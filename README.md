@@ -31,12 +31,6 @@ Hylki is an email client for the Linux desktop made to fit in with GNOME. It
 sends no telemetry or analytics. It is free software built to be
 both feature rich and beautiful ([the manifesto](docs/MANIFESTO.md)).
 
-> [!NOTE]
-> **Vireo is now Hylki.** Since v1.35.0 the app once called Vireo (and Veem
-> before v1.6.0) has been renamed Hylki, with a new icon. Nothing else changed.
-> The first time Hylki starts, it copies your accounts, settings and cached
-> mail over from Vireo, and leaves Vireo alone until you remove it.
-
 ## Features
 
 - Several accounts at once over IMAP, POP3 or JMAP, each synced in the
