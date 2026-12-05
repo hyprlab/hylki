@@ -433,6 +433,7 @@ impl AppModel {
             | AppMsg::FolderMadeAt { .. }
             | AppMsg::FolderUnread { .. }
             | AppMsg::SeenSettled { .. }
+            | AppMsg::FlagsSettled { .. }
             | AppMsg::Answered { .. }
             | AppMsg::TagSettled { .. }
             | AppMsg::MovesSettled { .. }

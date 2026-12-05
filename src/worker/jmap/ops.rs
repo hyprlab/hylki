@@ -154,6 +154,28 @@ pub(super) async fn jmap_patch_message(
     }
 }
 
+/// [`jmap_patch_message`] for many messages of a folder, in one Email/set.
+pub(super) async fn jmap_patch_uids(
+    s: &JmapSession,
+    state: &mut JmapState,
+    path: &str,
+    uids: &[u32],
+    patch: serde_json::Value,
+) -> Result<(), String> {
+    let mut update = serde_json::Map::new();
+    for &uid in uids {
+        if let Some((id, _)) = jmap_resolve(s, state, path, uid).await {
+            update.insert(id, patch.clone());
+        }
+    }
+    if update.is_empty() {
+        return Ok(());
+    }
+    let sess = s.clone();
+    blocking(move || jmap_set_emails(&sess, serde_json::Value::Object(update), &[])).await?;
+    Ok(())
+}
+
 /// Move messages to another folder (a message keeps its id across a move,
 /// so the uid map stays right). `extra` patches ride along: the `$junk` /
 /// `$notjunk` keywords a spam verdict sets, which is what the server's

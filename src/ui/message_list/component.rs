@@ -1,7 +1,9 @@
 //! The message list as a relm4 component: its widget tree (view!), building
 //! it, and `update`, which routes each input to its `on_*` method.
 
-use super::init::{link_heading_scroll, watch_bottom, watch_heading_menu, watch_pane_width};
+use super::init::{
+    link_heading_scroll, watch_bottom, watch_heading_menu, watch_pane_width, watch_select_all,
+};
 
 use super::layout::{schedule_midnight_refresh, BarSlots, LIST_MIN_WIDTH};
 use super::rows::LIST_WINDOW;
@@ -342,6 +344,7 @@ impl SimpleComponent for MessageList {
         watch_heading_menu(widgets.headings_area.upcast_ref(), &sender);
         watch_pane_width(&widgets.scroller, &sender);
         watch_bottom(&widgets.scroller, &sender);
+        watch_select_all(&model.list_view, &sender);
         super::scrub::watch_scrollbar(&widgets.scroller, &model.shared, &sender);
         model.sync_look();
         model.search_entry = Some(widgets.search_entry.clone());
@@ -562,6 +565,9 @@ impl SimpleComponent for MessageList {
             MessageListInput::SetRead { slot, read } => {
                 self.update_message(|m| thread_slot(m) == slot, |m| m.unread = !read);
                 self.refresh_thread_head(slot);
+            }
+            MessageListInput::SetFlagMany { slots, flag, on } => {
+                self.on_set_flag_many(slots, flag, on)
             }
             MessageListInput::SetStarred { slot, starred } => {
                 self.update_message(|m| thread_slot(m) == slot, |m| m.starred = starred);

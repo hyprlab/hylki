@@ -55,6 +55,7 @@ impl AppModel {
                 self.workers.insert(account_id, worker);
                 self.send_to(account_id, MailRequest::LoadOutbox);
                 self.send_to(account_id, MailRequest::FlushOutbox { id: None });
+                self.resend_sweeps(account_id);
             }
             // Nothing is listening: sending to it would only drop the request.
             None => {

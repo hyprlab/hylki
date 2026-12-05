@@ -281,6 +281,9 @@ impl MessageList {
     }
 
     pub(super) fn on_select_all_shown(&mut self, sender: &ComponentSender<Self>) {
+        // Every row, not only those put on screen so far: Select All in an
+        // Archive of 20,000 unread took the 6,000 scrolled past.
+        self.show_whole_list();
         if !self.shown.is_empty() {
             // Checked, as Gmail's * a checks them: nothing opens.
             self.checking = true;
@@ -291,6 +294,7 @@ impl MessageList {
     }
 
     pub(super) fn on_select_where(&mut self, filter: CheckFilter, sender: &ComponentSender<Self>) {
+        self.show_whole_list();
         let is_child = |p: usize| self.shared.model.row(p).is_some_and(|r| r.meta.is_child);
         let picked = gtk::Bitset::new_empty();
         for (pos, m) in self.shown.iter().enumerate() {

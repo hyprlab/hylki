@@ -22,6 +22,7 @@ mod init;
 mod layout;
 mod menus;
 mod nav;
+mod on_flags;
 mod on_look;
 mod on_paging;
 mod on_remove;
@@ -41,6 +42,7 @@ mod writers;
 
 pub(crate) use filters::{CheckFilter, DateBound, QuickFilter, QuickFilters};
 pub(crate) use layout::after_next_paint;
+pub(crate) use on_flags::RowFlag;
 pub(crate) use query::Query;
 pub(crate) use search::search_text_of;
 pub(crate) use search::{load_address_names, HitSet, PoolFolder, SearchScope, ServerScope};

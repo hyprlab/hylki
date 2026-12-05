@@ -275,6 +275,7 @@ impl AppModel {
             undo_action: None,
             redo_action: None,
             bulk_pending: 0,
+            sweeps: Vec::new(),
             related_id_seq: u32::MAX,
             related_ids: HashMap::new(),
             folder_unread: HashMap::new(),

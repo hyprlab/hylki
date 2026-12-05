@@ -283,6 +283,15 @@ pub(super) async fn run_mock(
                     items,
                 });
             }
+            // Settled at once, or the sweep would wait for it forever.
+            MailRequest::SetFlags {
+                path, uids, flag, ..
+            } => emit(WorkerEvent::FlagsSettled {
+                path,
+                uids,
+                flag,
+                ok: true,
+            }),
             // Mutations are no-ops offline; the UI updates optimistically.
             MailRequest::SetSeen { .. }
             | MailRequest::SetFlagged { .. }

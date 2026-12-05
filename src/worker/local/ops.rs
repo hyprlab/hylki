@@ -5,7 +5,7 @@
 use super::LocalWorker;
 use crate::i18n::i18n_f;
 use crate::worker::strip::{cache_rewritten, note_date, strip_refused, without_attachment};
-use crate::worker::{summary_from_raw, WorkerEvent};
+use crate::worker::{summary_from_raw, MailFlag, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     /// Change a message's flags on disk, saying so when the file is gone.
@@ -36,6 +36,30 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 c.set_starred(self.account_id, &path, uid, flagged);
             }
         }
+    }
+
+    /// A chunk of a sweeping read or star change: each file renamed, the
+    /// cache in one transaction for the ones that were.
+    pub(super) fn on_set_flags(&mut self, path: String, uids: Vec<u32>, flag: MailFlag, on: bool) {
+        let letter = match flag {
+            MailFlag::Seen => "S",
+            MailFlag::Flagged => "F",
+        };
+        let (add, remove) = if on { (letter, "") } else { ("", letter) };
+        let done: Vec<u32> = uids
+            .iter()
+            .copied()
+            .filter(|&uid| self.flags(&path, uid, add, remove))
+            .collect();
+        if let Some(c) = self.cache.as_ref() {
+            c.set_flag_many(self.account_id, &path, &done, flag, on);
+        }
+        (self.emit)(WorkerEvent::FlagsSettled {
+            path,
+            uids,
+            flag,
+            ok: true,
+        });
     }
 
     /// Put a tag on a message or take it off. A folder that has given all

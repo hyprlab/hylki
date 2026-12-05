@@ -6,6 +6,25 @@ use crate::config::AccountConfig;
 use crate::models::{Account, Folder, KeywordFinding, MailboxQuota, Message, ThreadSummary};
 use crate::worker::accent_for;
 
+/// A flag a sweeping change ([`MailRequest::SetFlags`]) sets or clears.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub(crate) enum MailFlag {
+    /// `\Seen`: read.
+    Seen,
+    /// `\Flagged`: starred.
+    Flagged,
+}
+
+impl MailFlag {
+    /// The IMAP system flag.
+    pub(crate) fn imap(self) -> &'static str {
+        match self {
+            Self::Seen => "\\Seen",
+            Self::Flagged => "\\Flagged",
+        }
+    }
+}
+
 /// A request from the UI to the worker.
 #[derive(Debug)]
 pub(crate) enum MailRequest {
@@ -76,6 +95,16 @@ pub(crate) enum MailRequest {
     },
     /// Add or remove the `\Seen` flag.
     SetSeen { path: String, uid: u32, seen: bool },
+    /// Set or clear one flag on many messages of a folder at once: one
+    /// chunk of a sweeping change the app hands out a few at a time, so
+    /// the reader's loads and folder syncs go between them. Answered with
+    /// [`WorkerEvent::FlagsSettled`].
+    SetFlags {
+        path: String,
+        uids: Vec<u32>,
+        flag: MailFlag,
+        on: bool,
+    },
     /// Mark every message in a folder as read (`\Seen`).
     MarkAllRead { folder_id: u32, path: String },
     /// Add or remove the `\Flagged` flag.
@@ -596,6 +625,13 @@ pub(crate) enum WorkerEvent {
     SeenSettled {
         path: String,
         uid: u32,
+    },
+    /// A `SetFlags` chunk has been stored, or failed (`ok` false).
+    FlagsSettled {
+        path: String,
+        uids: Vec<u32>,
+        flag: MailFlag,
+        ok: bool,
     },
     /// A message was replied to or forwarded from here, and is marked so
     /// (#454).

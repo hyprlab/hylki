@@ -319,6 +319,8 @@ impl AppModel {
                 // to the copying to On This Computer when that is still going.
                 if !text.is_empty() {
                     self.notifications.emit(NotifyInput::SetStatus(text));
+                } else if !self.sweeps.is_empty() {
+                    self.show_sweep_status();
                 } else if self.bulk_pending == 0 {
                     self.notifications
                         .emit(NotifyInput::SetStatus(self.copy_status()));

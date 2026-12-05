@@ -246,6 +246,23 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                     c.set_starred(account_id, &path, uid, flagged);
                 }
             }
+            // No flags on the server: the cache is all there is to change.
+            MailRequest::SetFlags {
+                path,
+                uids,
+                flag,
+                on,
+            } => {
+                if let Some(c) = cache.as_ref() {
+                    c.set_flag_many(account_id, &path, &uids, flag, on);
+                }
+                emit(WorkerEvent::FlagsSettled {
+                    path,
+                    uids,
+                    flag,
+                    ok: true,
+                });
+            }
             // POP3 has no flags at all: every tag is Hylki's own.
             MailRequest::SetKeyword {
                 path,

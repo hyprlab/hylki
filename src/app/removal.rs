@@ -12,12 +12,13 @@ use crate::models::{FolderKind, Message};
 use crate::ui::message_list::{BulkAction, MessageListInput};
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::notifications::NotifyInput;
-use crate::worker::MailRequest;
+use crate::worker::{MailFlag, MailRequest};
 
 use super::conversation::body_key;
 use super::folders::kind_label;
 use super::model::AppModel;
 use super::msg::AppMsg;
+use super::sweep::SWEEP_FROM;
 use crate::ui::dialog::confirm_destructive;
 
 /// A bulk move per (account, source path): the destination path, the
@@ -249,6 +250,14 @@ impl AppModel {
         let Some(path) = self.folder_path(account_id, folder_id) else {
             return;
         };
+        // A folder with thousands unread is stored in chunks, the newest
+        // first, with the status bar counting; the one STORE of the whole
+        // folder follows them for the mail the cache does not hold.
+        let unread: Vec<u32> = self
+            .message_cache
+            .get(&(account_id, folder_id))
+            .map(|msgs| msgs.iter().filter(|m| m.unread).map(|m| m.uid).collect())
+            .unwrap_or_default();
         // Optimistic in-memory update so the UI reacts instantly.
         self.note_folder_read(account_id, folder_id);
         if let Some(msgs) = self.message_cache.get_mut(&(account_id, folder_id)) {
@@ -262,7 +271,18 @@ impl AppModel {
             }
         }
         self.folder_unread.insert((account_id, folder_id), 0);
-        self.send_to(account_id, MailRequest::MarkAllRead { folder_id, path });
+        if unread.len() >= SWEEP_FROM {
+            self.start_sweep(
+                account_id,
+                path,
+                unread,
+                MailFlag::Seen,
+                true,
+                Some(folder_id),
+            );
+        } else {
+            self.send_to(account_id, MailRequest::MarkAllRead { folder_id, path });
+        }
         // Everything here is read now — the account's new-mail notification
         // included (issue #41).
         crate::desktop::notify::withdraw_mail(account_id);

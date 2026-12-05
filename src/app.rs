@@ -129,6 +129,7 @@ mod sidebar_peek;
 mod smart;
 mod snooze;
 mod split_reply;
+mod sweep;
 mod tags;
 #[cfg(test)]
 mod test_support;

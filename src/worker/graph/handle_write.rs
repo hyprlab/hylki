@@ -18,7 +18,7 @@ use crate::worker::graph::ops::{
 use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{blocking, WorkerEvent};
+use crate::worker::{blocking, MailFlag, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     /// Mark a message read or unread.
@@ -41,6 +41,45 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         )
         .await;
         emit(WorkerEvent::SeenSettled { path, uid });
+    }
+
+    /// A chunk of a sweeping read or star change. Graph takes one PATCH a
+    /// message, so the app hands it small chunks.
+    pub(super) async fn on_set_flags(
+        &mut self,
+        path: String,
+        uids: Vec<u32>,
+        flag: MailFlag,
+        on: bool,
+    ) {
+        let body = match flag {
+            MailFlag::Seen => serde_json::json!({ "isRead": on }),
+            MailFlag::Flagged => {
+                let status = if on { "flagged" } else { "notFlagged" };
+                serde_json::json!({ "flag": { "flagStatus": status } })
+            }
+        };
+        if let Some(c) = self.cache.as_ref() {
+            c.set_flag_many(self.account_id, &path, &uids, flag, on);
+        }
+        let emit = &|ev| name_labels(&self.account, &self.emit, ev);
+        for &uid in &uids {
+            graph_patch_message(
+                &self.account,
+                &mut self.state,
+                &path,
+                uid,
+                body.clone(),
+                emit,
+            )
+            .await;
+        }
+        (self.emit)(WorkerEvent::FlagsSettled {
+            path,
+            uids,
+            flag,
+            ok: true,
+        });
     }
 
     /// Flag a message or clear its flag.

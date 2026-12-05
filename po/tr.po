@@ -1906,6 +1906,36 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Şu zamana kadar ertele"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "{account} hesabına bir ileti kopyalanamadı: {error}"
+msgstr[1] "{account} hesabına {n} ileti kopyalanamadı: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "{n} ileti okundu olarak işaretlendi"
+msgstr[1] "{n} ileti okundu olarak işaretlendi"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "{n} ileti okundu olarak işaretlendi"
+msgstr[1] "{n} ileti okundu olarak işaretlendi"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "{n} ileti gönderiliyor…"
+msgstr[1] "{n} ileti gönderiliyor…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "İletiden Filtre Oluştur…"
+msgstr[1] "İletiden Filtre Oluştur…"
+
 msgid "Could not add the event: {e}"
 msgstr "Etkinlik eklenemedi: {e}"
 
@@ -8987,6 +9017,10 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "İleti gönderildi, ancak Gönderilenler'e kaydedilemedi: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "İleti güncellenemedi: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "İleti güncellenemedi: {e}"
 
 msgid "Could not change the star: {e}"

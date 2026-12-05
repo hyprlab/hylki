@@ -51,7 +51,7 @@ mod test_support;
 mod tls;
 
 pub(crate) use api::{
-    begin_text_search, text_search_is_current, CalendarPart, KeyringRead, MailRequest,
+    begin_text_search, text_search_is_current, CalendarPart, KeyringRead, MailFlag, MailRequest,
     OutgoingMessage, WorkerEvent, TEXT_SEARCH_LIMIT,
 };
 pub(crate) use api::{ServerFound, ServerSearch};

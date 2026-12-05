@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-02 17:41+0100\n"
+"PO-Revision-Date: 2026-12-04 15:59+0100\n"
 "Last-Translator: cartes <cartes341@free.fr>\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -296,9 +296,8 @@ msgstr "Disposition classique"
 msgid "Show Accounts"
 msgstr "Afficher les comptes"
 
-#, fuzzy
 msgid "New Message Button"
-msgstr "Nouveau message"
+msgstr "Bouton Nouveau message"
 
 msgid "Right"
 msgstr "Droite"
@@ -357,13 +356,11 @@ msgstr "Revenir à mes polices et couleurs"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Afficher les polices et couleurs de l’expéditeur"
 
-#, fuzzy
 msgid "Show Plain Text"
-msgstr "Passer en texte brut ?"
+msgstr "Afficher le texte brut"
 
-#, fuzzy
 msgid "Show Formatted Text"
-msgstr "Afficher le texte cité"
+msgstr "Afficher le texte mis en forme"
 
 msgid "Create Event from Selection…"
 msgstr "Créer un événement à partir de la sélection…"
@@ -1233,9 +1230,8 @@ msgstr "Afficher la Boîte d’envoi"
 msgid "it is not an Outlook message"
 msgstr "ce n’est pas un message Outlook"
 
-#, fuzzy
 msgid "it holds no messages"
-msgstr "Modifier ce message"
+msgstr "il ne contient aucun message"
 
 msgid "Save Message"
 msgstr "Enregistrer le message"
@@ -1249,9 +1245,8 @@ msgstr "Ouvrir un fichier de message"
 msgid "Email messages"
 msgstr "Messages électroniques"
 
-#, fuzzy
 msgid "Opening {file}…"
-msgstr "Ouvrir un fichier de message…"
+msgstr "Ouverture de {file}…"
 
 msgid "Could not open {file}: {e}"
 msgstr "Impossible d’ouvrir {file} : {e}"
@@ -1331,7 +1326,7 @@ msgid "Remove every tag"
 msgstr "Supprimer tous les tags"
 
 msgid "Show the plain text or the formatted text"
-msgstr ""
+msgstr "Afficher le texte brut ou le texte mis en forme"
 
 msgid "Print the message you are reading"
 msgstr "Imprimer le message en cours de lecture"
@@ -1424,9 +1419,8 @@ msgstr "Agrandir ou réduire le message"
 msgid "Reset the message zoom"
 msgstr "Réinitialiser le zoom du message"
 
-#, fuzzy
 msgid "Open a message or mbox file"
-msgstr "Ouvrir un fichier de message"
+msgstr "Ouvrir un fichier de message ou mbox"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Rechercher dans la fenêtre des Paramètres, lorsqu’elle est ouverte"
@@ -1645,9 +1639,8 @@ msgstr "Rechercher par expéditeur, objet ou compte"
 msgid "(no subject)"
 msgstr "(sans objet)"
 
-#, fuzzy
 msgid "Could not load the formatted message."
-msgstr "Impossible de charger le modèle."
+msgstr "Impossible de charger le message mis en forme."
 
 msgid "Forwarded message"
 msgstr "Message transféré"
@@ -1903,6 +1896,36 @@ msgstr ""
 
 msgid "Snooze until"
 msgstr "Mettre en veille jusqu’à"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Un message n’a pas pu être copié vers {account} : {error}"
+msgstr[1] "{n} messages n’ont pas pu être copiés vers {account} : {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "{n} message marqué comme lu"
+msgstr[1] "{n} messages marqués comme lus"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "{n} message marqué comme lu"
+msgstr[1] "{n} messages marqués comme lus"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Envoi de {n} message…"
+msgstr[1] "Envoi de {n} messages…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Créer un filtre à partir du message…"
+msgstr[1] "Créer un filtre à partir du message…"
 
 msgid "Could not add the event: {e}"
 msgstr "Impossible d’ajouter l’événement : {e}"
@@ -4053,18 +4076,16 @@ msgstr "Demain"
 msgid "Repeats"
 msgstr "Se répète"
 
-#, fuzzy
 msgid "Loading the calendar list"
-msgstr "Recherche d’agendas…"
+msgstr "Chargement de la liste des agendas"
 
 msgid "Could not read the calendars: {e}"
 msgstr "Impossible de lire les agendas : {e}"
 
-#, fuzzy
 msgid "Loading calendar: {names}"
 msgid_plural "Loading calendars: {names}"
-msgstr[0] "{n} agenda trouvé sur {name}"
-msgstr[1] "{n} agendas trouvés sur {name}"
+msgstr[0] "Chargement de l’agenda : {names}"
+msgstr[1] "Chargement des agendas : {names}"
 
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Impossible d’enregistrer la modification dans {calendar} : {e}"
@@ -6125,25 +6146,22 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Rédiger un message avec un lien de téléchargement"
 msgstr[1] "Rédiger un message avec des liens de téléchargement"
 
-#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
-msgstr[0] "Un nouveau message"
-msgstr[1] "Un nouveau message"
+msgstr[0] "Un message"
+msgstr[1] "{n} messages"
 
-#, fuzzy
 msgid "Copy All To…"
-msgstr "Copier vers…"
+msgstr "Tout copier vers…"
 
-#, fuzzy
 msgid "Search senders and subjects"
-msgstr "Afficher l’expéditeur et l’objet"
+msgstr "Rechercher parmi les expéditeurs et les objets"
 
 msgid "No Results"
 msgstr "Aucun résultat"
 
 msgid "{sender}, {subject}, {date}"
-msgstr ""
+msgstr "{sender}, {subject}, {date}"
 
 msgid "Search folders"
 msgstr "Rechercher des dossiers"
@@ -6383,9 +6401,8 @@ msgstr "moi"
 msgid "Show conversation"
 msgstr "Afficher la conversation"
 
-#, fuzzy
 msgid "Started by {name}"
-msgstr "{name} enregistré"
+msgstr "Lancé par {name}"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
@@ -7629,12 +7646,11 @@ msgstr "Afficher vos propres réponses dans la liste des messages"
 msgid "Off shows the last message that arrived."
 msgstr "Désactivé, affiche le dernier message reçu."
 
-#, fuzzy
 msgid "Show all senders"
-msgstr "Afficher les rappels"
+msgstr "Afficher tous les expéditeurs"
 
 msgid "Off shows only who wrote last."
-msgstr ""
+msgstr "Désactivé, seul l’auteur du dernier message est affiché."
 
 msgid "Confirm conversation deletion"
 msgstr "Confirmer la suppression d’une conversation"
@@ -7793,11 +7809,10 @@ msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr "Le courrier est lu sur cet ordinateur. Rien n’est envoyé ailleurs."
 
 msgid "Always notify about codes"
-msgstr ""
+msgstr "Toujours notifier pour les codes"
 
-#, fuzzy
 msgid "Even with desktop notifications off."
-msgstr "Notifications du bureau"
+msgstr "Même si les notifications du bureau sont désactivées."
 
 msgid "After copying from a notification"
 msgstr "Après la copie depuis une notification"
@@ -7828,7 +7843,7 @@ msgid "Group by date"
 msgstr "Grouper par date"
 
 msgid "Avatars and Tags"
-msgstr ""
+msgstr "Avatars et tags"
 
 msgid "Show sender avatars"
 msgstr "Afficher les avatars des expéditeurs"
@@ -7848,9 +7863,8 @@ msgstr "Teinter les messages avec tag"
 msgid "In the color of its first tag."
 msgstr "Dans la couleur de son premier tag."
 
-#, fuzzy
 msgid "Search and Selection"
-msgstr "Effacer la sélection"
+msgstr "Recherche et sélection"
 
 msgid "Search field position"
 msgstr "Position du champ de recherche"
@@ -7861,7 +7875,6 @@ msgstr "La recherche commence dans"
 msgid "Selection bar position"
 msgstr "Position de la barre de sélection"
 
-#, fuzzy
 msgid "Swipe Actions"
 msgstr "Actions par glissement"
 
@@ -7978,9 +7991,8 @@ msgstr ""
 "Désactivé, seule la section unifiée reste affichée. Basculez avec Ctrl+Maj+A "
 "ou le menu principal."
 
-#, fuzzy
 msgid "Show New Message button"
-msgstr "Afficher le message"
+msgstr "Afficher le bouton Nouveau message"
 
 msgid "Open at startup"
 msgstr "Ouvrir au démarrage"
@@ -8831,6 +8843,10 @@ msgstr "Message envoyé, mais l’enregistrement dans Envoyés a échoué : {e}"
 msgid "Could not update message: {e}"
 msgstr "Impossible de mettre à jour le message : {e}"
 
+#, fuzzy
+msgid "Could not update messages: {e}"
+msgstr "Impossible de mettre à jour le message : {e}"
+
 msgid "Could not change the star: {e}"
 msgstr "Impossible de modifier le favori : {e}"
 
@@ -9550,9 +9566,8 @@ msgstr "Faites glisser les boutons entre les groupes."
 msgid "Always fold the right group into ⋯"
 msgstr "Toujours replier le groupe de droite dans ⋯"
 
-#, fuzzy
 msgid "Composer"
-msgstr "Rédiger"
+msgstr "Rédaction"
 
 msgid "Compose in the main window"
 msgstr "Rédiger dans la fenêtre principale"
@@ -9573,16 +9588,14 @@ msgstr ""
 msgid "Off folds them behind a button."
 msgstr "Désactivé, ils sont repliés derrière un bouton."
 
-#, fuzzy
 msgid "Composer appearance"
-msgstr "Apparence du message"
+msgstr "Apparence de la rédaction"
 
 msgid "Default zoom"
 msgstr "Zoom par défaut"
 
-#, fuzzy
 msgid "Formatting"
-msgstr "Barre d’outils de mise en forme"
+msgstr "Mise en forme"
 
 msgid "Start new messages in"
 msgstr "Démarrer les nouveaux messages en"
@@ -9627,9 +9640,8 @@ msgstr "Entrée démarre un nouveau paragraphe"
 msgid "Shift+Return does the other."
 msgstr "Maj+Entrée fait l’inverse."
 
-#, fuzzy
 msgid "Replies and Signatures"
-msgstr "Supprimer la signature"
+msgstr "Réponses et signatures"
 
 msgid "Reply in the original’s format"
 msgstr "Répondre dans le format de l’original"
@@ -9703,7 +9715,6 @@ msgstr ""
 msgid "Words, separated by commas"
 msgstr "Mots, séparés par des virgules"
 
-#, fuzzy
 msgid "Read Receipts"
 msgstr "Accusés de lecture"
 
@@ -9759,9 +9770,8 @@ msgstr "Position de la barre de recherche"
 msgid "Space shows pictures and PDFs in Sushi"
 msgstr "Espace affiche les images et les PDF dans Sushi"
 
-#, fuzzy
 msgid "Message Header"
-msgstr "Message prêt"
+msgstr "En-tête du message"
 
 msgid "Show account in message header"
 msgstr "Afficher le compte dans l’en-tête du message"
@@ -9784,9 +9794,8 @@ msgstr "Afficher le commutateur Mode clair / sombre"
 msgid "Shown in the message header and the composer."
 msgstr "Affiché dans l’en-tête du message et dans l’éditeur."
 
-#, fuzzy
 msgid "Fonts and Colors"
-msgstr "Revenir à mes polices et couleurs"
+msgstr "Polices et couleurs"
 
 msgid "Message appearance"
 msgstr "Apparence du message"
@@ -9812,13 +9821,11 @@ msgstr ""
 "Ignore les couleurs de l’expéditeur. Les images restent ; les liens "
 "utilisent la couleur d’accentuation."
 
-#, fuzzy
 msgid "Plain Text"
 msgstr "Texte brut"
 
-#, fuzzy
 msgid "Always display in plain text"
-msgstr "Coller comme texte brut"
+msgstr "Toujours afficher en texte brut"
 
 msgid "Plain-text messages in monospace"
 msgstr "Messages en texte brut en monospace"
@@ -10162,28 +10169,12 @@ msgstr "La boîte de réception unifiée en mode clair"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
-#, fuzzy
-#~ msgid ""
-#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
-#~ "the main menu."
-#~ msgstr ""
-#~ "Désactivé, seule la section unifiée reste affichée. Basculez avec "
-#~ "Ctrl+Maj+A ou le menu principal."
-
 #~ msgid "Copying the code…"
 #~ msgstr "Copie du code…"
 
 #~ msgid "The code could not be copied. Select it to copy it by hand."
 #~ msgstr ""
 #~ "Le code n’a pas pu être copié. Sélectionnez-le pour le copier à la main."
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Texte brut"
-
-#, fuzzy
-#~ msgid "Copy every message to a folder"
-#~ msgstr "Déplacer ce message vers un dossier"
 
 #~ msgid ""
 #~ "While it is on, this page decides the layout in place of the other "

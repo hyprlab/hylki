@@ -1942,6 +1942,36 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Posponer hasta"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "No se pudo copiar un mensaje a {account}: {error}"
+msgstr[1] "No se pudieron copiar {n} mensajes a {account}: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "se marcó {n} mensaje como leído"
+msgstr[1] "se marcaron {n} mensajes como leídos"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "se marcó {n} mensaje como leído"
+msgstr[1] "se marcaron {n} mensajes como leídos"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Enviando {n} mensaje…"
+msgstr[1] "Enviando {n} mensajes…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Crear filtro a partir del mensaje…"
+msgstr[1] "Crear filtro a partir del mensaje…"
+
 msgid "Could not add the event: {e}"
 msgstr "No se pudo añadir el evento: {e}"
 
@@ -9097,6 +9127,10 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Mensaje enviado, pero no se pudo guardar en Enviados: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "No se pudo actualizar el mensaje: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "No se pudo actualizar el mensaje: {e}"
 
 msgid "Could not change the star: {e}"

@@ -298,9 +298,8 @@ msgstr "Klassisches Layout"
 msgid "Show Accounts"
 msgstr "Konten anzeigen"
 
-#, fuzzy
 msgid "New Message Button"
-msgstr "Neue Nachricht"
+msgstr "Schaltfläche »Neue Nachricht«"
 
 msgid "Right"
 msgstr "Rechts"
@@ -359,13 +358,11 @@ msgstr "Eigene Schriftarten und Farben verwenden"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Schriftarten und Farben des Absenders anzeigen"
 
-#, fuzzy
 msgid "Show Plain Text"
-msgstr "Zu reinem Text wechseln?"
+msgstr "Nur Text anzeigen"
 
-#, fuzzy
 msgid "Show Formatted Text"
-msgstr "Zitierten Text anzeigen"
+msgstr "Formatierten Text anzeigen"
 
 msgid "Create Event from Selection…"
 msgstr "Termin aus Auswahl erstellen…"
@@ -1239,9 +1236,8 @@ msgstr "Postausgang anzeigen"
 msgid "it is not an Outlook message"
 msgstr "keine Outlook-Nachricht"
 
-#, fuzzy
 msgid "it holds no messages"
-msgstr "Diese Nachricht bearbeiten"
+msgstr "enthält keine Nachrichten"
 
 msgid "Save Message"
 msgstr "Nachricht speichern"
@@ -1255,9 +1251,8 @@ msgstr "Nachrichtdatei öffnen"
 msgid "Email messages"
 msgstr "E-Mails"
 
-#, fuzzy
 msgid "Opening {file}…"
-msgstr "Nachrichtendatei öffnen…"
+msgstr "Öffne {file}…"
 
 msgid "Could not open {file}: {e}"
 msgstr "Datei {file} konnte nicht geöffnet werden: {e}"
@@ -1337,7 +1332,7 @@ msgid "Remove every tag"
 msgstr "Alle Tags entfernen"
 
 msgid "Show the plain text or the formatted text"
-msgstr ""
+msgstr "Zwischen Reintext und formatiertem Text wechseln"
 
 msgid "Print the message you are reading"
 msgstr "Geöffnete Nachricht drucken"
@@ -1428,9 +1423,8 @@ msgstr "Nachrichtenansicht vergrößern oder verkleinern"
 msgid "Reset the message zoom"
 msgstr "Nachrichtenzoom zurücksetzen"
 
-#, fuzzy
 msgid "Open a message or mbox file"
-msgstr "Nachrichtdatei öffnen"
+msgstr "Nachricht oder mbox-Datei öffnen"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Geöffnetes Einstellungsfenster durchsuchen"
@@ -1647,9 +1641,8 @@ msgstr "Suche nach Absender, Betreff oder Konto"
 msgid "(no subject)"
 msgstr "(kein Betreff)"
 
-#, fuzzy
 msgid "Could not load the formatted message."
-msgstr "Fehler beim Laden der Vorlage."
+msgstr "Die formatierte Nachricht konnte nicht geladen werden."
 
 msgid "Forwarded message"
 msgstr "Weitergeleitete Nachricht"
@@ -1908,6 +1901,36 @@ msgstr ""
 
 msgid "Snooze until"
 msgstr "Zurückstellen bis"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
+msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "{n} Nachricht als gelesen markiert"
+msgstr[1] "{n} Nachrichten als gelesen markiert"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "{n} Nachricht als gelesen markiert"
+msgstr[1] "{n} Nachrichten als gelesen markiert"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Sende {n} Nachricht…"
+msgstr[1] "Sende {n} Nachrichten…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Filterregel aus Nachricht erstellen…"
+msgstr[1] "Filterregel aus Nachricht erstellen…"
 
 msgid "Could not add the event: {e}"
 msgstr "Termin konnte nicht erstellt werden: {e}"
@@ -6166,25 +6189,22 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Neue Nachricht mit einem Download-Link beginnen"
 msgstr[1] "Neue Nachricht mit Download-Links beginnen"
 
-#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
-msgstr[0] "Eine neue Nachricht"
-msgstr[1] "Eine neue Nachricht"
+msgstr[0] "Eine Nachricht"
+msgstr[1] "{n} Nachrichten"
 
-#, fuzzy
 msgid "Copy All To…"
-msgstr "Kopieren nach…"
+msgstr "Alle kopieren nach…"
 
-#, fuzzy
 msgid "Search senders and subjects"
-msgstr "Absender und Betreff anzeigen"
+msgstr "Absender und Betreff durchsuchen"
 
 msgid "No Results"
 msgstr "Keine Ergebnisse"
 
 msgid "{sender}, {subject}, {date}"
-msgstr ""
+msgstr "{sender}, {subject}, {date}"
 
 msgid "Search folders"
 msgstr "Ordner durchsuchen"
@@ -6419,9 +6439,8 @@ msgstr "ich"
 msgid "Show conversation"
 msgstr "Unterhaltung anzeigen"
 
-#, fuzzy
 msgid "Started by {name}"
-msgstr "{name} gespeichert"
+msgstr "Erstellt von {name}"
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Ziehen zum Anpassen der Größe, Doppelklick für die Standardbreite"
@@ -7665,12 +7684,11 @@ msgstr "Eigene Antworten in der Nachrichtenliste anzeigen"
 msgid "Off shows the last message that arrived."
 msgstr "Wenn deaktiviert, wird die zuletzt eingegangene Nachricht angezeigt."
 
-#, fuzzy
 msgid "Show all senders"
-msgstr "Erinnerungen anzeigen"
+msgstr "Alle Absender anzeigen"
 
 msgid "Off shows only who wrote last."
-msgstr ""
+msgstr "Ist die Option deaktiviert, wird nur der letzte Absender angezeigt."
 
 msgid "Confirm conversation deletion"
 msgstr "Löschen von Unterhaltungen bestätigen"
@@ -7876,7 +7894,7 @@ msgid "Group by date"
 msgstr "Nach Datum gruppieren"
 
 msgid "Avatars and Tags"
-msgstr ""
+msgstr "Avatare und Tags"
 
 msgid "Show sender avatars"
 msgstr "Absender-Avatare anzeigen"
@@ -7896,9 +7914,8 @@ msgstr "Nachrichten mit Tags einfärben"
 msgid "In the color of its first tag."
 msgstr "Färbung anhand des ersten Tags"
 
-#, fuzzy
 msgid "Search and Selection"
-msgstr "Auswahl aufheben"
+msgstr "Suche und Auswahl"
 
 msgid "Search field position"
 msgstr "Position des Suchfelds"
@@ -7909,7 +7926,6 @@ msgstr "Suche beginnt in"
 msgid "Selection bar position"
 msgstr "Position der Auswahlleiste"
 
-#, fuzzy
 msgid "Swipe Actions"
 msgstr "Wischaktionen"
 
@@ -8028,9 +8044,8 @@ msgstr ""
 "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
 "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das Hauptmenü."
 
-#, fuzzy
 msgid "Show New Message button"
-msgstr "Nachricht anzeigen"
+msgstr "Schaltfläche »Neue Nachricht« anzeigen"
 
 msgid "Open at startup"
 msgstr "Beim Start öffnen"
@@ -8893,6 +8908,10 @@ msgstr ""
 msgid "Could not update message: {e}"
 msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
 
+#, fuzzy
+msgid "Could not update messages: {e}"
+msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
+
 msgid "Could not change the star: {e}"
 msgstr "Markierung konnte nicht geändert werden: {e}"
 
@@ -9612,9 +9631,8 @@ msgstr "Schaltflächen zwischen den Gruppen ziehen."
 msgid "Always fold the right group into ⋯"
 msgstr "Die rechte Gruppe immer zu »⋯« einklappen"
 
-#, fuzzy
 msgid "Composer"
-msgstr "Verfassen"
+msgstr "Nachrichten-Editor"
 
 msgid "Compose in the main window"
 msgstr "Im Hauptfenster verfassen"
@@ -9637,16 +9655,14 @@ msgid "Off folds them behind a button."
 msgstr ""
 "Bei Deaktivierung werden sie hinter einer Schaltfläche zusammengeklappt."
 
-#, fuzzy
 msgid "Composer appearance"
-msgstr "Darstellung der Nachricht"
+msgstr "Erscheinungsbild des Nachrichten-Editors"
 
 msgid "Default zoom"
 msgstr "Standard-Zoom"
 
-#, fuzzy
 msgid "Formatting"
-msgstr "Formatierungsleiste"
+msgstr "Formatierungsoptionen"
 
 msgid "Start new messages in"
 msgstr "Format für neue Nachrichten"
@@ -9692,9 +9708,8 @@ msgstr "Eingabetaste beginnt einen neuen Absatz"
 msgid "Shift+Return does the other."
 msgstr "»Umschalt+Eingabe« löst das Gegenteil aus."
 
-#, fuzzy
 msgid "Replies and Signatures"
-msgstr "Signatur entfernen"
+msgstr "Zitate und Signaturen"
 
 msgid "Reply in the original’s format"
 msgstr "Im ursprünglichen Format antworten"
@@ -9768,7 +9783,6 @@ msgstr ""
 msgid "Words, separated by commas"
 msgstr "Wörter, getrennt durch Kommas"
 
-#, fuzzy
 msgid "Read Receipts"
 msgstr "Lesebestätigungen"
 
@@ -9830,9 +9844,8 @@ msgstr ""
 "Durch Drücken der Leertaste werden Bilder und PDF-Dateien in »Sushi« "
 "angezeigt."
 
-#, fuzzy
 msgid "Message Header"
-msgstr "Nachricht bereit"
+msgstr "Nachrichtenkopfzeilen"
 
 msgid "Show account in message header"
 msgstr "Konto im Nachrichtenkopf anzeigen"
@@ -9855,9 +9868,8 @@ msgstr "Umschalter für Hell-/Dunkelmodus anzeigen"
 msgid "Shown in the message header and the composer."
 msgstr "Anzeige im Nachrichtenkopf und beim Verfassen."
 
-#, fuzzy
 msgid "Fonts and Colors"
-msgstr "Eigene Schriftarten und Farben verwenden"
+msgstr "Schriftarten und Farben"
 
 msgid "Message appearance"
 msgstr "Darstellung der Nachricht"
@@ -9884,13 +9896,11 @@ msgstr ""
 "Ignorieren von Absenderfarben. Bilder bleiben bestehen; Links nutzen die "
 "Akzentfarbe."
 
-#, fuzzy
 msgid "Plain Text"
 msgstr "Nur Text"
 
-#, fuzzy
 msgid "Always display in plain text"
-msgstr "Als reinen Text einfügen"
+msgstr "Immer als Reintext anzeigen"
 
 msgid "Plain-text messages in monospace"
 msgstr "Reinen Text in Festbreitenschrift anzeigen"

@@ -373,6 +373,13 @@ pub(crate) enum MessageListInput {
         slot: (u32, u32, u32),
         read: bool,
     },
+    /// [`SetRead`](Self::SetRead) or [`SetStarred`](Self::SetStarred) for
+    /// many rows at once, in one pass.
+    SetFlagMany {
+        slots: Vec<(u32, u32, u32)>,
+        flag: super::on_flags::RowFlag,
+        on: bool,
+    },
     /// An action on a specific message (forwarded to the app).
     RowAction {
         action: RowAction,

@@ -1974,6 +1974,36 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Αναβολή έως"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+msgstr[1] "Δεν ήταν δυνατή η αντιγραφή {n} μηνυμάτων στο {account}: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "Επισημάνθηκε {n} μήνυμα ως αναγνωσμένο"
+msgstr[1] "Επισημάνθηκαν {n} μηνύματα ως αναγνωσμένα"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "Επισημάνθηκε {n} μήνυμα ως αναγνωσμένο"
+msgstr[1] "Επισημάνθηκαν {n} μηνύματα ως αναγνωσμένα"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Αποστολή {n} μηνύματος…"
+msgstr[1] "Αποστολή {n} μηνυμάτων…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Δημιουργία φίλτρου από μήνυμα…"
+msgstr[1] "Δημιουργία φίλτρου από μήνυμα…"
+
 msgid "Could not add the event: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντος: {e}"
 
@@ -9149,6 +9179,10 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Το μήνυμα στάλθηκε, αλλά η αποθήκευση στα Απεσταλμένα απέτυχε: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "Δεν ήταν δυνατή η ενημέρωση του μηνύματος: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "Δεν ήταν δυνατή η ενημέρωση του μηνύματος: {e}"
 
 msgid "Could not change the star: {e}"

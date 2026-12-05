@@ -1953,6 +1953,41 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Отложить до"
 
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось скопировать {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось скопировать {n} сообщений в «{account}»: {error}"
+
+#, fuzzy
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] "отмечено {n} письмо как прочитанное"
+msgstr[1] "отмечены {n} письма как прочитанные"
+msgstr[2] "отмечено {n} писем как прочитанные"
+
+#, fuzzy
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] "отмечено {n} письмо как прочитанное"
+msgstr[1] "отмечены {n} письма как прочитанные"
+msgstr[2] "отмечено {n} писем как прочитанные"
+
+#, fuzzy
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] "Отправка {n} сообщения…"
+msgstr[1] "Отправка {n} сообщений…"
+msgstr[2] "Отправка {n} сообщений…"
+
+#, fuzzy
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] "Создать фильтр из сообщения…"
+msgstr[1] "Создать фильтр из сообщения…"
+msgstr[2] "Создать фильтр из сообщения…"
+
 msgid "Could not add the event: {e}"
 msgstr "Не удалось добавить событие: {e}"
 
@@ -9114,6 +9149,10 @@ msgstr ""
 "Сообщение отправлено, но сохранить его в «Отправленные» не удалось: {e}"
 
 msgid "Could not update message: {e}"
+msgstr "Не удалось обновить сообщение: {e}"
+
+#, fuzzy
+msgid "Could not update messages: {e}"
 msgstr "Не удалось обновить сообщение: {e}"
 
 msgid "Could not change the star: {e}"

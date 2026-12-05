@@ -111,6 +111,14 @@ impl AppModel {
                 self.schedule_smart_counts(&sender);
             }
 
+            AppMsg::FlagsSettled {
+                account_id,
+                path,
+                uids,
+                flag,
+                ok,
+            } => self.on_flags_settled(account_id, path, uids, flag, ok, &sender),
+
             AppMsg::Answered {
                 account_id,
                 path,

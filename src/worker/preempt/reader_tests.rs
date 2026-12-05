@@ -670,3 +670,30 @@ async fn a_closed_queue_does_not_spin_or_cancel_the_read() {
     .await;
     assert_eq!(result, Some(7));
 }
+
+/// A message clicked while a folder of 20,000 is being marked read waits
+/// for the chunk being stored at most, not for the ones queued behind it:
+/// a sweep's chunk changes flags only.
+#[test]
+fn a_body_overtakes_a_sweeps_chunks() {
+    let chunk = |from: u32| MailRequest::SetFlags {
+        path: "INBOX".into(),
+        uids: (from..from + 500).collect(),
+        flag: crate::worker::MailFlag::Seen,
+        on: true,
+    };
+    let (tx, mut rx) = mpsc::unbounded_channel();
+    tx.send(chunk(500)).unwrap();
+    tx.send(body()).unwrap();
+    let mut backlog = std::collections::VecDeque::new();
+    let first = reorder_reader_loads(chunk(0), &mut rx, &mut backlog);
+    assert!(matches!(first, MailRequest::LoadBody { uid: 42, .. }));
+    assert!(matches!(
+        backlog.pop_front(),
+        Some(MailRequest::SetFlags { ref uids, .. }) if uids[0] == 0
+    ));
+    assert!(matches!(
+        backlog.pop_front(),
+        Some(MailRequest::SetFlags { ref uids, .. }) if uids[0] == 500
+    ));
+}
