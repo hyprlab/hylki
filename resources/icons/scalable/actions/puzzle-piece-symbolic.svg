@@ -1,23 +1,50 @@
-<svg gpa:rendering="symbolic" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:gpa="https://www.gtk.org/grappa" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2000/svg" gpa:version="1" gpa:state-names="outline filled empty" gpa:state="0" width="16" height="16">
-  <metadata>
-    <rdf:RDF>
-      <cc:Work>
-        <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/" />
-        <dc:creator>
-          <cc:Agent>
-            <dc:title>Jakub Steiner</dc:title>
-          </cc:Agent>
-        </dc:creator>
-        <dc:subject>
-          <rdf:Bag>
-            <rdf:li>puzzle piece application-x-appliance</rdf:li>
-          </rdf:Bag>
-        </dc:subject>
-      </cc:Work>
-    </rdf:RDF>
-  </metadata>
-  <path id="fill" visibility="hidden" fill="rgb(0,0,0)" gpa:fill="foreground" fill-rule="nonzero" stroke="none" d="M 7.5 1 C 6.66797 1, 6 1.66797, 6 2.5 L 6 3 L 2 3 C 1.44531 3, 1 3.44531, 1 4 L 1 7 L 1.5 7 C 2.33203 7, 3 7.66797, 3 8.5 C 3 9.33203, 2.33203 10, 1.5 10 L 1 10 L 1 14 C 1 14.5547, 1.44531 15, 2 15 L 6 15 L 6 14.5 C 6 13.668, 6.66797 13, 7.5 13 C 8.33203 13, 9 13.668, 9 14.5 L 9 15 L 12 15 C 12.5547 15, 13 14.5547, 13 14 L 13 10 L 13.5 10 C 14.332 10, 15 9.33203, 15 8.5 C 15 7.66797, 14.332 7, 13.5 7 L 13 7 L 13 4 C 13 3.44531, 12.5547 3, 12 3 L 9 3 L 9 2.5 C 9 1.66797, 8.33203 1, 7.5 1 Z" class="foreground foreground-fill" gpa:states="filled">
-  </path>
-  <path id="outline" fill="none" stroke="rgb(0,0,0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter" d="M 7.5 1 C 6.66797 1, 6 1.66797, 6 2.5 L 6 3 L 2 3 C 1.44531 3, 1 3.44531, 1 4 L 1 7 L 1.5 7 C 2.33203 7, 3 7.66797, 3 8.5 C 3 9.33203, 2.33203 10, 1.5 10 L 1 10 L 1 14 C 1 14.5547, 1.44531 15, 2 15 L 6 15 L 6 14.5 C 6 13.668, 6.66797 13, 7.5 13 C 8.33203 13, 9 13.668, 9 14.5 L 9 15 L 12 15 C 12.5547 15, 13 14.5547, 13 14 L 13 10 L 13.5 10 C 14.332 10, 15 9.33203, 15 8.5 C 15 7.66797, 14.332 7, 13.5 7 L 13 7 L 13 4 C 13 3.44531, 12.5547 3, 12 3 L 9 3 L 9 2.5 C 9 1.66797, 8.33203 1, 7.5 1 Z" class="transparent-fill foreground-stroke" gpa:states="outline" gpa:stroke="foreground" gpa:stroke-minwidth="25%" gpa:stroke-maxwidth="150%" >
-  </path>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: puzzle.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: puzzle (ISC/MIT); 2.25-unit strokes converted to paths. -->
+  <path d="m 12,0.8828125 c -0.908094,0 -1.815625,0.342933 -2.5019531,1.0292969 L 7.8144531,3.59375 C 6.6795623,4.7274964 7.2621525,6.7906922 8.8222656,7.1640625 v -0.00195 C 9.9231172,7.4261833 10.272986,8.6720613 9.4726563,9.4726563 8.6727353,10.272843 7.4293663,9.9217024 7.1640625,8.8222656 v -0.00195 C 6.7895576,7.2615276 4.7270681,6.679991 3.59375,7.8144531 L 1.9121094,9.4980469 c -1.37272783,1.3726571 -1.37272783,3.6312491 0,5.0039061 l 1.5703125,1.570313 c -2.54349792,0.769121 -3.45886764,4.077607 -1.546875,5.990234 1.9121922,1.912827 5.2226812,1.000886 5.9921875,-1.542969 l 1.5703125,1.56836 c 1.3726571,1.372727 3.6312491,1.372727 5.0039061,0 l 1.683594,-1.681641 c 1.134891,-1.133746 0.5523,-3.196942 -1.007813,-3.570313 v 0.002 c -1.100851,-0.264074 -1.45072,-1.509952 -0.65039,-2.310547 0.800329,-0.800595 2.044154,-0.44842 2.308593,0.652344 0.374505,1.558784 2.436995,2.140321 3.570313,1.005859 l 1.681641,-1.683594 c 1.372727,-1.372657 1.372727,-3.631249 0,-5.0039061 L 20.517578,7.9277344 C 23.061076,7.1586131 23.976446,3.850127 22.064453,1.9375 20.152261,0.02467333 16.841772,0.9366137 16.072266,3.4804688 L 14.501953,1.9121094 C 13.815625,1.2257455 12.908094,0.8828125 12,0.8828125 Z m 0,2.234375 c 0.327538,0 0.655702,0.1283449 0.912109,0.3847656 l 1.681641,1.6835938 c 1.133318,1.1344621 3.195808,0.5529255 3.570312,-1.0058594 v -0.00195 c 0.265304,-1.0994368 1.508673,-1.450577 2.308594,-0.6503906 0.80033,0.8005949 0.450461,2.0464729 -0.65039,2.3105468 v -0.00195 C 18.262153,6.2093078 17.679562,8.2725036 18.814453,9.40625 l 1.683594,1.681641 c 0.512841,0.512814 0.512841,1.311404 0,1.824218 l -1.570313,1.56836 c -0.769506,-2.543855 -4.079995,-3.455796 -5.992187,-1.542969 -1.911993,1.912627 -0.996623,5.221113 1.546875,5.990234 l -1.570313,1.570313 c -0.512814,0.512841 -1.311404,0.512841 -1.824218,0 L 9.40625,18.814453 c -1.1337464,-1.134891 -3.1969422,-0.5523 -3.5703125,1.007813 -0.2653038,1.099436 -1.5086728,1.450577 -2.3085937,0.65039 -0.8003295,-0.800595 -0.450461,-2.046473 0.6503906,-2.310547 v 0.002 C 5.7378475,17.790692 6.3204377,15.727496 5.1855469,14.59375 L 3.5019531,12.912109 c -0.5128414,-0.512814 -0.5128414,-1.311404 0,-1.824218 L 5.0722656,9.5195313 C 5.8417719,12.063386 9.1522609,12.975327 11.064453,11.0625 12.976446,9.149873 12.061076,5.8413869 9.5175781,5.0722656 L 11.087891,3.5019531 C 11.344298,3.2455324 11.672462,3.1171875 12,3.1171875 Z" fill="#222222" fill-rule="nonzero" />
 </svg>

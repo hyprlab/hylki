@@ -1,3 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <path fill="#000" d="M1,6 L1.05,6 Q2.068,5 3.5,5 Q5.25,5 6.125,5.875 Q6.205,5.955 6.279,6.043 Q6.385,5.972 6.5,5.905 Q8,5.039 9.5,5.905 Q9.71,6.027 9.891,6.165 Q9.956,6.094 10.025,6.025 Q11.05,5 12.5,5 Q14.25,5 15.125,5.875 Q15.202,5.952 15.271,6.035 Q15.515,6.101 15.707,6.293 Q16,6.586 16,7 Q16,7.238 15.904,7.435 Q16,7.919 16,8.5 Q16,12 12.5,12 Q9.003,12 9,8.506 L9,8.503 Q9,7.926 8.5,7.637 Q8,7.349 7.5,7.637 Q7,7.926 7,8.503 L7,8.506 Q6.997,12 3.5,12 Q0,12 0,8.5 Q0,7.975 0.134,7.506 Q0,7.281 0,7 Q0,6.586 0.293,6.293 Q0.586,6 1,6 Z M5,8.5 Q5,7.75 4.625,7.375 Q4.25,7 3.5,7 Q2.879,7 2.439,7.439 Q2.383,7.496 2.334,7.555 Q2.303,7.601 2.265,7.645 Q2,8.018 2,8.5 Q2,10 3.5,10 Q4.998,10 5,8.503 Z M14,8.5 Q14,8.09 13.888,7.792 Q13.839,7.753 13.793,7.707 Q13.613,7.527 13.544,7.302 Q13.173,7 12.5,7 Q11.879,7 11.439,7.439 Q11,7.879 11,8.5 L11,8.503 Q11.002,10 12.5,10 Q14,10 14,8.5 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: glasses.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: glasses (ISC/MIT); 2.25-unit strokes converted to paths. -->
+  <path d="m 6,9.875 c -2.8171341,0 -5.125,2.307866 -5.125,5.125 0,2.817134 2.3078659,5.125 5.125,5.125 2.8171341,0 5.125,-2.307866 5.125,-5.125 C 11.125,12.182866 8.8171341,9.875 6,9.875 Z m 0,2.25 c 1.6011439,0 2.875,1.273856 2.875,2.875 0,1.601144 -1.2738561,2.875 -2.875,2.875 -1.6011439,0 -2.875,-1.273856 -2.875,-2.875 0,-1.601144 1.2738561,-2.875 2.875,-2.875 z" fill="#222222" fill-rule="nonzero" />
+  <path d="m 18,9.875 c -2.817134,0 -5.125,2.307866 -5.125,5.125 0,2.817134 2.307866,5.125 5.125,5.125 2.817134,0 5.125,-2.307866 5.125,-5.125 0,-2.817134 -2.307866,-5.125 -5.125,-5.125 z m 0,2.25 c 1.601144,0 2.875,1.273856 2.875,2.875 0,1.601144 -1.273856,2.875 -2.875,2.875 -1.601144,0 -2.875,-1.273856 -2.875,-2.875 0,-1.601144 1.273856,-2.875 2.875,-2.875 z" fill="#222222" fill-rule="nonzero" />
+  <path d="m 12,11.875 c -1.712565,0 -3.125,1.412435 -3.125,3.125 A 1.125,1.125 0 0 0 10,16.125 1.125,1.125 0 0 0 11.125,15 c 0,-0.496574 0.378426,-0.875 0.875,-0.875 0.496574,0 0.875,0.378426 0.875,0.875 A 1.125,1.125 0 0 0 14,16.125 1.125,1.125 0 0 0 15.125,15 c 0,-1.712565 -1.412435,-3.125 -3.125,-3.125 z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 8,3.875 C 7.0359375,3.875 6.1715708,4.1134505 5.5,4.6035156 4.8284292,5.0935808 4.3940182,5.7531849 4.0097656,6.4667969 a 1.1251125,1.1251125 0 0 0 -0.048828,0.099609 l -2.5,5.9999998 a 1.125,1.125 0 0 0 0.6054688,1.472657 1.125,1.125 0 0 0 1.4726562,-0.605469 L 6.0058594,7.5117187 C 6.313723,6.9457026 6.5775833,6.6032775 6.8261719,6.421875 7.0796011,6.2369402 7.3640625,6.125 8,6.125 A 1.125,1.125 0 0 0 9.125,5 1.125,1.125 0 0 0 8,3.875 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 16,3.875 A 1.125,1.125 0 0 0 14.875,5 1.125,1.125 0 0 0 16,6.125 c 0.575,0 0.8732,0.1091239 1.148437,0.3046875 0.270321,0.1920696 0.546862,0.5352881 0.845704,1.0839844 l 2.466796,5.9199221 a 1.125,1.125 0 0 0 1.472657,0.605469 1.125,1.125 0 0 0 0.605468,-1.472657 l -2.5,-5.9999998 a 1.1251125,1.1251125 0 0 0 -0.04883,-0.099609 C 19.59538,5.7334954 19.125934,5.0751395 18.451172,4.5957031 17.77641,4.1162667 16.925,3.875 16,3.875 Z" fill="#222222" fill-rule="nonzero" />
 </svg>

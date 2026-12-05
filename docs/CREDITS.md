@@ -213,6 +213,9 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Reports, design and ideas
 
+- [**Anders**](https://github.com/aoedk): Lucide interface icon adaptation
+  and visual testing.
+
 Not every contribution is code.
 
 Thanks to

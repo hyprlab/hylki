@@ -1,6 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <path fill="#000" opacity="0.25" d="M0.765,12 L15.5,12 Q15.707,12 15.854,12.146 Q16,12.293 16,12.5 Q16,12.707 15.854,12.854 Q15.707,13 15.5,13 L0.765,13 Q0.557,13 0.411,12.854 Q0.265,12.707 0.265,12.5 Q0.265,12.293 0.411,12.146 Q0.557,12 0.765,12 Z"/>
-  <path fill="#000" d="M1.212,10.151 L2.336,9 L1.212,7.849 Q1.068,7.701 1.07,7.494 Q1.072,7.287 1.221,7.142 Q1.369,6.998 1.576,7 Q1.783,7.002 1.928,7.151 L3.035,8.284 L4.142,7.151 Q4.287,7.002 4.494,7 Q4.701,6.998 4.849,7.142 Q4.998,7.287 5,7.494 Q5.002,7.701 4.858,7.849 L3.734,9 L4.858,10.151 Q5.002,10.299 5,10.506 Q4.998,10.713 4.849,10.858 Q4.701,11.002 4.494,11 Q4.287,10.998 4.142,10.849 L3.035,9.716 L1.928,10.849 Q1.783,10.998 1.576,11 Q1.369,11.002 1.221,10.858 Q1.072,10.713 1.07,10.506 Q1.068,10.299 1.212,10.151 Z"/>
-  <path fill="#000" d="M2.421,4.499 Q3.507,1.593 6.515,1.593 Q9.18,1.593 10.195,4.842 Q11.515,4.555 12.586,5.079 Q13.538,5.544 13.868,6.53 Q14.178,6.348 14.527,6.192 Q14.905,6.023 15.292,6.171 Q15.679,6.318 15.848,6.696 Q16.017,7.075 15.869,7.462 Q15.722,7.849 15.343,8.018 Q14.33,8.471 13.856,9.262 Q13.697,9.985 13.401,10.822 L13.401,10.822 Q13.263,11.212 12.889,11.391 Q12.515,11.569 12.125,11.431 Q11.804,11.318 11.618,11.032 Q11.433,10.746 11.461,10.406 Q11.553,9.305 12.002,8.439 Q12.242,7.137 11.708,6.875 Q11.254,6.654 10.616,6.786 Q10.744,7.69 10.791,8.752 Q10.913,11.49 10.15,13.428 Q9.137,16 7,16 Q5.316,16 4.422,15.16 Q3.41,14.208 3.41,12.18 Q3.41,9.174 6.831,6.575 Q7.617,5.978 8.344,5.575 Q7.771,3.593 6.515,3.593 Q4.894,3.593 4.294,5.199 Q4.149,5.587 3.772,5.759 Q3.395,5.931 3.007,5.786 Q2.619,5.641 2.447,5.264 Q2.276,4.887 2.421,4.499 Z M8.714,7.686 Q8.39,7.902 8.041,8.168 Q5.41,10.167 5.41,12.18 Q5.41,13.212 5.921,13.659 Q6.311,14 7,14 Q7.775,14 8.289,12.695 Q8.896,11.153 8.793,8.841 Q8.766,8.228 8.714,7.686 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: signature.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
 
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: signature (ISC/MIT); 2.25-unit strokes converted to paths. -->
+  <path d="M 12.824219,0.96289063 C 11.70392,1.1767733 10.680349,1.8988431 10.177734,3.0488281 9.812914,3.8841645 9.6453005,4.9586796 9.3886719,6.3320312 9.1320433,7.7053829 8.8396139,9.3027322 8.4589844,10.800781 8.4274769,10.924786 8.3746937,10.994718 8.3417969,11.117188 7.4272851,10.986411 6.4912136,10.881543 5.5078125,10.875 a 1.1251125,1.1251125 0 0 0 -0.00781,0 c -1.1145831,0 -2.0939486,0.457498 -2.7167969,1.158203 C 2.1603548,12.733908 1.875,13.625 1.875,14.5 c 0,0.875 0.2853548,1.766092 0.9082031,2.466797 C 3.4060514,17.667502 4.3854169,18.125 5.5,18.125 c 1.5481976,0 2.7180929,-1.082043 3.4746094,-2.345703 0.3495327,-0.583848 0.5126037,-1.359783 0.7695312,-2.044922 0.4200684,0.118217 0.9038604,0.204031 1.2480474,0.353516 0.677055,0.294053 1.181498,0.644012 1.478515,0.972656 C 12.76772,15.389191 12.875,15.657782 12.875,16 c 0,1.16028 0.96472,2.125 2.125,2.125 h 2 c 0.914462,0 1.564415,-0.668289 1.859375,-1.490234 l 1.404297,1.214843 a 1.125,1.125 0 0 0 1.585937,-0.113281 1.125,1.125 0 0 0 -0.113281,-1.585937 l -2.15625,-1.869141 0.03711,0.03516 C 19.130032,13.854497 18.39456,13.76825 17.849609,14.005859 17.304659,14.243468 16.868058,14.840427 16.875,15.511719 V 15.875 h -1.775391 c -0.03477,-0.880191 -0.394651,-1.699794 -0.958984,-2.324219 -0.592202,-0.655262 -1.367633,-1.141319 -2.251953,-1.52539 -0.403647,-0.175309 -0.904644,-0.256587 -1.353516,-0.390625 0.02666,-0.101312 0.07963,-0.179537 0.105469,-0.28125 0.40687,-1.6013264 0.703988,-3.2428051 0.958984,-4.6074223 0.254997,-1.3646171 0.521993,-2.5277582 0.638672,-2.7949218 0.401939,-0.9196372 1.516055,-1.1326462 2.228516,-0.4257813 0.712461,0.706865 0.508236,1.8212907 -0.408203,2.2304688 a 1.125,1.125 0 0 0 -0.56836,1.4863281 1.125,1.125 0 0 0 1.486329,0.5683594 C 17.268534,6.7872113 17.834578,3.6955813 16.052734,1.9277344 15.161813,1.0438109 13.944517,0.74900791 12.824219,0.96289063 Z M 5.4980469,13.125 c 0.7138252,0.005 1.3680273,0.101815 2.0332031,0.179688 -0.1727548,0.41659 -0.2976838,0.999991 -0.4882813,1.318359 C 6.4903602,15.546106 6.0283024,15.875 5.5,15.875 4.9479172,15.875 4.6772815,15.707498 4.4667969,15.470703 4.2563122,15.233908 4.125,14.875 4.125,14.5 c 0,-0.375 0.1313122,-0.733908 0.3417969,-0.970703 0.2101396,-0.236407 0.4809897,-0.403751 1.03125,-0.404297 z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 3,19.875 A 1.125,1.125 0 0 0 1.875,21 1.125,1.125 0 0 0 3,22.125 H 21 A 1.125,1.125 0 0 0 22.125,21 1.125,1.125 0 0 0 21,19.875 Z" fill="#222222" fill-rule="nonzero" />
+</svg>

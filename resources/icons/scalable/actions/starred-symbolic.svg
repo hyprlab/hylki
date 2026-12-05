@@ -1,4 +1,51 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
-    <path d="m 8 0 c -0.429688 0 -0.8125 0.273438 -0.949219 0.683594 l -1.449219 4.339844 l -4.589843 -0.015626 c -0.980469 -0.003906 -1.382813 1.257813 -0.582031 1.820313 l 3.625 2.554687 l -1.5 4.285157 c -0.316407 0.902343 0.6875 1.691406 1.492187 1.171875 l 4.003906 -2.59375 l 3.894531 2.585937 c 0.800782 0.53125 1.816407 -0.257812 1.5 -1.160156 l -1.503906 -4.289063 l 3.644532 -2.578124 c 0.789062 -0.5625 0.394531 -1.808594 -0.574219 -1.8125 l -4.660157 -0.015626 l -1.402343 -4.285156 c -0.132813 -0.410156 -0.515625 -0.68749975 -0.949219 -0.691406 z m 0 0" fill="#2e3436"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: star.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: star; ISC/MIT, see Lucide licence notice; 2.25 grid stroke converted to paths. -->
+  <path d="m 12,0.92382813 c -0.597693,0 -1.194552,0.29144637 -1.482422,0.87304687 a 1.1251125,1.1251125 0 0 0 -0.002,0 L 8.2070313,6.4765625 C 8.0615175,6.7714731 7.7824853,6.9743019 7.4570312,7.0214844 L 2.296875,7.7753906 c -1.2915611,0.182618 -1.85620645,1.92193 -0.9179688,2.8281254 l 3.7324219,3.634765 c 0.2359888,0.229584 0.3429336,0.558339 0.2871094,0.882813 l -0.8808594,5.134765 c -1.2e-4,6.85e-4 1.191e-4,0.0013 0,0.002 v 0.002 c -0.221366,1.281925 1.2536314,2.353295 2.4042969,1.74414 l 4.615234,-2.425781 c 0.290943,-0.152953 0.634839,-0.152953 0.925782,0 l 4.613281,2.425781 c 1.152319,0.613511 2.633288,-0.464431 2.40625,-1.75 l -0.88086,-5.134765 c -0.05566,-0.324318 0.05127,-0.65138 0.28711,-0.88086 L 22.625,10.599609 C 23.554951,9.6928917 22.993683,7.9650821 21.708984,7.7773437 h -0.002 L 16.542969,7.0214844 C 16.217869,6.9740123 15.94025,6.7712201 15.794922,6.4765625 a 1.1251125,1.1251125 0 0 0 -0.002,0 L 13.484375,1.796875 a 1.1251125,1.1251125 0 0 0 -0.002,0 C 13.194552,1.2152745 12.597693,0.92382812 12,0.92382813 Z m 0,2.94921877 1.775391,3.5996093 c 0.471862,0.9555728 1.386801,1.621394 2.441406,1.7753907 l 3.974609,0.5820312 -2.873047,2.7968749 C 16.554351,13.371641 16.204281,14.448366 16.384766,15.5 l 0.677734,3.953125 -3.552734,-1.867188 c -0.944247,-0.496404 -2.075285,-0.496404 -3.019532,0 L 6.9375,19.453125 7.6152344,15.501953 C 7.7964049,14.448914 7.44556,13.370087 6.6796875,12.625 L 3.8085938,9.828125 7.78125,9.2480469 C 8.8374933,9.0949187 9.7523524,8.4297725 10.224609,7.4726562 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" fill="#222222" />
 </svg>

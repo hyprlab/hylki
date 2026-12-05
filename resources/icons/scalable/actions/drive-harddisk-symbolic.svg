@@ -1,4 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
-    <path d="m 4 0 c -1.644531 0 -3 1.355469 -3 3 v 10 c 0 1.644531 1.355469 3 3 3 h 8 c 1.644531 0 3 -1.355469 3 -3 v -10 c 0 -1.644531 -1.355469 -3 -3 -3 z m 0 2 h 8 c 0.570312 0 1 0.429688 1 1 v 9 c 0 0.570312 -0.429688 1 -1 1 h -8 c -0.554688 0 -1 -0.445312 -1 -1 v -9 c 0 -0.554688 0.445312 -1 1 -1 z m 4 1 c -2.210938 0 -4 1.789062 -4 4 v 4 h 4 c 2.5 0 4 -1.789062 4 -4 s -1.789062 -4 -4 -4 z m 0 2 c 1.105469 0 2 0.894531 2 2 s -0.894531 2 -2 2 s -2 -0.894531 -2 -2 s 0.894531 -2 2 -2 z m 0 0" fill="#2e3436"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: hard-drive.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: hard-drive (ISC/MIT); 2.25-unit strokes converted to paths. -->
+  <path d="M 10,14.875 A 1.125,1.125 0 0 0 8.875,16 1.125,1.125 0 0 0 10,17.125 h 0.0098 a 1.125,1.125 0 0 0 1.125,-1.125 1.125,1.125 0 0 0 -1.125,-1.125 z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 7.2402344,2.875 C 6.0567813,2.875628 4.9699959,3.5495564 4.4433594,4.609375 v -0.00391 L 1.2070312,11.072266 C 0.98924998,11.506791 0.87503255,11.98661 0.875,12.472656 V 18 c 0,1.712565 1.4124354,3.125 3.125,3.125 h 16 c 1.712565,0 3.125,-1.412435 3.125,-3.125 v -5.527344 c -3.3e-5,-0.486046 -0.11425,-0.965865 -0.332031,-1.40039 L 19.556641,4.6054687 v 0.00391 C 19.030004,3.5495564 17.943219,2.875628 16.759766,2.875 Z m 0,2.25 h 9.5195316 c 0.334434,1.775e-4 0.634379,0.1868314 0.783203,0.4863281 a 1.1251125,1.1251125 0 0 0 0.002,0.00195 l 3.236328,6.4667968 a 1.1251125,1.1251125 0 0 0 0.002,0.002 c 0.061,0.121703 0.09179,0.254492 0.0918,0.390625 V 18 c 0,0.496574 -0.378426,0.875 -0.875,0.875 H 4 C 3.5034256,18.875 3.125,18.496574 3.125,18 v -5.527344 c 9.1e-6,-0.136133 0.0308,-0.268922 0.091797,-0.390625 a 1.1251125,1.1251125 0 0 0 0.00195,-0.002 L 6.4550781,5.6132812 a 1.1251125,1.1251125 0 0 0 0.00195,-0.00195 C 6.6058547,5.3118314 6.9057995,5.1251775 7.2402344,5.125 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="m 2.0546875,10.888672 a 1.125,1.125 0 0 0 -1.125,1.125 1.125,1.125 0 0 0 1.125,1.125 H 21.945312 a 1.125,1.125 0 0 0 1.125,-1.125 1.125,1.125 0 0 0 -1.125,-1.125 z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 6,14.875 A 1.125,1.125 0 0 0 4.875,16 1.125,1.125 0 0 0 6,17.125 h 0.00977 a 1.125,1.125 0 0 0 1.125,-1.125 1.125,1.125 0 0 0 -1.125,-1.125 z" fill="#222222" fill-rule="nonzero" />
 </svg>

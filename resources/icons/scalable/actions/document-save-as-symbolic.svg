@@ -1,4 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
-    <path d="m 4.5 0 c -0.277344 0 -0.5 0.222656 -0.5 0.5 v 1 c 0 0.277344 0.222656 0.5 0.5 0.5 h 1 c 0.277344 0 0.5 -0.222656 0.5 -0.5 v -1 c 0 -0.277344 -0.222656 -0.5 -0.5 -0.5 z m 3 0 c -0.277344 0 -0.5 0.222656 -0.5 0.5 v 1 c 0 0.277344 0.222656 0.5 0.5 0.5 h 1 c 0.277344 0 0.5 -0.222656 0.5 -0.5 v -1 c 0 -0.277344 -0.222656 -0.5 -0.5 -0.5 z m 3 0 c -0.277344 0 -0.5 0.222656 -0.5 0.5 v 1 c 0 0.277344 0.222656 0.5 0.5 0.5 h 1 c 0.277344 0 0.5 -0.222656 0.5 -0.5 v -1 c 0 -0.277344 -0.222656 -0.5 -0.5 -0.5 z m -3.5 3 v 6.585938 l -1.292969 -1.292969 c -0.1875 -0.1875 -0.441406 -0.292969 -0.707031 -0.292969 s -0.519531 0.105469 -0.707031 0.292969 c -0.390625 0.390625 -0.390625 1.023437 0 1.414062 l 3 3 c 0.390625 0.390625 1.023437 0.390625 1.414062 0 l 3 -3 c 0.390625 -0.390625 0.390625 -1.023437 0 -1.414062 s -1.023437 -0.390625 -1.414062 0 l -1.292969 1.292969 v -6.585938 z m -6 11 v 2 h 14 v -2 z m 0 0" fill="#2e3436"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: save-pen.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: save-pen (ISC/MIT); 2.25-unit strokes converted to paths. -->
+  <path d="m 8,11.875 c -1.1602799,0 -2.125,0.96472 -2.125,2.125 v 7 A 1.125,1.125 0 0 0 7,22.125 1.125,1.125 0 0 0 8.125,21 v -6.875 h 5.205078 a 1.125,1.125 0 0 0 1.125,-1.125 1.125,1.125 0 0 0 -1.125,-1.125 z" fill="#222222" fill-rule="nonzero" />
+  <path d="m 20.035156,11.841797 c -0.841767,-0.04952 -1.757491,0.284835 -2.457031,0.984375 l -4.009766,4.011719 c -0.371455,0.371251 -0.643808,0.829864 -0.791015,1.333984 a 1.1251125,1.1251125 0 0 0 0,0.002 l -0.837891,2.869141 c -0.342455,1.17413 0.841495,2.358079 2.015625,2.015625 l 2.869141,-0.837891 a 1.1251125,1.1251125 0 0 0 0.002,0 c 0.50325,-0.146953 0.961118,-0.41859 1.332031,-0.789062 l 0.002,-0.002 4.011719,-4.007812 c 0.69954,-0.69954 1.033891,-1.615264 0.984375,-2.457031 -0.04952,-0.841768 -0.432098,-1.586396 -0.984375,-2.138672 -0.552277,-0.552277 -1.294951,-0.934859 -2.136719,-0.984375 z m -0.132812,2.246094 c 0.222149,0.01307 0.480964,0.131354 0.679687,0.330078 0.198724,0.198723 0.315058,0.455585 0.328125,0.677734 0.01307,0.222149 -0.02633,0.432583 -0.328125,0.734375 l -4.013672,4.009766 c -0.103992,0.104049 -0.231836,0.179468 -0.373047,0.220703 l -1.77539,0.517578 0.517578,-1.775391 c 0.04124,-0.14121 0.116654,-0.269054 0.220703,-0.373047 l 4.009766,-4.011718 c 0.301792,-0.301793 0.512226,-0.343146 0.734375,-0.330078 z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 7,1.875 A 1.125,1.125 0 0 0 5.875,3 v 4 c 0,1.1602799 0.9647201,2.125 2.125,2.125 h 7 A 1.125,1.125 0 0 0 16.125,8 1.125,1.125 0 0 0 15,6.875 H 8.125 V 3 A 1.125,1.125 0 0 0 7,1.875 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 5,1.875 C 3.2874354,1.875 1.875,3.2874354 1.875,5 v 14 c 0,1.712565 1.4124354,3.125 3.125,3.125 H 9 A 1.125,1.125 0 0 0 10.125,21 1.125,1.125 0 0 0 9,19.875 H 5 C 4.5034256,19.875 4.125,19.496574 4.125,19 V 5 C 4.125,4.5034256 4.5034256,4.125 5,4.125 h 10.183594 c 0.231219,0.00329 0.451435,0.096556 0.613281,0.2617187 a 1.1251125,1.1251125 0 0 0 0.0078,0.00781 l 3.800781,3.8007813 a 1.1251125,1.1251125 0 0 0 0.0078,0.00781 C 19.778444,8.3649714 19.871707,8.5851871 19.875,8.8164063 V 9.0996094 A 1.125,1.125 0 0 0 21,10.224609 1.125,1.125 0 0 0 22.125,9.0996094 V 8.8007813 a 1.1251125,1.1251125 0 0 0 0,-0.017578 C 22.113287,7.9608544 21.77595,7.1759969 21.189453,6.5996094 L 17.404297,2.8125 l -0.0039,-0.00195 C 16.824003,2.2240501 16.039146,1.8867133 15.216797,1.875 a 1.1251125,1.1251125 0 0 0 -0.01758,0 z" fill="#222222" fill-rule="nonzero" />
 </svg>

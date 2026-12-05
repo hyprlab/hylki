@@ -1,4 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
-    <path d="m 7.40625 1 c -0.613281 0.007812 -1.234375 0.089844 -1.847656 0.253906 c -3.273438 0.878906 -5.558594 3.855469 -5.558594 7.246094 s 2.285156 6.367188 5.558594 7.242188 c 3.273437 0.878906 6.742187 -0.558594 8.4375 -3.492188 c 0.277344 -0.480469 0.109375 -1.089844 -0.367188 -1.367188 c -0.476562 -0.273437 -1.089844 -0.109374 -1.367187 0.367188 c -1.246094 2.160156 -3.777344 3.207031 -6.1875 2.5625 c -2.40625 -0.644531 -4.074219 -2.820312 -4.074219 -5.3125 c 0 -2.496094 1.667969 -4.667969 4.074219 -5.3125 c 2.410156 -0.644531 4.941406 0.402344 6.1875 2.5625 c 0.058593 0.085938 0.125 0.164062 0.203125 0.226562 l -0.019532 0.015626 l -0.007812 0.007812 h -1.4375 c -0.550781 0 -1 0.449219 -1 1 c 0 0 0 1 1 1 h 5 v -5 s 0.003906 -1 -1 -1 c -0.550781 0 -1 0.449219 -1 1 v 1.6875 l -0.015625 0.011719 l -0.011719 0.011719 c -1.277344 -2.179688 -3.53125 -3.519532 -5.953125 -3.691407 c -0.203125 -0.015625 -0.40625 -0.019531 -0.613281 -0.019531 z m 0 0" fill="#2e3436"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: refresh-cw.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: refresh-cw; ISC/MIT, see Lucide licence notice; 2.25 grid stroke converted to paths. -->
+  <path d="M 12,1.875 C 6.4214421,1.875 1.875,6.4214421 1.875,12 A 1.125,1.125 0 0 0 3,13.125 1.125,1.125 0 0 0 4.125,12 c 0,-4.3612339 3.5103797,-7.8728533 7.871094,-7.875 2.226113,0.00837 4.362376,0.8765707 5.96289,2.4238281 l 2.246094,2.2460938 a 1.125,1.125 0 0 0 1.589844,0 1.125,1.125 0 0 0 0,-1.5898438 L 19.535156,4.9453125 a 1.1251125,1.1251125 0 0 0 -0.01367,-0.013672 C 17.50406,2.9813455 14.809889,1.8855558 12.003906,1.875 A 1.1251125,1.1251125 0 0 0 12,1.875 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 21,1.875 A 1.125,1.125 0 0 0 19.875,3 V 6.875 H 16 A 1.125,1.125 0 0 0 14.875,8 1.125,1.125 0 0 0 16,9.125 h 5 A 1.1251125,1.1251125 0 0 0 22.125,8 V 3 A 1.125,1.125 0 0 0 21,1.875 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 21,10.875 A 1.125,1.125 0 0 0 19.875,12 c 0,4.361234 -3.51038,7.872853 -7.871094,7.875 -2.2261131,-0.0084 -4.3623764,-0.876571 -5.9628904,-2.423828 L 3.7949219,15.205078 a 1.125,1.125 0 0 0 -1.5898438,0 1.125,1.125 0 0 0 0,1.589844 l 2.2597656,2.259765 a 1.1251125,1.1251125 0 0 0 0.013672,0.01367 c 2.0174242,1.950295 4.7115953,3.046085 7.5175784,3.056641 a 1.1251125,1.1251125 0 0 0 0.0039,0 c 5.578558,0 10.125,-4.546442 10.125,-10.125 A 1.125,1.125 0 0 0 21,10.875 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 3,14.875 A 1.1251125,1.1251125 0 0 0 1.875,16 v 5 A 1.125,1.125 0 0 0 3,22.125 1.125,1.125 0 0 0 4.125,21 V 17.125 H 8 A 1.125,1.125 0 0 0 9.125,16 1.125,1.125 0 0 0 8,14.875 Z" fill="#222222" fill-rule="nonzero" />
 </svg>

@@ -1,4 +1,51 @@
-<?xml version="1.0"?>
-<svg xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:gpa="https://www.gtk.org/grappa" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="16" height="16" gpa:version="1" gpa:state="0" gpa:state-names="outline empty"><path id="path0" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" d="M 14.4896545 10.6758623 L 8 15 L 1.51724136 10.6689663 M 1 16 L 1 12 C 1 10.8954296, 1.89543045 10, 3 10 L 13 10 C 14.1045694 10, 15 10.8954296, 15 12 L 15 16" class="transparent-fill foreground-stroke" gpa:stroke-width="0.5 2 3" gpa:stroke="foreground" gpa:fill="none" gpa:states="outline">
-    </path><path id="path2" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M 5 4 L 8 1 L 11 4 M 8 7 L 8 1" class="transparent-fill foreground-stroke" gpa:stroke-width="0.5 2 3" gpa:stroke="foreground" gpa:fill="none" gpa:states="outline">
-    </path><metadata><rdf:RDF><cc:Work><cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"/><dc:subject><rdf:Bag><rdf:li>mail-send arrow up envelope online push adw-mail-send</rdf:li></rdf:Bag></dc:subject><dc:creator><cc:Agent><dc:title>Jakub Steiner</dc:title></cc:Agent></dc:creator></cc:Work></rdf:RDF></metadata></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: send.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: send; ISC/MIT, see Lucide licence notice; 2.25 grid stroke converted to paths. -->
+  <path d="m 20.451172,1.9394531 c -0.401024,-0.089961 -0.837366,-0.069465 -1.25,0.095703 a 1.1251125,1.1251125 0 0 0 -0.0098,0.00391 l -16.9999997,7 a 1.1251125,1.1251125 0 0 0 -0.00195,0.00195 C 0.61272329,9.693444 0.48180461,12.042168 1.9765625,12.865234 a 1.1251125,1.1251125 0 0 0 0.1582031,0.07227 l 5.7109375,2.080078 a 1.1251125,1.1251125 0 0 0 0.00195,0 c 0.524097,0.189678 0.9353219,0.600903 1.1250001,1.125 a 1.1251125,1.1251125 0 0 0 0,0.002 l 2.0292967,5.580078 a 1.1251125,1.1251125 0 0 0 0.002,0.0059 c 0.316706,0.856182 1.153134,1.369598 1.949219,1.386718 0.796085,0.01712 1.650685,-0.460958 2.003906,-1.302734 a 1.1251125,1.1251125 0 0 0 0.0039,-0.0059 L 21.960937,4.8085937 a 1.1251125,1.1251125 0 0 0 0.0039,-0.00977 C 22.295179,3.9735596 22.045232,3.0569512 21.494141,2.5058594 21.218595,2.2303135 20.852196,2.0294143 20.451172,1.9394531 Z M 19.759766,4.2402344 13.003906,20.646484 11.087891,15.376953 C 10.671601,14.22671 9.7652537,13.319084 8.6152344,12.902344 h -0.00195 l -5.2480469,-1.91211 z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 19.904297,2.5039063 8.5449219,13.865234 a 1.125,1.125 0 0 0 0,1.589844 1.125,1.125 0 0 0 1.5898441,0 L 21.496094,4.0957031 a 1.125,1.125 0 0 0 0,-1.5917968 1.125,1.125 0 0 0 -1.591797,0 z" fill="#222222" fill-rule="nonzero" />
+</svg>

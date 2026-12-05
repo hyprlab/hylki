@@ -1,7 +1,51 @@
-<?xml version="1.0"?>
-<svg xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:gpa="https://www.gtk.org/grappa" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="16" height="16" gpa:version="1" gpa:state="0" gpa:state-names="outline empty"><style type="text/css">
-    .not-initial-state {
-      display: none;
-    }
-  </style><path d="M 10.9981413 10 L 12.9981413 12 L 14.9981413 10 M 12.9981413 12 L 12.9981413 8 C 12.9981413 5.28436613, 11.1741562 2.90730286, 8.55105495 2.20444489 C 5.9279542 1.50158751, 3.15980577 2.64819217, 1.80198896 5 C 0.444171309 7.35180807, 0.835256875 10.3223982, 2.75549936 12.2426414" id="path4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0,0,0)" fill="none" class="foreground-stroke transparent-fill" gpa:stroke="foreground" gpa:states="outline">
-    </path><metadata><rdf:RDF><cc:Work><cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"/><dc:subject><rdf:Bag><rdf:li>object-rotate-right clockwise</rdf:li></rdf:Bag></dc:subject><dc:creator><cc:Agent><dc:title>Jakub Steiner</dc:title></cc:Agent></dc:creator></cc:Work></rdf:RDF></metadata></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+  <!--
+Lucide source: rotate-cw.svg at 2f44fd7ca3943a86f73de4416ab316c8261eb232
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <!-- Lucide: rotate-cw (ISC/MIT); 2.25-unit strokes converted to paths. -->
+  <path d="M 12,1.875 C 7.5372913,1.875 4.1004971,4.6142459 2.6464844,8.125 1.1924716,11.635754 1.6865173,16.002924 4.8417969,19.158203 7.9970765,22.313483 12.364246,22.807528 15.875,21.353516 19.385754,19.899503 22.125,16.462709 22.125,12 A 1.125,1.125 0 0 0 21,10.875 1.125,1.125 0 0 0 19.875,12 c 0,3.555993 -2.107611,6.134912 -4.861328,7.275391 -2.753717,1.140478 -6.0679202,0.80708 -8.5820314,-1.707032 C 3.9175295,15.054248 3.5841309,11.740045 4.7246094,8.9863281 5.8650879,6.2326111 8.4440074,4.125 12,4.125 c 2.222381,0 4.355367,0.8823046 5.960937,2.4257812 l 2.244141,2.2441407 a 1.125,1.125 0 0 0 1.589844,0 1.125,1.125 0 0 0 0,-1.5898438 L 19.535156,4.9453125 a 1.1251125,1.1251125 0 0 0 -0.01563,-0.015625 C 17.505102,2.9931642 14.817619,1.875 12,1.875 Z" fill="#222222" fill-rule="nonzero" />
+  <path d="M 21,1.875 A 1.125,1.125 0 0 0 19.875,3 V 6.875 H 16 A 1.125,1.125 0 0 0 14.875,8 1.125,1.125 0 0 0 16,9.125 h 5 A 1.1251125,1.1251125 0 0 0 22.125,8 V 3 A 1.125,1.125 0 0 0 21,1.875 Z" fill="#222222" fill-rule="nonzero" />
+</svg>
