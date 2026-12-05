@@ -27,7 +27,7 @@
 
 ---
 
-Hylki is an email client for the Linux desktop made to fit in with GNOME. It
+Hylki is an email client for the Linux desktop built for GNOME. It
 sends no telemetry or analytics. It is free software built to be
 both feature rich and beautiful ([the manifesto](docs/MANIFESTO.md)).
 
