@@ -44,6 +44,12 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetTrashJunkUnread(on) => {
+                if pref!(self.trash_junk_unread = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
             PrefOutput::SetRailDots(on) => {
                 if pref!(self.rail_dots = on) {
                     self.rebuild_sidebar();

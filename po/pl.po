@@ -8723,6 +8723,10 @@ msgstr "Wyświetl w wiadomości"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Wyszukaj katalogi"
+
 msgid "Highlight only new unread mail"
 msgstr ""
 

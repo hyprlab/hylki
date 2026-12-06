@@ -427,6 +427,10 @@ pub(crate) struct PrivacyFile {
     /// by default.
     #[serde(default)]
     pub(crate) message_totals: bool,
+    /// Unread chips on Trash and Junk. Off by default: mail there is being
+    /// thrown away, and its count is noise.
+    #[serde(default)]
+    pub(crate) trash_junk_unread: bool,
     /// The sidebar's New Message button (#750). Off, the + in the message
     /// list header stands in for it all the time.
     #[serde(default = "default_on")]
@@ -908,6 +912,7 @@ impl Default for PrivacyFile {
             rail_dots: true,
             seen_counts: false,
             message_totals: false,
+            trash_junk_unread: false,
             compose_button: true,
             rail_fold: RailFold::default(),
             app_theme: AppTheme::default(),

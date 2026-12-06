@@ -7936,6 +7936,10 @@ msgstr "Vis samlet antal meddelelser"
 msgid "Beside each folder's unread count."
 msgstr "Ved siden af antallet af ulæste i hver mappe."
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Denne konto (undtagen papirkurv og spam)"
+
 msgid "Highlight only new unread mail"
 msgstr "Fremhæv kun ny ulæst mail"
 

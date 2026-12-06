@@ -8263,6 +8263,10 @@ msgstr "Mostra messaggio"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Tutto tranne Cestino e Posta indesiderata"
+
 msgid "Highlight only new unread mail"
 msgstr "Evidenzia solo la nuova posta non letta"
 

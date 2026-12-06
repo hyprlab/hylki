@@ -8093,6 +8093,10 @@ msgstr "Afficher le total des messages"
 msgid "Beside each folder's unread count."
 msgstr "À côté du nombre de messages non lus de chaque dossier."
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Ce compte (sauf Corbeille et Indésirables)"
+
 msgid "Highlight only new unread mail"
 msgstr "Mettre en évidence uniquement les nouveaux messages non lus"
 

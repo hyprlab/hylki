@@ -8390,6 +8390,10 @@ msgstr "Показать сообщение"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Эта учётная запись (кроме «Корзины» и «Спама»)"
+
 msgid "Highlight only new unread mail"
 msgstr "Выделять только новые непрочитанные письма"
 

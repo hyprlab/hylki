@@ -8597,6 +8597,10 @@ msgstr "Megjelenítés az üzenetben"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Keresés a mappákban"
+
 msgid "Highlight only new unread mail"
 msgstr ""
 

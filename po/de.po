@@ -8149,6 +8149,10 @@ msgstr "Gesamtzahl der Nachrichten anzeigen"
 msgid "Beside each folder's unread count."
 msgstr "Neben der Anzahl ungelesener Nachrichten jedes Ordners."
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Dieses Konto (außer Papierkorb und Spam)"
+
 msgid "Highlight only new unread mail"
 msgstr "Nur neue, ungelesene Nachrichten hervorheben"
 

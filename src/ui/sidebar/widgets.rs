@@ -417,6 +417,8 @@ pub(super) struct FolderRow {
 /// Build one folder row. `depth` indents sub-folders to mirror the server's
 /// hierarchy (0 = top level; only meaningful for custom folders). `totals`
 /// adds how many messages the folder holds beside its unread chip (#720).
+/// `counted` is false for a folder that wears no unread chip
+/// (see `Sidebar::counts_unread`).
 #[allow(clippy::too_many_arguments)]
 pub(super) fn build_folder_row(
     folder: &Folder,
@@ -427,6 +429,7 @@ pub(super) fn build_folder_row(
     glyph: FolderGlyph,
     h: &FolderHierarchy,
     totals: bool,
+    counted: bool,
 ) -> FolderRow {
     let row = gtk::ListBoxRow::new();
     let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
@@ -486,9 +489,8 @@ pub(super) fn build_folder_row(
         _ => img.clone().upcast(),
     };
 
-    // Sent wears no unread chip: what you sent is not new mail. `None` keeps
-    // it off the in-place update lists too.
-    let counted = folder.kind != FolderKind::Sent;
+    // A folder with no chip gets `None`, which keeps it off the in-place
+    // update lists too.
     let unread = if counted { folder.unread } else { 0 };
     let mut total = None;
     let badge = if collapsed {

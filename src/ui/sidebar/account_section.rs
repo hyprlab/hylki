@@ -413,6 +413,7 @@ impl Sidebar {
                 icon,
                 &section.hierarchy,
                 self.message_totals,
+                self.counts_unread(folder.kind),
             );
             if has_children {
                 if let Some(lead) = &lead {
@@ -516,6 +517,7 @@ impl Sidebar {
                     filter_icon(section, folder),
                     &section.hierarchy,
                     self.message_totals,
+                    self.counts_unread(folder.kind),
                 );
                 if inert {
                     row.set_selectable(false);

@@ -7806,6 +7806,10 @@ msgstr "显示邮件"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "此账户（垃圾箱和垃圾邮件除外）"
+
 msgid "Highlight only new unread mail"
 msgstr "仅高亮新的未读邮件"
 

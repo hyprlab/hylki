@@ -7471,6 +7471,9 @@ msgstr ""
 msgid "Beside each folder's unread count."
 msgstr ""
 
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
 msgid "Highlight only new unread mail"
 msgstr ""
 

@@ -190,6 +190,7 @@ pub(crate) struct PrefInit {
     pub(crate) rail_dots: bool,
     pub(crate) seen_counts: bool,
     pub(crate) message_totals: bool,
+    pub(crate) trash_junk_unread: bool,
     pub(crate) compose_button: bool,
     pub(crate) rail_fold: crate::config::RailFold,
     /// The reader header's buttons, per side and in order.
@@ -609,6 +610,7 @@ pub(crate) enum PrefOutput {
     SetRailDots(bool),
     SetSeenCounts(bool),
     SetMessageTotals(bool),
+    SetTrashJunkUnread(bool),
     SetReaderToolbar(ReaderToolbar),
     SetToolbarFoldRight(bool),
     SetFocusMode(crate::config::FocusMode),

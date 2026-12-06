@@ -41,6 +41,13 @@
   moved into is indexed again the next time it is opened: it showed only its
   newest 200 until Hylki was restarted.
 
+- **Changed: Trash and Junk have no unread count in the sidebar.** Mail
+  there is on its way out, so, like Sent, they wear no chip, in an account's
+  folders, Favorites or the unified Trash and Junk rows.
+  **Settings → Sidebar → Show unread counts on Trash and Junk** brings the
+  chips back. See
+  [Unread counts on Trash and Junk](docs/DOCUMENTATION.md#unread-counts-on-trash-and-junk).
+
 - **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
   dialogs for changing or deleting a repeating event.
 

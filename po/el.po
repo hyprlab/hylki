@@ -8404,6 +8404,10 @@ msgstr "Εμφάνιση στο μήνυμα"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Όλοι οι φάκελοι (εκτός από Κάδο και Ανεπιθύμητα)"
+
 msgid "Highlight only new unread mail"
 msgstr "Επισήμανση μόνο νέας μη αναγνωσμένης αλληλογραφίας"
 

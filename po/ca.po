@@ -8416,6 +8416,10 @@ msgstr "Mostra al missatge"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Totes les carpetes (menys la paperera i la brossa)"
+
 msgid "Highlight only new unread mail"
 msgstr "Ressalta només el correu no llegit nou"
 

@@ -8258,6 +8258,10 @@ msgstr "İletiyi Göster"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Bu Hesap (Çöp Kutusu ve Gereksiz Posta Hariç)"
+
 msgid "Highlight only new unread mail"
 msgstr "Yalnızca yeni okunmamış postaları vurgula"
 

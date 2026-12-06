@@ -98,6 +98,7 @@ remember_rail = true
 rail_dots = true
 seen_counts = false
 message_totals = false
+trash_junk_unread = false
 compose_button = true
 app_theme = "system"
 text_scale = 100

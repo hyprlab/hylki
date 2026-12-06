@@ -8361,6 +8361,11 @@ msgstr "Mostrar en el mensaje"
 msgid "Beside each folder's unread count."
 msgstr ""
 
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+"Conceder acceso a toda la cuenta (excepto Papelera y Correo no deseado)"
+
 msgid "Highlight only new unread mail"
 msgstr "Resaltar solo el correo nuevo sin leer"
 

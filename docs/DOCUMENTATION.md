@@ -3060,6 +3060,15 @@ sums. Opened again, each row shows its own count. With **Highlight only new
 unread mail** on, the sum is in the accent color while any folder in it has
 new mail.
 
+### Unread counts on Trash and Junk
+
+Trash and Junk wear no unread count in the sidebar, as Sent wears none: mail
+there is on its way out. That holds for an account's own rows, Favorites and
+the unified Trash and Junk rows. **Settings → Sidebar → Show unread counts on
+Trash and Junk** gives them their chips back. It is off by default, and
+stored as `trash_junk_unread` in `privacy.toml`. Neither folder ever counts
+toward the tray icon, the app icon or a folded row, whatever the setting.
+
 ### Message totals
 
 **Settings → Sidebar → Show message totals** puts how many messages each

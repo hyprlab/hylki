@@ -25,6 +25,7 @@ impl Sidebar {
             account_click_folds,
             rail_dots,
             message_totals,
+            trash_junk_unread,
             compose_button,
             rail_fold,
             unified_unread,
@@ -68,6 +69,7 @@ impl Sidebar {
         self.account_click_folds = account_click_folds;
         self.rail_dots = rail_dots;
         self.message_totals = message_totals;
+        self.trash_junk_unread = trash_junk_unread;
         self.compose_button = compose_button;
         // "Fold up expanded items" is a view of the rail, not a
         // change to what is saved: the rebuild below draws the
