@@ -229,6 +229,17 @@ pub(crate) fn show(
         });
     });
     crate::ui::context_menu::popup(&pop);
+    // Left to itself, the popover focuses its first focusable widget, the
+    // title, and GTK selects all of a selectable label when it takes the
+    // focus: the title looked open for typing (#761). Edit takes the focus
+    // instead, and the selection the title was given on the way goes.
+    match edit.ancestor(adw::Dialog::static_type()).and_downcast::<adw::Dialog>() {
+        Some(sheet) => sheet.set_focus(Some(&edit)),
+        None => {
+            edit.grab_focus();
+        }
+    }
+    title.select_region(0, 0);
     pop
 }
 
