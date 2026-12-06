@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
+  dialogs for changing or deleting a repeating event.
+
 ## 2.0.0 — 2026-12-04
 
 Everything from 1.51.0-beta.1 to 2.0.0-beta.5. A major release because the
