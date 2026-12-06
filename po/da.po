@@ -2335,6 +2335,16 @@ msgstr "Signeret med nøglen {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importér afsenderens offentlige nøgle for at bekræfte signaturen."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "ingen OpenPGP-nøgle til {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Nøglen findes ikke længere i din nøglering."
+
 msgid "Labeled"
 msgstr "Mærket"
 
@@ -8505,9 +8515,6 @@ msgstr "Kladden er ikke en OpenPGP-meddelelse."
 
 msgid "The draft could not be decrypted."
 msgstr "Kladden kunne ikke dekrypteres."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "ingen OpenPGP-nøgle til {addr}"
 
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"

@@ -2409,6 +2409,16 @@ msgstr "Gesigneerd met sleutel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importeer de openbare sleutel van de afzender om deze te verifiëren."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "geen OpenPGP-sleutel voor {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Die sleutel zit niet meer in je sleutelhanger."
+
 msgid "Labeled"
 msgstr "Gelabeld"
 
@@ -8868,9 +8878,6 @@ msgstr "Het concept is geen OpenPGP-bericht."
 
 msgid "The draft could not be decrypted."
 msgstr "Het concept kon niet worden gedecodeerd."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "geen OpenPGP-sleutel voor {addr}"
 
 #, fuzzy
 msgid ""

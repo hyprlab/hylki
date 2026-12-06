@@ -2460,6 +2460,16 @@ msgstr "Υπογεγραμμένο με το κλειδί {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Εισαγάγετε το δημόσιο κλειδί του αποστολέα για να το επαληθεύσετε."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "δεν υπάρχει κλειδί OpenPGP για τη διεύθυνση {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Αυτό το κλειδί δεν βρίσκεται πλέον στην κλειδοθήκη σας."
+
 msgid "Labeled"
 msgstr "Με ετικέτα"
 
@@ -9008,9 +9018,6 @@ msgstr "δεν είναι μήνυμα Outlook"
 #, fuzzy
 msgid "The draft could not be decrypted."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
-
-msgid "no OpenPGP key for {addr}"
-msgstr "δεν υπάρχει κλειδί OpenPGP για τη διεύθυνση {addr}"
 
 #, fuzzy
 msgid ""

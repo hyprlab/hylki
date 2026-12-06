@@ -1,17 +1,22 @@
 //! Key management (#133, second slice): what the settings page and the
 //! reader's popover need, all of it gpg on the user's own keyring.
 
+use super::v6::{self, Store};
 use super::{run, Gpg, Run};
 use crate::i18n::i18n;
 
-/// A key id or fingerprint in readable groups: the last sixteen hex digits,
-/// four at a time.
+/// A key id or fingerprint in readable groups: its key id, four hex digits
+/// at a time. A v4 key id is a fingerprint's last sixteen digits, a v6 one
+/// (RFC 9580, sixty-four digits) its first sixteen.
 pub(crate) fn key_display(id: &str) -> String {
     let hex: String = id
         .chars()
         .filter(|c| c.is_ascii_hexdigit())
         .collect::<String>()
         .to_ascii_uppercase();
+    if hex.len() == 64 {
+        return groups_of_four(&hex[..16]);
+    }
     let tail: String = hex
         .chars()
         .rev()
@@ -104,6 +109,36 @@ pub(crate) struct KeyInfo {
 }
 
 impl KeyInfo {
+    /// A key from the certificate store for keys gpg cannot hold (#759),
+    /// which is never one of the user's own.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn from_store(
+        fingerprint: String,
+        key_id: String,
+        uids: Vec<String>,
+        vouched_uids: Vec<String>,
+        unchecked_uids: Vec<String>,
+        (can_encrypt, can_sign): (bool, bool),
+        created: i64,
+        expires: Option<i64>,
+        validity: KeyValidity,
+    ) -> KeyInfo {
+        KeyInfo {
+            fingerprint,
+            key_id,
+            uids,
+            vouched_uids,
+            unchecked_uids,
+            secret: false,
+            can_encrypt,
+            can_sign,
+            created,
+            expires,
+            validity,
+            disabled: false,
+        }
+    }
+
     pub(crate) fn primary_uid(&self) -> &str {
         self.uids.first().map(String::as_str).unwrap_or("")
     }
@@ -192,7 +227,8 @@ impl KeyInfo {
     }
 }
 
-/// The keys in the keyring: the user's own (`secret`) or everyone's.
+/// The keys in the keyring: the user's own (`secret`) or everyone's, those
+/// gpg cannot hold (#759) included.
 pub(crate) fn list_keys(gpg: &Gpg, secret: bool) -> Vec<KeyInfo> {
     let list = if secret {
         "--list-secret-keys"
@@ -210,7 +246,11 @@ pub(crate) fn list_keys(gpg: &Gpg, secret: bool) -> Vec<KeyInfo> {
         b"",
         None,
     );
-    parse_colons(&String::from_utf8_lossy(&out.stdout), secret)
+    let mut keys = parse_colons(&String::from_utf8_lossy(&out.stdout), secret);
+    if !secret {
+        keys.extend(Store::of(gpg).map(|s| s.keys()).unwrap_or_default());
+    }
+    keys
 }
 
 /// Read `--with-colons` output (`doc/DETAILS`): a `pub`/`sec` record opens
@@ -334,6 +374,11 @@ pub(crate) fn key_by_fingerprint(gpg: &Gpg, fpr: &str) -> Option<KeyInfo> {
 /// does. Listed by itself rather than through [`list_keys`], since it runs for
 /// every signed message opened.
 pub(super) fn signing_key(gpg: &Gpg, fpr: &str) -> Option<KeyInfo> {
+    let from_store = || Store::of(gpg).and_then(|s| s.key(fpr));
+    // A v6 fingerprint is sixty-four digits, which gpg has never heard of.
+    if fpr.len() == 64 {
+        return from_store();
+    }
     let out = run(
         gpg,
         &[
@@ -350,6 +395,7 @@ pub(super) fn signing_key(gpg: &Gpg, fpr: &str) -> Option<KeyInfo> {
     parse_colons(&String::from_utf8_lossy(&out.stdout), false)
         .into_iter()
         .next()
+        .or_else(from_store)
 }
 
 /// What an import did.
@@ -393,7 +439,7 @@ pub(super) fn import_summary(out: &Run) -> ImportSummary {
 
 /// Import keys (armoured or binary) into the keyring.
 pub(crate) fn import_keys(gpg: &Gpg, bytes: &[u8]) -> Result<ImportSummary, String> {
-    let out = run(gpg, &["--import"], bytes, None);
+    let out = import_run(gpg, bytes, None);
     let s = import_summary(&out);
     if s.fingerprints.is_empty() {
         return Err(out
@@ -403,8 +449,63 @@ pub(crate) fn import_keys(gpg: &Gpg, bytes: &[u8]) -> Result<ImportSummary, Stri
     Ok(s)
 }
 
+/// An import as gpg reports it: keys gpg can hold go to gpg, the others
+/// (#759) to the certificate store beside it, each reported in an
+/// `IMPORT_OK` line of the kind gpg writes. With `only_addr`, a key keeps
+/// only its self-signatures and the user ids for that address, as gpg's
+/// `import-clean` and `keep-uid` filter leave one.
+pub(super) fn import_run(gpg: &Gpg, keydata: &[u8], only_addr: Option<&str>) -> Run {
+    let split = v6::split(keydata);
+    let mut out = match &split.gpg {
+        Some(bytes) => match only_addr {
+            Some(addr) => {
+                let filter = format!("keep-uid=mbox = {}", addr.trim().to_ascii_lowercase());
+                run(
+                    gpg,
+                    &[
+                        "--import-options",
+                        "import-clean",
+                        "--import-filter",
+                        &filter,
+                        "--import",
+                    ],
+                    bytes,
+                    None,
+                )
+            }
+            None => run(gpg, &["--import"], bytes, None),
+        },
+        None => Run::default(),
+    };
+    if split.sequoia.is_empty() {
+        return out;
+    }
+    let Some(store) = Store::of(gpg) else {
+        return out;
+    };
+    for cert in split.sequoia {
+        let cert = match only_addr {
+            Some(addr) => match v6::clean(cert, addr) {
+                Some(c) => c,
+                None => continue,
+            },
+            None => cert,
+        };
+        match store.insert(cert) {
+            Ok((fpr, changed)) => out
+                .status_lines
+                .push(format!("IMPORT_OK {} {fpr}", u8::from(changed))),
+            Err(e) => out.detail = Some(e),
+        }
+    }
+    out
+}
+
 /// A key's public half, armoured, for sending to someone.
 pub(crate) fn export_public(gpg: &Gpg, fpr: &str) -> Result<Vec<u8>, String> {
+    if let Some(cert) = Store::of(gpg).and_then(|s| s.find(fpr)) {
+        return v6::armored(&cert);
+    }
     let out = run(gpg, &["--armor", "--export", fpr], b"", None);
     if out.stdout.is_empty() {
         return Err(out.detail.unwrap_or_else(|| i18n("Nothing to export.")));
@@ -507,6 +608,10 @@ pub(crate) fn fetch_key(
 /// with an imported key would change nothing. Signing with it is the user
 /// saying it is theirs, so it gets that trust first.
 pub(crate) fn trust_key(gpg: &Gpg, fpr: &str, signer: Option<&str>) -> Result<(), String> {
+    // gpg cannot sign a key it cannot hold (#759); Hylki notes the check.
+    if let Some(store) = Store::of(gpg).filter(|s| s.holds(fpr)) {
+        return store.check(fpr);
+    }
     let own = list_keys(gpg, true).into_iter().find(|k| {
         k.usable() && k.can_sign && signer.is_none_or(|s| k.fingerprint.eq_ignore_ascii_case(s))
     });
@@ -535,6 +640,9 @@ pub(crate) fn trust_key(gpg: &Gpg, fpr: &str, signer: Option<&str>) -> Result<()
 /// Remove a key from the keyring; the secret half too when it is the
 /// user's own.
 pub(crate) fn delete_key(gpg: &Gpg, fpr: &str, secret: bool) -> Result<(), String> {
+    if let Some(store) = Store::of(gpg).filter(|s| s.holds(fpr)) {
+        return store.remove(fpr);
+    }
     let cmd = if secret {
         "--delete-secret-and-public-key"
     } else {

@@ -2399,6 +2399,16 @@ msgstr "Firmato con la chiave {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importa la chiave pubblica del mittente per verificarla."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "nessuna chiave OpenPGP per {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Quella chiave non è più nel portachiavi."
+
 msgid "Labeled"
 msgstr "Etichettati"
 
@@ -8845,9 +8855,6 @@ msgstr "La bozza non è un messaggio OpenPGP."
 
 msgid "The draft could not be decrypted."
 msgstr "Non è stato possibile decrittografare la bozza."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "nessuna chiave OpenPGP per {addr}"
 
 #, fuzzy
 msgid ""

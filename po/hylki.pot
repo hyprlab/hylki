@@ -2199,6 +2199,15 @@ msgstr ""
 msgid "Import the sender’s public key to verify it."
 msgstr ""
 
+msgid "no OpenPGP key for {addr}"
+msgstr ""
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "That key is not in your keyring."
+msgstr ""
+
 msgid "Labeled"
 msgstr ""
 
@@ -8016,9 +8025,6 @@ msgid "The draft is not an OpenPGP message."
 msgstr ""
 
 msgid "The draft could not be decrypted."
-msgstr ""
-
-msgid "no OpenPGP key for {addr}"
 msgstr ""
 
 msgid ""

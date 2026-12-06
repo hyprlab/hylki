@@ -67,6 +67,11 @@ pub(crate) fn encrypt(
     hidden: &[Recipient],
     local_user: Option<&str>,
 ) -> Result<Vec<u8>, String> {
+    // A recipient with a key gpg cannot hold (#759): gpg signs, Sequoia
+    // encrypts.
+    if let Some(sealed) = super::v6::encrypt(gpg, data, recipients, hidden, local_user) {
+        return sealed;
+    }
     let mut files = KeyFiles::default();
     let mut args: Vec<String> = vec![
         "--armor".into(),

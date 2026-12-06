@@ -2408,6 +2408,16 @@ msgstr "Assinada com a chave {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importe a chave pública do remetente para verificá-la."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "não existe uma chave OpenPGP para {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Essa chave não está mais no seu chaveiro."
+
 msgid "Labeled"
 msgstr "Classificada"
 
@@ -8881,9 +8891,6 @@ msgstr "O rascunho não é uma mensagem OpenPGP."
 
 msgid "The draft could not be decrypted."
 msgstr "Não foi possível descriptografar o rascunho."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "não existe uma chave OpenPGP para {addr}"
 
 #, fuzzy
 msgid ""

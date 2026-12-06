@@ -2472,6 +2472,16 @@ msgstr "Signat amb la clau {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importa la clau pública del remitent per verificar-ho."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "no hi ha cap clau OpenPGP per a {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Aquesta clau ja no és al teu anell de claus."
+
 msgid "Labeled"
 msgstr "Etiquetat"
 
@@ -9014,9 +9024,6 @@ msgstr "no és un missatge de l'Outlook"
 #, fuzzy
 msgid "The draft could not be decrypted."
 msgstr "No s'ha pogut obrir el fitxer"
-
-msgid "no OpenPGP key for {addr}"
-msgstr "no hi ha cap clau OpenPGP per a {addr}"
 
 #, fuzzy
 msgid ""

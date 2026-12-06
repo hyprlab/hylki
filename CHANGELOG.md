@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **New: OpenPGP v6 keys** (#759). GnuPG does not read keys made to RFC 9580,
+  so Hylki reads them with Sequoia and leaves every other key to GnuPG.
+  Signatures made with a v6 key are checked in signed, clear-signed and
+  encrypted mail (gpg decrypts, and stops at a v6 signature, so the signed
+  message inside is taken from `gpg --unwrap`). Mail to a v6 key is signed by
+  gpg and encrypted by Sequoia, to the user's own key as well, in a format
+  gpg still reads. The keys are kept in the certificate store `sq` and
+  `gpg-sq` share (`~/.local/share/pgp.cert.d`, or beside a gpg home that is
+  not the default), and Trust on one is recorded in `checked-keys.toml` in
+  Hylki's data folder. Found keys (Autocrypt, WKD, keyservers) go into a store
+  beside Hylki's keyring of found keys, with the user ids for their address
+  only. The user's own keys stay in GnuPG. Building now needs libclang, for
+  Sequoia's OpenSSL bindings. See
+  [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
+
 - **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
   dialogs for changing or deleting a repeating event.
 

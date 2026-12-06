@@ -2425,6 +2425,16 @@ msgstr "Firmado con la clave {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importa la clave pública del remitente para verificarla."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "no hay ninguna clave OpenPGP para {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Esa clave ya no está en tu llavero."
+
 msgid "Labeled"
 msgstr "Etiquetado"
 
@@ -8959,9 +8969,6 @@ msgstr "no es un mensaje de Outlook"
 #, fuzzy
 msgid "The draft could not be decrypted."
 msgstr "No se pudo abrir el archivo"
-
-msgid "no OpenPGP key for {addr}"
-msgstr "no hay ninguna clave OpenPGP para {addr}"
 
 #, fuzzy
 msgid ""

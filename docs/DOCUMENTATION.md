@@ -2248,6 +2248,29 @@ needs it, and the message opens with Encrypt on. This works for IMAP, JMAP and
 Microsoft 365 accounts. Without a key of your own for the From address, the
 draft is saved readable, as it was before.
 
+**OpenPGP v6 keys**
+
+GnuPG does not read keys made to the current OpenPGP standard (RFC 9580, "v6
+keys"), which Sequoia-based programs such as `sq` and some mail clients make.
+Hylki reads them itself, with the Sequoia library, and leaves every other key
+to GnuPG:
+
+- A v6 key you import, fetch or receive by Autocrypt goes into the shared
+  certificate store that `sq` and `gpg-sq` use (`~/.local/share/pgp.cert.d`,
+  or `$PGP_CERT_D`), not into `~/.gnupg`. Keys Hylki finds by itself go into a
+  store beside its own keyring of found keys. The keys are listed under
+  *Settings → OpenPGP* with the others.
+- Signatures made with a v6 key are checked, in signed mail, in clear-signed
+  text and inside encrypted mail.
+- Mail to someone with a v6 key is signed by gpg as usual and encrypted by
+  Hylki, to their key and yours, so your Sent copy still opens with GnuPG.
+- **Trust…** on a v6 key records the check in Hylki's data folder
+  (`checked-keys.toml`), since gpg cannot sign a key it cannot read. As with
+  other keys, the check covers the addresses the key has at the time.
+
+Your own key stays in GnuPG, so Hylki cannot make a v6 key for you or use one
+to decrypt and sign. Importing a v6 secret key keeps its public half only.
+
 **Reading the result**
 
 Beside a sender's name, a lock means the message was encrypted and a shield

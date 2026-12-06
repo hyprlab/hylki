@@ -2396,6 +2396,16 @@ msgstr "{id} anahtarıyla imzalandı."
 msgid "Import the sender’s public key to verify it."
 msgstr "Doğrulamak için gönderenin açık anahtarını içe aktarın."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "{addr} için OpenPGP anahtarı yok"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Bu anahtar artık anahtarlığınızda bulunmuyor."
+
 msgid "Labeled"
 msgstr "Etiketlenmiş"
 
@@ -8844,9 +8854,6 @@ msgstr "Taslak bir OpenPGP iletisi değil."
 
 msgid "The draft could not be decrypted."
 msgstr "Taslağın şifresi çözülemedi."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "{addr} için OpenPGP anahtarı yok"
 
 #, fuzzy
 msgid ""

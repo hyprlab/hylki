@@ -2393,6 +2393,16 @@ msgstr "Signiert mit dem Schlüssel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Öffentlichen Schlüssel des Absenders zur Überprüfung importieren."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "kein OpenPGP-Schlüssel für {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Dieser Schlüssel befindet sich nicht mehr im Schlüsselring."
+
 msgid "Labeled"
 msgstr "Labeled"
 
@@ -8728,9 +8738,6 @@ msgstr "Bei dem Entwurf handelt es sich nicht um eine OpenPGP-Nachricht."
 
 msgid "The draft could not be decrypted."
 msgstr "Der Entwurf konnte nicht entschlüsselt werden."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "kein OpenPGP-Schlüssel für {addr}"
 
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"

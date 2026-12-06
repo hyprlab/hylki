@@ -2447,6 +2447,16 @@ msgstr "Подписано ключом {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Импортируйте открытый ключ отправителя, чтобы проверить подпись."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "нет ключа OpenPGP для {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Этого ключа больше нет в вашей связке ключей."
+
 msgid "Labeled"
 msgstr "С меткой"
 
@@ -8978,9 +8988,6 @@ msgstr "Этот черновик не является сообщением Ope
 
 msgid "The draft could not be decrypted."
 msgstr "Не удалось расшифровать черновик."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "нет ключа OpenPGP для {addr}"
 
 #, fuzzy
 msgid ""

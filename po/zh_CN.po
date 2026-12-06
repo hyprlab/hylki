@@ -2250,6 +2250,16 @@ msgstr "已使用密钥 {id} 签名。"
 msgid "Import the sender’s public key to verify it."
 msgstr "导入发件人的公钥以进行验证。"
 
+msgid "no OpenPGP key for {addr}"
+msgstr "{addr} 没有 OpenPGP 密钥"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "该密钥已不在你的密钥环中。"
+
 msgid "Labeled"
 msgstr "已加标签"
 
@@ -8384,9 +8394,6 @@ msgstr "该草稿不是 OpenPGP 邮件。"
 
 msgid "The draft could not be decrypted."
 msgstr "无法解密该草稿。"
-
-msgid "no OpenPGP key for {addr}"
-msgstr "{addr} 没有 OpenPGP 密钥"
 
 #, fuzzy
 msgid ""

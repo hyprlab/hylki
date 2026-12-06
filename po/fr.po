@@ -2385,6 +2385,16 @@ msgstr "Signé avec la clé {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importez la clé publique de l’expéditeur pour la vérifier."
 
+msgid "no OpenPGP key for {addr}"
+msgstr "aucune clé OpenPGP pour {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Cette clé ne se trouve plus dans votre trousseau de clés."
+
 msgid "Labeled"
 msgstr "Étiqueté"
 
@@ -8667,9 +8677,6 @@ msgstr "Le brouillon n’est pas un message OpenPGP."
 
 msgid "The draft could not be decrypted."
 msgstr "Le brouillon n’a pas pu être déchiffré."
-
-msgid "no OpenPGP key for {addr}"
-msgstr "aucune clé OpenPGP pour {addr}"
 
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
