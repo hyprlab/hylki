@@ -26,6 +26,14 @@ pub(super) struct StateFile {
     /// launch starts there instead of failing its way down the ladder.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     fetch_modes: std::collections::BTreeMap<String, String>,
+    /// When each account's server last rejected the list-preview items, in
+    /// seconds since the epoch, by email. A rejection is believed for
+    /// [`PREVIEW_RECHECK_SECS`] and then tried again: one that came from a
+    /// single odd message, or a server since fixed, otherwise cost the
+    /// account its previews for good. A "no-previews" mode with no time
+    /// here is from before this was kept, and is tried again too.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    previews_rejected_at: std::collections::BTreeMap<String, i64>,
     /// Expanded attachment-drawer height in px (the dragged split).
     #[serde(default = "default_drawer_height")]
     drawer_height: i32,
@@ -462,13 +470,32 @@ pub(crate) fn load_drawer_state() -> DrawerState {
 
 /// The remembered summary-fetch mode for an account (#226), as
 /// (use ENVELOPE, preview items rejected). The default when nothing is known.
+/// A rejection older than [`PREVIEW_RECHECK_SECS`] is not reported, so the
+/// next launch asks for previews again.
 pub(crate) fn load_fetch_mode(email: &str) -> (bool, bool) {
-    fetch_mode_from_name(
-        load_state()
-            .fetch_modes
-            .get(&email.to_ascii_lowercase())
-            .map(String::as_str),
-    )
+    let s = load_state();
+    let key = email.to_ascii_lowercase();
+    let (envelope, rejected) = fetch_mode_from_name(s.fetch_modes.get(&key).map(String::as_str));
+    let at = s.previews_rejected_at.get(&key).copied();
+    (envelope, rejected && rejection_current(at, unix_now()))
+}
+
+/// How long a server's rejection of the preview items is believed: a week.
+/// A server that still rejects them costs one unreadable fetch and a
+/// reconnect a week, against a list without previews for good.
+pub(super) const PREVIEW_RECHECK_SECS: i64 = 7 * 24 * 60 * 60;
+
+/// Whether a rejection stamped at `at` still holds at `now`. A stamp from
+/// the future (the clock set back) counts by its distance too, so it cannot
+/// hold forever.
+pub(super) fn rejection_current(at: Option<i64>, now: i64) -> bool {
+    at.is_some_and(|t| now.abs_diff(t) < PREVIEW_RECHECK_SECS.unsigned_abs())
+}
+
+fn unix_now() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(i64::MAX))
 }
 
 /// A fetch mode as state.toml names it, read back; the default for no name
@@ -499,8 +526,16 @@ pub(crate) fn save_fetch_mode(email: &str, use_envelope: bool, previews_rejected
     let mode = fetch_mode_name(use_envelope, previews_rejected);
     let key = email.to_ascii_lowercase();
     edit_state(|s| {
+        // A rejection is saved only when a fetch has just failed on the
+        // preview items, so its time is always now.
+        let stamped = if previews_rejected {
+            s.previews_rejected_at.insert(key.clone(), unix_now());
+            true
+        } else {
+            s.previews_rejected_at.remove(&key).is_some()
+        };
         if s.fetch_modes.get(&key).map(String::as_str) == mode {
-            return false;
+            return stamped;
         }
         match mode {
             Some(m) => {

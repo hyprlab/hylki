@@ -17,6 +17,13 @@
   Sequoia's OpenSSL bindings. See
   [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
 
+- **Fix: list previews on iCloud.** A server that once rejected the preview
+  items in a summary fetch was remembered as rejecting them for good, so its
+  rows showed a blank line where the text goes. The rejection now lasts a
+  week and is then tried again, and one saved by an earlier version is tried
+  again at the next launch. A row with no text to show no longer keeps the
+  empty line under its subject.
+
 - **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
   dialogs for changing or deleting a repeating event.
 

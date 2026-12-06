@@ -35,6 +35,12 @@ pub(super) fn inline_previews_wanted(account_id: u32) -> bool {
 /// appeared, in the Mailfence log. Returns the `use_envelope` to begin with.
 pub(super) fn seed_fetch_mode(account_id: u32, email: &str) -> bool {
     let (use_envelope, rejected) = crate::config::load_fetch_mode(email);
+    // A rejection that has run out is forgotten here, so a launch that
+    // loads with previews leaves no stale "no-previews" behind; one that
+    // fails steps down and saves it again, stamped afresh.
+    if !rejected {
+        crate::config::save_fetch_mode(email, use_envelope, false);
+    }
     if rejected {
         if let Ok(mut r) = PREVIEW_ITEMS_REJECTED.lock() {
             r.insert(account_id);
