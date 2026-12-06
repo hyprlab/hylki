@@ -4901,6 +4901,13 @@ msgstr[1] "{n} órája"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Aláírás importálása"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4930,10 +4937,6 @@ msgstr ""
 #, fuzzy
 msgid "Show week numbers"
 msgstr "Feladó és tárgy megjelenítése"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Aláírás importálása"
 
 msgid "Working Hours"
 msgstr ""
@@ -7976,9 +7979,6 @@ msgstr "Fordította"
 
 msgid "General"
 msgstr "Általános"
-
-msgid "Appearance"
-msgstr "Megjelenés"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

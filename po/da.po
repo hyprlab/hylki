@@ -4508,6 +4508,13 @@ msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 "Ved deaktivering fjernes den fra sidepanelet, og dens påmindelser stoppes."
 
+msgid "Appearance"
+msgstr "Udseende"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importér begivenheder"
+
 msgid "First day of the week"
 msgstr "Første dag i ugen"
 
@@ -4534,10 +4541,6 @@ msgstr "Mandag til fredag"
 
 msgid "Show week numbers"
 msgstr "Vis ugenumre"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Importér begivenheder"
 
 msgid "Working Hours"
 msgstr "Arbejdstid"
@@ -7354,9 +7357,6 @@ msgstr "Oversættelse"
 
 msgid "General"
 msgstr "Generelt"
-
-msgid "Appearance"
-msgstr "Udseende"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

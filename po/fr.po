@@ -4602,6 +4602,13 @@ msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 "Désactivé, il disparaît de la barre latérale et ses rappels s’arrêtent."
 
+msgid "Appearance"
+msgstr "Apparence"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importer des événements"
+
 msgid "First day of the week"
 msgstr "Premier jour de la semaine"
 
@@ -4628,10 +4635,6 @@ msgstr "Du lundi au vendredi"
 
 msgid "Show week numbers"
 msgstr "Afficher les numéros de semaine"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Importer des événements"
 
 msgid "Working Hours"
 msgstr "Heures de travail"
@@ -7503,9 +7506,6 @@ msgstr "Traduction"
 
 msgid "General"
 msgstr "Général"
-
-msgid "Appearance"
-msgstr "Apparence"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

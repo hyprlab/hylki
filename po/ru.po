@@ -4794,6 +4794,13 @@ msgstr[2] "{n} минут назад"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Импортировать в"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4823,10 +4830,6 @@ msgstr ""
 #, fuzzy
 msgid "Show week numbers"
 msgstr "Номера страниц"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Импортировать в"
 
 msgid "Working Hours"
 msgstr ""
@@ -7774,9 +7777,6 @@ msgstr "Перевод"
 
 msgid "General"
 msgstr "Основные"
-
-msgid "Appearance"
-msgstr "Внешний вид"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

@@ -4723,6 +4723,13 @@ msgstr[1] "{n} minuten geleden"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importeren in"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4752,10 +4759,6 @@ msgstr ""
 #, fuzzy
 msgid "Show week numbers"
 msgstr "Paginanummers"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Importeren in"
 
 msgid "Working Hours"
 msgstr ""
@@ -7661,9 +7664,6 @@ msgstr "Vertaling"
 
 msgid "General"
 msgstr "Algemeen"
-
-msgid "Appearance"
-msgstr "Uiterlijk"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

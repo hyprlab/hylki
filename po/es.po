@@ -4749,6 +4749,13 @@ msgstr[1] "hace {n} minutos"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "Apariencia"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importar firma"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4778,10 +4785,6 @@ msgstr ""
 #, fuzzy
 msgid "Show week numbers"
 msgstr "Números de página"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Importar firma"
 
 msgid "Working Hours"
 msgstr ""
@@ -7741,9 +7744,6 @@ msgstr "Traducción"
 
 msgid "General"
 msgstr "General"
-
-msgid "Appearance"
-msgstr "Apariencia"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

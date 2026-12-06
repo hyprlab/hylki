@@ -4713,6 +4713,13 @@ msgstr[1] "{n} dakika önce"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "Görünüm"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Şuraya içe aktar"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4743,10 +4750,6 @@ msgstr "Cuma günü öğle yemeği?"
 #, fuzzy
 msgid "Show week numbers"
 msgstr "Sayfa numaraları"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Şuraya içe aktar"
 
 msgid "Working Hours"
 msgstr ""
@@ -7656,9 +7659,6 @@ msgstr "Çeviri"
 
 msgid "General"
 msgstr "Genel"
-
-msgid "Appearance"
-msgstr "Görünüm"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

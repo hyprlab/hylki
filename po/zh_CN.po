@@ -4444,6 +4444,13 @@ msgstr[0] "{n} 分钟前"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "外观"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "导入到"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4473,10 +4480,6 @@ msgstr ""
 #, fuzzy
 msgid "Show week numbers"
 msgstr "页码"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "导入到"
 
 msgid "Working Hours"
 msgstr ""
@@ -7217,9 +7220,6 @@ msgstr "翻译"
 
 msgid "General"
 msgstr "常规"
-
-msgid "Appearance"
-msgstr "外观"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

@@ -4774,6 +4774,13 @@ msgstr[1] "πριν από {n} λεπτά"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Εισαγωγή υπογραφής"
+
 msgid "First day of the week"
 msgstr ""
 
@@ -4803,10 +4810,6 @@ msgstr ""
 #, fuzzy
 msgid "Show week numbers"
 msgstr "Αριθμοί σελίδων"
-
-#, fuzzy
-msgid "Dim past events"
-msgstr "Εισαγωγή υπογραφής"
 
 msgid "Working Hours"
 msgstr ""
@@ -7784,9 +7787,6 @@ msgstr "Μετάφραση"
 
 msgid "General"
 msgstr "Γενικά"
-
-msgid "Appearance"
-msgstr "Εμφάνιση"
 
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.

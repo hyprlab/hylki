@@ -101,6 +101,19 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     };
     let update = Rc::new(update);
 
+    let look = adw::PreferencesGroup::new();
+    look.set_title(&i18n("Appearance"));
+    let past = adw::SwitchRow::new();
+    past.set_title(&i18n("Dim past events"));
+    past.set_active(prefs.dim_past);
+    let u = update.clone();
+    past.connect_active_notify(move |r| {
+        let on = r.is_active();
+        u(&|p| p.dim_past = on);
+    });
+    look.add(&past);
+    page.add(&look);
+
     let week = adw::PreferencesGroup::new();
     week.set_title(&i18n("Week"));
     let starts = [
@@ -148,15 +161,6 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
         u(&|p| p.week_numbers = on);
     });
     week.add(&numbers);
-    let past = adw::SwitchRow::new();
-    past.set_title(&i18n("Dim past events"));
-    past.set_active(prefs.dim_past);
-    let u = update.clone();
-    past.connect_active_notify(move |r| {
-        let on = r.is_active();
-        u(&|p| p.dim_past = on);
-    });
-    week.add(&past);
     page.add(&week);
 
     let day = adw::PreferencesGroup::new();
@@ -298,7 +302,7 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     other.add(&reminders);
     page.add(&other);
     // The rest only matters with the calendar on.
-    let groups = [servers, suggested, week, day, new, other];
+    let groups = [servers, suggested, look, week, day, new, other];
     for g in &groups {
         g.set_sensitive(on);
     }
