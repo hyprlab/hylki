@@ -4046,31 +4046,31 @@ msgid "Deleted “{title}”"
 msgstr "Excluir “{name}”?"
 
 msgid "Change a Repeating Event?"
-msgstr ""
+msgstr "Alterar evento recorrente?"
 
 msgid ""
 "Change only this event, this and the ones after it, or every event in the "
 "series."
 msgstr ""
+"Altere apenas este evento, este e os próximos ou todos os eventos da série."
 
-#, fuzzy
 msgid "Delete a Repeating Event?"
-msgstr "Excluir permanentemente"
+msgstr "Excluir evento recorrente?"
 
 msgid ""
 "Delete only this event, this and the ones after it, or every event in the "
 "series."
 msgstr ""
+"Exclua apenas este evento, este e os próximos ou todos os eventos da série."
 
 msgid "Only This Event"
-msgstr ""
+msgstr "Apenas este evento"
 
 msgid "This and Following"
-msgstr ""
+msgstr "Este e os próximos"
 
-#, fuzzy
 msgid "All Events"
-msgstr "Todas as chaves"
+msgstr "Todos os eventos"
 
 #, fuzzy
 msgid "Edit…"
