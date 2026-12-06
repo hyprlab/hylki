@@ -191,9 +191,25 @@ impl TimeGrid {
         let m = self.model.borrow();
         let shown = m.shown_lanes();
         let extra = if m.lanes > shown { 1.0 } else { 0.0 };
-        let h = 4.0 + (shown as f64 + extra).max(1.0) * ALLDAY_LANE;
-        self.allday.set_content_height(h as i32);
+        let h = (4.0 + (shown as f64 + extra).max(1.0) * ALLDAY_LANE) as i32;
+        let grew = h - self.allday.content_height();
+        let scrolled = m.scrolled;
+        self.allday.set_content_height(h);
         self.body.set_content_height((24.0 * m.hour_h + 2.0) as i32);
+        drop(m);
+        // The all-day strip sits above the hours, so a week with more
+        // all-day rows than the last pushed every hour down the screen.
+        // Scrolling by what the strip grew keeps them where they were.
+        if grew != 0 && scrolled {
+            let adj = self.scroller.vadjustment();
+            let to = adj.value() + f64::from(grew);
+            adj.set_value(to);
+            if (adj.value() - to).abs() > 0.5 {
+                // Held short by the page the strip has yet to take its
+                // room from: again once that is laid out.
+                glib::idle_add_local_once(move || adj.set_value(to));
+            }
+        }
     }
 
     /// Scroll so the working day starts near the top, or the current time
