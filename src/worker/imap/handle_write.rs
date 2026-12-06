@@ -319,9 +319,7 @@ impl<E: Emit> ImapWorker<E> {
         match mark_ham(sess, &path, &uids, &dest).await {
             Ok(created) => {
                 if let Some(c) = cache.as_ref() {
-                    for uid in &uids {
-                        c.delete_message(account_id, &path, *uid);
-                    }
+                    c.delete_messages(account_id, &path, &uids);
                 }
                 if created {
                     refresh_folders(account_id, account, sess, cache.as_ref(), emit).await;
@@ -335,7 +333,14 @@ impl<E: Emit> ImapWorker<E> {
                 lost = true;
             }
         }
-        emit(WorkerEvent::BulkComplete);
+        if !lost {
+            self.backfill_seen.remove(&dest);
+        }
+        emit(WorkerEvent::BulkSettled {
+            path,
+            uids,
+            ok: !lost,
+        });
         After::lost_if(lost)
     }
 
@@ -500,9 +505,7 @@ impl<E: Emit> ImapWorker<E> {
             Ok(created) => {
                 if let Some(c) = cache.as_ref() {
                     drop_gmail_label_copies(c, account_id, account, &path, &uids, &dest);
-                    for uid in &uids {
-                        c.delete_message(account_id, &path, *uid);
-                    }
+                    c.delete_messages(account_id, &path, &uids);
                 }
                 if created {
                     refresh_folders(account_id, account, sess, cache.as_ref(), emit).await;
@@ -522,8 +525,18 @@ impl<E: Emit> ImapWorker<E> {
                 lost = true;
             }
         }
-        // Always signal completion so the UI's bulk spinner clears.
-        emit(WorkerEvent::BulkComplete);
+        // The destination may have been indexed this session before the
+        // mail came: thousands moved in would show only its newest page
+        // until a restart. Opened next, it is indexed again for them.
+        if !lost {
+            self.backfill_seen.remove(&dest);
+        }
+        // Always answered, so the UI's spinner clears and a big move goes on.
+        emit(WorkerEvent::BulkSettled {
+            path,
+            uids,
+            ok: !lost,
+        });
         After::lost_if(lost)
     }
 
@@ -553,9 +566,7 @@ impl<E: Emit> ImapWorker<E> {
                 if let Err(e) = move_messages(sess, &path, &uids, &dest).await {
                     failed = Some(e.to_string());
                 } else if let Some(c) = cache.as_ref() {
-                    for uid in &uids {
-                        c.delete_message(account_id, &path, *uid);
-                    }
+                    c.delete_messages(account_id, &path, &uids);
                 }
             }
         }
@@ -626,9 +637,7 @@ impl<E: Emit> ImapWorker<E> {
                     if let Some(trash) = &trash {
                         c.drop_label_copies(account_id, &path, &uids, trash);
                     }
-                    for uid in &uids {
-                        c.delete_message(account_id, &path, *uid);
-                    }
+                    c.delete_messages(account_id, &path, &uids);
                 }
             }
             Err(e) => {
@@ -639,8 +648,12 @@ impl<E: Emit> ImapWorker<E> {
                 lost = true;
             }
         }
-        // Always signal completion so the UI's bulk spinner clears.
-        emit(WorkerEvent::BulkComplete);
+        // Always answered, so the UI's spinner clears and a big move goes on.
+        emit(WorkerEvent::BulkSettled {
+            path,
+            uids,
+            ok: !lost,
+        });
         After::lost_if(lost)
     }
 
@@ -666,9 +679,7 @@ impl<E: Emit> ImapWorker<E> {
         match result {
             Ok(uids) => {
                 if let Some(c) = cache.as_ref() {
-                    for uid in &uids {
-                        c.delete_message(account_id, &path, *uid);
-                    }
+                    c.delete_messages(account_id, &path, &uids);
                     c.set_folder_unread(account_id, &path, 0);
                 }
                 tracing::info!("emptied {path}: {} message(s) erased", uids.len());

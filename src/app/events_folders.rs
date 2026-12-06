@@ -131,6 +131,14 @@ impl AppModel {
                 }
             }
 
+            AppMsg::TagsSettled {
+                account_id,
+                path,
+                uids,
+                keyword,
+                ok,
+            } => self.on_tags_settled(account_id, path, uids, keyword, ok, &sender),
+
             AppMsg::TagSettled {
                 account_id,
                 path,

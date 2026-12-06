@@ -197,6 +197,7 @@ impl AppModel {
             | AppMsg::RowAction { .. }
             | AppMsg::Bulk { .. }
             | AppMsg::BulkComplete
+            | AppMsg::BulkSettled { .. }
             | AppMsg::MarkSpam
             | AppMsg::DeleteThread(..)
             | AppMsg::DeleteThreadConfirmed(..)
@@ -436,6 +437,7 @@ impl AppModel {
             | AppMsg::FlagsSettled { .. }
             | AppMsg::Answered { .. }
             | AppMsg::TagSettled { .. }
+            | AppMsg::TagsSettled { .. }
             | AppMsg::MovesSettled { .. }
             | AppMsg::FolderUnreadByPath { .. }
             | AppMsg::BodyHits { .. }) => self.on_events_folders(msg, sender),

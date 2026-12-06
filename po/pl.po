@@ -2079,14 +2079,6 @@ msgid "Snooze until"
 msgstr ""
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] ""
-"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
-msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
-msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "Przeniesiono {n} wiadomość"
@@ -2115,12 +2107,68 @@ msgstr[1] "Drukuj wiadomość…"
 msgstr[2] "Drukuj wiadomość…"
 
 #, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Przenoszenie jednej wiadomości na konto {account}…"
+msgstr[1] "Przenoszenie {n} wiadomości na konto {account}…"
+msgstr[2] "Przenoszenie {n} wiadomości na konto {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Indeksowanie wiadomości ({n})…"
+msgstr[1] "Indeksowanie wiadomości ({n})…"
+msgstr[2] "Indeksowanie wiadomości ({n})…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Drukuj wiadomość…"
+msgstr[1] "Drukuj wiadomość…"
+msgstr[2] "Drukuj wiadomość…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Drukuj wiadomość…"
+msgstr[1] "Drukuj wiadomość…"
+msgstr[2] "Drukuj wiadomość…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
 msgid "Could not add the event: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nie udało się połączyć z serwerem"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -9497,6 +9545,17 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr ""
 "Wysłano wiadomość, ale nie udało się jej zapisać w katalogu „Wysłane”: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Ten serwer nie przechowuje etykiet, dlatego aplikacja Hylki przechowuje je "
+"tylko na tym komputerze"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
@@ -9507,13 +9566,6 @@ msgstr "Nie udało się zaktualizować wiadomości: {e}"
 #, fuzzy
 msgid "Could not change the star: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Ten serwer nie przechowuje etykiet, dlatego aplikacja Hylki przechowuje je "
-"tylko na tym komputerze"
 
 msgid "Could not tag message: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"

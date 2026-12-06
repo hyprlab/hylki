@@ -1903,12 +1903,6 @@ msgid "Snooze until"
 msgstr "Zurückstellen bis"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
-msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "{n} Nachricht als gelesen markiert"
@@ -1932,11 +1926,59 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "Filterregel aus Nachricht erstellen…"
 msgstr[1] "Filterregel aus Nachricht erstellen…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Eine Nachricht wird in {account} verschoben…"
+msgstr[1] "{n} Nachrichten werden in {account} verschoben…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Sende {n} Nachricht…"
+msgstr[1] "Sende {n} Nachrichten…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Filterregel aus Nachricht erstellen…"
+msgstr[1] "Filterregel aus Nachricht erstellen…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Filterregel aus Nachricht erstellen…"
+msgstr[1] "Filterregel aus Nachricht erstellen…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
+msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
+msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
+msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Termin konnte nicht erstellt werden: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Aufgabe konnte nicht erstellt werden: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"Die Verbindung zu {account} wurde nach einem internen Fehler unterbrochen "
+"und neu gestartet."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -8919,6 +8961,14 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr ""
 "Nachricht gesendet, aber Speichern im Ordner »Gesendet« fehlgeschlagen: {e}"
 
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr "Dieser Server speichert keine Tags, weshalb sie lokal abgelegt werden."
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Nachricht konnte nicht mit Tag versehen werden: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
 
@@ -8928,10 +8978,6 @@ msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Markierung konnte nicht geändert werden: {e}"
-
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr "Dieser Server speichert keine Tags, weshalb sie lokal abgelegt werden."
 
 msgid "Could not tag message: {e}"
 msgstr "Nachricht konnte nicht mit Tag versehen werden: {e}"

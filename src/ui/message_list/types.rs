@@ -34,6 +34,9 @@ pub(crate) enum BulkAction {
     Unsnooze,
 }
 
+/// A row's slot and the keywords and labels it now has.
+pub(crate) type KeywordsChange = ((u32, u32, u32), Vec<String>, Vec<String>);
+
 #[derive(Debug)]
 pub(crate) enum MessageListInput {
     /// The header's quick filters (#97, #441), with your contacts'
@@ -403,6 +406,9 @@ pub(crate) enum MessageListInput {
         keywords: Vec<String>,
         labels: Vec<String>,
     },
+    /// [`SetKeywords`](Self::SetKeywords) for many rows at once, in one
+    /// pass: a tag put on thousands.
+    SetKeywordsMany(Vec<KeywordsChange>),
     /// The tag definitions changed: rows rebuild their chips.
     SetTags(Vec<crate::config::Tag>),
     /// A message's paperclip, found by where it lives: its own folder and

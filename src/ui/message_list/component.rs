@@ -583,6 +583,7 @@ impl SimpleComponent for MessageList {
                 keywords,
                 labels,
             } => self.on_set_keywords(slot, keywords, labels),
+            MessageListInput::SetKeywordsMany(changes) => self.on_set_keywords_many(changes),
             MessageListInput::SetTags(tags) => self.on_set_tags(tags),
             MessageListInput::SetHasAttachment {
                 account_id,

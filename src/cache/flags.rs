@@ -67,6 +67,18 @@ impl Cache {
         }
     }
 
+    /// Run `f`'s writes as one transaction: a chunk of a sweep's rows
+    /// changed a statement at a time otherwise commit one by one.
+    pub(crate) fn in_one_transaction(&self, f: impl FnOnce(&Self)) {
+        let tx = self.conn.unchecked_transaction();
+        f(self);
+        if let Ok(tx) = tx {
+            if let Err(e) = tx.commit() {
+                tracing::warn!("cache: could not store a batch of changes: {e}");
+            }
+        }
+    }
+
     pub(crate) fn mark_folder_read(&self, account_id: u32, folder_path: &str) {
         let _ = self.conn.execute(
             "UPDATE messages SET unread = 0 WHERE account_id = ?1 AND folder_path = ?2",
@@ -290,5 +302,40 @@ mod tests {
             .map(|(uid, _, _)| uid)
             .collect();
         assert_eq!(unread, [3]);
+    }
+
+    /// A big move's chunk takes its rows out of its own folder only.
+    #[test]
+    fn a_moved_chunk_leaves_only_its_own_rows() {
+        let c = Cache::in_memory().unwrap();
+        for uid in 1..=4 {
+            add_msg(&c, "Archive", uid, "", "", uid as i64);
+        }
+        add_msg(&c, "INBOX", 2, "", "", 2);
+        c.delete_messages(1, "Archive", &[1, 2, 3]);
+        let left: Vec<u32> = c
+            .flag_states(1, "Archive")
+            .into_iter()
+            .map(|(uid, _, _)| uid)
+            .collect();
+        assert_eq!(left, [4]);
+        assert_eq!(c.flag_states(1, "INBOX").len(), 1);
+    }
+
+    /// A tag chunk's keywords land on every row it names, in one go.
+    #[test]
+    fn a_tag_chunk_tags_every_row() {
+        let c = Cache::in_memory().unwrap();
+        for uid in 1..=3 {
+            add_msg(&c, "Archive", uid, "", "", uid as i64);
+        }
+        c.in_one_transaction(|c| {
+            for uid in [1, 3] {
+                c.set_keyword(1, "Archive", uid, "$label1", true);
+            }
+        });
+        let mut tagged = c.uids_with_keyword(1, "Archive", "$label1");
+        tagged.sort_unstable();
+        assert_eq!(tagged, [1, 3]);
     }
 }

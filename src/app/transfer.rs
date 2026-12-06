@@ -63,7 +63,20 @@ pub(super) struct TransferTally {
     landed: Vec<Landed>,
     /// The mail is being copied, not moved: the status and the report say so.
     copying: bool,
+    /// Transfers not yet handed to a worker, oldest first.
+    queue: std::collections::VecDeque<u64>,
+    /// Transfers at the workers, at most [`TRANSFERS_IN_FLIGHT`].
+    out: HashSet<u64>,
+    /// When the moves still queued last had their hold on the source's
+    /// list renewed.
+    held_at: Option<std::time::Instant>,
 }
+
+/// Messages on their way between accounts at once. Each is read whole out
+/// of one account and stored whole in another: all of a selection of
+/// thousands asked for at once held every message clicked meanwhile behind
+/// them, and the bytes of each in memory until it was stored.
+const TRANSFERS_IN_FLIGHT: usize = 4;
 
 /// One side of a cross-account move each, with its Trash: (source
 /// account, source path, its Trash, receiving account, destination path,
@@ -144,8 +157,11 @@ impl AppModel {
         dest: String,
     ) {
         let mut removed_ids = Vec::new();
+        let keys: HashSet<(u32, u32)> = items.iter().map(|&(a, _, _, i)| (a, i)).collect();
+        let mut cached_all = self.find_cached_messages(&keys);
+        let mut taken: Vec<Message> = Vec::new();
         for (aid, fid, uid, id) in items {
-            let cached = self.find_cached_message(aid, id);
+            let cached = cached_all.remove(&(aid, id));
             let src = match &cached {
                 Some(m) => self.resolve_folder_path(m),
                 None => self.folder_path(aid, fid),
@@ -173,21 +189,12 @@ impl AppModel {
             self.pending_moves
                 .borrow_mut()
                 .insert((aid, src.clone(), uid), std::time::Instant::now());
-            if let Some(m) = &cached {
-                self.discard_message_local(m);
-            }
+            taken.extend(cached);
             removed_ids.push(id);
             self.transfer_tally.total += 1;
-            self.send_to(
-                aid,
-                MailRequest::ExportRaw {
-                    token,
-                    path: src,
-                    uid,
-                    for_reader: false,
-                },
-            );
+            self.transfer_tally.queue.push_back(token);
         }
+        self.discard_local_many(&taken.iter().collect::<Vec<_>>());
         self.transfer_tally.dest_accounts.insert(dest_account);
         self.transfer_tally
             .dest_folders
@@ -197,6 +204,7 @@ impl AppModel {
                 .emit(MessageListInput::RemoveMany(removed_ids));
             self.push_unread_counts();
         }
+        self.pump_transfers();
         self.show_transfer_status();
     }
 
@@ -255,15 +263,7 @@ impl AppModel {
             );
             self.transfer_tally.total += 1;
             self.transfer_tally.copying = true;
-            self.send_to(
-                m.account_id,
-                MailRequest::ExportRaw {
-                    token,
-                    path: src,
-                    uid: m.uid,
-                    for_reader: false,
-                },
-            );
+            self.transfer_tally.queue.push_back(token);
         }
         self.transfer_tally.dest_accounts.insert(dest_account);
         self.transfer_tally
@@ -297,7 +297,7 @@ impl AppModel {
         let Some(file) = self.file_raws.get(&key) else {
             return;
         };
-        let (raw, seen, flagged) = (file.raw.clone(), file.seen, file.flagged);
+        let (seen, flagged) = (file.seen, file.flagged);
         let token = self.next_transfer;
         self.next_transfer += 1;
         self.transfers.insert(
@@ -317,21 +317,104 @@ impl AppModel {
         );
         self.transfer_tally.total += 1;
         self.transfer_tally.copying = true;
-        self.send_to(
-            dest_account,
-            MailRequest::ImportRaw {
-                token,
-                path: dest.to_string(),
-                raw,
-                seen,
-                flagged,
-            },
-        );
+        self.transfer_tally.queue.push_back(token);
+    }
+
+    /// Hand the workers the next transfers, up to [`TRANSFERS_IN_FLIGHT`]:
+    /// a message of a file straight to the receiving account, any other
+    /// read out of its own first.
+    fn pump_transfers(&mut self) {
+        self.hold_queued_moves();
+        while self.transfer_tally.out.len() < TRANSFERS_IN_FLIGHT {
+            let Some(token) = self.transfer_tally.queue.pop_front() else {
+                break;
+            };
+            let Some(t) = self.transfers.get(&token) else {
+                continue;
+            };
+            let req = if t.src_folder == FILE_FOLDER {
+                let Some(file) = self.file_raws.get(&(t.src_account, t.uid)) else {
+                    // The file was closed meanwhile.
+                    self.transfers.remove(&token);
+                    self.transfer_tally.failed += 1;
+                    continue;
+                };
+                (
+                    t.dest_account,
+                    MailRequest::ImportRaw {
+                        token,
+                        path: t.dest_path.clone(),
+                        raw: file.raw.clone(),
+                        seen: t.seen,
+                        flagged: t.flagged,
+                    },
+                )
+            } else {
+                (
+                    t.src_account,
+                    MailRequest::ExportRaw {
+                        token,
+                        path: t.src_path.clone(),
+                        uid: t.uid,
+                        for_reader: false,
+                    },
+                )
+            };
+            self.transfer_tally.out.insert(token);
+            self.send_to(req.0, req.1);
+        }
+    }
+
+    /// The moves still queued keep their mail off the source's list, however
+    /// long the queue takes. Renewed now and then, not at every message.
+    fn hold_queued_moves(&mut self) {
+        let due = self
+            .transfer_tally
+            .held_at
+            .is_none_or(|at| at.elapsed() >= std::time::Duration::from_secs(30));
+        if !due || self.transfer_tally.queue.is_empty() {
+            return;
+        }
+        let now = std::time::Instant::now();
+        self.transfer_tally.held_at = Some(now);
+        let mut pending = self.pending_moves.borrow_mut();
+        for t in self
+            .transfer_tally
+            .queue
+            .iter()
+            .filter_map(|token| self.transfers.get(token))
+            .filter(|t| !t.copy)
+        {
+            if let Some(at) = pending.get_mut(&(t.src_account, t.src_path.clone(), t.uid)) {
+                *at = now;
+            }
+        }
+    }
+
+    /// An account's worker stopped: what it was asked for the transfers it
+    /// held went with it, so they are counted as failed rather than waited
+    /// on for ever, and the queue moves on.
+    pub(super) fn fail_stalled_transfers(&mut self, account_id: u32) {
+        let stalled: Vec<u64> = self
+            .transfer_tally
+            .out
+            .iter()
+            .copied()
+            .filter(|token| {
+                self.transfers
+                    .get(token)
+                    .is_some_and(|t| t.src_account == account_id || t.dest_account == account_id)
+            })
+            .collect();
+        for token in stalled {
+            self.transfer_failed(token, i18n("the connection to the server was restarted"));
+        }
     }
 
     /// A message is stored in its new account: take the original out,
     /// unless it was a copy.
     fn transfer_landed(&mut self, token: u64) {
+        self.transfer_tally.out.remove(&token);
         let Some(t) = self.transfers.remove(&token) else {
             return;
         };
@@ -372,6 +455,7 @@ impl AppModel {
     /// A message could not be copied across: it stays where it was, and
     /// comes back on its folder's list.
     fn transfer_failed(&mut self, token: u64, error: String) {
+        self.transfer_tally.out.remove(&token);
         let Some(t) = self.transfers.remove(&token) else {
             return;
         };
@@ -404,6 +488,7 @@ impl AppModel {
     /// fresh look at the folders the mail went into and, if any failed, the
     /// one error report.
     fn transfer_step(&mut self) {
+        self.pump_transfers();
         let tally = &self.transfer_tally;
         if tally.done + tally.failed < tally.total {
             self.show_transfer_status();
@@ -607,11 +692,13 @@ impl AppModel {
             foreign.len()
         };
         let moving: HashSet<(u32, u32)> = items.iter().map(|&(a, _, _, i)| (a, i)).collect();
+        let mut cached_all = self.find_cached_messages(&moving);
+        let mut taken: Vec<Message> = Vec::with_capacity(items.len());
         for (aid, fid, uid, id) in items {
             // Prefer the cached message: it knows its own source folder (in the
             // unified inbox that isn't the folder the row was listed under) and
             // lets the caches be cleaned up optimistically.
-            let cached = self.find_cached_message(aid, id);
+            let cached = cached_all.remove(&(aid, id));
             let src = match &cached {
                 Some(m) => self.resolve_folder_path(m),
                 None => self.folder_path(aid, fid),
@@ -620,21 +707,22 @@ impl AppModel {
             if src == dest {
                 continue; // already in that folder
             }
-            // A card dragged out of the open conversation leaves it, and
-            // the conversation's row stays for the rest.
-            let row_goes = match &cached {
-                Some(m) => self.discard_moved(m, &moving),
-                None => true,
-            };
-            if row_goes {
-                removed_ids.push(id);
-            }
             let slot = groups.entry(src).or_default();
             slot.0.push(uid);
             // A row with no cached message is moved, but not recorded: there
             // is nothing to find it by, and nothing to put back on the list.
-            slot.1.extend(cached);
+            match cached {
+                Some(m) => {
+                    slot.1.push(m.clone());
+                    taken.push(m);
+                }
+                None => removed_ids.push(id),
+            }
         }
+        // A card dragged out of the open conversation leaves it, and the
+        // conversation's row stays for the rest.
+        let taken: Vec<&Message> = taken.iter().collect();
+        removed_ids.extend(self.discard_moved_many(&taken, &moving));
         if foreign > 0 {
             self.notice_error(if foreign == 1 {
                 i18n("One message was not moved: this account cannot take mail from another")
@@ -648,18 +736,11 @@ impl AppModel {
         if groups.is_empty() {
             return;
         }
-        self.bulk_pending += groups.len();
         for (src, (uids, rows)) in groups {
             self.push_undo_move(dest_account, &dest, &src, rows);
-            self.send_to(
-                dest_account,
-                MailRequest::MoveMessages {
-                    path: src,
-                    uids,
-                    dest: dest.clone(),
-                },
-            );
+            self.start_move_sweep(dest_account, src, uids, Some(dest.clone()), false);
         }
+        self.update_busy_indicator();
         self.message_list
             .emit(MessageListInput::RemoveMany(removed_ids));
         self.push_unread_counts();

@@ -24,6 +24,23 @@
   again at the next launch. A row with no text to show no longer keeps the
   empty line under its subject.
 
+- **Fix: moving, deleting or tagging thousands of messages at once.** As
+  Mark as Read already did in 2.0.0, Archive, Delete, Mark as Spam, Not
+  Spam, Move to Inbox, Move To, a drag onto a folder, Snooze, Delete
+  Permanently and a tag put on or taken off now change the list at once and
+  go to the server in chunks of 500 (20 on Microsoft 365), two at a time per
+  account, so a message opened meanwhile waits for one chunk at most. The
+  status bar counts, as in "Moving messages to Trash: 5500 of 20000…". A
+  chunk the server refuses stops the rest, says how many messages were left
+  where they were, and the folder shows what the server holds. The list
+  dropped each moved message on its own and held the window for minutes at
+  20,000; the server took the whole move as one request, ahead of everything
+  else on the account; and a tag went one message at a time. Copy To and a
+  move to another account read and store four messages at a time instead of
+  asking for all of them at once. A folder that thousands of messages were
+  moved into is indexed again the next time it is opened: it showed only its
+  newest 200 until Hylki was restarted.
+
 - **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
   dialogs for changing or deleting a repeating event.
 

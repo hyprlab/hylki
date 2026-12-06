@@ -130,6 +130,7 @@ mod smart;
 mod snooze;
 mod split_reply;
 mod sweep;
+mod sweep_show;
 mod tags;
 #[cfg(test)]
 mod test_support;

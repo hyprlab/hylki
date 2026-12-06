@@ -275,6 +275,26 @@ impl AppModel {
         }
     }
 
+    /// [`record_snooze`](Self::record_snooze) for many at once, the list
+    /// searched once.
+    fn record_snoozes(&mut self, records: Vec<Snooze>) {
+        let mut at: HashMap<(String, String), usize> = self
+            .snoozed
+            .iter()
+            .enumerate()
+            .map(|(i, o)| ((o.account.clone(), o.message_id.clone()), i))
+            .collect();
+        for s in records {
+            match at.get(&(s.account.clone(), s.message_id.clone())) {
+                Some(i) => self.snoozed[*i] = s,
+                None => {
+                    at.insert((s.account.clone(), s.message_id.clone()), self.snoozed.len());
+                    self.snoozed.push(s);
+                }
+            }
+        }
+    }
+
     fn save_snoozed(&self) {
         if !demo_mode() {
             config::save_snoozed(&self.snoozed);
@@ -434,6 +454,14 @@ impl AppModel {
         // (account, source) → (Snoozed folder, uids, rows for undo)
         let mut groups: MoveGroups = HashMap::new();
         let mut leaving = Vec::new();
+        // Where each snoozed message goes back to, looked up once rather
+        // than searched for each of thousands.
+        let back_to: HashMap<(String, String), String> = self
+            .snoozed
+            .iter()
+            .map(|s| ((s.account.clone(), s.message_id.clone()), s.folder.clone()))
+            .collect();
+        let mut records = Vec::new();
         for m in &messages {
             if !self.snoozable(m) {
                 continue;
@@ -445,14 +473,12 @@ impl AppModel {
                 continue;
             };
             if self.folder_kind(m.account_id, m.folder_id) == Some(FolderKind::Snoozed) {
-                let back = self
-                    .snoozed
-                    .iter()
-                    .find(|s| s.account == account && s.message_id == m.message_id)
-                    .map(|s| s.folder.clone())
+                let back = back_to
+                    .get(&(account.clone(), m.message_id.clone()))
+                    .cloned()
                     .or_else(|| self.inbox_of(m.account_id).map(|f| f.path.clone()));
                 if let Some(folder) = back {
-                    self.record_snooze(Snooze {
+                    records.push(Snooze {
                         account,
                         message_id: m.message_id.clone(),
                         until,
@@ -467,7 +493,7 @@ impl AppModel {
             let Some(dest) = self.folder_path_for(m.account_id, FolderKind::Snoozed) else {
                 continue;
             };
-            self.record_snooze(Snooze {
+            records.push(Snooze {
                 account,
                 message_id: m.message_id.clone(),
                 until,
@@ -483,17 +509,10 @@ impl AppModel {
             slot.2.push(m.clone());
             leaving.push(m.clone());
         }
-        self.bulk_pending += groups.len();
+        self.record_snoozes(records);
         for ((account_id, src), (dest, uids, rows)) in groups {
             self.push_undo_move_as(account_id, i18n("Snooze"), &dest, &src, rows);
-            self.send_to(
-                account_id,
-                MailRequest::MoveMessages {
-                    path: src,
-                    uids,
-                    dest,
-                },
-            );
+            self.start_move_sweep(account_id, src, uids, Some(dest), false);
         }
         self.update_busy_indicator();
         self.take_off_list(leaving);
@@ -508,11 +527,8 @@ impl AppModel {
             return;
         }
         let moving: HashSet<(u32, u32)> = leaving.iter().map(|m| (m.account_id, m.id)).collect();
-        let removed_ids: Vec<u32> = leaving
-            .iter()
-            .filter(|m| self.discard_moved(m, &moving))
-            .map(|m| m.id)
-            .collect();
+        let leaving: Vec<&Message> = leaving.iter().collect();
+        let removed_ids = self.discard_moved_many(&leaving, &moving);
         self.message_list
             .emit(MessageListInput::RemoveMany(removed_ids));
         self.push_unread_counts();

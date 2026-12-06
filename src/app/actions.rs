@@ -164,6 +164,13 @@ impl AppModel {
 
             AppMsg::Bulk { action, messages } => self.on_bulk(action, messages, sender),
 
+            AppMsg::BulkSettled {
+                account_id,
+                path,
+                uids,
+                ok,
+            } => self.on_bulk_settled(account_id, path, uids, ok, &sender),
+
             AppMsg::BulkComplete => {
                 self.bulk_pending = self.bulk_pending.saturating_sub(1);
                 self.update_busy_indicator();

@@ -11,7 +11,6 @@ use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::{FolderKind, Message};
 use crate::ui::message_list::{BulkAction, MessageListInput};
 use crate::ui::message_view::MessageViewInput;
-use crate::ui::notifications::NotifyInput;
 use crate::worker::{MailFlag, MailRequest};
 
 use super::conversation::body_key;
@@ -135,25 +134,18 @@ impl AppModel {
             _ => None,
         };
         let mut groups: HashMap<(u32, String), Vec<u32>> = HashMap::new();
-        let mut removed_ids = Vec::with_capacity(messages.len());
+        let mut taken: Vec<&Message> = Vec::with_capacity(messages.len());
         for m in &messages {
             let Some(src) = self.resolve_folder_path(m) else {
                 continue;
             };
             groups.entry((m.account_id, src)).or_default().push(m.uid);
-            self.discard_message_local(m);
-            removed_ids.push(m.id);
+            taken.push(m);
         }
-        self.bulk_pending += groups.len();
-        if !groups.is_empty() {
-            self.notifications.emit(NotifyInput::SetStatus(format!(
-                "Erasing {} message{} on the server…",
-                removed_ids.len(),
-                if removed_ids.len() == 1 { "" } else { "s" },
-            )));
-        }
+        let removed_ids: Vec<u32> = taken.iter().map(|m| m.id).collect();
+        self.discard_local_many(&taken);
         for ((account_id, path), uids) in groups {
-            self.send_to(account_id, MailRequest::PurgeMessages { path, uids });
+            self.start_move_sweep(account_id, path, uids, None, false);
         }
         self.update_busy_indicator();
         self.message_list.emit(match leaving {
@@ -290,29 +282,16 @@ impl AppModel {
         self.push_unread_counts();
     }
 
-    /// Apply a removing bulk action (archive/delete/spam) to many messages at once.
-    /// Messages are grouped by (account, source folder) and each group is moved in a
-    /// SINGLE `MoveMessages` request (one server-side UID MOVE) — far faster and more
-    /// reliable than one request per message, which on a huge mailbox (e.g. Gmail's
-    /// All Mail) is slow and drops moves when the connection blips. The list is
-    /// updated once (`RemoveMany`); the spinner clears when every group's worker
-    /// reports `BulkComplete`.
+    /// Apply a removing bulk action (archive/delete/spam) to many messages at
+    /// once. The rows leave the list in one pass, and each (account, source
+    /// folder) goes to the server as a sweep (`sweep.rs`): in chunks, with the
+    /// status bar counting, so a selection of thousands neither holds the
+    /// window nor the account's other requests.
     pub(super) fn apply_bulk_move(&mut self, action: BulkAction, messages: Vec<Message>) {
         // On Gmail what leaves for the archive from a label is the Inbox
         // copy; the mail stays where it is being looked at (#392).
         let messages: Vec<Message> = if action == BulkAction::Archive {
-            let mut seen = HashSet::new();
-            messages
-                .into_iter()
-                .filter_map(|m| {
-                    if self.archives_in_place(&m) {
-                        self.inbox_copy(&m)
-                    } else {
-                        Some(m)
-                    }
-                })
-                .filter(|m| seen.insert((m.account_id, m.id)))
-                .collect()
+            self.archive_copies(messages)
         } else {
             messages
         };
@@ -333,14 +312,17 @@ impl AppModel {
         // (account, source path) → (dest path, uids, the rows for undo).
         // dest is per-account.
         let mut groups: MoveGroups = HashMap::new();
-        let mut removed_ids = Vec::with_capacity(messages.len());
-        let moving: HashSet<(u32, u32)> = messages.iter().map(|m| (m.account_id, m.id)).collect();
+        let mut dests: HashMap<u32, Option<String>> = HashMap::new();
+        let mut taken: Vec<&Message> = Vec::with_capacity(messages.len());
         let mut missing_dest = false;
         for m in &messages {
             let Some(src) = self.resolve_folder_path(m) else {
                 continue;
             };
-            let Some(dest) = self.folder_path_for(m.account_id, kind) else {
+            let dest = dests
+                .entry(m.account_id)
+                .or_insert_with(|| self.folder_path_for(m.account_id, kind));
+            let Some(dest) = dest.clone() else {
                 missing_dest = true;
                 continue;
             };
@@ -352,51 +334,85 @@ impl AppModel {
                 .or_insert_with(|| (dest, Vec::new(), Vec::new()));
             slot.1.push(m.uid);
             slot.2.push(m.clone());
-            if self.discard_moved(m, &moving) {
-                removed_ids.push(m.id);
-            }
+            taken.push(m);
         }
+        let moving: HashSet<(u32, u32)> = messages.iter().map(|m| (m.account_id, m.id)).collect();
+        let removed_ids = self.discard_moved_many(&taken, &moving);
         if missing_dest {
             self.notice_error(i18n_f(
                 "No {v1} folder available for some messages",
                 &[("v1", &(kind_label(kind)).to_string())],
             ));
         }
-        self.bulk_pending += groups.len();
-        if !groups.is_empty() {
-            let count: usize = groups.values().map(|g| g.1.len()).sum();
-            self.notifications.emit(NotifyInput::SetStatus(format!(
-                "Moving {} message{} to {} on the server…",
-                count,
-                if count == 1 { "" } else { "s" },
-                kind_label(kind),
-            )));
-        }
+        let ham = action == BulkAction::NotSpam;
         for ((account_id, src), (dest, uids, rows)) in groups {
-            if action == BulkAction::NotSpam {
+            if ham {
                 self.push_undo_move_as(account_id, i18n("Not Spam"), &dest, &src, rows);
             } else {
                 self.push_undo_move(account_id, &dest, &src, rows);
             }
-            let req = if action == BulkAction::NotSpam {
-                MailRequest::MarkHamMany {
-                    path: src,
-                    uids,
-                    dest,
-                }
-            } else {
-                MailRequest::MoveMessages {
-                    path: src,
-                    uids,
-                    dest,
-                }
-            };
-            self.send_to(account_id, req);
+            self.start_move_sweep(account_id, src, uids, Some(dest), ham);
         }
         self.update_busy_indicator();
         self.message_list
             .emit(MessageListInput::RemoveMany(removed_ids));
         self.push_unread_counts();
+    }
+
+    /// What Archive takes out of a folder for `messages`: on Gmail, from a
+    /// label, Starred, Sent or All Mail, the Inbox's copy, or nothing when
+    /// the Inbox has none (#392). Each Inbox is read once, not once a
+    /// message.
+    fn archive_copies(&self, messages: Vec<Message>) -> Vec<Message> {
+        let mut gmail: HashMap<u32, bool> = HashMap::new();
+        let mut inboxes: HashMap<u32, HashMap<String, Message>> = HashMap::new();
+        let mut seen = HashSet::new();
+        let mut out = Vec::with_capacity(messages.len());
+        for m in messages {
+            let labels = *gmail
+                .entry(m.account_id)
+                .or_insert_with(|| self.gmail_labels(m.account_id));
+            let m = if labels && self.archives_in_place(&m) {
+                if m.message_id.is_empty() {
+                    continue;
+                }
+                let inbox = inboxes
+                    .entry(m.account_id)
+                    .or_insert_with(|| self.inbox_by_message_id(m.account_id));
+                match inbox.get(&m.message_id) {
+                    Some(copy) => copy.clone(),
+                    None => continue,
+                }
+            } else {
+                m
+            };
+            if seen.insert((m.account_id, m.id)) {
+                out.push(m);
+            }
+        }
+        out
+    }
+
+    /// An account's Inbox as held in memory, by Message-ID: the first copy
+    /// [`inbox_copy`](Self::inbox_copy) would find.
+    fn inbox_by_message_id(&self, account_id: u32) -> HashMap<String, Message> {
+        let mut out = HashMap::new();
+        let Some(inbox) = self.inbox_of(account_id) else {
+            return out;
+        };
+        let key = (account_id, inbox.id);
+        for m in self
+            .message_cache
+            .get(&key)
+            .map(|c| &**c)
+            .into_iter()
+            .chain(self.unified_slices.get(&key))
+            .flatten()
+            .filter(|m| !m.message_id.is_empty())
+        {
+            out.entry(m.message_id.clone()).or_insert_with(|| m.clone());
+        }
+        out
     }
 
     /// Whether the account is Gmail, where every folder but the Inbox, Trash
@@ -474,6 +490,101 @@ impl AppModel {
             self.sync_attachment_drawer();
             self.attachments_loading = false;
         }
+    }
+
+    /// [`Self::discard_message_local`] for many messages at once: the
+    /// caches are combed once a folder, not once a message, which at
+    /// 20,000 messages held the window for minutes.
+    pub(super) fn discard_local_many(&mut self, msgs: &[&Message]) {
+        if msgs.is_empty() {
+            return;
+        }
+        let mut by_folder: HashMap<(u32, u32), HashMap<u32, bool>> = HashMap::new();
+        let mut keys: HashSet<(u32, u32)> = HashSet::with_capacity(msgs.len());
+        for m in msgs {
+            if let Some(p) = self.popouts.get(&(m.account_id, m.id)) {
+                p.window.close();
+            }
+            self.close_gone_draft(m);
+            keys.insert((m.account_id, m.id));
+            by_folder
+                .entry((m.account_id, m.folder_id))
+                .or_default()
+                .insert(m.uid, m.unread);
+        }
+        let mut accounts: HashSet<u32> = HashSet::new();
+        for ((account_id, folder_id), uids) in &by_folder {
+            let key = (*account_id, *folder_id);
+            accounts.insert(*account_id);
+            if let Some(list) = self.unified_slices.get_mut(&key) {
+                list.retain(|x| !uids.contains_key(&x.uid));
+            }
+            if let Some(list) = self.message_cache.get_mut(&key) {
+                list.retain(|x| !uids.contains_key(&x.uid));
+            }
+            if let Some(path) = self.folder_path(*account_id, *folder_id) {
+                if let Some(rows) = self.unified_starred_rows.get_mut(account_id) {
+                    rows.retain(|(p, x)| *p != path || !uids.contains_key(&x.uid));
+                }
+            }
+            self.bump_folder_total(*account_id, *folder_id, -(uids.len() as i64));
+            // As for one message: the Drafts chip counts every draft.
+            let drafts = self.is_drafts_folder(*account_id, *folder_id);
+            let counted = uids.values().filter(|unread| **unread || drafts).count() as u32;
+            if counted > 0 {
+                if let Some(n) = self.folder_unread.get_mut(&key) {
+                    *n = n.saturating_sub(counted);
+                }
+            }
+        }
+        for account_id in accounts {
+            self.forget_threads(account_id);
+        }
+        if self
+            .current
+            .as_ref()
+            .is_some_and(|c| keys.contains(&(c.account_id, c.id)))
+        {
+            // As in discard_message_local: the list's RemoveMany moves the
+            // reader on.
+            self.current = None;
+            self.current_thread.clear();
+            self.attachments.clear();
+            self.sync_attachment_drawer();
+            self.attachments_loading = false;
+        }
+    }
+
+    /// [`Self::discard_moved`] for many messages moved together: the cards
+    /// of the open conversation one at a time, as they need, and the rest
+    /// in one pass. Returns the ids of the list rows that go.
+    pub(super) fn discard_moved_many(
+        &mut self,
+        msgs: &[&Message],
+        moving: &HashSet<(u32, u32)>,
+    ) -> Vec<u32> {
+        let cards: HashSet<(u32, u32)> = if self.current_thread.len() < 2 {
+            HashSet::new()
+        } else {
+            self.current_thread
+                .iter()
+                .map(|t| (t.account_id, t.id))
+                .collect()
+        };
+        let mut removed = Vec::with_capacity(msgs.len());
+        let mut rest = Vec::with_capacity(msgs.len());
+        for m in msgs {
+            if cards.contains(&(m.account_id, m.id)) {
+                if self.discard_moved(m, moving) {
+                    removed.push(m.id);
+                }
+            } else {
+                rest.push(*m);
+                removed.push(m.id);
+            }
+        }
+        self.discard_local_many(&rest);
+        removed
     }
 
     /// The part of [`Self::discard_message_local`] that goes by the message's

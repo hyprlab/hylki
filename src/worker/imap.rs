@@ -33,6 +33,7 @@ mod folders;
 pub(super) mod gmail;
 mod handle_read;
 mod handle_send;
+mod handle_tags;
 mod handle_write;
 mod idle;
 pub(super) mod keywords;

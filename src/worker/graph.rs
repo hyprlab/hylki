@@ -308,6 +308,13 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 add,
                 ..
             } => self.on_set_keyword(path, uid, keyword, add).await,
+            MailRequest::SetKeywordMany {
+                path,
+                uids,
+                keyword,
+                add,
+                ..
+            } => self.on_set_keyword_many(path, uids, keyword, add).await,
             MailRequest::MarkAllRead { folder_id, path } => {
                 self.on_mark_all_read(folder_id, path).await
             }

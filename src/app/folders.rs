@@ -1,7 +1,7 @@
 //! Folder lists: special-folder roles, where sent copies go, unread counts
 //! across a re-listing, and keys that follow a renamed folder.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use relm4::prelude::*;
 
@@ -638,6 +638,30 @@ impl AppModel {
             .flat_map(|(_, msgs)| msgs.iter())
             .find(|m| m.id == id)
             .cloned()
+    }
+
+    /// [`find_cached_message`](Self::find_cached_message) for many messages:
+    /// one pass over the caches, where one a message held the window for
+    /// minutes when thousands were dragged.
+    pub(super) fn find_cached_messages(
+        &self,
+        keys: &HashSet<(u32, u32)>,
+    ) -> HashMap<(u32, u32), Message> {
+        let accounts: HashSet<u32> = keys.iter().map(|k| k.0).collect();
+        let mut out = HashMap::with_capacity(keys.len());
+        let cached = self.message_cache.iter().map(|(k, l)| (k, &**l));
+        for ((account_id, _), msgs) in cached.chain(self.unified_slices.iter()) {
+            if !accounts.contains(account_id) {
+                continue;
+            }
+            for m in msgs {
+                let key = (*account_id, m.id);
+                if keys.contains(&key) {
+                    out.entry(key).or_insert_with(|| m.clone());
+                }
+            }
+        }
+        out
     }
 
     /// The IMAP folder path a message lives in (its account's folder by id).

@@ -1918,12 +1918,6 @@ msgid "Snooze until"
 msgstr "Adiar até"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Não foi possível copiar uma mensagem para {account}: {error}"
-msgstr[1] "Não foi possível copiar {n} mensagens para {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "marcada {n} mensagem como lida"
@@ -1947,11 +1941,58 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "Criar filtro a partir da mensagem…"
 msgstr[1] "Criar filtro a partir da mensagem…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Movendo uma mensagem para {account}…"
+msgstr[1] "Movendo {n} mensagens para {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Enviando {n} mensagem…"
+msgstr[1] "Enviando {n} mensagens…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Criar filtro a partir da mensagem…"
+msgstr[1] "Criar filtro a partir da mensagem…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Criar filtro a partir da mensagem…"
+msgstr[1] "Criar filtro a partir da mensagem…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Não foi possível copiar uma mensagem para {account}: {error}"
+msgstr[1] "Não foi possível copiar {n} mensagens para {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Não foi possível copiar uma mensagem para {account}: {error}"
+msgstr[1] "Não foi possível copiar {n} mensagens para {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Não foi possível copiar uma mensagem para {account}: {error}"
+msgstr[1] "Não foi possível copiar {n} mensagens para {account}: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Não foi possível adicionar o evento: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Não foi possível adicionar a tarefa: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"A conexão com {account} foi interrompida após um erro interno e reiniciada."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -9072,6 +9113,17 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "A mensagem foi enviada, mas não foi possível salvá-la em Enviadas: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Este servidor não salva etiquetas, por isso o Hylki as mantém somente neste "
+"computador"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Não foi possível atribuir uma etiqueta à mensagem: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Não foi possível atualizar a mensagem: {e}"
 
@@ -9081,13 +9133,6 @@ msgstr "Não foi possível atualizar a mensagem: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Não foi possível alterar a estrela: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Este servidor não salva etiquetas, por isso o Hylki as mantém somente neste "
-"computador"
 
 msgid "Could not tag message: {e}"
 msgstr "Não foi possível atribuir uma etiqueta à mensagem: {e}"

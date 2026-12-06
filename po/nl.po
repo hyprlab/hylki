@@ -1917,12 +1917,6 @@ msgid "Snooze until"
 msgstr "Snoozen tot"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
-msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "{n} bericht gemarkeerd als gelezen"
@@ -1946,11 +1940,59 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "Filter maken op basis van bericht…"
 msgstr[1] "Filter maken op basis van bericht…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Eén bericht verplaatsen naar {account}…"
+msgstr[1] "{n} berichten verplaatsen naar {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "{n} bericht aan het versturen…"
+msgstr[1] "{n} berichten aan het versturen…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Filter maken op basis van bericht…"
+msgstr[1] "Filter maken op basis van bericht…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Filter maken op basis van bericht…"
+msgstr[1] "Filter maken op basis van bericht…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Kon de gebeurtenis niet toevoegen: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"De verbinding met {account} stopte na een interne fout en werd opnieuw "
+"opgestart."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -9054,6 +9096,16 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Bericht verzonden, maar opslaan in Verzonden mislukt: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Deze server slaat geen tags op, dus Hylki bewaart ze alleen op deze computer"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Kan bericht niet taggen: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Kan bericht niet bijwerken: {e}"
 
@@ -9063,12 +9115,6 @@ msgstr "Kan bericht niet bijwerken: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Kan de ster niet wijzigen: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Deze server slaat geen tags op, dus Hylki bewaart ze alleen op deze computer"
 
 msgid "Could not tag message: {e}"
 msgstr "Kan bericht niet taggen: {e}"

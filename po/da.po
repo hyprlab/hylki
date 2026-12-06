@@ -1861,12 +1861,6 @@ msgid "Snooze until"
 msgstr "Udskyd til"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
-msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "markerede {n} meddelelse som læst"
@@ -1890,11 +1884,58 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "Opret filter fra meddelelse…"
 msgstr[1] "Opret filter fra meddelelse…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Flytter én meddelelse til {account}…"
+msgstr[1] "Flytter {n} meddelelser til {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Sender {n} meddelelse…"
+msgstr[1] "Sender {n} meddelelser…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Opret filter fra meddelelse…"
+msgstr[1] "Opret filter fra meddelelse…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Opret filter fra meddelelse…"
+msgstr[1] "Opret filter fra meddelelse…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
+msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
+msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
+msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Kunne ikke tilføje begivenheden: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kunne ikke tilføje opgaven: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"Forbindelsen til {account} stoppede efter en intern fejl og blev genstartet."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -8690,6 +8731,14 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Meddelelsen er sendt, men kunne ikke gemmes i Sendt: {e}"
 
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr "Serveren gemmer ikke mærkater, så de opbevares kun på denne computer."
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Kunne ikke mærke meddelelsen: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Kunne ikke opdatere meddelelsen: {e}"
 
@@ -8699,10 +8748,6 @@ msgstr "Kunne ikke opdatere meddelelsen: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Kunne ikke ændre stjernemarkeringen: {e}"
-
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr "Serveren gemmer ikke mærkater, så de opbevares kun på denne computer."
 
 msgid "Could not tag message: {e}"
 msgstr "Kunne ikke mærke meddelelsen: {e}"

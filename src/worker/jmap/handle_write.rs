@@ -107,19 +107,61 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         keyword: String,
         add: bool,
     ) {
+        self.store_keywords(&path, &[uid], &keyword, add).await;
+        (self.emit)(WorkerEvent::TagSettled { path, uid, keyword });
+    }
+
+    /// [`on_set_keyword`](Self::on_set_keyword) for a chunk of a sweep, with
+    /// one answer.
+    pub(super) async fn on_set_keyword_many(
+        &mut self,
+        path: String,
+        uids: Vec<u32>,
+        keyword: String,
+        add: bool,
+    ) {
+        let ok = self.store_keywords(&path, &uids, &keyword, add).await;
+        (self.emit)(WorkerEvent::TagsSettled {
+            path,
+            uids,
+            keyword,
+            ok,
+        });
+    }
+
+    /// The keyword in the cache and on the server; false when there was no
+    /// session to send it on.
+    async fn store_keywords(&mut self, path: &str, uids: &[u32], keyword: &str, add: bool) -> bool {
         let account_id = self.account_id;
         let account = &self.account;
         let cache = &self.cache;
         let state = &mut self.state;
         let emit = &self.emit;
         if let Some(c) = cache.as_ref() {
-            c.set_keyword(account_id, &path, uid, &keyword, add);
+            c.in_one_transaction(|c| {
+                for uid in uids {
+                    c.set_keyword(account_id, path, *uid, keyword, add);
+                }
+            });
         }
-        if let Some(s) = jmap_session(account, state, emit).await {
-            let patch = serde_json::json!({ format!("keywords/{keyword}"): if add { serde_json::Value::Bool(true) } else { serde_json::Value::Null } });
-            jmap_patch_message(&s, state, &path, uid, patch).await;
+        let Some(s) = jmap_session(account, state, emit).await else {
+            return false;
+        };
+        let patch = serde_json::json!({ format!("keywords/{keyword}"): if add { serde_json::Value::Bool(true) } else { serde_json::Value::Null } });
+        if let [uid] = uids {
+            jmap_patch_message(&s, state, path, *uid, patch).await;
+            return true;
         }
-        emit(WorkerEvent::TagSettled { path, uid, keyword });
+        match jmap_patch_uids(&s, state, path, uids, patch).await {
+            Ok(()) => true,
+            Err(e) => {
+                emit(WorkerEvent::error(i18n_f(
+                    "Could not tag messages: {e}",
+                    &[("e", &e)],
+                )));
+                false
+            }
+        }
     }
 
     /// Mark every message in a folder read.
@@ -253,9 +295,10 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         let cache = &self.cache;
         let state = &mut self.state;
         let emit = &self.emit;
+        let mut ok = false;
         if let Some(s) = jmap_session(account, state, emit).await {
             let verdict = serde_json::json!({ "keywords/$junk": null, "keywords/$notjunk": true });
-            if let Err(e) = jmap_move_uids(
+            match jmap_move_uids(
                 &s,
                 account_id,
                 state,
@@ -267,13 +310,14 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             )
             .await
             {
-                emit(WorkerEvent::error(i18n_f(
+                Ok(_) => ok = true,
+                Err(e) => emit(WorkerEvent::error(i18n_f(
                     "Could not mark {len} messages as not spam: {e}",
                     &[("len", &uids.len().to_string()), ("e", &e)],
-                )));
+                ))),
             }
         }
-        emit(WorkerEvent::BulkComplete);
+        emit(WorkerEvent::BulkSettled { path, uids, ok });
     }
 
     /// Move several messages to another mailbox.
@@ -283,9 +327,10 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         let cache = &self.cache;
         let state = &mut self.state;
         let emit = &self.emit;
+        let mut ok = false;
         if let Some(s) = jmap_session(account, state, emit).await {
             jmap_ensure_mailbox(&s, account_id, cache.as_ref(), state, emit, &dest).await;
-            if let Err(e) = jmap_move_uids(
+            match jmap_move_uids(
                 &s,
                 account_id,
                 state,
@@ -297,13 +342,14 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             )
             .await
             {
-                emit(WorkerEvent::error(i18n_f(
+                Ok(_) => ok = true,
+                Err(e) => emit(WorkerEvent::error(i18n_f(
                     "Could not move messages: {e}",
                     &[("e", &e)],
-                )));
+                ))),
             }
         }
-        emit(WorkerEvent::BulkComplete);
+        emit(WorkerEvent::BulkSettled { path, uids, ok });
     }
 
     /// Delete messages for good.
@@ -313,10 +359,12 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         let cache = &self.cache;
         let state = &mut self.state;
         let emit = &self.emit;
+        let mut ok = false;
         if let Some(s) = jmap_session(account, state, emit).await {
-            jmap_purge_uids(&s, account_id, state, &path, uids, cache.as_ref()).await;
+            jmap_purge_uids(&s, account_id, state, &path, uids.clone(), cache.as_ref()).await;
+            ok = true;
         }
-        emit(WorkerEvent::BulkComplete);
+        emit(WorkerEvent::BulkSettled { path, uids, ok });
     }
 
     /// Delete everything in a mailbox for good.

@@ -233,6 +233,16 @@ pub(super) async fn store_gmail_labels(
     labels: &[String],
     add: bool,
 ) -> Result<(), async_imap::error::Error> {
+    store_gmail_labels_set(session, uid.to_string(), labels, add).await
+}
+
+/// [`store_gmail_labels`] on a UID set.
+pub(super) async fn store_gmail_labels_set(
+    session: &mut ImapSession,
+    set: String,
+    labels: &[String],
+    add: bool,
+) -> Result<(), async_imap::error::Error> {
     let quoted: Vec<String> = labels
         .iter()
         .map(|l| format!("\"{}\"", l.replace('\\', "\\\\").replace('"', "\\\"")))
@@ -240,7 +250,7 @@ pub(super) async fn store_gmail_labels(
     let op = if add { "+X-GM-LABELS" } else { "-X-GM-LABELS" };
     let _: Vec<Fetch> = store_uids(
         session,
-        uid.to_string(),
+        set,
         format!("{op} ({})", quoted.join(" ")),
     )
     .await?
