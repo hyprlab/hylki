@@ -4931,6 +4931,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Feladó és tárgy megjelenítése"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Aláírás importálása"
+
 msgid "Working Hours"
 msgstr ""
 

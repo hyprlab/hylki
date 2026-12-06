@@ -320,7 +320,8 @@ impl Month {
         let standing = ctx.standing(occ);
         let selected = ctx.is_selected(occ);
         let base = ctx.color(occ);
-        let colors = theme.event(base, selected, standing.faded() || faded);
+        let past = ctx.past(occ);
+        let colors = theme.event(base, selected, standing.faded() || past || faded);
         let mut title = occ.comp.summary.clone();
         if title.is_empty() {
             title = crate::i18n::i18n("Untitled");
@@ -345,12 +346,12 @@ impl Month {
             base.set(cr);
             let _ = cr.fill();
         }
-        let dot_color = if selected { colors.text } else { base.with_alpha(if faded { 0.5 } else { 1.0 }) };
+        let dot_color = if selected { colors.text } else { base.with_alpha(if past || faded { 0.5 } else { 1.0 }) };
         paint::dot(cr, x + 7.0, y + h / 2.0, 3.5, dot_color);
         let time = crate::datefmt::time(occ.start);
         let tfont = Font::new(0.75).tabular();
         let (tw, _) = paint::measure(area, &time, tfont);
-        let title_color = if selected { colors.text } else { theme.fg.with_alpha(if standing.faded() || faded { 0.5 } else { 1.0 }) };
+        let title_color = if selected { colors.text } else { theme.fg.with_alpha(if standing.faded() || past || faded { 0.5 } else { 1.0 }) };
         let time_color = if selected { colors.sub } else { theme.dim };
         let room = w - 16.0;
         if room > tw + 40.0 {
@@ -399,6 +400,17 @@ impl MonthGrid {
         grid.body
             .set_draw_func(move |a, cr, w, h| m.borrow().draw(a, cr, f64::from(w), f64::from(h)));
         grid.connect_gestures();
+        // Events fade as they end when past ones are dimmed.
+        let body = grid.body.downgrade();
+        glib::timeout_add_seconds_local(30, move || match body.upgrade() {
+            Some(b) => {
+                if b.is_mapped() {
+                    b.queue_draw();
+                }
+                glib::ControlFlow::Continue
+            }
+            None => glib::ControlFlow::Break,
+        });
         grid
     }
 

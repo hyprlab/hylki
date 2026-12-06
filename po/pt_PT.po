@@ -4779,6 +4779,10 @@ msgstr "Almoço na sexta-feira?"
 msgid "Show week numbers"
 msgstr "Números de página"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importar para"
+
 msgid "Working Hours"
 msgstr ""
 

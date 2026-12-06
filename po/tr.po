@@ -4744,6 +4744,10 @@ msgstr "Cuma günü öğle yemeği?"
 msgid "Show week numbers"
 msgstr "Sayfa numaraları"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Şuraya içe aktar"
+
 msgid "Working Hours"
 msgstr ""
 

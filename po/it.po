@@ -4750,6 +4750,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Numeri di pagina"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importa in"
+
 msgid "Working Hours"
 msgstr ""
 

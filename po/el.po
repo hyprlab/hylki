@@ -4804,6 +4804,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Αριθμοί σελίδων"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Εισαγωγή υπογραφής"
+
 msgid "Working Hours"
 msgstr ""
 

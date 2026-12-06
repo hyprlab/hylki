@@ -4652,6 +4652,10 @@ msgstr "Montag bis Freitag"
 msgid "Show week numbers"
 msgstr "Kalenderwochen anzeigen"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Termine importieren"
+
 msgid "Working Hours"
 msgstr "Arbeitszeiten"
 

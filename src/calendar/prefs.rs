@@ -67,6 +67,8 @@ pub(crate) struct CalendarPrefs {
     /// A new event's alarm, in minutes before; `None` for no alarm.
     pub(crate) default_alarm: Option<u32>,
     pub(crate) show_declined: bool,
+    /// Events that have ended drawn faded, like declined ones (#760).
+    pub(crate) dim_past: bool,
     pub(crate) reminders: Reminders,
     /// Where a new event goes, by calendar UID.
     pub(crate) default_calendar: String,
@@ -92,6 +94,7 @@ impl Default for CalendarPrefs {
             default_minutes: 60,
             default_alarm: Some(15),
             show_declined: true,
+            dim_past: true,
             reminders: Reminders::Automatic,
             default_calendar: String::new(),
             hidden: Vec::new(),

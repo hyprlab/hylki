@@ -175,7 +175,9 @@ pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: b
     let c = ctx.borrow();
     let color = c.color(o);
     let standing = c.standing(o);
+    let past = c.past(o);
     drop(c);
+    let color = if past { color.with_alpha(0.5) } else { color };
     let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     hbox.add_css_class("calendar-agenda-event");
     let swatch = gtk::DrawingArea::new();
@@ -211,7 +213,7 @@ pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: b
     title.set_xalign(0.0);
     title.set_wrap(true);
     title.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-    if standing.faded() {
+    if standing.faded() || past {
         title.add_css_class("dim-label");
     }
     if standing.struck() {

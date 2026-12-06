@@ -4283,6 +4283,9 @@ msgstr ""
 msgid "Show week numbers"
 msgstr ""
 
+msgid "Dim past events"
+msgstr ""
+
 msgid "Working Hours"
 msgstr ""
 

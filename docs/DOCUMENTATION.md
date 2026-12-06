@@ -1210,9 +1210,9 @@ new events go to, and **Accept** or **Maybe** adds it with your answer on
 it. **Create Event…** in a message's menu writes to the same calendars.
 
 **Settings → Calendars** sets the first day of the week, whether Week shows
-seven days or five, week numbers, the working hours (shaded outside them),
-a new event's length, alert and calendar, and whether declined meetings
-show. **Show reminders** decides who shows an event's alerts: **Automatic**
+seven days or five, week numbers, whether events that have ended are drawn
+faded, the working hours (shaded outside them), a new event's length, alert
+and calendar, and whether declined meetings show. **Show reminders** decides who shows an event's alerts: **Automatic**
 leaves them to Evolution Data Server's alarm service where it runs, as it
 does on GNOME, and shows them here otherwise; **Always** and **Never** do
 what they say.

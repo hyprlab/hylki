@@ -148,6 +148,15 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
         u(&|p| p.week_numbers = on);
     });
     week.add(&numbers);
+    let past = adw::SwitchRow::new();
+    past.set_title(&i18n("Dim past events"));
+    past.set_active(prefs.dim_past);
+    let u = update.clone();
+    past.connect_active_notify(move |r| {
+        let on = r.is_active();
+        u(&|p| p.dim_past = on);
+    });
+    week.add(&past);
     page.add(&week);
 
     let day = adw::PreferencesGroup::new();

@@ -4535,6 +4535,10 @@ msgstr "Mandag til fredag"
 msgid "Show week numbers"
 msgstr "Vis ugenumre"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importér begivenheder"
+
 msgid "Working Hours"
 msgstr "Arbejdstid"
 

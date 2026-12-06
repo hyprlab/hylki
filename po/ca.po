@@ -4833,6 +4833,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Números de pàgina"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importa una signatura"
+
 msgid "Working Hours"
 msgstr ""
 

@@ -4824,6 +4824,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Номера страниц"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Импортировать в"
+
 msgid "Working Hours"
 msgstr ""
 

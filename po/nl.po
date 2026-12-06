@@ -4753,6 +4753,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Paginanummers"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importeren in"
+
 msgid "Working Hours"
 msgstr ""
 

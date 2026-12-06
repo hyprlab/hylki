@@ -5029,6 +5029,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Wyświetlanie nadawcy i tematu"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importuj podpis"
+
 msgid "Working Hours"
 msgstr ""
 

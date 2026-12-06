@@ -4779,6 +4779,10 @@ msgstr ""
 msgid "Show week numbers"
 msgstr "Números de página"
 
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importar firma"
+
 msgid "Working Hours"
 msgstr ""
 
