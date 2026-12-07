@@ -572,15 +572,24 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
             });
         }
     });
+    // Shown on a move over the item, not on GTK's enter: GTK also makes up
+    // an enter of its own, with no move behind it, when a dialog lets go of
+    // the pointer or the window comes back to the front, and that one can
+    // name an item the pointer is nowhere near, with no leave to follow.
+    // A press puts the label away until the pointer has left the item.
+    let put_away = std::rc::Rc::new(std::cell::Cell::new(false));
     let motion = gtk::EventControllerMotion::new();
     let p = pop.clone();
     let r = row.downgrade();
-    motion.connect_enter(move |_, _, _| {
+    let away = put_away.clone();
+    motion.connect_motion(move |_, _, _| {
+        if p.is_visible() || away.get() {
+            return;
+        }
         let Some(row) = r.upgrade() else {
             return;
         };
-        // Not over the item's own menu: opening one takes a grab, and GTK
-        // reports the pointer entering the row again as it does.
+        // Not over the item's own menu.
         if menu_open(&row, &p) {
             return;
         }
@@ -590,7 +599,11 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
         p.popup();
     });
     let p = pop.clone();
-    motion.connect_leave(move |_| p.popdown());
+    let away = put_away.clone();
+    motion.connect_leave(move |_| {
+        away.set(false);
+        p.popdown();
+    });
     row.add_controller(motion);
     // Any press on the item puts the label away: a pick moves on, and a
     // right click or a hold opens the item's menu, which the label would
@@ -599,7 +612,10 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     press.set_button(0);
     press.set_propagation_phase(gtk::PropagationPhase::Capture);
     let p = pop.clone();
-    press.connect_pressed(move |_, _, _, _| p.popdown());
+    press.connect_pressed(move |_, _, _, _| {
+        put_away.set(true);
+        p.popdown();
+    });
     row.add_controller(press);
     // The strip is rebuilt under the pointer (a pick, a count): the label
     // goes with the row it named.
