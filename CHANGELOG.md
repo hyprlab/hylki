@@ -50,7 +50,10 @@
 
 - **Changed: Empty Trash in Every Account lists the accounts in two
   columns**, each account on the left and its count on the right, where they
-  were one centered line each with the count run on after the name.
+  were one centered line each with the count run on after the name. The
+  Empty Trash and Empty Junk questions put "This cannot be undone." on a line
+  of its own, and a dialog heading that fits on one line no longer sits in
+  the room of two.
 
 - **Fix: an account rail item named itself after a dialog closed.** Cancel
   on the Empty Trash question could leave the hover label of the last

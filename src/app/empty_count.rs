@@ -11,7 +11,7 @@ use relm4::prelude::*;
 
 use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::FolderKind;
-use crate::ui::dialog::confirm_destructive;
+use crate::ui::dialog::confirm_destructive_with;
 use crate::worker::MailRequest;
 
 use super::model::AppModel;
@@ -23,8 +23,12 @@ use super::msg::AppMsg;
 /// it answered.
 const COUNT_WAIT_MS: u64 = 800;
 
-/// How wide, in characters, an account's name asks to be in the list of
-/// accounts a question covering every account erases from.
+/// The list of accounts a question covering every account erases from:
+/// the width of a GNOME message dialog's body (372 less 24 each side), and
+/// how wide, in characters, an account's name asks to be in it. The names
+/// wrap to the room the list gives them, and asking for no more than this
+/// keeps the dialog at GNOME's narrow width (see `ui::dialog`).
+const LIST_WIDTH: i32 = 324;
 const NAME_MAX_CHARS: i32 = 20;
 
 /// One folder an empty would erase.
@@ -262,10 +266,11 @@ impl AppModel {
             .map(|t| (t.account_id, t.folder_id, t.path.clone()))
             .collect();
         let s = sender.clone();
-        let dialog = confirm_destructive(
+        let dialog = confirm_destructive_with(
             Some(self.window.upcast_ref()),
             &heading,
             &body,
+            account_list(ask).as_ref().map(|g| g.upcast_ref()),
             "empty",
             &i18n("Empty"),
             move || {
@@ -278,7 +283,6 @@ impl AppModel {
                 }
             },
         );
-        show_accounts(&dialog, ask);
         if ask.answered() {
             self.empty_ask = None;
         } else {
@@ -291,12 +295,12 @@ impl AppModel {
 fn one_folder_body(count: Option<u32>) -> String {
     match count {
         Some(n) => ni18n_f(
-            "{count} message will be erased from the server. This cannot be undone.",
-            "{count} messages will be erased from the server. This cannot be undone.",
+            "{count} message will be erased from the server.\nThis cannot be undone.",
+            "{count} messages will be erased from the server.\nThis cannot be undone.",
             n,
             &[("count", &n.to_string())],
         ),
-        None => i18n("Every message in it will be erased from the server. This cannot be undone."),
+        None => i18n("Every message in it will be erased from the server.\nThis cannot be undone."),
     }
 }
 
@@ -314,14 +318,14 @@ fn every_account_text(kind: FolderKind, targets: &[EmptyTarget]) -> (String, Str
         Some(counts) => {
             let n = counts.iter().fold(0u32, |sum, c| sum.saturating_add(*c));
             ni18n_f(
-                "{count} message will be erased from the server. This cannot be undone.",
-                "{count} messages will be erased from the server. This cannot be undone.",
+                "{count} message will be erased from the server.\nThis cannot be undone.",
+                "{count} messages will be erased from the server.\nThis cannot be undone.",
                 n,
                 &[("count", &n.to_string())],
             )
         }
         None => {
-            i18n("Every message in them will be erased from the server. This cannot be undone.")
+            i18n("Every message in them will be erased from the server.\nThis cannot be undone.")
         }
     };
     (heading, body)
@@ -346,26 +350,31 @@ fn account_rows(targets: &[EmptyTarget]) -> Vec<(String, Option<String>)> {
         .collect()
 }
 
-/// Put the accounts under the question, or bring their counts up to date:
-/// two columns, the account on the left and its count on the right, so the
-/// numbers line up whatever the length of the names.
+/// Bring the accounts under an open question up to date.
 #[allow(deprecated)] // adw::MessageDialog, see ui::dialog
 fn show_accounts(dialog: &adw::MessageDialog, ask: &EmptyAsk) {
-    if ask.every.is_none() {
-        return;
+    if let Some(grid) = account_list(ask) {
+        dialog.set_extra_child(Some(&grid));
     }
+}
+
+/// The accounts a question covering every account erases from, in two
+/// columns: the account on the left and its count on the right, so the
+/// numbers line up whatever the length of the names.
+fn account_list(ask: &EmptyAsk) -> Option<gtk::Grid> {
+    ask.every?;
     let grid = gtk::Grid::new();
     grid.set_column_spacing(18);
     grid.set_row_spacing(6);
-    grid.set_halign(gtk::Align::Fill);
+    // As wide as the body of GNOME's message dialog, which the names wrap
+    // to; their own width asks for less.
+    grid.set_size_request(LIST_WIDTH, -1);
     for (row, (account, count)) in (0..).zip(account_rows(&ask.targets)) {
         let name = gtk::Label::new(Some(&account));
         name.set_xalign(0.0);
         name.set_hexpand(true);
         name.set_wrap(true);
         name.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-        // Wraps to the room it is given; asking for no more than this keeps
-        // the dialog at GNOME's narrow width (see `ui::dialog`).
         name.set_max_width_chars(NAME_MAX_CHARS);
         name.set_valign(gtk::Align::Start);
         grid.attach(&name, 0, row, 1, 1);
@@ -376,7 +385,7 @@ fn show_accounts(dialog: &adw::MessageDialog, ask: &EmptyAsk) {
         count.add_css_class("dim-label");
         grid.attach(&count, 1, row, 1, 1);
     }
-    dialog.set_extra_child(Some(&grid));
+    Some(grid)
 }
 
 #[cfg(test)]
