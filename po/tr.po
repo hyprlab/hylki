@@ -795,10 +795,10 @@ msgid ""
 msgstr ""
 "Bu klasörlerdeki tüm iletiler sunucudan silinecek. Bu işlem geri alınamaz."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}: {count} ileti"
-msgstr[1] "{account}: {count} ileti"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} ileti"
+msgstr[1] "{count} ileti"
 
 #, fuzzy
 msgid ""
@@ -10422,6 +10422,11 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}: {count} ileti"
+#~ msgstr[1] "{account}: {count} ileti"
 
 #, fuzzy
 #~ msgid ""

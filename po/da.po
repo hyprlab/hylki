@@ -800,10 +800,10 @@ msgid ""
 "Every message in them will be erased from the server. This cannot be undone."
 msgstr "Alle meddelelser i dem slettes fra serveren. Dette kan ikke fortrydes."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}: {count} meddelelse"
-msgstr[1] "{account}: {count} meddelelser"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} meddelelse"
+msgstr[1] "{count} meddelelser"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -10022,3 +10022,8 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}: {count} meddelelse"
+#~ msgstr[1] "{account}: {count} meddelelser"

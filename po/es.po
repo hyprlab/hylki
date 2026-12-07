@@ -820,10 +820,10 @@ msgstr ""
 "no se puede deshacer."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Se ha enviado {n} mensaje"
-msgstr[1] "Se han enviado {n} mensajes"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} mensaje"
+msgstr[1] "{n} mensajes"
 
 #, fuzzy
 msgid ""
@@ -10577,6 +10577,12 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Se ha enviado {n} mensaje"
+#~ msgstr[1] "Se han enviado {n} mensajes"
 
 #, fuzzy
 #~ msgid ""

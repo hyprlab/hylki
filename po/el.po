@@ -862,10 +862,10 @@ msgstr ""
 "αναιρεθεί."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{n} μη αναγνωσμένο μήνυμα"
-msgstr[1] "{n} μη αναγνωσμένα μηνύματα"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} μήνυμα"
+msgstr[1] "{n} μηνύματα"
 
 #, fuzzy
 msgid ""
@@ -10646,6 +10646,12 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{n} μη αναγνωσμένο μήνυμα"
+#~ msgstr[1] "{n} μη αναγνωσμένα μηνύματα"
 
 #, fuzzy
 #~ msgid ""

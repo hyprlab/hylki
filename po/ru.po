@@ -805,11 +805,11 @@ msgstr ""
 "Каждое сообщение в них будет удалено с сервера. Это невозможно отменить."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Отправлено {n} сообщение"
-msgstr[1] "Отправлено {n} сообщения"
-msgstr[2] "Отправлено {n} сообщений"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} письмо"
+msgstr[1] "{n} письма"
+msgstr[2] "{n} писем"
 
 #, fuzzy
 msgid ""
@@ -10590,6 +10590,13 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Отправлено {n} сообщение"
+#~ msgstr[1] "Отправлено {n} сообщения"
+#~ msgstr[2] "Отправлено {n} сообщений"
 
 #, fuzzy
 #~ msgid ""

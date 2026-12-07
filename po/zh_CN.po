@@ -773,9 +773,9 @@ msgid ""
 "Every message in them will be erased from the server. This cannot be undone."
 msgstr "其中的所有邮件都将从服务器上删除。此操作无法撤销。"
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}：{count} 封邮件"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} 封邮件"
 
 #, fuzzy
 msgid ""
@@ -9876,6 +9876,10 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}：{count} 封邮件"
 
 #, fuzzy
 #~ msgid ""

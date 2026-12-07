@@ -811,10 +811,10 @@ msgstr ""
 "essere annullata."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Trova nel messaggio"
-msgstr[1] "Trova nel messaggio"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} messaggio"
+msgstr[1] "{n} messaggi"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -10447,6 +10447,12 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Trova nel messaggio"
+#~ msgstr[1] "Trova nel messaggio"
 
 #, fuzzy
 #~ msgid ""

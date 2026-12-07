@@ -868,10 +868,10 @@ msgstr ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Keresés az üzenetben"
-msgstr[1] "Keresés az üzenetben"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} üzenet"
+msgstr[1] "{n} üzenet"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -10860,6 +10860,12 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Keresés az üzenetben"
+#~ msgstr[1] "Keresés az üzenetben"
 
 #, fuzzy
 #~ msgid "Copying the code…"

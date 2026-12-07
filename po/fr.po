@@ -815,10 +815,10 @@ msgstr ""
 "Tous les messages qu’ils contiennent seront effacés du serveur. Cette action "
 "est irréversible."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account} : {count} message"
-msgstr[1] "{account} : {count} messages"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} message"
+msgstr[1] "{count} messages"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -10236,6 +10236,11 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account} : {count} message"
+#~ msgstr[1] "{account} : {count} messages"
 
 #~ msgid "Copying the code…"
 #~ msgstr "Copie du code…"

@@ -804,10 +804,10 @@ msgstr ""
 "Todas as mensagens nessas pastas serão excluídas do servidor. Esta ação não "
 "pode ser desfeita."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}: {count} mensagem"
-msgstr[1] "{account}: {count} mensagens"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} mensagem"
+msgstr[1] "{count} mensagens"
 
 #, fuzzy
 msgid ""
@@ -10490,6 +10490,11 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}: {count} mensagem"
+#~ msgstr[1] "{account}: {count} mensagens"
 
 #, fuzzy
 #~ msgid ""

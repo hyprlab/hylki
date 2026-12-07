@@ -859,10 +859,10 @@ msgstr ""
 "desfer."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Cerca al missatge"
-msgstr[1] "Cerca al missatge"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} missatge"
+msgstr[1] "{n} missatges"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -10624,6 +10624,12 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Cerca al missatge"
+#~ msgstr[1] "Cerca al missatge"
 
 #, fuzzy
 #~ msgid ""

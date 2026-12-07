@@ -802,10 +802,10 @@ msgstr ""
 "Elk bericht daarin wordt van de server verwijderd. Dit kan niet ongedaan "
 "worden gemaakt."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}: {count} bericht"
-msgstr[1] "{account}: {count} berichten"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} bericht"
+msgstr[1] "{count} berichten"
 
 #, fuzzy
 msgid ""
@@ -10473,6 +10473,11 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}: {count} bericht"
+#~ msgstr[1] "{account}: {count} berichten"
 
 #, fuzzy
 #~ msgid ""

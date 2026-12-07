@@ -23,6 +23,10 @@ use super::msg::AppMsg;
 /// it answered.
 const COUNT_WAIT_MS: u64 = 800;
 
+/// How wide, in characters, an account's name asks to be in the list of
+/// accounts a question covering every account erases from.
+const NAME_MAX_CHARS: i32 = 20;
+
 /// One folder an empty would erase.
 pub(super) struct EmptyTarget {
     account_id: u32,
@@ -64,7 +68,9 @@ impl EmptyAsk {
         self.targets.iter().all(|t| t.settled)
     }
 
-    /// The question's heading and body with the counts known so far.
+    /// The question's heading and body with the counts known so far. A
+    /// question covering every account lists them under the body (see
+    /// [`show_accounts`]).
     fn text(&self) -> (String, String) {
         match self.every {
             None => {
@@ -219,6 +225,7 @@ impl AppModel {
                     Some(open) => match open.upgrade().filter(|d| d.is_visible()) {
                         Some(dialog) => {
                             dialog.set_body(&ask.text().1);
+                            show_accounts(&dialog, ask);
                             if ask.answered() {
                                 self.empty_ask = None;
                             }
@@ -271,6 +278,7 @@ impl AppModel {
                 }
             },
         );
+        show_accounts(&dialog, ask);
         if ask.answered() {
             self.empty_ask = None;
         } else {
@@ -293,7 +301,8 @@ fn one_folder_body(count: Option<u32>) -> String {
 }
 
 /// The heading and body for emptying a kind of folder in every account:
-/// the total when every server answered, and each account's own count.
+/// the total when every server answered. Each account's own count is listed
+/// under it (see [`account_rows`]).
 fn every_account_text(kind: FolderKind, targets: &[EmptyTarget]) -> (String, String) {
     let heading = if kind == FolderKind::Trash {
         i18n("Empty Trash in Every Account?")
@@ -301,7 +310,7 @@ fn every_account_text(kind: FolderKind, targets: &[EmptyTarget]) -> (String, Str
         i18n("Empty Junk in Every Account?")
     };
     let counts: Option<Vec<u32>> = targets.iter().map(|t| t.count).collect();
-    let lead = match counts {
+    let body = match counts {
         Some(counts) => {
             let n = counts.iter().fold(0u32, |sum, c| sum.saturating_add(*c));
             ni18n_f(
@@ -315,19 +324,59 @@ fn every_account_text(kind: FolderKind, targets: &[EmptyTarget]) -> (String, Str
             i18n("Every message in them will be erased from the server. This cannot be undone.")
         }
     };
-    let lines: Vec<String> = targets
+    (heading, body)
+}
+
+/// Each account a question covering every account erases from, with its
+/// count once known.
+fn account_rows(targets: &[EmptyTarget]) -> Vec<(String, Option<String>)> {
+    targets
         .iter()
-        .map(|t| match t.count {
-            Some(n) => ni18n_f(
-                "{account}: {count} message",
-                "{account}: {count} messages",
-                n,
-                &[("account", &t.account), ("count", &n.to_string())],
-            ),
-            None => t.account.clone(),
+        .map(|t| {
+            let count = t.count.map(|n| {
+                ni18n_f(
+                    "{count} message",
+                    "{count} messages",
+                    n,
+                    &[("count", &n.to_string())],
+                )
+            });
+            (t.account.clone(), count)
         })
-        .collect();
-    (heading, format!("{lead}\n\n{}", lines.join("\n")))
+        .collect()
+}
+
+/// Put the accounts under the question, or bring their counts up to date:
+/// two columns, the account on the left and its count on the right, so the
+/// numbers line up whatever the length of the names.
+#[allow(deprecated)] // adw::MessageDialog, see ui::dialog
+fn show_accounts(dialog: &adw::MessageDialog, ask: &EmptyAsk) {
+    if ask.every.is_none() {
+        return;
+    }
+    let grid = gtk::Grid::new();
+    grid.set_column_spacing(18);
+    grid.set_row_spacing(6);
+    grid.set_halign(gtk::Align::Fill);
+    for (row, (account, count)) in (0..).zip(account_rows(&ask.targets)) {
+        let name = gtk::Label::new(Some(&account));
+        name.set_xalign(0.0);
+        name.set_hexpand(true);
+        name.set_wrap(true);
+        name.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        // Wraps to the room it is given; asking for no more than this keeps
+        // the dialog at GNOME's narrow width (see `ui::dialog`).
+        name.set_max_width_chars(NAME_MAX_CHARS);
+        name.set_valign(gtk::Align::Start);
+        grid.attach(&name, 0, row, 1, 1);
+        let count = gtk::Label::new(count.as_deref());
+        count.set_xalign(1.0);
+        count.set_valign(gtk::Align::Start);
+        count.add_css_class("numeric");
+        count.add_css_class("dim-label");
+        grid.attach(&count, 1, row, 1, 1);
+    }
+    dialog.set_extra_child(Some(&grid));
 }
 
 #[cfg(test)]
@@ -361,7 +410,15 @@ mod tests {
         );
         assert_eq!(heading, "Empty Trash in Every Account?");
         assert!(body.starts_with("47 messages will be erased"));
-        assert!(body.ends_with("a@x: 40 messages\nb@x: 7 messages"));
+        assert!(body.ends_with("This cannot be undone."));
+        let rows = account_rows(&[target("a@x", Some(40), true), target("b@x", Some(7), true)]);
+        assert_eq!(
+            rows,
+            vec![
+                ("a@x".to_string(), Some("40 messages".to_string())),
+                ("b@x".to_string(), Some("7 messages".to_string())),
+            ]
+        );
     }
 
     #[test]
@@ -371,7 +428,9 @@ mod tests {
             &[target("a@x", Some(1), true), target("b@x", None, true)],
         );
         assert!(body.starts_with("Every message in them"));
-        assert!(body.ends_with("a@x: 1 message\nb@x"));
+        let rows = account_rows(&[target("a@x", Some(1), true), target("b@x", None, true)]);
+        assert_eq!(rows[0].1.as_deref(), Some("1 message"));
+        assert_eq!(rows[1], ("b@x".to_string(), None));
     }
 
     #[test]

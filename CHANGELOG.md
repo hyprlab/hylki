@@ -48,6 +48,10 @@
   chips back. See
   [Unread counts on Trash and Junk](docs/DOCUMENTATION.md#unread-counts-on-trash-and-junk).
 
+- **Changed: Empty Trash in Every Account lists the accounts in two
+  columns**, each account on the left and its count on the right, where they
+  were one centered line each with the count run on after the name.
+
 - **Fix: an account rail item named itself after a dialog closed.** Cancel
   on the Empty Trash question could leave the hover label of the last
   account in the rail showing until the next click. The label now shows only

@@ -752,8 +752,8 @@ msgid ""
 "Every message in them will be erased from the server. This cannot be undone."
 msgstr ""
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
+msgid "{count} message"
+msgid_plural "{count} messages"
 msgstr[0] ""
 msgstr[1] ""
 
