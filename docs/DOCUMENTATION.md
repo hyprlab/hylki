@@ -1138,6 +1138,12 @@ files in `~/.local/share/hylki/calendars/`. The switch at the top of
 **Settings → Calendars** turns the calendar off altogether: the row, the
 day panel and the reminders go. The launcher's **Calendar** action opens Hylki on it.
 
+To make Hylki the desktop's calendar, choose **Hylki** under **Calendar** in
+GNOME Settings → Apps → Default Apps. The calendar in the clock menu then
+opens Hylki on its calendar, and an `.ics` file opened from Files, a browser
+or another program asks which calendar its events go to, as **Add Calendar →
+Import Events…** does.
+
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with what is coming up in the
 week after it underneath. The calendar button at the right of the reader's

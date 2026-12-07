@@ -135,6 +135,9 @@ pub(crate) enum AppMsg {
     // ---- on_calendar (calendar.rs) ----
     /// Show the calendar (sidebar "Calendar" row, #715).
     ShowCalendar,
+    /// A calendar file handed to the app (#767): show the calendar and
+    /// offer to import it.
+    ImportCalendarFile(std::path::PathBuf),
     /// What the calendar asks of the rest of the app.
     Calendar(crate::ui::calendar_page::CalendarOutput),
     /// Show or hide the calendar's day panel (Ctrl+Shift+D).

@@ -77,6 +77,24 @@ pub(crate) fn calendar_file(item: &Item, uid: &str, now: i64) -> String {
     out
 }
 
+/// Whether a file handed to the app is a calendar to import rather than a
+/// file to attach (#767): an iCalendar suffix, or, whatever its name, text
+/// that opens a VCALENDAR (a browser saves an invitation as `invite` alone).
+pub(crate) fn is_calendar_file(name: &str, head: &[u8]) -> bool {
+    let suffix = std::path::Path::new(name)
+        .extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or_default();
+    if ["ics", "ical", "icalendar"].iter().any(|s| suffix.eq_ignore_ascii_case(s)) {
+        return true;
+    }
+    let text = head.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(head);
+    let start = text.iter().position(|b| !b.is_ascii_whitespace()).unwrap_or(text.len());
+    text[start..]
+        .get(..15)
+        .is_some_and(|t| t.eq_ignore_ascii_case(b"BEGIN:VCALENDAR"))
+}
+
 /// A unix time as iCalendar UTC: `20261102T080000Z`.
 fn stamp_utc(ts: i64) -> String {
     glib::DateTime::from_unix_utc(ts)
@@ -114,6 +132,18 @@ mod tests {
 
     /// 2026-11-02 08:00 UTC.
     const MONDAY_8: i64 = 1_793_606_400;
+
+    #[test]
+    fn calendar_files_are_told_by_suffix_or_by_their_first_line() {
+        assert!(is_calendar_file("invite.ics", b""));
+        assert!(is_calendar_file("Meeting.ICS", b"junk"));
+        assert!(is_calendar_file("invite", b"BEGIN:VCALENDAR\r\nVERSION:2.0"));
+        assert!(is_calendar_file("x.txt", b"\xEF\xBB\xBF\r\n begin:vcalendar\n"));
+        assert!(!is_calendar_file("letter.eml", b"From: a@example.org\r\n"));
+        assert!(!is_calendar_file("card.vcf", b"BEGIN:VCARD\r\n"));
+        assert!(!is_calendar_file("short", b"BEGIN:VCAL"));
+        assert!(!is_calendar_file("", b""));
+    }
 
     #[test]
     fn an_event_is_a_vevent_in_utc() {

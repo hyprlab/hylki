@@ -116,6 +116,9 @@ pub(crate) enum CalendarInput {
         organizer: Option<InvitePerson>,
         names: AccountNames,
     },
+    /// A calendar file opened with Hylki (#767): ask which calendar takes
+    /// its events, once the calendars are listed.
+    ImportFile(std::path::PathBuf),
     /// A screenshot's staging (demo only): `edit` opens the first event on
     /// screen in the editor, `inspect` shows its details.
     Showcase(String),
@@ -231,6 +234,8 @@ pub(crate) struct CalendarPage {
     panel_shown: Rc<Vec<Occ>>,
     /// Settings → Calendar's switch for the whole calendar.
     enabled: bool,
+    /// Calendar files opened before the calendars were listed (#767).
+    imports: Vec<std::path::PathBuf>,
 }
 
 impl Component for CalendarPage {
@@ -289,6 +294,7 @@ impl Component for CalendarPage {
             panel_day: today,
             panel_shown: Rc::new(Vec::new()),
             enabled: crate::config::load_privacy().show_calendar,
+            imports: Vec::new(),
         };
         reminders::start(&sender);
         model.show_view();
@@ -393,6 +399,16 @@ impl Component for CalendarPage {
             CalendarInput::Prefs(p) => self.set_prefs(p),
             CalendarInput::Hidden(list) => self.set_hidden(list),
             CalendarInput::Phone(on) => self.parts.phone.set(on),
+            CalendarInput::ImportFile(path) => {
+                if self.calendars.is_empty() {
+                    // Listed again, so a computer with no calendar at all
+                    // still hears that there is nowhere to import to.
+                    self.imports.push(path);
+                    self.list(&sender, false);
+                } else {
+                    self.import_file(path, &sender);
+                }
+            }
             CalendarInput::Identities {
                 me,
                 organizer,

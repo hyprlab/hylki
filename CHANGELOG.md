@@ -87,6 +87,22 @@
   title a few letters a line. It now grows to fit its titles, up to a width
   where long ones wrap.
 
+- **New: Hylki as the desktop's calendar application** (#767, requested by
+  frenchy82). A second, hidden launcher (`co.hyprlab.Hylki.Calendar.desktop`,
+  `hylki --calendar %U`) registers `text/calendar`, so GNOME Settings offers
+  Hylki under Default Apps → Calendar. The calendar in GNOME Shell's clock
+  menu then opens Hylki on its calendar: the Shell starts the calendar
+  application with no arguments, which the main launcher would answer with
+  the mail. An `.ics` file opened with Hylki, or any file that starts with
+  `BEGIN:VCALENDAR`, goes to the calendar's Import Events question instead
+  of a new message's attachments, waiting for the calendars to be listed when
+  it starts the app.
+
+- **Fix: `hylki --calendar` opened on the mail.** Started that way, or from
+  the launcher's Calendar or Attachments action, Hylki showed the view and
+  then went back to All Inboxes when the sidebar was first filled. The
+  sidebar now starts on the view asked for.
+
 - **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
   dialogs for changing or deleting a repeating event. German (PR #763 by
   Samuel Edlmeier), Simplified Chinese (PR #764 by lancelee25) and Spanish

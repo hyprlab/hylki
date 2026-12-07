@@ -451,7 +451,7 @@ impl Component for Sidebar {
             sync_button: None,
             outbox_list: None,
             color_provider,
-            selected: Sel::None,
+            selected: init.opening.filter(|_| !init.mirror).unwrap_or(Sel::None),
             collapsed: init.collapsed,
             quiet: std::rc::Rc::new(std::cell::Cell::new(false)),
             mirror: init.mirror,

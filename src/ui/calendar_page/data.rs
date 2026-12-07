@@ -70,6 +70,7 @@ impl CalendarPage {
         let cals = match r {
             Ok(c) => c,
             Err(e) => {
+                self.imports.clear();
                 self.parts.spinner.set_visible(false);
                 let _ = sender.output(CalendarOutput::Notice {
                     text: i18n_f("Could not read the calendars: {e}", &[("e", &e)]),
@@ -118,6 +119,9 @@ impl CalendarPage {
             });
         }
         self.refresh();
+        for path in std::mem::take(&mut self.imports) {
+            self.import_file(path, sender);
+        }
     }
 
     fn load(&self, cal: &CalInfo, sender: &ComponentSender<Self>) {

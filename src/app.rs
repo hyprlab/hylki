@@ -155,8 +155,8 @@ pub(crate) use accounts::finish_keyring_writes;
 pub(crate) use model::AppModel;
 pub(crate) use msg::AppMsg;
 pub(crate) use uri_queue::{
-    is_message_file, queue_attach_files, queue_mailto, queue_message_file, queue_mid,
-    queue_start_view,
+    is_calendar_file, is_message_file, queue_attach_files, queue_calendar_file, queue_mailto,
+    queue_message_file, queue_mid, queue_start_view,
 };
 
 use attachments::schedule_download_prune;
