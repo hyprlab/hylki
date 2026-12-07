@@ -2193,6 +2193,9 @@ msgstr ""
 msgid "Your own key"
 msgstr ""
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr ""
 
@@ -2237,10 +2240,40 @@ msgstr ""
 msgid "Import the sender’s public key to verify it."
 msgstr ""
 
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr ""
+
 msgid "no OpenPGP key for {addr}"
 msgstr ""
 
 msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "There is no home directory."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+msgid "The key could not be unlocked: the password was wrong."
+msgstr ""
+
+msgid "Password:"
+msgstr ""
+
+msgid "Cancelled."
+msgstr ""
+
+msgid "gpg-agent did not answer."
 msgstr ""
 
 msgid "That key is not in your keyring."
@@ -4001,8 +4034,19 @@ msgstr ""
 msgid "Calendar files"
 msgstr ""
 
-#. Which calendar the events go to.
 msgid "Import Events"
+msgstr ""
+
+msgid "Unsubscribe from {name}?"
+msgstr ""
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 msgid "Could not read the file: {e}"
@@ -4017,18 +4061,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Could not import: {e}"
-msgstr ""
-
-msgid "Unsubscribe from {name}?"
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Delete {name}?"
-msgstr ""
-
-msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 msgid "Previous Day"
@@ -4837,6 +4869,9 @@ msgid ""
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → OpenPGP. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
 msgstr ""
 
 msgid "Send later"
@@ -6354,6 +6389,15 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr ""
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr ""
 
@@ -6376,6 +6420,9 @@ msgid "signs and encrypts"
 msgstr ""
 
 msgid "signs only: no encryption subkey"
+msgstr ""
+
+msgid "in Sequoia’s key store"
 msgstr ""
 
 msgid "{n} more address"
@@ -6521,6 +6568,12 @@ msgid "Export Public Key"
 msgstr ""
 
 msgid "Delete Your Key?"
+msgstr ""
+
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
 msgstr ""
 
 msgid ""

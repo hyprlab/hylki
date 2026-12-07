@@ -795,13 +795,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} message sera effacé du serveur.\nCette action est irréversible."
-msgstr[1] "{count} messages seront effacés du serveur.\nCette action est irréversible."
+msgstr[0] ""
+"{count} message sera effacé du serveur.\n"
+"Cette action est irréversible."
+msgstr[1] ""
+"{count} messages seront effacés du serveur.\n"
+"Cette action est irréversible."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Tous les messages qu’il contient seront supprimés du serveur.\nCette action est irréversible."
+msgstr ""
+"Tous les messages qu’il contient seront supprimés du serveur.\n"
+"Cette action est irréversible."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Vider la corbeille de tous les comptes ?"
@@ -812,7 +818,9 @@ msgstr "Vider les indésirables de tous les comptes ?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Tous les messages qu’ils contiennent seront effacés du serveur.\nCette action est irréversible."
+msgstr ""
+"Tous les messages qu’ils contiennent seront effacés du serveur.\n"
+"Cette action est irréversible."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2374,6 +2382,9 @@ msgstr "De confiance"
 msgid "Your own key"
 msgstr "Votre propre clé"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Aucune clé n’a été trouvée dans ce fichier."
 
@@ -2426,11 +2437,47 @@ msgstr "Signé avec la clé {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importez la clé publique de l’expéditeur pour la vérifier."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "La clé de l’expéditeur a été extraite du message."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "aucune clé OpenPGP pour {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Il n’y a pas de dossier d’installation."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Le fichier n’a pas pu être lu : {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Mot de passe"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Annulé"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} n’a pas répondu : {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4340,9 +4387,20 @@ msgstr "Impossible de s’abonner : {e}"
 msgid "Calendar files"
 msgstr "Fichiers d’agenda"
 
-#. Which calendar the events go to.
 msgid "Import Events"
 msgstr "Importer des événements"
+
+msgid "Unsubscribe from {name}?"
+msgstr "Se désabonner de {name} ?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr "Ses événements disparaissent d’ici. L’agenda publié n’est pas modifié."
+
+msgid "Delete {name}?"
+msgstr "Supprimer {name} ?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr "L’agenda et tous ses événements sont supprimés de cet ordinateur."
 
 msgid "Could not read the file: {e}"
 msgstr "Impossible de lire le fichier : {e}"
@@ -4357,18 +4415,6 @@ msgstr[1] "{n} événements importés dans {calendar}"
 
 msgid "Could not import: {e}"
 msgstr "Impossible d’importer : {e}"
-
-msgid "Unsubscribe from {name}?"
-msgstr "Se désabonner de {name} ?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr "Ses événements disparaissent d’ici. L’agenda publié n’est pas modifié."
-
-msgid "Delete {name}?"
-msgstr "Supprimer {name} ?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr "L’agenda et tous ses événements sont supprimés de cet ordinateur."
 
 msgid "Previous Day"
 msgstr "Jour précédent"
@@ -5269,6 +5315,10 @@ msgstr ""
 "avec celle de son propriétaire et faites-lui confiance dans Paramètres → "
 "OpenPGP. « Envoyer quand même » ne redemande plus de confirmation pour ces "
 "clés."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Clés OpenPGP"
 
 msgid "Send later"
 msgstr "Envoyer plus tard"
@@ -6905,6 +6955,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barre d’état ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Le fichier est vide."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Redemander"
 
@@ -6928,6 +6988,9 @@ msgstr "signe et chiffre"
 
 msgid "signs only: no encryption subkey"
 msgstr "signatures uniquement : pas de sous-clé de chiffrement"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7081,6 +7144,16 @@ msgstr "Exporter la clé publique"
 
 msgid "Delete Your Key?"
 msgstr "Supprimer votre clé ?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} sera supprimé, y compris sa partie secrète. Les e-mails chiffrés qui "
+"lui sont adressés ne pourront plus jamais être lus, à moins que vous ne "
+"disposiez d’une sauvegarde de la clé."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

@@ -54,6 +54,7 @@ pub(super) fn machine_message(
         receipt_report: None,
         merged: false,
         peer_keys: Vec::new(),
+        pgp_key: None,
     }
 }
 

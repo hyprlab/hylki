@@ -786,13 +786,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} meddelelse slettes fra serveren.\nDette kan ikke fortrydes."
-msgstr[1] "{count} meddelelser slettes fra serveren.\nDette kan ikke fortrydes."
+msgstr[0] ""
+"{count} meddelelse slettes fra serveren.\n"
+"Dette kan ikke fortrydes."
+msgstr[1] ""
+"{count} meddelelser slettes fra serveren.\n"
+"Dette kan ikke fortrydes."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Alle meddelelser i den slettes fra serveren.\nDette kan ikke fortrydes."
+msgstr ""
+"Alle meddelelser i den slettes fra serveren.\n"
+"Dette kan ikke fortrydes."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Tøm papirkurven på alle konti?"
@@ -803,7 +809,9 @@ msgstr "Tøm spammappen på alle konti?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Alle meddelelser i dem slettes fra serveren.\nDette kan ikke fortrydes."
+msgstr ""
+"Alle meddelelser i dem slettes fra serveren.\n"
+"Dette kan ikke fortrydes."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2335,6 +2343,9 @@ msgstr "Betroet"
 msgid "Your own key"
 msgstr "Din egen nøgle"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Ingen nøgle fundet i filen."
 
@@ -2381,11 +2392,47 @@ msgstr "Signeret med nøglen {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importér afsenderens offentlige nøgle for at bekræfte signaturen."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Afsenderens nøgle blev hentet fra meddelelsen."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "ingen OpenPGP-nøgle til {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Der er ingen mappe at installere i."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Filen kunne ikke læses: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Adgangskode"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Aflyst"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} svarede ikke: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4251,9 +4298,21 @@ msgstr "Kunne ikke abonnere: {e}"
 msgid "Calendar files"
 msgstr "Kalenderfiler"
 
-#. Which calendar the events go to.
 msgid "Import Events"
 msgstr "Importér begivenheder"
+
+msgid "Unsubscribe from {name}?"
+msgstr "Afmeld {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+"Begivenhederne fjernes herfra. Den offentliggjorte kalender ændres ikke."
+
+msgid "Delete {name}?"
+msgstr "Slet {name}?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr "Kalenderen og alle dens begivenheder slettes fra denne computer."
 
 msgid "Could not read the file: {e}"
 msgstr "Kunne ikke læse filen: {e}"
@@ -4268,19 +4327,6 @@ msgstr[1] "Importerede {n} begivenheder i {calendar}"
 
 msgid "Could not import: {e}"
 msgstr "Kunne ikke importere: {e}"
-
-msgid "Unsubscribe from {name}?"
-msgstr "Afmeld {name}?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-"Begivenhederne fjernes herfra. Den offentliggjorte kalender ændres ikke."
-
-msgid "Delete {name}?"
-msgstr "Slet {name}?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr "Kalenderen og alle dens begivenheder slettes fra denne computer."
 
 msgid "Previous Day"
 msgstr "Forrige dag"
@@ -5164,6 +5210,10 @@ msgstr ""
 "fingeraftryk med ejeren, og markér den som betroet under Indstillinger → "
 "OpenPGP. Send alligevel betyder, at du ikke bliver spurgt om disse nøgler "
 "igen."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "OpenPGP-nøgler"
 
 msgid "Send later"
 msgstr "Send senere"
@@ -6765,6 +6815,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statuslinje ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Filen er tom."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Spørg igen"
 
@@ -6788,6 +6848,9 @@ msgstr "signerer og krypterer"
 
 msgid "signs only: no encryption subkey"
 msgstr "kun signering: ingen krypteringsundernøgle"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -6942,6 +7005,15 @@ msgstr "Eksportér offentlig nøgle"
 
 msgid "Delete Your Key?"
 msgstr "Slet din nøgle?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} fjernes, inklusive den private del. Mail krypteret til nøglen kan "
+"aldrig læses igen, medmindre du har en sikkerhedskopi af nøglen."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

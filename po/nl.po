@@ -780,13 +780,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "Het {count} bericht wordt van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
-msgstr[1] "{count} berichten worden van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
+msgstr[0] ""
+"Het {count} bericht wordt van de server verwijderd.\n"
+"Dit kan niet ongedaan worden gemaakt."
+msgstr[1] ""
+"{count} berichten worden van de server verwijderd.\n"
+"Dit kan niet ongedaan worden gemaakt."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Elk bericht daarin wordt van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
+msgstr ""
+"Elk bericht daarin wordt van de server verwijderd.\n"
+"Dit kan niet ongedaan worden gemaakt."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Prullenbak in elk account legen?"
@@ -797,7 +803,9 @@ msgstr "Junk in elk account legen?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Elk bericht daarin wordt van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
+msgstr ""
+"Elk bericht daarin wordt van de server verwijderd.\n"
+"Dit kan niet ongedaan worden gemaakt."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2400,6 +2408,9 @@ msgstr "Vertrouwd"
 msgid "Your own key"
 msgstr "Je eigen sleutel"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Er is geen sleutel gevonden in dat bestand."
 
@@ -2448,11 +2459,47 @@ msgstr "Gesigneerd met sleutel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importeer de openbare sleutel van de afzender om deze te verifiëren."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "De sleutel van de afzender is uit het bericht gehaald."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "geen OpenPGP-sleutel voor {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Er is geen map om in te installeren."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Het bestand kon niet worden gelezen: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Wachtwoord"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Geannuleerd"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} antwoordde niet: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4410,10 +4457,23 @@ msgstr "Kon niet vertalen: {why}"
 msgid "Calendar files"
 msgstr "Kalender"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importeren in"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Afmelden voor {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "“{name}” verwijderen?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4429,20 +4489,6 @@ msgstr[1] ""
 
 msgid "Could not import: {e}"
 msgstr "Kan niet importeren: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Afmelden voor {name}?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "“{name}” verwijderen?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5396,6 +5442,10 @@ msgstr ""
 "ontvanger niet. Om een sleutel te controleren, vergelijk je de vingerafdruk "
 "met de eigenaar en vertrouw je deze onder Instellingen, OpenPGP. Send Anyway "
 "vraagt niet meer naar deze sleutels."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "OpenPGP-sleutels"
 
 msgid "Send later"
 msgstr "Later versturen"
@@ -7062,6 +7112,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statusbalk ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Het bestand is leeg."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Vraag het opnieuw"
 
@@ -7085,6 +7145,9 @@ msgstr "tekent en codeert"
 
 msgid "signs only: no encryption subkey"
 msgstr "alleen tekenen: geen coderingssubsleutel"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7238,6 +7301,16 @@ msgstr "Openbare sleutel exporteren"
 
 msgid "Delete Your Key?"
 msgstr "Je sleutel verwijderen?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} wordt verwijderd, inclusief de geheime helft. Mail die ermee is "
+"gecodeerd, kan nooit meer worden gelezen, tenzij je een back-up van de "
+"sleutel hebt."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

@@ -849,7 +849,9 @@ msgstr[1] ""
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Κάθε μήνυμα σε αυτόν θα διαγραφεί από τον διακομιστή.\nΑυτή η ενέργεια δεν αναιρείται."
+msgstr ""
+"Κάθε μήνυμα σε αυτόν θα διαγραφεί από τον διακομιστή.\n"
+"Αυτή η ενέργεια δεν αναιρείται."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Άδειασμα κάδου σε όλους τους λογαριασμούς;"
@@ -860,7 +862,9 @@ msgstr "Άδειασμα ανεπιθύμητων σε όλους τους λο�
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Κάθε μήνυμα σε αυτούς θα διαγραφεί από τον διακομιστή.\nΑυτό δεν μπορεί να αναιρεθεί."
+msgstr ""
+"Κάθε μήνυμα σε αυτούς θα διαγραφεί από τον διακομιστή.\n"
+"Αυτό δεν μπορεί να αναιρεθεί."
 
 #, fuzzy
 msgid "{count} message"
@@ -2454,6 +2458,9 @@ msgstr "Έμπιστο"
 msgid "Your own key"
 msgstr "Το δικό σας κλειδί"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Δεν βρέθηκε κλειδί σε αυτό το αρχείο."
 
@@ -2501,11 +2508,47 @@ msgstr "Υπογεγραμμένο με το κλειδί {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Εισαγάγετε το δημόσιο κλειδί του αποστολέα για να το επαληθεύσετε."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Το κλειδί του αποστολέα εισήχθη από το μήνυμα."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "δεν υπάρχει κλειδί OpenPGP για τη διεύθυνση {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Δεν υπάρχει φάκελος εγκατάστασης."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Κωδικός πρόσβασης"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Ακυρώθηκε"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "Το {name} δεν αποκρίθηκε: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4465,10 +4508,23 @@ msgstr "Δεν ήταν δυνατή η μετάφραση: {why}"
 msgid "Calendar files"
 msgstr "Ημερολόγιο"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Εισαγωγή υπογραφής"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Κατάργηση εγγραφής από {name};"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Διαγραφή του «{name}»;"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4484,20 +4540,6 @@ msgstr[1] ""
 
 msgid "Could not import: {e}"
 msgstr "Δεν ήταν δυνατή η εισαγωγή: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Κατάργηση εγγραφής από {name};"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "Διαγραφή του «{name}»;"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5474,6 +5516,10 @@ msgid ""
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → OpenPGP. Send Anyway does not ask about these keys again."
 msgstr ""
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Κλειδιά OpenPGP"
 
 msgid "Send later"
 msgstr "Αποστολή αργότερα"
@@ -7181,6 +7227,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Γραμμή κατάστασης ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Το αρχείο είναι κενό."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 #, fuzzy
 msgid "Ask Again"
 msgstr "Δοκιμή ξανά"
@@ -7205,6 +7261,9 @@ msgstr "υπογράφει και κρυπτογραφεί"
 
 msgid "signs only: no encryption subkey"
 msgstr "μόνο υπογραφή: χωρίς δευτερεύον κλειδί κρυπτογράφησης"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7361,6 +7420,16 @@ msgstr "Εξαγωγή δημόσιου κλειδιού"
 
 msgid "Delete Your Key?"
 msgstr "Διαγραφή του κλειδιού σας;"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"Το {uid} θα αφαιρεθεί, μαζί με το μυστικό μέρος. Τα μηνύματα που έχουν "
+"κρυπτογραφηθεί για αυτό δεν θα μπορούν να διαβαστούν ποτέ ξανά, εκτός αν "
+"έχετε αντίγραφο ασφαλείας του κλειδιού."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

@@ -856,7 +856,9 @@ msgstr[2] ""
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera.\nTej czynności nie można cofnąć."
+msgstr ""
+"Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera.\n"
+"Tej czynności nie można cofnąć."
 
 msgid "Empty Trash in Every Account?"
 msgstr ""
@@ -2608,6 +2610,9 @@ msgstr "Zaufany"
 msgid "Your own key"
 msgstr "Własne klucze"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "W tym pliku nie odnaleziono klucza."
 
@@ -2654,10 +2659,44 @@ msgstr "Podpisano kluczem {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Aby zweryfikować podpis, zaimportuj klucz publiczny nadawcy."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Zaimportowano klucz nadawcy z wiadomości."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "brak klucza OpenPGP dla adresu {addr}"
 
 msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "There is no home directory."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Nie udało się otworzyć pliku"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Hasło"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Anulowane"
+
+msgid "gpg-agent did not answer."
 msgstr ""
 
 #, fuzzy
@@ -4675,10 +4714,23 @@ msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
 msgid "Calendar files"
 msgstr "Dodaj do kalendarza"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importuj podpis"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Czy wypisać się z listy {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Czy opróżnić katalog „{name}”?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4696,20 +4748,6 @@ msgstr[2] ""
 
 msgid "Could not import: {e}"
 msgstr "Nie udało się zaimportować: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Czy wypisać się z listy {name}?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "Czy opróżnić katalog „{name}”?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5704,6 +5742,10 @@ msgid ""
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → OpenPGP. Send Anyway does not ask about these keys again."
 msgstr ""
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Klucze OpenPGP"
 
 msgid "Send later"
 msgstr "Wyślij później"
@@ -7468,6 +7510,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Pasek stanu ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Tego katalogu nie ma na serwerze"
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 #, fuzzy
 msgid "Ask Again"
 msgstr "Spróbuj ponownie"
@@ -7495,6 +7547,9 @@ msgstr "podpisuje i szyfruje"
 
 msgid "signs only: no encryption subkey"
 msgstr "tylko podpisuje: brak podklucza do szyfrowania"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7658,6 +7713,16 @@ msgstr "Eksportuj klucz publiczny"
 
 msgid "Delete Your Key?"
 msgstr "Czy usunąć własny klucz?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"Klucz {uid} zostanie usunięty razem z częścią tajną. Poczty zaszyfrowanej "
+"dla tego klucza nie będzie można już nigdy odczytać, chyba że istnieje kopia "
+"zapasowa klucza."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

@@ -23,6 +23,7 @@ mod merge_fields;
 mod messages;
 mod model;
 mod pgp_check;
+mod pgp_key_choice;
 mod send;
 mod send_menu;
 mod setup;
@@ -615,6 +616,9 @@ impl Component for Compose {
             smime: false,
             smime_touched: false,
             smime_check: send_menu::smime_check(&sender),
+            pgp_key_choice: None,
+            pgp_key_menu: pgp_key_choice::key_menu(),
+            pgp_keys_generation: 0,
             importance,
             pgp_checking: false,
             pgp_cleared: None,
@@ -655,6 +659,7 @@ impl Component for Compose {
             widgets.sign_btn.set_active(true);
         }
         model.follow_account_smime(&widgets);
+        model.load_own_keys(&widgets, &sender);
         widgets.editor_holder.append(&model.editor.widget);
         if prefill.assistant {
             let banner = assistant::banner(&prefill, &model.own_domains);
@@ -866,9 +871,18 @@ impl Component for Compose {
 
                 ComposeInput::AccountChanged => {
                     self.on_account_changed(widgets);
+                    self.load_own_keys(widgets, &sender);
                     // Another From may have another key and preference.
                     sender.input(ComposeInput::RecipientsChanged);
                 }
+
+                ComposeInput::OwnKeys {
+                    generation,
+                    keys,
+                    account_key,
+                } => self.on_own_keys(generation, keys, account_key, &sender),
+
+                ComposeInput::ChoosePgpKey(fpr) => self.on_choose_pgp_key(fpr),
 
                 ComposeInput::InsertSignature(place) => self.on_insert_signature(place, widgets),
 

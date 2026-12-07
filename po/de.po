@@ -796,13 +796,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} Nachricht wird vom Server gelöscht.\nDas kann nicht rückgängig gemacht werden."
-msgstr[1] "{count} Nachrichten werden vom Server gelöscht.\nDas kann nicht rückgängig gemacht werden."
+msgstr[0] ""
+"{count} Nachricht wird vom Server gelöscht.\n"
+"Das kann nicht rückgängig gemacht werden."
+msgstr[1] ""
+"{count} Nachrichten werden vom Server gelöscht.\n"
+"Das kann nicht rückgängig gemacht werden."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Jede Nachricht darin wird vom Server gelöscht.\nDas kann nicht rückgängig gemacht werden."
+msgstr ""
+"Jede Nachricht darin wird vom Server gelöscht.\n"
+"Das kann nicht rückgängig gemacht werden."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Alle Papierkörbe leeren?"
@@ -813,7 +819,9 @@ msgstr "Alle Spam-Ordner leeren?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Alle darin enthaltenen Nachrichten werden vom Server gelöscht.\nDieser Vorgang kann nicht rückgängig gemacht werden."
+msgstr ""
+"Alle darin enthaltenen Nachrichten werden vom Server gelöscht.\n"
+"Dieser Vorgang kann nicht rückgängig gemacht werden."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2367,6 +2375,9 @@ msgstr "Vertrauenswürdig"
 msgid "Your own key"
 msgstr "Ihr eigener Schlüssel"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "In dieser Datei wurde kein Schlüssel gefunden."
 
@@ -2418,11 +2429,47 @@ msgstr "Signiert mit dem Schlüssel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Öffentlichen Schlüssel des Absenders zur Überprüfung importieren."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Der Schlüssel des Absenders wurde aus der Nachricht importiert."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "kein OpenPGP-Schlüssel für {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr "Der Schlüssel »{id}« kann nicht zum Verschlüsseln verwendet werden."
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Kein Ordner für die Installation vorhanden"
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Datei konnte nicht gelesen werden: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Passwort"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Abgesagt"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} hat nicht geantwortet: {error}"
 
 msgid "That key is not in your keyring."
 msgstr "Dieser Schlüssel befindet sich nicht im Schlüsselring."
@@ -4337,23 +4384,8 @@ msgstr "Abonnieren fehlgeschlagen: {e}"
 msgid "Calendar files"
 msgstr "Kalenderdateien"
 
-#. Which calendar the events go to.
 msgid "Import Events"
 msgstr "Termine importieren"
-
-msgid "Could not read the file: {e}"
-msgstr "Datei konnte nicht gelesen werden: {e}"
-
-msgid "Import"
-msgstr "Importieren"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "{n} Termin in »{calendar}« importiert"
-msgstr[1] "{n} Termine in »{calendar}« importiert"
-
-msgid "Could not import: {e}"
-msgstr "Konnte nicht importieren: {e}"
 
 msgid "Unsubscribe from {name}?"
 msgstr "Abonnement von »{name}« beenden?"
@@ -4368,6 +4400,20 @@ msgstr "»{name}« löschen?"
 
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Der Kalender und alle Termine darin werden von diesem Gerät gelöscht."
+
+msgid "Could not read the file: {e}"
+msgstr "Datei konnte nicht gelesen werden: {e}"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "{n} Termin in »{calendar}« importiert"
+msgstr[1] "{n} Termine in »{calendar}« importiert"
+
+msgid "Could not import: {e}"
+msgstr "Konnte nicht importieren: {e}"
 
 msgid "Previous Day"
 msgstr "Vorheriger Tag"
@@ -5285,6 +5331,10 @@ msgstr ""
 "Fingerabdruck mit dem des Eigentümers vergleichen und in den Einstellungen "
 "unter »OpenPGP« das Vertrauen bestätigen. »Trotzdem senden« fragt für diese "
 "Schlüssel nicht erneut nach."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "OpenPGP-Schlüssel"
 
 msgid "Send later"
 msgstr "Später senden"
@@ -6922,6 +6972,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statusleiste ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Die Datei ist leer."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Erneut nachfragen"
 
@@ -6945,6 +7005,9 @@ msgstr "signiert und verschlüsselt"
 
 msgid "signs only: no encryption subkey"
 msgstr "signiert nur: kein Unterschlüssel zum Verschlüsseln"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7105,6 +7168,16 @@ msgstr "Öffentlichen Schlüssel exportieren"
 
 msgid "Delete Your Key?"
 msgstr "Eigenen Schlüssel löschen?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} wird entfernt, einschließlich des privaten Teils. Mit diesem Schlüssel "
+"verschlüsselte Nachrichten können nicht mehr gelesen werden, außer es "
+"existiert eine Sicherung."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

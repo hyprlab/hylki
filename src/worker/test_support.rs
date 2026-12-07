@@ -127,6 +127,7 @@ pub(super) fn sample_outgoing() -> OutgoingMessage {
         receipt_report: None,
         merged: false,
         peer_keys: Vec::new(),
+        pgp_key: None,
     }
 }
 

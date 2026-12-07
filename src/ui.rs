@@ -47,6 +47,7 @@ pub(crate) mod message_row;
 pub(crate) mod message_view;
 pub(crate) mod message_window;
 pub(crate) mod notifications;
+pub(crate) mod pgp_fingerprint;
 mod pgp_keys;
 pub(crate) mod preferences;
 pub(crate) mod print_preview;

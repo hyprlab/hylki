@@ -99,7 +99,7 @@ fn build_message(
     // not kept at all; it still says it is to be encrypted.
     let draft_encrypts = draft && msg.encrypt;
     let readable;
-    let msg = if draft_encrypts && !super::pgp_mime::can_seal(account, &from_addr) {
+    let msg = if draft_encrypts && !super::pgp_mime::can_seal(account, msg, &from_addr) {
         tracing::warn!("no OpenPGP key of your own for {from_addr}; draft kept unencrypted");
         readable = OutgoingMessage {
             encrypt: false,
@@ -208,7 +208,7 @@ fn build_message(
     // which goes to no one; an encrypted one says so instead, to be
     // encrypted again when it is sent.
     if !draft {
-        if let Some(header) = super::pgp_mime::autocrypt_header(account, &from_addr) {
+        if let Some(header) = super::pgp_mime::autocrypt_header(account, msg, &from_addr) {
             builder = builder.raw_header(header);
         }
     } else if draft_encrypts {

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **New: comparing fingerprints** (#759). The keys under Settings → OpenPGP
+  show their whole fingerprint instead of the key ID, the first and last
+  groups of four in bold, and the reader's OpenPGP details show the signing
+  key's. Both Trust dialogs have a field for the fingerprint the key's owner
+  gave: it says whether the two match, ignoring spaces, colons and case, and
+  Trust is unavailable while they differ.
+
 - **New: OpenPGP v6 keys** (#759). GnuPG does not read keys made to RFC 9580,
   so Hylki reads them with Sequoia and leaves every other key to GnuPG.
   Signatures made with a v6 key are checked in signed, clear-signed and
@@ -13,8 +20,14 @@
   not the default), and Trust on one is recorded in `checked-keys.toml` in
   Hylki's data folder. Found keys (Autocrypt, WKD, keyservers) go into a store
   beside Hylki's keyring of found keys, with the user ids for their address
-  only. The user's own keys stay in GnuPG. Building now needs libclang, for
-  Sequoia's OpenSSL bindings. See
+  only. The user's own v6 keys are used from Sequoia's key store, the soft
+  keys `sq` keeps in `~/.local/share/sequoia/keystore/softkeys`, through the
+  store's own backend: they are listed with the GnuPG keys, sign, decrypt
+  mail sent to them, and a v6 secret key imported in Hylki goes there. A
+  locked key's password is asked for with gpg-agent's `GET_PASSPHRASE`, so
+  it is the same pinentry and the agent caches it. When the From address has
+  more than one key of the user's, the Send menu lists them for the message.
+  Building now needs libclang, for Sequoia's OpenSSL bindings. See
   [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
 
 - **Fix: list previews on iCloud.** A server that once rejected the preview

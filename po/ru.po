@@ -794,7 +794,9 @@ msgstr[2] ""
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Все сообщения в нем будут удалены с сервера.\nЭто действие нельзя отменить."
+msgstr ""
+"Все сообщения в нем будут удалены с сервера.\n"
+"Это действие нельзя отменить."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Очистить корзину во всех учётных записях?"
@@ -805,7 +807,9 @@ msgstr "Очистить папку «Спам» во всех учётных з
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Каждое сообщение в них будет удалено с сервера.\nЭто невозможно отменить."
+msgstr ""
+"Каждое сообщение в них будет удалено с сервера.\n"
+"Это невозможно отменить."
 
 #, fuzzy
 msgid "{count} message"
@@ -2450,6 +2454,9 @@ msgstr "Доверенный"
 msgid "Your own key"
 msgstr "Ваш собственный ключ"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "В этом файле не найдено ни одного ключа."
 
@@ -2496,11 +2503,47 @@ msgstr "Подписано ключом {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Импортируйте открытый ключ отправителя, чтобы проверить подпись."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Ключ отправителя получен из сообщения."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "нет ключа OpenPGP для {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Нет папки для установки."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Не удалось прочитать файл: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Пароль"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Отменено"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "Сервер {name} не ответил: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4473,10 +4516,23 @@ msgstr "Не удалось перевести: {why}"
 msgid "Calendar files"
 msgstr "Календарь"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Импортировать в"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Отписаться от «{name}»?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Удалить «{name}»?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4493,20 +4549,6 @@ msgstr[2] ""
 
 msgid "Could not import: {e}"
 msgstr "Не удалось импортировать: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Отписаться от «{name}»?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "Удалить «{name}»?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5473,6 +5515,10 @@ msgstr ""
 "владельцем и отметьте его как доверенный в разделе «Параметры → OpenPGP». "
 "Кнопка «Всё равно отправить» больше не будет запрашивать подтверждение для "
 "этих ключей."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Ключи OpenPGP"
 
 msgid "Send later"
 msgstr "Отправить позже"
@@ -7176,6 +7222,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Строка состояния ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Файл пуст."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Спросить ещё раз"
 
@@ -7199,6 +7255,9 @@ msgstr "подписывает и шифрует"
 
 msgid "signs only: no encryption subkey"
 msgstr "только подписывает: нет подключа шифрования"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7353,6 +7412,15 @@ msgstr "Экспортировать открытый ключ"
 
 msgid "Delete Your Key?"
 msgstr "Удалить ваш ключ?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} будет удалён, включая секретную часть. Зашифрованную этим ключом почту "
+"больше никогда нельзя будет прочитать, если у вас нет резервной копии ключа."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

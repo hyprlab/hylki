@@ -224,7 +224,10 @@ impl Compose {
             generation,
             addrs,
             from: account.email.clone(),
-            chosen_key: account.pgp_key.clone(),
+            chosen_key: self
+                .pgp_key_choice
+                .clone()
+                .or_else(|| account.pgp_key.clone()),
             own: PreferEncrypt::from_mutual(account.autocrypt_mutual),
             reply_to_encrypted: self.reply_to_encrypted,
         };

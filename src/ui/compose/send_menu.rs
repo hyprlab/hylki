@@ -1,6 +1,6 @@
 //! The menu beside Send: send now or later, Mail Merge (#447), a read
-//! receipt (#520), S/MIME signing (#478) and the message's importance
-//! (#563).
+//! receipt (#520), S/MIME signing (#478), the OpenPGP key when there is a
+//! choice (#759) and the message's importance (#563).
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -75,6 +75,7 @@ pub(super) fn send_menu(sender: &ComponentSender<Compose>, model: &Compose) -> g
     receipt.connect_toggled(move |b| input.emit(ComposeInput::ToggleReceipt(b.is_active())));
     list.append(&receipt);
     list.append(&model.smime_check);
+    list.append(&model.pgp_key_menu);
 
     // One of three, as Thunderbird's Priority menu and Outlook's pair of
     // toggles allow: a radio group.

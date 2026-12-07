@@ -109,12 +109,16 @@ fn folded_header(name: &'static str, values: &[String]) -> Option<HeaderValue> {
 /// The `Autocrypt:` header for mail from `from_addr`: the account's key,
 /// cut down to what Level 1 sends, and its preference. `None` when
 /// Autocrypt is off for the account or it has no key.
-pub(super) fn autocrypt_header(account: &AccountConfig, from_addr: &str) -> Option<HeaderValue> {
+pub(super) fn autocrypt_header(
+    account: &AccountConfig,
+    msg: &OutgoingMessage,
+    from_addr: &str,
+) -> Option<HeaderValue> {
     if !account.autocrypt || !crate::mail::pgp::available() {
         return None;
     }
     let gpg = Gpg::system();
-    let key = signing_key(account, from_addr)?;
+    let key = signing_key(account, msg, from_addr)?;
     let keydata = export_minimal(&gpg, &key.fingerprint, from_addr)?;
     let value = header_value(
         &from_addr.trim().to_ascii_lowercase(),
@@ -140,23 +144,29 @@ fn add_gossip(entity: PgpEntity, keys: &[(String, Vec<u8>)]) -> PgpEntity {
     PgpEntity::Multi(multi)
 }
 
-/// The user's key for an outgoing message: the account's chosen key, else
-/// the key whose address matches the From, else the account's own address.
-fn signing_key(account: &AccountConfig, from_addr: &str) -> Option<crate::mail::pgp::KeyInfo> {
+/// The user's key for an outgoing message: the one chosen for it in the
+/// composer, else the account's chosen key, else the key whose address
+/// matches the From, else the account's own address.
+fn signing_key(
+    account: &AccountConfig,
+    msg: &OutgoingMessage,
+    from_addr: &str,
+) -> Option<crate::mail::pgp::KeyInfo> {
     let gpg = crate::mail::pgp::Gpg::system();
-    account
-        .pgp_key
+    let chosen = |f: &str| crate::mail::pgp::secret_key_by_fingerprint(&gpg, f);
+    msg.pgp_key
         .as_deref()
-        .and_then(|f| crate::mail::pgp::secret_key_by_fingerprint(&gpg, f))
+        .and_then(chosen)
+        .or_else(|| account.pgp_key.as_deref().and_then(chosen))
         .or_else(|| crate::mail::pgp::secret_key_for(&gpg, from_addr))
         .or_else(|| crate::mail::pgp::secret_key_for(&gpg, &account.email))
 }
 
 /// Whether a draft from `from_addr` can be encrypted to the user: gpg is
 /// there and so is a key of their own.
-pub(super) fn can_seal(account: &AccountConfig, from_addr: &str) -> bool {
+pub(super) fn can_seal(account: &AccountConfig, msg: &OutgoingMessage, from_addr: &str) -> bool {
     crate::mail::pgp::available()
-        && (signing_key(account, from_addr).is_some()
+        && (signing_key(account, msg, from_addr).is_some()
             || crate::mail::pgp::public_key_for(&Gpg::system(), from_addr).is_some())
 }
 
@@ -229,7 +239,7 @@ pub(super) fn pgp_wrap(
 ) -> Result<PgpEntity, SmtpError> {
     use lettre::message::{header::ContentType, MultiPart, SinglePart};
     let gpg = Gpg::system();
-    let key = signing_key(account, from_addr);
+    let key = signing_key(account, msg, from_addr);
     let no_key = || {
         i18n_f(
             "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP",

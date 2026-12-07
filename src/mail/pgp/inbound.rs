@@ -286,6 +286,21 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
                     by_sequoia = true;
                 }
             }
+            // Encrypted to a key of the user's in Sequoia's key store, which
+            // gpg has no secret half for.
+            let mut store_error = None;
+            if !outcome.decryption_ok {
+                match super::v6::decrypt(gpg, &armored) {
+                    Some(Ok((o, text, found))) => {
+                        outcome = o;
+                        plaintext = text;
+                        by_found = found;
+                        by_sequoia = true;
+                    }
+                    Some(Err(e)) => store_error = Some(e),
+                    None => {}
+                }
+            }
             let decrypted = outcome.decryption_ok && !plaintext.is_empty();
             // A signer the keyring lacks may be one Hylki found: the
             // signed message inside, unwrapped of its encryption, is
@@ -313,6 +328,8 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
             }
             if decrypted {
                 notes.insert(0, i18n("Decrypted with your key."));
+            } else if let Some(e) = store_error {
+                notes.insert(0, e);
             } else if let Some(k) = outcome.named_missing_key() {
                 notes.insert(
                     0,

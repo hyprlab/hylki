@@ -29,17 +29,17 @@ use crate::models::{PgpSignature, PgpTrust};
 
 /// Keyrings under one directory of the temp directory, their agents
 /// stopped and all of it removed when the test is over.
-struct Root(PathBuf);
+pub(super) struct Root(pub(super) PathBuf);
 
 impl Root {
-    fn new(tag: &str) -> Root {
+    pub(super) fn new(tag: &str) -> Root {
         let dir = std::env::temp_dir().join(format!("hylki-v6-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         Root(dir)
     }
 
-    fn keyring(&self, name: &str) -> Gpg {
+    pub(super) fn keyring(&self, name: &str) -> Gpg {
         Gpg::at(self.0.join(name))
     }
 }
@@ -56,7 +56,7 @@ impl Drop for Root {
 }
 
 /// A correspondent's key in the RFC 9580 profile: a v6 key.
-fn v6_cert(uids: &[&str]) -> Cert {
+pub(super) fn v6_cert(uids: &[&str]) -> Cert {
     let (cert, _) = CertBuilder::general_purpose(uids.iter().copied())
         .set_profile(Profile::RFC9580)
         .unwrap()
@@ -67,17 +67,17 @@ fn v6_cert(uids: &[&str]) -> Cert {
 }
 
 /// A key in the RFC 4880 profile, which gpg holds.
-fn v4_cert(uid: &str) -> Cert {
+pub(super) fn v4_cert(uid: &str) -> Cert {
     let (cert, _) = CertBuilder::general_purpose(Some(uid)).generate().unwrap();
     assert_eq!(cert.primary_key().key().version(), 4);
     cert
 }
 
-fn public(cert: &Cert) -> Vec<u8> {
+pub(super) fn public(cert: &Cert) -> Vec<u8> {
     cert.armored().to_vec().unwrap()
 }
 
-fn fpr(cert: &Cert) -> String {
+pub(super) fn fpr(cert: &Cert) -> String {
     super::hex(&cert.fingerprint())
 }
 
@@ -131,7 +131,7 @@ fn clear_signed(cert: &Cert, text: &[u8]) -> Vec<u8> {
 
 /// `data` signed by `signer` and encrypted to `to`, armoured, as a
 /// Sequoia-based client sends it.
-fn sign_and_encrypt(signer: &Cert, to: &Cert, data: &[u8]) -> Vec<u8> {
+pub(super) fn sign_and_encrypt(signer: &Cert, to: &Cert, data: &[u8]) -> Vec<u8> {
     let p = StandardPolicy::new();
     let recipients = to
         .keys()
@@ -155,7 +155,7 @@ fn sign_and_encrypt(signer: &Cert, to: &Cert, data: &[u8]) -> Vec<u8> {
 }
 
 /// What a holder of `cert`'s secret key reads in `message`.
-fn sequoia_decrypts(cert: &Cert, message: &[u8]) -> Vec<u8> {
+pub(super) fn sequoia_decrypts(cert: &Cert, message: &[u8]) -> Vec<u8> {
     struct Keys(Vec<KeyPair>);
     impl VerificationHelper for Keys {
         fn get_certs(&mut self, _: &[openpgp::KeyHandle]) -> openpgp::Result<Vec<Cert>> {
@@ -205,7 +205,7 @@ fn sequoia_decrypts(cert: &Cert, message: &[u8]) -> Vec<u8> {
 const PART: &str = "Content-Type: text/plain\r\n\r\nsigned by six";
 
 /// A multipart/signed message from `from` over [`PART`], with `signature`.
-fn signed_mail(from: &str, part: &str, signature: &[u8]) -> Vec<u8> {
+pub(super) fn signed_mail(from: &str, part: &str, signature: &[u8]) -> Vec<u8> {
     format!(
         "From: {from}\r\nSubject: x\r\nMIME-Version: 1.0\r\n\
          Content-Type: multipart/signed; protocol=\"application/pgp-signature\"; \
@@ -216,7 +216,7 @@ fn signed_mail(from: &str, part: &str, signature: &[u8]) -> Vec<u8> {
     .into_bytes()
 }
 
-fn encrypted_mail(from: &str, armored: &[u8]) -> Vec<u8> {
+pub(super) fn encrypted_mail(from: &str, armored: &[u8]) -> Vec<u8> {
     format!(
         "From: {from}\r\nSubject: ...\r\nMIME-Version: 1.0\r\n\
          Content-Type: multipart/encrypted; protocol=\"application/pgp-encrypted\"; \
@@ -227,8 +227,8 @@ fn encrypted_mail(from: &str, armored: &[u8]) -> Vec<u8> {
     .into_bytes()
 }
 
-const SIX: &str = "Vee Six <six@hylki.invalid>";
-const SIX_ADDR: &str = "six@hylki.invalid";
+pub(super) const SIX: &str = "Vee Six <six@hylki.invalid>";
+pub(super) const SIX_ADDR: &str = "six@hylki.invalid";
 
 #[test]
 fn only_keys_gpg_cannot_hold_go_past_it() {
@@ -286,8 +286,6 @@ fn a_v6_key_is_kept_beside_gpg_and_checked_by_hylki() {
     let s = import_keys(&me, &public(&six)).expect("imported");
     assert_eq!((s.imported, s.fingerprints.clone()), (1, vec![f.clone()]));
     assert_eq!(import_keys(&me, &public(&six)).unwrap().unchanged, 1);
-    // The secret half of a key gpg cannot hold is never kept.
-    import_keys(&me, &six.as_tsk().armored().to_vec().unwrap()).expect("public half");
 
     let listed = |gpg: &Gpg| {
         list_keys(gpg, false)

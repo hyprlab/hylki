@@ -37,6 +37,55 @@ fn groups_of_four(hex: &str) -> String {
         .join(" ")
 }
 
+/// A whole fingerprint as Pango markup, in groups of four with the first
+/// and the last group in bold: the two ends are what people compare first
+/// (#759). With `two_lines`, split in half the way gpg prints one.
+pub(crate) fn fingerprint_markup(fpr: &str, two_lines: bool) -> String {
+    let groups: Vec<String> = fpr
+        .chars()
+        .filter(|c| c.is_ascii_hexdigit())
+        .collect::<String>()
+        .to_ascii_uppercase()
+        .as_bytes()
+        .chunks(4)
+        .map(|c| String::from_utf8_lossy(c).into_owned())
+        .collect();
+    let last = groups.len().saturating_sub(1);
+    let half = groups.len().div_ceil(2);
+    let mut out = String::new();
+    for (i, g) in groups.iter().enumerate() {
+        if i > 0 {
+            out.push(if two_lines && i == half { '\n' } else { ' ' });
+        }
+        if i == 0 || i == last {
+            out.push_str(&format!("<b>{g}</b>"));
+        } else {
+            out.push_str(g);
+        }
+    }
+    out
+}
+
+/// Whether a fingerprint someone pasted is `fpr`: spaces, colons and a
+/// leading `0x` do not count, nor does case. `None` while nothing that
+/// could be one has been pasted.
+pub(crate) fn same_fingerprint(pasted: &str, fpr: &str) -> Option<bool> {
+    let pasted = pasted.trim();
+    let pasted = pasted
+        .strip_prefix("0x")
+        .or_else(|| pasted.strip_prefix("0X"))
+        .unwrap_or(pasted);
+    let digits: String = pasted
+        .chars()
+        .filter(|c| !c.is_whitespace() && *c != ':')
+        .collect();
+    if digits.is_empty() {
+        return None;
+    }
+    let want: String = fpr.chars().filter(|c| c.is_ascii_hexdigit()).collect();
+    Some(digits.eq_ignore_ascii_case(&want))
+}
+
 /// How far the keyring vouches for a key (the validity column of
 /// `--with-colons`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -98,6 +147,10 @@ pub(crate) struct KeyInfo {
     unchecked_uids: Vec<String>,
     /// Whether the secret half is in the keyring (one of the user's own).
     pub(super) secret: bool,
+    /// Whether Sequoia keeps the key rather than gpg (#759): a key gpg
+    /// cannot hold, in the certificate store and, when it is the user's
+    /// own, in Sequoia's key store.
+    pub(crate) sequoia: bool,
     /// Whether the key (some subkey) can encrypt.
     pub(crate) can_encrypt: bool,
     /// Whether the key can sign.
@@ -110,7 +163,8 @@ pub(crate) struct KeyInfo {
 
 impl KeyInfo {
     /// A key from the certificate store for keys gpg cannot hold (#759),
-    /// which is never one of the user's own.
+    /// one of the user's own (`secret`) when Sequoia's key store has its
+    /// secret half.
     #[allow(clippy::too_many_arguments)]
     pub(super) fn from_store(
         fingerprint: String,
@@ -119,6 +173,7 @@ impl KeyInfo {
         vouched_uids: Vec<String>,
         unchecked_uids: Vec<String>,
         (can_encrypt, can_sign): (bool, bool),
+        secret: bool,
         created: i64,
         expires: Option<i64>,
         validity: KeyValidity,
@@ -129,7 +184,8 @@ impl KeyInfo {
             uids,
             vouched_uids,
             unchecked_uids,
-            secret: false,
+            secret,
+            sequoia: true,
             can_encrypt,
             can_sign,
             created,
@@ -141,6 +197,21 @@ impl KeyInfo {
 
     pub(crate) fn primary_uid(&self) -> &str {
         self.uids.first().map(String::as_str).unwrap_or("")
+    }
+
+    /// How one of the user's keys is named where they pick one: its first
+    /// address and key id, and Sequoia for a key in its key store (#759),
+    /// so a gpg key and a v6 key for one address tell apart.
+    pub(crate) fn choice_label(&self) -> String {
+        let id = key_display(&self.key_id);
+        if self.sequoia {
+            crate::i18n::i18n_f(
+                "{uid} ({id}, Sequoia)",
+                &[("uid", self.primary_uid()), ("id", &id)],
+            )
+        } else {
+            format!("{} ({id})", self.primary_uid())
+        }
     }
 
     /// The addresses in the user ids, lowercased.
@@ -181,15 +252,18 @@ impl KeyInfo {
     /// What the Trust dialog shows to compare: the fingerprint, and above it
     /// the user ids that trusting would add when the key is trusted already,
     /// since the fingerprint of a key that gained an address has not changed.
+    /// Pango markup.
     pub(crate) fn trust_details(&self) -> String {
+        let fpr = fingerprint_markup(&self.fingerprint, true);
         if self.validity.trusted() && !self.unchecked_uids.is_empty() {
-            format!(
-                "{}\n\n{}",
-                self.unchecked_uids.join("\n"),
-                self.fingerprint_display()
-            )
+            let uids: Vec<String> = self
+                .unchecked_uids
+                .iter()
+                .map(|u| gtk::glib::markup_escape_text(u).to_string())
+                .collect();
+            format!("{}\n\n{fpr}", uids.join("\n"))
         } else {
-            self.fingerprint_display()
+            fpr
         }
     }
 
@@ -222,6 +296,7 @@ impl KeyInfo {
     }
 
     /// The fingerprint in readable groups of four.
+    #[cfg(test)]
     pub(crate) fn fingerprint_display(&self) -> String {
         groups_of_four(&self.fingerprint)
     }
@@ -247,9 +322,10 @@ pub(crate) fn list_keys(gpg: &Gpg, secret: bool) -> Vec<KeyInfo> {
         None,
     );
     let mut keys = parse_colons(&String::from_utf8_lossy(&out.stdout), secret);
-    if !secret {
-        keys.extend(Store::of(gpg).map(|s| s.keys()).unwrap_or_default());
-    }
+    // The store's keys after gpg's, so the account's Automatic key stays
+    // the gpg one it has always been.
+    let stored = Store::of(gpg).map(|s| s.keys()).unwrap_or_default();
+    keys.extend(stored.into_iter().filter(|k| !secret || k.secret));
     keys
 }
 
@@ -271,6 +347,7 @@ pub(super) fn parse_colons(text: &str, secret: bool) -> Vec<KeyInfo> {
                     vouched_uids: Vec::new(),
                     unchecked_uids: Vec::new(),
                     secret,
+                    sequoia: false,
                     can_encrypt: caps.contains(['e', 'E']),
                     can_sign: caps.contains(['s', 'S']),
                     created: f.get(5).and_then(|v| v.parse().ok()).unwrap_or(0),
@@ -491,6 +568,15 @@ pub(super) fn import_run(gpg: &Gpg, keydata: &[u8], only_addr: Option<&str>) -> 
             },
             None => cert,
         };
+        // The user's own key moving in from elsewhere: its secret half goes
+        // to Sequoia's key store, the rest beside the others. A found key
+        // (`only_addr`) has been cut down to its public half already.
+        if cert.is_tsk() {
+            if let Err(e) = v6::import_secret(gpg, cert.clone()) {
+                out.detail = Some(e);
+                continue;
+            }
+        }
         match store.insert(cert) {
             Ok((fpr, changed)) => out
                 .status_lines
@@ -612,8 +698,12 @@ pub(crate) fn trust_key(gpg: &Gpg, fpr: &str, signer: Option<&str>) -> Result<()
     if let Some(store) = Store::of(gpg).filter(|s| s.holds(fpr)) {
         return store.check(fpr);
     }
+    // gpg signs with a key of its own only.
     let own = list_keys(gpg, true).into_iter().find(|k| {
-        k.usable() && k.can_sign && signer.is_none_or(|s| k.fingerprint.eq_ignore_ascii_case(s))
+        !k.sequoia
+            && k.usable()
+            && k.can_sign
+            && signer.is_none_or(|s| k.fingerprint.eq_ignore_ascii_case(s))
     });
     if let Some(own) = own.as_ref().filter(|k| k.validity != KeyValidity::Ultimate) {
         let line = format!("{}:6:\n", own.fingerprint);
@@ -641,6 +731,9 @@ pub(crate) fn trust_key(gpg: &Gpg, fpr: &str, signer: Option<&str>) -> Result<()
 /// user's own.
 pub(crate) fn delete_key(gpg: &Gpg, fpr: &str, secret: bool) -> Result<(), String> {
     if let Some(store) = Store::of(gpg).filter(|s| s.holds(fpr)) {
+        if secret {
+            v6::delete_secret(gpg, fpr)?;
+        }
         return store.remove(fpr);
     }
     let cmd = if secret {
@@ -662,4 +755,45 @@ pub(crate) fn secret_key_by_fingerprint(gpg: &Gpg, fpr: &str) -> Option<KeyInfo>
     list_keys(gpg, true)
         .into_iter()
         .find(|k| k.fingerprint.eq_ignore_ascii_case(fpr) && k.usable() && k.can_sign)
+}
+
+#[cfg(test)]
+mod fingerprint_tests {
+    use super::{fingerprint_markup, same_fingerprint};
+
+    const V4: &str = "79277AB4A01A00F9574FD84E7949BE459D0D7AF2";
+
+    #[test]
+    fn markup_bolds_the_ends() {
+        assert_eq!(
+            fingerprint_markup(V4, false),
+            "<b>7927</b> 7AB4 A01A 00F9 574F D84E 7949 BE45 9D0D <b>7AF2</b>"
+        );
+        assert_eq!(
+            fingerprint_markup(V4, true),
+            "<b>7927</b> 7AB4 A01A 00F9 574F\nD84E 7949 BE45 9D0D <b>7AF2</b>"
+        );
+        let v6 = "AB".repeat(32);
+        let two = fingerprint_markup(&v6, true);
+        assert_eq!(two.lines().count(), 2);
+        assert_eq!(two.matches("<b>").count(), 2);
+    }
+
+    #[test]
+    fn pasted_fingerprints_compare_loosely() {
+        assert_eq!(same_fingerprint("", V4), None);
+        assert_eq!(same_fingerprint("   ", V4), None);
+        assert_eq!(
+            same_fingerprint("7927 7AB4 A01A 00F9 574F  D84E 7949 BE45 9D0D 7AF2", V4),
+            Some(true)
+        );
+        assert_eq!(same_fingerprint(&format!("0x{}", V4.to_lowercase()), V4), Some(true));
+        assert_eq!(
+            same_fingerprint("79:27:7A:B4:A0:1A:00:F9:57:4F:D8:4E:79:49:BE:45:9D:0D:7A:F2", V4),
+            Some(true)
+        );
+        // One digit off, or only the key id: not the key.
+        assert_eq!(same_fingerprint(&V4.replace("7AF2", "7AF3"), V4), Some(false));
+        assert_eq!(same_fingerprint("7949BE459D0D7AF2", V4), Some(false));
+    }
 }

@@ -2151,6 +2151,9 @@ signature. There are four ways to get one, none of which need a terminal:
   file.
 - A key someone sends you by any other route can be imported the same way.
 
+Every key in the list shows its whole fingerprint, with the first and the last
+group of four in bold, the parts people usually read out first.
+
 Other people's keys are listed by name. The search field above the list finds
 a key by name, address, key ID or fingerprint, and the menu beside it shows only the trusted keys, the ones not trusted yet, or
 the expired and revoked ones. These keys are left out of the Settings search.
@@ -2161,9 +2164,13 @@ An imported key checks signatures, but until you have vouched for it the
 shield stays amber and says the key is not trusted yet. Compare the key's
 fingerprint with the one its owner gives you in person, on their website or
 over another channel, then click **Trust…** on the key's row (or **Trust this
-key…** in the shield's popover). Hylki signs the key locally with your own,
+key…** in the shield's popover). The dialog shows the fingerprint, and a field
+under it takes the one the owner gave you: paste it there and the dialog says
+whether the two match, ignoring spaces, colons and case. While they differ,
+**Trust** is unavailable. Hylki signs the key locally with your own,
 which is what turns the shield green. Trusting a key you have not checked
-lets an impostor's signature pass as theirs, so do check.
+lets an impostor's signature pass as theirs, so do check. The shield's popover
+also shows the whole fingerprint of the key that signed a message.
 
 Trust covers the addresses the key has when you give it. If a trusted key later
 gains an address, its row offers **Trust…** again and the dialog names the new
@@ -2274,8 +2281,28 @@ to GnuPG:
   (`checked-keys.toml`), since gpg cannot sign a key it cannot read. As with
   other keys, the check covers the addresses the key has at the time.
 
-Your own key stays in GnuPG, so Hylki cannot make a v6 key for you or use one
-to decrypt and sign. Importing a v6 secret key keeps its public half only.
+Your own v6 keys are used from Sequoia's key store, the soft keys that
+`sq key import` and `sq key generate` keep in
+`~/.local/share/sequoia/keystore/softkeys` (or under `$SEQUOIA_HOME`):
+
+- They are listed under *Settings → OpenPGP* with your GnuPG keys, marked
+  "in Sequoia's key store", and can be chosen for an account like any other.
+- They sign what you send and open mail encrypted to them. Hylki asks the key
+  store to do it and keeps no copy of the secret key.
+- A key with a password asks for it through gpg-agent, in the same pinentry
+  dialog as your GnuPG keys, and the agent remembers it for as long as it
+  remembers theirs.
+- Importing a v6 secret key in Hylki puts its secret half in the key store,
+  where `sq` finds it too. Deleting the key under *Settings → OpenPGP* takes
+  it out of the key store.
+
+Hylki does not create v6 keys: make one with `sq key generate`. GnuPG and the
+programs that use it still do not see v6 keys.
+
+When an address has more than one key of yours, for instance a GnuPG key and
+a v6 key, the menu beside **Send** lists them under *OpenPGP Key*. The one
+ticked is the account's choice; picking another signs this message with it
+and encrypts its Sent copy to it.
 
 **Reading the result**
 
