@@ -1,5 +1,606 @@
 # Changelog
 
+## 2.1.0-beta.1 — 2026-12-06
+
+- **New: OpenPGP v6 keys** (#759). GnuPG does not read keys made to RFC 9580,
+  so Hylki reads them with Sequoia and leaves every other key to GnuPG.
+  Signatures made with a v6 key are checked in signed, clear-signed and
+  encrypted mail (gpg decrypts, and stops at a v6 signature, so the signed
+  message inside is taken from `gpg --unwrap`). Mail to a v6 key is signed by
+  gpg and encrypted by Sequoia, to the user's own key as well, in a format
+  gpg still reads. The keys are kept in the certificate store `sq` and
+  `gpg-sq` share (`~/.local/share/pgp.cert.d`, or beside a gpg home that is
+  not the default), and Trust on one is recorded in `checked-keys.toml` in
+  Hylki's data folder. Found keys (Autocrypt, WKD, keyservers) go into a store
+  beside Hylki's keyring of found keys, with the user ids for their address
+  only. The user's own keys stay in GnuPG. Building now needs libclang, for
+  Sequoia's OpenSSL bindings. See
+  [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
+
+- **Fix: list previews on iCloud.** A server that once rejected the preview
+  items in a summary fetch was remembered as rejecting them for good, so its
+  rows showed a blank line where the text goes. The rejection now lasts a
+  week and is then tried again, and one saved by an earlier version is tried
+  again at the next launch. A row with no text to show no longer keeps the
+  empty line under its subject.
+
+- **Fix: moving, deleting or tagging thousands of messages at once.** As
+  Mark as Read already did in 2.0.0, Archive, Delete, Mark as Spam, Not
+  Spam, Move to Inbox, Move To, a drag onto a folder, Snooze, Delete
+  Permanently and a tag put on or taken off now change the list at once and
+  go to the server in chunks of 500 (20 on Microsoft 365), two at a time per
+  account, so a message opened meanwhile waits for one chunk at most. The
+  status bar counts, as in "Moving messages to Trash: 5500 of 20000…". A
+  chunk the server refuses stops the rest, says how many messages were left
+  where they were, and the folder shows what the server holds. The list
+  dropped each moved message on its own and held the window for minutes at
+  20,000; the server took the whole move as one request, ahead of everything
+  else on the account; and a tag went one message at a time. Copy To and a
+  move to another account read and store four messages at a time instead of
+  asking for all of them at once. A folder that thousands of messages were
+  moved into is indexed again the next time it is opened: it showed only its
+  newest 200 until Hylki was restarted.
+
+- **Changed: Trash and Junk have no unread count in the sidebar.** Mail
+  there is on its way out, so, like Sent, they wear no chip, in an account's
+  folders, Favorites or the unified Trash and Junk rows.
+  **Settings → Sidebar → Show unread counts on Trash and Junk** brings the
+  chips back. See
+  [Unread counts on Trash and Junk](docs/DOCUMENTATION.md#unread-counts-on-trash-and-junk).
+
+- **Changed: Empty Trash in Every Account lists the accounts in two
+  columns**, each account on the left and its count on the right, where they
+  were one centered line each with the count run on after the name. The
+  Empty Trash and Empty Junk questions put "This cannot be undone." on a line
+  of its own, and a dialog heading that fits on one line no longer sits in
+  the room of two.
+
+- **Fix: an account rail item named itself after a dialog closed.** Cancel
+  on the Empty Trash question could leave the hover label of the last
+  account in the rail showing until the next click. The label now shows only
+  when the pointer moves over an item, not when GTK reports an enter it
+  makes up itself as a dialog lets go of the pointer.
+
+- **New: an event's own color** (#756, requested by rsx-xp). The event
+  editor has a Color row under Calendar: the calendar's color by default, a
+  palette color or any color, saved as the event's `COLOR`. Google,
+  Microsoft 365 and Exchange drop the color when the event is saved, so there
+  the row is greyed out and says which provider does not support it.
+  iCloud, Nextcloud and Fastmail keep it.
+
+- **New: past events are dimmed** (#760, requested by rsx-xp). Events that
+  have ended are drawn faded, as declined meetings are, in the day, week and
+  month views and the agenda. **Settings → Calendars → Appearance → Dim past
+  events**, on by default, turns it off.
+
+- **Fix: an event's popover selected its title** (#761). Clicking an event
+  showed its title highlighted as if it could be edited, and typing did
+  nothing. The popover now gives the focus to Edit.
+
+- **Fix: the week view's hours jumped between weeks.** A week with more
+  all-day rows than the one before made the strip above the hours taller and
+  pushed the hours down the screen. The view now keeps the hours where they
+  were.
+
+- **Fix: the month view's day popover squeezed its titles** (#762). The
+  popover stayed 320 pixels wide with a wide time column, which left each
+  title a few letters a line. It now grows to fit its titles, up to a width
+  where long ones wrap.
+
+- **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
+  dialogs for changing or deleting a repeating event.
+
+## 2.0.0 — 2026-12-04
+
+Everything from 1.51.0-beta.1 to 2.0.0-beta.5. A major release because the
+account rail becomes the sidebar's layout on every install, existing ones
+included; Classic layout goes back to the old one. Also a calendar beside the
+mail with CalDAV accounts, a one-pane layout for phones, verification codes
+with Copy Code, mbox files, plain text in the reader, conversation rows that
+name everyone who wrote, and the Danish translation.
+
+- **New: the account rail.** The sidebar's layout is now a strip of
+  account circles down the left of the sidebar, under an Inboxes button
+  ringed in its accounts' colors, which turns and glows under the
+  pointer, with Attachments,
+  Calendars, Contacts and the Outbox at its foot. The sidebar then lists
+  only what is picked in the strip: one account's folders, tags and labels,
+  or the unified views. Clicking an account opens the folder last open in
+  it. Collapsed, the sidebar is the strip alone. It is the layout for every
+  install, existing ones included, with no dialog on the first launch.
+  **Main Menu → Layout → Classic Layout**, Ctrl+Shift+L or **Settings →
+  Sidebar → Classic layout**, off by default, goes back to the old layout.
+  See [The account rail](docs/DOCUMENTATION.md#the-account-rail).
+
+- **Changed: the collapsed sidebar is 64px wide**, the account rail's own
+  width, in place of 80px, with the account rail or without it.
+
+- **Changed: the sidebar keeps one width** as the window is resized, the
+  320px with the account rail and 256px without it, in place of a fifth
+  of the window's.
+  Below the width that leaves the list and the reader their room beside
+  it, the sidebar goes to its rail, as it did below 1094px.
+
+- **Changed: Settings → Accounts.** Mail Accounts is now **Accounts**, and
+  lists every account by type: **Mail**, then **Contacts** (the address
+  books, CardDAV accounts and LDAP directories that were in Settings →
+  Contacts) and **Calendars** (the accounts that were in Settings →
+  Calendars). Their pages open over Accounts. Settings → Contacts and
+  Settings → Calendars keep their other settings.
+
+- **Changed: Message List, Conversations, Reading and Composing in
+  Settings are split into groups** in place of one long list each:
+  Avatars and Tags, Search and Selection and Swipe Actions; Message List,
+  Reading Pane and Attachments; Message Header, Fonts and Colors and Plain
+  Text; Composer, Formatting, Replies and Signatures, Sending and Read
+  Receipts. The settings themselves are unchanged.
+
+- **Changed: Show Accounts works with the account rail**, hiding the
+  account circles and leaving the unified views. It is greyed out, the
+  accounts shown, only while there is no unified section to work from: one
+  account, or every unified row off. Settings → Sidebar calls it **Show
+  accounts**.
+
+- **Changed: Contacts has an on/off switch**, at the top of Settings →
+  Contacts as Calendars has, and in Settings → Sidebar → Footer. A
+  placement left at Off becomes the switch, off.
+
+- **Changed: the attachments gallery's controls are in the sidebar beside
+  the account rail.** While Attachments is open, the sidebar shows the view,
+  account, type, sort and folder controls under its search, with the count
+  at its foot. Without the rail the gallery keeps its footer
+  and search bar.
+
+- **Changed: the modules' searches are the top of their sidebar beside the
+  account rail.** Attachments, the calendar and Contacts each have a search
+  field there, always shown, in place of a heading with the module's name;
+  Ctrl+F puts the cursor in it and Esc empties it.
+
+- **Changed: Attachments and Contacts have no title in the header.** The
+  rail and the sidebar already say which is open.
+
+- **Changed: Favorites, Filters and Tags have a switch each** in
+  Settings → Sidebar → Unified, in place of the Off placement; a section
+  placed Off is switched off. They are always rows of the unified section,
+  above the accounts: the Sections group, with its placements and Section
+  style, is gone.
+
+- **New: Settings → Sidebar → Unified → Show unified section** turns the
+  unified section off, as with one account, in every layout. Favorites,
+  Filters and Tags across accounts go with it, and beside the account rail
+  the Inboxes button does; each account then lists its own Favorites, Tags
+  and filter folders. Off, the group's other switches are greyed out; with
+  one account, the whole group is, the new switch included.
+
+- **New: a Starred row for every account.** An account that keeps a star
+  as a flag, with no Starred folder (most servers but Gmail and Proton
+  Bridge), has one after its Inbox all the same, listing its starred mail
+  wherever it is filed, whatever the unified section shows.
+
+- **Changed: a new account gets a color of its own.** It is picked at
+  random from the desktop's accent colors, one no other account wears
+  while any is left, until it is changed in the account's settings. An
+  account opened in its settings without a color shows the one the sidebar
+  gives it, so saving it no longer turns it blue.
+
+- **Changed: the gallery's size slider sets how many thumbnails go in a
+  row.** It starts in the middle at six, goes up to eleven, and down to one
+  that fills the width. PDF thumbnails render at twice the width so a large
+  one stays sharp.
+
+- **Changed: a folded folder counts the unread mail it hides** (#722). A
+  folder folded over its sub-folders adds their unread counts to its own,
+  and a folded Folders heading shows the unread count of every folder under
+  it. Junk, Trash, Drafts and Sent are left out.
+
+- **Changed: a new-mail notification for several messages shows the
+  newest sender's face** (#693), the sender its text names, in place of the
+  app's icon. Mail waiting when Hylki starts is announced this way, so those
+  notifications had no face.
+
+- **New: verification codes** (#723, PR #733 by Slomo). A new message that
+  delivers a one-time sign-in code has the code in its notification, with a
+  **Copy Code** button in place of the third button, and the message shows
+  it in a banner with **Copy Code** for a day after it arrived. The code is
+  found on the computer, from text already downloaded. **Settings →
+  General → Verification Codes** turns it off, says what a copy from a
+  notification does to the message (nothing, mark it as read, or move it
+  to Trash) and lists senders to ignore. Detection is adapted from the
+  Vericode add-on for Thunderbird (MIT). See
+  [Verification codes](docs/DOCUMENTATION.md#verification-codes).
+
+- **New: verification codes are notified with desktop notifications off.**
+  **Settings → General → Verification Codes → Always notify about codes**,
+  on by default, posts a notification for new mail with a code, with **Copy
+  Code** and no sound, while **Desktop notifications** keeps every other one
+  away. A code that is only in the body is notified once the body is in, up
+  to 15 minutes after the mail arrived.
+
+- **Changed: Copy Code in a notification says Code copied in a pill at the
+  top of the screen**, drawn as a toast, in place of a window in the middle
+  of it.
+
+- **New: POP3 accounts have folders** (PR #736 by lancelee25): Trash, Archive
+  and Junk, and any folder made with New Folder, kept on this computer.
+  Deleting a message on a POP3 account failed with "No Trash folder
+  available", and Archive and Junk had nowhere to go. Delete now moves mail to
+  Trash, and a message leaves the server when Trash or Junk is emptied or it
+  is deleted with Shift+Delete. See [POP3 folders](docs/DOCUMENTATION.md#pop3-folders).
+
+- **Fixed: Empty Trash counted more mail than the sidebar showed** (#676,
+  reported by DarkStarCrashes123). Mail moved to Trash or Junk was taken
+  off its old folder's total at once but added to the new folder's only
+  when the server next counted it, so Trash could read 90 while Empty
+  Trash, counting on the server, said 96. A move now adds to its
+  destination's total as it is sent, Undo counts both folders again, and
+  the Empty question opens with the sidebar's number; the server's count,
+  when it arrives, sets both.
+
+- **Fixed: a JMAP server's own identities were missing from Settings**
+  (#742, reported by Michael-Zebratrix). OpenPGP's **Generate** and
+  **Settings → Composing → Send new messages from** listed only accounts
+  and their aliases; they now list the server's identities too, and follow
+  account changes made while Settings is open.
+
+- **Fixed: Hylki closed when the message list changed under date headings**
+  (#449, reported by 3v1n0). Switching to a folder or All Inboxes, or a
+  rebuild after new mail, could change which heading the rows on screen
+  sat under without telling GTK until the list's length changed, and GTK
+  4.22 aborted when it walked a heading that was no longer there. The
+  list now tells GTK of each change in the order it makes them. GTK 4.24
+  did not abort.
+
+- **Fixed: the Appearance icon took 28 MB.** It carried nine full-size
+  pictures left over from the tool that drew it, none of them visible,
+  which GTK decoded at startup. It is now the drawing alone, and looks the
+  same.
+
+- **Fixed: Hylki held about 200 MB for an emoji chooser nobody opened.**
+  Settings was built at startup with the account editor's emoji chooser in
+  it, and a chooser draws every emoji there is when it is made. Choosers
+  are now made when first opened, and five minutes after the last one
+  closed they are let go of with the glyphs they drew, which with a color
+  emoji font such as Noto Color Emoji came to 200 to 600 MB.
+
+- **Fixed: Save as File on a conversation saved one of its messages**
+  (#398). A conversation's row in the list saved its first message alone.
+  It now saves every message of the conversation, oldest first, as one mbox
+  file, which **Settings → Accounts → On This Computer → Import** reads
+  back. The
+  command palette has **Save as File…** too, for the message or
+  conversation open in the reader.
+
+- **New: mbox files open in Hylki** (#398, requested by 3v1n0). A `.mbox`
+  file, such as a conversation saved with Save as File, or a Thunderbird
+  folder, opens from GNOME Files, the command line or **Open Message
+  File…**. Up to 50 messages show as one conversation, oldest first; a
+  bigger file opens as a searchable list of its messages, each rendered
+  when it is opened. The file is read off the main loop, so a folder of
+  thousands opens without the window stopping. **Copy All To…** stores
+  every message in a folder of any account, read and starred as the file
+  marks them. Messages the file marks as deleted are left out.
+
+- **New: Open Message File… in the main menu, and Ctrl+O** (#398). It was
+  only in the command palette.
+
+- **New: plain text in the reader** (#747, requested by 3v1n0). A message
+  sent with both a formatted and a plain-text version has **Show Plain
+  Text** under **View** in its menu, which shows the plain-text version in
+  its card, and **Show Formatted Text** goes back; Ctrl+Shift+T switches
+  between them. A message sent without one shows the text of its
+  formatted version. **Settings → Reading → Always display in plain
+  text**, off by default, shows every message that has a plain-text
+  version as that version. Off, messages render as before, once
+  each. See [Plain text](docs/DOCUMENTATION.md#plain-text).
+
+- **New: subscribing to a calendar behind a password** (PR #751 by
+  bjesus). A `webcal://` or `.ics` address with a user name and password
+  in it, as in `https://name:password@example.com/calendar.ics`, now signs
+  in with them. The user name is kept with the calendar and the password
+  in the keyring, not in the address, and deleting the calendar removes
+  the password.
+
+- **New: hiding the sidebar's New Message button** (#750, requested by
+  neonmaus). **Settings → Sidebar → Show New Message button**, on by
+  default, **Main Menu → Layout → New Message Button** or Ctrl+Shift+B
+  turn it off, and the **+** at the end of the message list's header,
+  until now shown only while the sidebar is folded, is then always there
+  to start a new message. Right-clicking or holding the **+** offers
+  **New Message from Template…**, as the button does. In a composer,
+  Ctrl+Shift+B still goes to Bcc.
+
+- **New: a conversation's row names everyone who wrote in it** (#752,
+  requested by 3v1n0), in place of only who wrote last: by first name, who
+  started it first, then the others in the order they last wrote, as in
+  "Ann, Bob, me". When the row has no room for them all, or more than five
+  wrote, the middle gives way to an ellipsis, "Ann … Carol, me", keeping
+  as many of the latest as fit, and the tooltip names everyone in full and
+  who started it. Those with unread mail in the folder are in bold. **Settings → Conversations →
+  Show all senders**, on by default, switched off, goes back to the last
+  sender alone. See
+  [Message list layout](docs/DOCUMENTATION.md#message-list-layout).
+
+- **Fixed: marking thousands of messages read froze the window.** Mark
+  as Read on a folder, or read and star changes on a selection of 100
+  messages or more, now change the list, the counts and the reader at
+  once, and go to the server in chunks of 500 (20 on Microsoft 365), two
+  at a time per account, so opening a message or another folder waits
+  for one chunk at most. The refresh button spins and the status bar
+  counts, as in "Marking messages as read: 5500 of 20000…", until the
+  last is stored. A chunk the server refuses stops the rest, says how
+  many messages were left unchanged, and the folder shows what the
+  server holds. Each chunk is one silent IMAP STORE and one cache
+  transaction; a whole-folder Mark as Read no longer has the server
+  answer for every message.
+
+- **Fixed: Ctrl+A selected only part of a long list.** It took only the
+  rows put on screen so far, 5,948 of an Archive of 20,867 unread
+  filtered to Unread. Ctrl+A and the * keys now select through to the end
+  of the list.
+
+- **Fixed: Reply to a message you sent was addressed to you** (#749,
+  reported by martin-ribot). It now goes to the message's To recipients,
+  or its first Cc recipient when it had no To, as Reply All already did.
+  A message sent only to yourself is still answered to you.
+
+- **Fixed: a forward started from the account's address** (#157). Mail
+  sent to one of the account's aliases is now forwarded from that alias,
+  as a reply to it is answered from it.
+
+- **Fixed: a reply edited in the Outbox went out as a new conversation**
+  (#741). Opening a queued message from the Outbox dropped its In-Reply-To
+  and References headers, so the edited reply was not threaded under the
+  message it answered, and mailing list archives filed it under the
+  conversation's first message. The edited message now keeps both.
+
+- **Fixed: NetEase accounts (163.com, 126.com, yeah.net) opened no folder**
+  (PR #735 by lancelee25). The server answered "Unsafe Login" to every folder
+  until the client had identified itself, though signing in and listing the
+  folders worked. Hylki now sends the IMAP ID command (RFC 2971) after
+  signing in to a server that offers it.
+
+- **Fixed: an idle Hylki wrote to its cache all day** (#737, fixed by
+  jeremylanger), as much as 3 GB an hour with no mail arriving. Every sync
+  saved again the headers the cache already held, and each save rewrote the
+  message's index entries even when nothing had changed. A header that has
+  not changed is now left alone.
+
+- **Fixed: the gallery's Folders popover clipped its list's corners as it
+  scrolled.**
+
+- **Fixed: the sidebar button showed the mail, not the Attachments
+  controls, in a narrow window.** With the account rail, the sidebar that
+  slides out over a narrow window now shows the gallery's controls while
+  Attachments is open, and the searches of Attachments, the calendar and
+  Contacts, as the docked sidebar does.
+
+- **Fixed: the collapsed sidebar was narrower than the account rail at a
+  text scale under 1.0**, cutting off the strip's circles. The sidebar's
+  widths are now measured in pixels: collapsed, it is always the strip's
+  64px, and expanded, the folders' share still follows the text size.
+
+- **Fixed: snapping the window to half the screen opened Attachments.**
+  Narrowing the window hid the widget that had the keyboard focus, GTK
+  moved the focus on to the rail's Attachments button, and a sidebar list
+  took a row getting the focus for a click. The sidebar's lists now open a
+  view only for a click, a touch, a key or the app's own choice.
+
+- **Fixed: no folders on servers that send attributes such as
+  `\ArchiveInbox`** (#730). The IMAP parser read `\ArchiveInbox` as
+  `\Archive` and failed the whole folder list ("Could not list folders"),
+  as on Active24 (imap.websupport.cz). Attributes that begin with a
+  standard one's name are now left out of LIST replies before they are
+  read; Hylki uses none of them.
+
+- **Fixed: Working Hours and the list's date range ended "An" in German**
+  (#734), the recipient's word, in place of "Bis". "From" and "To" for a
+  time span are now strings of their own for translators, with the context
+  "time range", apart from a message's sender and recipients. Every other
+  language keeps the words it had until its translator changes them.
+
+- **Fixed: a GLib critical in the log on every read of a desktop setting**
+  (#732), `g_variant_get_variant: assertion failed`. Values from the
+  settings portal are now unboxed only while they are boxed.
+
+- **Fixed: Calendar and Contacts docked the full sidebar in a narrow
+  window**, such as one tiled to half the screen, where the mail and
+  Attachments keep the rail and float the sidebar over the page. The width
+  at which the sidebar goes to its rail followed the page on show, and
+  theirs are far narrower than the mail's. It now goes by the mail's
+  whichever page is up.
+
+- **Fixed: typing in a Markdown or HTML source message took seconds per
+  key when it held a picture** (#738), such as one quoted from the message
+  replied to. The picture's base64 sat in the field as one line of
+  megabytes, which WebKit laid out again on every key. The field now shows
+  a short `hylki-inline:` address in its place, and the picture goes back
+  in whenever the text is read: to send, to save a draft, to preview or to
+  switch format.
+
+- **Changed: the calendar list has no More button on each calendar.** Its menu
+  is on a right click, or a touch held on the calendar.
+
+- **New: the calendar's loading spinner says what it is reading.** Its
+  tooltip names the calendars still loading, or the calendar list.
+
+- **New: New Message in the list's header while the sidebar is folded.**
+  A **+** after the sort and filter button starts a new message, as the
+  sidebar's New Message does. It is not there while the sidebar is open.
+
+- **Fixed: the list's sort and filter button stood off the pane's edge.**
+  The hidden Focus Mode button still took a gap beside it; the button now
+  sits as far from the edge as the sidebar button does from the other.
+
+- **New: Settings → Composing → Composer appearance** (#746): Light, Dark
+  or System, the default, for the text of a new message on screen. It sets
+  where the composer's Light / Dark Mode switch starts, and changing it
+  redraws open composers too. The message sent is not affected.
+
+- **New: Settings in the account rail.** A gear at the foot of the
+  strip, under a rule of its own, opens Settings, as **Main Menu →
+  Settings** does.
+
+- **Fixed: Settings took up to half a second to open**, and Hylki paused
+  for about 300ms soon after launch to build it ahead of time. Each page of
+  Settings is now built the first time it is shown.
+
+- **Changed: the account rail names an item the moment the pointer is on
+  it**, beside the strip, in place of a tooltip after a wait: an account's
+  name and address, or Inboxes, Outbox, Attachments, Calendars or Contacts.
+
+- **Changed: the reader cuts from one message to the next** in place of
+  an 80ms fade, and from the empty pane to the first message.
+
+- **New: a touch held on anything with a right-click menu opens it**, as
+  it already did on a message in the list (#728): folders, accounts and the
+  unified rows in the sidebar, Favorites, contacts and address books,
+  calendars, events and the calendar's grid, files in the gallery, the
+  attachment drawer and the composer, recipients, and the list's column
+  headings. The card's menu in the reader is placed by where the touch
+  began.
+
+- **Changed: the collapsed account rail has no New Message button.** It is
+  in the sidebar the rail floats out, and on Ctrl+N.
+
+- **Fixed: the floating sidebar's header ignored the account rail.** Refresh
+  now sits centred over the strip, and the strip's line runs up to the top
+  edge, as in the docked sidebar.
+
+- **New: the sidebar slides out from its button.** Resting the pointer on
+  the folded sidebar's button for half a second floats the full sidebar
+  over the panes, with the button on its edge to keep it open; it folds
+  again once the pointer leaves. **Settings → Sidebar → Layout → Show the
+  sidebar when hovering its button**, on for every install, replaces
+  expanding on hover over the rail. F9 and **Main Menu → Layout → Collapse
+  Sidebar** do what the button does.
+
+- **Changed: Focus Mode keeps the sidebar's layout.** The account rail or
+  the classic layout and Settings → Sidebar stay as they are; **Fold the
+  sidebar** folds it while the mode is on, and the button only slides it
+  out over the panes. The sidebar's heading reads Focus Mode and turns into
+  a Disable button under the pointer.
+
+- **New: the account rail's circles have the account menu**, on a right
+  click or a touch held, as the account's heading has in the classic
+  layout.
+
+- **Changed: On This Computer shows a computer icon** in its circle, in
+  the sidebar, the account rail and Settings, in place of initials (#552).
+  A picture or emoji picked for it still comes first.
+
+- **Fixed: calendar search missed events more than a year back** (#739).
+  It covered a year back and two ahead, and stopped at 300 results. It now
+  reads every event; a series that repeats for ever stops two years ahead.
+  Upcoming events come first, then past ones, latest first, and a date
+  outside this year shows the year.
+
+- **Fixed: the About window opened with a scroll bar.** It now takes the
+  height of its page, up to the screen's.
+
+- **Changed: the calendar's calendars are in the sidebar beside the
+  account rail.** While the calendar is open, the sidebar lists them under
+  its search in place of the mail, with Show All and Add Calendar
+  at its foot, and the header's Calendars button is hidden. Without the
+  rail the popover stays.
+
+- **Changed: Contacts has a fixed place in the sidebar.** It is always in
+  the footer. Without the account rail it is also the last unified row,
+  its address books under it, or below the folders with a single account.
+  With the rail, the sidebar lists the address books in place of the mail
+  while Contacts is open. The Contacts placement setting and the address
+  book dropdown over the contact list are gone.
+
+- **Changed: Settings → Sidebar is regrouped.** **Layout** (the account
+  rail, accounts in the sidebar, the view at startup, remembering the
+  layout, showing the sidebar from its button and unread dots on both rails),
+  **Folders**, **Unified** (with Favorites, Filters and Tags), a new
+  **Footer** group with Attachments, Calendars and Contacts side by side,
+  and **Icon rail**, greyed out while the account rail is on. The Calendars
+  switch there is the same one as in Settings → Calendars. The icon rail's
+  Attachments, Calendars and Contacts are spaced as the account rail's.
+
+- **Changed: Main Menu → Layout.** Account Rail, Show Accounts, Reading
+  Pane, Day Panel, Focus Mode and Fullscreen are now in a Layout submenu of
+  the main menu, under Settings.
+
+- **New: compose windows can go behind the main window** (#729). A compose
+  window stays above the main window, so going back to it to read other
+  mail left the message being written on top. **Settings → Composing → Keep
+  compose windows above the main window**, on by default, switched off lets
+  it stack like any other window. Open compose windows follow it at once.
+
+- **New: Calendar** (#715). **Calendars** in the sidebar's footer shows
+  every calendar Evolution Data Server keeps (GNOME Calendar's, GNOME
+  Online Accounts', CalDAV accounts set up here), or calendars of Hylki's
+  own without it, in day, week, month, year and list views. Events are made
+  by dragging, by double-clicking or by a sentence typed into quick add,
+  moved and stretched by dragging, and edited in full: repeats by any rule,
+  with changes to one occurrence, the ones after it or all of them, alerts,
+  busy or free, invitees, notes. Invitations go out by mail, answers to
+  them are mailed from the calendar, and **Add to Calendar** and **Accept**
+  on an invitation in the reader write it to the calendar. Calendars can be
+  made, subscribed to by address, imported from `.ics`, recolored, hidden
+  and searched. **Settings → Calendars** sets the week, working hours,
+  new-event defaults and reminders, which show here where the desktop's
+  alarm service does not run, and its first switch turns the calendar off
+  altogether. Keys are in [Keyboard shortcuts](docs/KEYBOARD_SHORTCUTS.md#calendar).
+
+- **New: the day panel** (#715). One day's hours down the right of the
+  window, with the week ahead under them, beside the mail, Contacts or the
+  attachments. The calendar button at the right of the reader's toolbar,
+  **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it.
+
+- **New: CalDAV accounts** (#715). The account form in Settings → Contacts
+  (now **CalDAV and CardDAV Server**) has a **Calendars** switch, on by
+  default, that keeps the account's calendars too, from the service's
+  calendar server for iCloud, Fastmail and Yahoo. **Settings → Calendars →
+  Accounts** lists every account the calendars come from (GNOME Online
+  Accounts, CardDAV accounts, Evolution's), each with a badge, a switch
+  that shows or hides its calendars and a page with a switch per calendar,
+  and adds a CalDAV server alone with presets for iCloud, Fastmail,
+  Nextcloud and Yahoo. Mail accounts whose service keeps calendars nobody
+  has added yet are offered under **From Your Mail Accounts**.
+
+- **New: Send asks about an empty subject** (#726). A message with no
+  subject, or spaces alone, asks "Send Without a Subject?" first. **Send
+  Anyway** sends it, after the attachment reminder if that applies, and
+  **Cancel** puts the cursor in the subject, showing the field rows of a
+  compact reply. **Settings → Composing → Ask before sending without a
+  subject** turns it off; it is on by default.
+
+- **New: message totals in the sidebar** (#720). **Settings → Sidebar →
+  Show message totals** shows how many messages each folder holds beside
+  its unread count, in gray, as the server counts them, and each unified
+  row the total of the folders under it. The count is
+  cached with the folder list, kept current by the same checks that keep
+  the unread counts current, and lowered at once when mail is moved out.
+  It is off by default.
+
+- **New: a layout for phones** (#728). A window too narrow for the icon
+  rail, the list and the reader side by side, as on a Linux phone under
+  Phosh, shows one pane at a time and goes down to 360 pixels wide. The
+  sidebar opens as a drawer from the list's sidebar button, a tapped
+  message opens over the list with a back button in its header, and the
+  reader's toolbar moves to a bar along its bottom edge. Menus, the main
+  menu among them, open as a sheet from the bottom of the window, and a touch
+  held on a message opens its menu. Esc, Alt+← and the
+  mouse's back button go back to the list. The calendar puts its views in
+  a bar along the bottom, a tapped contact opens over the contacts list,
+  and the attachments gallery shows two thumbnails to a row. See
+  [On a phone](docs/DOCUMENTATION.md#on-a-phone).
+
+- **Changed: the account rail marks the open item at the window's edge**,
+  with a bar beside it in place of a highlight behind it. A shorter bar
+  shows beside the item under the pointer.
+
+- **Fixed: opening the day panel in a window on half a screen switched to
+  the phone layout** (#715). Where the panes have no room for it, the panel
+  now floats over them and a click beside it puts it away.
+
+- **Translations:** Danish (PR #753 by Anders), new. German (PRs #731,
+  #745 and #755 by Samuel Edlmeier) and French (PRs #740, #743 and #754 by
+  frenchy82) updated. Each has 2848 of 2854 strings translated.
+
 ## 2.0.0-beta.5 — 2026-12-04
 
 - **Fixed: marking thousands of messages read froze the window.** Mark

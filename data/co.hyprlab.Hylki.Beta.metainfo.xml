@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.1.0-beta.1" date="2026-12-06" type="development">
+      <description>
+        <p>Hylki reads OpenPGP v6 keys and encrypts to them with Sequoia. Events can have their own color, and past events are dimmed. Trash and Junk show no unread count in the sidebar. Moving, deleting or tagging thousands of messages no longer freezes the window, and blank list previews on iCloud come back. Updates Brazilian Portuguese.</p>
+      </description>
+    </release>
     <release version="2.0.0-beta.5" date="2026-12-04" type="development">
       <description>
         <p>Marking thousands of messages read no longer freezes the window, and Ctrl+A selects the whole list. Adds the Danish translation and updates German and French.</p>
