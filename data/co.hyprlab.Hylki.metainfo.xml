@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.0.0" date="2026-12-04">
+      <description>
+        <p>The account rail becomes the sidebar's layout, with a Classic layout switch. A calendar beside the mail with CalDAV accounts, a one-pane layout for phones, verification codes with Copy Code, mbox files, plain text in the reader, conversation rows that name everyone who wrote, message totals in the sidebar, and the Danish translation.</p>
+      </description>
+    </release>
     <release version="1.50.1" date="2026-11-27">
       <description>
         <p>Mail in Sent leads with its recipients, the reader's web process ends when the window is hidden, popover and window edges blend at a fractional scale, and the Italian translation is updated.</p>

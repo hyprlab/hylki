@@ -10,7 +10,8 @@ use std::sync::RwLock;
 use sha2::{Digest, Sha256};
 
 use super::autocrypt::{self, PeerState, PreferEncrypt, Recommendation};
-use super::keys::{import_keys, import_summary, list_keys, ImportSummary};
+use super::keys::{import_keys, import_run, import_summary, list_keys, ImportSummary};
+use super::v6;
 use super::{run, Gpg, KeyInfo};
 use crate::cache::Cache;
 
@@ -36,19 +37,7 @@ pub(crate) fn keydata_digest(keydata: &[u8]) -> String {
 /// the key pass for theirs when it signs. Refused when the data holds no
 /// key, more than one, or none that names `addr`.
 pub(crate) fn import_one(gpg: &Gpg, keydata: &[u8], addr: &str) -> Result<String, String> {
-    let filter = format!("keep-uid=mbox = {}", addr.trim().to_ascii_lowercase());
-    let out = run(
-        gpg,
-        &[
-            "--import-options",
-            "import-clean",
-            "--import-filter",
-            &filter,
-            "--import",
-        ],
-        keydata,
-        None,
-    );
+    let out = import_run(gpg, keydata, Some(addr));
     let mut fprs = import_summary(&out).fingerprints;
     fprs.sort();
     fprs.dedup();
@@ -82,19 +71,7 @@ pub(crate) fn import_for_address(
     keydata: &[u8],
     addr: &str,
 ) -> Result<Option<String>, String> {
-    let filter = format!("keep-uid=mbox = {}", addr.to_ascii_lowercase());
-    let out = run(
-        gpg,
-        &[
-            "--import-options",
-            "import-clean",
-            "--import-filter",
-            &filter,
-            "--import",
-        ],
-        keydata,
-        None,
-    );
+    let out = import_run(gpg, keydata, Some(addr));
     let fprs = import_summary(&out).fingerprints;
     let keys = list_keys(gpg, false);
     Ok(fprs.into_iter().find(|f| {
@@ -107,6 +84,9 @@ pub(crate) fn import_for_address(
 /// self-signatures only, the user id for `addr` when it has one, and only
 /// the subkeys that encrypt. Under the 10 KiB Level 1 allows, or `None`.
 pub(crate) fn export_minimal(gpg: &Gpg, fpr: &str, addr: &str) -> Option<Vec<u8>> {
+    if let Some(store) = v6::Store::of(gpg).filter(|s| s.holds(fpr)) {
+        return v6::export_minimal(&store, fpr, addr);
+    }
     let export = |uid_filter: Option<String>| {
         let mut args = vec![
             "--export-options".to_string(),
@@ -136,6 +116,9 @@ pub(crate) fn export_minimal(gpg: &Gpg, fpr: &str, addr: &str) -> Option<Vec<u8>
 /// A key's public half from whichever keyring has it, for gossip or for
 /// `--recipient-file`.
 pub(crate) fn export_key(gpg: &Gpg, fpr: &str) -> Option<Vec<u8>> {
+    if let Some(cert) = v6::Store::of(gpg).and_then(|s| s.find(fpr)) {
+        return v6::binary(&cert);
+    }
     let out = run(gpg, &["--export", fpr], b"", None);
     (!out.stdout.is_empty()).then_some(out.stdout)
 }
@@ -427,7 +410,7 @@ pub(crate) fn fetch_elsewhere(
     }
     let id = key_id
         .map(|k| k.trim().trim_start_matches("0x").to_ascii_uppercase())
-        .filter(|k| matches!(k.len(), 16 | 40) && k.bytes().all(|b| b.is_ascii_hexdigit()))?;
+        .filter(|k| matches!(k.len(), 16 | 40 | 64) && k.bytes().all(|b| b.is_ascii_hexdigit()))?;
     let by = if id.len() == 16 {
         "by-keyid"
     } else {
@@ -446,19 +429,7 @@ pub(crate) fn fetch_elsewhere(
 /// Import `keydata` with only its user ids for `addr`, when a key that
 /// names `addr` comes of it.
 fn import_naming(gpg: &Gpg, keydata: &[u8], addr: &str) -> Option<ImportSummary> {
-    let filter = format!("keep-uid=mbox = {addr}");
-    let out = run(
-        gpg,
-        &[
-            "--import-options",
-            "import-clean",
-            "--import-filter",
-            &filter,
-            "--import",
-        ],
-        keydata,
-        None,
-    );
+    let out = import_run(gpg, keydata, Some(addr));
     let summary = import_summary(&out);
     // gpg names a key it already held as imported even when the filter
     // left nothing of it, so the keyring has the last word.
@@ -474,6 +445,9 @@ fn import_naming(gpg: &Gpg, keydata: &[u8], addr: &str) -> Option<ImportSummary>
 /// long key id or a fingerprint, upper case): a signature names the subkey
 /// that made it.
 fn carries_id(gpg: &Gpg, keydata: &[u8], id: &str) -> bool {
+    if let Some(carries) = v6::carries_id(keydata, id) {
+        return carries;
+    }
     let out = run(gpg, &["--with-colons", "--show-keys"], keydata, None);
     let text = String::from_utf8_lossy(&out.stdout);
     text.lines().filter(|l| l.starts_with("pub:")).count() == 1

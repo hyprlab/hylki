@@ -68,6 +68,8 @@ pub(crate) struct Ctx {
     pub(crate) week_numbers: bool,
     /// The working day, in hours.
     pub(crate) work: (u32, u32),
+    /// Whether events that have ended are drawn faded.
+    pub(crate) dim_past: bool,
     /// The user's own addresses, for their answer to a meeting.
     pub(crate) me: Vec<String>,
     pub(crate) act: Rc<dyn Fn(Act)>,
@@ -112,6 +114,11 @@ impl Ctx {
             _ if c.status == Status::Tentative => Standing::Tentative,
             _ => Standing::Going,
         }
+    }
+
+    /// Whether an occurrence is drawn faded for having ended.
+    pub(crate) fn past(&self, occ: &Occ) -> bool {
+        self.dim_past && occ.end <= crate::datefmt::now()
     }
 
     pub(crate) fn emit(&self, act: Act) {

@@ -842,18 +842,21 @@ msgid "Empty"
 msgstr "Kiürítés"
 
 #, fuzzy
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
 msgstr[0] ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
 msgstr[1] ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr ""
-"A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "A benne lévő összes üzenet törlődik a kiszolgálóról.\nEz nem vonható vissza."
 
 msgid "Empty Trash in Every Account?"
 msgstr ""
@@ -863,15 +866,16 @@ msgstr ""
 
 #, fuzzy
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
 msgstr ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Keresés az üzenetben"
-msgstr[1] "Keresés az üzenetben"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} üzenet"
+msgstr[1] "{n} üzenet"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -2036,12 +2040,6 @@ msgid "Snooze until"
 msgstr ""
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
-msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "Még {n} üzenet van hátra"
@@ -2066,12 +2064,58 @@ msgstr[0] "Nyomtatás…"
 msgstr[1] "Nyomtatás…"
 
 #, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Egy üzenet áthelyezése a {account} fiókba…"
+msgstr[1] "{n} üzenet áthelyezése a {account} fiókba…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "{n} üzenet indexelése…"
+msgstr[1] "{n} üzenet indexelése…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Nyomtatás…"
+msgstr[1] "Nyomtatás…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Nyomtatás…"
+msgstr[1] "Nyomtatás…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
+
+#, fuzzy
 msgid "Could not add the event: {e}"
 msgstr "Az üzenet nem frissíthető: {e}"
 
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nem sikerült elérni a kiszolgálót"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2542,6 +2586,16 @@ msgstr "A(z) {id} kulccsal aláírva."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Az ellenőrzéshez importálja a feladó nyilvános kulcsát."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "nincs OpenPGP-kulcs ehhez: {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Ez a kulcs már nincs a kulcstartóján."
 
 msgid "Labeled"
 msgstr ""
@@ -4453,6 +4507,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Hozzáadás a naptárhoz"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4843,6 +4904,13 @@ msgstr[1] "{n} órája"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Aláírás importálása"
 
 msgid "First day of the week"
 msgstr ""
@@ -7916,9 +7984,6 @@ msgstr "Fordította"
 msgid "General"
 msgstr "Általános"
 
-msgid "Appearance"
-msgstr "Megjelenés"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8535,6 +8600,10 @@ msgstr "Megjelenítés az üzenetben"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Keresés a mappákban"
 
 msgid "Highlight only new unread mail"
 msgstr ""
@@ -9199,9 +9268,6 @@ msgstr "A gpg nem írta alá az üzenetet."
 msgid "The draft could not be decrypted."
 msgstr "A fájl nem megnyitható"
 
-msgid "no OpenPGP key for {addr}"
-msgstr "nincs OpenPGP-kulcs ehhez: {addr}"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9371,6 +9437,17 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Az üzenet elküldve, de az Elküldött mappába mentés sikertelen: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Ez a kiszolgáló nem tárol címkéket, ezért a Hylki csak ezen a számítógépen "
+"őrzi őket"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Az üzenet nem címkézhető: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Az üzenet nem frissíthető: {e}"
 
@@ -9380,13 +9457,6 @@ msgstr "Az üzenet nem frissíthető: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Ez a kiszolgáló nem tárol címkéket, ezért a Hylki csak ezen a számítógépen "
-"őrzi őket"
 
 msgid "Could not tag message: {e}"
 msgstr "Az üzenet nem címkézhető: {e}"
@@ -10794,6 +10864,12 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Keresés az üzenetben"
+#~ msgstr[1] "Keresés az üzenetben"
 
 #, fuzzy
 #~ msgid "Copying the code…"

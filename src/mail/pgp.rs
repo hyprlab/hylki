@@ -26,6 +26,7 @@ mod outbound;
 mod status;
 #[cfg(test)]
 mod tests;
+mod v6;
 
 #[cfg(test)]
 pub(crate) use inbound::Shape;

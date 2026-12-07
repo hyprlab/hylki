@@ -195,7 +195,7 @@ impl Sidebar {
             UnifiedRow::Favorites => self
                 .favorite_folders
                 .iter()
-                .filter(|r| r.folder.kind != FolderKind::Sent)
+                .filter(|r| self.counts_unread(r.folder.kind))
                 .map(|r| r.folder.unread)
                 .sum(),
             UnifiedRow::Filtered => self.filtered_unread(Slot::Unified),
@@ -251,6 +251,17 @@ impl Sidebar {
             UnifiedRow::Kind(kind) => self.unified_chips.has(kind),
             UnifiedRow::Favorites | UnifiedRow::Filtered | UnifiedRow::Smart => true,
             UnifiedRow::Tags | UnifiedRow::Contacts => false,
+        }
+    }
+
+    /// Whether a folder of `kind` wears an unread chip. Sent never does:
+    /// what you sent is not new mail. Trash and Junk only by choice: mail
+    /// there is on its way out.
+    pub(super) fn counts_unread(&self, kind: FolderKind) -> bool {
+        match kind {
+            FolderKind::Sent => false,
+            FolderKind::Trash | FolderKind::Junk => self.trash_junk_unread,
+            _ => true,
         }
     }
 
@@ -340,7 +351,7 @@ impl Sidebar {
     /// The unread total a unified row shows: every account's folder of that
     /// kind (Drafts counts every draft, as its chips do).
     fn kind_unread(&self, kind: FolderKind) -> u32 {
-        if kind == FolderKind::Sent {
+        if !self.counts_unread(kind) {
             return 0;
         }
         self.sections

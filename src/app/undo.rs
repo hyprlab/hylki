@@ -153,8 +153,11 @@ impl AppModel {
     /// [`set_flag`](Self::set_flag) on each of `msgs`, or as one sweep when
     /// there are many (see `sweep.rs`). The messages are ones that change.
     fn set_flags(&mut self, msgs: &[Message], kind: &FlagKind, value: bool) {
-        if msgs.len() >= SWEEP_FROM && !matches!(kind, FlagKind::Tag(_)) {
-            self.sweep_flags(msgs, kind, value);
+        if msgs.len() >= SWEEP_FROM {
+            match kind {
+                FlagKind::Tag(keyword) => self.sweep_tags(msgs, keyword, value),
+                _ => self.sweep_flags(msgs, kind, value),
+            }
             return;
         }
         for m in msgs {

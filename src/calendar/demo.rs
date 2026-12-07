@@ -36,6 +36,7 @@ fn cal(uid: &str, name: &str, account: Option<&str>, color: &str, kind: CalKind)
         tasks: false,
         kind,
         parent: account.unwrap_or("local").into(),
+        drops_event_color: None,
     }
 }
 

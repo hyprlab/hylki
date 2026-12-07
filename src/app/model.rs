@@ -433,6 +433,8 @@ pub(crate) struct AppModel {
     /// Preference: each folder row shows how many messages it holds
     /// (#720).
     pub(super) message_totals: bool,
+    /// Preference: Trash and Junk wear unread chips like other folders.
+    pub(super) trash_junk_unread: bool,
     /// Preference: the sidebar's New Message button (#750); off, the list
     /// header's + is always there instead.
     pub(super) compose_button: bool,

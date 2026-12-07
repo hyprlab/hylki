@@ -98,7 +98,7 @@ impl Agenda {
             any = true;
             self.list.append(&day_heading(day));
             for o in here {
-                self.list.append(&event_row(&self.ctx, o, Some(day), self.compact));
+                self.list.append(&event_row(&self.ctx, o, Some(day), self.compact, None));
             }
         }
         self.empty.set_title(empty.0);
@@ -130,7 +130,7 @@ impl Agenda {
                     this.list.append(&day_heading(o.first_day));
                     last = Some(o.first_day);
                 }
-                this.list.append(&event_row(&this.ctx, o, None, this.compact));
+                this.list.append(&event_row(&this.ctx, o, None, this.compact, None));
             }
             next = end;
             next < occs.len()
@@ -171,11 +171,22 @@ fn day_heading(day: NaiveDate) -> gtk::ListBoxRow {
 }
 
 /// One event, as the agenda, a search or a day's list shows it.
-pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: bool) -> gtk::ListBoxRow {
+/// With `times`, for the month view's day popover: the time column is as
+/// wide as the widest time in that group rather than a fixed width, and
+/// the title asks for no more than a popover's width, wrapping past it.
+pub(crate) fn event_row(
+    ctx: &Shared,
+    o: &Occ,
+    on: Option<NaiveDate>,
+    compact: bool,
+    times: Option<&gtk::SizeGroup>,
+) -> gtk::ListBoxRow {
     let c = ctx.borrow();
     let color = c.color(o);
     let standing = c.standing(o);
+    let past = c.past(o);
     drop(c);
+    let color = if past { color.with_alpha(0.5) } else { color };
     let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     hbox.add_css_class("calendar-agenda-event");
     let swatch = gtk::DrawingArea::new();
@@ -198,7 +209,10 @@ pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: b
     time.add_css_class("dim-label");
     time.add_css_class("numeric");
     time.set_xalign(0.0);
-    time.set_width_chars(if compact { 8 } else { 18 });
+    match times {
+        Some(group) => group.add_widget(&time),
+        None => time.set_width_chars(if compact { 8 } else { 18 }),
+    }
     time.set_valign(gtk::Align::Start);
     hbox.append(&time);
     let words = gtk::Box::new(gtk::Orientation::Vertical, 2);
@@ -211,7 +225,10 @@ pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: b
     title.set_xalign(0.0);
     title.set_wrap(true);
     title.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-    if standing.faded() {
+    if times.is_some() {
+        title.set_max_width_chars(POPOVER_TITLE_CHARS);
+    }
+    if standing.faded() || past {
         title.add_css_class("dim-label");
     }
     if standing.struck() {
@@ -226,6 +243,9 @@ pub(crate) fn event_row(ctx: &Shared, o: &Occ, on: Option<NaiveDate>, compact: b
         place.add_css_class("dim-label");
         place.add_css_class("caption");
         place.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        if times.is_some() {
+            place.set_max_width_chars(POPOVER_TITLE_CHARS);
+        }
         words.append(&place);
     }
     hbox.append(&words);
@@ -295,6 +315,9 @@ fn time_text(o: &Occ, on: Option<NaiveDate>) -> String {
     }
 }
 
+/// The widest a title asks to be in the day popover before it wraps.
+const POPOVER_TITLE_CHARS: i32 = 36;
+
 /// A popover listing one day's events, for the month view's "N more".
 pub(crate) fn day_popover(ctx: &Shared, day: NaiveDate, occs: &[Occ], anchor: &Anchor) {
     let list = gtk::ListBox::new();
@@ -305,8 +328,9 @@ pub(crate) fn day_popover(ctx: &Shared, day: NaiveDate, occs: &[Occ], anchor: &A
         .filter(|o| o.first_day <= day && o.last_day >= day)
         .collect();
     here.sort_by_key(|o| (!o.all_day, o.start));
+    let times = gtk::SizeGroup::new(gtk::SizeGroupMode::Horizontal);
     for o in here {
-        list.append(&event_row(ctx, o, Some(day), false));
+        list.append(&event_row(ctx, o, Some(day), false, Some(&times)));
     }
     let title = gtk::Label::new(Some(&long_day(day)));
     title.add_css_class("heading");
@@ -315,7 +339,10 @@ pub(crate) fn day_popover(ctx: &Shared, day: NaiveDate, occs: &[Occ], anchor: &A
     bx.append(&title);
     let scroller = gtk::ScrolledWindow::new();
     scroller.set_hscrollbar_policy(gtk::PolicyType::Never);
+    // As wide as the titles want (#762): without the natural width the
+    // popover stayed at its minimum and the titles wrapped letter by letter.
     scroller.set_propagate_natural_height(true);
+    scroller.set_propagate_natural_width(true);
     scroller.set_max_content_height(420);
     scroller.set_min_content_width(320);
     scroller.set_child(Some(&list));
@@ -329,5 +356,4 @@ pub(crate) fn day_popover(ctx: &Shared, day: NaiveDate, occs: &[Occ], anchor: &A
         gtk::glib::idle_add_local_once(move || p.unparent());
     });
     crate::ui::context_menu::popup(&pop);
-    let _ = Rc::new(());
 }

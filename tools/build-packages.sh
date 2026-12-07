@@ -119,7 +119,7 @@ build_deb() {
         DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             build-essential pkg-config dpkg-dev gettext \
             libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev libpoppler-glib-dev \
-            libssl-dev libwayland-dev >/dev/null
+            libssl-dev libclang-dev libwayland-dev >/dev/null
     fi
 
     echo "==> Building release binary ($(. /etc/os-release && echo "$PRETTY_NAME"))"

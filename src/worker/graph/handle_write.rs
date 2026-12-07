@@ -112,6 +112,31 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         keyword: String,
         add: bool,
     ) {
+        self.store_keyword(&path, uid, &keyword, add).await;
+        (self.emit)(WorkerEvent::TagSettled { path, uid, keyword });
+    }
+
+    /// [`on_set_keyword`](Self::on_set_keyword) for a chunk of a sweep: a
+    /// request a message, as Graph takes them, and one answer.
+    pub(super) async fn on_set_keyword_many(
+        &mut self,
+        path: String,
+        uids: Vec<u32>,
+        keyword: String,
+        add: bool,
+    ) {
+        for uid in &uids {
+            self.store_keyword(&path, *uid, &keyword, add).await;
+        }
+        (self.emit)(WorkerEvent::TagsSettled {
+            path,
+            uids,
+            keyword,
+            ok: true,
+        });
+    }
+
+    async fn store_keyword(&mut self, path: &str, uid: u32, keyword: &str, add: bool) {
         let account_id = self.account_id;
         let account = &self.account;
         let cache = &self.cache;
@@ -121,22 +146,21 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         // the base: patched first, then sent as it now stands.
         let categories = match cache.as_ref() {
             Some(c) => {
-                c.set_keyword(account_id, &path, uid, &keyword, add);
-                c.keywords_of(account_id, &path, uid)
+                c.set_keyword(account_id, path, uid, keyword, add);
+                c.keywords_of(account_id, path, uid)
             }
-            None if add => vec![keyword.clone()],
+            None if add => vec![keyword.to_string()],
             None => Vec::new(),
         };
         graph_patch_message(
             account,
             state,
-            &path,
+            path,
             uid,
             serde_json::json!({ "categories": categories }),
             emit,
         )
         .await;
-        emit(WorkerEvent::TagSettled { path, uid, keyword });
     }
 
     /// Mark every message in a folder read.
@@ -264,7 +288,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         let state = &mut self.state;
         let emit = &|ev| name_labels(&self.account, &self.emit, ev);
         graph_ensure_folder(account, account_id, cache.as_ref(), state, &dest, emit).await;
-        if let Err(e) = graph_move_uids(
+        let moved = graph_move_uids(
             account,
             account_id,
             state,
@@ -273,8 +297,8 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             &dest,
             cache.as_ref(),
         )
-        .await
-        {
+        .await;
+        if let Err(e) = &moved {
             emit(WorkerEvent::error(ni18n_f(
                 "Could not mark {len} message as not spam: {e}",
                 "Could not mark {len} messages as not spam: {e}",
@@ -282,7 +306,8 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 &[("len", &(uids.len()).to_string()), ("e", &(e).to_string())],
             )));
         }
-        emit(WorkerEvent::BulkComplete);
+        let ok = moved.is_ok();
+        emit(WorkerEvent::BulkSettled { path, uids, ok });
     }
 
     /// Move several messages to another folder.
@@ -292,7 +317,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         let cache = &self.cache;
         let state = &mut self.state;
         let emit = &|ev| name_labels(&self.account, &self.emit, ev);
-        if let Err(e) = graph_move_uids(
+        let moved = graph_move_uids(
             account,
             account_id,
             state,
@@ -301,14 +326,15 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             &dest,
             cache.as_ref(),
         )
-        .await
-        {
+        .await;
+        if let Err(e) = &moved {
             emit(WorkerEvent::error(i18n_f(
                 "Could not move messages: {e}",
                 &[("e", &(e).to_string())],
             )));
         }
-        emit(WorkerEvent::BulkComplete);
+        let ok = moved.is_ok();
+        emit(WorkerEvent::BulkSettled { path, uids, ok });
     }
 
     /// Delete messages for good.
@@ -323,12 +349,18 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             account_id,
             state,
             &path,
-            uids,
+            uids.clone(),
             cache.as_ref(),
             emit,
         )
         .await;
-        emit(WorkerEvent::BulkComplete);
+        // Each message is erased or not on its own; a failure is reported
+        // as the erase goes and the rest go on.
+        emit(WorkerEvent::BulkSettled {
+            path,
+            uids,
+            ok: true,
+        });
     }
 
     /// Delete everything in a folder for good.

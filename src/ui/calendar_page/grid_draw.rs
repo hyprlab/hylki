@@ -332,7 +332,7 @@ impl Grid {
         _cut_end: bool,
     ) {
         let standing = ctx.standing(occ);
-        let colors = theme.event(ctx.color(occ), ctx.is_selected(occ), standing.faded());
+        let colors = theme.event(ctx.color(occ), ctx.is_selected(occ), standing.faded() || ctx.past(occ));
         paint::event_box(cr, &colors, x, y, w, h, standing.hatched(), false);
         let mut title = occ.comp.summary.clone();
         if title.is_empty() {
@@ -462,7 +462,7 @@ impl Grid {
     ) {
         let standing = ctx.standing(occ);
         let selected = ctx.is_selected(occ) && !faded;
-        let colors = theme.event(ctx.color(occ), selected, standing.faded() || faded);
+        let colors = theme.event(ctx.color(occ), selected, standing.faded() || ctx.past(occ) || faded);
         let (x, y, w, h) = r;
         paint::event_box(cr, &colors, x, y, w, h, standing.hatched(), true);
         self.event_text(area, cr, occ, &colors, r, None, standing.struck());

@@ -242,13 +242,13 @@ impl AppModel {
                 } else if self.many_selected() {
                     // The same path a drag onto the sidebar takes: grouped by
                     // source folder, undoable, foreign accounts reported.
+                    let keys = self.list_selection.iter().copied().collect();
+                    let cached = self.find_cached_messages(&keys);
                     let items: Vec<(u32, u32, u32, u32)> = self
                         .list_selection
                         .iter()
-                        .filter_map(|(aid, id)| {
-                            self.find_cached_message(*aid, *id)
-                                .map(|m| (m.account_id, m.folder_id, m.uid, m.id))
-                        })
+                        .filter_map(|k| cached.get(k))
+                        .map(|m| (m.account_id, m.folder_id, m.uid, m.id))
                         .collect();
                     self.drop_move(account_id, dest, items);
                 } else if let Some(m) = self.reply_target_owned() {

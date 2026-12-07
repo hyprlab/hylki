@@ -774,21 +774,19 @@ msgstr "Leeg “{name}”?"
 msgid "Empty"
 msgstr "Legen"
 
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
-msgstr[0] ""
-"Het {count} bericht wordt van de server verwijderd. Dit kan niet ongedaan "
-"worden gemaakt."
-msgstr[1] ""
-"{count} berichten worden van de server verwijderd. Dit kan niet ongedaan "
-"worden gemaakt."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
+msgstr[0] "Het {count} bericht wordt van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
+msgstr[1] "{count} berichten worden van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr ""
-"Elk bericht daarin wordt van de server verwijderd. Dit kan niet ongedaan "
-"worden gemaakt."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Elk bericht daarin wordt van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Prullenbak in elk account legen?"
@@ -797,15 +795,14 @@ msgid "Empty Junk in Every Account?"
 msgstr "Junk in elk account legen?"
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
-msgstr ""
-"Elk bericht daarin wordt van de server verwijderd. Dit kan niet ongedaan "
-"worden gemaakt."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Elk bericht daarin wordt van de server verwijderd.\nDit kan niet ongedaan worden gemaakt."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}: {count} bericht"
-msgstr[1] "{account}: {count} berichten"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} bericht"
+msgstr[1] "{count} berichten"
 
 #, fuzzy
 msgid ""
@@ -1917,12 +1914,6 @@ msgid "Snooze until"
 msgstr "Snoozen tot"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
-msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "{n} bericht gemarkeerd als gelezen"
@@ -1946,11 +1937,59 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "Filter maken op basis van bericht…"
 msgstr[1] "Filter maken op basis van bericht…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Eén bericht verplaatsen naar {account}…"
+msgstr[1] "{n} berichten verplaatsen naar {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "{n} bericht aan het versturen…"
+msgstr[1] "{n} berichten aan het versturen…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Filter maken op basis van bericht…"
+msgstr[1] "Filter maken op basis van bericht…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Filter maken op basis van bericht…"
+msgstr[1] "Filter maken op basis van bericht…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Kon de gebeurtenis niet toevoegen: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"De verbinding met {account} stopte na een interne fout en werd opnieuw "
+"opgestart."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2408,6 +2447,16 @@ msgstr "Gesigneerd met sleutel {id}."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Importeer de openbare sleutel van de afzender om deze te verifiëren."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "geen OpenPGP-sleutel voor {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Die sleutel zit niet meer in je sleutelhanger."
 
 msgid "Labeled"
 msgstr "Gelabeld"
@@ -4276,6 +4325,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Kalender"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4663,6 +4719,13 @@ msgstr[1] "{n} minuten geleden"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importeren in"
 
 msgid "First day of the week"
 msgstr ""
@@ -7599,9 +7662,6 @@ msgstr "Vertaling"
 msgid "General"
 msgstr "Algemeen"
 
-msgid "Appearance"
-msgstr "Uiterlijk"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8214,6 +8274,10 @@ msgstr "Toon bericht"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Dit account (behalve Prullenbak en Junk)"
 
 msgid "Highlight only new unread mail"
 msgstr "Markeer alleen nieuwe, ongelezen e-mail"
@@ -8862,9 +8926,6 @@ msgstr "Het concept is geen OpenPGP-bericht."
 msgid "The draft could not be decrypted."
 msgstr "Het concept kon niet worden gedecodeerd."
 
-msgid "no OpenPGP key for {addr}"
-msgstr "geen OpenPGP-sleutel voor {addr}"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9040,6 +9101,16 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Bericht verzonden, maar opslaan in Verzonden mislukt: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Deze server slaat geen tags op, dus Hylki bewaart ze alleen op deze computer"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Kan bericht niet taggen: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Kan bericht niet bijwerken: {e}"
 
@@ -9049,12 +9120,6 @@ msgstr "Kan bericht niet bijwerken: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Kan de ster niet wijzigen: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Deze server slaat geen tags op, dus Hylki bewaart ze alleen op deze computer"
 
 msgid "Could not tag message: {e}"
 msgstr "Kan bericht niet taggen: {e}"
@@ -10405,6 +10470,11 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}: {count} bericht"
+#~ msgstr[1] "{account}: {count} berichten"
 
 #, fuzzy
 #~ msgid ""

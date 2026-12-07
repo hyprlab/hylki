@@ -42,6 +42,9 @@ pub(crate) struct CalInfo {
     pub(crate) kind: CalKind,
     /// The source above it in EDS (its account), for grouping.
     pub(crate) parent: String,
+    /// The provider whose server drops an event's own color (RFC 7986
+    /// `COLOR`) and gives the event back in the calendar's, when it does.
+    pub(crate) drops_event_color: Option<String>,
 }
 
 impl CalInfo {

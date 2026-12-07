@@ -774,15 +774,19 @@ msgstr "“{name}” klasörü boşaltılsın mı?"
 msgid "Empty"
 msgstr "Boşalt"
 
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
-msgstr[0] "{count} ileti sunucudan silinecek. Bu işlem geri alınamaz."
-msgstr[1] "{count} ileti sunucudan silinecek. Bu işlem geri alınamaz."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
+msgstr[0] "{count} ileti sunucudan silinecek.\nBu işlem geri alınamaz."
+msgstr[1] "{count} ileti sunucudan silinecek.\nBu işlem geri alınamaz."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr "İçindeki tüm iletiler sunucudan silinecek. Bu işlem geri alınamaz."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "İçindeki tüm iletiler sunucudan silinecek.\nBu işlem geri alınamaz."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Tüm Hesapların Çöp Kutuları Boşaltılsın mı?"
@@ -791,14 +795,14 @@ msgid "Empty Junk in Every Account?"
 msgstr "Tüm Hesapların Gereksiz Klasörleri Boşaltılsın mı?"
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
-msgstr ""
-"Bu klasörlerdeki tüm iletiler sunucudan silinecek. Bu işlem geri alınamaz."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Bu klasörlerdeki tüm iletiler sunucudan silinecek.\nBu işlem geri alınamaz."
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}: {count} ileti"
-msgstr[1] "{account}: {count} ileti"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} ileti"
+msgstr[1] "{count} ileti"
 
 #, fuzzy
 msgid ""
@@ -1907,12 +1911,6 @@ msgid "Snooze until"
 msgstr "Şu zamana kadar ertele"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "{account} hesabına bir ileti kopyalanamadı: {error}"
-msgstr[1] "{account} hesabına {n} ileti kopyalanamadı: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "{n} ileti okundu olarak işaretlendi"
@@ -1936,11 +1934,59 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "İletiden Filtre Oluştur…"
 msgstr[1] "İletiden Filtre Oluştur…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "{account} hesabına bir ileti taşınıyor…"
+msgstr[1] "{account} hesabına {n} ileti taşınıyor…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "{n} ileti gönderiliyor…"
+msgstr[1] "{n} ileti gönderiliyor…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "İletiden Filtre Oluştur…"
+msgstr[1] "İletiden Filtre Oluştur…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "İletiden Filtre Oluştur…"
+msgstr[1] "İletiden Filtre Oluştur…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "{account} hesabına bir ileti kopyalanamadı: {error}"
+msgstr[1] "{account} hesabına {n} ileti kopyalanamadı: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "{account} hesabına bir ileti kopyalanamadı: {error}"
+msgstr[1] "{account} hesabına {n} ileti kopyalanamadı: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "{account} hesabına bir ileti kopyalanamadı: {error}"
+msgstr[1] "{account} hesabına {n} ileti kopyalanamadı: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Etkinlik eklenemedi: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Görev eklenemedi: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"{account} hesabıyla bağlantı, dahili bir hata nedeniyle kesildi ve yeniden "
+"başlatıldı."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2395,6 +2441,16 @@ msgstr "{id} anahtarıyla imzalandı."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Doğrulamak için gönderenin açık anahtarını içe aktarın."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "{addr} için OpenPGP anahtarı yok"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Bu anahtar artık anahtarlığınızda bulunmuyor."
 
 msgid "Labeled"
 msgstr "Etiketlenmiş"
@@ -4266,6 +4322,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Takvim"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4653,6 +4716,13 @@ msgstr[1] "{n} dakika önce"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Şuraya içe aktar"
 
 msgid "First day of the week"
 msgstr ""
@@ -7594,9 +7664,6 @@ msgstr "Çeviri"
 msgid "General"
 msgstr "Genel"
 
-msgid "Appearance"
-msgstr "Görünüm"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8194,6 +8261,10 @@ msgstr "İletiyi Göster"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Bu Hesap (Çöp Kutusu ve Gereksiz Posta Hariç)"
 
 msgid "Highlight only new unread mail"
 msgstr "Yalnızca yeni okunmamış postaları vurgula"
@@ -8838,9 +8909,6 @@ msgstr "Taslak bir OpenPGP iletisi değil."
 msgid "The draft could not be decrypted."
 msgstr "Taslağın şifresi çözülemedi."
 
-msgid "no OpenPGP key for {addr}"
-msgstr "{addr} için OpenPGP anahtarı yok"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9016,6 +9084,17 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "İleti gönderildi, ancak Gönderilenler'e kaydedilemedi: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Bu sunucu etiketleri saklamaz, bu nedenle Hylki bunları yalnızca bu "
+"bilgisayarda tutar"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "İleti etiketlenemedi: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "İleti güncellenemedi: {e}"
 
@@ -9025,13 +9104,6 @@ msgstr "İleti güncellenemedi: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Yıldız değiştirilemedi: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Bu sunucu etiketleri saklamaz, bu nedenle Hylki bunları yalnızca bu "
-"bilgisayarda tutar"
 
 msgid "Could not tag message: {e}"
 msgstr "İleti etiketlenemedi: {e}"
@@ -10354,6 +10426,11 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}: {count} ileti"
+#~ msgstr[1] "{account}: {count} ileti"
 
 #, fuzzy
 #~ msgid ""

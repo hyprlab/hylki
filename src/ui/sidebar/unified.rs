@@ -505,8 +505,7 @@ impl Sidebar {
         sender: &ComponentSender<Self>,
     ) {
         let is_inbox = kind == FolderKind::Inbox;
-        // Sent wears no unread chip anywhere: what you sent is not new mail.
-        let counted = kind != FolderKind::Sent;
+        let counted = self.counts_unread(kind);
         for section in sections {
             // Most accounts keep a star as a flag, with no Starred
             // folder (#482): theirs is a row with no path, which
@@ -653,7 +652,7 @@ impl Sidebar {
             icon.add_css_class(&format!("acct-tint-{}", section.account.id));
             pin_icon_size(&icon);
             let tip = format!("{} \u{2014} {}", r.folder.name, section.account.label);
-            let counted = r.folder.kind != FolderKind::Sent;
+            let counted = self.counts_unread(r.folder.kind);
             let (row, badge) = build_unified_sub_row(
                 &tree_indent(&icon, self.collapsed),
                 &r.folder.name,

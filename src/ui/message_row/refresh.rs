@@ -358,10 +358,14 @@ impl Row {
         let w = &self.w;
         let single = look.single_line;
         let preview = meta.preview.as_deref().unwrap_or(&msg.preview);
-        w.preview_line.set_visible(look.preview_lines > 0);
-        w.lock
-            .set_visible(crate::models::preview_is_encrypted(preview));
+        let locked = crate::models::preview_is_encrypted(preview);
+        w.lock.set_visible(locked);
         let shown = crate::models::preview_display(preview);
+        // A message with no text to show gives the line back: kept, it was
+        // an empty band under the subject that left the card's content
+        // sitting high beside the centered avatar.
+        w.preview_line
+            .set_visible(look.preview_lines > 0 && (locked || !shown.trim().is_empty()));
         if single {
             // Carried by the subject's label on one line.
             w.preview.set_visible(false);

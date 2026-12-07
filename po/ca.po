@@ -830,9 +830,12 @@ msgid "Empty"
 msgstr "Buida"
 
 #, fuzzy
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
 msgstr[0] ""
 "Tots els missatges que conté s'esborraran del servidor. Això no es pot "
 "desfer."
@@ -841,10 +844,9 @@ msgstr[1] ""
 "desfer."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr ""
-"Tots els missatges que conté s'esborraran del servidor. Això no es pot "
-"desfer."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Tots els missatges que conté s'esborraran del servidor.\nAixò no es pot desfer."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Vols buidar la paperera de tots els comptes?"
@@ -853,16 +855,15 @@ msgid "Empty Junk in Every Account?"
 msgstr "Vols buidar la brossa de tots els comptes?"
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
-msgstr ""
-"Tots els missatges que contenen s'esborraran del servidor. Això no es pot "
-"desfer."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Tots els missatges que contenen s'esborraran del servidor.\nAixò no es pot desfer."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Cerca al missatge"
-msgstr[1] "Cerca al missatge"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} missatge"
+msgstr[1] "{n} missatges"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -1974,12 +1975,6 @@ msgid "Snooze until"
 msgstr ""
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
-msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "S'ha arxivat {n} missatge"
@@ -2004,12 +1999,58 @@ msgstr[0] "Crea un filtre a partir del missatge…"
 msgstr[1] "Crea un filtre a partir del missatge…"
 
 #, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "S'està movent un missatge a {account}…"
+msgstr[1] "S'estan movent {n} missatges a {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "S'està enviant el missatge…"
+msgstr[1] "S'està enviant el missatge…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Crea un filtre a partir del missatge…"
+msgstr[1] "Crea un filtre a partir del missatge…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Crea un filtre a partir del missatge…"
+msgstr[1] "Crea un filtre a partir del missatge…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
+msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
+msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
+msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
+
+#, fuzzy
 msgid "Could not add the event: {e}"
 msgstr "No s'ha pogut desar el missatge: {e}"
 
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "No s'ha pogut canviar la destacat: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "No s'ha pogut connectar al servidor."
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2471,6 +2512,16 @@ msgstr "Signat amb la clau {id}."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Importa la clau pública del remitent per verificar-ho."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "no hi ha cap clau OpenPGP per a {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Aquesta clau ja no és al teu anell de claus."
 
 msgid "Labeled"
 msgstr "Etiquetat"
@@ -4357,6 +4408,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Afegeix al calendari"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4745,6 +4803,13 @@ msgstr[1] "fa {n} minuts"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Aparença"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importa una signatura"
 
 msgid "First day of the week"
 msgstr ""
@@ -7743,9 +7808,6 @@ msgstr "Traducció"
 msgid "General"
 msgstr "General"
 
-msgid "Appearance"
-msgstr "Aparença"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8354,6 +8416,10 @@ msgstr "Mostra al missatge"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Totes les carpetes (menys la paperera i la brossa)"
 
 msgid "Highlight only new unread mail"
 msgstr "Ressalta només el correu no llegit nou"
@@ -9008,9 +9074,6 @@ msgstr "no és un missatge de l'Outlook"
 msgid "The draft could not be decrypted."
 msgstr "No s'ha pogut obrir el fitxer"
 
-msgid "no OpenPGP key for {addr}"
-msgstr "no hi ha cap clau OpenPGP per a {addr}"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9181,6 +9244,17 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Missatge enviat, però desar-lo a Enviats ha fallat: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Aquest servidor no emmagatzema etiquetes, així que l'Hylki les conserva "
+"només en aquest ordinador"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "No s'ha pogut etiquetar el missatge: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "No s'ha pogut actualitzar el missatge: {e}"
 
@@ -9190,13 +9264,6 @@ msgstr "No s'ha pogut actualitzar el missatge: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "No s'ha pogut canviar la destacat: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Aquest servidor no emmagatzema etiquetes, així que l'Hylki les conserva "
-"només en aquest ordinador"
 
 msgid "Could not tag message: {e}"
 msgstr "No s'ha pogut etiquetar el missatge: {e}"
@@ -10558,6 +10625,12 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Cerca al missatge"
+#~ msgstr[1] "Cerca al missatge"
 
 #, fuzzy
 #~ msgid ""

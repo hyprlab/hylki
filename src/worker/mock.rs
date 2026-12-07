@@ -325,10 +325,25 @@ pub(super) async fn run_mock(
             // The demo backend sends nothing, so its Outbox is always empty.
             MailRequest::LoadOutbox => emit(WorkerEvent::Outbox { items: Vec::new() }),
             // Signal completion so the demo's bulk spinner clears.
-            MailRequest::MoveMessages { .. }
-            | MailRequest::MarkHamMany { .. }
-            | MailRequest::PurgeMessages { .. }
-            | MailRequest::UndoMove { .. } => emit(WorkerEvent::BulkComplete),
+            MailRequest::MoveMessages { path, uids, .. }
+            | MailRequest::MarkHamMany { path, uids, .. }
+            | MailRequest::PurgeMessages { path, uids } => emit(WorkerEvent::BulkSettled {
+                path,
+                uids,
+                ok: true,
+            }),
+            MailRequest::UndoMove { .. } => emit(WorkerEvent::BulkComplete),
+            MailRequest::SetKeywordMany {
+                path,
+                uids,
+                keyword,
+                ..
+            } => emit(WorkerEvent::TagsSettled {
+                path,
+                uids,
+                keyword,
+                ok: true,
+            }),
             // The demo keeps no snoozed mail to bring back (#527).
             MailRequest::Unsnooze { message_ids, .. } => emit(WorkerEvent::Unsnoozed {
                 message_ids,

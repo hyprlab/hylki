@@ -11,7 +11,7 @@ use relm4::prelude::*;
 
 use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::FolderKind;
-use crate::ui::dialog::confirm_destructive;
+use crate::ui::dialog::confirm_destructive_with;
 use crate::worker::MailRequest;
 
 use super::model::AppModel;
@@ -22,6 +22,14 @@ use super::msg::AppMsg;
 /// usually there from the start, short enough that the menu still feels like
 /// it answered.
 const COUNT_WAIT_MS: u64 = 800;
+
+/// The list of accounts a question covering every account erases from:
+/// the width of a GNOME message dialog's body (372 less 24 each side), and
+/// how wide, in characters, an account's name asks to be in it. The names
+/// wrap to the room the list gives them, and asking for no more than this
+/// keeps the dialog at GNOME's narrow width (see `ui::dialog`).
+const LIST_WIDTH: i32 = 324;
+const NAME_MAX_CHARS: i32 = 20;
 
 /// One folder an empty would erase.
 pub(super) struct EmptyTarget {
@@ -64,7 +72,9 @@ impl EmptyAsk {
         self.targets.iter().all(|t| t.settled)
     }
 
-    /// The question's heading and body with the counts known so far.
+    /// The question's heading and body with the counts known so far. A
+    /// question covering every account lists them under the body (see
+    /// [`show_accounts`]).
     fn text(&self) -> (String, String) {
         match self.every {
             None => {
@@ -219,6 +229,7 @@ impl AppModel {
                     Some(open) => match open.upgrade().filter(|d| d.is_visible()) {
                         Some(dialog) => {
                             dialog.set_body(&ask.text().1);
+                            show_accounts(&dialog, ask);
                             if ask.answered() {
                                 self.empty_ask = None;
                             }
@@ -255,10 +266,11 @@ impl AppModel {
             .map(|t| (t.account_id, t.folder_id, t.path.clone()))
             .collect();
         let s = sender.clone();
-        let dialog = confirm_destructive(
+        let dialog = confirm_destructive_with(
             Some(self.window.upcast_ref()),
             &heading,
             &body,
+            account_list(ask).as_ref().map(|g| g.upcast_ref()),
             "empty",
             &i18n("Empty"),
             move || {
@@ -283,17 +295,18 @@ impl AppModel {
 fn one_folder_body(count: Option<u32>) -> String {
     match count {
         Some(n) => ni18n_f(
-            "{count} message will be erased from the server. This cannot be undone.",
-            "{count} messages will be erased from the server. This cannot be undone.",
+            "{count} message will be erased from the server.\nThis cannot be undone.",
+            "{count} messages will be erased from the server.\nThis cannot be undone.",
             n,
             &[("count", &n.to_string())],
         ),
-        None => i18n("Every message in it will be erased from the server. This cannot be undone."),
+        None => i18n("Every message in it will be erased from the server.\nThis cannot be undone."),
     }
 }
 
 /// The heading and body for emptying a kind of folder in every account:
-/// the total when every server answered, and each account's own count.
+/// the total when every server answered. Each account's own count is listed
+/// under it (see [`account_rows`]).
 fn every_account_text(kind: FolderKind, targets: &[EmptyTarget]) -> (String, String) {
     let heading = if kind == FolderKind::Trash {
         i18n("Empty Trash in Every Account?")
@@ -301,33 +314,78 @@ fn every_account_text(kind: FolderKind, targets: &[EmptyTarget]) -> (String, Str
         i18n("Empty Junk in Every Account?")
     };
     let counts: Option<Vec<u32>> = targets.iter().map(|t| t.count).collect();
-    let lead = match counts {
+    let body = match counts {
         Some(counts) => {
             let n = counts.iter().fold(0u32, |sum, c| sum.saturating_add(*c));
             ni18n_f(
-                "{count} message will be erased from the server. This cannot be undone.",
-                "{count} messages will be erased from the server. This cannot be undone.",
+                "{count} message will be erased from the server.\nThis cannot be undone.",
+                "{count} messages will be erased from the server.\nThis cannot be undone.",
                 n,
                 &[("count", &n.to_string())],
             )
         }
         None => {
-            i18n("Every message in them will be erased from the server. This cannot be undone.")
+            i18n("Every message in them will be erased from the server.\nThis cannot be undone.")
         }
     };
-    let lines: Vec<String> = targets
+    (heading, body)
+}
+
+/// Each account a question covering every account erases from, with its
+/// count once known.
+fn account_rows(targets: &[EmptyTarget]) -> Vec<(String, Option<String>)> {
+    targets
         .iter()
-        .map(|t| match t.count {
-            Some(n) => ni18n_f(
-                "{account}: {count} message",
-                "{account}: {count} messages",
-                n,
-                &[("account", &t.account), ("count", &n.to_string())],
-            ),
-            None => t.account.clone(),
+        .map(|t| {
+            let count = t.count.map(|n| {
+                ni18n_f(
+                    "{count} message",
+                    "{count} messages",
+                    n,
+                    &[("count", &n.to_string())],
+                )
+            });
+            (t.account.clone(), count)
         })
-        .collect();
-    (heading, format!("{lead}\n\n{}", lines.join("\n")))
+        .collect()
+}
+
+/// Bring the accounts under an open question up to date.
+#[allow(deprecated)] // adw::MessageDialog, see ui::dialog
+fn show_accounts(dialog: &adw::MessageDialog, ask: &EmptyAsk) {
+    if let Some(grid) = account_list(ask) {
+        dialog.set_extra_child(Some(&grid));
+    }
+}
+
+/// The accounts a question covering every account erases from, in two
+/// columns: the account on the left and its count on the right, so the
+/// numbers line up whatever the length of the names.
+fn account_list(ask: &EmptyAsk) -> Option<gtk::Grid> {
+    ask.every?;
+    let grid = gtk::Grid::new();
+    grid.set_column_spacing(18);
+    grid.set_row_spacing(6);
+    // As wide as the body of GNOME's message dialog, which the names wrap
+    // to; their own width asks for less.
+    grid.set_size_request(LIST_WIDTH, -1);
+    for (row, (account, count)) in (0..).zip(account_rows(&ask.targets)) {
+        let name = gtk::Label::new(Some(&account));
+        name.set_xalign(0.0);
+        name.set_hexpand(true);
+        name.set_wrap(true);
+        name.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        name.set_max_width_chars(NAME_MAX_CHARS);
+        name.set_valign(gtk::Align::Start);
+        grid.attach(&name, 0, row, 1, 1);
+        let count = gtk::Label::new(count.as_deref());
+        count.set_xalign(1.0);
+        count.set_valign(gtk::Align::Start);
+        count.add_css_class("numeric");
+        count.add_css_class("dim-label");
+        grid.attach(&count, 1, row, 1, 1);
+    }
+    Some(grid)
 }
 
 #[cfg(test)]
@@ -361,7 +419,15 @@ mod tests {
         );
         assert_eq!(heading, "Empty Trash in Every Account?");
         assert!(body.starts_with("47 messages will be erased"));
-        assert!(body.ends_with("a@x: 40 messages\nb@x: 7 messages"));
+        assert!(body.ends_with("This cannot be undone."));
+        let rows = account_rows(&[target("a@x", Some(40), true), target("b@x", Some(7), true)]);
+        assert_eq!(
+            rows,
+            vec![
+                ("a@x".to_string(), Some("40 messages".to_string())),
+                ("b@x".to_string(), Some("7 messages".to_string())),
+            ]
+        );
     }
 
     #[test]
@@ -371,7 +437,9 @@ mod tests {
             &[target("a@x", Some(1), true), target("b@x", None, true)],
         );
         assert!(body.starts_with("Every message in them"));
-        assert!(body.ends_with("a@x: 1 message\nb@x"));
+        let rows = account_rows(&[target("a@x", Some(1), true), target("b@x", None, true)]);
+        assert_eq!(rows[0].1.as_deref(), Some("1 message"));
+        assert_eq!(rows[1], ("b@x".to_string(), None));
     }
 
     #[test]

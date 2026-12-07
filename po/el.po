@@ -833,9 +833,12 @@ msgid "Empty"
 msgstr "Άδειασμα"
 
 #, fuzzy
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
 msgstr[0] ""
 "Κάθε μήνυμα σε αυτόν θα διαγραφεί από τον διακομιστή. Αυτή η ενέργεια δεν "
 "αναιρείται."
@@ -844,10 +847,9 @@ msgstr[1] ""
 "αναιρείται."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr ""
-"Κάθε μήνυμα σε αυτόν θα διαγραφεί από τον διακομιστή. Αυτή η ενέργεια δεν "
-"αναιρείται."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Κάθε μήνυμα σε αυτόν θα διαγραφεί από τον διακομιστή.\nΑυτή η ενέργεια δεν αναιρείται."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Άδειασμα κάδου σε όλους τους λογαριασμούς;"
@@ -856,16 +858,15 @@ msgid "Empty Junk in Every Account?"
 msgstr "Άδειασμα ανεπιθύμητων σε όλους τους λογαριασμούς;"
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
-msgstr ""
-"Κάθε μήνυμα σε αυτούς θα διαγραφεί από τον διακομιστή. Αυτό δεν μπορεί να "
-"αναιρεθεί."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Κάθε μήνυμα σε αυτούς θα διαγραφεί από τον διακομιστή.\nΑυτό δεν μπορεί να αναιρεθεί."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{n} μη αναγνωσμένο μήνυμα"
-msgstr[1] "{n} μη αναγνωσμένα μηνύματα"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} μήνυμα"
+msgstr[1] "{n} μηνύματα"
 
 #, fuzzy
 msgid ""
@@ -1975,12 +1976,6 @@ msgid "Snooze until"
 msgstr "Αναβολή έως"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
-msgstr[1] "Δεν ήταν δυνατή η αντιγραφή {n} μηνυμάτων στο {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "Επισημάνθηκε {n} μήνυμα ως αναγνωσμένο"
@@ -2004,11 +1999,57 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "Δημιουργία φίλτρου από μήνυμα…"
 msgstr[1] "Δημιουργία φίλτρου από μήνυμα…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Μετακίνηση ενός μηνύματος στο {account}…"
+msgstr[1] "Μετακίνηση {n} μηνυμάτων στο {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Αποστολή {n} μηνύματος…"
+msgstr[1] "Αποστολή {n} μηνυμάτων…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Δημιουργία φίλτρου από μήνυμα…"
+msgstr[1] "Δημιουργία φίλτρου από μήνυμα…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Δημιουργία φίλτρου από μήνυμα…"
+msgstr[1] "Δημιουργία φίλτρου από μήνυμα…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+msgstr[1] "Δεν ήταν δυνατή η αντιγραφή {n} μηνυμάτων στο {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+msgstr[1] "Δεν ήταν δυνατή η αντιγραφή {n} μηνυμάτων στο {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+msgstr[1] "Δεν ήταν δυνατή η αντιγραφή {n} μηνυμάτων στο {account}: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντος: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη της εργασίας: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2459,6 +2500,16 @@ msgstr "Υπογεγραμμένο με το κλειδί {id}."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Εισαγάγετε το δημόσιο κλειδί του αποστολέα για να το επαληθεύσετε."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "δεν υπάρχει κλειδί OpenPGP για τη διεύθυνση {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Αυτό το κλειδί δεν βρίσκεται πλέον στην κλειδοθήκη σας."
 
 msgid "Labeled"
 msgstr "Με ετικέτα"
@@ -4329,6 +4380,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Ημερολόγιο"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4716,6 +4774,13 @@ msgstr[1] "πριν από {n} λεπτά"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Εισαγωγή υπογραφής"
 
 msgid "First day of the week"
 msgstr ""
@@ -7724,9 +7789,6 @@ msgstr "Μετάφραση"
 msgid "General"
 msgstr "Γενικά"
 
-msgid "Appearance"
-msgstr "Εμφάνιση"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8342,6 +8404,10 @@ msgstr "Εμφάνιση στο μήνυμα"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Όλοι οι φάκελοι (εκτός από Κάδο και Ανεπιθύμητα)"
 
 msgid "Highlight only new unread mail"
 msgstr "Επισήμανση μόνο νέας μη αναγνωσμένης αλληλογραφίας"
@@ -9002,9 +9068,6 @@ msgstr "δεν είναι μήνυμα Outlook"
 msgid "The draft could not be decrypted."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
-msgid "no OpenPGP key for {addr}"
-msgstr "δεν υπάρχει κλειδί OpenPGP για τη διεύθυνση {addr}"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9178,6 +9241,17 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Το μήνυμα στάλθηκε, αλλά η αποθήκευση στα Απεσταλμένα απέτυχε: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Αυτός ο διακομιστής δεν αποθηκεύει ετικέτες, επομένως το Hylki τις διατηρεί "
+"μόνο σε αυτόν τον υπολογιστή"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Δεν ήταν δυνατή η προσθήκη ετικέτας στο μήνυμα: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Δεν ήταν δυνατή η ενημέρωση του μηνύματος: {e}"
 
@@ -9187,13 +9261,6 @@ msgstr "Δεν ήταν δυνατή η ενημέρωση του μηνύματ
 
 msgid "Could not change the star: {e}"
 msgstr "Δεν ήταν δυνατή η αλλαγή του αστεριού: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Αυτός ο διακομιστής δεν αποθηκεύει ετικέτες, επομένως το Hylki τις διατηρεί "
-"μόνο σε αυτόν τον υπολογιστή"
 
 msgid "Could not tag message: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη ετικέτας στο μήνυμα: {e}"
@@ -10580,6 +10647,12 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{n} μη αναγνωσμένο μήνυμα"
+#~ msgstr[1] "{n} μη αναγνωσμένα μηνύματα"
 
 #, fuzzy
 #~ msgid ""

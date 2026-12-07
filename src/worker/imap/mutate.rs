@@ -134,6 +134,31 @@ pub(super) async fn store_keyword(
     keyword: &str,
     add: bool,
 ) -> Result<bool, async_imap::error::Error> {
+    store_keyword_set(session, path, uid.to_string(), keyword, add).await
+}
+
+/// [`store_keyword`] for many messages of a folder in one STORE: a chunk of
+/// a sweep.
+pub(super) async fn store_keyword_many(
+    session: &mut ImapSession,
+    path: &str,
+    uids: &[u32],
+    keyword: &str,
+    add: bool,
+) -> Result<bool, async_imap::error::Error> {
+    if uids.is_empty() {
+        return Ok(true);
+    }
+    store_keyword_set(session, path, uid_set(uids), keyword, add).await
+}
+
+async fn store_keyword_set(
+    session: &mut ImapSession,
+    path: &str,
+    set: String,
+    keyword: &str,
+    add: bool,
+) -> Result<bool, async_imap::error::Error> {
     let mailbox = sel(session, path).await?;
     let allowed = mailbox.permanent_flags.is_empty()
         || mailbox.permanent_flags.iter().any(|f| match f {
@@ -146,7 +171,7 @@ pub(super) async fn store_keyword(
     }
     let op = if add { "+FLAGS" } else { "-FLAGS" };
     let query = format!("{op} ({keyword})");
-    let _: Vec<Fetch> = store_uids(session, uid.to_string(), query)
+    let _: Vec<Fetch> = store_uids(session, set, query)
         .await?
         .try_collect()
         .await?;

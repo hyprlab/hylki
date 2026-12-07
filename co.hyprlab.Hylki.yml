@@ -6,7 +6,8 @@
 # Local test build (both tools are already installed):
 #   python3 flatpak-cargo-generator.py Cargo.lock -o cargo-sources.json
 #   flatpak install flathub org.gnome.Sdk//50 org.gnome.Platform//50 \
-#       org.freedesktop.Sdk.Extension.rust-stable//25.08
+#       org.freedesktop.Sdk.Extension.rust-stable//25.08 \
+#       org.freedesktop.Sdk.Extension.llvm20//25.08
 #   flatpak-builder --user --install --force-clean build-dir co.hyprlab.Hylki.yml
 #   flatpak run co.hyprlab.Hylki
 id: co.hyprlab.Hylki
@@ -15,6 +16,9 @@ runtime-version: '50'
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
+  # libclang, which Sequoia's OpenSSL bindings are generated with at build
+  # time (#759). The GNOME SDK does not carry it.
+  - org.freedesktop.Sdk.Extension.llvm20
 command: hylki
 # Keep the message catalogues in the app itself. By default flatpak-builder
 # moves /app/share/locale into a .Locale extension of which Flatpak installs
@@ -52,6 +56,9 @@ finish-args:
   # the host's gpg-agent (passphrases, pinentry) over its socket.
   - --filesystem=~/.gnupg
   - --filesystem=xdg-run/gnupg
+  # Keys gpg cannot hold (OpenPGP v6, #759) go into the certificate store
+  # `sq` and `gpg-sq` share.
+  - --filesystem=xdg-data/pgp.cert.d:create
   - --filesystem=xdg-data/evolution:ro
   - --filesystem=xdg-cache/evolution:ro
   - --filesystem=xdg-config/evolution:ro
@@ -87,9 +94,10 @@ finish-args:
   - --filesystem=/media:ro
 
 build-options:
-  append-path: /usr/lib/sdk/rust-stable/bin
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm20/bin
   env:
     CARGO_HOME: /run/build/hylki/cargo
+    LIBCLANG_PATH: /usr/lib/sdk/llvm20/lib
     # No Google OAuth client is bundled — Google sign-in goes through GNOME Online
     # Accounts (the account editor guides users there). Microsoft's client ID is
     # built into the source and works out of the box.
@@ -188,8 +196,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/hyprlab/hylki.git
-        tag: v1.50.1
-        commit: dd224713b6b94632dbad25d535bf28fdf73b49c6
+        tag: v2.0.0
+        commit: 75810b741cc8b7c9da3e6d03277936dd8953ea75
       # Vendored crate sources for the offline Flatpak build. Generate with:
       #   flatpak-cargo-generator.py Cargo.lock -o cargo-sources.json
       - cargo-sources.json

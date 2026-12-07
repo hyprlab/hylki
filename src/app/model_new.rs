@@ -356,6 +356,7 @@ impl AppModel {
             rail_dots: prefs.rail_dots,
             seen_counts: prefs.seen_counts,
             message_totals: prefs.message_totals,
+            trash_junk_unread: prefs.trash_junk_unread,
             compose_button: prefs.compose_button,
             compose_button_action,
             unread_seen: std::cell::RefCell::new(config::load_unread_seen()),

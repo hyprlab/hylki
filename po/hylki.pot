@@ -732,14 +732,18 @@ msgstr ""
 msgid "Empty"
 msgstr ""
 
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
 msgstr ""
 
 msgid "Empty Trash in Every Account?"
@@ -749,11 +753,12 @@ msgid "Empty Junk in Every Account?"
 msgstr ""
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
 msgstr ""
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
+msgid "{count} message"
+msgid_plural "{count} messages"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1761,11 +1766,6 @@ msgstr ""
 msgid "Snooze until"
 msgstr ""
 
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] ""
@@ -1786,10 +1786,48 @@ msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Could not add the event: {e}"
 msgstr ""
 
 msgid "Could not add the task: {e}"
+msgstr ""
+
+msgid "the connection to the server was restarted"
 msgstr ""
 
 msgid "One message could not be copied to {account}: {error}"
@@ -2197,6 +2235,15 @@ msgid "Signed with key {id}."
 msgstr ""
 
 msgid "Import the sender’s public key to verify it."
+msgstr ""
+
+msgid "no OpenPGP key for {addr}"
+msgstr ""
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "That key is not in your keyring."
 msgstr ""
 
 msgid "Labeled"
@@ -3884,6 +3931,12 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+msgid "Calendar color"
+msgstr ""
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4206,6 +4259,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Dim past events"
 msgstr ""
 
 msgid "First day of the week"
@@ -6869,9 +6928,6 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-msgid "Appearance"
-msgstr ""
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -7418,6 +7474,9 @@ msgid "Show message totals"
 msgstr ""
 
 msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
 msgstr ""
 
 msgid "Highlight only new unread mail"
@@ -8012,9 +8071,6 @@ msgstr ""
 msgid "The draft could not be decrypted."
 msgstr ""
 
-msgid "no OpenPGP key for {addr}"
-msgstr ""
-
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
 msgstr ""
@@ -8175,6 +8231,13 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr ""
 
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
 msgid "Could not update message: {e}"
 msgstr ""
 
@@ -8182,10 +8245,6 @@ msgid "Could not update messages: {e}"
 msgstr ""
 
 msgid "Could not change the star: {e}"
-msgstr ""
-
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
 msgstr ""
 
 msgid "Could not tag message: {e}"

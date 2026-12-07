@@ -177,15 +177,20 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
     /// Shift+Delete, or Delete in Trash: the messages are erased. When the
     /// server cannot be reached they stay, and the folder shows them again.
     pub(super) async fn on_purge(&mut self, path: String, uids: Vec<u32>) {
-        let rows: Vec<(String, u32)> = uids.into_iter().map(|uid| (path.clone(), uid)).collect();
-        if let Err(e) = self.erase(&rows).await {
+        let rows: Vec<(String, u32)> = uids.iter().map(|uid| (path.clone(), *uid)).collect();
+        let erased = self.erase(&rows).await;
+        if let Err(e) = &erased {
             (self.emit)(WorkerEvent::error(i18n_f(
                 "Could not delete permanently: {e}",
-                &[("e", &e)],
+                &[("e", e)],
             )));
             self.show_folder(self.folder_id(&path), &path);
         }
-        (self.emit)(WorkerEvent::BulkComplete);
+        (self.emit)(WorkerEvent::BulkSettled {
+            path,
+            uids,
+            ok: erased.is_ok(),
+        });
     }
 
     /// Empty Trash / Empty Junk: every message in the folder, erased.

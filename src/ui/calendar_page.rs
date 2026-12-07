@@ -28,6 +28,7 @@ mod agenda;
 mod ctx;
 mod data;
 mod editor;
+mod event_color;
 mod grid;
 mod grid_draw;
 mod inspect;
@@ -256,6 +257,7 @@ impl Component for CalendarPage {
             week_start: prefs.week_start.weekday(),
             week_numbers: prefs.week_numbers,
             work: (prefs.work_start, prefs.work_end),
+            dim_past: prefs.dim_past,
             me: init.me.clone(),
             act: Rc::new(move |a| {
                 let _ = input.send(CalendarInput::Act(a));
@@ -904,6 +906,7 @@ impl CalendarPage {
             c.week_start = p.week_start.weekday();
             c.week_numbers = p.week_numbers;
             c.work = (p.work_start, p.work_end);
+            c.dim_past = p.dim_past;
         }
         // The layout the page keeps itself is not the Settings window's.
         let keep = (self.prefs.view, self.prefs.hidden.clone(), self.prefs.hour_height);

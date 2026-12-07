@@ -32,6 +32,12 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             remaining,
         },
         WorkerEvent::BulkComplete => AppMsg::BulkComplete,
+        WorkerEvent::BulkSettled { path, uids, ok } => AppMsg::BulkSettled {
+            account_id,
+            path,
+            uids,
+            ok,
+        },
         WorkerEvent::Related {
             message_id,
             messages,
@@ -178,6 +184,18 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             path,
             uid,
             forwarded,
+        },
+        WorkerEvent::TagsSettled {
+            path,
+            uids,
+            keyword,
+            ok,
+        } => AppMsg::TagsSettled {
+            account_id,
+            path,
+            uids,
+            keyword,
+            ok,
         },
         WorkerEvent::TagSettled { path, uid, keyword } => AppMsg::TagSettled {
             account_id,

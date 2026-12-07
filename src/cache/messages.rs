@@ -753,6 +753,33 @@ impl Cache {
             );
         }
     }
+
+    /// [`delete_message`](Self::delete_message) for many messages of one
+    /// folder in one transaction: a chunk of a big move or erase, where a
+    /// transaction a message held the worker for seconds.
+    pub(crate) fn delete_messages(&self, account_id: u32, folder_path: &str, uids: &[u32]) {
+        if uids.len() < 2 {
+            if let Some(uid) = uids.first() {
+                self.delete_message(account_id, folder_path, *uid);
+            }
+            return;
+        }
+        let run = || -> rusqlite::Result<()> {
+            let tx = self.conn.unchecked_transaction()?;
+            for table in ["messages", "bodies", "attachments", "attachments_checked"] {
+                let mut stmt = tx.prepare(&format!(
+                    "DELETE FROM {table} WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3"
+                ))?;
+                for uid in uids {
+                    stmt.execute(params![account_id, folder_path, uid])?;
+                }
+            }
+            tx.commit()
+        };
+        if let Err(e) = run() {
+            tracing::warn!("cache: could not drop {} rows: {e}", uids.len());
+        }
+    }
 }
 
 /// Writes every summary column of a message, `?1` to `?25` in the order

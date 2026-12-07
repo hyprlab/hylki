@@ -13,11 +13,16 @@ use adw::prelude::*;
 
 use crate::i18n::i18n;
 
-/// Large headings narrower than this many characters keep their line;
-/// longer ones wrap. The large heading never wraps on its own, and one wider
-/// than the dialog's 372 sp sent libadwaita to a dialog as wide as the body's
-/// single line, twice the width GNOME gives one (#676).
+/// The large heading never wraps on its own, and one wider than the
+/// dialog's 372 sp sent libadwaita to a dialog as wide as the body's single
+/// line, twice the width GNOME gives one (#676). A heading wider than
+/// [`HEADING_WIDTH`] wraps, to lines of this many characters. Only one that
+/// has to: libadwaita gives a wrapping heading the height of its lines at
+/// this width, so one that fits on a line sat in the room of two, with space
+/// above and below it.
 const HEADING_MAX_CHARS: i32 = 24;
+/// The room a heading has: the dialog's 372 less 24 each side.
+const HEADING_WIDTH: i32 = 324;
 
 /// An `adw::MessageDialog` that keeps the narrow GNOME width whatever the
 /// length of its heading. Every message dialog in the app is made here.
@@ -36,8 +41,11 @@ pub(crate) fn message_dialog(
     while let Some(w) = pending.pop() {
         if let Some(label) = w.downcast_ref::<gtk::Label>() {
             if label.has_css_class("title-2") {
-                label.set_wrap(true);
-                label.set_max_width_chars(HEADING_MAX_CHARS);
+                let (_, one_line, _, _) = label.measure(gtk::Orientation::Horizontal, -1);
+                if one_line > HEADING_WIDTH {
+                    label.set_wrap(true);
+                    label.set_max_width_chars(HEADING_MAX_CHARS);
+                }
             }
         }
         let mut child = w.first_child();
@@ -61,7 +69,26 @@ pub(crate) fn confirm_destructive(
     label: &str,
     on_confirm: impl FnOnce() + 'static,
 ) -> adw::MessageDialog {
+    confirm_destructive_with(parent, heading, body, None, response, label, on_confirm)
+}
+
+/// [`confirm_destructive`] with `extra` under the body. It is put there
+/// before the dialog opens: one added after has the dialog sized without it,
+/// and the heading and body spread out over the room it then takes.
+#[allow(deprecated)] // adw::MessageDialog, see the module comment
+pub(crate) fn confirm_destructive_with(
+    parent: Option<&gtk::Window>,
+    heading: &str,
+    body: &str,
+    extra: Option<&gtk::Widget>,
+    response: &'static str,
+    label: &str,
+    on_confirm: impl FnOnce() + 'static,
+) -> adw::MessageDialog {
     let dialog = message_dialog(parent, Some(heading), Some(body));
+    if extra.is_some() {
+        dialog.set_extra_child(extra);
+    }
     dialog.add_response("cancel", &i18n("Cancel"));
     dialog.add_response(response, label);
     dialog.set_default_response(Some("cancel"));

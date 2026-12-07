@@ -18,6 +18,8 @@ runtime-version: '50'
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
+  # libclang for Sequoia's OpenSSL bindings (#759), as in the stable manifest.
+  - org.freedesktop.Sdk.Extension.llvm20
 command: hylki
 # Keep the message catalogues in the app itself (see the stable manifest, #183).
 separate-locales: false
@@ -47,6 +49,9 @@ finish-args:
   # the host's gpg-agent (passphrases, pinentry) over its socket.
   - --filesystem=~/.gnupg
   - --filesystem=xdg-run/gnupg
+  # Keys gpg cannot hold (OpenPGP v6, #759) go into the certificate store
+  # `sq` and `gpg-sq` share.
+  - --filesystem=xdg-data/pgp.cert.d:create
   - --filesystem=xdg-data/evolution:ro
   - --filesystem=xdg-cache/evolution:ro
   - --filesystem=xdg-config/evolution:ro
@@ -91,9 +96,10 @@ finish-args:
   - --filesystem=xdg-data/applications:create
 
 build-options:
-  append-path: /usr/lib/sdk/rust-stable/bin
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm20/bin
   env:
     CARGO_HOME: /run/build/hylki/cargo
+    LIBCLANG_PATH: /usr/lib/sdk/llvm20/lib
 
 modules:
   # PDF attachment thumbnails render via poppler-glib — same modules as the

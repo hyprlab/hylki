@@ -837,9 +837,12 @@ msgid "Empty"
 msgstr "Opróżnij"
 
 #, fuzzy
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
 msgstr[0] ""
 "Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera. Tej "
 "czynności nie można cofnąć."
@@ -851,10 +854,9 @@ msgstr[2] ""
 "czynności nie można cofnąć."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr ""
-"Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera. Tej "
-"czynności nie można cofnąć."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera.\nTej czynności nie można cofnąć."
 
 msgid "Empty Trash in Every Account?"
 msgstr ""
@@ -864,17 +866,18 @@ msgstr ""
 
 #, fuzzy
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
 msgstr ""
 "Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera. Tej "
 "czynności nie można cofnąć."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Znajdź w wiadomości"
-msgstr[1] "Znajdź w wiadomości"
-msgstr[2] "Znajdź w wiadomości"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} wiadomość"
+msgstr[1] "{n} wiadomości"
+msgstr[2] "{n} wiadomości"
 
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
@@ -2079,14 +2082,6 @@ msgid "Snooze until"
 msgstr ""
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] ""
-"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
-msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
-msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "Przeniesiono {n} wiadomość"
@@ -2115,12 +2110,68 @@ msgstr[1] "Drukuj wiadomość…"
 msgstr[2] "Drukuj wiadomość…"
 
 #, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Przenoszenie jednej wiadomości na konto {account}…"
+msgstr[1] "Przenoszenie {n} wiadomości na konto {account}…"
+msgstr[2] "Przenoszenie {n} wiadomości na konto {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Indeksowanie wiadomości ({n})…"
+msgstr[1] "Indeksowanie wiadomości ({n})…"
+msgstr[2] "Indeksowanie wiadomości ({n})…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Drukuj wiadomość…"
+msgstr[1] "Drukuj wiadomość…"
+msgstr[2] "Drukuj wiadomość…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Drukuj wiadomość…"
+msgstr[1] "Drukuj wiadomość…"
+msgstr[2] "Drukuj wiadomość…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
 msgid "Could not add the event: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nie udało się połączyć z serwerem"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2602,6 +2653,16 @@ msgstr "Podpisano kluczem {id}."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Aby zweryfikować podpis, zaimportuj klucz publiczny nadawcy."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "brak klucza OpenPGP dla adresu {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Tego klucza nie ma już w bazie kluczy."
 
 msgid "Labeled"
 msgstr ""
@@ -4528,6 +4589,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Dodaj do kalendarza"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4933,6 +5001,13 @@ msgstr[2] "{n} godzin"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Wygląd"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Importuj podpis"
 
 msgid "First day of the week"
 msgstr ""
@@ -8037,9 +8112,6 @@ msgstr "Tłumacze"
 msgid "General"
 msgstr "Ogólne"
 
-msgid "Appearance"
-msgstr "Wygląd"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8653,6 +8725,10 @@ msgstr "Wyświetl w wiadomości"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Wyszukaj katalogi"
 
 msgid "Highlight only new unread mail"
 msgstr ""
@@ -9309,9 +9385,6 @@ msgstr "Nie udało się podpisać wiadomości za pomocą programu gpg."
 msgid "The draft could not be decrypted."
 msgstr "Nie udało się otworzyć pliku"
 
-msgid "no OpenPGP key for {addr}"
-msgstr "brak klucza OpenPGP dla adresu {addr}"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9483,6 +9556,17 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr ""
 "Wysłano wiadomość, ale nie udało się jej zapisać w katalogu „Wysłane”: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Ten serwer nie przechowuje etykiet, dlatego aplikacja Hylki przechowuje je "
+"tylko na tym komputerze"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
@@ -9493,13 +9577,6 @@ msgstr "Nie udało się zaktualizować wiadomości: {e}"
 #, fuzzy
 msgid "Could not change the star: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Ten serwer nie przechowuje etykiet, dlatego aplikacja Hylki przechowuje je "
-"tylko na tym komputerze"
 
 msgid "Could not tag message: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
@@ -10911,6 +10988,13 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Znajdź w wiadomości"
+#~ msgstr[1] "Znajdź w wiadomości"
+#~ msgstr[2] "Znajdź w wiadomości"
 
 #, fuzzy
 #~ msgid "Copying the code…"

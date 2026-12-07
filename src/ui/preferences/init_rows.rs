@@ -136,6 +136,7 @@ impl Preferences {
         p.rail_dots_row.set_active(init.rail_dots);
         p.seen_counts_row.set_active(init.seen_counts);
         p.message_totals_row.set_active(init.message_totals);
+        p.trash_junk_unread_row.set_active(init.trash_junk_unread);
         p.rail_fold_row.set_enable_expansion(init.rail_fold.enabled);
         // Unread counts and Fold up expanded items start folded each
         // launch and stay as they are left for the rest of the session,

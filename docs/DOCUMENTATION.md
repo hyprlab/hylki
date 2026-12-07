@@ -1185,12 +1185,18 @@ hours taller or shorter. A change to a repeating event asks whether it is
 for that event only, that one and the ones after it, or all of them. A
 deleted event can be put back with **Undo** in the notice that follows.
 
-The editor has the title, place, calendar, start and end, **Repeat** (every
+The editor has the title, place, calendar, its color, start and end, **Repeat** (every
 day, weekday, week, two weeks, month or year, or **Custom…** for every so
 many days, weeks, months or years, on chosen weekdays, or on the first or
 last Tuesday of the month), how a repeat ends, two alerts, whether the time
 shows as busy or free, the status, **Private**, the people invited, a link
 and notes. Moving an event to another calendar moves its whole series.
+An event's **Color** is its calendar's until another is picked: one of the
+palette's, or any color from the last disc. It is kept in the event (the
+iCalendar `COLOR` property), where Evolution and other apps that read it
+show it too. iCloud, Nextcloud and Fastmail keep it; Google, Microsoft 365
+and Exchange drop it, so on their calendars the row is greyed out and says
+so.
 People added under **Invitees** get an invitation by mail when it is saved,
 from the account whose address is the organizer's, and a notice when it is
 cancelled. Their answers update the event when they come back to the
@@ -1204,9 +1210,9 @@ new events go to, and **Accept** or **Maybe** adds it with your answer on
 it. **Create Event…** in a message's menu writes to the same calendars.
 
 **Settings → Calendars** sets the first day of the week, whether Week shows
-seven days or five, week numbers, the working hours (shaded outside them),
-a new event's length, alert and calendar, and whether declined meetings
-show. **Show reminders** decides who shows an event's alerts: **Automatic**
+seven days or five, week numbers, whether events that have ended are drawn
+faded, the working hours (shaded outside them), a new event's length, alert
+and calendar, and whether declined meetings show. **Show reminders** decides who shows an event's alerts: **Automatic**
 leaves them to Evolution Data Server's alarm service where it runs, as it
 does on GNOME, and shows them here otherwise; **Always** and **Never** do
 what they say.
@@ -2242,6 +2248,29 @@ needs it, and the message opens with Encrypt on. This works for IMAP, JMAP and
 Microsoft 365 accounts. Without a key of your own for the From address, the
 draft is saved readable, as it was before.
 
+**OpenPGP v6 keys**
+
+GnuPG does not read keys made to the current OpenPGP standard (RFC 9580, "v6
+keys"), which Sequoia-based programs such as `sq` and some mail clients make.
+Hylki reads them itself, with the Sequoia library, and leaves every other key
+to GnuPG:
+
+- A v6 key you import, fetch or receive by Autocrypt goes into the shared
+  certificate store that `sq` and `gpg-sq` use (`~/.local/share/pgp.cert.d`,
+  or `$PGP_CERT_D`), not into `~/.gnupg`. Keys Hylki finds by itself go into a
+  store beside its own keyring of found keys. The keys are listed under
+  *Settings → OpenPGP* with the others.
+- Signatures made with a v6 key are checked, in signed mail, in clear-signed
+  text and inside encrypted mail.
+- Mail to someone with a v6 key is signed by gpg as usual and encrypted by
+  Hylki, to their key and yours, so your Sent copy still opens with GnuPG.
+- **Trust…** on a v6 key records the check in Hylki's data folder
+  (`checked-keys.toml`), since gpg cannot sign a key it cannot read. As with
+  other keys, the check covers the addresses the key has at the time.
+
+Your own key stays in GnuPG, so Hylki cannot make a v6 key for you or use one
+to decrypt and sign. Importing a v6 secret key keeps its public half only.
+
 **Reading the result**
 
 Beside a sender's name, a lock means the message was encrypted and a shield
@@ -3030,6 +3059,15 @@ without opening anything. Junk, Trash, Drafts and Sent are left out of these
 sums. Opened again, each row shows its own count. With **Highlight only new
 unread mail** on, the sum is in the accent color while any folder in it has
 new mail.
+
+### Unread counts on Trash and Junk
+
+Trash and Junk wear no unread count in the sidebar, as Sent wears none: mail
+there is on its way out. That holds for an account's own rows, Favorites and
+the unified Trash and Junk rows. **Settings → Sidebar → Show unread counts on
+Trash and Junk** gives them their chips back. It is off by default, and
+stored as `trash_junk_unread` in `privacy.toml`. Neither folder ever counts
+toward the tray icon, the app icon or a folded row, whatever the setting.
 
 ### Message totals
 

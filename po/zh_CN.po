@@ -754,14 +754,18 @@ msgstr "要清空“{name}”吗？"
 msgid "Empty"
 msgstr "清空"
 
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
-msgstr[0] "{count} 封邮件将从服务器上删除。此操作无法撤销。"
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
+msgstr[0] "{count} 封邮件将从服务器上删除。\n此操作无法撤销。"
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr "其中的所有邮件都将从服务器上删除。此操作无法撤销。"
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "其中的所有邮件都将从服务器上删除。\n此操作无法撤销。"
 
 msgid "Empty Trash in Every Account?"
 msgstr "要清空所有账户的垃圾箱吗？"
@@ -770,12 +774,13 @@ msgid "Empty Junk in Every Account?"
 msgstr "要清空所有账户的垃圾邮件吗？"
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
-msgstr "其中的所有邮件都将从服务器上删除。此操作无法撤销。"
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr "其中的所有邮件都将从服务器上删除。\n此操作无法撤销。"
 
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "{account}：{count} 封邮件"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} 封邮件"
 
 #, fuzzy
 msgid ""
@@ -1803,11 +1808,6 @@ msgid "Snooze until"
 msgstr "稍后处理至"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "{n} 封邮件无法复制到 {account}：{error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "将 {n} 封邮件标记为已读"
@@ -1827,11 +1827,50 @@ msgid "Removing the star from one message…"
 msgid_plural "Removing the star from messages: {done} of {n}…"
 msgstr[0] "从邮件创建过滤规则…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "正在将 {n} 封邮件移动到 {account}…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "正在发送 {n} 封邮件…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "从邮件创建过滤规则…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "从邮件创建过滤规则…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "{n} 封邮件无法复制到 {account}：{error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "{n} 封邮件无法复制到 {account}：{error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "{n} 封邮件无法复制到 {account}：{error}"
+
 msgid "Could not add the event: {e}"
 msgstr "无法添加事件：{e}"
 
 msgid "Could not add the task: {e}"
 msgstr "无法添加任务：{e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "与 {account} 的连接因内部错误而中断，现已重新启动。"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2249,6 +2288,16 @@ msgstr "已使用密钥 {id} 签名。"
 
 msgid "Import the sender’s public key to verify it."
 msgstr "导入发件人的公钥以进行验证。"
+
+msgid "no OpenPGP key for {addr}"
+msgstr "{addr} 没有 OpenPGP 密钥"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "该密钥已不在你的密钥环中。"
 
 msgid "Labeled"
 msgstr "已加标签"
@@ -4020,6 +4069,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "日历"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4392,6 +4448,13 @@ msgstr[0] "{n} 分钟前"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "外观"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "导入到"
 
 msgid "First day of the week"
 msgstr ""
@@ -7163,9 +7226,6 @@ msgstr "翻译"
 msgid "General"
 msgstr "常规"
 
-msgid "Appearance"
-msgstr "外观"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -7750,6 +7810,10 @@ msgstr "显示邮件"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "此账户（垃圾箱和垃圾邮件除外）"
 
 msgid "Highlight only new unread mail"
 msgstr "仅高亮新的未读邮件"
@@ -8378,9 +8442,6 @@ msgstr "该草稿不是 OpenPGP 邮件。"
 msgid "The draft could not be decrypted."
 msgstr "无法解密该草稿。"
 
-msgid "no OpenPGP key for {addr}"
-msgstr "{addr} 没有 OpenPGP 密钥"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -8550,6 +8611,15 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "邮件已发送，但保存到已发送失败：{e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr "此服务器不存储标签，因此 Hylki 仅将其保存在本机"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "无法为邮件添加标签：{e}"
+
 msgid "Could not update message: {e}"
 msgstr "无法更新邮件：{e}"
 
@@ -8559,11 +8629,6 @@ msgstr "无法更新邮件：{e}"
 
 msgid "Could not change the star: {e}"
 msgstr "无法更改星标：{e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr "此服务器不存储标签，因此 Hylki 仅将其保存在本机"
 
 msgid "Could not tag message: {e}"
 msgstr "无法为邮件添加标签：{e}"
@@ -9816,6 +9881,10 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "{account}：{count} 封邮件"
 
 #, fuzzy
 #~ msgid ""

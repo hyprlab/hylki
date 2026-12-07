@@ -778,9 +778,12 @@ msgid "Empty"
 msgstr "Очистить"
 
 #, fuzzy
-msgid "{count} message will be erased from the server. This cannot be undone."
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
 msgid_plural ""
-"{count} messages will be erased from the server. This cannot be undone."
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
 msgstr[0] ""
 "Все сообщения в нем будут удалены с сервера. Это действие нельзя отменить."
 msgstr[1] ""
@@ -789,9 +792,9 @@ msgstr[2] ""
 "Все сообщения в нем будут удалены с сервера. Это действие нельзя отменить."
 
 msgid ""
-"Every message in it will be erased from the server. This cannot be undone."
-msgstr ""
-"Все сообщения в нем будут удалены с сервера. Это действие нельзя отменить."
+"Every message in it will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Все сообщения в нем будут удалены с сервера.\nЭто действие нельзя отменить."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Очистить корзину во всех учётных записях?"
@@ -800,16 +803,16 @@ msgid "Empty Junk in Every Account?"
 msgstr "Очистить папку «Спам» во всех учётных записях?"
 
 msgid ""
-"Every message in them will be erased from the server. This cannot be undone."
-msgstr ""
-"Каждое сообщение в них будет удалено с сервера. Это невозможно отменить."
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr "Каждое сообщение в них будет удалено с сервера.\nЭто невозможно отменить."
 
 #, fuzzy
-msgid "{account}: {count} message"
-msgid_plural "{account}: {count} messages"
-msgstr[0] "Отправлено {n} сообщение"
-msgstr[1] "Отправлено {n} сообщения"
-msgstr[2] "Отправлено {n} сообщений"
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{n} письмо"
+msgstr[1] "{n} письма"
+msgstr[2] "{n} писем"
 
 #, fuzzy
 msgid ""
@@ -1954,13 +1957,6 @@ msgid "Snooze until"
 msgstr "Отложить до"
 
 #, fuzzy
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Не удалось скопировать {n} сообщение в «{account}»: {error}"
-msgstr[1] "Не удалось скопировать {n} сообщения в «{account}»: {error}"
-msgstr[2] "Не удалось скопировать {n} сообщений в «{account}»: {error}"
-
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
 msgstr[0] "отмечено {n} письмо как прочитанное"
@@ -1988,11 +1984,64 @@ msgstr[0] "Создать фильтр из сообщения…"
 msgstr[1] "Создать фильтр из сообщения…"
 msgstr[2] "Создать фильтр из сообщения…"
 
+#, fuzzy
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] "Перемещение {n} сообщения в «{account}»…"
+msgstr[1] "Перемещение {n} сообщений в «{account}»…"
+msgstr[2] "Перемещение {n} сообщений в «{account}»…"
+
+#, fuzzy
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] "Отправка {n} сообщения…"
+msgstr[1] "Отправка {n} сообщений…"
+msgstr[2] "Отправка {n} сообщений…"
+
+#, fuzzy
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] "Создать фильтр из сообщения…"
+msgstr[1] "Создать фильтр из сообщения…"
+msgstr[2] "Создать фильтр из сообщения…"
+
+#, fuzzy
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] "Создать фильтр из сообщения…"
+msgstr[1] "Создать фильтр из сообщения…"
+msgstr[2] "Создать фильтр из сообщения…"
+
+#, fuzzy
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось скопировать {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось скопировать {n} сообщений в «{account}»: {error}"
+
+#, fuzzy
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось скопировать {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось скопировать {n} сообщений в «{account}»: {error}"
+
+#, fuzzy
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось скопировать {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось скопировать {n} сообщений в «{account}»: {error}"
+
 msgid "Could not add the event: {e}"
 msgstr "Не удалось добавить событие: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Не удалось добавить задачу: {e}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Не удалось подключиться к серверу."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2446,6 +2495,16 @@ msgstr "Подписано ключом {id}."
 
 msgid "Import the sender’s public key to verify it."
 msgstr "Импортируйте открытый ключ отправителя, чтобы проверить подпись."
+
+msgid "no OpenPGP key for {addr}"
+msgstr "нет ключа OpenPGP для {addr}"
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+#, fuzzy
+msgid "That key is not in your keyring."
+msgstr "Этого ключа больше нет в вашей связке ключей."
 
 msgid "Labeled"
 msgstr "С меткой"
@@ -4328,6 +4387,13 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
+#, fuzzy
+msgid "Calendar color"
+msgstr "Календарь"
+
+msgid "Not supported by {provider}"
+msgstr ""
+
 msgid "all-day"
 msgstr ""
 
@@ -4730,6 +4796,13 @@ msgstr[2] "{n} минут назад"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#, fuzzy
+msgid "Dim past events"
+msgstr "Импортировать в"
 
 msgid "First day of the week"
 msgstr ""
@@ -7708,9 +7781,6 @@ msgstr "Перевод"
 msgid "General"
 msgstr "Основные"
 
-msgid "Appearance"
-msgstr "Внешний вид"
-
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
@@ -8322,6 +8392,10 @@ msgstr "Показать сообщение"
 
 msgid "Beside each folder's unread count."
 msgstr ""
+
+#, fuzzy
+msgid "Show unread counts on Trash and Junk"
+msgstr "Эта учётная запись (кроме «Корзины» и «Спама»)"
 
 msgid "Highlight only new unread mail"
 msgstr "Выделять только новые непрочитанные письма"
@@ -8972,9 +9046,6 @@ msgstr "Этот черновик не является сообщением Ope
 msgid "The draft could not be decrypted."
 msgstr "Не удалось расшифровать черновик."
 
-msgid "no OpenPGP key for {addr}"
-msgstr "нет ключа OpenPGP для {addr}"
-
 #, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
@@ -9148,6 +9219,17 @@ msgid "Message sent, but saving to Sent failed: {e}"
 msgstr ""
 "Сообщение отправлено, но сохранить его в «Отправленные» не удалось: {e}"
 
+#, fuzzy
+msgid ""
+"This server does not store tags, so they are kept on this computer only."
+msgstr ""
+"Этот сервер не поддерживает хранение тегов, поэтому Hylki сохраняет их "
+"только на этом компьютере"
+
+#, fuzzy
+msgid "Could not tag messages: {e}"
+msgstr "Не удалось добавить тег к сообщению: {e}"
+
 msgid "Could not update message: {e}"
 msgstr "Не удалось обновить сообщение: {e}"
 
@@ -9157,13 +9239,6 @@ msgstr "Не удалось обновить сообщение: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Не удалось изменить отметку: {e}"
-
-#, fuzzy
-msgid ""
-"This server does not store tags, so they are kept on this computer only."
-msgstr ""
-"Этот сервер не поддерживает хранение тегов, поэтому Hylki сохраняет их "
-"только на этом компьютере"
 
 msgid "Could not tag message: {e}"
 msgstr "Не удалось добавить тег к сообщению: {e}"
@@ -10518,6 +10593,13 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "{account}: {count} message"
+#~ msgid_plural "{account}: {count} messages"
+#~ msgstr[0] "Отправлено {n} сообщение"
+#~ msgstr[1] "Отправлено {n} сообщения"
+#~ msgstr[2] "Отправлено {n} сообщений"
 
 #, fuzzy
 #~ msgid ""

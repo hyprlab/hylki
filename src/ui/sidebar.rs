@@ -75,6 +75,9 @@ pub(crate) struct Sidebar {
     /// Whether each folder row shows how many messages it holds beside
     /// its unread chip (#720, Settings → Sidebar).
     message_totals: bool,
+    /// Whether Trash and Junk wear unread chips (Settings → Sidebar); off,
+    /// like Sent, they wear none.
+    trash_junk_unread: bool,
     /// Whether the New Message button is drawn (#750); off, the message
     /// list header's + takes its place.
     compose_button: bool,
@@ -415,6 +418,7 @@ impl Component for Sidebar {
             account_click_folds: false,
             rail_dots: false,
             message_totals: false,
+            trash_junk_unread: false,
             compose_button: true,
             rail_fold: crate::config::RailFold::default(),
             revealers: HashMap::new(),

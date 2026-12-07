@@ -73,7 +73,7 @@ impl Sidebar {
         for (_, r) in &picks {
             let icon = gtk::Image::from_icon_name(r.folder.kind.icon());
             pin_icon_size(&icon);
-            let counted = r.folder.kind != FolderKind::Sent;
+            let counted = self.counts_unread(r.folder.kind);
             let (row, badge) = build_unified_sub_row(
                 &tree_indent(&icon, self.collapsed),
                 &r.folder.name,
