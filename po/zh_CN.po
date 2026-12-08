@@ -2193,7 +2193,7 @@ msgid "Your own key"
 msgstr "你自己的密钥"
 
 msgid "{uid} ({id}, Sequoia)"
-msgstr ""
+msgstr "{uid}（{id}，Sequoia）"
 
 msgid "No key was found in that file."
 msgstr "该文件中未找到密钥。"
@@ -2239,9 +2239,8 @@ msgstr "已使用密钥 {id} 签名。"
 msgid "Import the sender’s public key to verify it."
 msgstr "导入发件人的公钥以进行验证。"
 
-#, fuzzy
 msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr "发件人的密钥已从邮件中提取。"
+msgstr "Sequoia 密钥库中没有你的密钥能解密这封邮件。"
 
 msgid "no OpenPGP key for {addr}"
 msgstr "{addr} 没有 OpenPGP 密钥"
@@ -2249,37 +2248,35 @@ msgstr "{addr} 没有 OpenPGP 密钥"
 msgid "Key {id} cannot encrypt."
 msgstr "密钥 {id} 无法加密。"
 
-#, fuzzy
 msgid "There is no home directory."
-msgstr "没有可用于安装的文件夹。"
+msgstr "未找到主目录。"
 
 msgid "Sequoia’s key store has no signing key for this key."
-msgstr ""
+msgstr "在 Sequoia 密钥库中找不到与此密钥对应的签名密钥。"
 
 msgid ""
 "Enter the password of your OpenPGP key in Sequoia’s key store:\n"
 "{uid}\n"
 "{fingerprint}"
 msgstr ""
+"请输入 Sequoia 密钥库中此 OpenPGP 密钥的密码：\n"
+"{uid}\n"
+"{fingerprint}"
 
 msgid "Wrong password. Try again."
-msgstr ""
+msgstr "密码错误，请重试。"
 
-#, fuzzy
 msgid "The key could not be unlocked: the password was wrong."
-msgstr "无法读取文件：{error}"
+msgstr "密码错误，无法解锁密钥。"
 
-#, fuzzy
 msgid "Password:"
-msgstr "密码"
+msgstr "密码："
 
-#, fuzzy
 msgid "Cancelled."
-msgstr "已取消"
+msgstr "已取消。"
 
-#, fuzzy
 msgid "gpg-agent did not answer."
-msgstr "{name} 未响应：{error}"
+msgstr "gpg-agent 未响应。"
 
 msgid "That key is not in your keyring."
 msgstr "该密钥不在你的密钥环中。"
@@ -4917,7 +4914,6 @@ msgstr ""
 "人就能读取此邮件，而收件人反而不能。要核验密钥，请将它的指纹与其所有者比对，"
 "并在“设置”的“OpenPGP”中信任它。“仍然发送”不会再就这些密钥询问。"
 
-#, fuzzy
 msgid "OpenPGP Key"
 msgstr "OpenPGP 密钥"
 
@@ -6443,14 +6439,13 @@ msgid "Status bar ({n})"
 msgstr "状态栏（{n}）"
 
 msgid "Paste the fingerprint they gave you"
-msgstr ""
+msgstr "粘贴对方提供的密钥指纹"
 
-#, fuzzy
 msgid "The fingerprints match."
-msgstr "文件为空。"
+msgstr "指纹一致。"
 
 msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
+msgstr "指纹不一致，请勿信任此密钥。"
 
 msgid "Ask Again"
 msgstr "再次询问"
@@ -6477,7 +6472,7 @@ msgid "signs only: no encryption subkey"
 msgstr "仅签名：没有加密子密钥"
 
 msgid "in Sequoia’s key store"
-msgstr ""
+msgstr "在 Sequoia 密钥库中"
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -6625,14 +6620,13 @@ msgstr "导出公钥"
 msgid "Delete Your Key?"
 msgstr "删除你的密钥？"
 
-#, fuzzy
 msgid ""
 "{uid} will be removed from Sequoia’s key store, secret half included, so sq "
 "loses it too. Mail encrypted to it can never be read again, unless you have "
 "a backup of the key."
 msgstr ""
-"{uid} 将被移除，包括私钥部分。除非你备份了该密钥，否则用它加密的邮件将永远无"
-"法再读取。"
+"{uid} 将从 Sequoia 密钥库中移除，私钥也会一并删除。此后 sq 也无法再使用此密钥。"
+"除非你有密钥备份，否则将无法再解密用此密钥加密的邮件。"
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "
