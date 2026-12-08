@@ -363,7 +363,8 @@ impl Sidebar {
     }
 
     /// Settings, last in the strip under a rule of its own: the strip has
-    /// no Main Menu beside it, and the menu is a click further.
+    /// no Main Menu beside it, and the menu is a click further. A pending
+    /// update's indicator stands above it (see `update`).
     fn build_rail_settings(&self, rail: &gtk::Box) {
         let sep = gtk::Separator::new(gtk::Orientation::Horizontal);
         sep.add_css_class("footer-separator");
@@ -375,11 +376,21 @@ impl Sidebar {
         list.add_css_class("navigation-sidebar");
         list.add_css_class("sidebar-footer");
         list.add_css_class("account-rail-list");
+        let update = self.update_rail_row();
+        if let Some(row) = &update {
+            edge_marked(row);
+            list.append(row);
+        }
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
         edge_marked(&row);
         list.append(&row);
-        list.connect_row_activated(|list, _| {
-            let _ = list.activate_action("win.accounts", None);
+        list.connect_row_activated(move |list, row| {
+            let action = if update.as_ref() == Some(row) {
+                "win.updates"
+            } else {
+                "win.accounts"
+            };
+            let _ = list.activate_action(action, None);
         });
         rail.append(&list);
     }

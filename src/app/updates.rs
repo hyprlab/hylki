@@ -1,11 +1,11 @@
-//! Updates of Hylki itself, from the app's side: when to look, the alert
-//! that says what was found, the burger menu's entry, and the update and
-//! restart that follow. What is looked at, and how an install is updated,
+//! Updates of Hylki itself, from the app's side: when to look, the
+//! sidebar's indicator and the burger menu's entry that say what was found,
+//! the dialog they open, and the update and restart that follow. What is looked at, and how an install is updated,
 //! is `desktop::updates`.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use adw::prelude::*;
 use relm4::ComponentSender;
@@ -13,6 +13,7 @@ use relm4::ComponentSender;
 use super::{AppModel, AppMsg};
 use crate::desktop::updates::{flatpak, Found, Install, Version};
 use crate::i18n::i18n;
+use crate::ui::sidebar::SidebarInput;
 
 mod alert;
 
@@ -20,8 +21,6 @@ mod alert;
 const FIRST_CHECK: Duration = Duration::from_secs(60);
 /// Then once a day, for an app that runs for days in the background.
 const EVERY: Duration = Duration::from_secs(24 * 60 * 60);
-/// An alert put off with Later comes back after this, at the earliest.
-const LATER: Duration = Duration::from_secs(24 * 60 * 60);
 
 /// Where an update stands.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -48,11 +47,6 @@ pub(super) struct Updates {
     #[allow(deprecated)]
     dialog: Option<adw::MessageDialog>,
     progress: Option<gtk::ProgressBar>,
-    /// What the last alert was about, and when, so the same news is not
-    /// shown again before Later has run out.
-    alerted: Option<(String, Instant)>,
-    /// An alert waits for the window to be on screen.
-    waiting: bool,
 }
 
 /// The messages for updates.
@@ -66,8 +60,10 @@ pub(crate) enum UpdateMsg {
         result: Result<Option<Found>, String>,
     },
     Flatpak(flatpak::Event),
-    /// The burger menu's entry.
+    /// The sidebar's indicator, or the burger menu's entry.
     ShowAlert,
+    /// Skip This Version, in the dialog: the indicator goes.
+    Skip(String),
     /// Update, in the alert.
     Install,
     /// The AppImage's download, so far.
@@ -75,8 +71,6 @@ pub(crate) enum UpdateMsg {
     Installed,
     Failed(String),
     Restart,
-    /// The window came on screen: an alert held back can show now.
-    WindowShown,
 }
 
 fn send(sender: &ComponentSender<AppModel>, msg: UpdateMsg) {
@@ -95,12 +89,6 @@ impl AppModel {
         let s = sender.clone();
         action.connect_activate(move |_, _| send(&s, UpdateMsg::ShowAlert));
         self.window.add_action(&action);
-        let s = sender.clone();
-        self.window.connect_visible_notify(move |w| {
-            if w.is_visible() {
-                send(&s, UpdateMsg::WindowShown);
-            }
-        });
         // The Flatpak's monitor reports by itself once the first look has
         // started it; the daily look only starts it again if Settings
         // turned the checks back on.
@@ -140,6 +128,25 @@ impl AppModel {
         }
     }
 
+    /// The sidebar's indicator for where the update stands: its tooltip,
+    /// or None while there is nothing to say. Settings turns it off for
+    /// news, as Skip This Version does for that version; an update the
+    /// person started keeps it.
+    fn update_indicator(&self) -> Option<String> {
+        match &self.updates.state {
+            State::Available(_) if !crate::config::update_checks_on() => None,
+            State::Available(Found { version: Some(v), .. })
+                if crate::config::skipped_update() == v.display() =>
+            {
+                None
+            }
+            State::Available(_) => Some(i18n("Update Available")),
+            State::Installing(..) => Some(i18n("Updating Hylki")),
+            State::Ready(_) => Some(i18n("Restart to Update")),
+            State::Idle | State::Checking => None,
+        }
+    }
+
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_updates(&mut self, msg: UpdateMsg, sender: ComponentSender<Self>) {
         let Some(install) = self.updates.install.clone() else {
@@ -162,7 +169,10 @@ impl AppModel {
                             found.version.as_ref().map_or("a newer version".into(), |v| v.display())
                         );
                         self.updates.state = State::Available(found);
-                        self.alert(asked, &sender);
+                        // Found by itself, it only shows the indicator.
+                        if asked {
+                            self.show_update_dialog(&sender);
+                        }
                     }
                     Ok(None) if asked => self.show_up_to_date(),
                     Ok(_) => {}
@@ -178,8 +188,9 @@ impl AppModel {
             UpdateMsg::ShowAlert => match self.updates.state {
                 State::Idle => self.check_for_updates(&install, true, &sender),
                 State::Checking => {}
-                _ => self.alert(true, &sender),
+                _ => self.show_update_dialog(&sender),
             },
+            UpdateMsg::Skip(version) => crate::config::save_skipped_update(&version),
             UpdateMsg::Install => self.install_update(&install, &sender),
             UpdateMsg::Progress(share) => {
                 if let State::Installing(_, done) = &mut self.updates.state {
@@ -195,8 +206,9 @@ impl AppModel {
                     _ => None,
                 };
                 self.updates.state = State::Ready(version);
-                // Asked for, so shown whether or not the window has the focus.
-                self.alert(true, &sender);
+                // The person started it and waits on it: the restart is
+                // the next step, not news.
+                self.show_update_dialog(&sender);
             }
             UpdateMsg::Failed(e) => {
                 tracing::warn!("updates: install failed: {e}");
@@ -204,7 +216,7 @@ impl AppModel {
                     State::Installing(found, _) => Some(found.clone()),
                     _ => None,
                 };
-                // Read before the dialog goes: closing it answers Cancel.
+                // Read before the dialog goes, and cleared for the next try.
                 let cancelled = self.updates.cancel.load(Ordering::Relaxed);
                 self.close_update_dialog();
                 self.updates.cancel.store(false, Ordering::Relaxed);
@@ -226,13 +238,9 @@ impl AppModel {
                 }
             }
             UpdateMsg::Restart => self.restart_into_update(),
-            UpdateMsg::WindowShown => {
-                if std::mem::take(&mut self.updates.waiting) {
-                    self.alert(false, &sender);
-                }
-            }
         }
         self.rebuild_help_menu();
+        self.sidebars_emit(SidebarInput::SetUpdate(self.update_indicator()));
     }
 
     fn check_for_updates(&mut self, install: &Install, asked: bool, sender: &ComponentSender<Self>) {
@@ -261,14 +269,17 @@ impl AppModel {
                 if matches!(self.updates.state, State::Idle | State::Checking) {
                     self.updates.state =
                         State::Available(Found { version: None, bundle: None });
-                    self.alert(false, sender);
                 }
             }
             flatpak::Event::Installed => {
+                // After Update, the restart is the next step; after
+                // Software updated it in the background, only news.
                 let asked = matches!(self.updates.state, State::Installing(..));
                 if self.updates.state != State::Ready(None) {
                     self.updates.state = State::Ready(None);
-                    self.alert(asked, sender);
+                    if asked {
+                        self.show_update_dialog(sender);
+                    }
                 }
             }
             flatpak::Event::Progress(share) => {

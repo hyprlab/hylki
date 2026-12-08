@@ -3443,11 +3443,14 @@ subjects and with addresses shortened to their domain.
 ### Updates
 
 The Flatpak, the AppImage and the RPM and DEB packages from
-hylki.hyprlab.co say when a newer version is out, in a dialog: **Update**,
-**Later** (asked again in a day) or **Skip This Version** (not asked again
-about that version; **Check for Updates…** still offers it). **Release
-Notes** opens the version's release page. A build from source, or a
-distribution's own package, never looks.
+hylki.hyprlab.co say when a newer version is out with a button: in the account rail, above
+Settings; in the classic sidebar, a round one at the bottom right (an icon
+row once the sidebar is collapsed). No dialog opens by itself. The button
+opens a dialog with
+**Update**, **Later** (the button stays) or **Skip This Version** (the
+button goes until a newer version; **Check for Updates…** still offers that
+one). **Release Notes** opens the version's release page. A build from
+source, or a distribution's own package, never looks.
 
 - **Flatpak:** the Flatpak portal watches the installed app and looks at
   the repository every 30 minutes. **Update** installs the newer build, and
@@ -3475,10 +3478,12 @@ distribution's own package, never looks.
 
 The burger menu shows **Check for Updates…** (except in the Flatpak,
 where the portal reports updates on its own), and **Update Available…**,
-**Updating…** or **Restart to Update…** while an update is pending.
+**Updating…** or **Restart to Update…** while an update is pending. The
+download's dialog can be hidden, and the button brings it back; when an
+update has installed, the button says **Restart to Update**.
 **Restart Now** stays unavailable while a message is being written.
 **Settings → System → Check for updates** turns the daily check and the
-alerts off; **Check for Updates…** still works. Stored as `update-checks`
+button off; **Check for Updates…** still works. Stored as `update-checks`
 in `~/.config/hylki/`, and a skipped version as `update-skipped`.
 
 ## Privacy

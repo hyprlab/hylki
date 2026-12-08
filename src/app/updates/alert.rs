@@ -1,16 +1,16 @@
-//! The alerts for updates, after Sparkle's on macOS: one dialog that says
-//! what was found and offers Update, Later or Skip This Version; then the
-//! download's progress; then Restart Now. The packages' alert gives the
-//! command instead, since installing them needs the administrator.
+//! The update dialog, after Sparkle's on macOS: what was found, with
+//! Update, Later or Skip This Version; then the download's progress; then
+//! Restart Now. The packages' dialog gives the command instead, since
+//! installing them needs the administrator. It opens when asked for (the
+//! sidebar's indicator, the burger menu), never by itself.
 
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
-use std::time::Instant;
 
 use adw::prelude::*;
 use relm4::ComponentSender;
 
-use super::{send, State, UpdateMsg, LATER};
+use super::{send, State, UpdateMsg};
 use crate::app::AppModel;
 use crate::desktop::updates::{Found, Install};
 use crate::i18n::{i18n, i18n_f};
@@ -21,41 +21,9 @@ fn release_notes_url(version: &str) -> String {
 }
 
 impl AppModel {
-    /// Show the alert for where the update stands. `asked` when the person
-    /// chose it, which shows it whatever Later or Skip This Version said;
-    /// otherwise it waits for the window and comes once per piece of news.
-    pub(in crate::app) fn alert(&mut self, asked: bool, sender: &ComponentSender<Self>) {
-        let key = match &self.updates.state {
-            State::Available(found) => format!(
-                "available {}",
-                found.version.as_ref().map(|v| v.display()).unwrap_or_default()
-            ),
-            State::Ready(_) => "ready".to_string(),
-            _ => String::new(),
-        };
-        if !asked {
-            if !crate::config::update_checks_on() || key.is_empty() {
-                return;
-            }
-            if let State::Available(Found { version: Some(v), .. }) = &self.updates.state {
-                if crate::config::skipped_update() == v.display() {
-                    return;
-                }
-            }
-            if let Some((last, at)) = &self.updates.alerted {
-                if *last == key && at.elapsed() < LATER {
-                    return;
-                }
-            }
-            // Never over the welcome wizard, and never a window of its own
-            // for an app running in the background.
-            if !self.window.is_visible() || self.welcome.is_some() {
-                self.updates.waiting = true;
-                return;
-            }
-        }
-        tracing::info!("updates: alert, {key:?}");
-        self.updates.alerted = Some((key, Instant::now()));
+    /// Show the dialog for where the update stands.
+    pub(in crate::app) fn show_update_dialog(&mut self, sender: &ComponentSender<Self>) {
+        tracing::info!("updates: dialog, {:?}", self.updates.state);
         self.close_update_dialog();
         let dialog = match self.updates.state.clone() {
             State::Available(found) => self.available_dialog(&found, sender),
@@ -133,7 +101,7 @@ impl AppModel {
         dialog.connect_response(None, move |_, response| match response {
             "skip" => {
                 if let Some(v) = &version {
-                    crate::config::save_skipped_update(v);
+                    send(&s, UpdateMsg::Skip(v.clone()));
                 }
             }
             "update" => send(&s, UpdateMsg::Install),
@@ -161,19 +129,18 @@ impl AppModel {
         bar.set_margin_top(6);
         dialog.set_extra_child(Some(&bar));
         self.updates.progress = Some(bar);
-        // The AppImage's download can stop; the portal's update cannot, so
-        // its dialog only goes out of the way.
+        // The AppImage's download can stop; the portal's update cannot.
+        // Either goes out of the way, and the sidebar's indicator brings
+        // it back.
         if matches!(self.updates.install, Some(Install::AppImage(_))) {
             dialog.add_response("cancel", &i18n("Cancel"));
-            dialog.set_close_response("cancel");
             let cancel = Arc::clone(&self.updates.cancel);
             dialog.connect_response(Some("cancel"), move |_, _| {
                 cancel.store(true, Ordering::Relaxed);
             });
-        } else {
-            dialog.add_response("hide", &i18n("Hide"));
-            dialog.set_close_response("hide");
         }
+        dialog.add_response("hide", &i18n("Hide"));
+        dialog.set_close_response("hide");
         dialog
     }
 
@@ -278,7 +245,7 @@ impl AppModel {
             Install::Rpm | Install::Deb => return,
         }
         self.updates.state = State::Installing(found, 0);
-        self.alert(true, sender);
+        self.show_update_dialog(sender);
     }
 
     /// Restart Now: the restart helper starts the newest installed build

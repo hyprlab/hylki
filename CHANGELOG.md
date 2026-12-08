@@ -3,8 +3,9 @@
 ## Unreleased
 
 - **New: update alerts.** The Flatpak, the AppImage and the RPM and DEB
-  packages show a dialog when a newer version is out, with Update, Later and
-  Skip This Version, and the burger menu has Check for Updates. The Flatpak
+  packages show a button above Settings in the account rail (at the bottom
+  right of the classic sidebar) when a newer version is out; it opens a dialog with Update, Later and Skip This
+  Version, and the burger menu has Check for Updates. The Flatpak
   updates through the Flatpak portal's update monitor, and offers only the
   restart when GNOME Software installed the update already. The AppImage
   compares its SHA-1 with its channel's `.zsync` header, downloads the new
