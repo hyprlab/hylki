@@ -141,10 +141,10 @@
 
 - **Translations:** Brazilian Portuguese (PRs #758 and #768 by Jeferson
   Araujo): the dialogs for changing or deleting a repeating event, and the
-  calendar's week and working-hours settings. German (PR #763 by
-  Samuel Edlmeier), Simplified Chinese (PR #764 by lancelee25, and PR #772
-  by Leo Huo for the OpenPGP prompts) and Spanish (PR #766 by Miguel Angel
-  Nieto) complete.
+  calendar's week and working-hours settings. Simplified Chinese (PR #764
+  by lancelee25, and PR #772 by Leo Huo for the OpenPGP prompts) complete,
+  all 2884 strings. German (PR #763 by Samuel Edlmeier) and Spanish (PR #766
+  by Miguel Angel Nieto) updated, with 2868 of 2884 translated.
 
 ## 2.0.0 — 2026-12-04
 
