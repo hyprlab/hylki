@@ -34,7 +34,9 @@
   desktop's window buttons came before the sidebar header's column over the
   rail, pushing Refresh and the column's line off the rail. They now sit
   after the line, left of the title, and the floating sidebar of a narrow
-  window shows them in the same place.
+  window shows them in the same place. A click in its header within half a
+  second of resting on the sidebar button opening it goes nowhere: it was
+  meant for the button the panel slid over, and landed on Close.
 
 - **Fix: list previews on iCloud.** A server that once rejected the preview
   items in a summary fetch was remembered as rejecting them for good, so its

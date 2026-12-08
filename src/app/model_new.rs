@@ -332,7 +332,7 @@ impl AppModel {
             peek_button: gtk::Button::from_icon_name("sidebar-show-symbolic"),
             peek_button_at: std::rc::Rc::default(),
             peek_by_hover: false,
-            peek_hover_at: None,
+            peek_hover_at: std::rc::Rc::default(),
             sidebar_hover_expand: prefs.sidebar_hover_expand,
             remember_sidebar,
             remember_rail,

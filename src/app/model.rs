@@ -393,8 +393,10 @@ pub(crate) struct AppModel {
     /// pointer leaving it folds it away again.
     pub(super) peek_by_hover: bool,
     /// When the hover last floated the peek out: a click on the button as
-    /// the panel slides over it is the same wish, not a second one.
-    pub(super) peek_hover_at: Option<std::time::Instant>,
+    /// the panel slides over it is the same wish, not a second one. Shared
+    /// with the panel's header, which holds such a click off its own
+    /// buttons.
+    pub(super) peek_hover_at: std::rc::Rc<std::cell::Cell<Option<std::time::Instant>>>,
     pub(super) peek_refresh_spinner: gtk::Spinner,
     /// Preference: resting on the sidebar button opens the peek by itself.
     pub(super) sidebar_hover_expand: bool,
