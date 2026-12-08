@@ -4718,7 +4718,7 @@ msgid "Day"
 msgstr ""
 
 msgid "Week"
-msgstr ""
+msgstr "Semana"
 
 msgid "Month"
 msgstr ""
@@ -4781,41 +4781,37 @@ msgid "Dim past events"
 msgstr "Importar para"
 
 msgid "First day of the week"
-msgstr ""
+msgstr "Primeiro dia da semana"
 
-#, fuzzy
 msgid "As the system has it"
-msgstr "No início"
+msgstr "Conforme o sistema"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 msgid "Monday"
-msgstr ""
+msgstr "Segunda-feira"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 msgid "Week view shows"
-msgstr ""
+msgstr "Exibir na visualização semanal"
 
-#, fuzzy
 msgid "All seven days"
-msgstr "Dia inteiro"
+msgstr "Todos os sete dias"
 
-#, fuzzy
 msgid "Monday to Friday"
-msgstr "Almoço na sexta-feira?"
+msgstr "Segunda a sexta-feira"
 
-#, fuzzy
 msgid "Show week numbers"
-msgstr "Números de página"
+msgstr "Mostrar números das semanas"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "Horário de trabalho"
 
 msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
+msgstr "O período fora do horário de trabalho fica sombreado. As visualizações Dia e Semana abrem com a rolagem no início do expediente."
 
 #, fuzzy
 msgid "New Events"
