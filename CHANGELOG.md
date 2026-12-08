@@ -116,8 +116,9 @@
   then went back to All Inboxes when the sidebar was first filled. The
   sidebar now starts on the view asked for.
 
-- **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
-  dialogs for changing or deleting a repeating event. German (PR #763 by
+- **Translations:** Brazilian Portuguese (PRs #758 and #768 by Jeferson
+  Araujo): the dialogs for changing or deleting a repeating event, and the
+  calendar's week and working-hours settings. German (PR #763 by
   Samuel Edlmeier), Simplified Chinese (PR #764 by lancelee25) and Spanish
   (PR #766 by Miguel Angel Nieto) complete.
 
