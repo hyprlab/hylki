@@ -783,13 +783,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} mensagem será apagada do servidor.\nEsta ação não pode ser desfeita."
-msgstr[1] "{count} mensagens serão apagadas do servidor.\nEsta ação não pode ser desfeita."
+msgstr[0] ""
+"{count} mensagem será apagada do servidor.\n"
+"Esta ação não pode ser desfeita."
+msgstr[1] ""
+"{count} mensagens serão apagadas do servidor.\n"
+"Esta ação não pode ser desfeita."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Todas as mensagens da pasta serão excluídas do servidor.\nEsta ação não pode ser desfeita."
+msgstr ""
+"Todas as mensagens da pasta serão excluídas do servidor.\n"
+"Esta ação não pode ser desfeita."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Esvaziar a Lixeira de todas as contas?"
@@ -800,7 +806,9 @@ msgstr "Esvaziar o Spam de todas as contas?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Todas as mensagens nessas pastas serão excluídas do servidor.\nEsta ação não pode ser desfeita."
+msgstr ""
+"Todas as mensagens nessas pastas serão excluídas do servidor.\n"
+"Esta ação não pode ser desfeita."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2399,6 +2407,9 @@ msgstr "Confiável"
 msgid "Your own key"
 msgstr "Sua própria chave"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Não foi encontrada nenhuma chave nesse arquivo."
 
@@ -2447,11 +2458,47 @@ msgstr "Assinada com a chave {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importe a chave pública do remetente para verificá-la."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "A chave do remetente foi obtida da mensagem."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "não existe uma chave OpenPGP para {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Não há uma pasta de destino para a instalação."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Não foi possível ler o arquivo: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Senha"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Cancelada"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} não respondeu: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4417,10 +4464,23 @@ msgstr "Não foi possível traduzir: {why}"
 msgid "Calendar files"
 msgstr "Calendário"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importar para"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Cancelar a inscrição em {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Excluir “{name}”?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4436,20 +4496,6 @@ msgstr[1] ""
 
 msgid "Could not import: {e}"
 msgstr "Não foi possível importar: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Cancelar a inscrição em {name}?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "Excluir “{name}”?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -4672,7 +4718,7 @@ msgid "Day"
 msgstr ""
 
 msgid "Week"
-msgstr ""
+msgstr "Semana"
 
 msgid "Month"
 msgstr ""
@@ -4735,41 +4781,37 @@ msgid "Dim past events"
 msgstr "Importar para"
 
 msgid "First day of the week"
-msgstr ""
+msgstr "Primeiro dia da semana"
 
-#, fuzzy
 msgid "As the system has it"
-msgstr "No início"
+msgstr "Conforme o sistema"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 msgid "Monday"
-msgstr ""
+msgstr "Segunda-feira"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 msgid "Week view shows"
-msgstr ""
+msgstr "Exibir na visualização semanal"
 
-#, fuzzy
 msgid "All seven days"
-msgstr "Dia inteiro"
+msgstr "Todos os sete dias"
 
-#, fuzzy
 msgid "Monday to Friday"
-msgstr "Almoço na sexta-feira?"
+msgstr "Segunda a sexta-feira"
 
-#, fuzzy
 msgid "Show week numbers"
-msgstr "Números de página"
+msgstr "Mostrar números das semanas"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "Horário de trabalho"
 
 msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
+msgstr "O período fora do horário de trabalho fica sombreado. As visualizações Dia e Semana abrem com a rolagem no início do expediente."
 
 #, fuzzy
 msgid "New Events"
@@ -5409,6 +5451,10 @@ msgstr ""
 "o titular e marque a chave como confiável em Configurações → OpenPGP. Se "
 "você escolher Enviar mesmo assim, o aviso não aparecerá novamente para essas "
 "chaves."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Chaves OpenPGP"
 
 msgid "Send later"
 msgstr "Enviar mais tarde"
@@ -7074,6 +7120,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barra de status ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "O arquivo está vazio."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Voltar a perguntar"
 
@@ -7097,6 +7153,9 @@ msgstr "assina e criptografa"
 
 msgid "signs only: no encryption subkey"
 msgstr "somente assina: sem subchave de criptografia"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7251,6 +7310,16 @@ msgstr "Exportar chave pública"
 
 msgid "Delete Your Key?"
 msgstr "Excluir sua chave?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} será removida, incluindo a parte secreta. As mensagens criptografadas "
+"com esta chave nunca mais poderão ser lidas, a menos que você tenha um "
+"backup da chave."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

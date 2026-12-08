@@ -77,6 +77,16 @@ pub(super) fn exit_now(
 
 const MIN_HEIGHT: i32 = 360;
 
+/// The least the panes beside the docked sidebar take: the page on show's
+/// floor, or the mail's where that is wider (see `follow_content_floor`).
+pub(super) fn panes_floor(stack: &gtk::Stack) -> i32 {
+    let panes = stack.measure(gtk::Orientation::Horizontal, -1).0;
+    let mail = stack
+        .child_by_name("mail")
+        .map_or(0, |m| m.measure(gtk::Orientation::Horizontal, -1).0);
+    panes.max(mail)
+}
+
 /// Keep the phone layout's breakpoint at what is on show (#624, #728): the
 /// sidebar rail beside the panes at their floors. Narrower than that, the
 /// phone layout takes over, so the window itself goes down to a phone's
@@ -94,6 +104,7 @@ fn follow_content_floor(
     root: &adw::ApplicationWindow,
     widgets: &AppModelWidgets,
     phone: std::rc::Rc<std::cell::Cell<bool>>,
+    laid_out: std::rc::Rc<std::cell::Cell<bool>>,
     breakpoint: adw::Breakpoint,
     rail_breakpoint: adw::Breakpoint,
     sender: &ComponentSender<AppModel>,
@@ -115,7 +126,10 @@ fn follow_content_floor(
         // that comes out wider still holds the window to its own floor
         // rather than be cut off at the edge.
         let mut width = PHONE_WIDTH;
-        let height = if phone.get() {
+        // The breakpoint lets go a frame before the model lays the panes
+        // out for the desktop: measured then, the phone's one pane set both
+        // floors low, and the full sidebar docked for a frame.
+        let height = if phone.get() || laid_out.get() {
             if stack.visible_child_name().as_deref() != Some("mail") {
                 width = width.max(stack.measure(gtk::Orientation::Horizontal, -1).0);
             }
@@ -126,17 +140,15 @@ fn follow_content_floor(
             if floor.replace(wide) != wide {
                 breakpoint.set_condition(Some(&narrower_than(wide)));
             }
-            // The sidebar keeps one width (the floating one's), so without
-            // room for it beside the panes' floor it goes to its rail
-            // rather than squeeze them. The mail's floor counts whatever
-            // page is up: Calendar's and Contacts' are far narrower, and
-            // following them alone docked the full sidebar in a half-screen
-            // window the moment one opened, where the mail and the gallery
-            // keep the rail and float the sidebar over the page.
-            let mail = stack
-                .child_by_name("mail")
-                .map_or(0, |m| m.measure(gtk::Orientation::Horizontal, -1).0);
-            let expanded = peek.max_sidebar_width().ceil() as i32 + panes.max(mail);
+            // The sidebar keeps one width (the floating one's, which is the
+            // docked one's outside the phone layout, #769), so without room
+            // for it beside the panes' floor it goes to its rail rather
+            // than squeeze them. The mail's floor counts whatever page is
+            // up: Calendar's and Contacts' are far narrower, and following
+            // them alone docked the full sidebar in a half-screen window the
+            // moment one opened, where the mail and the gallery keep the
+            // rail and float the sidebar over the page.
+            let expanded = peek.max_sidebar_width().ceil() as i32 + panes_floor(&stack);
             if rail_floor.replace(expanded) != expanded {
                 rail_breakpoint.set_condition(Some(&narrower_than(expanded)));
             }
@@ -234,6 +246,7 @@ impl AppModel {
             root,
             widgets,
             self.phone.applied.clone(),
+            self.phone.laid_out.clone(),
             phone,
             narrow,
             sender,

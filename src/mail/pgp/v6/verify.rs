@@ -112,9 +112,14 @@ fn find(hay: &[u8], needle: &[u8]) -> Option<usize> {
 }
 
 /// Hands the verifier the keys from both stores and keeps its verdict.
-struct Helper {
+pub(super) struct Helper {
     main: Option<Store>,
     found: Option<Store>,
+    /// The keyring to ask for a signer neither store has, for a message
+    /// only Sequoia could decrypt: the signer's key may well be in gpg.
+    gpg: Option<Gpg>,
+    /// The keys gpg handed over.
+    from_gpg: Vec<openpgp::Fingerprint>,
     verdict: Option<Verdict>,
 }
 
@@ -126,17 +131,26 @@ struct Verdict {
 }
 
 impl Helper {
-    fn new(gpg: &Gpg) -> Helper {
+    pub(super) fn new(gpg: &Gpg) -> Helper {
         Helper {
             main: Store::of(gpg),
             found: gpg.found_keyring_if_any().as_ref().and_then(Store::of),
+            gpg: None,
+            from_gpg: Vec::new(),
             verdict: None,
         }
     }
 
-    /// The verdict, trusted as far as the user's store says, and whether the
-    /// key came from the store of found keys, which nobody vouched for.
-    fn finish(self) -> (Outcome, bool) {
+    /// Ask gpg too for a signer the stores lack.
+    pub(super) fn with_gpg(mut self, gpg: &Gpg) -> Helper {
+        self.gpg = Some(gpg.clone());
+        self
+    }
+
+    /// The verdict, trusted as far as the user's store (or gpg, for a key
+    /// it handed over) says, and whether the key came from the store of
+    /// found keys, which nobody vouched for.
+    pub(super) fn finish(self) -> (Outcome, bool) {
         let Some(Verdict { mut outcome, cert }) = self.verdict else {
             return (Outcome::default(), false);
         };
@@ -144,6 +158,16 @@ impl Helper {
             return (outcome, false);
         };
         let fpr = hex(&cert.fingerprint());
+        if let Some(gpg) = self.gpg.as_ref().filter(|_| self.from_gpg.contains(&cert.fingerprint())) {
+            let trusted = crate::mail::pgp::keys::signing_key(gpg, &fpr)
+                .is_some_and(|k| k.validity.trusted());
+            outcome.trust = Some(if trusted {
+                PgpTrust::Full
+            } else {
+                PgpTrust::Unknown
+            });
+            return (outcome, false);
+        }
         let in_main = self.main.as_ref().is_some_and(|s| s.holds(&fpr));
         let trusted = in_main
             && self
@@ -169,6 +193,15 @@ impl VerificationHelper for Helper {
                     if !certs.iter().any(|h| h.fingerprint() == c.fingerprint()) {
                         certs.push(c);
                     }
+                }
+            }
+        }
+        if let (Some(gpg), true) = (&self.gpg, certs.is_empty()) {
+            for id in ids {
+                let out = crate::mail::pgp::run(gpg, &["--export", &id.to_hex()], b"", None);
+                if let Ok(c) = Cert::from_bytes(&out.stdout) {
+                    self.from_gpg.push(c.fingerprint());
+                    certs.push(c);
                 }
             }
         }

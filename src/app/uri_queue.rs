@@ -200,6 +200,31 @@ pub(crate) fn is_message_file(path: &std::path::Path) -> bool {
     crate::mail::message_file::is_message(&name, &head)
 }
 
+/// Route a calendar file to the calendar's import (from main's
+/// `connect_open`, #767): what opening an `.ics` with Hylki as the desktop's
+/// calendar application does.
+pub(crate) fn queue_calendar_file(path: std::path::PathBuf) {
+    send_or_park(&CALENDAR_PENDING, path, AppMsg::ImportCalendarFile);
+}
+
+/// Calendar files that arrived before the component was up (see `MAILTO_PENDING`).
+static CALENDAR_PENDING: std::sync::Mutex<Vec<std::path::PathBuf>> = std::sync::Mutex::new(Vec::new());
+
+/// Whether a file handed in is a calendar to import (#767), see
+/// `calendar::is_calendar_file`.
+pub(crate) fn is_calendar_file(path: &std::path::Path) -> bool {
+    use std::io::Read;
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy())
+        .unwrap_or_default();
+    let mut head = Vec::new();
+    if let Ok(f) = std::fs::File::open(path) {
+        let _ = f.take(64).read_to_end(&mut head);
+    }
+    crate::calendar::is_calendar_file(&name, &head)
+}
+
 /// The folder id a message read from a file carries (#398): no folder has
 /// it, so nothing moves, deletes or refetches the message.
 pub(super) const FILE_FOLDER: u32 = u32::MAX;
@@ -226,6 +251,17 @@ fn view_msg(view: StartView) -> AppMsg {
         StartView::Contacts => AppMsg::OpenContacts,
         StartView::Calendar => AppMsg::ShowCalendar,
         StartView::Attachments => AppMsg::ShowAttachments,
+    }
+}
+
+/// The sidebar row of the view a fresh launch asked for, which the sidebar
+/// starts on (#767). Contacts is left out: its sidebar swaps to the address
+/// books on the way in, which the sidebar does only when it moves there.
+pub(super) fn opening_view() -> Option<crate::ui::sidebar::Sel> {
+    match parked(&VIEW_PENDING).last()? {
+        StartView::Calendar => Some(crate::ui::sidebar::Sel::Calendar),
+        StartView::Attachments => Some(crate::ui::sidebar::Sel::Attachments),
+        StartView::Contacts => None,
     }
 }
 
@@ -354,6 +390,9 @@ impl AppModel {
         }
         for path in parked(&FILE_PENDING).drain(..) {
             sender.input(AppMsg::OpenMessageFile(path));
+        }
+        for path in parked(&CALENDAR_PENDING).drain(..) {
+            sender.input(AppMsg::ImportCalendarFile(path));
         }
         for paths in parked(&ATTACH_PENDING).drain(..) {
             sender.input(AppMsg::OpenWithFiles(paths));

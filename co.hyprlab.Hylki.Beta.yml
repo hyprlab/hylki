@@ -52,6 +52,9 @@ finish-args:
   # Keys gpg cannot hold (OpenPGP v6, #759) go into the certificate store
   # `sq` and `gpg-sq` share.
   - --filesystem=xdg-data/pgp.cert.d:create
+  # The user's own v6 keys are in Sequoia's key store, which signs and
+  # decrypts with them.
+  - --filesystem=xdg-data/sequoia/keystore:create
   - --filesystem=xdg-data/evolution:ro
   - --filesystem=xdg-cache/evolution:ro
   - --filesystem=xdg-config/evolution:ro

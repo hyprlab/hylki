@@ -94,7 +94,8 @@ impl AppModel {
 
     /// The peek panel's header, which never folds to the rail: Refresh at
     /// the start, or with the account rail centred in a column over the
-    /// strip whose line meets the strip's, as in the docked header.
+    /// strip whose line meets the strip's, as in the docked header. Left-hand
+    /// window controls sit before the title, as there.
     pub(super) fn arrange_peek_header(&self) {
         let Some((header, refresh)) = self.peek_header.as_ref() else {
             return;
@@ -104,6 +105,11 @@ impl AppModel {
             return;
         };
         let rail = self.account_rail_now();
+        // The window's controls, when the desktop puts them on the left:
+        // with the rail they are `head`'s, after its column, as in the
+        // docked header. Narrow, where the docked sidebar is the bare rail,
+        // this panel is the only place they show.
+        header.set_show_start_title_buttons(!rail);
         if refresh.parent().as_ref() == Some(column.upcast_ref()) {
             if rail {
                 return;
@@ -358,7 +364,7 @@ impl AppModel {
                     self.rail_active = false;
                     self.set_sidebar_peek(true, true);
                     self.peek_by_hover = true;
-                    self.peek_hover_at = Some(std::time::Instant::now());
+                    self.peek_hover_at.set(Some(std::time::Instant::now()));
                     // Where there is room to pin it, a button rides out on
                     // the panel's edge; in a narrow window the panel is all
                     // the sidebar there is, and Focus Mode never pins it.
@@ -405,10 +411,7 @@ impl AppModel {
         // button docks it as ever. A sidebar the mode left docked (its fold
         // switch off) still folds with a click.
         if self.focus.enabled && (self.sidebar_peek || self.rail_active) {
-            let just_hovered = self
-                .peek_hover_at
-                .is_some_and(|at| at.elapsed() < std::time::Duration::from_millis(500));
-            if self.sidebar_peek && just_hovered {
+            if self.sidebar_peek && just_hovered(&self.peek_hover_at) {
                 // The click reached the button while the panel the hover
                 // opened was still sliding over it.
                 return;
@@ -543,6 +546,18 @@ impl AppModel {
         });
         widgets.window_overlay.add_overlay(button);
         watch_peek_leave(widgets, button, sender);
+        // The hover floats the panel out under the pointer, its header over
+        // the list's: a click meant for the list's sidebar button landed on
+        // the window's close button there and quit (#770).
+        let hovered = self.peek_hover_at.clone();
+        let guard = gtk::GestureClick::new();
+        guard.set_propagation_phase(gtk::PropagationPhase::Capture);
+        guard.connect_pressed(move |gesture, _, _, _| {
+            if just_hovered(&hovered) {
+                gesture.set_state(gtk::EventSequenceState::Claimed);
+            }
+        });
+        widgets.peek_header.add_controller(guard);
         // Each frame it is shown, the button keeps to the panel's edge as
         // the panel slides, and goes once a closing panel is out of sight.
         let peek = widgets.peek_split.clone();
@@ -571,6 +586,13 @@ impl AppModel {
             });
         }
     }
+}
+
+/// Whether the hover floated the peek out too recently for a click to have
+/// been aimed at it: the click was meant for what it slid over.
+fn just_hovered(at: &std::cell::Cell<Option<std::time::Instant>>) -> bool {
+    at.get()
+        .is_some_and(|at| at.elapsed() < std::time::Duration::from_millis(500))
 }
 
 /// How long the pointer stays off a hovered-open peek before it folds away.

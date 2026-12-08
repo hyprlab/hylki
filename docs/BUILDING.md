@@ -36,6 +36,19 @@ cargo build --release
 ./uninstall.sh        # removes them again (--purge also removes settings and the mail cache)
 ```
 
+### Memory
+
+The release profile compiles Hylki as one unit with thin LTO, so the last
+step runs on a single core and needs about 6 GB of memory. Full debug info
+more than doubles that, to about 13 GB: makepkg's default `debug` option adds
+it through `RUSTFLAGS`, so a PKGBUILD wants `!debug` in its `options`. On a
+machine with less memory, these settings split the work and lower the peak,
+for a somewhat slower binary (#765):
+
+```sh
+CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 cargo build --release
+```
+
 ## Translations
 
 `tools/build-locale.sh` compiles `po/*.po` so a source-tree run picks them up;

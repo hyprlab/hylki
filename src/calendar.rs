@@ -23,7 +23,7 @@ pub(crate) mod tree;
 
 pub(crate) use eds::{create, sources};
 pub(crate) use extract::{find, title, Found, Words};
-pub(crate) use ical::{calendar_file, new_uid};
+pub(crate) use ical::{calendar_file, is_calendar_file, new_uid};
 
 use std::collections::HashMap;
 

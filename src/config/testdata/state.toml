@@ -17,6 +17,7 @@ list_pane_height = 320
 list_pane_width_share = 0.0
 list_pane_height_share = 0.0
 contacts_pane_width = 380
+sidebar_extra_width = 120
 about_height = 500
 split_reply_height = 240
 wizard_completed = true

@@ -1,0 +1,14 @@
+[Desktop Entry]
+# The calendar's own entry (#767), so GNOME Settings can make Hylki the
+# calendar application. GNOME Shell's clock menu launches that application
+# with no arguments, and the main entry would open the mail. Hidden, since
+# the main entry's Calendar action is the one people click.
+Name=Hylki
+Exec=hylki --calendar %U
+Icon=co.hyprlab.Hylki
+Terminal=false
+Type=Application
+NoDisplay=true
+Categories=GNOME;GTK;Office;Calendar;
+MimeType=text/calendar;
+StartupNotify=true

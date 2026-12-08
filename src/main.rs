@@ -267,7 +267,11 @@ fn open_files(app: &adw::Application, files: &[gtk::gio::File], _hint: &str) {
             // A Message-ID link (#130): open that message.
             UriKind::Mid => app::queue_mid(uri),
             UriKind::Other => {
-                if let Some(path) = f.path().filter(|p| app::is_message_file(p)) {
+                if let Some(path) = f.path().filter(|p| app::is_calendar_file(p)) {
+                    // An .ics, with Hylki as the calendar application (#767):
+                    // the calendar offers to import it.
+                    app::queue_calendar_file(path);
+                } else if let Some(path) = f.path().filter(|p| app::is_message_file(p)) {
                     // A saved message (#398): read it, rather than attach it.
                     app::queue_message_file(path);
                 } else if let Some(path) = f.path() {

@@ -743,7 +743,17 @@ impl PgpKeys {
             return;
         };
         let parent = relm4::main_application().active_window();
-        let (title, body) = if secret {
+        let (title, body) = if secret && key.sequoia {
+            (
+                i18n("Delete Your Key?"),
+                i18n_f(
+                    "{uid} will be removed from Sequoia’s key store, secret half included, \
+                     so sq loses it too. Mail encrypted to it can never be read again, unless \
+                     you have a backup of the key.",
+                    &[("uid", key.primary_uid())],
+                ),
+            )
+        } else if secret {
             (
                 i18n("Delete Your Key?"),
                 i18n_f(
@@ -861,7 +871,9 @@ impl PgpKeys {
         let Some(key) = self.others.iter().find(|k| k.fingerprint == fpr).cloned() else {
             return;
         };
-        if self.own.iter().all(|k| !(k.usable() && k.can_sign)) {
+        // A key gpg holds is trusted by signing it with one of the user's
+        // gpg keys; one Sequoia keeps (#759) only needs noting.
+        if !key.sequoia && self.own.iter().all(|k| k.sequoia || !(k.usable() && k.can_sign)) {
             self.toast(&i18n(
                 "Generate a key of your own first: trusting a key means signing it with yours.",
             ));
@@ -876,12 +888,9 @@ impl PgpKeys {
                 &[("uid", key.primary_uid())],
             )),
         );
-        let fpr_label = gtk::Label::new(Some(&key.trust_details()));
-        fpr_label.add_css_class("monospace");
-        fpr_label.set_wrap(true);
-        fpr_label.set_selectable(true);
-        fpr_label.set_justify(gtk::Justification::Center);
-        dialog.set_extra_child(Some(&fpr_label));
+        dialog.set_extra_child(Some(&crate::ui::pgp_fingerprint::compare_box(
+            &key, &dialog, "trust",
+        )));
         dialog.add_response("cancel", &i18n("Cancel"));
         dialog.add_response("trust", &i18n("Trust"));
         dialog.set_response_appearance("trust", adw::ResponseAppearance::Suggested);
@@ -900,7 +909,7 @@ impl PgpKeys {
         let signer = self
             .own
             .iter()
-            .find(|k| k.usable() && k.can_sign)
+            .find(|k| !k.sequoia && k.usable() && k.can_sign)
             .map(|k| k.fingerprint.clone());
         sender.oneshot_command(async move {
             let r = tokio::task::spawn_blocking(move || {

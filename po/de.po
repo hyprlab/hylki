@@ -796,13 +796,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} Nachricht wird vom Server gelöscht.\nDas kann nicht rückgängig gemacht werden."
-msgstr[1] "{count} Nachrichten werden vom Server gelöscht.\nDas kann nicht rückgängig gemacht werden."
+msgstr[0] ""
+"{count} Nachricht wird vom Server gelöscht.\n"
+"Das kann nicht rückgängig gemacht werden."
+msgstr[1] ""
+"{count} Nachrichten werden vom Server gelöscht.\n"
+"Das kann nicht rückgängig gemacht werden."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Jede Nachricht darin wird vom Server gelöscht.\nDas kann nicht rückgängig gemacht werden."
+msgstr ""
+"Jede Nachricht darin wird vom Server gelöscht.\n"
+"Das kann nicht rückgängig gemacht werden."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Alle Papierkörbe leeren?"
@@ -813,7 +819,9 @@ msgstr "Alle Spam-Ordner leeren?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Alle darin enthaltenen Nachrichten werden vom Server gelöscht.\nDieser Vorgang kann nicht rückgängig gemacht werden."
+msgstr ""
+"Alle darin enthaltenen Nachrichten werden vom Server gelöscht.\n"
+"Dieser Vorgang kann nicht rückgängig gemacht werden."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -1899,71 +1907,60 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Zurückstellen bis"
 
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
-msgstr[0] "{n} Nachricht als gelesen markiert"
-msgstr[1] "{n} Nachrichten als gelesen markiert"
+msgstr[0] "Nachricht wird als gelesen markiert…"
+msgstr[1] "Nachrichten werden als gelesen markiert: {done} von {n}…"
 
-#, fuzzy
 msgid "Marking one message as unread…"
 msgid_plural "Marking messages as unread: {done} of {n}…"
-msgstr[0] "{n} Nachricht als gelesen markiert"
-msgstr[1] "{n} Nachrichten als gelesen markiert"
+msgstr[0] "Nachricht wird als ungelesen markiert…"
+msgstr[1] "Nachrichten werden als ungelesen markiert: {done} von {n}…"
 
-#, fuzzy
 msgid "Starring one message…"
 msgid_plural "Starring messages: {done} of {n}…"
-msgstr[0] "Sende {n} Nachricht…"
-msgstr[1] "Sende {n} Nachrichten…"
+msgstr[0] "Nachricht wird mit Stern markiert…"
+msgstr[1] "Nachrichten werden mit Stern markiert: {done} von {n}…"
 
-#, fuzzy
 msgid "Removing the star from one message…"
 msgid_plural "Removing the star from messages: {done} of {n}…"
-msgstr[0] "Filterregel aus Nachricht erstellen…"
-msgstr[1] "Filterregel aus Nachricht erstellen…"
+msgstr[0] "Stern-Markierung wird von Nachricht entfernt…"
+msgstr[1] "Stern-Markierung wird von Nachrichten entfernt: {done} von {n}…"
 
-#, fuzzy
 msgid "Moving one message to {folder}…"
 msgid_plural "Moving messages to {folder}: {done} of {n}…"
-msgstr[0] "Eine Nachricht wird in {account} verschoben…"
-msgstr[1] "{n} Nachrichten werden in {account} verschoben…"
+msgstr[0] "Nachricht wird nach »{folder}« verschoben…"
+msgstr[1] "Nachrichten werden nach »{folder}« verschoben: {done} von {n}…"
 
-#, fuzzy
 msgid "Erasing one message…"
 msgid_plural "Erasing messages: {done} of {n}…"
-msgstr[0] "Sende {n} Nachricht…"
-msgstr[1] "Sende {n} Nachrichten…"
+msgstr[0] "Lösche Nachricht…"
+msgstr[1] "Lösche Nachrichten: {done} von {n}…"
 
-#, fuzzy
 msgid "Adding the tag {tag} to one message…"
 msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] "Filterregel aus Nachricht erstellen…"
-msgstr[1] "Filterregel aus Nachricht erstellen…"
+msgstr[0] "Tag »{tag}« wird einer Nachricht hinzugefügt…"
+msgstr[1] "Tag »{tag}« wird Nachrichten hinzugefügt: {done} von {n}…"
 
-#, fuzzy
 msgid "Removing the tag {tag} from one message…"
 msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
-msgstr[0] "Filterregel aus Nachricht erstellen…"
-msgstr[1] "Filterregel aus Nachricht erstellen…"
+msgstr[0] "Der Tag »{tag}« wird von Nachricht entfernt…"
+msgstr[1] "Der Tag »{tag}« wird von Nachrichten entfernt: {done} von {n}…"
 
-#, fuzzy
 msgid "One message could not be changed on the server."
 msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
-msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+msgstr[0] "Nachricht konnte auf dem Server nicht geändert werden."
+msgstr[1] "{n} Nachrichten konnten auf dem Server nicht geändert werden."
 
-#, fuzzy
 msgid "One message could not be moved on the server."
 msgid_plural "{n} messages could not be moved on the server."
-msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
-msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+msgstr[0] "Nachricht konnte auf dem Server nicht verschoben werden."
+msgstr[1] "{n} Nachrichten konnten auf dem Server nicht verschoben werden."
 
-#, fuzzy
 msgid "One message could not be erased on the server."
 msgid_plural "{n} messages could not be erased on the server."
-msgstr[0] "Eine Nachricht konnte nicht in {account} kopiert werden: {error}"
-msgstr[1] "{n} Nachrichten konnten nicht in {account} kopiert werden: {error}"
+msgstr[0] "Nachricht konnte auf dem Server nicht gelöscht werden."
+msgstr[1] "{n} Nachrichten konnten auf dem Server nicht gelöscht werden."
 
 msgid "Could not add the event: {e}"
 msgstr "Termin konnte nicht erstellt werden: {e}"
@@ -1971,11 +1968,8 @@ msgstr "Termin konnte nicht erstellt werden: {e}"
 msgid "Could not add the task: {e}"
 msgstr "Aufgabe konnte nicht erstellt werden: {e}"
 
-#, fuzzy
 msgid "the connection to the server was restarted"
-msgstr ""
-"Die Verbindung zu {account} wurde nach einem internen Fehler unterbrochen "
-"und neu gestartet."
+msgstr "Die Serververbindung wurde neu aufgebaut."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2381,6 +2375,9 @@ msgstr "Vertrauenswürdig"
 msgid "Your own key"
 msgstr "Ihr eigener Schlüssel"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "In dieser Datei wurde kein Schlüssel gefunden."
 
@@ -2432,15 +2429,50 @@ msgstr "Signiert mit dem Schlüssel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Öffentlichen Schlüssel des Absenders zur Überprüfung importieren."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Der Schlüssel des Absenders wurde aus der Nachricht importiert."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "kein OpenPGP-Schlüssel für {addr}"
 
 msgid "Key {id} cannot encrypt."
+msgstr "Der Schlüssel »{id}« kann nicht zum Verschlüsseln verwendet werden."
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Kein Ordner für die Installation vorhanden"
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
 msgstr ""
 
 #, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Datei konnte nicht gelesen werden: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Passwort"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Abgesagt"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} hat nicht geantwortet: {error}"
+
 msgid "That key is not in your keyring."
-msgstr "Dieser Schlüssel befindet sich nicht mehr im Schlüsselring."
+msgstr "Dieser Schlüssel befindet sich nicht im Schlüsselring."
 
 msgid "Labeled"
 msgstr "Labeled"
@@ -3335,8 +3367,8 @@ msgid ""
 "Each lists the messages that match its conditions, in the sidebar under the "
 "unified rows."
 msgstr ""
-"Jeder listet die Nachrichten, die seinen Bedingungen entsprechen, in der "
-"Seitenleiste unter den zusammengefassten Ordnern auf."
+"Diese listen in der Seitenleiste unter den zusammengeführten Ordnern alle "
+"Nachrichten auf, die den jeweiligen Kriterien entsprechen."
 
 msgid "Add Smart Folder…"
 msgstr "Smart Folder hinzufügen…"
@@ -4280,12 +4312,11 @@ msgstr "vierte"
 msgid "fifth"
 msgstr "fünfte"
 
-#, fuzzy
 msgid "Calendar color"
-msgstr "Kalender"
+msgstr "Kalenderfarbe"
 
 msgid "Not supported by {provider}"
-msgstr ""
+msgstr "Nicht unterstützt von {provider}"
 
 msgid "all-day"
 msgstr "ganztägig"
@@ -4353,23 +4384,8 @@ msgstr "Abonnieren fehlgeschlagen: {e}"
 msgid "Calendar files"
 msgstr "Kalenderdateien"
 
-#. Which calendar the events go to.
 msgid "Import Events"
 msgstr "Termine importieren"
-
-msgid "Could not read the file: {e}"
-msgstr "Datei konnte nicht gelesen werden: {e}"
-
-msgid "Import"
-msgstr "Importieren"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "{n} Termin in »{calendar}« importiert"
-msgstr[1] "{n} Termine in »{calendar}« importiert"
-
-msgid "Could not import: {e}"
-msgstr "Konnte nicht importieren: {e}"
 
 msgid "Unsubscribe from {name}?"
 msgstr "Abonnement von »{name}« beenden?"
@@ -4384,6 +4400,20 @@ msgstr "»{name}« löschen?"
 
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Der Kalender und alle Termine darin werden von diesem Gerät gelöscht."
+
+msgid "Could not read the file: {e}"
+msgstr "Datei konnte nicht gelesen werden: {e}"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "{n} Termin in »{calendar}« importiert"
+msgstr[1] "{n} Termine in »{calendar}« importiert"
+
+msgid "Could not import: {e}"
+msgstr "Konnte nicht importieren: {e}"
 
 msgid "Previous Day"
 msgstr "Vorheriger Tag"
@@ -4624,9 +4654,8 @@ msgstr ""
 msgid "Appearance"
 msgstr "Aussehen"
 
-#, fuzzy
 msgid "Dim past events"
-msgstr "Termine importieren"
+msgstr "Vergangene Termine schattiert darstellen"
 
 msgid "First day of the week"
 msgstr "Erster Tag der Woche"
@@ -5302,6 +5331,10 @@ msgstr ""
 "Fingerabdruck mit dem des Eigentümers vergleichen und in den Einstellungen "
 "unter »OpenPGP« das Vertrauen bestätigen. »Trotzdem senden« fragt für diese "
 "Schlüssel nicht erneut nach."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "OpenPGP-Schlüssel"
 
 msgid "Send later"
 msgstr "Später senden"
@@ -6939,6 +6972,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statusleiste ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Die Datei ist leer."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Erneut nachfragen"
 
@@ -6962,6 +7005,9 @@ msgstr "signiert und verschlüsselt"
 
 msgid "signs only: no encryption subkey"
 msgstr "signiert nur: kein Unterschlüssel zum Verschlüsseln"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7122,6 +7168,16 @@ msgstr "Öffentlichen Schlüssel exportieren"
 
 msgid "Delete Your Key?"
 msgstr "Eigenen Schlüssel löschen?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} wird entfernt, einschließlich des privaten Teils. Mit diesem Schlüssel "
+"verschlüsselte Nachrichten können nicht mehr gelesen werden, außer es "
+"existiert eine Sicherung."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "
@@ -7861,8 +7917,8 @@ msgstr "Daten bei getakteten Verbindungen sparen"
 
 msgid "New mail still arrives. Nothing else is fetched ahead."
 msgstr ""
-"Der Empfang neuer Nachrichten bleibt aktiv. Ein Vorab-Abruf weiterer Daten "
-"findet nicht statt."
+"Der Empfang neuer Nachrichten bleibt aktiv. Eine Vorab-Übertragung weiterer "
+"Daten findet nicht statt."
 
 msgid "Notifications"
 msgstr "Benachrichtigungen"
@@ -8146,9 +8202,8 @@ msgstr "Gesamtzahl der Nachrichten anzeigen"
 msgid "Beside each folder's unread count."
 msgstr "Neben der Anzahl ungelesener Nachrichten jedes Ordners."
 
-#, fuzzy
 msgid "Show unread counts on Trash and Junk"
-msgstr "Dieses Konto (außer Papierkorb und Spam)"
+msgstr "Ungelesen-Zähler für Papierkorb und Spam anzeigen"
 
 msgid "Highlight only new unread mail"
 msgstr "Nur neue, ungelesene Nachrichten hervorheben"
@@ -8970,16 +9025,14 @@ msgid ""
 "This server does not store tags, so they are kept on this computer only."
 msgstr "Dieser Server speichert keine Tags, weshalb sie lokal abgelegt werden."
 
-#, fuzzy
 msgid "Could not tag messages: {e}"
-msgstr "Nachricht konnte nicht mit Tag versehen werden: {e}"
+msgstr "Nachrichten konnten nicht mit Tag versehen werden: {e}"
 
 msgid "Could not update message: {e}"
 msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
 
-#, fuzzy
 msgid "Could not update messages: {e}"
-msgstr "Nachricht konnte nicht aktualisiert werden: {e}"
+msgstr "Nachrichten konnten nicht aktualisiert werden: {e}"
 
 msgid "Could not change the star: {e}"
 msgstr "Markierung konnte nicht geändert werden: {e}"
@@ -9442,7 +9495,7 @@ msgid "Keep mail cached"
 msgstr "Offline-Speicherung für Nachrichten"
 
 msgid "Leaves out Trash, Junk and Drafts."
-msgstr "Ohne Papierkorb, Spam und Entwürfe"
+msgstr "Ohne »Papierkorb«, »Spam« und »Entwürfe«"
 
 msgid "Include attachments"
 msgstr "Anhänge einschließen"
@@ -9556,7 +9609,7 @@ msgid ""
 "blocks every address in it."
 msgstr ""
 "Eingehende E-Mails werden direkt in den Papierkorb verschoben. Eine Domain "
-"wie »example.com« blockiert jede Adresse darin."
+"wie »example.com« blockiert sämtliche E-Mail-Adressen dieser Domain."
 
 msgid "Address or domain"
 msgstr "Adresse oder Domäne"
@@ -9570,8 +9623,8 @@ msgid ""
 "\n"
 "Drag to reorder. The first nine are mapped to the 1–9 keys."
 msgstr ""
-"Tags werden als IMAP-Schlüsselwörter auf dem Mailserver gespeichert, sodass "
-"Thunderbird und andere Clients dieselben Tags anzeigen.\n"
+"Tags werden als IMAP-Schlüsselwörter auf dem Mailserver gespeichert, wodurch "
+"sie auch von Thunderbird und anderen Clients angezeigt werden.\n"
 "\n"
 "Tag zum Sortieren ziehen: Die ersten neun reagieren auf die Tasten 1–9."
 
@@ -9758,7 +9811,7 @@ msgid "Ask before switching to plain text"
 msgstr "Vor Wechsel zu reinem Text nachfragen"
 
 msgid "Only when formatting, images or links would be removed."
-msgstr "Nur bei Verlust von Formatierungen, Bildern oder Links."
+msgstr "Nur wenn Formatierungen, Bilder oder Links verloren gehen."
 
 msgid "Paste as plain text"
 msgstr "Als reinen Text einfügen"

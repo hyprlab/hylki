@@ -450,6 +450,9 @@ pub(crate) struct OutgoingMessage {
     /// Hylki (Autocrypt, gossip, WKD): (address, fingerprint in Hylki's own
     /// keyring), as the composer showed them. Read only to encrypt.
     pub(crate) peer_keys: Vec<(String, String)>,
+    /// The OpenPGP key chosen for this message in the composer (#759), by
+    /// fingerprint, over the account's own choice.
+    pub(crate) pgp_key: Option<String>,
 }
 
 /// The calendar half of an outgoing message (#223).

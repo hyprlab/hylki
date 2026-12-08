@@ -14,6 +14,9 @@
 //!   one and encrypted to the user is decrypted by gpg's `--unwrap`, which
 //!   keeps the signature for this module to check.
 //! - Mail to them is signed by gpg and encrypted here ([`encrypt`]).
+//! - The user's own keys of that kind live in Sequoia's key store
+//!   ([`keystore`]), which signs with them and decrypts mail sent to them
+//!   ([`decrypt`]). Their passwords are asked for through gpg-agent.
 
 use sequoia_openpgp as openpgp;
 
@@ -22,13 +25,37 @@ use openpgp::parse::Parse;
 use openpgp::serialize::SerializeInto;
 use openpgp::types::PublicKeyAlgorithm;
 
+mod decrypt;
 mod encrypt;
+mod keystore;
 mod store;
 mod verify;
 
-pub(super) use encrypt::{encrypt, export_minimal};
+pub(super) use decrypt::decrypt;
+pub(super) use encrypt::{encrypt, export_minimal, sign_detached};
 pub(super) use store::Store;
 pub(super) use verify::{read_signed, verify_cleartext, verify_detached};
+
+/// One of the user's own keys in Sequoia's key store, by the fingerprint
+/// of its primary key or a subkey.
+pub(super) fn own_cert(gpg: &crate::mail::pgp::Gpg, fpr: &str) -> Option<Cert> {
+    let cert = Store::of(gpg)?.find(fpr)?;
+    keystore::holds_secret(&keystore::held(gpg), &cert).then_some(cert)
+}
+
+/// Put the secret halves of a key gpg cannot hold into Sequoia's key store.
+pub(super) fn import_secret(gpg: &crate::mail::pgp::Gpg, cert: Cert) -> Result<bool, String> {
+    keystore::import(gpg, cert)
+}
+
+/// Take the secret halves of the user's key with this fingerprint out of
+/// Sequoia's key store.
+pub(super) fn delete_secret(gpg: &crate::mail::pgp::Gpg, fpr: &str) -> Result<(), String> {
+    match own_cert(gpg, fpr) {
+        Some(cert) => keystore::delete(gpg, &cert),
+        None => Ok(()),
+    }
+}
 
 /// Whether gpg cannot take `cert`: a v6 key, or one with a key that uses
 /// an algorithm only RFC 9580 defines.
@@ -170,5 +197,7 @@ pub(super) fn hex(fpr: &openpgp::Fingerprint) -> String {
     fpr.to_hex().to_ascii_uppercase()
 }
 
+#[cfg(test)]
+mod keystore_tests;
 #[cfg(test)]
 pub(super) mod tests;

@@ -84,6 +84,7 @@ pub(super) fn forward_outgoing(
         receipt_report: None,
         merged: false,
         peer_keys: Vec::new(),
+        pgp_key: None,
     }
 }
 

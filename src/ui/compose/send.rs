@@ -221,6 +221,7 @@ impl Compose {
             receipt_report: None,
             merged: false,
             peer_keys: self.peer_keys.clone(),
+            pgp_key: self.pgp_key_choice.clone(),
             send_at: self.send_at,
         }
     }
@@ -470,7 +471,10 @@ impl Compose {
         let fields = fields.map(str::to_string);
         let from = self.accounts.get(idx);
         let from_email = from.map(|a| a.email.clone()).unwrap_or_default();
-        let key = from.and_then(|a| a.pgp_key.clone());
+        let key = self
+            .pgp_key_choice
+            .clone()
+            .or_else(|| from.and_then(|a| a.pgp_key.clone()));
         let encrypt = self.encrypt;
         let mut checked = vec![
             from_email.clone(),

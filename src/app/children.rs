@@ -479,6 +479,7 @@ impl Children {
                 boot.rail_now,
                 false,
                 start,
+                super::uri_queue::opening_view(),
             ))
             .forward(sender.input_sender(), sidebar_output_msg);
         // The peek panel's rows: a second, always-expanded instance.
@@ -488,6 +489,7 @@ impl Children {
                 show_attachments,
                 false,
                 true,
+                None,
                 None,
             ))
             .forward(sender.input_sender(), sidebar_output_msg);

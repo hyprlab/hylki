@@ -345,11 +345,7 @@ fn fill_pgp_key_row(widgets: &AccountsWindowWidgets, chosen: Option<&str>) {
         let mut labels = vec![i18n("Automatic")];
         let mut fingerprints: Vec<String> = Vec::new();
         for k in &keys {
-            labels.push(format!(
-                "{} ({})",
-                k.primary_uid(),
-                crate::mail::pgp::key_display(&k.key_id)
-            ));
+            labels.push(k.choice_label());
             fingerprints.push(k.fingerprint.clone());
         }
         // A chosen key gpg did not list (it failed, or the key went) stays

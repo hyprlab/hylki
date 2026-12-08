@@ -144,6 +144,11 @@ impl AppModel {
                 self.show_calendar_view();
                 return;
             }
+            AppMsg::ImportCalendarFile(path) => {
+                self.show_calendar_view();
+                self.calendar_page.emit(CalendarInput::ImportFile(path));
+                return;
+            }
             AppMsg::ToggleDayPanel => {
                 if !self.show_calendar {
                     return;

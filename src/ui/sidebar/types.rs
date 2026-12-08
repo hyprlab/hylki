@@ -232,6 +232,10 @@ pub(crate) struct SidebarInit {
     pub(crate) show_calendar: bool,
     /// Where the first pick lands instead of All Inboxes (#256).
     pub(crate) start: Option<StartTarget>,
+    /// The view a launch asked for (`hylki --calendar`), lit from the
+    /// start: the first fill of the sidebar must not announce All Inboxes
+    /// over it (#767).
+    pub(crate) opening: Option<Sel>,
 }
 
 /// A view to open at launch (#256), by account address: an account's

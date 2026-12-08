@@ -26,12 +26,9 @@ pub(super) fn confirm_trust(
             &[("uid", signer)],
         )),
     );
-    let fpr_label = gtk::Label::new(Some(&key.trust_details()));
-    fpr_label.add_css_class("monospace");
-    fpr_label.set_wrap(true);
-    fpr_label.set_selectable(true);
-    fpr_label.set_justify(gtk::Justification::Center);
-    dialog.set_extra_child(Some(&fpr_label));
+    dialog.set_extra_child(Some(&crate::ui::pgp_fingerprint::compare_box(
+        key, &dialog, "trust",
+    )));
     dialog.add_response("cancel", &i18n("Cancel"));
     dialog.add_response("trust", &i18n("Trust"));
     dialog.set_response_appearance("trust", adw::ResponseAppearance::Suggested);
@@ -174,6 +171,19 @@ impl MessageView {
                 notes.set_max_width_chars(44);
                 notes.add_css_class("dim-label");
                 content.append(&notes);
+            }
+            // The signing key's whole fingerprint, to compare with the one
+            // its owner gives (#759).
+            if let crate::models::PgpSignature::Good { key_id, .. } = &pgp.signature {
+                if matches!(key_id.len(), 40 | 64) {
+                    let fpr = gtk::Label::new(None);
+                    fpr.set_markup(&crate::mail::pgp::fingerprint_markup(key_id, true));
+                    fpr.set_halign(gtk::Align::Start);
+                    fpr.set_xalign(0.0);
+                    fpr.set_selectable(true);
+                    fpr.add_css_class("monospace");
+                    content.append(&fpr);
+                }
             }
             // The way out of the two doubts, without a terminal (#133).
             let action = if pgp.key_missing() {

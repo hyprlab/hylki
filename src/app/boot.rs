@@ -188,6 +188,7 @@ pub(super) fn sidebar_init(
     collapsed: bool,
     mirror: bool,
     start: Option<StartTarget>,
+    opening: Option<crate::ui::sidebar::Sel>,
 ) -> SidebarInit {
     SidebarInit {
         collapsed,
@@ -209,6 +210,7 @@ pub(super) fn sidebar_init(
         show_attachments,
         show_calendar: config::load_privacy().show_calendar,
         start,
+        opening,
     }
 }
 

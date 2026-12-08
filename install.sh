@@ -34,6 +34,8 @@ echo "==> Installing desktop entry"
 install -d "$PREFIX/share/applications"
 msgfmt --desktop --template="$ROOT/data/$APP_ID.desktop" -d "$ROOT/po" \
     -o "$PREFIX/share/applications/$APP_ID.desktop"
+install -Dm644 "$ROOT/data/$APP_ID.Calendar.desktop" \
+    "$PREFIX/share/applications/$APP_ID.Calendar.desktop"
 
 echo "==> Installing translations"
 for po in "$ROOT"/po/*.po; do

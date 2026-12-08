@@ -1,10 +1,13 @@
-//! Encrypting to keys gpg cannot hold, and exporting them for Autocrypt.
+//! Signing with the user's own keys gpg cannot hold, encrypting to keys gpg
+//! cannot hold, and exporting them for Autocrypt.
 //!
-//! gpg still signs: the user's key and its passphrase stay with gpg and its
-//! agent. Its signed message goes inside the encryption whole, as the
-//! packets gpg would have put there itself. Sequoia picks the encryption
-//! format every recipient's key says it reads, so a message to a v6 key
-//! and the user's own v4 key is one gpg decrypts as well (the Sent copy).
+//! A key of the user's in gpg still signs there: its passphrase stays with
+//! gpg and its agent, and its signed message goes inside the encryption
+//! whole, as the packets gpg would have put there itself. One in Sequoia's
+//! key store signs through the store ([`keystore`]). Sequoia picks the
+//! encryption format every recipient's key says it reads, so a message to
+//! a v6 key and the user's own v4 key is one gpg decrypts as well (the Sent
+//! copy).
 
 use std::io::Write;
 
@@ -13,19 +16,64 @@ use sequoia_openpgp as openpgp;
 use openpgp::cert::prelude::*;
 use openpgp::parse::Parse;
 use openpgp::policy::StandardPolicy;
-use openpgp::serialize::stream::{Armorer, Encryptor, LiteralWriter, Message, Recipient};
+use openpgp::armor;
+use openpgp::serialize::stream::{Armorer, Encryptor, LiteralWriter, Message, Recipient, Signer};
 use openpgp::serialize::SerializeInto;
+use openpgp::types::HashAlgorithm;
 
+use super::keystore::{self, StoreKey};
 use super::store::Store;
-use super::{gpg_cannot_hold, names, stripped};
+use super::{gpg_cannot_hold, names, own_cert, stripped};
 use crate::i18n::{i18n, i18n_f};
 use crate::mail::pgp::outbound::Recipient as To;
 use crate::mail::pgp::{run, Gpg};
 
-/// `data` encrypted (and, with `local_user`, signed by gpg) to every
-/// recipient, armoured, when one of them has a key gpg cannot hold; `None`
-/// leaves the message to gpg. `hidden` recipients go in with their key ids
-/// zeroed, as gpg's `--hidden-recipient` writes them.
+/// The hash a signature from the key store is made with: one every v6 key
+/// takes (RFC 9580 wants at least 256 bits for Ed25519), named in
+/// PGP/MIME's `micalg`.
+const HASH: HashAlgorithm = HashAlgorithm::SHA512;
+
+/// A detached, armoured signature over `data` by `local_user`, with its
+/// `micalg`, when that key is in Sequoia's key store; `None` leaves it to gpg.
+pub(crate) fn sign_detached(
+    gpg: &Gpg,
+    data: &[u8],
+    local_user: &str,
+) -> Option<Result<(Vec<u8>, String), String>> {
+    let cert = own_cert(gpg, local_user)?;
+    Some((|| {
+        let key = keystore::signer(gpg, &cert)?;
+        let sign = || -> openpgp::Result<Vec<u8>> {
+            let mut sink = Vec::new();
+            let message = Message::new(&mut sink);
+            let message = Armorer::new(message).kind(armor::Kind::Signature).build()?;
+            let mut signer = Signer::new(message, key)?
+                .hash_algo(HASH)?
+                .detached()
+                .build()?;
+            signer.write_all(data)?;
+            signer.finalize()?;
+            Ok(sink)
+        };
+        sign()
+            .map(|s| (s, "pgp-sha512".to_string()))
+            .map_err(|e| e.to_string())
+    })())
+}
+
+/// Who signs inside the encryption.
+enum Signing {
+    None,
+    /// gpg's signed message, as it came.
+    Gpg(Vec<u8>),
+    /// A key from Sequoia's key store.
+    Store(Box<StoreKey>),
+}
+
+/// `data` encrypted (and, with `local_user`, signed) to every recipient,
+/// armoured, when one of them has a key gpg cannot hold or the signing key
+/// is one; `None` leaves the message to gpg. `hidden` recipients go in with
+/// their key ids zeroed, as gpg's `--hidden-recipient` writes them.
 pub(crate) fn encrypt(
     gpg: &Gpg,
     data: &[u8],
@@ -54,33 +102,35 @@ pub(crate) fn encrypt(
         To::Id(id) => store.as_ref().is_some_and(|s| s.find(id).is_some()),
         To::Key(bytes) => Cert::from_bytes(bytes).is_ok_and(|c| gpg_cannot_hold(&c)),
     });
-    if !needs_sequoia {
+    let own = local_user.and_then(|u| own_cert(gpg, u));
+    if !needs_sequoia && own.is_none() {
         return None;
     }
     Some((|| {
         let visible: Vec<Cert> = recipients.iter().map(resolve).collect::<Result<_, _>>()?;
         let hidden: Vec<Cert> = hidden.iter().map(resolve).collect::<Result<_, _>>()?;
-        let signed = match local_user {
-            Some(u) => {
+        let signing = match (local_user, &own) {
+            (_, Some(cert)) => Signing::Store(Box::new(keystore::signer(gpg, cert)?)),
+            (Some(u), None) => {
                 let out = run(gpg, &["--local-user", u, "--sign"], data, None);
                 if out.stdout.is_empty() {
                     return Err(out
                         .detail
                         .unwrap_or_else(|| i18n("gpg did not sign the message.")));
                 }
-                Some(out.stdout)
+                Signing::Gpg(out.stdout)
             }
-            None => None,
+            (None, None) => Signing::None,
         };
-        seal(data, signed.as_deref(), &visible, &hidden).map_err(|e| e.to_string())
+        seal(data, signing, &visible, &hidden).map_err(|e| e.to_string())
     })())
 }
 
-/// The encryption itself: `signed`, gpg's signed message, as it is, or
-/// `data` as a literal one.
+/// The encryption itself, around gpg's signed message as it is, or `data`
+/// as a literal message, signed by the key store's key when it signs.
 fn seal(
     data: &[u8],
-    signed: Option<&[u8]>,
+    signing: Signing,
     visible: &[Cert],
     hidden: &[Cert],
 ) -> openpgp::Result<Vec<u8>> {
@@ -116,12 +166,18 @@ fn seal(
     let message = Message::new(&mut sink);
     let message = Armorer::new(message).build()?;
     let mut message = Encryptor::for_recipients(message, recipients).build()?;
-    match signed {
-        Some(packets) => {
-            message.write_all(packets)?;
+    match signing {
+        Signing::Gpg(packets) => {
+            message.write_all(&packets)?;
             message.finalize()?;
         }
-        None => {
+        Signing::Store(key) => {
+            let message = Signer::new(message, *key)?.hash_algo(HASH)?.build()?;
+            let mut literal = LiteralWriter::new(message).build()?;
+            literal.write_all(data)?;
+            literal.finalize()?;
+        }
+        Signing::None => {
             let mut literal = LiteralWriter::new(message).build()?;
             literal.write_all(data)?;
             literal.finalize()?;

@@ -556,6 +556,7 @@ mod tests {
             receipt_report: None,
             merged: false,
             peer_keys: Vec::new(),
+            pgp_key: None,
         };
         let rich = unsent_prefill(
             crate::worker::OutgoingMessage {

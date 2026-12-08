@@ -846,7 +846,9 @@ msgstr[1] ""
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Tots els missatges que conté s'esborraran del servidor.\nAixò no es pot desfer."
+msgstr ""
+"Tots els missatges que conté s'esborraran del servidor.\n"
+"Això no es pot desfer."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Vols buidar la paperera de tots els comptes?"
@@ -857,7 +859,9 @@ msgstr "Vols buidar la brossa de tots els comptes?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Tots els missatges que contenen s'esborraran del servidor.\nAixò no es pot desfer."
+msgstr ""
+"Tots els missatges que contenen s'esborraran del servidor.\n"
+"Això no es pot desfer."
 
 #, fuzzy
 msgid "{count} message"
@@ -2463,6 +2467,9 @@ msgstr "De confiança"
 msgid "Your own key"
 msgstr "La teva pròpia clau"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "No s'ha trobat cap clau en aquest fitxer."
 
@@ -2513,11 +2520,47 @@ msgstr "Signat amb la clau {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importa la clau pública del remitent per verificar-ho."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "La clau del remitent s'ha importat del missatge."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "no hi ha cap clau OpenPGP per a {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "No hi ha text per traduir."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "No s'ha pogut contactar amb el servei: {e}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Contrasenya"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Cancel·lat"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} no ha respost: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4493,10 +4536,23 @@ msgstr "No s'ha pogut traduir: {why}"
 msgid "Calendar files"
 msgstr "Afegeix al calendari"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importa una signatura"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Vols donar-te de baixa de {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Vols suprimir «{name}»?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4513,20 +4569,6 @@ msgstr[1] ""
 
 msgid "Could not import: {e}"
 msgstr "No s'ha pogut importar: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Vols donar-te de baixa de {name}?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "Vols suprimir «{name}»?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5477,6 +5519,10 @@ msgid ""
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → OpenPGP. Send Anyway does not ask about these keys again."
 msgstr ""
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Claus OpenPGP"
 
 msgid "Send later"
 msgstr "Envia més tard"
@@ -7187,6 +7233,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barra d'estat ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "El fitxer no és un fitxer de text"
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 #, fuzzy
 msgid "Ask Again"
 msgstr "Torna-ho a provar"
@@ -7214,6 +7270,9 @@ msgstr "signa i xifra"
 
 msgid "signs only: no encryption subkey"
 msgstr "només signa: sense subclau de xifratge"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7369,6 +7428,16 @@ msgstr "Exporta la clau pública"
 
 msgid "Delete Your Key?"
 msgstr "Vols suprimir la teva clau?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} s'eliminarà, inclosa la meitat secreta. El correu xifrat per a ella no "
+"es podrà tornar a llegir mai, tret que tinguis una còpia de seguretat de la "
+"clau."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

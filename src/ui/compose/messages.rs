@@ -218,6 +218,15 @@ pub(crate) enum ComposeInput {
     /// Save to Drafts only if edited, then close (used when superseded / on nav).
     SaveDraftIfDirty,
     AccountChanged,
+    /// The From identity's OpenPGP keys, for the Send menu (#759):
+    /// (fingerprint, label), and the account's chosen one.
+    OwnKeys {
+        generation: u64,
+        keys: Vec<(String, String)>,
+        account_key: Option<String>,
+    },
+    /// A key was picked in the Send menu.
+    ChoosePgpKey(String),
     AttachFiles,
     /// Show a recipient row, with the field rows if a compact reply has
     /// them folded away, and put the cursor in it (#491).

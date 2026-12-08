@@ -2,6 +2,13 @@
 
 ## 2.1.0-beta.1 — 2026-12-06
 
+- **New: comparing fingerprints** (#759). The keys under Settings → OpenPGP
+  show their whole fingerprint instead of the key ID, the first and last
+  groups of four in bold, and the reader's OpenPGP details show the signing
+  key's. Both Trust dialogs have a field for the fingerprint the key's owner
+  gave: it says whether the two match, ignoring spaces, colons and case, and
+  Trust is unavailable while they differ.
+
 - **New: OpenPGP v6 keys** (#759). GnuPG does not read keys made to RFC 9580,
   so Hylki reads them with Sequoia and leaves every other key to GnuPG.
   Signatures made with a v6 key are checked in signed, clear-signed and
@@ -13,9 +20,38 @@
   not the default), and Trust on one is recorded in `checked-keys.toml` in
   Hylki's data folder. Found keys (Autocrypt, WKD, keyservers) go into a store
   beside Hylki's keyring of found keys, with the user ids for their address
-  only. The user's own keys stay in GnuPG. Building now needs libclang, for
-  Sequoia's OpenSSL bindings. See
+  only. The user's own v6 keys are used from Sequoia's key store, the soft
+  keys `sq` keeps in `~/.local/share/sequoia/keystore/softkeys`, through the
+  store's own backend: they are listed with the GnuPG keys, sign, decrypt
+  mail sent to them, and a v6 secret key imported in Hylki goes there. A
+  locked key's password is asked for with gpg-agent's `GET_PASSPHRASE`, so
+  it is the same pinentry and the agent caches it. When the From address has
+  more than one key of the user's, the Send menu lists them for the message.
+  Building now needs libclang, for Sequoia's OpenSSL bindings. See
   [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
+
+- **New: a wider sidebar** (#769, requested by scotthews). Dragging the
+  docked sidebar's right edge makes it wider, for long folder, calendar and
+  address book names; it goes no narrower than its usual width, and a double
+  click on the edge puts that back. The width is kept across restarts. The
+  sidebar that slides out over the list from the rail has the same width,
+  and in the phone layout the usual one. A widened sidebar folds to its rail
+  at a wider window, where it would squeeze the panes.
+
+- **Fix: window buttons on the left with the account rail** (#770). The
+  desktop's window buttons came before the sidebar header's column over the
+  rail, pushing Refresh and the column's line off the rail. They now sit
+  after the line, left of the title, and the floating sidebar of a narrow
+  window shows them in the same place. A click in its header within half a
+  second of resting on the sidebar button opening it goes nowhere: it was
+  meant for the button the panel slid over, and landed on Close.
+
+- **Fix: the full sidebar flashed when a window widened out of the phone
+  layout.** The first frame after the phone layout ended measured the panes
+  as the phone lays them out, so the sidebar docked beside them for a frame
+  before going back to its rail. The width is now measured once the panes
+  are laid out for the desktop, and the sidebar keeps its rail, floating out
+  over the panes, until there is room for it.
 
 - **Fix: list previews on iCloud.** A server that once rejected the preview
   items in a summary fetch was remembered as rejecting them for good, so its
@@ -87,8 +123,28 @@
   title a few letters a line. It now grows to fit its titles, up to a width
   where long ones wrap.
 
-- **Translations:** Brazilian Portuguese (PR #758 by Jeferson Araujo): the
-  dialogs for changing or deleting a repeating event.
+- **New: Hylki as the desktop's calendar application** (#767, requested by
+  frenchy82). A second, hidden launcher (`co.hyprlab.Hylki.Calendar.desktop`,
+  `hylki --calendar %U`) registers `text/calendar`, so GNOME Settings offers
+  Hylki under Default Apps → Calendar. The calendar in GNOME Shell's clock
+  menu then opens Hylki on its calendar: the Shell starts the calendar
+  application with no arguments, which the main launcher would answer with
+  the mail. An `.ics` file opened with Hylki, or any file that starts with
+  `BEGIN:VCALENDAR`, goes to the calendar's Import Events question instead
+  of a new message's attachments, waiting for the calendars to be listed when
+  it starts the app.
+
+- **Fix: `hylki --calendar` opened on the mail.** Started that way, or from
+  the launcher's Calendar or Attachments action, Hylki showed the view and
+  then went back to All Inboxes when the sidebar was first filled. The
+  sidebar now starts on the view asked for.
+
+- **Translations:** Brazilian Portuguese (PRs #758 and #768 by Jeferson
+  Araujo): the dialogs for changing or deleting a repeating event, and the
+  calendar's week and working-hours settings. Simplified Chinese (PR #764
+  by lancelee25, and PR #772 by Leo Huo for the OpenPGP prompts) complete,
+  all 2884 strings. German (PR #763 by Samuel Edlmeier) and Spanish (PR #766
+  by Miguel Angel Nieto) updated, with 2868 of 2884 translated.
 
 ## 2.0.0 — 2026-12-04
 

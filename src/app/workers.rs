@@ -864,7 +864,7 @@ impl AppModel {
             );
         }
         // The floating sidebar is the expanded one, the account rail and all.
-        let width = self.sidebar_width();
+        let width = self.peek_sidebar_width();
         widgets.peek_split.set_min_sidebar_width(width);
         widgets.peek_split.set_max_sidebar_width(width);
     }

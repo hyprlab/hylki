@@ -393,8 +393,10 @@ pub(crate) struct AppModel {
     /// pointer leaving it folds it away again.
     pub(super) peek_by_hover: bool,
     /// When the hover last floated the peek out: a click on the button as
-    /// the panel slides over it is the same wish, not a second one.
-    pub(super) peek_hover_at: Option<std::time::Instant>,
+    /// the panel slides over it is the same wish, not a second one. Shared
+    /// with the panel's header, which holds such a click off its own
+    /// buttons.
+    pub(super) peek_hover_at: std::rc::Rc<std::cell::Cell<Option<std::time::Instant>>>,
     pub(super) peek_refresh_spinner: gtk::Spinner,
     /// Preference: resting on the sidebar button opens the peek by itself.
     pub(super) sidebar_hover_expand: bool,
@@ -455,6 +457,9 @@ pub(crate) struct AppModel {
     pub(super) theme: String,
     /// Held so the in-flight collapse/expand width animation isn't dropped.
     pub(super) sidebar_anim: Option<adw::TimedAnimation>,
+    /// What the docked sidebar's dragged edge adds to its usual width, in
+    /// pixels (#769); shared with the edge and the window's floor.
+    pub(super) sidebar_extra: std::rc::Rc<std::cell::Cell<f64>>,
     pub(super) current: Option<Message>,
     /// Sender addresses allowed to auto-load remote content (lowercased).
     pub(super) allowed_senders: Vec<String>,

@@ -780,13 +780,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} ileti sunucudan silinecek.\nBu işlem geri alınamaz."
-msgstr[1] "{count} ileti sunucudan silinecek.\nBu işlem geri alınamaz."
+msgstr[0] ""
+"{count} ileti sunucudan silinecek.\n"
+"Bu işlem geri alınamaz."
+msgstr[1] ""
+"{count} ileti sunucudan silinecek.\n"
+"Bu işlem geri alınamaz."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "İçindeki tüm iletiler sunucudan silinecek.\nBu işlem geri alınamaz."
+msgstr ""
+"İçindeki tüm iletiler sunucudan silinecek.\n"
+"Bu işlem geri alınamaz."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Tüm Hesapların Çöp Kutuları Boşaltılsın mı?"
@@ -797,7 +803,9 @@ msgstr "Tüm Hesapların Gereksiz Klasörleri Boşaltılsın mı?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Bu klasörlerdeki tüm iletiler sunucudan silinecek.\nBu işlem geri alınamaz."
+msgstr ""
+"Bu klasörlerdeki tüm iletiler sunucudan silinecek.\n"
+"Bu işlem geri alınamaz."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2394,6 +2402,9 @@ msgstr "Güvenilir"
 msgid "Your own key"
 msgstr "Kendi Anahtarınız"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Bu dosyada anahtar bulunamadı."
 
@@ -2442,11 +2453,47 @@ msgstr "{id} anahtarıyla imzalandı."
 msgid "Import the sender’s public key to verify it."
 msgstr "Doğrulamak için gönderenin açık anahtarını içe aktarın."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "Gönderenin anahtarı iletiden alındı."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "{addr} için OpenPGP anahtarı yok"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Yükleme yapılacak bir klasör yok."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Dosya okunamadı: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Parola"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "İptal Edildi"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} yanıt vermedi: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4407,10 +4454,23 @@ msgstr "Çeviri yapılamadı: {why}"
 msgid "Calendar files"
 msgstr "Takvim"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Şuraya içe aktar"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "{name} aboneliğinden çıkılsın mı?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "“{name}” silinsin mi?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4426,20 +4486,6 @@ msgstr[1] ""
 
 msgid "Could not import: {e}"
 msgstr "İçe aktarılamadı: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "{name} aboneliğinden çıkılsın mı?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "“{name}” silinsin mi?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5399,6 +5445,10 @@ msgstr ""
 "için parmak izini sahibiyle karşılaştırın ve Ayarlar > OpenPGP bölümünden "
 "anahtara güvenin. Yine de Gönder seçeneğini kullanırsanız bu anahtarlar "
 "hakkında tekrar uyarı gösterilmez."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "OpenPGP anahtarları"
 
 msgid "Send later"
 msgstr "Daha Sonra Gönder"
@@ -7062,6 +7112,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Durum çubuğu ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "Dosya boş."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Tekrar Sor"
 
@@ -7085,6 +7145,9 @@ msgstr "İmzalar ve şifreler"
 
 msgid "signs only: no encryption subkey"
 msgstr "Yalnızca imzalar: şifreleme alt anahtarı yok"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7240,6 +7303,15 @@ msgstr "Genel Anahtarı Dışa Aktar"
 
 msgid "Delete Your Key?"
 msgstr "Anahtarınız silinsin mi?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} ve gizli anahtar bölümü silinecek. Anahtarın yedeğine sahip değilseniz "
+"bu anahtarla şifrelenmiş e-postalar bir daha okunamayacak."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

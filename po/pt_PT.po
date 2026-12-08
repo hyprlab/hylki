@@ -786,13 +786,19 @@ msgid ""
 msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
-msgstr[0] "{count} mensagem será apagada do servidor.\nEsta ação não pode ser anulada."
-msgstr[1] "{count} mensagens serão apagadas do servidor.\nEsta ação não pode ser anulada."
+msgstr[0] ""
+"{count} mensagem será apagada do servidor.\n"
+"Esta ação não pode ser anulada."
+msgstr[1] ""
+"{count} mensagens serão apagadas do servidor.\n"
+"Esta ação não pode ser anulada."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Todas as mensagens nela contidas serão apagadas do servidor.\nEsta ação não pode ser anulada."
+msgstr ""
+"Todas as mensagens nela contidas serão apagadas do servidor.\n"
+"Esta ação não pode ser anulada."
 
 msgid "Empty Trash in Every Account?"
 msgstr "Esvaziar o Lixo de todas as contas?"
@@ -803,7 +809,9 @@ msgstr "Esvaziar o Lixo eletrónico de todas as contas?"
 msgid ""
 "Every message in them will be erased from the server.\n"
 "This cannot be undone."
-msgstr "Todas as mensagens nessas pastas serão eliminadas do servidor.\nEsta ação não pode ser anulada."
+msgstr ""
+"Todas as mensagens nessas pastas serão eliminadas do servidor.\n"
+"Esta ação não pode ser anulada."
 
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -2405,6 +2413,9 @@ msgstr "Confiável"
 msgid "Your own key"
 msgstr "A sua própria chave"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
 msgid "No key was found in that file."
 msgstr "Não foi encontrada nenhuma chave nesse ficheiro."
 
@@ -2455,11 +2466,47 @@ msgstr "Assinada com a chave {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importe a chave pública do remetente para a verificar."
 
+#, fuzzy
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr "A chave do remetente foi obtida da mensagem."
+
 msgid "no OpenPGP key for {addr}"
 msgstr "não existe uma chave OpenPGP para {addr}"
 
 msgid "Key {id} cannot encrypt."
 msgstr ""
+
+#, fuzzy
+msgid "There is no home directory."
+msgstr "Não há uma pasta onde instalar."
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+#, fuzzy
+msgid "The key could not be unlocked: the password was wrong."
+msgstr "Não foi possível ler o ficheiro: {error}"
+
+#, fuzzy
+msgid "Password:"
+msgstr "Palavra-passe"
+
+#, fuzzy
+msgid "Cancelled."
+msgstr "Cancelada"
+
+#, fuzzy
+msgid "gpg-agent did not answer."
+msgstr "{name} não respondeu: {error}"
 
 #, fuzzy
 msgid "That key is not in your keyring."
@@ -4437,10 +4484,23 @@ msgstr "Não foi possível traduzir: {why}"
 msgid "Calendar files"
 msgstr "Calendário"
 
-#. Which calendar the events go to.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importar para"
+
+#, fuzzy
+msgid "Unsubscribe from {name}?"
+msgstr "Cancelar a subscrição de {name}?"
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+#, fuzzy
+msgid "Delete {name}?"
+msgstr "Eliminar “{name}”?"
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
 
 #, fuzzy
 msgid "Could not read the file: {e}"
@@ -4456,20 +4516,6 @@ msgstr[1] ""
 
 msgid "Could not import: {e}"
 msgstr "Não foi possível importar: {e}"
-
-#, fuzzy
-msgid "Unsubscribe from {name}?"
-msgstr "Cancelar a subscrição de {name}?"
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-#, fuzzy
-msgid "Delete {name}?"
-msgstr "Eliminar “{name}”?"
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
 
 #, fuzzy
 msgid "Previous Day"
@@ -5430,6 +5476,10 @@ msgstr ""
 "destinatário não. Para verificar uma chave, compare a impressão digital com "
 "o seu titular e marque-a como confiável em Definições → OpenPGP. Se escolher "
 "Enviar mesmo assim, não voltará a ver este aviso para estas chaves."
+
+#, fuzzy
+msgid "OpenPGP Key"
+msgstr "Chaves OpenPGP"
 
 msgid "Send later"
 msgstr "Enviar mais tarde"
@@ -7096,6 +7146,16 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barra de estado ({n})"
 
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+#, fuzzy
+msgid "The fingerprints match."
+msgstr "O ficheiro está vazio."
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Ask Again"
 msgstr "Voltar a perguntar"
 
@@ -7119,6 +7179,9 @@ msgstr "assina e encripta"
 
 msgid "signs only: no encryption subkey"
 msgstr "apenas assina: sem subchave de encriptação"
+
+msgid "in Sequoia’s key store"
+msgstr ""
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7273,6 +7336,16 @@ msgstr "Exportar chave pública"
 
 msgid "Delete Your Key?"
 msgstr "Eliminar a sua chave?"
+
+#, fuzzy
+msgid ""
+"{uid} will be removed from Sequoia’s key store, secret half included, so sq "
+"loses it too. Mail encrypted to it can never be read again, unless you have "
+"a backup of the key."
+msgstr ""
+"{uid} será removida, incluindo a parte secreta. O correio encriptado com "
+"esta chave nunca mais poderá ser lido, a menos que possua uma cópia de "
+"segurança da chave."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "

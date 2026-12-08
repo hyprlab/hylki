@@ -85,11 +85,14 @@ getrandom = "0.2"
 
 # OpenPGP v6 (RFC 9580, #759): GnuPG cannot read v6 keys, so Sequoia checks
 # their signatures, encrypts to them and keeps them in the shared certificate
-# store (pgp.cert.d). Secret keys stay with gpg and its agent. OpenSSL is
+# store (pgp.cert.d). The user's own v6 keys are read from Sequoia's key store
+# (the soft keys `sq key import` writes), never copied anywhere else. OpenSSL is
 # Sequoia's production backend and already linked; its bindings need libclang
 # at build time.
 sequoia-openpgp = { version = "2.5", default-features = false, features = ["crypto-openssl", "compression"] }
 openpgp-cert-d = "0.3"
+sequoia-keystore-backend = "0.7"
+sequoia-keystore-softkeys = "0.7"
 
 # Gravatar (opt-in): MD5 of the email + a simple blocking HTTPS fetch
 ureq = { version = "2", features = ["json"] }

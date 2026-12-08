@@ -28,7 +28,9 @@ pub(super) fn set_sidebar_header_compact(
     compact: bool,
     rail: bool,
 ) {
-    header.set_show_start_title_buttons(!compact);
+    // With the account rail the start controls are `rail_head`'s, after
+    // the column, not the header's, before it.
+    header.set_show_start_title_buttons(!compact && !rail);
     header.set_show_end_title_buttons(!compact);
     // The menu is always in exactly one of three spots — packed end
     // (expanded), the title slot (rail), or packed start (peek) — and
