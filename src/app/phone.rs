@@ -43,6 +43,9 @@ pub(crate) struct Phone {
     /// Set the moment the breakpoint applies, before its message is
     /// handled: the window's floor follows it from the next frame.
     pub(super) applied: Rc<Cell<bool>>,
+    /// `on`, for the floor's measure: the panes are laid out for the phone
+    /// until the model has handled the breakpoint.
+    pub(super) laid_out: Rc<Cell<bool>>,
     /// The phone layout's breakpoint, and the narrow window's that puts
     /// the sidebar on its rail.
     pub(super) breakpoint: adw::Breakpoint,
@@ -76,6 +79,7 @@ impl Phone {
             on: false,
             reading: false,
             applied: Rc::new(Cell::new(false)),
+            laid_out: Rc::new(Cell::new(false)),
             breakpoint,
             rail_breakpoint: OnceCell::new(),
             back,
@@ -179,6 +183,7 @@ impl AppModel {
             self.close_sidebar_peek();
         }
         self.phone.on = on;
+        self.phone.laid_out.set(on);
         self.attachment_drawer
             .emit(crate::ui::attachment_drawer::AttachmentDrawerInput::SetPhone(on));
         self.calendar_page

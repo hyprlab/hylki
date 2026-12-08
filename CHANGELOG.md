@@ -38,6 +38,13 @@
   second of resting on the sidebar button opening it goes nowhere: it was
   meant for the button the panel slid over, and landed on Close.
 
+- **Fix: the full sidebar flashed when a window widened out of the phone
+  layout.** The first frame after the phone layout ended measured the panes
+  as the phone lays them out, so the sidebar docked beside them for a frame
+  before going back to its rail. The width is now measured once the panes
+  are laid out for the desktop, and the sidebar keeps its rail, floating out
+  over the panes, until there is room for it.
+
 - **Fix: list previews on iCloud.** A server that once rejected the preview
   items in a summary fetch was remembered as rejecting them for good, so its
   rows showed a blank line where the text goes. The rejection now lasts a

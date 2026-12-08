@@ -94,6 +94,7 @@ fn follow_content_floor(
     root: &adw::ApplicationWindow,
     widgets: &AppModelWidgets,
     phone: std::rc::Rc<std::cell::Cell<bool>>,
+    laid_out: std::rc::Rc<std::cell::Cell<bool>>,
     breakpoint: adw::Breakpoint,
     rail_breakpoint: adw::Breakpoint,
     sender: &ComponentSender<AppModel>,
@@ -115,7 +116,10 @@ fn follow_content_floor(
         // that comes out wider still holds the window to its own floor
         // rather than be cut off at the edge.
         let mut width = PHONE_WIDTH;
-        let height = if phone.get() {
+        // The breakpoint lets go a frame before the model lays the panes
+        // out for the desktop: measured then, the phone's one pane set both
+        // floors low, and the full sidebar docked for a frame.
+        let height = if phone.get() || laid_out.get() {
             if stack.visible_child_name().as_deref() != Some("mail") {
                 width = width.max(stack.measure(gtk::Orientation::Horizontal, -1).0);
             }
@@ -234,6 +238,7 @@ impl AppModel {
             root,
             widgets,
             self.phone.applied.clone(),
+            self.phone.laid_out.clone(),
             phone,
             narrow,
             sender,
