@@ -2,6 +2,28 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.1.0-beta.2
+
+### New features:
+
+- Fingerprints to compare in the Trust dialogs - (#759)
+- Your own OpenPGP v6 keys from Sequoia's key store - (#759)
+- A sidebar edge to drag wider - (#769)
+- Hylki as GNOME's default calendar application - (#767)
+
+### Fixes:
+
+- left window buttons pushed off the account rail - (#770)
+- the full sidebar flashing when a window left the phone layout
+- `hylki --calendar` going back to the mail
+
+### Translations:
+
+- Simplified Chinese by @lancelee25 and @lanbinleo - (#764, #772)
+- German by @samuel-edlmeier - (#763)
+- Spanish by @miguelangelnieto - (#766)
+- Brazilian Portuguese by @jepharaujo - (#768)
+
 ## What's new in 2.1.0-beta.1
 
 ### New features:
