@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Fix: no password prompt for a locked key in the Flatpak** (#759). gpg,
+  gpgsm and gpg-connect-agent passed the sandbox's session bus address
+  (`/run/flatpak/bus`) on to the host's gpg-agent, so pinentry could not
+  reach the desktop, fell back to a terminal and failed with "Inappropriate
+  ioctl for device". Variables that name a path inside the sandbox are now
+  left out, and the agent uses its own.
+
 - **New: comparing fingerprints** (#759). The keys under Settings → OpenPGP
   show their whole fingerprint instead of the key ID, the first and last
   groups of four in bold, and the reader's OpenPGP details show the signing
