@@ -184,6 +184,10 @@ impl AppModel {
         }
         self.phone.on = on;
         self.phone.laid_out.set(on);
+        // The floating sidebar goes to its usual width on a phone and back
+        // to the docked one's after, before the window measures its floor
+        // by it again.
+        self.apply_peek_width();
         self.attachment_drawer
             .emit(crate::ui::attachment_drawer::AttachmentDrawerInput::SetPhone(on));
         self.calendar_page

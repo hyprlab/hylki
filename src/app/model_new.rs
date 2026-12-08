@@ -315,6 +315,9 @@ impl AppModel {
             sidebar_rail_head: super::account_rail::rail_head(),
             sidebar_collapsed: icon_only,
             sidebar_anim: None,
+            sidebar_extra: std::rc::Rc::new(std::cell::Cell::new(f64::from(
+                config::load_sidebar_extra_width(),
+            ))),
             auto_rail: false,
             rail_active: rail_now,
             sidebar_peek: false,

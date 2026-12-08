@@ -30,6 +30,14 @@
   Building now needs libclang, for Sequoia's OpenSSL bindings. See
   [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
 
+- **New: a wider sidebar** (#769, requested by scotthews). Dragging the
+  docked sidebar's right edge makes it wider, for long folder, calendar and
+  address book names; it goes no narrower than its usual width, and a double
+  click on the edge puts that back. The width is kept across restarts. The
+  sidebar that slides out over the list from the rail has the same width,
+  and in the phone layout the usual one. A widened sidebar folds to its rail
+  at a wider window, where it would squeeze the panes.
+
 - **Fix: window buttons on the left with the account rail** (#770). The
   desktop's window buttons came before the sidebar header's column over the
   rail, pushing Refresh and the column's line off the rail. They now sit

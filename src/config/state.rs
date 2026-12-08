@@ -81,6 +81,10 @@ pub(super) struct StateFile {
     /// Contacts view: the contact-list pane's width in px.
     #[serde(default = "default_contacts_pane_width")]
     contacts_pane_width: i32,
+    /// What the docked sidebar's dragged edge adds to its usual width, in
+    /// px (#769). 0 = never dragged.
+    #[serde(default)]
+    sidebar_extra_width: i32,
     /// The About window's height, remembering the user's vertical resize.
     /// (The settings window's is fixed since its two-pane layout, #141; an
     /// old `prefs_height` key in the file is ignored.)
@@ -652,6 +656,18 @@ pub(crate) fn load_split_reply_height() -> i32 {
 pub(crate) fn save_split_reply_height(height: i32) {
     update_state(|s| s.split_reply_height = height.clamp(220, 4000));
 }
+
+/// What the docked sidebar's dragged edge adds to its usual width.
+pub(crate) fn load_sidebar_extra_width() -> i32 {
+    load_state().sidebar_extra_width.clamp(0, SIDEBAR_EXTRA_MAX)
+}
+
+pub(crate) fn save_sidebar_extra_width(extra: i32) {
+    update_state(|s| s.sidebar_extra_width = extra.clamp(0, SIDEBAR_EXTRA_MAX));
+}
+
+/// A wider sidebar than any screen leaves room for is a broken file.
+const SIDEBAR_EXTRA_MAX: i32 = 4000;
 
 /// The About window's height: tall by default, remembering the user's own
 /// vertical resize across restarts.

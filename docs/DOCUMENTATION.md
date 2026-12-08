@@ -324,6 +324,14 @@ Layout → Classic Layout**, <kbd>Ctrl+Shift+L</kbd>, or **Settings → Sidebar 
 Classic layout** goes back to the sidebar from before it, with the accounts
 in the sidebar and no strip; it is off by default.
 
+Dragging the right edge of the sidebar beside the panes makes it wider, for
+long folder, calendar or address book names, in either layout. It goes no
+narrower than its usual width, and a double click on the edge puts that back;
+the width is kept across restarts. The sidebar that slides out over the panes
+from the rail has the same width, and in the phone layout the usual one; it
+has no edge to drag. A widened sidebar folds to its rail at a wider window,
+where it would leave the list and the reader less than their room.
+
 ### Favorites
 
 Right-click any folder in the sidebar and choose **Add to Favorites** to list

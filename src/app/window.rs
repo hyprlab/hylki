@@ -77,6 +77,16 @@ pub(super) fn exit_now(
 
 const MIN_HEIGHT: i32 = 360;
 
+/// The least the panes beside the docked sidebar take: the page on show's
+/// floor, or the mail's where that is wider (see `follow_content_floor`).
+pub(super) fn panes_floor(stack: &gtk::Stack) -> i32 {
+    let panes = stack.measure(gtk::Orientation::Horizontal, -1).0;
+    let mail = stack
+        .child_by_name("mail")
+        .map_or(0, |m| m.measure(gtk::Orientation::Horizontal, -1).0);
+    panes.max(mail)
+}
+
 /// Keep the phone layout's breakpoint at what is on show (#624, #728): the
 /// sidebar rail beside the panes at their floors. Narrower than that, the
 /// phone layout takes over, so the window itself goes down to a phone's
@@ -130,17 +140,15 @@ fn follow_content_floor(
             if floor.replace(wide) != wide {
                 breakpoint.set_condition(Some(&narrower_than(wide)));
             }
-            // The sidebar keeps one width (the floating one's), so without
-            // room for it beside the panes' floor it goes to its rail
-            // rather than squeeze them. The mail's floor counts whatever
-            // page is up: Calendar's and Contacts' are far narrower, and
-            // following them alone docked the full sidebar in a half-screen
-            // window the moment one opened, where the mail and the gallery
-            // keep the rail and float the sidebar over the page.
-            let mail = stack
-                .child_by_name("mail")
-                .map_or(0, |m| m.measure(gtk::Orientation::Horizontal, -1).0);
-            let expanded = peek.max_sidebar_width().ceil() as i32 + panes.max(mail);
+            // The sidebar keeps one width (the floating one's, which is the
+            // docked one's outside the phone layout, #769), so without room
+            // for it beside the panes' floor it goes to its rail rather
+            // than squeeze them. The mail's floor counts whatever page is
+            // up: Calendar's and Contacts' are far narrower, and following
+            // them alone docked the full sidebar in a half-screen window the
+            // moment one opened, where the mail and the gallery keep the
+            // rail and float the sidebar over the page.
+            let expanded = peek.max_sidebar_width().ceil() as i32 + panes_floor(&stack);
             if rail_floor.replace(expanded) != expanded {
                 rail_breakpoint.set_condition(Some(&narrower_than(expanded)));
             }

@@ -457,6 +457,9 @@ pub(crate) struct AppModel {
     pub(super) theme: String,
     /// Held so the in-flight collapse/expand width animation isn't dropped.
     pub(super) sidebar_anim: Option<adw::TimedAnimation>,
+    /// What the docked sidebar's dragged edge adds to its usual width, in
+    /// pixels (#769); shared with the edge and the window's floor.
+    pub(super) sidebar_extra: std::rc::Rc<std::cell::Cell<f64>>,
     pub(super) current: Option<Message>,
     /// Sender addresses allowed to auto-load remote content (lowercased).
     pub(super) allowed_senders: Vec<String>,

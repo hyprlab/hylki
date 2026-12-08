@@ -369,6 +369,7 @@ gallery_other = false
 gallery_folders = ["1	INBOX/Sub	1", "2	Work	0"]
 list_pane_width = 420
 contacts_pane_width = 380
+sidebar_extra_width = 120
 about_height = 500
 split_reply_height = 240
 wizard_completed = true

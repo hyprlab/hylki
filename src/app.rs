@@ -126,6 +126,7 @@ mod source;
 mod sidebar;
 mod sidebar_contents;
 mod sidebar_peek;
+mod sidebar_resize;
 mod smart;
 mod snooze;
 mod split_reply;
@@ -1021,6 +1022,7 @@ impl SimpleComponent for AppModel {
         crate::ui::context_menu::sheet_on_phone(&widgets.sidebar_menu);
         crate::ui::context_menu::sheet_choices(&root);
         model.init_hover_peek(&widgets, &sender);
+        model.init_sidebar_resize(&widgets);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());
         model.sidebar_header = Some(widgets.sidebar_header.clone());

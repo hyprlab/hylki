@@ -57,15 +57,13 @@ impl AppModel {
         self.account_rail
     }
 
-    /// The expanded sidebar's width, in pixels. It stays the same whatever
-    /// the window's width: below the width that leaves the panes their
-    /// room beside it, the sidebar goes to its rail instead (see
-    /// `follow_content_floor`). The split views measure in pixels because
+    /// The expanded sidebar's usual width, in pixels, and the least its
+    /// edge is dragged to (#769). The split views measure in pixels because
     /// the rail's strip is a fixed 64 of them: libadwaita's default unit
     /// follows the text size, and at a text scale under 1.0 squeezed the
     /// collapsed sidebar below the strip. The folders' share still follows
     /// the text; the rail takes its width on top of it.
-    pub(super) fn sidebar_width(&self) -> f64 {
+    pub(super) fn usual_sidebar_width(&self) -> f64 {
         let extra = if self.account_rail_now() {
             f64::from(crate::ui::sidebar::ACCOUNT_RAIL_WIDTH)
         } else {
@@ -74,18 +72,41 @@ impl AppModel {
         (SIDEBAR_WIDTH * text_factor()).round() + extra
     }
 
-    /// Size the docked sidebar, collapsed or not, and the floating one for
-    /// the rail.
-    pub(super) fn apply_sidebar_widths(&self) {
-        let width = self.sidebar_width();
+    /// The expanded sidebar's width: the usual one, plus what its edge was
+    /// dragged out by. It stays the same whatever the window's width: below
+    /// the width that leaves the panes their room beside it, the sidebar
+    /// goes to its rail instead (see `follow_content_floor`).
+    pub(super) fn sidebar_width(&self) -> f64 {
+        self.usual_sidebar_width() + self.sidebar_extra.get()
+    }
+
+    /// The floating sidebar's width: the docked one's, so pinning it open
+    /// moves nothing, but the usual one in the phone layout, where a wider
+    /// drawer would cover the page it opens over.
+    pub(super) fn peek_sidebar_width(&self) -> f64 {
+        if self.phone.on {
+            self.usual_sidebar_width()
+        } else {
+            self.sidebar_width()
+        }
+    }
+
+    /// Size the floating sidebar.
+    pub(super) fn apply_peek_width(&self) {
         if let Some(peek) = &self.peek_split {
+            let width = self.peek_sidebar_width();
             peek.set_min_sidebar_width(width);
             peek.set_max_sidebar_width(width);
         }
+    }
+
+    /// Size the docked sidebar, collapsed or not, and the floating one.
+    pub(super) fn apply_sidebar_widths(&self) {
+        self.apply_peek_width();
         let width = if self.docked_rail() {
             SIDEBAR_RAIL_WIDTH
         } else {
-            width
+            self.sidebar_width()
         };
         if let Some(split) = &self.sidebar_split {
             split.set_min_sidebar_width(width);
