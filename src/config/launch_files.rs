@@ -41,6 +41,27 @@ pub(crate) fn save_cache_encrypted(on: bool) {
     write_line_file(config_file("cache-encryption"), if on { "on" } else { "" });
 }
 
+/// Whether Hylki looks for a newer version of itself (Settings → System →
+/// Check for updates): on unless turned off. A line file of its own, since
+/// nothing else in the app reads it and an empty file means on.
+pub(crate) fn update_checks_on() -> bool {
+    read_line_file(config_file("update-checks")) != "off"
+}
+
+pub(crate) fn save_update_checks(on: bool) {
+    write_line_file(config_file("update-checks"), if on { "" } else { "off" });
+}
+
+/// The version "Skip This Version" was chosen for: no alert offers it
+/// again, though Check for Updates still does.
+pub(crate) fn skipped_update() -> String {
+    read_line_file(config_file("update-skipped"))
+}
+
+pub(crate) fn save_skipped_update(version: &str) {
+    write_line_file(config_file("update-skipped"), version);
+}
+
 fn renderer_path() -> Option<PathBuf> {
     config_file("renderer")
 }

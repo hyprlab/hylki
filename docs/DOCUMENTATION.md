@@ -3440,10 +3440,53 @@ subject and the recipients. The file is cut back to its newest half when
 it passes 512 KB. **Export log** includes its last 30 days, without
 subjects and with addresses shortened to their domain.
 
+### Updates
+
+The Flatpak, the AppImage and the RPM and DEB packages from
+hylki.hyprlab.co say when a newer version is out, in a dialog: **Update**,
+**Later** (asked again in a day) or **Skip This Version** (not asked again
+about that version; **Check for Updates…** still offers it). **Release
+Notes** opens the version's release page. A build from source, or a
+distribution's own package, never looks.
+
+- **Flatpak:** the Flatpak portal watches the installed app and looks at
+  the repository every 30 minutes. **Update** installs the newer build, and
+  **Restart Now** starts it. The first time, the desktop asks whether Hylki
+  may update itself; the answer is kept under the app's permissions in
+  GNOME Settings. When GNOME
+  Software has already installed it in the background, the dialog only
+  offers the restart. An update that needs a new permission cannot be
+  installed this way, and the dialog says to use Software or
+  `flatpak update` instead. The portal reports builds, not version numbers,
+  so the dialog names none.
+- **AppImage:** once a day, Hylki reads the header of its channel's
+  `.zsync` file, the same file AppImageUpdate reads, and compares the
+  newest AppImage's SHA-1 with its own. **Update** downloads the new
+  AppImage next to the old one as a hidden `.update` file, checks its length
+  and SHA-1, and renames it over the old file, which needs write access to
+  its folder. **Restart Now** starts it.
+- **RPM and DEB:** once a day, Hylki reads the package index of each
+  repository that dnf or apt has turned on (`/etc/yum.repos.d/hylki*.repo`,
+  `/etc/apt/sources.list.d/hylki*.sources`), so a beta repository that is
+  on counts too. Installing needs the administrator, so the dialog gives the
+  command to run (`sudo dnf upgrade --refresh hylki`, or
+  `sudo apt update && sudo apt install --only-upgrade hylki`) with
+  **Copy Command**. GNOME Software installs it as well.
+
+The burger menu shows **Check for Updates…** (except in the Flatpak,
+where the portal reports updates on its own), and **Update Available…**,
+**Updating…** or **Restart to Update…** while an update is pending.
+**Restart Now** stays unavailable while a message is being written.
+**Settings → System → Check for updates** turns the daily check and the
+alerts off; **Check for Updates…** still works. Stored as `update-checks`
+in `~/.config/hylki/`, and a skipped version as `update-skipped`.
+
 ## Privacy
 
 Hylki collects no telemetry and sends no analytics. Remote content in messages is
-blocked by default to defeat tracking pixels. Passwords and OAuth refresh tokens
+blocked by default to defeat tracking pixels. The only request Hylki makes
+of its own server is the daily update check (see [Updates](#updates)), which
+sends nothing but the request itself and can be turned off. Passwords and OAuth refresh tokens
 live in the system keyring (secret-service), never in plain files.
 
 **Where things live.** Settings are TOML files in `~/.config/hylki/`

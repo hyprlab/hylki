@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **New: update alerts.** The Flatpak, the AppImage and the RPM and DEB
+  packages show a dialog when a newer version is out, with Update, Later and
+  Skip This Version, and the burger menu has Check for Updates. The Flatpak
+  updates through the Flatpak portal's update monitor, and offers only the
+  restart when GNOME Software installed the update already. The AppImage
+  compares its SHA-1 with its channel's `.zsync` header, downloads the new
+  AppImage beside itself, checks it and renames it over itself. The packages
+  read the index of each enabled `hylki` dnf or apt repository and give the
+  command that installs the update. Restart Now goes through the restart
+  helper. Settings → System → Check for updates turns the daily check off.
+
 - **New: encrypting whenever every recipient has a key** (#759). An
   account's *OpenPGP* group has **Encrypt when every recipient has a key**:
   Encrypt turns on once each recipient has a key in the keyring, from

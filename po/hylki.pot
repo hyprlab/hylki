@@ -1947,6 +1947,80 @@ msgstr ""
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 
+msgid "Hylki {new} is available. You have {old}."
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Update Available"
+msgstr ""
+
+msgid "Skip This Version"
+msgstr ""
+
+msgid "Copy Command"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Updating Hylki"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hylki {new} is installed. Restart to use it."
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+msgid "Close the messages you are writing first."
+msgstr ""
+
+msgid "Restart to Update"
+msgstr ""
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+msgid "Version {version} is the newest."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid ""
+"Could not restart automatically. Quit and open Hylki again to use the new "
+"version."
+msgstr ""
+
+msgid "Update Available…"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+msgid "Could Not Check for Updates"
+msgstr ""
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+msgid "Could Not Update"
+msgstr ""
+
 msgid "No message with the ID {id} was found"
 msgstr ""
 
@@ -3106,9 +3180,6 @@ msgid "No New Tags"
 msgstr ""
 
 msgid "Every tag in your mailboxes is already set up here."
-msgstr ""
-
-msgid "OK"
 msgstr ""
 
 msgid "Tags Found"
@@ -9284,6 +9355,12 @@ msgstr ""
 msgid "Shows a console in the status bar."
 msgstr ""
 
+msgid "Check for updates"
+msgstr ""
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""
 
@@ -9341,9 +9418,6 @@ msgid "Links"
 msgstr ""
 
 msgid "Open links in"
-msgstr ""
-
-msgid "Update"
 msgstr ""
 
 msgid "Install"

@@ -170,6 +170,7 @@ impl AppModel {
             next_compose_id: 1,
             menu,
             help_menu,
+            updates: Default::default(),
             status_bar_shown: false,
             undo_menu: model_undo_menu.clone(),
             accounts: Vec::new(),

@@ -2106,6 +2106,92 @@ msgstr "Von {name} abgemeldet."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Die Abmeldeseite der Liste wird im Browser geöffnet."
 
+msgid "Hylki {new} is available. You have {old}."
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Keine Vorschau verfügbar"
+
+msgid "Skip This Version"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Command"
+msgstr "Code kopieren"
+
+msgid "Update"
+msgstr "Aktualisieren"
+
+#, fuzzy
+msgid "Updating Hylki"
+msgstr "Neustart von Hylki"
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hylki {new} is installed. Restart to use it."
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+#, fuzzy
+msgid "Close the messages you are writing first."
+msgstr "Geschriebene Nachricht senden"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Jetzt neu starten"
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+#, fuzzy
+msgid "Version {version} is the newest."
+msgstr "Version {version}, auf diesem Gerät."
+
+msgid "OK"
+msgstr "OK"
+
+#, fuzzy
+msgid ""
+"Could not restart automatically. Quit and open Hylki again to use the new "
+"version."
+msgstr ""
+"Automatischer Neustart fehlgeschlagen. Hylki beenden und erneut öffnen, um "
+"den Symbolwechsel abzuschließen."
+
+msgid "Update Available…"
+msgstr ""
+
+#, fuzzy
+msgid "Updating…"
+msgstr "Wird hochgeladen…"
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Check for Updates"
+msgstr "Passwort konnte nicht gespeichert werden"
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Update"
+msgstr "{name} konnte nicht hochgeladen werden"
+
 msgid "No message with the ID {id} was found"
 msgstr "Keine Nachricht mit der ID {id} wurde gefunden"
 
@@ -3386,9 +3472,6 @@ msgid "Every tag in your mailboxes is already set up here."
 msgstr ""
 "In den Postfächern wurden keine Tags gefunden, die hier nicht bereits "
 "eingerichtet sind."
-
-msgid "OK"
-msgstr "OK"
 
 msgid "Tags Found"
 msgstr "Tags gefunden"
@@ -10139,6 +10222,13 @@ msgstr "Konsolenmodus"
 msgid "Shows a console in the status bar."
 msgstr "Konsole in der Statusleiste anzeigen."
 
+#, fuzzy
+msgid "Check for updates"
+msgstr "Auf neue Nachrichten prüfen"
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""
 "Für Problemberichte. Zum Schutz der Privatsphäre werden Adressen auf den "
@@ -10202,9 +10292,6 @@ msgstr "Links"
 
 msgid "Open links in"
 msgstr "Links öffnen mit"
-
-msgid "Update"
-msgstr "Aktualisieren"
 
 msgid "Install"
 msgstr "Installieren"

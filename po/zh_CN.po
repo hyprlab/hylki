@@ -1941,6 +1941,90 @@ msgstr "已退订 {name}。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "邮件列表的退订页面已在你的浏览器中打开。"
 
+msgid "Hylki {new} is available. You have {old}."
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "无可用预览"
+
+msgid "Skip This Version"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Command"
+msgstr "复制验证码"
+
+msgid "Update"
+msgstr "更新"
+
+#, fuzzy
+msgid "Updating Hylki"
+msgstr "正在重启 Hylki"
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hylki {new} is installed. Restart to use it."
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+#, fuzzy
+msgid "Close the messages you are writing first."
+msgstr "发送正在撰写的邮件"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "立即重启"
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+#, fuzzy
+msgid "Version {version} is the newest."
+msgstr "版本 {version}，位于此计算机上。"
+
+msgid "OK"
+msgstr "确定"
+
+#, fuzzy
+msgid ""
+"Could not restart automatically. Quit and open Hylki again to use the new "
+"version."
+msgstr "无法自动重启 — 请退出并重新打开 Hylki 以完成图标切换。"
+
+msgid "Update Available…"
+msgstr ""
+
+#, fuzzy
+msgid "Updating…"
+msgstr "正在上传…"
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Check for Updates"
+msgstr "无法保存你的密码"
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Update"
+msgstr "无法上传 {name}"
+
 msgid "No message with the ID {id} was found"
 msgstr "未找到 ID 为 {id} 的邮件"
 
@@ -3117,9 +3201,6 @@ msgstr "没有新标签"
 
 msgid "Every tag in your mailboxes is already set up here."
 msgstr "你邮箱中的每个标签都已在此设置。"
-
-msgid "OK"
-msgstr "确定"
 
 msgid "Tags Found"
 msgstr "找到标签"
@@ -9380,6 +9461,13 @@ msgstr "控制台模式"
 msgid "Shows a console in the status bar."
 msgstr "在状态栏中显示控制台。"
 
+#, fuzzy
+msgid "Check for updates"
+msgstr "检查新邮件"
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr "用于错误报告。为保护隐私，地址会被截断为域名。"
 
@@ -9440,9 +9528,6 @@ msgstr "链接"
 
 msgid "Open links in"
 msgstr "打开链接的方式"
-
-msgid "Update"
-msgstr "更新"
 
 msgid "Install"
 msgstr "安装"

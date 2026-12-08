@@ -146,6 +146,7 @@ mod unified;
 mod unified_starred;
 mod view_counts;
 mod unsubscribe;
+mod updates;
 mod uri_queue;
 mod view_flags;
 mod window;
@@ -1070,6 +1071,7 @@ impl SimpleComponent for AppModel {
         model.install_drop_targets(&root, &widgets, &sender);
 
         model.start_outbox_clocks(&sender);
+        model.start_update_checks(&sender);
         ComponentParts { model, widgets }
     }
 

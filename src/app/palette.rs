@@ -619,6 +619,9 @@ impl AppModel {
             Some(i18n("Keyboard Shortcuts").as_str()),
             Some("win.shortcuts"),
         );
+        if let Some(label) = self.update_menu_label() {
+            self.help_menu.append(Some(label.as_str()), Some("win.updates"));
+        }
         self.help_menu.append(
             Some(format!("{} {}", i18n("About"), crate::APP_NAME).as_str()),
             Some("win.about"),
