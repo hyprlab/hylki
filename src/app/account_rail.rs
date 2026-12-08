@@ -15,7 +15,10 @@ pub(super) const SIDEBAR_WIDTH: f64 = 256.0;
 
 /// The header's column over the account rail (see
 /// `set_sidebar_header_compact`): a rail-wide box for Refresh, then the
-/// rail's dividing line.
+/// rail's dividing line, then the window's controls when the desktop puts
+/// them on the left. The header's own would come first and push the column
+/// off the rail (#770); here they sit left of the title, as they do without
+/// the rail.
 pub(super) fn rail_head() -> gtk::Box {
     let head = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     head.add_css_class("account-rail-head");
@@ -26,6 +29,16 @@ pub(super) fn rail_head() -> gtk::Box {
     let line = gtk::Separator::new(gtk::Orientation::Vertical);
     line.add_css_class("account-rail-sep");
     head.append(&line);
+    let controls = gtk::WindowControls::new(gtk::PackType::Start);
+    controls.set_valign(gtk::Align::Center);
+    // The header box's spacing, which the line would otherwise touch.
+    controls.set_margin_start(6);
+    controls
+        .bind_property("empty", &controls, "visible")
+        .invert_boolean()
+        .sync_create()
+        .build();
+    head.append(&controls);
     head
 }
 

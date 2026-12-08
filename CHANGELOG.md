@@ -30,6 +30,12 @@
   Building now needs libclang, for Sequoia's OpenSSL bindings. See
   [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
 
+- **Fix: window buttons on the left with the account rail** (#770). The
+  desktop's window buttons came before the sidebar header's column over the
+  rail, pushing Refresh and the column's line off the rail. They now sit
+  after the line, left of the title, and the floating sidebar of a narrow
+  window shows them in the same place.
+
 - **Fix: list previews on iCloud.** A server that once rejected the preview
   items in a summary fetch was remembered as rejecting them for good, so its
   rows showed a blank line where the text goes. The rejection now lasts a

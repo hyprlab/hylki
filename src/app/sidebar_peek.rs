@@ -94,7 +94,8 @@ impl AppModel {
 
     /// The peek panel's header, which never folds to the rail: Refresh at
     /// the start, or with the account rail centred in a column over the
-    /// strip whose line meets the strip's, as in the docked header.
+    /// strip whose line meets the strip's, as in the docked header. Left-hand
+    /// window controls sit before the title, as there.
     pub(super) fn arrange_peek_header(&self) {
         let Some((header, refresh)) = self.peek_header.as_ref() else {
             return;
@@ -104,6 +105,11 @@ impl AppModel {
             return;
         };
         let rail = self.account_rail_now();
+        // The window's controls, when the desktop puts them on the left:
+        // with the rail they are `head`'s, after its column, as in the
+        // docked header. Narrow, where the docked sidebar is the bare rail,
+        // this panel is the only place they show.
+        header.set_show_start_title_buttons(!rail);
         if refresh.parent().as_ref() == Some(column.upcast_ref()) {
             if rail {
                 return;

@@ -246,7 +246,7 @@ impl SimpleComponent for AppModel {
                         #[name = "peek_header"]
                         add_top_bar = &adw::HeaderBar {
                             add_css_class: "flat",
-                            set_show_start_title_buttons: false,
+                            // Start buttons: see `arrange_peek_header`.
                             set_show_end_title_buttons: false,
                             set_title_widget: Some(&model.peek_title),
                             // Moved over the strip with the account rail
