@@ -9607,6 +9607,10 @@ msgstr ""
 msgid "Sign messages by default"
 msgstr "Υπογραφή μηνυμάτων από προεπιλογή"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Κρυπτογράφηση με OpenPGP για το κλειδί κάθε παραλήπτη"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Απόκρυψη του θέματος κρυπτογραφημένων μηνυμάτων"
 

@@ -61,6 +61,8 @@ pub(crate) struct ComposeAccount {
     /// The account's Autocrypt preference is `mutual` (and Autocrypt is
     /// on): encryption turns on by itself when every recipient agrees.
     pub(crate) autocrypt_mutual: bool,
+    /// Encrypt turns on by itself when every recipient has a key (#759).
+    pub(crate) encrypt_with_keys: bool,
     /// Set for a send-as alias (#34): the full From to put on the wire
     /// ("Name <alias@host>"). `None` sends as the account itself.
     pub(crate) alias_from: Option<String>,

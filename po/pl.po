@@ -9931,6 +9931,10 @@ msgid "Sign messages by default"
 msgstr "Domyślne podpisywanie wiadomości"
 
 #, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Zaszyfruj za pomocą OpenPGP kluczami wszystkich odbiorców"
+
+#, fuzzy
 msgid "Hide the subject of encrypted mail"
 msgstr "Ukrywanie tematu"
 

@@ -9254,6 +9254,10 @@ msgstr "La fonction « Automatique » utilise la clé dont l’adresse correspon
 msgid "Sign messages by default"
 msgstr "Signer les messages par défaut"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Chiffrer avec OpenPGP en utilisant la clé de chaque destinataire"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Masquer l’objet des e-mails chiffrés"
 

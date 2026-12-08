@@ -1,14 +1,17 @@
 //! The OpenPGP key a message is signed with (#759): when the From address
 //! has more than one key of the user's (a gpg key and a v6 key in Sequoia's
-//! key store, say), the Send menu lists them. The account's choice in
+//! key store, say), turning on Sign or Encrypt lists them under the button,
+//! and a right click on either lists them again. The account's choice in
 //! Settings is the one ticked to start with.
 
 use adw::prelude::*;
 use relm4::prelude::*;
 
+use super::host::pgp_tooltip;
 use super::messages::ComposeInput;
 use super::{Compose, ComposeWidgets};
 use crate::i18n::i18n;
+use crate::ui::context_menu::{hold_for_menu, show_context_menu_with_header, MenuEntry};
 
 impl Compose {
     /// List the From identity's keys off the main thread (gpg can keep a
@@ -21,7 +24,7 @@ impl Compose {
     ) {
         self.pgp_keys_generation += 1;
         self.pgp_key_choice = None;
-        self.pgp_key_menu.set_visible(false);
+        self.own_keys.clear();
         let idx = widgets.from_row.selected() as usize;
         let Some(account) = self.accounts.get(idx) else {
             return;
@@ -54,62 +57,110 @@ impl Compose {
         });
     }
 
-    /// Handles [`ComposeInput::OwnKeys`]: the Send menu's list, shown only
-    /// when there is a choice to make.
+    /// Handles [`ComposeInput::OwnKeys`]. With a choice to make, the
+    /// ticked key is set for the message from the start, so what is sent
+    /// is what the list shows.
     pub(super) fn on_own_keys(
         &mut self,
         generation: u64,
         keys: Vec<(String, String)>,
         account_key: Option<String>,
-        sender: &ComponentSender<Self>,
     ) {
         if generation != self.pgp_keys_generation {
             return;
         }
-        let menu = &self.pgp_key_menu;
-        while let Some(child) = menu.first_child() {
-            menu.remove(&child);
-        }
-        menu.set_visible(keys.len() > 1);
         if keys.len() < 2 {
+            self.own_keys.clear();
             return;
         }
         let ticked = account_key
             .filter(|a| keys.iter().any(|(f, _)| f.eq_ignore_ascii_case(a)))
             .unwrap_or_else(|| keys[0].0.clone());
-        menu.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let heading = gtk::Label::new(Some(&i18n("OpenPGP Key")));
-        heading.set_xalign(0.0);
-        heading.add_css_class("dim-label");
-        heading.add_css_class("caption-heading");
-        heading.add_css_class("context-menu-item");
-        menu.append(&heading);
-        let mut first: Option<gtk::CheckButton> = None;
-        for (fingerprint, label) in keys {
-            let radio = gtk::CheckButton::with_label(&label);
-            radio.add_css_class("context-menu-item");
-            radio.set_group(first.as_ref());
-            radio.set_active(fingerprint.eq_ignore_ascii_case(&ticked));
-            let input = sender.input_sender().clone();
-            radio.connect_toggled(move |b| {
-                if b.is_active() {
-                    input.emit(ComposeInput::ChoosePgpKey(fingerprint.clone()));
-                }
-            });
-            menu.append(&radio);
-            first.get_or_insert(radio);
-        }
+        self.pgp_key_choice = Some(ticked);
+        self.own_keys = keys;
     }
 
     /// Handles [`ComposeInput::ChoosePgpKey`].
     pub(super) fn on_choose_pgp_key(&mut self, fingerprint: String) {
         self.pgp_key_choice = Some(fingerprint);
     }
+
+    /// The list of keys, under the Sign or Encrypt button, or under the
+    /// actions button that stands in for both in a narrow pane. Nothing
+    /// when there is only one key.
+    pub(super) fn show_key_menu(
+        &self,
+        encrypt: bool,
+        widgets: &ComposeWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
+        if self.own_keys.len() < 2 {
+            return;
+        }
+        let anchor: gtk::Widget = if self.narrow {
+            widgets.overflow_btn.clone().upcast()
+        } else if encrypt {
+            widgets.encrypt_btn.clone().upcast()
+        } else {
+            widgets.sign_btn.clone().upcast()
+        };
+        let entries = self
+            .own_keys
+            .iter()
+            .map(|(fingerprint, label)| {
+                let input = sender.input_sender().clone();
+                let fpr = fingerprint.clone();
+                MenuEntry::new(label.clone(), move || {
+                    input.emit(ComposeInput::ChoosePgpKey(fpr.clone()))
+                })
+                .icon("security-high-symbolic")
+                .selected(
+                    self.pgp_key_choice
+                        .as_deref()
+                        .is_some_and(|c| c.eq_ignore_ascii_case(fingerprint)),
+                )
+            })
+            .collect();
+        show_context_menu_with_header(
+            &anchor,
+            (anchor.width() / 2) as f64,
+            anchor.height() as f64,
+            Some(&i18n("OpenPGP Key")),
+            vec![entries],
+        );
+    }
+
+    /// A Sign or Encrypt button's tooltip: what it does, whether it is on,
+    /// and, when there is a choice, the key.
+    pub(super) fn pgp_button_tooltip(&self, action: &str, on: bool) -> String {
+        let base = pgp_tooltip(action, on);
+        let label = self.pgp_key_choice.as_deref().and_then(|c| {
+            self.own_keys
+                .iter()
+                .find(|(f, _)| f.eq_ignore_ascii_case(c))
+                .map(|(_, l)| l)
+        });
+        match label {
+            Some(label) => format!("{base}\n{label}"),
+            None => base,
+        }
+    }
 }
 
-/// The Send menu's place for the list, empty and hidden until there is one.
-pub(super) fn key_menu() -> gtk::Box {
-    let menu = gtk::Box::new(gtk::Orientation::Vertical, 2);
-    menu.set_visible(false);
-    menu
+/// A right click, or a held touch, on Sign or Encrypt lists the keys, to
+/// change the key while the button stays on.
+pub(super) fn key_menu_on_right_click(widgets: &ComposeWidgets, sender: &ComponentSender<Compose>) {
+    for (button, encrypt) in [
+        (widgets.sign_btn.clone(), false),
+        (widgets.encrypt_btn.clone(), true),
+    ] {
+        let click = gtk::GestureClick::builder().button(3).build();
+        let input = sender.input_sender().clone();
+        click.connect_pressed(move |g, _, _, _| {
+            g.set_state(gtk::EventSequenceState::Claimed);
+            input.emit(ComposeInput::PgpKeyMenu { encrypt });
+        });
+        hold_for_menu(&button, &click);
+        button.add_controller(click);
+    }
 }

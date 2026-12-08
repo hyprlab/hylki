@@ -9462,6 +9462,10 @@ msgstr "Automatisch gebruikt de sleutel waarvan het adres overeenkomt."
 msgid "Sign messages by default"
 msgstr "Standaard berichten ondertekenen"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Versleutel met OpenPGP naar de sleutel van elke ontvanger"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Verberg het onderwerp van gecodeerde e-mail"
 

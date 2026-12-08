@@ -9802,6 +9802,10 @@ msgid "Sign messages by default"
 msgstr "Üzenetek aláírása alapértelmezetten"
 
 #, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Titkosítás OpenPGP-vel minden címzett kulcsára"
+
+#, fuzzy
 msgid "Hide the subject of encrypted mail"
 msgstr "A tárgy elrejtése"
 

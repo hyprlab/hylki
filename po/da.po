@@ -9086,6 +9086,10 @@ msgstr "Automatisk bruger nøglen med den matchende adresse."
 msgid "Sign messages by default"
 msgstr "Signér meddelelser som standard"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Krypter med alle modtageres OpenPGP-nøgler"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Skjul emnet i krypteret mail"
 

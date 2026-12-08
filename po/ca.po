@@ -9607,6 +9607,10 @@ msgstr "Automàtic utilitza la clau l'adreça de la qual coincideix."
 msgid "Sign messages by default"
 msgstr "Signa els missatges per defecte"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Xifra amb OpenPGP amb la clau de cada destinatari"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Amaga l'assumpte del correu xifrat"
 

@@ -9436,6 +9436,10 @@ msgstr "Otomatik, adresi eşleşen anahtarı kullanır."
 msgid "Sign messages by default"
 msgstr "İletileri varsayılan olarak imzala"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Her alıcının anahtarını kullanarak OpenPGP ile şifrele"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Şifreli postaların konusunu gizle"
 

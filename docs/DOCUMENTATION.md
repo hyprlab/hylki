@@ -2226,7 +2226,17 @@ under the same *OpenPGP* group. New messages, replies and forwards from that
 account then open with Sign on, and a reopened draft does too. Changing From
 in the composer moves Sign to the new account's setting until you press Sign
 yourself; after that the composer leaves it as you set it. Stored on the
-account as `sign_by_default = true` in `accounts.toml`.
+account as `sign_by_default = true` in `accounts.toml`. When the address has
+more than one key, the one signed with is the account's *Key*.
+
+To encrypt whenever you can, turn on **Encrypt when every recipient has a
+key** in the same group. Once every recipient has a key, in your keyring or
+found through Autocrypt, WKD or keys.openpgp.org, the composer turns Encrypt
+on, and Sign with it; adding a recipient without one turns Encrypt off
+again, and Sign too if it came on with it.
+A key passed on in someone else's mail, or one their recent mail no longer
+carries, does not count. Pressing Encrypt yourself ends this for the
+message. Stored as `encrypt_with_keys = true`.
 
 **Autocrypt, found keys and encrypted drafts**
 
@@ -2308,9 +2318,11 @@ Hylki does not create v6 keys: make one with `sq key generate`. GnuPG and the
 programs that use it still do not see v6 keys.
 
 When an address has more than one key of yours, for instance a GnuPG key and
-a v6 key, the menu beside **Send** lists them under *OpenPGP Key*. The one
-ticked is the account's choice; picking another signs this message with it
-and encrypts its Sent copy to it.
+a v6 key, turning on **Sign** or **Encrypt** in the composer lists them under
+the button, as *OpenPGP Key*. The one marked is the account's choice; picking
+another signs this message with it and encrypts its Sent copy to it. To
+change the key while Sign or Encrypt is on, right-click either button, or
+hold it on a touchscreen. The button's tooltip names the key in use.
 
 **Reading the result**
 

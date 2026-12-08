@@ -4811,7 +4811,9 @@ msgid "Working Hours"
 msgstr "Horário de trabalho"
 
 msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr "O período fora do horário de trabalho fica sombreado. As visualizações Dia e Semana abrem com a rolagem no início do expediente."
+msgstr ""
+"O período fora do horário de trabalho fica sombreado. As visualizações Dia e "
+"Semana abrem com a rolagem no início do expediente."
 
 #, fuzzy
 msgid "New Events"
@@ -9478,6 +9480,10 @@ msgstr "A opção Automático usa a chave cujo endereço corresponde."
 
 msgid "Sign messages by default"
 msgstr "Assinar mensagens por padrão"
+
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Criptografar com a chave OpenPGP de cada destinatário"
 
 msgid "Hide the subject of encrypted mail"
 msgstr "Ocultar o assunto das mensagens criptografadas"

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **New: encrypting whenever every recipient has a key** (#759). An
+  account's *OpenPGP* group has **Encrypt when every recipient has a key**:
+  Encrypt turns on once each recipient has a key in the keyring, from
+  Autocrypt, WKD or keys.openpgp.org, and off again when a recipient without
+  one is added, unless Encrypt was pressed by hand. Stored as
+  `encrypt_with_keys = true` in `accounts.toml`.
+
 - **Fix: no password prompt for a locked key in the Flatpak** (#759). gpg,
   gpgsm and gpg-connect-agent passed the sandbox's session bus address
   (`/run/flatpak/bus`) on to the host's gpg-agent, so pinentry could not
@@ -33,7 +40,8 @@
   mail sent to them, and a v6 secret key imported in Hylki goes there. A
   locked key's password is asked for with gpg-agent's `GET_PASSPHRASE`, so
   it is the same pinentry and the agent caches it. When the From address has
-  more than one key of the user's, the Send menu lists them for the message.
+  more than one key of the user's, turning on Sign or Encrypt lists them
+  under the button, and a right click on either lists them again.
   Building now needs libclang, for Sequoia's OpenSSL bindings. See
   [OpenPGP v6 keys](docs/DOCUMENTATION.md#openpgp-encrypted-and-signed-mail).
 

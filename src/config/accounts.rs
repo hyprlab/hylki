@@ -394,6 +394,10 @@ pub(crate) struct AccountConfig {
     /// say the same is encrypted by default.
     #[serde(default, skip_serializing_if = "is_false")]
     pub(crate) autocrypt_mutual: bool,
+    /// New mail from this account is encrypted whenever every recipient
+    /// has an OpenPGP key (#759), whatever they say they prefer.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) encrypt_with_keys: bool,
     /// The composer's recipient suggestions also search the organization's
     /// directory through Microsoft Graph (#410). Only for a Microsoft 365
     /// account signed in within Hylki: the scopes it needs are asked for
@@ -762,6 +766,7 @@ pub(crate) fn blank_account() -> AccountConfig {
         plain_subject: false,
         autocrypt: false,
         autocrypt_mutual: false,
+        encrypt_with_keys: false,
         graph_directory: false,
         graph_directory_only: false,
         graph_label_names: false,

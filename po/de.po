@@ -9296,6 +9296,10 @@ msgstr "»Automatisch« verwendet den Schlüssel mit der passenden Adresse."
 msgid "Sign messages by default"
 msgstr "Nachrichten standardmäßig unterschreiben"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Mit OpenPGP für jeden Empfängerschlüssel verschlüsseln"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Betreff verschlüsselter Nachrichten ausblenden"
 

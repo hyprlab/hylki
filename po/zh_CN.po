@@ -8620,6 +8620,10 @@ msgstr "自动选择地址匹配的密钥。"
 msgid "Sign messages by default"
 msgstr "默认签名邮件"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "用 OpenPGP 加密到每个收件人的密钥"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "隐藏加密邮件的主题"
 

@@ -9429,6 +9429,10 @@ msgstr "Automatico usa la chiave il cui indirizzo corrisponde."
 msgid "Sign messages by default"
 msgstr "Firma i messaggi per impostazione predefinita"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Nascondere l'oggetto della posta crittografata"
 
@@ -11439,9 +11443,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Save the message?"
 #~ msgstr "Salvare il messaggio?"
-
-#~ msgid "Encrypt with OpenPGP to every recipient's key"
-#~ msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
 
 #~ msgid "OpenPGP key passed on in someone else's encrypted mail."
 #~ msgstr ""

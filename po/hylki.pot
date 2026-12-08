@@ -8534,6 +8534,9 @@ msgstr ""
 msgid "Sign messages by default"
 msgstr ""
 
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
 msgid "Hide the subject of encrypted mail"
 msgstr ""
 

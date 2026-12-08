@@ -9583,6 +9583,10 @@ msgstr "В автоматическом режиме используется к
 msgid "Sign messages by default"
 msgstr "Подписывать сообщения по умолчанию"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Зашифровать с помощью OpenPGP для каждого получателя"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Скрыть тему зашифрованного письма"
 

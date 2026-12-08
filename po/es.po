@@ -9189,6 +9189,10 @@ msgstr "Automático utiliza la clave cuya dirección coincida."
 msgid "Sign messages by default"
 msgstr "Firmar mensajes de forma predeterminada"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Cifrar con OpenPGP usando la clave de cada destinatario"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Ocultar el asunto del correo cifrado"
 

@@ -9507,6 +9507,10 @@ msgstr "A opção Automático utiliza a chave cujo endereço corresponde."
 msgid "Sign messages by default"
 msgstr "Assinar mensagens por predefinição"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Encriptar com a chave OpenPGP de cada destinatário"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Ocultar o assunto das mensagens encriptadas"
 
