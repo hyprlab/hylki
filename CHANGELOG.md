@@ -7,7 +7,9 @@
   dropping out as they end. Settings → Calendars → Day Panel has **Show the
   day's hours**, which off leaves the panel to the list, and **Coming Up
   shows**, from 1 week to 90 days. Stored as `day_panel_hours` and
-  `coming_up_days` in `calendar.toml`.
+  `coming_up_days` in `calendar.toml`. The panel's header has a New Event
+  button, the calendar's quick add, whose **New Event…** opens the editor
+  on the panel's day.
 
 - **Changed: the calendar's views switch at once**, without the crossfade.
 

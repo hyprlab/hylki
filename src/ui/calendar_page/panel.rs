@@ -78,6 +78,13 @@ impl DayPanel {
             let _ = s.send(CalendarInput::PanelOpen);
         });
         header.pack_end(&open);
+        // Always there, so events are added with the hours hidden too.
+        let add = gtk::MenuButton::new();
+        add.set_icon_name("list-add-symbolic");
+        add.set_tooltip_text(Some(&i18n("New Event")));
+        add.set_popover(Some(&super::quick_add_popover(sender, || CalendarInput::PanelNewEvent)));
+        crate::ui::context_menu::sheet_on_phone(&add);
+        header.pack_end(&add);
 
         let grid = TimeGrid::new(ctx.clone(), hour_h);
         grid.root.set_vexpand(true);

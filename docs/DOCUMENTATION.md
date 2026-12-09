@@ -1160,8 +1160,9 @@ week to 90 days. Another day's list starts the day after it, or on the day
 itself while the hours are hidden. The calendar button at the right of the reader's
 toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
-a day at a time, the calendar button returns it to today, and its last
-button opens the calendar on that day. Events are made, moved, opened and
+a day at a time, the calendar button returns it to today, **+** adds an
+event as the calendar's own **+** does (its **New Event…** on the panel's
+day), and its last button opens the calendar on that day. Events are made, moved, opened and
 answered in it as in the Day view.
 
 The header switches between **Day**, **Week**, **Month**, **Year** and
