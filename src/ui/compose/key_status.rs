@@ -1,7 +1,8 @@
 //! Each recipient's OpenPGP key, on their pill (Autocrypt Level 1's
 //! recommendation, plus keys from the user's keyring and WKD): looked up in
 //! the background once the recipients stop changing, and Encrypt turned on
-//! when every recipient and the account agree to it.
+//! when every recipient and the account agree to it, or when every
+//! recipient has a key and the account asks for that (#759).
 
 use super::messages::ComposeInput;
 use super::Compose;
@@ -168,6 +169,15 @@ fn look_up(job: Lookup, out: relm4::Sender<ComposeInput>) {
     }
 }
 
+/// A key to encrypt to that is worth turning Encrypt on for: not one
+/// passed on in someone else's mail, nor one their recent mail dropped.
+fn has_key(status: &KeyStatus) -> bool {
+    matches!(
+        status.source,
+        Some(KeySource::Keyring | KeySource::Autocrypt | KeySource::Wkd | KeySource::Keyserver)
+    ) && status.recommendation != Recommendation::Discourage
+}
+
 impl Compose {
     /// Handles [`ComposeInput::RecipientsChanged`]: the badges known
     /// already go on new pills at once, and a lookup is due once the
@@ -237,7 +247,9 @@ impl Compose {
 
     /// Handles [`ComposeInput::KeysFound`]: the badges, and Encrypt turned
     /// on when Autocrypt recommends it for every recipient (which takes
-    /// both sides preferring it) and the user has not chosen otherwise.
+    /// both sides preferring it), or when the account encrypts whenever
+    /// every recipient has a key (#759). Encrypt that came on this way goes
+    /// off again when that stops being true; one the user set stays.
     pub(super) fn on_keys_found(
         &mut self,
         generation: u64,
@@ -250,7 +262,10 @@ impl Compose {
             self.key_statuses.insert(s.addr.clone(), s);
         }
         self.show_key_badges(widgets);
-        if generation != self.key_generation || self.encrypt_touched || self.encrypt || !badges {
+        if generation != self.key_generation || self.encrypt_touched {
+            return;
+        }
+        if self.encrypt && self.auto_encrypt.is_none() {
             return;
         }
         let current: Option<Vec<KeyStatus>> = Self::recipient_addresses(widgets)
@@ -260,9 +275,26 @@ impl Compose {
         let Some(current) = current else {
             return;
         };
-        if crate::mail::pgp::discovery::overall(&current) == Recommendation::Encrypt {
+        let idx = widgets.from_row.selected() as usize;
+        let with_keys = self
+            .accounts
+            .get(idx)
+            .is_some_and(|a| a.encrypt_with_keys);
+        let wanted = badges
+            && (crate::mail::pgp::discovery::overall(&current) == Recommendation::Encrypt
+                || (with_keys && current.iter().all(has_key)));
+        if wanted && !self.encrypt {
+            self.auto_encrypt = Some(self.sign);
             self.encrypt_expected = Some(true);
             widgets.encrypt_btn.set_active(true);
+        } else if !wanted && self.encrypt {
+            let signed_before = self.auto_encrypt.take().unwrap_or(true);
+            self.encrypt_expected = Some(false);
+            widgets.encrypt_btn.set_active(false);
+            if !signed_before && self.sign {
+                self.sign_expected = Some(false);
+                widgets.sign_btn.set_active(false);
+            }
         }
     }
 

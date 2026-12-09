@@ -12,7 +12,7 @@ use super::msg::AppMsg;
 use super::{
     AboutAction, AccountsAction, AppModelWidgets, ConsoleAction, FindAction, FullscreenAction,
     OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction, RedoAction,
-    ShortcutsAction, StatusBarAction, UndoAction, WindowActionGroup,
+    ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
 };
 
 /// Saves the window's size and maximized state. Only the geometry: on
@@ -433,6 +433,10 @@ pub(super) fn install_window_actions(
     let accounts_sender = sender.clone();
     group.add_action(RelmAction::<AccountsAction>::new_stateless(move |_| {
         accounts_sender.input(AppMsg::OpenSettings);
+    }));
+    let updates_sender = sender.clone();
+    group.add_action(RelmAction::<UpdatesAction>::new_stateless(move |_| {
+        updates_sender.input(AppMsg::Updates(super::updates::UpdateMsg::ShowAlert));
     }));
     let prefs_sender = sender.clone();
     group.add_action(RelmAction::<PreferencesAction>::new_stateless(move |_| {

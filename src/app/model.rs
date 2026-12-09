@@ -152,6 +152,8 @@ pub(crate) struct AppModel {
     pub(super) menu: gtk::gio::Menu,
     /// The burger menu's help section, rebuilt when Console mode toggles.
     pub(super) help_menu: gtk::gio::Menu,
+    /// Where an update of Hylki itself stands (updates.rs).
+    pub(super) updates: super::updates::Updates,
     /// Whether the status bar is down, so the menu offers to hide it (#294).
     pub(super) status_bar_shown: bool,
     /// All known accounts, ordered by id.

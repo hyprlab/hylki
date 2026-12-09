@@ -208,6 +208,9 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Swipe actions** on message rows, with an adjustable sensitivity.
 - **Single-key shortcuts:** Gmail-style `j`/`k`, `r`, `a`, `d` and friends,
   without a modifier. See [Keyboard shortcuts](KEYBOARD_SHORTCUTS.md).
+- **Updates from the app:** the Flatpak, AppImage and RPM and DEB packages
+  say when a newer version is out. The Flatpak and the AppImage install it
+  and restart. See [Updates](DOCUMENTATION.md#updates).
 - **Runs in the background** (optional): closing the window keeps mail
   arriving; Hylki appears under *Background Apps* in the GNOME system menu,
   and can start at login without opening a window.

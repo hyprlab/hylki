@@ -17,6 +17,9 @@ relm4::new_action_group!(WindowActionGroup, "win");
 relm4::new_stateless_action!(AccountsAction, WindowActionGroup, "accounts");
 relm4::new_stateless_action!(PreferencesAction, WindowActionGroup, "preferences");
 relm4::new_stateless_action!(AboutAction, WindowActionGroup, "about");
+// The update dialog, from the sidebar's indicator and the burger menu.
+// It does nothing in an install the app never updates (`app::updates`).
+relm4::new_stateless_action!(UpdatesAction, WindowActionGroup, "updates");
 relm4::new_stateless_action!(ShortcutsAction, WindowActionGroup, "shortcuts");
 relm4::new_stateless_action!(PrintAction, WindowActionGroup, "print");
 relm4::new_stateless_action!(PrintPreviewAction, WindowActionGroup, "print-preview");
@@ -146,6 +149,7 @@ mod unified;
 mod unified_starred;
 mod view_counts;
 mod unsubscribe;
+mod updates;
 mod uri_queue;
 mod view_flags;
 mod window;
@@ -1070,6 +1074,7 @@ impl SimpleComponent for AppModel {
         model.install_drop_targets(&root, &widgets, &sender);
 
         model.start_outbox_clocks(&sender);
+        model.start_update_checks(&sender);
         ComponentParts { model, widgets }
     }
 

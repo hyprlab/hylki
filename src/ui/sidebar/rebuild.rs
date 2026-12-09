@@ -10,6 +10,7 @@ impl Sidebar {
     pub(super) fn rebuild(&mut self, widgets: &SidebarWidgets, sender: &ComponentSender<Self>) {
         self.settle_rail_scope();
         self.rebuild_normal(widgets, sender);
+        self.sync_update_button(widgets);
         self.restore_selection();
         self.wait_for_start(sender);
     }
@@ -53,6 +54,7 @@ impl Sidebar {
         }
         if !rail {
             self.build_footer(footer, self.collapsed, sender);
+            self.build_update_row(footer);
         }
         // Contacts open: its address books, and nothing of the mail.
         if self.contacts_view {

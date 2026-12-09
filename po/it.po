@@ -2138,6 +2138,92 @@ msgstr "Disiscritto da {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pagina di disiscrizione della lista è aperta nel browser."
 
+msgid "Hylki {new} is available. You have {old}."
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Nessuna anteprima disponibile"
+
+msgid "Skip This Version"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Command"
+msgstr "Copia indirizzo"
+
+msgid "Update"
+msgstr "Aggiorna"
+
+#, fuzzy
+msgid "Updating Hylki"
+msgstr "Riavvio di Hylki"
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hylki {new} is installed. Restart to use it."
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+#, fuzzy
+msgid "Close the messages you are writing first."
+msgstr "Invia il messaggio che stai scrivendo"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Riavvia ora"
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+#, fuzzy
+msgid "Version {version} is the newest."
+msgstr "Versione {version}, su questo dispositivo."
+
+msgid "OK"
+msgstr "OK"
+
+#, fuzzy
+msgid ""
+"Could not restart automatically. Quit and open Hylki again to use the new "
+"version."
+msgstr ""
+"Impossibile riavviare automaticamente — esci e riapri Hylki per completare "
+"il cambio dell'icona."
+
+msgid "Update Available…"
+msgstr ""
+
+#, fuzzy
+msgid "Updating…"
+msgstr "Caricamento in corso…"
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Check for Updates"
+msgstr "Proteggi con una password"
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Update"
+msgstr "Impossibile caricare {name}"
+
 msgid "No message with the ID {id} was found"
 msgstr "Nessun messaggio trovato con l'ID {id}"
 
@@ -3409,9 +3495,6 @@ msgstr "Nessuna nuova etichetta"
 
 msgid "Every tag in your mailboxes is already set up here."
 msgstr "Ogni tag nelle caselle di posta è già configurato qui."
-
-msgid "OK"
-msgstr "OK"
 
 msgid "Tags Found"
 msgstr "Tag trovati"
@@ -9429,6 +9512,10 @@ msgstr "Automatico usa la chiave il cui indirizzo corrisponde."
 msgid "Sign messages by default"
 msgstr "Firma i messaggi per impostazione predefinita"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Nascondere l'oggetto della posta crittografata"
 
@@ -10287,6 +10374,13 @@ msgstr "Modalità console"
 msgid "Shows a console in the status bar."
 msgstr "Mostrare una console nella barra di stato."
 
+#, fuzzy
+msgid "Check for updates"
+msgstr "Controlla nuova posta"
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""
 "Per segnalazione di errori. Il dominio degli indirizzi è nascosto per "
@@ -10349,9 +10443,6 @@ msgstr "Link"
 
 msgid "Open links in"
 msgstr "Apri link in"
-
-msgid "Update"
-msgstr "Aggiorna"
 
 msgid "Install"
 msgstr "Installa"
@@ -11439,9 +11530,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Save the message?"
 #~ msgstr "Salvare il messaggio?"
-
-#~ msgid "Encrypt with OpenPGP to every recipient's key"
-#~ msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
 
 #~ msgid "OpenPGP key passed on in someone else's encrypted mail."
 #~ msgstr ""

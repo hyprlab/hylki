@@ -843,6 +843,21 @@ flowbox.attach-flow > flowboxchild {
 .sidebar-footer > row {
   min-height: 46px;
 }
+/* The update indicator (sidebar/update.rs): the accent on a faint tint of
+   it, as the folder pill's hover is, so it is seen without calling out. */
+button.update-indicator {
+  color: @accent_color;
+  background-color: alpha(@accent_bg_color, 0.15);
+}
+button.update-indicator:hover {
+  background-color: alpha(@accent_bg_color, 0.25);
+}
+button.update-indicator:active {
+  background-color: alpha(@accent_bg_color, 0.35);
+}
+.update-indicator .folder-icon {
+  color: @accent_color;
+}
 
 
 /* Collapsible "Folders" (custom folders) section header. */

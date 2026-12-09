@@ -941,6 +941,10 @@ pub(crate) enum AppMsg {
     RestartNow,
     /// Quit was chosen from the tray icon's menu.
     QuitFromTray,
+
+    // ---- on_updates (updates.rs) ----
+    /// Updates of Hylki itself.
+    Updates(super::updates::UpdateMsg),
     /// "View all unread" was chosen from the tray icon's menu: go to All
     /// Inboxes, or without it to the first inbox holding unread mail.
     TrayViewUnread,

@@ -2135,6 +2135,92 @@ msgstr "{name} aboneliğinden çıkıldı."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Listenin abonelikten çıkma sayfası tarayıcınızda açık."
 
+msgid "Hylki {new} is available. You have {old}."
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Önizleme kullanılamıyor"
+
+msgid "Skip This Version"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Command"
+msgstr "Adresi Kopyala"
+
+msgid "Update"
+msgstr "Güncelle"
+
+#, fuzzy
+msgid "Updating Hylki"
+msgstr "Hylki Yeniden Başlatılıyor"
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hylki {new} is installed. Restart to use it."
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+#, fuzzy
+msgid "Close the messages you are writing first."
+msgstr "Yazdığın iletiyi gönder"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Şimdi Yeniden Başlat"
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+#, fuzzy
+msgid "Version {version} is the newest."
+msgstr "Sürüm {version}, bu bilgisayarda."
+
+msgid "OK"
+msgstr "Tamam"
+
+#, fuzzy
+msgid ""
+"Could not restart automatically. Quit and open Hylki again to use the new "
+"version."
+msgstr ""
+"Otomatik olarak yeniden başlatılamadı. Simge değişikliğini tamamlamak için "
+"Hylki'den çıkıp uygulamayı yeniden açın."
+
+msgid "Update Available…"
+msgstr ""
+
+#, fuzzy
+msgid "Updating…"
+msgstr "Yükleniyor…"
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Check for Updates"
+msgstr "Parola okunamadı"
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Update"
+msgstr "{name} yüklenemedi"
+
 msgid "No message with the ID {id} was found"
 msgstr "{id} kimliğine sahip ileti bulunamadı"
 
@@ -3416,9 +3502,6 @@ msgstr "Yeni Etiket Yok"
 
 msgid "Every tag in your mailboxes is already set up here."
 msgstr "Posta kutularınızdaki tüm etiketler zaten burada tanımlı."
-
-msgid "OK"
-msgstr "Tamam"
 
 msgid "Tags Found"
 msgstr "Bulunan Etiketler"
@@ -9436,6 +9519,10 @@ msgstr "Otomatik, adresi eşleşen anahtarı kullanır."
 msgid "Sign messages by default"
 msgstr "İletileri varsayılan olarak imzala"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Her alıcının anahtarını kullanarak OpenPGP ile şifrele"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Şifreli postaların konusunu gizle"
 
@@ -10269,6 +10356,13 @@ msgstr "Konsol kipi"
 msgid "Shows a console in the status bar."
 msgstr "Durum çubuğunda bir konsol gösterir."
 
+#, fuzzy
+msgid "Check for updates"
+msgstr "Yeni e-postaları kontrol et"
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""
 "Hata bildirimleri içindir. Gizlilik amacıyla adresler alan adlarıyla "
@@ -10331,9 +10425,6 @@ msgstr "Bağlantılar"
 
 msgid "Open links in"
 msgstr "Bağlantıları şurada aç"
-
-msgid "Update"
-msgstr "Güncelle"
 
 msgid "Install"
 msgstr "Kur"

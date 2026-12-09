@@ -2226,7 +2226,17 @@ under the same *OpenPGP* group. New messages, replies and forwards from that
 account then open with Sign on, and a reopened draft does too. Changing From
 in the composer moves Sign to the new account's setting until you press Sign
 yourself; after that the composer leaves it as you set it. Stored on the
-account as `sign_by_default = true` in `accounts.toml`.
+account as `sign_by_default = true` in `accounts.toml`. When the address has
+more than one key, the one signed with is the account's *Key*.
+
+To encrypt whenever you can, turn on **Encrypt when every recipient has a
+key** in the same group. Once every recipient has a key, in your keyring or
+found through Autocrypt, WKD or keys.openpgp.org, the composer turns Encrypt
+on, and Sign with it; adding a recipient without one turns Encrypt off
+again, and Sign too if it came on with it.
+A key passed on in someone else's mail, or one their recent mail no longer
+carries, does not count. Pressing Encrypt yourself ends this for the
+message. Stored as `encrypt_with_keys = true`.
 
 **Autocrypt, found keys and encrypted drafts**
 
@@ -2308,9 +2318,11 @@ Hylki does not create v6 keys: make one with `sq key generate`. GnuPG and the
 programs that use it still do not see v6 keys.
 
 When an address has more than one key of yours, for instance a GnuPG key and
-a v6 key, the menu beside **Send** lists them under *OpenPGP Key*. The one
-ticked is the account's choice; picking another signs this message with it
-and encrypts its Sent copy to it.
+a v6 key, turning on **Sign** or **Encrypt** in the composer lists them under
+the button, as *OpenPGP Key*. The one marked is the account's choice; picking
+another signs this message with it and encrypts its Sent copy to it. To
+change the key while Sign or Encrypt is on, right-click either button, or
+hold it on a touchscreen. The button's tooltip names the key in use.
 
 **Reading the result**
 
@@ -3428,10 +3440,58 @@ subject and the recipients. The file is cut back to its newest half when
 it passes 512 KB. **Export log** includes its last 30 days, without
 subjects and with addresses shortened to their domain.
 
+### Updates
+
+The Flatpak, the AppImage and the RPM and DEB packages from
+hylki.hyprlab.co say when a newer version is out with a button: in the account rail, above
+Settings; in the classic sidebar, a round one at the bottom right (an icon
+row once the sidebar is collapsed). No dialog opens by itself. The button
+opens a dialog with
+**Update**, **Later** (the button stays) or **Skip This Version** (the
+button goes until a newer version; **Check for Updates…** still offers that
+one). **Release Notes** opens the version's release page. A build from
+source, or a distribution's own package, never looks.
+
+- **Flatpak:** the Flatpak portal watches the installed app and looks at
+  the repository every 30 minutes. **Update** installs the newer build, and
+  **Restart Now** starts it. The first time, the desktop asks whether Hylki
+  may update itself; the answer is kept under the app's permissions in
+  GNOME Settings. When GNOME
+  Software has already installed it in the background, the dialog only
+  offers the restart. An update that needs a new permission cannot be
+  installed this way, and the dialog says to use Software or
+  `flatpak update` instead. The portal reports builds, not version numbers,
+  so the dialog names none.
+- **AppImage:** once a day, Hylki reads the header of its channel's
+  `.zsync` file, the same file AppImageUpdate reads, and compares the
+  newest AppImage's SHA-1 with its own. **Update** downloads the new
+  AppImage next to the old one as a hidden `.update` file, checks its length
+  and SHA-1, and renames it over the old file, which needs write access to
+  its folder. **Restart Now** starts it.
+- **RPM and DEB:** once a day, Hylki reads the package index of each
+  repository that dnf or apt has turned on (`/etc/yum.repos.d/hylki*.repo`,
+  `/etc/apt/sources.list.d/hylki*.sources`), so a beta repository that is
+  on counts too. Installing needs the administrator, so the dialog gives the
+  command to run (`sudo dnf upgrade --refresh hylki`, or
+  `sudo apt update && sudo apt install --only-upgrade hylki`) with
+  **Copy Command**. GNOME Software installs it as well.
+
+The burger menu shows **Check for Updates…** (except in the Flatpak,
+where the portal reports updates on its own), and **Update Available…**,
+**Updating…** or **Restart to Update…** while an update is pending. The
+download's dialog can be hidden, and the button brings it back; when an
+update has installed, the button says **Restart to Update**.
+**Restart Now** stays unavailable while a message is being written.
+**Settings → System → Check for updates** turns the daily check and the
+button off; **Check for Updates…** still works. Stored as `update-checks`
+in `~/.config/hylki/`, and a skipped version as `update-skipped`.
+
 ## Privacy
 
 Hylki collects no telemetry and sends no analytics. Remote content in messages is
-blocked by default to defeat tracking pixels. Passwords and OAuth refresh tokens
+blocked by default to defeat tracking pixels. The only request Hylki makes
+of its own server is the daily update check (see [Updates](#updates)), which
+sends nothing but the request itself and can be turned off. Passwords and OAuth refresh tokens
 live in the system keyring (secret-service), never in plain files.
 
 **Where things live.** Settings are TOML files in `~/.config/hylki/`

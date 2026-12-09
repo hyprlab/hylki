@@ -197,6 +197,8 @@ pub(crate) enum SidebarInput {
     SetOutboxCount(u32),
     /// The "Outbox" row was chosen.
     OutboxRowSelected,
+    /// An update is pending: the indicator's tooltip, or None to hide it.
+    SetUpdate(Option<String>),
     /// Update unread badges in place without rebuilding the sidebar.
     SetUnread {
         folders: HashMap<(u32, u32), u32>,

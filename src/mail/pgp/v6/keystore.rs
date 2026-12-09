@@ -272,6 +272,7 @@ mod agent {
         if let Some(h) = &gpg.home {
             c.env("GNUPGHOME", h);
         }
+        crate::mail::pgp::sandbox_free_env(&mut c);
         c.stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null());

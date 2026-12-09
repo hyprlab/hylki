@@ -2197,6 +2197,92 @@ msgstr "Вы отписались от «{name}»."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Страница отписки этого списка рассылки открыта в вашем браузере."
 
+msgid "Hylki {new} is available. You have {old}."
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Предварительный просмотр недоступен"
+
+msgid "Skip This Version"
+msgstr ""
+
+#, fuzzy
+msgid "Copy Command"
+msgstr "Копировать адрес"
+
+msgid "Update"
+msgstr "Обновить"
+
+#, fuzzy
+msgid "Updating Hylki"
+msgstr "Перезапуск Hylki"
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hylki {new} is installed. Restart to use it."
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+#, fuzzy
+msgid "Close the messages you are writing first."
+msgstr "Отправить создаваемое сообщение"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Перезапустить сейчас"
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+#, fuzzy
+msgid "Version {version} is the newest."
+msgstr "Версия {version} на этом компьютере."
+
+msgid "OK"
+msgstr "ОК"
+
+#, fuzzy
+msgid ""
+"Could not restart automatically. Quit and open Hylki again to use the new "
+"version."
+msgstr ""
+"Не удалось перезапустить автоматически — закройте и снова откройте Hylki, "
+"чтобы завершить смену значка."
+
+msgid "Update Available…"
+msgstr ""
+
+#, fuzzy
+msgid "Updating…"
+msgstr "Загрузка…"
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Check for Updates"
+msgstr "Не удалось прочитать пароль"
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+#, fuzzy
+msgid "Could Not Update"
+msgstr "Не удалось загрузить {name}"
+
 msgid "No message with the ID {id} was found"
 msgstr "Ни одного сообщения с ID {id} не найдено"
 
@@ -3463,9 +3549,6 @@ msgstr "Новых меток нет"
 
 msgid "Every tag in your mailboxes is already set up here."
 msgstr "Здесь уже настроены все теги в ваших почтовых ящиках."
-
-msgid "OK"
-msgstr "ОК"
 
 msgid "Tags Found"
 msgstr "Найденные теги"
@@ -9583,6 +9666,10 @@ msgstr "В автоматическом режиме используется к
 msgid "Sign messages by default"
 msgstr "Подписывать сообщения по умолчанию"
 
+#, fuzzy
+msgid "Encrypt when every recipient has a key"
+msgstr "Зашифровать с помощью OpenPGP для каждого получателя"
+
 msgid "Hide the subject of encrypted mail"
 msgstr "Скрыть тему зашифрованного письма"
 
@@ -10431,6 +10518,13 @@ msgstr "Режим консоли"
 msgid "Shows a console in the status bar."
 msgstr "Показывает консоль в строке состояния."
 
+#, fuzzy
+msgid "Check for updates"
+msgstr "Проверка новой почты"
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""
 "Для отчетов об ошибках. Адреса сокращены до их домена в целях "
@@ -10493,9 +10587,6 @@ msgstr "Ссылки"
 
 msgid "Open links in"
 msgstr "Открывать ссылки в"
-
-msgid "Update"
-msgstr "Обновить"
 
 msgid "Install"
 msgstr "Установить"

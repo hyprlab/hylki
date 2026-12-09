@@ -315,16 +315,32 @@ impl Compose {
     }
 
     /// Handles [`ComposeInput::ToggleEncrypt`].
-    pub(super) fn on_toggle_encrypt(&mut self, on: bool, widgets: &ComposeWidgets) {
+    pub(super) fn on_toggle_encrypt(
+        &mut self,
+        on: bool,
+        widgets: &ComposeWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
         self.encrypt = on;
         // Anything but the composer's own setting is the user's choice,
         // which Autocrypt then leaves alone.
-        if self.encrypt_expected.take() != Some(on) {
+        let by_user = self.encrypt_expected.take() != Some(on);
+        if by_user {
             self.encrypt_touched = true;
+            self.auto_encrypt = None;
+            // Which key, when there is a choice: in view as it is made.
+            if on {
+                self.show_key_menu(true, widgets, sender);
+            }
         }
         self.editor.pause_grammar(on);
         if on && !self.sign {
             self.sign = true;
+            // Sign that came on with automatic encryption is not the
+            // user's, and goes off with it.
+            if !by_user {
+                self.sign_expected = Some(true);
+            }
             widgets.sign_btn.set_active(true);
         }
         self.show_key_badges(widgets);
@@ -332,12 +348,21 @@ impl Compose {
     }
 
     /// Handles [`ComposeInput::ToggleSign`].
-    pub(super) fn on_toggle_sign(&mut self, on: bool, widgets: &ComposeWidgets) {
+    pub(super) fn on_toggle_sign(
+        &mut self,
+        on: bool,
+        widgets: &ComposeWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
         self.sign = on;
         // Anything but the composer's own setting is a choice for
         // this message, which a later From change must not undo.
         if self.sign_expected.take() != Some(on) {
             self.sign_touched = true;
+            // Encrypt turning Sign on has listed the keys already.
+            if on && !self.encrypt {
+                self.show_key_menu(false, widgets, sender);
+            }
         }
         self.show_smime(widgets);
     }
