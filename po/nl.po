@@ -1760,6 +1760,10 @@ msgstr "De renderer wordt toegepast de volgende keer dat Hylki start."
 msgid "The new language applies after app restarts."
 msgstr "Wijzigingen zijn van toepassing na een herstart."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Selectie wissen"
+
 msgid "Edit this message"
 msgstr "Bewerk dit bericht"
 

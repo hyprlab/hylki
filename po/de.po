@@ -1750,6 +1750,10 @@ msgid "The new language applies after app restarts."
 msgstr ""
 "Die Auswahl der Sprache wird nach einem Neustart der Anwendung übernommen."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Auswahl aufheben"
+
 msgid "Edit this message"
 msgstr "Diese Nachricht bearbeiten"
 

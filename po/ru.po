@@ -1796,6 +1796,10 @@ msgstr "Средство визуализации применяется при 
 msgid "The new language applies after app restarts."
 msgstr "Изменения вступят в силу после перезагрузки."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Снять выделение"
+
 msgid "Edit this message"
 msgstr "Редактировать сообщение"
 

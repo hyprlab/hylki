@@ -430,6 +430,12 @@ impl AppModel {
             msg @ (AppMsg::ReaderTagMenu | AppMsg::CardMenu { .. }) => {
                 self.on_card_menu(msg, sender)
             }
+            AppMsg::QuoteSelection {
+                quote_in,
+                message,
+                html,
+                window,
+            } => self.on_quote_selection(quote_in, *message, &html, window, &sender),
             msg @ AppMsg::ImportSettingsFrom(..) => self.on_prefs_data(msg),
             msg @ (AppMsg::SetFolders { .. }
             | AppMsg::SetHierarchy { .. }

@@ -1821,6 +1821,10 @@ msgstr ""
 msgid "The new language applies after app restarts."
 msgstr "Οι αλλαγές εφαρμόζονται μετά από επανεκκίνηση."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Εκκαθάριση επιλογής"
+
 msgid "Edit this message"
 msgstr "Επεξεργασία αυτού του μηνύματος"
 

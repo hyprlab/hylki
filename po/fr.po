@@ -1747,6 +1747,10 @@ msgstr ""
 msgid "The new language applies after app restarts."
 msgstr "La nouvelle langue s’applique après le redémarrage de l’application."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Effacer la sélection"
+
 msgid "Edit this message"
 msgstr "Modifier ce message"
 

@@ -1717,6 +1717,10 @@ msgstr "Den nye visningsmotor bruges efter genstart."
 msgid "The new language applies after app restarts."
 msgstr "Det nye sprog bruges efter genstart."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Fjern markering"
+
 msgid "Edit this message"
 msgstr "Rediger denne meddelelse"
 

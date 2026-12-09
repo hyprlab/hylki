@@ -1824,6 +1824,10 @@ msgstr "El renderitzador s'aplicarà la propera vegada que s'iniciï l'Hylki."
 msgid "The new language applies after app restarts."
 msgstr "Els canvis s'apliquen després d'un reinici."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Desselecciona-ho tot"
+
 msgid "Edit this message"
 msgstr "Edita aquest missatge"
 

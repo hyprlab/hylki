@@ -14,7 +14,7 @@ use super::frame::{
 use super::html::attr_escape;
 use super::invite::invite_row_html;
 use super::receipt_banner::{read_mark_html, receipt_row_html};
-use super::size_script::SIZE_SCRIPT;
+use super::size_script::{QUOTE_SCRIPT, SIZE_SCRIPT};
 use super::snippets::{
     addr_html, att_row_html, duck_mark_html, inline_icon_svg, paints_own_background,
     recipient_count, recipients_html, sender_addr_html, sent_from_html, sent_to, tag_chips_html,
@@ -83,7 +83,7 @@ fn wrapper_scripts() -> (String, String) {
             let fit = FIT_WIDE.with(std::cell::Cell::get);
             format!(
                 "<script nonce=\"{n}\">var vireoQT={qt};var hylkiAM={am};var hylkiFit={fit};\
-                 {SIZE_SCRIPT}</script>"
+                 {SIZE_SCRIPT}{QUOTE_SCRIPT}</script>"
             )
         }
         None => String::new(),

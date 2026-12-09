@@ -1,6 +1,10 @@
 //! Quoting a message in a reply or forward: the original's HTML sanitized for the
 //! editor, or its plain text escaped, under an attribution line. Pure functions.
 
+mod selection;
+
+pub(crate) use selection::quoted_selection;
+
 /// The quoted block a reply or a forward opens with: the attribution line,
 /// then the original body as it was written.
 ///

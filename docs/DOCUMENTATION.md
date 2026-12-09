@@ -1486,6 +1486,14 @@ removing text that cannot be seen; the next one removes it. Markdown and
 HTML source show the quote as source. **Settings → Composing → Fold quoted
 text**, on by default, switched off, opens every quote in full.
 
+To quote only part of a message, select the text in the reader, right-click
+it and choose Reply, Reply All or Forward under **Quote Selection**. The
+quote keeps paragraphs, lists, links, tables, bold and italics, without the
+sender's colors, fonts and pictures, and opens unfolded. Text selected in an
+older quote stays marked as one. A forward made this way leaves the
+message's attachments out; **Forward** itself still takes them along. Every
+other way to answer quotes the whole message, whatever is selected.
+
 A message that was replied to shows a reply arrow in the message list, one
 that was forwarded a forward arrow, and one that was both shows both. A
 conversation's row shows them for its newest message in the folder. The

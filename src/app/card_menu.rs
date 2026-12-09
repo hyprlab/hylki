@@ -12,6 +12,7 @@ use crate::ui::message_window::MessageWindowInput;
 
 use super::model::AppModel;
 use super::msg::AppMsg;
+use super::quote_selection::quote_selection_entry;
 use super::uri_queue::FILE_FOLDER;
 
 /// One entry of a card's menu that does what a list row's action does.
@@ -284,7 +285,15 @@ impl AppModel {
         if !here.is_empty() {
             sections.push(here);
         }
-        sections.push(answer_entries(&item, kind));
+        let mut answers = answer_entries(&item, kind);
+        if kind != Some(FolderKind::Templates) {
+            answers.extend(
+                hit.quote
+                    .as_deref()
+                    .map(|html| quote_selection_entry(&m, html, popout.is_some(), sender)),
+            );
+        }
+        sections.push(answers);
         let from_file = m.folder_id == FILE_FOLDER;
         if from_file {
             // A message open from a file (#398) has no server to star,

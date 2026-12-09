@@ -39,7 +39,8 @@
       e.preventDefault();
       if(e.button === 0) fold(!folded(), true);
     });
-    fold(true, true);
+    /* Part of a message (#775) was picked to be seen: it opens unfolded. */
+    fold(!attr.hasAttribute('data-hylki-part'), true);
     /* An edit that would reach into the hidden quote (Select All and
        Delete, Delete at the end of the line above it) unfolds it instead,
        so nothing is taken away unseen. The next one goes through. */

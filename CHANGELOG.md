@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **New: quoting only the selected text** (#775, requested by 3v1n0). With
+  text selected in a message, its right-click menu has **Quote Selection**
+  with Reply, Reply All and Forward. The quote keeps paragraphs, lists,
+  links, tables and emphasis, and leaves out colors, pictures and text that
+  does not show. It opens unfolded, text from an earlier quote stays a quote
+  within it, and the forward attaches none of the message's files. The
+  toolbar, the keys and the menu's own Reply quote the whole message as
+  before.
+
 - **New: more in Coming Up** (#773, requested by CDrummond). The day
   panel's list starts with what is left of today, events that have ended
   dropping out as they end. Settings → Calendars → Day Panel has **Show the

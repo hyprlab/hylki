@@ -1756,6 +1756,10 @@ msgstr "Görüntüleyici ayarı, Hylki bir sonraki başlatıldığında uygulana
 msgid "The new language applies after app restarts."
 msgstr "Değişiklikler yeniden başlatmadan sonra uygulanır."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Seçimi temizle"
+
 msgid "Edit this message"
 msgstr "Bu iletiyi düzenle"
 

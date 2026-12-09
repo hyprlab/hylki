@@ -1640,6 +1640,10 @@ msgstr "渲染器将在下次启动 Hylki 时生效。"
 msgid "The new language applies after app restarts."
 msgstr "新语言将在应用重启后生效。"
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "清除选择"
+
 msgid "Edit this message"
 msgstr "编辑此邮件"
 

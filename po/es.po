@@ -1745,6 +1745,10 @@ msgstr "El nuevo motor de renderizado se aplicará al reiniciar la aplicación."
 msgid "The new language applies after app restarts."
 msgstr "El nuevo idioma se aplicará al reiniciar la aplicación."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Borrar selección"
+
 msgid "Edit this message"
 msgstr "Editar este mensaje"
 
