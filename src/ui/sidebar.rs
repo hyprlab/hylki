@@ -403,7 +403,7 @@ impl Component for Sidebar {
                             set_margin_end: 12,
                             set_margin_top: 6,
                             set_margin_bottom: 12,
-                            set_icon_name: "software-update-available-symbolic",
+                            set_icon_name: "arrows-circle-rotated-symbolic",
                             set_action_name: Some("win.updates"),
                             add_css_class: "circular",
                             add_css_class: "update-indicator",

@@ -7,9 +7,10 @@
 
 use super::*;
 
-/// The indicator's icon: Adwaita's, as GNOME Software has it, bundled
-/// like the rest (resources/icons).
-const ICON: &str = "software-update-available-symbolic";
+/// The indicator's icon, from the GNOME Icon Library: its strokes drawn as
+/// fills, which every GTK's symbolic icons can recolor, and bundled like
+/// the rest (data/icons).
+const ICON: &str = "arrows-circle-rotated-symbolic";
 
 impl Sidebar {
     /// What the app says about the update: its tooltip, or None for none.
