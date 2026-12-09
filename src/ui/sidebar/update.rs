@@ -7,8 +7,9 @@
 
 use super::*;
 
-/// The indicator's icon, a bundled one (data/icons).
-const ICON: &str = "arrow-up-circle-symbolic";
+/// The indicator's icon: Adwaita's, as GNOME Software has it, bundled
+/// like the rest (resources/icons).
+const ICON: &str = "software-update-available-symbolic";
 
 impl Sidebar {
     /// What the app says about the update: its tooltip, or None for none.
