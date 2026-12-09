@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.1.0-beta.4 — 2026-12-09
+
+- **New: quoting only the selected text** (#775, requested by 3v1n0). With
+  text selected in a message, its right-click menu has **Quote Selection**
+  with Reply, Reply All and Forward. The quote keeps paragraphs, lists,
+  links, tables and emphasis, and leaves out colors, pictures and text that
+  does not show. It opens unfolded, text from an earlier quote stays a quote
+  within it, and the forward attaches none of the message's files. The
+  toolbar, the keys and the menu's own Reply quote the whole message as
+  before.
+
+- **New: more in Coming Up** (#773, requested by CDrummond). The day
+  panel's list starts with what is left of today, events that have ended
+  dropping out as they end. Settings → Calendars → Day Panel has **Show the
+  day's hours**, which off leaves the panel to the list, and **Coming Up
+  shows**, from 1 week to 90 days. Stored as `day_panel_hours` and
+  `coming_up_days` in `calendar.toml`. The panel's header has a New Event
+  button, the calendar's quick add, whose **New Event…** opens the editor
+  on the panel's day.
+
+- **Changed: the calendar's views switch at once**, without the crossfade.
+
+- **Translations:** German (PR #776 by Samuel Edlmeier) updated, with 2914 of
+  2915 strings translated.
+
 ## 2.1.0-beta.3 — 2026-12-08
 
 - **New: update alerts.** The Flatpak, the AppImage and the RPM and DEB
