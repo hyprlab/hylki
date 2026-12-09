@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.1.0-beta.3" date="2026-12-08" type="development">
+      <description>
+        <p>Hylki says when an update is out with a button above Settings, and the Flatpak and the AppImage install it from there. Encrypt can turn on by itself once every recipient has a key, and the OpenPGP key is chosen from Sign and Encrypt. In the Flatpak, a locked key's password is asked for instead of failing.</p>
+      </description>
+    </release>
     <release version="2.1.0-beta.2" date="2026-12-08" type="development">
       <description>
         <p>Your own OpenPGP v6 keys sign and decrypt from Sequoia's key store, and the Trust dialogs compare fingerprints. The sidebar's edge drags wider, and Hylki can be GNOME's default calendar application. Window buttons on the left no longer push the account rail aside. Completes Simplified Chinese and updates German, Spanish and Brazilian Portuguese.</p>
