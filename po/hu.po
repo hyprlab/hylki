@@ -4765,12 +4765,17 @@ msgstr "Nincs semmi exportálható."
 msgid "Yesterday"
 msgstr "tegnap"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Nincs semmi exportálható."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -5033,6 +5038,26 @@ msgstr "Megjelenés"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Aláírás importálása"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Mellékletek megjelenítése"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} üzenet"
+msgstr[1] "{n} üzenet"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} napja"
+msgstr[1] "{n} napja"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Nincs semmi exportálható."
 
 msgid "First day of the week"
 msgstr ""

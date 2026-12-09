@@ -87,6 +87,8 @@ pub(crate) enum CalendarInput {
     PanelToday,
     /// Open the calendar on the day panel's day.
     PanelOpen,
+    /// The panel's clock: drop what has ended from Coming Up.
+    PanelTick,
     /// Whether the calendar is switched on at all (Settings → Calendar);
     /// off, it shows no reminders and reads nothing in the background.
     Enabled(bool),
@@ -232,6 +234,8 @@ pub(crate) struct CalendarPage {
     panel_day: NaiveDate,
     /// Occurrences in the day panel, for its selection.
     panel_shown: Rc<Vec<Occ>>,
+    /// When the first event in the panel's list for today ends.
+    panel_expires: Option<i64>,
     /// Settings → Calendar's switch for the whole calendar.
     enabled: bool,
     /// Calendar files opened before the calendars were listed (#767).
@@ -293,6 +297,7 @@ impl Component for CalendarPage {
             reminded_to: None,
             panel_day: today,
             panel_shown: Rc::new(Vec::new()),
+            panel_expires: None,
             enabled: crate::config::load_privacy().show_calendar,
             imports: Vec::new(),
         };
@@ -326,6 +331,7 @@ impl Component for CalendarPage {
                 self.parts.panel.grid.scroll_to_start(true);
             }
             CalendarInput::PanelOpen => self.panel_open(&sender),
+            CalendarInput::PanelTick => self.panel_tick(),
             CalendarInput::Enabled(on) => self.enabled = on,
             CalendarInput::NewEventDone(r, span) => self.new_event_done(r, span, &sender),
             CalendarInput::EditorDone {

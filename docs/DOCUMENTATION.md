@@ -1153,8 +1153,11 @@ or another program asks which calendar its events go to, as **Add Calendar →
 Import Events…** does.
 
 The **day panel** shows one day's hours down the right of the window,
-beside the mail, Contacts or the attachments, with what is coming up in the
-week after it underneath. The calendar button at the right of the reader's
+beside the mail, Contacts or the attachments, with **Coming Up** underneath:
+the rest of today, then the week after. Settings → Calendars → Day Panel
+hides the hours, leaving the list, and sets how far ahead it looks, from a
+week to 90 days. Another day's list starts the day after it, or on the day
+itself while the hours are hidden. The calendar button at the right of the reader's
 toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
 a day at a time, the calendar button returns it to today, and its last

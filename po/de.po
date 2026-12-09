@@ -4510,11 +4510,17 @@ msgstr "Anstehende Termine"
 msgid "Yesterday"
 msgstr "Gestern"
 
-msgid "Nothing Coming Up"
-msgstr "Keine anstehenden Termine"
-
 msgid "No events in the week ahead."
 msgstr "Keine Termine in der kommenden Woche."
+
+#, fuzzy
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] "Keine Termine in den nächsten 60 Tagen."
+msgstr[1] "Keine Termine in den nächsten 60 Tagen."
+
+msgid "Nothing Coming Up"
+msgstr "Keine anstehenden Termine"
 
 msgid "More Details…"
 msgstr "Weitere Details…"
@@ -4739,6 +4745,26 @@ msgstr "Aussehen"
 
 msgid "Dim past events"
 msgstr "Vergangene Termine schattiert darstellen"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Anhänge anzeigen"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} Woche vorher"
+msgstr[1] "{n} Wochen vorher"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "vor {n} Tag"
+msgstr[1] "vor {n} Tagen"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Anstehende Termine"
 
 msgid "First day of the week"
 msgstr "Erster Tag der Woche"

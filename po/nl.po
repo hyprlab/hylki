@@ -4588,12 +4588,17 @@ msgstr "Niets om te exporteren."
 msgid "Yesterday"
 msgstr "Gisteren"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Niets om te exporteren."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -4855,6 +4860,26 @@ msgstr "Uiterlijk"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Importeren in"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Laat de bijlagen zien"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} week vooraf"
+msgstr[1] "{n} weken vooraf"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} dagen geleden"
+msgstr[1] "{n} dagen geleden"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Niets om te exporteren."
 
 msgid "First day of the week"
 msgstr ""

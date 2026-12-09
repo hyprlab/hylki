@@ -4423,11 +4423,17 @@ msgstr "Kommende"
 msgid "Yesterday"
 msgstr "I går"
 
-msgid "Nothing Coming Up"
-msgstr "Intet planlagt"
-
 msgid "No events in the week ahead."
 msgstr "Ingen begivenheder i den kommende uge."
+
+#, fuzzy
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] "Ingen begivenheder de næste 60 dage."
+msgstr[1] "Ingen begivenheder de næste 60 dage."
+
+msgid "Nothing Coming Up"
+msgstr "Intet planlagt"
 
 msgid "More Details…"
 msgstr "Flere detaljer…"
@@ -4648,6 +4654,26 @@ msgstr "Udseende"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Importér begivenheder"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Vis de vedhæftede filer"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} uge før"
+msgstr[1] "{n} uger før"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "for {n} dag siden"
+msgstr[1] "for {n} dage siden"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Kommende"
 
 msgid "First day of the week"
 msgstr "Første dag i ugen"

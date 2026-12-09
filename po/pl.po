@@ -4848,12 +4848,18 @@ msgstr "Nie ma nic do wyeksportowania."
 msgid "Yesterday"
 msgstr "wczoraj"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Nie ma nic do wyeksportowania."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -5129,6 +5135,28 @@ msgstr "Wygląd"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Importuj podpis"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Wyświetl załączniki"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} wiadomość"
+msgstr[1] "{n} wiadomości"
+msgstr[2] "{n} wiadomości"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} dni"
+msgstr[1] "{n} dni"
+msgstr[2] "{n} dni"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Nie ma nic do wyeksportowania."
 
 msgid "First day of the week"
 msgstr ""

@@ -4179,11 +4179,16 @@ msgstr "即将到来"
 msgid "Yesterday"
 msgstr "昨天"
 
-msgid "Nothing Coming Up"
-msgstr "近期没有安排"
-
 msgid "No events in the week ahead."
 msgstr "未来一周没有事件。"
+
+#, fuzzy
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] "未来 60 天内没有事件。"
+
+msgid "Nothing Coming Up"
+msgstr "近期没有安排"
 
 msgid "More Details…"
 msgstr "更多详情…"
@@ -4389,6 +4394,24 @@ msgstr "外观"
 
 msgid "Dim past events"
 msgstr "淡化过去的事件"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "显示附件"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} 周前"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} 天前"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "即将到来"
 
 msgid "First day of the week"
 msgstr "每周的第一天"

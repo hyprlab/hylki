@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **New: more in Coming Up** (#773, requested by CDrummond). The day
+  panel's list starts with what is left of today, events that have ended
+  dropping out as they end. Settings → Calendars → Day Panel has **Show the
+  day's hours**, which off leaves the panel to the list, and **Coming Up
+  shows**, from 1 week to 90 days. Stored as `day_panel_hours` and
+  `coming_up_days` in `calendar.toml`.
+
 - **New: update alerts.** The Flatpak, the AppImage and the RPM and DEB
   packages show a button above Settings in the account rail (at the bottom
   right of the classic sidebar) when a newer version is out. It opens a

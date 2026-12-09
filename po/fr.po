@@ -4511,11 +4511,17 @@ msgstr "À venir"
 msgid "Yesterday"
 msgstr "Hier"
 
-msgid "Nothing Coming Up"
-msgstr "Rien à venir"
-
 msgid "No events in the week ahead."
 msgstr "Aucun événement dans la semaine à venir."
+
+#, fuzzy
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] "Aucun événement dans les 60 prochains jours."
+msgstr[1] "Aucun événement dans les 60 prochains jours."
+
+msgid "Nothing Coming Up"
+msgstr "Rien à venir"
 
 msgid "More Details…"
 msgstr "Plus de détails…"
@@ -4736,6 +4742,26 @@ msgstr "Apparence"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Importer des événements"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Afficher les pièces jointes"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} semaine avant"
+msgstr[1] "{n} semaines avant"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "il y a {n} jour"
+msgstr[1] "il y a {n} jours"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "À venir"
 
 msgid "First day of the week"
 msgstr "Premier jour de la semaine"
