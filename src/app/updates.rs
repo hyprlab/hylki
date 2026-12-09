@@ -7,7 +7,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use adw::prelude::*;
 use relm4::ComponentSender;
 
 use super::{AppModel, AppMsg};
@@ -85,10 +84,6 @@ impl AppModel {
         if self.updates.install.is_none() {
             return;
         }
-        let action = gtk::gio::SimpleAction::new("updates", None);
-        let s = sender.clone();
-        action.connect_activate(move |_, _| send(&s, UpdateMsg::ShowAlert));
-        self.window.add_action(&action);
         // The Flatpak's monitor reports by itself once the first look has
         // started it; the daily look only starts it again if Settings
         // turned the checks back on.

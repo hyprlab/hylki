@@ -384,8 +384,9 @@ impl Sidebar {
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
         edge_marked(&row);
         list.append(&row);
+        let update = update.map(|row| row.downgrade());
         list.connect_row_activated(move |list, row| {
-            let action = if update.as_ref() == Some(row) {
+            let action = if update.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "win.updates"
             } else {
                 "win.accounts"
