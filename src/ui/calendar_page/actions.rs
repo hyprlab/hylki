@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use adw::prelude::*;
-use chrono::{Duration, Timelike};
+use chrono::{Duration, NaiveDate, Timelike};
 use relm4::prelude::*;
 
 use super::ctx::{Act, Anchor};
@@ -278,16 +278,23 @@ impl CalendarPage {
     /// A new event from the header's button: the next hour, today or on
     /// the day in view.
     pub(super) fn new_event_now(&mut self, sender: &ComponentSender<Self>) {
+        let today = local_wall(crate::datefmt::now()).date();
+        let day = if self.view == View::Day || self.view == View::Week && self.anchor != today {
+            self.anchor
+        } else {
+            today
+        };
+        self.new_event_on(day, sender);
+    }
+
+    /// A new event in the editor on `day`: the next hour today, the start
+    /// of the working day on another.
+    pub(super) fn new_event_on(&mut self, day: NaiveDate, sender: &ComponentSender<Self>) {
         let Some(calendar) = self.default_calendar() else {
             self.toast(&i18n("No calendar here takes new events."));
             return;
         };
         let now = local_wall(crate::datefmt::now());
-        let day = if self.view == View::Day || self.view == View::Week && self.anchor != now.date() {
-            self.anchor
-        } else {
-            now.date()
-        };
         let hour = if day == now.date() { (now.hour() + 1).min(23) } else { self.prefs.work_start.clamp(9, 23) };
         let start = day.and_hms_opt(hour, 0, 0).unwrap_or(now);
         let end = start + Duration::minutes(i64::from(self.prefs.default_minutes));

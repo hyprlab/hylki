@@ -80,7 +80,14 @@ pub(crate) struct CalendarPrefs {
     pub(crate) day_panel: bool,
     /// Its width, in pixels.
     pub(crate) day_panel_width: i32,
+    /// Whether the day panel shows the day's hours above Coming Up (#773).
+    pub(crate) day_panel_hours: bool,
+    /// The days Coming Up looks ahead, after the day shown (#773).
+    pub(crate) coming_up_days: u32,
 }
+
+/// The look-aheads Settings offers for Coming Up, in days.
+pub(crate) const COMING_UP_DAYS: [u32; 5] = [7, 14, 30, 60, 90];
 
 impl Default for CalendarPrefs {
     fn default() -> Self {
@@ -101,6 +108,8 @@ impl Default for CalendarPrefs {
             hour_height: 48.0,
             day_panel: false,
             day_panel_width: 320,
+            day_panel_hours: true,
+            coming_up_days: 7,
         }
     }
 }
@@ -116,6 +125,7 @@ impl CalendarPrefs {
         p.work_end = p.work_end.clamp(p.work_start + 1, 24);
         p.default_minutes = p.default_minutes.clamp(5, 24 * 60);
         p.hour_height = p.hour_height.clamp(24.0, 160.0);
+        p.coming_up_days = p.coming_up_days.clamp(1, 366);
         p
     }
 

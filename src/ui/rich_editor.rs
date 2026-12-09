@@ -759,7 +759,7 @@ mod pinned_tests {
         assert_eq!(fnv(HISTORY_SCRIPT), (1287, 0x8e997368982bb599));
         assert_eq!(fnv(EMOJI_SCRIPT), (1621, 0x748b009b19f3f0ec));
         assert_eq!(fnv(LINES_SCRIPT), (5153, 0xb927290405c83fda));
-        assert_eq!(fnv(PASTE_SCRIPT), (44278, 0x16e3c218ef821d8c));
+        assert_eq!(fnv(PASTE_SCRIPT), (44407, 0x3784d6ff90bc45b1));
     }
 
     #[test]

@@ -375,7 +375,9 @@ document.body.appendChild(mn);window.__hylkiMailMenu=mn;\
 mn.style.left=Math.max(0,Math.min(x,window.innerWidth-mn.offsetWidth))+'px';\
 mn.style.top=Math.max(0,Math.min(y,window.innerHeight-mn.offsetHeight))+'px';}\
 /* The card a right-click at widget point (x, y) is on, in a view w\
-   widget pixels wide, and the selected text, for Copy. A right-click\
+   widget pixels wide, and the selected text, for Copy and for quoting.\
+   Only the document under the pointer is asked, so a message is never\
+   quoted with another one's text. A right-click\
    anywhere else dismisses the address menu, as a click does. Two answer\
    {skip:1}, for no message menu: one on the ground around the cards, which\
    is no message's (#529), and one on an address, which opens the address\
@@ -388,10 +390,11 @@ var ml=el&&el.closest?el.closest('.hylki-mail'):null;\
 if(ml&&ml.dataset.mail){showMailMenu(x,y,ml.dataset.mail);return JSON.stringify({skip:1});}\
 var m=el&&el.closest?el.closest('.hylki-msg'):null;\
 if(!m)return JSON.stringify({skip:1});\
-var sel='';try{sel=String(window.getSelection()||'');\
-if(!sel){var fs=all();for(var j=0;j<fs.length&&!sel;j++){\
-try{sel=String(fs[j].contentDocument.getSelection()||'');}catch(_){}}}}catch(_){}\
-return JSON.stringify({key:(m.dataset&&m.dataset.key)||'',sel:sel});};\
+var sel='',q='';try{\
+if(el.classList.contains('hylki-frame')){sel=String(el.contentDocument.getSelection()||'');\
+if(sel)q=window.__hylkiQuoteHtml(el);}\
+else sel=String(window.getSelection()||'');}catch(_){}\
+return JSON.stringify({key:(m.dataset&&m.dataset.key)||'',sel:sel,quote:q});};\
 /* A left click at widget point (x, y) that landed on a message's body\
    frame, which never reports its own clicks, picks that card as a click\
    on the rest of the card does. A link or a text selection in the body\
@@ -493,3 +496,6 @@ window.addEventListener('blur',function(){setTimeout(function(){\
 var a=document.activeElement;\
 if(a&&a.tagName==='IFRAME'&&a.classList&&a.classList.contains('hylki-frame')&&a.dataset.key){\
 try{a.blur();window.focus();}catch(_){}}},0);});";
+
+/// Writes the selected text out as HTML to quote (#775); `SIZE_SCRIPT` calls it.
+pub(super) const QUOTE_SCRIPT: &str = include_str!("quote_selection.js");

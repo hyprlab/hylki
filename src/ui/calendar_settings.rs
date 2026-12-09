@@ -1,5 +1,5 @@
 //! Settings → Calendars (#715): the calendar on or off, the accounts its
-//! calendars come from and CalDAV accounts of its own, the shape of the week and the working day, what a new event
+//! calendars come from and CalDAV accounts of its own, the day panel, the shape of the week and the working day, what a new event
 //! starts with, and declined meetings and reminders. Saved to
 //! `calendar.toml`, which the calendar reads; the switch for the whole
 //! calendar is in `privacy.toml`.
@@ -8,7 +8,7 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 
-use crate::calendar::prefs::{CalendarPrefs, Reminders, WeekStart};
+use crate::calendar::prefs::{CalendarPrefs, Reminders, WeekStart, COMING_UP_DAYS};
 use crate::i18n::{i18n, i18n_c, ni18n_f};
 use crate::ui::calendar_item::{alarm_label, ALARMS};
 
@@ -113,6 +113,44 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     });
     look.add(&past);
     page.add(&look);
+
+    let panel = adw::PreferencesGroup::new();
+    panel.set_title(&i18n("Day Panel"));
+    let hours = adw::SwitchRow::new();
+    hours.set_title(&i18n("Show the day's hours"));
+    hours.set_active(prefs.day_panel_hours);
+    let u = update.clone();
+    hours.connect_active_notify(move |r| {
+        let on = r.is_active();
+        u(&|p| p.day_panel_hours = on);
+    });
+    panel.add(&hours);
+    let spans: Vec<String> = COMING_UP_DAYS
+        .iter()
+        .map(|&d| {
+            if d % 7 == 0 && d <= 28 {
+                let w = d / 7;
+                ni18n_f("{n} week", "{n} weeks", w, &[("n", &w.to_string())])
+            } else {
+                ni18n_f("{n} day", "{n} days", d, &[("n", &d.to_string())])
+            }
+        })
+        .collect();
+    let ahead = combo(
+        &i18n("Coming Up shows"),
+        &spans,
+        COMING_UP_DAYS
+            .iter()
+            .position(|d| *d == prefs.coming_up_days)
+            .unwrap_or(0),
+    );
+    let u = update.clone();
+    ahead.connect_selected_notify(move |r| {
+        let d = COMING_UP_DAYS[r.selected() as usize % COMING_UP_DAYS.len()];
+        u(&|p| p.coming_up_days = d);
+    });
+    panel.add(&ahead);
+    page.add(&panel);
 
     let week = adw::PreferencesGroup::new();
     week.set_title(&i18n("Week"));
@@ -302,7 +340,7 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     other.add(&reminders);
     page.add(&other);
     // The rest only matters with the calendar on.
-    let groups = [servers, suggested, look, week, day, new, other];
+    let groups = [servers, suggested, look, panel, week, day, new, other];
     for g in &groups {
         g.set_sensitive(on);
     }

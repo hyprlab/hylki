@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-02 22:16+0100\n"
+"PO-Revision-Date: 2026-12-09 18:00+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -1750,6 +1750,10 @@ msgid "The new language applies after app restarts."
 msgstr ""
 "Die Auswahl der Sprache wird nach einem Neustart der Anwendung übernommen."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Auswahl aufheben"
+
 msgid "Edit this message"
 msgstr "Diese Nachricht bearbeiten"
 
@@ -2107,90 +2111,83 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Die Abmeldeseite der Liste wird im Browser geöffnet."
 
 msgid "Hylki {new} is available. You have {old}."
-msgstr ""
+msgstr "Hylki {new} ist verfügbar. Installiert ist {old}."
 
 msgid "A newer version of Hylki is available."
-msgstr ""
+msgstr "Eine neuere Version von Hylki ist verfügbar."
 
 msgid "Install it with Software, or in a terminal:"
-msgstr ""
+msgstr "Mit »Software« oder über ein Terminal installieren:"
 
-#, fuzzy
 msgid "Update Available"
-msgstr "Keine Vorschau verfügbar"
+msgstr "Update verfügbar"
 
 msgid "Skip This Version"
-msgstr ""
+msgstr "Diese Version überspringen"
 
-#, fuzzy
 msgid "Copy Command"
-msgstr "Code kopieren"
+msgstr "Kommando kopieren"
 
 msgid "Update"
 msgstr "Aktualisieren"
 
-#, fuzzy
 msgid "Updating Hylki"
-msgstr "Neustart von Hylki"
+msgstr "Aktualisiere Hylki"
 
 msgid "Hide"
-msgstr ""
+msgstr "Ausblenden"
 
 msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+msgstr "Hylki {new} wurde installiert. Zum Verwenden neu starten."
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
+"Eine neuere Version von Hylki wurde installiert. Zum Verwenden neu starten."
 
-#, fuzzy
 msgid "Close the messages you are writing first."
-msgstr "Geschriebene Nachricht senden"
+msgstr "Zuerst offene Nachrichtenentwürfe schließen."
 
-#, fuzzy
 msgid "Restart to Update"
-msgstr "Jetzt neu starten"
+msgstr "Zum Aktualisieren neu starten"
 
 msgid "Hylki Is Up to Date"
-msgstr ""
+msgstr "Hylki ist auf dem neuesten Stand"
 
-#, fuzzy
 msgid "Version {version} is the newest."
-msgstr "Version {version}, auf diesem Gerät."
+msgstr "Aktuellste Version: {version}"
 
 msgid "OK"
 msgstr "OK"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and open Hylki again to use the new "
 "version."
 msgstr ""
-"Automatischer Neustart fehlgeschlagen. Hylki beenden und erneut öffnen, um "
-"den Symbolwechsel abzuschließen."
+"Automatischer Neustart fehlgeschlagen. Zum Verwenden der neuen Version Hylki "
+"beenden und erneut öffnen."
 
 msgid "Update Available…"
-msgstr ""
+msgstr "Update verfügbar…"
 
-#, fuzzy
 msgid "Updating…"
-msgstr "Wird hochgeladen…"
+msgstr "Wird aktualisiert…"
 
 msgid "Restart to Update…"
-msgstr ""
+msgstr "Zum Aktualisieren neu starten…"
 
 msgid "Check for Updates…"
-msgstr ""
+msgstr "Nach Updates suchen…"
 
-#, fuzzy
 msgid "Could Not Check for Updates"
-msgstr "Passwort konnte nicht gespeichert werden"
+msgstr "Suche nach Updates fehlgeschlagen"
 
 msgid "Software, or flatpak update in a terminal, can install it instead."
 msgstr ""
+"»Software« oder »flatpak update« in einem Terminal kann die Installation "
+"stattdessen durchführen."
 
-#, fuzzy
 msgid "Could Not Update"
-msgstr "{name} konnte nicht hochgeladen werden"
+msgstr "Update fehlgeschlagen"
 
 msgid "No message with the ID {id} was found"
 msgstr "Keine Nachricht mit der ID {id} wurde gefunden"
@@ -2462,7 +2459,7 @@ msgid "Your own key"
 msgstr "Ihr eigener Schlüssel"
 
 msgid "{uid} ({id}, Sequoia)"
-msgstr ""
+msgstr "{uid} ({id}, Sequoia)"
 
 msgid "No key was found in that file."
 msgstr "In dieser Datei wurde kein Schlüssel gefunden."
@@ -2515,9 +2512,10 @@ msgstr "Signiert mit dem Schlüssel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Öffentlichen Schlüssel des Absenders zur Überprüfung importieren."
 
-#, fuzzy
 msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr "Der Schlüssel des Absenders wurde aus der Nachricht importiert."
+msgstr ""
+"Kein vorhandener Schlüssel im Sequoia-Schlüsselspeicher konnte die Nachricht "
+"entschlüsseln."
 
 msgid "no OpenPGP key for {addr}"
 msgstr "kein OpenPGP-Schlüssel für {addr}"
@@ -2525,37 +2523,38 @@ msgstr "kein OpenPGP-Schlüssel für {addr}"
 msgid "Key {id} cannot encrypt."
 msgstr "Der Schlüssel »{id}« kann nicht zum Verschlüsseln verwendet werden."
 
-#, fuzzy
 msgid "There is no home directory."
-msgstr "Kein Ordner für die Installation vorhanden"
+msgstr "Kein Heimatverzeichnis vorhanden."
 
 msgid "Sequoia’s key store has no signing key for this key."
 msgstr ""
+"Der Sequoia-Schlüsselspeicher enthält keinen Signaturschlüssel für diesen "
+"Schlüssel."
 
 msgid ""
 "Enter the password of your OpenPGP key in Sequoia’s key store:\n"
 "{uid}\n"
 "{fingerprint}"
 msgstr ""
+"Passwort des eigenen OpenPGP-Schlüssels im Sequoia-Schlüsselspeicher "
+"eingeben:\n"
+"{uid}\n"
+"{fingerprint}"
 
 msgid "Wrong password. Try again."
-msgstr ""
+msgstr "Passwort ist falsch. Erneut versuchen."
 
-#, fuzzy
 msgid "The key could not be unlocked: the password was wrong."
-msgstr "Datei konnte nicht gelesen werden: {error}"
+msgstr "Entsperren des Schlüssels fehlgeschlagen: Falsches Passwort."
 
-#, fuzzy
 msgid "Password:"
-msgstr "Passwort"
+msgstr "Passwort:"
 
-#, fuzzy
 msgid "Cancelled."
-msgstr "Abgesagt"
+msgstr "Abgebrochen."
 
-#, fuzzy
 msgid "gpg-agent did not answer."
-msgstr "{name} hat nicht geantwortet: {error}"
+msgstr "gpg-agent hat nicht geantwortet."
 
 msgid "That key is not in your keyring."
 msgstr "Dieser Schlüssel befindet sich nicht im Schlüsselring."
@@ -4510,11 +4509,16 @@ msgstr "Anstehende Termine"
 msgid "Yesterday"
 msgstr "Gestern"
 
-msgid "Nothing Coming Up"
-msgstr "Keine anstehenden Termine"
-
 msgid "No events in the week ahead."
 msgstr "Keine Termine in der kommenden Woche."
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] "Keine Termine am nächsten {n} Tag."
+msgstr[1] "Keine Termine in den nächsten {n} Tagen."
+
+msgid "Nothing Coming Up"
+msgstr "Keine anstehenden Termine"
 
 msgid "More Details…"
 msgstr "Weitere Details…"
@@ -4739,6 +4743,22 @@ msgstr "Aussehen"
 
 msgid "Dim past events"
 msgstr "Vergangene Termine schattiert darstellen"
+
+msgid "Show the day's hours"
+msgstr "Stunden des Tages anzeigen"
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} Woche"
+msgstr[1] "{n} Wochen"
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} Tag"
+msgstr[1] "{n} Tage"
+
+msgid "Coming Up shows"
+msgstr "»Anstehende Termine« zeigt an"
 
 msgid "First day of the week"
 msgstr "Erster Tag der Woche"
@@ -5415,7 +5435,6 @@ msgstr ""
 "unter »OpenPGP« das Vertrauen bestätigen. »Trotzdem senden« fragt für diese "
 "Schlüssel nicht erneut nach."
 
-#, fuzzy
 msgid "OpenPGP Key"
 msgstr "OpenPGP-Schlüssel"
 
@@ -7056,14 +7075,15 @@ msgid "Status bar ({n})"
 msgstr "Statusleiste ({n})"
 
 msgid "Paste the fingerprint they gave you"
-msgstr ""
+msgstr "Erhaltenen Fingerabdruck einfügen"
 
-#, fuzzy
 msgid "The fingerprints match."
-msgstr "Die Datei ist leer."
+msgstr "Die Fingerabdrücke stimmen überein."
 
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
+"Die Fingerabdrücke stimmen nicht überein. Dem Schlüssel sollte nicht "
+"vertraut werden."
 
 msgid "Ask Again"
 msgstr "Erneut nachfragen"
@@ -7090,7 +7110,7 @@ msgid "signs only: no encryption subkey"
 msgstr "signiert nur: kein Unterschlüssel zum Verschlüsseln"
 
 msgid "in Sequoia’s key store"
-msgstr ""
+msgstr "im Sequoia-Schlüsselspeicher"
 
 msgid "{n} more address"
 msgid_plural "{n} more addresses"
@@ -7252,15 +7272,15 @@ msgstr "Öffentlichen Schlüssel exportieren"
 msgid "Delete Your Key?"
 msgstr "Eigenen Schlüssel löschen?"
 
-#, fuzzy
 msgid ""
 "{uid} will be removed from Sequoia’s key store, secret half included, so sq "
 "loses it too. Mail encrypted to it can never be read again, unless you have "
 "a backup of the key."
 msgstr ""
-"{uid} wird entfernt, einschließlich des privaten Teils. Mit diesem Schlüssel "
-"verschlüsselte Nachrichten können nicht mehr gelesen werden, außer es "
-"existiert eine Sicherung."
+"{uid} wird einschließlich des privaten Schlüsselteils aus dem Sequoia-"
+"Schlüsselspeicher gelöscht, sodass er auch in »sq« nicht mehr verfügbar ist. "
+"Ohne eine Sicherung des Schlüssels sind damit verschlüsselte E-Mails "
+"dauerhaft unlesbar."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "
@@ -9379,9 +9399,8 @@ msgstr "»Automatisch« verwendet den Schlüssel mit der passenden Adresse."
 msgid "Sign messages by default"
 msgstr "Nachrichten standardmäßig unterschreiben"
 
-#, fuzzy
 msgid "Encrypt when every recipient has a key"
-msgstr "Mit OpenPGP für jeden Empfängerschlüssel verschlüsseln"
+msgstr "Verschlüsseln, sofern alle Empfänger einen Schlüssel haben"
 
 msgid "Hide the subject of encrypted mail"
 msgstr "Betreff verschlüsselter Nachrichten ausblenden"
@@ -10222,12 +10241,12 @@ msgstr "Konsolenmodus"
 msgid "Shows a console in the status bar."
 msgstr "Konsole in der Statusleiste anzeigen."
 
-#, fuzzy
 msgid "Check for updates"
-msgstr "Auf neue Nachrichten prüfen"
+msgstr "Auf Aktualisierungen prüfen"
 
 msgid "Asks the server this copy was installed from, once a day."
 msgstr ""
+"Fragt einmal täglich beim Server nach, von dem diese Kopie installiert wurde."
 
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""

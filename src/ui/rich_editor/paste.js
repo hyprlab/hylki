@@ -778,14 +778,17 @@
       var mark = markOf(n);
       if(!mark){ run.push(n); return; }
       flush();
-      segs.push([n.tagName === 'P' ? 'p' : 'div', mark, plainTextOf([n])]);
+      segs.push([n.tagName === 'P' ? 'p' : 'div', mark, plainTextOf([n]),
+                 n.hasAttribute('data-hylki-part')]);
     });
     flush();
     var out = document.createDocumentFragment();
     /* The first block stays even when empty: it is the line a new
        message or a reply is typed on. */
     segs.forEach(function(g, i){
-      if(g[2] || i === 0) out.appendChild(plainBlock(g[0], g[1], g[2]));
+      if(!g[2] && i !== 0) return;
+      var e = out.appendChild(plainBlock(g[0], g[1], g[2]));
+      if(g[3]) e.setAttribute('data-hylki-part', '');
     });
     b.textContent = '';
     b.appendChild(out);

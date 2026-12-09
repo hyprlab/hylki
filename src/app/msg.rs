@@ -1479,6 +1479,16 @@ pub(crate) enum AppMsg {
         popout: Option<(u32, u32)>,
     },
 
+    // ---- on_quote_selection (quote_selection.rs) ----
+    /// Quote Selection in a message's menu (#775): an answer to `message`
+    /// that quotes only `html`, the text selected in it.
+    QuoteSelection {
+        quote_in: super::quote_selection::QuoteIn,
+        message: Box<Message>,
+        html: String,
+        window: bool,
+    },
+
     // ---- on_prefs_data (prefs_data.rs) ----
     /// Second stage of ImportSettings: the chosen file, applied on a clean
     /// main-loop turn (working inside the chooser's completion callback froze

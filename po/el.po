@@ -1821,6 +1821,10 @@ msgstr ""
 msgid "The new language applies after app restarts."
 msgstr "Οι αλλαγές εφαρμόζονται μετά από επανεκκίνηση."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Εκκαθάριση επιλογής"
+
 msgid "Edit this message"
 msgstr "Επεξεργασία αυτού του μηνύματος"
 
@@ -4639,12 +4643,17 @@ msgstr "Δεν υπάρχει τίποτα για εξαγωγή."
 msgid "Yesterday"
 msgstr "Χθες"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Δεν υπάρχει τίποτα για εξαγωγή."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -4906,6 +4915,26 @@ msgstr "Εμφάνιση"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Εισαγωγή υπογραφής"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Εμφάνιση συνημμένων"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} εβδομάδα πριν"
+msgstr[1] "{n} εβδομάδες πριν"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "Πριν από {n} ημέρες"
+msgstr[1] "Πριν από {n} ημέρες"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Δεν υπάρχει τίποτα για εξαγωγή."
 
 msgid "First day of the week"
 msgstr ""

@@ -1153,12 +1153,16 @@ or another program asks which calendar its events go to, as **Add Calendar →
 Import Events…** does.
 
 The **day panel** shows one day's hours down the right of the window,
-beside the mail, Contacts or the attachments, with what is coming up in the
-week after it underneath. The calendar button at the right of the reader's
+beside the mail, Contacts or the attachments, with **Coming Up** underneath:
+the rest of today, then the week after. Settings → Calendars → Day Panel
+hides the hours, leaving the list, and sets how far ahead it looks, from a
+week to 90 days. Another day's list starts the day after it, or on the day
+itself while the hours are hidden. The calendar button at the right of the reader's
 toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
-a day at a time, the calendar button returns it to today, and its last
-button opens the calendar on that day. Events are made, moved, opened and
+a day at a time, the calendar button returns it to today, **+** adds an
+event as the calendar's own **+** does (its **New Event…** on the panel's
+day), and its last button opens the calendar on that day. Events are made, moved, opened and
 answered in it as in the Day view.
 
 The header switches between **Day**, **Week**, **Month**, **Year** and
@@ -1481,6 +1485,14 @@ reach the folded quote, such as Select All and Delete, opens it instead of
 removing text that cannot be seen; the next one removes it. Markdown and
 HTML source show the quote as source. **Settings → Composing → Fold quoted
 text**, on by default, switched off, opens every quote in full.
+
+To quote only part of a message, select the text in the reader, right-click
+it and choose Reply, Reply All or Forward under **Quote Selection**. The
+quote keeps paragraphs, lists, links, tables, bold and italics, without the
+sender's colors, fonts and pictures, and opens unfolded. Text selected in an
+older quote stays marked as one. A forward made this way leaves the
+message's attachments out; **Forward** itself still takes them along. Every
+other way to answer quotes the whole message, whatever is selected.
 
 A message that was replied to shows a reply arrow in the message list, one
 that was forwarded a forward arrow, and one that was both shows both. A

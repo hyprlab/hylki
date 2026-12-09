@@ -1768,6 +1768,10 @@ msgstr ""
 msgid "The new language applies after app restarts."
 msgstr "As alterações são aplicadas após reiniciar."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Limpar seleção"
+
 msgid "Edit this message"
 msgstr "Editar esta mensagem"
 
@@ -4615,12 +4619,17 @@ msgstr "Nada para exportar."
 msgid "Yesterday"
 msgstr "Ontem"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Nada para exportar."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -4882,6 +4891,26 @@ msgstr "Aspeto"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Importar para"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Mostrar os anexos"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} semana antes"
+msgstr[1] "{n} semanas antes"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "há {n} dias"
+msgstr[1] "há {n} dias"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Nada para exportar."
 
 msgid "First day of the week"
 msgstr ""

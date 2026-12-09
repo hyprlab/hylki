@@ -1824,6 +1824,10 @@ msgstr "El renderitzador s'aplicarà la propera vegada que s'iniciï l'Hylki."
 msgid "The new language applies after app restarts."
 msgstr "Els canvis s'apliquen després d'un reinici."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Desselecciona-ho tot"
+
 msgid "Edit this message"
 msgstr "Edita aquest missatge"
 
@@ -4668,12 +4672,17 @@ msgstr "No hi ha res per exportar."
 msgid "Yesterday"
 msgstr "Ahir"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "No hi ha res per exportar."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -4935,6 +4944,26 @@ msgstr "Aparença"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Importa una signatura"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Mostra els adjunts"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} missatge"
+msgstr[1] "{n} missatges"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "fa {n} dies"
+msgstr[1] "fa {n} dies"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "No hi ha res per exportar."
 
 msgid "First day of the week"
 msgstr ""

@@ -1796,6 +1796,10 @@ msgstr "Средство визуализации применяется при 
 msgid "The new language applies after app restarts."
 msgstr "Изменения вступят в силу после перезагрузки."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Снять выделение"
+
 msgid "Edit this message"
 msgstr "Редактировать сообщение"
 
@@ -4648,12 +4652,18 @@ msgstr "Нечего экспортировать."
 msgid "Yesterday"
 msgstr "Вчера"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Нечего экспортировать."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -4928,6 +4938,28 @@ msgstr "Внешний вид"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Импортировать в"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Показать вложения"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "за {n} неделю"
+msgstr[1] "за {n} недели"
+msgstr[2] "за {n} недель"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} дн. назад"
+msgstr[1] "{n} дн. назад"
+msgstr[2] "{n} дн. назад"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Нечего экспортировать."
 
 msgid "First day of the week"
 msgstr ""

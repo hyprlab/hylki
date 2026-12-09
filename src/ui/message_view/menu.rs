@@ -18,6 +18,9 @@ pub(crate) struct MenuHit {
     pub(super) image: Option<String>,
     /// The selected text, when the click was on it.
     pub(crate) selection: Option<String>,
+    /// The same text as HTML to quote (#775), when it is in the message's
+    /// body rather than its header.
+    pub(crate) quote: Option<String>,
     /// The message's translation entry (#327), when a service is set up:
     /// what it says, and the reader to tell.
     pub(crate) translate: Option<TranslateEntry>,
@@ -210,18 +213,21 @@ pub(crate) fn hit_menu_entries(
     out
 }
 
-/// The card key and selected text from `__hylkiMenuAt`'s JSON answer.
-pub(super) fn menu_lookup(json: &str) -> (Option<(u32, u32)>, Option<String>) {
+/// The card key, the selected text and its HTML to quote, from
+/// `__hylkiMenuAt`'s JSON answer.
+pub(super) fn menu_lookup(json: &str) -> (Option<(u32, u32)>, Option<String>, Option<String>) {
     let v: serde_json::Value = serde_json::from_str(json).unwrap_or_default();
     let key = v["key"].as_str().and_then(|k| {
         let (a, i) = k.split_once(':')?;
         Some((a.parse().ok()?, i.parse().ok()?))
     });
-    let sel = v["sel"]
-        .as_str()
-        .filter(|s| !s.trim().is_empty())
-        .map(str::to_string);
-    (key, sel)
+    let text = |field: &str| {
+        v[field]
+            .as_str()
+            .filter(|s| !s.trim().is_empty())
+            .map(str::to_string)
+    };
+    (key, text("sel"), text("quote"))
 }
 
 /// Whether `__hylkiMenuAt` said no message menu: the right-click was off

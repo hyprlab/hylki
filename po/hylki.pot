@@ -1627,6 +1627,9 @@ msgstr ""
 msgid "The new language applies after app restarts."
 msgstr ""
 
+msgid "Quote Selection"
+msgstr ""
+
 msgid "Edit this message"
 msgstr ""
 
@@ -4146,10 +4149,15 @@ msgstr ""
 msgid "Yesterday"
 msgstr ""
 
-msgid "Nothing Coming Up"
+msgid "No events in the week ahead."
 msgstr ""
 
-msgid "No events in the week ahead."
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing Coming Up"
 msgstr ""
 
 msgid "More Details…"
@@ -4368,6 +4376,22 @@ msgid "Appearance"
 msgstr ""
 
 msgid "Dim past events"
+msgstr ""
+
+msgid "Show the day's hours"
+msgstr ""
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Coming Up shows"
 msgstr ""
 
 msgid "First day of the week"

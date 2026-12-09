@@ -1756,6 +1756,10 @@ msgstr "Görüntüleyici ayarı, Hylki bir sonraki başlatıldığında uygulana
 msgid "The new language applies after app restarts."
 msgstr "Değişiklikler yeniden başlatmadan sonra uygulanır."
 
+#, fuzzy
+msgid "Quote Selection"
+msgstr "Seçimi temizle"
+
 msgid "Edit this message"
 msgstr "Bu iletiyi düzenle"
 
@@ -4585,12 +4589,17 @@ msgstr "Dışa aktarılacak bir şey yok."
 msgid "Yesterday"
 msgstr "Dün"
 
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
 #, fuzzy
 msgid "Nothing Coming Up"
 msgstr "Dışa aktarılacak bir şey yok."
-
-msgid "No events in the week ahead."
-msgstr ""
 
 #, fuzzy
 msgid "More Details…"
@@ -4852,6 +4861,26 @@ msgstr "Görünüm"
 #, fuzzy
 msgid "Dim past events"
 msgstr "Şuraya içe aktar"
+
+#, fuzzy
+msgid "Show the day's hours"
+msgstr "Ekleri göster"
+
+#, fuzzy
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] "{n} hafta önce"
+msgstr[1] "{n} hafta önce"
+
+#, fuzzy
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} gün önce"
+msgstr[1] "{n} gün önce"
+
+#, fuzzy
+msgid "Coming Up shows"
+msgstr "Dışa aktarılacak bir şey yok."
 
 msgid "First day of the week"
 msgstr ""

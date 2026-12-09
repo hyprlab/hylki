@@ -108,6 +108,7 @@ mod prefs_general;
 mod prefs_list;
 mod prefs_reader;
 mod prefs_sidebar;
+mod quote_selection;
 mod reader_select;
 mod reader_toolbar;
 mod reading_pane;
