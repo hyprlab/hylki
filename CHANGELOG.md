@@ -9,6 +9,8 @@
   shows**, from 1 week to 90 days. Stored as `day_panel_hours` and
   `coming_up_days` in `calendar.toml`.
 
+- **Changed: the calendar's views switch at once**, without the crossfade.
+
 - **New: update alerts.** The Flatpak, the AppImage and the RPM and DEB
   packages show a button above Settings in the account rail (at the bottom
   right of the classic sidebar) when a newer version is out. It opens a

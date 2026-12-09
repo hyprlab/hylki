@@ -558,8 +558,6 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     let year = year::YearGrid::new(ctx.clone());
     let agenda = agenda::Agenda::new(ctx.clone());
     let views = gtk::Stack::new();
-    views.set_transition_type(gtk::StackTransitionType::Crossfade);
-    views.set_transition_duration(120);
     views.add_named(&grid.root, Some("grid"));
     views.add_named(&month.root, Some("month"));
     views.add_named(&year.root, Some("year"));
