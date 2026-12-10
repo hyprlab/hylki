@@ -1147,7 +1147,7 @@ Nextcloud), those of [CardDAV accounts](#carddav-accounts) with
 Without Evolution Data Server, Hylki keeps calendars of its own as `.ics`
 files in `~/.local/share/hylki/calendars/`. The switch at the top of
 **Settings → Calendars** turns the calendar off altogether: the row, the
-day panel and the reminders go. The launcher's **Calendar** action opens Hylki on it.
+day panel, the task panel and the reminders go. The launcher's **Calendar** action opens Hylki on it.
 
 To make Hylki the desktop's calendar, choose **Hylki** under **Calendar** in
 GNOME Settings → Apps → Default Apps. The calendar in the clock menu then
@@ -1239,6 +1239,48 @@ and calendar, and whether declined meetings show. **Show reminders** decides who
 leaves them to Evolution Data Server's alarm service where it runs, as it
 does on GNOME, and shows them here otherwise; **Always** and **Never** do
 what they say.
+
+### Tasks
+
+The **task panel** shows the task lists down the right of the window, in
+the day panel's place, beside the mail, Contacts, the attachments or the
+calendar. The tasks button at the right of the reader's toolbar or of the
+calendar's header, **Main Menu → Layout → Task Panel** or Ctrl+Shift+O
+shows and hides it, and puts the day panel away while it shows.
+
+The lists are the ones Evolution Data Server keeps in step with their
+servers: Google Tasks and Microsoft To Do from GNOME Online Accounts (with
+**Calendar** switched on for the account), Nextcloud and other CalDAV
+servers, and lists on this computer. A change made here reaches the server
+and the other apps that read it, Endeavour and Evolution among them, and a
+change made elsewhere shows up here. **Refresh** in the panel's header asks
+the servers for changes, and the accounts for lists made since; the panel
+asks again every few minutes while it is open.
+
+The list at the top of the panel picks one task list, or **All Tasks**.
+Tasks are grouped as **Overdue**, **Today**, **Tomorrow**, **This Week**,
+**Later** and **No Due Date**, a subtask under its task unless it is due at
+another time. Completed tasks are folded under **Completed** at the end, the
+latest 100 listed.
+
+- Type in the field at the top and press Enter to add a task to the list
+  shown, or with **All Tasks** to the list used last. A day in the text sets
+  the due date and is left out of the title: "Pay rent on Friday". **+**
+  opens the full dialog, with the list, the due date and a note.
+- The circle completes a task, and its subtasks with it; **Undo** in the
+  notice that follows takes it back. A repeating task moves on to the next
+  day it is due instead, except on Microsoft 365 and Exchange, whose
+  servers do that themselves.
+- A click opens a task to change its title, list, due date or note, or to
+  delete it. A task with subtasks stays in its list, since the subtasks
+  would lose it.
+- The right-click menu sets the due date to today, tomorrow or a week from
+  today, or takes it away, and deletes the task. **Delete** does too. A
+  task with subtasks asks first and takes them with it.
+
+Tasks made from a message with **Create Task…** (see
+[Events and tasks from mail](#events-and-tasks-from-mail)) go to the same
+lists. Without Evolution Data Server there are no task lists.
 
 ### CalDAV accounts
 
@@ -2771,7 +2813,7 @@ task has no due date until **Due** is switched on.
 The event or task is written to the calendar or task list chosen in the
 dialog, from those in GNOME Online Accounts, Evolution or GNOME Calendar
 (Evolution Data Server). Events show up in GNOME Calendar, Evolution and the
-clock menu's agenda; tasks in Endeavour and Evolution. Calendars that only
+clock menu's agenda; tasks in the [task panel](#tasks), Endeavour and Evolution. Calendars that only
 read, such as Birthdays & Anniversaries, are not offered, nor is the
 Reminders list iCloud shows with a warning sign: Apple serves upgraded
 reminders over no calendar protocol, so a task written there never reaches

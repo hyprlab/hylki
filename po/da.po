@@ -307,6 +307,10 @@ msgstr "Læserude"
 msgid "Day Panel"
 msgstr "Dagspanel"
 
+#, fuzzy
+msgid "Task Panel"
+msgstr "Dagspanel"
+
 msgid "Focus Mode"
 msgstr "Fokustilstand"
 
@@ -2218,6 +2222,10 @@ msgstr "Søg i meddelelser (Ctrl+F)"
 msgid "Search, filters and sort"
 msgstr "Søgning, filtre og sortering"
 
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Dagspanel (Ctrl+Shift+D)"
+
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "Dagspanel (Ctrl+Shift+D)"
 
@@ -4026,6 +4034,10 @@ msgstr "Gem mail ukrypteret?"
 
 msgid "Store Unencrypted"
 msgstr "Gem ukrypteret"
+
+#, fuzzy
+msgid "Edit Task"
+msgstr "Rediger mærkat"
 
 msgid "New Event"
 msgstr "Ny begivenhed"
@@ -8439,6 +8451,91 @@ msgstr "Indsæt link"
 
 msgid "Insert"
 msgstr "Indsæt"
+
+#, fuzzy
+msgid "Could not read the task lists: {e}"
+msgstr "Kunne ikke tilføje opgaven: {e}"
+
+#, fuzzy
+msgid "All Tasks"
+msgstr "Alle nøgler"
+
+#, fuzzy
+msgid "Next due {date}"
+msgstr "udløber {date}"
+
+#, fuzzy
+msgid "Task completed"
+msgstr "Opgaveliste"
+
+#, fuzzy
+msgid "Task deleted"
+msgstr "Opgaveliste"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
+msgid "This Week"
+msgstr "Uge"
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Forfaldsdato"
+
+msgid "Completed ({n})"
+msgstr ""
+
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Mailcachen er ikke konverteret"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Markér som læst"
+
+#, fuzzy
+msgid "Add to {list}"
+msgstr "Tilføj alias"
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+#, fuzzy
+msgid "No Task Lists"
+msgstr "Opgaveliste"
+
+#, fuzzy
+msgid ""
+"Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
+"Calendar switched on."
+msgstr ""
+"Login på Google og Microsoft 365 sker via GNOME Onlinekonti. Tilføj kontoen "
+"dér med Kalender aktiveret, så vises dens kalendere her."
+
+#, fuzzy
+msgid "No Tasks"
+msgstr "Ny opgave"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "I dag"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "I morgen"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "Delete “{task}”?"
+msgstr "Slet »{name}«?"
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Show or hide favorites"
 msgstr "Vis eller skjul favoritter"

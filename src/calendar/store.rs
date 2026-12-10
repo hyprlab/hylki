@@ -6,7 +6,7 @@
 //! Every call blocks (D-Bus, disk): run it off the UI thread.
 
 use super::edit::Change;
-use super::model::Book;
+use super::model::{Book, Comp};
 use super::time::Zones;
 use super::tree::Node;
 use super::AccountNames;
@@ -45,6 +45,8 @@ pub(crate) struct CalInfo {
     /// The provider whose server drops an event's own color (RFC 7986
     /// `COLOR`) and gives the event back in the calendar's, when it does.
     pub(crate) drops_event_color: Option<String>,
+    /// Its server moves a repeating task on by itself once it is completed.
+    pub(crate) repeats_tasks: bool,
 }
 
 impl CalInfo {
@@ -112,6 +114,49 @@ pub(crate) fn refresh(backend: Backend, cal: &CalInfo) {
     if backend == Backend::Eds && cal.kind != CalKind::Local {
         super::eds_cal::refresh(cal);
     }
+}
+
+/// Have the accounts of `cals` look for calendars and task lists made on
+/// their servers since. They turn up in [`calendars`] once found.
+pub(crate) fn find_lists(backend: Backend, cals: &[CalInfo]) {
+    if backend != Backend::Eds {
+        return;
+    }
+    let mut accounts: Vec<&str> = cals
+        .iter()
+        .filter(|c| c.kind == CalKind::Remote)
+        .map(|c| c.parent.as_str())
+        .collect();
+    accounts.sort_unstable();
+    accounts.dedup();
+    for account in accounts {
+        super::eds_cal::find_lists(account);
+    }
+}
+
+/// Run `f` each time the calendar at `bus` and `path` (see [`Loaded::watch`])
+/// says its revision moved. Subscribe on the UI thread: `f` runs there.
+#[allow(deprecated)] // signal_subscribe: its replacement needs gio 0.21
+pub(crate) fn on_change(bus: &str, path: &str, f: impl Fn() + 'static) -> Option<gtk::gio::SignalSubscriptionId> {
+    use gtk::gio;
+    let conn = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE).ok()?;
+    Some(conn.signal_subscribe(
+        Some(bus),
+        Some("org.freedesktop.DBus.Properties"),
+        Some("PropertiesChanged"),
+        Some(path),
+        None,
+        gio::DBusSignalFlags::NONE,
+        move |_, _, _, _, _, params| {
+            let changed = params
+                .child_value(1)
+                .iter()
+                .any(|e| e.child_value(0).str() == Some("Revision"));
+            if changed {
+                f();
+            }
+        },
+    ))
 }
 
 /// Make `changes` to `cal`, in order. A zone an event names goes with it,
@@ -214,4 +259,32 @@ pub(crate) fn import(backend: Backend, cal: &CalInfo, text: &str) -> Result<usiz
     }
     apply(backend, cal, &changes)?;
     Ok(count)
+}
+
+/// `changes` made to a calendar's loaded copy, as the store will make them.
+pub(crate) fn apply_local(book: &mut Book, changes: &[Change]) {
+    for c in changes {
+        match c {
+            Change::Create(node) | Change::Replace(node) => {
+                if let Some(comp) = Comp::read(node) {
+                    book.add(comp);
+                }
+            }
+            Change::Remove { uid } => {
+                book.series.remove(uid);
+            }
+            Change::RemoveOne { uid, rid } => {
+                if let Some(s) = book.series.get_mut(uid) {
+                    s.changed.retain(|c| c.rid.as_ref() != Some(rid));
+                    if let Some(m) = s.master.as_ref() {
+                        let mut node = m.node.clone();
+                        node.push(rid.line("EXDATE"));
+                        if let Some(comp) = Comp::read(&node) {
+                            s.master = Some(std::sync::Arc::new(comp));
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

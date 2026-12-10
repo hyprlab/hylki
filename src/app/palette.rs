@@ -427,6 +427,11 @@ impl AppModel {
                 view.clone(),
                 Box::new(|| AppMsg::ToggleDayPanel),
             );
+            go(
+                i18n("Task Panel"),
+                view.clone(),
+                Box::new(|| AppMsg::ToggleTaskPanel),
+            );
         }
         go(
             i18n("Attachments"),

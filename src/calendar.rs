@@ -19,6 +19,7 @@ pub(crate) mod model;
 pub(crate) mod prefs;
 pub(crate) mod recur;
 pub(crate) mod store;
+pub(crate) mod tasks;
 pub(crate) mod time;
 pub(crate) mod tree;
 

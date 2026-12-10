@@ -14,9 +14,6 @@ use super::grid::TimeGrid;
 use super::{CalendarInput, CalendarOutput, CalendarPage};
 use crate::i18n::{i18n, ni18n_f};
 
-/// The narrowest and widest the panel is dragged to.
-const MIN_WIDTH: i32 = 260;
-const MAX_WIDTH: i32 = 640;
 /// How often the panel looks for events that have ended, in seconds.
 const TICK: u32 = 30;
 
@@ -32,16 +29,7 @@ pub(crate) struct DayPanel {
 
 impl DayPanel {
     pub(super) fn new(ctx: Shared, hour_h: f64, sender: &ComponentSender<CalendarPage>) -> DayPanel {
-        let root = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        root.add_css_class("calendar-day-panel");
-        // The left edge is a handle: dragged, it makes the panel wider or
-        // narrower, as the mail panes' dividers do.
-        let edge = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        edge.add_css_class("calendar-day-panel-edge");
-        edge.set_cursor_from_name(Some("col-resize"));
-        edge.append(&gtk::Separator::new(gtk::Orientation::Vertical));
-        root.append(&edge);
-
+        let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
         let header = adw::HeaderBar::new();
         header.add_css_class("flat");
         header.set_show_start_title_buttons(false);
@@ -108,39 +96,6 @@ impl DayPanel {
         // Most of it to the hours, the rest to what is coming up.
         split.set_position(520);
 
-        let column = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        column.set_width_request(
-            crate::calendar::prefs::CalendarPrefs::load()
-                .day_panel_width
-                .clamp(MIN_WIDTH, MAX_WIDTH),
-        );
-        // Measured on the window's surface, not on the edge: the edge moves
-        // as the panel widens, and offsets taken from it would chase their
-        // own tail.
-        let drag = gtk::GestureDrag::new();
-        let start = std::rc::Rc::new(std::cell::Cell::new((0, 0.0)));
-        let surface_x = |g: &gtk::GestureDrag| g.current_event().and_then(|e| e.position()).map(|(x, _)| x);
-        let (c, st) = (column.clone(), start.clone());
-        drag.connect_drag_begin(move |g, _, _| {
-            if let Some(x) = surface_x(g) {
-                st.set((c.width(), x));
-            }
-        });
-        let (c, st) = (column.clone(), start.clone());
-        drag.connect_drag_update(move |g, _, _| {
-            let Some(x) = surface_x(g) else {
-                return;
-            };
-            let (width, from) = st.get();
-            c.set_width_request((width + (from - x) as i32).clamp(MIN_WIDTH, MAX_WIDTH));
-        });
-        let c = column.clone();
-        drag.connect_drag_end(move |_, _, _| {
-            let mut p = crate::calendar::prefs::CalendarPrefs::load();
-            p.day_panel_width = c.width_request();
-            p.save();
-        });
-        edge.add_controller(drag);
         // Only while the panel is on screen: hidden, it is refilled when it
         // comes back.
         let weak = root.downgrade();
@@ -154,9 +109,8 @@ impl DayPanel {
             }
             None => gtk::glib::ControlFlow::Break,
         });
-        column.append(&header);
-        column.append(&split);
-        root.append(&column);
+        root.append(&header);
+        root.append(&split);
         DayPanel {
             root,
             header,
@@ -250,6 +204,11 @@ impl CalendarPage {
     /// The sidebar's place for the search, for the app to hand over.
     pub(crate) fn sidebar_search(&self) -> gtk::Widget {
         self.parts.side_search.clone().upcast()
+    }
+
+    /// Whether the task panel shows beside the calendar, for its button.
+    pub(crate) fn set_tasks_shown(&self, on: bool) {
+        self.parts.tasks_btn.set_active(on);
     }
 
     /// The panel's widget, for the app to place on the window's right.

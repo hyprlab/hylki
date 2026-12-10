@@ -79,12 +79,12 @@ impl AppModel {
             | AppMsg::StatusBarShown(..)) => self.on_notifications(msg, sender),
             msg @ (AppMsg::ShowCalendar
             | AppMsg::ImportCalendarFile(..)
-            | AppMsg::Calendar(..)
-            | AppMsg::ToggleDayPanel
-            | AppMsg::DayPanelFloat(..)
-            | AppMsg::DayPanelDismissed) => {
-                self.on_calendar(msg, sender)
-            }
+            | AppMsg::Calendar(..)) => self.on_calendar(msg, sender),
+            msg @ (AppMsg::ToggleDayPanel
+            | AppMsg::ToggleTaskPanel
+            | AppMsg::SidePanelFloat(..)
+            | AppMsg::SidePanelDismissed
+            | AppMsg::Tasks(..)) => self.on_side_panel(msg),
             msg @ (AppMsg::ShowAttachments
             | AppMsg::GalleryFetch { .. }
             | AppMsg::AttachmentsScanned { .. }

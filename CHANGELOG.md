@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- **New: the task panel** (#783, requested by davidgmccall). The task lists
+  of Google Tasks, Microsoft To Do, CalDAV servers and this computer, which
+  Evolution Data Server keeps in step with their servers, down the right of
+  the window in the day panel's place, beside the mail, Contacts or the
+  calendar. A tasks button in the reader's toolbar and the calendar's
+  header, Main Menu → Layout → Task Panel and Ctrl+Shift+O show it. Tasks
+  are grouped by when they are due, subtasks under their task, completed
+  ones folded at the end. A line typed at the top adds a task, a day in it
+  setting the due date; the circle completes one, with Undo; a click opens
+  it to change its title, list, due date or note. A repeating task moves on
+  to its next due day when completed, except on Microsoft 365 and Exchange,
+  which do that themselves. Stored as `task_panel` and `task_list` in
+  `calendar.toml`.
+
 ## 2.1.0 — 2026-12-11
 
 Everything from 2.1.0-beta.1 to 2.1.0-beta.6. OpenPGP v6 keys through

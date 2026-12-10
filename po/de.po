@@ -313,6 +313,10 @@ msgstr "Lesenbereich"
 msgid "Day Panel"
 msgstr "Tagesansicht"
 
+#, fuzzy
+msgid "Task Panel"
+msgstr "Tagesansicht"
+
 msgid "Focus Mode"
 msgstr "Fokusmodus"
 
@@ -2237,6 +2241,10 @@ msgstr "Nachrichten durchsuchen (»Strg+F«)"
 msgid "Search, filters and sort"
 msgstr "Suchen, Filtern und Sortieren"
 
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Tagesansicht (»Strg+Umschalt+D«)"
+
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "Tagesansicht (»Strg+Umschalt+D«)"
 
@@ -4100,6 +4108,10 @@ msgstr "Nachrichten unverschlüsselt speichern?"
 
 msgid "Store Unencrypted"
 msgstr "Unverschlüsselte Speicherung"
+
+#, fuzzy
+msgid "Edit Task"
+msgstr "Tag bearbeiten"
 
 msgid "New Event"
 msgstr "Neuer Termin"
@@ -8612,6 +8624,92 @@ msgstr "Link einfügen"
 
 msgid "Insert"
 msgstr "Einfügen"
+
+#, fuzzy
+msgid "Could not read the task lists: {e}"
+msgstr "Aufgabe konnte nicht erstellt werden: {e}"
+
+#, fuzzy
+msgid "All Tasks"
+msgstr "Alle Schlüssel"
+
+#, fuzzy
+msgid "Next due {date}"
+msgstr "läuft ab {date}"
+
+#, fuzzy
+msgid "Task completed"
+msgstr "Aufgabenliste"
+
+#, fuzzy
+msgid "Task deleted"
+msgstr "Aufgabenliste"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
+msgid "This Week"
+msgstr "Woche"
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Fälligkeitsdatum"
+
+msgid "Completed ({n})"
+msgstr ""
+
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "E-Mail-Zwischenspeicher nicht konvertiert"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Als gelesen markieren"
+
+#, fuzzy
+msgid "Add to {list}"
+msgstr "Alias hinzufügen"
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+#, fuzzy
+msgid "No Task Lists"
+msgstr "Aufgabenliste"
+
+#, fuzzy
+msgid ""
+"Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
+"Calendar switched on."
+msgstr ""
+"Google- und Microsoft 365-Konten werden über GNOME-Online-Konten "
+"eingebunden. Wird das Konto dort mit aktiviertem »Kalender« hinzugefügt, "
+"erscheinen dessen Kalender hier."
+
+#, fuzzy
+msgid "No Tasks"
+msgstr "Neue Aufgabe"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Heute"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "Morgen"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "Delete “{task}”?"
+msgstr "Lösche »{name}«?"
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Show or hide favorites"
 msgstr "Favoriten ein- oder ausblenden"

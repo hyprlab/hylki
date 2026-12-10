@@ -296,6 +296,10 @@ msgstr "阅读窗格"
 msgid "Day Panel"
 msgstr "日期面板"
 
+#, fuzzy
+msgid "Task Panel"
+msgstr "日期面板"
+
 msgid "Focus Mode"
 msgstr "专注模式"
 
@@ -2072,6 +2076,10 @@ msgstr "搜索邮件（Ctrl+F）"
 msgid "Search, filters and sort"
 msgstr "搜索、过滤规则和排序"
 
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "日期面板（Ctrl+Shift+D）"
+
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "日期面板（Ctrl+Shift+D）"
 
@@ -3796,6 +3804,10 @@ msgstr "以未加密方式存储邮件？"
 
 msgid "Store Unencrypted"
 msgstr "以未加密方式存储"
+
+#, fuzzy
+msgid "Edit Task"
+msgstr "编辑标签"
 
 msgid "New Event"
 msgstr "新建事件"
@@ -8008,6 +8020,90 @@ msgstr "插入链接"
 
 msgid "Insert"
 msgstr "插入"
+
+#, fuzzy
+msgid "Could not read the task lists: {e}"
+msgstr "无法添加任务：{e}"
+
+#, fuzzy
+msgid "All Tasks"
+msgstr "所有密钥"
+
+#, fuzzy
+msgid "Next due {date}"
+msgstr "{date} 过期"
+
+#, fuzzy
+msgid "Task completed"
+msgstr "任务列表"
+
+#, fuzzy
+msgid "Task deleted"
+msgstr "任务列表"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
+msgid "This Week"
+msgstr "周"
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "截止日期"
+
+msgid "Completed ({n})"
+msgstr ""
+
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "邮件缓存未转换"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "标记为已读"
+
+#, fuzzy
+msgid "Add to {list}"
+msgstr "添加别名"
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+#, fuzzy
+msgid "No Task Lists"
+msgstr "任务列表"
+
+#, fuzzy
+msgid ""
+"Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
+"Calendar switched on."
+msgstr ""
+"Google 和 Microsoft 365 通过 GNOME 在线账户登录。在那里添加账户并开启“日历”，"
+"其日历就会显示在这里。"
+
+#, fuzzy
+msgid "No Tasks"
+msgstr "新建任务"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "今天"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "明天"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "Delete “{task}”?"
+msgstr "删除“{name}”？"
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
 
 msgid "Show or hide favorites"
 msgstr "显示或隐藏收藏"

@@ -262,6 +262,7 @@ mod tests {
             kind: CalKind::Remote,
             parent: parent.into(),
             drops_event_color: None,
+            repeats_tasks: false,
         }
     }
 

@@ -315,6 +315,10 @@ msgstr "Olvasás"
 msgid "Day Panel"
 msgstr ""
 
+#, fuzzy
+msgid "Task Panel"
+msgstr "Ez a lista"
+
 msgid "Focus Mode"
 msgstr "Fókusz mód"
 
@@ -2396,6 +2400,10 @@ msgid "Search, filters and sort"
 msgstr "Keresés, szűrők és rendezés"
 
 #, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
+#, fuzzy
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
 
@@ -4306,6 +4314,10 @@ msgstr ""
 #, fuzzy
 msgid "Store Unencrypted"
 msgstr "Nincs dekódolva"
+
+#, fuzzy
+msgid "Edit Task"
+msgstr "Címke szerkesztése"
 
 #, fuzzy
 msgid "New Event"
@@ -9108,6 +9120,90 @@ msgstr "Hivatkozás Beszúrása"
 
 msgid "Insert"
 msgstr "Beszúrás"
+
+#, fuzzy
+msgid "Could not read the task lists: {e}"
+msgstr "Nem sikerült a csillagozás: {e}"
+
+#, fuzzy
+msgid "All Tasks"
+msgstr "Minden típus"
+
+#, fuzzy
+msgid "Next due {date}"
+msgstr "lejár: {date}"
+
+#, fuzzy
+msgid "Task completed"
+msgstr "Ez a lista"
+
+#, fuzzy
+msgid "Task deleted"
+msgstr "Ez a lista"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
+msgid "This Week"
+msgstr "Ez a mappa"
+
+msgid "No Due Date"
+msgstr ""
+
+msgid "Completed ({n})"
+msgstr ""
+
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Megjelölés olvasatlanként"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Megjelölés olvasottként"
+
+#, fuzzy
+msgid "Add to {list}"
+msgstr "Álnév (alias) hozzáadása…"
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+#, fuzzy
+msgid "No Task Lists"
+msgstr "Ez a lista"
+
+#, fuzzy
+msgid ""
+"Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
+"Calendar switched on."
+msgstr ""
+"Még nincs Microsoft 365-fiók a GNOME Internetes Fiókok között. Adjon hozzá "
+"egyet a Beállítások → Internetes Fiókok alatt; a OneDrive ezután azon "
+"keresztül jelentkezik be, és itt nincs több teendő."
+
+#, fuzzy
+msgid "No Tasks"
+msgstr "Nincs új címke"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Hozzáadás a névjegyekhez"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "Delete “{task}”?"
+msgstr "Kiüríti ezt: „{name}”?"
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
 
 #, fuzzy
 msgid "Show or hide favorites"

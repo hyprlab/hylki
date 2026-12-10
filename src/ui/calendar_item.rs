@@ -29,6 +29,13 @@ pub(crate) struct Start {
     pub(crate) last_source: String,
     /// The alarms the last event had, chosen again.
     pub(crate) last_alarms: Vec<u32>,
+    /// Set for a task that is already there (#783), opened to change it.
+    pub(crate) editing: Option<Editing>,
+}
+
+/// What the dialog offers for a task that is already there.
+pub(crate) struct Editing {
+    pub(crate) delete: Box<dyn Fn()>,
 }
 
 /// Show the dialog over `parent`. `done` gets the item and the UID of the
@@ -42,6 +49,7 @@ pub(crate) fn show(
 ) {
     let kind = start.kind;
     let heading = match kind {
+        _ if start.editing.is_some() => i18n("Edit Task"),
         ItemKind::Event => i18n("New Event"),
         ItemKind::Task => i18n("New Task"),
     };
@@ -49,11 +57,17 @@ pub(crate) fn show(
     dialog.add_response("cancel", &i18n("Cancel"));
     // With nothing in EDS the item goes to the calendar application, which
     // asks again; the button says where it is going.
-    let confirm = if sources.is_empty() {
+    let confirm = if start.editing.is_some() {
+        i18n("Save")
+    } else if sources.is_empty() {
         i18n("Open in Calendar")
     } else {
         i18n("Add")
     };
+    if start.editing.is_some() {
+        dialog.add_response("delete", &i18n("Delete"));
+        dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+    }
     dialog.add_response("add", &confirm);
     dialog.set_response_appearance("add", adw::ResponseAppearance::Suggested);
     dialog.set_default_response(Some("add"));
@@ -129,7 +143,11 @@ pub(crate) fn show(
     bx.append(&scroller);
     dialog.set_extra_child(Some(&bx));
 
+    let editing = start.editing;
     dialog.connect_response(None, move |_, resp| {
+        if let Some(e) = editing.as_ref().filter(|_| resp == "delete") {
+            (e.delete)();
+        }
         if resp != "add" {
             return;
         }

@@ -146,9 +146,12 @@ impl AppModel {
                 text,
             } => self.make_calendar_item(*message, kind, Some(text), &sender),
             // The calendar shows what was just added.
-            ToCalendar::Saved(_, Ok(())) => self
+            ToCalendar::Saved(ItemKind::Event, Ok(())) => self
                 .calendar_page
                 .emit(crate::ui::calendar_page::CalendarInput::Reload),
+            ToCalendar::Saved(ItemKind::Task, Ok(())) => {
+                self.task_panel.emit(crate::ui::task_panel::TaskInput::Reload);
+            }
             ToCalendar::Saved(kind, Err(e)) => self.notice_error(match kind {
                 ItemKind::Event => i18n_f("Could not add the event: {e}", &[("e", &e)]),
                 ItemKind::Task => i18n_f("Could not add the task: {e}", &[("e", &e)]),
@@ -185,6 +188,7 @@ impl AppModel {
             found,
             last_source: crate::config::load_calendar_choice(kind == ItemKind::Task),
             last_alarms: crate::config::load_event_alarms(),
+            editing: None,
         };
         // A pop-out's menu opens the dialog over the pop-out.
         let parent = relm4::main_application()

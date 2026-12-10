@@ -289,3 +289,7 @@ shortcuts.
 | <kbd>Ctrl</kbd>+<kbd>R</kbd> | Read every calendar again, and ask the servers for changes |
 | <kbd>Ctrl</kbd>+wheel | Taller or shorter hours (Day and Week) |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Show or hide the day panel, anywhere but the calendar |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> | Show or hide the [task panel](DOCUMENTATION.md#tasks), anywhere |
+
+In the task panel, <kbd>Enter</kbd> on a task opens it and <kbd>Delete</kbd>
+deletes it.

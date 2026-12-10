@@ -50,6 +50,13 @@ pub(crate) enum Reminders {
     Never,
 }
 
+/// What the panel on the window's right holds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum SidePanel {
+    Day,
+    Tasks,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub(crate) struct CalendarPrefs {
@@ -78,7 +85,11 @@ pub(crate) struct CalendarPrefs {
     pub(crate) hour_height: f64,
     /// Whether the day panel shows on the right of the window.
     pub(crate) day_panel: bool,
-    /// Its width, in pixels.
+    /// Whether the task panel shows there instead (#783).
+    pub(crate) task_panel: bool,
+    /// The task list it shows, by UID; empty for all of them.
+    pub(crate) task_list: String,
+    /// The width of whichever shows, in pixels.
     pub(crate) day_panel_width: i32,
     /// Whether the day panel shows the day's hours above Coming Up (#773).
     pub(crate) day_panel_hours: bool,
@@ -107,6 +118,8 @@ impl Default for CalendarPrefs {
             hidden: Vec::new(),
             hour_height: 48.0,
             day_panel: false,
+            task_panel: false,
+            task_list: String::new(),
             day_panel_width: 320,
             day_panel_hours: true,
             coming_up_days: 7,
@@ -129,8 +142,22 @@ impl CalendarPrefs {
         p
     }
 
-    /// Change what is on disk now: the page, the day panel and Settings
-    /// each keep settings of their own in the same file.
+    /// The panel docked on the window's right.
+    pub(crate) fn side_panel(&self) -> Option<SidePanel> {
+        if self.task_panel {
+            Some(SidePanel::Tasks)
+        } else {
+            self.day_panel.then_some(SidePanel::Day)
+        }
+    }
+
+    pub(crate) fn set_side_panel(&mut self, panel: Option<SidePanel>) {
+        self.day_panel = panel == Some(SidePanel::Day);
+        self.task_panel = panel == Some(SidePanel::Tasks);
+    }
+
+    /// Change what is on disk now: the page, the panels and Settings each
+    /// keep settings of their own in the same file.
     pub(crate) fn update(f: impl FnOnce(&mut CalendarPrefs)) {
         let mut p = CalendarPrefs::load();
         f(&mut p);

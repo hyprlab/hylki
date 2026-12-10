@@ -126,6 +126,7 @@ mod settings_store;
 mod settings_window;
 mod shortcuts;
 mod showcase;
+mod side_panel;
 mod source;
 mod sidebar;
 mod sidebar_contents;
@@ -170,6 +171,7 @@ use attachments::schedule_download_prune;
 use boot::{build_main_menu, Boot};
 use children::Children;
 use consts::READER_MIN_WIDTH;
+use crate::calendar::prefs::SidePanel;
 use contacts::start_contacts_sync;
 use diagnostics::start_heap_trim;
 use palette::palette_key;
@@ -317,8 +319,8 @@ impl SimpleComponent for AppModel {
                         set_content = model.sidebar.widget(),
                     },
 
-                    // The calendar's day panel (#715) on the right of
-                    // whatever shows, never over the calendar itself. Docked
+                    // The calendar's day panel (#715) or the task panel
+                    // (#783) on the right of whatever shows. Docked
                     // where the panes keep their floors beside it; in a
                     // narrower window it floats over them, as the sidebar's
                     // peek does over the rail, rather than push the window
@@ -336,16 +338,16 @@ impl SimpleComponent for AppModel {
                     set_min_sidebar_width: 0.0,
                     set_max_sidebar_width: 0.0,
                     set_sidebar_width_fraction: 0.0,
-                    set_sidebar: Some(&day_panel),
+                    set_sidebar: Some(&side_panel),
                     #[watch]
-                    set_collapsed: model.day_panel_float,
+                    set_collapsed: model.side_panel_float,
                     #[watch]
-                    set_show_sidebar: model.day_panel_shown(),
+                    set_show_sidebar: model.side_panel_shown().is_some(),
                     // A click beside the floating panel, Escape or a swipe
                     // puts it away.
                     connect_show_sidebar_notify[sender] => move |split| {
                         if !split.shows_sidebar() {
-                            sender.input(AppMsg::DayPanelDismissed);
+                            sender.input(AppMsg::SidePanelDismissed);
                         }
                     },
 
@@ -417,7 +419,7 @@ impl SimpleComponent for AppModel {
                                 set_show_start_title_buttons: false,
                                 #[watch]
                                 set_show_end_title_buttons: (model.controls_in_list() || model.phone.on)
-                                    && !model.day_panel_shown(),
+                                    && model.side_panel_shown().is_none(),
                                 // No folder title here — the sidebar's selection
                                 // already names it. An empty label keeps the
                                 // window's "Hylki" title from appearing instead.
@@ -577,9 +579,19 @@ impl SimpleComponent for AppModel {
                                 // in the list's header, at the top.
                                 #[watch]
                                 set_show_end_title_buttons: !model.controls_in_list()
-                                    && !model.day_panel_shown(),
-                                // Rightmost, beside the day panel it opens and
-                                // closes (#715), while the calendar is on.
+                                    && model.side_panel_shown().is_none(),
+                                // Rightmost, beside the panel they open and
+                                // close (#715, #783), while the calendar is on.
+                                pack_end = &gtk::ToggleButton {
+                                    set_icon_name: "hylki-tasks-symbolic",
+                                    set_tooltip_text: Some(i18n("Task Panel (Ctrl+Shift+O)").as_str()),
+                                    add_css_class: "flat",
+                                    #[watch]
+                                    set_visible: model.show_calendar && !model.phone.on,
+                                    #[watch]
+                                    set_active: model.side_panel_shown() == Some(SidePanel::Tasks),
+                                    connect_clicked[sender] => move |_| sender.input(AppMsg::ToggleTaskPanel),
+                                },
                                 pack_end = &gtk::ToggleButton {
                                     set_icon_name: "x-office-calendar-symbolic",
                                     set_tooltip_text: Some(i18n("Day Panel (Ctrl+Shift+D)").as_str()),
@@ -587,7 +599,7 @@ impl SimpleComponent for AppModel {
                                     #[watch]
                                     set_visible: model.show_calendar && !model.phone.on,
                                     #[watch]
-                                    set_active: model.day_panel_shown(),
+                                    set_active: model.side_panel_shown() == Some(SidePanel::Day),
                                     connect_clicked[sender] => move |_| sender.input(AppMsg::ToggleDayPanel),
                                 },
                                 // Then the overflow ⋯ that stands in for the
@@ -988,11 +1000,7 @@ impl SimpleComponent for AppModel {
             model.start_tray(&sender);
         }
         start_contacts_sync(&sender);
-        if model.day_panel_shown() {
-            model
-                .calendar_page
-                .emit(crate::ui::calendar_page::CalendarInput::PanelShown);
-        }
+        model.fill_side_panel();
         if model.contact_names {
             model.read_contact_names(&sender);
         }
@@ -1010,7 +1018,11 @@ impl SimpleComponent for AppModel {
         let reader_tag_btn = model.reader_tag_btn.clone();
         let reader_move_btn = model.reader_move_btn.clone();
         let reader_snooze_btn = model.reader_snooze_btn.clone();
-        let day_panel = model.calendar_page.model().panel_widget();
+        let (side_panel, panels) = side_panel::build(
+            &model.calendar_page.model().panel_widget(),
+            model.task_panel.widget().upcast_ref(),
+        );
+        let _ = model.side_panel_stack.set(panels);
         let widgets = view_output!();
         let _ = model.reader_header.set(widgets.reader_header.clone());
         model.mail_split.wire(widgets.mail_split.clone(), &sender);
@@ -1084,7 +1096,7 @@ impl SimpleComponent for AppModel {
     fn update(&mut self, msg: Self::Input, sender: ComponentSender<Self>) {
         self.route(msg, sender);
         self.sync_sidebar_menu_item();
-        self.sync_window_controls();
+        self.sync_side_panel();
         self.sync_phone_chrome();
     }
 }

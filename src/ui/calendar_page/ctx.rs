@@ -185,6 +185,11 @@ pub(crate) fn weekday_short(day: NaiveDate) -> String {
     fmt(day, "%a")
 }
 
+/// "Monday".
+pub(crate) fn weekday_name(day: NaiveDate) -> String {
+    fmt(day, "%A")
+}
+
 /// "November 2026".
 pub(crate) fn month_year(day: NaiveDate) -> String {
     fmt(day, "%B %Y")
