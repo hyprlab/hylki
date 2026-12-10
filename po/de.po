@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-10 11:13+0100\n"
+"PO-Revision-Date: 2026-12-10 16:45+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -4198,17 +4198,15 @@ msgstr ""
 "Nur diesen Termin, diesen und alle folgenden oder alle Termine der Serie "
 "löschen."
 
-#, fuzzy
 msgid "Answer a Repeating Event?"
-msgstr "Serientermin ändern?"
+msgstr "Auf Serientermin antworten?"
 
-#, fuzzy
 msgid ""
 "Answer for only this event, this and the ones after it, or every event in "
 "the series."
 msgstr ""
-"Nur diesen Termin, diesen und alle folgenden oder alle Termine der Serie "
-"ändern."
+"Nur für diesen Termin, für diesen und alle folgenden Termine oder für jeden "
+"Termin der Serie antworten."
 
 msgid "Only This Event"
 msgstr "Nur diesen Termin"
@@ -7620,13 +7618,11 @@ msgstr ""
 msgid "Add a word"
 msgstr "Wort hinzufügen"
 
-#, fuzzy
 msgid "Top of the sidebar"
-msgstr "Seitenleiste einklappen"
+msgstr "Oben in der Seitenleiste"
 
-#, fuzzy
 msgid "Bottom of the sidebar"
-msgstr "Am unteren Fensterrand"
+msgstr "Unten in der Seitenleiste"
 
 msgid "All Inboxes"
 msgstr "Alle Posteingänge"
@@ -8293,9 +8289,8 @@ msgstr ""
 msgid "Show New Message button"
 msgstr "Schaltfläche »Neue Nachricht« anzeigen"
 
-#, fuzzy
 msgid "Refresh button position"
-msgstr "Position des Antwort-Editors"
+msgstr "Position der Schaltfläche »Aktualisieren«"
 
 msgid "Open at startup"
 msgstr "Beim Start öffnen"
