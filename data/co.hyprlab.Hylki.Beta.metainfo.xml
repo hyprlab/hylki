@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.1.0-beta.5" date="2026-12-10" type="development">
+      <description>
+        <p>Messages attached to a message are shown in full below it. Refresh can sit at the bottom of the account rail. An answer to a repeating meeting asks which occurrences it covers. Fixes a crash when opening a reply in the Flatpak. Updates German and French.</p>
+      </description>
+    </release>
     <release version="2.1.0-beta.4" date="2026-12-09" type="development">
       <description>
         <p>Quote Selection in a message's right-click menu replies or forwards with only the selected text. The calendar's Coming Up list shows the rest of today and up to 90 days, the day panel can hide its hours, and it has a New Event button. Updates German.</p>

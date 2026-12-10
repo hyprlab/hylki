@@ -1,5 +1,53 @@
 # Changelog
 
+## 2.1.0-beta.5 — 2026-12-10
+
+- **Fix: switching the calendar's view forgot the day panel** opened since
+  the calendar was first shown, at the next start.
+
+- **New: attached messages shown in full** (#778, requested by adri99-net).
+  Messages attached to a message, as in a mailing list digest or mail
+  forwarded as an attachment, are shown below it, each with its own header
+  and files. A click on a header closes or opens that message, and a double
+  click opens it in its own window. Up to 30 messages or 4 MB open by
+  themselves; the rest show their header. They follow the remote content
+  choice of the message they came with, and print with it. Encrypted ones
+  stay files. Settings → Conversations → **Show attached messages in full**
+  turns it off. Stored as `attached_messages` in `privacy.toml`.
+
+- **New: Refresh at the bottom of the sidebar** (#780, requested by polgiron).
+  Settings → Sidebar → Layout has **Refresh button position**. At the bottom,
+  Refresh is in the account rail above Settings, with the sidebar open,
+  folded or slid out over the panes, and the account circles move up into
+  its place at the top. The top stays the default, and the classic layout keeps it there.
+  Stored as `refresh_bottom` in `privacy.toml`.
+
+- **Fix: the main menu button went missing from a folded sidebar** when the
+  classic layout was turned on or off while it was folded, until the sidebar
+  was opened.
+
+- **Fix: an answer to a repeating meeting covered the whole series** (#777,
+  reported by 3v1n0). Accept, Maybe and Decline in the calendar now ask
+  whether the answer is for that event only, that one and the ones after it,
+  or all of them, and the reply to the organizer names the occurrences. An
+  answer for all of them includes occurrences that were moved or changed.
+  For "this and following" the series takes the new answer and the earlier
+  occurrences, up to the last 100, are written out with the one they had.
+  An answer mailed for a single occurrence, from the reader too, now names
+  it in its own time zone; without it the organizer's calendar could miss
+  the occurrence.
+
+- **Fix: a crash when opening a reply in the Flatpak** (#774, reported by
+  3v1n0). WebKit starts its processes through the Flatpak portal on the host
+  and ends the whole app when one fails to start (WebKit bug 305344). The
+  Flatpak now has its own `flatpak-spawn` ahead of the runtime's, which keeps
+  WebKit waiting and tries up to three more times. Each failure and its
+  reason goes to the log, and so into a crash report.
+
+- **Translations:** German (PRs #779 and #781 by Samuel Edlmeier) and French
+  (PR #782 by frenchy82) updated, with 2920 and 2915 of 2922 strings
+  translated.
+
 ## 2.1.0-beta.4 — 2026-12-09
 
 - **New: quoting only the selected text** (#775, requested by 3v1n0). With
