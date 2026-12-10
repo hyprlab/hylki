@@ -35,6 +35,10 @@
 // built again when its body comes), and the count for one whose frame is
 // not yet live starts when it is (#638).
 //
+// The messages attached to a card's (#778) are frames of the same kind
+// after the card's own, with no `data-key`: their heights are not the
+// card's. `hylkiAttached` fills a card's row with them once they are read.
+//
 // `ready` is posted once the open scroll (`openAt`) has been applied and
 // drawn, two animation frames on: the reader may show the page at that
 // moment, so the page must already be where it opens. Its timeout is queued
@@ -178,10 +182,24 @@ if(on){var br=b.getBoundingClientRect();\
 if(br.top>innerHeight*0.6)window.scrollBy({top:Math.min(br.top-innerHeight*0.3,to-from),behavior:'smooth'});}},280);});}catch(_){}}\
 function wake(f){var d=f.getAttribute('data-hylki-srcdoc');if(d===null)return;\
 f.removeAttribute('data-hylki-srcdoc');f._i=0;f._c=0;f._u=0;f._fit=0;f.srcdoc=d;}\
+/* Every frame of a card just opened, but those of the attached messages\
+   still closed in it (#778). */\
+function wakeAll(sec){var fs=sec.querySelectorAll('iframe.hylki-frame');\
+for(var i=0;i<fs.length;i++){if(fs[i].closest('.hylki-emb.closed'))continue;\
+wake(fs[i]);fs[i]._h=0;s(fs[i]);}}\
+function foldAttached(a){var on=!a.classList.contains('closed');a.classList.toggle('closed',on);\
+try{window.webkit.messageHandlers.hylki.postMessage('attfold:'+a.dataset.key+':'+a.dataset.idx+','+(on?1:0));}catch(_){}\
+if(!on){var f=a.querySelector('iframe.hylki-frame');if(f){wake(f);f._h=0;s(f);setTimeout(function(){s(f);},80);}}}\
+window.hylkiAttached=function(k,h){var d=document.querySelector('.hylki-embs[data-key=\"'+k+'\"]');if(!d)return;\
+var m=d.closest('.hylki-msg'),r=m.getBoundingClientRect(),sy=window.scrollY;\
+d.innerHTML=h;\
+if(sy>0&&r.bottom<=0)window.scrollTo(0,sy+m.getBoundingClientRect().height-r.height);\
+var fs=d.querySelectorAll('iframe.hylki-frame');for(var i=0;i<fs.length;i++)hook(fs[i],function(){});\
+markClipped();chase();pin();};\
 function foldCard(sec){if(!sec)return;var on=!sec.classList.contains('hylki-folded');\
 sec.classList.toggle('hylki-folded',on);\
 try{window.webkit.messageHandlers.hylki.postMessage('fold:'+sec.dataset.key+':'+(on?1:0));}catch(_){}\
-if(!on){var f=sec.querySelector('iframe.hylki-frame');if(f){wake(f);f._h=0;s(f);setTimeout(function(){s(f);},80);}}}\
+if(!on){wakeAll(sec);setTimeout(function(){wakeAll(sec);},80);}}\
 function init(f){if(f._i){s(f);return;}f._i=1;try{if(window.vfZ&&f.contentDocument&&f.contentDocument.documentElement)f.contentDocument.documentElement.style.zoom=window.vfZ;}catch(_){}quote(f);s(f);try{var d=f.contentDocument;if(d){if(window.ResizeObserver&&d.body){new ResizeObserver(function(){s(f);}).observe(d.body);}\
 if(f.dataset.key&&!f._c){f._c=1;d.addEventListener('click',function(e){\
 if(e.target&&e.target.closest&&e.target.closest('a'))return;pick(f.dataset.key,e);});}\
@@ -190,6 +208,13 @@ d.addEventListener(ev,function(){follow=null;hold=null;},{passive:true,capture:t
 d.addEventListener('keydown',selAll,true);d.addEventListener('keydown',copySel,true);}\
 var im=d.images||[];for(var i=0;i<im.length;i++){if(!im[i].complete){im[i].addEventListener('load',function(){s(f);});im[i].addEventListener('error',function(){s(f);});}}}}catch(_){}\
 setTimeout(function(){s(f);},250);setTimeout(function(){s(f);},1000);}\
+function hook(f,tick){\
+if(f.hasAttribute('data-hylki-srcdoc'))tick();\
+if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.URL!=='about:blank'){init(f);tick();}\
+f.addEventListener('load',function(){init(f);tick();});\
+var polls=0,poll=setInterval(function(){if(f._i||++polls>1200){clearInterval(poll);return;}\
+var fd=null;try{fd=f.contentDocument;}catch(_){}\
+if(fd&&fd.URL!=='about:blank'&&fd.body&&fd.readyState!=='loading'){clearInterval(poll);init(f);tick();}},30);}\
 function all(){return document.querySelectorAll('iframe.hylki-frame');}\
 document.addEventListener('DOMContentLoaded',function(){\
 var fs=all();var pend=fs.length,rdy=false;\
@@ -215,12 +240,7 @@ setTimeout(markClipped,0);setTimeout(markClipped,400);\
 if(!pend)ready();\
 for(var i=0;i<fs.length;i++){(function(f){var counted=false;\
 function tick(){if(counted)return;counted=true;if(--pend<=0)ready();}\
-if(f.hasAttribute('data-hylki-srcdoc'))tick();\
-if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.URL!=='about:blank'){init(f);tick();}\
-f.addEventListener('load',function(){init(f);tick();});\
-var polls=0,poll=setInterval(function(){if(f._i||++polls>1200){clearInterval(poll);return;}\
-var fd=null;try{fd=f.contentDocument;}catch(_){}\
-if(fd&&fd.URL!=='about:blank'&&fd.body&&fd.readyState!=='loading'){clearInterval(poll);init(f);tick();}},30);})(fs[i]);}\
+hook(f,tick);})(fs[i]);}\
 setTimeout(ready,450);\
 var hs=document.querySelectorAll('.hylki-msg-hdr');\
 for(var j=0;j<hs.length;j++){hs[j].addEventListener('dblclick',function(){\
@@ -322,6 +342,20 @@ var t=e.target&&e.target.closest?e.target.closest('.hylki-attc,.hylki-attsave'):
 e.stopPropagation();e.preventDefault();\
 var verb=t.classList.contains('hylki-attsave')?'attsave':'attopen';\
 try{window.webkit.messageHandlers.hylki.postMessage(verb+':'+t.dataset.key+':'+t.dataset.idx);}catch(_){}},true);\
+document.addEventListener('click',function(e){\
+var t=e.target&&e.target.closest?e.target.closest('.hylki-emb-open'):null;if(!t)return;\
+e.stopPropagation();e.preventDefault();openAttached(t.closest('.hylki-emb'));},true);\
+function openAttached(a){\
+try{window.webkit.messageHandlers.hylki.postMessage('attopen:'+a.dataset.key+':'+a.dataset.idx);}catch(_){}}\
+var et=null;\
+document.addEventListener('click',function(e){\
+if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!e.target||!e.target.closest)return;\
+var h=e.target.closest('.hylki-emb-hdr');\
+if(!h||e.target.closest('button,a,.hylki-mail,.hylki-rcpt'))return;\
+var a=h.closest('.hylki-emb');\
+if(et){clearTimeout(et);et=null;if(e.detail>1){openAttached(a);return;}}\
+if(e.detail>1)return;\
+et=setTimeout(function(){et=null;foldAttached(a);},260);});\
 document.addEventListener('keydown',function(e){\
 if(e.key!==' '||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;\
 var t=e.target&&e.target.closest?e.target.closest('.hylki-attc'):null;if(!t)return;\
@@ -377,7 +411,8 @@ mn.style.top=Math.max(0,Math.min(y,window.innerHeight-mn.offsetHeight))+'px';}\
 /* The card a right-click at widget point (x, y) is on, in a view w\
    widget pixels wide, and the selected text, for Copy and for quoting.\
    Only the document under the pointer is asked, so a message is never\
-   quoted with another one's text. A right-click\
+   quoted with another one's text, an attached one's (#778) included.\
+   A right-click\
    anywhere else dismisses the address menu, as a click does. Two answer\
    {skip:1}, for no message menu: one on the ground around the cards, which\
    is no message's (#529), and one on an address, which opens the address\
@@ -392,7 +427,7 @@ var m=el&&el.closest?el.closest('.hylki-msg'):null;\
 if(!m)return JSON.stringify({skip:1});\
 var sel='',q='';try{\
 if(el.classList.contains('hylki-frame')){sel=String(el.contentDocument.getSelection()||'');\
-if(sel)q=window.__hylkiQuoteHtml(el);}\
+if(sel&&!el.closest('.hylki-emb'))q=window.__hylkiQuoteHtml(el);}\
 else sel=String(window.getSelection()||'');}catch(_){}\
 return JSON.stringify({key:(m.dataset&&m.dataset.key)||'',sel:sel,quote:q});};\
 /* A left click at widget point (x, y) that landed on a message's body\
@@ -494,7 +529,7 @@ var d=Math.round(r.top+hold.off-(hold.g?gutter():0));if(d)window.scrollBy(0,d);}
 window.addEventListener(ev,function(){follow=null;hold=null;},{passive:true,capture:true});});\
 window.addEventListener('blur',function(){setTimeout(function(){\
 var a=document.activeElement;\
-if(a&&a.tagName==='IFRAME'&&a.classList&&a.classList.contains('hylki-frame')&&a.dataset.key){\
+if(a&&a.tagName==='IFRAME'&&a.classList&&a.classList.contains('hylki-frame')){\
 try{a.blur();window.focus();}catch(_){}}},0);});";
 
 /// Writes the selected text out as HTML to quote (#775); `SIZE_SCRIPT` calls it.

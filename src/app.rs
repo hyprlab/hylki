@@ -158,6 +158,7 @@ mod worker_stop;
 mod workers;
 
 pub(crate) use accounts::finish_keyring_writes;
+pub(crate) use attachments::carried_files;
 pub(crate) use model::AppModel;
 pub(crate) use msg::AppMsg;
 pub(crate) use uri_queue::{

@@ -320,6 +320,7 @@ impl AppModel {
             attachments_loading: atts_loading,
             drawer_enabled: self.drawer_enabled,
             card_attachments: self.card_attachments,
+            attached_messages: self.attached_messages,
             // A message from a file is in no folder: there is nothing to
             // star or delete on a server, and Move To copies it into one.
             toolbar: if init_from_file {

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **New: attached messages shown in full** (#778, requested by adri99-net).
+  Messages attached to a message, as in a mailing list digest or mail
+  forwarded as an attachment, are shown below it, each with its own header
+  and files. A click on a header closes or opens that message, and a double
+  click opens it in its own window. Up to 30 messages or 4 MB open by
+  themselves; the rest show their header. They follow the remote content
+  choice of the message they came with, and print with it. Encrypted ones
+  stay files. Settings → Conversations → **Show attached messages in full**
+  turns it off. Stored as `attached_messages` in `privacy.toml`.
+
 - **New: Refresh at the bottom of the sidebar** (#780, requested by polgiron).
   Settings → Sidebar → Layout has **Refresh button position**. At the bottom,
   Refresh is in the account rail above Settings, with the sidebar open,

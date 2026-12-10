@@ -7181,6 +7181,9 @@ msgstr ""
 msgid "Older"
 msgstr "Katalog"
 
+msgid "Double-click to open in a new window"
+msgstr "Kliknij dwukrotnie, aby otworzyć w nowym oknie"
+
 #, fuzzy
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
@@ -7278,9 +7281,6 @@ msgstr "Ukrywanie podglądu treści"
 #, fuzzy
 msgid "Copy Address"
 msgstr "Adres e-mail"
-
-msgid "Double-click to open in a new window"
-msgstr "Kliknij dwukrotnie, aby otworzyć w nowym oknie"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -8551,6 +8551,14 @@ msgstr "Usuń rozmowę"
 
 msgid "Attachments on each message"
 msgstr "Załączniki przy każdej wiadomości"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Wyświetl wiadomość tak, jak zostanie wysłana"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Wyślij pisaną wiadomość"
 
 msgid "Attachment drawer"
 msgstr "Szuflada załączników"

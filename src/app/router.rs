@@ -564,6 +564,7 @@ impl AppModel {
             | PrefOutput::SetAlwaysShowRecipients(..)
             | PrefOutput::SetFitWideMail(..)
             | PrefOutput::SetCardAttachments(..)
+            | PrefOutput::SetAttachedMessages(..)
             | PrefOutput::SetAttachmentDrawer(..)
             | PrefOutput::SetPreviewerPictures(..)
             | PrefOutput::SetReaderDefault(..)

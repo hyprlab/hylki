@@ -7066,6 +7066,9 @@ msgstr ""
 msgid "Older"
 msgstr "Mappa"
 
+msgid "Double-click to open in a new window"
+msgstr "Kattintson duplán az új ablakban való megnyitáshoz"
+
 #, fuzzy
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
@@ -7161,9 +7164,6 @@ msgstr "Elrejtés a preview text"
 #, fuzzy
 msgid "Copy Address"
 msgstr "Hivatkozás másolása"
-
-msgid "Double-click to open in a new window"
-msgstr "Kattintson duplán az új ablakban való megnyitáshoz"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -8424,6 +8424,14 @@ msgstr "Beszélgetés törlése"
 
 msgid "Attachments on each message"
 msgstr "Mellékletek az egyes üzenetekhez"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Az üzenet megjelenítése úgy, ahogyan elküldésre kerül"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Küldd el az éppen írt üzenetet"
 
 msgid "Attachment drawer"
 msgstr "Csatolmány tároló"

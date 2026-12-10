@@ -311,13 +311,22 @@ impl MessageView {
         // each one says who sent it and when — as the reader's own per-message
         // headers do on screen.
         let conversation = self.thread.len() > 1;
-        let messages: Vec<(String, String)> = self
-            .thread
-            .iter()
+        // Each message, then the ones attached to it as on screen (#778),
+        // with whose formatting choice they follow.
+        let shown = self.thread.iter().flat_map(|m| {
+            let key = (m.account_id, m.id);
+            std::iter::once((key, m, false))
+                .chain(self.attached_to_print(key).map(move |a| (key, a, true)))
+        });
+        let messages: Vec<(String, String)> = shown
             .enumerate()
-            .map(|(n, m)| {
+            .map(|(n, (key, m, attached))| {
                 // Reader View prints what it shows: the content alone.
-                let body = self.shown_body(m);
+                let body = if attached {
+                    m.body.as_str()
+                } else {
+                    self.shown_body(m)
+                };
                 let doc = if self.reader_mode {
                     crate::mail::reader::render(body, false, &self.accent_hex())
                 } else {
@@ -331,7 +340,7 @@ impl MessageView {
                 // The reader's own fonts and colors (#56) reach paper too,
                 // scoped to this message's block; a card shown with the
                 // sender's formatting prints that way as well.
-                let style = if self.sender_style.contains(&(m.account_id, m.id)) {
+                let style = if self.sender_style.contains(&key) {
                     &crate::config::ReaderStyle::NONE
                 } else {
                     &self.reader_style
@@ -341,7 +350,9 @@ impl MessageView {
                     &doc,
                     &reader_style_css(style, false, &self.accent_hex(), &scope),
                 );
-                let head = if conversation {
+                let head = if attached {
+                    print_header_html(Some(m))
+                } else if conversation {
                     print_message_header_html(m)
                 } else {
                     String::new()

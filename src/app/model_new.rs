@@ -570,6 +570,7 @@ impl AppModel {
             desktop_icons: prefs.desktop_icons,
             reader_default: prefs.reader_default,
             card_attachments: prefs.card_attachments,
+            attached_messages: prefs.attached_messages,
             drawer_enabled: prefs.attachment_drawer,
             previewer_pictures: prefs.previewer_pictures,
             thread_expansion: prefs.thread_expansion,

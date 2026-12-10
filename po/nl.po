@@ -6805,6 +6805,9 @@ msgstr "Laatste 14 dagen"
 msgid "Older"
 msgstr "Ouder"
 
+msgid "Double-click to open in a new window"
+msgstr "Dubbelklik om in een nieuw venster te openen"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} gesprek geselecteerd"
@@ -6896,9 +6899,6 @@ msgstr "Geciteerde tekst verbergen"
 
 msgid "Copy Address"
 msgstr "Adres kopiëren"
-
-msgid "Double-click to open in a new window"
-msgstr "Dubbelklik om in een nieuw venster te openen"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -8105,6 +8105,14 @@ msgstr ""
 
 msgid "Attachments on each message"
 msgstr "Bijlagen bij elk bericht"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Toon het bericht zoals het wordt verzonden"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Verzend het bericht dat je schrijft"
 
 msgid "Attachment drawer"
 msgstr "Bijlagelade"

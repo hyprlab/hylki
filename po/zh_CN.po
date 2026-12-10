@@ -6169,6 +6169,9 @@ msgstr "最近 14 天"
 msgid "Older"
 msgstr "更早"
 
+msgid "Double-click to open in a new window"
+msgstr "双击在新窗口中打开"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "已选择 {n} 个会话"
@@ -6248,9 +6251,6 @@ msgstr "隐藏引用文本"
 
 msgid "Copy Address"
 msgstr "复制地址"
-
-msgid "Double-click to open in a new window"
-msgstr "双击在新窗口中打开"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7384,6 +7384,14 @@ msgstr "跟随阅读顺序会将其放在会话结束的位置。"
 
 msgid "Attachments on each message"
 msgstr "每封邮件上的附件"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "按将要发送的样子显示邮件"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "发送正在撰写的邮件"
 
 msgid "Attachment drawer"
 msgstr "附件抽屉"

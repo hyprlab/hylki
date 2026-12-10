@@ -1,14 +1,26 @@
 //! The reader's messages in and out, and the small types they carry.
 
 use super::menu::MenuHit;
-use crate::models::Message;
+use crate::models::{Attachment, Message};
 
 /// One attachment as a card lists it (#213): the name and size only. The
-/// bytes stay with the app, which opens or saves the file on request.
+/// bytes stay with the app, which opens or saves the file on request,
+/// except an attached message's, which the card shows (#778).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct CardAttachment {
     pub(crate) name: String,
     pub(crate) size: u64,
+    pub(crate) message: Option<Attachment>,
+}
+
+impl CardAttachment {
+    pub(crate) fn of(a: &Attachment) -> Self {
+        Self {
+            name: a.name.clone(),
+            size: a.data.len() as u64,
+            message: crate::mail::message_file::is_eml(&a.name).then(|| a.clone()),
+        }
+    }
 }
 
 /// What a card's attachment chip asks for (#213, #625).
@@ -72,6 +84,17 @@ pub(crate) enum MessageViewInput {
     SetCardAttachments(std::collections::HashMap<(u32, u32), Vec<CardAttachment>>),
     /// Preference: cards list their own attachments (#213).
     SetCardAttachmentsShown(bool),
+    /// Preference: attached messages are shown beneath their carrier (#778).
+    SetAttachedShown(bool),
+    /// Attached messages, read off the main loop.
+    AttachedRead(Vec<super::attached::AttachedRead>),
+    /// An attached message's header opened or closed it.
+    AttachedFolded {
+        account_id: u32,
+        id: u32,
+        index: usize,
+        closed: bool,
+    },
     /// Preference: the attachment drawer is in use (#213).
     SetAttachmentDrawer(bool),
     /// Scroll a card's attachment row into view and flash it (#213).
@@ -88,6 +111,9 @@ pub(crate) enum MessageViewInput {
         account_id: u32,
         id: u32,
         index: usize,
+        /// A file of the attached message at `index` (#778), by its place
+        /// among that one's.
+        inner: Option<usize>,
         action: ChipAction,
     },
     Show {
@@ -495,6 +521,9 @@ pub(crate) enum MessageViewOutput {
         account_id: u32,
         id: u32,
         index: usize,
+        /// A file of the attached message at `index` (#778), by its place
+        /// among that one's.
+        inner: Option<usize>,
         action: ChipAction,
     },
     /// A right-click on a card: the app shows the message's full menu (the

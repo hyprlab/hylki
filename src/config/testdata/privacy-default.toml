@@ -36,6 +36,7 @@ desktop_icons = false
 reader_default = "remember"
 reader_zoom = 100
 card_attachments = true
+attached_messages = true
 attachment_drawer = true
 previewer_pictures = false
 confirm_thread_delete = true

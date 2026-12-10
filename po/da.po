@@ -6535,6 +6535,9 @@ msgstr "Seneste 14 dage"
 msgid "Older"
 msgstr "Ældre"
 
+msgid "Double-click to open in a new window"
+msgstr "Dobbeltklik for at åbne i et nyt vindue"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} samtale valgt"
@@ -6622,9 +6625,6 @@ msgstr "Skjul citeret tekst"
 
 msgid "Copy Address"
 msgstr "Kopiér adresse"
-
-msgid "Double-click to open in a new window"
-msgstr "Dobbeltklik for at åbne i et nyt vindue"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7794,6 +7794,14 @@ msgstr "Når læserækkefølgen følges, placeres den, hvor samtalen slutter."
 
 msgid "Attachments on each message"
 msgstr "Vedhæftede filer på hver meddelelse"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Vis meddelelsen, som den sendes"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Send den meddelelse, du skriver"
 
 msgid "Attachment drawer"
 msgstr "Panel med vedhæftede filer"

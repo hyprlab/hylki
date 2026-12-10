@@ -492,6 +492,7 @@ pub(crate) enum AppMsg {
         account_id: u32,
         id: u32,
         index: usize,
+        inner: Option<usize>,
         action: crate::ui::message_view::ChipAction,
     },
     /// The drawer's "Show in Message": scroll the reader to the message this

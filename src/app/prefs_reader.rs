@@ -240,6 +240,13 @@ impl AppModel {
                     self.popouts_emit(|| MessageWindowInput::SetCardAttachmentsShown(on));
                 }
             }
+            PrefOutput::SetAttachedMessages(on) => {
+                if pref!(self.attached_messages = on) {
+                    self.message_view
+                        .emit(MessageViewInput::SetAttachedShown(on));
+                    self.popouts_emit(|| MessageWindowInput::SetAttachedShown(on));
+                }
+            }
             PrefOutput::SetPreviewerPictures(on) => {
                 if pref!(self.previewer_pictures = on) {
                     crate::desktop::previewer::set_pictures(on);

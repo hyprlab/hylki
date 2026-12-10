@@ -117,6 +117,7 @@ impl AppModel {
             reader_default: self.reader_default,
             reader_zoom: self.zoom_default,
             card_attachments: self.card_attachments,
+            attached_messages: self.attached_messages,
             attachment_drawer: self.drawer_enabled,
             previewer_pictures: self.previewer_pictures,
             thread_expansion: self.thread_expansion,

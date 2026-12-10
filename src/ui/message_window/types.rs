@@ -26,6 +26,8 @@ pub(crate) struct MessageWindowInit {
     /// the message's card instead, when that is on.
     pub(crate) drawer_enabled: bool,
     pub(crate) card_attachments: bool,
+    /// Attached messages are shown beneath their carrier (#778).
+    pub(crate) attached_messages: bool,
     /// The reader toolbar's layout, as the main window has it.
     pub(crate) toolbar: ReaderToolbar,
     /// The right group stays in the ⋯ menu at every width.
@@ -127,6 +129,7 @@ pub(crate) enum MessageWindowInput {
     SetToolbarFold(bool),
     SetAttachmentDrawer(bool),
     SetCardAttachmentsShown(bool),
+    SetAttachedShown(bool),
     /// The window crossed the width the whole toolbar needs.
     SetCollapsed(bool),
     /// Hand this to the attachment drawer (a deletion's progress, #289).
@@ -137,11 +140,12 @@ pub(crate) enum MessageWindowInput {
         start: usize,
     },
     /// A card's attachment row: open, save or preview that member's file
-    /// at `index`.
+    /// at `index`, or that attached message's file at `inner` (#778).
     CardAttachment {
         account_id: u32,
         id: u32,
         index: usize,
+        inner: Option<usize>,
         action: crate::ui::message_view::ChipAction,
     },
     /// The drawer's Delete from Server.

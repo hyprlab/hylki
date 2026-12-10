@@ -854,6 +854,8 @@ pub(crate) struct AppModel {
     pub(super) reader_default: config::ReaderDefault,
     /// Each conversation message lists its own attachments (#213).
     pub(super) card_attachments: bool,
+    /// Attached messages are shown beneath their carrier (#778).
+    pub(super) attached_messages: bool,
     /// The attachment drawer beneath the reader is shown at all (#213).
     pub(super) drawer_enabled: bool,
     /// Space sends pictures and PDFs to the file previewer too (#625).

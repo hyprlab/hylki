@@ -6919,6 +6919,9 @@ msgstr "Τελευταίες 14 ημέρες"
 msgid "Older"
 msgstr "Παλαιότερα"
 
+msgid "Double-click to open in a new window"
+msgstr "Διπλό κλικ για άνοιγμα σε νέο παράθυρο"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "Επιλέχθη {n} συνομιλία"
@@ -7011,9 +7014,6 @@ msgstr "Απόκρυψη παρατιθέμενου κειμένου"
 
 msgid "Copy Address"
 msgstr "Αντιγραφή διεύθυνσης"
-
-msgid "Double-click to open in a new window"
-msgstr "Διπλό κλικ για άνοιγμα σε νέο παράθυρο"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -8226,6 +8226,14 @@ msgstr "Η ακολουθία ανάγνωσης τοποθετεί το πλα�
 
 msgid "Attachments on each message"
 msgstr "Συνημμένα σε κάθε μήνυμα"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Εμφάνιση του μηνύματος όπως θα σταλεί"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Αποστολή του μηνύματος που συντάσσετε"
 
 msgid "Attachment drawer"
 msgstr "Συρτάρι συνημμένων"

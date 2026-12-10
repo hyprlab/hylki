@@ -6627,6 +6627,9 @@ msgstr "Últimos 14 días"
 msgid "Older"
 msgstr "Anteriores"
 
+msgid "Double-click to open in a new window"
+msgstr "Haga doble clic para abrir en una ventana nueva"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} conversación seleccionada"
@@ -6713,9 +6716,6 @@ msgstr "Ocultar texto citado"
 
 msgid "Copy Address"
 msgstr "Copiar dirección"
-
-msgid "Double-click to open in a new window"
-msgstr "Haga doble clic para abrir en una ventana nueva"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7890,6 +7890,14 @@ msgstr "Seguir el orden de lectura lo sitúa donde termina la conversación."
 
 msgid "Attachments on each message"
 msgstr "Archivos adjuntos en cada mensaje"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Mostrar el mensaje tal como se enviará"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Enviar el mensaje que está escribiendo"
 
 msgid "Attachment drawer"
 msgstr "Panel de archivos adjuntos"

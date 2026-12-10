@@ -6914,6 +6914,9 @@ msgstr "Последние 14 дней"
 msgid "Older"
 msgstr "Старше"
 
+msgid "Double-click to open in a new window"
+msgstr "Дважды щёлкните, чтобы открыть в новом окне"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "Выбрана {n} переписка"
@@ -7005,9 +7008,6 @@ msgstr "Скрыть цитируемый текст"
 
 msgid "Copy Address"
 msgstr "Копировать адрес"
-
-msgid "Double-click to open in a new window"
-msgstr "Дважды щёлкните, чтобы открыть в новом окне"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -8219,6 +8219,14 @@ msgstr "При порядке чтения редактор ответа рас�
 
 msgid "Attachments on each message"
 msgstr "Вложения в каждом сообщении"
+
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Показать сообщение в том виде, в котором оно будет отправлено"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Отправить создаваемое сообщение"
 
 msgid "Attachment drawer"
 msgstr "Панель вложений"

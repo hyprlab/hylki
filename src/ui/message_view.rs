@@ -6,6 +6,7 @@
 //! the originals are only used once the user (or a trusted sender) allows them.
 //! Link clicks open in the browser.
 
+mod attached;
 mod bridge;
 mod card_drag;
 mod cards;
@@ -80,6 +81,8 @@ pub(crate) struct MessageView {
     card_atts: std::collections::HashMap<(u32, u32), Vec<CardAttachment>>,
     /// Preference: cards list their own attachments (#213).
     card_atts_shown: bool,
+    /// The messages among those files, shown beneath their carrier (#778).
+    attached: attached::Attached,
     /// Preference: the attachment drawer is in use. A lone message's files
     /// are listed on its card only when the drawer is not there to show them.
     drawer_on: bool,

@@ -6103,6 +6103,9 @@ msgstr ""
 msgid "Older"
 msgstr ""
 
+msgid "Double-click to open in a new window"
+msgstr ""
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] ""
@@ -6183,9 +6186,6 @@ msgid "Hide quoted text"
 msgstr ""
 
 msgid "Copy Address"
-msgstr ""
-
-msgid "Double-click to open in a new window"
 msgstr ""
 
 msgid "{n} recipient"
@@ -7304,6 +7304,12 @@ msgid "Following the reading order puts it where the conversation ends."
 msgstr ""
 
 msgid "Attachments on each message"
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
 msgstr ""
 
 msgid "Attachment drawer"
