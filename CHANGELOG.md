@@ -233,9 +233,9 @@
   Araujo): the dialogs for changing or deleting a repeating event, and the
   calendar's week and working-hours settings. German (PRs #763, #776,
   #779 and #781 by Samuel Edlmeier), Simplified Chinese (PR #764 by
-  lancelee25, and PR #772 by Leo Huo for the OpenPGP prompts) and Spanish
-  (PR #766 by Miguel Angel Nieto) updated, with 2920, 2884 and 2868 of 2922
-  translated.
+  lancelee25, and PR #772 by Leo Huo for the OpenPGP prompts), French (PR
+  #782 by frenchy82) and Spanish (PR #766 by Miguel Angel Nieto) updated,
+  with 2920, 2884, 2915 and 2868 of 2922 translated.
 
 ## 2.0.0 — 2026-12-04
 
