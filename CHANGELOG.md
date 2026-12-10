@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Fix: switching the calendar's view forgot the day panel** opened since
+  the calendar was first shown, at the next start.
+
 - **New: attached messages shown in full** (#778, requested by adri99-net).
   Messages attached to a message, as in a mailing list digest or mail
   forwarded as an attachment, are shown below it, each with its own header
