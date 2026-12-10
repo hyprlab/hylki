@@ -134,8 +134,9 @@ pub(super) fn wrapper_css(
          .hylki-emb-open{{position:absolute;inset-inline-end:0;top:13px;\
          transform:translateY(-50%);color:inherit;background:none;border:none;\
          border-radius:6px;padding:4px 8px;margin:0;cursor:pointer;opacity:0.65;}}\
-         .hylki-emb-open svg{{width:14px;height:14px;display:block;}}\
-         /* This icon is drawn in strokes; a fill would close its shape. */\
+         /* This icon has no viewBox, so any size but its own crops it, and\
+         is drawn in strokes, so a fill would close its shape. */\
+         .hylki-emb-open svg{{width:16px;height:16px;display:block;}}\
          .hylki-emb-open svg *{{stroke:currentColor;}}\
          .hylki-emb-open:hover{{opacity:1;background:rgba(128,128,128,0.18);}}\
          /* The Unsubscribe banner between a list message's header and\
