@@ -6,6 +6,8 @@ description = "A clean, fast GNOME-native email client"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/hyprlab/hylki"
 homepage = "https://hylki.hyprlab.co"
+# src/bin/ holds a helper only the Flatpak installs.
+default-run = "hylki"
 
 [features]
 # The community beta channel: "Hylki (beta)" branding, app ID

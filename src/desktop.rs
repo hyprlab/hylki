@@ -24,6 +24,7 @@ pub(crate) mod send_log;
 pub(crate) mod session;
 pub(crate) mod sound;
 pub(crate) mod single_instance;
+pub(crate) mod spawn_log;
 pub(crate) mod spell;
 pub(crate) mod startup;
 pub(crate) mod text_scale;

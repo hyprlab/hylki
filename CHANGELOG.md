@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Fix: a crash when opening a reply in the Flatpak** (#774, reported by
+  3v1n0). WebKit starts its processes through the Flatpak portal on the host
+  and ends the whole app when one fails to start (WebKit bug 305344). The
+  Flatpak now has its own `flatpak-spawn` ahead of the runtime's, which keeps
+  WebKit waiting and tries up to three more times. Each failure and its
+  reason goes to the log, and so into a crash report.
+
 - **New: quoting only the selected text** (#775, requested by 3v1n0). With
   text selected in a message, its right-click menu has **Quote Selection**
   with Reply, Reply All and Forward. The quote keeps paragraphs, lists,

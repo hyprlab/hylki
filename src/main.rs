@@ -152,6 +152,9 @@ fn main() {
     if primary_instance_running() && relay_to_primary(&args, view) != HandOff::NoPrimary {
         return;
     }
+    // The running app's alone, so a second launch does not take it over, and
+    // before the first web view.
+    desktop::spawn_log::listen();
     if let Some(view) = view {
         app::queue_start_view(view);
     }

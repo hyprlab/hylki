@@ -179,6 +179,10 @@ modules:
       - cargo --offline fetch --manifest-path Cargo.toml --verbose
       - cargo --offline build --release --verbose
       - install -Dm755 target/release/hylki /app/bin/hylki
+      # Found ahead of the runtime's flatpak-spawn, which it runs: WebKit
+      # aborts the app when one of its processes fails to start, so a failed
+      # start is tried again (#774).
+      - install -Dm755 target/release/hylki-flatpak-spawn /app/bin/flatpak-spawn
       # Translations: each po/<lang>.po becomes a message catalogue under
       # /app/share/locale (kept in the app: separate-locales above),
       # and the launcher and metainfo get their translated fields merged in
