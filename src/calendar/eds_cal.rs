@@ -521,6 +521,78 @@ mod tests {
         delete(&again).expect("calendar removed");
     }
 
+    /// Answers to a repeating meeting against a real EDS (#777): one
+    /// occurrence, one and those after it, then all of them, each change
+    /// read back. Only in the sealed rig: on a new local calendar with
+    /// `HYLKI_CAL_RIG=1`, or on the calendar whose UID that names.
+    #[test]
+    #[ignore]
+    fn live_rig_answers() {
+        let Ok(which) = std::env::var("HYLKI_CAL_RIG") else {
+            return;
+        };
+        let uid = if which == "1" {
+            new_local("Rig answers", "#e66100").expect("calendar made")
+        } else {
+            which
+        };
+        let mut cal = None;
+        for _ in 0..50 {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            cal = crate::calendar::eds::calendars(AccountNames::default())
+                .unwrap_or_default()
+                .into_iter()
+                .find(|c| c.uid == uid);
+            if cal.is_some() {
+                break;
+            }
+        }
+        let cal = cal.expect("the calendar is listed");
+        let me = vec!["me@x.org".to_string()];
+        let node = Node::parse(
+            "BEGIN:VEVENT\nUID:rig-answers\nDTSTAMP:20261101T000000Z\nSUMMARY:Sync\n\
+             DTSTART;TZID=Europe/Paris:20261102T090000\nDTEND;TZID=Europe/Paris:20261102T093000\n\
+             RRULE:FREQ=DAILY;COUNT=6\nORGANIZER:mailto:ada@x.org\n\
+             ATTENDEE;PARTSTAT=ACCEPTED:mailto:ada@x.org\n\
+             ATTENDEE;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:me@x.org\nEND:VEVENT\n",
+        )
+        .unwrap();
+        apply(&cal, &[Change::Create(node)]).expect("meeting written");
+        let standing = || -> Vec<String> {
+            occurrences(&cal)
+                .iter()
+                .map(|o| o.comp.my_status(&me).unwrap_or_default().chars().take(1).collect())
+                .collect()
+        };
+        assert_eq!(standing().concat(), "NNNNNN");
+        for (nth, status, scope, want) in [
+            (1, "DECLINED", Scope::This, "NDNNNN"),
+            (3, "ACCEPTED", Scope::ThisAndFuture, "NDNAAA"),
+            (4, "DECLINED", Scope::This, "NDNADA"),
+            (2, "TENTATIVE", Scope::All, "TTTTTT"),
+        ] {
+            let mut l = load(&cal).unwrap();
+            let occ = occurrences(&cal)[nth].clone();
+            let a = crate::calendar::answer::answer(
+                &occ,
+                &l.book.series["rig-answers"],
+                &me,
+                status,
+                scope,
+                0,
+                &mut l.zones,
+            );
+            apply(&cal, &a.changes).expect("answer written");
+            let got = standing().concat();
+            eprintln!("{status} {scope:?} on {nth}: {got}");
+            assert_eq!(got, want);
+        }
+        apply(&cal, &[Change::Remove { uid: "rig-answers".into() }]).expect("removed");
+        if cal.kind == CalKind::Local {
+            delete(&cal).expect("calendar removed");
+        }
+    }
+
     /// A subscription behind a password, against a feed served with Basic
     /// auth in the sealed rig: `HYLKI_WEBCAL_RIG` is the feed's address with
     /// the user and password in it, `HYLKI_WEBCAL_BAD` the same with a

@@ -3885,6 +3885,16 @@ msgid ""
 "series."
 msgstr "删除仅此事件、此事件及其后的所有事件，还是该系列中的所有事件。"
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "更改重复事件？"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr "更改仅此事件、此事件及其后的所有事件，还是该系列中的所有事件。"
+
 msgid "Only This Event"
 msgstr "仅此事件"
 

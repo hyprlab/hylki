@@ -492,7 +492,7 @@ pub(crate) fn edit(
 }
 
 /// An occurrence of `master` written out as a component of its own.
-fn detached(master: &Comp, rid: &Stamp) -> Node {
+pub(super) fn detached(master: &Comp, rid: &Stamp) -> Node {
     let mut node = master.node.clone();
     for name in ["RRULE", "RDATE", "EXDATE", "RECURRENCE-ID"] {
         node.remove(name);

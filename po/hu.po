@@ -4415,6 +4415,15 @@ msgid ""
 "series."
 msgstr ""
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Véglegesen törli ezt az üzenetet?"
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 

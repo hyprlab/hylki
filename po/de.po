@@ -4199,6 +4199,18 @@ msgstr ""
 "Nur diesen Termin, diesen und alle folgenden oder alle Termine der Serie "
 "löschen."
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Serientermin ändern?"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+"Nur diesen Termin, diesen und alle folgenden oder alle Termine der Serie "
+"ändern."
+
 msgid "Only This Event"
 msgstr "Nur diesen Termin"
 

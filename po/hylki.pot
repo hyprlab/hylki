@@ -3849,6 +3849,14 @@ msgid ""
 "series."
 msgstr ""
 
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 

@@ -43,7 +43,7 @@ pub(crate) mod tz;
 
 pub(crate) use ics::fold;
 use ics::{unfold, Line};
-pub(crate) use reply::reply_ics;
+pub(crate) use reply::{reply_ics, reply_to, Answered, ReplyTo};
 use tz::{Observance, TimeZoneSpec};
 
 /// The largest calendar part that is read. An invitation is a few KB; a

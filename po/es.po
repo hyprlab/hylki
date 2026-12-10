@@ -4173,6 +4173,18 @@ msgstr ""
 "Eliminar solo este evento, este y los siguientes, o todos los eventos de la "
 "serie."
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "¿Cambiar un evento periódico?"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+"Cambiar solo este evento, este y los siguientes, o todos los eventos de la "
+"serie."
+
 msgid "Only This Event"
 msgstr "Solo este evento"
 

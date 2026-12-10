@@ -4123,6 +4123,18 @@ msgstr ""
 "Slet kun denne begivenhed, denne og de efterfølgende eller alle begivenheder "
 "i serien."
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Rediger en tilbagevendende begivenhed?"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+"Rediger kun denne begivenhed, denne og de efterfølgende eller alle "
+"begivenheder i serien."
+
 msgid "Only This Event"
 msgstr "Kun denne begivenhed"
 

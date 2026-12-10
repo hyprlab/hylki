@@ -4246,6 +4246,17 @@ msgid ""
 msgstr ""
 "Exclua apenas este evento, este e os próximos ou todos os eventos da série."
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Alterar evento recorrente?"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+"Altere apenas este evento, este e os próximos ou todos os eventos da série."
+
 msgid "Only This Event"
 msgstr "Apenas este evento"
 

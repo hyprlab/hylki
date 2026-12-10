@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Fix: an answer to a repeating meeting covered the whole series** (#777,
+  reported by 3v1n0). Accept, Maybe and Decline in the calendar now ask
+  whether the answer is for that event only, that one and the ones after it,
+  or all of them, and the reply to the organizer names the occurrences. An
+  answer for all of them includes occurrences that were moved or changed.
+  For "this and following" the series takes the new answer and the earlier
+  occurrences, up to the last 100, are written out with the one they had.
+  An answer mailed for a single occurrence, from the reader too, now names
+  it in its own time zone; without it the organizer's calendar could miss
+  the occurrence.
+
 - **Fix: a crash when opening a reply in the Flatpak** (#774, reported by
   3v1n0). WebKit starts its processes through the Flatpak portal on the host
   and ends the whole app when one fails to start (WebKit bug 305344). The
