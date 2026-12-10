@@ -31,6 +31,12 @@ fn reader_body(raw: &[u8], prefer_plain: bool) -> String {
     extract_body(raw)
 }
 
+/// The body of a message attached to another (#778), which is shown without
+/// being opened: GnuPG is never asked.
+pub(crate) fn render_attached(raw: &[u8]) -> String {
+    reader_body(raw, PREFER_PLAIN.load(Ordering::Relaxed))
+}
+
 /// What a raw message renders to: body HTML, the sender check (carrying the
 /// OpenPGP verdict, #133, when the message had any), and whether it has
 /// attachments. An encrypted message is decrypted through the user's GnuPG

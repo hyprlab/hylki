@@ -295,7 +295,10 @@ time. Right-clicking its circle, or holding it on a touch screen,
 opens the account's menu, as its header has in the classic layout. Clicking the item already picked goes back to its Inbox, or to All
 Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
 Message**, the strip moves to that folder's account. Collapsed, the sidebar is
-the strip alone, with Refresh at its head. Focus Mode keeps the strip and
+the strip alone, with Refresh at its head. **Settings → Sidebar → Refresh
+button position** set to **Bottom of the sidebar** puts Refresh in the strip
+above the gear instead, folded or not, and the circles move up into its
+place; the classic layout keeps it at the top, and the setting is greyed out there. Focus Mode keeps the strip and
 folds the sidebar down to it while it is on.
 **Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
 Sidebar → Show accounts**) leaves the strip with the unified views alone, as
@@ -1195,7 +1198,9 @@ the people invited and where each stands, the notes, and **Join Meeting**
 when it links to Zoom, Google Meet, Teams, Webex, Jitsi or a similar
 service. A meeting someone else organized has **Accept**, **Maybe** and
 **Decline**, which mail the organizer the answer from your account and
-keep it in your copy. Double-click, or **Edit**, for the editor.
+keep it in your copy. For a repeating meeting they ask whether the answer is
+for that event only, that one and the ones after it, or all of them.
+Double-click, or **Edit**, for the editor.
 
 Drag an event to move it, and drag its bottom edge to make it longer or
 shorter; times snap to the quarter hour, and Ctrl and the wheel make the
@@ -2653,6 +2658,25 @@ otherwise its sender, recipients, subject and date are read from the file.
 Its HTML or plain text, its attachments and the pictures in its text all
 come through. A message whose text Outlook kept only as RTF shows no text,
 and a message attached to it is left out.
+
+### Attached messages
+
+Messages attached to a message, as in a mailing list digest or mail
+forwarded as an attachment, are shown below its text, each in a box with its
+own sender, subject, recipients and date, and its own files under its text.
+They are in the attachment drawer as `.eml` files too. A click on a box's
+header closes or opens it. A double click on the header, or the button at its
+end, opens the message in a window of its own, where it can be answered and
+copied to a folder.
+
+The first 30 messages, or 4 MB of them, open by themselves, and the rest
+show their header until clicked. A message attached to an attached one is
+listed among that one's files. An encrypted message is shown only as a file,
+as reading it can ask for a passphrase.
+
+Remote content in attached messages is blocked or loaded with that of the
+message they came with. Printing includes them.
+**Settings → Conversations → Show attached messages in full** turns them off.
 
 ### Plain text
 

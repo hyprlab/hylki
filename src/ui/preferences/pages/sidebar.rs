@@ -13,6 +13,7 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) start_view_row: adw::ComboRow,
     pub(in crate::ui::preferences) show_accounts_row: adw::SwitchRow,
     pub(in crate::ui::preferences) compose_button_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) refresh_place_row: adw::ComboRow,
     pub(in crate::ui::preferences) account_rail_row: adw::SwitchRow,
     /// Its placements are the old layout's: greyed, and saying so, while
     /// the account rail is on.
@@ -103,6 +104,16 @@ impl SidebarPage {
                         set_title: &i18n("Show New Message button"),
                         connect_active_notify[sender] => move |row| {
                             sender.input(PrefInput::ToggleComposeButton(row.is_active()));
+                        },
+                    },
+
+                    #[name = "refresh_place_row"]
+                    adw::ComboRow {
+                        // The classic layout has no strip to put it in.
+                        set_sensitive: model.account_rail,
+                        set_title: &i18n("Refresh button position"),
+                        connect_selected_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetRefreshBottom(row.selected() == 1));
                         },
                     },
 
@@ -497,6 +508,7 @@ impl SidebarPage {
             start_view_row,
             show_accounts_row,
             compose_button_row,
+            refresh_place_row,
             account_rail_row,
             folder_sort_row,
             chevron_side_row,
@@ -555,6 +567,7 @@ impl SidebarPage {
             .set_sensitive(model.show_accounts_allowed);
         self.compose_button_row.set_active(model.compose_button);
         self.account_rail_row.set_active(!model.account_rail);
+        self.refresh_place_row.set_sensitive(model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);
         // The unified section's switch: off, or with one account, it greys

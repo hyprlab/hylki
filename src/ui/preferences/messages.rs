@@ -59,6 +59,8 @@ pub(crate) struct PrefInit {
     pub(crate) reader_zoom: u32,
     /// Each conversation message lists its own attachments (#213).
     pub(crate) card_attachments: bool,
+    /// Attached messages are shown beneath their carrier (#778).
+    pub(crate) attached_messages: bool,
     /// The attachment drawer beneath the reader is shown (#213).
     pub(crate) attachment_drawer: bool,
     /// Space sends pictures and PDFs to the file previewer too (#625).
@@ -192,6 +194,7 @@ pub(crate) struct PrefInit {
     pub(crate) message_totals: bool,
     pub(crate) trash_junk_unread: bool,
     pub(crate) compose_button: bool,
+    pub(crate) refresh_bottom: bool,
     pub(crate) rail_fold: crate::config::RailFold,
     /// The reader header's buttons, per side and in order.
     pub(crate) reader_toolbar: ReaderToolbar,
@@ -525,6 +528,7 @@ pub(crate) enum PrefOutput {
     SetReaderDefault(crate::config::ReaderDefault),
     SetReaderZoom(u32),
     SetCardAttachments(bool),
+    SetAttachedMessages(bool),
     SetAttachmentDrawer(bool),
     SetPreviewerPictures(bool),
     SetThreadExpansion(bool),
@@ -608,6 +612,8 @@ pub(crate) enum PrefOutput {
     SetRememberSidebar(bool),
     SetRememberRail(bool),
     SetRailDots(bool),
+    /// Refresh at the foot of the account rail (#780).
+    SetRefreshBottom(bool),
     SetSeenCounts(bool),
     SetMessageTotals(bool),
     SetTrashJunkUnread(bool),

@@ -4246,6 +4246,17 @@ msgid ""
 msgstr ""
 "Exclua apenas este evento, este e os próximos ou todos os eventos da série."
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Alterar evento recorrente?"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+"Altere apenas este evento, este e os próximos ou todos os eventos da série."
+
 msgid "Only This Event"
 msgstr "Apenas este evento"
 
@@ -6809,6 +6820,9 @@ msgstr "Últimos 14 dias"
 msgid "Older"
 msgstr "Mais antigas"
 
+msgid "Double-click to open in a new window"
+msgstr "Clique duas vezes para abrir em uma nova janela"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} conversa selecionada"
@@ -6899,9 +6913,6 @@ msgstr "Ocultar texto citado"
 
 msgid "Copy Address"
 msgstr "Copiar endereço"
-
-msgid "Double-click to open in a new window"
-msgstr "Clique duas vezes para abrir em uma nova janela"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7763,6 +7774,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Adicionar uma palavra"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Alternar barra lateral"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Na parte inferior da janela"
+
 msgid "All Inboxes"
 msgstr "Todas as caixas de entrada"
 
@@ -8096,6 +8115,14 @@ msgstr "Seguir a ordem de leitura o coloca onde a conversa termina."
 msgid "Attachments on each message"
 msgstr "Anexos em cada mensagem"
 
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Mostrar a mensagem como ela será enviada"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Enviar a mensagem que você está escrevendo"
+
 msgid "Attachment drawer"
 msgstr "Painel de anexos"
 
@@ -8426,6 +8453,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Mostrar mensagem"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Posição do editor de respostas"
 
 msgid "Open at startup"
 msgstr "Abrir ao iniciar"

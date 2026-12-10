@@ -350,7 +350,7 @@ impl Component for CalendarPage {
                 if self.view != v {
                     self.view = v;
                     self.prefs.view = v;
-                    self.prefs.save();
+                    CalendarPrefs::update(|p| p.view = v);
                     self.show_view();
                 }
             }

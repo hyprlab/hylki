@@ -4235,6 +4235,15 @@ msgid ""
 "series."
 msgstr ""
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Kalıcı Olarak Sil"
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -6800,6 +6809,9 @@ msgstr "Son 14 Gün"
 msgid "Older"
 msgstr "Daha Eski"
 
+msgid "Double-click to open in a new window"
+msgstr "Yeni bir pencerede açmak için çift tıklayın"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} konuşma seçildi"
@@ -6889,9 +6901,6 @@ msgstr "Alıntılanan metni gizle"
 
 msgid "Copy Address"
 msgstr "Adresi Kopyala"
-
-msgid "Double-click to open in a new window"
-msgstr "Yeni bir pencerede açmak için çift tıklayın"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7753,6 +7762,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Sözcük ekle"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Kenar çubuğunu göster/gizle"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Pencerenin altı"
+
 msgid "All Inboxes"
 msgstr "Tüm Gelen Kutuları"
 
@@ -8085,6 +8102,14 @@ msgstr "Okuma sırasını izlemek onu konuşmanın bittiği yere yerleştirir."
 msgid "Attachments on each message"
 msgstr "Her iletideki ekler"
 
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "İletiyi gönderileceği biçimde göster"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Yazdığın iletiyi gönder"
+
 msgid "Attachment drawer"
 msgstr "Ek çekmecesi"
 
@@ -8405,6 +8430,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "İletiyi Göster"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Yanıt düzenleyici konumu"
 
 msgid "Open at startup"
 msgstr "Başlangıçta aç"

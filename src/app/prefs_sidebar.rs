@@ -56,6 +56,14 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetRefreshBottom(bottom) => {
+                if pref!(self.refresh_bottom = bottom) {
+                    self.compact_sidebar_header(self.docked_rail());
+                    self.show_header_refresh();
+                    self.rebuild_sidebar();
+                }
+            }
+
             PrefOutput::SetRailFold(fold) => {
                 if pref!(self.rail_fold = fold) {
                     // The sidebar folds (or reopens) the sections concerned

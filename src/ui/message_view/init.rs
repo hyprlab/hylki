@@ -57,6 +57,7 @@ impl MessageView {
             pgp_labels: false,
             card_atts: std::collections::HashMap::new(),
             card_atts_shown: true,
+            attached: Default::default(),
             drawer_on: true,
             current: None,
             thread: Vec::new(),
@@ -334,6 +335,7 @@ impl MessageView {
                         account_id,
                         id,
                         index,
+                        inner,
                         action: ChipAction::Preview(_),
                     })) => open_sender
                         .input_sender()
@@ -341,6 +343,7 @@ impl MessageView {
                             account_id,
                             id,
                             index,
+                            inner,
                             action: ChipAction::Preview(space_time.get()),
                         }),
                     Some(Bridge::Input(input)) => open_sender.input_sender().emit(input),

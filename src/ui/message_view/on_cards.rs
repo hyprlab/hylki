@@ -26,6 +26,7 @@ impl MessageView {
     pub(super) fn on_set_card_attachments(
         &mut self,
         map: std::collections::HashMap<(u32, u32), Vec<CardAttachment>>,
+        sender: &ComponentSender<Self>,
     ) {
         // Handed over again with every refresh of the drawer, most often
         // unchanged: patching the same rows in only lays the page out again.
@@ -36,6 +37,7 @@ impl MessageView {
         self.card_atts = map;
         let keys: Vec<(u32, u32)> = self.thread.iter().map(|m| (m.account_id, m.id)).collect();
         self.patch_card_atts(&keys);
+        self.read_attached(sender);
     }
 
     pub(super) fn on_scroll_to_attachments(&mut self, account_id: u32, id: u32) {
@@ -58,6 +60,7 @@ impl MessageView {
         account_id: u32,
         id: u32,
         index: usize,
+        inner: Option<usize>,
         action: ChipAction,
         sender: &ComponentSender<Self>,
     ) {
@@ -65,6 +68,7 @@ impl MessageView {
             account_id,
             id,
             index,
+            inner,
             action,
         });
     }

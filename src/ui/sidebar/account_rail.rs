@@ -223,7 +223,8 @@ impl Sidebar {
     }
 
     /// Fill the strip, or empty and hide it while the rail is off. The
-    /// collapsed sidebar is the strip alone, Refresh at its head.
+    /// collapsed sidebar is the strip alone, Refresh at its head unless
+    /// Settings puts it at the foot.
     pub(super) fn build_account_rail(
         &mut self,
         widgets: &SidebarWidgets,
@@ -238,6 +239,7 @@ impl Sidebar {
         self.rail_badges.clear();
         self.rail_unified_badge = None;
         self.rail_outbox_badge = None;
+        self.place_strip(widgets, sender);
         let on = self.account_rail && !self.sections.is_empty();
         rail.set_visible(on);
         widgets.rail_sep.set_visible(on && !self.collapsed);
@@ -263,7 +265,7 @@ impl Sidebar {
             }
         }
 
-        if self.collapsed {
+        if self.collapsed && !self.refresh_bottom {
             let head = gtk::Box::new(gtk::Orientation::Vertical, 0);
             self.build_compose_bar(&head, sender);
             rail.append(&head);
@@ -359,13 +361,14 @@ impl Sidebar {
 
         self.build_rail_outbox(rail, sender);
         self.build_footer(rail, true, sender);
-        self.build_rail_settings(rail);
+        self.build_rail_settings(rail, sender);
     }
 
     /// Settings, last in the strip under a rule of its own: the strip has
     /// no Main Menu beside it, and the menu is a click further. A pending
-    /// update's indicator stands above it (see `update`).
-    fn build_rail_settings(&self, rail: &gtk::Box) {
+    /// update's indicator stands above it (see `update`), and so does
+    /// Refresh when it is placed there (see `refresh`), next to the gear.
+    fn build_rail_settings(&mut self, rail: &gtk::Box, sender: &ComponentSender<Self>) {
         let sep = gtk::Separator::new(gtk::Orientation::Horizontal);
         sep.add_css_class("footer-separator");
         sep.add_css_class("rail-settings-rule");
@@ -381,11 +384,22 @@ impl Sidebar {
             edge_marked(row);
             list.append(row);
         }
+        let refresh = self.refresh_rail_row(sender);
+        if let Some(row) = &refresh {
+            edge_marked(row);
+            list.append(row);
+        }
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
         edge_marked(&row);
         list.append(&row);
         let update = update.map(|row| row.downgrade());
+        let refresh = refresh.map(|row| row.downgrade());
+        let s = sender.clone();
         list.connect_row_activated(move |list, row| {
+            if refresh.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
+                let _ = s.output(SidebarOutput::RefreshRequested);
+                return;
+            }
             let action = if update.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "win.updates"
             } else {
@@ -549,6 +563,13 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
         label.add_css_class("dim-label");
         label.add_css_class("caption");
         label.set_halign(gtk::Align::Start);
+        // Refresh's says in a sentence or two why it is orange; an address
+        // stays on its line.
+        if line.contains(' ') {
+            label.set_xalign(0.0);
+            label.set_wrap(true);
+            label.set_max_width_chars(40);
+        }
         body.append(&label);
     }
     // GTK's own arrow has a fixed size, larger than this wants: the bubble

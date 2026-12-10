@@ -125,15 +125,15 @@ impl MessageWindow {
         &mut self,
         account_id: u32,
         id: u32,
-        index: usize,
+        (index, inner): (usize, Option<usize>),
         action: ChipAction,
         root: &adw::Window,
     ) {
-        let Some(files) = self
+        let Some((files, index)) = self
             .attachments
             .iter()
             .find(|(k, _)| *k == (account_id, id))
-            .map(|(_, f)| f)
+            .and_then(|(_, f)| crate::app::carried_files(f.clone(), index, inner))
         else {
             return;
         };
@@ -149,13 +149,7 @@ impl MessageWindow {
             save_attachment_as(&att.name, att.data, Some(root.upcast_ref()), |_| {});
         } else if let Some(time) = preview {
             // Space on a chip (#625).
-            crate::desktop::previewer::show(
-                files.clone(),
-                index,
-                Some(root.upcast_ref()),
-                time,
-                None,
-            );
+            crate::desktop::previewer::show(files, index, Some(root.upcast_ref()), time, None);
         } else if crate::ui::attachment_drawer::previewable(&att) {
             // The lightbox pages through this message's previewable
             // files, starting at the one clicked.

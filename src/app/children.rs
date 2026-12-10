@@ -150,11 +150,13 @@ fn message_view_output_msg(out: MessageViewOutput) -> AppMsg {
             account_id,
             id,
             index,
+            inner,
             action,
         } => AppMsg::CardAttachment {
             account_id,
             id,
             index,
+            inner,
             action,
         },
         MessageViewOutput::CardMenu { message, x, y, hit } => AppMsg::CardMenu {

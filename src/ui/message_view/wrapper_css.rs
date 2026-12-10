@@ -120,6 +120,25 @@ pub(super) fn wrapper_css(
          /* A card's own attachments (#213): chips beneath the body. */\
          .hylki-atts{{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 12px;}}\
          .hylki-atts:empty{{display:none;}}\
+         /* The messages attached to the card's (#778): boxes beneath it. */\
+         .hylki-embs{{display:flex;flex-direction:column;gap:10px;padding:4px 14px 14px;}}\
+         .hylki-embs:empty{{display:none;}}\
+         .hylki-emb{{border:1px solid rgba(128,128,128,0.3);border-radius:10px;\
+         overflow:hidden;min-width:0;}}\
+         .hylki-emb.closed>.hylki-emb-body{{display:none;}}\
+         .hylki-emb-hdr{{padding:10px 12px;cursor:pointer;\
+         background:color-mix(in srgb,currentColor 4%,transparent);}}\
+         .hylki-emb-subject{{font-weight:600;margin:2px 0 0;margin-inline-start:34px;\
+         overflow-wrap:anywhere;}}\
+         .hylki-emb-body>.hylki-atts{{padding:2px 12px 12px;}}\
+         .hylki-emb-open{{position:absolute;inset-inline-end:0;top:13px;\
+         transform:translateY(-50%);color:inherit;background:none;border:none;\
+         border-radius:6px;padding:4px 8px;margin:0;cursor:pointer;opacity:0.65;}}\
+         /* This icon has no viewBox, so any size but its own crops it, and\
+         is drawn in strokes, so a fill would close its shape. */\
+         .hylki-emb-open svg{{width:16px;height:16px;display:block;}}\
+         .hylki-emb-open svg *{{stroke:currentColor;}}\
+         .hylki-emb-open:hover{{opacity:1;background:rgba(128,128,128,0.18);}}\
          /* The Unsubscribe banner between a list message's header and\
          body: a line of text and one button. */\
          .hylki-tr{{display:flex;align-items:center;gap:10px;padding:8px 14px 9px;\

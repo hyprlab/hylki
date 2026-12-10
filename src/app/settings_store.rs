@@ -53,6 +53,7 @@ impl AppModel {
             reader_default: self.reader_default,
             reader_zoom: self.zoom_default,
             card_attachments: self.card_attachments,
+            attached_messages: self.attached_messages,
             attachment_drawer: self.drawer_enabled,
             previewer_pictures: self.previewer_pictures,
             confirm_thread_delete: self.confirm_thread_delete,
@@ -156,6 +157,7 @@ impl AppModel {
             message_totals: self.message_totals,
             trash_junk_unread: self.trash_junk_unread,
             compose_button: self.compose_button,
+            refresh_bottom: self.refresh_bottom,
             rail_fold: self.rail_fold,
             app_theme: self.app_theme,
             text_scale: self.text_scale,
@@ -294,6 +296,8 @@ impl AppModel {
             .emit(MessageViewInput::SetCardAttachmentsShown(
                 self.card_attachments,
             ));
+        self.message_view
+            .emit(MessageViewInput::SetAttachedShown(self.attached_messages));
         self.message_view
             .emit(MessageViewInput::SetAttachmentDrawer(self.drawer_enabled));
         self.message_view

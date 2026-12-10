@@ -182,6 +182,7 @@ fn golden_three_cards_with_side_channels() {
             vec![CardAttachment {
                 name: "report <q3>.pdf".into(),
                 size: 123_456,
+                message: None,
             }],
         );
     });
@@ -327,10 +328,11 @@ fn tag_and_attachment_chips_are_stable() {
     let atts = [CardAttachment {
         name: "a<b>.zip".into(),
         size: 2048,
+        message: None,
     }];
     // The icons are empty here: the resource bundle is not registered in tests.
     assert_eq!(
-        att_chips_html((3, 4), &atts),
+        att_chips_html((3, 4), None, &atts),
         "<span class=\"hylki-attw\"><button type=\"button\" class=\"hylki-attc ftype-archive\" data-key=\"3:4\" data-idx=\"0\" title=\"Open\"><span class=\"hylki-attn\">a&lt;b&gt;.zip</span><span class=\"hylki-attz\">2.0\u{a0}kB</span></button><button type=\"button\" class=\"hylki-attsave\" data-key=\"3:4\" data-idx=\"0\" title=\"Save…\"></button></span>"
     );
     assert_eq!(

@@ -3849,6 +3849,14 @@ msgid ""
 "series."
 msgstr ""
 
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -6095,6 +6103,9 @@ msgstr ""
 msgid "Older"
 msgstr ""
 
+msgid "Double-click to open in a new window"
+msgstr ""
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] ""
@@ -6175,9 +6186,6 @@ msgid "Hide quoted text"
 msgstr ""
 
 msgid "Copy Address"
-msgstr ""
-
-msgid "Double-click to open in a new window"
 msgstr ""
 
 msgid "{n} recipient"
@@ -6983,6 +6991,12 @@ msgstr ""
 msgid "Add a word"
 msgstr ""
 
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
 msgid "All Inboxes"
 msgstr ""
 
@@ -7292,6 +7306,12 @@ msgstr ""
 msgid "Attachments on each message"
 msgstr ""
 
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
 msgid "Attachment drawer"
 msgstr ""
 
@@ -7586,6 +7606,9 @@ msgid ""
 msgstr ""
 
 msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
 msgstr ""
 
 msgid "Open at startup"

@@ -158,6 +158,7 @@ mod worker_stop;
 mod workers;
 
 pub(crate) use accounts::finish_keyring_writes;
+pub(crate) use attachments::carried_files;
 pub(crate) use model::AppModel;
 pub(crate) use msg::AppMsg;
 pub(crate) use uri_queue::{
@@ -1034,6 +1035,7 @@ impl SimpleComponent for AppModel {
         model.sidebar_menu = Some(widgets.sidebar_menu.clone());
         model.peek_header = Some((widgets.peek_header.clone(), widgets.peek_refresh.clone()));
         model.arrange_peek_header();
+        model.show_header_refresh();
         model.init_focus_titles(&sender);
         model.sync_sidebar_menu_item();
         model.init_refresh_buttons(&widgets, &sender);

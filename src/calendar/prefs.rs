@@ -129,6 +129,14 @@ impl CalendarPrefs {
         p
     }
 
+    /// Change what is on disk now: the page, the day panel and Settings
+    /// each keep settings of their own in the same file.
+    pub(crate) fn update(f: impl FnOnce(&mut CalendarPrefs)) {
+        let mut p = CalendarPrefs::load();
+        f(&mut p);
+        p.save();
+    }
+
     pub(crate) fn save(&self) {
         crate::config::save_private_toml(path(), self, "calendar.toml", true);
     }

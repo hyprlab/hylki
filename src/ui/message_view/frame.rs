@@ -145,6 +145,10 @@ thread_local! {
     pub(super) static LIVE_ATTS: std::cell::RefCell<
         std::collections::HashMap<(u32, u32), Vec<CardAttachment>>,
     > = std::cell::RefCell::new(std::collections::HashMap::new());
+    /// The messages attached to each card's (#778), already rendered.
+    /// Empty in tests.
+    pub(super) static LIVE_ATTACHED: std::cell::RefCell<std::collections::HashMap<(u32, u32), String>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
     /// Each card's Unsubscribe banner, already rendered, handed to the
     /// builder the same way. Empty in tests: no banners.
     pub(super) static LIVE_UNSUB: std::cell::RefCell<std::collections::HashMap<(u32, u32), String>> =
@@ -200,18 +204,12 @@ pub(crate) fn ground_rgba(hex: &str) -> gtk::gdk::RGBA {
     gtk::gdk::RGBA::new(v(1), v(3), v(5), 1.0)
 }
 
-/// One message body as a sandboxed iframe: its own document (so CSS can't leak to
-/// other messages) with no `allow-scripts` (so the email can't run JavaScript).
-/// `allow-same-origin` lets the wrapper script measure its height.
-// Positional, as `conversation_document` and the tests call it: each
-// argument is one independent setting of the render.
-#[allow(clippy::too_many_arguments)]
-pub(super) fn message_frame(
+/// The document a message's frame holds: its body made safe to show, and
+/// drawn as the reader is set.
+pub(super) fn frame_document(
     body: &str,
     restrict: bool,
     dark: bool,
-    key: (u32, u32),
-    height: Option<u32>,
     style: &crate::config::ReaderStyle,
     accent: &str,
     reader: bool,
@@ -270,7 +268,27 @@ pub(super) fn message_frame(
         css.push_str(&format!("html{{zoom:{};}}", zoom as f64 / 100.0));
     }
     let doc = inject_reader_style(&doc, &css);
-    let doc = auto_direction(&inject_csp(&doc, !restrict, dark));
+    auto_direction(&inject_csp(&doc, !restrict, dark))
+}
+
+/// One message body as a sandboxed iframe: its own document (so CSS can't leak to
+/// other messages) with no `allow-scripts` (so the email can't run JavaScript).
+/// `allow-same-origin` lets the wrapper script measure its height.
+// Positional, as `conversation_document` and the tests call it: each
+// argument is one independent setting of the render.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn message_frame(
+    body: &str,
+    restrict: bool,
+    dark: bool,
+    key: (u32, u32),
+    height: Option<u32>,
+    style: &crate::config::ReaderStyle,
+    accent: &str,
+    reader: bool,
+    zoom: u32,
+) -> String {
+    let doc = frame_document(body, restrict, dark, style, accent, reader, zoom);
     format!(
         // `allow-same-origin` lets our wrapper script measure the frame height;
         // `allow-popups` lets `_blank` links reach the policy handler (which opens

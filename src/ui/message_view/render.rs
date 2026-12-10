@@ -3,9 +3,9 @@
 //! body with the settings the page script reads.
 
 use super::frame::{
-    theme_colors_for, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS,
-    LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ, LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS,
-    LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
+    theme_colors_for, LIVE_ATTACHED, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED,
+    LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ, LIVE_RECEIPT, LIVE_SENT,
+    LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
 };
 use super::types::TrState;
 use super::MessageView;
@@ -67,6 +67,7 @@ impl MessageView {
             self.webview_ready = false;
         }
         let html = self.document_html(dark);
+        self.note_attached_drawn();
         // A message painted alone that has since grown into a conversation
         // gets the conversation's open scroll, unless the reader has been
         // scrolled meanwhile: otherwise it stays at the top, on the oldest
@@ -199,6 +200,7 @@ impl MessageView {
                 Default::default()
             }
         });
+        LIVE_ATTACHED.with(|a| *a.borrow_mut() = self.attached_html(dark));
         LIVE_UNSUB.with(|u| {
             *u.borrow_mut() = self
                 .thread

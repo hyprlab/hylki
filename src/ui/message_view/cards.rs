@@ -43,6 +43,7 @@ impl MessageView {
             let html = if shown {
                 att_chips_html(
                     *key,
+                    None,
                     self.card_atts.get(key).map(|v| v.as_slice()).unwrap_or(&[]),
                 )
             } else {

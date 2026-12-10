@@ -442,6 +442,9 @@ pub(crate) struct AppModel {
     /// Preference: the sidebar's New Message button (#750); off, the list
     /// header's + is always there instead.
     pub(super) compose_button: bool,
+    /// Preference: the account rail has Refresh at its foot, not the
+    /// sidebar's header (#780).
+    pub(super) refresh_bottom: bool,
     /// Main menu → Layout → New Message Button, its state the preference.
     pub(super) compose_button_action: gtk::gio::SimpleAction,
     /// Each folder's unread count when last looked at, keyed as in
@@ -851,6 +854,8 @@ pub(crate) struct AppModel {
     pub(super) reader_default: config::ReaderDefault,
     /// Each conversation message lists its own attachments (#213).
     pub(super) card_attachments: bool,
+    /// Attached messages are shown beneath their carrier (#778).
+    pub(super) attached_messages: bool,
     /// The attachment drawer beneath the reader is shown at all (#213).
     pub(super) drawer_enabled: bool,
     /// Space sends pictures and PDFs to the file previewer too (#625).

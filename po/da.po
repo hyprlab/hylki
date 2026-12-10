@@ -4123,6 +4123,18 @@ msgstr ""
 "Slet kun denne begivenhed, denne og de efterfølgende eller alle begivenheder "
 "i serien."
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Rediger en tilbagevendende begivenhed?"
+
+#, fuzzy
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+"Rediger kun denne begivenhed, denne og de efterfølgende eller alle "
+"begivenheder i serien."
+
 msgid "Only This Event"
 msgstr "Kun denne begivenhed"
 
@@ -6523,6 +6535,9 @@ msgstr "Seneste 14 dage"
 msgid "Older"
 msgstr "Ældre"
 
+msgid "Double-click to open in a new window"
+msgstr "Dobbeltklik for at åbne i et nyt vindue"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} samtale valgt"
@@ -6610,9 +6625,6 @@ msgstr "Skjul citeret tekst"
 
 msgid "Copy Address"
 msgstr "Kopiér adresse"
-
-msgid "Double-click to open in a new window"
-msgstr "Dobbeltklik for at åbne i et nyt vindue"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7453,6 +7465,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Tilføj et ord"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Fold sidepanelet sammen"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Nederst i vinduet"
+
 msgid "All Inboxes"
 msgstr "Alle indbakker"
 
@@ -7775,6 +7795,14 @@ msgstr "Når læserækkefølgen følges, placeres den, hvor samtalen slutter."
 msgid "Attachments on each message"
 msgstr "Vedhæftede filer på hver meddelelse"
 
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Vis meddelelsen, som den sendes"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Send den meddelelse, du skriver"
+
 msgid "Attachment drawer"
 msgstr "Panel med vedhæftede filer"
 
@@ -8087,6 +8115,10 @@ msgstr ""
 
 msgid "Show New Message button"
 msgstr "Vis knappen Ny meddelelse"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Placering af svarfeltet"
 
 msgid "Open at startup"
 msgstr "Åbn ved start"

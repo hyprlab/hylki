@@ -72,19 +72,24 @@ pub(crate) mod welcome;
 /// accounts and the list's avatars all move on this one clock.
 pub(crate) const FOCUS_ANIM_MS: u32 = 320;
 
-/// Give a Refresh button its face for the network's state: orange, with a
-/// tooltip that says why, while the network is down (#442). The header's, the
-/// peek's and the rail's buttons all wear it.
-pub(crate) fn show_refresh_offline(button: &gtk::Button, offline: bool) {
-    use gtk::prelude::*;
-    let tip = if offline {
+/// Refresh's tooltip: what it does, and while the network is down, why it
+/// is orange.
+pub(crate) fn refresh_tip(offline: bool) -> String {
+    if offline {
         crate::i18n::i18n(
             "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar.",
         )
     } else {
         crate::i18n::i18n("Refresh, or long-press for the status bar")
-    };
-    button.set_tooltip_text(Some(tip.as_str()));
+    }
+}
+
+/// Give a Refresh button its face for the network's state: orange, with a
+/// tooltip that says why, while the network is down (#442). The header's, the
+/// peek's and the rail's buttons all wear it.
+pub(crate) fn show_refresh_offline(button: &gtk::Button, offline: bool) {
+    use gtk::prelude::*;
+    button.set_tooltip_text(Some(&refresh_tip(offline)));
     if offline {
         button.add_css_class("refresh-offline");
     } else {

@@ -4295,6 +4295,15 @@ msgid ""
 "series."
 msgstr ""
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Удалить навсегда"
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -6905,6 +6914,9 @@ msgstr "Последние 14 дней"
 msgid "Older"
 msgstr "Старше"
 
+msgid "Double-click to open in a new window"
+msgstr "Дважды щёлкните, чтобы открыть в новом окне"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "Выбрана {n} переписка"
@@ -6996,9 +7008,6 @@ msgstr "Скрыть цитируемый текст"
 
 msgid "Copy Address"
 msgstr "Копировать адрес"
-
-msgid "Double-click to open in a new window"
-msgstr "Дважды щёлкните, чтобы открыть в новом окне"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7869,6 +7878,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Добавить слово"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Показать/скрыть боковую панель"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Нижняя часть окна"
+
 msgid "All Inboxes"
 msgstr "Все входящие"
 
@@ -8203,6 +8220,14 @@ msgstr "При порядке чтения редактор ответа рас�
 msgid "Attachments on each message"
 msgstr "Вложения в каждом сообщении"
 
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Показать сообщение в том виде, в котором оно будет отправлено"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Отправить создаваемое сообщение"
+
 msgid "Attachment drawer"
 msgstr "Панель вложений"
 
@@ -8532,6 +8557,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Показать сообщение"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Позиция редактора ответа"
 
 msgid "Open at startup"
 msgstr "Открывать при запуске"

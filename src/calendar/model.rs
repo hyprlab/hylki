@@ -282,6 +282,21 @@ pub(crate) struct Series {
     pub(crate) changed: Vec<Arc<Comp>>,
 }
 
+impl Series {
+    /// Every occurrence whose place in the series comes before `to` (Unix
+    /// seconds), from the first on.
+    pub(super) fn until(&self, calendar: &str, zones: &mut Zones, to: i64) -> Vec<Occ> {
+        let Some(first) = self.master.as_ref().and_then(|m| m.anchor().cloned()) else {
+            return Vec::new();
+        };
+        let mut out = Vec::new();
+        let from = zones.unix(&first) - 86_400;
+        expand_series(calendar, self, zones, from, to, usize::MAX, &mut out);
+        out.retain(|o| o.rid.as_ref().is_some_and(|r| zones.unix(r) < to));
+        out
+    }
+}
+
 impl Book {
     /// Read a calendar's objects as EDS hands them over: each one a
     /// `VEVENT`, a `VTODO` or a `VCALENDAR` holding several (a series with

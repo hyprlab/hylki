@@ -24,6 +24,7 @@ impl Preferences {
         p.fold_messages_row
             .set_selected(fold_messages_index(init.fold_messages));
         p.card_attachments_row.set_active(init.card_attachments);
+        p.attached_messages_row.set_active(init.attached_messages);
         p.attachment_drawer_row.set_active(init.attachment_drawer);
         p.thread_expansion_row.set_active(init.thread_expansion);
         p.thread_row_newest_row.set_active(init.thread_row_newest);

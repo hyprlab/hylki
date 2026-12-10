@@ -4317,6 +4317,15 @@ msgid ""
 "series."
 msgstr ""
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Suprimeix permanentment"
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -6915,6 +6924,9 @@ msgstr "Últims 14 dies"
 msgid "Older"
 msgstr "Més antics"
 
+msgid "Double-click to open in a new window"
+msgstr "Fes doble clic per obrir en una finestra nova"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "{n} conversa seleccionada"
@@ -7008,9 +7020,6 @@ msgstr "Amaga el text citat"
 #, fuzzy
 msgid "Copy Address"
 msgstr "Copia l'adreça de l'enllaç"
-
-msgid "Double-click to open in a new window"
-msgstr "Fes doble clic per obrir en una finestra nova"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7894,6 +7903,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Afegeix una paraula"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Mostra o amaga la barra lateral"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "A la part inferior de la finestra"
+
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
 
@@ -8229,6 +8246,14 @@ msgstr "Seguir l'ordre de lectura el posa on acaba la conversa."
 msgid "Attachments on each message"
 msgstr "Adjunts a cada missatge"
 
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Mostra el missatge tal com s'enviarà"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Envia el missatge que estàs escrivint"
+
 msgid "Attachment drawer"
 msgstr "Calaix d'adjunts"
 
@@ -8557,6 +8582,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Posició de l'editor de respostes"
 
 msgid "Open at startup"
 msgstr "Obre en iniciar"

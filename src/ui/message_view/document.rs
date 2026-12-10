@@ -5,11 +5,12 @@
 
 use super::wrapper_css::wrapper_css;
 
+use super::attached::attached_row_html;
 use super::code_banner::code_row_html;
 use super::frame::{
-    message_frame, ThemeColors, CHROME, GROUND, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR,
-    LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ, LIVE_RECEIPT,
-    LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
+    message_frame, ThemeColors, CHROME, GROUND, LIVE_ATTACHED, LIVE_ATTS, LIVE_CODE, LIVE_COLORS,
+    LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ,
+    LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
 };
 use super::html::attr_escape;
 use super::invite::invite_row_html;
@@ -354,7 +355,7 @@ fn card_avatar(m: &Message, dark: bool) -> String {
 
 /// The circle for `name` at `addr`; `face_addr` is the address its picture
 /// is looked up by (the one behind a Duck Address relay, #708).
-fn circle_html(name: &str, addr: &str, face_addr: &str, dark: bool) -> String {
+pub(super) fn circle_html(name: &str, addr: &str, face_addr: &str, dark: bool) -> String {
     // One of your own mailboxes wrote this card (#189):
     // show what its account chose — the sidebar's picture,
     // or its emoji on the account color — so your own
@@ -511,7 +512,7 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
                      <span class=\"hylki-date\">{date}</span></span>\
                    {acts_toggle}\
                  </div>{rcpt}\
-               </header>{fbar}{tpl}{code}{invite}{receipt}{unsub}{tr}{body}{atts}</section>",
+               </header>{fbar}{tpl}{code}{invite}{receipt}{unsub}{tr}{body}{atts}{attached}</section>",
         aid = m.account_id,
         id = m.id,
         // The message's own attachments beneath its body (#213).
@@ -520,6 +521,11 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
         atts = LIVE_ATTS.with(|a| {
             let key = (m.account_id, m.id);
             att_row_html(key, a.borrow().get(&key).map(|v| v.as_slice()))
+        }),
+        // The messages attached to it (#778), on the same terms.
+        attached = LIVE_ATTACHED.with(|a| {
+            let key = (m.account_id, m.id);
+            attached_row_html(key, a.borrow().get(&key).map_or("", String::as_str))
         }),
         // A template's banner (#360), first: what the message
         // is for matters more than anything it says.

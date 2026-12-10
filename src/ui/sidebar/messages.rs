@@ -35,6 +35,8 @@ pub(crate) enum SidebarInput {
         trash_junk_unread: bool,
         /// The New Message button (#750, Settings → Sidebar).
         compose_button: bool,
+        /// Refresh in the account rail's strip, above Settings (#780).
+        refresh_bottom: bool,
         rail_fold: crate::config::RailFold,
         unified_unread: u32,
         /// Filter-rule folders to list inside All Inboxes (already
@@ -193,6 +195,8 @@ pub(crate) enum SidebarInput {
     SetBusy(bool),
     /// Whether the network is down: the refresh button turns orange (#442).
     SetOffline(bool),
+    /// The header over the sidebar changed height (see `place_strip`).
+    HeaderResized,
     /// How many messages are waiting to be sent; 0 hides the Outbox row.
     SetOutboxCount(u32),
     /// The "Outbox" row was chosen.

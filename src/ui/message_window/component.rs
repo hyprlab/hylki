@@ -84,6 +84,7 @@ impl Component for MessageWindow {
         view.emit(MessageViewInput::SetCardAttachmentsShown(
             init.card_attachments,
         ));
+        view.emit(MessageViewInput::SetAttachedShown(init.attached_messages));
 
         // The drawer docks beneath the reader, as in the main window.
         let drawer = AttachmentDrawer::builder()
@@ -325,6 +326,9 @@ impl Component for MessageWindow {
                 self.view
                     .emit(MessageViewInput::SetCardAttachmentsShown(on));
             }
+            MessageWindowInput::SetAttachedShown(on) => {
+                self.view.emit(MessageViewInput::SetAttachedShown(on));
+            }
             MessageWindowInput::SetCollapsed(on) => {
                 self.collapsed = on;
                 self.sync_toolbar();
@@ -337,8 +341,9 @@ impl Component for MessageWindow {
                 account_id,
                 id,
                 index,
+                inner,
                 action,
-            } => self.on_card_attachment(account_id, id, index, action, root),
+            } => self.on_card_attachment(account_id, id, (index, inner), action, root),
             MessageWindowInput::DeleteAttachment(att) => self.on_delete_attachment(att, &sender),
             MessageWindowInput::ShowAttachment(att) => {
                 if let Some(m) = self.owner(&att) {
@@ -447,11 +452,13 @@ fn from_reader(out: MessageViewOutput) -> MessageWindowInput {
             account_id,
             id,
             index,
+            inner,
             action,
         } => MessageWindowInput::CardAttachment {
             account_id,
             id,
             index,
+            inner,
             action,
         },
         // The pop-out keeps its own view's state; the main window's

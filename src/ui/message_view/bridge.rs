@@ -29,6 +29,8 @@ pub(super) fn parse_bridge(msg: &str) -> Option<Bridge> {
     };
     // `extra` as a non-empty trimmed address (the address menu's verbs).
     let address = || extra.map(str::trim).filter(|a| !a.is_empty());
+    // `extra` as an attached message's index and one of its files'.
+    let place = extra.and_then(|x| x.trim().split_once('.'));
     let input = match verb {
         // Every message frame has loaded and been sized, and the page has
         // been drawn at its open scroll: there is something worth revealing.
@@ -118,15 +120,32 @@ pub(super) fn parse_bridge(msg: &str) -> Option<Bridge> {
                 action,
             }
         }
-        // A card's attachment chip (#213, #625); `extra` is the index.
+        // An attached message's header opened or closed it (#778).
+        "attfold" => {
+            let (index, closed) = extra?.split_once(',')?;
+            MessageViewInput::AttachedFolded {
+                account_id,
+                id,
+                index: index.parse().ok()?,
+                closed: closed == "1",
+            }
+        }
+        // A card's attachment chip (#213, #625); `extra` is the index, and
+        // for a file of an attached message (#778) that message's, a dot
+        // and the file's.
         // The page cannot know a preview's event time; the reader fills
         // it in from its own key controller.
         "attopen" | "attsave" | "attprev" => MessageViewInput::AttachmentAction {
             account_id,
             id,
-            index: extra
-                .and_then(|x| x.trim().parse::<usize>().ok())
-                .unwrap_or(0),
+            index: match place {
+                Some((message, _)) => message.parse().ok()?,
+                None => extra.and_then(|x| x.trim().parse().ok()).unwrap_or(0),
+            },
+            inner: match place {
+                Some((_, file)) => Some(file.parse().ok()?),
+                None => None,
+            },
             action: match verb {
                 "attsave" => ChipAction::Save,
                 "attprev" => ChipAction::Preview(0),
@@ -218,6 +237,9 @@ mod tests {
             "composeto:1:2:  ",
             "addcontact:1:2",
             "copyaddr:1:2: ",
+            "attopen:1:2:3.x",
+            "attfold:1:2:3",
+            "attfold:1:2:x,1",
         ] {
             assert_eq!(parsed(msg), "None", "{msg}");
         }
@@ -294,15 +316,23 @@ mod tests {
             ),
             (
                 "attopen:1:2: 3",
-                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 3, action: Open }))",
+                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 3, inner: None, action: Open }))",
             ),
             (
                 "attsave:1:2:x",
-                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 0, action: Save }))",
+                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 0, inner: None, action: Save }))",
             ),
             (
                 "attprev:1:2:1",
-                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 1, action: Preview(0) }))",
+                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 1, inner: None, action: Preview(0) }))",
+            ),
+            (
+                "attsave:1:2:3.4",
+                "Some(Input(AttachmentAction { account_id: 1, id: 2, index: 3, inner: Some(4), action: Save }))",
+            ),
+            (
+                "attfold:1:2:3,1",
+                "Some(Input(AttachedFolded { account_id: 1, id: 2, index: 3, closed: true }))",
             ),
             (
                 "found:1:2:3,9",

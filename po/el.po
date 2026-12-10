@@ -4290,6 +4290,15 @@ msgid ""
 "series."
 msgstr ""
 
+#, fuzzy
+msgid "Answer a Repeating Event?"
+msgstr "Οριστική διαγραφή"
+
+msgid ""
+"Answer for only this event, this and the ones after it, or every event in "
+"the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -6910,6 +6919,9 @@ msgstr "Τελευταίες 14 ημέρες"
 msgid "Older"
 msgstr "Παλαιότερα"
 
+msgid "Double-click to open in a new window"
+msgstr "Διπλό κλικ για άνοιγμα σε νέο παράθυρο"
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] "Επιλέχθη {n} συνομιλία"
@@ -7002,9 +7014,6 @@ msgstr "Απόκρυψη παρατιθέμενου κειμένου"
 
 msgid "Copy Address"
 msgstr "Αντιγραφή διεύθυνσης"
-
-msgid "Double-click to open in a new window"
-msgstr "Διπλό κλικ για άνοιγμα σε νέο παράθυρο"
 
 msgid "{n} recipient"
 msgid_plural "{n} recipients"
@@ -7875,6 +7884,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Προσθήκη λέξης"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Εναλλαγή πλευρικής στήλης"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Στο κάτω μέρος του παραθύρου"
+
 msgid "All Inboxes"
 msgstr "Όλα τα Εισερχόμενα"
 
@@ -8210,6 +8227,14 @@ msgstr "Η ακολουθία ανάγνωσης τοποθετεί το πλα�
 msgid "Attachments on each message"
 msgstr "Συνημμένα σε κάθε μήνυμα"
 
+#, fuzzy
+msgid "Show attached messages in full"
+msgstr "Εμφάνιση του μηνύματος όπως θα σταλεί"
+
+#, fuzzy
+msgid "Below the message they came with."
+msgstr "Αποστολή του μηνύματος που συντάσσετε"
+
 msgid "Attachment drawer"
 msgstr "Συρτάρι συνημμένων"
 
@@ -8544,6 +8569,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Θέση επεξεργαστή απάντησης"
 
 msgid "Open at startup"
 msgstr "Άνοιγμα κατά την εκκίνηση"

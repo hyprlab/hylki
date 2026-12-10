@@ -103,10 +103,7 @@ fn merge_attachments(
         if !files.is_empty() {
             let row = files
                 .iter()
-                .map(|a| crate::ui::message_view::CardAttachment {
-                    name: a.name.clone(),
-                    size: a.data.len() as u64,
-                })
+                .map(crate::ui::message_view::CardAttachment::of)
                 .collect::<Vec<_>>();
             rows.insert(key, row);
         }

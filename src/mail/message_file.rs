@@ -10,6 +10,14 @@ pub(crate) fn has_message_suffix(name: &str) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("eml") || e.eq_ignore_ascii_case("msg"))
 }
 
+/// Whether a file name is a whole message's, as every attached message is
+/// listed (see [`attached_message_name`]).
+pub(crate) fn is_eml(name: &str) -> bool {
+    std::path::Path::new(name)
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("eml"))
+}
+
 /// Whether a file is a message to read, by its name or, for a name with no
 /// suffix at all, by its first lines. An attached message saved before
 /// #622 is called `attachment-1`, and the desktop hands such a file back to
@@ -144,7 +152,7 @@ pub(crate) fn mbox_flags(raw: &[u8]) -> Option<String> {
 /// Whether bytes open with a mail header block that has a `From:` in it.
 /// GIO's sniffing knows only a few first lines (`From:`, `Received:`), and an
 /// attached message often starts with `MIME-Version:` or `Date:`.
-fn starts_with_headers(data: &[u8]) -> bool {
+pub(crate) fn starts_with_headers(data: &[u8]) -> bool {
     let head = &data[..data.len().min(16 * 1024)];
     let Ok(head) = std::str::from_utf8(head).or_else(|e| {
         // The cut may fall inside a character; the headers before it are ASCII.
