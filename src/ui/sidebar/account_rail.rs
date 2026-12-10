@@ -239,6 +239,7 @@ impl Sidebar {
         self.rail_badges.clear();
         self.rail_unified_badge = None;
         self.rail_outbox_badge = None;
+        self.place_strip(widgets, sender);
         let on = self.account_rail && !self.sections.is_empty();
         rail.set_visible(on);
         widgets.rail_sep.set_visible(on && !self.collapsed);

@@ -86,6 +86,8 @@ pub(crate) struct Sidebar {
     /// Whether the account rail has Refresh at its foot, above Settings,
     /// rather than at the top (#780).
     refresh_bottom: bool,
+    /// Whether the header's height is being followed (see `place_strip`).
+    header_watched: bool,
     /// Icon rail: the sections that fold up by themselves when the sidebar
     /// collapses (Settings → Sidebar → Icon rail).
     rail_fold: crate::config::RailFold,
@@ -453,6 +455,7 @@ impl Component for Sidebar {
             trash_junk_unread: false,
             compose_button: true,
             refresh_bottom: false,
+            header_watched: false,
             rail_fold: crate::config::RailFold::default(),
             revealers: HashMap::new(),
             chevrons: HashMap::new(),
@@ -710,6 +713,7 @@ impl Sidebar {
             SidebarInput::HoldModules(on) => self.on_hold_modules(on, widgets, &sender),
             SidebarInput::SetBusy(busy) => self.on_set_busy(busy),
             SidebarInput::SetOffline(offline) => self.on_set_offline(offline, widgets, &sender),
+            SidebarInput::HeaderResized => self.place_strip(widgets, &sender),
             SidebarInput::SetCollapsed(collapsed) => {
                 self.on_set_collapsed(collapsed, widgets, sender)
             }

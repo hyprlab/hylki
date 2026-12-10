@@ -860,7 +860,7 @@ impl AppModel {
                 &self.sidebar_refresh,
                 &self.sidebar_rail_head,
                 self.rail_active,
-                self.account_rail_now(),
+                self.rail_column(),
             );
         }
         // The floating sidebar is the expanded one, the account rail and all.

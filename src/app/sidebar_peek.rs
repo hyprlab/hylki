@@ -86,7 +86,7 @@ impl AppModel {
                 &self.sidebar_refresh,
                 &self.sidebar_rail_head,
                 compact,
-                self.account_rail_now(),
+                self.rail_column(),
             );
         }
         self.arrange_peek_header();
@@ -104,7 +104,7 @@ impl AppModel {
         let Some(column) = head.first_child().and_downcast::<gtk::Box>() else {
             return;
         };
-        let rail = self.account_rail_now();
+        let rail = self.rail_column();
         // The window's controls, when the desktop puts them on the left:
         // with the rail they are `head`'s, after its column, as in the
         // docked header. Narrow, where the docked sidebar is the bare rail,

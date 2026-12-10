@@ -57,10 +57,17 @@ impl AppModel {
         self.account_rail
     }
 
+    /// Whether the headers have a column over the rail: not while Refresh
+    /// is at the rail's foot (#780), when the rail runs up beside them (the
+    /// sidebar's `place_strip`).
+    pub(super) fn rail_column(&self) -> bool {
+        self.account_rail_now() && !self.refresh_bottom
+    }
+
     /// The headers' Refresh, docked and floating, goes while the rail has
-    /// one at its foot (#780). Its column over the rail stays, empty.
+    /// one at its foot.
     pub(super) fn show_header_refresh(&self) {
-        let shown = !(self.account_rail_now() && self.refresh_bottom);
+        let shown = !self.account_rail_now() || self.rail_column();
         self.sidebar_refresh.set_visible(shown);
         if let Some((_, refresh)) = &self.peek_header {
             refresh.set_visible(shown);

@@ -195,6 +195,8 @@ pub(crate) enum SidebarInput {
     SetBusy(bool),
     /// Whether the network is down: the refresh button turns orange (#442).
     SetOffline(bool),
+    /// The header over the sidebar changed height (see `place_strip`).
+    HeaderResized,
     /// How many messages are waiting to be sent; 0 hides the Outbox row.
     SetOutboxCount(u32),
     /// The "Outbox" row was chosen.
