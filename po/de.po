@@ -7620,6 +7620,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Wort hinzufügen"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Seitenleiste einklappen"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Am unteren Fensterrand"
+
 msgid "All Inboxes"
 msgstr "Alle Posteingänge"
 
@@ -8276,6 +8284,10 @@ msgstr ""
 
 msgid "Show New Message button"
 msgstr "Schaltfläche »Neue Nachricht« anzeigen"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Position des Antwort-Editors"
 
 msgid "Open at startup"
 msgstr "Beim Start öffnen"

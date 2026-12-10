@@ -6991,6 +6991,12 @@ msgstr ""
 msgid "Add a word"
 msgstr ""
 
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
 msgid "All Inboxes"
 msgstr ""
 
@@ -7594,6 +7600,9 @@ msgid ""
 msgstr ""
 
 msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
 msgstr ""
 
 msgid "Open at startup"

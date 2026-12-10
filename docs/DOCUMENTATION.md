@@ -295,7 +295,10 @@ time. Right-clicking its circle, or holding it on a touch screen,
 opens the account's menu, as its header has in the classic layout. Clicking the item already picked goes back to its Inbox, or to All
 Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
 Message**, the strip moves to that folder's account. Collapsed, the sidebar is
-the strip alone, with Refresh at its head. Focus Mode keeps the strip and
+the strip alone, with Refresh at its head. **Settings → Sidebar → Refresh
+button position** set to **Bottom of the sidebar** puts Refresh in the strip
+above the gear instead, folded or not; the classic layout keeps it at the
+top, and the setting is greyed out there. Focus Mode keeps the strip and
 folds the sidebar down to it while it is on.
 **Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
 Sidebar → Show accounts**) leaves the strip with the unified views alone, as

@@ -7759,6 +7759,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Aggiungi una parola"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Attiva/disattiva barra laterale"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Fine della finestra"
+
 msgid "All Inboxes"
 msgstr "Posta in arrivo unificata"
 
@@ -8415,6 +8423,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Mostra messaggio"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Posizione dell'editor di risposta"
 
 msgid "Open at startup"
 msgstr "All'avvio si apre su"

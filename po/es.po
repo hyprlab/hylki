@@ -7559,6 +7559,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Añadir una palabra"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Plegar la barra lateral"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Parte inferior de la ventana"
+
 msgid "All Inboxes"
 msgstr "Todas las bandejas de entrada"
 
@@ -8198,6 +8206,10 @@ msgstr ""
 
 msgid "Show New Message button"
 msgstr "Mostrar el botón de mensaje nuevo"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Posición del editor de respuestas"
 
 msgid "Open at startup"
 msgstr "Abrir al iniciar"

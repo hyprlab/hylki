@@ -7903,6 +7903,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Afegeix una paraula"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Mostra o amaga la barra lateral"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "A la part inferior de la finestra"
+
 msgid "All Inboxes"
 msgstr "Totes les bústies d'entrada"
 
@@ -8566,6 +8574,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Posició de l'editor de respostes"
 
 msgid "Open at startup"
 msgstr "Obre en iniciar"

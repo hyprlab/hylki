@@ -7761,6 +7761,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Voeg een woord toe"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Zijbalk schakelen"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Onderkant van het venster"
+
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
 
@@ -8427,6 +8435,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Toon bericht"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Positie van antwoordredacteur"
 
 msgid "Open at startup"
 msgstr "Openen bij opstarten"

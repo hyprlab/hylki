@@ -42,8 +42,8 @@ impl Sidebar {
         }
 
         // With the account rail, the sidebar lists what the rail has
-        // picked, and the rail holds Refresh (collapsed), the Outbox and
-        // the footer's rows.
+        // picked, and the rail holds Refresh (collapsed, or placed at its
+        // foot), the Outbox and the footer's rows.
         let rail = self.account_rail;
         let unified = self.unified_listed();
         let sections = self.sections.clone();
@@ -256,6 +256,9 @@ impl Sidebar {
         self.custom_chevrons.clear();
         self.unified_list = None;
         self.footer_list = None;
+        self.sync_stack = None;
+        self.sync_spinner = None;
+        self.sync_button = None;
         self.attachments_row = None;
         self.calendar_row = None;
         self.contacts_row = None;
@@ -342,44 +345,8 @@ impl Sidebar {
                 0,
             );
 
-            self.sync_stack = None;
-            self.sync_spinner = None;
-            self.sync_button = None;
             if self.collapsed {
-                // Refresh, showing a spinner while any account syncs.
-                let refresh = gtk::Button::new();
-                refresh
-                    .set_tooltip_text(Some(i18n("Refresh, or long-press for the status bar").as_str()));
-                refresh.add_css_class("flat");
-                refresh.set_valign(gtk::Align::Center);
-                refresh.set_halign(gtk::Align::Center);
-                let stack = gtk::Stack::new();
-                stack.set_transition_type(gtk::StackTransitionType::Crossfade);
-                let icon = gtk::Image::from_icon_name("view-refresh-symbolic");
-                stack.add_named(&icon, Some("icon"));
-                let spinner = gtk::Spinner::new();
-                spinner.set_spinning(self.busy);
-                stack.add_named(&spinner, Some("spinner"));
-                stack.set_visible_child_name(if self.busy { "spinner" } else { "icon" });
-                refresh.set_child(Some(&stack));
-                let s = sender.clone();
-                refresh.connect_clicked(move |_| {
-                    let _ = s.output(SidebarOutput::RefreshRequested);
-                });
-                // Long-press reveals the status bar (same as the header
-                // refresh); claiming the sequence suppresses the click.
-                let long = gtk::GestureLongPress::new();
-                let s = sender.clone();
-                long.connect_pressed(move |gesture, _, _| {
-                    gesture.set_state(gtk::EventSequenceState::Claimed);
-                    let _ = s.output(SidebarOutput::StatusBarRequested);
-                });
-                refresh.add_controller(long);
-                crate::ui::show_refresh_offline(&refresh, self.offline);
-                bar.append(&refresh);
-                self.sync_button = Some(refresh);
-                self.sync_stack = Some(stack);
-                self.sync_spinner = Some(spinner);
+                bar.append(&self.refresh_button(sender));
             }
             // The account rail's strip, collapsed, is the accounts alone:
             // New Message is in the sidebar it floats out, and on Ctrl+N.

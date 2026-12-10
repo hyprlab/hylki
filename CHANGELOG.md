@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **New: Refresh at the bottom of the sidebar** (#780, requested by polgiron).
+  Settings → Sidebar → Layout has **Refresh button position**. At the bottom,
+  Refresh is in the account rail above Settings, with the sidebar open,
+  folded or slid out over the panes, and the top of the sidebar goes without
+  it. The top stays the default, and the classic layout keeps it there.
+  Stored as `refresh_bottom` in `privacy.toml`.
+
 - **Fix: an answer to a repeating meeting covered the whole series** (#777,
   reported by 3v1n0). Accept, Maybe and Decline in the calendar now ask
   whether the answer is for that event only, that one and the ones after it,

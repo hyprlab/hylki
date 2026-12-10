@@ -35,6 +35,8 @@ pub(crate) enum SidebarInput {
         trash_junk_unread: bool,
         /// The New Message button (#750, Settings → Sidebar).
         compose_button: bool,
+        /// Refresh in the account rail's strip, above Settings (#780).
+        refresh_bottom: bool,
         rail_fold: crate::config::RailFold,
         unified_unread: u32,
         /// Filter-rule folders to list inside All Inboxes (already

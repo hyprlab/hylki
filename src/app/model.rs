@@ -442,6 +442,9 @@ pub(crate) struct AppModel {
     /// Preference: the sidebar's New Message button (#750); off, the list
     /// header's + is always there instead.
     pub(super) compose_button: bool,
+    /// Preference: the account rail has Refresh at its foot, not the
+    /// sidebar's header (#780).
+    pub(super) refresh_bottom: bool,
     /// Main menu → Layout → New Message Button, its state the preference.
     pub(super) compose_button_action: gtk::gio::SimpleAction,
     /// Each folder's unread count when last looked at, keyed as in

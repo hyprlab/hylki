@@ -8198,6 +8198,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Dodaj słowo"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Przełącz panel boczny"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Pisanie w oknie głównym"
+
 msgid "All Inboxes"
 msgstr "Wszystkie skrzynki odbiorcze"
 
@@ -8876,6 +8884,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Edytor odpowiedzi"
 
 msgid "Open at startup"
 msgstr "Widok po uruchomieniu"

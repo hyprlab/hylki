@@ -1034,6 +1034,7 @@ impl SimpleComponent for AppModel {
         model.sidebar_menu = Some(widgets.sidebar_menu.clone());
         model.peek_header = Some((widgets.peek_header.clone(), widgets.peek_refresh.clone()));
         model.arrange_peek_header();
+        model.show_header_refresh();
         model.init_focus_titles(&sender);
         model.sync_sidebar_menu_item();
         model.init_refresh_buttons(&widgets, &sender);

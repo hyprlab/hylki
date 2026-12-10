@@ -100,6 +100,7 @@ seen_counts = false
 message_totals = false
 trash_junk_unread = false
 compose_button = true
+refresh_bottom = false
 app_theme = "system"
 text_scale = 100
 theme = ""

@@ -435,6 +435,11 @@ pub(crate) struct PrivacyFile {
     /// list header stands in for it all the time.
     #[serde(default = "default_on")]
     pub(crate) compose_button: bool,
+    /// Refresh at the foot of the account rail, above Settings, rather than
+    /// at the top of the sidebar (#780). The classic layout has it at the
+    /// top either way.
+    #[serde(default)]
+    pub(crate) refresh_bottom: bool,
     /// Icon rail: the sections folded up by themselves when the sidebar
     /// collapses, one switch each.
     #[serde(default)]
@@ -914,6 +919,7 @@ impl Default for PrivacyFile {
             message_totals: false,
             trash_junk_unread: false,
             compose_button: true,
+            refresh_bottom: false,
             rail_fold: RailFold::default(),
             app_theme: AppTheme::default(),
             text_scale: default_text_scale(),

@@ -7762,6 +7762,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Sözcük ekle"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Kenar çubuğunu göster/gizle"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Pencerenin altı"
+
 msgid "All Inboxes"
 msgstr "Tüm Gelen Kutuları"
 
@@ -8414,6 +8422,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "İletiyi Göster"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Yanıt düzenleyici konumu"
 
 msgid "Open at startup"
 msgstr "Başlangıçta aç"

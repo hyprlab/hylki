@@ -33,6 +33,7 @@ mod open_state;
 mod picks;
 mod rail;
 mod rebuild;
+mod refresh;
 mod selection;
 mod totals;
 mod tree;
@@ -82,6 +83,9 @@ pub(crate) struct Sidebar {
     /// Whether the New Message button is drawn (#750); off, the message
     /// list header's + takes its place.
     compose_button: bool,
+    /// Whether the account rail has Refresh at its foot, above Settings,
+    /// rather than at the top (#780).
+    refresh_bottom: bool,
     /// Icon rail: the sections that fold up by themselves when the sidebar
     /// collapses (Settings → Sidebar → Icon rail).
     rail_fold: crate::config::RailFold,
@@ -136,7 +140,8 @@ pub(crate) struct Sidebar {
     calendar_row: Option<gtk::ListBoxRow>,
     /// The footer's Contacts row, when Contacts is placed there.
     contacts_row: Option<gtk::ListBoxRow>,
-    /// Refresh/spinner stack + spinner beside the "New Message" button.
+    /// The sidebar's own Refresh (see `refresh`): its icon/spinner stack
+    /// and the spinner.
     sync_stack: Option<gtk::Stack>,
     sync_spinner: Option<gtk::Spinner>,
     /// Whether any account is syncing (drives the refresh spinner).
@@ -447,6 +452,7 @@ impl Component for Sidebar {
             message_totals: false,
             trash_junk_unread: false,
             compose_button: true,
+            refresh_bottom: false,
             rail_fold: crate::config::RailFold::default(),
             revealers: HashMap::new(),
             chevrons: HashMap::new(),
@@ -703,7 +709,7 @@ impl Sidebar {
             SidebarInput::SetCalendarRow(show) => self.on_set_calendar_row(show, widgets, sender),
             SidebarInput::HoldModules(on) => self.on_hold_modules(on, widgets, &sender),
             SidebarInput::SetBusy(busy) => self.on_set_busy(busy),
-            SidebarInput::SetOffline(offline) => self.on_set_offline(offline),
+            SidebarInput::SetOffline(offline) => self.on_set_offline(offline, widgets, &sender),
             SidebarInput::SetCollapsed(collapsed) => {
                 self.on_set_collapsed(collapsed, widgets, sender)
             }

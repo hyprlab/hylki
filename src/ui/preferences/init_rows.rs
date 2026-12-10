@@ -75,7 +75,12 @@ impl Preferences {
     /// Settings → Sidebar: the unified section, placements, start view, folder
     /// order and the icon rail.
     pub(super) fn init_sidebar_page(&mut self, p: &SidebarPage, init: &PrefInit) {
-        for row in [&p.chevron_side_row, &p.start_view_row, &p.folder_sort_row] {
+        for row in [
+            &p.chevron_side_row,
+            &p.start_view_row,
+            &p.folder_sort_row,
+            &p.refresh_place_row,
+        ] {
             no_truncate(row);
         }
         p.show_attachments_row.set_active(init.show_attachments);
@@ -107,6 +112,12 @@ impl Preferences {
         ] {
             row.set_active(on);
         }
+        p.refresh_place_row.set_model(Some(&gtk::StringList::new(&[
+            i18n("Top of the sidebar").as_str(),
+            i18n("Bottom of the sidebar").as_str(),
+        ])));
+        p.refresh_place_row
+            .set_selected(u32::from(init.refresh_bottom));
         p.start_view_row.set_model(Some(&gtk::StringList::new(&[
             i18n("All Inboxes").as_str(),
             i18n("The last account’s inbox").as_str(),

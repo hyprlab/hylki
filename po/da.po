@@ -7465,6 +7465,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Tilføj et ord"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Fold sidepanelet sammen"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Nederst i vinduet"
+
 msgid "All Inboxes"
 msgstr "Alle indbakker"
 
@@ -8099,6 +8107,10 @@ msgstr ""
 
 msgid "Show New Message button"
 msgstr "Vis knappen Ny meddelelse"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Placering af svarfeltet"
 
 msgid "Open at startup"
 msgstr "Åbn ved start"

@@ -57,6 +57,16 @@ impl AppModel {
         self.account_rail
     }
 
+    /// The headers' Refresh, docked and floating, goes while the rail has
+    /// one at its foot (#780). Its column over the rail stays, empty.
+    pub(super) fn show_header_refresh(&self) {
+        let shown = !(self.account_rail_now() && self.refresh_bottom);
+        self.sidebar_refresh.set_visible(shown);
+        if let Some((_, refresh)) = &self.peek_header {
+            refresh.set_visible(shown);
+        }
+    }
+
     /// The expanded sidebar's usual width, in pixels, and the least its
     /// edge is dragged to (#769). The split views measure in pixels because
     /// the rail's strip is a fixed 64 of them: libadwaita's default unit
@@ -119,6 +129,7 @@ impl AppModel {
         if pref!(self.account_rail = on) {
             self.apply_sidebar_widths();
             self.compact_sidebar_header(self.docked_rail());
+            self.show_header_refresh();
             self.rebuild_sidebar();
         }
         // Both places that offer the switch stay in step; the menu's

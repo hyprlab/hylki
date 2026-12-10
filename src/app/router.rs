@@ -481,6 +481,7 @@ impl AppModel {
             | PrefOutput::SetTrashJunkUnread(..)
             | PrefOutput::SetComposeButton(..)
             | PrefOutput::SetRailDots(..)
+            | PrefOutput::SetRefreshBottom(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
             | PrefOutput::SetUnifiedEnabled(..)

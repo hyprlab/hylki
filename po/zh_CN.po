@@ -7063,6 +7063,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "添加单词"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "收起侧边栏"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "窗口底部"
+
 msgid "All Inboxes"
 msgstr "所有收件箱"
 
@@ -7678,6 +7686,10 @@ msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换�
 
 msgid "Show New Message button"
 msgstr "显示“新邮件”按钮"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "回复编辑器位置"
 
 msgid "Open at startup"
 msgstr "启动时打开"

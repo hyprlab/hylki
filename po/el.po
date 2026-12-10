@@ -7884,6 +7884,14 @@ msgstr ""
 msgid "Add a word"
 msgstr "Προσθήκη λέξης"
 
+#, fuzzy
+msgid "Top of the sidebar"
+msgstr "Εναλλαγή πλευρικής στήλης"
+
+#, fuzzy
+msgid "Bottom of the sidebar"
+msgstr "Στο κάτω μέρος του παραθύρου"
+
 msgid "All Inboxes"
 msgstr "Όλα τα Εισερχόμενα"
 
@@ -8553,6 +8561,10 @@ msgstr ""
 #, fuzzy
 msgid "Show New Message button"
 msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+msgid "Refresh button position"
+msgstr "Θέση επεξεργαστή απάντησης"
 
 msgid "Open at startup"
 msgstr "Άνοιγμα κατά την εκκίνηση"
