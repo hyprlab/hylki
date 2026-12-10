@@ -33,12 +33,18 @@ pub(super) fn set_sidebar_header_compact(
     header.set_show_start_title_buttons(!compact && !rail);
     header.set_show_end_title_buttons(!compact);
     // The menu is always in exactly one of three spots — packed end
-    // (expanded), the title slot (rail), or packed start (peek) — and
-    // HeaderBar::remove detaches it from any of them, so transitions are
-    // free to start from whichever state is current. Refresh is either packed
+    // (expanded), the title slot (rail), or packed start (peek), and
+    // transitions are free to start from whichever state is current. The
+    // title slot is emptied by its own setter: after HeaderBar::remove the
+    // header still counts the menu as its title and ignores being given it
+    // again, so a rail laid out twice lost its menu (#780). Refresh is either packed
     // start (expanded / peek) or unparented (rail, which stacks its own
     // refresh under the menu instead) — only remove it while it is a child.
-    header.remove(menu);
+    if header.title_widget().as_ref() == Some(menu.upcast_ref()) {
+        header.set_title_widget(None::<&gtk::Widget>);
+    } else {
+        header.remove(menu);
+    }
     let column = rail_head.first_child().and_downcast::<gtk::Box>();
     if let Some(column) = column
         .as_ref()
