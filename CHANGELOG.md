@@ -15,6 +15,11 @@
   to its next due day when completed, except on Microsoft 365 and Exchange,
   which do that themselves. Stored as `task_panel` and `task_list` in
   `calendar.toml`.
+- **New: Check for Updates in the Flatpak.** The burger menu's Check for
+  Updates… now shows in the Flatpak as well, and looks at the repository
+  at once instead of waiting up to 30 minutes for the Flatpak portal. It
+  compares the running build with the repository's and names the new
+  version.
 
 ## 2.1.0 — 2026-12-11
 

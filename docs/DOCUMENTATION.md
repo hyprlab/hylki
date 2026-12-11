@@ -3540,7 +3540,10 @@ source, or a distribution's own package, never looks.
   offers the restart. An update that needs a new permission cannot be
   installed this way, and the dialog says to use Software or
   `flatpak update` instead. The portal reports builds, not version numbers,
-  so the dialog names none.
+  so its own reports name none. **Check for Updates…** does not wait for
+  the portal: it compares the running build's commit (`/.flatpak-info`)
+  with the one in the repository's summary, and reads the version from the
+  apt repository, which every release publishes alongside the Flatpak.
 - **AppImage:** once a day, Hylki reads the header of its channel's
   `.zsync` file, the same file AppImageUpdate reads, and compares the
   newest AppImage's SHA-1 with its own. **Update** downloads the new
@@ -3555,8 +3558,7 @@ source, or a distribution's own package, never looks.
   `sudo apt update && sudo apt install --only-upgrade hylki`) with
   **Copy Command**. GNOME Software installs it as well.
 
-The burger menu shows **Check for Updates…** (except in the Flatpak,
-where the portal reports updates on its own), and **Update Available…**,
+The burger menu shows **Check for Updates…**, and **Update Available…**,
 **Updating…** or **Restart to Update…** while an update is pending. The
 download's dialog can be hidden, and the button brings it back; when an
 update has installed, the button says **Restart to Update**.

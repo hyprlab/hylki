@@ -1,6 +1,6 @@
 //! Looking for a newer Hylki, and installing it where the app can. How
 //! depends on how it was installed: the Flatpak asks the Flatpak portal
-//! (`flatpak`), the AppImage replaces itself (`appimage`), and the RPM and
+//! and, when asked to check now, its repository's summary (`flatpak`), the AppImage replaces itself (`appimage`), and the RPM and
 //! DEB read the repositories dnf and apt update them from (`packages`),
 //! leaving the install to those. A build from source, or a distribution's
 //! own package, has none of these, and the app never looks.
@@ -77,8 +77,8 @@ impl Install {
     }
 }
 
-/// A newer Hylki that a check found (the Flatpak's come from the portal
-/// as `flatpak::Event`s instead).
+/// A newer Hylki that a check found (the Flatpak's portal reports its own
+/// as `flatpak::Event`s).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Found {
     /// Its version, where the source says.
@@ -103,7 +103,18 @@ pub(crate) fn running() -> Version {
 pub(crate) fn check(install: &Install) -> Result<Option<Found>, String> {
     let newer = |v: Option<Version>| v.filter(|v| *v > running());
     match install {
-        Install::Flatpak => Ok(None),
+        Install::Flatpak => {
+            if !flatpak::remote_differs()? {
+                return Ok(None);
+            }
+            // As for the AppImage: the commit says there is another build,
+            // the apt suites what version it is.
+            let version = channel_version();
+            if version.as_ref().is_some_and(|v| *v <= running()) {
+                return Ok(None);
+            }
+            Ok(Some(Found { version, bundle: None }))
+        }
         Install::Rpm => Ok(newer(packages::newest_rpm()?).map(|v| Found {
             version: Some(v),
             bundle: None,
@@ -120,7 +131,7 @@ pub(crate) fn check(install: &Install) -> Result<Option<Found>, String> {
             // channel, published with it, do. Only for the alert's text:
             // a bundle that differs from this one is the update either way,
             // unless they say this version is already the newest.
-            let version = appimage_version();
+            let version = channel_version();
             if version.as_ref().is_some_and(|v| *v <= running()) {
                 return Ok(None);
             }
@@ -129,9 +140,10 @@ pub(crate) fn check(install: &Install) -> Result<Option<Found>, String> {
     }
 }
 
-/// The newest version on this AppImage's channel, from the apt suites: a
-/// beta bundle moves on to a newer stable one, as its zsync address does.
-fn appimage_version() -> Option<Version> {
+/// The newest version on this build's channel, from the apt suites, which
+/// every ship publishes with the AppImage and the Flatpak: a beta build
+/// moves on to a newer stable one.
+fn channel_version() -> Option<Version> {
     let suites: &[&str] = if cfg!(feature = "beta") { &["beta", "stable"] } else { &["stable"] };
     suites
         .iter()

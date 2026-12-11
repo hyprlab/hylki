@@ -200,7 +200,7 @@ fn deb_index_versions(index: &str) -> Vec<Version> {
         .collect()
 }
 
-fn fetch_bytes(url: &str) -> Result<Vec<u8>, String> {
+pub(super) fn fetch_bytes(url: &str) -> Result<Vec<u8>, String> {
     let resp = super::agent().get(url).call().map_err(|e| format!("{url}: {e}"))?;
     let mut bytes = Vec::new();
     resp.into_reader()
