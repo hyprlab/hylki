@@ -15,9 +15,35 @@ use super::paint::{self, Font, Theme};
 use crate::calendar::model::Occ;
 use crate::calendar::time::{day_start, local_day, local_unix, local_wall};
 
-const DAY_NUMBER_H: f64 = 26.0;
-const LANE: f64 = 20.0;
+const DAY_FONT: Font = Font::new(0.88).bold().tabular();
+const EVENT_FONT: Font = Font::new(0.8);
 const WEEKDAYS_H: f64 = 28.0;
+
+#[derive(Clone, Copy)]
+struct MonthRows {
+    day_height: f64,
+    lane_height: f64,
+}
+
+impl MonthRows {
+    fn measure(area: &gtk::DrawingArea) -> Self {
+        let day = paint::measure(area, "28", DAY_FONT).1;
+        let event = paint::measure(area, "Ag", EVENT_FONT.bold()).1
+            .max(paint::measure(area, "Ag", EVENT_FONT).1);
+        Self {
+            day_height: (day + 10.0).max(26.0),
+            lane_height: (event + 4.0).max(20.0),
+        }
+    }
+
+    fn lane_top(self, lane: usize) -> f64 {
+        self.day_height + lane as f64 * self.lane_height
+    }
+
+    fn lanes(self, cell_height: f64) -> usize {
+        ((cell_height - self.day_height - 2.0) / self.lane_height).floor() as usize
+    }
+}
 
 #[derive(Debug, Clone)]
 struct Item {
@@ -39,6 +65,7 @@ enum Drag {
 
 struct Month {
     ctx: Shared,
+    rows: MonthRows,
     month: NaiveDate,
     first: NaiveDate,
     weeks: usize,
@@ -75,10 +102,6 @@ impl Month {
 
     fn day_at(&self, week: usize, col: usize) -> NaiveDate {
         self.first + Duration::days((week * 7 + col) as i64)
-    }
-
-    fn lanes(&self, cell_h: f64) -> usize {
-        (((cell_h - DAY_NUMBER_H - 2.0) / LANE).floor().max(1.0)) as usize
     }
 
     /// Place every occurrence in its weeks: bars first, in the first lane
@@ -137,20 +160,16 @@ impl Month {
     fn item_rect(&self, it: &Item, w: f64, h: f64) -> (f64, f64, f64, f64) {
         let (cw, ch) = self.cell(w, h);
         let x = self.left() + it.first as f64 * cw + 3.0;
-        let y = it.week as f64 * ch + DAY_NUMBER_H + it.lane as f64 * LANE;
+        let y = it.week as f64 * ch + self.rows.lane_top(it.lane);
         let width = (it.last - it.first + 1) as f64 * cw - 6.0;
-        (x, y, width, LANE - 2.0)
+        (x, y, width, self.rows.lane_height - 2.0)
     }
 
     /// Whether an item fits its cells, or goes into "N more".
     fn shown(&self, it: &Item, ch: f64) -> bool {
-        let lanes = self.lanes(ch);
+        let lanes = self.rows.lanes(ch);
         let crowded = (it.first..=it.last).any(|c| {
-            self.items
-                .iter()
-                .filter(|o| o.week == it.week && o.first <= c && o.last >= c)
-                .count()
-                > lanes
+            self.items.iter().any(|o| o.week == it.week && o.first <= c && o.last >= c && o.lane >= lanes)
         });
         if crowded {
             it.lane + 1 < lanes
@@ -180,10 +199,12 @@ impl Month {
         let _ = cr.fill();
     }
 
-    fn draw(&self, area: &gtk::DrawingArea, cr: &cairo::Context, w: f64, h: f64) {
+    fn draw(&mut self, area: &gtk::DrawingArea, cr: &cairo::Context, w: f64, h: f64) {
+        self.rows = MonthRows::measure(area);
         let ctx = self.ctx.borrow();
         let theme = Theme::of(area);
         let (cw, ch) = self.cell(w, h);
+        let lanes = self.rows.lanes(ch);
         let today = chrono::Local::now().date_naive();
         let left = self.left();
         for week in 0..self.weeks {
@@ -197,7 +218,11 @@ impl Month {
                     cr.rectangle(x, y, cw, ch);
                     let _ = cr.fill();
                 }
-                let font = Font::new(0.88).bold().tabular();
+                let _ = cr.save();
+                let date_width = if lanes == 0 { cw / 2.0 } else { cw };
+                cr.rectangle(x, y, date_width, ch);
+                cr.clip();
+                let font = DAY_FONT;
                 let mut num = if day.day() == 1 {
                     format!("{} {}", super::ctx::fmt(day, "%b"), day.day())
                 } else {
@@ -205,7 +230,7 @@ impl Month {
                 };
                 // The month's name only where the cell has room for it (a
                 // phone's month has not, #728).
-                if paint::measure(area, &num, font).0 > cw - 12.0 {
+                if paint::measure(area, &num, font).0 > date_width - 12.0 {
                     num = day.day().to_string();
                 }
                 let (nw, nh) = paint::measure(area, &num, font);
@@ -219,6 +244,7 @@ impl Month {
                     let tone = if other { theme.faint } else { theme.fg };
                     paint::text(cr, area, &num, nx, y + 6.0, None, font, tone);
                 }
+                let _ = cr.restore();
             }
             if ctx.week_numbers {
                 let label = week_number(self.day_at(week, 0)).to_string();
@@ -245,7 +271,11 @@ impl Month {
             let occ = &self.occs[it.occ];
             let (x, y, iw, ih) = self.item_rect(it, w, h);
             let faded = moving.is_some_and(|(m, _)| m == idx);
+            let _ = cr.save();
+            cr.rectangle(x, y, iw.max(0.0), ih);
+            cr.clip();
             self.paint_item(area, cr, &ctx, &theme, occ, it, (x, y, iw, ih), faded);
+            let _ = cr.restore();
         }
         // "N more" where a day holds more than its cell shows.
         for week in 0..self.weeks {
@@ -256,12 +286,25 @@ impl Month {
                     .filter(|it| it.week == week && it.first <= c && it.last >= c && !self.shown(it, ch))
                     .count();
                 if hidden > 0 {
-                    let lanes = self.lanes(ch);
-                    let y = week as f64 * ch + DAY_NUMBER_H + (lanes - 1) as f64 * LANE + 2.0;
+                    // Short weeks share the date row with the overflow link.
+                    let (offset, top) = if lanes == 0 {
+                        (cw / 2.0, 6.0)
+                    } else {
+                        (0.0, self.rows.lane_top(lanes - 1) + 2.0)
+                    };
+                    let x = left + c as f64 * cw;
+                    let y = week as f64 * ch;
                     let text = crate::i18n::ni18n_f("{n} more", "{n} more", hidden as u32, &[("n", &hidden.to_string())]);
-                    paint::text(cr, area, &text, left + c as f64 * cw + 8.0, y, Some(cw - 12.0), Font::new(0.78).bold(), theme.dim);
+                    let _ = cr.save();
+                    cr.rectangle(x + offset, y, cw - offset, ch);
+                    cr.clip();
+                    paint::text(cr, area, &text, x + offset + 8.0, y + top, Some(cw - offset - 12.0), Font::new(0.78).bold(), theme.dim);
+                    let _ = cr.restore();
                 }
             }
+        }
+        if lanes == 0 {
+            return;
         }
         // Where a drag would put it.
         if let Some((idx, days)) = moving {
@@ -281,11 +324,10 @@ impl Month {
                     lane: 0,
                     bar: it.bar,
                 };
-                let (x, _, iw, ih) = self.item_rect(&ghost, w, h);
-                let y = week as f64 * ch + DAY_NUMBER_H;
+                let (x, y, iw, ih) = self.item_rect(&ghost, w, h);
                 let colors = theme.event(ctx.color(occ), true, false);
                 paint::event_box(cr, &colors, x, y, iw, ih, false, false);
-                paint::text(cr, area, &occ.comp.summary, x + 6.0, y + 1.0, Some(iw - 10.0), Font::new(0.8).bold(), colors.text);
+                paint::text(cr, area, &occ.comp.summary, x + 6.0, y + 1.0, Some(iw - 10.0), EVENT_FONT.bold(), colors.text);
             }
         }
         if let Some(Drag::Create { from, to }) = &self.drag {
@@ -297,8 +339,8 @@ impl Month {
                 if (0..(self.weeks * 7) as i64).contains(&i) {
                     let (week, col) = (i as usize / 7, i as usize % 7);
                     let x = left + col as f64 * cw + 3.0;
-                    let y = week as f64 * ch + DAY_NUMBER_H;
-                    paint::event_box(cr, &colors, x, y, cw - 6.0, LANE - 2.0, false, false);
+                    let y = week as f64 * ch + self.rows.day_height;
+                    paint::event_box(cr, &colors, x, y, cw - 6.0, self.rows.lane_height - 2.0, false, false);
                 }
                 d += Duration::days(1);
             }
@@ -326,7 +368,7 @@ impl Month {
         if title.is_empty() {
             title = crate::i18n::i18n("Untitled");
         }
-        let font = Font::new(0.8).bold().strike(standing.struck());
+        let font = EVENT_FONT.bold().strike(standing.struck());
         let (_, th) = paint::measure(area, "Ag", font);
         let ty = y + (h - th) / 2.0;
         if it.bar {
@@ -355,10 +397,10 @@ impl Month {
         let time_color = if selected { colors.sub } else { theme.dim };
         let room = w - 16.0;
         if room > tw + 40.0 {
-            paint::text(cr, area, &title, x + 15.0, ty, Some(room - tw - 6.0), Font::new(0.8).strike(standing.struck()), title_color);
+            paint::text(cr, area, &title, x + 15.0, ty, Some(room - tw - 6.0), EVENT_FONT.strike(standing.struck()), title_color);
             paint::text(cr, area, &time, x + w - tw - 4.0, ty + 0.5, None, tfont, time_color);
         } else {
-            paint::text(cr, area, &title, x + 15.0, ty, Some(room), Font::new(0.8), title_color);
+            paint::text(cr, area, &title, x + 15.0, ty, Some(room), EVENT_FONT, title_color);
         }
         if standing.hatched() && !selected {
             paint::hatch(cr, x, y, w, h, base.with_alpha(0.14));
@@ -368,8 +410,10 @@ impl Month {
 
 impl MonthGrid {
     pub(crate) fn new(ctx: Shared) -> MonthGrid {
+        let body = gtk::DrawingArea::new();
         let model = Rc::new(RefCell::new(Month {
             ctx,
+            rows: MonthRows::measure(&body),
             month: chrono::Local::now().date_naive(),
             first: chrono::Local::now().date_naive(),
             weeks: 6,
@@ -382,7 +426,6 @@ impl MonthGrid {
         root.add_css_class("calendar-month");
         let head = gtk::DrawingArea::new();
         head.set_content_height(WEEKDAYS_H as i32);
-        let body = gtk::DrawingArea::new();
         body.set_vexpand(true);
         root.append(&head);
         root.append(&body);
@@ -398,7 +441,7 @@ impl MonthGrid {
             .set_draw_func(move |a, cr, w, _| m.borrow().draw_head(a, cr, f64::from(w)));
         let m = grid.model.clone();
         grid.body
-            .set_draw_func(move |a, cr, w, h| m.borrow().draw(a, cr, f64::from(w), f64::from(h)));
+            .set_draw_func(move |a, cr, w, h| m.borrow_mut().draw(a, cr, f64::from(w), f64::from(h)));
         grid.connect_gestures();
         // Events fade as they end when past ones are dimmed.
         let body = grid.body.downgrade();
@@ -467,9 +510,13 @@ impl MonthGrid {
         });
         // The "N more" line, and the day number.
         let in_cell = y - week as f64 * ch;
-        let lanes = m.lanes(ch);
-        let more = item.is_none() && in_cell >= DAY_NUMBER_H + (lanes - 1) as f64 * LANE;
-        let number = in_cell < DAY_NUMBER_H && x - m.left() - col as f64 * cw < 40.0;
+        let lanes = m.rows.lanes(ch);
+        let cell_x = x - m.left() - col as f64 * cw;
+        let more = item.is_none() && match lanes.checked_sub(1) {
+            Some(last) => in_cell >= m.rows.lane_top(last),
+            None => cell_x >= cw / 2.0,
+        };
+        let number = in_cell < m.rows.day_height && cell_x < 40.0;
         (day, item, more || number)
     }
 
@@ -480,9 +527,11 @@ impl MonthGrid {
         let week = ((y / ch).floor().max(0.0) as usize).min(m.weeks.saturating_sub(1));
         let col = (((x - m.left()) / cw).floor().max(0.0) as usize).min(6);
         let in_cell = y - week as f64 * ch;
+        let cell_x = x - m.left() - col as f64 * cw;
+        let number = in_cell < m.rows.day_height && (m.rows.lanes(ch) > 0 || cell_x < cw / 2.0);
         let ctx = m.ctx.clone();
         drop(m);
-        if in_cell < DAY_NUMBER_H {
+        if number {
             ctx.borrow().emit(Act::Show(day, Some(crate::calendar::prefs::View::Day)));
         } else {
             let m = self.model.borrow();
@@ -678,5 +727,28 @@ impl MonthGrid {
             glib::Propagation::Stop
         });
         self.body.add_controller(scroll);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[ignore = "needs a display"]
+    fn month_text_fits_at_desktop_font_scales() {
+        gtk::init().expect("a display");
+        let area = gtk::DrawingArea::new();
+        let settings = area.settings();
+        for dpi in [96, 120, 144, 192] {
+            settings.set_gtk_xft_dpi(dpi * 1024);
+            let sample = "予定 12:00 PM";
+            let native = area.create_pango_layout(Some(sample)).pixel_size();
+            let measured = paint::measure(&area, sample, Font::new(1.0));
+            assert_eq!(measured, (f64::from(native.0), f64::from(native.1)), "{dpi} DPI");
+            let rows = MonthRows::measure(&area);
+            assert!(rows.day_height >= 8.0 + paint::measure(&area, "27", Font::new(0.88).bold()).1);
+            assert!(rows.lane_height >= 2.0 + paint::measure(&area, sample, Font::new(0.8)).1);
+        }
     }
 }

@@ -211,7 +211,12 @@ pub(super) fn layout(
     } else {
         10 * pango::SCALE
     };
-    desc.set_size((f64::from(size) * font.scale) as i32);
+    let scaled = f64::from(size) * font.scale;
+    if desc.is_size_absolute() {
+        desc.set_absolute_size(scaled);
+    } else {
+        desc.set_size(scaled as i32);
+    }
     desc.set_weight(font.weight);
     layout.set_font_description(Some(&desc));
     let attrs = pango::AttrList::new();
