@@ -1330,6 +1330,10 @@ msgstr "Tüm etiketleri kaldır"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Uzak içeriği her zaman yükle"
+
 msgid "Print the message you are reading"
 msgstr "Okuduğun iletiyi yazdır"
 

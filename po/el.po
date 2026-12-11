@@ -1385,6 +1385,10 @@ msgstr "Αφαίρεση όλων των ετικετών"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Εμφάνιση απομακρυσμένου περιεχομένου"
+
 msgid "Print the message you are reading"
 msgstr "Εκτύπωση του μηνύματος που διαβάζετε"
 
@@ -11456,9 +11460,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Archive this message"
 #~ msgstr "Αρχειοθέτηση αυτού του μηνύματος"
-
-#~ msgid "Show remote content"
-#~ msgstr "Εμφάνιση απομακρυσμένου περιεχομένου"
 
 #~ msgid "Block remote content"
 #~ msgstr "Αποκλεισμός απομακρυσμένου περιεχομένου"

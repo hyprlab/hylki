@@ -1359,6 +1359,10 @@ msgstr "Удалить все теги"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Показать удалённое содержимое"
+
 msgid "Print the message you are reading"
 msgstr "Печать открытого сообщения"
 
@@ -11414,9 +11418,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Archive this message"
 #~ msgstr "Архивировать это сообщение"
-
-#~ msgid "Show remote content"
-#~ msgstr "Показать удалённое содержимое"
 
 #~ msgid "Block remote content"
 #~ msgstr "Блокировать удалённое содержимое"

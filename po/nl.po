@@ -1332,6 +1332,10 @@ msgstr "Verwijder elke tag"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Laad altijd externe inhoud"
+
 msgid "Print the message you are reading"
 msgstr "Druk het bericht af dat je aan het lezen bent"
 

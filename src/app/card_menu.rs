@@ -512,6 +512,7 @@ impl AppModel {
             });
         })
         .icon(format!("{icon}-symbolic"))
+        .keys((!showing).then_some("<Control>i"))
     }
 
     /// Printing prints what the reader shows, the whole conversation in

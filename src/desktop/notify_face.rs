@@ -8,18 +8,26 @@
 //! (Plasma and every other desktop) only gets a picture GLib can name by
 //! path, so there it is a file in the cache.
 
+use crate::services::avatar::Turn;
 use crate::ui::message_view::faces;
 use gtk::gdk_pixbuf::{Colorspace, InterpType, Pixbuf};
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
-use std::cell::RefCell;
+use std::cell::Cell;
 use std::rc::Rc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
-/// How long a notification waits for a face not looked up yet: time for a
-/// contact photo and most Gravatar answers. One that comes later is still
-/// kept for the list.
-const WAIT: Duration = Duration::from_millis(1500);
+/// How long a notification waits for a face not looked up yet, on a slow
+/// connection: the lookup answers in a fraction of a second on most. The
+/// notification is posted once, with what is known by then. Posting it
+/// again for a face that comes in later would bring back one closed
+/// meanwhile: the portal and GNOME Shell do not tell the app of that.
+const WAIT: Duration = Duration::from_secs(4);
+/// How many times the tiers are asked: a first answer may be from before
+/// the address books were read, or a Gravatar request may have failed.
+const ROUNDS: usize = 5;
+/// The pause before each round after the second, which follow a failure.
+const PAUSE: Duration = Duration::from_secs(1);
 /// Pixels across: twice the largest a desktop draws a notification's image,
 /// for a HiDPI screen.
 const PX: i32 = 128;
@@ -28,11 +36,17 @@ const PX: i32 = 128;
 /// icon it has loaded by its path, and would show the old face for a new one.
 const KEEP: usize = 32;
 
-type Post = Box<dyn FnOnce(Option<gio::Icon>)>;
+/// A notification waiting for its face: what posts it, until it has.
+type Waiting = Rc<Cell<Option<Box<dyn FnOnce(Option<gio::Icon>)>>>>;
 
-/// Call `post` with `email`'s face as a notification icon: at once when the
-/// face is known, else after looking for it for [`WAIT`] at most. `None`
-/// when there is no face, and the notification wears the app's icon.
+/// Call `post` once with `email`'s face as a notification icon: at once
+/// when the face is known, else after looking for it for [`WAIT`] at most.
+/// `None` when there is no face, and the notification wears the app's icon.
+///
+/// Mail waiting at startup is announced while the list is asking for the
+/// face of every sender in it, with nothing known yet about anyone (#693):
+/// the lookup here goes ahead of the list's, and does not end on the first
+/// answer when more can be learned.
 pub(crate) fn with_face(email: &str, post: impl FnOnce(Option<gio::Icon>) + 'static) {
     let email = email.trim().to_lowercase();
     if email.is_empty() {
@@ -41,29 +55,89 @@ pub(crate) fn with_face(email: &str, post: impl FnOnce(Option<gio::Icon>) + 'sta
     if let Some(texture) = faces::known_texture(&email) {
         return post(icon(&texture));
     }
-    let Some(what) = faces::still_to_ask(&email) else {
+    if faces::still_to_ask(&email).is_none() {
         return post(None);
-    };
-    let post: Rc<RefCell<Option<Post>>> = Rc::new(RefCell::new(Some(Box::new(post))));
-    let late = post.clone();
+    }
+    let waiting: Waiting = Rc::new(Cell::new(Some(Box::new(post))));
+    let asked = Instant::now();
+    let (timed_out, addr) = (waiting.clone(), email.clone());
     glib::timeout_add_local_once(WAIT, move || {
-        let post = late.borrow_mut().take();
-        if let Some(post) = post {
-            tracing::debug!("notification face: none after {} ms", WAIT.as_millis());
-            post(None);
-        }
+        let Some(post) = timed_out.take() else {
+            return;
+        };
+        // A list may have learned the face meanwhile. Else the domain's
+        // icon, with the sender's own face still being asked about.
+        let face = faces::known_texture(&addr).or_else(|| faces::standby_logo(&addr));
+        let what = if face.is_some() {
+            "what is known"
+        } else {
+            "none"
+        };
+        tracing::debug!("notification face: {what} after {} ms", WAIT.as_millis());
+        post(face.as_ref().and_then(icon));
     });
     glib::spawn_future_local(async move {
-        let found = relm4::spawn_blocking(move || faces::ask(email, what)).await;
-        let face = found
-            .ok()
-            .map(faces::keep)
-            .and_then(|email| faces::known_texture(&email));
-        let post = post.borrow_mut().take();
-        if let Some(post) = post {
+        let face = look_up(&email, asked).await;
+        if let Some(post) = waiting.take() {
+            let face = face.or_else(|| faces::standby_logo(&email));
             post(face.as_ref().and_then(icon));
         }
     });
+}
+
+/// Look for `email`'s face until it is found or nothing more can be
+/// learned, the answer of each round kept for the list and the readers.
+async fn look_up(email: &str, asked: Instant) -> Option<gdk::Texture> {
+    if !crate::contacts::photos_ready() {
+        off_thread(move || {
+            while !crate::contacts::photos_ready() && asked.elapsed() < WAIT {
+                std::thread::sleep(Duration::from_millis(50));
+            }
+        })
+        .await;
+    }
+    for round in 0..ROUNDS {
+        if round >= 2 {
+            glib::timeout_future(PAUSE).await;
+        }
+        if let Some(face) = faces::known_texture(email) {
+            return Some(face);
+        }
+        let what = faces::still_to_ask(email)?;
+        // Posted by now: a later answer has no notification to go on.
+        if asked.elapsed() >= WAIT {
+            break;
+        }
+        let addr = email.to_string();
+        let sent = Instant::now();
+        let (answer, took) = off_thread(move || {
+            let answer = faces::ask_in_turn(addr, what, Turn::Now);
+            (answer, sent.elapsed())
+        })
+        .await?;
+        // The second figure is the main loop's own delay: busy at startup.
+        tracing::debug!(
+            "notification face: round {round} answered in {} ms, heard after {} ms",
+            took.as_millis(),
+            sent.elapsed().as_millis()
+        );
+        faces::keep(answer);
+    }
+    faces::known_texture(email)
+}
+
+/// Run `work` on a thread of its own and wait for it. Not on the shared
+/// blocking pool: a list's rows wait there for their turn at Gravatar, by
+/// the hundred at startup.
+async fn off_thread<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> Option<T> {
+    let (done, answer) = futures::channel::oneshot::channel();
+    std::thread::Builder::new()
+        .name("notify-face".into())
+        .spawn(move || {
+            let _ = done.send(work());
+        })
+        .ok()?;
+    answer.await.ok()
 }
 
 /// The face as an icon the notification can carry, see the module notes.

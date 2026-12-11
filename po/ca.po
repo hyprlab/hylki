@@ -1393,6 +1393,10 @@ msgstr "Treu totes les etiquetes"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Mostra el contingut remot"
+
 msgid "Print the message you are reading"
 msgstr "Imprimeix el missatge que estàs llegint"
 
@@ -11411,9 +11415,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Archive this message"
 #~ msgstr "Arxiva aquest missatge"
-
-#~ msgid "Show remote content"
-#~ msgstr "Mostra el contingut remot"
 
 #~ msgid "Block remote content"
 #~ msgstr "Bloca el contingut remot"

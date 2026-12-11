@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-10 16:45+0100\n"
+"PO-Revision-Date: 2026-12-11 15:59+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -1338,6 +1338,9 @@ msgstr "Alle Tags entfernen"
 
 msgid "Show the plain text or the formatted text"
 msgstr "Zwischen Reintext und formatiertem Text wechseln"
+
+msgid "Load remote content"
+msgstr "Externe Inhalte anzeigen"
 
 msgid "Print the message you are reading"
 msgstr "Geöffnete Nachricht drucken"
@@ -7950,13 +7953,11 @@ msgstr ""
 msgid "Attachments on each message"
 msgstr "Anhänge jeder Nachricht"
 
-#, fuzzy
 msgid "Show attached messages in full"
-msgstr "Zeige die Nachricht, wie sie gesendet wird"
+msgstr "Angehängte Nachrichten vollständig anzeigen"
 
-#, fuzzy
 msgid "Below the message they came with."
-msgstr "Geschriebene Nachricht senden"
+msgstr "Unterhalb der empfangenen Nachricht."
 
 msgid "Attachment drawer"
 msgstr "Anhangbereich"
@@ -11072,9 +11073,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Archive this message"
 #~ msgstr "Nachricht archivieren"
-
-#~ msgid "Show remote content"
-#~ msgstr "Externe Inhalte anzeigen"
 
 #~ msgid "Block remote content"
 #~ msgstr "Externe Inhalte blockieren"

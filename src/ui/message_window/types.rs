@@ -166,6 +166,8 @@ pub(crate) enum MessageWindowInput {
     ForgetPlainText,
     /// Ctrl+Shift+T: the selected card's other version (#747).
     TogglePlainText,
+    /// Ctrl+I: load the blocked remote content (#785).
+    LoadRemoteContent,
     /// The view's card asks for its other version: handed to the app.
     PlainText {
         message: Box<Message>,

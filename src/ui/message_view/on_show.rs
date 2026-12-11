@@ -165,6 +165,11 @@ impl MessageView {
     }
 
     pub(super) fn on_load_remote_once(&mut self, sender: &ComponentSender<Self>) {
+        // Ctrl+I comes with nothing blocked too, and the banner hidden in
+        // Settings still blocks: `blocked` is the one that counts.
+        if !self.blocked || self.current.is_none() {
+            return;
+        }
         // Tell the app as well, so the choice survives the next repaint
         // and the reader menu stops offering to do what is already done.
         if let Some(m) = &self.current {

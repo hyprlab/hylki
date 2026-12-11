@@ -1334,6 +1334,10 @@ msgstr "Rimuovi tutte le etichette"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Carica sempre il contenuto remoto"
+
 msgid "Print the message you are reading"
 msgstr "Stampa il messaggio che stai leggendo"
 

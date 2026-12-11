@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-10 18:33+0100\n"
+"PO-Revision-Date: 2026-12-11 10:05+0100\n"
 "Last-Translator: cartes <cartes341@free.fr>\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -1334,6 +1334,10 @@ msgstr "Supprimer tous les tags"
 
 msgid "Show the plain text or the formatted text"
 msgstr "Afficher le texte brut ou le texte mis en forme"
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Afficher le contenu distant"
 
 msgid "Print the message you are reading"
 msgstr "Imprimer le message en cours de lecture"
@@ -4189,12 +4193,14 @@ msgstr ""
 "événements de la série."
 
 msgid "Answer a Repeating Event?"
-msgstr ""
+msgstr "Répondre à un événement récurrent ?"
 
 msgid ""
 "Answer for only this event, this and the ones after it, or every event in "
 "the series."
 msgstr ""
+"Répondre uniquement pour cet événement, celui-ci et les suivants, ou tous "
+"les événements de la série."
 
 msgid "Only This Event"
 msgstr "Cet événement uniquement"
@@ -7575,10 +7581,10 @@ msgid "Add a word"
 msgstr "Ajouter un mot"
 
 msgid "Top of the sidebar"
-msgstr ""
+msgstr "Haut de la barre latérale"
 
 msgid "Bottom of the sidebar"
-msgstr ""
+msgstr "Bas de la barre latérale"
 
 msgid "All Inboxes"
 msgstr "Toutes les boîtes de réception"
@@ -7908,10 +7914,10 @@ msgid "Attachments on each message"
 msgstr "Pièces jointes à chaque message"
 
 msgid "Show attached messages in full"
-msgstr ""
+msgstr "Afficher les messages joints en entier"
 
 msgid "Below the message they came with."
-msgstr ""
+msgstr "Sous le message auquel ils étaient joints."
 
 msgid "Attachment drawer"
 msgstr "Panneau de pièces jointes"
@@ -8232,7 +8238,7 @@ msgid "Show New Message button"
 msgstr "Afficher le bouton Nouveau message"
 
 msgid "Refresh button position"
-msgstr ""
+msgstr "Position du bouton Actualiser"
 
 msgid "Open at startup"
 msgstr "Ouvrir au démarrage"
@@ -10937,9 +10943,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Show the sender's fonts and colors"
 #~ msgstr "Afficher les polices et les couleurs de l’expéditeur"
-
-#~ msgid "Show remote content"
-#~ msgstr "Afficher le contenu distant"
 
 #~ msgid "Block remote content"
 #~ msgstr "Bloquer le contenu distant"

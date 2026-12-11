@@ -1313,6 +1313,10 @@ msgstr "Fjern alle mærkater"
 msgid "Show the plain text or the formatted text"
 msgstr "Vis ren eller formateret tekst"
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Indlæs altid eksternt indhold"
+
 msgid "Print the message you are reading"
 msgstr "Udskriv den meddelelse, du læser"
 

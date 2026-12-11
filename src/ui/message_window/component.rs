@@ -217,6 +217,9 @@ impl Component for MessageWindow {
             MessageWindowInput::TogglePlainText => {
                 self.view.emit(MessageViewInput::TogglePlainText(None));
             }
+            MessageWindowInput::LoadRemoteContent => {
+                self.view.emit(MessageViewInput::LoadRemoteOnce);
+            }
             MessageWindowInput::PlainText { message, entry } => {
                 let _ = sender.output(MessageWindowOutput::PlainText { message, entry });
             }

@@ -3385,9 +3385,10 @@ A new-mail notification shows the sender's face: their contact photo, else
 their Gravatar or their domain's icon when those Privacy switches are on, cut
 to a circle as in the list. A summary of several messages shows the face of
 the newest sender, the one its text names. A face not looked up yet is looked
-for for up to a second and a half before the notification goes up; without one
-the notification shows the app's icon, as it does with **Show sender and
-subject** off. Outside the Flatpak the
+for for up to four seconds before the notification goes up, which on most
+connections takes a fraction of a second. Without one by then the notification
+shows the domain's icon when one is stored, else the app's icon. With **Show
+sender and subject** off it shows the app's icon. Outside the Flatpak the
 picture is kept in `~/.cache/hylki/notifications/` for the desktop to read,
 the newest 32 at most.
 
@@ -3585,7 +3586,10 @@ importing it on the same computer keeps the secret already there, and on
 another one, an account with its own OAuth client needs the secret typed in
 again.
 
-**Remote content**, once allowed for a message, is fetched by Hylki itself, with
+**Remote content** is loaded for one message by **Load** in the bar above
+it, **Show Remote Content** in its right-click menu or <kbd>Ctrl+I</kbd>, the
+key Evolution uses; the menu entry is there when Settings hides the bar.
+Once allowed for a message, it is fetched by Hylki itself, with
 no cookies and no Referer, and kept in `~/.cache/hylki/remote/` for a week, up
 to 2 GB, so a message shown again does not fetch it again. **Settings →
 Privacy → Pre-load remote content for the next messages** fetches it for the next
