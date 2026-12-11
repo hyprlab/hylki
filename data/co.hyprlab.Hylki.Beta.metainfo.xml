@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.1.0-beta.6" date="2026-12-11" type="development">
+      <description>
+        <p>Ctrl+I loads the remote content of the message being read. Notifications for mail waiting at startup show the sender's face. Updates German and French.</p>
+      </description>
+    </release>
     <release version="2.1.0-beta.5" date="2026-12-10" type="development">
       <description>
         <p>Messages attached to a message are shown in full below it. Refresh can sit at the bottom of the account rail. An answer to a repeating meeting asks which occurrences it covers. Fixes a crash when opening a reply in the Flatpak. Updates German and French.</p>

@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.1.0-beta.6 — 2026-12-11
+
+- **Fix: notifications for mail waiting at startup had no face** (#693,
+  reported by wokawoka). A notification waited a second and a half for its
+  sender's face. At startup that lookup stood in line behind the list's own,
+  one for every sender in it, and the notification went up with the app's
+  icon. It now goes ahead of them, and on a slow connection the notification
+  waits up to four seconds instead. When the wait still runs out, the
+  notification shows the domain's icon if one is stored. Mail read on
+  another device during that wait is no longer announced. Through the
+  Flatpak on Plasma, a notification posted again for the same account no
+  longer leaves the earlier one on screen beside it.
+
+- **New: Ctrl+I loads remote content** (#785, requested by TiemenSch). The
+  key loads the blocked remote content of the message being read, as the
+  bar's **Load** does, in the main window and a message's own, as in
+  Evolution. A composer keeps Ctrl+I for italic.
+
+- **Translations:** German (PR #786 by Samuel Edlmeier) and French (PR #784
+  by frenchy82) updated, with 2923 and 2922 of 2923 strings translated.
+
 ## 2.1.0-beta.5 — 2026-12-10
 
 - **Fix: switching the calendar's view forgot the day panel** opened since
