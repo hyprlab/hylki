@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.1.1 — 2026-12-11
+
+A patch release: Check for Updates in the Flatpak, calendar text that
+keeps its size with the app's text size, the one-minute mail check
+named in every language, and the Japanese translation.
+
+- **New: Check for Updates in the Flatpak.** The burger menu's Check for
+  Updates… now shows in the Flatpak as well, and looks at the repository
+  at once instead of waiting up to 30 minutes for the Flatpak portal. It
+  compares the running build with the repository's and names the new
+  version.
+- **Fix: month view drew events over the date at larger text sizes**
+  (#787, PR #788 by inryoku). The calendar applied the display's DPI to
+  its text twice, so its text grew faster than the rest of the app's with
+  Settings → Appearance → Text size, and the month grid's rows had a fixed
+  height. Calendar text now has the same size as the app's own in every
+  view, about a quarter smaller than before at the default size, and month
+  rows are measured from it; a row too short for an event puts "N more"
+  beside the date.
+- **Fix: the one-minute mail check showed `{n}` in some languages** (PR
+  #789 by inryoku). "Every minute" is also the calendar's recurrence label,
+  which a language with one plural form translates with the count in it.
+  Settings now fills in the count.
+
+- **Translations:** Japanese (PR #789 by inryoku), new, all 2923
+  strings translated.
+
 ## 2.1.0 — 2026-12-11
 
 Everything from 2.1.0-beta.1 to 2.1.0-beta.6. OpenPGP v6 keys through
