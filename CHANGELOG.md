@@ -15,6 +15,13 @@
   to its next due day when completed, except on Microsoft 365 and Exchange,
   which do that themselves. Stored as `task_panel` and `task_list` in
   `calendar.toml`.
+
+## 2.1.1 — 2026-12-11
+
+A patch release: Check for Updates in the Flatpak, calendar text that
+keeps its size with the app's text size, the one-minute mail check
+named in every language, and the Japanese translation.
+
 - **New: Check for Updates in the Flatpak.** The burger menu's Check for
   Updates… now shows in the Flatpak as well, and looks at the repository
   at once instead of waiting up to 30 minutes for the Flatpak portal. It
@@ -33,7 +40,7 @@
   which a language with one plural form translates with the count in it.
   Settings now fills in the count.
 
-- **Translations:** Japanese (PR #789 by inryoku), new, 2923 of 2947
+- **Translations:** Japanese (PR #789 by inryoku), new, all 2923
   strings translated.
 
 ## 2.1.0 — 2026-12-11
