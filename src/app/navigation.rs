@@ -492,6 +492,10 @@ impl AppModel {
             } => {
                 self.close_sidebar_peek();
                 self.select_folder(account_id, folder_id, name, path);
+                // The click leaves the keyboard on the sidebar's row: hand
+                // it back to the message list, so Ctrl+A and the single
+                // keys work straight away.
+                self.message_list.emit(MessageListInput::ReclaimFocus);
             }
             _ => unreachable!("not routed to on_navigation"),
         }
