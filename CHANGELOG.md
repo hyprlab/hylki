@@ -20,6 +20,13 @@
   at once instead of waiting up to 30 minutes for the Flatpak portal. It
   compares the running build with the repository's and names the new
   version.
+- **Fix: the one-minute mail check showed `{n}` in some languages** (PR
+  #789 by inryoku). "Every minute" is also the calendar's recurrence label,
+  which a language with one plural form translates with the count in it.
+  Settings now fills in the count.
+
+- **Translations:** Japanese (PR #789 by inryoku), new, 2923 of 2947
+  strings translated.
 
 ## 2.1.0 — 2026-12-11
 

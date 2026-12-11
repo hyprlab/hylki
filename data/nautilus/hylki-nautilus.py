@@ -68,6 +68,10 @@ _TRANSLATIONS = {
         "label": "Invia con Hylki",
         "tip": "Allega i file selezionati a un nuovo messaggio in Hylki",
     },
+    "ja": {
+        "label": "Hylki で送信",
+        "tip": "選択したファイルを Hylki の新規メッセージに添付します",
+    },
     "nl": {
         "label": "Versturen met Hylki",
         "tip": "De geselecteerde bestanden bijvoegen bij een nieuw bericht in Hylki",
