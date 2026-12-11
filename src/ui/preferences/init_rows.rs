@@ -10,7 +10,11 @@ impl Preferences {
     pub(super) fn init_general_page(&mut self, p: &GeneralPage, init: &PrefInit) {
         no_truncate(&p.fetch_row);
         // Mail-check interval combo.
-        let labels_owned: Vec<String> = FETCH_INTERVALS.iter().map(|(l, _)| i18n(l)).collect();
+        // "Every minute" also names a recurrence. Its translation can include {n} even for one minute.
+        let labels_owned: Vec<String> = FETCH_INTERVALS
+            .iter()
+            .map(|(label, seconds)| i18n_f(label, &[("n", &(seconds / 60).to_string())]))
+            .collect();
         let labels: Vec<&str> = labels_owned.iter().map(String::as_str).collect();
         p.fetch_row.set_model(Some(&gtk::StringList::new(&labels)));
         let selected = FETCH_INTERVALS
