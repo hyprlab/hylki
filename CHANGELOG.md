@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 — 2026-12-11
+
+Everything from 2.1.0-beta.1 to 2.1.0-beta.6. OpenPGP v6 keys through
+Sequoia, update alerts, attached messages shown in full, Quote Selection,
+Ctrl+I for remote content, a wider sidebar with Refresh at its foot if
+wanted, Hylki as the desktop's calendar application, event colors, a longer
+Coming Up, answers that cover chosen occurrences of a repeating meeting and
+a fix for a crash when opening a reply in the Flatpak.
 
 - **Fix: notifications for mail waiting at startup had no face** (#693,
   reported by wokawoka). A notification waited a second and a half for its
