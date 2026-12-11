@@ -54,6 +54,13 @@ pub(crate) fn known_texture(email: &str) -> Option<gtk::gdk::Texture> {
     }
 }
 
+/// The domain icon already here for `email`, while its contact photo and
+/// Gravatar are still being asked about: what a notification that cannot
+/// wait for them shows. `None` with the sender-logo switch off. No request.
+pub(crate) fn standby_logo(email: &str) -> Option<gtk::gdk::Texture> {
+    tiers().1.then(|| logo::cached(email)).flatten()
+}
+
 /// The face already known for `email`, as a `data:` PNG for a card. `None`
 /// when there is none, and when it has not been looked up yet.
 pub(super) fn known_face(email: &str) -> Option<String> {
@@ -120,9 +127,14 @@ pub(crate) fn still_to_ask(email: &str) -> Option<FaceAsk> {
 
 /// Ask the tiers in `what` about `email`. Blocking: call off the main thread.
 pub(crate) fn ask(email: String, what: FaceAsk) -> FaceAnswer {
+    ask_in_turn(email, what, avatar::Turn::Queued)
+}
+
+/// [`ask`], with the Gravatar request's place among the lists' own.
+pub(crate) fn ask_in_turn(email: String, what: FaceAsk, turn: avatar::Turn) -> FaceAnswer {
     let avatar = what
         .avatar
-        .map(|(generation, mode)| (generation, mode, avatar::fetch(&email, mode)));
+        .map(|(generation, mode)| (generation, mode, avatar::fetch_in_turn(&email, mode, turn)));
     let personal = matches!(avatar, Some((_, _, FetchOutcome::Found(_))));
     let logo = (what.logo && !personal).then(|| logo::fetch(&email));
     FaceAnswer {

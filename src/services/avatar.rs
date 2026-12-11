@@ -343,9 +343,25 @@ fn gravatar_url(email: &str) -> String {
     format!("https://www.gravatar.com/avatar/{hash:x}?s=160&d=404")
 }
 
+/// Whether a Gravatar request waits its turn among the others in flight.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Turn {
+    /// Behind them, [`MAX_GRAVATAR_REQUESTS`] at a time: a list's rows.
+    Queued,
+    /// At once. A new-mail notification waits a second and a half for its
+    /// sender's face, and a list filling up at startup holds the queue for
+    /// longer than that (#693).
+    Now,
+}
+
 /// Blocking sender-avatar lookup. The chain is local vCard PHOTO, optional
 /// Gravatar, then the UI's initials fallback. Call off the main thread.
 pub(crate) fn fetch(email: &str, mode: FetchMode) -> FetchOutcome {
+    fetch_in_turn(email, mode, Turn::Queued)
+}
+
+/// [`fetch`], with the Gravatar request's place in the queue.
+pub(crate) fn fetch_in_turn(email: &str, mode: FetchMode, turn: Turn) -> FetchOutcome {
     if mode != FetchMode::GravatarOnly {
         for bytes in crate::contacts::contact_photos(email) {
             // Decode/downscale on this background thread. A corrupt candidate
@@ -364,7 +380,7 @@ pub(crate) fn fetch(email: &str, mode: FetchMode) -> FetchOutcome {
         }
     }
 
-    match gravatar_image(email) {
+    match gravatar_image(email, turn) {
         Ok(Some(image)) => FetchOutcome::Found(FetchedAvatar {
             image,
             source: AvatarSource::Gravatar,
@@ -505,12 +521,15 @@ impl Drop for GravatarSlot {
     }
 }
 
-fn gravatar_image(email: &str) -> Result<Option<DecodedImage>, ()> {
+fn gravatar_image(email: &str, turn: Turn) -> Result<Option<DecodedImage>, ()> {
     use std::io::Read;
 
     const MAX_BYTES: usize = 2_000_000;
     let key = key(email);
-    let email_lock = {
+    // One request an address for the rows asking together. A request that
+    // cannot wait does not line up behind them: a row holds its address
+    // while it waits for a slot, so that would be the queue all the same.
+    let email_lock = (turn == Turn::Queued).then(|| {
         let mut locks = GRAVATAR_EMAIL_LOCKS
             .get_or_init(|| Mutex::new(HashMap::new()))
             .lock()
@@ -519,8 +538,10 @@ fn gravatar_image(email: &str) -> Result<Option<DecodedImage>, ()> {
             .entry(key.clone())
             .or_insert_with(|| Arc::new(Mutex::new(())))
             .clone()
-    };
-    let _email_guard = email_lock.lock().unwrap_or_else(|p| p.into_inner());
+    });
+    let _email_guard = email_lock
+        .as_ref()
+        .map(|lock| lock.lock().unwrap_or_else(|p| p.into_inner()));
     {
         let mut cache = gravatar_bytes();
         match cache.get(&key) {
@@ -540,7 +561,7 @@ fn gravatar_image(email: &str) -> Result<Option<DecodedImage>, ()> {
     if !crate::desktop::power::fetches_ahead() {
         return Err(());
     }
-    let _slot = GravatarSlot::acquire();
+    let _slot = (turn == Turn::Queued).then(GravatarSlot::acquire);
     let response = match ureq::get(&gravatar_url(email))
         .timeout(std::time::Duration::from_secs(10))
         .call()

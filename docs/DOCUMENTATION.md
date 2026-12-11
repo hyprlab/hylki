@@ -3385,9 +3385,10 @@ A new-mail notification shows the sender's face: their contact photo, else
 their Gravatar or their domain's icon when those Privacy switches are on, cut
 to a circle as in the list. A summary of several messages shows the face of
 the newest sender, the one its text names. A face not looked up yet is looked
-for for up to a second and a half before the notification goes up; without one
-the notification shows the app's icon, as it does with **Show sender and
-subject** off. Outside the Flatpak the
+for for up to four seconds before the notification goes up, which on most
+connections takes a fraction of a second. Without one by then the notification
+shows the domain's icon when one is stored, else the app's icon. With **Show
+sender and subject** off it shows the app's icon. Outside the Flatpak the
 picture is kept in `~/.cache/hylki/notifications/` for the desktop to read,
 the newest 32 at most.
 

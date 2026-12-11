@@ -262,15 +262,17 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
     let face_addr = notice.from_addr.clone();
     NOTICES.with(|m| m.borrow_mut().insert(account_id, notice));
     let serial = next_mail_serial(account_id);
+    WAITING.with(|w| w.borrow_mut().insert(account_id, (folder_id, message_id)));
     let post = move |icon: Option<gio::Icon>| {
         // A later batch, or the mail read meanwhile, has the last word.
         if MAIL_SERIAL.with(|m| m.borrow().get(&account_id) != Some(&serial)) {
             return;
         }
+        WAITING.with(|w| w.borrow_mut().remove(&account_id));
         if let Some(icon) = icon {
             n.set_icon(&icon);
         }
-        send(&mail_id(account_id), &n);
+        send_mail(account_id, &n);
         POSTED.with(|p| p.borrow_mut().insert(account_id, (folder_id, message_id)));
         if with_sound {
             sound_for_new_mail();
@@ -285,6 +287,23 @@ fn post_mail(notice: MailNotice, with_sound: bool) {
     } else {
         post(None);
     }
+}
+
+/// Post an account's new-mail notification, in place of the one up for it:
+/// an earlier batch's, or this one before its code came in.
+///
+/// Through the portal the one up is taken down first. Plasma's portal does
+/// not replace a notification posted again under its id: the first stays on
+/// screen beside the second, and can no longer be withdrawn (#693). GNOME's
+/// takes the old one down itself, so nothing changes there. Outside the
+/// Flatpak the desktop updates the notification where it is, which is left
+/// to it.
+fn send_mail(account_id: u32, n: &gio::Notification) {
+    let up = POSTED.with(|p| p.borrow().contains_key(&account_id));
+    if up && crate::desktop::platform::is_flatpak() {
+        relm4::main_application().withdraw_notification(&mail_id(account_id));
+    }
+    send(&mail_id(account_id), n);
 }
 
 thread_local! {
@@ -325,10 +344,19 @@ thread_local! {
         std::cell::RefCell::new(std::collections::HashMap::new());
 }
 
+thread_local! {
+    /// The same for a notification asked for and not up yet, waiting for
+    /// its sender's face: mail read meanwhile is not announced.
+    static WAITING: std::cell::RefCell<std::collections::HashMap<u32, (u32, u32)>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
 /// The (folder, message id) an account's new-mail notification points at,
-/// if one is up.
+/// if one is up or about to be: the newest asked for.
 pub(crate) fn posted_for(account_id: u32) -> Option<(u32, u32)> {
-    POSTED.with(|p| p.borrow().get(&account_id).copied())
+    WAITING
+        .with(|w| w.borrow().get(&account_id).copied())
+        .or_else(|| POSTED.with(|p| p.borrow().get(&account_id).copied()))
 }
 
 thread_local! {
@@ -430,6 +458,7 @@ pub(crate) fn withdraw_mail(account_id: u32) {
     next_mail_serial(account_id);
     relm4::main_application().withdraw_notification(&mail_id(account_id));
     POSTED.with(|p| p.borrow_mut().remove(&account_id));
+    WAITING.with(|w| w.borrow_mut().remove(&account_id));
     NOTICES.with(|n| n.borrow_mut().remove(&account_id));
 }
 
@@ -533,7 +562,22 @@ fn send(id: &str, notification: &gio::Notification) {
 
 #[cfg(test)]
 mod tests {
-    use super::compose_new_mail;
+    use super::{compose_new_mail, posted_for, POSTED, WAITING};
+
+    #[test]
+    fn a_notification_waiting_for_its_face_is_the_one_pointed_at() {
+        let account = 9001;
+        assert_eq!(posted_for(account), None);
+        // Asked for and not up yet: mail read now must not be announced.
+        WAITING.with(|w| w.borrow_mut().insert(account, (5, 11)));
+        assert_eq!(posted_for(account), Some((5, 11)));
+        // Ahead of an earlier batch's, still up, which it is about to replace.
+        POSTED.with(|p| p.borrow_mut().insert(account, (5, 10)));
+        assert_eq!(posted_for(account), Some((5, 11)));
+        WAITING.with(|w| w.borrow_mut().remove(&account));
+        assert_eq!(posted_for(account), Some((5, 10)));
+        POSTED.with(|p| p.borrow_mut().remove(&account));
+    }
 
     #[test]
     fn single_message_shows_sender_and_subject() {
