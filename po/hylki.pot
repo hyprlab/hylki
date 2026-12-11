@@ -1240,6 +1240,9 @@ msgstr ""
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
+msgid "Load remote content"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr ""
 

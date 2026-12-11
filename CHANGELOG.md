@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **New: Ctrl+I loads remote content** (#785, requested by TiemenSch). The
+  key loads the blocked remote content of the message being read, as the
+  bar's **Load** does, in the main window and a message's own, as in
+  Evolution. A composer keeps Ctrl+I for italic.
+
 - **Fix: switching the calendar's view forgot the day panel** opened since
   the calendar was first shown, at the next start.
 

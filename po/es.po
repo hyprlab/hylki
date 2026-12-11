@@ -1333,6 +1333,10 @@ msgstr "Eliminar todas las etiquetas"
 msgid "Show the plain text or the formatted text"
 msgstr "Mostrar el texto sin formato o el texto con formato"
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Mostrar contenido remoto"
+
 msgid "Print the message you are reading"
 msgstr "Imprimir el mensaje que está leyendo"
 
@@ -11002,9 +11006,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Archive this message"
 #~ msgstr "Archivar este mensaje"
-
-#~ msgid "Show remote content"
-#~ msgstr "Mostrar contenido remoto"
 
 #~ msgid "Block remote content"
 #~ msgstr "Bloquear contenido remoto"

@@ -1339,6 +1339,10 @@ msgstr "Alle Tags entfernen"
 msgid "Show the plain text or the formatted text"
 msgstr "Zwischen Reintext und formatiertem Text wechseln"
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Externe Inhalte anzeigen"
+
 msgid "Print the message you are reading"
 msgstr "Geöffnete Nachricht drucken"
 
@@ -11072,9 +11076,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Archive this message"
 #~ msgstr "Nachricht archivieren"
-
-#~ msgid "Show remote content"
-#~ msgstr "Externe Inhalte anzeigen"
 
 #~ msgid "Block remote content"
 #~ msgstr "Externe Inhalte blockieren"

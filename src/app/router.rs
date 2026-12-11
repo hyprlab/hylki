@@ -155,7 +155,8 @@ impl AppModel {
             | AppMsg::PopoutCopyTo { .. }
             | AppMsg::PopoutShortcut { .. }
             | AppMsg::ViewSource
-            | AppMsg::TogglePlainText) => self.on_popout(msg, sender),
+            | AppMsg::TogglePlainText
+            | AppMsg::LoadRemoteContent) => self.on_popout(msg, sender),
             msg @ (AppMsg::SetReadingPane(..)
             | AppMsg::SetListFold { .. }
             | AppMsg::PopoutSeen { .. }) => self.on_reading_pane(msg),

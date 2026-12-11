@@ -1335,6 +1335,10 @@ msgstr "Supprimer tous les tags"
 msgid "Show the plain text or the formatted text"
 msgstr "Afficher le texte brut ou le texte mis en forme"
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "Afficher le contenu distant"
+
 msgid "Print the message you are reading"
 msgstr "Imprimer le message en cours de lecture"
 
@@ -10937,9 +10941,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Show the sender's fonts and colors"
 #~ msgstr "Afficher les polices et les couleurs de l’expéditeur"
-
-#~ msgid "Show remote content"
-#~ msgstr "Afficher le contenu distant"
 
 #~ msgid "Block remote content"
 #~ msgstr "Bloquer le contenu distant"

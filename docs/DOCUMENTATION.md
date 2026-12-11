@@ -3585,7 +3585,10 @@ importing it on the same computer keeps the secret already there, and on
 another one, an account with its own OAuth client needs the secret typed in
 again.
 
-**Remote content**, once allowed for a message, is fetched by Hylki itself, with
+**Remote content** is loaded for one message by **Load** in the bar above
+it, **Show Remote Content** in its right-click menu or <kbd>Ctrl+I</kbd>, the
+key Evolution uses; the menu entry is there when Settings hides the bar.
+Once allowed for a message, it is fetched by Hylki itself, with
 no cookies and no Referer, and kept in `~/.cache/hylki/remote/` for a week, up
 to 2 GB, so a message shown again does not fetch it again. **Settings →
 Privacy → Pre-load remote content for the next messages** fetches it for the next

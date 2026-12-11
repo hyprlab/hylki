@@ -493,6 +493,10 @@ impl AppModel {
                 self.message_view
                     .emit(crate::ui::message_view::MessageViewInput::TogglePlainText(key));
             }
+            AppMsg::LoadRemoteContent => {
+                self.message_view
+                    .emit(crate::ui::message_view::MessageViewInput::LoadRemoteOnce);
+            }
             _ => unreachable!("not routed to on_popout"),
         }
     }

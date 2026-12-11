@@ -1252,6 +1252,10 @@ msgstr "移除所有标签"
 msgid "Show the plain text or the formatted text"
 msgstr "显示纯文本或格式化文本"
 
+#, fuzzy
+msgid "Load remote content"
+msgstr "始终加载远程内容"
+
 msgid "Print the message you are reading"
 msgstr "打印正在阅读的邮件"
 
