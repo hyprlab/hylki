@@ -2316,7 +2316,7 @@ msgid "The file has no rows below its first."
 msgstr "ファイルに先頭行しかありません。"
 
 msgid "certifies"
-msgstr "鍵の証明"
+msgstr "証明"
 
 msgid "signs"
 msgstr "署名"
