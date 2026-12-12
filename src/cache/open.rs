@@ -622,11 +622,16 @@ fn clean_on_every_open(conn: &Connection) {
     delete_downloaded_where_check(conn, "s.pgp != ''");
     // Previews cached by a build that showed MIME machinery or a tracking
     // link instead of the message: a multipart's boundary ("--b2=_cipk…") or
-    // the rendered link a marketing mail opens with ("( https://…"). Clearing
-    // them shows nothing until the folder syncs again, which beats showing
-    // either.
+    // the rendered link a marketing mail opens with ("( https://…").
+    // Dashes can introduce ordinary text without a space. Require a
+    // boundary marker or a MIME header after the first token.
     let _ = conn.execute(
-        "UPDATE messages SET preview = ''              WHERE preview LIKE '--%' OR preview LIKE '( http%'",
+        "UPDATE messages SET preview = '' \
+         WHERE (preview LIKE '--%' AND ( \
+                    instr(substr(preview, 1, instr(preview || ' ', ' ') - 1), '=_') > 0 \
+                    OR substr(preview, instr(preview, ' ') + 1) LIKE 'Content-Type:%' \
+                    OR substr(preview, instr(preview, ' ') + 1) LIKE 'Content-Transfer-Encoding:%')) \
+            OR preview LIKE '( http%'",
         [],
     );
     // Previews cached as the PGP/MIME version stub (#133) become the
