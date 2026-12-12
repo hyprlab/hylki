@@ -2316,21 +2316,19 @@ msgid "The file has no rows below its first."
 msgstr "ファイルに先頭行しかありません。"
 
 msgid "certifies"
-msgstr ""
+msgstr "鍵の証明"
 
 msgid "signs"
-msgstr ""
+msgstr "署名"
 
-#, fuzzy
 msgid "encrypts"
 msgstr "暗号化"
 
 msgid "authenticates"
-msgstr ""
+msgstr "認証"
 
-#, fuzzy
 msgid "No usage set"
-msgstr "メッセージが選択されていません"
+msgstr "用途未設定"
 
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
@@ -2381,9 +2379,8 @@ msgstr "信頼済み"
 msgid "Your own key"
 msgstr "自分の鍵"
 
-#, fuzzy
 msgid "OpenPGP v{version}"
-msgstr "OpenPGP 鍵"
+msgstr "OpenPGP v{version}"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr "{uid}（{id}、Sequoia）"
@@ -3645,13 +3642,12 @@ msgstr "サーバーから削除…"
 msgid "Key imported"
 msgstr "鍵をインポートしました"
 
-#, fuzzy
 msgid ""
 "The key is in your keyring now. Trust it under Settings → Encryption, once "
 "you have checked its fingerprint with its owner."
 msgstr ""
-"鍵をキーリングに追加しました。所有者にフィンガープリントを確認したら、「設"
-"定」→「OpenPGP」でこの鍵を信頼するよう設定してください。"
+"鍵をキーリングに追加しました。所有者本人とフィンガープリントを照合してから、"
+"「設定」→「暗号化」でこの鍵を信頼するよう設定してください。"
 
 msgid "Already in your keyring"
 msgstr "キーリングに登録済みです"
@@ -5252,26 +5248,23 @@ msgstr "連絡先グループ"
 msgid "Choose a CSV File…"
 msgstr "CSV ファイルを選択…"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
 "→ Encryption, or choose a key in the account’s settings."
 msgstr ""
-"{addr} 用の自分の OpenPGP 鍵がありません。「設定」→「OpenPGP」で鍵を生成する"
+"{addr} 用の自分の OpenPGP 鍵がありません。「設定」→「暗号化」で鍵を生成する"
 "か、アカウント設定で鍵を選んでください。"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
 "it under Settings → Encryption."
 msgstr ""
-"{addr} の OpenPGP 鍵がありません。相手に公開鍵を送ってもらうか、「設定」→"
-"「OpenPGP」から鍵を取得してください。"
+"{addr} の OpenPGP 鍵がありません。相手に公開鍵を送ってもらうか、「設定」→「暗"
+"号化」から鍵を取得してください。"
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "未確認の鍵で暗号化して送信しますか？"
 
-#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
@@ -5280,14 +5273,13 @@ msgid ""
 msgstr ""
 "{addresses} の鍵が本人のものか確認できていません。第三者の鍵で暗号化すると、"
 "その第三者がメッセージを読むことができ、本来の受信者には読めません。鍵を確認"
-"するには、所有者本人とフィンガープリントを照合してから、「設定」→「OpenPGP」"
-"でその鍵を信頼するよう設定してください。「そのまま送信」を選ぶと、これらの鍵"
-"については今後確認しません。"
+"するには、所有者本人とフィンガープリントを照合してから、「設定」→「暗号化」で"
+"その鍵を信頼するよう設定してください。「そのまま送信」を選ぶと、これらの鍵に"
+"ついては今後確認しません。"
 
 msgid "OpenPGP Key"
 msgstr "OpenPGP 鍵"
 
-#, fuzzy
 msgid "In Sequoia’s key store"
 msgstr "Sequoia の鍵ストア内"
 
@@ -6681,13 +6673,12 @@ msgstr "その鍵はすでにキーリングにありません。"
 msgid "Key trusted."
 msgstr "この鍵を信頼するよう設定しました。"
 
-#, fuzzy
 msgid ""
 "Generate a key of your own first (Settings → Encryption): trusting a key "
 "means signing it with yours."
 msgstr ""
-"鍵を信頼するには、自分の鍵で相手の鍵に署名します。先に「設定」→「OpenPGP」で"
-"自分の鍵を生成してください。"
+"鍵を信頼するには、自分の鍵で相手の鍵に署名します。先に「設定」→「暗号化」で自"
+"分の鍵を生成してください。"
 
 msgid "From:"
 msgstr "差出人："
@@ -6859,14 +6850,13 @@ msgid "The fingerprints do not match. Do not trust this key."
 msgstr "フィンガープリントが一致しません。この鍵を信頼しないでください。"
 
 msgid "Primary key"
-msgstr ""
+msgstr "主鍵"
 
 msgid "Subkey"
-msgstr ""
+msgstr "副鍵"
 
-#, fuzzy
 msgid "created {date}"
-msgstr "日付: {date}"
+msgstr "作成日：{date}"
 
 msgid "expires {date}"
 msgstr "有効期限：{date}"
@@ -6874,64 +6864,58 @@ msgstr "有効期限：{date}"
 msgid "expired {date}"
 msgstr "{date}に期限切れ"
 
-#, fuzzy
 msgid "Not valid"
-msgstr "未インストール"
+msgstr "無効"
 
-#, fuzzy
 msgid "secret key available"
-msgstr "プレビューできません"
+msgstr "秘密鍵あり"
 
 msgid "Fingerprint"
-msgstr ""
+msgstr "フィンガープリント"
 
 msgid "Copy Fingerprint"
-msgstr ""
+msgstr "フィンガープリントをコピー"
 
 msgid "Version"
-msgstr ""
+msgstr "バージョン"
 
-#, fuzzy
 msgid "Sequoia’s key store"
-msgstr "Sequoia の鍵ストア内"
+msgstr "Sequoia の鍵ストア"
 
-#, fuzzy
 msgid "Sequoia’s certificate store"
-msgstr "Sequoia の鍵ストア内"
+msgstr "Sequoia の証明書ストア"
 
 msgid "GnuPG"
 msgstr "GnuPG"
 
 msgid "Kept by"
-msgstr ""
+msgstr "管理元"
 
 msgid "User IDs"
-msgstr ""
+msgstr "ユーザー ID"
 
 msgid "Keys"
-msgstr ""
+msgstr "鍵"
 
-#, fuzzy
 msgid "Key Details"
-msgstr "詳細"
+msgstr "鍵の詳細"
 
-#, fuzzy
 msgid "issued by {issuer}"
-msgstr "署名者は{signer}です"
+msgstr "発行者：{issuer}"
 
-#, fuzzy
 msgid "gpgsm {version} found."
-msgstr "GnuPG {version} が見つかりました。"
+msgstr "gpgsm {version} が見つかりました。"
 
 msgid "gpgsm was not found. Install it to sign mail with S/MIME."
 msgstr ""
+"gpgsm が見つかりません。S/MIME でメールに署名するには、gpgsm をインストールし"
+"てください。"
 
-#, fuzzy
 msgid "No certificate of your own"
-msgstr "通知のボタン"
+msgstr "自分の証明書がありません"
 
 msgid "Import one with gpgsm --import."
-msgstr ""
+msgstr "gpgsm --import で証明書をインポートしてください。"
 
 msgid "2 years"
 msgstr "2年"
@@ -7013,6 +6997,8 @@ msgstr "この鍵を取り除く"
 msgid ""
 "Each account chooses its key and whether it signs and encrypts by default."
 msgstr ""
+"アカウントごとに、使用する鍵と、既定で署名や暗号化を行うかどうかを設定できま"
+"す。"
 
 msgid "Finding keys"
 msgstr "鍵の検索"
@@ -7066,6 +7052,8 @@ msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
 "its settings."
 msgstr ""
+"gpgsm が管理する自分の証明書です。S/MIME 署名は各アカウントの設定で有効にでき"
+"ます。"
 
 msgid "No keys from other people yet."
 msgstr "ほかの人の鍵はまだありません。"
@@ -8817,12 +8805,11 @@ msgstr "この下書きは OpenPGP メッセージではありません。"
 msgid "The draft could not be decrypted."
 msgstr "下書きを復号できませんでした。"
 
-#, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
-"{addr} 用の自分の OpenPGP 鍵がありません。「設定 → OpenPGP」で作成してくださ"
-"い"
+"{addr} 用の自分の OpenPGP 鍵がありません。「設定」→「暗号化」で鍵を生成してく"
+"ださい"
 
 msgid ""
 "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign "
@@ -8922,24 +8909,23 @@ msgstr "添付ファイルを削除できませんでした：{e}"
 
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-#, fuzzy
 msgid ""
 "Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
 "Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
-"Microsoft は {email} の保存済みのサインイン情報を受け付けませんでした。Hylki "
-"の「設定 → メールアカウント」で再度サインインしてください。"
+"Microsoft は {email} の保存済みのサインイン情報を受け付けませんでした"
+"（{reason}）。Hylki の「設定」→「メールアカウント」で再度サインインしてくださ"
+"い。"
 
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
-#, fuzzy
 msgid ""
 "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
 "next sync."
 msgstr ""
-"キーリングから {email} のパスワードを読み取れませんでした（{e}）。次回接続時"
-"に再試行します。"
+"{email} のサインイン情報を更新できませんでした（{reason}）。次回の同期時に再"
+"試行します。"
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "サーバー上のメッセージにこの添付ファイルはもうありません"
@@ -9267,9 +9253,8 @@ msgstr "フィルターを追加…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "すべての受信トレイで受信済みメールにすべてのフィルターを適用します"
 
-#, fuzzy
 msgid "Keys are managed under Encryption in the sidebar."
-msgstr "鍵はサイドバーの「OpenPGP」で管理します。"
+msgstr "鍵はサイドバーの「暗号化」で管理できます。"
 
 msgid "Automatic uses the key whose address matches."
 msgstr "「自動」では、アドレスが一致する鍵を使います。"
@@ -9298,9 +9283,8 @@ msgstr "既定で暗号化する"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "同じく暗号化を希望する相手へのメールを暗号化します。"
 
-#, fuzzy
 msgid "Certificates are listed under Encryption in the sidebar."
-msgstr "鍵はサイドバーの「OpenPGP」で管理します。"
+msgstr "証明書の一覧はサイドバーの「暗号化」で確認できます。"
 
 msgid "The Send menu turns it off for one message."
 msgstr "個別のメッセージでは「送信」メニューでオフにできます。"
