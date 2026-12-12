@@ -12,7 +12,7 @@ use chrono::{Duration, NaiveDate, NaiveDateTime, NaiveTime};
 
 use super::model::{Book, Comp, Status};
 use super::recur;
-use super::time::{local_day, local_unix, utc_now_value, Stamp, Zones};
+use super::time::{local_day, local_unix, local_wall, utc_now_value, Stamp, Zones};
 use super::tree::Node;
 
 #[cfg(test)]
@@ -313,44 +313,66 @@ fn set_due(node: &mut Node, comp: &Comp, due: Option<NaiveDate>, zones: &mut Zon
         }
         return;
     };
-    let by = was.map(|w| day - w);
-    let moved = |s: &Stamp, by: Duration| s.with_wall(s.wall() + by);
-    let mut start_day = day;
-    match (&comp.due, by) {
-        (Some(d), Some(by)) => {
-            let due = moved(d, by);
-            // The panel shows a local day. Compare DTSTART with the moved
-            // deadline on the start's clock, which may show another date.
-            if let Some(start) = &comp.start {
-                let unix = zones.unix(&due);
-                start_day = zones.wall_of(unix, start).date();
-            }
-            node.replace(due.line("DUE"));
+    // A series with no DUE is placed by DTSTART alone.
+    if comp.due.is_none() && comp.rrule.is_some() {
+        if let Some(start) = &comp.start {
+            node.replace(on_local_day(start, day, zones).line("DTSTART"));
+            return;
         }
-        // Placed by the start its rule counts from: that moves, below.
-        (None, Some(_)) => {}
-        (_, None) => {
+    }
+    let due = match &comp.due {
+        Some(d) => on_local_day(d, day, zones),
+        None => {
             node.remove("DURATION");
             // The two are dates or times alike (RFC 5545, 3.8.2.3).
-            let due = match &comp.start {
-                Some(s) if !s.is_date() => s.with_wall(day.and_time(s.wall().time())),
+            match &comp.start {
+                Some(s) if !s.is_date() => on_local_day(s, day, zones),
                 _ => Stamp::Date(day),
-            };
-            node.replace(due.line("DUE"));
-        }
-    }
-    if let Some(start) = &comp.start {
-        match by {
-            // A series counts from its start, which goes along.
-            Some(by) if comp.rrule.is_some() => node.replace(moved(start, by).line("DTSTART")),
-            // A task can't start after it is due.
-            _ if start.date() > start_day => {
-                let wall = start_day.and_time(start.wall().time());
-                node.replace(start.with_wall(wall).line("DTSTART"));
             }
-            _ => {}
+        }
+    };
+    node.replace(due.line("DUE"));
+    let Some(start) = &comp.start else { return };
+    let mut next = start.clone();
+    if let Some(old) = &comp.due {
+        if comp.rrule.is_some() {
+            // Keep the series anchored to the same interval in calendar days.
+            next = start.with_wall(start.wall() + (due.date() - old.date()));
         }
     }
+    let deadline = zones.unix(&due);
+    if zones.unix(&next) > deadline {
+        // Keep the original clock time on the latest day it fits.
+        let last = zones.wall_of(deadline, start).date();
+        next = start.with_wall(last.and_time(start.wall().time()));
+        if zones.unix(&next) > deadline {
+            next = start.with_wall(next.wall() - Duration::days(1));
+        }
+    }
+    if next.wall() != start.wall() {
+        node.replace(next.line("DTSTART"));
+    }
+}
+
+/// Keep the task's own clock time when possible. A change in offset can
+/// shift that time past local midnight, or skip a local date altogether.
+fn on_local_day(stamp: &Stamp, day: NaiveDate, zones: &mut Zones) -> Stamp {
+    if stamp.is_date() {
+        return Stamp::Date(day);
+    }
+    let original = local_wall(zones.unix(stamp));
+    let shifted = stamp.wall() + (day - original.date());
+    let candidate = stamp.with_wall(shifted);
+    let actual = local_day(zones.unix(&candidate));
+    if actual == day {
+        return candidate;
+    }
+    let adjusted = stamp.with_wall(shifted + (day - actual));
+    if local_day(zones.unix(&adjusted)) == day {
+        return adjusted;
+    }
+    // Neither adjacent wall day works. Preserve the panel's local time.
+    stamp.with_wall(zones.wall_of(local_unix(day.and_time(original.time())), stamp))
 }
 
 /// A repeating task moved on to the next time it is due: the first one after

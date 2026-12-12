@@ -237,3 +237,45 @@ fn a_typed_line_gives_its_date() {
     );
     assert_eq!(t("tomorrow").0, "tomorrow");
 }
+
+#[test]
+fn a_task_does_not_start_after_an_early_deadline() {
+    let mut zones = Zones::default();
+    for start in ["20261209T090000", "20261207T090000"] {
+        let c = comp(&format!(
+            "DUE;TZID=Asia/Tokyo:20261210T030000\nDTSTART;TZID=Asia/Tokyo:{start}\n"
+        ));
+        let was = local_day(zones.unix(c.due.as_ref().unwrap()));
+        let n = edit(&c, "t", "", Some(was - Duration::days(3)), &mut zones);
+        assert_eq!(n.text("DUE"), "20261207T030000");
+        assert_eq!(n.text("DTSTART"), "20261206T090000");
+    }
+}
+
+#[test]
+fn editing_the_due_day_keeps_the_selected_local_date() {
+    let mut zones = Zones::default();
+    for body in [
+        "DUE;TZID=Europe/Paris:20260328T163000\n",
+        "DTSTART;TZID=Europe/Paris:20260328T163000\nRRULE:FREQ=DAILY\n",
+        "DTSTART;TZID=Europe/Paris:20260326T163000\n",
+        "DUE;TZID=Europe/Paris:20261024T163000\n",
+    ] {
+        let c = comp(body);
+        let source = shown_due(&c).or(c.start.as_ref()).unwrap();
+        let day = local_day(zones.unix(source)) + Duration::days(1);
+        let n = edit(&c, "t", "", Some(day), &mut zones);
+        let edited = Comp::read(&n).unwrap();
+        let due = shown_due(&edited).unwrap();
+        assert_eq!(local_day(zones.unix(due)), day, "{body}");
+        // At the end of summer time, 16:30 in Paris can skip a
+        // whole local date. Keep the displayed time in that case.
+        if due.wall().time() != source.wall().time() {
+            assert_eq!(
+                local_wall(zones.unix(due)).time(),
+                local_wall(zones.unix(source)).time(),
+                "{body}"
+            );
+        }
+    }
+}
