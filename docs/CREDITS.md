@@ -163,13 +163,15 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   [#600](https://github.com/hyprlab/hylki/pull/600),
   [#601](https://github.com/hyprlab/hylki/pull/601),
   [#602](https://github.com/hyprlab/hylki/pull/602),
-  [#603](https://github.com/hyprlab/hylki/pull/603)): the gap above a message
+  [#603](https://github.com/hyprlab/hylki/pull/603),
+  [#793](https://github.com/hyprlab/hylki/pull/793)): the gap above a message
   card reached with `w` or `b`, Drafts shown from the cache after a send from a
   Microsoft account, OpenPGP checks of the Bcc keys, the signer and unchecked
   keys, a warning before opening a program or a script, trackers taken off
   links, owner-only exports and local mail files with the Flatpak attachment
   purge, a settings export without OAuth client secrets, the encrypted
-  mail cache, Autocrypt with recipient key lookups, and encrypted drafts.
+  mail cache, Autocrypt with recipient key lookups, encrypted drafts, and a
+  test suite that passes inside the GNOME SDK.
 - [**Alp Sahin**](https://github.com/AlpSha) ([#593](https://github.com/hyprlab/hylki/issues/593)):
   text in the accent's foreground color on the accent, and a theme picked in
   Settings shown over the colors of a user's `gtk.css`.
