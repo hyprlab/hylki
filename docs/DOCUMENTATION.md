@@ -1158,9 +1158,11 @@ Import Events…** does.
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with **Coming Up** underneath:
 the rest of today, then the week after. Settings → Calendars → Day Panel
-hides the hours, leaving the list, and sets how far ahead it looks, from a
-week to 90 days. Another day's list starts the day after it, or on the day
-itself while the hours are hidden. The calendar button at the right of the reader's
+hides the hours and sets how far ahead the list looks, from a week to 90
+days. Another day's list starts the day after it. With the hours hidden the
+panel is named **Coming Up** and always lists from now on, with no arrows,
+and each day in the list has its own button that opens the calendar on that
+day. The calendar button at the right of the reader's
 toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
 a day at a time, the calendar button returns it to today, **+** adds an

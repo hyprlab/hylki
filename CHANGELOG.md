@@ -45,6 +45,12 @@
   once one gets through. An account's renewals also take turns: mail,
   calendar and the directory each renewed it at once at startup, and the
   replacement refresh token kept was whichever came back last.
+- **New: Coming Up on its own** (#791, requested by CDrummond). With
+  Settings → Calendars → Show the day's hours off, the day panel is named
+  Coming Up, lists from now on without the day buttons or a second Coming
+  Up heading, and each day in the list has its own Open in Calendar button
+  that opens the calendar on that day. The header's button stays only
+  while the list is empty.
 
 ## 2.1.1 — 2026-12-11
 

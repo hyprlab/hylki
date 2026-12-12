@@ -25,6 +25,9 @@ pub(crate) struct Agenda {
     fill: Rc<Cell<u64>>,
 }
 
+/// Opens the calendar on a day.
+pub(crate) type OpenDay = Rc<dyn Fn(NaiveDate)>;
+
 /// Search rows added at a time: a search that finds thousands keeps the
 /// window answering while the rest come in.
 const BATCH: usize = 150;
@@ -81,8 +84,16 @@ impl Agenda {
 
     /// Show `occs` (sorted by start), from `from` on, grouped by day. An
     /// event over several days is listed on each day it takes, up to
-    /// `days` days.
-    pub(crate) fn set(&self, occs: &[Occ], from: NaiveDate, days: i64, empty: (&str, &str)) {
+    /// `days` days. With `open`, each day's heading carries a button that
+    /// opens the calendar on that day. Returns whether any day was listed.
+    pub(crate) fn set(
+        &self,
+        occs: &[Occ],
+        from: NaiveDate,
+        days: i64,
+        empty: (&str, &str),
+        open: Option<&OpenDay>,
+    ) -> bool {
         self.clear();
         let mut any = false;
         for i in 0..days {
@@ -96,7 +107,7 @@ impl Agenda {
             }
             here.sort_by_key(|o| (!o.all_day, o.start));
             any = true;
-            self.list.append(&day_heading(day));
+            self.list.append(&day_heading(day, open));
             for o in here {
                 self.list.append(&event_row(&self.ctx, o, Some(day), self.compact, None));
             }
@@ -105,6 +116,7 @@ impl Agenda {
         self.empty.set_description(Some(empty.1));
         self.root
             .set_visible_child_name(if any { "list" } else { "empty" });
+        any
     }
 
     /// Search results, in the order given: each occurrence once, under its
@@ -127,7 +139,7 @@ impl Agenda {
             let end = (next + BATCH).min(occs.len());
             for o in &occs[next..end] {
                 if last != Some(o.first_day) {
-                    this.list.append(&day_heading(o.first_day));
+                    this.list.append(&day_heading(o.first_day, None));
                     last = Some(o.first_day);
                 }
                 this.list.append(&event_row(&this.ctx, o, None, this.compact, None));
@@ -147,7 +159,7 @@ impl Agenda {
     }
 }
 
-fn day_heading(day: NaiveDate) -> gtk::ListBoxRow {
+fn day_heading(day: NaiveDate, open: Option<&OpenDay>) -> gtk::ListBoxRow {
     let today = chrono::Local::now().date_naive();
     let text = if day == today {
         format!("{} · {}", i18n("Today"), long_day(day))
@@ -158,6 +170,9 @@ fn day_heading(day: NaiveDate) -> gtk::ListBoxRow {
     };
     let label = gtk::Label::new(Some(&text));
     label.set_halign(gtk::Align::Start);
+    label.set_hexpand(true);
+    label.set_xalign(0.0);
+    label.set_wrap(true);
     label.add_css_class("heading");
     if day == today {
         label.add_css_class("accent");
@@ -166,7 +181,22 @@ fn day_heading(day: NaiveDate) -> gtk::ListBoxRow {
     row.set_activatable(false);
     row.set_selectable(false);
     row.add_css_class("calendar-agenda-day");
-    row.set_child(Some(&label));
+    match open {
+        Some(open) => {
+            let line = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+            line.append(&label);
+            let button = gtk::Button::from_icon_name("adw-external-link-symbolic");
+            button.set_tooltip_text(Some(&i18n("Open in Calendar")));
+            button.add_css_class("flat");
+            button.add_css_class("calendar-agenda-open");
+            button.set_valign(gtk::Align::Center);
+            let open = open.clone();
+            button.connect_clicked(move |_| open(day));
+            line.append(&button);
+            row.set_child(Some(&line));
+        }
+        None => row.set_child(Some(&label)),
+    }
     row
 }
 

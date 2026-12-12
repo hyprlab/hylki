@@ -1,14 +1,18 @@
 //! The day panel (#715): one day's hours down the right of the window,
 //! beside the mail, Contacts or the attachments, with what is coming up
-//! underneath. Settings hides the hours, leaving the list (#773). It is the calendar's own Day view, made
-//! narrow: events are made, moved, opened and answered there the same way.
-//! The app shows it anywhere but over the calendar itself.
+//! underneath. It is the calendar's own Day view, made narrow: events are
+//! made, moved, opened and answered there the same way. The app shows it
+//! anywhere but over the calendar itself.
+//!
+//! Settings hides the hours (#773), leaving a list of what is coming up from
+//! now on: the panel is then named for it and has no day to step through,
+//! and each day in the list opens the calendar on that day (#791).
 
 use adw::prelude::*;
 use chrono::{Duration, NaiveDate};
 use relm4::prelude::*;
 
-use super::agenda::Agenda;
+use super::agenda::{Agenda, OpenDay};
 use super::ctx::{long_day, Shared};
 use super::grid::TimeGrid;
 use super::{CalendarInput, CalendarOutput, CalendarPage};
@@ -22,9 +26,15 @@ pub(crate) struct DayPanel {
     pub(crate) root: gtk::Box,
     header: adw::HeaderBar,
     title: gtk::Label,
+    nav: gtk::Box,
     today: gtk::Button,
+    open: gtk::Button,
+    /// The list's own heading, under the hours.
+    coming: gtk::Label,
     pub(super) grid: TimeGrid,
     pub(super) agenda: Agenda,
+    /// For each day's heading in the list while the hours are hidden.
+    open_day: OpenDay,
 }
 
 impl DayPanel {
@@ -79,6 +89,10 @@ impl DayPanel {
         // The header's title names the day already.
         grid.hide_days();
         let agenda = Agenda::compact(ctx);
+        let s = sender.input_sender().clone();
+        let open_day: OpenDay = std::rc::Rc::new(move |day| {
+            let _ = s.send(CalendarInput::PanelOpenOn(day));
+        });
         let coming = gtk::Label::new(Some(&i18n("Coming Up")));
         coming.add_css_class("heading");
         coming.set_xalign(0.0);
@@ -115,13 +129,28 @@ impl DayPanel {
             root,
             header,
             title,
+            nav,
             today,
+            open,
+            coming,
             grid,
             agenda,
+            open_day,
         }
     }
 
-    pub(super) fn set_title(&self, day: NaiveDate) {
+    /// The header for `day`, or, with the hours hidden, for the list alone:
+    /// it is named for the list, which needs no day stepping and no second
+    /// heading of its own.
+    pub(super) fn set_title(&self, day: NaiveDate, hours: bool) {
+        self.nav.set_visible(hours);
+        self.today.set_visible(hours);
+        self.coming.set_visible(hours);
+        if !hours {
+            self.title.set_label(&i18n("Coming Up"));
+            self.title.set_tooltip_text(None);
+            return;
+        }
         let today = chrono::Local::now().date_naive();
         let text = if day == today {
             i18n("Today")
@@ -218,23 +247,24 @@ impl CalendarPage {
 
     /// Fill the panel for its day: the hours, and what is coming up.
     /// Today's list starts now, so it holds only what is still to come;
-    /// another day's starts after it while the hours above show it, and
-    /// with it while they are hidden.
+    /// another day's starts after it, which the hours above show. With the
+    /// hours hidden the panel is always on today.
     pub(super) fn refresh_panel(&mut self) {
-        let day = self.panel_day;
         let hours = self.prefs.day_panel_hours;
+        let today = chrono::Local::now().date_naive();
+        if !hours {
+            self.panel_day = today;
+        }
+        let day = self.panel_day;
         let ahead = i64::from(self.prefs.coming_up_days);
         let from = crate::calendar::time::day_start(day);
         let to = crate::calendar::time::day_start(day + Duration::days(1));
         let occs = std::rc::Rc::new(self.occurrences(from, to));
         let now = crate::datefmt::now();
-        let today = chrono::Local::now().date_naive();
         let (first, list_from) = if day == today {
             (day, now)
-        } else if hours {
-            (day + Duration::days(1), to)
         } else {
-            (day, from)
+            (day + Duration::days(1), to)
         };
         let end = day + Duration::days(1 + ahead);
         let mut list = self.occurrences(list_from, crate::calendar::time::day_start(end));
@@ -246,7 +276,7 @@ impl CalendarPage {
         let mut both = (*occs).clone();
         both.extend(list.iter().cloned());
         self.panel_shown = std::rc::Rc::new(both);
-        self.parts.panel.set_title(day);
+        self.parts.panel.set_title(day, hours);
         self.parts.panel.grid.root.set_visible(hours);
         self.parts.panel.grid.set(vec![day], occs, self.prefs.default_minutes);
         let nothing = if ahead == 7 {
@@ -260,12 +290,17 @@ impl CalendarPage {
                 &[("n", &n.to_string())],
             )
         };
-        self.parts.panel.agenda.set(
+        let panel = &self.parts.panel;
+        let any = panel.agenda.set(
             &list,
             first,
             (end - first).num_days(),
             (&i18n("Nothing Coming Up"), &nothing),
+            (!hours).then_some(&panel.open_day),
         );
+        // Each day in the list opens the calendar itself; an empty list
+        // leaves the header's button as the way there.
+        panel.open.set_visible(hours || !any);
     }
 
     /// A minute has passed: refill the panel if an event in its list has
@@ -285,9 +320,9 @@ impl CalendarPage {
         self.parts.panel.grid.scroll_to_start(true);
     }
 
-    /// Open the calendar on the panel's day.
-    pub(super) fn panel_open(&mut self, sender: &ComponentSender<Self>) {
-        self.anchor = self.panel_day;
+    /// Open the calendar on `day`: the panel's, or one in its list.
+    pub(super) fn panel_open(&mut self, day: NaiveDate, sender: &ComponentSender<Self>) {
+        self.anchor = day;
         self.refresh();
         let _ = sender.output(CalendarOutput::Open);
     }

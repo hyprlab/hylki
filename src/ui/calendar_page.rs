@@ -88,6 +88,8 @@ pub(crate) enum CalendarInput {
     PanelToday,
     /// Open the calendar on the day panel's day.
     PanelOpen,
+    /// Open the calendar on a day of the panel's list (#791).
+    PanelOpenOn(NaiveDate),
     /// The panel's clock: drop what has ended from Coming Up.
     PanelTick,
     /// The panel's New Event…: on the panel's day.
@@ -337,7 +339,8 @@ impl Component for CalendarPage {
                 self.refresh_panel();
                 self.parts.panel.grid.scroll_to_start(true);
             }
-            CalendarInput::PanelOpen => self.panel_open(&sender),
+            CalendarInput::PanelOpen => self.panel_open(self.panel_day, &sender),
+            CalendarInput::PanelOpenOn(day) => self.panel_open(day, &sender),
             CalendarInput::PanelTick => self.panel_tick(),
             CalendarInput::PanelNewEvent => self.new_event_on(self.panel_day, &sender),
             CalendarInput::Enabled(on) => self.enabled = on,
@@ -856,7 +859,7 @@ impl CalendarPage {
                 } else {
                     (i18n("Nothing Coming Up"), i18n("No events in the next 60 days."))
                 };
-                self.parts.agenda.set(&occs, first, n, (&empty.0, &empty.1));
+                self.parts.agenda.set(&occs, first, n, (&empty.0, &empty.1), None);
             }
         }
     }
