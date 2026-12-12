@@ -2508,6 +2508,23 @@ msgstr "Файл пуст."
 msgid "The file has no rows below its first."
 msgstr "В файле нет строк ниже первой."
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Зашифровать"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "Сообщение не выбрано"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2555,6 +2572,10 @@ msgstr "Доверенный"
 
 msgid "Your own key"
 msgstr "Ваш собственный ключ"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "Ключи OpenPGP"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3849,8 +3870,8 @@ msgstr "Ключ импортирован"
 
 #, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "Ключ теперь находится в вашей связке ключей. Отметьте его как доверенный в "
 "разделе «Настройки» → «OpenPGP» после того, как сверите его отпечаток с "
@@ -5626,7 +5647,7 @@ msgstr "Выберите CSV-файл…"
 #, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "У вас нет собственного ключа OpenPGP для {addr}. Сгенерируйте его в разделе "
 "«Настройки» → «OpenPGP» или выберите ключ в настройках учётной записи."
@@ -5634,7 +5655,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "Отсутствует ключ OpenPGP для {addr}. Запросите у адресата его открытый ключ "
 "или получите его в разделе «Настройки» → «OpenPGP»."
@@ -5647,7 +5668,7 @@ msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "Ничто не подтверждает, что ключи для {addresses} принадлежат их владельцам. "
 "Если один из них принадлежит кому-то другому, этот человек сможет прочитать "
@@ -5659,6 +5680,9 @@ msgstr ""
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "Ключи OpenPGP"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Отправить позже"
@@ -7189,8 +7213,8 @@ msgstr "Ключ отмечен как доверенный."
 
 #, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Сначала сгенерируйте собственный ключ («Настройки» → «OpenPGP»): доверие "
 "ключу означает его подписание вашим ключом."
@@ -7372,17 +7396,15 @@ msgstr "Файл пуст."
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-msgid "Ask Again"
-msgstr "Спросить ещё раз"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "Все ключи"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "Не доверяю"
-
-msgid "Expired or revoked"
-msgstr "Срок действия истек или аннулирован"
+#, fuzzy
+msgid "created {date}"
+msgstr "Дата: {date}"
 
 msgid "expires {date}"
 msgstr "срок действия истекает {date}"
@@ -7390,32 +7412,62 @@ msgstr "срок действия истекает {date}"
 msgid "expired {date}"
 msgstr "срок действия истёк {date}"
 
-msgid "signs and encrypts"
-msgstr "подписывает и шифрует"
+#, fuzzy
+msgid "Not valid"
+msgstr "Не установлено"
 
-msgid "signs only: no encryption subkey"
-msgstr "только подписывает: нет подключа шифрования"
+#, fuzzy
+msgid "secret key available"
+msgstr "Предварительный просмотр недоступен"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "ещё {n} адрес"
-msgstr[1] "ещё {n} адреса"
-msgstr[2] "ещё {n} адресов"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Экспортировать открытый ключ…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Удалить этот ключ"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Доверять…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Удалить этот ключ"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Подробности"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Подписано {signer}"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "GnuPG {version} найдена."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Кнопки в уведомлениях"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 года"
@@ -7425,90 +7477,6 @@ msgstr "1 год"
 
 msgid "5 years"
 msgstr "5 лет"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "Поиск ключей"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr "Найденные здесь ключи хранятся отдельно от вашей связки ключей."
-
-msgid "Look up recipients’ keys"
-msgstr "Искать ключи получателей"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr "Почтовый домен каждого получателя (WKD) узнает, что вы ему пишете."
-
-msgid "Also ask a keyserver"
-msgstr "Также запрашивать на сервере ключей"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "Сервер keys.openpgp.org узнает, кому вы пишете."
-
-msgid "Your keys"
-msgstr "Ваши ключи"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"Ваш ключ подписывает то, что вы отправляете, и открывает вам то, что "
-"зашифровано. Поделитесь его публичной половиной с людьми, которые вам пишут."
-
-msgid "Import…"
-msgstr "Импортировать…"
-
-msgid "Generate…"
-msgstr "Сгенерировать…"
-
-msgid "Other people’s keys"
-msgstr "Ключи других людей"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Ключи, с помощью которых вы шифруете и проверяете подписи. Проверьте "
-"отпечаток пальца у его владельца, прежде чем доверять ему."
-
-msgid "Fetch by address…"
-msgstr "Получить по адресу…"
-
-msgid "Search by name, address or key ID"
-msgstr "Поиск по имени, адресу или идентификатору ключа"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "Непроверенные ключи, для которых вы шифруете"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr "«Отправить в любом случае» отключило предупреждение для этих ключей."
-
-msgid "No keys from other people yet."
-msgstr "Ключей других людей пока нет."
-
-msgid "GnuPG {version} found."
-msgstr "GnuPG {version} найдена."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"GnuPG не найден. Установите пакет gnupg для чтения зашифрованной почты и "
-"проверки подписей."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "У вас пока нет собственного ключа. Сгенерируйте его для вашего адреса."
-
-msgid "Your key is ready."
-msgstr "Ваш ключ готов."
-
-msgid "Could not generate the key: {e}"
-msgstr "Не удалось сгенерировать ключ: {e}"
-
-msgid "No key found: {e}"
-msgstr "Ключ не найден: {e}"
 
 msgid "Generate a Key"
 msgstr "Сгенерировать ключ"
@@ -7540,6 +7508,124 @@ msgstr "Введите одну и ту же парольную фразу дв�
 
 msgid "Generating the key…"
 msgstr "Генерация ключа…"
+
+msgid "Ask Again"
+msgstr "Спросить ещё раз"
+
+msgid "All keys"
+msgstr "Все ключи"
+
+msgid "Not trusted"
+msgstr "Не доверяю"
+
+msgid "Expired or revoked"
+msgstr "Срок действия истек или аннулирован"
+
+msgid "signs and encrypts"
+msgstr "подписывает и шифрует"
+
+msgid "signs only: no encryption subkey"
+msgstr "только подписывает: нет подключа шифрования"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "ещё {n} адрес"
+msgstr[1] "ещё {n} адреса"
+msgstr[2] "ещё {n} адресов"
+
+msgid "Export public key…"
+msgstr "Экспортировать открытый ключ…"
+
+msgid "Delete this key"
+msgstr "Удалить этот ключ"
+
+msgid "Trust…"
+msgstr "Доверять…"
+
+msgid "Remove this key"
+msgstr "Удалить этот ключ"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "Поиск ключей"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr "Найденные здесь ключи хранятся отдельно от вашей связки ключей."
+
+msgid "Look up recipients’ keys"
+msgstr "Искать ключи получателей"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr "Почтовый домен каждого получателя (WKD) узнает, что вы ему пишете."
+
+msgid "Also ask a keyserver"
+msgstr "Также запрашивать на сервере ключей"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "Сервер keys.openpgp.org узнает, кому вы пишете."
+
+msgid "Your keys"
+msgstr "Ваши ключи"
+
+msgid "Import…"
+msgstr "Импортировать…"
+
+msgid "Generate…"
+msgstr "Сгенерировать…"
+
+msgid "Other people’s keys"
+msgstr "Ключи других людей"
+
+msgid "Fetch by address…"
+msgstr "Получить по адресу…"
+
+msgid "Search by name, address or key ID"
+msgstr "Поиск по имени, адресу или идентификатору ключа"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "Непроверенные ключи, для которых вы шифруете"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "«Отправить в любом случае» отключило предупреждение для этих ключей."
+
+msgid "S/MIME"
+msgstr ""
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Ключей других людей пока нет."
+
+msgid "GnuPG {version} found."
+msgstr "GnuPG {version} найдена."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"GnuPG не найден. Установите пакет gnupg для чтения зашифрованной почты и "
+"проверки подписей."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "У вас пока нет собственного ключа. Сгенерируйте его для вашего адреса."
+
+msgid "Your key is ready."
+msgstr "Ваш ключ готов."
+
+msgid "Could not generate the key: {e}"
+msgstr "Не удалось сгенерировать ключ: {e}"
+
+msgid "No key found: {e}"
+msgstr "Ключ не найден: {e}"
 
 msgid "Import Key"
 msgstr "Импортировать ключ"
@@ -9363,7 +9449,7 @@ msgstr "Не удалось расшифровать черновик."
 
 #, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "отсутствует собственный ключ OpenPGP для {addr}; создайте его в разделе "
 "Параметры → OpenPGP"
@@ -9835,7 +9921,8 @@ msgstr "Добавить фильтр…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Применить все правила к почте, уже находящейся в папках «Входящие»"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "Ключи управляются в OpenPGP на боковой панели."
 
 msgid "Automatic uses the key whose address matches."
@@ -9868,11 +9955,9 @@ msgstr "Шифровать по умолчанию"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "Письма получателям с аналогичной настройкой будут шифроваться."
 
-msgid "S/MIME"
-msgstr ""
-
-msgid "Certificates are managed with gpgsm."
-msgstr ""
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "Ключи управляются в OpenPGP на боковой панели."
 
 #, fuzzy
 msgid "The Send menu turns it off for one message."
@@ -10930,6 +11015,21 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "Ваш ключ подписывает то, что вы отправляете, и открывает вам то, что "
+#~ "зашифровано. Поделитесь его публичной половиной с людьми, которые вам "
+#~ "пишут."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Ключи, с помощью которых вы шифруете и проверяете подписи. Проверьте "
+#~ "отпечаток пальца у его владельца, прежде чем доверять ему."
 
 #, fuzzy
 #~ msgid "{account}: {count} message"

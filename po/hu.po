@@ -2592,6 +2592,23 @@ msgstr "A mappa nincs a kiszolgálón"
 msgid "The file has no rows below its first."
 msgstr "A mappa nincs a kiszolgálón"
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Titkosítva"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "Nincs kijelölt üzenet"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2642,6 +2659,10 @@ msgstr "Megbízható"
 #, fuzzy
 msgid "Your own key"
 msgstr "Saját kulcsok"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "OpenPGP-kulcsok"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3978,8 +3999,8 @@ msgstr "Kulcs importálva"
 
 #, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "A kulcs most a kulcstartóján van. Miután ellenőrizte az ujjlenyomatát a "
 "tulajdonosával, tegye megbízhatóvá a Beállítások → OpenPGP alatt."
@@ -5761,7 +5782,7 @@ msgstr "Mentés PDF-ként…"
 #, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "Nincs saját OpenPGP-kulcsa ehhez: {addr}. Hozzon létre egyet a Beállítások → "
 "OpenPGP alatt, vagy válasszon kulcsot a fiók beállításaiban."
@@ -5769,7 +5790,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "Nincs OpenPGP-kulcs ehhez: {addr}. Kérje el a nyilvános kulcsukat, vagy "
 "kérje le a Beállítások → OpenPGP alatt."
@@ -5781,12 +5802,15 @@ msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "OpenPGP-kulcsok"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Küldés később"
@@ -7342,8 +7366,8 @@ msgstr "A kulcs hitelesítve."
 
 #, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Először hozz létre egy saját kulcsot (Beállítások, OpenPGP): egy kulcs "
 "megbízhatóságának elismerése azt jelenti, hogy aláírod a saját kulcsoddal."
@@ -7533,21 +7557,15 @@ msgstr "A mappa nincs a kiszolgálón"
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-#, fuzzy
-msgid "Ask Again"
-msgstr "Próbáld újra"
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
 
 #, fuzzy
-msgid "All keys"
-msgstr "Minden típus"
-
-#, fuzzy
-msgid "Not trusted"
-msgstr "Fordította"
-
-#, fuzzy
-msgid "Expired or revoked"
-msgstr "Aláírva, visszavont kulcs"
+msgid "created {date}"
+msgstr "lejár: {date}"
 
 msgid "expires {date}"
 msgstr "lejár: {date}"
@@ -7555,31 +7573,61 @@ msgstr "lejár: {date}"
 msgid "expired {date}"
 msgstr "lejárt: {date}"
 
-msgid "signs and encrypts"
-msgstr "aláír és titkosít"
+#, fuzzy
+msgid "Not valid"
+msgstr "Nincs telepítve"
 
-msgid "signs only: no encryption subkey"
-msgstr "csak aláír: nincs titkosítási alkulcs"
+#, fuzzy
+msgid "secret key available"
+msgstr "Nem érhető el a(z) {v1} mappa"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "még {n} cím"
-msgstr[1] "még {n} cím"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Nyilvános kulcs exportálása…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Kulcs törlése"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Megbízhatóvá tétel…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Kulcs eltávolítása"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Kiszolgáló adatai"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Aláírta: {signer}"
+
+msgid "gpgsm {version} found."
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Értesítési gombok"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 év"
@@ -7589,97 +7637,6 @@ msgstr "1 év"
 
 msgid "5 years"
 msgstr "5 év"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-#, fuzzy
-msgid "Finding keys"
-msgstr "Keresés az üzenetben"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr ""
-
-#, fuzzy
-msgid "Look up recipients’ keys"
-msgstr "Címzettek keresése ebben a címjegyzékben"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-
-msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Your keys"
-msgstr "Saját kulcsok"
-
-#, fuzzy
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"A saját kulcsod jelzi, mit küldesz, és feloldja a számodra titkosított "
-"üzeneteket. A nyilvános kulcsfeledet küldd el azoknak, akik titkosított "
-"üzeneteket szeretnének neked írni."
-
-msgid "Import…"
-msgstr "Importálás…"
-
-msgid "Generate…"
-msgstr "Létrehozás…"
-
-msgid "Other people’s keys"
-msgstr "Mások kulcsai"
-
-#, fuzzy
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Azok a kulcsok, amelyekkel titkosítasz és amelyekkel az aláírásokat "
-"ellenőrzöd. Egy kulcs akkor minősül megbízhatónak, ha már igazoltad; először "
-"ellenőrizd az ujjlenyomatát a tulajdonosával."
-
-msgid "Fetch by address…"
-msgstr "Lekérés cím alapján…"
-
-msgid "Search by name, address or key ID"
-msgstr ""
-
-msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "No keys from other people yet."
-msgstr "Még nincsenek másoktól származó kulcsok."
-
-msgid "GnuPG {version} found."
-msgstr ""
-
-#, fuzzy
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"A GnuPG nem található. A titkosított e-mailek olvasásához és az aláírások "
-"ellenőrzéséhez telepítse a gnupg csomagot; a Flatpak-verzió már tartalmazza."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "Még nincs saját kulcsa. Hozzon létre egyet a címéhez."
-
-msgid "Your key is ready."
-msgstr "A kulcsa elkészült."
-
-msgid "Could not generate the key: {e}"
-msgstr "A kulcs nem hozható létre: {e}"
-
-msgid "No key found: {e}"
-msgstr "Nem található kulcs: {e}"
 
 msgid "Generate a Key"
 msgstr "Kulcs létrehozása"
@@ -7713,6 +7670,130 @@ msgstr "Írja be kétszer ugyanazt a jelmondatot."
 
 msgid "Generating the key…"
 msgstr "Kulcs létrehozása…"
+
+#, fuzzy
+msgid "Ask Again"
+msgstr "Próbáld újra"
+
+#, fuzzy
+msgid "All keys"
+msgstr "Minden típus"
+
+#, fuzzy
+msgid "Not trusted"
+msgstr "Fordította"
+
+#, fuzzy
+msgid "Expired or revoked"
+msgstr "Aláírva, visszavont kulcs"
+
+msgid "signs and encrypts"
+msgstr "aláír és titkosít"
+
+msgid "signs only: no encryption subkey"
+msgstr "csak aláír: nincs titkosítási alkulcs"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "még {n} cím"
+msgstr[1] "még {n} cím"
+
+msgid "Export public key…"
+msgstr "Nyilvános kulcs exportálása…"
+
+msgid "Delete this key"
+msgstr "Kulcs törlése"
+
+msgid "Trust…"
+msgstr "Megbízhatóvá tétel…"
+
+msgid "Remove this key"
+msgstr "Kulcs eltávolítása"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+#, fuzzy
+msgid "Finding keys"
+msgstr "Keresés az üzenetben"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
+#, fuzzy
+msgid "Look up recipients’ keys"
+msgstr "Címzettek keresése ebben a címjegyzékben"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
+msgid "Your keys"
+msgstr "Saját kulcsok"
+
+msgid "Import…"
+msgstr "Importálás…"
+
+msgid "Generate…"
+msgstr "Létrehozás…"
+
+msgid "Other people’s keys"
+msgstr "Mások kulcsai"
+
+msgid "Fetch by address…"
+msgstr "Lekérés cím alapján…"
+
+msgid "Search by name, address or key ID"
+msgstr ""
+
+msgid "Unchecked keys you encrypt to"
+msgstr ""
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Még nincsenek másoktól származó kulcsok."
+
+msgid "GnuPG {version} found."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"A GnuPG nem található. A titkosított e-mailek olvasásához és az aláírások "
+"ellenőrzéséhez telepítse a gnupg csomagot; a Flatpak-verzió már tartalmazza."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "Még nincs saját kulcsa. Hozzon létre egyet a címéhez."
+
+msgid "Your key is ready."
+msgstr "A kulcsa elkészült."
+
+msgid "Could not generate the key: {e}"
+msgstr "A kulcs nem hozható létre: {e}"
+
+msgid "No key found: {e}"
+msgstr "Nem található kulcs: {e}"
 
 msgid "Import Key"
 msgstr "Kulcs importálása"
@@ -9577,7 +9658,7 @@ msgstr "A fájl nem megnyitható"
 
 #, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "nincs saját OpenPGP-kulcs ehhez: {addr}; hozzon létre egyet a Beállítások → "
 "OpenPGP alatt"
@@ -10043,7 +10124,7 @@ msgstr "Szűrő hozzáadása…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Futtasson minden szabályt a beérkező levelekben már meglévő leveleken"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr ""
 
 msgid "Automatic uses the key whose address matches."
@@ -10077,10 +10158,7 @@ msgstr "Beszélgetések kibontása alapértelmezés szerint"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr ""
 
-msgid "S/MIME"
-msgstr ""
-
-msgid "Certificates are managed with gpgsm."
+msgid "Certificates are listed under Encryption in the sidebar."
 msgstr ""
 
 #, fuzzy
@@ -11189,6 +11267,24 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "A saját kulcsod jelzi, mit küldesz, és feloldja a számodra titkosított "
+#~ "üzeneteket. A nyilvános kulcsfeledet küldd el azoknak, akik titkosított "
+#~ "üzeneteket szeretnének neked írni."
+
+#, fuzzy
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Azok a kulcsok, amelyekkel titkosítasz és amelyekkel az aláírásokat "
+#~ "ellenőrzöd. Egy kulcs akkor minősül megbízhatónak, ha már igazoltad; "
+#~ "először ellenőrizd az ujjlenyomatát a tulajdonosával."
 
 #, fuzzy
 #~ msgid "{account}: {count} message"

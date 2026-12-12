@@ -2315,6 +2315,23 @@ msgstr "ファイルは空です。"
 msgid "The file has no rows below its first."
 msgstr "ファイルに先頭行しかありません。"
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "暗号化"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "メッセージが選択されていません"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2363,6 +2380,10 @@ msgstr "信頼済み"
 
 msgid "Your own key"
 msgstr "自分の鍵"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "OpenPGP 鍵"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr "{uid}（{id}、Sequoia）"
@@ -3624,9 +3645,10 @@ msgstr "サーバーから削除…"
 msgid "Key imported"
 msgstr "鍵をインポートしました"
 
+#, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "鍵をキーリングに追加しました。所有者にフィンガープリントを確認したら、「設"
 "定」→「OpenPGP」でこの鍵を信頼するよう設定してください。"
@@ -5230,16 +5252,18 @@ msgstr "連絡先グループ"
 msgid "Choose a CSV File…"
 msgstr "CSV ファイルを選択…"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "{addr} 用の自分の OpenPGP 鍵がありません。「設定」→「OpenPGP」で鍵を生成する"
 "か、アカウント設定で鍵を選んでください。"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "{addr} の OpenPGP 鍵がありません。相手に公開鍵を送ってもらうか、「設定」→"
 "「OpenPGP」から鍵を取得してください。"
@@ -5247,11 +5271,12 @@ msgstr ""
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "未確認の鍵で暗号化して送信しますか？"
 
+#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "{addresses} の鍵が本人のものか確認できていません。第三者の鍵で暗号化すると、"
 "その第三者がメッセージを読むことができ、本来の受信者には読めません。鍵を確認"
@@ -5261,6 +5286,10 @@ msgstr ""
 
 msgid "OpenPGP Key"
 msgstr "OpenPGP 鍵"
+
+#, fuzzy
+msgid "In Sequoia’s key store"
+msgstr "Sequoia の鍵ストア内"
 
 msgid "Send later"
 msgstr "後で送信"
@@ -6652,9 +6681,10 @@ msgstr "その鍵はすでにキーリングにありません。"
 msgid "Key trusted."
 msgstr "この鍵を信頼するよう設定しました。"
 
+#, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "鍵を信頼するには、自分の鍵で相手の鍵に署名します。先に「設定」→「OpenPGP」で"
 "自分の鍵を生成してください。"
@@ -6828,17 +6858,15 @@ msgstr "フィンガープリントが一致しました。"
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr "フィンガープリントが一致しません。この鍵を信頼しないでください。"
 
-msgid "Ask Again"
-msgstr "もう一度確認する"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "すべての鍵"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "未信頼"
-
-msgid "Expired or revoked"
-msgstr "期限切れまたは失効"
+#, fuzzy
+msgid "created {date}"
+msgstr "日付: {date}"
 
 msgid "expires {date}"
 msgstr "有効期限：{date}"
@@ -6846,30 +6874,64 @@ msgstr "有効期限：{date}"
 msgid "expired {date}"
 msgstr "{date}に期限切れ"
 
-msgid "signs and encrypts"
-msgstr "署名と暗号化に対応"
+#, fuzzy
+msgid "Not valid"
+msgstr "未インストール"
 
-msgid "signs only: no encryption subkey"
-msgstr "署名のみ（暗号化用の副鍵なし）"
+#, fuzzy
+msgid "secret key available"
+msgstr "プレビューできません"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+#, fuzzy
+msgid "Sequoia’s key store"
 msgstr "Sequoia の鍵ストア内"
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "ほか{n}件のアドレス"
+#, fuzzy
+msgid "Sequoia’s certificate store"
+msgstr "Sequoia の鍵ストア内"
 
-msgid "Export public key…"
-msgstr "公開鍵をエクスポート…"
+msgid "GnuPG"
+msgstr "GnuPG"
 
-msgid "Delete this key"
-msgstr "この鍵を削除"
+msgid "Kept by"
+msgstr ""
 
-msgid "Trust…"
-msgstr "信頼する…"
+msgid "User IDs"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "この鍵を取り除く"
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "詳細"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "署名者は{signer}です"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "GnuPG {version} が見つかりました。"
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "通知のボタン"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2年"
@@ -6879,93 +6941,6 @@ msgstr "1年"
 
 msgid "5 years"
 msgstr "5年"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "鍵の検索"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr "ここで見つかった鍵は、キーリングとは別に保管されます。"
-
-msgid "Look up recipients’ keys"
-msgstr "受信者の鍵を検索"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-"メールを送ろうとしていることが、各受信者のドメインの鍵公開サービス（WKD）に伝"
-"わります。"
-
-msgid "Also ask a keyserver"
-msgstr "鍵サーバーにも問い合わせる"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "送信先のアドレスが keys.openpgp.org に伝わります。"
-
-msgid "Your keys"
-msgstr "自分の鍵"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"自分の鍵は、送信するメールへの署名と、自分宛てに暗号化されたメールの復号に使"
-"います。メールを送ってくれる相手に公開鍵を共有してください。"
-
-msgid "Import…"
-msgstr "インポート…"
-
-msgid "Generate…"
-msgstr "生成…"
-
-msgid "Other people’s keys"
-msgstr "ほかの人の鍵"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"相手へのメールの暗号化や、相手の署名の検証に使う鍵です。信頼する前に、所有者"
-"本人とフィンガープリントを照合してください。"
-
-msgid "Fetch by address…"
-msgstr "アドレスで取得…"
-
-msgid "Search by name, address or key ID"
-msgstr "名前、アドレス、鍵 ID で検索"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "暗号化に使用する未確認の鍵"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-"「そのまま送信」を選択したため、これらの鍵については警告を表示しません。"
-
-msgid "No keys from other people yet."
-msgstr "ほかの人の鍵はまだありません。"
-
-msgid "GnuPG {version} found."
-msgstr "GnuPG {version} が見つかりました。"
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"GnuPG が見つかりません。暗号化メールの閲覧や署名の検証には gnupg パッケージを"
-"インストールしてください。"
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "自分の鍵がまだありません。自分のアドレス用の鍵を生成してください。"
-
-msgid "Your key is ready."
-msgstr "鍵を使用できます。"
-
-msgid "Could not generate the key: {e}"
-msgstr "鍵を生成できませんでした：{e}"
-
-msgid "No key found: {e}"
-msgstr "鍵が見つかりませんでした：{e}"
 
 msgid "Generate a Key"
 msgstr "鍵を生成"
@@ -6997,6 +6972,125 @@ msgstr "同じパスフレーズを2回入力してください。"
 
 msgid "Generating the key…"
 msgstr "鍵を生成中…"
+
+msgid "Ask Again"
+msgstr "もう一度確認する"
+
+msgid "All keys"
+msgstr "すべての鍵"
+
+msgid "Not trusted"
+msgstr "未信頼"
+
+msgid "Expired or revoked"
+msgstr "期限切れまたは失効"
+
+msgid "signs and encrypts"
+msgstr "署名と暗号化に対応"
+
+msgid "signs only: no encryption subkey"
+msgstr "署名のみ（暗号化用の副鍵なし）"
+
+msgid "in Sequoia’s key store"
+msgstr "Sequoia の鍵ストア内"
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "ほか{n}件のアドレス"
+
+msgid "Export public key…"
+msgstr "公開鍵をエクスポート…"
+
+msgid "Delete this key"
+msgstr "この鍵を削除"
+
+msgid "Trust…"
+msgstr "信頼する…"
+
+msgid "Remove this key"
+msgstr "この鍵を取り除く"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "鍵の検索"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr "ここで見つかった鍵は、キーリングとは別に保管されます。"
+
+msgid "Look up recipients’ keys"
+msgstr "受信者の鍵を検索"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+"メールを送ろうとしていることが、各受信者のドメインの鍵公開サービス（WKD）に伝"
+"わります。"
+
+msgid "Also ask a keyserver"
+msgstr "鍵サーバーにも問い合わせる"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "送信先のアドレスが keys.openpgp.org に伝わります。"
+
+msgid "Your keys"
+msgstr "自分の鍵"
+
+msgid "Import…"
+msgstr "インポート…"
+
+msgid "Generate…"
+msgstr "生成…"
+
+msgid "Other people’s keys"
+msgstr "ほかの人の鍵"
+
+msgid "Fetch by address…"
+msgstr "アドレスで取得…"
+
+msgid "Search by name, address or key ID"
+msgstr "名前、アドレス、鍵 ID で検索"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "暗号化に使用する未確認の鍵"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+"「そのまま送信」を選択したため、これらの鍵については警告を表示しません。"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "ほかの人の鍵はまだありません。"
+
+msgid "GnuPG {version} found."
+msgstr "GnuPG {version} が見つかりました。"
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"GnuPG が見つかりません。暗号化メールの閲覧や署名の検証には gnupg パッケージを"
+"インストールしてください。"
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "自分の鍵がまだありません。自分のアドレス用の鍵を生成してください。"
+
+msgid "Your key is ready."
+msgstr "鍵を使用できます。"
+
+msgid "Could not generate the key: {e}"
+msgstr "鍵を生成できませんでした：{e}"
+
+msgid "No key found: {e}"
+msgstr "鍵が見つかりませんでした：{e}"
 
 msgid "Import Key"
 msgstr "鍵をインポート"
@@ -8723,8 +8817,9 @@ msgstr "この下書きは OpenPGP メッセージではありません。"
 msgid "The draft could not be decrypted."
 msgstr "下書きを復号できませんでした。"
 
+#, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "{addr} 用の自分の OpenPGP 鍵がありません。「設定 → OpenPGP」で作成してくださ"
 "い"
@@ -9172,7 +9267,8 @@ msgstr "フィルターを追加…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "すべての受信トレイで受信済みメールにすべてのフィルターを適用します"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "鍵はサイドバーの「OpenPGP」で管理します。"
 
 msgid "Automatic uses the key whose address matches."
@@ -9202,11 +9298,9 @@ msgstr "既定で暗号化する"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "同じく暗号化を希望する相手へのメールを暗号化します。"
 
-msgid "S/MIME"
-msgstr "S/MIME"
-
-msgid "Certificates are managed with gpgsm."
-msgstr "証明書は gpgsm で管理します。"
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "鍵はサイドバーの「OpenPGP」で管理します。"
 
 msgid "The Send menu turns it off for one message."
 msgstr "個別のメッセージでは「送信」メニューでオフにできます。"
@@ -10208,3 +10302,20 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "自分の鍵は、送信するメールへの署名と、自分宛てに暗号化されたメールの復号に"
+#~ "使います。メールを送ってくれる相手に公開鍵を共有してください。"
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "相手へのメールの暗号化や、相手の署名の検証に使う鍵です。信頼する前に、所有"
+#~ "者本人とフィンガープリントを照合してください。"
+
+#~ msgid "Certificates are managed with gpgsm."
+#~ msgstr "証明書は gpgsm で管理します。"

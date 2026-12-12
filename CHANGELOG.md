@@ -30,10 +30,32 @@
   certificate store that you linked with `sq pki link add`, or that a key
   you linked as an authority vouches for, is trusted in Hylki for the
   addresses `sq` authenticates, without a second check under Settings →
-  OpenPGP. The certifications are read with Sequoia's web of trust
+  Encryption. The certifications are read with Sequoia's web of trust
   (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
   link stops counting. A check made with Trust… in Hylki still stands by
   itself.
+- **New: key details** (#759, requested by andrzejczerniak). Clicking a key
+  under Settings → Encryption, one of your own or someone else's, shows
+  what `sq inspect --cert` prints: the fingerprint with a copy button, the
+  OpenPGP version, the trust and whether GnuPG or Sequoia keeps it, each
+  user ID with its trust, and the primary key and every subkey with its
+  algorithm, usage, dates, fingerprint and, for your own, whether its
+  secret half is at hand. gpg's keys are read from `--with-colons
+  --with-subkey-fingerprint`, Sequoia's from the certificate.
+- **New: the composer's key list says which key is which** (#759). With
+  more than one key for the From address, the list under Sign and Encrypt
+  shows each key's first user ID with its whole fingerprint under it, and
+  on hover its OpenPGP version, algorithms, whether Sequoia's key store
+  keeps it, and its other user IDs. Menu entries can carry a second line
+  for this (`MenuEntry::subtitle_markup`), shown as the subtitle on the
+  phone's sheet.
+- **New: Settings → Encryption** (#759). The OpenPGP page is now
+  Encryption. It lists every account first, each opening its editor at its
+  OpenPGP and S/MIME groups, and ends with an S/MIME group that says whether
+  gpgsm was found and lists the certificates it has a private key for
+  (`gpgsm --with-colons --list-secret-keys`): name and address, issuer,
+  fingerprint and expiry. The messages that pointed to Settings → OpenPGP
+  point here.
 - **Fix: Microsoft accounts asked to sign in again when nothing had
   expired** (#790, reported by CDrummond). An account added with Hylki's
   own Microsoft sign-in showed "Microsoft did not accept the saved

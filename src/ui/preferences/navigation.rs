@@ -49,7 +49,7 @@ pub(super) const SIDE_PAGES: &[(&str, &[SidePage])] = &[
             },
             SidePage {
                 id: "openpgp",
-                title: i18n_noop("OpenPGP"),
+                title: i18n_noop("Encryption"),
                 icon: "channel-secure-symbolic",
                 accounts: false,
             },
@@ -317,6 +317,11 @@ impl Preferences {
         self.ensure_calendar();
         if let Some(page) = self.pending_accounts_page.take() {
             let _ = accounts.send(crate::ui::accounts::AccountsInput::ShowPage(page));
+        }
+        if let Some(email) = self.pending_account_encryption.take() {
+            let _ = accounts.send(crate::ui::accounts::AccountsInput::EditAccountEncryption(
+                email,
+            ));
         }
         self.accounts_sender = Some(accounts);
         self.host_account_groups(&panel);

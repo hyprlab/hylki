@@ -287,3 +287,68 @@ fn a_key_sq_authenticates_is_trusted() {
     trust_key(&me, &fpr(&pal), None).expect("checked");
     assert!(trusted(&pal, "pal4@hylki.invalid"));
 }
+
+/// The details dialog and the composer's list say what a key in the stores
+/// is: its version, algorithms and keys, and that its secret half is at
+/// hand when it is the user's own.
+#[test]
+fn a_store_key_tells_what_it_is_made_of() {
+    if !available() {
+        eprintln!("gpg not installed; skipping");
+        return;
+    }
+    let root = Root::new("sq-details");
+    let me = root.keyring("me");
+    let mine = super::tests::v6_cert(&[ME]);
+    let pal = v4_cert(PAL);
+    sq_key(&me, &mine);
+    sq_cert(&me, &pal);
+
+    let own = list_keys(&me, true);
+    assert_eq!(own[0].version, 6);
+    assert!(
+        own[0].kind_label().starts_with("OpenPGP v6 · "),
+        "{}",
+        own[0].kind_label()
+    );
+    assert!(!own[0].algorithms.is_empty());
+
+    let d = crate::mail::pgp::key_details(&me, &fpr(&mine)).expect("details");
+    assert_eq!(d.version, 6);
+    assert!(d.sequoia && d.own);
+    assert_eq!(d.parts.len(), mine.keys().count());
+    assert_eq!(d.primary().unwrap().fingerprint, fpr(&mine));
+    assert!(d.primary().unwrap().usage.certify);
+    assert!(d.parts.iter().all(|p| p.secret), "{:?}", d.parts);
+    assert_eq!(d.user_ids[0].text, ME);
+    assert_eq!(d.user_ids[0].validity, KeyValidity::Ultimate);
+
+    let d = crate::mail::pgp::key_details(&me, &fpr(&pal)).expect("details");
+    assert_eq!(d.version, 4);
+    assert!(d.sequoia && !d.own);
+    assert!(d.parts.iter().all(|p| !p.secret));
+    assert_eq!(d.user_ids[0].validity, KeyValidity::Unknown);
+    assert!(d.parts.iter().any(|p| p.usage.encrypt));
+}
+
+/// A gpg key's details come from gpg: its subkeys and their secret halves.
+#[test]
+fn a_gpg_key_tells_what_it_is_made_of() {
+    if !available() {
+        eprintln!("gpg not installed; skipping");
+        return;
+    }
+    let root = Root::new("gpg-details");
+    let me = root.keyring("me");
+    let made = generate_key(&me, "Dee Tail", "dee@hylki.invalid", "1y", "").expect("a key");
+    let key = list_keys(&me, true).into_iter().next().expect("listed");
+    assert_eq!(key.fingerprint, made);
+    assert_eq!(key.version, 4);
+    assert!(!key.algorithms.is_empty(), "{key:?}");
+    let d = crate::mail::pgp::key_details(&me, &made).expect("details");
+    assert!(d.own && !d.sequoia);
+    assert!(d.parts.len() >= 2, "{d:?}");
+    assert!(d.parts.iter().any(|p| p.usage.encrypt));
+    assert!(d.parts.iter().all(|p| p.secret));
+    assert_eq!(d.user_ids[0].text, "Dee Tail <dee@hylki.invalid>");
+}

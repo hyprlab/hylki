@@ -355,7 +355,7 @@ fn reveal(w: &gtk::Widget) {
 }
 
 /// Scroll a row or group of a page to the top of the view.
-pub(super) fn scroll_to(w: &gtk::Widget) {
+pub(crate) fn scroll_to(w: &gtk::Widget) {
     if let Some(sw) = w
         .ancestor(gtk::ScrolledWindow::static_type())
         .and_downcast::<gtk::ScrolledWindow>()

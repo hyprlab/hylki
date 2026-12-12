@@ -27,6 +27,7 @@ use openpgp::serialize::SerializeInto;
 use openpgp::types::PublicKeyAlgorithm;
 
 mod decrypt;
+mod details;
 mod encrypt;
 mod gpg_keys;
 mod keystore;

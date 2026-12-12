@@ -2236,6 +2236,21 @@ msgstr ""
 msgid "The file has no rows below its first."
 msgstr ""
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+msgid "encrypts"
+msgstr ""
+
+msgid "authenticates"
+msgstr ""
+
+msgid "No usage set"
+msgstr ""
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2277,6 +2292,9 @@ msgid "Trusted"
 msgstr ""
 
 msgid "Your own key"
+msgstr ""
+
+msgid "OpenPGP v{version}"
 msgstr ""
 
 msgid "{uid} ({id}, Sequoia)"
@@ -3456,8 +3474,8 @@ msgid "Key imported"
 msgstr ""
 
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 
 msgid "Already in your keyring"
@@ -4968,12 +4986,12 @@ msgstr ""
 
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 
 msgid "Encrypt to Keys You Have Not Checked?"
@@ -4983,10 +5001,13 @@ msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 
 msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
 msgstr ""
 
 msgid "Send later"
@@ -6348,8 +6369,8 @@ msgid "Key trusted."
 msgstr ""
 
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 
 msgid "From:"
@@ -6513,16 +6534,13 @@ msgstr ""
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-msgid "Ask Again"
+msgid "Primary key"
 msgstr ""
 
-msgid "All keys"
+msgid "Subkey"
 msgstr ""
 
-msgid "Not trusted"
-msgstr ""
-
-msgid "Expired or revoked"
+msgid "created {date}"
 msgstr ""
 
 msgid "expires {date}"
@@ -6531,30 +6549,55 @@ msgstr ""
 msgid "expired {date}"
 msgstr ""
 
-msgid "signs and encrypts"
+msgid "Not valid"
 msgstr ""
 
-msgid "signs only: no encryption subkey"
+msgid "secret key available"
 msgstr ""
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Export public key…"
+msgid "Copy Fingerprint"
 msgstr ""
 
-msgid "Delete this key"
+msgid "Version"
 msgstr ""
 
-msgid "Trust…"
+msgid "Sequoia’s key store"
 msgstr ""
 
-msgid "Remove this key"
+msgid "Sequoia’s certificate store"
+msgstr ""
+
+msgid "GnuPG"
+msgstr ""
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+msgid "Key Details"
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "gpgsm {version} found."
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+msgid "No certificate of your own"
+msgstr ""
+
+msgid "Import one with gpgsm --import."
 msgstr ""
 
 msgid "2 years"
@@ -6564,84 +6607,6 @@ msgid "1 year"
 msgstr ""
 
 msgid "5 years"
-msgstr ""
-
-msgid "GnuPG"
-msgstr ""
-
-msgid "Finding keys"
-msgstr ""
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr ""
-
-msgid "Look up recipients’ keys"
-msgstr ""
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-
-msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Your keys"
-msgstr ""
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-
-msgid "Import…"
-msgstr ""
-
-msgid "Generate…"
-msgstr ""
-
-msgid "Other people’s keys"
-msgstr ""
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-
-msgid "Fetch by address…"
-msgstr ""
-
-msgid "Search by name, address or key ID"
-msgstr ""
-
-msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "No keys from other people yet."
-msgstr ""
-
-msgid "GnuPG {version} found."
-msgstr ""
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr ""
-
-msgid "Your key is ready."
-msgstr ""
-
-msgid "Could not generate the key: {e}"
-msgstr ""
-
-msgid "No key found: {e}"
 msgstr ""
 
 msgid "Generate a Key"
@@ -6671,6 +6636,121 @@ msgid "Type the same passphrase twice."
 msgstr ""
 
 msgid "Generating the key…"
+msgstr ""
+
+msgid "Ask Again"
+msgstr ""
+
+msgid "All keys"
+msgstr ""
+
+msgid "Not trusted"
+msgstr ""
+
+msgid "Expired or revoked"
+msgstr ""
+
+msgid "signs and encrypts"
+msgstr ""
+
+msgid "signs only: no encryption subkey"
+msgstr ""
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Export public key…"
+msgstr ""
+
+msgid "Delete this key"
+msgstr ""
+
+msgid "Trust…"
+msgstr ""
+
+msgid "Remove this key"
+msgstr ""
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr ""
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
+msgid "Look up recipients’ keys"
+msgstr ""
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
+msgid "Your keys"
+msgstr ""
+
+msgid "Import…"
+msgstr ""
+
+msgid "Generate…"
+msgstr ""
+
+msgid "Other people’s keys"
+msgstr ""
+
+msgid "Fetch by address…"
+msgstr ""
+
+msgid "Search by name, address or key ID"
+msgstr ""
+
+msgid "Unchecked keys you encrypt to"
+msgstr ""
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr ""
+
+msgid "GnuPG {version} found."
+msgstr ""
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr ""
+
+msgid "Your key is ready."
+msgstr ""
+
+msgid "Could not generate the key: {e}"
+msgstr ""
+
+msgid "No key found: {e}"
 msgstr ""
 
 msgid "Import Key"
@@ -8322,7 +8402,7 @@ msgid "The draft could not be decrypted."
 msgstr ""
 
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 
 msgid ""
@@ -8732,7 +8812,7 @@ msgstr ""
 msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr ""
 
 msgid "Automatic uses the key whose address matches."
@@ -8762,10 +8842,7 @@ msgstr ""
 msgid "Mail to people who ask for the same is encrypted."
 msgstr ""
 
-msgid "S/MIME"
-msgstr ""
-
-msgid "Certificates are managed with gpgsm."
+msgid "Certificates are listed under Encryption in the sidebar."
 msgstr ""
 
 msgid "The Send menu turns it off for one message."

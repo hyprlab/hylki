@@ -2522,6 +2522,23 @@ msgstr "El fitxer no és un fitxer de text"
 msgid "The file has no rows below its first."
 msgstr "El fitxer no és un fitxer de text"
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Xifrat"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "No s'ha seleccionat cap missatge"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2568,6 +2585,10 @@ msgstr "De confiança"
 
 msgid "Your own key"
 msgstr "La teva pròpia clau"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "Claus OpenPGP"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3884,8 +3905,8 @@ msgstr "Clau importada"
 
 #, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "Ara la clau és al teu anell de claus. Confia-hi a Paràmetres, OpenPGP, un "
 "cop hagis comprovat la seva empremta amb el seu propietari."
@@ -5634,7 +5655,7 @@ msgstr "Desa com a fitxer…"
 #, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "No hi ha cap clau OpenPGP pròpia per a {addr}. Genera'n una a Paràmetres, "
 "OpenPGP, o tria una clau als paràmetres del compte."
@@ -5642,7 +5663,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "No hi ha cap clau OpenPGP per a {addr}. Demana'ls la seva clau pública, o "
 "obtén-la a Paràmetres, OpenPGP."
@@ -5654,12 +5675,15 @@ msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "Claus OpenPGP"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Envia més tard"
@@ -7195,8 +7219,8 @@ msgstr "Clau de confiança."
 
 #, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Genera primer una clau pròpia (Paràmetres, OpenPGP): confiar en una clau vol "
 "dir signar-la amb la teva."
@@ -7380,21 +7404,15 @@ msgstr "El fitxer no és un fitxer de text"
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-#, fuzzy
-msgid "Ask Again"
-msgstr "Torna-ho a provar"
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
 
 #, fuzzy
-msgid "All keys"
-msgstr "Tots els tipus"
-
-#, fuzzy
-msgid "Not trusted"
-msgstr "Encara no és de confiança"
-
-#, fuzzy
-msgid "Expired or revoked"
-msgstr "Signat, clau revocada"
+msgid "created {date}"
+msgstr "caduca el {date}"
 
 msgid "expires {date}"
 msgstr "caduca el {date}"
@@ -7402,31 +7420,62 @@ msgstr "caduca el {date}"
 msgid "expired {date}"
 msgstr "ha caducat el {date}"
 
-msgid "signs and encrypts"
-msgstr "signa i xifra"
+#, fuzzy
+msgid "Not valid"
+msgstr "No instal·lat"
 
-msgid "signs only: no encryption subkey"
-msgstr "només signa: sense subclau de xifratge"
+#, fuzzy
+msgid "secret key available"
+msgstr "No hi ha cap carpeta {v1} disponible"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "{n} adreça més"
-msgstr[1] "{n} adreces més"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Exporta la clau pública…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Suprimeix aquesta clau"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Confia-hi…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Elimina aquesta clau"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Detalls"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Signat per {signer}"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "S'ha trobat el GnuPG {version}."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Botons de notificació"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 anys"
@@ -7436,92 +7485,6 @@ msgstr "1 any"
 
 msgid "5 years"
 msgstr "5 anys"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-#, fuzzy
-msgid "Finding keys"
-msgstr "Cerca al missatge"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr ""
-
-#, fuzzy
-msgid "Look up recipients’ keys"
-msgstr "Mostra els destinataris"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-
-msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Your keys"
-msgstr "Les teves claus"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"La teva clau signa el que envies i obre el que s'xifra per a tu. Comparteix "
-"la seva meitat pública amb les persones que t'escriuen."
-
-msgid "Import…"
-msgstr "Importa…"
-
-msgid "Generate…"
-msgstr "Genera…"
-
-msgid "Other people’s keys"
-msgstr "Les claus d'altres persones"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Les claus amb què xifres i comproves signatures. Comprova l'empremta amb el "
-"seu propietari abans de confiar-hi."
-
-msgid "Fetch by address…"
-msgstr "Obtén per adreça…"
-
-msgid "Search by name, address or key ID"
-msgstr ""
-
-msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "No keys from other people yet."
-msgstr "Encara no hi ha claus d'altres persones."
-
-msgid "GnuPG {version} found."
-msgstr "S'ha trobat el GnuPG {version}."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"No s'ha trobat el GnuPG. Instal·la el paquet gnupg per llegir correu xifrat "
-"i comprovar signatures."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "Encara no tens cap clau pròpia. Genera'n una per a la teva adreça."
-
-msgid "Your key is ready."
-msgstr "La teva clau està a punt."
-
-msgid "Could not generate the key: {e}"
-msgstr "No s'ha pogut generar la clau: {e}"
-
-msgid "No key found: {e}"
-msgstr "No s'ha trobat cap clau: {e}"
 
 msgid "Generate a Key"
 msgstr "Genera una clau"
@@ -7553,6 +7516,129 @@ msgstr "Escriu la mateixa contrasenya dues vegades."
 
 msgid "Generating the key…"
 msgstr "S'està generant la clau…"
+
+#, fuzzy
+msgid "Ask Again"
+msgstr "Torna-ho a provar"
+
+#, fuzzy
+msgid "All keys"
+msgstr "Tots els tipus"
+
+#, fuzzy
+msgid "Not trusted"
+msgstr "Encara no és de confiança"
+
+#, fuzzy
+msgid "Expired or revoked"
+msgstr "Signat, clau revocada"
+
+msgid "signs and encrypts"
+msgstr "signa i xifra"
+
+msgid "signs only: no encryption subkey"
+msgstr "només signa: sense subclau de xifratge"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "{n} adreça més"
+msgstr[1] "{n} adreces més"
+
+msgid "Export public key…"
+msgstr "Exporta la clau pública…"
+
+msgid "Delete this key"
+msgstr "Suprimeix aquesta clau"
+
+msgid "Trust…"
+msgstr "Confia-hi…"
+
+msgid "Remove this key"
+msgstr "Elimina aquesta clau"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+#, fuzzy
+msgid "Finding keys"
+msgstr "Cerca al missatge"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
+#, fuzzy
+msgid "Look up recipients’ keys"
+msgstr "Mostra els destinataris"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
+msgid "Your keys"
+msgstr "Les teves claus"
+
+msgid "Import…"
+msgstr "Importa…"
+
+msgid "Generate…"
+msgstr "Genera…"
+
+msgid "Other people’s keys"
+msgstr "Les claus d'altres persones"
+
+msgid "Fetch by address…"
+msgstr "Obtén per adreça…"
+
+msgid "Search by name, address or key ID"
+msgstr ""
+
+msgid "Unchecked keys you encrypt to"
+msgstr ""
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Encara no hi ha claus d'altres persones."
+
+msgid "GnuPG {version} found."
+msgstr "S'ha trobat el GnuPG {version}."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"No s'ha trobat el GnuPG. Instal·la el paquet gnupg per llegir correu xifrat "
+"i comprovar signatures."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "Encara no tens cap clau pròpia. Genera'n una per a la teva adreça."
+
+msgid "Your key is ready."
+msgstr "La teva clau està a punt."
+
+msgid "Could not generate the key: {e}"
+msgstr "No s'ha pogut generar la clau: {e}"
+
+msgid "No key found: {e}"
+msgstr "No s'ha trobat cap clau: {e}"
 
 msgid "Import Key"
 msgstr "Importa una clau"
@@ -9386,7 +9472,7 @@ msgstr "No s'ha pogut obrir el fitxer"
 
 #, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "no tens cap clau OpenPGP pròpia per a {addr}; genera'n una a Paràmetres, "
 "OpenPGP"
@@ -9852,7 +9938,8 @@ msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 "Executa totes les regles sobre el correu que ja hi ha a les bústies d'entrada"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "Les claus es gestionen a OpenPGP, a la barra lateral."
 
 msgid "Automatic uses the key whose address matches."
@@ -9886,11 +9973,9 @@ msgstr "Expandeix les converses per defecte"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr ""
 
-msgid "S/MIME"
-msgstr ""
-
-msgid "Certificates are managed with gpgsm."
-msgstr ""
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "Les claus es gestionen a OpenPGP, a la barra lateral."
 
 #, fuzzy
 msgid "The Send menu turns it off for one message."
@@ -10956,6 +11041,20 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "La teva clau signa el que envies i obre el que s'xifra per a tu. "
+#~ "Comparteix la seva meitat pública amb les persones que t'escriuen."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Les claus amb què xifres i comproves signatures. Comprova l'empremta amb "
+#~ "el seu propietari abans de confiar-hi."
 
 #, fuzzy
 #~ msgid "{account}: {count} message"

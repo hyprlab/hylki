@@ -100,7 +100,7 @@ pub(crate) enum KeyValidity {
 }
 
 impl KeyValidity {
-    fn from_colon(c: &str) -> KeyValidity {
+    pub(super) fn from_colon(c: &str) -> KeyValidity {
         match c.chars().next() {
             Some('r') => KeyValidity::Revoked,
             Some('e') => KeyValidity::Expired,
@@ -159,6 +159,11 @@ pub(crate) struct KeyInfo {
     pub(crate) expires: Option<i64>,
     pub(crate) validity: KeyValidity,
     pub(super) disabled: bool,
+    /// The OpenPGP version: 4, or 6 (RFC 9580), 5 for gpg's LibrePGP keys.
+    pub(crate) version: u8,
+    /// The algorithms of the primary key and of the subkeys still in use,
+    /// each once, the primary's first ("Ed25519", "X25519").
+    pub(crate) algorithms: Vec<String>,
 }
 
 impl KeyInfo {
@@ -177,6 +182,7 @@ impl KeyInfo {
         created: i64,
         expires: Option<i64>,
         validity: KeyValidity,
+        (version, algorithms): (u8, Vec<String>),
     ) -> KeyInfo {
         KeyInfo {
             fingerprint,
@@ -192,6 +198,32 @@ impl KeyInfo {
             expires,
             validity,
             disabled: false,
+            version,
+            algorithms,
+        }
+    }
+
+    /// How far one of its user ids is trusted, for the details dialog.
+    pub(super) fn uid_validity(&self, uid: &str) -> KeyValidity {
+        match self.validity {
+            KeyValidity::Revoked | KeyValidity::Expired => self.validity,
+            KeyValidity::Ultimate => KeyValidity::Ultimate,
+            _ if self.vouched_uids.iter().any(|u| u == uid) => KeyValidity::Full,
+            _ => KeyValidity::Unknown,
+        }
+    }
+
+    /// "OpenPGP v6 · Ed25519, X25519": what a key is, where the user picks
+    /// between keys for one address (#759).
+    pub(crate) fn kind_label(&self) -> String {
+        let version = crate::i18n::i18n_f(
+            "OpenPGP v{version}",
+            &[("version", &self.version.to_string())],
+        );
+        if self.algorithms.is_empty() {
+            version
+        } else {
+            format!("{version} · {}", self.algorithms.join(", "))
         }
     }
 
@@ -360,12 +392,22 @@ pub(super) fn parse_colons(text: &str, secret: bool) -> Vec<KeyInfo> {
                         .filter(|e: &i64| *e > 0),
                     validity: KeyValidity::from_colon(f.get(1).copied().unwrap_or("")),
                     disabled: caps.contains('D'),
+                    version: 4,
+                    algorithms: vec![super::details::gpg_algorithm(
+                        f.get(3).copied().unwrap_or(""),
+                        f.get(2).copied().unwrap_or(""),
+                        f.get(16).copied().unwrap_or(""),
+                    )]
+                    .into_iter()
+                    .filter(|a| !a.is_empty())
+                    .collect(),
                 });
                 expect_fpr = true;
             }
             Some("fpr") if expect_fpr => {
                 if let Some(k) = keys.last_mut() {
                     k.fingerprint = f.get(9).copied().unwrap_or("").to_string();
+                    k.version = super::details::gpg_version(&k.fingerprint);
                 }
                 expect_fpr = false;
             }
@@ -392,6 +434,14 @@ pub(super) fn parse_colons(text: &str, secret: bool) -> Vec<KeyInfo> {
                     if !expired {
                         k.can_encrypt |= caps.contains('e');
                         k.can_sign |= caps.contains('s');
+                        let algo = super::details::gpg_algorithm(
+                            f.get(3).copied().unwrap_or(""),
+                            f.get(2).copied().unwrap_or(""),
+                            f.get(16).copied().unwrap_or(""),
+                        );
+                        if !algo.is_empty() && !k.algorithms.contains(&algo) {
+                            k.algorithms.push(algo);
+                        }
                     }
                 }
                 expect_fpr = false;

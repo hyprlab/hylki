@@ -2510,6 +2510,23 @@ msgstr "Το αρχείο είναι κενό."
 msgid "The file has no rows below its first."
 msgstr "Το αρχείο δεν περιέχει γραμμές μετά την πρώτη."
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Κρυπτογραφημένο"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "Δεν έχει επιλεγεί μήνυμα"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2559,6 +2576,10 @@ msgstr "Έμπιστο"
 
 msgid "Your own key"
 msgstr "Το δικό σας κλειδί"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "Κλειδιά OpenPGP"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3871,8 +3892,8 @@ msgstr "Το κλειδί εισήχθη"
 
 #, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "Το κλειδί βρίσκεται πλέον στην κλειδοθήκη σας. Αφού επαληθεύσετε το "
 "αποτύπωμά του με τον κάτοχό του, ορίστε το ως έμπιστο στις Ρυθμίσεις, στην "
@@ -5631,7 +5652,7 @@ msgstr "Επιλογή αρχείου CSV…"
 #, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "Δεν υπάρχει δικό σας κλειδί OpenPGP για τη διεύθυνση {addr}. Δημιουργήστε "
 "ένα στις Ρυθμίσεις, OpenPGP ή επιλέξτε κλειδί στις ρυθμίσεις του λογαριασμού."
@@ -5639,7 +5660,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "Δεν υπάρχει κλειδί OpenPGP για τη διεύθυνση {addr}. Ζητήστε το δημόσιο "
 "κλειδί ή ανακτήστε το στις Ρυθμίσεις, OpenPGP."
@@ -5651,12 +5672,15 @@ msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "Κλειδιά OpenPGP"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Αποστολή αργότερα"
@@ -7189,8 +7213,8 @@ msgstr "Το κλειδί ορίστηκε ως έμπιστο."
 
 #, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Δημιουργήστε πρώτα δικό σας κλειδί (Ρυθμίσεις, OpenPGP): η εμπιστοσύνη ενός "
 "κλειδιού σημαίνει ότι το υπογράφετε με το δικό σας."
@@ -7374,18 +7398,15 @@ msgstr "Το αρχείο είναι κενό."
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
+
 #, fuzzy
-msgid "Ask Again"
-msgstr "Δοκιμή ξανά"
-
-msgid "All keys"
-msgstr "Όλα τα κλειδιά"
-
-msgid "Not trusted"
-msgstr "Μη έμπιστο"
-
-msgid "Expired or revoked"
-msgstr "Έχει λήξει ή ανακληθεί"
+msgid "created {date}"
+msgstr "Ημερομηνία: {date}"
 
 msgid "expires {date}"
 msgstr "λήγει στις {date}"
@@ -7393,31 +7414,62 @@ msgstr "λήγει στις {date}"
 msgid "expired {date}"
 msgstr "έληξε στις {date}"
 
-msgid "signs and encrypts"
-msgstr "υπογράφει και κρυπτογραφεί"
+#, fuzzy
+msgid "Not valid"
+msgstr "Δεν είναι εγκατεστημένο"
 
-msgid "signs only: no encryption subkey"
-msgstr "μόνο υπογραφή: χωρίς δευτερεύον κλειδί κρυπτογράφησης"
+#, fuzzy
+msgid "secret key available"
+msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "{n} ακόμη διεύθυνση"
-msgstr[1] "{n} ακόμη διευθύνσεις"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Εξαγωγή δημόσιου κλειδιού…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Διαγραφή αυτού του κλειδιού"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Ορισμός ως έμπιστου…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Αφαίρεση αυτού του κλειδιού"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Λεπτομέρειες"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Υπογεγραμμένο από {signer}"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "Βρέθηκε το GnuPG {version}."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Κουμπιά ειδοποιήσεων"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 έτη"
@@ -7427,93 +7479,6 @@ msgstr "1 έτος"
 
 msgid "5 years"
 msgstr "5 έτη"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-#, fuzzy
-msgid "Finding keys"
-msgstr "Εύρεση στο μήνυμα"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr ""
-
-#, fuzzy
-msgid "Look up recipients’ keys"
-msgstr "Αναζήτηση παραληπτών σε αυτόν τον κατάλογο"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-
-msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Your keys"
-msgstr "Τα κλειδιά σας"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"Το κλειδί σας υπογράφει όσα στέλνετε και ανοίγει όσα είναι κρυπτογραφημένα "
-"για εσάς. Μοιραστείτε το δημόσιο μέρος του με όσους σας γράφουν."
-
-msgid "Import…"
-msgstr "Εισαγωγή…"
-
-msgid "Generate…"
-msgstr "Δημιουργία…"
-
-msgid "Other people’s keys"
-msgstr "Κλειδιά άλλων ατόμων"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Κλειδιά για κρυπτογράφηση και επαλήθευση υπογραφών. Ελέγξτε το αποτύπωμα με "
-"τον κάτοχό τους πριν τα εμπιστευτείτε."
-
-msgid "Fetch by address…"
-msgstr "Ανάκτηση κατά διεύθυνση…"
-
-msgid "Search by name, address or key ID"
-msgstr "Αναζήτηση κατά όνομα, διεύθυνση ή αναγνωριστικό κλειδιού"
-
-msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "No keys from other people yet."
-msgstr "Δεν υπάρχουν ακόμη κλειδιά άλλων ατόμων."
-
-msgid "GnuPG {version} found."
-msgstr "Βρέθηκε το GnuPG {version}."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"Δεν βρέθηκε το GnuPG. Εγκαταστήστε το πακέτο gnupg για ανάγνωση "
-"κρυπτογραφημένης αλληλογραφίας και έλεγχο υπογραφών."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr ""
-"Δεν έχετε ακόμη δικό σας κλειδί. Δημιουργήστε ένα για τη διεύθυνσή σας."
-
-msgid "Your key is ready."
-msgstr "Το κλειδί σας είναι έτοιμο."
-
-msgid "Could not generate the key: {e}"
-msgstr "Δεν ήταν δυνατή η δημιουργία του κλειδιού: {e}"
-
-msgid "No key found: {e}"
-msgstr "Δεν βρέθηκε κλειδί: {e}"
 
 msgid "Generate a Key"
 msgstr "Δημιουργία κλειδιού"
@@ -7545,6 +7510,127 @@ msgstr "Πληκτρολογήστε την ίδια φράση πρόσβαση
 
 msgid "Generating the key…"
 msgstr "Δημιουργία κλειδιού…"
+
+#, fuzzy
+msgid "Ask Again"
+msgstr "Δοκιμή ξανά"
+
+msgid "All keys"
+msgstr "Όλα τα κλειδιά"
+
+msgid "Not trusted"
+msgstr "Μη έμπιστο"
+
+msgid "Expired or revoked"
+msgstr "Έχει λήξει ή ανακληθεί"
+
+msgid "signs and encrypts"
+msgstr "υπογράφει και κρυπτογραφεί"
+
+msgid "signs only: no encryption subkey"
+msgstr "μόνο υπογραφή: χωρίς δευτερεύον κλειδί κρυπτογράφησης"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "{n} ακόμη διεύθυνση"
+msgstr[1] "{n} ακόμη διευθύνσεις"
+
+msgid "Export public key…"
+msgstr "Εξαγωγή δημόσιου κλειδιού…"
+
+msgid "Delete this key"
+msgstr "Διαγραφή αυτού του κλειδιού"
+
+msgid "Trust…"
+msgstr "Ορισμός ως έμπιστου…"
+
+msgid "Remove this key"
+msgstr "Αφαίρεση αυτού του κλειδιού"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+#, fuzzy
+msgid "Finding keys"
+msgstr "Εύρεση στο μήνυμα"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
+#, fuzzy
+msgid "Look up recipients’ keys"
+msgstr "Αναζήτηση παραληπτών σε αυτόν τον κατάλογο"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
+msgid "Your keys"
+msgstr "Τα κλειδιά σας"
+
+msgid "Import…"
+msgstr "Εισαγωγή…"
+
+msgid "Generate…"
+msgstr "Δημιουργία…"
+
+msgid "Other people’s keys"
+msgstr "Κλειδιά άλλων ατόμων"
+
+msgid "Fetch by address…"
+msgstr "Ανάκτηση κατά διεύθυνση…"
+
+msgid "Search by name, address or key ID"
+msgstr "Αναζήτηση κατά όνομα, διεύθυνση ή αναγνωριστικό κλειδιού"
+
+msgid "Unchecked keys you encrypt to"
+msgstr ""
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Δεν υπάρχουν ακόμη κλειδιά άλλων ατόμων."
+
+msgid "GnuPG {version} found."
+msgstr "Βρέθηκε το GnuPG {version}."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"Δεν βρέθηκε το GnuPG. Εγκαταστήστε το πακέτο gnupg για ανάγνωση "
+"κρυπτογραφημένης αλληλογραφίας και έλεγχο υπογραφών."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr ""
+"Δεν έχετε ακόμη δικό σας κλειδί. Δημιουργήστε ένα για τη διεύθυνσή σας."
+
+msgid "Your key is ready."
+msgstr "Το κλειδί σας είναι έτοιμο."
+
+msgid "Could not generate the key: {e}"
+msgstr "Δεν ήταν δυνατή η δημιουργία του κλειδιού: {e}"
+
+msgid "No key found: {e}"
+msgstr "Δεν βρέθηκε κλειδί: {e}"
 
 msgid "Import Key"
 msgstr "Εισαγωγή κλειδιού"
@@ -9381,7 +9467,7 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
 #, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "δεν υπάρχει δικό σας κλειδί OpenPGP για τη διεύθυνση {addr}· δημιουργήστε "
 "ένα στις Ρυθμίσεις, OpenPGP"
@@ -9851,7 +9937,8 @@ msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 "Εφαρμογή κάθε κανόνα στην αλληλογραφία που βρίσκεται ήδη στα εισερχόμενά σας"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr ""
 "Η διαχείριση των κλειδιών γίνεται στην ενότητα OpenPGP της πλευρικής στήλης."
 
@@ -9887,11 +9974,10 @@ msgstr "Ανάπτυξη συζητήσεων από προεπιλογή"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr ""
 
-msgid "S/MIME"
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
 msgstr ""
-
-msgid "Certificates are managed with gpgsm."
-msgstr ""
+"Η διαχείριση των κλειδιών γίνεται στην ενότητα OpenPGP της πλευρικής στήλης."
 
 #, fuzzy
 msgid "The Send menu turns it off for one message."
@@ -10979,6 +11065,21 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "Το κλειδί σας υπογράφει όσα στέλνετε και ανοίγει όσα είναι "
+#~ "κρυπτογραφημένα για εσάς. Μοιραστείτε το δημόσιο μέρος του με όσους σας "
+#~ "γράφουν."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Κλειδιά για κρυπτογράφηση και επαλήθευση υπογραφών. Ελέγξτε το αποτύπωμα "
+#~ "με τον κάτοχό τους πριν τα εμπιστευτείτε."
 
 #, fuzzy
 #~ msgid "{account}: {count} message"

@@ -2397,6 +2397,23 @@ msgstr "Filen er tom."
 msgid "The file has no rows below its first."
 msgstr "Filen indeholder kun den første række."
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Krypter"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "Ingen meddelelse valgt"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2444,6 +2461,10 @@ msgstr "Betroet"
 
 msgid "Your own key"
 msgstr "Din egen nøgle"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "OpenPGP-nøgler"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3693,9 +3714,10 @@ msgstr "Slet fra server…"
 msgid "Key imported"
 msgstr "Nøgle importeret"
 
+#, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "Nøglen ligger nu i din nøglering. Markér den som betroet under Indstillinger "
 "→ OpenPGP, når du har kontrolleret dens fingeraftryk med ejeren."
@@ -5322,16 +5344,18 @@ msgstr "Kontaktgrupper"
 msgid "Choose a CSV File…"
 msgstr "Vælg en CSV-fil…"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "Du har ingen egen OpenPGP-nøgle til {addr}. Generér en under Indstillinger → "
 "OpenPGP, eller vælg en nøgle i kontoindstillingerne."
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "Der findes ingen OpenPGP-nøgle til {addr}. Bed modtageren om den offentlige "
 "nøgle, eller hent den under Indstillinger → OpenPGP."
@@ -5339,11 +5363,12 @@ msgstr ""
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "Krypter med nøgler, du ikke har kontrolleret?"
 
+#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "Det er ikke bekræftet, at nøglerne til {addresses} tilhører modtagerne. Hvis "
 "en nøgle tilhører en anden, kan denne person læse meddelelsen, mens "
@@ -5355,6 +5380,9 @@ msgstr ""
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "OpenPGP-nøgler"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Send senere"
@@ -6789,9 +6817,10 @@ msgstr "Nøglen findes ikke længere i din nøglering."
 msgid "Key trusted."
 msgstr "Nøgle betroet."
 
+#, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Generér først din egen nøgle (Indstillinger → OpenPGP): At markere en nøgle "
 "som betroet betyder, at du signerer den med din egen."
@@ -6966,17 +6995,15 @@ msgstr "Filen er tom."
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-msgid "Ask Again"
-msgstr "Spørg igen"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "Alle nøgler"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "Ikke betroet"
-
-msgid "Expired or revoked"
-msgstr "Udløbet eller tilbagekaldt"
+#, fuzzy
+msgid "created {date}"
+msgstr "Dato: {date}"
 
 msgid "expires {date}"
 msgstr "udløber {date}"
@@ -6984,31 +7011,62 @@ msgstr "udløber {date}"
 msgid "expired {date}"
 msgstr "udløb {date}"
 
-msgid "signs and encrypts"
-msgstr "signerer og krypterer"
+#, fuzzy
+msgid "Not valid"
+msgstr "Ikke installeret"
 
-msgid "signs only: no encryption subkey"
-msgstr "kun signering: ingen krypteringsundernøgle"
+#, fuzzy
+msgid "secret key available"
+msgstr "Ingen forhåndsvisning tilgængelig"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "{n} adresse mere"
-msgstr[1] "{n} adresser mere"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Eksportér offentlig nøgle…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Slet denne nøgle"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Betro…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Fjern denne nøgle"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Detaljer"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Signeret af {signer}"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "GnuPG {version} fundet."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Notifikationsknapper"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 år"
@@ -7018,91 +7076,6 @@ msgstr "1 år"
 
 msgid "5 years"
 msgstr "5 år"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "Finder nøgler"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr "Nøgler fundet her opbevares adskilt fra din nøglering."
-
-msgid "Look up recipients’ keys"
-msgstr "Slå modtagernes nøgler op"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-"Hver modtagers domæne (WKD) får kendskab til, at du skriver til modtageren."
-
-msgid "Also ask a keyserver"
-msgstr "Spørg også en nøgleserver"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "keys.openpgp.org får oplysninger om, hvem du skriver til."
-
-msgid "Your keys"
-msgstr "Dine nøgler"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"Din nøgle signerer det, du sender, og åbner det, der er krypteret til dig. "
-"Del den offentlige del med personer, der skriver til dig."
-
-msgid "Import…"
-msgstr "Importér…"
-
-msgid "Generate…"
-msgstr "Generér…"
-
-msgid "Other people’s keys"
-msgstr "Andres nøgler"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Nøgler, du krypterer til og kontrollerer signaturer med. Kontrollér en "
-"nøgles fingeraftryk med ejeren, inden du markerer den som betroet."
-
-msgid "Fetch by address…"
-msgstr "Hent efter adresse…"
-
-msgid "Search by name, address or key ID"
-msgstr "Søg efter navn, adresse eller nøgle-id"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "Ikke-kontrollerede nøgler, du krypterer med"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr "Send alligevel har deaktiveret advarslen for disse nøgler."
-
-msgid "No keys from other people yet."
-msgstr "Ingen nøgler fra andre endnu."
-
-msgid "GnuPG {version} found."
-msgstr "GnuPG {version} fundet."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"GnuPG blev ikke fundet. Installér pakken gnupg for at læse krypteret mail og "
-"kontrollere signaturer."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "Du har endnu ingen egen nøgle. Generér en til din adresse."
-
-msgid "Your key is ready."
-msgstr "Din nøgle er klar."
-
-msgid "Could not generate the key: {e}"
-msgstr "Kunne ikke generere nøglen: {e}"
-
-msgid "No key found: {e}"
-msgstr "Ingen nøgle fundet: {e}"
 
 msgid "Generate a Key"
 msgstr "Generér en nøgle"
@@ -7134,6 +7107,124 @@ msgstr "Indtast samme adgangssætning to gange."
 
 msgid "Generating the key…"
 msgstr "Genererer nøglen…"
+
+msgid "Ask Again"
+msgstr "Spørg igen"
+
+msgid "All keys"
+msgstr "Alle nøgler"
+
+msgid "Not trusted"
+msgstr "Ikke betroet"
+
+msgid "Expired or revoked"
+msgstr "Udløbet eller tilbagekaldt"
+
+msgid "signs and encrypts"
+msgstr "signerer og krypterer"
+
+msgid "signs only: no encryption subkey"
+msgstr "kun signering: ingen krypteringsundernøgle"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "{n} adresse mere"
+msgstr[1] "{n} adresser mere"
+
+msgid "Export public key…"
+msgstr "Eksportér offentlig nøgle…"
+
+msgid "Delete this key"
+msgstr "Slet denne nøgle"
+
+msgid "Trust…"
+msgstr "Betro…"
+
+msgid "Remove this key"
+msgstr "Fjern denne nøgle"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "Finder nøgler"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr "Nøgler fundet her opbevares adskilt fra din nøglering."
+
+msgid "Look up recipients’ keys"
+msgstr "Slå modtagernes nøgler op"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+"Hver modtagers domæne (WKD) får kendskab til, at du skriver til modtageren."
+
+msgid "Also ask a keyserver"
+msgstr "Spørg også en nøgleserver"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "keys.openpgp.org får oplysninger om, hvem du skriver til."
+
+msgid "Your keys"
+msgstr "Dine nøgler"
+
+msgid "Import…"
+msgstr "Importér…"
+
+msgid "Generate…"
+msgstr "Generér…"
+
+msgid "Other people’s keys"
+msgstr "Andres nøgler"
+
+msgid "Fetch by address…"
+msgstr "Hent efter adresse…"
+
+msgid "Search by name, address or key ID"
+msgstr "Søg efter navn, adresse eller nøgle-id"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "Ikke-kontrollerede nøgler, du krypterer med"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "Send alligevel har deaktiveret advarslen for disse nøgler."
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Ingen nøgler fra andre endnu."
+
+msgid "GnuPG {version} found."
+msgstr "GnuPG {version} fundet."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"GnuPG blev ikke fundet. Installér pakken gnupg for at læse krypteret mail og "
+"kontrollere signaturer."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "Du har endnu ingen egen nøgle. Generér en til din adresse."
+
+msgid "Your key is ready."
+msgstr "Din nøgle er klar."
+
+msgid "Could not generate the key: {e}"
+msgstr "Kunne ikke generere nøglen: {e}"
+
+msgid "No key found: {e}"
+msgstr "Ingen nøgle fundet: {e}"
 
 msgid "Import Key"
 msgstr "Importér nøgle"
@@ -8888,8 +8979,9 @@ msgstr "Kladden er ikke en OpenPGP-meddelelse."
 msgid "The draft could not be decrypted."
 msgstr "Kladden kunne ikke dekrypteres."
 
+#, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "ingen egen OpenPGP-nøgle til {addr}; generér en under Indstillinger → OpenPGP"
 
@@ -9337,7 +9429,8 @@ msgstr "Tilføj filter…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Kør alle filtre på den mail, der allerede ligger i dine indbakker"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "Nøgler administreres under OpenPGP i sidepanelet."
 
 msgid "Automatic uses the key whose address matches."
@@ -9368,11 +9461,9 @@ msgstr "Krypter som standard"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "Mail til personer, der også ønsker kryptering, krypteres."
 
-msgid "S/MIME"
-msgstr "S/MIME"
-
-msgid "Certificates are managed with gpgsm."
-msgstr "Certifikater administreres med gpgsm."
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "Nøgler administreres under OpenPGP i sidepanelet."
 
 msgid "The Send menu turns it off for one message."
 msgstr "Brug menuen Send til at slå det fra for én meddelelse."
@@ -10367,6 +10458,23 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "Din nøgle signerer det, du sender, og åbner det, der er krypteret til "
+#~ "dig. Del den offentlige del med personer, der skriver til dig."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Nøgler, du krypterer til og kontrollerer signaturer med. Kontrollér en "
+#~ "nøgles fingeraftryk med ejeren, inden du markerer den som betroet."
+
+#~ msgid "Certificates are managed with gpgsm."
+#~ msgstr "Certifikater administreres med gpgsm."
 
 #~ msgid "{account}: {count} message"
 #~ msgid_plural "{account}: {count} messages"

@@ -2246,6 +2246,23 @@ msgstr "文件为空。"
 msgid "The file has no rows below its first."
 msgstr "该文件除首行外没有任何数据行。"
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "加密"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "未选择邮件"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2291,6 +2308,10 @@ msgstr "受信任"
 
 msgid "Your own key"
 msgstr "你自己的密钥"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "OpenPGP 密钥"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr "{uid}（{id}，Sequoia）"
@@ -3483,9 +3504,10 @@ msgstr "从服务器删除…"
 msgid "Key imported"
 msgstr "密钥已导入"
 
+#, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "密钥现已存入你的密钥环。与所有者核对指纹后，可在“设置”的“OpenPGP”中信任它。"
 
@@ -5022,27 +5044,30 @@ msgstr "联系人组"
 msgid "Choose a CSV File…"
 msgstr "选择 CSV 文件…"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "{addr} 没有你自己的 OpenPGP 密钥。请在“设置”的“OpenPGP”中生成一个，或在账户设"
 "置中选择一个密钥。"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "没有 {addr} 的 OpenPGP 密钥。请向他们索取公钥，或在“设置”的“OpenPGP”中获取。"
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "加密到尚未核验的密钥？"
 
+#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "没有任何证据能确认 {addresses} 的密钥属于他们。如果其中某个密钥属于他人，那个"
 "人就能读取此邮件，而收件人反而不能。要核验密钥，请将它的指纹与其所有者比对，"
@@ -5050,6 +5075,10 @@ msgstr ""
 
 msgid "OpenPGP Key"
 msgstr "OpenPGP 密钥"
+
+#, fuzzy
+msgid "In Sequoia’s key store"
+msgstr "在 Sequoia 密钥库中"
 
 msgid "Send later"
 msgstr "稍后发送"
@@ -6409,9 +6438,10 @@ msgstr "该密钥已不在你的密钥环中。"
 msgid "Key trusted."
 msgstr "已信任该密钥。"
 
+#, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "请先生成你自己的密钥（设置中的 OpenPGP）：信任某个密钥意味着用你的密钥为它签"
 "名。"
@@ -6581,17 +6611,15 @@ msgstr "指纹一致。"
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr "指纹不一致，请勿信任此密钥。"
 
-msgid "Ask Again"
-msgstr "再次询问"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "所有密钥"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "不受信任"
-
-msgid "Expired or revoked"
-msgstr "已过期或已吊销"
+#, fuzzy
+msgid "created {date}"
+msgstr "日期：{date}"
 
 msgid "expires {date}"
 msgstr "{date} 过期"
@@ -6599,30 +6627,64 @@ msgstr "{date} 过期"
 msgid "expired {date}"
 msgstr "已于 {date} 过期"
 
-msgid "signs and encrypts"
-msgstr "签名并加密"
+#, fuzzy
+msgid "Not valid"
+msgstr "未安装"
 
-msgid "signs only: no encryption subkey"
-msgstr "仅签名：没有加密子密钥"
+#, fuzzy
+msgid "secret key available"
+msgstr "无可用预览"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+#, fuzzy
+msgid "Sequoia’s key store"
 msgstr "在 Sequoia 密钥库中"
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "另有 {n} 个地址"
+#, fuzzy
+msgid "Sequoia’s certificate store"
+msgstr "在 Sequoia 密钥库中"
 
-msgid "Export public key…"
-msgstr "导出公钥…"
+msgid "GnuPG"
+msgstr "GnuPG"
 
-msgid "Delete this key"
-msgstr "删除此密钥"
+msgid "Kept by"
+msgstr ""
 
-msgid "Trust…"
-msgstr "信任…"
+msgid "User IDs"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "移除此密钥"
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "详情"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "由 {signer} 签名"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "已找到 GnuPG {version}。"
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "通知按钮"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 年"
@@ -6632,86 +6694,6 @@ msgstr "1 年"
 
 msgid "5 years"
 msgstr "5 年"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "查找密钥"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr "在此找到的密钥与你的密钥环分开保存。"
-
-msgid "Look up recipients’ keys"
-msgstr "查找收件人的密钥"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr "每个收件人的域名（WKD）都会得知你在给他们写信。"
-
-msgid "Also ask a keyserver"
-msgstr "同时询问密钥服务器"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "keys.openpgp.org 会得知你在给谁写信。"
-
-msgid "Your keys"
-msgstr "你的密钥"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"你的密钥会为你发送的内容签名，并解密发送给你的加密内容。请把它的公钥部分分享"
-"给给你写信的人。"
-
-msgid "Import…"
-msgstr "导入…"
-
-msgid "Generate…"
-msgstr "生成…"
-
-msgid "Other people’s keys"
-msgstr "其他人的密钥"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr "你用于加密和验证签名的密钥。信任之前，请与密钥所有者核对指纹。"
-
-msgid "Fetch by address…"
-msgstr "按地址获取…"
-
-msgid "Search by name, address or key ID"
-msgstr "按姓名、地址或密钥 ID 搜索"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "你向其加密但未核实的密钥"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr "“仍然发送”已停止对这些密钥发出警告。"
-
-msgid "No keys from other people yet."
-msgstr "还没有其他人的密钥。"
-
-msgid "GnuPG {version} found."
-msgstr "已找到 GnuPG {version}。"
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr "未找到 GnuPG。请安装 gnupg 软件包以阅读加密邮件并验证签名。"
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "你还没有自己的密钥。请为你的地址生成一个。"
-
-msgid "Your key is ready."
-msgstr "你的密钥已就绪。"
-
-msgid "Could not generate the key: {e}"
-msgstr "无法生成密钥：{e}"
-
-msgid "No key found: {e}"
-msgstr "未找到密钥：{e}"
 
 msgid "Generate a Key"
 msgstr "生成密钥"
@@ -6741,6 +6723,120 @@ msgstr "请将同一口令输入两次。"
 
 msgid "Generating the key…"
 msgstr "正在生成密钥…"
+
+msgid "Ask Again"
+msgstr "再次询问"
+
+msgid "All keys"
+msgstr "所有密钥"
+
+msgid "Not trusted"
+msgstr "不受信任"
+
+msgid "Expired or revoked"
+msgstr "已过期或已吊销"
+
+msgid "signs and encrypts"
+msgstr "签名并加密"
+
+msgid "signs only: no encryption subkey"
+msgstr "仅签名：没有加密子密钥"
+
+msgid "in Sequoia’s key store"
+msgstr "在 Sequoia 密钥库中"
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "另有 {n} 个地址"
+
+msgid "Export public key…"
+msgstr "导出公钥…"
+
+msgid "Delete this key"
+msgstr "删除此密钥"
+
+msgid "Trust…"
+msgstr "信任…"
+
+msgid "Remove this key"
+msgstr "移除此密钥"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "查找密钥"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr "在此找到的密钥与你的密钥环分开保存。"
+
+msgid "Look up recipients’ keys"
+msgstr "查找收件人的密钥"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr "每个收件人的域名（WKD）都会得知你在给他们写信。"
+
+msgid "Also ask a keyserver"
+msgstr "同时询问密钥服务器"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "keys.openpgp.org 会得知你在给谁写信。"
+
+msgid "Your keys"
+msgstr "你的密钥"
+
+msgid "Import…"
+msgstr "导入…"
+
+msgid "Generate…"
+msgstr "生成…"
+
+msgid "Other people’s keys"
+msgstr "其他人的密钥"
+
+msgid "Fetch by address…"
+msgstr "按地址获取…"
+
+msgid "Search by name, address or key ID"
+msgstr "按姓名、地址或密钥 ID 搜索"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "你向其加密但未核实的密钥"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "“仍然发送”已停止对这些密钥发出警告。"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "还没有其他人的密钥。"
+
+msgid "GnuPG {version} found."
+msgstr "已找到 GnuPG {version}。"
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr "未找到 GnuPG。请安装 gnupg 软件包以阅读加密邮件并验证签名。"
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "你还没有自己的密钥。请为你的地址生成一个。"
+
+msgid "Your key is ready."
+msgstr "你的密钥已就绪。"
+
+msgid "Could not generate the key: {e}"
+msgstr "无法生成密钥：{e}"
+
+msgid "No key found: {e}"
+msgstr "未找到密钥：{e}"
 
 msgid "Import Key"
 msgstr "导入密钥"
@@ -8444,8 +8540,9 @@ msgstr "该草稿不是 OpenPGP 邮件。"
 msgid "The draft could not be decrypted."
 msgstr "无法解密该草稿。"
 
+#, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr "{addr} 没有你自己的 OpenPGP 密钥；请在设置 → OpenPGP 中生成一个"
 
 msgid ""
@@ -8861,7 +8958,8 @@ msgstr "添加过滤规则…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "对所有收件箱中已有的邮件运行每条规则"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "密钥在侧边栏的 OpenPGP 下管理。"
 
 msgid "Automatic uses the key whose address matches."
@@ -8892,11 +8990,9 @@ msgstr "默认加密"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "发给要求加密的人的邮件会被加密。"
 
-msgid "S/MIME"
-msgstr "S/MIME"
-
-msgid "Certificates are managed with gpgsm."
-msgstr "证书由 gpgsm 管理。"
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "密钥在侧边栏的 OpenPGP 下管理。"
 
 msgid "The Send menu turns it off for one message."
 msgstr "“发送”菜单可以针对单封邮件关闭它。"
@@ -9840,6 +9936,21 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "你的密钥会为你发送的内容签名，并解密发送给你的加密内容。请把它的公钥部分分"
+#~ "享给给你写信的人。"
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr "你用于加密和验证签名的密钥。信任之前，请与密钥所有者核对指纹。"
+
+#~ msgid "Certificates are managed with gpgsm."
+#~ msgstr "证书由 gpgsm 管理。"
 
 #~ msgid "{account}: {count} message"
 #~ msgid_plural "{account}: {count} messages"

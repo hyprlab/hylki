@@ -2455,6 +2455,23 @@ msgstr "Dosya boş."
 msgid "The file has no rows below its first."
 msgstr "Dosyada ilk satırın altında başka satır yok."
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Şifrele"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "İleti seçilmedi"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2503,6 +2520,10 @@ msgstr "Güvenilir"
 
 msgid "Your own key"
 msgstr "Kendi Anahtarınız"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "OpenPGP anahtarları"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3798,8 +3819,8 @@ msgstr "Anahtar içe aktarıldı"
 
 #, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "Anahtar artık anahtarlığınızda. Parmak izini sahibiyle doğruladıktan sonra "
 "Ayarlar → OpenPGP bölümünden bu anahtarı güvenilir olarak işaretleyin."
@@ -5552,7 +5573,7 @@ msgstr "Bir CSV Dosyası Seç…"
 #, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "{addr} adresi için size ait bir OpenPGP anahtarı bulunmuyor. Ayarlar > "
 "OpenPGP bölümünden bir anahtar oluşturun veya hesap ayarlarından bir anahtar "
@@ -5561,7 +5582,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "{addr} adresi için bir OpenPGP anahtarı bulunmuyor. Karşı taraftan açık "
 "anahtarını isteyin veya Ayarlar > OpenPGP bölümünden anahtarı alın."
@@ -5574,7 +5595,7 @@ msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "{addresses} adresleri için kullanılan anahtarların gerçekten bu kişilere ait "
 "olduğunu doğrulayan bir bilgi yok. Anahtarlardan biri başka birine aitse bu "
@@ -5586,6 +5607,9 @@ msgstr ""
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "OpenPGP anahtarları"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Daha Sonra Gönder"
@@ -7076,8 +7100,8 @@ msgstr "Anahtara güvenildi."
 
 #, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Önce kendinize ait bir anahtar oluşturun (Ayarlar, OpenPGP). Bir anahtara "
 "güvenmek, onu kendi anahtarınızla imzalamak anlamına gelir."
@@ -7259,17 +7283,15 @@ msgstr "Dosya boş."
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-msgid "Ask Again"
-msgstr "Tekrar Sor"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "Tüm Anahtarlar"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "Güvenilmeyen"
-
-msgid "Expired or revoked"
-msgstr "Süresi Dolmuş veya İptal Edilmiş"
+#, fuzzy
+msgid "created {date}"
+msgstr "Tarih: {date}"
 
 msgid "expires {date}"
 msgstr "{date} tarihinde süresi doluyor"
@@ -7277,31 +7299,62 @@ msgstr "{date} tarihinde süresi doluyor"
 msgid "expired {date}"
 msgstr "{date} tarihinde süresi doldu"
 
-msgid "signs and encrypts"
-msgstr "İmzalar ve şifreler"
+#, fuzzy
+msgid "Not valid"
+msgstr "Kurulu değil"
 
-msgid "signs only: no encryption subkey"
-msgstr "Yalnızca imzalar: şifreleme alt anahtarı yok"
+#, fuzzy
+msgid "secret key available"
+msgstr "Önizleme kullanılamıyor"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "{n} adres daha"
-msgstr[1] "{n} adres daha"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Genel anahtarı dışa aktar…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Bu anahtarı sil"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Güven…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Bu anahtarı kaldır"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Ayrıntılar"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "{signer} tarafından imzalanmış"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "GnuPG {version} bulundu."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Bildirim Düğmeleri"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 yıl"
@@ -7311,92 +7364,6 @@ msgstr "1 yıl"
 
 msgid "5 years"
 msgstr "5 yıl"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "Anahtarları bulma"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr "Burada bulunan anahtarlar anahtarlığınızdan ayrı tutulur."
-
-msgid "Look up recipients’ keys"
-msgstr "Alıcıların anahtarlarını ara"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr "Her alıcının etki alanı (WKD), kendisine e-posta yazdığınızı öğrenir."
-
-msgid "Also ask a keyserver"
-msgstr "Bir anahtar sunucusuna da sor"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "keys.openpgp.org, kime e-posta yazdığınızı öğrenir."
-
-msgid "Your keys"
-msgstr "Anahtarlarınız"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"Anahtarınız gönderdiklerinizi imzalar ve size gönderilen şifreli iletilerin "
-"şifresini çözer. Açık anahtarınızı size e-posta gönderen kişilerle paylaşın."
-
-msgid "Import…"
-msgstr "İçe Aktar…"
-
-msgid "Generate…"
-msgstr "Oluştur…"
-
-msgid "Other people’s keys"
-msgstr "Başkalarının anahtarları"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"İletileri şifrelemek ve imzaları doğrulamak için kullandığınız anahtarlar. "
-"Güvenmeden önce anahtarın parmak izini sahibiyle karşılaştırın."
-
-msgid "Fetch by address…"
-msgstr "Adrese göre al…"
-
-msgid "Search by name, address or key ID"
-msgstr "Ada, adrese veya anahtar kimliğine göre ara"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "Şifreleme için kullandığınız doğrulanmamış anahtarlar"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr "Yine de Gönder seçeneği bu anahtarlar için uyarıyı devre dışı bıraktı."
-
-msgid "No keys from other people yet."
-msgstr "Henüz başkalarına ait bir anahtar yok."
-
-msgid "GnuPG {version} found."
-msgstr "GnuPG {version} bulundu."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"GnuPG bulunamadı. Şifrelenmiş e-postaları okumak ve imzaları doğrulamak için "
-"gnupg paketini yükleyin."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr ""
-"Henüz kendinize ait bir anahtarınız yok. Adresiniz için bir anahtar "
-"oluşturun."
-
-msgid "Your key is ready."
-msgstr "Anahtarınız hazır."
-
-msgid "Could not generate the key: {e}"
-msgstr "Anahtar oluşturulamadı: {e}"
-
-msgid "No key found: {e}"
-msgstr "Anahtar bulunamadı: {e}"
 
 msgid "Generate a Key"
 msgstr "Anahtar Oluştur"
@@ -7428,6 +7395,125 @@ msgstr "Aynı parolayı iki kez girin."
 
 msgid "Generating the key…"
 msgstr "Anahtar oluşturuluyor…"
+
+msgid "Ask Again"
+msgstr "Tekrar Sor"
+
+msgid "All keys"
+msgstr "Tüm Anahtarlar"
+
+msgid "Not trusted"
+msgstr "Güvenilmeyen"
+
+msgid "Expired or revoked"
+msgstr "Süresi Dolmuş veya İptal Edilmiş"
+
+msgid "signs and encrypts"
+msgstr "İmzalar ve şifreler"
+
+msgid "signs only: no encryption subkey"
+msgstr "Yalnızca imzalar: şifreleme alt anahtarı yok"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "{n} adres daha"
+msgstr[1] "{n} adres daha"
+
+msgid "Export public key…"
+msgstr "Genel anahtarı dışa aktar…"
+
+msgid "Delete this key"
+msgstr "Bu anahtarı sil"
+
+msgid "Trust…"
+msgstr "Güven…"
+
+msgid "Remove this key"
+msgstr "Bu anahtarı kaldır"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "Anahtarları bulma"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr "Burada bulunan anahtarlar anahtarlığınızdan ayrı tutulur."
+
+msgid "Look up recipients’ keys"
+msgstr "Alıcıların anahtarlarını ara"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr "Her alıcının etki alanı (WKD), kendisine e-posta yazdığınızı öğrenir."
+
+msgid "Also ask a keyserver"
+msgstr "Bir anahtar sunucusuna da sor"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "keys.openpgp.org, kime e-posta yazdığınızı öğrenir."
+
+msgid "Your keys"
+msgstr "Anahtarlarınız"
+
+msgid "Import…"
+msgstr "İçe Aktar…"
+
+msgid "Generate…"
+msgstr "Oluştur…"
+
+msgid "Other people’s keys"
+msgstr "Başkalarının anahtarları"
+
+msgid "Fetch by address…"
+msgstr "Adrese göre al…"
+
+msgid "Search by name, address or key ID"
+msgstr "Ada, adrese veya anahtar kimliğine göre ara"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "Şifreleme için kullandığınız doğrulanmamış anahtarlar"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "Yine de Gönder seçeneği bu anahtarlar için uyarıyı devre dışı bıraktı."
+
+msgid "S/MIME"
+msgstr ""
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Henüz başkalarına ait bir anahtar yok."
+
+msgid "GnuPG {version} found."
+msgstr "GnuPG {version} bulundu."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"GnuPG bulunamadı. Şifrelenmiş e-postaları okumak ve imzaları doğrulamak için "
+"gnupg paketini yükleyin."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr ""
+"Henüz kendinize ait bir anahtarınız yok. Adresiniz için bir anahtar "
+"oluşturun."
+
+msgid "Your key is ready."
+msgstr "Anahtarınız hazır."
+
+msgid "Could not generate the key: {e}"
+msgstr "Anahtar oluşturulamadı: {e}"
+
+msgid "No key found: {e}"
+msgstr "Anahtar bulunamadı: {e}"
 
 msgid "Import Key"
 msgstr "Anahtarı İçe Aktar"
@@ -9226,7 +9312,7 @@ msgstr "Taslağın şifresi çözülemedi."
 
 #, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "{addr} için size ait OpenPGP anahtarı yok; Ayarlar, OpenPGP altında bir tane "
 "oluşturun"
@@ -9684,7 +9770,8 @@ msgstr "Süzgeç Ekle…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Her kuralı gelen kutularınızdaki mevcut postalar üzerinde çalıştır"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "Anahtarlar kenar çubuğundaki OpenPGP altından yönetilir."
 
 msgid "Automatic uses the key whose address matches."
@@ -9716,11 +9803,9 @@ msgstr "Varsayılan olarak şifrele"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "Aynısını isteyen kişilere gönderilen postalar şifrelenir."
 
-msgid "S/MIME"
-msgstr ""
-
-msgid "Certificates are managed with gpgsm."
-msgstr ""
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "Anahtarlar kenar çubuğundaki OpenPGP altından yönetilir."
 
 msgid "The Send menu turns it off for one message."
 msgstr ""
@@ -10763,6 +10848,22 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "Anahtarınız gönderdiklerinizi imzalar ve size gönderilen şifreli "
+#~ "iletilerin şifresini çözer. Açık anahtarınızı size e-posta gönderen "
+#~ "kişilerle paylaşın."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "İletileri şifrelemek ve imzaları doğrulamak için kullandığınız "
+#~ "anahtarlar. Güvenmeden önce anahtarın parmak izini sahibiyle "
+#~ "karşılaştırın."
 
 #~ msgid "{account}: {count} message"
 #~ msgid_plural "{account}: {count} messages"

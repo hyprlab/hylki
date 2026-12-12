@@ -67,6 +67,9 @@ pub(crate) enum AccountsInput {
     /// Open the editor for the account with this address (the sidebar's
     /// "Account Settings…"), leaving another account's editor if one is up.
     EditAccountByEmail(String),
+    /// The same, scrolled to the account's OpenPGP and S/MIME groups
+    /// (Settings → Encryption's account rows, #759).
+    EditAccountEncryption(String),
     /// The email field changed — mirror it into the (auto-filled) label field.
     EmailChanged,
     MoveRow {

@@ -72,6 +72,9 @@ pub(crate) struct MenuEntry {
     checked: bool,
     /// Shown on hover in place of the label (a switch's state, say).
     tooltip: Option<String>,
+    /// A dim second line under the label, as Pango markup (a key's
+    /// fingerprint, #759). Shown whole: it is what tells entries apart.
+    subtitle: Option<String>,
     /// The keys that do the same, shown dim at the end of the row (#497).
     accel: Option<String>,
     activate: Box<dyn Fn()>,
@@ -89,6 +92,7 @@ impl MenuEntry {
             selected: false,
             checked: false,
             tooltip: None,
+            subtitle: None,
             accel: None,
             activate: Box::new(activate),
             submenu: None,
@@ -107,6 +111,7 @@ impl MenuEntry {
             selected: false,
             checked: false,
             tooltip: None,
+            subtitle: None,
             accel: None,
             activate: Box::new(|| {}),
             submenu: Some(sections),
@@ -157,6 +162,12 @@ impl MenuEntry {
     /// Text shown on hover, in place of the cut-short label's.
     pub(crate) fn tooltip(mut self, text: impl Into<String>) -> Self {
         self.tooltip = Some(text.into());
+        self
+    }
+
+    /// A dim second line under the label, as Pango markup.
+    pub(crate) fn subtitle_markup(mut self, markup: impl Into<String>) -> Self {
+        self.subtitle = Some(markup.into());
         self
     }
 
@@ -520,6 +531,7 @@ fn build_page(
                 selected,
                 checked,
                 tooltip,
+                subtitle,
                 accel,
                 activate,
                 submenu,
@@ -547,7 +559,23 @@ fn build_page(
             lbl.set_hexpand(true);
             lbl.set_ellipsize(gtk::pango::EllipsizeMode::End);
             lbl.set_max_width_chars(MAX_LABEL_CHARS);
-            row.append(&lbl);
+            match &subtitle {
+                Some(markup) => {
+                    let lines = gtk::Box::new(gtk::Orientation::Vertical, 2);
+                    lines.set_hexpand(true);
+                    lines.set_margin_top(4);
+                    lines.set_margin_bottom(4);
+                    lines.append(&lbl);
+                    let sub = gtk::Label::new(None);
+                    sub.set_markup(markup);
+                    sub.set_xalign(0.0);
+                    sub.add_css_class("dim-label");
+                    sub.add_css_class("caption");
+                    lines.append(&sub);
+                    row.append(&lines);
+                }
+                None => row.append(&lbl),
+            }
             if let Some(accel) = accel {
                 let keys = gtk::Label::new(Some(&accel));
                 keys.add_css_class("dim-label");

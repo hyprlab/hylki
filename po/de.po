@@ -2417,6 +2417,23 @@ msgstr "Die Datei ist leer."
 msgid "The file has no rows below its first."
 msgstr "Keine Datenzeilen unterhalb der Kopfzeile vorhanden."
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Verschlüsseln"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "Keine Nachricht ausgewählt"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2467,6 +2484,10 @@ msgstr "Vertrauenswürdig"
 
 msgid "Your own key"
 msgstr "Ihr eigener Schlüssel"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "OpenPGP-Schlüssel"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr "{uid} ({id}, Sequoia)"
@@ -3760,9 +3781,10 @@ msgstr "Vom Server löschen…"
 msgid "Key imported"
 msgstr "Schlüssel importiert"
 
+#, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "Schlüssel im Schlüsselbund gespeichert. Nach Prüfung des Fingerabdrucks mit "
 "der Person unter »Einstellungen → OpenPGP« als vertrauenswürdig einstufen."
@@ -5428,17 +5450,19 @@ msgstr "Kontaktlisten"
 msgid "Choose a CSV File…"
 msgstr "CSV-Datei auswählen…"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "Es ist kein OpenPGP-Schlüssel für {addr} vorhanden. Einen Schlüssel unter "
 "»Einstellungen → OpenPGP« generieren oder in den Kontoeinstellungen "
 "auswählen."
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "Es ist kein OpenPGP-Schlüssel für {addr} vorhanden. Den öffentlichen "
 "Schlüssel anfragen oder unter »Einstellungen → OpenPGP« abrufen."
@@ -5446,11 +5470,12 @@ msgstr ""
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "An nicht verifizierte Schlüssel verschlüsseln?"
 
+#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "Die Schlüssel für »{addresses}« sind nicht als zugehörig bestätigt. Bei "
 "einem fremden Schlüssel kann die Nachricht von einer anderen Person anstelle "
@@ -5461,6 +5486,10 @@ msgstr ""
 
 msgid "OpenPGP Key"
 msgstr "OpenPGP-Schlüssel"
+
+#, fuzzy
+msgid "In Sequoia’s key store"
+msgstr "im Sequoia-Schlüsselspeicher"
 
 msgid "Send later"
 msgstr "Später senden"
@@ -6929,9 +6958,10 @@ msgstr "Dieser Schlüssel befindet sich nicht mehr im Schlüsselring."
 msgid "Key trusted."
 msgstr "Schlüssel als vertrauenswürdig markiert"
 
+#, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Zuerst einen eigenen Schlüssel erzeugen (»Einstellungen → OpenPGP«): Einem "
 "Schlüssel zu vertrauen bedeutet, ihn mit dem eigenen zu signieren."
@@ -7109,17 +7139,15 @@ msgstr ""
 "Die Fingerabdrücke stimmen nicht überein. Dem Schlüssel sollte nicht "
 "vertraut werden."
 
-msgid "Ask Again"
-msgstr "Erneut nachfragen"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "Alle Schlüssel"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "Nicht vertrauenswürdig"
-
-msgid "Expired or revoked"
-msgstr "Abgelaufen oder widerrufen"
+#, fuzzy
+msgid "created {date}"
+msgstr "Datum: {date}"
 
 msgid "expires {date}"
 msgstr "läuft ab {date}"
@@ -7127,31 +7155,64 @@ msgstr "läuft ab {date}"
 msgid "expired {date}"
 msgstr "abgelaufen {date}"
 
-msgid "signs and encrypts"
-msgstr "signiert und verschlüsselt"
+#, fuzzy
+msgid "Not valid"
+msgstr "Nicht installiert"
 
-msgid "signs only: no encryption subkey"
-msgstr "signiert nur: kein Unterschlüssel zum Verschlüsseln"
+#, fuzzy
+msgid "secret key available"
+msgstr "Keine Vorschau verfügbar"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+#, fuzzy
+msgid "Sequoia’s key store"
 msgstr "im Sequoia-Schlüsselspeicher"
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "{n} weitere Adresse"
-msgstr[1] "{n} weitere Adressen"
+#, fuzzy
+msgid "Sequoia’s certificate store"
+msgstr "im Sequoia-Schlüsselspeicher"
 
-msgid "Export public key…"
-msgstr "Öffentlichen Schlüssel exportieren…"
+msgid "GnuPG"
+msgstr "GnuPG"
 
-msgid "Delete this key"
-msgstr "Diesen Schlüssel löschen"
+msgid "Kept by"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Vertrauen…"
+msgid "User IDs"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Diesen Schlüssel entfernen"
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Details"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Unterzeichnet von {signer}"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "GnuPG {version} gefunden."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Schaltflächen in Benachrichtigungen"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 Jahre"
@@ -7161,97 +7222,6 @@ msgstr "1 Jahr"
 
 msgid "5 years"
 msgstr "5 Jahre"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "Schlüsselsuche"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr ""
-"Hier gefundene Schlüssel werden getrennt vom eigenen Schlüsselbund "
-"aufbewahrt."
-
-msgid "Look up recipients’ keys"
-msgstr "Schlüssel empfangender Personen abrufen"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-"Die jeweilige Empfänger-Domain (WKD) erfährt, dass eine Nachricht an die "
-"Adresse gesendet wird."
-
-msgid "Also ask a keyserver"
-msgstr "Zusätzlich einen Schlüsselserver abfragen"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "keys.openpgp.org erfährt, an wen geschrieben wird."
-
-msgid "Your keys"
-msgstr "Eigene Schlüssel"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"Mit dem eigenen Schlüssel werden gesendete Daten signiert und empfangene "
-"Nachrichten entschlüsselt. Der öffentliche Schlüsselteil kann an Kontakte "
-"weitergegeben werden."
-
-msgid "Import…"
-msgstr "Importieren…"
-
-msgid "Generate…"
-msgstr "Erzeugen…"
-
-msgid "Other people’s keys"
-msgstr "Schlüssel anderer Personen"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Die Schlüssel zum Verschlüsseln und Verifizieren von Signaturen. Der "
-"Fingerabdruck ist zuvor mit der Person abzugleichen."
-
-msgid "Fetch by address…"
-msgstr "Nach Adresse abrufen…"
-
-msgid "Search by name, address or key ID"
-msgstr "Nach Name, Adresse oder ID suchen"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "Ungeprüfte Schlüssel bei der Verschlüsselung"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr "Warnungen für diese Schlüssel durch »Trotzdem senden« deaktiviert"
-
-msgid "No keys from other people yet."
-msgstr "Noch keine Schlüssel von anderen Personen."
-
-msgid "GnuPG {version} found."
-msgstr "GnuPG {version} gefunden."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"GnuPG wurde nicht gefunden. Das Paket »gnupg« installieren, um "
-"verschlüsselte Nachrichten zu lesen und Signaturen zu überprüfen."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr ""
-"Noch kein eigener Schlüssel vorhanden. Einen Schlüssel für die eigene "
-"Adresse generieren."
-
-msgid "Your key is ready."
-msgstr "Ihr Schlüssel ist bereit."
-
-msgid "Could not generate the key: {e}"
-msgstr "Konnte den Schlüssel nicht generieren: {e}"
-
-msgid "No key found: {e}"
-msgstr "Kein Schlüssel gefunden: {e}"
 
 msgid "Generate a Key"
 msgstr "Schlüssel erzeugen"
@@ -7283,6 +7253,129 @@ msgstr "Dasselbe Passphrase zweimal eingeben"
 
 msgid "Generating the key…"
 msgstr "Schlüssel wird erzeugt…"
+
+msgid "Ask Again"
+msgstr "Erneut nachfragen"
+
+msgid "All keys"
+msgstr "Alle Schlüssel"
+
+msgid "Not trusted"
+msgstr "Nicht vertrauenswürdig"
+
+msgid "Expired or revoked"
+msgstr "Abgelaufen oder widerrufen"
+
+msgid "signs and encrypts"
+msgstr "signiert und verschlüsselt"
+
+msgid "signs only: no encryption subkey"
+msgstr "signiert nur: kein Unterschlüssel zum Verschlüsseln"
+
+msgid "in Sequoia’s key store"
+msgstr "im Sequoia-Schlüsselspeicher"
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "{n} weitere Adresse"
+msgstr[1] "{n} weitere Adressen"
+
+msgid "Export public key…"
+msgstr "Öffentlichen Schlüssel exportieren…"
+
+msgid "Delete this key"
+msgstr "Diesen Schlüssel löschen"
+
+msgid "Trust…"
+msgstr "Vertrauen…"
+
+msgid "Remove this key"
+msgstr "Diesen Schlüssel entfernen"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "Schlüsselsuche"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+"Hier gefundene Schlüssel werden getrennt vom eigenen Schlüsselbund "
+"aufbewahrt."
+
+msgid "Look up recipients’ keys"
+msgstr "Schlüssel empfangender Personen abrufen"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+"Die jeweilige Empfänger-Domain (WKD) erfährt, dass eine Nachricht an die "
+"Adresse gesendet wird."
+
+msgid "Also ask a keyserver"
+msgstr "Zusätzlich einen Schlüsselserver abfragen"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "keys.openpgp.org erfährt, an wen geschrieben wird."
+
+msgid "Your keys"
+msgstr "Eigene Schlüssel"
+
+msgid "Import…"
+msgstr "Importieren…"
+
+msgid "Generate…"
+msgstr "Erzeugen…"
+
+msgid "Other people’s keys"
+msgstr "Schlüssel anderer Personen"
+
+msgid "Fetch by address…"
+msgstr "Nach Adresse abrufen…"
+
+msgid "Search by name, address or key ID"
+msgstr "Nach Name, Adresse oder ID suchen"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "Ungeprüfte Schlüssel bei der Verschlüsselung"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "Warnungen für diese Schlüssel durch »Trotzdem senden« deaktiviert"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Noch keine Schlüssel von anderen Personen."
+
+msgid "GnuPG {version} found."
+msgstr "GnuPG {version} gefunden."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"GnuPG wurde nicht gefunden. Das Paket »gnupg« installieren, um "
+"verschlüsselte Nachrichten zu lesen und Signaturen zu überprüfen."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr ""
+"Noch kein eigener Schlüssel vorhanden. Einen Schlüssel für die eigene "
+"Adresse generieren."
+
+msgid "Your key is ready."
+msgstr "Ihr Schlüssel ist bereit."
+
+msgid "Could not generate the key: {e}"
+msgstr "Konnte den Schlüssel nicht generieren: {e}"
+
+msgid "No key found: {e}"
+msgstr "Kein Schlüssel gefunden: {e}"
 
 msgid "Import Key"
 msgstr "Schlüssel importieren"
@@ -9069,8 +9162,9 @@ msgstr "Bei dem Entwurf handelt es sich nicht um eine OpenPGP-Nachricht."
 msgid "The draft could not be decrypted."
 msgstr "Der Entwurf konnte nicht entschlüsselt werden."
 
+#, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "kein eigener OpenPGP-Schlüssel für {addr} vorhanden; unter »Einstellungen → "
 "OpenPGP« einen Schlüssel erzeugen"
@@ -9529,7 +9623,8 @@ msgstr "Filter hinzufügen…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Alle Regeln auf vorhandene Nachrichten in den Posteingängen anwenden"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "Schlüssel werden unter »OpenPGP« in der Seitenleiste verwaltet."
 
 msgid "Automatic uses the key whose address matches."
@@ -9563,11 +9658,9 @@ msgstr ""
 "E-Mails werden verschlüsselt, sofern die empfangende Person dies ebenfalls "
 "wünscht."
 
-msgid "S/MIME"
-msgstr "S/MIME"
-
-msgid "Certificates are managed with gpgsm."
-msgstr "Zertifikate werden mit »gpgsm« verwaltet."
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "Schlüssel werden unter »OpenPGP« in der Seitenleiste verwaltet."
 
 msgid "The Send menu turns it off for one message."
 msgstr "Das Menü »Senden« deaktiviert dies für eine einzelne Nachricht."
@@ -10615,6 +10708,24 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "Mit dem eigenen Schlüssel werden gesendete Daten signiert und empfangene "
+#~ "Nachrichten entschlüsselt. Der öffentliche Schlüsselteil kann an Kontakte "
+#~ "weitergegeben werden."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Die Schlüssel zum Verschlüsseln und Verifizieren von Signaturen. Der "
+#~ "Fingerabdruck ist zuvor mit der Person abzugleichen."
+
+#~ msgid "Certificates are managed with gpgsm."
+#~ msgstr "Zertifikate werden mit »gpgsm« verwaltet."
 
 #~ msgid "{account}: {count} message"
 #~ msgid_plural "{account}: {count} messages"

@@ -188,6 +188,7 @@ fn build_row(
         selected,
         checked,
         tooltip,
+        subtitle,
         accel: _,
         activate,
         submenu,
@@ -196,6 +197,15 @@ fn build_row(
     row.set_use_markup(false);
     row.set_title(&label);
     row.set_title_lines(2);
+    // The title is plain text (an address has angle brackets), so the
+    // subtitle goes without its markup too.
+    if let Some(text) = subtitle
+        .as_deref()
+        .and_then(|m| gtk::pango::parse_markup(m, '\0').ok())
+        .map(|(_, text, _)| text)
+    {
+        row.set_subtitle(&text);
+    }
     row.set_activatable(enabled);
     row.set_sensitive(enabled);
     if let Some(tip) = &tooltip {

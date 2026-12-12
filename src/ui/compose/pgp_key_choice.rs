@@ -47,7 +47,6 @@ impl Compose {
                                 .as_deref()
                                 .is_some_and(|c| k.fingerprint.eq_ignore_ascii_case(c)))
                 })
-                .map(|k| (k.fingerprint.clone(), k.choice_label()))
                 .collect();
             let _ = out.send(ComposeInput::OwnKeys {
                 generation,
@@ -63,7 +62,7 @@ impl Compose {
     pub(super) fn on_own_keys(
         &mut self,
         generation: u64,
-        keys: Vec<(String, String)>,
+        keys: Vec<crate::mail::pgp::KeyInfo>,
         account_key: Option<String>,
     ) {
         if generation != self.pgp_keys_generation {
@@ -74,8 +73,8 @@ impl Compose {
             return;
         }
         let ticked = account_key
-            .filter(|a| keys.iter().any(|(f, _)| f.eq_ignore_ascii_case(a)))
-            .unwrap_or_else(|| keys[0].0.clone());
+            .filter(|a| keys.iter().any(|k| k.fingerprint.eq_ignore_ascii_case(a)))
+            .unwrap_or_else(|| keys[0].fingerprint.clone());
         self.pgp_key_choice = Some(ticked);
         self.own_keys = keys;
     }
@@ -107,17 +106,28 @@ impl Compose {
         let entries = self
             .own_keys
             .iter()
-            .map(|(fingerprint, label)| {
+            .map(|key| {
                 let input = sender.input_sender().clone();
-                let fpr = fingerprint.clone();
-                MenuEntry::new(label.clone(), move || {
+                let fpr = key.fingerprint.clone();
+                // Who it is for, its whole fingerprint under that, and on
+                // hover what kind of key it is: two keys for one address
+                // tell apart by all three (#759).
+                MenuEntry::new(key.primary_uid(), move || {
                     input.emit(ComposeInput::ChoosePgpKey(fpr.clone()))
                 })
+                .subtitle_markup(format!(
+                    "<span font_family=\"monospace\">{}</span>",
+                    crate::mail::pgp::fingerprint_markup(
+                        &key.fingerprint,
+                        key.fingerprint.len() > 40
+                    )
+                ))
+                .tooltip(key_tooltip(key))
                 .icon("security-high-symbolic")
                 .selected(
                     self.pgp_key_choice
                         .as_deref()
-                        .is_some_and(|c| c.eq_ignore_ascii_case(fingerprint)),
+                        .is_some_and(|c| c.eq_ignore_ascii_case(&key.fingerprint)),
                 )
             })
             .collect();
@@ -137,14 +147,27 @@ impl Compose {
         let label = self.pgp_key_choice.as_deref().and_then(|c| {
             self.own_keys
                 .iter()
-                .find(|(f, _)| f.eq_ignore_ascii_case(c))
-                .map(|(_, l)| l)
+                .find(|k| k.fingerprint.eq_ignore_ascii_case(c))
+                .map(|k| k.choice_label())
         });
         match label {
             Some(label) => format!("{base}\n{label}"),
             None => base,
         }
     }
+}
+
+/// What a key in the list is, on hover: its version and algorithms, and
+/// where it is kept.
+fn key_tooltip(key: &crate::mail::pgp::KeyInfo) -> String {
+    let mut lines = vec![key.kind_label()];
+    if key.sequoia {
+        lines.push(i18n("In Sequoia’s key store"));
+    }
+    if key.uids.len() > 1 {
+        lines.extend(key.uids.iter().skip(1).cloned());
+    }
+    lines.join("\n")
 }
 
 /// A right click, or a held touch, on Sign or Encrypt lists the keys, to

@@ -2417,6 +2417,23 @@ msgstr "El archivo está vacío."
 msgid "The file has no rows below its first."
 msgstr "El archivo no contiene filas después de la primera."
 
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+#, fuzzy
+msgid "encrypts"
+msgstr "Cifrar"
+
+msgid "authenticates"
+msgstr ""
+
+#, fuzzy
+msgid "No usage set"
+msgstr "No hay ningún mensaje seleccionado"
+
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
@@ -2464,6 +2481,10 @@ msgstr "Fiable"
 
 msgid "Your own key"
 msgstr "Su propia clave"
+
+#, fuzzy
+msgid "OpenPGP v{version}"
+msgstr "Claves OpenPGP"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -3741,9 +3762,10 @@ msgstr "Eliminar del servidor…"
 msgid "Key imported"
 msgstr "Clave importada"
 
+#, fuzzy
 msgid ""
-"The key is in your keyring now. Trust it under Settings → OpenPGP, once you "
-"have checked its fingerprint with its owner."
+"The key is in your keyring now. Trust it under Settings → Encryption, once "
+"you have checked its fingerprint with its owner."
 msgstr ""
 "La clave ya está en su llavero. Confíe en ella en Ajustes → OpenPGP cuando "
 "haya comprobado su huella con su propietario."
@@ -5385,16 +5407,18 @@ msgstr "Grupos de contactos"
 msgid "Choose a CSV File…"
 msgstr "Elegir un archivo CSV…"
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
-"→ OpenPGP, or choose a key in the account’s settings."
+"→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "No hay ninguna clave OpenPGP propia para {addr}. Genere una en Ajustes → "
 "OpenPGP o elija una clave en los ajustes de la cuenta."
 
+#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
-"it under Settings → OpenPGP."
+"it under Settings → Encryption."
 msgstr ""
 "No hay ninguna clave OpenPGP para {addr}. Pídale su clave pública o búsquela "
 "en Ajustes → OpenPGP."
@@ -5402,11 +5426,12 @@ msgstr ""
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "¿Cifrar con claves que no has verificado?"
 
+#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
-"Settings → OpenPGP. Send Anyway does not ask about these keys again."
+"Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
 "Nada confirma que las claves de {addresses} les pertenezcan. Si alguna es de "
 "otra persona, esa persona podrá leer este mensaje y el destinatario no. Para "
@@ -5417,6 +5442,9 @@ msgstr ""
 #, fuzzy
 msgid "OpenPGP Key"
 msgstr "Claves OpenPGP"
+
+msgid "In Sequoia’s key store"
+msgstr ""
 
 msgid "Send later"
 msgstr "Enviar más tarde"
@@ -6880,9 +6908,10 @@ msgstr "Esa clave ya no está en su llavero."
 msgid "Key trusted."
 msgstr "Clave marcada como fiable."
 
+#, fuzzy
 msgid ""
-"Generate a key of your own first (Settings → OpenPGP): trusting a key means "
-"signing it with yours."
+"Generate a key of your own first (Settings → Encryption): trusting a key "
+"means signing it with yours."
 msgstr ""
 "Genere primero una clave propia (Ajustes → OpenPGP): confiar en una clave "
 "significa firmarla con la suya."
@@ -7060,17 +7089,15 @@ msgstr "El archivo está vacío."
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
-msgid "Ask Again"
-msgstr "Volver a preguntar"
+msgid "Primary key"
+msgstr ""
 
-msgid "All keys"
-msgstr "Todas las claves"
+msgid "Subkey"
+msgstr ""
 
-msgid "Not trusted"
-msgstr "No es de confianza"
-
-msgid "Expired or revoked"
-msgstr "Caducada o revocada"
+#, fuzzy
+msgid "created {date}"
+msgstr "Fecha: {date}"
 
 msgid "expires {date}"
 msgstr "caduca el {date}"
@@ -7078,31 +7105,62 @@ msgstr "caduca el {date}"
 msgid "expired {date}"
 msgstr "caducó el {date}"
 
-msgid "signs and encrypts"
-msgstr "firma y cifra"
+#, fuzzy
+msgid "Not valid"
+msgstr "No instalado"
 
-msgid "signs only: no encryption subkey"
-msgstr "solo firma: sin subclave de cifrado"
+#, fuzzy
+msgid "secret key available"
+msgstr "Vista previa no disponible"
 
-msgid "in Sequoia’s key store"
+msgid "Fingerprint"
 msgstr ""
 
-msgid "{n} more address"
-msgid_plural "{n} more addresses"
-msgstr[0] "{n} dirección más"
-msgstr[1] "{n} direcciones más"
+msgid "Copy Fingerprint"
+msgstr ""
 
-msgid "Export public key…"
-msgstr "Exportar clave pública…"
+msgid "Version"
+msgstr ""
 
-msgid "Delete this key"
-msgstr "Eliminar esta clave"
+msgid "Sequoia’s key store"
+msgstr ""
 
-msgid "Trust…"
-msgstr "Confiar…"
+msgid "Sequoia’s certificate store"
+msgstr ""
 
-msgid "Remove this key"
-msgstr "Eliminar esta clave"
+msgid "GnuPG"
+msgstr "GnuPG"
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+#, fuzzy
+msgid "Key Details"
+msgstr "Detalles"
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Firmado por {signer}"
+
+#, fuzzy
+msgid "gpgsm {version} found."
+msgstr "Se ha encontrado GnuPG {version}."
+
+msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgstr ""
+
+#, fuzzy
+msgid "No certificate of your own"
+msgstr "Botones de notificación"
+
+msgid "Import one with gpgsm --import."
+msgstr ""
 
 msgid "2 years"
 msgstr "2 años"
@@ -7112,91 +7170,6 @@ msgstr "1 año"
 
 msgid "5 years"
 msgstr "5 años"
-
-msgid "GnuPG"
-msgstr "GnuPG"
-
-msgid "Finding keys"
-msgstr "Buscando claves"
-
-msgid "Keys found here are kept apart from your keyring."
-msgstr "Las claves encontradas aquí se guardan aparte de su llavero."
-
-msgid "Look up recipients’ keys"
-msgstr "Buscar las claves de los destinatarios"
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-"El dominio de cada destinatario (WKD) se entera de que usted le escribe."
-
-msgid "Also ask a keyserver"
-msgstr "Consultar también un servidor de claves"
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr "keys.openpgp.org se entera de a quién escribe."
-
-msgid "Your keys"
-msgstr "Sus claves"
-
-msgid ""
-"Your key signs what you send and opens what is encrypted to you. Share its "
-"public half with people who write to you."
-msgstr ""
-"Su clave firma los mensajes que envía y descifra los que están cifrados para "
-"usted. Comparta su parte pública con quienes le escriban."
-
-msgid "Import…"
-msgstr "Importar…"
-
-msgid "Generate…"
-msgstr "Generar…"
-
-msgid "Other people’s keys"
-msgstr "Claves de otras personas"
-
-msgid ""
-"Keys you encrypt to and check signatures with. Check a fingerprint with its "
-"owner before trusting it."
-msgstr ""
-"Claves con las que cifra mensajes y verifica firmas. Compruebe la huella "
-"digital con su propietario antes de confiar en ellas."
-
-msgid "Fetch by address…"
-msgstr "Obtener por dirección…"
-
-msgid "Search by name, address or key ID"
-msgstr "Buscar por nombre, dirección o identificador de clave"
-
-msgid "Unchecked keys you encrypt to"
-msgstr "Claves no verificadas con las que cifras"
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr "Enviar de todos modos ha desactivado el aviso para estas claves."
-
-msgid "No keys from other people yet."
-msgstr "Todavía no hay claves de otras personas."
-
-msgid "GnuPG {version} found."
-msgstr "Se ha encontrado GnuPG {version}."
-
-msgid ""
-"GnuPG was not found. Install the gnupg package to read encrypted mail and "
-"check signatures."
-msgstr ""
-"No se encontró GnuPG. Instale el paquete gnupg para leer correo cifrado y "
-"verificar firmas."
-
-msgid "No key of your own yet. Generate one for your address."
-msgstr "Todavía no tiene ninguna clave propia. Genere una para su dirección."
-
-msgid "Your key is ready."
-msgstr "Su clave está lista."
-
-msgid "Could not generate the key: {e}"
-msgstr "No se pudo generar la clave: {e}"
-
-msgid "No key found: {e}"
-msgstr "No se encontró ninguna clave: {e}"
 
 msgid "Generate a Key"
 msgstr "Generar una clave"
@@ -7228,6 +7201,124 @@ msgstr "Escriba la misma frase de contraseña dos veces."
 
 msgid "Generating the key…"
 msgstr "Generando la clave…"
+
+msgid "Ask Again"
+msgstr "Volver a preguntar"
+
+msgid "All keys"
+msgstr "Todas las claves"
+
+msgid "Not trusted"
+msgstr "No es de confianza"
+
+msgid "Expired or revoked"
+msgstr "Caducada o revocada"
+
+msgid "signs and encrypts"
+msgstr "firma y cifra"
+
+msgid "signs only: no encryption subkey"
+msgstr "solo firma: sin subclave de cifrado"
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "{n} more address"
+msgid_plural "{n} more addresses"
+msgstr[0] "{n} dirección más"
+msgstr[1] "{n} direcciones más"
+
+msgid "Export public key…"
+msgstr "Exportar clave pública…"
+
+msgid "Delete this key"
+msgstr "Eliminar esta clave"
+
+msgid "Trust…"
+msgstr "Confiar…"
+
+msgid "Remove this key"
+msgstr "Eliminar esta clave"
+
+msgid ""
+"Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr "Buscando claves"
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr "Las claves encontradas aquí se guardan aparte de su llavero."
+
+msgid "Look up recipients’ keys"
+msgstr "Buscar las claves de los destinatarios"
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+"El dominio de cada destinatario (WKD) se entera de que usted le escribe."
+
+msgid "Also ask a keyserver"
+msgstr "Consultar también un servidor de claves"
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr "keys.openpgp.org se entera de a quién escribe."
+
+msgid "Your keys"
+msgstr "Sus claves"
+
+msgid "Import…"
+msgstr "Importar…"
+
+msgid "Generate…"
+msgstr "Generar…"
+
+msgid "Other people’s keys"
+msgstr "Claves de otras personas"
+
+msgid "Fetch by address…"
+msgstr "Obtener por dirección…"
+
+msgid "Search by name, address or key ID"
+msgstr "Buscar por nombre, dirección o identificador de clave"
+
+msgid "Unchecked keys you encrypt to"
+msgstr "Claves no verificadas con las que cifras"
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr "Enviar de todos modos ha desactivado el aviso para estas claves."
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid ""
+"Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
+"its settings."
+msgstr ""
+
+msgid "No keys from other people yet."
+msgstr "Todavía no hay claves de otras personas."
+
+msgid "GnuPG {version} found."
+msgstr "Se ha encontrado GnuPG {version}."
+
+msgid ""
+"GnuPG was not found. Install the gnupg package to read encrypted mail and "
+"check signatures."
+msgstr ""
+"No se encontró GnuPG. Instale el paquete gnupg para leer correo cifrado y "
+"verificar firmas."
+
+msgid "No key of your own yet. Generate one for your address."
+msgstr "Todavía no tiene ninguna clave propia. Genere una para su dirección."
+
+msgid "Your key is ready."
+msgstr "Su clave está lista."
+
+msgid "Could not generate the key: {e}"
+msgstr "No se pudo generar la clave: {e}"
+
+msgid "No key found: {e}"
+msgstr "No se encontró ninguna clave: {e}"
 
 msgid "Import Key"
 msgstr "Importar clave"
@@ -8990,8 +9081,9 @@ msgstr "El borrador no es un mensaje OpenPGP."
 msgid "The draft could not be decrypted."
 msgstr "No se pudo descifrar el borrador."
 
+#, fuzzy
 msgid ""
-"no OpenPGP key of your own for {addr}; generate one in Settings → OpenPGP"
+"no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "no hay ninguna clave OpenPGP propia para {addr}; genere una en Ajustes → "
 "OpenPGP"
@@ -9441,7 +9533,8 @@ msgstr ""
 "Ejecutar todos los filtros sobre el correo que ya hay en sus bandejas de "
 "entrada"
 
-msgid "Keys are managed under OpenPGP in the sidebar."
+#, fuzzy
+msgid "Keys are managed under Encryption in the sidebar."
 msgstr "Las claves se gestionan desde OpenPGP en la barra lateral."
 
 msgid "Automatic uses the key whose address matches."
@@ -9472,11 +9565,9 @@ msgstr "Cifrar por omisión"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "El correo a quienes lo piden se cifra."
 
-msgid "S/MIME"
-msgstr "S/MIME"
-
-msgid "Certificates are managed with gpgsm."
-msgstr "Los certificados se gestionan con gpgsm."
+#, fuzzy
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr "Las claves se gestionan desde OpenPGP en la barra lateral."
 
 msgid "The Send menu turns it off for one message."
 msgstr "El menú Enviar lo desactiva para un mensaje."
@@ -10508,6 +10599,23 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid ""
+#~ "Your key signs what you send and opens what is encrypted to you. Share "
+#~ "its public half with people who write to you."
+#~ msgstr ""
+#~ "Su clave firma los mensajes que envía y descifra los que están cifrados "
+#~ "para usted. Comparta su parte pública con quienes le escriban."
+
+#~ msgid ""
+#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
+#~ "its owner before trusting it."
+#~ msgstr ""
+#~ "Claves con las que cifra mensajes y verifica firmas. Compruebe la huella "
+#~ "digital con su propietario antes de confiar en ellas."
+
+#~ msgid "Certificates are managed with gpgsm."
+#~ msgstr "Los certificados se gestionan con gpgsm."
 
 #, fuzzy
 #~ msgid "{account}: {count} message"

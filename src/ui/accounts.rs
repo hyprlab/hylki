@@ -377,6 +377,15 @@ impl Component for AccountsWindow {
             AccountsInput::EditAccountByEmail(email) => {
                 self.on_edit_account_by_email(email, widgets, sender)
             }
+            AccountsInput::EditAccountEncryption(email) => {
+                self.on_edit_account_by_email(email, widgets, sender);
+                // Once the editor is pushed and laid out.
+                let group = widgets.form.openpgp_group.clone();
+                gtk::glib::timeout_add_local_once(
+                    std::time::Duration::from_millis(400),
+                    move || crate::ui::preferences::scroll_to(group.upcast_ref()),
+                );
+            }
             AccountsInput::EditAccount(i) => self.on_edit_account(i, widgets, sender),
             AccountsInput::EmailChanged => self.on_email_changed(widgets),
             AccountsInput::MoveRow { from, to } => self.on_move_row(from, to, widgets, sender),
