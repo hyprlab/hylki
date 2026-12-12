@@ -49,6 +49,9 @@ finish-args:
   # the host's gpg-agent (passphrases, pinentry) over its socket.
   - --filesystem=~/.gnupg
   - --filesystem=xdg-run/gnupg
+  # With no agent running on the host, gpg starts one in the sandbox, and
+  # its pinentry asks for the passphrase through GNOME Shell's prompt (#792).
+  - --talk-name=org.gnome.keyring.SystemPrompter
   # Keys gpg cannot hold (OpenPGP v6, #759) go into the certificate store
   # `sq` and `gpg-sq` share.
   - --filesystem=xdg-data/pgp.cert.d:create

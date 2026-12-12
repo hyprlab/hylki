@@ -2,6 +2,20 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.2.0-beta.2
+
+### New features:
+
+- Key details from a click on a key in Settings → Encryption - (#759)
+- Composer key list naming each key's address and fingerprint - (#759)
+- Settings → Encryption page with each account's OpenPGP and S/MIME settings - (#759)
+- Coming Up as the day panel's title when the hours are hidden - (#791)
+
+### Fixes:
+
+- Microsoft accounts asking for a new sign-in when nothing had expired - (#790)
+- encrypted mail failing in the Flatpak with no gpg-agent running - (#792)
+
 ## What's new in 2.2.0-beta.1
 
 ### New features:

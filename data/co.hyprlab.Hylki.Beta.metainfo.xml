@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0-beta.2" date="2026-12-12" type="development">
+      <description>
+        <p>Clicking a key in Settings → Encryption shows its details, and the composer's key list says which key is which. The day panel is named Coming Up when the hours are hidden. Microsoft accounts ask for a new sign-in only when Microsoft refuses the saved one. The Flatpak opens encrypted mail when no gpg-agent is running.</p>
+      </description>
+    </release>
     <release version="2.2.0-beta.1" date="2026-12-11" type="development">
       <description>
         <p>A task panel beside the mail shows the task lists of Google Tasks, Microsoft To Do and CalDAV servers. Keys that are only in Sequoia's stores are used whatever their version. The ones sq authenticates are trusted. Carries what stable 2.1.1 added.</p>

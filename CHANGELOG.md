@@ -1,39 +1,7 @@
 # Changelog
 
-## 2.2.0-beta.1 — 2026-12-11
+## 2.2.0-beta.2 — 2026-12-12
 
-- **New: the task panel** (#783, requested by davidgmccall). The task lists
-  of Google Tasks, Microsoft To Do, CalDAV servers and this computer, which
-  Evolution Data Server keeps in step with their servers, down the right of
-  the window in the day panel's place, beside the mail, Contacts or the
-  calendar. A tasks button in the reader's toolbar and the calendar's
-  header, Main Menu → Layout → Task Panel and Ctrl+Shift+O show it. Tasks
-  are grouped by when they are due, subtasks under their task, completed
-  ones folded at the end. A line typed at the top adds a task, a day in it
-  setting the due date; the circle completes one, with Undo; a click opens
-  it to change its title, list, due date or note. A repeating task moves on
-  to its next due day when completed, except on Microsoft 365 and Exchange,
-  which do that themselves. Stored as `task_panel` and `task_list` in
-  `calendar.toml`.
-- **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
-  andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
-  store and key store, and left every v4 key there to GnuPG. `sq` makes v4
-  keys unless given `--profile rfc9580`, and neither a key it makes nor a
-  certificate `sq cert import` adds reaches GnuPG, so a second key of your
-  own and other people's keys were missing. Every key in the stores that
-  GnuPG does not have is now listed and used from there: your own sign
-  and open mail encrypted to them, and other people's take encrypted mail
-  and have their signatures checked. A key GnuPG has too stays GnuPG's,
-  and the trust root and authorities `sq` keeps in the store for itself
-  are not listed.
-- **New: keys `sq` authenticates are trusted** (#759). A key in Sequoia's
-  certificate store that you linked with `sq pki link add`, or that a key
-  you linked as an authority vouches for, is trusted in Hylki for the
-  addresses `sq` authenticates, without a second check under Settings →
-  Encryption. The certifications are read with Sequoia's web of trust
-  (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
-  link stops counting. A check made with Trust… in Hylki still stands by
-  itself.
 - **New: key details** (#759, requested by andrzejczerniak). Clicking a key
   under Settings → Encryption, one of your own or someone else's, shows
   what `sq inspect --cert` prints: the fingerprint with a copy button, the
@@ -83,6 +51,41 @@
   and Hylki leaves the sandbox's session bus to an agent it starts itself.
   On other desktops, enable the host's agent with
   `systemctl --user enable --now gpg-agent.socket`.
+
+## 2.2.0-beta.1 — 2026-12-11
+
+- **New: the task panel** (#783, requested by davidgmccall). The task lists
+  of Google Tasks, Microsoft To Do, CalDAV servers and this computer, which
+  Evolution Data Server keeps in step with their servers, down the right of
+  the window in the day panel's place, beside the mail, Contacts or the
+  calendar. A tasks button in the reader's toolbar and the calendar's
+  header, Main Menu → Layout → Task Panel and Ctrl+Shift+O show it. Tasks
+  are grouped by when they are due, subtasks under their task, completed
+  ones folded at the end. A line typed at the top adds a task, a day in it
+  setting the due date; the circle completes one, with Undo; a click opens
+  it to change its title, list, due date or note. A repeating task moves on
+  to its next due day when completed, except on Microsoft 365 and Exchange,
+  which do that themselves. Stored as `task_panel` and `task_list` in
+  `calendar.toml`.
+- **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
+  andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
+  store and key store, and left every v4 key there to GnuPG. `sq` makes v4
+  keys unless given `--profile rfc9580`, and neither a key it makes nor a
+  certificate `sq cert import` adds reaches GnuPG, so a second key of your
+  own and other people's keys were missing. Every key in the stores that
+  GnuPG does not have is now listed and used from there: your own sign
+  and open mail encrypted to them, and other people's take encrypted mail
+  and have their signatures checked. A key GnuPG has too stays GnuPG's,
+  and the trust root and authorities `sq` keeps in the store for itself
+  are not listed.
+- **New: keys `sq` authenticates are trusted** (#759). A key in Sequoia's
+  certificate store that you linked with `sq pki link add`, or that a key
+  you linked as an authority vouches for, is trusted in Hylki for the
+  addresses `sq` authenticates, without a second check under Settings →
+  OpenPGP. The certifications are read with Sequoia's web of trust
+  (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
+  link stops counting. A check made with Trust… in Hylki still stands by
+  itself.
 
 ## 2.1.1 — 2026-12-11
 
