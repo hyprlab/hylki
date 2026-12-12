@@ -2132,6 +2132,11 @@ here needs a terminal.
 
 - The Flatpak build carries GnuPG and is set up already. A source or RPM
   install needs the `gnupg2` package (on Fedora it is installed by default).
+- The Flatpak uses the computer's gpg-agent when one is running. When none
+  is, it starts its own, which asks for passphrases through GNOME Shell's
+  prompt; on another desktop, run
+  `systemctl --user enable --now gpg-agent.socket` once so the computer's
+  agent is always there.
 - Hylki never stores a decrypted message on disk: an encrypted message is
   decrypted for the reading pane each time you open it, and its body and
   attachments are kept out of the cache.
