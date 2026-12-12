@@ -34,6 +34,17 @@
   (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
   link stops counting. A check made with Trust… in Hylki still stands by
   itself.
+- **Fix: Microsoft accounts asked to sign in again when nothing had
+  expired** (#790, reported by CDrummond). An account added with Hylki's
+  own Microsoft sign-in showed "Microsoft did not accept the saved
+  sign-in" whenever a token renewal failed for any reason, a network not
+  yet up or a keyring still locked at login included. Only a refusal from
+  Microsoft asks for a new sign-in now, with Microsoft's reason (its
+  AADSTS code) in the bar and the full answer in the log; anything else
+  says the renewal is tried again at the next sync, and the bar clears
+  once one gets through. An account's renewals also take turns: mail,
+  calendar and the directory each renewed it at once at startup, and the
+  replacement refresh token kept was whichever came back last.
 
 ## 2.1.1 — 2026-12-11
 

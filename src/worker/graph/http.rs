@@ -7,7 +7,7 @@ use std::time::Duration;
 use crate::config::AccountConfig;
 use crate::i18n::i18n_f;
 use crate::services::graph_api::bearer;
-use crate::worker::auth::fetch_oauth_token;
+use crate::worker::auth::{fetch_oauth_token_checked, TokenError};
 use crate::worker::WorkerEvent;
 
 pub(super) use crate::services::graph_api::GRAPH_BASE;
@@ -247,22 +247,28 @@ pub(super) async fn graph_token(
     if !crate::desktop::power::reaches_internet() {
         return None;
     }
-    match fetch_oauth_token(account).await {
-        Some(t) => Some(t),
-        None => {
-            // Signed in through Hylki's own Microsoft app (#329) rather than
-            // GNOME Online Accounts: it is Hylki's sign-in to renew.
-            let email = [("email", account.email.as_str())];
-            emit(WorkerEvent::net_error(if account.goa_id.is_some() {
-                i18n_f(
+    match fetch_oauth_token_checked(account).await {
+        Ok(t) => Some(t),
+        Err(err) => {
+            let email = account.email.as_str();
+            emit(WorkerEvent::net_error(match err {
+                _ if account.goa_id.is_some() => i18n_f(
                     "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again.",
-                    &email,
-                )
-            } else {
-                i18n_f(
-                    "Microsoft did not accept the saved sign-in for {email}. Open Hylki’s Settings → Mail Accounts and sign in to it again.",
-                    &email,
-                )
+                    &[("email", email)],
+                ),
+                // Signed in through Hylki's own Microsoft app (#329) rather
+                // than GNOME Online Accounts: it is Hylki's sign-in to renew.
+                TokenError::SignInAgain(reason) => i18n_f(
+                    "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again.",
+                    &[("email", email), ("reason", &reason)],
+                ),
+                // Nothing wrong with the sign-in: the network or the keyring
+                // was not ready, at login most often (#790). The bar clears
+                // at the next sync that gets through.
+                TokenError::NotNow(reason) => i18n_f(
+                    "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync.",
+                    &[("email", email), ("reason", &reason)],
+                ),
             }));
             None
         }

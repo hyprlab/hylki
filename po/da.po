@@ -8990,12 +8990,26 @@ msgstr "Fjerner den vedhæftede fil…"
 msgid "Could not remove the attachment: {e}"
 msgstr "Kunne ikke fjerne den vedhæftede fil: {e}"
 
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+#, fuzzy
 msgid ""
-"Microsoft did not accept the saved sign-in for {email}. Open Hylki’s "
-"Settings → Mail Accounts and sign in to it again."
+"Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
+"Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
 "Microsoft accepterede ikke det gemte login til {email}. Åbn Indstillinger → "
 "Mailkonti i Hylki, og log ind på kontoen igen."
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+#, fuzzy
+msgid ""
+"Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
+"next sync."
+msgstr ""
+"Kunne ikke læse adgangskoden til {email} fra nøgleringen ({e}). Der prøves "
+"igen ved næste forbindelse."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "Den vedhæftede fil findes ikke længere i meddelelsen på serveren"

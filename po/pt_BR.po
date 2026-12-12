@@ -9358,12 +9358,26 @@ msgstr "Removendo o anexo…"
 msgid "Could not remove the attachment: {e}"
 msgstr "Não foi possível remover o anexo: {e}"
 
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+#, fuzzy
 msgid ""
-"Microsoft did not accept the saved sign-in for {email}. Open Hylki’s "
-"Settings → Mail Accounts and sign in to it again."
+"Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
+"Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
 "A Microsoft não aceitou os dados de login salvos para {email}. No Hylki, "
 "abra Configurações → Contas de email e entre novamente na conta."
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+#, fuzzy
+msgid ""
+"Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
+"next sync."
+msgstr ""
+"Não foi possível ler a senha de {email} no chaveiro ({e}). O Hylki tenta "
+"novamente na próxima conexão."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "O anexo não está mais na mensagem no servidor"

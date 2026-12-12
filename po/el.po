@@ -9480,10 +9480,23 @@ msgstr "Αφαίρεση του συνημμένου…"
 msgid "Could not remove the attachment: {e}"
 msgstr "Δεν ήταν δυνατή η αφαίρεση του συνημμένου: {e}"
 
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
 msgid ""
-"Microsoft did not accept the saved sign-in for {email}. Open Hylki’s "
-"Settings → Mail Accounts and sign in to it again."
+"Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
+"Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+#, fuzzy
+msgid ""
+"Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
+"next sync."
+msgstr ""
+"Δεν ήταν δυνατή η ανάγνωση του κωδικού πρόσβασης για το {email} από την "
+"κλειδοθήκη ({e}). Το Hylki θα προσπαθήσει ξανά στην επόμενη σύνδεση."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "Το συνημμένο δεν υπάρχει πλέον στο μήνυμα στον διακομιστή"

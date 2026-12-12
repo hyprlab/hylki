@@ -8543,12 +8543,24 @@ msgstr "正在移除附件…"
 msgid "Could not remove the attachment: {e}"
 msgstr "无法移除附件：{e}"
 
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+#, fuzzy
 msgid ""
-"Microsoft did not accept the saved sign-in for {email}. Open Hylki’s "
-"Settings → Mail Accounts and sign in to it again."
+"Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
+"Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
 "Microsoft 未接受 {email} 的已保存登录信息。请打开 Hylki 的设置 → 邮件账户并重"
 "新登录。"
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+#, fuzzy
+msgid ""
+"Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
+"next sync."
+msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会重试。"
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "服务器上的该邮件中已没有此附件"

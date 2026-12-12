@@ -9316,10 +9316,26 @@ msgstr "Rimozione dell'allegato in corso…"
 msgid "Could not remove the attachment: {e}"
 msgstr "Impossibile rimuovere l'allegato: {e}"
 
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+#, fuzzy
 msgid ""
-"Microsoft did not accept the saved sign-in for {email}. Open Hylki’s "
-"Settings → Mail Accounts and sign in to it again."
+"Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
+"Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
+"Microsoft non ha accettato l'accesso salvato per {email}. Aprire le "
+"Impostazioni di Hylki → Account di posta ed effettuare nuovamente l'accesso."
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+#, fuzzy
+msgid ""
+"Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
+"next sync."
+msgstr ""
+"Impossibile leggere la password per {email} dal portachiavi ({e}). Hylki "
+"riproverà alla prossima connessione."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "L'allegato non è più nel messaggio sul server"
@@ -12284,25 +12300,10 @@ msgstr "Hyprlab"
 #~ "ora, o tenere premuto per la barra di stato."
 
 #~ msgid ""
-#~ "Could not read the password for {email} from the keyring ({e}). Hylki "
-#~ "tries again at the next connection."
-#~ msgstr ""
-#~ "Impossibile leggere la password per {email} dal portachiavi ({e}). Hylki "
-#~ "riproverà alla prossima connessione."
-
-#~ msgid ""
 #~ "no OpenPGP key of your own for {addr}; generate one under Settings, "
 #~ "OpenPGP"
 #~ msgstr ""
 #~ "nessuna chiave OpenPGP per {addr}; generarne una in Impostazioni, OpenPGP"
-
-#~ msgid ""
-#~ "Microsoft did not accept the saved sign-in for {email}. Open Hylki's "
-#~ "Settings → Mail Accounts and sign in to it again."
-#~ msgstr ""
-#~ "Microsoft non ha accettato l'accesso salvato per {email}. Aprire le "
-#~ "Impostazioni di Hylki → Account di posta ed effettuare nuovamente "
-#~ "l'accesso."
 
 #~ msgid "A Microsoft account can't receive mail from another account"
 #~ msgstr "Un account Microsoft non può ricevere posta da un altro account"

@@ -9463,12 +9463,26 @@ msgstr "Удаление вложения…"
 msgid "Could not remove the attachment: {e}"
 msgstr "Не удалось удалить вложение: {e}"
 
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+#, fuzzy
 msgid ""
-"Microsoft did not accept the saved sign-in for {email}. Open Hylki’s "
-"Settings → Mail Accounts and sign in to it again."
+"Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
+"Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
 "Microsoft не приняла сохранённые данные входа для {email}. Откройте "
 "«Параметры → Почтовые учётные записи» в Hylki и выполните вход повторно."
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+#, fuzzy
+msgid ""
+"Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
+"next sync."
+msgstr ""
+"Не удалось прочитать пароль для {email} из связки ключей ({e}). Hylki "
+"повторит попытку при следующем подключении."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "Вложение больше не содержится в сообщении на сервере"
