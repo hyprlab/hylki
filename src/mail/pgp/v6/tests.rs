@@ -98,7 +98,7 @@ fn signing_pair(cert: &Cert) -> KeyPair {
 }
 
 /// An armoured detached signature over `data`.
-fn detached(cert: &Cert, data: &[u8]) -> Vec<u8> {
+pub(super) fn detached(cert: &Cert, data: &[u8]) -> Vec<u8> {
     let mut sink = Vec::new();
     let m = Message::new(&mut sink);
     let m = Armorer::new(m)

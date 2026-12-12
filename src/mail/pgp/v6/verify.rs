@@ -1,6 +1,7 @@
-//! Checking signatures gpg cannot read: made by a v6 key, or by a key using
-//! an algorithm only RFC 9580 defines. The verdict comes out as the
-//! [`Outcome`] gpg's status lines give, so the reader shows it the same way.
+//! Checking signatures gpg cannot: made by a v6 key, by a key using an
+//! algorithm only RFC 9580 defines, or by a key gpg does not have and
+//! Sequoia's stores do. The verdict comes out as the [`Outcome`] gpg's
+//! status lines give, so the reader shows it the same way.
 
 use std::io::Read;
 
@@ -23,9 +24,10 @@ use crate::mail::pgp::status::Outcome;
 use crate::mail::pgp::Gpg;
 use crate::models::PgpTrust;
 
-/// Whether armoured or binary signature data holds a signature gpg cannot
-/// check.
-pub(crate) fn signature_needs_sequoia(data: &[u8]) -> bool {
+/// Whether armoured or binary signature data holds a signature for this
+/// module: one gpg cannot read, or one by a key that is in the stores and
+/// not in gpg's keyring, as the keys `sq` makes and imports are.
+fn signature_for_sequoia(gpg: &Gpg, data: &[u8]) -> bool {
     let Ok(mut ppr) = PacketParser::from_bytes(data) else {
         return false;
     };
@@ -36,6 +38,7 @@ pub(crate) fn signature_needs_sequoia(data: &[u8]) -> bool {
                     sig.pk_algo(),
                     PublicKeyAlgorithm::Ed25519 | PublicKeyAlgorithm::Ed448
                 )
+                || sig.get_issuers().iter().any(|h| keeps(gpg, &h.to_hex()))
             {
                 return true;
             }
@@ -48,12 +51,19 @@ pub(crate) fn signature_needs_sequoia(data: &[u8]) -> bool {
     false
 }
 
+/// Whether the store that goes with `gpg`, or Hylki's own of found keys,
+/// has the key `id` names (a fingerprint or a key id, a subkey's too).
+pub(crate) fn keeps(gpg: &Gpg, id: &str) -> bool {
+    let has = |gpg: &Gpg| Store::of(gpg).is_some_and(|s| s.find(id).is_some());
+    has(gpg) || gpg.found_keyring_if_any().is_some_and(|found| has(&found))
+}
+
 /// A PGP/MIME detached signature over `data`, checked against the store
 /// that goes with `gpg` and then Hylki's own of found keys. With it,
 /// whether the key was a found one. `None` when the signature is not for
-/// this module (see [`signature_needs_sequoia`]).
+/// this module (see [`signature_for_sequoia`]).
 pub(crate) fn verify_detached(gpg: &Gpg, data: &[u8], signature: &[u8]) -> Option<(Outcome, bool)> {
-    if !signature_needs_sequoia(signature) {
+    if !signature_for_sequoia(gpg, signature) {
         return None;
     }
     let policy = StandardPolicy::new();
@@ -71,7 +81,7 @@ pub(crate) fn verify_detached(gpg: &Gpg, data: &[u8], signature: &[u8]) -> Optio
 pub(crate) fn verify_cleartext(gpg: &Gpg, text: &[u8]) -> Option<(Outcome, Vec<u8>, bool)> {
     let block = cleartext_block(text)?;
     let sig_start = find(block, b"-----BEGIN PGP SIGNATURE-----")?;
-    if !signature_needs_sequoia(&block[sig_start..]) {
+    if !signature_for_sequoia(gpg, &block[sig_start..]) {
         return None;
     }
     read_with(gpg, block)
