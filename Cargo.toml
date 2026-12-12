@@ -95,6 +95,9 @@ sequoia-openpgp = { version = "2.5", default-features = false, features = ["cryp
 openpgp-cert-d = "0.3"
 sequoia-keystore-backend = "0.7"
 sequoia-keystore-softkeys = "0.7"
+# The trust `sq pki link` and `sq pki vouch` record in the certificate store,
+# read the way sq reads it, so a key sq authenticates is trusted here too.
+sequoia-wot = { version = "0.15", default-features = false }
 
 # Gravatar (opt-in): MD5 of the email + a simple blocking HTTPS fetch
 ureq = { version = "2", features = ["json"] }

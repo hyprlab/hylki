@@ -2368,6 +2368,14 @@ left to GnuPG and listed once. The keys `sq` keeps in the store for its own
 records, its trust root and the authorities it makes for where a key came
 from, are not listed.
 
+A key in the store that `sq` authenticates is trusted in Hylki as well, for
+the addresses `sq` authenticates: one you linked with `sq pki link add`, or
+one vouched for (`sq pki vouch add`) by a key you linked as an authority, as
+your own keys are after `sq key generate --own-key`. Hylki reads this the way
+`sq pki authenticate` does, so retracting a link in `sq` takes the trust away
+here too. A check made with **Trust…** in Hylki stays whatever `sq` says, and
+`sq` does not see it.
+
 Your own keys of either kind are used from Sequoia's key store, the soft keys
 that `sq key import` and `sq key generate` keep in
 `~/.local/share/sequoia/keystore/softkeys` (or under `$SEQUOIA_HOME`):

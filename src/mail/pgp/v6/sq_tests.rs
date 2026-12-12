@@ -5,8 +5,10 @@
 use sequoia_openpgp as openpgp;
 
 use openpgp::cert::prelude::*;
+use openpgp::packet::signature::SignatureBuilder;
 use openpgp::parse::Parse;
 use openpgp::serialize::SerializeInto;
+use openpgp::types::SignatureType;
 
 use super::tests::{
     detached, encrypted_mail, fpr, public, sequoia_decrypts, sign_and_encrypt, signed_mail,
@@ -203,4 +205,85 @@ fn the_keys_sq_keeps_for_itself_are_not_listed() {
     let keys = list_keys(&me, false);
     assert_eq!(keys.len(), 1, "{keys:?}");
     assert_eq!(keys[0].fingerprint, fpr(&pal));
+}
+
+/// A key made an hour ago, so certifications on it can be told apart by
+/// their time.
+fn older_cert(uid: &str) -> Cert {
+    let then = std::time::SystemTime::now() - std::time::Duration::from_secs(3600);
+    let (cert, _) = CertBuilder::general_purpose(Some(uid))
+        .set_creation_time(then)
+        .generate()
+        .unwrap();
+    cert
+}
+
+/// `cert` with its user id certified by `by`, `minutes_ago`: as a link from
+/// `sq`'s trust root, or a vouch from a key. `trust` is the depth and the
+/// amount of a certification that says more than "this is theirs": an
+/// authority's, or a retraction's amount of nothing.
+fn certified(cert: &Cert, by: &Cert, minutes_ago: u64, trust: Option<(u8, u8)>) -> Cert {
+    let mut signer = by
+        .primary_key()
+        .key()
+        .clone()
+        .parts_into_secret()
+        .unwrap()
+        .into_keypair()
+        .unwrap();
+    let when = std::time::SystemTime::now() - std::time::Duration::from_secs(minutes_ago * 60);
+    let mut builder = SignatureBuilder::new(SignatureType::GenericCertification)
+        .set_signature_creation_time(when)
+        .unwrap();
+    if let Some((depth, amount)) = trust {
+        builder = builder.set_trust_signature(depth, amount).unwrap();
+    }
+    let uid = cert.userids().next().unwrap().userid().clone();
+    let sig = uid.bind(&mut signer, cert, builder).unwrap();
+    cert.clone().insert_packets([sig]).unwrap().0
+}
+
+#[test]
+fn a_key_sq_authenticates_is_trusted() {
+    let root = Root::new("sq-trust");
+    let me = root.keyring("me");
+    let dir = me.home.as_ref().unwrap().join("pubring.cert.d");
+    let trust_root = older_cert("Local Trust Root");
+    sq_cert(&me, &trust_root);
+    std::fs::write(dir.join("trust-root"), trust_root.as_tsk().to_vec().unwrap()).unwrap();
+    let trusted = |cert: &Cert, addr: &str| {
+        let key = listed(&me, cert).pop().expect("listed");
+        key.validity.trusted() && key.vouched_for(addr)
+    };
+
+    // Imported and nothing more: not trusted.
+    let pal = older_cert(PAL);
+    sq_cert(&me, &pal);
+    assert!(!trusted(&pal, "pal4@hylki.invalid"));
+
+    // `sq pki link add`: the trust root certifies the user id.
+    sq_cert(&me, &certified(&pal, &trust_root, 30, None));
+    assert!(trusted(&pal, "pal4@hylki.invalid"));
+
+    // `sq pki vouch add` by a key linked as an authority, as the user's
+    // own is after `sq key generate --own-key`.
+    let mine = older_cert(ME);
+    sq_cert(&me, &certified(&mine, &trust_root, 30, Some((255, 120))));
+    let friend = older_cert("Friend <friend@hylki.invalid>");
+    sq_cert(&me, &certified(&friend, &mine, 20, None));
+    assert!(trusted(&friend, "friend@hylki.invalid"));
+    // A stranger's word counts for nothing.
+    let stranger = older_cert("Stranger <stranger@hylki.invalid>");
+    let other = older_cert("Other <other@hylki.invalid>");
+    sq_cert(&me, &stranger);
+    sq_cert(&me, &certified(&other, &stranger, 20, None));
+    assert!(!trusted(&other, "other@hylki.invalid"));
+
+    // `sq pki link retract`: a later certification for nothing.
+    let linked = certified(&pal, &trust_root, 30, None);
+    sq_cert(&me, &certified(&linked, &trust_root, 10, Some((0, 0))));
+    assert!(!trusted(&pal, "pal4@hylki.invalid"));
+    // What the user checked in Hylki stands whatever `sq` says.
+    trust_key(&me, &fpr(&pal), None).expect("checked");
+    assert!(trusted(&pal, "pal4@hylki.invalid"));
 }

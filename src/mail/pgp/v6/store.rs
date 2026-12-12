@@ -18,7 +18,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::{Arc, LazyLock, Mutex, OnceLock};
 
 use openpgp_cert_d::{CertD, MergeResult, Tag};
 use sequoia_openpgp as openpgp;
@@ -31,7 +31,7 @@ use openpgp::types::RevocationStatus;
 use openpgp::{Fingerprint, KeyHandle};
 
 use super::gpg_keys::{self, GpgKeys};
-use super::{gpg_cannot_hold, hex, keystore};
+use super::{gpg_cannot_hold, hex, keystore, sq_trust};
 use crate::mail::pgp::keys::{KeyInfo, KeyValidity};
 use crate::mail::pgp::Gpg;
 
@@ -48,6 +48,26 @@ struct Read {
     /// Whether gpg could hold one of them, so its keyring has a say in
     /// which are Hylki's to use.
     gpg_could_hold: bool,
+    /// The ones `sq` keeps there for itself, and its trust root's
+    /// fingerprint when the store has one.
+    sqs: Vec<Cert>,
+    root: Option<Fingerprint>,
+    /// The user ids `sq` authenticates, by key, worked out when first
+    /// asked for: a store nobody lists keys from is not walked.
+    authenticated: OnceLock<HashMap<Fingerprint, Vec<String>>>,
+}
+
+impl Read {
+    /// The user ids of `cert` that `sq` holds to be its owner's.
+    fn authenticated(&self, cert: &Cert) -> &[String] {
+        let Some(root) = &self.root else {
+            return &[];
+        };
+        self.authenticated
+            .get_or_init(|| sq_trust::authenticated(&self.certs, &self.sqs, root))
+            .get(&cert.fingerprint())
+            .map_or(&[], Vec::as_slice)
+    }
 }
 
 /// The certificates of a store that were not gpg's when last asked, with
@@ -167,17 +187,19 @@ impl Store {
                 }
             }
         }
-        let sqs = self.sqs_own();
-        let certs: Vec<Cert> = self
+        let (own, root) = self.sqs_own();
+        let (sqs, certs): (Vec<Cert>, Vec<Cert>) = self
             .certd
             .iter()
             .filter_map(Result::ok)
             .filter_map(|(_, _, data)| Cert::from_bytes(&data).ok())
-            .filter(|c| !sqs.contains(&c.fingerprint()))
-            .collect();
+            .partition(|c| own.contains(&c.fingerprint()));
         let read = Arc::new(Read {
             gpg_could_hold: !certs.iter().all(gpg_cannot_hold),
             certs: Arc::new(certs),
+            sqs,
+            root,
+            authenticated: OnceLock::new(),
         });
         if let Ok(mut cache) = CACHE.lock() {
             cache.insert(self.dir.clone(), (tag, read.clone()));
@@ -188,21 +210,26 @@ impl Store {
     /// The keys `sq` keeps in the store for its own bookkeeping, which are
     /// nobody's to write to: its trust root and the certification
     /// authorities it makes for where a key came from. Each is in a file
-    /// with a name of its own, and listed by fingerprint as well.
-    fn sqs_own(&self) -> HashSet<Fingerprint> {
-        let Ok(entries) = std::fs::read_dir(&self.dir) else {
-            return HashSet::new();
-        };
-        entries
-            .flatten()
-            .filter(|e| {
-                let name = e.file_name();
-                let name = name.to_string_lossy();
-                name == "trust-root" || (name.starts_with("_sequoia_ca_") && name.ends_with(".pgp"))
-            })
-            .filter_map(|e| Cert::from_file(e.path()).ok())
-            .map(|c| c.fingerprint())
-            .collect()
+    /// with a name of its own, and listed by fingerprint as well. With
+    /// them, the trust root's fingerprint.
+    fn sqs_own(&self) -> (HashSet<Fingerprint>, Option<Fingerprint>) {
+        let mut own = HashSet::new();
+        let mut root = None;
+        for e in std::fs::read_dir(&self.dir).into_iter().flatten().flatten() {
+            let name = e.file_name();
+            let name = name.to_string_lossy();
+            let is_root = name == "trust-root";
+            if !is_root && !(name.starts_with("_sequoia_ca_") && name.ends_with(".pgp")) {
+                continue;
+            }
+            if let Ok(cert) = Cert::from_file(e.path()) {
+                if is_root {
+                    root = Some(cert.fingerprint());
+                }
+                own.insert(cert.fingerprint());
+            }
+        }
+        (own, root)
     }
 
     /// The certificate with a key that `id` names: a fingerprint of the
@@ -288,9 +315,13 @@ impl Store {
     pub(crate) fn keys(&self) -> Vec<KeyInfo> {
         let checked = self.checked();
         let held = keystore::held(&self.gpg);
+        let read = self.read();
         self.certs()
             .iter()
-            .map(|c| key_info(c, &checked, keystore::holds_secret(&held, c)))
+            .map(|c| {
+                let own = keystore::holds_secret(&held, c);
+                key_info(c, &checked, read.authenticated(c), own)
+            })
             .collect()
     }
 
@@ -298,7 +329,8 @@ impl Store {
     pub(crate) fn key(&self, id: &str) -> Option<KeyInfo> {
         let cert = self.find(id)?;
         let own = keystore::holds_secret(&keystore::held(&self.gpg), &cert);
-        Some(key_info(&cert, &self.checked(), own))
+        let read = self.read();
+        Some(key_info(&cert, &self.checked(), read.authenticated(&cert), own))
     }
 
     fn checked(&self) -> Checked {
@@ -385,28 +417,22 @@ fn unix(t: std::time::SystemTime) -> i64 {
 }
 
 /// A certificate as a [`KeyInfo`]: valid as far as the standard policy
-/// goes, trusted for the user ids the user checked, or for all of them when
-/// it is the user's `own`.
-fn key_info(cert: &Cert, checked: &Checked, own: bool) -> KeyInfo {
+/// goes, trusted for the user ids the user checked in Hylki or `sq`
+/// authenticates (`linked`), or for all of them when it is the user's `own`.
+fn key_info(cert: &Cert, checked: &Checked, linked: &[String], own: bool) -> KeyInfo {
     let policy = StandardPolicy::new();
     let uids = valid_user_ids(cert);
     let vouched: Vec<String> = if own {
         uids.clone()
     } else {
-        checked
-            .keys
-            .iter()
-            .find(|k| {
-                k.fingerprint
-                    .eq_ignore_ascii_case(&hex(&cert.fingerprint()))
-            })
-            .map(|k| {
-                uids.iter()
-                    .filter(|u| k.user_ids.contains(u))
-                    .cloned()
-                    .collect()
-            })
-            .unwrap_or_default()
+        let checked = checked.keys.iter().find(|k| {
+            k.fingerprint
+                .eq_ignore_ascii_case(&hex(&cert.fingerprint()))
+        });
+        uids.iter()
+            .filter(|u| linked.contains(u) || checked.is_some_and(|k| k.user_ids.contains(u)))
+            .cloned()
+            .collect()
     };
     let unchecked: Vec<String> = uids
         .iter()

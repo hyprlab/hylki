@@ -26,6 +26,14 @@
   and have their signatures checked. A key GnuPG has too stays GnuPG's,
   and the trust root and authorities `sq` keeps in the store for itself
   are not listed.
+- **New: keys `sq` authenticates are trusted** (#759). A key in Sequoia's
+  certificate store that you linked with `sq pki link add`, or that a key
+  you linked as an authority vouches for, is trusted in Hylki for the
+  addresses `sq` authenticates, without a second check under Settings →
+  OpenPGP. The certifications are read with Sequoia's web of trust
+  (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
+  link stops counting. A check made with Trust… in Hylki still stands by
+  itself.
 
 ## 2.1.1 — 2026-12-11
 

@@ -9,7 +9,8 @@
 //! - Keys gpg cannot hold go into an OpenPGP certificate store
 //!   (`pgp.cert.d`), the one `sq` and Sequoia's `gpg-sq` share. Every key
 //!   there is used but the ones gpg has too, which are left to gpg. Which
-//!   of them the user has checked is kept by Hylki ([`store`]).
+//!   of them the user has checked is kept by Hylki ([`store`]); the ones
+//!   `sq` authenticates count as checked too ([`sq_trust`]).
 //! - Their signatures are checked here ([`verify`]). A message signed with
 //!   one and encrypted to the user is decrypted by gpg's `--unwrap`, which
 //!   keeps the signature for this module to check.
@@ -29,6 +30,7 @@ mod decrypt;
 mod encrypt;
 mod gpg_keys;
 mod keystore;
+mod sq_trust;
 mod store;
 mod verify;
 
