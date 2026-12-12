@@ -157,6 +157,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 kind,
                 parent: keyfile_value(data, "Data Source", "Parent").unwrap_or_default(),
                 drops_event_color: drops_event_color(&backend, data, provider.as_deref()),
+                repeats_tasks: matches!(backend.as_str(), "microsoft365" | "ews"),
             });
         }
     }

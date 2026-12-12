@@ -313,6 +313,10 @@ msgstr "Παράθυρο ανάγνωσης"
 msgid "Day Panel"
 msgstr ""
 
+#, fuzzy
+msgid "Task Panel"
+msgstr "Λίστα εργασιών"
+
 msgid "Focus Mode"
 msgstr "Λειτουργία συγκέντρωσης"
 
@@ -2330,6 +2334,10 @@ msgid "Search, filters and sort"
 msgstr "Αναζήτηση, φίλτρα και ταξινόμηση"
 
 #, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Προεπισκόπηση εκτύπωσης (Ctrl+Shift+P)"
+
+#, fuzzy
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "Προεπισκόπηση εκτύπωσης (Ctrl+Shift+P)"
 
@@ -4193,6 +4201,10 @@ msgstr ""
 #, fuzzy
 msgid "Store Unencrypted"
 msgstr "Δεν έχει αποκρυπτογραφηθεί"
+
+#, fuzzy
+msgid "Edit Task"
+msgstr "Επεξεργασία ετικέτας"
 
 msgid "New Event"
 msgstr "Νέο συμβάν"
@@ -8906,6 +8918,91 @@ msgstr "Εισαγωγή συνδέσμου"
 
 msgid "Insert"
 msgstr "Εισαγωγή"
+
+#, fuzzy
+msgid "Could not read the task lists: {e}"
+msgstr "Δεν ήταν δυνατή η προσθήκη της εργασίας: {e}"
+
+#, fuzzy
+msgid "All Tasks"
+msgstr "Όλα τα κλειδιά"
+
+#, fuzzy
+msgid "Next due {date}"
+msgstr "λήγει στις {date}"
+
+#, fuzzy
+msgid "Task completed"
+msgstr "Λίστα εργασιών"
+
+#, fuzzy
+msgid "Task deleted"
+msgstr "Λίστα εργασιών"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
+msgid "This Week"
+msgstr "Αυτός ο φάκελος"
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Ημερομηνία λήξης"
+
+msgid "Completed ({n})"
+msgstr ""
+
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Έχει επισημανθεί ως μη αξιόπιστο"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Σήμανση ως αναγνωσμένο"
+
+#, fuzzy
+msgid "Add to {list}"
+msgstr "Προσθήκη ψευδωνύμου"
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+#, fuzzy
+msgid "No Task Lists"
+msgstr "Λίστα εργασιών"
+
+#, fuzzy
+msgid ""
+"Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
+"Calendar switched on."
+msgstr ""
+"Η σύνδεση Google και Microsoft 365 γίνεται μέσω των Διαδικτυακών λογαριασμών "
+"GNOME. Προσθέστε εκεί τον λογαριασμό με ενεργές τις Επαφές και θα εμφανιστεί "
+"εδώ."
+
+#, fuzzy
+msgid "No Tasks"
+msgstr "Νέα εργασία"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Σήμερα"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "Delete “{task}”?"
+msgstr "Διαγραφή του «{name}»;"
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
 
 #, fuzzy
 msgid "Show or hide favorites"

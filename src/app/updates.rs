@@ -98,8 +98,11 @@ impl AppModel {
         self.rebuild_help_menu();
     }
 
-    fn start_flatpak_monitor(&mut self, sender: &ComponentSender<Self>) {
-        if self.updates.monitor.is_some() || !crate::config::update_checks_on() {
+    /// The portal's monitor, which reports by itself from then on and is
+    /// what installs the update. A check the person asked for starts it
+    /// even with the checks turned off in Settings, since Update needs it.
+    fn start_flatpak_monitor(&mut self, asked: bool, sender: &ComponentSender<Self>) {
+        if self.updates.monitor.is_some() || !(asked || crate::config::update_checks_on()) {
             return;
         }
         let s = sender.clone();
@@ -112,13 +115,11 @@ impl AppModel {
     /// The burger menu's entry for updates, when this install has them:
     /// its label for where the update stands.
     pub(super) fn update_menu_label(&self) -> Option<String> {
-        let install = self.updates.install.as_ref()?;
+        self.updates.install.as_ref()?;
         match &self.updates.state {
             State::Available(_) => Some(i18n("Update Available…")),
             State::Installing(..) => Some(i18n("Updating…")),
             State::Ready(_) => Some(i18n("Restart to Update…")),
-            // The portal says when there is something; it cannot be asked.
-            State::Idle | State::Checking if *install == Install::Flatpak => None,
             State::Idle | State::Checking => Some(i18n("Check for Updates…")),
         }
     }
@@ -169,6 +170,8 @@ impl AppModel {
                             self.show_update_dialog(&sender);
                         }
                     }
+                    // The portal's monitor got there first: say where it stands.
+                    Ok(Some(_)) if asked => self.show_update_dialog(&sender),
                     Ok(None) if asked => self.show_up_to_date(),
                     Ok(_) => {}
                     Err(e) => {
@@ -240,8 +243,12 @@ impl AppModel {
 
     fn check_for_updates(&mut self, install: &Install, asked: bool, sender: &ComponentSender<Self>) {
         if *install == Install::Flatpak {
-            self.start_flatpak_monitor(sender);
-            return;
+            self.start_flatpak_monitor(asked, sender);
+            // The monitor's first look is 30 minutes away, so Check for
+            // Updates looks at the repository itself.
+            if !asked {
+                return;
+            }
         }
         let busy = !matches!(self.updates.state, State::Idle | State::Available(_));
         if busy || (!asked && !crate::config::update_checks_on()) {

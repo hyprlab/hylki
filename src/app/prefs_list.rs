@@ -125,10 +125,7 @@ impl AppModel {
                     self.sidebars_emit(SidebarInput::SetCalendarRow(show));
                     self.calendar_page
                         .emit(crate::ui::calendar_page::CalendarInput::Enabled(show));
-                    if self.day_panel_shown() {
-                        self.calendar_page
-                            .emit(crate::ui::calendar_page::CalendarInput::PanelShown);
-                    }
+                    self.fill_side_panel();
                     if !show && self.showing_calendar {
                         self.showing_calendar = false;
                         self.mirror_selection(crate::ui::sidebar::Sel::Unified);
@@ -146,6 +143,7 @@ impl AppModel {
             PrefOutput::CalendarAccountsChanged => {
                 self.calendar_page
                     .emit(crate::ui::calendar_page::CalendarInput::Reload);
+                self.task_panel.emit(crate::ui::task_panel::TaskInput::Reload);
             }
             PrefOutput::ResetColumnWidths => {
                 if pref!(self.list_column_widths = Default::default()) {

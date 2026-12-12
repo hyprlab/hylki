@@ -988,20 +988,23 @@ pub(crate) struct AppModel {
     pub(super) calendar_page: Controller<crate::ui::calendar_page::CalendarPage>,
     /// Whether the content area shows the calendar.
     pub(super) showing_calendar: bool,
-    /// Whether the calendar's day panel is wanted on the window's right
-    /// (it never shows over the calendar itself).
-    pub(super) day_panel: bool,
-    /// No room for the day panel beside the panes at their floors: it
-    /// floats over them, shown only while asked for.
-    pub(super) day_panel_float: bool,
-    /// The floating day panel is out. Never saved: the docked panel's
-    /// setting is `day_panel`.
-    pub(super) day_panel_peek: bool,
-    /// The headers of the gallery and Contacts that carry the window's
-    /// controls, which go to the day panel while it shows.
+    /// The task lists, in the panel on the window's right (#783).
+    pub(super) task_panel: Controller<crate::ui::task_panel::TaskPanel>,
+    /// The panel wanted on the window's right (see `side_panel`).
+    pub(super) side_panel: Option<crate::calendar::prefs::SidePanel>,
+    /// No room for the panel beside the panes at their floors: it floats
+    /// over them, shown only while asked for.
+    pub(super) side_panel_float: bool,
+    /// The floating panel that is out. Never saved: the docked panel's
+    /// setting is `side_panel`.
+    pub(super) side_panel_peek: Option<crate::calendar::prefs::SidePanel>,
+    /// The stack the two panels are in.
+    pub(super) side_panel_stack: std::cell::OnceCell<gtk::Stack>,
+    /// The headers of the gallery, Contacts and the calendar that carry the
+    /// window's controls, which go to the side panel while it shows.
     pub(super) controls_headers: std::cell::OnceCell<Vec<adw::HeaderBar>>,
-    /// Whether the day panel has the controls, as last set.
-    pub(super) panel_controls: std::cell::Cell<Option<bool>>,
+    /// The panel on screen, as the widgets were last set for.
+    pub(super) side_panel_synced: std::cell::Cell<Option<Option<crate::calendar::prefs::SidePanel>>>,
     /// True when the attachments gallery replaces the mail panes.
     pub(super) showing_gallery: bool,
     /// Whether the Outbox is showing instead of the mail panes.

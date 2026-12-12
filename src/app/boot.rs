@@ -335,6 +335,11 @@ fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
         "app.day-panel",
         "<Ctrl><Shift>d",
     ));
+    panes.append_item(&keyed_item(
+        &i18n("Task Panel"),
+        "app.task-panel",
+        "<Ctrl><Shift>o",
+    ));
     layout.append_section(None, &panes);
 
     // The whole window: Focus Mode's distraction-free layout (also

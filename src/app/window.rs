@@ -159,7 +159,7 @@ fn follow_content_floor(
                     .map_or(0, |p| p.measure(gtk::Orientation::Horizontal, -1).0);
                 let no_room = split.width() < panes + panel;
                 if float.replace(no_room) != no_room {
-                    let _ = sender.send(AppMsg::DayPanelFloat(no_room));
+                    let _ = sender.send(AppMsg::SidePanelFloat(no_room));
                 }
             }
             MIN_HEIGHT
@@ -344,6 +344,17 @@ impl AppModel {
             &app,
             "app.day-panel",
             &["<Ctrl><Shift>d"],
+        );
+        // Ctrl+Shift+O the task panel, in the same place (#783): O for
+        // to-do, the letters of "task" being taken.
+        let task_panel = gtk::gio::SimpleAction::new("task-panel", None);
+        let s = sender.clone();
+        task_panel.connect_activate(move |_, _| s.input(AppMsg::ToggleTaskPanel));
+        app.add_action(&task_panel);
+        gtk::prelude::GtkApplicationExt::set_accels_for_action(
+            &app,
+            "app.task-panel",
+            &["<Ctrl><Shift>o"],
         );
         // F9 folds or opens the sidebar, as the sidebar button does: GNOME's
         // key for a sidebar (Files, Text Editor, Builder).

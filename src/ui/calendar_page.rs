@@ -46,6 +46,7 @@ mod year;
 use ctx::{add_months, week_of, Act, Ctx, Shared};
 use side::{Side, SideAct};
 
+pub(crate) use ctx::{long_day, weekday_name};
 pub(crate) use inspect::Ask;
 
 /// An hour as the calendar writes it: "9 AM" or "09:00".
@@ -180,6 +181,8 @@ pub(crate) enum CalendarOutput {
     AddAccount,
     /// Show the calendar (from the day panel).
     Open,
+    /// Show or hide the task panel beside the calendar.
+    ToggleTasks,
 }
 
 /// The widgets the page keeps hold of.
@@ -204,6 +207,8 @@ pub(crate) struct Parts {
     side_search: gtk::Box,
     /// The search's button in the header, hidden beside the account rail.
     search_btn: gtk::ToggleButton,
+    /// The task panel's button in the header.
+    tasks_btn: gtk::ToggleButton,
 }
 
 pub(crate) struct CalendarPage {
@@ -481,6 +486,15 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     }
     header.pack_start(&nav);
 
+    // Rightmost, beside the panel it opens, as in the reader's toolbar.
+    let tasks_btn = gtk::ToggleButton::new();
+    tasks_btn.set_icon_name("hylki-tasks-symbolic");
+    tasks_btn.set_tooltip_text(Some(&i18n("Task Panel (Ctrl+Shift+O)")));
+    let s = sender.output_sender().clone();
+    tasks_btn.connect_clicked(move |_| {
+        let _ = s.send(CalendarOutput::ToggleTasks);
+    });
+    header.pack_end(&tasks_btn);
     let quick = gtk::MenuButton::new();
     quick.set_icon_name("list-add-symbolic");
     quick.set_tooltip_text(Some(&i18n("New Event (Ctrl+N)")));
@@ -613,6 +627,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
         main,
         side_search: gtk::Box::new(gtk::Orientation::Vertical, 0),
         search_btn,
+        tasks_btn,
     }
 }
 

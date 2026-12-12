@@ -155,6 +155,10 @@ impl AppModel {
         if std::env::var_os("HYLKI_SHOWCASE_DAY_PANEL").is_some() {
             input_after(sender, 2, AppMsg::ToggleDayPanel);
         }
+        // HYLKI_SHOWCASE_TASK_PANEL=1: the task panel beside the mail.
+        if std::env::var_os("HYLKI_SHOWCASE_TASK_PANEL").is_some() {
+            input_after(sender, 2, AppMsg::ToggleTaskPanel);
+        }
         let Some(steps) = std::env::var("HYLKI_SHOWCASE_CALENDAR")
             .ok()
             .filter(|s| !s.is_empty())

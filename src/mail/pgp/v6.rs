@@ -1,15 +1,16 @@
-//! OpenPGP v6 (RFC 9580, #759) beside GnuPG.
+//! OpenPGP v6 (RFC 9580, #759) and Sequoia's stores, beside GnuPG.
 //!
 //! GnuPG does not read v6 keys or signatures, nor v4 keys that use the
 //! algorithms RFC 9580 added (Ed25519, X25519 and the 448-bit pair in their
-//! native form). Sequoia handles exactly those, and nothing else: gpg stays
-//! the keyring for every key it can hold, and the only secret keys Hylki
-//! uses are still the user's own in gpg and its agent.
+//! native form). Sequoia handles those, and the keys that are in its stores
+//! and not in gpg's keyring, as the v4 keys `sq` makes and imports are. gpg
+//! stays the keyring for every key it has.
 //!
 //! - Keys gpg cannot hold go into an OpenPGP certificate store
-//!   (`pgp.cert.d`), the one `sq` and Sequoia's `gpg-sq` share; a v4 key in
-//!   that store is left to gpg. Which of them the user has checked is kept
-//!   by Hylki ([`store`]).
+//!   (`pgp.cert.d`), the one `sq` and Sequoia's `gpg-sq` share. Every key
+//!   there is used but the ones gpg has too, which are left to gpg. Which
+//!   of them the user has checked is kept by Hylki ([`store`]); the ones
+//!   `sq` authenticates count as checked too ([`sq_trust`]).
 //! - Their signatures are checked here ([`verify`]). A message signed with
 //!   one and encrypted to the user is decrypted by gpg's `--unwrap`, which
 //!   keeps the signature for this module to check.
@@ -27,14 +28,16 @@ use openpgp::types::PublicKeyAlgorithm;
 
 mod decrypt;
 mod encrypt;
+mod gpg_keys;
 mod keystore;
+mod sq_trust;
 mod store;
 mod verify;
 
 pub(super) use decrypt::decrypt;
 pub(super) use encrypt::{encrypt, export_minimal, sign_detached};
 pub(super) use store::Store;
-pub(super) use verify::{read_signed, verify_cleartext, verify_detached};
+pub(super) use verify::{keeps, read_signed, verify_cleartext, verify_detached};
 
 /// One of the user's own keys in Sequoia's key store, by the fingerprint
 /// of its primary key or a subkey.
@@ -55,6 +58,12 @@ pub(super) fn delete_secret(gpg: &crate::mail::pgp::Gpg, fpr: &str) -> Result<()
         Some(cert) => keystore::delete(gpg, &cert),
         None => Ok(()),
     }
+}
+
+/// Hylki changed `gpg`'s keyring: which of the store's keys gpg has too is
+/// worked out again.
+pub(super) fn keyring_changed(gpg: &crate::mail::pgp::Gpg) {
+    gpg_keys::forget(gpg);
 }
 
 /// Whether gpg cannot take `cert`: a v6 key, or one with a key that uses
@@ -199,5 +208,7 @@ pub(super) fn hex(fpr: &openpgp::Fingerprint) -> String {
 
 #[cfg(test)]
 mod keystore_tests;
+#[cfg(test)]
+mod sq_tests;
 #[cfg(test)]
 pub(super) mod tests;

@@ -143,6 +143,60 @@ impl Drop for Monitor {
     }
 }
 
+/// Where the official builds are published.
+const REPO: &str = "https://hylki.hyprlab.co/flatpak";
+
+/// Whether the repository has another build of this app than the one
+/// running. Check for Updates asks this itself: the portal's monitor only
+/// looks every 30 minutes, and cannot be told to look now. Blocks on the
+/// network: run it off the main thread.
+pub(crate) fn remote_differs() -> Result<bool, String> {
+    let (app_ref, running) = running_build()?;
+    let summary = super::packages::fetch_bytes(&format!("{REPO}/summary"))?;
+    let remote = summary_commit(&summary, &app_ref)
+        .ok_or_else(|| format!("{REPO}: no {app_ref}"))?;
+    Ok(remote != running)
+}
+
+/// This build's ref (`app/NAME/ARCH/BRANCH`) and commit, from `/.flatpak-info`.
+fn running_build() -> Result<(String, String), String> {
+    // A debug build outside the sandbox passes for one, to try it by hand.
+    if cfg!(debug_assertions) {
+        if let Ok(commit) = std::env::var("HYLKI_UPDATES_COMMIT") {
+            let branch = if cfg!(feature = "beta") { "beta" } else { "stable" };
+            let arch = std::env::consts::ARCH;
+            return Ok((format!("app/{}/{arch}/{branch}", crate::APP_ID), commit));
+        }
+    }
+    let info = std::fs::read_to_string("/.flatpak-info").map_err(|e| e.to_string())?;
+    let value = |group, key| {
+        crate::desktop::platform::keyfile_value(&info, group, key)
+            .ok_or_else(|| format!("/.flatpak-info has no {key}"))
+    };
+    let app_ref = format!(
+        "app/{}/{}/{}",
+        value("Application", "name")?,
+        value("Instance", "arch")?,
+        value("Instance", "branch")?
+    );
+    Ok((app_ref, value("Instance", "app-commit")?))
+}
+
+/// The commit an OSTree summary lists for `app_ref`, in hex.
+fn summary_commit(summary: &[u8], app_ref: &str) -> Option<String> {
+    let ty = glib::VariantTy::new("(a(s(taya{sv}))a{sv})").ok()?;
+    let summary = glib::Variant::from_bytes_with_type(&glib::Bytes::from(summary), ty);
+    // GLib reads malformed data as empty values, so a bad summary has no ref.
+    let entry = summary
+        .child_value(0)
+        .iter()
+        .find(|entry| entry.child_value(0).str() == Some(app_ref))?;
+    let checksum = entry.child_value(1).child_value(1);
+    let hex: String =
+        checksum.fixed_array::<u8>().ok()?.iter().map(|b| format!("{b:02x}")).collect();
+    (!hex.is_empty()).then_some(hex)
+}
+
 /// One signal's report, read from its `a{sv}`.
 fn read_signal(signal: &str, params: &glib::Variant) -> Option<Event> {
     let info = glib::VariantDict::new(Some(&params.try_child_value(0)?));
@@ -206,6 +260,34 @@ mod tests {
         assert_eq!(read_signal("UpdateAvailable", &s("a", "b", "b")), Some(Event::Installed));
         assert_eq!(read_signal("UpdateAvailable", &s("a", "a", "c")), Some(Event::Available));
         assert_eq!(read_signal("UpdateAvailable", &s("a", "a", "a")), None);
+    }
+
+    #[test]
+    fn a_summary_gives_the_commit_of_its_ref() {
+        let entry = |name: &str, checksum: &[u8]| {
+            let meta = glib::VariantDict::new(None).end();
+            glib::Variant::tuple_from_iter([
+                name.to_variant(),
+                glib::Variant::tuple_from_iter([
+                    0u64.to_variant(),
+                    glib::Variant::array_from_fixed_array(checksum),
+                    meta,
+                ]),
+            ])
+        };
+        let refs = glib::Variant::array_from_iter_with_type(
+            glib::VariantTy::new("(s(taya{sv}))").unwrap(),
+            [entry("app/co.hyprlab.Hylki/x86_64/stable", &[0xab, 0x01])],
+        );
+        let summary =
+            glib::Variant::tuple_from_iter([refs, glib::VariantDict::new(None).end()]);
+        let bytes = summary.data_as_bytes();
+        assert_eq!(
+            summary_commit(&bytes, "app/co.hyprlab.Hylki/x86_64/stable").as_deref(),
+            Some("ab01")
+        );
+        assert_eq!(summary_commit(&bytes, "app/co.hyprlab.Hylki.Beta/x86_64/beta"), None);
+        assert_eq!(summary_commit(b"not a summary", "app/co.hyprlab.Hylki/x86_64/stable"), None);
     }
 
     #[test]

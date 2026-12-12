@@ -232,6 +232,10 @@ The full list. The [README](../README.md) carries a shorter one.
   sentence, moved and stretched by dragging, and repeat by any rule; an
   invitation is answered, and sent, by mail from your own account. See
   [Calendar](DOCUMENTATION.md#calendar).
+- **Tasks:** Google Tasks, Microsoft To Do and CalDAV task lists in a panel
+  beside the mail, grouped by when they are due. Tasks are added in a line,
+  completed with a click, and changed or moved to another list. See
+  [Tasks](DOCUMENTATION.md#tasks).
 - **CalDAV and CardDAV accounts:** the calendars and address books of
   Nextcloud, iCloud, Fastmail or any CalDAV and CardDAV server, set up in
   Hylki, through Evolution Data Server, listed with the mail accounts in

@@ -140,13 +140,21 @@ pub(crate) enum AppMsg {
     ImportCalendarFile(std::path::PathBuf),
     /// What the calendar asks of the rest of the app.
     Calendar(crate::ui::calendar_page::CalendarOutput),
+
+    // ---- on_side_panel (side_panel.rs) ----
     /// Show or hide the calendar's day panel (Ctrl+Shift+D).
     ToggleDayPanel,
-    /// Whether the day panel floats over the panes, there being no room
+    /// Show or hide the task panel (Ctrl+Shift+O, #783).
+    ToggleTaskPanel,
+    /// Whether the side panel floats over the panes, there being no room
     /// to dock it beside them.
-    DayPanelFloat(bool),
-    /// The floating day panel was put away from the panel itself.
-    DayPanelDismissed,
+    SidePanelFloat(bool),
+    /// The floating side panel was put away from the panel itself.
+    SidePanelDismissed,
+    /// What the task panel asks of the rest of the app.
+    Tasks(crate::ui::task_panel::TaskOutput),
+
+    // ---- on_gallery (gallery.rs) ----
     /// Download an attachment the gallery knows of but has never fetched.
     GalleryFetch {
         account_id: u32,

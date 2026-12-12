@@ -269,6 +269,9 @@ msgstr ""
 msgid "Day Panel"
 msgstr ""
 
+msgid "Task Panel"
+msgstr ""
+
 msgid "Focus Mode"
 msgstr ""
 
@@ -2062,6 +2065,9 @@ msgstr ""
 msgid "Search, filters and sort"
 msgstr ""
 
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr ""
+
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr ""
 
@@ -3754,6 +3760,9 @@ msgid "Store Mail Unencrypted?"
 msgstr ""
 
 msgid "Store Unencrypted"
+msgstr ""
+
+msgid "Edit Task"
 msgstr ""
 
 msgid "New Event"
@@ -7914,6 +7923,73 @@ msgstr ""
 
 msgid "Insert"
 msgstr ""
+
+msgid "Could not read the task lists: {e}"
+msgstr ""
+
+msgid "All Tasks"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "Task completed"
+msgstr ""
+
+msgid "Task deleted"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "This Week"
+msgstr ""
+
+msgid "No Due Date"
+msgstr ""
+
+msgid "Completed ({n})"
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Add to {list}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "No Task Lists"
+msgstr ""
+
+msgid ""
+"Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
+"Calendar switched on."
+msgstr ""
+
+msgid "No Tasks"
+msgstr ""
+
+msgid "Due Today"
+msgstr ""
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+msgid "Delete “{task}”?"
+msgstr ""
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Show or hide favorites"
 msgstr ""

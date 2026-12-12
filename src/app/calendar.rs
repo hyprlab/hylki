@@ -68,33 +68,6 @@ pub(super) fn window_control_headers(w: &gtk::Widget, out: &mut Vec<adw::HeaderB
 }
 
 impl AppModel {
-    /// The window's controls go to the rightmost pane: the day panel while
-    /// it shows, else the view beside it. The mail panes' headers follow
-    /// by their own watches.
-    pub(super) fn sync_window_controls(&self) {
-        let panel = self.day_panel_shown();
-        if self.panel_controls.get() == Some(panel) {
-            return;
-        }
-        self.panel_controls.set(Some(panel));
-        self.calendar_page.model().set_panel_controls(panel);
-        for h in self.controls_headers.get().into_iter().flatten() {
-            h.set_show_end_title_buttons(!panel);
-        }
-    }
-
-    /// Whether the day panel is on screen: the calendar switched on, the
-    /// calendar itself not showing, not the phone layout, and asked for:
-    /// by the setting where it docks, for now where it floats.
-    pub(super) fn day_panel_shown(&self) -> bool {
-        let wanted = if self.day_panel_float {
-            self.day_panel_peek
-        } else {
-            self.day_panel
-        };
-        wanted && self.show_calendar && !self.showing_calendar && !self.phone.on
-    }
-
     /// Show the calendar in place of the mail panes.
     pub(super) fn show_calendar_view(&mut self) {
         self.close_sidebar_peek();
@@ -103,7 +76,9 @@ impl AppModel {
         self.leave_gallery();
         self.showing_contacts = false;
         self.showing_calendar = true;
-        self.day_panel_peek = false;
+        // The floating task panel goes too: a click on the calendar is one
+        // beside it.
+        self.side_panel_peek = None;
         let (me, organizer) = identities(self.effective_config());
         self.calendar_page.emit(CalendarInput::Identities {
             me,
@@ -147,43 +122,6 @@ impl AppModel {
             AppMsg::ImportCalendarFile(path) => {
                 self.show_calendar_view();
                 self.calendar_page.emit(CalendarInput::ImportFile(path));
-                return;
-            }
-            AppMsg::ToggleDayPanel => {
-                if !self.show_calendar {
-                    return;
-                }
-                if self.day_panel_float {
-                    self.day_panel_peek = !self.day_panel_peek;
-                } else {
-                    self.day_panel = !self.day_panel;
-                    let mut p = crate::calendar::prefs::CalendarPrefs::load();
-                    p.day_panel = self.day_panel;
-                    p.save();
-                }
-                if self.day_panel_shown() {
-                    self.calendar_page.emit(CalendarInput::PanelShown);
-                }
-                return;
-            }
-            AppMsg::DayPanelFloat(float) => {
-                if self.day_panel_float != float {
-                    let was = self.day_panel_shown();
-                    self.day_panel_float = float;
-                    // A narrowed window puts the docked panel away, and a
-                    // widened one gives the setting back, as the sidebar
-                    // goes to its rail and back.
-                    self.day_panel_peek = false;
-                    if self.day_panel_shown() && !was {
-                        self.calendar_page.emit(CalendarInput::PanelShown);
-                    }
-                }
-                return;
-            }
-            AppMsg::DayPanelDismissed => {
-                if self.day_panel_float {
-                    self.day_panel_peek = false;
-                }
                 return;
             }
             AppMsg::Calendar(out) => out,
@@ -284,6 +222,7 @@ impl AppModel {
                 );
             }
             CalendarOutput::Open => self.show_calendar_view(),
+            CalendarOutput::ToggleTasks => sender.input(AppMsg::ToggleTaskPanel),
             CalendarOutput::AddAccount => {
                 sender.input(AppMsg::OpenSettings);
                 sender.input(AppMsg::AddCalendarAccount);

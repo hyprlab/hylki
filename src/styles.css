@@ -3080,6 +3080,28 @@ scrolledwindow.merge-dialog-scroll {
   color: @window_fg_color;
   box-shadow: none;
 }
+/* The task panel (#783): the same list style as the agenda's. */
+.task-panel-entry {
+  margin: 2px 12px 8px 12px;
+}
+.task-panel-picker > button {
+  font-weight: bold;
+}
+.task-list {
+  background: none;
+  padding: 0 4px 18px 4px;
+}
+.task-list > row {
+  border-radius: 10px;
+  padding: 7px 8px;
+}
+.task-list > row.task-heading {
+  padding: 14px 8px 4px 8px;
+}
+.task-list > row.task-row checkbutton {
+  margin-top: -2px;
+}
+
 /* The day panel's left edge, a drag handle: wider than the line drawn on
    it, so it is easy to catch. */
 .calendar-day-panel-edge {

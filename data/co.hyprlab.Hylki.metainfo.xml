@@ -73,6 +73,16 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.1.1" date="2026-12-11">
+      <description>
+        <p>Check for Updates in the Flatpak, calendar text that keeps the app's text size, the one-minute mail check named in every language, and the Japanese translation.</p>
+      </description>
+    </release>
+    <release version="2.1.0" date="2026-12-11">
+      <description>
+        <p>OpenPGP v6 keys through Sequoia, update alerts, attached messages shown in full, Quote Selection, Ctrl+I for remote content, a wider sidebar, Hylki as the desktop's calendar application, event colors, a longer Coming Up and answers that cover chosen occurrences of a repeating meeting. Fixes a crash when opening a reply in the Flatpak.</p>
+      </description>
+    </release>
     <release version="2.0.0" date="2026-12-04">
       <description>
         <p>The account rail becomes the sidebar's layout, with a Classic layout switch. A calendar beside the mail with CalDAV accounts, a one-pane layout for phones, verification codes with Copy Code, mbox files, plain text in the reader, conversation rows that name everyone who wrote, message totals in the sidebar, and the Danish translation.</p>
