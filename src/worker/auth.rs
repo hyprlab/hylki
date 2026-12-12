@@ -16,49 +16,110 @@ pub(super) fn oauth_user(account: &AccountConfig) -> String {
     }
 }
 
+/// Why an account has no access token.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum TokenError {
+    /// The saved sign-in no longer works: the provider refused it, or there
+    /// is none. Only signing in again helps.
+    SignInAgain(String),
+    /// The provider or the keyring did not answer this time: the next try
+    /// can work with the same sign-in (#790).
+    NotNow(String),
+}
+
+impl std::fmt::Display for TokenError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            TokenError::SignInAgain(why) | TokenError::NotNow(why) => f.write_str(why),
+        }
+    }
+}
+
 /// Fetch a fresh OAuth access token for this account — from GNOME Online Accounts
 /// (imported) or by refreshing a natively-added account's stored refresh token.
 pub(super) async fn fetch_oauth_token(account: &AccountConfig) -> Option<String> {
-    // The keyring and the remembered tokens answer at once; only a refresh
-    // goes over the network, and it goes off the async threads.
-    if account.goa_id.is_none() {
-        let settings = account.oauth_settings.clone()?;
-        let refresh = crate::config::load_oauth_refresh(&account.email)?;
-        if let Some(token) = cached_access_token(&refresh) {
-            return Some(token);
-        }
-        let account = account.clone();
-        return tokio::task::spawn_blocking(move || {
-            refreshed_access_token(&account, &settings, refresh)
-        })
-        .await
-        .ok()
-        .flatten();
-    }
+    fetch_oauth_token_checked(account).await.ok()
+}
+
+/// [`fetch_oauth_token`], saying why there is no token. All of it runs off
+/// the async threads: a keyring that does not answer holds its caller for the
+/// whole D-Bus timeout, and a refresh goes over the network.
+pub(super) async fn fetch_oauth_token_checked(
+    account: &AccountConfig,
+) -> Result<String, TokenError> {
     let account = account.clone();
-    tokio::task::spawn_blocking(move || oauth_token_blocking(&account))
+    tokio::task::spawn_blocking(move || oauth_token_checked(&account))
         .await
-        .ok()
-        .flatten()
+        .unwrap_or_else(|e| Err(TokenError::NotNow(e.to_string())))
 }
 
 /// [`fetch_oauth_token`] for a plain thread (blocking): the composer's
 /// directory search asks from one (#410). It shares the remembered access
 /// tokens, so it seldom costs a refresh of its own.
 pub(crate) fn oauth_token_blocking(account: &AccountConfig) -> Option<String> {
+    oauth_token_checked(account).ok()
+}
+
+/// [`oauth_token_blocking`], saying why there is no token.
+fn oauth_token_checked(account: &AccountConfig) -> Result<String, TokenError> {
     if let Some(goa_id) = account.goa_id.as_deref() {
-        return crate::services::goa::oauth_token(goa_id);
+        return crate::services::goa::oauth_token(goa_id)
+            .ok_or_else(|| TokenError::SignInAgain("GNOME Online Accounts gave no token".into()));
     }
     // Natively-added OAuth account: refresh with the keyring-stored refresh token.
     // The client credentials saved with the account MUST be used — a refresh token
     // is bound to the OAuth client that issued it, so switching clients requires
     // re-adding the account (a fresh sign-in), not swapping creds here.
-    let settings = account.oauth_settings.as_ref()?;
-    let refresh = crate::config::load_oauth_refresh(&account.email)?;
+    let settings = account
+        .oauth_settings
+        .as_ref()
+        .ok_or_else(|| TokenError::SignInAgain("no OAuth client saved".into()))?;
+    let refresh = saved_refresh(account)?;
     if let Some(token) = cached_access_token(&refresh) {
-        return Some(token);
+        return Ok(token);
+    }
+    // One refresh per account at a time. Mail, calendar and the directory all
+    // ask at startup, and each spending the same refresh token kept whichever
+    // rotated one was stored last.
+    let lock = refresh_lock(&account.email);
+    let _held = lock.lock().unwrap_or_else(|p| p.into_inner());
+    // Whoever held the lock may have renewed it, and rotated the refresh token.
+    let refresh = saved_refresh(account)?;
+    if let Some(token) = cached_access_token(&refresh) {
+        return Ok(token);
     }
     refreshed_access_token(account, settings, refresh)
+}
+
+/// The refresh token the keyring holds for this account.
+fn saved_refresh(account: &AccountConfig) -> Result<String, TokenError> {
+    match crate::config::read_oauth_refresh(&account.email) {
+        Ok(Some(refresh)) => Ok(refresh),
+        Ok(None) => Err(TokenError::SignInAgain(
+            "no saved sign-in in the keyring".into(),
+        )),
+        Err(e) => {
+            tracing::warn!(
+                "could not read the OAuth sign-in for {}: {e}",
+                account.email
+            );
+            Err(TokenError::NotNow(format!(
+                "the keyring did not answer: {e}"
+            )))
+        }
+    }
+}
+
+/// The lock an account's refreshes take turns on.
+fn refresh_lock(email: &str) -> std::sync::Arc<std::sync::Mutex<()>> {
+    static LOCKS: std::sync::Mutex<
+        Option<std::collections::HashMap<String, std::sync::Arc<std::sync::Mutex<()>>>>,
+    > = std::sync::Mutex::new(None);
+    let mut g = LOCKS.lock().unwrap_or_else(|p| p.into_inner());
+    g.get_or_insert_with(Default::default)
+        .entry(email.to_string())
+        .or_default()
+        .clone()
 }
 
 /// A new access token from the provider for `refresh` (blocking).
@@ -66,12 +127,18 @@ fn refreshed_access_token(
     account: &AccountConfig,
     settings: &crate::config::OAuthSettings,
     refresh: String,
-) -> Option<String> {
+) -> Result<String, TokenError> {
+    use crate::services::oauth::RefreshError;
     let email = &account.email;
     let user = oauth_user(account);
     let fresh = crate::services::oauth::refresh_access_token_as(settings, &refresh, Some(&user))
-        .map_err(|e| tracing::warn!("OAuth token refresh for {email} failed: {e}"))
-        .ok()?;
+        .map_err(|e| {
+            tracing::warn!("OAuth token refresh for {email} failed: {e}");
+            match e {
+                RefreshError::Refused(why) => TokenError::SignInAgain(why),
+                RefreshError::Unreachable(why) => TokenError::NotNow(why),
+            }
+        })?;
     // The provider spent the old refresh token and handed out another:
     // that one is what works from now on.
     let refresh = match fresh.refresh_token {
@@ -87,7 +154,7 @@ fn refreshed_access_token(
     if let Some(secs) = fresh.expires_in {
         remember_access_token(&refresh, &fresh.access_token, secs);
     }
-    Some(fresh.access_token)
+    Ok(fresh.access_token)
 }
 
 /// Access tokens minted for natively-added OAuth accounts, by the refresh
