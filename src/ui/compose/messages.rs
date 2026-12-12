@@ -219,10 +219,10 @@ pub(crate) enum ComposeInput {
     SaveDraftIfDirty,
     AccountChanged,
     /// The From identity's OpenPGP keys, for Sign and Encrypt to list
-    /// (#759): (fingerprint, label), and the account's chosen one.
+    /// (#759), and the account's chosen one.
     OwnKeys {
         generation: u64,
-        keys: Vec<(String, String)>,
+        keys: Vec<crate::mail::pgp::KeyInfo>,
         account_key: Option<String>,
     },
     /// A key was picked from the list.

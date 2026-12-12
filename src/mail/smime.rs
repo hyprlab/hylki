@@ -178,6 +178,115 @@ fn micalg(sig_created: &str) -> &'static str {
     }
 }
 
+/// One of the user's certificates: one gpgsm has the private key for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Certificate {
+    /// The subject's common name, or the whole subject without one.
+    pub(crate) subject: String,
+    pub(crate) emails: Vec<String>,
+    /// The issuer's common name, or its whole name.
+    pub(crate) issuer: String,
+    pub(crate) fingerprint: String,
+    pub(crate) expires: Option<i64>,
+    /// Revoked or expired, as gpgsm's validity field says.
+    pub(crate) unusable: bool,
+}
+
+/// gpgsm's version ("2.4.9"), or `None` when there is no gpgsm.
+pub(crate) fn version(gpgsm: &Gpgsm) -> Option<String> {
+    let out = gpgsm.command().arg("--version").output().ok()?;
+    let text = String::from_utf8_lossy(&out.stdout);
+    text.lines()
+        .next()?
+        .split_whitespace()
+        .last()
+        .map(str::to_string)
+}
+
+/// The certificates gpgsm can sign with, for Settings → Encryption.
+pub(crate) fn own_certificates(gpgsm: &Gpgsm) -> Vec<Certificate> {
+    let Ok(out) = gpgsm
+        .command()
+        .args(["--with-colons", "--list-secret-keys"])
+        .output()
+    else {
+        return Vec::new();
+    };
+    parse_certificates(&String::from_utf8_lossy(&out.stdout))
+}
+
+/// `--with-colons` records for X.509 (doc/DETAILS): `crs` opens a
+/// certificate with its issuer in field 10, `fpr` names it, and its `uid`
+/// records are the subject and then its addresses.
+fn parse_certificates(text: &str) -> Vec<Certificate> {
+    let mut out: Vec<Certificate> = Vec::new();
+    let mut expect_fpr = false;
+    for line in text.lines() {
+        let f: Vec<&str> = line.split(':').collect();
+        let field = |i: usize| f.get(i).copied().unwrap_or("");
+        match f.first().copied() {
+            Some("crs") | Some("crt") => {
+                let expires = x509_time(field(6));
+                out.push(Certificate {
+                    subject: String::new(),
+                    emails: Vec::new(),
+                    issuer: common_name(&unescape(field(9))),
+                    fingerprint: String::new(),
+                    expires,
+                    unusable: field(1).starts_with(['r', 'e'])
+                        || expires.is_some_and(|e| e <= crate::datefmt::now()),
+                });
+                expect_fpr = true;
+            }
+            Some("fpr") if expect_fpr => {
+                if let Some(c) = out.last_mut() {
+                    c.fingerprint = field(9).to_string();
+                }
+                expect_fpr = false;
+            }
+            Some("uid") => {
+                if let Some(c) = out.last_mut() {
+                    let uid = unescape(field(9));
+                    if let Some(addr) = uid.strip_prefix('<').and_then(|u| u.strip_suffix('>')) {
+                        c.emails.push(addr.to_string());
+                    } else if c.subject.is_empty() {
+                        c.subject = common_name(&uid);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    out.retain(|c| !c.fingerprint.is_empty());
+    out
+}
+
+/// gpgsm writes a colon in a name as `\x3a`.
+fn unescape(s: &str) -> String {
+    s.replace("\\x3a", ":")
+}
+
+/// The `CN=` part of a distinguished name, or the whole name.
+fn common_name(dn: &str) -> String {
+    dn.split(',')
+        .find_map(|part| part.trim().strip_prefix("CN="))
+        .map(str::to_string)
+        .unwrap_or_else(|| dn.to_string())
+}
+
+/// gpgsm's time: `20280101T000000` in UTC, or seconds since 1970.
+fn x509_time(s: &str) -> Option<i64> {
+    if s.is_empty() {
+        return None;
+    }
+    if s.bytes().all(|b| b.is_ascii_digit()) {
+        return s.parse().ok().filter(|t: &i64| *t > 0);
+    }
+    chrono::NaiveDateTime::parse_from_str(s, "%Y%m%dT%H%M%S")
+        .ok()
+        .map(|t| t.and_utc().timestamp())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -216,5 +325,26 @@ mod tests {
         let r = refusal(revoked);
         assert_eq!(r.error, SignError::Revoked);
         assert!(!r.crl_failed, "a revoked certificate is not retried");
+    }
+
+    /// gpgsm 2.4.9's listing of a self-signed certificate.
+    #[test]
+    fn reads_the_certificates_gpgsm_lists() {
+        let text = "/tmp/gh/pubring.kbx\n\
+            ---------------------\n\
+            crs:n:2048:1:DF93FEDE2F7C57ED:20261212T142410:20280101T000000:172034EA42F0189D::CN=Sam Test,O=Example,C=FI::esES::::::23:\n\
+            fpr:::::::::CA34DBB32ACB95166619B398DF93FEDE2F7C57ED:::CA34DBB32ACB95166619B398DF93FEDE2F7C57ED:\n\
+            grp:::::::::237FF1137666D2D7CCF2BB3B6B9F5AEA2B896287:\n\
+            uid:n::::::::CN=Sam Test,O=Example,C=FI:::\n\
+            uid:n::::::::<sam@example.org>::\n";
+        let certs = parse_certificates(text);
+        assert_eq!(certs.len(), 1);
+        let c = &certs[0];
+        assert_eq!(c.subject, "Sam Test");
+        assert_eq!(c.issuer, "Sam Test");
+        assert_eq!(c.emails, vec!["sam@example.org".to_string()]);
+        assert_eq!(c.fingerprint, "CA34DBB32ACB95166619B398DF93FEDE2F7C57ED");
+        assert_eq!(c.expires, Some(1830297600));
+        assert!(!c.unusable);
     }
 }

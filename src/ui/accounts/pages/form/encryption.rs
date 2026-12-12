@@ -25,7 +25,7 @@ impl Encryption {
             openpgp_group = adw::PreferencesGroup {
                 set_title: &i18n("OpenPGP"),
                 set_description: Some(
-                    i18n("Keys are managed under OpenPGP in the sidebar.").as_str()
+                    i18n("Keys are managed under Encryption in the sidebar.").as_str()
                 ),
                 #[name = "pgp_key_row"]
                 adw::ComboRow {
@@ -73,7 +73,7 @@ impl Encryption {
             smime_group = adw::PreferencesGroup {
                 set_title: &i18n("S/MIME"),
                 set_description: Some(
-                    i18n("Certificates are managed with gpgsm.").as_str()
+                    i18n("Certificates are listed under Encryption in the sidebar.").as_str()
                 ),
                 #[name = "smime_sign_row"]
                 adw::SwitchRow {

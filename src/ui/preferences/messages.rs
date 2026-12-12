@@ -249,7 +249,7 @@ pub(crate) struct PrefInit {
     pub(crate) settings_open_accounts: bool,
     /// The accounts component's inbox, for the sidebar to pick its pages.
     pub(crate) accounts_sender: Option<relm4::Sender<crate::ui::accounts::AccountsInput>>,
-    /// (name, address) per account and alias, for the OpenPGP page's
+    /// (name, address) per account and alias, for the Encryption page's
     /// key generator.
     pub(crate) identities: Vec<(String, String)>,
 }
@@ -457,6 +457,8 @@ pub(crate) enum PrefInput {
     LeaveEditorTo(String),
     /// Select a category by id from outside (the app's showcase hook).
     ShowPageById(String),
+    /// Open an account's editor at its encryption settings, by address.
+    EditAccountEncryption(String),
     /// Message List, scrolled to its Columns group (#443).
     RevealColumns,
     /// An accounts-panel editor subpage (account, filter or tag) opened on

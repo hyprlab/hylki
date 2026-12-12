@@ -30,10 +30,59 @@
   certificate store that you linked with `sq pki link add`, or that a key
   you linked as an authority vouches for, is trusted in Hylki for the
   addresses `sq` authenticates, without a second check under Settings →
-  OpenPGP. The certifications are read with Sequoia's web of trust
+  Encryption. The certifications are read with Sequoia's web of trust
   (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
   link stops counting. A check made with Trust… in Hylki still stands by
   itself.
+- **New: key details** (#759, requested by andrzejczerniak). Clicking a key
+  under Settings → Encryption, one of your own or someone else's, shows
+  what `sq inspect --cert` prints: the fingerprint with a copy button, the
+  OpenPGP version, the trust and whether GnuPG or Sequoia keeps it, each
+  user ID with its trust, and the primary key and every subkey with its
+  algorithm, usage, dates, fingerprint and, for your own, whether its
+  secret half is at hand. gpg's keys are read from `--with-colons
+  --with-subkey-fingerprint`, Sequoia's from the certificate.
+- **New: the composer's key list says which key is which** (#759). With
+  more than one key for the From address, the list under Sign and Encrypt
+  shows each key's first user ID with its whole fingerprint under it, and
+  on hover its OpenPGP version, algorithms, whether Sequoia's key store
+  keeps it, and its other user IDs. Menu entries can carry a second line
+  for this (`MenuEntry::subtitle_markup`), shown as the subtitle on the
+  phone's sheet.
+- **New: Settings → Encryption** (#759). The OpenPGP page is now
+  Encryption. It lists every account first, each opening its editor at its
+  OpenPGP and S/MIME groups, and ends with an S/MIME group that says whether
+  gpgsm was found and lists the certificates it has a private key for
+  (`gpgsm --with-colons --list-secret-keys`): name and address, issuer,
+  fingerprint and expiry. The messages that pointed to Settings → OpenPGP
+  point here.
+- **Fix: Microsoft accounts asked to sign in again when nothing had
+  expired** (#790, reported by CDrummond). An account added with Hylki's
+  own Microsoft sign-in showed "Microsoft did not accept the saved
+  sign-in" whenever a token renewal failed for any reason, a network not
+  yet up or a keyring still locked at login included. Only a refusal from
+  Microsoft asks for a new sign-in now, with Microsoft's reason (its
+  AADSTS code) in the bar and the full answer in the log; anything else
+  says the renewal is tried again at the next sync, and the bar clears
+  once one gets through. An account's renewals also take turns: mail,
+  calendar and the directory each renewed it at once at startup, and the
+  replacement refresh token kept was whichever came back last.
+- **New: Coming Up on its own** (#791, requested by CDrummond). With
+  Settings → Calendars → Show the day's hours off, the day panel is named
+  Coming Up, lists from now on without the day buttons or a second Coming
+  Up heading, and each day in the list has its own Open in Calendar button
+  that opens the calendar on that day. The header's button stays only
+  while the list is empty.
+- **Fix: the Flatpak could not open encrypted mail when no gpg-agent was
+  running** (#792, reported by BlauerHunger). On a desktop that starts
+  gpg-agent only when something first uses gpg, as Fedora and its
+  derivatives do, the sandbox's gpg started its own agent, which could not
+  show the passphrase prompt: messages failed with "not in your keyring"
+  and your own keys were listed among other people's. The Flatpak may now
+  use GNOME Shell's password prompt (`org.gnome.keyring.SystemPrompter`),
+  and Hylki leaves the sandbox's session bus to an agent it starts itself.
+  On other desktops, enable the host's agent with
+  `systemctl --user enable --now gpg-agent.socket`.
 
 ## 2.1.1 — 2026-12-11
 

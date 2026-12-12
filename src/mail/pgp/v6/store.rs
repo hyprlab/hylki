@@ -32,6 +32,7 @@ use openpgp::{Fingerprint, KeyHandle};
 
 use super::gpg_keys::{self, GpgKeys};
 use super::{gpg_cannot_hold, hex, keystore, sq_trust};
+use crate::mail::pgp::details::KeyDetails;
 use crate::mail::pgp::keys::{KeyInfo, KeyValidity};
 use crate::mail::pgp::Gpg;
 
@@ -333,6 +334,19 @@ impl Store {
         Some(key_info(&cert, &self.checked(), read.authenticated(&cert), own))
     }
 
+    /// The whole certificate with this primary fingerprint, for the
+    /// details dialog.
+    pub(crate) fn details(&self, fpr: &str) -> Option<KeyDetails> {
+        let cert = self
+            .find(fpr)
+            .filter(|c| hex(&c.fingerprint()).eq_ignore_ascii_case(fpr.trim()))?;
+        let held = keystore::held(&self.gpg);
+        let own = keystore::holds_secret(&held, &cert);
+        let read = self.read();
+        let info = key_info(&cert, &self.checked(), read.authenticated(&cert), own);
+        Some(super::details::details(&cert, &info, &held))
+    }
+
     fn checked(&self) -> Checked {
         crate::config::read_toml(Some(self.checked_file.clone())).unwrap_or_default()
     }
@@ -410,7 +424,7 @@ pub(crate) fn valid_user_ids(cert: &Cert) -> Vec<String> {
     uids
 }
 
-fn unix(t: std::time::SystemTime) -> i64 {
+pub(super) fn unix(t: std::time::SystemTime) -> i64 {
     t.duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs() as i64)
         .unwrap_or(0)
@@ -476,5 +490,6 @@ fn key_info(cert: &Cert, checked: &Checked, linked: &[String], own: bool) -> Key
         created,
         expires,
         validity,
+        super::details::kind(cert),
     )
 }

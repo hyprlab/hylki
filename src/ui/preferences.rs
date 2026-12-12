@@ -51,7 +51,7 @@ use pages::{
     GeneralPage, ListPage, PrivacyPage, ReadingPage, SidebarPage, SystemPage,
 };
 use rows::{compose_font_setup, middle_ellipsize, widen_combo_value, widen_page};
-pub(crate) use search::NOT_SEARCHED;
+pub(crate) use search::{scroll_to, NOT_SEARCHED};
 
 /// The tags of the Contacts and Calendars accounts' pages, which open over
 /// Settings → Accounts beside the mail accounts' own.
@@ -69,7 +69,7 @@ pub(crate) fn take_off_page(group: &adw::PreferencesGroup) {
         page.remove(group);
     }
 }
-use search::{scroll_to, SettingsSearch};
+use search::SettingsSearch;
 use spelling::{rebuild_personal_words, SpellLangRows};
 use system::hide_edit_icon;
 
@@ -181,6 +181,9 @@ pub(crate) struct Preferences {
     view_sender: Option<ViewSender>,
     /// An account page asked for before the accounts panel was there.
     pending_accounts_page: Option<String>,
+    /// The account whose encryption settings Settings → Encryption asked
+    /// for, opened once the accounts panel shows (#759).
+    pending_account_encryption: Option<String>,
     /// The sidebar list, for selecting a category from update().
     side_list: Option<gtk::ListBox>,
     /// The settings search in the sidebar (#260).
@@ -195,7 +198,7 @@ pub(crate) struct Preferences {
     /// The content header bar; hidden while the accounts editor subpage is
     /// open, whose own header takes over.
     host_header: Option<adw::HeaderBar>,
-    /// The OpenPGP page (#133), kept alive with the window.
+    /// The Encryption page (#133, #759), kept alive with the window.
     pgp_keys: Option<Controller<crate::ui::pgp_keys::PgpKeys>>,
     /// (name, address) per enabled account and alias, the rows of the
     /// "Send new messages from" combo after its first (#157).
@@ -476,6 +479,7 @@ impl Component for Preferences {
             init: None,
             view_sender: None,
             pending_accounts_page: None,
+            pending_account_encryption: None,
             side_list: None,
             search: None,
             content_page: None,
@@ -779,6 +783,12 @@ impl Component for Preferences {
             }
             PrefInput::SelectPage(id) => self.on_select_page(id, sender),
             PrefInput::ShowPageById(id) => self.select_row(&id),
+            PrefInput::EditAccountEncryption(email) => {
+                self.pending_account_encryption = Some(email);
+                // Selecting the row shows the accounts page, which then
+                // opens the editor.
+                self.select_row("accounts");
+            }
             PrefInput::RevealColumns => self.on_reveal_columns(),
             PrefInput::LeaveEditorPrompt(id) => self.ask_to_leave_editor(&id, &sender),
             PrefInput::LeaveEditorTo(id) => self.on_leave_editor_to(id, sender),

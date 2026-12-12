@@ -147,11 +147,10 @@ pub(crate) struct Compose {
     /// the last passing send check resolved them: (address, fingerprint).
     pub(super) peer_keys: Vec<(String, String)>,
     /// The OpenPGP key this message is signed with (#759), over the
-    /// account's; the From identity's keys as (fingerprint, label) when
-    /// there are two or more to choose from; and the generation that
-    /// list's answer has to match.
+    /// account's; the From identity's keys when there are two or more to
+    /// choose from; and the generation that list's answer has to match.
     pub(super) pgp_key_choice: Option<String>,
-    pub(super) own_keys: Vec<(String, String)>,
+    pub(super) own_keys: Vec<crate::mail::pgp::KeyInfo>,
     pub(super) pgp_keys_generation: u64,
     /// What this message is written in. Plain text hides the
     /// formatting toolbar and sends no HTML part (#180); Markdown and HTML

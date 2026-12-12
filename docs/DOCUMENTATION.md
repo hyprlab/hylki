@@ -1158,9 +1158,11 @@ Import Events…** does.
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with **Coming Up** underneath:
 the rest of today, then the week after. Settings → Calendars → Day Panel
-hides the hours, leaving the list, and sets how far ahead it looks, from a
-week to 90 days. Another day's list starts the day after it, or on the day
-itself while the hours are hidden. The calendar button at the right of the reader's
+hides the hours and sets how far ahead the list looks, from a week to 90
+days. Another day's list starts the day after it. With the hours hidden the
+panel is named **Coming Up** and always lists from now on, with no arrows,
+and each day in the list has its own button that opens the calendar on that
+day. The calendar button at the right of the reader's
 toolbar, **Main Menu → Layout → Day Panel** or Ctrl+Shift+D shows and hides it; it
 stays out of the way while the calendar itself is open. The arrows move it
 a day at a time, the calendar button returns it to today, **+** adds an
@@ -2174,13 +2176,18 @@ here needs a terminal.
 
 - The Flatpak build carries GnuPG and is set up already. A source or RPM
   install needs the `gnupg2` package (on Fedora it is installed by default).
+- The Flatpak uses the computer's gpg-agent when one is running. When none
+  is, it starts its own, which asks for passphrases through GNOME Shell's
+  prompt; on another desktop, run
+  `systemctl --user enable --now gpg-agent.socket` once so the computer's
+  agent is always there.
 - Hylki never stores a decrypted message on disk: an encrypted message is
   decrypted for the reading pane each time you open it, and its body and
   attachments are kept out of the cache.
 
 **1. Make a key for your address**
 
-Open *Settings → OpenPGP*. The top row says whether GnuPG was found. Under
+Open *Settings → Encryption*. The OpenPGP row says whether GnuPG was found. Under
 *Your keys*, click **Generate…**, pick the address the key is for, choose how
 long it lasts, and enter a passphrase twice. Hylki hands the passphrase to gpg
 over a pipe and does not keep it; from then on gpg asks for it when the key is
@@ -2213,13 +2220,22 @@ signature. There are four ways to get one, none of which need a terminal:
   found keys, never yours (see below).
 - A message with a key file attached shows an **Import OpenPGP key** button on
   that attachment.
-- Under *Settings → OpenPGP → Other people's keys*, **Fetch by address…**
+- Under *Settings → Encryption → Other people's keys*, **Fetch by address…**
   looks a key up by email address the same way, and **Import…** reads a key
   file.
 - A key someone sends you by any other route can be imported the same way.
 
 Every key in the list shows its whole fingerprint, with the first and the last
 group of four in bold, the parts people usually read out first.
+
+Clicking a key, yours or someone else's, shows its details, as
+`sq inspect --cert` prints them: the fingerprint, with a button that copies
+it, the OpenPGP version (v4 or v6), how far the key is trusted and whether
+GnuPG or Sequoia keeps it; each user ID and how far it is trusted; and every
+key inside it, the primary key and each subkey, with its algorithm, what it
+does (certifies, signs, encrypts, authenticates), when it was made and when
+it expires, its fingerprint, and for your own keys whether its secret half is
+at hand. Expired, revoked and invalid parts are dimmed.
 
 Other people's keys are listed by name. The search field above the list finds
 a key by name, address, key ID or fingerprint, and the menu beside it shows only the trusted keys, the ones not trusted yet, or
@@ -2256,7 +2272,7 @@ When a recipient's key is one you have not trusted yet (step 4), **Send**
 names them and asks first: anyone can publish a key with any address on it.
 **Send Anyway** encrypts to the key as it is and does not ask about that key
 again; it asks again if the address gets a different key. Those keys are listed
-under *Settings → OpenPGP → Unchecked keys you encrypt to*, where **Ask Again**
+under *Settings → Encryption → Unchecked keys you encrypt to*, where **Ask Again**
 takes the answer back. Removing a key does the same. With several keys for one
 address, the one you trusted is used.
 
@@ -2278,7 +2294,8 @@ window and a printout show the subject inside.
 
 Each account uses the key whose address matches. To use another key for an
 account, open the account in *Settings → Accounts* and choose it under
-*OpenPGP*.
+*OpenPGP*. *Settings → Encryption → Accounts* lists every account; clicking
+one opens its editor at its *OpenPGP* and *S/MIME* groups.
 
 To sign everything an account sends, turn on **Sign messages by default**
 under the same *OpenPGP* group. New messages, replies and forwards from that
@@ -2325,7 +2342,7 @@ one passed on by someone else or that may be out of date, and dim (red while
 Encrypt is on) for none. Hovering says where the key came from. The pills
 only show locks when your From address has a key of its own.
 
-*Settings → OpenPGP → Finding keys* has two switches, both off to start
+*Settings → Encryption → Finding keys* has two switches, both off to start
 with. **Look up recipients' keys** asks each recipient's own domain (WKD) a
 moment after you add them, which tells that domain that you are writing to
 the address. **Also ask a keyserver** asks keys.openpgp.org for addresses WKD
@@ -2349,7 +2366,7 @@ to GnuPG:
   certificate store that `sq` and `gpg-sq` use (`~/.local/share/pgp.cert.d`,
   or `$PGP_CERT_D`), not into `~/.gnupg`. Keys Hylki finds by itself go into a
   store beside its own keyring of found keys. The keys are listed under
-  *Settings → OpenPGP* with the others.
+  *Settings → Encryption* with the others.
 - Signatures made with a v6 key are checked, in signed mail, in clear-signed
   text and inside encrypted mail.
 - Mail to someone with a v6 key is signed by gpg as usual and encrypted by
@@ -2361,7 +2378,7 @@ to GnuPG:
 Keys that are only in Sequoia's stores are used from there as well, whatever
 their version. `sq` makes v4 keys unless it is given `--profile rfc9580`, and
 neither a key it makes nor a certificate `sq cert import` adds reaches GnuPG.
-Hylki lists them under *Settings → OpenPGP* and treats them as it treats v6
+Hylki lists them under *Settings → Encryption* and treats them as it treats v6
 keys: their signatures are checked, mail to them is encrypted by Hylki, and
 **Trust…** records the check in `checked-keys.toml`. A key GnuPG has too is
 left to GnuPG and listed once. The keys `sq` keeps in the store for its own
@@ -2380,7 +2397,7 @@ Your own keys of either kind are used from Sequoia's key store, the soft keys
 that `sq key import` and `sq key generate` keep in
 `~/.local/share/sequoia/keystore/softkeys` (or under `$SEQUOIA_HOME`):
 
-- They are listed under *Settings → OpenPGP* with your GnuPG keys, marked
+- They are listed under *Settings → Encryption* with your GnuPG keys, marked
   "in Sequoia's key store", and can be chosen for an account like any other.
 - They sign what you send and open mail encrypted to them. Hylki asks the key
   store to do it and keeps no copy of the secret key.
@@ -2388,7 +2405,7 @@ that `sq key import` and `sq key generate` keep in
   dialog as your GnuPG keys, and the agent remembers it for as long as it
   remembers theirs.
 - Importing a v6 secret key in Hylki puts its secret half in the key store,
-  where `sq` finds it too. Deleting the key under *Settings → OpenPGP* takes
+  where `sq` finds it too. Deleting the key under *Settings → Encryption* takes
   it out of the key store.
 
 Hylki does not create v6 keys: make one with
@@ -2397,7 +2414,10 @@ it still do not see v6 keys, nor the keys that are only in Sequoia's stores.
 
 When an address has more than one key of yours, for instance a GnuPG key and
 a v6 key, turning on **Sign** or **Encrypt** in the composer lists them under
-the button, as *OpenPGP Key*. The one marked is the account's choice; picking
+the button, as *OpenPGP Key*: each key's first user ID, with its whole
+fingerprint under it, and on hover its version and algorithms ("OpenPGP v6 ·
+Ed25519, X25519"), whether Sequoia's key store keeps it, and its other user
+IDs. The one marked is the account's choice; picking
 another signs this message with it and encrypts its Sent copy to it. To
 change the key while Sign or Encrypt is on, right-click either button, or
 hold it on a touchscreen. The button's tooltip names the key in use.
@@ -2462,6 +2482,11 @@ gpgsm signs only with a certificate whose chain ends at a root it trusts. If
 sending says the certificate *is not trusted*, `gpgsm --list-chain
 your@address` names the root; check its fingerprint against your system's
 certificate store and add it to `~/.gnupg/trustlist.txt` as `FINGERPRINT S`.
+
+*Settings → Encryption → S/MIME* says whether gpgsm was found and lists the
+certificates it has a private key for, with the name and address on each,
+who issued it, its fingerprint and when it expires. Certificates are imported
+and removed with gpgsm itself.
 
 **2. Turn it on for the account**
 

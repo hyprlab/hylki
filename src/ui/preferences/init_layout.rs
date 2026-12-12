@@ -6,16 +6,27 @@
 use super::*;
 
 impl Preferences {
-    /// Settings → OpenPGP (#133).
+    /// Settings → Encryption (#133, #759).
     pub(super) fn ensure_pgp(&mut self) {
         if self.pgp_keys.is_some() {
             return;
         }
+        let Some(input) = self
+            .view_sender
+            .as_ref()
+            .map(|s| s.inner.input_sender().clone())
+        else {
+            return;
+        };
         let pgp = crate::ui::pgp_keys::PgpKeys::builder()
             .launch(crate::ui::pgp_keys::PgpKeysInit {
                 identities: self.identities.clone(),
             })
-            .detach();
+            .forward(&input, |o| match o {
+                crate::ui::pgp_keys::PgpKeysOutput::EditAccount(email) => {
+                    PrefInput::EditAccountEncryption(email)
+                }
+            });
         self.slot("openpgp").set_child(Some(pgp.widget()));
         self.pgp_keys = Some(pgp);
     }
@@ -153,6 +164,11 @@ impl Preferences {
                 let _ = accounts.send(crate::ui::accounts::AccountsInput::ShowPage(
                     page.to_string(),
                 ));
+                if let Some(email) = self.pending_account_encryption.take() {
+                    let _ = accounts.send(
+                        crate::ui::accounts::AccountsInput::EditAccountEncryption(email),
+                    );
+                }
             }
             None => {
                 let first = self.pending_accounts_page.is_none();

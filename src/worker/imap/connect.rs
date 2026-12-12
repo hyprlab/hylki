@@ -6,7 +6,7 @@ use tokio::net::TcpStream;
 use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::i18n::{i18n, i18n_f};
-use crate::worker::auth::{fetch_oauth_token, oauth_user, sign_in_password};
+use crate::worker::auth::{fetch_oauth_token_checked, oauth_user, sign_in_password};
 use crate::worker::imap::folders::list_folder_metadata;
 use crate::worker::imap::gmail::note_gmail_account;
 use crate::worker::imap::namespace::read_hierarchy;
@@ -251,11 +251,11 @@ async fn connect_inner(
     let mut session = if account.oauth {
         // XOAUTH2 with a fresh access token (from GOA or a native refresh token).
         tracing::debug!(target: "hylki::imap", "> AUTHENTICATE XOAUTH2 {}", oauth_user(account));
-        let token = match fetch_oauth_token(account).await {
-            Some(t) => t,
-            None => {
-                tracing::warn!(target: "hylki::imap", "< no OAuth token (AUTHENTICATE XOAUTH2)");
-                return Err("could not get an OAuth token".into());
+        let token = match fetch_oauth_token_checked(account).await {
+            Ok(t) => t,
+            Err(e) => {
+                tracing::warn!(target: "hylki::imap", "< no OAuth token: {e} (AUTHENTICATE XOAUTH2)");
+                return Err(format!("could not get an OAuth token: {e}").into());
             }
         };
         let auth = XOAuth2 {

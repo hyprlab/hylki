@@ -1,4 +1,4 @@
-//! The rows of the OpenPGP page: one per key, one per Send Anyway to take
+//! The rows of the Encryption page: one per key, one per Send Anyway to take
 //! back, and which of other people's keys a search and the show filter leave
 //! in view (#432).
 
@@ -122,6 +122,13 @@ pub(super) fn key_row(
     if !key.usable() {
         row.add_css_class("dim-label");
     }
+    // The whole key, as `sq inspect` shows it, opens on a click (#759).
+    row.set_activatable(true);
+    {
+        let s = sender.clone();
+        let fpr = key.fingerprint.clone();
+        row.connect_activated(move |_| s.input(PgpKeysInput::Details(fpr.clone())));
+    }
     let action = |icon: &str, tip: &str| {
         let b = gtk::Button::from_icon_name(icon);
         b.set_valign(gtk::Align::Center);
@@ -170,5 +177,6 @@ pub(super) fn key_row(
         });
         row.add_suffix(&remove);
     }
+    row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
     row
 }
