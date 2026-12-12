@@ -73,6 +73,16 @@
   Up heading, and each day in the list has its own Open in Calendar button
   that opens the calendar on that day. The header's button stays only
   while the list is empty.
+- **Fix: the Flatpak could not open encrypted mail when no gpg-agent was
+  running** (#792, reported by BlauerHunger). On a desktop that starts
+  gpg-agent only when something first uses gpg, as Fedora and its
+  derivatives do, the sandbox's gpg started its own agent, which could not
+  show the passphrase prompt: messages failed with "not in your keyring"
+  and your own keys were listed among other people's. The Flatpak may now
+  use GNOME Shell's password prompt (`org.gnome.keyring.SystemPrompter`),
+  and Hylki leaves the sandbox's session bus to an agent it starts itself.
+  On other desktops, enable the host's agent with
+  `systemctl --user enable --now gpg-agent.socket`.
 
 ## 2.1.1 — 2026-12-11
 

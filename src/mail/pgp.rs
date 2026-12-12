@@ -143,12 +143,56 @@ impl Gpg {
 /// `/run/flatpak/bus`, drops its dialog for a terminal it does not have,
 /// and fails with "Inappropriate ioctl for device". Without them the agent
 /// uses the ones it was started with.
+///
+/// Only while an agent is listening, though (#792). With none, as on a
+/// Fedora login where nothing has run gpg yet, gpg starts one inside the
+/// sandbox, and that agent's pinentry needs the sandbox's bus to reach
+/// the desktop's password prompt.
 pub(crate) fn sandbox_free_env(c: &mut Command) {
+    let mut agent_checked = None;
     for name in SANDBOX_PATHS {
-        if std::env::var_os(name).is_some_and(|v| names_sandbox(&v.to_string_lossy())) {
+        if std::env::var_os(name).is_some_and(|v| names_sandbox(&v.to_string_lossy()))
+            && *agent_checked.get_or_insert_with(|| agent_listening(c))
+        {
             c.env_remove(name);
         }
     }
+}
+
+/// Whether a gpg-agent answers on the socket the command's gpg would use.
+fn agent_listening(c: &Command) -> bool {
+    let home = c
+        .get_envs()
+        .find(|(k, _)| *k == "GNUPGHOME")
+        .and_then(|(_, v)| v.map(PathBuf::from));
+    agent_socket(home).is_some_and(|s| std::os::unix::net::UnixStream::connect(s).is_ok())
+}
+
+/// The agent socket for a `GNUPGHOME` (`None` = the default), asked of
+/// gpgconf once per home: a home other than the default has its socket
+/// under a hashed name.
+fn agent_socket(home: Option<PathBuf>) -> Option<PathBuf> {
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    static SOCKETS: Mutex<Option<HashMap<Option<PathBuf>, Option<PathBuf>>>> = Mutex::new(None);
+    let mut sockets = SOCKETS.lock().unwrap_or_else(|e| e.into_inner());
+    sockets
+        .get_or_insert_with(HashMap::new)
+        .entry(home.clone())
+        .or_insert_with(|| {
+            let mut c = Command::new("gpgconf");
+            if let Some(h) = &home {
+                c.env("GNUPGHOME", h);
+            }
+            let out = c
+                .args(["--list-dirs", "agent-socket"])
+                .stderr(Stdio::null())
+                .output()
+                .ok()?;
+            let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
+            (out.status.success() && !path.is_empty()).then(|| PathBuf::from(path))
+        })
+        .clone()
 }
 
 /// The variables gpg hands the agent for pinentry that hold a path.
