@@ -315,8 +315,18 @@ fn set_due(node: &mut Node, comp: &Comp, due: Option<NaiveDate>, zones: &mut Zon
     };
     let by = was.map(|w| day - w);
     let moved = |s: &Stamp, by: Duration| s.with_wall(s.wall() + by);
+    let mut start_day = day;
     match (&comp.due, by) {
-        (Some(d), Some(by)) => node.replace(moved(d, by).line("DUE")),
+        (Some(d), Some(by)) => {
+            let due = moved(d, by);
+            // The panel shows a local day. Compare DTSTART with the moved
+            // deadline on the start's clock, which may show another date.
+            if let Some(start) = &comp.start {
+                let unix = zones.unix(&due);
+                start_day = zones.wall_of(unix, start).date();
+            }
+            node.replace(due.line("DUE"));
+        }
         // Placed by the start its rule counts from: that moves, below.
         (None, Some(_)) => {}
         (_, None) => {
@@ -334,8 +344,9 @@ fn set_due(node: &mut Node, comp: &Comp, due: Option<NaiveDate>, zones: &mut Zon
             // A series counts from its start, which goes along.
             Some(by) if comp.rrule.is_some() => node.replace(moved(start, by).line("DTSTART")),
             // A task can't start after it is due.
-            _ if start.date() > day => {
-                node.replace(start.with_wall(day.and_time(start.wall().time())).line("DTSTART"));
+            _ if start.date() > start_day => {
+                let wall = start_day.and_time(start.wall().time());
+                node.replace(start.with_wall(wall).line("DTSTART"));
             }
             _ => {}
         }

@@ -177,7 +177,28 @@ fn an_edit_changes_only_what_was_edited() {
     assert_eq!(n.text("PRIORITY"), "1");
     // Due before it started, it starts when it is due.
     let n = edit(&c, "t", "", Some(was - Duration::days(3)), &mut zones);
+    assert_eq!(n.text("DUE"), "20261207T170000");
     assert_eq!(n.text("DTSTART"), "20261207T090000");
+    assert_eq!(n.prop("DTSTART").unwrap().param("TZID"), Some("Europe/Paris"));
+}
+
+#[test]
+fn a_moved_deadline_limits_the_start_in_its_own_zone() {
+    let mut zones = Zones::default();
+    // The same UTC deadline falls on different days in these two start zones.
+    for (zone, expected) in [
+        ("Asia/Tokyo", "20261207T090000"),
+        ("America/Los_Angeles", "20261206T090000"),
+    ] {
+        let c = comp(&format!(
+            "DUE:20261210T030000Z\nDTSTART;TZID={zone}:20261209T090000\n"
+        ));
+        let was = local_day(zones.unix(c.due.as_ref().unwrap()));
+        let n = edit(&c, "t", "", Some(was - Duration::days(3)), &mut zones);
+        assert_eq!(n.text("DUE"), "20261207T030000Z");
+        assert_eq!(n.text("DTSTART"), expected, "{zone}");
+        assert_eq!(n.prop("DTSTART").unwrap().param("TZID"), Some(zone));
+    }
 }
 
 #[test]
