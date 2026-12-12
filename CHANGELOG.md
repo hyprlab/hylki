@@ -15,6 +15,17 @@
   to its next due day when completed, except on Microsoft 365 and Exchange,
   which do that themselves. Stored as `task_panel` and `task_list` in
   `calendar.toml`.
+- **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
+  andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
+  store and key store, and left every v4 key there to GnuPG. `sq` makes v4
+  keys unless given `--profile rfc9580`, and neither a key it makes nor a
+  certificate `sq cert import` adds reaches GnuPG, so a second key of your
+  own and other people's keys were missing. Every key in the stores that
+  GnuPG does not have is now listed and used from there: your own sign
+  and open mail encrypted to them, and other people's take encrypted mail
+  and have their signatures checked. A key GnuPG has too stays GnuPG's,
+  and the trust root and authorities `sq` keeps in the store for itself
+  are not listed.
 
 ## 2.1.1 — 2026-12-11
 

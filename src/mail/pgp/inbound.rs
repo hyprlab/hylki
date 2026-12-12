@@ -267,14 +267,19 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
             let mut plaintext = out.stdout.clone();
             let mut by_found = false;
             // gpg decrypts mail signed with a key it cannot read (#759) and
-            // then gives up at the signature, printing nothing. Unwrapped,
-            // the signed message inside is read and checked by Sequoia.
+            // then gives up at the signature, printing nothing; one signed
+            // with a key that is in Sequoia's stores only it reads, and
+            // names the key it lacks. Unwrapped, the signed message inside
+            // is read and checked by Sequoia.
             let mut by_sequoia = false;
-            if outcome.decryption_ok
-                && outcome.sig.is_none()
+            let gave_up = outcome.sig.is_none()
                 && outcome.missing_key.is_none()
-                && gave_up(&out.status_lines)
-            {
+                && gave_up(&out.status_lines);
+            let signer_in_store = outcome
+                .missing_key
+                .as_deref()
+                .is_some_and(|k| super::v6::keeps(gpg, k));
+            if outcome.decryption_ok && (gave_up || signer_in_store) {
                 let inner = run(gpg, &["--unwrap"], &armored, None);
                 if let Some((o, text, found)) = super::v6::read_signed(gpg, &inner.stdout) {
                     outcome.sig = o.sig;

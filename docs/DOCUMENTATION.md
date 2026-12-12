@@ -2358,8 +2358,18 @@ to GnuPG:
   (`checked-keys.toml`), since gpg cannot sign a key it cannot read. As with
   other keys, the check covers the addresses the key has at the time.
 
-Your own v6 keys are used from Sequoia's key store, the soft keys that
-`sq key import` and `sq key generate` keep in
+Keys that are only in Sequoia's stores are used from there as well, whatever
+their version. `sq` makes v4 keys unless it is given `--profile rfc9580`, and
+neither a key it makes nor a certificate `sq cert import` adds reaches GnuPG.
+Hylki lists them under *Settings → OpenPGP* and treats them as it treats v6
+keys: their signatures are checked, mail to them is encrypted by Hylki, and
+**Trust…** records the check in `checked-keys.toml`. A key GnuPG has too is
+left to GnuPG and listed once. The keys `sq` keeps in the store for its own
+records, its trust root and the authorities it makes for where a key came
+from, are not listed.
+
+Your own keys of either kind are used from Sequoia's key store, the soft keys
+that `sq key import` and `sq key generate` keep in
 `~/.local/share/sequoia/keystore/softkeys` (or under `$SEQUOIA_HOME`):
 
 - They are listed under *Settings → OpenPGP* with your GnuPG keys, marked
@@ -2373,8 +2383,9 @@ Your own v6 keys are used from Sequoia's key store, the soft keys that
   where `sq` finds it too. Deleting the key under *Settings → OpenPGP* takes
   it out of the key store.
 
-Hylki does not create v6 keys: make one with `sq key generate`. GnuPG and the
-programs that use it still do not see v6 keys.
+Hylki does not create v6 keys: make one with
+`sq key generate --own-key --profile rfc9580`. GnuPG and the programs that use
+it still do not see v6 keys, nor the keys that are only in Sequoia's stores.
 
 When an address has more than one key of yours, for instance a GnuPG key and
 a v6 key, turning on **Sign** or **Encrypt** in the composer lists them under

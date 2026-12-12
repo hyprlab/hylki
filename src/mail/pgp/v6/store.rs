@@ -1,4 +1,5 @@
-//! Where keys gpg cannot hold are kept, and which of them the user checked.
+//! Where the keys gpg does not have are kept, and which of them the user
+//! checked.
 //!
 //! The store is an OpenPGP certificate directory (draft-nwjw-openpgp-cert-d),
 //! the format `sq` and `gpg-sq` keep certificates in. The user's is theirs
@@ -7,11 +8,15 @@
 //! `gpg-sq` keeps its own. Hylki's keyring of found keys and a test's
 //! throwaway keyring have theirs beside them in the same way.
 //!
+//! Hylki uses a key from it when gpg cannot hold the key, or simply does
+//! not have it: `sq` makes v4 keys unless asked otherwise, and keeps them
+//! here only. A key gpg has as well is left to gpg.
+//!
 //! A certificate directory has no notion of a key being checked, and gpg's
 //! is a local signature that gpg cannot make on these keys, so Hylki keeps
 //! the user ids the user checked per key in a file of its own.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, Mutex};
 
@@ -23,8 +28,9 @@ use openpgp::parse::Parse;
 use openpgp::policy::StandardPolicy;
 use openpgp::serialize::SerializeInto;
 use openpgp::types::RevocationStatus;
-use openpgp::KeyHandle;
+use openpgp::{Fingerprint, KeyHandle};
 
+use super::gpg_keys::{self, GpgKeys};
 use super::{gpg_cannot_hold, hex, keystore};
 use crate::mail::pgp::keys::{KeyInfo, KeyValidity};
 use crate::mail::pgp::Gpg;
@@ -32,8 +38,29 @@ use crate::mail::pgp::Gpg;
 /// The certificates last read from each store, by directory, kept until the
 /// store's tag (a summary of its files' times) changes: the reader asks for
 /// a signer's key with every signed message it opens.
-type Cached = HashMap<PathBuf, (Tag, Arc<Vec<Cert>>)>;
+type Cached = HashMap<PathBuf, (Tag, Arc<Read>)>;
 static CACHE: LazyLock<Mutex<Cached>> = LazyLock::new(|| Mutex::new(HashMap::new()));
+
+/// A store as it was read.
+struct Read {
+    /// Every certificate but the ones `sq` keeps there for itself.
+    certs: Arc<Vec<Cert>>,
+    /// Whether gpg could hold one of them, so its keyring has a say in
+    /// which are Hylki's to use.
+    gpg_could_hold: bool,
+}
+
+/// The certificates of a store that were not gpg's when last asked, with
+/// what that was worked out from: the store as read, gpg's keys and the
+/// key store's. Good for as long as all three are the ones last read.
+struct Chosen {
+    read: Arc<Read>,
+    gpg: Arc<GpgKeys>,
+    held: Arc<HashSet<Fingerprint>>,
+    certs: Arc<Vec<Cert>>,
+}
+static CHOSEN: LazyLock<Mutex<HashMap<PathBuf, Chosen>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
 
 pub(crate) struct Store {
     dir: PathBuf,
@@ -83,32 +110,99 @@ impl Store {
         })
     }
 
-    /// Every certificate in the store that gpg cannot hold. The others are
-    /// gpg's business, even when `sq` put a copy here.
+    /// The store's certificates that are Sequoia's to use: every one gpg
+    /// cannot hold, and of the others those gpg does not have, or has only
+    /// the public half of while Sequoia's key store has the secret one. A
+    /// key in both places is gpg's business, even when `sq` put a copy here.
     pub(crate) fn certs(&self) -> Arc<Vec<Cert>> {
         if !self.dir.is_dir() {
             return Arc::default();
         }
-        let tag = self.certd.tag();
-        if let Ok(cache) = CACHE.lock() {
-            if let Some((t, certs)) = cache.get(&self.dir) {
-                if *t == tag {
-                    return certs.clone();
+        let read = self.read();
+        // Nothing gpg could have: its keyring is not asked.
+        if !read.gpg_could_hold {
+            return read.certs.clone();
+        }
+        let gpg = gpg_keys::of(&self.gpg);
+        let held = keystore::held(&self.gpg);
+        if let Ok(chosen) = CHOSEN.lock() {
+            if let Some(c) = chosen.get(&self.dir) {
+                if Arc::ptr_eq(&c.read, &read)
+                    && Arc::ptr_eq(&c.gpg, &gpg)
+                    && Arc::ptr_eq(&c.held, &held)
+                {
+                    return c.certs.clone();
                 }
             }
         }
         let certs: Arc<Vec<Cert>> = Arc::new(
-            self.certd
+            read.certs
                 .iter()
-                .filter_map(Result::ok)
-                .filter_map(|(_, _, data)| Cert::from_bytes(&data).ok())
-                .filter(gpg_cannot_hold)
+                .filter(|c| not_gpgs(c, &gpg, &held))
+                .cloned()
                 .collect(),
         );
-        if let Ok(mut cache) = CACHE.lock() {
-            cache.insert(self.dir.clone(), (tag, certs.clone()));
+        if let Ok(mut chosen) = CHOSEN.lock() {
+            let certs = certs.clone();
+            chosen.insert(
+                self.dir.clone(),
+                Chosen {
+                    read,
+                    gpg,
+                    held,
+                    certs,
+                },
+            );
         }
         certs
+    }
+
+    /// The store's files, read again when its tag changed.
+    fn read(&self) -> Arc<Read> {
+        let tag = self.certd.tag();
+        if let Ok(cache) = CACHE.lock() {
+            if let Some((t, read)) = cache.get(&self.dir) {
+                if *t == tag {
+                    return read.clone();
+                }
+            }
+        }
+        let sqs = self.sqs_own();
+        let certs: Vec<Cert> = self
+            .certd
+            .iter()
+            .filter_map(Result::ok)
+            .filter_map(|(_, _, data)| Cert::from_bytes(&data).ok())
+            .filter(|c| !sqs.contains(&c.fingerprint()))
+            .collect();
+        let read = Arc::new(Read {
+            gpg_could_hold: !certs.iter().all(gpg_cannot_hold),
+            certs: Arc::new(certs),
+        });
+        if let Ok(mut cache) = CACHE.lock() {
+            cache.insert(self.dir.clone(), (tag, read.clone()));
+        }
+        read
+    }
+
+    /// The keys `sq` keeps in the store for its own bookkeeping, which are
+    /// nobody's to write to: its trust root and the certification
+    /// authorities it makes for where a key came from. Each is in a file
+    /// with a name of its own, and listed by fingerprint as well.
+    fn sqs_own(&self) -> HashSet<Fingerprint> {
+        let Ok(entries) = std::fs::read_dir(&self.dir) else {
+            return HashSet::new();
+        };
+        entries
+            .flatten()
+            .filter(|e| {
+                let name = e.file_name();
+                let name = name.to_string_lossy();
+                name == "trust-root" || (name.starts_with("_sequoia_ca_") && name.ends_with(".pgp"))
+            })
+            .filter_map(|e| Cert::from_file(e.path()).ok())
+            .map(|c| c.fingerprint())
+            .collect()
     }
 
     /// The certificate with a key that `id` names: a fingerprint of the
@@ -219,6 +313,17 @@ impl Store {
             true,
         );
     }
+}
+
+/// Whether a certificate in the store is not gpg's: one gpg cannot hold,
+/// one its keyring lacks, or one of the user's own whose secret half only
+/// Sequoia's key store has.
+fn not_gpgs(cert: &Cert, gpg: &GpgKeys, held: &HashSet<Fingerprint>) -> bool {
+    if gpg_cannot_hold(cert) {
+        return true;
+    }
+    let fpr = hex(&cert.fingerprint());
+    !gpg.public.contains(&fpr) || (!gpg.secret.contains(&fpr) && keystore::holds_secret(held, cert))
 }
 
 /// A Sequoia error as the store's merge callback returns one.

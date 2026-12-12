@@ -325,6 +325,9 @@ pub(crate) fn list_keys(gpg: &Gpg, secret: bool) -> Vec<KeyInfo> {
     // The store's keys after gpg's, so the account's Automatic key stays
     // the gpg one it has always been.
     let stored = Store::of(gpg).map(|s| s.keys()).unwrap_or_default();
+    // One of the user's own that gpg has only the public half of is the
+    // store's: listed once, as theirs.
+    keys.retain(|k| !stored.iter().any(|s| s.fingerprint == k.fingerprint));
     keys.extend(stored.into_iter().filter(|k| !secret || k.secret));
     keys
 }
@@ -451,10 +454,11 @@ pub(crate) fn key_by_fingerprint(gpg: &Gpg, fpr: &str) -> Option<KeyInfo> {
 /// does. Listed by itself rather than through [`list_keys`], since it runs for
 /// every signed message opened.
 pub(super) fn signing_key(gpg: &Gpg, fpr: &str) -> Option<KeyInfo> {
-    let from_store = || Store::of(gpg).and_then(|s| s.key(fpr));
-    // A v6 fingerprint is sixty-four digits, which gpg has never heard of.
-    if fpr.len() == 64 {
-        return from_store();
+    // The store first: what it has is not gpg's to answer for, and a v6
+    // fingerprint is sixty-four digits, which gpg has never heard of.
+    let from_store = Store::of(gpg).and_then(|s| s.key(fpr));
+    if from_store.is_some() || fpr.len() == 64 {
+        return from_store;
     }
     let out = run(
         gpg,
@@ -472,7 +476,6 @@ pub(super) fn signing_key(gpg: &Gpg, fpr: &str) -> Option<KeyInfo> {
     parse_colons(&String::from_utf8_lossy(&out.stdout), false)
         .into_iter()
         .next()
-        .or_else(from_store)
 }
 
 /// What an import did.
@@ -554,6 +557,7 @@ pub(super) fn import_run(gpg: &Gpg, keydata: &[u8], only_addr: Option<&str>) -> 
         },
         None => Run::default(),
     };
+    v6::keyring_changed(gpg);
     if split.sequoia.is_empty() {
         return out;
     }
@@ -631,6 +635,7 @@ pub(crate) fn generate_key(
         format!("{passphrase}\n").as_bytes(),
         None,
     );
+    v6::keyring_changed(gpg);
     for line in &out.status_lines {
         if let Some(rest) = line.strip_prefix("KEY_CREATED ") {
             if let Some(fpr) = rest.split(' ').nth(1) {
@@ -668,10 +673,12 @@ pub(crate) fn fetch_key(
         );
         total.add(import_summary(&out));
         detail = out.detail;
+        v6::keyring_changed(gpg);
     }
     if total.fingerprints.is_empty() {
         if let Some(id) = key_id.filter(|k| !k.is_empty()) {
             let out = run(gpg, &["--recv-keys", id], b"", None);
+            v6::keyring_changed(gpg);
             total.add(import_summary(&out));
             if out.detail.is_some() {
                 detail = out.detail;
@@ -742,6 +749,7 @@ pub(crate) fn delete_key(gpg: &Gpg, fpr: &str, secret: bool) -> Result<(), Strin
         "--delete-keys"
     };
     let out = run(gpg, &["--yes", cmd, fpr], b"", None);
+    v6::keyring_changed(gpg);
     if key_by_fingerprint(gpg, fpr).is_some() {
         return Err(out
             .detail
