@@ -2365,10 +2365,10 @@ msgid "Expired"
 msgstr "期限切れ"
 
 msgid "Not trusted yet"
-msgstr "未信頼"
+msgstr "信頼度不明"
 
 msgid "Marked as not trusted"
-msgstr "信頼しない設定"
+msgstr "「信頼しない」に設定"
 
 msgid "Marginally trusted"
 msgstr "限定的に信頼"
@@ -6723,7 +6723,7 @@ msgstr ""
 "それがあります。"
 
 msgid "Trust"
-msgstr "信頼する"
+msgstr "信頼"
 
 msgid "The sender’s key was taken from the message."
 msgstr "メッセージから差出人の鍵を取得しました。"
@@ -6964,7 +6964,7 @@ msgid "All keys"
 msgstr "すべての鍵"
 
 msgid "Not trusted"
-msgstr "未信頼"
+msgstr "信頼されていない"
 
 msgid "Expired or revoked"
 msgstr "期限切れまたは失効"
@@ -6989,7 +6989,7 @@ msgid "Delete this key"
 msgstr "この鍵を削除"
 
 msgid "Trust…"
-msgstr "信頼する…"
+msgstr "信頼…"
 
 msgid "Remove this key"
 msgstr "この鍵を取り除く"
