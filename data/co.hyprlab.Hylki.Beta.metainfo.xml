@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0-beta.1" date="2026-12-11" type="development">
+      <description>
+        <p>A task panel beside the mail shows the task lists of Google Tasks, Microsoft To Do and CalDAV servers. Keys that are only in Sequoia's stores are used whatever their version. The ones sq authenticates are trusted. Carries what stable 2.1.1 added.</p>
+      </description>
+    </release>
     <release version="2.1.0-beta.6" date="2026-12-11" type="development">
       <description>
         <p>Ctrl+I loads the remote content of the message being read. Notifications for mail waiting at startup show the sender's face. Updates German and French.</p>
