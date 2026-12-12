@@ -385,8 +385,16 @@ fn next_time(comp: &Comp, today: NaiveDate, zones: &mut Zones) -> Option<Node> {
     let due = comp.due.as_ref().unwrap_or(first);
     // What is due today counts as still to come; compared by the due date,
     // which a series that starts earlier reaches later.
+    // The panel's midnight can be on a different date in the due zone.
+    // Shift that boundary back by the same wall interval used below.
+    let midnight = today.and_time(NaiveTime::MIN);
+    let boundary = if due.is_date() {
+        midnight
+    } else {
+        zones.wall_of(local_unix(midnight), due)
+    };
     let ahead = due.wall() - here;
-    let from = (today.and_time(NaiveTime::MIN) - ahead).max(here + Duration::seconds(1));
+    let from = (boundary - ahead).max(here + Duration::seconds(1));
     let starts = {
         let zones = std::cell::RefCell::new(&mut *zones);
         let to_utc = |w: NaiveDateTime| match first {

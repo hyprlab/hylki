@@ -161,6 +161,19 @@ fn a_repeating_task_long_overdue_skips_to_today() {
 }
 
 #[test]
+fn a_daily_task_catches_up_to_today_in_the_panels_zone() {
+    let mut zones = Zones::default();
+    for hour in [0, 1, 16, 23] {
+        let c = comp(&format!("DUE:20261205T{hour:02}3000Z\nRRULE:FREQ=DAILY\n"));
+        let n = complete(&c, false, today(), &mut zones);
+        let updated = Comp::read(&n).unwrap();
+        let due = updated.due.as_ref().unwrap();
+        assert_eq!(local_day(zones.unix(due)), today(), "{hour}:30 UTC");
+        assert_eq!(due.wall().time(), c.due.as_ref().unwrap().wall().time());
+    }
+}
+
+#[test]
 fn an_edit_changes_only_what_was_edited() {
     let mut zones = Zones::default();
     let c = comp("DUE;TZID=Europe/Paris:20261210T170000\nDTSTART;TZID=Europe/Paris:20261209T090000\nPRIORITY:1\n");
