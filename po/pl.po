@@ -4877,6 +4877,18 @@ msgstr "Czy opróżnić katalog „{name}”?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Ustawienia"
+
 #, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Nie udało się utworzyć katalogu: {e}"
@@ -10691,6 +10703,13 @@ msgid "Set up in Evolution"
 msgstr "Wyświetlanie w aplikacji Hylki"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Na tym komputerze"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

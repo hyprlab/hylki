@@ -4699,6 +4699,18 @@ msgstr "Vols suprimir «{name}»?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Paràmetres"
+
 #, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "No s'ha pogut crear la carpeta: {e}"
@@ -10354,6 +10366,13 @@ msgid "Set up in Evolution"
 msgstr "Configurada a l'Hylki"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Hylki, en aquest ordinador"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

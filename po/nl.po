@@ -4621,6 +4621,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 #, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "E-mailcache kan niet worden ontgrendeld"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Het bericht in dit gesprek wordt verwijderd. Je kunt deze waarschuwing "
+"uitschakelen in Instellingen."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Instellingen"
+
+#, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Kan map niet maken: {e}"
 
@@ -10205,6 +10221,13 @@ msgid "Set up in Evolution"
 msgstr "Instellen in Hylki"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Mappen op deze computer"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

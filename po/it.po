@@ -4617,6 +4617,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 #, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Impossibile sbloccare la posta memorizzata"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Il messaggio in questa conversazione sarà cancellato. Questa notifica può "
+"essere disattivata nelle impostazioni."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Impostazioni"
+
+#, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Impossibile creare la cartella: {e}"
 
@@ -10189,6 +10205,13 @@ msgid "Set up in Evolution"
 msgstr "Inserito in Hylki"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Cartelle su questo dispositivo"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

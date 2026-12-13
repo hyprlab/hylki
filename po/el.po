@@ -4671,6 +4671,18 @@ msgstr "Διαγραφή του «{name}»;"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Ρυθμίσεις"
+
 #, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Δεν ήταν δυνατή η δημιουργία φακέλου: {e}"
@@ -10365,6 +10377,13 @@ msgstr ""
 "διαθέσιμος σε αυτό το σύστημα."
 
 #, fuzzy
+msgid "Kept on this computer"
+msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+#, fuzzy
 msgid "Add Account"
 msgstr "Προσθήκη λογαριασμού"
 
@@ -11104,6 +11123,14 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Ο Evolution Data Server, ο οποίος διαχειρίζεται τους καταλόγους, δεν "
+#~ "είναι διαθέσιμος σε αυτό το σύστημα."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

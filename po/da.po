@@ -4463,6 +4463,22 @@ msgstr "Slet {name}?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Kalenderen og alle dens begivenheder slettes fra denne computer."
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Mailcachen kan ikke låses op"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Meddelelsen i denne samtale slettes. Du kan slå denne advarsel fra i "
+"Indstillinger."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Indstillinger"
+
 msgid "Could not read the file: {e}"
 msgstr "Kunne ikke læse filen: {e}"
 
@@ -9818,6 +9834,13 @@ msgstr "Konfigureret i Evolution"
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr "Evolution Data Server opbevarer den; login ændres i Evolution."
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Gemt på denne computer."
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "Tilføj konto"
 
@@ -10497,6 +10520,12 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr "Evolution Data Server opbevarer den; login ændres i Evolution."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

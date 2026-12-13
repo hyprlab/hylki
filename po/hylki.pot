@@ -4173,6 +4173,17 @@ msgstr ""
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+msgid "Open Settings"
+msgstr ""
+
 msgid "Could not read the file: {e}"
 msgstr ""
 
@@ -9169,6 +9180,12 @@ msgid "Set up in Evolution"
 msgstr ""
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 msgid "Add Account"

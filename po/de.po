@@ -4541,6 +4541,22 @@ msgstr "»{name}« löschen?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Der Kalender und alle Termine darin werden von diesem Gerät gelöscht."
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "E-Mail-Zwischenspeicher kann nicht entsperrt werden"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Nachricht in dieser Unterhaltung wird gelöscht. Diese Warnung lässt sich "
+"unter »Einstellungen → Unterhaltungen« ausschalten."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Einstellungen"
+
 msgid "Could not read the file: {e}"
 msgstr "Datei konnte nicht gelesen werden: {e}"
 
@@ -10030,6 +10046,13 @@ msgstr ""
 "Verwaltet durch den Evolution Data Server; die Anmeldung wird in »Evolution« "
 "geändert."
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Gespeichert auf diesem Gerät."
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "Konto hinzufügen"
 
@@ -10747,6 +10770,14 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Verwaltet durch den Evolution Data Server; die Anmeldung wird in "
+#~ "»Evolution« geändert."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

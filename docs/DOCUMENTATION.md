@@ -1305,6 +1305,15 @@ for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
 
+**On This Computer**, first in the list, holds the calendars and task lists
+kept on this computer: the **Personal** calendar and task list Evolution
+Data Server makes, which cannot be deleted, **Birthdays & Anniversaries**,
+and calendars made with **Add Calendar**. Switched off, they are left out of
+Hylki altogether: the calendar's list, the views, the task panel and the
+calendars new events can go to. Other apps go on showing them. Stored as
+`left_out` in `calendar.toml`. **Delete Calendar…** on the Personal
+calendar says it cannot be deleted, and **Open Settings** opens this page.
+
 Mail accounts set up in Hylki whose service keeps calendars (iCloud,
 Fastmail, Yahoo, Google and Microsoft 365), but whose calendars no account
 brings yet, are listed under **From Your Mail Accounts**. **Add…** opens the

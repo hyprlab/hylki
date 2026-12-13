@@ -4218,6 +4218,20 @@ msgstr "删除 {name}？"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "该日历及其中的所有事件都将从本机删除。"
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "无法解锁邮件缓存"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr "此会话中的全部 {n} 封邮件将被删除。你可以在设置中关闭此警告。"
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "设置"
+
 msgid "Could not read the file: {e}"
 msgstr "无法读取文件：{e}"
 
@@ -9332,6 +9346,13 @@ msgstr "在 Evolution 中设置"
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr "由 Evolution Data Server 保存；其登录信息在 Evolution 中更改。"
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "保存在本机。"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "添加账户"
 
@@ -9974,6 +9995,12 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr "由 Evolution Data Server 保存；其登录信息在 Evolution 中更改。"
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

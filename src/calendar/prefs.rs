@@ -81,6 +81,9 @@ pub(crate) struct CalendarPrefs {
     pub(crate) default_calendar: String,
     /// Calendars hidden from the views, by UID.
     pub(crate) hidden: Vec<String>,
+    /// The calendars and task lists on this computer left out altogether,
+    /// by UID: EDS's own Personal ones can't be deleted (#800).
+    pub(crate) left_out: Vec<String>,
     /// The height of an hour in the day and week views, in pixels.
     pub(crate) hour_height: f64,
     /// Whether the day panel shows on the right of the window.
@@ -119,6 +122,7 @@ impl Default for CalendarPrefs {
             reminders: Reminders::Automatic,
             default_calendar: String::new(),
             hidden: Vec::new(),
+            left_out: Vec::new(),
             hour_height: 48.0,
             day_panel: false,
             task_panel: false,

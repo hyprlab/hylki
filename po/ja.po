@@ -4385,6 +4385,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 "カレンダーと、それに含まれるすべての予定をこのコンピューターから削除します。"
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "メールキャッシュのロックを解除できません"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"このスレッド内の {n} 件のメッセージをすべて削除します。この確認は「設定」でオ"
+"フにできます。"
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "設定"
+
 msgid "Could not read the file: {e}"
 msgstr "ファイルを読み取れませんでした（{e}）"
 
@@ -9645,6 +9661,13 @@ msgstr ""
 "Evolution Data Server が管理しています。サインイン情報は Evolution で変更でき"
 "ます。"
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "このコンピューターに保存します。"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "アカウントを追加"
 
@@ -10322,6 +10345,14 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Evolution Data Server が管理しています。サインイン情報は Evolution で変更"
+#~ "できます。"
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

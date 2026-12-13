@@ -4526,6 +4526,22 @@ msgstr "Supprimer {name} ?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "L’agenda et tous ses événements sont supprimés de cet ordinateur."
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Impossible de déverrouiller le cache de messages"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Le message de cette conversation sera supprimé. Vous pouvez désactiver cet "
+"avertissement dans les Paramètres."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Paramètres"
+
 msgid "Could not read the file: {e}"
 msgstr "Impossible de lire le fichier : {e}"
 
@@ -9969,6 +9985,13 @@ msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr ""
 "Evolution Data Server le conserve ; sa connexion se modifie dans Evolution."
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Conservé sur cet ordinateur."
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "Ajouter un compte"
 
@@ -10670,6 +10693,14 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Evolution Data Server le conserve ; sa connexion se modifie dans "
+#~ "Evolution."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

@@ -4795,6 +4795,18 @@ msgstr "Kiüríti ezt: „{name}”?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Beállítások"
+
 #, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "A mappa nem hozható létre: {e}"
@@ -10562,6 +10574,13 @@ msgstr ""
 "nem érhető el."
 
 #, fuzzy
+msgid "Kept on this computer"
+msgstr "Ezen a számítógépen"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+#, fuzzy
 msgid "Add Account"
 msgstr "Fiók hozzáadása"
 
@@ -11306,6 +11325,14 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Az Evolution Data Server, amely a könyvtárakat tárolja, ezen a rendszeren "
+#~ "nem érhető el."
 
 #, fuzzy
 #~ msgid ""

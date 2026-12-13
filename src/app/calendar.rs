@@ -227,6 +227,10 @@ impl AppModel {
                 sender.input(AppMsg::OpenSettings);
                 sender.input(AppMsg::AddCalendarAccount);
             }
+            CalendarOutput::LeaveOut => {
+                sender.input(AppMsg::OpenSettings);
+                sender.input(AppMsg::ShowLocalCalendars);
+            }
         }
     }
 }

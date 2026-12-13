@@ -475,6 +475,8 @@ pub(crate) enum PrefInput {
     CalendarPageOpen { open: bool, form: bool },
     /// Open Settings → Calendars' add page.
     AddCalendarAccount,
+    /// Open its page of the calendars on this computer (#800).
+    ShowLocalCalendars,
     /// What the Contacts page asks of the window and the app.
     Contacts(crate::ui::contact_sources::ContactSourcesOutput),
 }

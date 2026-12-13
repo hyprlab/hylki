@@ -80,8 +80,40 @@ pub(crate) fn backend() -> Backend {
     }
 }
 
-/// Every calendar and task list, local ones first.
+/// Every calendar and task list in use, local ones first: those left out
+/// in Settings → Accounts → Calendars aside (#800).
 pub(crate) fn calendars(backend: Backend, names: AccountNames) -> Result<Vec<CalInfo>, String> {
+    let left_out = super::prefs::CalendarPrefs::load().left_out;
+    Ok(in_use(every_calendar(backend, names)?, &left_out))
+}
+
+/// Whether `cal` can be left out: one kept on this computer. A server's
+/// calendar is shown or hidden on its account's page instead.
+pub(crate) fn can_leave_out(cal: &CalInfo) -> bool {
+    matches!(cal.kind, CalKind::Local | CalKind::Birthdays)
+}
+
+/// Evolution Data Server's own calendar and task list, which it makes
+/// again and will not delete.
+const BUILT_IN: [&str; 2] = ["system-calendar", "system-task-list"];
+
+/// Whether `cal` can be deleted here: a calendar on this computer other
+/// than EDS's own, or a subscription.
+pub(crate) fn can_delete(cal: &CalInfo) -> bool {
+    match cal.kind {
+        CalKind::Subscription => true,
+        CalKind::Local => !BUILT_IN.contains(&cal.uid.as_str()),
+        _ => false,
+    }
+}
+
+fn in_use(mut cals: Vec<CalInfo>, left_out: &[String]) -> Vec<CalInfo> {
+    cals.retain(|c| !(can_leave_out(c) && left_out.contains(&c.uid)));
+    cals
+}
+
+/// Every calendar and task list, those left out too, for Settings.
+pub(crate) fn every_calendar(backend: Backend, names: AccountNames) -> Result<Vec<CalInfo>, String> {
     match backend {
         Backend::Eds => super::eds::calendars(names).ok_or_else(crate::contacts::directory::eds_source::not_available),
         Backend::Files => Ok(super::files::calendars()),
@@ -286,5 +318,46 @@ pub(crate) fn apply_local(book: &mut Book, changes: &[Change]) {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cal(uid: &str, kind: CalKind) -> CalInfo {
+        CalInfo {
+            uid: uid.into(),
+            name: uid.into(),
+            account: None,
+            color: "#3584e4".into(),
+            writable: true,
+            tasks: false,
+            kind,
+            parent: String::new(),
+            drops_event_color: None,
+            repeats_tasks: false,
+        }
+    }
+
+    #[test]
+    fn only_calendars_on_this_computer_are_left_out() {
+        let cals = vec![
+            cal("system-calendar", CalKind::Local),
+            cal("birthdays", CalKind::Birthdays),
+            cal("work", CalKind::Remote),
+            cal("mine", CalKind::Local),
+        ];
+        let left_out = ["system-calendar", "birthdays", "work"].map(String::from);
+        let kept: Vec<String> = in_use(cals, &left_out).into_iter().map(|c| c.uid).collect();
+        assert_eq!(kept, ["work", "mine"]);
+    }
+
+    #[test]
+    fn eds_own_calendar_is_not_offered_for_deleting() {
+        assert!(!can_delete(&cal("system-calendar", CalKind::Local)));
+        assert!(can_delete(&cal("mine", CalKind::Local)));
+        assert!(can_delete(&cal("feed", CalKind::Subscription)));
+        assert!(!can_delete(&cal("work", CalKind::Remote)));
     }
 }

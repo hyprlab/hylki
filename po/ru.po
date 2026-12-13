@@ -4680,6 +4680,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 #, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Не удаётся разблокировать кэш почты"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Сообщение в этом обсуждении будет удалено. Это предупреждение можно "
+"отключить в разделе «Параметры»."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Настройки"
+
+#, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Не удалось создать папку: {e}"
 
@@ -10335,6 +10351,13 @@ msgstr ""
 "Служба Evolution Data Server, хранящая каталоги, недоступна в этой системе."
 
 #, fuzzy
+msgid "Kept on this computer"
+msgstr "Папки на этом компьютере"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+#, fuzzy
 msgid "Add Account"
 msgstr "Добавить учётную запись"
 
@@ -11055,6 +11078,14 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Служба Evolution Data Server, хранящая каталоги, недоступна в этой "
+#~ "системе."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

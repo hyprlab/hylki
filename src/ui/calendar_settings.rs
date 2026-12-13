@@ -4,6 +4,7 @@
 //! `calendar.toml`, which the calendar reads; the switch for the whole
 //! calendar is in `privacy.toml`.
 
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -39,6 +40,55 @@ fn combo(title: &str, labels: &[String], selected: usize) -> adw::ComboRow {
     row.set_model(Some(&gtk::StringList::new(&l)));
     row.set_selected(selected as u32);
     row
+}
+
+/// Have New Events' Calendar `row` offer the calendars that take events,
+/// the chosen one picked; the call it answers reads them again. They come
+/// from EDS, which can take a moment.
+fn calendar_choice(row: &adw::ComboRow, changed: Rc<dyn Fn(CalendarPrefs)>) -> Rc<dyn Fn()> {
+    let uids: Rc<RefCell<Vec<String>>> = Rc::default();
+    let filling = Rc::new(Cell::new(false));
+    {
+        let (uids, filling) = (uids.clone(), filling.clone());
+        row.connect_selected_notify(move |r| {
+            if filling.get() {
+                return;
+            }
+            if let Some(uid) = uids.borrow().get(r.selected() as usize).cloned() {
+                let mut p = CalendarPrefs::load();
+                p.default_calendar = uid;
+                p.save();
+                changed(p);
+            }
+        });
+    }
+    row.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
+    row.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
+    let row = row.clone();
+    Rc::new(move || {
+        let (row, uids, filling) = (row.clone(), uids.clone(), filling.clone());
+        gtk::glib::spawn_future_local(async move {
+            let list = gtk::gio::spawn_blocking(|| {
+                let backend = crate::calendar::store::backend();
+                crate::calendar::store::calendars(backend, Default::default()).unwrap_or_default()
+            })
+            .await
+            .unwrap_or_default();
+            let list: Vec<_> = list
+                .into_iter()
+                .filter(|c| c.writable && !c.tasks)
+                .collect();
+            let names: Vec<String> = list.iter().map(|c| c.full_name()).collect();
+            let names: Vec<&str> = names.iter().map(String::as_str).collect();
+            let chosen = CalendarPrefs::load().default_calendar;
+            filling.set(true);
+            row.set_model(Some(&gtk::StringList::new(&names)));
+            row.set_selected(list.iter().position(|c| c.uid == chosen).unwrap_or(0) as u32);
+            filling.set(false);
+            row.set_sensitive(!list.is_empty());
+            *uids.borrow_mut() = list.into_iter().map(|c| c.uid).collect();
+        });
+    })
 }
 
 /// What Settings gets told by the page.
@@ -77,6 +127,16 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     enabled.set_active(on);
     master.add(&enabled);
     page.add(&master);
+    // New events' calendar, filled again when the calendars change.
+    let cal_row = adw::ComboRow::new();
+    cal_row.set_title(&i18n("Calendar"));
+    cal_row.set_sensitive(false);
+    let fill_calendars = calendar_choice(&cal_row, changed.clone());
+    fill_calendars();
+    let accounts_changed: Box<dyn Fn()> = Box::new(move || {
+        accounts_changed();
+        fill_calendars();
+    });
     let (handle, [servers, suggested], root) = Accounts::new(
         &page,
         accounts::Calls {
@@ -265,48 +325,7 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
         u(&|p| p.default_alarm = a);
     });
     new.add(&alert);
-    // The calendars are read from EDS, which can take a moment.
-    let cal_row = adw::ComboRow::new();
-    cal_row.set_title(&i18n("Calendar"));
-    cal_row.set_sensitive(false);
     new.add(&cal_row);
-    {
-        let (row, u, chosen) = (
-            cal_row.clone(),
-            update.clone(),
-            prefs.default_calendar.clone(),
-        );
-        gtk::glib::spawn_future_local(async move {
-            let list = gtk::gio::spawn_blocking(|| {
-                let backend = crate::calendar::store::backend();
-                crate::calendar::store::calendars(backend, Default::default()).unwrap_or_default()
-            })
-            .await
-            .unwrap_or_default();
-            let list: Vec<_> = list
-                .into_iter()
-                .filter(|c| c.writable && !c.tasks)
-                .collect();
-            if list.is_empty() {
-                return;
-            }
-            let names: Vec<String> = list.iter().map(|c| c.full_name()).collect();
-            let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            row.set_model(Some(&gtk::StringList::new(&names)));
-            row.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
-            row.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
-            if let Some(i) = list.iter().position(|c| c.uid == chosen) {
-                row.set_selected(i as u32);
-            }
-            row.set_sensitive(true);
-            let uids: Vec<String> = list.into_iter().map(|c| c.uid).collect();
-            row.connect_selected_notify(move |r| {
-                if let Some(uid) = uids.get(r.selected() as usize).cloned() {
-                    u(&|p| p.default_calendar = uid.clone());
-                }
-            });
-        });
-    }
     page.add(&new);
 
     let other = adw::PreferencesGroup::new();

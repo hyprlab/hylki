@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **New: the calendars on this computer can be left out** (#800, requested
+  by andreamoro). Settings → Accounts → Calendars lists **On This
+  Computer** first, with the Personal calendar and task list that
+  Evolution Data Server makes and that cannot be deleted. Switched off, its
+  calendars and task lists are gone from the calendar's list, the views,
+  the task panel and New Events → Calendar, and new events go to another
+  calendar. Its page has a switch for each. Stored as `left_out` in
+  `calendar.toml`. **Delete Calendar…** on the Personal calendar, which
+  failed without a word, now says it cannot be deleted and opens that page.
+
 - **New: the task panel** (#783, requested by davidgmccall). The task lists
   of Google Tasks, Microsoft To Do, CalDAV servers and this computer, which
   Evolution Data Server keeps in step with their servers, down the right of
@@ -94,7 +104,7 @@
   day that keeps its own time and zone, and the next occurrence is found
   from the panel's midnight.
 
-- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2980
+- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2987
   strings translated.
 
 ## 2.1.2 — 2026-12-13

@@ -246,6 +246,10 @@ impl CalendarPage {
     }
 
     pub(super) fn delete_calendar(&self, cal: CalInfo, sender: &ComponentSender<Self>) {
+        if !store::can_delete(&cal) {
+            self.cannot_delete(&cal, sender);
+            return;
+        }
         let (heading, body) = if cal.kind == CalKind::Subscription {
             (
                 i18n_f("Unsubscribe from {name}?", &[("name", &cal.name)]),
@@ -271,6 +275,27 @@ impl CalendarPage {
                 std::thread::sleep(std::time::Duration::from_millis(300));
                 let _ = s.send(Cmd::Reload);
             });
+        });
+        d.present(Some(&self.parts.views));
+    }
+}
+
+impl CalendarPage {
+    /// EDS's own Personal calendar stays: say so, and where its switch is
+    /// (#800).
+    fn cannot_delete(&self, cal: &CalInfo, sender: &ComponentSender<Self>) {
+        let d = self.alert(
+            &i18n_f("{name} Cannot Be Deleted", &[("name", &cal.name)]),
+            Some(&i18n(
+                "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings.",
+            )),
+        );
+        d.add_response("settings", &i18n("Open Settings"));
+        d.set_response_appearance("settings", adw::ResponseAppearance::Suggested);
+        d.set_default_response(Some("settings"));
+        let out = sender.output_sender().clone();
+        d.connect_response(Some("settings"), move |_, _| {
+            let _ = out.send(CalendarOutput::LeaveOut);
         });
         d.present(Some(&self.parts.views));
     }

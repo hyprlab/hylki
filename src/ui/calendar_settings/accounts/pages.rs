@@ -8,7 +8,7 @@ use adw::prelude::*;
 use gtk::glib;
 
 use super::{
-    detail, hidden, mark, with, Accounts, AddWhat, Row, SaveAction, ADD_KINDS, LOOK_LIMIT,
+    detail, hidden, left_out, mark, with, Accounts, AddWhat, Row, SaveAction, ADD_KINDS, LOOK_LIMIT,
 };
 use crate::calendar::accounts::Origin;
 use crate::contacts::carddav::{self, Account, Status};
@@ -69,6 +69,14 @@ impl Accounts {
                 });
                 None
             }
+            Row::Local { .. } => {
+                page.append(&info_group(
+                    &i18n("Kept on this computer"),
+                    &i18n("Switched off, a calendar is gone from the calendar's list too."),
+                    None,
+                ));
+                None
+            }
         };
         page.append(&self.calendars_group(&row));
         page.append(&self.task_lists_group(&row));
@@ -99,21 +107,41 @@ impl Accounts {
             group.set_visible(group.first_child().is_some() && !off);
             return group;
         }
+        let local = matches!(row, Row::Local { .. });
+        let hidden = if local { left_out() } else { hidden };
         for (uid, name) in row.calendars() {
-            let r = adw::SwitchRow::new();
-            r.set_title(&glib::markup_escape_text(name));
-            r.set_active(!hidden.contains(uid));
-            let (w, uid) = (self.weak(), uid.clone());
-            r.connect_active_notify(move |r| {
-                let on = r.is_active();
-                with(&w, |a| {
-                    a.show(std::slice::from_ref(&uid), &[], on);
-                    a.rebuild();
-                });
-            });
-            group.add(&r);
+            group.add(&self.switch_row(uid, name, &hidden, local, false));
         }
         group
+    }
+
+    /// A calendar's or a task list's switch: one on this computer kept or
+    /// left out (#800), any other shown or hidden.
+    fn switch_row(
+        &self,
+        uid: &str,
+        name: &str,
+        off: &std::collections::HashSet<String>,
+        local: bool,
+        tasks: bool,
+    ) -> adw::SwitchRow {
+        let r = adw::SwitchRow::new();
+        r.set_title(&glib::markup_escape_text(name));
+        r.set_active(!off.contains(uid));
+        let (w, uid) = (self.weak(), uid.to_string());
+        r.connect_active_notify(move |r| {
+            let on = r.is_active();
+            with(&w, |a| {
+                let one = std::slice::from_ref(&uid);
+                match (local, tasks) {
+                    (true, _) => a.keep(one, on),
+                    (false, false) => a.show(one, &[], on),
+                    (false, true) => a.show(&[], one, on),
+                }
+                a.rebuild();
+            });
+        });
+        r
     }
 
     /// Its task lists, each shown in the task panel or not (#783).
@@ -123,19 +151,10 @@ impl Accounts {
         let (_, hidden) = hidden();
         let off = matches!(row, Row::CalDav { account, .. } if !account.enabled);
         group.set_visible(!row.task_lists().is_empty() && !off);
+        let local = matches!(row, Row::Local { .. });
+        let hidden = if local { left_out() } else { hidden };
         for (uid, name) in row.task_lists() {
-            let r = adw::SwitchRow::new();
-            r.set_title(&glib::markup_escape_text(name));
-            r.set_active(!hidden.contains(uid));
-            let (w, uid) = (self.weak(), uid.clone());
-            r.connect_active_notify(move |r| {
-                let on = r.is_active();
-                with(&w, |a| {
-                    a.show(&[], std::slice::from_ref(&uid), on);
-                    a.rebuild();
-                });
-            });
-            group.add(&r);
+            group.add(&self.switch_row(uid, name, &hidden, local, true));
         }
         group
     }

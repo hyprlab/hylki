@@ -182,6 +182,9 @@ pub(crate) enum CalendarOutput {
     Compose { to: Vec<String>, subject: String },
     /// Settings → Calendars, where CalDAV accounts are added.
     AddAccount,
+    /// The page of the calendars on this computer there, whose switches
+    /// leave them out (#800).
+    LeaveOut,
     /// Show the calendar (from the day panel).
     Open,
     /// Show or hide the task panel beside the calendar.

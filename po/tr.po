@@ -4618,6 +4618,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 #, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Posta Önbelleğinin Kilidi Açılamıyor"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Bu ileti dizisindeki ileti silinecek. Bu uyarıyı Ayarlar bölümünden "
+"kapatabilirsiniz."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Ayarlar"
+
+#, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Klasör oluşturulamadı: {e}"
 
@@ -10172,6 +10188,13 @@ msgid "Set up in Evolution"
 msgstr "Hylki'de Yapılandır"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Bu bilgisayardaki klasörler"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

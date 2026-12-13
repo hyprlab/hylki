@@ -1128,6 +1128,8 @@ pub(crate) enum AppMsg {
     ShowSettingsPage(String),
     /// Settings → Calendars' add page for a CalDAV account (#715).
     AddCalendarAccount,
+    /// Its page of the calendars on this computer (#800).
+    ShowLocalCalendars,
     /// Open the settings window on the user's preferred view (the menu entry).
     OpenSettings,
     /// The Settings window showed a category; remembered for reopening.

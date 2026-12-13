@@ -802,6 +802,12 @@ impl Component for Preferences {
                     c.add();
                 }
             }
+            PrefInput::ShowLocalCalendars => {
+                self.ensure_calendar();
+                if let Some(c) = &self.calendar_accounts {
+                    c.open_local();
+                }
+            }
             PrefInput::Contacts(out) => self.on_contacts(out, sender),
             PrefInput::ChangeMessageTheme(index) => self.on_change_message_theme(index, sender),
             PrefInput::ChangeComposeFormat(idx) => self.on_change_compose_format(idx, sender),

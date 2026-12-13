@@ -623,6 +623,12 @@ impl AppModel {
                     p.emit(PrefInput::AddCalendarAccount);
                 }
             }
+            AppMsg::ShowLocalCalendars => {
+                if let Some(p) = &self.prefs {
+                    p.emit(PrefInput::ShowPageById("accounts".into()));
+                    p.emit(PrefInput::ShowLocalCalendars);
+                }
+            }
 
             AppMsg::OpenSettings => {
                 // The "opens to" preference decides the first open of the
