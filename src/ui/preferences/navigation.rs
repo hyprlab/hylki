@@ -360,22 +360,30 @@ impl Preferences {
         }
     }
 
-    pub(super) fn on_select_page(&mut self, id: String, sender: ComponentSender<Self>) {
+    /// Show category `id`. `again` is a click on the category already
+    /// shown, which leaves any page opened over it as a click on another
+    /// category would.
+    pub(super) fn on_select_page(
+        &mut self,
+        id: String,
+        again: bool,
+        sender: ComponentSender<Self>,
+    ) {
         // The Contacts and Calendars accounts' pages open over Settings →
         // Accounts.
-        if self.contacts_open && !self.editor_open && id != "accounts" {
+        if self.contacts_open && !self.editor_open && (again || id != "accounts") {
             // A Contacts page with nothing to save closes on its
             // own, so the window's header comes back for the next.
             if let Some(c) = &self.contacts {
                 c.emit(crate::ui::contact_sources::ContactSourcesInput::CloseEditor);
             }
         }
-        if self.calendar_open && !self.editor_open && id != "accounts" {
+        if self.calendar_open && !self.editor_open && (again || id != "accounts") {
             if let Some(c) = &self.calendar_accounts {
                 c.close_editor();
             }
         }
-        if self.editor_open && id != editor_home(self.editor_page) {
+        if self.editor_open && (again || id != editor_home(self.editor_page)) {
             // The accounts panel's editors can tell whether anything
             // was actually changed, and answer with either
             // LeaveEditorTo or LeaveEditorPrompt. The cloud and

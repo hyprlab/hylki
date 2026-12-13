@@ -175,7 +175,12 @@ impl Preferences {
 
     /// The category sidebar (#141): a heading per section, a row per
     /// category; then the narrow-window breakpoint.
-    pub(super) fn init_side_list(&mut self, widgets: &PreferencesWidgets, root: &adw::Window) {
+    pub(super) fn init_side_list(
+        &mut self,
+        widgets: &PreferencesWidgets,
+        root: &adw::Window,
+        sender: &ComponentSender<Self>,
+    ) {
         for (section, pages) in SIDE_PAGES {
             let heading = gtk::ListBoxRow::new();
             heading.set_selectable(false);
@@ -198,6 +203,30 @@ impl Preferences {
                 row.set_child(Some(&line));
                 widgets.side_list.append(&row);
             }
+        }
+        // A click selects its row and then activates it. Only an
+        // activation with no selection before it is a click on the row
+        // already chosen, which selection alone never reports (#801).
+        let just_selected = Rc::new(std::cell::Cell::new(false));
+        {
+            let flag = just_selected.clone();
+            widgets.side_list.connect_row_selected(move |_, _| {
+                flag.set(true);
+                // A selection made from code is followed by no activation.
+                let flag = flag.clone();
+                gtk::glib::idle_add_local_once(move || flag.set(false));
+            });
+        }
+        {
+            let sender = sender.clone();
+            widgets.side_list.connect_row_activated(move |_, row| {
+                if just_selected.replace(false) {
+                    return;
+                }
+                if let Some(id) = row.widget_name().strip_prefix("page:") {
+                    sender.input(PrefInput::ReselectPage(id.to_string()));
+                }
+            });
         }
         // One pane under 640sp: the sidebar first, a category on top of it.
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(

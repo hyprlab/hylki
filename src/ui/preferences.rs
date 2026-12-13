@@ -513,7 +513,7 @@ impl Component for Preferences {
 
         model.panels_stack = Some(widgets.panels_stack.clone());
         model.accounts_slot = Some(widgets.accounts_slot.clone());
-        model.init_side_list(&widgets, &root);
+        model.init_side_list(&widgets, &root, &sender);
         model.init_search_and_first_page(&widgets, init, &sender, &root);
 
         tracing::debug!("settings window: preferences init {:?}", t_init.elapsed());
@@ -777,7 +777,8 @@ impl Component for Preferences {
             PrefInput::ShowAccounts(accounts) => {
                 self.select_row(if accounts { "accounts" } else { "general" });
             }
-            PrefInput::SelectPage(id) => self.on_select_page(id, sender),
+            PrefInput::SelectPage(id) => self.on_select_page(id, false, sender),
+            PrefInput::ReselectPage(id) => self.on_select_page(id, true, sender),
             PrefInput::ShowPageById(id) => self.select_row(&id),
             PrefInput::RevealColumns => self.on_reveal_columns(),
             PrefInput::LeaveEditorPrompt(id) => self.ask_to_leave_editor(&id, &sender),
