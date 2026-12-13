@@ -6672,6 +6672,10 @@ msgstr "Copié"
 msgid "Puts the code on the clipboard"
 msgstr "Place le code dans le presse-papiers"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Non affiché"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Les actions au-dessus de la liste s’appliquent à toute la sélection."
 

@@ -6951,6 +6951,10 @@ msgstr "Αντιγράφηκε"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Δεν εμφανίζεται"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Οι ενέργειες πάνω από τη λίστα εφαρμόζονται σε όλα."
 

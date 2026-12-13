@@ -6567,6 +6567,10 @@ msgstr "Kopieret"
 msgid "Puts the code on the clipboard"
 msgstr "Kopierer koden til udklipsholderen"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Vises ikke"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Handlingerne over listen gælder for alle de valgte meddelelser."
 

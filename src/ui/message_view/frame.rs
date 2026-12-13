@@ -185,6 +185,9 @@ thread_local! {
     /// The cards that open folded (#326). Empty in tests.
     pub(super) static LIVE_FOLDED: std::cell::RefCell<std::collections::HashSet<(u32, u32)>> =
         std::cell::RefCell::new(std::collections::HashSet::new());
+    /// Each Outbox card's reason it was not sent (#802). Empty in tests.
+    pub(super) static LIVE_UNSENT: std::cell::RefCell<std::collections::HashMap<(u32, u32), String>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
     /// The cards showing a template (#360), which wear its banner. Empty in
     /// tests.
     pub(super) static LIVE_TEMPLATES: std::cell::RefCell<std::collections::HashSet<(u32, u32)>> =

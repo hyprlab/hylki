@@ -6199,6 +6199,10 @@ msgstr "已复制"
 msgid "Puts the code on the clipboard"
 msgstr "将验证码复制到剪贴板"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "不显示"
+
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
 

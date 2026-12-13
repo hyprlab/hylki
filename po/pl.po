@@ -7217,6 +7217,10 @@ msgstr "Skopiowano"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Niewyświetlane"
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 

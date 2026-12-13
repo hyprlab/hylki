@@ -65,6 +65,12 @@ impl AppModel {
         self.sync_attachment_drawer();
         self.current = Some(message.clone());
         self.current_thread.clear();
+        // An item still on its way out has no failure to report yet.
+        let reason = Some(item.last_error.trim())
+            .filter(|r| !r.is_empty() && item.status.is_empty())
+            .map(|r| ((item.account_id, item.id), crate::worker::readable_error(r)));
+        self.message_view
+            .emit(crate::ui::message_view::MessageViewInput::SetOutboxReason(reason));
         self.show_message(Some(message), false);
     }
 

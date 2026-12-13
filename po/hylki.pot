@@ -6134,6 +6134,9 @@ msgstr ""
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+msgid "Not sent:"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
