@@ -134,6 +134,12 @@
   pushed that page back on top, from any other account's page too, and
   only another category, such as Tags, got out of it. A page now comes
   back on a reload only while it is still showing.
+- **Fix: a click on the Settings category already shown did nothing**
+  (#801). With an account, address book, calendar, tag, filter or smart
+  folder page open over a category, a click on that category's own row in
+  the sidebar now goes back to it, asking first about a form, as a click
+  on another category does. In the one-pane layout it opens the category
+  again.
 - **Fix: a smart folder's page stayed open after a click on another
   category.** It did not ask about its changes and was still there on the
   next visit to Smart Folders. It now asks first and closes, as a tag's
