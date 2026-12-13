@@ -624,9 +624,16 @@ fn clean_on_every_open(conn: &Connection) {
     // link instead of the message: a multipart's boundary ("--b2=_cipk…") or
     // the rendered link a marketing mail opens with ("( https://…"). Clearing
     // them shows nothing until the folder syncs again, which beats showing
-    // either.
+    // either. Dashes alone are no boundary, since a separator or a signature
+    // can open a message ("--------お知らせ"): the first word has to hold
+    // "=_", or a MIME header has to follow it.
     let _ = conn.execute(
-        "UPDATE messages SET preview = ''              WHERE preview LIKE '--%' OR preview LIKE '( http%'",
+        "UPDATE messages SET preview = '' \
+         WHERE (preview LIKE '--%' AND ( \
+                    instr(substr(preview, 1, instr(preview || ' ', ' ') - 1), '=_') > 0 \
+                    OR substr(preview, instr(preview, ' ') + 1) LIKE 'Content-Type:%' \
+                    OR substr(preview, instr(preview, ' ') + 1) LIKE 'Content-Transfer-Encoding:%')) \
+            OR preview LIKE '( http%'",
         [],
     );
     // Previews cached as the PGP/MIME version stub (#133) become the
