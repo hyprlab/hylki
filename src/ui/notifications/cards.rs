@@ -9,12 +9,19 @@ impl NotificationCenter {
         text: String,
         error: bool,
         connectivity: bool,
+        held: bool,
         sender: &ComponentSender<Self>,
     ) {
-        self.transient_text = text.clone();
-        self.transient_error = error;
-        self.transient_visible = true;
-        self.epoch = self.epoch.wrapping_add(1);
+        // A held error waits for the user: a passing message after it only
+        // adds its card, or the reason a send failed would go with it.
+        let keep_held = !held && self.transient_held && self.transient_visible;
+        if !keep_held {
+            self.transient_text = text.clone();
+            self.transient_error = error;
+            self.transient_visible = true;
+            self.transient_held = held;
+            self.epoch = self.epoch.wrapping_add(1);
+        }
 
         if error {
             // Keep at most one connectivity error card around.
@@ -32,6 +39,9 @@ impl NotificationCenter {
             let _ = sender.output(NotifyOutput::CountChanged(self.ids.len()));
         }
 
+        if held || keep_held {
+            return;
+        }
         // Auto-collapse the transient bar after a few seconds, unless a
         // newer message (or the expanded panel) supersedes it.
         let epoch = self.epoch;
@@ -53,9 +63,15 @@ impl NotificationCenter {
     }
 
     pub(super) fn on_collapse_transient(&mut self, epoch: u32) {
-        if epoch == self.epoch {
+        if epoch == self.epoch && !self.transient_held {
             self.transient_visible = false;
         }
+    }
+
+    /// The held error is read; its card stays in the panel.
+    pub(super) fn on_close_held(&mut self) {
+        self.transient_held = false;
+        self.transient_visible = false;
     }
 
     pub(super) fn on_dismiss(&mut self, id: u32, sender: &ComponentSender<Self>) {
@@ -74,6 +90,7 @@ impl NotificationCenter {
         self.ids.clear();
         self.panel_open = false;
         self.transient_visible = false;
+        self.transient_held = false;
         let _ = sender.output(NotifyOutput::CountChanged(0));
     }
 }

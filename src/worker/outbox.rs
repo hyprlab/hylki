@@ -88,7 +88,7 @@ pub(super) fn send_failed(
             "No network connection. The message is in the Outbox and will be sent when the connection is back.",
         )));
     } else {
-        emit(WorkerEvent::error(if queued && refused {
+        emit(WorkerEvent::send_error(if queued && refused {
             // A merge's message the server would not take: retrying will
             // not help unless it is edited, or the server's limit resets.
             i18n_f(

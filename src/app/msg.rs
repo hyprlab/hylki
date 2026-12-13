@@ -118,6 +118,8 @@ pub(crate) enum AppMsg {
         account_id: u32,
         text: String,
         connectivity: bool,
+        /// The bar stays down until closed (#802).
+        stays: bool,
     },
     /// An LDAP directory could not be asked (#307), said once per failure.
     DirectoryError(String),
