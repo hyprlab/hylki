@@ -90,6 +90,11 @@ fn pgp_notice(status: &crate::models::PgpStatus) -> String {
         text.push('\n');
         text.push_str(n);
     }
+    // On a line of its own, so it selects and copies cleanly (#792).
+    if let Some(command) = &status.fix_command {
+        text.push_str("\n\n");
+        text.push_str(command);
+    }
     text
 }
 

@@ -2448,6 +2448,18 @@ msgstr "Il file è vuoto."
 msgid "The file has no rows below its first."
 msgstr "Il file non ha righe dopo la prima."
 
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+
 msgid "certifies"
 msgstr ""
 

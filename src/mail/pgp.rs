@@ -19,6 +19,7 @@ use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
 pub(crate) mod autocrypt;
+mod blocked;
 mod details;
 pub(crate) mod discovery;
 mod inbound;
@@ -29,6 +30,7 @@ mod status;
 mod tests;
 mod v6;
 
+pub(crate) use blocked::agent_blocked;
 pub(crate) use details::{key_details, KeyDetails, KeyPart, PartState};
 #[cfg(test)]
 pub(crate) use inbound::Shape;
@@ -165,6 +167,11 @@ fn agent_listening(c: &Command) -> bool {
         .get_envs()
         .find(|(k, _)| *k == "GNUPGHOME")
         .and_then(|(_, v)| v.map(PathBuf::from));
+    agent_answers(home)
+}
+
+/// Whether a gpg-agent answers for a `GNUPGHOME` (`None` = the default).
+fn agent_answers(home: Option<PathBuf>) -> bool {
     agent_socket(home).is_some_and(|s| std::os::unix::net::UnixStream::connect(s).is_ok())
 }
 

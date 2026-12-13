@@ -73,7 +73,7 @@ pub(crate) fn show(parent: &impl IsA<gtk::Window>, from: &'static Predecessor) {
 }
 
 /// A command in a monospace field with a Copy button.
-fn command_row(cmd: &str) -> gtk::Box {
+pub(crate) fn command_row(cmd: &str) -> gtk::Box {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     let text = gtk::Label::builder()
         .label(cmd)

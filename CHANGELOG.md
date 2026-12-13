@@ -32,6 +32,17 @@
   did the same. The panel now floats as soon as it does not fit, and its
   edge stops where the window has no more room.
 
+- **Fix: a read-only ~/.gnupg failed as a missing key** (#792, reported by
+  BlauerHunger). FlatPark repackages Hylki's .deb as a Flatpak of its own
+  that mounts `~/.gnupg` read-only, and an override can do the same. With
+  no gpg-agent on the host, the sandbox's gpg cannot start one there, so
+  decryption failed with "not in your keyring" and your own keys were
+  listed among other people's. Hylki now says so in the message's OpenPGP
+  details, under Settings → Encryption and in a signing or encryption
+  error, names FlatPark when the build is theirs, and gives the
+  `flatpak override --user --filesystem=~/.gnupg` command that lifts it,
+  with a Copy button.
+
 - **New: keys `sq` authenticates are trusted** (#759). A key in Sequoia's
   certificate store that you linked with `sq pki link add`, or that a key
   you linked as an authority vouches for, is trusted in Hylki for the

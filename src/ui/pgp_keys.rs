@@ -152,6 +152,7 @@ impl Component for PgpKeys {
                         },
                     },
 
+                    #[name = "status_group"]
                     add = &adw::PreferencesGroup {
                         set_title: &i18n("OpenPGP"),
                         #[name = "status_row"]
@@ -354,6 +355,7 @@ impl Component for PgpKeys {
         // up rather than before it can appear.
         {
             let status_row = widgets.status_row.clone();
+            let status_group = widgets.status_group.clone();
             let own_group = widgets.own_group.clone();
             let others_group = widgets.others_group.clone();
             let s = sender.clone();
@@ -363,6 +365,15 @@ impl Component for PgpKeys {
                     let version = gpg_version().unwrap_or_default();
                     status_row
                         .set_subtitle(&i18n_f("GnuPG {version} found.", &[("version", &version)]));
+                    // Own keys show up as other people's when the sandbox
+                    // keeps gpg from its agent (#792); say why, and how.
+                    if let Some(b) = pgp::agent_blocked(&pgp::Gpg::system()) {
+                        status_row.set_subtitle(&gtk::glib::markup_escape_text(&b.message));
+                        status_row.add_css_class("warning");
+                        let command = crate::ui::carry_over::command_row(&b.command);
+                        command.set_margin_top(12);
+                        status_group.add(&command);
+                    }
                 } else {
                     status_row.set_subtitle(&i18n(
                         "GnuPG was not found. Install the gnupg package to read encrypted mail and check signatures.",
