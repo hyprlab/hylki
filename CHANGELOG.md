@@ -121,6 +121,13 @@
 - **Fix: a click below the messages did nothing** (PR #797 by Peter
   Hagen). A plain click in the empty space under the last row now clears
   the selection, as the bulk bar's button does.
+- **Fix: a click on an empty day in a short month row opened its events**
+  (PR #795 by inryoku). In a row too short for event lines, the right half
+  of every day answered as the "N more" link, even with nothing hidden, so
+  a double click there did not make an event. Only the date and the count
+  answer clicks now, the count fits beside or below the date, and it
+  shortens to `+2` where the full text has no room. The weekday header
+  grows with the font.
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.
