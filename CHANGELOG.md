@@ -15,6 +15,7 @@
   to its next due day when completed, except on Microsoft 365 and Exchange,
   which do that themselves. Stored as `task_panel` and `task_list` in
   `calendar.toml`.
+
 - **New: task lists can be hidden** (#783, requested by davidgmccall). A
   Task Lists button in the task panel's header shows and hides each list,
   or every list of an account at once, with Show All and Show Only This
@@ -23,12 +24,75 @@
   lists along with its calendars, and the account's page lists a switch
   for each. Stored as `hidden_tasks` in `calendar.toml`. The task panel is
   no narrower than its header with every button showing.
+
 - **Fix: the day and task panels cut off the window's controls** (#783). In
   a window too narrow for the panel beside the panes, the panel stayed
   docked and pushed the window's controls and its own buttons past the
   right edge, instead of floating over the panes. Dragging the panel wider
   did the same. The panel now floats as soon as it does not fit, and its
   edge stops where the window has no more room.
+
+- **New: keys `sq` authenticates are trusted** (#759). A key in Sequoia's
+  certificate store that you linked with `sq pki link add`, or that a key
+  you linked as an authority vouches for, is trusted in Hylki for the
+  addresses `sq` authenticates, without a second check under Settings →
+  Encryption. The certifications are read with Sequoia's web of trust
+  (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
+  link stops counting. A check made with Trust… in Hylki still stands by
+  itself.
+
+- **New: key details** (#759, requested by andrzejczerniak). Clicking a key
+  under Settings → Encryption, one of your own or someone else's, shows
+  what `sq inspect --cert` prints: the fingerprint with a copy button, the
+  OpenPGP version, the trust and whether GnuPG or Sequoia keeps it, each
+  user ID with its trust, and the primary key and every subkey with its
+  algorithm, usage, dates, fingerprint and, for your own, whether its
+  secret half is at hand. gpg's keys are read from `--with-colons
+  --with-subkey-fingerprint`, Sequoia's from the certificate.
+
+- **New: the composer's key list says which key is which** (#759). With
+  more than one key for the From address, the list under Sign and Encrypt
+  shows each key's first user ID with its whole fingerprint under it, and
+  on hover its OpenPGP version, algorithms, whether Sequoia's key store
+  keeps it, and its other user IDs. Menu entries can carry a second line
+  for this (`MenuEntry::subtitle_markup`), shown as the subtitle on the
+  phone's sheet.
+
+- **New: Settings → Encryption** (#759). The OpenPGP page is now
+  Encryption. It lists every account first, each opening its editor at its
+  OpenPGP and S/MIME groups, and ends with an S/MIME group that says whether
+  gpgsm was found and lists the certificates it has a private key for
+  (`gpgsm --with-colons --list-secret-keys`): name and address, issuer,
+  fingerprint and expiry. The messages that pointed to Settings → OpenPGP
+  point here.
+
+- **New: Coming Up on its own** (#791, requested by CDrummond). With
+  Settings → Calendars → Show the day's hours off, the day panel is named
+  Coming Up, lists from now on without the day buttons or a second Coming
+  Up heading, and each day in the list has its own Open in Calendar button
+  that opens the calendar on that day. The header's button stays only
+  while the list is empty.
+
+- **Fix: task dates moved by the panel's time zone** (PR #796 by inryoku).
+  Moving a task's due date earlier could leave it starting after it was
+  due when the start was in another time zone, and across a change to or
+  from summer time the deadline could land on the day before or after the
+  one picked. Completing an overdue repeating task stored in UTC could
+  skip today's occurrence when the panel was ahead of UTC. The due date now
+  stays on the day picked in the panel, the start is moved to the latest
+  day that keeps its own time and zone, and the next occurrence is found
+  from the panel's midnight.
+
+- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
+  strings translated.
+
+## 2.1.2 — 2026-12-13
+
+A patch release with fixes from the 2.2.0 betas and since: Sequoia's v4
+keys, Microsoft sign-in prompts, passphrases in the Flatpak, previews,
+the keyboard after a sidebar click, month view clicks, Settings pages
+that came back, and the reason a send failed.
+
 - **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
   andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
   store and key store, and left every v4 key there to GnuPG. `sq` makes v4
@@ -40,36 +104,6 @@
   and have their signatures checked. A key GnuPG has too stays GnuPG's,
   and the trust root and authorities `sq` keeps in the store for itself
   are not listed.
-- **New: keys `sq` authenticates are trusted** (#759). A key in Sequoia's
-  certificate store that you linked with `sq pki link add`, or that a key
-  you linked as an authority vouches for, is trusted in Hylki for the
-  addresses `sq` authenticates, without a second check under Settings →
-  Encryption. The certifications are read with Sequoia's web of trust
-  (`sequoia-wot`), as `sq pki authenticate` reads them, so a retracted
-  link stops counting. A check made with Trust… in Hylki still stands by
-  itself.
-- **New: key details** (#759, requested by andrzejczerniak). Clicking a key
-  under Settings → Encryption, one of your own or someone else's, shows
-  what `sq inspect --cert` prints: the fingerprint with a copy button, the
-  OpenPGP version, the trust and whether GnuPG or Sequoia keeps it, each
-  user ID with its trust, and the primary key and every subkey with its
-  algorithm, usage, dates, fingerprint and, for your own, whether its
-  secret half is at hand. gpg's keys are read from `--with-colons
-  --with-subkey-fingerprint`, Sequoia's from the certificate.
-- **New: the composer's key list says which key is which** (#759). With
-  more than one key for the From address, the list under Sign and Encrypt
-  shows each key's first user ID with its whole fingerprint under it, and
-  on hover its OpenPGP version, algorithms, whether Sequoia's key store
-  keeps it, and its other user IDs. Menu entries can carry a second line
-  for this (`MenuEntry::subtitle_markup`), shown as the subtitle on the
-  phone's sheet.
-- **New: Settings → Encryption** (#759). The OpenPGP page is now
-  Encryption. It lists every account first, each opening its editor at its
-  OpenPGP and S/MIME groups, and ends with an S/MIME group that says whether
-  gpgsm was found and lists the certificates it has a private key for
-  (`gpgsm --with-colons --list-secret-keys`): name and address, issuer,
-  fingerprint and expiry. The messages that pointed to Settings → OpenPGP
-  point here.
 - **Fix: Microsoft accounts asked to sign in again when nothing had
   expired** (#790, reported by CDrummond). An account added with Hylki's
   own Microsoft sign-in showed "Microsoft did not accept the saved
@@ -81,12 +115,6 @@
   once one gets through. An account's renewals also take turns: mail,
   calendar and the directory each renewed it at once at startup, and the
   replacement refresh token kept was whichever came back last.
-- **New: Coming Up on its own** (#791, requested by CDrummond). With
-  Settings → Calendars → Show the day's hours off, the day panel is named
-  Coming Up, lists from now on without the day buttons or a second Coming
-  Up heading, and each day in the list has its own Open in Calendar button
-  that opens the calendar on that day. The header's button stays only
-  while the list is empty.
 - **Fix: the Flatpak could not open encrypted mail when no gpg-agent was
   running** (#792, reported by BlauerHunger). On a desktop that starts
   gpg-agent only when something first uses gpg, as Fedora and its
@@ -103,15 +131,6 @@
   dashes, such as a separator line or a signature, until the folder synced
   again. Only a preview whose first word holds a boundary's `=_`, or which a
   MIME header follows, is cleared now.
-- **Fix: task dates moved by the panel's time zone** (PR #796 by inryoku).
-  Moving a task's due date earlier could leave it starting after it was
-  due when the start was in another time zone, and across a change to or
-  from summer time the deadline could land on the day before or after the
-  one picked. Completing an overdue repeating task stored in UTC could
-  skip today's occurrence when the panel was ahead of UTC. The due date now
-  stays on the day picked in the panel, the start is moved to the latest
-  day that keeps its own time and zone, and the next occurrence is found
-  from the panel's midnight.
 - **Fix: the keyboard stayed in the sidebar after a folder click** (PR #797
   by Peter Hagen). A click or tap on a folder, a tag or another mail view
   in the sidebar left the keyboard on its row, so Ctrl+A and the
@@ -144,9 +163,19 @@
   category.** It did not ask about its changes and was still there on the
   next visit to Smart Folders. It now asks first and closes, as a tag's
   page does.
+- **Fix: a failed send's reason went before it could be read** (#802,
+  reported by frenchy82). The status bar showed why a message was not
+  sent, an attachment over the server's size limit for one, for five
+  seconds and cut to one line, after the composer had already closed. A
+  failed send now keeps the bar down with its whole text until its close
+  button is pressed. A message going out while offline still only says it
+  waits in the Outbox.
+- **Fix: an Outbox message did not say why it was not sent** (#802). The
+  reason was only at the end of the list row's one line. The message now
+  opens with it.
 
-- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
-  strings translated.
+- **Translations:** Japanese (PR #798 by inryoku), 2917 of 2925 strings
+  translated.
 
 ## 2.1.1 — 2026-12-11
 
