@@ -83,7 +83,7 @@
   day that keeps its own time and zone, and the next occurrence is found
   from the panel's midnight.
 
-- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
+- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2980
   strings translated.
 
 ## 2.1.2 — 2026-12-13
