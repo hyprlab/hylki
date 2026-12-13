@@ -134,6 +134,10 @@
   pushed that page back on top, from any other account's page too, and
   only another category, such as Tags, got out of it. A page now comes
   back on a reload only while it is still showing.
+- **Fix: a smart folder's page stayed open after a click on another
+  category.** It did not ask about its changes and was still there on the
+  next visit to Smart Folders. It now asks first and closes, as a tag's
+  page does.
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.
