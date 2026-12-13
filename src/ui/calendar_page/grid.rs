@@ -273,8 +273,10 @@ impl TimeGrid {
         let w = f64::from(self.body.width());
         m.timed.iter().enumerate().rev().find_map(|(i, p)| {
             let (rx, ry, rw, rh) = m.rect(p, w);
+            // A task is due at a moment: it has no end to stretch.
+            let stretches = p.ends_here && !m.occs[p.occ].comp.task;
             (x >= rx && x <= rx + rw && y >= ry && y <= ry + rh)
-                .then_some((i, p.ends_here && y >= ry + rh - 6.0 && rh > 14.0))
+                .then_some((i, stretches && y >= ry + rh - 6.0 && rh > 14.0))
         })
     }
 
@@ -493,14 +495,21 @@ impl TimeGrid {
         let drag = self.model.borrow_mut().drag.take();
         match drag {
             Some(Drag::Pending { .. }) if self.double.replace(false) => {}
-            Some(Drag::Pending { on, .. }) => {
+            Some(Drag::Pending { on, x, .. }) => {
                 let act = match on {
                     Some(p) => {
-                        let key = {
+                        let (key, tick) = {
                             let m = self.model.borrow();
-                            m.occs[m.timed[p].occ].key.clone()
+                            let occ = &m.occs[m.timed[p].occ];
+                            let (rx, ..) = m.rect(&m.timed[p], f64::from(self.body.width()));
+                            let tick = m.ctx.borrow().on_check(occ, x - rx);
+                            (occ.key.clone(), tick)
                         };
-                        Act::Select(Some(key), Some(self.piece_anchor(p)))
+                        if tick {
+                            Act::Tick(key)
+                        } else {
+                            Act::Select(Some(key), Some(self.piece_anchor(p)))
+                        }
                     }
                     None => Act::Select(None, None),
                 };
@@ -627,18 +636,21 @@ impl TimeGrid {
             let drag = this.model.borrow_mut().drag.take();
             match drag {
                 Some(Drag::BarPending { .. }) if this.double.replace(false) => {}
-                Some(Drag::BarPending { on, .. }) => match on {
+                Some(Drag::BarPending { on, x: px }) => match on {
                     Some(b) => {
-                        let (key, anchor) = {
+                        let (key, anchor, tick) = {
                             let m = this.model.borrow();
                             let w = f64::from(this.allday.width());
                             let (x, y, bw, bh) = m.bar_rect(&m.bars[b], w);
-                            (
-                                m.occs[m.bars[b].occ].key.clone(),
-                                Anchor::new(&this.allday, x, y, bw, bh),
-                            )
+                            let occ = &m.occs[m.bars[b].occ];
+                            let tick = m.ctx.borrow().on_check(occ, px - x);
+                            (occ.key.clone(), Anchor::new(&this.allday, x, y, bw, bh), tick)
                         };
-                        this.emit(Act::Select(Some(key), Some(anchor)));
+                        if tick {
+                            this.emit(Act::Tick(key));
+                        } else {
+                            this.emit(Act::Select(Some(key), Some(anchor)));
+                        }
                     }
                     None => {
                         // A click below the bars shows them all.

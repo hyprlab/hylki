@@ -1299,6 +1299,30 @@ latest 100 listed.
   today, or takes it away, and deletes the task. **Delete** does too. A
   task with subtasks asks first and takes them with it.
 
+**Settings → Calendars → Tasks → Show tasks in the calendar** puts each task
+with a due date in the calendar's views and the day panel as well, beside
+the events: in the all-day row and the month's cells on the day it is due,
+and on the hour grid where it is due at a time. A task has a round check in
+its list's color where an event has its stripe or dot. A task with no due
+date stays in the task panel only.
+
+- The check completes a task, as the panel's circle does, with **Undo**.
+- A click shows its list, its due date and its note, with **Delete**,
+  **Mark as Completed** and **Edit**. A double click or **Edit** opens the
+  task dialog, and Delete or Backspace deletes the task selected.
+- Dragging a task to another day moves its due date; on the hour grid it
+  moves the time, and its start goes with it.
+- The right-click menu sets the due date, completes and deletes the task.
+  The menu on an empty day or time has **New Task Here**, due that day.
+
+An open task whose day has gone by shows on today, its check red, while
+**Show overdue tasks on today** is on; off, it stays on the day it was due.
+**Show completed tasks** keeps completed tasks in the views, faded and
+struck through. The lists hidden with the panel's **Task Lists** button are
+hidden in the calendar too, and a search of the calendar finds tasks as
+well. The task panel reads and writes the tasks for both, so what is done in
+one shows in the other at once.
+
 Tasks made from a message with **Create Task…** (see
 [Events and tasks from mail](#events-and-tasks-from-mail)) go to the same
 lists. Without Evolution Data Server there are no task lists.

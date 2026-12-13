@@ -316,6 +316,7 @@ impl CalendarPage {
         if self.listed_at.is_none() {
             self.list(sender, false);
         }
+        self.want_tasks(sender);
         self.refresh_panel();
         self.parts.panel.grid.scroll_to_start(true);
     }

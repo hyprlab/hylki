@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- **New: tasks in the calendar** (#783, requested by davidgmccall).
+  **Settings → Calendars → Tasks → Show tasks in the calendar**, off by
+  default, puts each task with a due date in the Day, Week, Month and List
+  views and the day panel, beside the events: in the all-day row and the
+  month's cells on the day it is due, and on the hour grid where it is due at
+  a time. A task has a round check in its list's color where an event has
+  its stripe or dot. The check completes it, with Undo; a click shows its
+  list, due date and note, with Delete, Mark as Completed and Edit; a double
+  click or Edit opens the task dialog; dragging it moves the due date, or the
+  due time on the hour grid, its start along with it. Its right-click menu
+  sets the due date, completes and deletes it, and the menu on an empty day
+  has **New Task Here**. An open task whose day has gone by shows on today
+  with a red check (**Show overdue tasks on today**, on by default); off, it
+  stays on its own day. **Show completed tasks**, off by default, keeps
+  completed ones, faded and struck through. Lists hidden in the task panel
+  are hidden here too, and a search finds tasks as well. The task panel
+  reads and writes the tasks for both, so a change in either shows in the
+  other at once. Stored as `calendar_tasks`, `calendar_done_tasks` and
+  `overdue_today` in `calendar.toml`.
+
 - **Outlook and Microsoft 365 accounts signed in through Hylki sync again
   right after a suspend** (#790, reported by CDrummond). Hylki remembered
   each access token's expiry on a clock that stops while the machine

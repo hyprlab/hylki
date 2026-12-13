@@ -4354,6 +4354,17 @@ msgid "Repeats"
 msgstr "Tekrarlanma"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Posta Önbelleği Dönüştürülemedi"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Okundu Olarak İşaretle"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Kişi defterleri aranıyor…"
 
@@ -4859,6 +4870,33 @@ msgstr "Yenile"
 msgid "Delete Calendar…"
 msgstr "Klasörü Sil…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "{date} tarihinden itibaren"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Tarih: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Bugün"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "yarın"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Son Tarih"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Yeni Görev"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4925,6 +4963,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} dakika önce"
 msgstr[1] "{n} dakika önce"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Yeni Görev"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Takvim"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Alıntılanan metni göster"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8924,6 +8983,10 @@ msgid "Task completed"
 msgstr "Görev listesi"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Görev listesi"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Görev listesi"
 
@@ -8941,27 +9004,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Takvim"
 msgstr[1] "Takvim"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Bu Klasör"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Son Tarih"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Posta Önbelleği Dönüştürülemedi"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Okundu Olarak İşaretle"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8989,17 +9037,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Yeni Görev"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Bugün"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "yarın"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

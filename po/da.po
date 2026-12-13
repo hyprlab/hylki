@@ -4236,6 +4236,17 @@ msgstr "I morgen"
 msgid "Repeats"
 msgstr "Gentages"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Mailcachen er ikke konverteret"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Markér som læst"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "Indlæser kalenderlisten"
 
@@ -4668,6 +4679,33 @@ msgstr "Opdatér"
 msgid "Delete Calendar…"
 msgstr "Slet kalender…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Siden {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Dato: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "I dag"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "I morgen"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Forfaldsdato"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Ny opgave"
+
 msgid "Go to today (T)"
 msgstr "Gå til i dag (T)"
 
@@ -4725,6 +4763,28 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minut"
 msgstr[1] "{n} minutter"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Ny opgave"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Vis kontoens kalendere"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Vis formateret tekst"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "Bruges kun, når klassisk layout er aktiveret."
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8609,6 +8669,10 @@ msgid "Task completed"
 msgstr "Opgaveliste"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Opgaveliste"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Opgaveliste"
 
@@ -8626,27 +8690,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Kalendere: {n} skjult"
 msgstr[1] "Kalendere: {n} skjulte"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Uge"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Forfaldsdato"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Mailcachen er ikke konverteret"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Markér som læst"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8673,17 +8722,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Ny opgave"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "I dag"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "I morgen"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

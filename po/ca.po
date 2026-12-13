@@ -4435,6 +4435,17 @@ msgid "Repeats"
 msgstr "Es repeteix"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Marcada com a no confiable"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Marca com a llegit"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "S'estan cercant llibretes d'adreces…"
 
@@ -4938,6 +4949,32 @@ msgstr "Actualitza"
 msgid "Delete Calendar…"
 msgstr "Suprimeix la carpeta…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "caduca el {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "caduca el {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Avui"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Data de venciment"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "No hi ha etiquetes noves"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -5004,6 +5041,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "fa {n} minuts"
 msgstr[1] "fa {n} minuts"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "No hi ha etiquetes noves"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Afegeix al calendari"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Mostra el text citat"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -9076,6 +9134,10 @@ msgid "Task completed"
 msgstr "Aquesta llista"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Aquesta llista"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Aquesta llista"
 
@@ -9093,27 +9155,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Afegeix al calendari"
 msgstr[1] "Afegeix al calendari"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Aquesta carpeta"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Data de venciment"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Marcada com a no confiable"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Marca com a llegit"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9140,16 +9187,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "No hi ha etiquetes noves"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Avui"
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

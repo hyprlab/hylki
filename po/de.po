@@ -4308,6 +4308,17 @@ msgstr "Morgen"
 msgid "Repeats"
 msgstr "Wiederholung"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "E-Mail-Zwischenspeicher nicht konvertiert"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Als gelesen markieren"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "Kalenderliste wird geladen"
 
@@ -4748,6 +4759,33 @@ msgstr "Aktualisieren"
 msgid "Delete Calendar…"
 msgstr "Kalender löschen…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Seit {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Datum: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Heute"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "Morgen"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Fälligkeitsdatum"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Neue Aufgabe"
+
 msgid "Go to today (T)"
 msgstr "Zu Heute wechseln (T)"
 
@@ -4806,6 +4844,28 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} Minute"
 msgstr[1] "{n} Minuten"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Neue Aufgabe"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Zugehörige Kalender anzeigen"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Formatierten Text anzeigen"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8784,6 +8844,10 @@ msgid "Task completed"
 msgstr "Aufgabenliste"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Aufgabenliste"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Aufgabenliste"
 
@@ -8801,27 +8865,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Kalender: {n} ausgeblendet"
 msgstr[1] "Kalender: {n} ausgeblendet"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Woche"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Fälligkeitsdatum"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "E-Mail-Zwischenspeicher nicht konvertiert"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Als gelesen markieren"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8849,17 +8898,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Neue Aufgabe"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Heute"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "Morgen"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

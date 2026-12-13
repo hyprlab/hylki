@@ -243,7 +243,7 @@ pub(crate) fn show(
     pop
 }
 
-fn line(icon: &str, text: &str) -> gtk::Box {
+pub(super) fn line(icon: &str, text: &str) -> gtk::Box {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     let img = gtk::Image::from_icon_name(icon);
     img.add_css_class("dim-label");

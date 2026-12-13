@@ -4157,6 +4157,15 @@ msgstr "明日"
 msgid "Repeats"
 msgstr "繰り返しあり"
 
+msgid "Mark as Not Completed"
+msgstr "未完了に戻す"
+
+msgid "Mark as Completed"
+msgstr "完了にする"
+
+msgid "Overdue"
+msgstr "期限切れ"
+
 msgid "Loading the calendar list"
 msgstr "カレンダーの一覧を読み込み中"
 
@@ -4576,6 +4585,30 @@ msgstr "更新"
 msgid "Delete Calendar…"
 msgstr "カレンダーを削除…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "{date}以降"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "日付: {date}"
+
+msgid "Due Today"
+msgstr "期限を今日に設定"
+
+msgid "Due Tomorrow"
+msgstr "期限を明日に設定"
+
+msgid "Due in a Week"
+msgstr "期限を1週間後に設定"
+
+msgid "No Due Date"
+msgstr "期限なし"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "新しいタスク"
+
 msgid "Go to today (T)"
 msgstr "今日に移動（T）"
 
@@ -4631,6 +4664,28 @@ msgstr "{n}時間"
 msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n}分"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "タスクがありません"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "このアカウントのカレンダーを表示"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "書式付きで表示"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "クラシックレイアウトでのみ使用します。"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8450,6 +8505,10 @@ msgstr "次の期限は {date} です"
 msgid "Task completed"
 msgstr "タスクを完了しました"
 
+#, fuzzy
+msgid "Task moved"
+msgstr "タスクを完了しました"
+
 msgid "Task deleted"
 msgstr "タスクを削除しました"
 
@@ -8463,23 +8522,11 @@ msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
 msgstr[0] ""
 
-msgid "Overdue"
-msgstr "期限切れ"
-
 msgid "This Week"
 msgstr "今週"
 
-msgid "No Due Date"
-msgstr "期限なし"
-
 msgid "Completed ({n})"
 msgstr "完了済み（{n}件）"
-
-msgid "Mark as Not Completed"
-msgstr "未完了に戻す"
-
-msgid "Mark as Completed"
-msgstr "完了にする"
 
 msgid "Add to {list}"
 msgstr "{list} に追加"
@@ -8502,15 +8549,6 @@ msgstr ""
 
 msgid "No Tasks"
 msgstr "タスクがありません"
-
-msgid "Due Today"
-msgstr "期限を今日に設定"
-
-msgid "Due Tomorrow"
-msgstr "期限を明日に設定"
-
-msgid "Due in a Week"
-msgstr "期限を1週間後に設定"
 
 msgid "Delete “{task}”?"
 msgstr "「{task}」を削除しますか？"

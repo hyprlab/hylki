@@ -4408,6 +4408,17 @@ msgid "Repeats"
 msgstr "Επαναλαμβάνεται"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Έχει επισημανθεί ως μη αξιόπιστο"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Σήμανση ως αναγνωσμένο"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Αναζήτηση καταλόγων διευθύνσεων…"
 
@@ -4909,6 +4920,32 @@ msgstr "Ανανέωση"
 msgid "Delete Calendar…"
 msgstr "Διαγραφή φακέλου…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Από {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Ημερομηνία: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Σήμερα"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Ημερομηνία λήξης"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Νέα εργασία"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4975,6 +5012,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "πριν από {n} λεπτά"
 msgstr[1] "πριν από {n} λεπτά"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Νέα εργασία"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Ημερολόγιο"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Εμφάνιση παρατιθέμενου κειμένου"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -9065,6 +9123,10 @@ msgid "Task completed"
 msgstr "Λίστα εργασιών"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Λίστα εργασιών"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Λίστα εργασιών"
 
@@ -9082,27 +9144,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Ημερολόγιο"
 msgstr[1] "Ημερολόγιο"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Αυτός ο φάκελος"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Ημερομηνία λήξης"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Έχει επισημανθεί ως μη αξιόπιστο"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Σήμανση ως αναγνωσμένο"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9130,16 +9177,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Νέα εργασία"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Σήμερα"
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

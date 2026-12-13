@@ -4612,6 +4612,17 @@ msgid "Repeats"
 msgstr "Powtarza się"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Oznacz jako nieprzeczytane"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Oznacz jako przeczytane"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Wyszukiwanie klucza dla adresu {addr}…"
 
@@ -5131,6 +5142,31 @@ msgstr "Odśwież"
 msgid "Delete Calendar…"
 msgstr "Usuń katalog…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "wygasa {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "wygasa {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Dodaj do kontaktów"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+msgid "No Due Date"
+msgstr ""
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Brak nowych etykiet"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -5199,6 +5235,27 @@ msgid_plural "{n} minutes"
 msgstr[0] "{n} godzin"
 msgstr[1] "{n} godzin"
 msgstr[2] "{n} godzin"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Brak nowych etykiet"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Dodaj do kalendarza"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Wyświetl zdalne treści"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -9385,6 +9442,10 @@ msgid "Task completed"
 msgstr "Ta lista"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Ta lista"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Ta lista"
 
@@ -9403,26 +9464,12 @@ msgstr[0] "Dodaj do kalendarza"
 msgstr[1] "Dodaj do kalendarza"
 msgstr[2] "Dodaj do kalendarza"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Ten katalog"
 
-msgid "No Due Date"
-msgstr ""
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Oznacz jako nieprzeczytane"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Oznacz jako przeczytane"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9450,16 +9497,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Brak nowych etykiet"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Dodaj do kontaktów"
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

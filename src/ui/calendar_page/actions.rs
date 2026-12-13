@@ -26,6 +26,9 @@ use crate::i18n::{i18n, i18n_f};
 
 impl CalendarPage {
     pub(super) fn on_act(&mut self, act: Act, sender: &ComponentSender<Self>) {
+        if self.task_act(&act, sender) {
+            return;
+        }
         match act {
             Act::Select(key, anchor) => {
                 self.close_popover();
@@ -65,6 +68,8 @@ impl CalendarPage {
                 all_day,
                 anchor,
             } => self.menu(key, at, all_day, &anchor, sender),
+            // Only a task has a check.
+            Act::Tick(_) => {}
         }
     }
 
@@ -137,6 +142,9 @@ impl CalendarPage {
     }
 
     pub(super) fn on_ask(&mut self, ask: Ask, sender: &ComponentSender<Self>) {
+        if self.task_ask(&ask, sender) {
+            return;
+        }
         let Some(key) = self.ctx.borrow().selected.clone() else {
             return;
         };
@@ -780,6 +788,11 @@ impl CalendarPage {
                 }));
             })
             .icon("list-add-symbolic")]);
+            if let Some(entry) = self.new_task_entry(at, sender) {
+                if let Some(g) = groups.last_mut() {
+                    g.push(entry);
+                }
+            }
             let s3 = s.clone();
             groups.push(vec![MenuEntry::new(i18n("Go to Today"), move || {
                 let _ = s3.send(CalendarInput::Today);

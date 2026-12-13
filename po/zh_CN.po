@@ -3996,6 +3996,17 @@ msgstr "明天"
 msgid "Repeats"
 msgstr "重复"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "邮件缓存未转换"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "标记为已读"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "正在加载日历列表"
 
@@ -4408,6 +4419,33 @@ msgstr "刷新"
 msgid "Delete Calendar…"
 msgstr "删除日历…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "自 {date} 起"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "日期：{date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "今天"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "明天"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "截止日期"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "新建任务"
+
 msgid "Go to today (T)"
 msgstr "转到今天（T）"
 
@@ -4463,6 +4501,28 @@ msgstr "{n} 小时"
 msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} 分钟"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "新建任务"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "显示其日历"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "显示格式化文本"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "仅在启用经典布局时使用。"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr "关闭后它会从侧边栏移除，并停止提醒。"
@@ -8181,6 +8241,10 @@ msgid "Task completed"
 msgstr "任务列表"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "任务列表"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "任务列表"
 
@@ -8197,27 +8261,12 @@ msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "日历：已隐藏 {n} 个"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "周"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "截止日期"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "邮件缓存未转换"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "标记为已读"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8244,17 +8293,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "新建任务"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "今天"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "明天"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

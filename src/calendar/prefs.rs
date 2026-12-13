@@ -95,6 +95,12 @@ pub(crate) struct CalendarPrefs {
     /// Task lists hidden from the task panel, by UID: apart from `hidden`,
     /// since one EDS source can hold a calendar and a task list.
     pub(crate) hidden_tasks: Vec<String>,
+    /// Whether the views show the tasks due on their days too (#783).
+    pub(crate) calendar_tasks: bool,
+    /// Whether they show completed tasks as well.
+    pub(crate) calendar_done_tasks: bool,
+    /// Whether an open task overdue shows on today rather than its day.
+    pub(crate) overdue_today: bool,
     /// The width of whichever shows, in pixels.
     pub(crate) day_panel_width: i32,
     /// Whether the day panel shows the day's hours above Coming Up (#773).
@@ -128,6 +134,9 @@ impl Default for CalendarPrefs {
             task_panel: false,
             task_list: String::new(),
             hidden_tasks: Vec::new(),
+            calendar_tasks: false,
+            calendar_done_tasks: false,
+            overdue_today: true,
             day_panel_width: 320,
             day_panel_hours: true,
             coming_up_days: 7,

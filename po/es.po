@@ -4286,6 +4286,17 @@ msgstr "Mañana"
 msgid "Repeats"
 msgstr "Se repite"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "No se ha convertido la caché de correo"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Marcar como leído"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "Cargando la lista de calendarios"
 
@@ -4717,6 +4728,33 @@ msgstr "Actualizar"
 msgid "Delete Calendar…"
 msgstr "Eliminar calendario…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Desde {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Fecha: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Hoy"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "Mañana"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Fecha de vencimiento"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Nueva tarea"
+
 msgid "Go to today (T)"
 msgstr "Ir a hoy (T)"
 
@@ -4774,6 +4812,28 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minuto"
 msgstr[1] "{n} minutos"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Nueva tarea"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Mostrar sus calendarios"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Mostrar texto con formato"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "Solo se usa cuando la disposición clásica está activada."
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8707,6 +8767,10 @@ msgid "Task completed"
 msgstr "Lista de tareas"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Lista de tareas"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Lista de tareas"
 
@@ -8724,27 +8788,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Calendarios: {n} ocultos"
 msgstr[1] "Calendarios: {n} ocultos"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Semana"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Fecha de vencimiento"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "No se ha convertido la caché de correo"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Marcar como leído"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8772,17 +8821,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Nueva tarea"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Hoy"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "Mañana"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

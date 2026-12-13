@@ -1,5 +1,6 @@
 //! Tasks as the task panel shows them (#783): what a task list holds, put
 //! in order by when it is due, and the changes the panel makes to a task.
+//! The calendar's views place them too (see `place`).
 //!
 //! A change touches only the properties it is about. What else the task
 //! carries (Google's position, an alarm, another app's own lines) goes back
@@ -15,8 +16,11 @@ use super::recur;
 use super::time::{local_day, local_unix, local_wall, utc_now_value, Stamp, Zones};
 use super::tree::Node;
 
+mod place;
 #[cfg(test)]
 mod tests;
+
+pub(crate) use place::{late, occ, reschedule, Due};
 
 /// Which task, in which list.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

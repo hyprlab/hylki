@@ -90,7 +90,9 @@ impl CalendarPage {
             _ => now - i64::from(TICK),
         };
         self.reminded_to = Some(now);
-        let occs = self.occurrences(now - 3600, now + AHEAD);
+        let mut occs = self.occurrences(now - 3600, now + AHEAD);
+        // A task's alarm is the task list's to give, shown in the views or not.
+        occs.retain(|o| !o.comp.task);
         for o in occs {
             for &before in &o.comp.alarms {
                 let at = o.start - before;

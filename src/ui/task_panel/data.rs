@@ -326,10 +326,23 @@ impl TaskPanel {
             };
             self.say(&text, sender);
         }
+        self.publish(sender);
         let s = sender.input_sender().clone();
         glib::timeout_add_local_once(StdDuration::from_millis(super::LINGER_MS), move || {
             let _ = s.send(TaskInput::Redraw);
         });
+    }
+
+    /// Move a task to another day or time, dragged there in the calendar.
+    pub(super) fn reschedule(&mut self, key: &TaskKey, to: tasks::Due, sender: &ComponentSender<Self>) {
+        let (Some(comp), Some(loaded)) = (self.comp(key), self.loaded.get_mut(&key.list)) else {
+            return;
+        };
+        let node = tasks::reschedule(&comp, to, &mut loaded.zones);
+        self.write(vec![(key.list.clone(), vec![Change::Replace(node)])]);
+        self.undo = vec![(key.clone(), comp)];
+        self.say(&i18n("Task moved"), sender);
+        self.redraw(sender);
     }
 
     fn next_due(&mut self, key: &TaskKey) -> Option<NaiveDate> {

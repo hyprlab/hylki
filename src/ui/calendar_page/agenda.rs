@@ -28,6 +28,9 @@ pub(crate) struct Agenda {
 /// Opens the calendar on a day.
 pub(crate) type OpenDay = Rc<dyn Fn(NaiveDate)>;
 
+/// The width of an event's dot, and of a task's check in its place.
+const SWATCH: i32 = 13;
+
 /// Search rows added at a time: a search that finds thousands keeps the
 /// window answering while the rest come in.
 const BATCH: usize = 150;
@@ -215,20 +218,29 @@ pub(crate) fn event_row(
     let color = c.color(o);
     let standing = c.standing(o);
     let past = c.past(o);
+    let task = c.task(o).copied();
     drop(c);
     let color = if past { color.with_alpha(0.5) } else { color };
     let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     hbox.add_css_class("calendar-agenda-event");
-    let swatch = gtk::DrawingArea::new();
-    swatch.set_content_width(10);
-    swatch.set_content_height(10);
-    swatch.set_valign(gtk::Align::Center);
-    swatch.set_draw_func(move |_, cr, w, h| {
-        super::paint::dot(cr, f64::from(w) / 2.0, f64::from(h) / 2.0, 5.0, color);
-    });
-    hbox.append(&swatch);
+    match task {
+        Some(t) => hbox.append(&task_check(ctx, o, &t)),
+        None => {
+            let swatch = gtk::DrawingArea::new();
+            swatch.set_content_width(SWATCH);
+            swatch.set_content_height(SWATCH);
+            swatch.set_valign(gtk::Align::Center);
+            swatch.set_draw_func(move |_, cr, w, h| {
+                super::paint::dot(cr, f64::from(w) / 2.0, f64::from(h) / 2.0, 5.0, color);
+            });
+            hbox.append(&swatch);
+        }
+    }
     // Narrow, the start alone; the whole span is in the tooltip.
-    let full = time_text(o, on);
+    let full = match task {
+        Some(t) => task_time(o, &t),
+        None => time_text(o, on),
+    };
     let shown = if compact && !o.all_day && o.end > o.start && o.first_day == o.last_day {
         crate::datefmt::time(o.start)
     } else {
@@ -321,6 +333,51 @@ pub(crate) fn event_row(
     crate::ui::context_menu::hold_for_menu(&row, &menu);
     row.add_controller(menu);
     row
+}
+
+/// A task's check in a list (#783): drawn as the views draw it, in the
+/// place of an event's dot, so the times and titles stay in line.
+fn task_check(ctx: &Shared, o: &Occ, t: &super::ctx::TaskMark) -> gtk::DrawingArea {
+    let area = gtk::DrawingArea::new();
+    area.set_content_width(SWATCH);
+    area.set_content_height(SWATCH);
+    area.set_valign(gtk::Align::Center);
+    let (mark, color) = (*t, if t.late { super::paint::NOW } else { t.color });
+    area.set_draw_func(move |_, cr, w, h| {
+        let r = f64::from(w.min(h)) / 2.0 - 1.0;
+        super::paint::check(cr, f64::from(w) / 2.0, f64::from(h) / 2.0, r, color, mark.done);
+    });
+    if !t.writable {
+        return area;
+    }
+    area.set_tooltip_text(Some(&if t.done {
+        i18n("Mark as Not Completed")
+    } else {
+        i18n("Mark as Completed")
+    }));
+    area.set_cursor_from_name(Some("pointer"));
+    let click = gtk::GestureClick::new();
+    click.set_button(1);
+    // Ahead of the row's own click, which would select the task instead.
+    click.connect_pressed(|g, _, _, _| {
+        g.set_state(gtk::EventSequenceState::Claimed);
+    });
+    let (key, ctx) = (o.key.clone(), ctx.clone());
+    click.connect_released(move |_, _, _, _| ctx.borrow().emit(Act::Tick(key.clone())));
+    area.add_controller(click);
+    area
+}
+
+/// When a task is due, in a list under its day: overdue, at a time, or on
+/// the day.
+fn task_time(o: &Occ, t: &super::ctx::TaskMark) -> String {
+    if t.late {
+        i18n("Overdue")
+    } else if o.all_day {
+        i18n("Due")
+    } else {
+        crate::datefmt::time(o.start)
+    }
 }
 
 /// "All day", "9:30 – 10:00", or for one day of a longer event, where it

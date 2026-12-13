@@ -338,3 +338,30 @@ pub(super) fn event_box(
         let _ = cr.restore();
     }
 }
+
+/// A task's check (#783): a ring, filled and ticked once the task is done.
+pub(super) fn check(cr: &cairo::Context, cx: f64, cy: f64, r: f64, color: Rgba, done: bool) {
+    let _ = cr.save();
+    cr.new_sub_path();
+    cr.arc(cx, cy, r, 0.0, 2.0 * std::f64::consts::PI);
+    color.set(cr);
+    if done {
+        let _ = cr.fill();
+        let tick = if color.luminance() > 0.62 { BLACK } else { WHITE };
+        tick.with_alpha(color.a).set(cr);
+        cr.set_line_width(1.6);
+        cr.set_line_cap(cairo::LineCap::Round);
+        cr.set_line_join(cairo::LineJoin::Round);
+        cr.move_to(cx - r * 0.45, cy + r * 0.02);
+        cr.line_to(cx - r * 0.1, cy + r * 0.38);
+        cr.line_to(cx + r * 0.48, cy - r * 0.34);
+        let _ = cr.stroke();
+    } else {
+        cr.set_line_width(1.5);
+        let _ = cr.stroke();
+    }
+    let _ = cr.restore();
+}
+
+/// The radius of a task's check.
+pub(super) const CHECK_R: f64 = 5.5;

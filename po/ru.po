@@ -4414,6 +4414,17 @@ msgid "Repeats"
 msgstr "Повторяется"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Кэш почты не преобразован"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Отметить как прочитанное"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Ищем адресные книги…"
 
@@ -4934,6 +4945,33 @@ msgstr "Обновить"
 msgid "Delete Calendar…"
 msgstr "Удалить папку…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "С {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Дата: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Сегодня"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "завтра"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Срок исполнения"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Новая задача"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -5002,6 +5040,27 @@ msgid_plural "{n} minutes"
 msgstr[0] "{n} минут назад"
 msgstr[1] "{n} минут назад"
 msgstr[2] "{n} минут назад"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Новая задача"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Календарь"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Показать цитируемый текст"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -9058,6 +9117,10 @@ msgid "Task completed"
 msgstr "Список задач"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Список задач"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Список задач"
 
@@ -9076,27 +9139,12 @@ msgstr[0] "Календарь"
 msgstr[1] "Календарь"
 msgstr[2] "Календарь"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Эта папка"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Срок исполнения"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Кэш почты не преобразован"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Отметить как прочитанное"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9124,17 +9172,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Новая задача"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Сегодня"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "завтра"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

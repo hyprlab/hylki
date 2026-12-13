@@ -4532,6 +4532,17 @@ msgid "Repeats"
 msgstr "Ismétlődik"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Megjelölés olvasatlanként"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Megjelölés olvasottként"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Kulcs keresése ehhez: {addr}…"
 
@@ -5036,6 +5047,31 @@ msgstr "Frissítés"
 msgid "Delete Calendar…"
 msgstr "Mappa törlése…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "lejár: {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "lejár: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Hozzáadás a névjegyekhez"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+msgid "No Due Date"
+msgstr ""
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Nincs új címke"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -5102,6 +5138,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} órája"
 msgstr[1] "{n} órája"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Nincs új címke"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Hozzáadás a naptárhoz"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Távoli tartalom megjelenítése"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -9262,6 +9319,10 @@ msgid "Task completed"
 msgstr "Ez a lista"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Ez a lista"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Ez a lista"
 
@@ -9279,26 +9340,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Hozzáadás a naptárhoz"
 msgstr[1] "Hozzáadás a naptárhoz"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Ez a mappa"
 
-msgid "No Due Date"
-msgstr ""
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Megjelölés olvasatlanként"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Megjelölés olvasottként"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9326,16 +9373,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Nincs új címke"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Hozzáadás a névjegyekhez"
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

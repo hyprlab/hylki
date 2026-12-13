@@ -4299,6 +4299,17 @@ msgstr "Demain"
 msgid "Repeats"
 msgstr "Se répète"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Cache de messages non converti"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Marquer comme lu"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "Chargement de la liste des agendas"
 
@@ -4730,6 +4741,33 @@ msgstr "Actualiser"
 msgid "Delete Calendar…"
 msgstr "Supprimer l’agenda…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Depuis le {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Date : {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Aujourd’hui"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "Demain"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Date d’échéance"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Nouvelle tâche"
+
 msgid "Go to today (T)"
 msgstr "Aller à aujourd’hui (T)"
 
@@ -4787,6 +4825,28 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minute"
 msgstr[1] "{n} minutes"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Nouvelle tâche"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Afficher ses agendas"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Afficher le texte mis en forme"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8728,6 +8788,10 @@ msgid "Task completed"
 msgstr "Liste de tâches"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Liste de tâches"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Liste de tâches"
 
@@ -8745,27 +8809,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Agendas : {n} masqué"
 msgstr[1] "Agendas : {n} masqués"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Semaine"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Date d’échéance"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Cache de messages non converti"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Marquer comme lu"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8793,17 +8842,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Nouvelle tâche"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Aujourd’hui"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "Demain"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

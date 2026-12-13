@@ -105,6 +105,39 @@ pub(crate) struct Hooks {
     pub(crate) hidden: Box<dyn Fn(Vec<String>)>,
 }
 
+/// Tasks in the views (#783): whether they show, and which.
+fn tasks_group(prefs: &CalendarPrefs, update: &Rc<impl Fn(&dyn Fn(&mut CalendarPrefs)) + 'static>) -> adw::PreferencesGroup {
+    let group = adw::PreferencesGroup::new();
+    group.set_title(&i18n("Tasks"));
+    let switch = |title: String, on: bool, set: fn(&mut CalendarPrefs, bool)| {
+        let row = adw::SwitchRow::new();
+        row.set_title(&title);
+        row.set_active(on);
+        let u = update.clone();
+        row.connect_active_notify(move |r| {
+            let on = r.is_active();
+            u(&|p| set(p, on));
+        });
+        group.add(&row);
+        row
+    };
+    let shown = switch(i18n("Show tasks in the calendar"), prefs.calendar_tasks, |p, on| p.calendar_tasks = on);
+    shown.set_subtitle(&i18n("Each task with a due date, on its day beside the events."));
+    let done = switch(i18n("Show completed tasks"), prefs.calendar_done_tasks, |p, on| p.calendar_done_tasks = on);
+    let late = switch(i18n("Show overdue tasks on today"), prefs.overdue_today, |p, on| p.overdue_today = on);
+    // Greyed out, a row says why, as Settings → Sidebar's do.
+    let sync = move |on: bool| {
+        let tip = (!on).then(|| i18n("Disabled when tasks are not shown in the calendar"));
+        for row in [&done, &late] {
+            row.set_sensitive(on);
+            row.set_tooltip_text(tip.as_deref());
+        }
+    };
+    sync(prefs.calendar_tasks);
+    shown.connect_active_notify(move |r| sync(r.is_active()));
+    group
+}
+
 /// The page, its accounts' handle and the calendar's switch (Settings →
 /// Sidebar → Footer shows it too). `on` is whether the calendar is
 /// switched on.
@@ -173,6 +206,9 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     });
     look.add(&past);
     page.add(&look);
+
+    let tasks = tasks_group(&prefs, &update);
+    page.add(&tasks);
 
     let panel = adw::PreferencesGroup::new();
     panel.set_title(&i18n("Day Panel"));
@@ -359,7 +395,7 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     other.add(&reminders);
     page.add(&other);
     // The rest only matters with the calendar on.
-    let groups = [servers, suggested, look, panel, week, day, new, other];
+    let groups = [servers, suggested, look, tasks, panel, week, day, new, other];
     for g in &groups {
         g.set_sensitive(on);
     }

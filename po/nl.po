@@ -4357,6 +4357,17 @@ msgid "Repeats"
 msgstr "Herhalingen"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "E-mailcache niet geconverteerd"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Markeren als gelezen"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Adresboeken zoeken…"
 
@@ -4862,6 +4873,33 @@ msgstr "Vernieuwen"
 msgid "Delete Calendar…"
 msgstr "Map verwijderen…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Sinds {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Datum: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Vandaag"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "morgen"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Vervaldatum"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Nieuwe taak"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4928,6 +4966,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minuten geleden"
 msgstr[1] "{n} minuten geleden"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Nieuwe taak"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Kalender"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Geciteerde tekst tonen"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8940,6 +8999,10 @@ msgid "Task completed"
 msgstr "Takenlijst"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Takenlijst"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Takenlijst"
 
@@ -8957,27 +9020,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Kalender"
 msgstr[1] "Kalender"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Deze map"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Vervaldatum"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "E-mailcache niet geconverteerd"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Markeren als gelezen"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9004,17 +9052,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Nieuwe taak"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Vandaag"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "morgen"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"

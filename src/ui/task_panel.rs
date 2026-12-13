@@ -4,7 +4,8 @@
 //! when they are due; a tick completes one, a click opens it.
 //!
 //! The panel does its own reading and writing, off the UI thread (see
-//! `data`), and hands the app only the errors for the status bar.
+//! `data`). It hands the app the errors for the status bar, and the tasks
+//! the calendar's views show with what they ask done to them (see `feed`).
 
 use std::collections::{HashMap, HashSet};
 
@@ -21,8 +22,11 @@ use crate::ui::calendar_item::{Editing, Start};
 use crate::ui::context_menu::{show_context_menu, MenuEntry};
 
 mod data;
+mod feed;
 mod lists;
 mod rows;
+
+pub(crate) use feed::Feed;
 
 use rows::RowSpec;
 
@@ -40,6 +44,8 @@ const DONE_SHOWN: usize = 100;
 pub(crate) enum TaskInput {
     /// The panel came on screen.
     Shown(AccountNames),
+    /// The calendar's views show the tasks, or stopped (#783).
+    Feed(bool, AccountNames),
     /// Read the lists again (a task made elsewhere in the app, say).
     Reload,
     /// The Refresh button: ask the servers too, for new lists as well.
@@ -75,6 +81,10 @@ pub(crate) enum TaskInput {
     Open(TaskKey),
     Menu(TaskKey, gtk::Widget, f64, f64),
     Due(TaskKey, Option<NaiveDate>),
+    /// Dragged to another day or time in the calendar.
+    MoveTo(TaskKey, tasks::Due),
+    /// The dialog for a new task, due on the day given.
+    NewOn(Option<NaiveDate>),
     Delete(TaskKey),
     DeleteAll(TaskKey),
     /// The dialog was confirmed, for a task or a new one, with the list
@@ -97,6 +107,11 @@ pub(crate) enum Cmd {
 #[derive(Debug)]
 pub(crate) enum TaskOutput {
     Error(String),
+    /// The tasks, for the calendar's views.
+    Feed(std::sync::Arc<Feed>),
+    /// What was done, said where the panel isn't on screen to say it: with
+    /// `undo`, the toast's Undo sends `TaskInput::Undo`.
+    Toast { text: String, undo: bool },
 }
 
 struct Parts {
@@ -148,6 +163,9 @@ pub(crate) struct TaskPanel {
     toast: Option<adw::Toast>,
     listed_at: Option<std::time::Instant>,
     ticks: u32,
+    /// The calendar's views show the tasks, so they are read and handed on
+    /// whether or not the panel is on screen.
+    feed: bool,
 }
 
 impl Component for TaskPanel {
@@ -191,6 +209,7 @@ impl Component for TaskPanel {
             toast: None,
             listed_at: None,
             ticks: 0,
+            feed: false,
         };
         // Only while the panel is on screen: hidden, it catches up when it
         // comes back.
@@ -221,6 +240,7 @@ impl Component for TaskPanel {
     fn update(&mut self, msg: TaskInput, sender: ComponentSender<Self>, root: &gtk::Box) {
         match msg {
             TaskInput::Shown(names) => self.on_shown(names, &sender),
+            TaskInput::Feed(on, names) => self.set_feed(on, names, &sender),
             TaskInput::Reload => {
                 // Not asked for yet: the first showing reads everything.
                 if self.listed_at.is_some() {
@@ -300,6 +320,8 @@ impl Component for TaskPanel {
                     self.save(&key, &c.summary.clone(), &c.description.clone(), due, &sender);
                 }
             }
+            TaskInput::MoveTo(key, to) => self.reschedule(&key, to, &sender),
+            TaskInput::NewOn(day) => self.open_new_on(day, root, &sender),
             TaskInput::Delete(key) => self.ask_delete(&key, root, &sender),
             TaskInput::DeleteAll(key) => self.delete(&key, &sender),
             TaskInput::Saved(key, item, list) => self.on_saved(key, item, list, &sender),
@@ -546,6 +568,7 @@ impl TaskPanel {
             rows::fill(&self.parts.list, &self.parts.scroller, &self.drawn, &specs, sender.input_sender());
             self.drawn = specs;
         }
+        self.publish(sender);
     }
 
     fn menu(&self, key: &TaskKey, w: &gtk::Widget, x: f64, y: f64, sender: &ComponentSender<Self>) {
@@ -578,8 +601,12 @@ impl TaskPanel {
             item(i18n("Delete"), Box::new(move || TaskInput::Delete(k2.clone()))).icon("user-trash-symbolic")
         ]);
         // On the stack, not the row: a list read again meanwhile replaces
-        // its rows.
+        // its rows. Asked from the calendar, on what was right-clicked there.
         let stack = &self.parts.stack;
+        if !stack.is_mapped() {
+            show_context_menu(w, x, y, sections);
+            return;
+        }
         let at = w.compute_point(stack, &gtk::graphene::Point::new(x as f32, y as f32));
         let (x, y) = at.map_or((x, y), |p| (f64::from(p.x()), f64::from(p.y())));
         show_context_menu(stack, x, y, sections);
@@ -597,12 +624,19 @@ impl TaskPanel {
     }
 
     fn open_new(&self, root: &gtk::Box, sender: &ComponentSender<Self>) {
+        self.open_new_on(None, root, sender);
+    }
+
+    fn open_new_on(&self, due: Option<NaiveDate>, root: &gtk::Box, sender: &ComponentSender<Self>) {
         let start = Start {
             kind: ItemKind::Task,
             // What was begun in the entry goes on in the dialog.
             summary: self.parts.entry.text().to_string(),
             notes: String::new(),
-            found: Found::default(),
+            found: Found {
+                date: due,
+                ..Found::default()
+            },
             last_source: self.add_to().map(|l| l.uid.clone()).unwrap_or_default(),
             last_alarms: Vec::new(),
             editing: None,
@@ -719,6 +753,14 @@ impl TaskPanel {
     fn say(&mut self, text: &str, sender: &ComponentSender<Self>) {
         if let Some(t) = self.toast.take() {
             t.dismiss();
+        }
+        if !self.parts.toasts.is_mapped() {
+            let undo = !self.undo.is_empty();
+            let _ = sender.output(TaskOutput::Toast {
+                text: text.to_string(),
+                undo,
+            });
+            return;
         }
         let t = adw::Toast::new(text);
         t.set_timeout(6);

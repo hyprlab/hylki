@@ -225,6 +225,11 @@ fn seed() -> Demo {
             todo("t5", "Renew the passport", due(today + Duration::days(20))),
             todo("t6", "Read the design doc", "STATUS:NEEDS-ACTION\n".into()),
             todo(
+                "t8",
+                "Call the dentist",
+                format!("DUE:{}T150000\nSTATUS:NEEDS-ACTION\n", f(today + Duration::days(1))),
+            ),
+            todo(
                 "t7",
                 "Reply to Grace",
                 format!("STATUS:COMPLETED\nCOMPLETED:{}T090000Z\n", f(today - Duration::days(1))),
