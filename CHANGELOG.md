@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Outlook and Microsoft 365 accounts signed in through Hylki sync again
+  right after a suspend** (#790, reported by CDrummond). Hylki remembered
+  each access token's expiry on a clock that stops while the machine
+  sleeps, so after waking it kept sending a token that had run out, and
+  Graph answered "401: AuthenticationException" for up to an hour. The
+  expiry now follows the wall clock, and a token Graph turns down is
+  dropped so the next sync asks Microsoft for a new one.
+
 - **Greyed-out sidebar settings say why.** In Settings → Sidebar, a setting
   the layout in use has no use for shows "Disabled when classic layout is
   enabled" or "Disabled when standard layout is enabled" under the pointer:
