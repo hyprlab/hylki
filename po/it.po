@@ -8577,6 +8577,13 @@ msgstr "Mostra messaggio"
 msgid "Refresh button position"
 msgstr "Posizione dell'editor di risposta"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Mostrare i caratteri e i colori del mittente"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "All'avvio si apre su"
 
@@ -11144,9 +11151,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "\"{name}\" verrà rimosso dal messaggio sul server. Il resto del messaggio "
 #~ "rimarrà. Questa azione non può essere annullata."
-
-#~ msgid "Show Sender's Fonts and Colors"
-#~ msgstr "Mostrare i caratteri e i colori del mittente"
 
 #~ msgid ""
 #~ "A group in this address book is kept on its people's cards, so it needs "

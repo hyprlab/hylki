@@ -32,6 +32,7 @@ mod messages;
 mod open_state;
 mod picks;
 mod rail;
+mod rail_lists;
 mod rebuild;
 mod refresh;
 mod selection;
@@ -86,6 +87,20 @@ pub(crate) struct Sidebar {
     /// Whether the account rail has Refresh at its foot, above Settings,
     /// rather than at the top (#780).
     refresh_bottom: bool,
+    /// Whether a long press on a strip item lists its folders under it
+    /// (Settings → Sidebar), as the classic rail does; see `rail_lists`.
+    rail_hold_lists: bool,
+    /// The strip items whose folders are listed under them, for the
+    /// session.
+    rail_lists_open: HashSet<RailScope>,
+    /// The accounts whose custom folders under their strip item show as
+    /// they do not in the sidebar (`custom_expanded`).
+    rail_custom_flip: HashSet<u32>,
+    /// Those lists' rows, as last built, and the counts on them.
+    rail_list_rows: Vec<(rail_lists::RailListItem, gtk::ListBoxRow)>,
+    rail_list_badges: Vec<((u32, u32), gtk::Label)>,
+    /// The Folders row's count of the folders it hides, and which.
+    rail_list_heading_badges: Vec<(gtk::Label, Vec<(u32, u32)>)>,
     /// Whether the header's height is being followed (see `place_strip`).
     header_watched: bool,
     /// Icon rail: the sections that fold up by themselves when the sidebar
@@ -455,6 +470,12 @@ impl Component for Sidebar {
             trash_junk_unread: false,
             compose_button: true,
             refresh_bottom: false,
+            rail_hold_lists: false,
+            rail_lists_open: HashSet::new(),
+            rail_custom_flip: HashSet::new(),
+            rail_list_rows: Vec::new(),
+            rail_list_badges: Vec::new(),
+            rail_list_heading_badges: Vec::new(),
             header_watched: false,
             rail_fold: crate::config::RailFold::default(),
             revealers: HashMap::new(),
@@ -628,6 +649,9 @@ impl Sidebar {
             SidebarInput::ContactsFooterClicked => self.on_contacts_footer_clicked(sender),
             SidebarInput::AllContacts => self.on_contacts_row_clicked(sender),
             SidebarInput::RailPick(scope) => self.on_rail_pick(scope, widgets, sender),
+            SidebarInput::ToggleRailList(scope) => self.on_toggle_rail_list(scope, widgets, &sender),
+            SidebarInput::RailListPick(sel) => self.on_rail_list_pick(sel, widgets, &sender),
+            SidebarInput::ToggleRailCustom(id) => self.on_toggle_rail_custom(id, widgets, &sender),
             SidebarInput::DropStart => self.on_drop_start(&sender),
             SidebarInput::Reannounce => self.on_reannounce(sender),
             SidebarInput::MirrorSelection(sel) => self.on_mirror_selection(sel),
@@ -743,6 +767,9 @@ impl Sidebar {
         // the message list, so Ctrl+A and the single keys reach it (#797).
         if !follow && self.selected != was && self.selected.lists_mail() && picks::pointer_pick() {
             let _ = after.output(SidebarOutput::PointerPicked);
+        }
+        if self.selected != was {
+            self.mark_rail_lists();
         }
         self.follow_contacts_view(&was, widgets, &after);
         self.follow_panel_views(&was, widgets, &after);

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **New: folders under the collapsed account rail's circles.** **Settings →
+  Sidebar → Show folders on long press in rail**, off by default,
+  brings back what a long press did in the collapsed classic sidebar: held, an account's
+  circle lists its folders under it, the account's own folders behind a
+  Folders row, and the Inboxes button lists each inbox. Another long press
+  folds the list. On a touch screen a hold opens the list in place of the
+  account's menu. Only in the collapsed strip. Stored as `rail_hold_lists`
+  in `privacy.toml`.
+
 - **New: the calendars on this computer can be left out** (#800, requested
   by andreamoro). Settings → Accounts → Calendars lists **On This
   Computer** first, with the Personal calendar and task list that

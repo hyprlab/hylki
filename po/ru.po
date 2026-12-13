@@ -8696,6 +8696,13 @@ msgstr "Показать сообщение"
 msgid "Refresh button position"
 msgstr "Позиция редактора ответа"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Показывать логотипы отправителей"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Открывать при запуске"
 

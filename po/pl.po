@@ -9022,6 +9022,13 @@ msgstr "Wyświetl w wiadomości"
 msgid "Refresh button position"
 msgstr "Edytor odpowiedzi"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Logo nadawców"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Widok po uruchomieniu"
 

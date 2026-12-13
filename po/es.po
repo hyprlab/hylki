@@ -8358,6 +8358,13 @@ msgstr "Mostrar el botón de mensaje nuevo"
 msgid "Refresh button position"
 msgstr "Posición del editor de respuestas"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Mostrar logotipos de remitentes"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Abrir al iniciar"
 

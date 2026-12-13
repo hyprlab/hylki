@@ -8717,6 +8717,13 @@ msgstr "Mostra al missatge"
 msgid "Refresh button position"
 msgstr "Posició de l'editor de respostes"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Mostra els logotips dels remitents"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Obre en iniciar"
 

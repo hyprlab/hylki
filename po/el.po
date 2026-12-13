@@ -8704,6 +8704,13 @@ msgstr "Εμφάνιση στο μήνυμα"
 msgid "Refresh button position"
 msgstr "Θέση επεξεργαστή απάντησης"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Εμφάνιση λογοτύπων αποστολέων"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Άνοιγμα κατά την εκκίνηση"
 

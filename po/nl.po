@@ -8582,6 +8582,13 @@ msgstr "Toon bericht"
 msgid "Refresh button position"
 msgstr "Positie van antwoordredacteur"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Toon afzenderlogo's"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Openen bij opstarten"
 

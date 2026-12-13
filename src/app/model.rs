@@ -445,6 +445,9 @@ pub(crate) struct AppModel {
     /// Preference: the account rail has Refresh at its foot, not the
     /// sidebar's header (#780).
     pub(super) refresh_bottom: bool,
+    /// Preference: a long press on an account rail item lists its folders
+    /// under it, as the classic rail does.
+    pub(super) rail_hold_lists: bool,
     /// Main menu → Layout → New Message Button, its state the preference.
     pub(super) compose_button_action: gtk::gio::SimpleAction,
     /// Each folder's unread count when last looked at, keyed as in

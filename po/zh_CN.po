@@ -7841,6 +7841,13 @@ msgstr "显示“新邮件”按钮"
 msgid "Refresh button position"
 msgstr "回复编辑器位置"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "显示发件人徽标"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "启动时打开"
 

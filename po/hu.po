@@ -8895,6 +8895,13 @@ msgstr "Megjelenítés az üzenetben"
 msgid "Refresh button position"
 msgstr "Válasz szerkesztő"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Feladói logók megjelenítése"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Automatikus indítás rendszerindításkor"
 

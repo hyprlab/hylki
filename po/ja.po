@@ -8107,6 +8107,13 @@ msgstr "「新規メッセージ」ボタンを表示する"
 msgid "Refresh button position"
 msgstr "更新ボタンの位置"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "差出人のロゴを表示する"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "起動時に開く"
 

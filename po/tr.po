@@ -8569,6 +8569,13 @@ msgstr "İletiyi Göster"
 msgid "Refresh button position"
 msgstr "Yanıt düzenleyici konumu"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Gönderen logolarını göster"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Başlangıçta aç"
 

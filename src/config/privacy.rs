@@ -443,6 +443,11 @@ pub(crate) struct PrivacyFile {
     /// top either way.
     #[serde(default)]
     pub(crate) refresh_bottom: bool,
+    /// A long press on an account rail item lists its folders (or, on the
+    /// unified button, each inbox) under it in the strip, as the classic
+    /// icon rail does. Off by default.
+    #[serde(default)]
+    pub(crate) rail_hold_lists: bool,
     /// Icon rail: the sections folded up by themselves when the sidebar
     /// collapses, one switch each.
     #[serde(default)]
@@ -924,6 +929,7 @@ impl Default for PrivacyFile {
             trash_junk_unread: false,
             compose_button: true,
             refresh_bottom: false,
+            rail_hold_lists: false,
             rail_fold: RailFold::default(),
             app_theme: AppTheme::default(),
             text_scale: default_text_scale(),

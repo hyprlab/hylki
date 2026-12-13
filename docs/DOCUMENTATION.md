@@ -300,6 +300,17 @@ button position** set to **Bottom of the sidebar** puts Refresh in the strip
 above the gear instead, folded or not, and the circles move up into its
 place; the classic layout keeps it at the top, and the setting is greyed out there. Focus Mode keeps the strip and
 folds the sidebar down to it while it is on.
+**Settings → Sidebar → Show folders on long press in rail**, off by
+default, makes the collapsed strip work as the classic icon rail does: a long press on an
+account's circle lists its folders under it, and a long press on the
+Inboxes button at the top lists each inbox of the accounts in All Inboxes.
+Another long press folds the list. The account's own folders sit behind a
+Folders row (Labels on Gmail), open or folded as in the sidebar, and a click
+on that row shows or hides them. A click on a folder or an inbox in the list
+opens it. On a touch screen, holding a circle opens its list rather than
+the account's menu, which a right click still opens. The lists are only in
+the collapsed strip, fold again when Hylki restarts, and the setting is
+greyed out in the classic layout.
 **Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
 Sidebar → Show accounts**) leaves the strip with the unified views alone, as
 it leaves the sidebar with the unified section; it is greyed out, the

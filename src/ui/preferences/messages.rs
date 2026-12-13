@@ -195,6 +195,7 @@ pub(crate) struct PrefInit {
     pub(crate) trash_junk_unread: bool,
     pub(crate) compose_button: bool,
     pub(crate) refresh_bottom: bool,
+    pub(crate) rail_hold_lists: bool,
     pub(crate) rail_fold: crate::config::RailFold,
     /// The reader header's buttons, per side and in order.
     pub(crate) reader_toolbar: ReaderToolbar,
@@ -621,6 +622,8 @@ pub(crate) enum PrefOutput {
     SetRailDots(bool),
     /// Refresh at the foot of the account rail (#780).
     SetRefreshBottom(bool),
+    /// A long press on an account rail item lists its folders.
+    SetRailHoldLists(bool),
     SetSeenCounts(bool),
     SetMessageTotals(bool),
     SetTrashJunkUnread(bool),

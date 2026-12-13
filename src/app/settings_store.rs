@@ -158,6 +158,7 @@ impl AppModel {
             trash_junk_unread: self.trash_junk_unread,
             compose_button: self.compose_button,
             refresh_bottom: self.refresh_bottom,
+            rail_hold_lists: self.rail_hold_lists,
             rail_fold: self.rail_fold,
             app_theme: self.app_theme,
             text_scale: self.text_scale,

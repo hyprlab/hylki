@@ -485,6 +485,7 @@ impl AppModel {
             | PrefOutput::SetComposeButton(..)
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRefreshBottom(..)
+            | PrefOutput::SetRailHoldLists(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
             | PrefOutput::SetUnifiedEnabled(..)

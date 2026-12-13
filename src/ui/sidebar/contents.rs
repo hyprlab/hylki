@@ -28,6 +28,7 @@ impl Sidebar {
             trash_junk_unread,
             compose_button,
             refresh_bottom,
+            rail_hold_lists,
             rail_fold,
             unified_unread,
             unified_folders,
@@ -73,6 +74,7 @@ impl Sidebar {
         self.trash_junk_unread = trash_junk_unread;
         self.compose_button = compose_button;
         self.refresh_bottom = refresh_bottom;
+        self.rail_hold_lists = rail_hold_lists;
         // "Fold up expanded items" is a view of the rail, not a
         // change to what is saved: the rebuild below draws the
         // ticked items folded while the sidebar is collapsed and

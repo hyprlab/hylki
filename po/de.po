@@ -8430,6 +8430,13 @@ msgstr "Schaltfläche »Neue Nachricht« anzeigen"
 msgid "Refresh button position"
 msgstr "Position der Schaltfläche »Aktualisieren«"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Absender-Logos anzeigen"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Beim Start öffnen"
 

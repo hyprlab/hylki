@@ -14,6 +14,7 @@ pub(in crate::ui::preferences) struct SidebarPage {
     pub(in crate::ui::preferences) show_accounts_row: adw::SwitchRow,
     pub(in crate::ui::preferences) compose_button_row: adw::SwitchRow,
     pub(in crate::ui::preferences) refresh_place_row: adw::ComboRow,
+    pub(in crate::ui::preferences) rail_hold_lists_row: adw::SwitchRow,
     pub(in crate::ui::preferences) account_rail_row: adw::SwitchRow,
     /// Its placements are the old layout's: greyed, and saying so, while
     /// the account rail is on.
@@ -114,6 +115,17 @@ impl SidebarPage {
                         set_title: &i18n("Refresh button position"),
                         connect_selected_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetRefreshBottom(row.selected() == 1));
+                        },
+                    },
+
+                    #[name = "rail_hold_lists_row"]
+                    adw::SwitchRow {
+                        // The classic icon rail does this already.
+                        set_sensitive: model.account_rail,
+                        set_title: &i18n("Show folders on long press in rail"),
+                        set_subtitle: &i18n("Disabled when sidebar is expanded"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetRailHoldLists(row.is_active()));
                         },
                     },
 
@@ -509,6 +521,7 @@ impl SidebarPage {
             show_accounts_row,
             compose_button_row,
             refresh_place_row,
+            rail_hold_lists_row,
             account_rail_row,
             folder_sort_row,
             chevron_side_row,
@@ -568,6 +581,7 @@ impl SidebarPage {
         self.compose_button_row.set_active(model.compose_button);
         self.account_rail_row.set_active(!model.account_rail);
         self.refresh_place_row.set_sensitive(model.account_rail);
+        self.rail_hold_lists_row.set_sensitive(model.account_rail);
         self.account_click_row.set_sensitive(!model.account_rail);
         self.icon_rail_group.set_sensitive(!model.account_rail);
         // The unified section's switch: off, or with one account, it greys
