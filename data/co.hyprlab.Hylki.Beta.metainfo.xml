@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0-beta.3" date="2026-12-13" type="development">
+      <description>
+        <p>Task lists can be shown and hidden from the task panel, and the day and task panels float over the panes when the window has no room for them. Task dates stay on the day picked. Also every fix in 2.1.2, among them a failed send's reason that stays until it is read.</p>
+      </description>
+    </release>
     <release version="2.2.0-beta.2" date="2026-12-12" type="development">
       <description>
         <p>Clicking a key in Settings → Encryption shows its details, and the composer's key list says which key is which. The day panel is named Coming Up when the hours are hidden. Microsoft accounts ask for a new sign-in only when Microsoft refuses the saved one. The Flatpak opens encrypted mail when no gpg-agent is running.</p>

@@ -2,6 +2,51 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.2.0-beta.3
+
+### New features:
+
+- Task lists shown and hidden from the task panel's header - (#783)
+
+### Fixes:
+
+- the day and task panels pushing the window's controls past its edge - (#783)
+- task dates moved by the panel's time zone - (#796)
+- previews that open with dashes going blank at every start - (#799)
+- the keyboard staying in the sidebar after a folder click - (#797)
+- a click below the messages doing nothing - (#797)
+- a click on an empty day in a short month row opening its events - (#795)
+- Settings going back to an address book's page - (#801)
+- a click on the Settings category already shown doing nothing - (#801)
+- a smart folder's page staying open after a click on another category
+- a failed send's reason going before it could be read - (#802)
+- an Outbox message not saying why it was not sent - (#802)
+
+### Translations:
+
+- Japanese by @yukionr - (#794, #798)
+
+## What's new in 2.1.2
+
+### Fixes:
+
+- v4 keys in Sequoia's stores not seen - (#759)
+- Microsoft accounts asked to sign in again when nothing had expired - (#790)
+- no passphrase prompt for encrypted mail in the Flatpak - (#792)
+- previews that open with dashes going blank at every start - (#799)
+- the keyboard staying in the sidebar after a folder click - (#797)
+- a click below the messages doing nothing - (#797)
+- a click on an empty day in a short month row opening its events - (#795)
+- Settings going back to an address book's page - (#801)
+- a click on the Settings category already shown doing nothing - (#801)
+- a smart folder's page staying open after a click on another category
+- a failed send's reason going before it could be read - (#802)
+- an Outbox message not saying why it was not sent - (#802)
+
+### Translations:
+
+- Japanese by @yukionr - (#798)
+
 ## What's new in 2.2.0-beta.2
 
 ### New features:

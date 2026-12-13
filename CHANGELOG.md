@@ -1,5 +1,128 @@
 # Changelog
 
+## 2.2.0-beta.3 — 2026-12-13
+
+Task lists can be hidden, and the day and task panels float when the
+window has no room for them. Also every fix in 2.1.2.
+
+- **New: task lists can be hidden** (#783, requested by davidgmccall). A
+  Task Lists button in the task panel's header shows and hides each list,
+  or every list of an account at once, with Show All and Show Only This
+  List. Hidden lists are left out of All Tasks, the list picker and the
+  task dialog. An account's switch in Settings → Calendar hides its task
+  lists along with its calendars, and the account's page lists a switch
+  for each. Stored as `hidden_tasks` in `calendar.toml`. The task panel is
+  no narrower than its header with every button showing.
+- **Fix: the day and task panels cut off the window's controls** (#783). In
+  a window too narrow for the panel beside the panes, the panel stayed
+  docked and pushed the window's controls and its own buttons past the
+  right edge, instead of floating over the panes. Dragging the panel wider
+  did the same. The panel now floats as soon as it does not fit, and its
+  edge stops where the window has no more room.
+- **Fix: task dates moved by the panel's time zone** (PR #796 by inryoku).
+  Moving a task's due date earlier could leave it starting after it was
+  due when the start was in another time zone, and across a change to or
+  from summer time the deadline could land on the day before or after the
+  one picked. Completing an overdue repeating task stored in UTC could
+  skip today's occurrence when the panel was ahead of UTC. The due date now
+  stays on the day picked in the panel, the start is moved to the latest
+  day that keeps its own time and zone, and the next occurrence is found
+  from the panel's midnight.
+
+- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2980
+  strings translated.
+
+## 2.1.2 — 2026-12-13
+
+A patch release with fixes from the 2.2.0 betas and since: Sequoia's v4
+keys, Microsoft sign-in prompts, passphrases in the Flatpak, previews,
+the keyboard after a sidebar click, month view clicks, Settings pages
+that came back, and the reason a send failed.
+
+- **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
+  andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
+  store and key store, and left every v4 key there to GnuPG. `sq` makes v4
+  keys unless given `--profile rfc9580`, and neither a key it makes nor a
+  certificate `sq cert import` adds reaches GnuPG, so a second key of your
+  own and other people's keys were missing. Every key in the stores that
+  GnuPG does not have is now listed and used from there: your own sign
+  and open mail encrypted to them, and other people's take encrypted mail
+  and have their signatures checked. A key GnuPG has too stays GnuPG's,
+  and the trust root and authorities `sq` keeps in the store for itself
+  are not listed.
+- **Fix: Microsoft accounts asked to sign in again when nothing had
+  expired** (#790, reported by CDrummond). An account added with Hylki's
+  own Microsoft sign-in showed "Microsoft did not accept the saved
+  sign-in" whenever a token renewal failed for any reason, a network not
+  yet up or a keyring still locked at login included. Only a refusal from
+  Microsoft asks for a new sign-in now, with Microsoft's reason (its
+  AADSTS code) in the bar and the full answer in the log; anything else
+  says the renewal is tried again at the next sync, and the bar clears
+  once one gets through. An account's renewals also take turns: mail,
+  calendar and the directory each renewed it at once at startup, and the
+  replacement refresh token kept was whichever came back last.
+- **Fix: the Flatpak could not open encrypted mail when no gpg-agent was
+  running** (#792, reported by BlauerHunger). On a desktop that starts
+  gpg-agent only when something first uses gpg, as Fedora and its
+  derivatives do, the sandbox's gpg started its own agent, which could not
+  show the passphrase prompt: messages failed with "not in your keyring"
+  and your own keys were listed among other people's. The Flatpak may now
+  use GNOME Shell's password prompt (`org.gnome.keyring.SystemPrompter`),
+  and Hylki leaves the sandbox's session bus to an agent it starts itself.
+  On other desktops, enable the host's agent with
+  `systemctl --user enable --now gpg-agent.socket`.
+- **Fix: previews that open with dashes went blank at every start** (PR
+  #799 by inryoku). A startup cleanup meant for previews an old build had
+  cached as a MIME boundary also cleared any preview beginning with two
+  dashes, such as a separator line or a signature, until the folder synced
+  again. Only a preview whose first word holds a boundary's `=_`, or which a
+  MIME header follows, is cleared now.
+- **Fix: the keyboard stayed in the sidebar after a folder click** (PR #797
+  by Peter Hagen). A click or tap on a folder, a tag or another mail view
+  in the sidebar left the keyboard on its row, so Ctrl+A and the
+  single-key shortcuts did not reach the message list. The list takes the
+  keyboard back after such a pick. Moving through the sidebar with the
+  arrow keys keeps it there.
+- **Fix: a click below the messages did nothing** (PR #797 by Peter
+  Hagen). A plain click in the empty space under the last row now clears
+  the selection, as the bulk bar's button does.
+- **Fix: a click on an empty day in a short month row opened its events**
+  (PR #795 by inryoku). In a row too short for event lines, the right half
+  of every day answered as the "N more" link, even with nothing hidden, so
+  a double click there did not make an event. Only the date and the count
+  answer clicks now, the count fits beside or below the date, and it
+  shortens to `+2` where the full text has no room. The weekday header
+  grows with the font.
+- **Fix: Settings → Accounts kept going back to an address book's page**
+  (#801, reported by andreamoro). After an address book's page was left
+  with its back button or a swipe, the next return to the accounts list
+  pushed that page back on top, from any other account's page too, and
+  only another category, such as Tags, got out of it. A page now comes
+  back on a reload only while it is still showing.
+- **Fix: a click on the Settings category already shown did nothing**
+  (#801). With an account, address book, calendar, tag, filter or smart
+  folder page open over a category, a click on that category's own row in
+  the sidebar now goes back to it, asking first about a form, as a click
+  on another category does. In the one-pane layout it opens the category
+  again.
+- **Fix: a smart folder's page stayed open after a click on another
+  category.** It did not ask about its changes and was still there on the
+  next visit to Smart Folders. It now asks first and closes, as a tag's
+  page does.
+- **Fix: a failed send's reason went before it could be read** (#802,
+  reported by frenchy82). The status bar showed why a message was not
+  sent, an attachment over the server's size limit for one, for five
+  seconds and cut to one line, after the composer had already closed. A
+  failed send now keeps the bar down with its whole text until its close
+  button is pressed. A message going out while offline still only says it
+  waits in the Outbox.
+- **Fix: an Outbox message did not say why it was not sent** (#802). The
+  reason was only at the end of the list row's one line. The message now
+  opens with it.
+
+- **Translations:** Japanese (PR #798 by inryoku), 2917 of 2925 strings
+  translated.
+
 ## 2.2.0-beta.2 — 2026-12-12
 
 - **New: key details** (#759, requested by andrzejczerniak). Clicking a key
