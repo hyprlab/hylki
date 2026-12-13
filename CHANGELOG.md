@@ -118,6 +118,9 @@
   single-key shortcuts did not reach the message list. The list takes the
   keyboard back after such a pick. Moving through the sidebar with the
   arrow keys keeps it there.
+- **Fix: a click below the messages did nothing** (PR #797 by Peter
+  Hagen). A plain click in the empty space under the last row now clears
+  the selection, as the bulk bar's button does.
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.

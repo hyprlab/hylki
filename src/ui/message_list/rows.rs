@@ -876,9 +876,10 @@ impl MessageList {
                 );
             let _ = s.send(MessageListInput::PointerPressed { extend });
         });
-        // A plain click or tap that ends on a row, not on one of its
-        // buttons. Told in an idle: the row selects on the same release,
-        // after this capture-phase handler.
+        // A plain click or tap, told in an idle: the row selects on the
+        // same release, after this capture-phase handler. On a row, not on
+        // one of its buttons, it is the tap. On the empty space below the
+        // rows it clears the selection, as the bulk bar's button does.
         let s = input.clone();
         click.connect_released(move |gesture, _, x, y| {
             let plain = gesture.current_button() == gtk::gdk::BUTTON_PRIMARY
@@ -888,7 +889,11 @@ impl MessageList {
             let Some(list) = gesture.widget() else {
                 return;
             };
-            let mut at = list.pick(x, y, gtk::PickFlags::DEFAULT);
+            let picked = list.pick(x, y, gtk::PickFlags::DEFAULT);
+            // A row, or a button in one, is a widget of its own; the empty
+            // space picks the list itself, or nothing.
+            let on_row = picked.as_ref().is_some_and(|w| *w != list);
+            let mut at = picked;
             while let Some(w) = at.filter(|w| *w != list) {
                 if w.is::<gtk::Button>() || w.is::<gtk::CheckButton>() {
                     return;
@@ -897,8 +902,13 @@ impl MessageList {
             }
             if plain {
                 let s = s.clone();
+                let tap = if on_row {
+                    MessageListInput::RowTapped
+                } else {
+                    MessageListInput::ClearSelection
+                };
                 gtk::glib::idle_add_local_once(move || {
-                    let _ = s.send(MessageListInput::RowTapped);
+                    let _ = s.send(tap);
                 });
             }
         });
