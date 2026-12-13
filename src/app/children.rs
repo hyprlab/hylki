@@ -368,6 +368,7 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
             name,
             path,
         },
+        SidebarOutput::PointerPicked => AppMsg::ReclaimListFocus,
         SidebarOutput::AccountFolded { id, folded } => AppMsg::AccountFolded { id, folded },
         SidebarOutput::ToggleCustomFolders(id) => AppMsg::ToggleCustomFolders(id),
         SidebarOutput::CollapsedChanged(collapsed) => AppMsg::SidebarCollapsed(collapsed),

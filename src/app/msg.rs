@@ -195,6 +195,9 @@ pub(crate) enum AppMsg {
         name: String,
         path: String,
     },
+    /// A sidebar pick by click or touch: the keyboard goes back to the
+    /// message list.
+    ReclaimListFocus,
 
     // ---- on_sidebar (sidebar.rs) ----
     /// An account section opened or folded in the sidebar.

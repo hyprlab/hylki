@@ -112,6 +112,12 @@
   stays on the day picked in the panel, the start is moved to the latest
   day that keeps its own time and zone, and the next occurrence is found
   from the panel's midnight.
+- **Fix: the keyboard stayed in the sidebar after a folder click** (PR #797
+  by Peter Hagen). A click or tap on a folder, a tag or another mail view
+  in the sidebar left the keyboard on its row, so Ctrl+A and the
+  single-key shortcuts did not reach the message list. The list takes the
+  keyboard back after such a pick. Moving through the sidebar with the
+  arrow keys keeps it there.
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.
