@@ -305,7 +305,7 @@ msgid "Day Panel"
 msgstr "日別パネル"
 
 msgid "Task Panel"
-msgstr ""
+msgstr "タスクパネル"
 
 msgid "Focus Mode"
 msgstr "集中モード"
@@ -2144,7 +2144,7 @@ msgid "Search, filters and sort"
 msgstr "検索・絞り込み・並べ替え"
 
 msgid "Task Panel (Ctrl+Shift+O)"
-msgstr ""
+msgstr "タスクパネル（Ctrl+Shift+O）"
 
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "日別パネル（Ctrl+Shift+D）"
@@ -3990,7 +3990,7 @@ msgid "Store Unencrypted"
 msgstr "暗号化せずに保存"
 
 msgid "Edit Task"
-msgstr ""
+msgstr "タスクを編集"
 
 msgid "New Event"
 msgstr "新しい予定"
@@ -8403,86 +8403,85 @@ msgid "Insert"
 msgstr "挿入"
 
 msgid "Could not read the task lists: {e}"
-msgstr ""
+msgstr "タスクリストを読み込めませんでした：{e}"
 
 msgid "All Tasks"
-msgstr ""
+msgstr "すべてのタスク"
 
 msgid "Next due {date}"
-msgstr ""
+msgstr "次の期限は {date} です"
 
 msgid "Task completed"
-msgstr ""
+msgstr "タスクを完了しました"
 
 msgid "Task deleted"
+msgstr "タスクを削除しました"
+
+msgid "Task Lists"
 msgstr ""
 
-#, fuzzy
-msgid "Task Lists"
-msgstr "タスクリスト"
-
-#, fuzzy
 msgid "Show Only This List"
-msgstr "この種類だけを表示"
+msgstr ""
 
-#, fuzzy
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] "カレンダー：{n}個を非表示"
+msgstr[0] ""
 
 msgid "Overdue"
-msgstr ""
+msgstr "期限切れ"
 
 msgid "This Week"
-msgstr ""
+msgstr "今週"
 
 msgid "No Due Date"
-msgstr ""
+msgstr "期限なし"
 
 msgid "Completed ({n})"
-msgstr ""
+msgstr "完了済み（{n}件）"
 
 msgid "Mark as Not Completed"
-msgstr ""
+msgstr "未完了に戻す"
 
 msgid "Mark as Completed"
-msgstr ""
+msgstr "完了にする"
 
 msgid "Add to {list}"
-msgstr ""
+msgstr "{list} に追加"
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
-msgstr ""
+msgstr "「Pay rent on Friday」のように曜日を含めると、期限を設定できます。"
 
 msgid "No Task Lists"
-msgstr ""
+msgstr "タスクリストがありません"
 
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
 msgstr ""
+"GNOMEオンラインアカウントで Google、Microsoft 365、Nextcloud のいずれかにログ"
+"インし、カレンダーを有効にしてください。"
 
 msgid "Every Task List Hidden"
 msgstr ""
 
 msgid "No Tasks"
-msgstr ""
+msgstr "タスクがありません"
 
 msgid "Due Today"
-msgstr ""
+msgstr "期限を今日に設定"
 
 msgid "Due Tomorrow"
-msgstr ""
+msgstr "期限を明日に設定"
 
 msgid "Due in a Week"
-msgstr ""
+msgstr "期限を1週間後に設定"
 
 msgid "Delete “{task}”?"
-msgstr ""
+msgstr "「{task}」を削除しますか？"
 
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
+msgstr[0] "サブタスクも{n}件削除されます。"
 
 msgid "Show or hide favorites"
 msgstr "お気に入りの表示を切り替え"
@@ -9692,9 +9691,8 @@ msgstr "これらのアカウントのカレンダーはまだ追加されてい
 msgid "Show its calendars"
 msgstr "このアカウントのカレンダーを表示"
 
-#, fuzzy
 msgid "Show its calendars and task lists"
-msgstr "このアカウントのカレンダーを表示"
+msgstr ""
 
 msgid "A CardDAV account in Settings → Contacts"
 msgstr "「設定 → 連絡先」にある CardDAV アカウント"

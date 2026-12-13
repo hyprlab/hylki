@@ -98,6 +98,9 @@
   On other desktops, enable the host's agent with
   `systemctl --user enable --now gpg-agent.socket`.
 
+- **Translations:** Japanese (PR #794 by inryoku), 2936 of 2979
+  strings translated.
+
 ## 2.1.1 — 2026-12-11
 
 A patch release: Check for Updates in the Flatpak, calendar text that
