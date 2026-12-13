@@ -128,6 +128,12 @@
   answer clicks now, the count fits beside or below the date, and it
   shortens to `+2` where the full text has no room. The weekday header
   grows with the font.
+- **Fix: Settings → Accounts kept going back to an address book's page**
+  (#801, reported by andreamoro). After an address book's page was left
+  with its back button or a swipe, the next return to the accounts list
+  pushed that page back on top, from any other account's page too, and
+  only another category, such as Tags, got out of it. A page now comes
+  back on a reload only while it is still showing.
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.
