@@ -98,7 +98,7 @@
   On other desktops, enable the host's agent with
   `systemctl --user enable --now gpg-agent.socket`.
 
-- **Translations:** Japanese (PR #794 by inryoku), 2936 of 2979
+- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.
 
 ## 2.1.1 — 2026-12-11
