@@ -8536,6 +8536,14 @@ msgstr ""
 "Die folgenden Einträge sind in der Leiste zu Beginn eingeklappt. Langes "
 "Drücken zum Öffnen."
 
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."

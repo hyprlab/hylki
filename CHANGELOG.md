@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Greyed-out sidebar settings say why.** In Settings → Sidebar, a setting
+  the layout in use has no use for shows "Disabled when classic layout is
+  enabled" or "Disabled when standard layout is enabled" under the pointer:
+  Refresh button position and Show folders on long press in rail in the
+  classic layout, Fold accounts with one click and the Icon rail group in
+  the standard one.
+
 - **New: folders under the collapsed account rail's circles.** **Settings →
   Sidebar → Show folders on long press in rail**, off by default,
   brings back what a long press did in the collapsed classic sidebar: held, an account's

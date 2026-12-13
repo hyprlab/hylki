@@ -9000,6 +9000,12 @@ msgstr "A kibontott elemek összecsukása"
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."

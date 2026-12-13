@@ -8364,6 +8364,14 @@ msgstr ""
 "Elementerne nedenfor er foldet sammen i ikonbjælken ved opstart. Hold et "
 "element nede for at åbne det."
 
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "Bruges kun, når klassisk layout er aktiveret."
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "Bruges kun, når klassisk layout er aktiveret."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."

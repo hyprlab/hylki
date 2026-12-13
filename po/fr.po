@@ -8481,6 +8481,14 @@ msgstr ""
 "Les éléments ci-dessous démarrent repliés dans la barre d’icônes. Appuyez "
 "longuement pour en ouvrir un."
 
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."

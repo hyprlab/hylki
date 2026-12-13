@@ -8701,6 +8701,12 @@ msgstr ""
 "Os itens abaixo começam recolhidos na barra. Pressione e segure para abrir "
 "um."
 
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "

@@ -8460,6 +8460,14 @@ msgstr ""
 "Los elementos siguientes empiezan contraídos en la barra de iconos. Mantenga "
 "pulsado uno para abrirlo."
 
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "Solo se usa cuando la disposición clásica está activada."
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "Solo se usa cuando la disposición clásica está activada."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."

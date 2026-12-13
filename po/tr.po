@@ -8677,6 +8677,12 @@ msgstr "Genişletilmiş öğeleri yukarı katla"
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "Aşağıdaki öğeler şeritte katlanmış başlar. Açmak için uzun basın."
 
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
