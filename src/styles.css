@@ -3115,6 +3115,11 @@ scrolledwindow.merge-dialog-scroll {
 .calendar-day-panel-edge {
   padding: 0 4px 0 2px;
 }
+/* Floating, the split's shadow marks the edge: a line of its own beside
+   that shadow drew the edge twice. The handle stays. */
+.day-panel-split.floating .calendar-day-panel-edge > separator {
+  opacity: 0;
+}
 
 /* The list's sort and filter as a sheet on a phone (#728): its columns one
    above the next, with rows a finger can find. */
