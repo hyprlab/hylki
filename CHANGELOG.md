@@ -97,6 +97,12 @@
   and Hylki leaves the sandbox's session bus to an agent it starts itself.
   On other desktops, enable the host's agent with
   `systemctl --user enable --now gpg-agent.socket`.
+- **Fix: previews that open with dashes went blank at every start** (PR
+  #799 by inryoku). A startup cleanup meant for previews an old build had
+  cached as a MIME boundary also cleared any preview beginning with two
+  dashes, such as a separator line or a signature, until the folder synced
+  again. Only a preview whose first word holds a boundary's `=_`, or which a
+  MIME header follows, is cleared now.
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2979
   strings translated.
