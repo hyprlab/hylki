@@ -67,7 +67,13 @@ fn graph_wire(method: &str, url: &str) {
     tracing::debug!(target: "hylki::graph", "> {method} {}", url.strip_prefix(GRAPH_BASE).unwrap_or(url));
 }
 
-fn graph_wired<T>(method: &str, url: &str, r: &Result<T, String>) {
+/// Logs the verdict, and on a 401 stops the token being handed out again:
+/// the next request asks Microsoft for a new one rather than being turned
+/// down until the remembered token's hour is up (#790).
+fn graph_wired<T>(token: &str, method: &str, url: &str, r: &Result<T, String>) {
+    if matches!(r, Err(e) if e.starts_with("Microsoft Graph returned 401")) {
+        crate::worker::auth::forget_access_token_value(token);
+    }
     let path = url.strip_prefix(GRAPH_BASE).unwrap_or(url);
     match r {
         Ok(_) => tracing::debug!(target: "hylki::graph", "< OK ({method} {path})"),
@@ -114,7 +120,7 @@ fn graph_get(token: &str, url: &str) -> Result<ureq::Response, String> {
 pub(super) fn graph_get_json(token: &str, url: &str) -> Result<serde_json::Value, String> {
     graph_wire("GET", url);
     let r = graph_get(token, url).and_then(|resp| resp.into_json().map_err(|e| e.to_string()));
-    graph_wired("GET", url, &r);
+    graph_wired(token, "GET", url, &r);
     r
 }
 
@@ -134,7 +140,7 @@ pub(super) fn graph_get_json_opt(
 pub(super) fn graph_get_bytes(token: &str, url: &str) -> Result<Vec<u8>, String> {
     graph_wire("GET", url);
     let resp = graph_get(token, url);
-    graph_wired("GET", url, &resp);
+    graph_wired(token, "GET", url, &resp);
     let resp = resp?;
     let mut out = Vec::new();
     use std::io::Read;
@@ -159,7 +165,7 @@ pub(super) fn graph_send_json(
         .set("Authorization", &bearer(token))
         .send_json(body.clone())
         .map_err(graph_err);
-    graph_wired(method, url, &resp);
+    graph_wired(token, method, url, &resp);
     let text = resp?.into_string().map_err(|e| e.to_string())?;
     if text.trim().is_empty() {
         return Ok(serde_json::Value::Null);
@@ -182,7 +188,7 @@ pub(super) fn graph_post_mime(
         .set("Content-Type", "text/plain")
         .send_string(&b64)
         .map_err(graph_err);
-    graph_wired("POST(mime)", url, &resp);
+    graph_wired(token, "POST(mime)", url, &resp);
     let text = resp?.into_string().map_err(|e| e.to_string())?;
     if text.trim().is_empty() {
         return Ok(serde_json::Value::Null);
@@ -198,7 +204,7 @@ pub(super) fn graph_delete_req(token: &str, url: &str) -> Result<(), String> {
         .call()
         .map_err(graph_err)
         .map(|_| ());
-    graph_wired("DELETE", url, &r);
+    graph_wired(token, "DELETE", url, &r);
     r
 }
 
