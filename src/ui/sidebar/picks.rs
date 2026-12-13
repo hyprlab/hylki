@@ -8,6 +8,8 @@ use super::*;
 thread_local! {
     /// A click, a touch or a key press is under way in a sidebar.
     static USER_INPUT: Cell<bool> = const { Cell::new(false) };
+    /// The latest of those was a click or a touch, not a key.
+    static POINTER: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Note the sidebar's clicks and key presses as they happen, so that a
@@ -20,11 +22,15 @@ pub(super) fn watch_user_input(root: &impl IsA<gtk::Widget>) {
     input.connect_event(|_, event| {
         use gtk::gdk::EventType::*;
         match event.event_type() {
-            ButtonPress | TouchBegin => USER_INPUT.set(true),
+            ButtonPress | TouchBegin => {
+                USER_INPUT.set(true);
+                POINTER.set(true);
+            }
             // The row is selected while this event is handled; the flag
             // drops once it has been.
             ButtonRelease | TouchEnd | TouchCancel | KeyPress => {
                 USER_INPUT.set(true);
+                POINTER.set(event.event_type() != KeyPress);
                 gtk::glib::idle_add_local_once(|| USER_INPUT.set(false));
             }
             _ => {}
@@ -32,6 +38,14 @@ pub(super) fn watch_user_input(root: &impl IsA<gtk::Widget>) {
         gtk::glib::Propagation::Proceed
     });
     root.add_controller(input);
+}
+
+/// Whether the pick being handled came from a click or a touch. A key
+/// moving through the sidebar picks rows too, and has to keep the focus.
+/// Asked from the sidebar's update, which the input's channel runs before
+/// the idle that ends the input.
+pub(super) fn pointer_pick() -> bool {
+    USER_INPUT.get() && POINTER.get()
 }
 
 /// Whether a row was selected only because GTK moved the focus onto it,

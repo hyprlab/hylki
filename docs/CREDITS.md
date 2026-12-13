@@ -181,9 +181,11 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**reqhald**](https://github.com/reqhald) ([#665](https://github.com/hyprlab/hylki/pull/665)):
   the composer drawn without flicker or garbled text on the NVIDIA driver.
 - [**Peter Hagen**](https://github.com/PeterHagen) ([#664](https://github.com/hyprlab/hylki/pull/664),
-  [#663](https://github.com/hyprlab/hylki/pull/663)): shared mailboxes nested
-  under their Shared and user rows in the Folders tree, and address book names
-  shown whole in their dropdowns.
+  [#663](https://github.com/hyprlab/hylki/pull/663), [#797](https://github.com/hyprlab/hylki/pull/797)):
+  shared mailboxes nested under their Shared and user rows in the Folders
+  tree, address book names shown whole in their dropdowns, the keyboard
+  handed back to the message list after a sidebar pick, and a click below
+  the messages that clears the selection.
 - [**José Miguel Sarasola**](https://github.com/alosarjos) ([#694](https://github.com/hyprlab/hylki/issues/694),
   [#695](https://github.com/hyprlab/hylki/pull/695), [#696](https://github.com/hyprlab/hylki/issues/696),
   [#697](https://github.com/hyprlab/hylki/pull/697), [#698](https://github.com/hyprlab/hylki/pull/698)):

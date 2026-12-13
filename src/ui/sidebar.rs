@@ -739,6 +739,11 @@ impl Sidebar {
                 payload,
             } => self.on_drop_on_folder(dest_account, dest, payload, sender),
         }
+        // A click leaves the keyboard on the row it picked: hand it back to
+        // the message list, so Ctrl+A and the single keys reach it (#797).
+        if !follow && self.selected != was && self.selected.lists_mail() && picks::pointer_pick() {
+            let _ = after.output(SidebarOutput::PointerPicked);
+        }
         self.follow_contacts_view(&was, widgets, &after);
         self.follow_panel_views(&was, widgets, &after);
         if follow {
