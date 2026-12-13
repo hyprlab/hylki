@@ -5005,6 +5005,7 @@ msgstr "Mappa átnevezése…"
 msgid "Color…"
 msgstr "Szín"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Frissítés"
 
@@ -9222,6 +9223,20 @@ msgstr "Ez a lista"
 msgid "Task deleted"
 msgstr "Ez a lista"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Ez a lista"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Csak ennek a típusnak a megjelenítése"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Hozzáadás a naptárhoz"
+msgstr[1] "Hozzáadás a naptárhoz"
+
 msgid "Overdue"
 msgstr ""
 
@@ -9262,6 +9277,9 @@ msgstr ""
 "Még nincs Microsoft 365-fiók a GNOME Internetes Fiókok között. Adjon hozzá "
 "egyet a Beállítások → Internetes Fiókok alatt; a OneDrive ezután azon "
 "keresztül jelentkezik be, és itt nincs több teendő."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10583,6 +10601,10 @@ msgstr "Ezt az üzenetet még nem ellenőrizték."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Hozzáadás a naptárhoz"
 
 #, fuzzy

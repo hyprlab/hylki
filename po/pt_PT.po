@@ -4854,6 +4854,7 @@ msgstr "Renomear pasta…"
 msgid "Color…"
 msgstr "Cor"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Atualizar"
 
@@ -8929,6 +8930,20 @@ msgstr "Lista de tarefas"
 msgid "Task deleted"
 msgstr "Lista de tarefas"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Lista de tarefas"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Mostrar apenas este tipo"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Calendário"
+msgstr[1] "Calendário"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8969,6 +8984,9 @@ msgid ""
 msgstr ""
 "O Google e o Microsoft 365 iniciam sessão através das Contas online do "
 "GNOME. Adicione aí a conta com os Contactos ativados e ela aparecerá aqui."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10283,6 +10301,10 @@ msgstr "A mensagem ainda não foi carregada."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Calendário"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Calendário"
 
 #, fuzzy

@@ -4907,6 +4907,7 @@ msgstr "Canvia el nom de la carpeta…"
 msgid "Color…"
 msgstr "Color"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Actualitza"
 
@@ -9036,6 +9037,20 @@ msgstr "Aquesta llista"
 msgid "Task deleted"
 msgstr "Aquesta llista"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Aquesta llista"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Mostra només aquest tipus"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Afegeix al calendari"
+msgstr[1] "Afegeix al calendari"
+
 msgid "Overdue"
 msgstr ""
 
@@ -9076,6 +9091,9 @@ msgid ""
 msgstr ""
 "Google i Microsoft 365 inicien sessió a través dels comptes en línia del "
 "GNOME. Afegeix-hi el compte amb els contactes activats, i es llistarà aquí."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10377,6 +10395,10 @@ msgstr "El missatge encara no s'ha carregat."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Afegeix al calendari"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Afegeix al calendari"
 
 #, fuzzy

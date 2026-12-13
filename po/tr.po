@@ -4824,6 +4824,7 @@ msgstr "Klasörü Yeniden Adlandır…"
 msgid "Color…"
 msgstr "Renk"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -8880,6 +8881,20 @@ msgstr "Görev listesi"
 msgid "Task deleted"
 msgstr "Görev listesi"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Görev listesi"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Yalnızca bu türü göster"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Takvim"
+msgstr[1] "Takvim"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8921,6 +8936,9 @@ msgstr ""
 "Google ve Microsoft 365 hesaplarında oturum açma işlemi GNOME Çevrimiçi "
 "Hesaplar üzerinden yapılır. Hesabınızı oradan ekleyip Kişiler seçeneğini "
 "etkinleştirdiğinizde burada listelenir."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10196,6 +10214,10 @@ msgstr "İleti henüz yüklenmedi."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Takvim"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Takvim"
 
 #, fuzzy

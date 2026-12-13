@@ -4899,6 +4899,7 @@ msgstr "Переименовать папку…"
 msgid "Color…"
 msgstr "Цвет"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -9014,6 +9015,21 @@ msgstr "Список задач"
 msgid "Task deleted"
 msgstr "Список задач"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Список задач"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Показывать только этот тип"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Календарь"
+msgstr[1] "Календарь"
+msgstr[2] "Календарь"
+
 msgid "Overdue"
 msgstr ""
 
@@ -9055,6 +9071,9 @@ msgstr ""
 "Вход в Google и Microsoft 365 выполняется через «Сетевые учётные записи "
 "GNOME». Добавьте там учётную запись с включёнными контактами, и она появится "
 "здесь."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10356,6 +10375,10 @@ msgstr "Сообщение ещё не загружено."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Календарь"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Календарь"
 
 #, fuzzy

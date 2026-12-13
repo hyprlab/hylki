@@ -4824,6 +4824,7 @@ msgstr "Rinomina cartella…"
 msgid "Color…"
 msgstr "Colore"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Aggiorna"
 
@@ -8883,6 +8884,20 @@ msgstr "Elenco impegni"
 msgid "Task deleted"
 msgstr "Elenco impegni"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Elenco impegni"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Mostra solo questo tipo"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Calendario"
+msgstr[1] "Calendario"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8923,6 +8938,9 @@ msgid ""
 msgstr ""
 "L'autenticazione per Google e Microsoft 365 si effettua da Account online di "
 "GNOME. Aggiungere l'account lì e abilitare Contatti, sarà mostrato qui."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10212,6 +10230,10 @@ msgstr "Il messaggio non è ancora stato caricato."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Calendario"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Calendario"
 
 #, fuzzy

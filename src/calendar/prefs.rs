@@ -89,6 +89,9 @@ pub(crate) struct CalendarPrefs {
     pub(crate) task_panel: bool,
     /// The task list it shows, by UID; empty for all of them.
     pub(crate) task_list: String,
+    /// Task lists hidden from the task panel, by UID: apart from `hidden`,
+    /// since one EDS source can hold a calendar and a task list.
+    pub(crate) hidden_tasks: Vec<String>,
     /// The width of whichever shows, in pixels.
     pub(crate) day_panel_width: i32,
     /// Whether the day panel shows the day's hours above Coming Up (#773).
@@ -120,6 +123,7 @@ impl Default for CalendarPrefs {
             day_panel: false,
             task_panel: false,
             task_list: String::new(),
+            hidden_tasks: Vec::new(),
             day_panel_width: 320,
             day_panel_hours: true,
             coming_up_days: 7,

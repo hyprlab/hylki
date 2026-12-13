@@ -4376,6 +4376,7 @@ msgstr "名称和颜色…"
 msgid "Color…"
 msgstr "颜色…"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "刷新"
 
@@ -8137,6 +8138,19 @@ msgstr "任务列表"
 msgid "Task deleted"
 msgstr "任务列表"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "任务列表"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "仅显示此类型"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "日历：已隐藏 {n} 个"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8177,6 +8191,9 @@ msgid ""
 msgstr ""
 "Google 和 Microsoft 365 通过 GNOME 在线账户登录。在那里添加账户并开启“日历”，"
 "其日历就会显示在这里。"
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -9340,6 +9357,10 @@ msgid "Their calendars are not added yet."
 msgstr "它们的日历尚未添加。"
 
 msgid "Show its calendars"
+msgstr "显示其日历"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "显示其日历"
 
 msgid "A CardDAV account in Settings → Contacts"

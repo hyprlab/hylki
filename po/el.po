@@ -4878,6 +4878,7 @@ msgstr "Μετονομασία φακέλου…"
 msgid "Color…"
 msgstr "Χρώμα"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Ανανέωση"
 
@@ -9025,6 +9026,20 @@ msgstr "Λίστα εργασιών"
 msgid "Task deleted"
 msgstr "Λίστα εργασιών"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Λίστα εργασιών"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Εμφάνιση μόνο αυτού του τύπου"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Ημερολόγιο"
+msgstr[1] "Ημερολόγιο"
+
 msgid "Overdue"
 msgstr ""
 
@@ -9066,6 +9081,9 @@ msgstr ""
 "Η σύνδεση Google και Microsoft 365 γίνεται μέσω των Διαδικτυακών λογαριασμών "
 "GNOME. Προσθέστε εκεί τον λογαριασμό με ενεργές τις Επαφές και θα εμφανιστεί "
 "εδώ."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10386,6 +10404,10 @@ msgstr "Το μήνυμα δεν έχει φορτωθεί ακόμη."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Ημερολόγιο"
 
 #, fuzzy

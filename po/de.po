@@ -4714,6 +4714,7 @@ msgstr "Name und Farbe…"
 msgid "Color…"
 msgstr "Farbe…"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Aktualisieren"
 
@@ -8738,6 +8739,20 @@ msgstr "Aufgabenliste"
 msgid "Task deleted"
 msgstr "Aufgabenliste"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Aufgabenliste"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Nur diesen Typ anzeigen"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Kalender: {n} ausgeblendet"
+msgstr[1] "Kalender: {n} ausgeblendet"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8779,6 +8794,9 @@ msgstr ""
 "Google- und Microsoft 365-Konten werden über GNOME-Online-Konten "
 "eingebunden. Wird das Konto dort mit aktiviertem »Kalender« hinzugefügt, "
 "erscheinen dessen Kalender hier."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10041,6 +10059,10 @@ msgid "Their calendars are not added yet."
 msgstr "Zugehörige Kalender wurden noch nicht hinzugefügt."
 
 msgid "Show its calendars"
+msgstr "Zugehörige Kalender anzeigen"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Zugehörige Kalender anzeigen"
 
 msgid "A CardDAV account in Settings → Contacts"

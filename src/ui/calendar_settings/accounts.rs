@@ -105,6 +105,8 @@ enum Row {
         account: Account,
         status: Status,
         calendars: Vec<(String, String)>,
+        /// Its task lists, the same way (#783).
+        task_lists: Vec<(String, String)>,
     },
     /// An account set up elsewhere.
     Other(CalAccount),
@@ -138,6 +140,13 @@ impl Row {
         match self {
             Row::CalDav { calendars, .. } => calendars,
             Row::Other(a) => &a.calendars,
+        }
+    }
+
+    fn task_lists(&self) -> &[(String, String)] {
+        match self {
+            Row::CalDav { task_lists, .. } => task_lists,
+            Row::Other(a) => &a.task_lists,
         }
     }
 }
@@ -400,7 +409,7 @@ impl Accounts {
         while let Some(child) = list.first_child() {
             list.remove(&child);
         }
-        let hidden = hidden();
+        let (hidden, hidden_tasks) = hidden();
         // Marks and badges each get a column, held to one width down the
         // list, as on Mail Accounts.
         let mark_widths = gtk::SizeGroup::new(gtk::SizeGroupMode::Horizontal);
@@ -458,9 +467,17 @@ impl Accounts {
             toggle.set_valign(gtk::Align::Center);
             toggle.set_active(match r {
                 Row::CalDav { account, .. } => account.enabled,
-                Row::Other(a) => a.calendars.iter().any(|(u, _)| !hidden.contains(u)),
+                Row::Other(a) => {
+                    a.calendars.iter().any(|(u, _)| !hidden.contains(u))
+                        || a.task_lists.iter().any(|(u, _)| !hidden_tasks.contains(u))
+                }
             });
-            toggle.set_tooltip_text(Some(&i18n("Show its calendars")));
+            let tip = if r.task_lists().is_empty() {
+                i18n("Show its calendars")
+            } else {
+                i18n("Show its calendars and task lists")
+            };
+            toggle.set_tooltip_text(Some(&tip));
             let w = self.weak();
             toggle.connect_state_set(move |_, on| {
                 with(&w, |a| a.toggle(i, on));
@@ -513,22 +530,26 @@ impl Accounts {
             }
             Row::Other(a) => {
                 let uids: Vec<String> = a.calendars.into_iter().map(|(u, _)| u).collect();
-                self.show(&uids, on);
+                let lists: Vec<String> = a.task_lists.into_iter().map(|(u, _)| u).collect();
+                self.show(&uids, &lists, on);
             }
         }
     }
 
-    /// Show or hide calendars in the calendar, as its Calendars menu does.
-    fn show(&self, uids: &[String], on: bool) {
+    /// Show or hide calendars in the calendar, as its Calendars menu does,
+    /// and task lists in the task panel (#783).
+    fn show(&self, uids: &[String], task_lists: &[String], on: bool) {
         let mut p = CalendarPrefs::load();
-        for uid in uids {
-            if on {
-                p.hidden.retain(|h| h != uid);
-            } else if !p.hidden.contains(uid) {
-                p.hidden.push(uid.clone());
+        for (list, uids) in [(&mut p.hidden, uids), (&mut p.hidden_tasks, task_lists)] {
+            for uid in uids {
+                if on {
+                    list.retain(|h| h != uid);
+                } else if !list.contains(uid) {
+                    list.push(uid.clone());
+                }
             }
+            list.sort();
         }
-        p.hidden.sort();
         p.save();
         (self.0.calls.hidden)(p.hidden);
     }
@@ -591,9 +612,11 @@ fn with(w: &Weak<Inner>, f: impl FnOnce(Accounts)) {
     }
 }
 
-/// The calendars hidden in the calendar.
-fn hidden() -> HashSet<String> {
-    CalendarPrefs::load().hidden.into_iter().collect()
+/// The calendars hidden in the calendar, and the task lists in the task
+/// panel.
+fn hidden() -> (HashSet<String>, HashSet<String>) {
+    let p = CalendarPrefs::load();
+    (p.hidden.into_iter().collect(), p.hidden_tasks.into_iter().collect())
 }
 
 /// Everything the list shows. Blocking: EDS, the keyring and the mail
@@ -635,15 +658,18 @@ fn find() -> Found {
         .into_iter()
         .map(|account| {
             let status = carddav::status(&account);
-            let calendars = cals
-                .iter()
-                .filter(|c| c.parent == account.uid && !c.tasks)
-                .map(|c| (c.uid.clone(), c.name.clone()))
-                .collect();
+            let lists = |tasks: bool| {
+                cals.iter()
+                    .filter(|c| c.parent == account.uid && c.tasks == tasks)
+                    .map(|c| (c.uid.clone(), c.name.clone()))
+                    .collect()
+            };
+            let (calendars, task_lists) = (lists(false), lists(true));
             Row::CalDav {
                 account,
                 status,
                 calendars,
+                task_lists,
             }
         })
         .collect();

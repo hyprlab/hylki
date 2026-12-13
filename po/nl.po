@@ -4827,6 +4827,7 @@ msgstr "Map hernoemen…"
 msgid "Color…"
 msgstr "Kleur"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Vernieuwen"
 
@@ -8896,6 +8897,20 @@ msgstr "Takenlijst"
 msgid "Task deleted"
 msgstr "Takenlijst"
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "Takenlijst"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Toon alleen dit type"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Kalender"
+msgstr[1] "Kalender"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8936,6 +8951,9 @@ msgid ""
 msgstr ""
 "Google en Microsoft 365 loggen in via GNOME Online Accounts. Voeg daar het "
 "account toe met Contacten ingeschakeld en het wordt hier vermeld."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10228,6 +10246,10 @@ msgstr "Het bericht is nog niet geladen."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Kalender"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Kalender"
 
 #, fuzzy

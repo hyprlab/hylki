@@ -15,6 +15,15 @@
   to its next due day when completed, except on Microsoft 365 and Exchange,
   which do that themselves. Stored as `task_panel` and `task_list` in
   `calendar.toml`.
+- **New: task lists can be hidden** (#783, requested by davidgmccall). A
+  Task Lists button in the task panel's header shows and hides each list,
+  or every list of an account at once, with Show All and Show Only This
+  List. Hidden lists are left out of All Tasks, the list picker and the
+  task dialog. An account's switch in Settings → Calendar hides its task
+  lists along with its calendars, and the account's page lists a switch
+  for each. Refresh moved into the same menu: beside the window's controls
+  the header has room for two buttons. Stored as `hidden_tasks` in
+  `calendar.toml`.
 - **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
   andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
   store and key store, and left every v4 key there to GnuPG. `sq` makes v4

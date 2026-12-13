@@ -4546,6 +4546,7 @@ msgstr "名前と色…"
 msgid "Color…"
 msgstr "色…"
 
+#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "更新"
 
@@ -8416,6 +8417,19 @@ msgstr ""
 msgid "Task deleted"
 msgstr ""
 
+#, fuzzy
+msgid "Task Lists"
+msgstr "タスクリスト"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "この種類だけを表示"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "カレンダー：{n}個を非表示"
+
 msgid "Overdue"
 msgstr ""
 
@@ -8446,6 +8460,9 @@ msgstr ""
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
 msgstr ""
 
 msgid "No Tasks"
@@ -9673,6 +9690,10 @@ msgid "Their calendars are not added yet."
 msgstr "これらのアカウントのカレンダーはまだ追加されていません。"
 
 msgid "Show its calendars"
+msgstr "このアカウントのカレンダーを表示"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "このアカウントのカレンダーを表示"
 
 msgid "A CardDAV account in Settings → Contacts"

@@ -11,6 +11,7 @@ use relm4::prelude::*;
 
 use super::{Cmd, TaskInput, TaskOutput, TaskPanel};
 use crate::calendar::edit::Change;
+use crate::calendar::prefs::CalendarPrefs;
 use crate::calendar::store::{self, Backend, CalInfo, Loaded};
 use crate::calendar::tasks::{self, TaskKey};
 use crate::calendar::AccountNames;
@@ -69,10 +70,12 @@ impl TaskPanel {
     /// Ask the servers for what changed, and with `lists` for lists made
     /// since, which the account finds rather than any list in it.
     pub(super) fn ask_servers(&self, lists: bool) {
-        let (backend, cals) = (self.backend, self.lists.clone());
+        let backend = self.backend;
+        let all = self.lists.clone();
+        let cals: Vec<CalInfo> = self.shown().cloned().collect();
         std::thread::spawn(move || {
             if lists {
-                store::find_lists(backend, &cals);
+                store::find_lists(backend, &all);
             }
             for c in &cals {
                 store::refresh(backend, c);
@@ -94,19 +97,16 @@ impl TaskPanel {
         self.loaded.retain(|u, _| lists.iter().any(|l| l.uid == *u));
         self.errors.clear();
         self.lists = lists;
-        // A list that is gone for now (an account signed out) is only not
-        // shown: the choice stays saved for when it is back.
-        if self.picked.as_deref().is_some_and(|p| self.info(p).is_none()) {
+        // A list that is gone for now (an account signed out), or hidden,
+        // is only not shown: the choice stays saved for when it is back.
+        if self.picked.as_deref().is_some_and(|p| self.info(p).is_none() || self.hidden.contains(p)) {
             self.picked = None;
         }
         if changed || first {
             self.fill_picker();
+            self.parts.lists.fill(&self.lists, &self.hidden);
         }
-        for l in self.lists.clone() {
-            if !self.loaded.contains_key(&l.uid) {
-                self.load(&l.uid, sender);
-            }
-        }
+        self.load_shown(sender);
         if first {
             self.ask_servers(false);
         }
@@ -116,17 +116,49 @@ impl TaskPanel {
 
     fn fill_picker(&self) {
         let mut labels = vec![i18n("All Tasks")];
-        labels.extend(self.lists.iter().map(CalInfo::full_name));
+        labels.extend(self.shown().map(CalInfo::full_name));
         let labels: Vec<&str> = labels.iter().map(String::as_str).collect();
         let at = self
             .picked
             .as_ref()
-            .and_then(|p| self.lists.iter().position(|l| l.uid == *p))
+            .and_then(|p| self.shown().position(|l| l.uid == *p))
             .map_or(0, |i| i as u32 + 1);
         self.filling.set(true);
         self.parts.picker.set_model(Some(&gtk::StringList::new(&labels)));
         self.parts.picker.set_selected(at);
         self.filling.set(false);
+    }
+
+    /// Read the lists shown that are not read yet: a hidden one is read
+    /// once it is shown.
+    fn load_shown(&self, sender: &ComponentSender<Self>) {
+        for uid in self.shown_uids() {
+            if !self.loaded.contains_key(&uid) {
+                self.load(&uid, sender);
+            }
+        }
+    }
+
+    /// Save the lists hidden in the popover, and show what that leaves.
+    pub(super) fn save_hidden(&mut self, sender: &ComponentSender<Self>) {
+        let mut list: Vec<String> = self.hidden.iter().cloned().collect();
+        list.sort();
+        CalendarPrefs::update(|p| p.hidden_tasks = list);
+        self.on_hidden(sender);
+    }
+
+    /// Show the lists not hidden. The list picked goes to All Tasks once
+    /// it is hidden, as the picker no longer has it.
+    pub(super) fn on_hidden(&mut self, sender: &ComponentSender<Self>) {
+        if self.picked.as_ref().is_some_and(|p| self.hidden.contains(p)) {
+            self.picked = None;
+            CalendarPrefs::update(|p| p.task_list = String::new());
+        }
+        self.fill_picker();
+        self.parts.lists.fill(&self.lists, &self.hidden);
+        self.load_shown(sender);
+        self.sync_entry();
+        self.redraw(sender);
     }
 
     pub(super) fn load(&self, uid: &str, sender: &ComponentSender<Self>) {
