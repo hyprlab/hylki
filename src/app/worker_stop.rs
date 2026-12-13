@@ -94,6 +94,7 @@ impl AppModel {
             account_id,
             text,
             connectivity: false,
+            stays: false,
         });
     }
 }

@@ -326,10 +326,15 @@ fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
         WorkerEvent::CopyProgress { left } => AppMsg::CopyProgress { left },
         WorkerEvent::SentFiledHere => AppMsg::SentFiledHere,
         WorkerEvent::Keyring(read) => AppMsg::KeyringRead { account_id, read },
-        WorkerEvent::Error { text, connectivity } => AppMsg::Error {
+        WorkerEvent::Error {
+            text,
+            connectivity,
+            stays,
+        } => AppMsg::Error {
             account_id,
             text,
             connectivity,
+            stays,
         },
     }
 }

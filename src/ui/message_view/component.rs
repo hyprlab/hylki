@@ -748,6 +748,7 @@ impl Component for MessageView {
                 self.drafts_view = on;
             }
             MessageViewInput::SetTemplateFolders(folders) => self.on_set_template_folders(folders),
+            MessageViewInput::SetOutboxReason(reason) => self.outbox_reason = reason,
             MessageViewInput::TemplateAction {
                 account_id,
                 id,

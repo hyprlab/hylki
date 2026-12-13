@@ -6699,6 +6699,10 @@ msgstr "Copiado"
 msgid "Puts the code on the clipboard"
 msgstr "Copia el código al portapapeles"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "No visible"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Las acciones de encima de la lista se aplican a todos ellos."
 
@@ -8645,6 +8649,8 @@ msgstr "Insertar"
 msgid "Could not read the task lists: {e}"
 msgstr "No se pudo añadir la tarea: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Todas las claves"
@@ -8660,6 +8666,20 @@ msgstr "Lista de tareas"
 #, fuzzy
 msgid "Task deleted"
 msgstr "Lista de tareas"
+
+#, fuzzy
+msgid "Task Lists"
+msgstr "Lista de tareas"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Mostrar solo este tipo"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Calendarios: {n} ocultos"
+msgstr[1] "Calendarios: {n} ocultos"
 
 msgid "Overdue"
 msgstr ""
@@ -8702,6 +8722,9 @@ msgstr ""
 "Google y Microsoft 365 inician sesión mediante Cuentas en línea de GNOME. "
 "Añada la cuenta allí con Calendario activado y sus calendarios aparecerán "
 "aquí."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -9949,6 +9972,10 @@ msgid "Their calendars are not added yet."
 msgstr "Sus calendarios todavía no se han añadido."
 
 msgid "Show its calendars"
+msgstr "Mostrar sus calendarios"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Mostrar sus calendarios"
 
 msgid "A CardDAV account in Settings → Contacts"

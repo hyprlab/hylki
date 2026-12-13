@@ -71,6 +71,7 @@ impl Accounts {
             }
         };
         page.append(&self.calendars_group(&row));
+        page.append(&self.task_lists_group(&row));
         self.0
             .remove_btn
             .set_visible(matches!(row, Row::CalDav { .. }));
@@ -85,7 +86,7 @@ impl Accounts {
     fn calendars_group(&self, row: &Row) -> adw::PreferencesGroup {
         let group = adw::PreferencesGroup::new();
         group.set_title(&i18n("Calendars"));
-        let hidden = hidden();
+        let (hidden, _) = hidden();
         let off = matches!(row, Row::CalDav { account, .. } if !account.enabled);
         if row.calendars().is_empty() {
             if let Row::CalDav { account, .. } = row {
@@ -106,7 +107,31 @@ impl Accounts {
             r.connect_active_notify(move |r| {
                 let on = r.is_active();
                 with(&w, |a| {
-                    a.show(std::slice::from_ref(&uid), on);
+                    a.show(std::slice::from_ref(&uid), &[], on);
+                    a.rebuild();
+                });
+            });
+            group.add(&r);
+        }
+        group
+    }
+
+    /// Its task lists, each shown in the task panel or not (#783).
+    fn task_lists_group(&self, row: &Row) -> adw::PreferencesGroup {
+        let group = adw::PreferencesGroup::new();
+        group.set_title(&i18n("Task Lists"));
+        let (_, hidden) = hidden();
+        let off = matches!(row, Row::CalDav { account, .. } if !account.enabled);
+        group.set_visible(!row.task_lists().is_empty() && !off);
+        for (uid, name) in row.task_lists() {
+            let r = adw::SwitchRow::new();
+            r.set_title(&glib::markup_escape_text(name));
+            r.set_active(!hidden.contains(uid));
+            let (w, uid) = (self.weak(), uid.clone());
+            r.connect_active_notify(move |r| {
+                let on = r.is_active();
+                with(&w, |a| {
+                    a.show(&[], std::slice::from_ref(&uid), on);
                     a.rebuild();
                 });
             });

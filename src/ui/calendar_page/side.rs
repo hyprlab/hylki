@@ -257,7 +257,7 @@ impl Side {
         let mut css = String::new();
         for c in calendars {
             let i = index.get(c.uid.as_str()).copied().unwrap_or(0);
-            css.push_str(&check_css(i, &c.color));
+            css.push_str(&check_css(&format!("cal-c-{i}"), &c.color));
         }
         self.css.load_from_string(&css);
 
@@ -480,13 +480,13 @@ fn new_column() -> gtk::Box {
     col
 }
 
-/// A check in its calendar's color.
-fn check_css(i: usize, color: &str) -> String {
+/// A check of `class` in its calendar's color.
+pub(crate) fn check_css(class: &str, color: &str) -> String {
     let fg = super::paint::Rgba::hex(color);
     let mark = if fg.luminance() > 0.62 { "black" } else { "white" };
     format!(
-        "checkbutton.cal-c-{i} check {{ border-color: {color}; box-shadow: inset 0 0 0 2px {color}; }}\n\
-         checkbutton.cal-c-{i} check:checked {{ background-color: {color}; color: {mark}; box-shadow: none; }}\n"
+        "checkbutton.{class} check {{ border-color: {color}; box-shadow: inset 0 0 0 2px {color}; }}\n\
+         checkbutton.{class} check:checked {{ background-color: {color}; color: {mark}; box-shadow: none; }}\n"
     )
 }
 

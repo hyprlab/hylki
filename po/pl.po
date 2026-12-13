@@ -7253,6 +7253,10 @@ msgstr "Skopiowano"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Niewyświetlane"
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -9329,6 +9333,8 @@ msgstr "Wstaw"
 msgid "Could not read the task lists: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Wszystkie typy"
@@ -9344,6 +9350,21 @@ msgstr "Ta lista"
 #, fuzzy
 msgid "Task deleted"
 msgstr "Ta lista"
+
+#, fuzzy
+msgid "Task Lists"
+msgstr "Ta lista"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Wyświetl tylko ten typ"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Dodaj do kalendarza"
+msgstr[1] "Dodaj do kalendarza"
+msgstr[2] "Dodaj do kalendarza"
 
 msgid "Overdue"
 msgstr ""
@@ -9385,6 +9406,9 @@ msgstr ""
 "W kontach online GNOME nie ma jeszcze konta Microsoft 365. Dodaj je w "
 "aplikacji Ustawienia → Konta online; usługa OneDrive będzie się przez nie "
 "logować i nic więcej nie trzeba tu robić."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10714,6 +10738,10 @@ msgstr "Ta wiadomość nie została sprawdzona."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Dodaj do kalendarza"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Dodaj do kalendarza"
 
 msgid "A CardDAV account in Settings → Contacts"

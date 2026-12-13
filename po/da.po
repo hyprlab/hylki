@@ -6607,6 +6607,10 @@ msgstr "Kopieret"
 msgid "Puts the code on the clipboard"
 msgstr "Kopierer koden til udklipsholderen"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Vises ikke"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Handlingerne over listen gælder for alle de valgte meddelelser."
 
@@ -8547,6 +8551,8 @@ msgstr "Indsæt"
 msgid "Could not read the task lists: {e}"
 msgstr "Kunne ikke tilføje opgaven: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Alle nøgler"
@@ -8562,6 +8568,20 @@ msgstr "Opgaveliste"
 #, fuzzy
 msgid "Task deleted"
 msgstr "Opgaveliste"
+
+#, fuzzy
+msgid "Task Lists"
+msgstr "Opgaveliste"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Vis kun denne type"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Kalendere: {n} skjult"
+msgstr[1] "Kalendere: {n} skjulte"
 
 msgid "Overdue"
 msgstr ""
@@ -8603,6 +8623,9 @@ msgid ""
 msgstr ""
 "Login på Google og Microsoft 365 sker via GNOME Onlinekonti. Tilføj kontoen "
 "dér med Kalender aktiveret, så vises dens kalendere her."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -9826,6 +9849,10 @@ msgid "Their calendars are not added yet."
 msgstr "Deres kalendere er endnu ikke tilføjet."
 
 msgid "Show its calendars"
+msgstr "Vis kontoens kalendere"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Vis kontoens kalendere"
 
 msgid "A CardDAV account in Settings → Contacts"

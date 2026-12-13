@@ -7,10 +7,11 @@ use super::wrapper_css::wrapper_css;
 
 use super::attached::attached_row_html;
 use super::code_banner::code_row_html;
+use super::unsent_banner::unsent_row_html;
 use super::frame::{
     message_frame, ThemeColors, CHROME, GROUND, LIVE_ATTACHED, LIVE_ATTS, LIVE_CODE, LIVE_COLORS,
     LIVE_FOLDBAR, LIVE_FOLDED, LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ,
-    LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
+    LIVE_RECEIPT, LIVE_SENT, LIVE_TAGS, LIVE_TEMPLATES, LIVE_UNSENT, LIVE_TRANSLATE, LIVE_UNSUB, PAGE,
 };
 use super::html::attr_escape;
 use super::invite::invite_row_html;
@@ -512,7 +513,7 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
                      <span class=\"hylki-date\">{date}</span></span>\
                    {acts_toggle}\
                  </div>{rcpt}\
-               </header>{fbar}{tpl}{code}{invite}{receipt}{unsub}{tr}{body}{atts}{attached}</section>",
+               </header>{fbar}{unsent}{tpl}{code}{invite}{receipt}{unsub}{tr}{body}{atts}{attached}</section>",
         aid = m.account_id,
         id = m.id,
         // The message's own attachments beneath its body (#213).
@@ -526,6 +527,11 @@ fn card_html(cards: &Cards<'_>, m: &Message, ava_html: &str, body: String) -> St
         attached = LIVE_ATTACHED.with(|a| {
             let key = (m.account_id, m.id);
             attached_row_html(key, a.borrow().get(&key).map_or("", String::as_str))
+        }),
+        // Why an Outbox message was not sent (#802), above all else:
+        // it is the one thing the message is waiting on.
+        unsent = LIVE_UNSENT.with(|u| {
+            unsent_row_html(u.borrow().get(&(m.account_id, m.id)).map_or("", String::as_str))
         }),
         // A template's banner (#360), first: what the message
         // is for matters more than anything it says.

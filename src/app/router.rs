@@ -93,7 +93,8 @@ impl AppModel {
             msg @ (AppMsg::UnifiedSelected(..)
             | AppMsg::AccountStarredSelected { .. }
             | AppMsg::StandInView
-            | AppMsg::FolderSelected { .. }) => self.on_navigation(msg, sender),
+            | AppMsg::FolderSelected { .. }
+            | AppMsg::ReclaimListFocus) => self.on_navigation(msg, sender),
             msg @ (AppMsg::AccountFolded { .. }
             | AppMsg::ToggleCustomFolders(..)
             | AppMsg::ReorderFolders { .. }

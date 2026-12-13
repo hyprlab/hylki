@@ -449,6 +449,9 @@ pub(crate) enum PrefInput {
     },
     /// A sidebar category was chosen (#141).
     SelectPage(String),
+    /// The category already chosen was clicked again: back to its own page
+    /// from any page opened over it (#801).
+    ReselectPage(String),
     /// The open editor says it holds unsaved changes: ask before leaving it
     /// for this page.
     LeaveEditorPrompt(String),

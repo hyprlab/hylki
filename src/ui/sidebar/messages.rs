@@ -343,6 +343,9 @@ pub(crate) enum SidebarOutput {
         name: String,
         path: String,
     },
+    /// The pick just reported came from a click or a touch, which put the
+    /// keyboard on the sidebar.
+    PointerPicked,
     /// An account's section was opened or folded, by the user or to show a
     /// folder picked inside it: the state it is now in, not a toggle, since
     /// both sidebars (the pane and the peek) report the same reveal and two

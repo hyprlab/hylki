@@ -48,6 +48,7 @@ use side::{Side, SideAct};
 
 pub(crate) use ctx::{long_day, weekday_name};
 pub(crate) use inspect::Ask;
+pub(crate) use side::check_css;
 
 /// An hour as the calendar writes it: "9 AM" or "09:00".
 pub(crate) fn hour_name(hour: u32) -> String {

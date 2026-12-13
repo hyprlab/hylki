@@ -139,6 +139,7 @@ impl AppModel {
             PrefOutput::SetCalendarsHidden(list) => {
                 self.calendar_page
                     .emit(crate::ui::calendar_page::CalendarInput::Hidden(list));
+                self.task_panel.emit(crate::ui::task_panel::TaskInput::HiddenChanged);
             }
             PrefOutput::CalendarAccountsChanged => {
                 self.calendar_page

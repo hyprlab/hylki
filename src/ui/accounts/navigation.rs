@@ -9,7 +9,7 @@ impl AccountsWindow {
             .nav
             .visible_page()
             .and_then(|p| p.tag())
-            .is_some_and(|t| t == "editor" || t == "filter" || t == "tag")
+            .is_some_and(|t| matches!(t.as_str(), "editor" | "filter" | "tag" | "smart"))
         {
             widgets.nav.pop();
         }
@@ -40,9 +40,9 @@ impl AccountsWindow {
                     });
                 }
             }
-            // Nothing records what a filter or a tag was opened with,
-            // so those are always worth asking about.
-            Some("filter") | Some("tag") => {
+            // Nothing records what a filter, a tag or a smart folder was
+            // opened with, so those are always worth asking about.
+            Some("filter") | Some("tag") | Some("smart") => {
                 sender.input_sender().emit(AccountsInput::LeaveVerdict {
                     page,
                     touched: true,
@@ -77,7 +77,7 @@ impl AccountsWindow {
     ) {
         match widgets.nav.visible_page().and_then(|p| p.tag()).as_deref() {
             Some("editor") => sender.input_sender().emit(AccountsInput::Save),
-            Some("filter") | Some("tag") => {
+            Some("filter") | Some("tag") | Some("smart") => {
                 let saved = self.form_save.borrow().as_ref().is_some_and(|f| f());
                 if saved {
                     widgets.nav.pop();

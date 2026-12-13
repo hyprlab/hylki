@@ -493,6 +493,8 @@ impl AppModel {
                 self.close_sidebar_peek();
                 self.select_folder(account_id, folder_id, name, path);
             }
+
+            AppMsg::ReclaimListFocus => self.message_list.emit(MessageListInput::ReclaimFocus),
             _ => unreachable!("not routed to on_navigation"),
         }
     }

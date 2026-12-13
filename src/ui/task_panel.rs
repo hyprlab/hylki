@@ -21,6 +21,7 @@ use crate::ui::calendar_item::{Editing, Start};
 use crate::ui::context_menu::{show_context_menu, MenuEntry};
 
 mod data;
+mod lists;
 mod rows;
 
 use rows::RowSpec;
@@ -60,6 +61,12 @@ pub(crate) enum TaskInput {
     },
     /// The list picked in the header: 0 for all of them.
     Pick(u32),
+    /// Show or hide these lists, from the Task Lists popover.
+    ShowLists(Vec<String>, bool),
+    OnlyList(String),
+    ShowAllLists,
+    /// Settings showed or hid an account's lists, and has saved them.
+    HiddenChanged,
     /// A line typed in the entry.
     Add(String),
     /// The header's +: the dialog.
@@ -95,20 +102,25 @@ pub(crate) enum TaskOutput {
 struct Parts {
     header: adw::HeaderBar,
     picker: gtk::DropDown,
+    lists: lists::ListsMenu,
     entry: gtk::Entry,
     add: gtk::Button,
     stack: gtk::Stack,
     scroller: gtk::ScrolledWindow,
     list: gtk::ListBox,
     empty: adw::StatusPage,
+    /// The empty page's way back from every list hidden.
+    show_all: gtk::Button,
     toasts: adw::ToastOverlay,
 }
 
 pub(crate) struct TaskPanel {
     backend: Backend,
     names: AccountNames,
-    /// The task lists, as the picker has them.
+    /// Every task list, the hidden ones too.
     lists: Vec<CalInfo>,
+    /// The lists left out of the panel, by UID (`hidden_tasks`).
+    hidden: HashSet<String>,
     loaded: HashMap<String, Loaded>,
     errors: HashSet<String>,
     /// The list shown, or every one.
@@ -160,6 +172,7 @@ impl Component for TaskPanel {
             backend: crate::calendar::store::backend(),
             names: AccountNames::default(),
             lists: Vec::new(),
+            hidden: prefs.hidden_tasks.iter().cloned().collect(),
             loaded: HashMap::new(),
             errors: HashSet::new(),
             picked: Some(prefs.task_list).filter(|l| !l.is_empty()),
@@ -212,8 +225,8 @@ impl Component for TaskPanel {
                 // Not asked for yet: the first showing reads everything.
                 if self.listed_at.is_some() {
                     self.list(&sender);
-                    for l in self.lists.clone() {
-                        self.on_changed(l.uid, &sender);
+                    for uid in self.shown_uids() {
+                        self.on_changed(uid, &sender);
                     }
                 }
             }
@@ -242,13 +255,35 @@ impl Component for TaskPanel {
             TaskInput::Pick(n) => {
                 self.picked = (n as usize)
                     .checked_sub(1)
-                    .and_then(|i| self.lists.get(i))
+                    .and_then(|i| self.shown().nth(i))
                     .map(|l| l.uid.clone());
                 let uid = self.picked.clone().unwrap_or_default();
                 CalendarPrefs::update(|p| p.task_list = uid);
                 self.sync_entry();
                 self.redraw(&sender);
                 self.parts.scroller.vadjustment().set_value(0.0);
+            }
+            TaskInput::ShowLists(uids, on) => {
+                for uid in uids {
+                    if on {
+                        self.hidden.remove(&uid);
+                    } else {
+                        self.hidden.insert(uid);
+                    }
+                }
+                self.save_hidden(&sender);
+            }
+            TaskInput::OnlyList(uid) => {
+                self.hidden = self.lists.iter().filter(|l| l.uid != uid).map(|l| l.uid.clone()).collect();
+                self.save_hidden(&sender);
+            }
+            TaskInput::ShowAllLists => {
+                self.hidden.clear();
+                self.save_hidden(&sender);
+            }
+            TaskInput::HiddenChanged => {
+                self.hidden = CalendarPrefs::load().hidden_tasks.into_iter().collect();
+                self.on_hidden(&sender);
             }
             TaskInput::Add(text) => {
                 let (title, due) = tasks::typed(&text, &Words::system(), today());
@@ -298,7 +333,17 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
     picker.add_css_class("task-panel-picker");
     picker.set_tooltip_text(Some(&i18n("Task list")));
     // Two lists of one account differ only at the end of their names.
-    picker.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
+    let factory = crate::ui::contacts_page::book_label_factory(true);
+    // Never narrower than All Tasks: the panel is held wide enough for it
+    // and every button beside it, and a longer name shortens instead.
+    let all = i18n("All Tasks").chars().count() as i32 + 1;
+    factory.connect_setup(move |_, item| {
+        let label = item.downcast_ref::<gtk::ListItem>().and_then(|i| i.child()).and_downcast::<gtk::Label>();
+        if let Some(label) = label {
+            label.set_width_chars(all);
+        }
+    });
+    picker.set_factory(Some(&factory));
     picker.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
     let (s, f) = (sender.input_sender().clone(), filling.clone());
     picker.connect_selected_notify(move |p| {
@@ -308,6 +353,7 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
     });
     header.pack_start(&picker);
     header.set_title_widget(Some(&gtk::Label::new(None)));
+    let lists = lists::ListsMenu::new(sender.input_sender());
     let button = |icon: &str, tip: String, msg: fn() -> TaskInput| {
         let b = gtk::Button::from_icon_name(icon);
         b.set_tooltip_text(Some(&tip));
@@ -320,6 +366,7 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
     };
     let add = button("list-add-symbolic", i18n("New Task"), || TaskInput::New);
     button("view-refresh-symbolic", i18n("Refresh"), || TaskInput::Refresh);
+    header.pack_end(&lists.button);
 
     let entry = gtk::Entry::new();
     entry.add_css_class("task-panel-entry");
@@ -346,6 +393,14 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
     let empty = adw::StatusPage::new();
     empty.set_icon_name(Some("hylki-tasks-symbolic"));
     empty.add_css_class("compact");
+    let show_all = gtk::Button::with_label(&i18n("Show All"));
+    show_all.add_css_class("pill");
+    show_all.set_halign(gtk::Align::Center);
+    let s = sender.input_sender().clone();
+    show_all.connect_clicked(move |_| {
+        let _ = s.send(TaskInput::ShowAllLists);
+    });
+    empty.set_child(Some(&show_all));
     let spinner = adw::Spinner::new();
     spinner.set_size_request(32, 32);
     spinner.set_halign(gtk::Align::Center);
@@ -366,12 +421,14 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
     Parts {
         header,
         picker,
+        lists,
         entry,
         add,
         stack,
         scroller,
         list,
         empty,
+        show_all,
         toasts,
     }
 }
@@ -387,6 +444,15 @@ impl TaskPanel {
         self.lists.iter().find(|l| l.uid == list)
     }
 
+    /// The lists not hidden, as the picker has them.
+    fn shown(&self) -> impl Iterator<Item = &CalInfo> {
+        self.lists.iter().filter(|l| !self.hidden.contains(&l.uid))
+    }
+
+    fn shown_uids(&self) -> Vec<String> {
+        self.shown().map(|l| l.uid.clone()).collect()
+    }
+
     /// Whether the list takes changes: by what it is, and by what it says
     /// of itself once open.
     fn writable(&self, list: &CalInfo) -> bool {
@@ -400,7 +466,7 @@ impl TaskPanel {
             return Some(p).filter(|p| self.writable(p));
         }
         let last = crate::config::load_calendar_choice(true);
-        let can = || self.lists.iter().filter(|l| self.writable(l));
+        let can = || self.shown().filter(|l| self.writable(l));
         can()
             .find(|l| l.uid == last)
             .or_else(|| can().find(|l| l.kind == crate::calendar::store::CalKind::Remote))
@@ -435,7 +501,7 @@ impl TaskPanel {
         let today = today();
         self.drawn_on = Some(today);
         let mut all: Vec<Task> = Vec::new();
-        for l in &self.lists {
+        for l in self.lists.iter().filter(|l| !self.hidden.contains(&l.uid)) {
             if self.picked.as_ref().is_some_and(|p| *p != l.uid) {
                 continue;
             }
@@ -445,14 +511,13 @@ impl TaskPanel {
         }
         let arranged = tasks::arrange(all, today);
         // The lists' names only where there is more than one to tell apart.
-        let named = self.picked.is_none() && self.lists.len() > 1;
+        let named = self.picked.is_none() && self.shown().nth(1).is_some();
         let specs = rows::specs(&arranged, today, self.show_done, DONE_SHOWN, |t| rows::Look {
             list: self.info(&t.key.list).filter(|_| named).map(|l| (l.name.clone(), l.color.clone())),
             enabled: self.info(&t.key.list).is_some_and(|l| self.writable(l)) && !self.fresh.contains(&t.key),
         });
         let waiting = self
-            .lists
-            .iter()
+            .shown()
             .filter(|l| self.picked.as_ref().is_none_or(|p| *p == l.uid))
             .any(|l| !self.loaded.contains_key(&l.uid) && !self.errors.contains(&l.uid));
         let page = if !specs.is_empty() {
@@ -460,11 +525,15 @@ impl TaskPanel {
         } else if waiting {
             "loading"
         } else {
+            let all_hidden = !self.lists.is_empty() && self.shown().next().is_none();
+            self.parts.show_all.set_visible(all_hidden);
             let (title, text) = if self.lists.is_empty() {
                 (
                     i18n("No Task Lists"),
                     i18n("Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."),
                 )
+            } else if all_hidden {
+                (i18n("Every Task List Hidden"), String::new())
             } else {
                 (i18n("No Tasks"), String::new())
             };
@@ -518,8 +587,7 @@ impl TaskPanel {
 
     /// The lists a task can go to, for the dialog.
     fn sources(&self) -> Vec<crate::calendar::Source> {
-        self.lists
-            .iter()
+        self.shown()
             .filter(|l| self.writable(l))
             .map(|l| crate::calendar::Source {
                 uid: l.uid.clone(),

@@ -183,9 +183,11 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**reqhald**](https://github.com/reqhald) ([#665](https://github.com/hyprlab/hylki/pull/665)):
   the composer drawn without flicker or garbled text on the NVIDIA driver.
 - [**Peter Hagen**](https://github.com/PeterHagen) ([#664](https://github.com/hyprlab/hylki/pull/664),
-  [#663](https://github.com/hyprlab/hylki/pull/663)): shared mailboxes nested
-  under their Shared and user rows in the Folders tree, and address book names
-  shown whole in their dropdowns.
+  [#663](https://github.com/hyprlab/hylki/pull/663), [#797](https://github.com/hyprlab/hylki/pull/797)):
+  shared mailboxes nested under their Shared and user rows in the Folders
+  tree, address book names shown whole in their dropdowns, the keyboard
+  handed back to the message list after a sidebar pick, and a click below
+  the messages that clears the selection.
 - [**José Miguel Sarasola**](https://github.com/alosarjos) ([#694](https://github.com/hyprlab/hylki/issues/694),
   [#695](https://github.com/hyprlab/hylki/pull/695), [#696](https://github.com/hyprlab/hylki/issues/696),
   [#697](https://github.com/hyprlab/hylki/pull/697), [#698](https://github.com/hyprlab/hylki/pull/698)):
@@ -212,6 +214,11 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**lancelee25**](https://github.com/lancelee25) ([#735](https://github.com/hyprlab/hylki/pull/735), [#736](https://github.com/hyprlab/hylki/pull/736), [#764](https://github.com/hyprlab/hylki/pull/764)):
   NetEase accounts that open their folders, Trash, Archive, Junk and folders
   of your own on a POP3 account, and the Simplified Chinese translation.
+- [**inryoku**](https://github.com/yukionr) ([#799](https://github.com/hyprlab/hylki/pull/799),
+  [#796](https://github.com/hyprlab/hylki/pull/796), [#795](https://github.com/hyprlab/hylki/pull/795)):
+  previews that open with dashes kept at startup, task dates kept on the
+  day picked in the panel's time zone, month view clicks kept to the date
+  and the count, and the Japanese translation.
 
 ## Reports, design and ideas
 

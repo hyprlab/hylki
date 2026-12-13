@@ -6240,6 +6240,10 @@ msgstr "已复制"
 msgid "Puts the code on the clipboard"
 msgstr "将验证码复制到剪贴板"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "不显示"
+
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
 
@@ -8121,6 +8125,8 @@ msgstr "插入"
 msgid "Could not read the task lists: {e}"
 msgstr "无法添加任务：{e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "所有密钥"
@@ -8136,6 +8142,19 @@ msgstr "任务列表"
 #, fuzzy
 msgid "Task deleted"
 msgstr "任务列表"
+
+#, fuzzy
+msgid "Task Lists"
+msgstr "任务列表"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "仅显示此类型"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "日历：已隐藏 {n} 个"
 
 msgid "Overdue"
 msgstr ""
@@ -8177,6 +8196,9 @@ msgid ""
 msgstr ""
 "Google 和 Microsoft 365 通过 GNOME 在线账户登录。在那里添加账户并开启“日历”，"
 "其日历就会显示在这里。"
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -9340,6 +9362,10 @@ msgid "Their calendars are not added yet."
 msgstr "它们的日历尚未添加。"
 
 msgid "Show its calendars"
+msgstr "显示其日历"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "显示其日历"
 
 msgid "A CardDAV account in Settings → Contacts"

@@ -119,7 +119,7 @@ impl ContactSources {
         self.toasts.add_toast(toast);
     }
 
-    fn on_editor(&self) -> bool {
+    pub(super) fn on_editor(&self) -> bool {
         self.nav
             .visible_page()
             .and_then(|p| p.tag())

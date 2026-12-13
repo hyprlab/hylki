@@ -6873,6 +6873,10 @@ msgstr "Gekopieerd"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Niet getoond"
+
 msgid "The actions above the list apply to all of them."
 msgstr "De acties boven de lijst zijn op allemaal van toepassing."
 
@@ -8880,6 +8884,8 @@ msgstr "Invoegen"
 msgid "Could not read the task lists: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Alle sleutels"
@@ -8895,6 +8901,20 @@ msgstr "Takenlijst"
 #, fuzzy
 msgid "Task deleted"
 msgstr "Takenlijst"
+
+#, fuzzy
+msgid "Task Lists"
+msgstr "Takenlijst"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Toon alleen dit type"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Kalender"
+msgstr[1] "Kalender"
 
 msgid "Overdue"
 msgstr ""
@@ -8936,6 +8956,9 @@ msgid ""
 msgstr ""
 "Google en Microsoft 365 loggen in via GNOME Online Accounts. Voeg daar het "
 "account toe met Contacten ingeschakeld en het wordt hier vermeld."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10228,6 +10251,10 @@ msgstr "Het bericht is nog niet geladen."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Kalender"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Kalender"
 
 #, fuzzy

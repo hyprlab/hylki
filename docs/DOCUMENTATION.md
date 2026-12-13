@@ -1260,6 +1260,14 @@ the servers for changes, and the accounts for lists made since; the panel
 asks again every few minutes while it is open.
 
 The list at the top of the panel picks one task list, or **All Tasks**.
+The **Task Lists** button beside it shows and hides lists: a check for each
+list, grouped by account, and one for each account that does all of its
+lists. A hidden list is left out of **All Tasks**, the list at the top and
+the task dialog. Right-click a list for **Show Only This List**; **Show
+All** brings every one back. The button is tinted while any list is hidden.
+An account's switch in **Settings → Calendar** hides its task lists along
+with its calendars, and the account's page there has a switch for each
+list.
 Tasks are grouped as **Overdue**, **Today**, **Tomorrow**, **This Week**,
 **Later** and **No Due Date**, a subtask under its task unless it is due at
 another time. Completed tasks are folded under **Completed** at the end, the

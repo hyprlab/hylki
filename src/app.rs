@@ -350,6 +350,14 @@ impl SimpleComponent for AppModel {
                             sender.input(AppMsg::SidePanelDismissed);
                         }
                     },
+                    // Floating, its shadow is its edge (see styles.css).
+                    connect_collapsed_notify => |split| {
+                        if split.is_collapsed() {
+                            split.add_css_class("floating");
+                        } else {
+                            split.remove_css_class("floating");
+                        }
+                    },
 
                     #[wrap(Some)]
                     #[name = "content_stack"]

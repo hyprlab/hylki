@@ -6984,6 +6984,10 @@ msgstr "Скопировано"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Скрыты"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Действия над списком применимы ко всем из них."
 
@@ -8998,6 +9002,8 @@ msgstr "Вставить"
 msgid "Could not read the task lists: {e}"
 msgstr "Не удалось добавить задачу: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Все ключи"
@@ -9013,6 +9019,21 @@ msgstr "Список задач"
 #, fuzzy
 msgid "Task deleted"
 msgstr "Список задач"
+
+#, fuzzy
+msgid "Task Lists"
+msgstr "Список задач"
+
+#, fuzzy
+msgid "Show Only This List"
+msgstr "Показывать только этот тип"
+
+#, fuzzy
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] "Календарь"
+msgstr[1] "Календарь"
+msgstr[2] "Календарь"
 
 msgid "Overdue"
 msgstr ""
@@ -9055,6 +9076,9 @@ msgstr ""
 "Вход в Google и Microsoft 365 выполняется через «Сетевые учётные записи "
 "GNOME». Добавьте там учётную запись с включёнными контактами, и она появится "
 "здесь."
+
+msgid "Every Task List Hidden"
+msgstr ""
 
 #, fuzzy
 msgid "No Tasks"
@@ -10356,6 +10380,10 @@ msgstr "Сообщение ещё не загружено."
 
 #, fuzzy
 msgid "Show its calendars"
+msgstr "Календарь"
+
+#, fuzzy
+msgid "Show its calendars and task lists"
 msgstr "Календарь"
 
 #, fuzzy

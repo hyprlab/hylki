@@ -31,6 +31,8 @@ pub(crate) struct CalAccount {
     pub(crate) mark: &'static str,
     /// Its calendars, task lists aside: (UID, name).
     pub(crate) calendars: Vec<(String, String)>,
+    /// Its task lists, (UID, name), which its switch shows and hides too.
+    pub(crate) task_lists: Vec<(String, String)>,
 }
 
 /// A service whose calendars a mail account could bring.
@@ -88,10 +90,17 @@ pub(crate) fn others(
             origin: origin(data),
             mark: mark(data, goa),
             calendars: vec![entry],
+            task_lists: Vec::new(),
         });
+    }
+    for c in cals.iter().filter(|c| c.tasks) {
+        if let Some(a) = by_parent.iter_mut().find(|a| a.uid == c.parent) {
+            a.task_lists.push((c.uid.clone(), c.name.clone()));
+        }
     }
     for a in &mut by_parent {
         a.calendars.sort_by_key(|(_, n)| n.to_lowercase());
+        a.task_lists.sort_by_key(|(_, n)| n.to_lowercase());
     }
     by_parent.sort_by_key(|a| a.name.to_lowercase());
     by_parent

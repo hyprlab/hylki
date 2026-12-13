@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.1.2" date="2026-12-13">
+      <description>
+        <p>Fixes for Sequoia's v4 keys, Microsoft sign-in prompts, passphrases in the Flatpak, previews, the keyboard after a sidebar click, month view clicks and Settings pages that came back. A failed send's reason now stays until it is read.</p>
+      </description>
+    </release>
     <release version="2.1.1" date="2026-12-11">
       <description>
         <p>Check for Updates in the Flatpak, calendar text that keeps the app's text size, the one-minute mail check named in every language, and the Japanese translation.</p>

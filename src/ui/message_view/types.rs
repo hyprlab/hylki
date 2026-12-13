@@ -459,6 +459,9 @@ pub(crate) enum MessageViewInput {
     SetDraftsView(bool),
     /// Which folders are Templates folders, as (account, folder) (#360).
     SetTemplateFolders(std::collections::HashSet<(u32, u32)>),
+    /// Why the Outbox message about to be shown was not sent (#802), as
+    /// ((account, Outbox row), reason); sent ahead of its `Show`.
+    SetOutboxReason(Option<((u32, u32), String)>),
     /// A template banner's button: start a new message from the template,
     /// or edit it.
     TemplateAction {

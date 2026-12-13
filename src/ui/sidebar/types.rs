@@ -304,6 +304,14 @@ impl Sel {
         }
     }
 
+    /// Whether the selection is listed in the message list.
+    pub(super) fn lists_mail(&self) -> bool {
+        !matches!(
+            self,
+            Sel::None | Sel::Attachments | Sel::Calendar | Sel::Contacts | Sel::ContactScope(_)
+        )
+    }
+
     /// The same selection for the account now numbered `id`.
     pub(super) fn with_account(self, id: u32) -> Sel {
         match self {

@@ -6164,6 +6164,9 @@ msgstr ""
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+msgid "Not sent:"
+msgstr ""
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -8007,6 +8010,8 @@ msgstr ""
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -8018,6 +8023,17 @@ msgstr ""
 
 msgid "Task deleted"
 msgstr ""
+
+msgid "Task Lists"
+msgstr ""
+
+msgid "Show Only This List"
+msgstr ""
+
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Overdue"
 msgstr ""
@@ -8049,6 +8065,9 @@ msgstr ""
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
 msgstr ""
 
 msgid "No Tasks"
@@ -9181,6 +9200,9 @@ msgid "Their calendars are not added yet."
 msgstr ""
 
 msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
 msgstr ""
 
 msgid "A CardDAV account in Settings → Contacts"

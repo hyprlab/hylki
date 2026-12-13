@@ -118,6 +118,8 @@ pub(crate) enum AppMsg {
         account_id: u32,
         text: String,
         connectivity: bool,
+        /// The bar stays down until closed (#802).
+        stays: bool,
     },
     /// An LDAP directory could not be asked (#307), said once per failure.
     DirectoryError(String),
@@ -195,6 +197,9 @@ pub(crate) enum AppMsg {
         name: String,
         path: String,
     },
+    /// A sidebar pick by click or touch: the keyboard goes back to the
+    /// message list.
+    ReclaimListFocus,
 
     // ---- on_sidebar (sidebar.rs) ----
     /// An account section opened or folded in the sidebar.

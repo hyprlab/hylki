@@ -487,6 +487,9 @@ impl SimpleComponent for ContactSources {
             ContactSourcesInput::EditorShown(open) => {
                 let form = open && self.save_action.borrow().is_some();
                 if !open {
+                    // Left by back or a swipe too, so the next reload has
+                    // no page to bring back (#801).
+                    self.editing = None;
                     *self.save_action.borrow_mut() = None;
                     self.editor_slot.set_child(None::<&gtk::Widget>);
                 }
@@ -506,9 +509,13 @@ impl SimpleComponent for ContactSources {
                 self.no_eds.set_visible(!eds);
                 self.rebuild(&sender);
                 // An open page about a source follows it, wherever it is
-                // listed now, unless it holds a form being typed in.
+                // listed now, unless it holds a form being typed in. Only
+                // one on screen: the list reloads each time it is shown,
+                // and would push a page left a moment ago back over it.
                 let at = match &self.editing {
-                    Some(Editing::Source(id)) => self.sources.iter().position(|s| s.id == *id),
+                    Some(Editing::Source(id)) if self.on_editor() => {
+                        self.sources.iter().position(|s| s.id == *id)
+                    }
                     _ => None,
                 };
                 let typing = self.save_action.borrow().is_some();
