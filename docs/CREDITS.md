@@ -212,9 +212,10 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**lancelee25**](https://github.com/lancelee25) ([#735](https://github.com/hyprlab/hylki/pull/735), [#736](https://github.com/hyprlab/hylki/pull/736), [#764](https://github.com/hyprlab/hylki/pull/764)):
   NetEase accounts that open their folders, Trash, Archive, Junk and folders
   of your own on a POP3 account, and the Simplified Chinese translation.
-- [**inryoku**](https://github.com/yukionr) ([#799](https://github.com/hyprlab/hylki/pull/799)):
-  previews that open with dashes kept at startup, and the Japanese
-  translation.
+- [**inryoku**](https://github.com/yukionr) ([#799](https://github.com/hyprlab/hylki/pull/799),
+  [#796](https://github.com/hyprlab/hylki/pull/796)): previews that open
+  with dashes kept at startup, task dates kept on the day picked in the
+  panel's time zone, and the Japanese translation.
 
 ## Reports, design and ideas
 
