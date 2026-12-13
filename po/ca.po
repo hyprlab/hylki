@@ -2213,18 +2213,21 @@ msgstr "T'has donat de baixa de {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pàgina de baixa de la llista s'ha obert al navegador."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "No hi ha cap carpeta {v1} disponible"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "No hi ha cap carpeta {v1} disponible"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2237,14 +2240,27 @@ msgid "Update"
 msgstr "Actualitza"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "Claus OpenPGP"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "S'està reiniciant l'Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Claus OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Reinicia ara"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Reinicia ara"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2252,10 +2268,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Envia el missatge que estàs escrivint"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Reinicia ara"
 
 msgid "Hylki Is Up to Date"
 msgstr ""

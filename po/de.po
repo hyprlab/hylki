@@ -2116,17 +2116,20 @@ msgstr "Von {name} abgemeldet."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Die Abmeldeseite der Liste wird im Browser geöffnet."
 
-msgid "Hylki {new} is available. You have {old}."
-msgstr "Hylki {new} ist verfügbar. Installiert ist {old}."
+msgid "Hylki {version} Is Available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr "Update verfügbar"
 
 msgid "A newer version of Hylki is available."
 msgstr "Eine neuere Version von Hylki ist verfügbar."
 
 msgid "Install it with Software, or in a terminal:"
 msgstr "Mit »Software« oder über ein Terminal installieren:"
-
-msgid "Update Available"
-msgstr "Update verfügbar"
 
 msgid "Skip This Version"
 msgstr "Diese Version überspringen"
@@ -2137,14 +2140,26 @@ msgstr "Kommando kopieren"
 msgid "Update"
 msgstr "Aktualisieren"
 
+#, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP-Schlüssel"
+
 msgid "Updating Hylki"
 msgstr "Aktualisiere Hylki"
 
 msgid "Hide"
 msgstr "Ausblenden"
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr "Hylki {new} wurde installiert. Zum Verwenden neu starten."
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP-Schlüssel"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Zum Aktualisieren neu starten"
+
+msgid "Restart to Update"
+msgstr "Zum Aktualisieren neu starten"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2152,9 +2167,6 @@ msgstr ""
 
 msgid "Close the messages you are writing first."
 msgstr "Zuerst offene Nachrichtenentwürfe schließen."
-
-msgid "Restart to Update"
-msgstr "Zum Aktualisieren neu starten"
 
 msgid "Hylki Is Up to Date"
 msgstr "Hylki ist auf dem neuesten Stand"
@@ -10823,6 +10835,12 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hylki {new} is available. You have {old}."
+#~ msgstr "Hylki {new} ist verfügbar. Installiert ist {old}."
+
+#~ msgid "Hylki {new} is installed. Restart to use it."
+#~ msgstr "Hylki {new} wurde installiert. Zum Verwenden neu starten."
 
 #, fuzzy
 #~ msgid ""

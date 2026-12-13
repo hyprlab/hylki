@@ -2115,17 +2115,20 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 "La page de désabonnement de la liste est ouverte dans votre navigateur."
 
-msgid "Hylki {new} is available. You have {old}."
-msgstr "Hylki {new} est disponible. Vous avez la version {old}."
+msgid "Hylki {version} Is Available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr "Mise à jour disponible"
 
 msgid "A newer version of Hylki is available."
 msgstr "Une version plus récente de Hylki est disponible."
 
 msgid "Install it with Software, or in a terminal:"
 msgstr "Installez-la avec Logiciels, ou dans un terminal :"
-
-msgid "Update Available"
-msgstr "Mise à jour disponible"
 
 msgid "Skip This Version"
 msgstr "Ignorer cette version"
@@ -2136,14 +2139,26 @@ msgstr "Copier la commande"
 msgid "Update"
 msgstr "Mettre à jour"
 
+#, fuzzy
+msgid "Updating to {version}"
+msgstr "Clés OpenPGP"
+
 msgid "Updating Hylki"
 msgstr "Mise à jour de Hylki"
 
 msgid "Hide"
 msgstr "Masquer"
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr "Hylki {new} est installé. Redémarrez pour l’utiliser."
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Clés OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Redémarrer pour mettre à jour"
+
+msgid "Restart to Update"
+msgstr "Redémarrer pour mettre à jour"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2151,9 +2166,6 @@ msgstr ""
 
 msgid "Close the messages you are writing first."
 msgstr "Fermez d’abord les messages en cours de rédaction."
-
-msgid "Restart to Update"
-msgstr "Redémarrer pour mettre à jour"
 
 msgid "Hylki Is Up to Date"
 msgstr "Hylki est à jour"
@@ -10746,6 +10758,12 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hylki {new} is available. You have {old}."
+#~ msgstr "Hylki {new} est disponible. Vous avez la version {old}."
+
+#~ msgid "Hylki {new} is installed. Restart to use it."
+#~ msgstr "Hylki {new} est installé. Redémarrez pour l’utiliser."
 
 #, fuzzy
 #~ msgid ""

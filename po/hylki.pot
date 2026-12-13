@@ -1956,16 +1956,19 @@ msgstr ""
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
 msgstr ""
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
-msgstr ""
-
-msgid "Update Available"
 msgstr ""
 
 msgid "Skip This Version"
@@ -1977,22 +1980,28 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
+msgid "Updating to {version}"
+msgstr ""
+
 msgid "Updating Hylki"
 msgstr ""
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
+msgid "Updated to {version}"
+msgstr ""
+
+msgid "Restart to use it."
+msgstr ""
+
+msgid "Restart to Update"
 msgstr ""
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
 
 msgid "Close the messages you are writing first."
-msgstr ""
-
-msgid "Restart to Update"
 msgstr ""
 
 msgid "Hylki Is Up to Date"

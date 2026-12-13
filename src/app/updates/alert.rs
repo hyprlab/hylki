@@ -43,12 +43,13 @@ impl AppModel {
     ) -> adw::MessageDialog {
         let install = self.updates.install.clone();
         let version = found.version.as_ref().map(|v| v.display());
-        let mut body = match &version {
-            Some(v) => i18n_f(
-                "Hylki {new} is available. You have {old}.",
-                &[("new", v), ("old", crate::VERSION)],
+        // The version leads, in the heading: it is what the dialog is about.
+        let (heading, mut body) = match &version {
+            Some(v) => (
+                i18n_f("Hylki {version} Is Available", &[("version", v)]),
+                i18n_f("You have {old}.", &[("old", crate::VERSION)]),
             ),
-            None => i18n("A newer version of Hylki is available."),
+            None => (i18n("Update Available"), i18n("A newer version of Hylki is available.")),
         };
         let command = install.as_ref().and_then(Install::command);
         if command.is_some() {
@@ -57,7 +58,7 @@ impl AppModel {
         }
         let dialog = crate::ui::dialog::message_dialog(
             Some(&self.window),
-            Some(i18n("Update Available").as_str()),
+            Some(heading.as_str()),
             Some(body.as_str()),
         );
         let extra = gtk::Box::new(gtk::Orientation::Vertical, 12);
@@ -117,15 +118,18 @@ impl AppModel {
 
     #[allow(deprecated)]
     fn installing_dialog(&mut self) -> adw::MessageDialog {
-        let dialog = crate::ui::dialog::message_dialog(
-            Some(&self.window),
-            Some(i18n("Updating Hylki").as_str()),
-            None,
-        );
+        let (version, done) = match &self.updates.state {
+            State::Installing(found, done) => (found.version.as_ref().map(|v| v.display()), *done),
+            _ => (None, 0),
+        };
+        let heading = match &version {
+            Some(v) => i18n_f("Updating to {version}", &[("version", v)]),
+            None => i18n("Updating Hylki"),
+        };
+        let dialog =
+            crate::ui::dialog::message_dialog(Some(&self.window), Some(heading.as_str()), None);
         let bar = gtk::ProgressBar::new();
-        if let State::Installing(_, done) = &self.updates.state {
-            bar.set_fraction(f64::from(*done) / 100.0);
-        }
+        bar.set_fraction(f64::from(done) / 100.0);
         bar.set_margin_top(6);
         dialog.set_extra_child(Some(&bar));
         self.updates.progress = Some(bar);
@@ -150,9 +154,15 @@ impl AppModel {
         version: Option<String>,
         sender: &ComponentSender<Self>,
     ) -> adw::MessageDialog {
-        let mut body = match &version {
-            Some(v) => i18n_f("Hylki {new} is installed. Restart to use it.", &[("new", v)]),
-            None => i18n("A newer version of Hylki is installed. Restart to use it."),
+        let (heading, mut body) = match &version {
+            Some(v) => (
+                i18n_f("Updated to {version}", &[("version", v)]),
+                i18n("Restart to use it."),
+            ),
+            None => (
+                i18n("Restart to Update"),
+                i18n("A newer version of Hylki is installed. Restart to use it."),
+            ),
         };
         let writing = !self.composers.is_empty();
         if writing {
@@ -161,7 +171,7 @@ impl AppModel {
         }
         let dialog = crate::ui::dialog::message_dialog(
             Some(&self.window),
-            Some(i18n("Restart to Update").as_str()),
+            Some(heading.as_str()),
             Some(body.as_str()),
         );
         dialog.add_responses(&[

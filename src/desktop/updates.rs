@@ -140,6 +140,13 @@ pub(crate) fn check(install: &Install) -> Result<Option<Found>, String> {
     }
 }
 
+/// The channel's newest version when it is newer than this one: the
+/// version of what the Flatpak's portal found, which it only knows by
+/// commit. Blocks on the network: run it off the main thread.
+pub(crate) fn newer_on_channel() -> Option<Version> {
+    channel_version().filter(|v| *v > running())
+}
+
 /// The newest version on this build's channel, from the apt suites, which
 /// every ship publishes with the AppImage and the Flatpak: a beta build
 /// moves on to a newer stable one.

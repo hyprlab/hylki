@@ -2152,18 +2152,21 @@ msgstr "Afgemeld bij {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "De afmeldpagina van de lijst is geopend in je browser."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Geen voorbeeld beschikbaar"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "Geen voorbeeld beschikbaar"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2176,14 +2179,27 @@ msgid "Update"
 msgstr "Bijwerken"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP-sleutels"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "Hylki opnieuw opstarten"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP-sleutels"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Start nu opnieuw op"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Start nu opnieuw op"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2191,10 +2207,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Verzend het bericht dat je schrijft"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Start nu opnieuw op"
 
 msgid "Hylki Is Up to Date"
 msgstr ""

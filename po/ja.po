@@ -2021,8 +2021,14 @@ msgstr "「{name}」の購読を解除しました。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "ブラウザーでメーリングリストの購読解除ページを開きました。"
 
-msgid "Hylki {new} is available. You have {old}."
-msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"
+msgid "Hylki {version} Is Available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr "アップデートがあります"
 
 msgid "A newer version of Hylki is available."
 msgstr "Hylkiの新しいバージョンが利用できます。"
@@ -2031,9 +2037,6 @@ msgid "Install it with Software, or in a terminal:"
 msgstr ""
 "「ソフトウェア」からインストールするか、端末で次のコマンドを実行してくださ"
 "い。"
-
-msgid "Update Available"
-msgstr "アップデートがあります"
 
 msgid "Skip This Version"
 msgstr "このバージョンをスキップ"
@@ -2044,24 +2047,32 @@ msgstr "コマンドをコピー"
 msgid "Update"
 msgstr "更新"
 
+#, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP v{version}"
+
 msgid "Updating Hylki"
 msgstr "Hylkiを更新中"
 
 msgid "Hide"
 msgstr "非表示"
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
-"Hylki {new} をインストールしました。再起動すると新しいバージョンを使えます。"
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "再起動して更新"
+
+msgid "Restart to Update"
+msgstr "再起動して更新"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr "Hylkiの新しいバージョンをインストールしました。再起動すると使えます。"
 
 msgid "Close the messages you are writing first."
 msgstr "先に作成中のメッセージを閉じてください。"
-
-msgid "Restart to Update"
-msgstr "再起動して更新"
 
 msgid "Hylki Is Up to Date"
 msgstr "Hylkiは最新です"
@@ -10398,6 +10409,14 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hylki {new} is available. You have {old}."
+#~ msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"
+
+#~ msgid "Hylki {new} is installed. Restart to use it."
+#~ msgstr ""
+#~ "Hylki {new} をインストールしました。再起動すると新しいバージョンを使えま"
+#~ "す。"
 
 #, fuzzy
 #~ msgid ""

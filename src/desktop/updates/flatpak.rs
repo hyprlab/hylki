@@ -4,8 +4,8 @@
 //! background) and only the running instance is old; its Update call
 //! installs the newer build with no new permission in the manifest. The
 //! restart helper's bus activation then starts the newest installed build.
-//! The portal tells commits apart, not versions, so nothing here has a
-//! version number to show.
+//! The portal tells commits apart, not versions: the dialog's version
+//! comes from the channel's apt suites (`updates::newer_on_channel`).
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,8 +23,9 @@ const MONITOR: &str = "org.freedesktop.portal.Flatpak.UpdateMonitor";
 pub(crate) enum Event {
     /// The remote has a newer build than the installed one.
     Available,
-    /// A newer build is installed; a restart runs it.
-    Installed,
+    /// A newer build is installed; a restart runs it. `newest` when it is
+    /// the remote's build too, so the channel's newest version is its own.
+    Installed { newest: bool },
     /// An update the app asked for, so far, from 0 to 100.
     Progress(u32),
     /// The update failed, with the portal's message.
@@ -206,7 +207,7 @@ fn read_signal(signal: &str, params: &glib::Variant) -> Option<Event> {
             let (running, local, remote) =
                 (commit("running-commit"), commit("local-commit"), commit("remote-commit"));
             if !local.is_empty() && local != running {
-                Some(Event::Installed)
+                Some(Event::Installed { newest: remote.is_empty() || remote == local })
             } else if !remote.is_empty() && remote != local {
                 Some(Event::Available)
             } else {
@@ -223,7 +224,7 @@ fn read_signal(signal: &str, params: &glib::Variant) -> Option<Event> {
                     Some(Event::Progress((op * 100 + number("progress")) / ops))
                 }
                 // Done, or nothing was left to do: the newer build is there.
-                1 | 2 => Some(Event::Installed),
+                1 | 2 => Some(Event::Installed { newest: true }),
                 _ => {
                     let text = |key: &str| info.lookup::<String>(key).ok().flatten();
                     Some(Event::Failed(
@@ -257,7 +258,9 @@ mod tests {
                 ("remote-commit", m.to_variant()),
             ])
         };
-        assert_eq!(read_signal("UpdateAvailable", &s("a", "b", "b")), Some(Event::Installed));
+        let installed = |newest| Some(Event::Installed { newest });
+        assert_eq!(read_signal("UpdateAvailable", &s("a", "b", "b")), installed(true));
+        assert_eq!(read_signal("UpdateAvailable", &s("a", "b", "c")), installed(false));
         assert_eq!(read_signal("UpdateAvailable", &s("a", "a", "c")), Some(Event::Available));
         assert_eq!(read_signal("UpdateAvailable", &s("a", "a", "a")), None);
     }
@@ -301,7 +304,7 @@ mod tests {
             ])
         };
         assert_eq!(read_signal("Progress", &p(0, 1, 2, 50)), Some(Event::Progress(75)));
-        assert_eq!(read_signal("Progress", &p(2, 1, 2, 100)), Some(Event::Installed));
+        assert_eq!(read_signal("Progress", &p(2, 1, 2, 100)), Some(Event::Installed { newest: true }));
         assert_eq!(read_signal("Progress", &p(3, 0, 1, 0)), Some(Event::Failed(String::new())));
     }
 }

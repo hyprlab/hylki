@@ -1953,18 +1953,21 @@ msgstr "已退订 {name}。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "邮件列表的退订页面已在你的浏览器中打开。"
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "无可用预览"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "无可用预览"
 
 msgid "Skip This Version"
 msgstr ""
@@ -1977,14 +1980,27 @@ msgid "Update"
 msgstr "更新"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP 密钥"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "正在重启 Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP 密钥"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "立即重启"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "立即重启"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -1992,10 +2008,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "发送正在撰写的邮件"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "立即重启"
 
 msgid "Hylki Is Up to Date"
 msgstr ""

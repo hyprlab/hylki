@@ -2343,18 +2343,21 @@ msgstr "Wypisano z listy {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Otwarto w przeglądarce stronę wypisania z listy."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Brak katalogu {v1}"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "Brak katalogu {v1}"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2367,14 +2370,27 @@ msgid "Update"
 msgstr "Zaktualizuj"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "Klucze OpenPGP"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "Ponowne uruchamianie aplikacji Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Klucze OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Uruchom ponownie teraz"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Uruchom ponownie teraz"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2382,10 +2398,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Wyślij pisaną wiadomość"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Uruchom ponownie teraz"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
