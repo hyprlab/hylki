@@ -4376,7 +4376,6 @@ msgstr "名称和颜色…"
 msgid "Color…"
 msgstr "颜色…"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "刷新"
 
@@ -6240,6 +6239,10 @@ msgstr "已复制"
 
 msgid "Puts the code on the clipboard"
 msgstr "将验证码复制到剪贴板"
+
+#, fuzzy
+msgid "Not sent:"
+msgstr "不显示"
 
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
@@ -8122,6 +8125,8 @@ msgstr "插入"
 msgid "Could not read the task lists: {e}"
 msgstr "无法添加任务：{e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "所有密钥"

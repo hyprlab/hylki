@@ -4907,7 +4907,6 @@ msgstr "Canvia el nom de la carpeta…"
 msgid "Color…"
 msgstr "Color"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Actualitza"
 
@@ -6993,6 +6992,10 @@ msgstr "Copiat"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "No mostrat"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Les accions de sobre de la llista s'apliquen a tots."
 
@@ -9021,6 +9024,8 @@ msgstr "Insereix"
 msgid "Could not read the task lists: {e}"
 msgstr "No s'ha pogut canviar la destacat: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Tots els tipus"

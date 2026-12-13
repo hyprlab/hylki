@@ -4542,7 +4542,6 @@ msgstr "名前と色…"
 msgid "Color…"
 msgstr "色…"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "更新"
 
@@ -6470,6 +6469,10 @@ msgstr "コピーしました"
 msgid "Puts the code on the clipboard"
 msgstr "コードをクリップボードにコピー"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "非表示"
+
 msgid "The actions above the list apply to all of them."
 msgstr "一覧の上にある操作は、選択したすべての項目に適用されます。"
 
@@ -8393,6 +8396,8 @@ msgstr "挿入"
 msgid "Could not read the task lists: {e}"
 msgstr "タスクリストを読み込めませんでした：{e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr "すべてのタスク"
 

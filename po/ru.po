@@ -4899,7 +4899,6 @@ msgstr "Переименовать папку…"
 msgid "Color…"
 msgstr "Цвет"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -6985,6 +6984,10 @@ msgstr "Скопировано"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Скрыты"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Действия над списком применимы ко всем из них."
 
@@ -8999,6 +9002,8 @@ msgstr "Вставить"
 msgid "Could not read the task lists: {e}"
 msgstr "Не удалось добавить задачу: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Все ключи"

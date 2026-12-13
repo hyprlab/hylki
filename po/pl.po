@@ -5100,7 +5100,6 @@ msgstr "Zmień nazwę katalogu…"
 msgid "Color…"
 msgstr "Kolor"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Odśwież"
 
@@ -7254,6 +7253,10 @@ msgstr "Skopiowano"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Niewyświetlane"
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -9330,6 +9333,8 @@ msgstr "Wstaw"
 msgid "Could not read the task lists: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Wszystkie typy"

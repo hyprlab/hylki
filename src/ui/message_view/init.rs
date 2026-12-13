@@ -96,6 +96,7 @@ impl MessageView {
             skip_freeze: false,
             drafts_view: false,
             template_folders: std::collections::HashSet::new(),
+            outbox_reason: None,
             frame_heights: std::collections::HashMap::new(),
             instant: false,
             selected_cards: Vec::new(),

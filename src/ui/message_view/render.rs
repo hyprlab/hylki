@@ -5,7 +5,7 @@
 use super::frame::{
     theme_colors_for, LIVE_ATTACHED, LIVE_ATTS, LIVE_CODE, LIVE_COLORS, LIVE_FOLDBAR, LIVE_FOLDED,
     LIVE_GROUNDS, LIVE_INVITE, LIVE_MARKS, LIVE_PLAIN, LIVE_READ, LIVE_RECEIPT, LIVE_SENT,
-    LIVE_TAGS, LIVE_TEMPLATES, LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
+    LIVE_TAGS, LIVE_TEMPLATES, LIVE_UNSENT, LIVE_TRANSLATE, LIVE_TRANSLATE_ON, LIVE_UNSUB,
 };
 use super::types::TrState;
 use super::MessageView;
@@ -179,6 +179,7 @@ impl MessageView {
             self.template_folders
                 .contains(&(m.account_id, m.folder_id))
                 .hash(&mut h);
+            self.unsent_reason(m).hash(&mut h);
             // Tags are patched into a card live; Gmail labels (#374) only
             // change with a sync, and are drawn with the card.
             m.labels.hash(&mut h);
@@ -239,6 +240,13 @@ impl MessageView {
         });
         LIVE_FOLDED.with(|f| *f.borrow_mut() = self.folded_cards());
         LIVE_SENT.with(|s| *s.borrow_mut() = self.sent.clone());
+        LIVE_UNSENT.with(|u| {
+            *u.borrow_mut() = self
+                .thread
+                .iter()
+                .filter_map(|m| Some(((m.account_id, m.id), self.unsent_reason(m)?.to_string())))
+                .collect()
+        });
         LIVE_TEMPLATES.with(|t| {
             *t.borrow_mut() = self
                 .thread

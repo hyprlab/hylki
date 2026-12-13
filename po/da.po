@@ -4634,7 +4634,6 @@ msgstr "Navn og farve…"
 msgid "Color…"
 msgstr "Farve…"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Opdatér"
 
@@ -6608,6 +6607,10 @@ msgstr "Kopieret"
 msgid "Puts the code on the clipboard"
 msgstr "Kopierer koden til udklipsholderen"
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Vises ikke"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Handlingerne over listen gælder for alle de valgte meddelelser."
 
@@ -8548,6 +8551,8 @@ msgstr "Indsæt"
 msgid "Could not read the task lists: {e}"
 msgstr "Kunne ikke tilføje opgaven: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Alle nøgler"

@@ -4824,7 +4824,6 @@ msgstr "Klasörü Yeniden Adlandır…"
 msgid "Color…"
 msgstr "Renk"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -6878,6 +6877,10 @@ msgstr "Kopyalandı"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Gösterilmiyor"
+
 msgid "The actions above the list apply to all of them."
 msgstr "Listenin üzerindeki işlemler bunların tümüne uygulanır."
 
@@ -8865,6 +8868,8 @@ msgstr "Ekle"
 msgid "Could not read the task lists: {e}"
 msgstr "Görev eklenemedi: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Tüm Anahtarlar"

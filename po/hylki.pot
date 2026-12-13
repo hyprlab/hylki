@@ -4343,7 +4343,6 @@ msgstr ""
 msgid "Color…"
 msgstr ""
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr ""
 
@@ -6163,6 +6162,9 @@ msgid "Copied"
 msgstr ""
 
 msgid "Puts the code on the clipboard"
+msgstr ""
+
+msgid "Not sent:"
 msgstr ""
 
 msgid "The actions above the list apply to all of them."
@@ -8008,6 +8010,8 @@ msgstr ""
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 

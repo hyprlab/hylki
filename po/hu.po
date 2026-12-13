@@ -5005,7 +5005,6 @@ msgstr "Mappa átnevezése…"
 msgid "Color…"
 msgstr "Szín"
 
-#. It asks for lists made since, too.
 msgid "Refresh"
 msgstr "Frissítés"
 
@@ -7137,6 +7136,10 @@ msgstr "Másolva"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
+#, fuzzy
+msgid "Not sent:"
+msgstr "Nem jelenik meg"
+
 msgid "The actions above the list apply to all of them."
 msgstr ""
 
@@ -9207,6 +9210,8 @@ msgstr "Beszúrás"
 msgid "Could not read the task lists: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
 
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
 #, fuzzy
 msgid "All Tasks"
 msgstr "Minden típus"
