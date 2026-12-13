@@ -21,9 +21,14 @@
   List. Hidden lists are left out of All Tasks, the list picker and the
   task dialog. An account's switch in Settings → Calendar hides its task
   lists along with its calendars, and the account's page lists a switch
-  for each. Refresh moved into the same menu: beside the window's controls
-  the header has room for two buttons. Stored as `hidden_tasks` in
-  `calendar.toml`.
+  for each. Stored as `hidden_tasks` in `calendar.toml`. The task panel is
+  no narrower than its header with every button showing.
+- **Fix: the day and task panels cut off the window's controls** (#783). In
+  a window too narrow for the panel beside the panes, the panel stayed
+  docked and pushed the window's controls and its own buttons past the
+  right edge, instead of floating over the panes. Dragging the panel wider
+  did the same. The panel now floats as soon as it does not fit, and its
+  edge stops where the window has no more room.
 - **Fix: v4 keys in Sequoia's stores were not seen** (#759, reported by
   andrzejczerniak). Hylki took only v6 keys from Sequoia's certificate
   store and key store, and left every v4 key there to GnuPG. `sq` makes v4

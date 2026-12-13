@@ -333,7 +333,17 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
     picker.add_css_class("task-panel-picker");
     picker.set_tooltip_text(Some(&i18n("Task list")));
     // Two lists of one account differ only at the end of their names.
-    picker.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
+    let factory = crate::ui::contacts_page::book_label_factory(true);
+    // Never narrower than All Tasks: the panel is held wide enough for it
+    // and every button beside it, and a longer name shortens instead.
+    let all = i18n("All Tasks").chars().count() as i32 + 1;
+    factory.connect_setup(move |_, item| {
+        let label = item.downcast_ref::<gtk::ListItem>().and_then(|i| i.child()).and_downcast::<gtk::Label>();
+        if let Some(label) = label {
+            label.set_width_chars(all);
+        }
+    });
+    picker.set_factory(Some(&factory));
     picker.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
     let (s, f) = (sender.input_sender().clone(), filling.clone());
     picker.connect_selected_notify(move |p| {
@@ -355,8 +365,7 @@ fn build(root: &gtk::Box, filling: &std::rc::Rc<std::cell::Cell<bool>>, sender: 
         b
     };
     let add = button("list-add-symbolic", i18n("New Task"), || TaskInput::New);
-    // Refresh is in its popover: beside the window's controls the header
-    // has room for the picker and two buttons.
+    button("view-refresh-symbolic", i18n("Refresh"), || TaskInput::Refresh);
     header.pack_end(&lists.button);
 
     let entry = gtk::Entry::new();

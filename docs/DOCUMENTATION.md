@@ -1255,9 +1255,9 @@ servers: Google Tasks and Microsoft To Do from GNOME Online Accounts (with
 **Calendar** switched on for the account), Nextcloud and other CalDAV
 servers, and lists on this computer. A change made here reaches the server
 and the other apps that read it, Endeavour and Evolution among them, and a
-change made elsewhere shows up here. **Refresh** in the panel's **Task
-Lists** menu asks the servers for changes, and the accounts for lists made
-since; the panel asks again every few minutes while it is open.
+change made elsewhere shows up here. **Refresh** in the panel's header asks
+the servers for changes, and the accounts for lists made since; the panel
+asks again every few minutes while it is open.
 
 The list at the top of the panel picks one task list, or **All Tasks**.
 The **Task Lists** button beside it shows and hides lists: a check for each

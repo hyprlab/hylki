@@ -62,13 +62,6 @@ impl ListsMenu {
             let _ = s.send(TaskInput::ShowAllLists);
         });
         footer.append(&show_all);
-        let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        spacer.set_hexpand(true);
-        footer.append(&spacer);
-        // It asks for lists made since, too.
-        let refresh = gtk::Button::with_label(&i18n("Refresh"));
-        refresh.add_css_class("flat");
-        footer.append(&refresh);
 
         let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
         body.append(&scroller);
@@ -77,11 +70,6 @@ impl ListsMenu {
         let popover = gtk::Popover::new();
         popover.set_child(Some(&body));
         button.set_popover(Some(&popover));
-        let (s, p) = (input.clone(), popover.clone());
-        refresh.connect_clicked(move |_| {
-            p.popdown();
-            let _ = s.send(TaskInput::Refresh);
-        });
 
         let css = gtk::CssProvider::new();
         if let Some(display) = gtk::gdk::Display::default() {

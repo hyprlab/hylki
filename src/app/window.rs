@@ -98,8 +98,9 @@ pub(super) fn panes_floor(stack: &gtk::Stack) -> i32 {
 ///
 /// The day panel is not part of the floor: where it does not fit beside
 /// the panes at theirs, it floats over them. Neither the room beside the
-/// sidebar nor the panes' floor depends on where the panel is, so the
-/// choice cannot go back and forth.
+/// sidebar nor the panes' floor depends on where the panel is, and the
+/// panel is measured as it is on screen, so the choice cannot go back and
+/// forth.
 fn follow_content_floor(
     root: &adw::ApplicationWindow,
     widgets: &AppModelWidgets,
@@ -116,6 +117,7 @@ fn follow_content_floor(
     let floor = std::rc::Rc::new(std::cell::Cell::new(0));
     let rail_floor = std::rc::Rc::new(std::cell::Cell::new(0));
     let float = std::rc::Rc::new(std::cell::Cell::new(false));
+    let shown_panel = std::rc::Rc::new(std::cell::Cell::new(0));
     let sender = sender.input_sender().clone();
     let fit = move |win: &adw::ApplicationWindow| {
         let (Some(stack), Some(split), Some(peek)) = (stack.upgrade(), split.upgrade(), peek.upgrade())
@@ -154,11 +156,25 @@ fn follow_content_floor(
             }
             // Not laid out yet: nothing to go by.
             if split.width() > 0 {
-                let panel = split
+                let measured = split
                     .sidebar()
                     .map_or(0, |p| p.measure(gtk::Orientation::Horizontal, -1).0);
-                let no_room = split.width() < panes + panel;
+                // On screen, the panel carries the window's controls; put
+                // away, it gives them back and measures narrower, which
+                // would dock it again at once. It is measured as it shows.
+                let panel = if split.shows_sidebar() || shown_panel.get() == 0 {
+                    if split.shows_sidebar() {
+                        shown_panel.set(measured);
+                    }
+                    measured
+                } else {
+                    shown_panel.get()
+                };
+                let no_room = crate::ui::side_panel::room_right_of(&split, win) < panes + panel;
                 if float.replace(no_room) != no_room {
+                    // At once as well as in the model: the frame drawn
+                    // meanwhile would have the panel cut off at the edge.
+                    split.set_collapsed(no_room);
                     let _ = sender.send(AppMsg::SidePanelFloat(no_room));
                 }
             }
