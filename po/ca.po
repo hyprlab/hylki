@@ -1586,6 +1586,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Les teves etiquetes"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Personalitzada…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Personalitza les columnes…"
+
 msgid "Hide Status Bar"
 msgstr "Amaga la barra d'estat"
 
@@ -8222,6 +8230,7 @@ msgstr "Per defecte del sistema"
 msgid "Restore Defaults"
 msgstr "Restaura els valors per defecte"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -8230,16 +8239,6 @@ msgstr ""
 #, fuzzy
 msgid "Restore Default"
 msgstr "Restaura els valors per defecte"
-
-msgid "Single-key shortcuts"
-msgstr "Dreceres d'una sola tecla"
-
-msgid "Gmail keys"
-msgstr "Tecles del Gmail"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Personalitza les columnes…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10976,8 +10975,14 @@ msgstr ""
 "Per utilitzar-ho al GNOME, instal·la una extensió de dock com ara Dash to "
 "Dock."
 
+msgid "Single-key shortcuts"
+msgstr "Dreceres d'una sola tecla"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Prem Ctrl+? per llistar totes les dreceres."
+
+msgid "Gmail keys"
+msgstr "Tecles del Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Canvia les dreceres d'una sola tecla per les equivalents del Gmail."

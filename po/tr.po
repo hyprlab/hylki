@@ -1521,6 +1521,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Etiketleriniz"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Özel…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Sütunları Özelleştir…"
+
 msgid "Hide Status Bar"
 msgstr "Durum Çubuğunu Gizle"
 
@@ -8087,6 +8095,7 @@ msgstr "Sistem varsayılanı"
 msgid "Restore Defaults"
 msgstr "Varsayılanları Geri Yükle"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -8094,16 +8103,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "Varsayılanı Geri Yükle"
-
-msgid "Single-key shortcuts"
-msgstr "Tek tuşlu kısayollar"
-
-msgid "Gmail keys"
-msgstr "Gmail tuşları"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Sütunları Özelleştir…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10790,8 +10789,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "GNOME üzerinde kullanmak için Dash to Dock gibi bir rıhtım uzantısı kurun."
 
+msgid "Single-key shortcuts"
+msgstr "Tek tuşlu kısayollar"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Tüm kısayolları listelemek için Ctrl+? tuşlarına basın."
+
+msgid "Gmail keys"
+msgstr "Gmail tuşları"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Tek tuşlu kısayolları Gmail karşılıklarıyla değiştirir."

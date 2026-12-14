@@ -551,7 +551,21 @@ impl AppModel {
             .child(&page)
             .build();
         let tv = adw::ToolbarView::new();
-        tv.add_top_bar(&adw::HeaderBar::new());
+        // Settings' editor for the single keys (#803), from the list of
+        // them.
+        let header = adw::HeaderBar::new();
+        let customize = gtk::Button::with_label(&i18n("Customize…"));
+        customize.set_tooltip_text(Some(&i18n("Customize Shortcuts")));
+        {
+            let win = win.clone();
+            let s = self.self_sender.clone();
+            customize.connect_clicked(move |_| {
+                win.close();
+                s.emit(AppMsg::CustomizeShortcuts);
+            });
+        }
+        header.pack_start(&customize);
+        tv.add_top_bar(&header);
         tv.set_content(Some(&scroller));
         win.set_content(Some(&tv));
 

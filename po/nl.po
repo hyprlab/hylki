@@ -1525,6 +1525,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Jouw tags"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Aangepast…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Kolommen aanpassen…"
+
 msgid "Hide Status Bar"
 msgstr "Statusbalk verbergen"
 
@@ -8086,6 +8094,7 @@ msgstr "Systeemstandaard"
 msgid "Restore Defaults"
 msgstr "Standaardinstellingen herstellen"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -8093,16 +8102,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "Standaard herstellen"
-
-msgid "Single-key shortcuts"
-msgstr "Sneltoetsen met één toets"
-
-msgid "Gmail keys"
-msgstr "Gmail-sleutels"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Kolommen aanpassen…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10832,8 +10831,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "Om op GNOME te gebruiken, installeer je een dock-extensie zoals Dash to Dock."
 
+msgid "Single-key shortcuts"
+msgstr "Sneltoetsen met één toets"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Druk op Ctrl+? om alle snelkoppelingen weer te geven."
+
+msgid "Gmail keys"
+msgstr "Gmail-sleutels"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Wisselt de sneltoetsen met één toets om voor Gmail-equivalenten."

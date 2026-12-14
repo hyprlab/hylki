@@ -334,6 +334,7 @@ impl AppModel {
             | AppMsg::DeleteDraft { .. }
             | AppMsg::DraftSaved { .. }) => self.on_drafts(msg, sender),
             msg @ (AppMsg::ShowSettingsPage(..)
+            | AppMsg::CustomizeShortcuts
             | AppMsg::AddCalendarAccount
             | AppMsg::ShowLocalCalendars
             | AppMsg::OpenSettings

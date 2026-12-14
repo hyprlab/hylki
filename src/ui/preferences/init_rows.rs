@@ -566,6 +566,7 @@ impl Preferences {
         p.files_large_row
             .set_selected(files_large_index(self.files.large));
         p.files_limit_row.set_value(self.files.limit_mb as f64);
+        self.keys_editor_row = Some(p.keys_editor_row.clone());
         self.files_rows = Some((
             p.files_action_row.clone(),
             p.files_large_row.clone(),

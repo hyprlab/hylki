@@ -1491,6 +1491,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Dine mærkater"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Brugerdefineret…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Tilpas kolonner…"
+
 msgid "Hide Status Bar"
 msgstr "Skjul statuslinje"
 
@@ -7796,6 +7804,7 @@ msgstr "Systemstandard"
 msgid "Restore Defaults"
 msgstr "Gendan standardindstillinger"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -7803,16 +7812,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "Gendan standard"
-
-msgid "Single-key shortcuts"
-msgstr "Genveje med én tast"
-
-msgid "Gmail keys"
-msgstr "Gmail-tastaturgenveje"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Tilpas kolonner…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10407,8 +10406,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "Installér en dockudvidelse som Dash to Dock for at bruge funktionen på GNOME."
 
+msgid "Single-key shortcuts"
+msgstr "Genveje med én tast"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Tryk Ctrl+? for at vise alle genveje."
+
+msgid "Gmail keys"
+msgstr "Gmail-tastaturgenveje"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Erstatter enkelt-tast-genvejene med de tilsvarende Gmail-genveje."

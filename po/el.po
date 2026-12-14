@@ -1582,6 +1582,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Οι ετικέτες σας"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Προσαρμοσμένο…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Προσαρμογή στηλών…"
+
 msgid "Hide Status Bar"
 msgstr "Απόκρυψη γραμμής κατάστασης"
 
@@ -8202,6 +8210,7 @@ msgstr "Προεπιλογή συστήματος"
 msgid "Restore Defaults"
 msgstr "Επαναφορά προεπιλογών"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -8209,16 +8218,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "Επαναφορά προεπιλογής"
-
-msgid "Single-key shortcuts"
-msgstr "Συντομεύσεις ενός πλήκτρου"
-
-msgid "Gmail keys"
-msgstr "Πλήκτρα Gmail"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Προσαρμογή στηλών…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10994,8 +10993,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "Για χρήση στο GNOME, εγκαταστήστε επέκταση βάσης, όπως το Dash to Dock."
 
+msgid "Single-key shortcuts"
+msgstr "Συντομεύσεις ενός πλήκτρου"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Πατήστε Ctrl+? για να δείτε όλες τις συντομεύσεις."
+
+msgid "Gmail keys"
+msgstr "Πλήκτρα Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr ""

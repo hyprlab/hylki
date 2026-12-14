@@ -37,10 +37,11 @@ that scroll it (the arrows, Page Up and Down, Space).
 
 ## Changing the keys
 
-**Settings → System → Customize Shortcuts** gives any single-key action
-another key. It lists every action a single key can run, with its key,
-under Hylki's keys or Gmail's, whichever **Gmail keys** has on. The two keep
-their changes apart, so switching between them loses neither.
+**Settings → System → Customize Shortcuts**, or **Customize…** in the list
+that <kbd>Ctrl+?</kbd> opens, gives any single-key action another key. It
+lists every action a single key can run, with its key, under Hylki's keys or
+Gmail's, whichever **Gmail keys** has on. The two keep their changes apart,
+so switching between them loses neither.
 
 Click an action and press its new key. A key no other action has is taken at
 once. A key another action has is named first: <kbd>Enter</kbd> or

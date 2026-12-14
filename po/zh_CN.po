@@ -1425,6 +1425,14 @@ msgstr "单键快捷键已关闭。请在设置 → 系统中开启。"
 msgid "Your tags"
 msgstr "你的标签"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "自定义…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "自定义列…"
+
 msgid "Hide Status Bar"
 msgstr "隐藏状态栏"
 
@@ -7397,6 +7405,7 @@ msgstr "系统默认"
 msgid "Restore Defaults"
 msgstr "恢复默认值"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -7404,16 +7413,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "恢复默认值"
-
-msgid "Single-key shortcuts"
-msgstr "单键快捷键"
-
-msgid "Gmail keys"
-msgstr "Gmail 快捷键"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "自定义列…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -9903,8 +9902,14 @@ msgstr "应用图标上的未读数量"
 msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr "要在 GNOME 上使用，请安装 Dash to Dock 之类的坞站扩展。"
 
+msgid "Single-key shortcuts"
+msgstr "单键快捷键"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "按 Ctrl+? 列出所有快捷键。"
+
+msgid "Gmail keys"
+msgstr "Gmail 快捷键"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "将单键快捷键替换为 Gmail 的等效快捷键。"

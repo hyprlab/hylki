@@ -618,6 +618,12 @@ impl AppModel {
                     p.emit(PrefInput::ShowPageById(id));
                 }
             }
+            AppMsg::CustomizeShortcuts => {
+                self.open_settings_window(&sender, false, false);
+                if let Some(p) = &self.prefs {
+                    p.emit(PrefInput::OpenKeysEditor);
+                }
+            }
             AppMsg::AddCalendarAccount => {
                 if let Some(p) = &self.prefs {
                     p.emit(PrefInput::ShowPageById("accounts".into()));

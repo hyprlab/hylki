@@ -1526,6 +1526,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Tag"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Personalizzato…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Personalizza le colonne…"
+
 msgid "Hide Status Bar"
 msgstr "Nascondi barra di stato"
 
@@ -8091,6 +8099,7 @@ msgstr "Predefinito di sistema"
 msgid "Restore Defaults"
 msgstr "Ripristina predefiniti"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -8098,16 +8107,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "Ripristina predefiniti"
-
-msgid "Single-key shortcuts"
-msgstr "Scorciatoie a tasto singolo"
-
-msgid "Gmail keys"
-msgstr "Tasti Gmail"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Personalizza le colonne…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10817,8 +10816,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "Per usarlo in GNOME, installare un'estensione della dock come Dash to Dock."
 
+msgid "Single-key shortcuts"
+msgstr "Scorciatoie a tasto singolo"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Premere Ctrl+? per elencare tutte le scorciatoie da tastiera."
+
+msgid "Gmail keys"
+msgstr "Tasti Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Sostituire le scorciatoie a tasto singolo con equivalenti Gmail."

@@ -3,8 +3,8 @@
 ## Unreleased
 
 - **New: change the single-key shortcuts** (#803, requested by jecogeo).
-  **Settings → System → Customize Shortcuts** lists every action a single
-  key can run, with its key, and a click on one asks for its new key. A key
+  **Settings → System → Customize Shortcuts**, also opened by Customize… in
+  the Ctrl+? list, lists every action a single key can run, with its key, and a click on one asks for its new key. A key
   another action has is named, and Return or Replace moves it; Backspace or
   Remove Key leaves the action without one. Each changed action has a button
   for its default key, and Restore Defaults puts them all back. Hylki's keys

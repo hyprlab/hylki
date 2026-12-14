@@ -946,6 +946,9 @@ pub(crate) enum AppMsg {
     CustomizeToolbar,
     /// Settings, at Message List → Columns (#443).
     CustomizeColumns,
+    /// Settings → System with Customize Shortcuts open, from the
+    /// shortcut list (#803).
+    CustomizeShortcuts,
 
     // ---- on_tray (tray.rs) ----
     /// The welcome wizard's first page picked a language: save it and

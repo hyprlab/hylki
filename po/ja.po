@@ -1464,6 +1464,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "自分のタグ"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "カスタム…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "列をカスタマイズ…"
+
 msgid "Hide Status Bar"
 msgstr "ステータスバーを隠す"
 
@@ -7643,6 +7651,7 @@ msgstr "システムの既定値"
 msgid "Restore Defaults"
 msgstr "既定値に戻す"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -7650,16 +7659,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "既定値に戻す"
-
-msgid "Single-key shortcuts"
-msgstr "単一キーのショートカット"
-
-msgid "Gmail keys"
-msgstr "Gmail のキー操作"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "列をカスタマイズ…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10237,8 +10236,14 @@ msgstr ""
 "GNOME で利用するには Dash to Dock などのドック拡張機能をインストールしてくだ"
 "さい。"
 
+msgid "Single-key shortcuts"
+msgstr "単一キーのショートカット"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Ctrl+? を押すとショートカットの一覧を表示します。"
+
+msgid "Gmail keys"
+msgstr "Gmail のキー操作"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "単一キーのショートカットを Gmail と同じ割り当てに切り替えます。"

@@ -465,6 +465,8 @@ pub(crate) enum PrefInput {
     EditAccountEncryption(String),
     /// Message List, scrolled to its Columns group (#443).
     RevealColumns,
+    /// System, with Customize Shortcuts open over it (#803).
+    OpenKeysEditor,
     /// An accounts-panel editor subpage (account, filter or tag) opened on
     /// the named settings page, or closed — hide/show the shared header so
     /// the editor's own header takes over the window.

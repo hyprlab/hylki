@@ -1411,6 +1411,12 @@ msgstr ""
 msgid "Your tags"
 msgstr ""
 
+msgid "Customize…"
+msgstr ""
+
+msgid "Customize Shortcuts"
+msgstr ""
+
 msgid "Hide Status Bar"
 msgstr ""
 
@@ -7274,21 +7280,13 @@ msgstr ""
 msgid "Restore Defaults"
 msgstr ""
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
 msgstr ""
 
 msgid "Restore Default"
-msgstr ""
-
-msgid "Single-key shortcuts"
-msgstr ""
-
-msgid "Gmail keys"
-msgstr ""
-
-msgid "Customize Shortcuts"
 msgstr ""
 
 msgid "Press a key for “{action}”. Backspace removes its key."
@@ -9707,7 +9705,13 @@ msgstr ""
 msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 
+msgid "Single-key shortcuts"
+msgstr ""
+
 msgid "Press Ctrl+? to list all shortcuts."
+msgstr ""
+
+msgid "Gmail keys"
 msgstr ""
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."

@@ -55,15 +55,14 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
     };
 
     let page = adw::PreferencesPage::new();
+    // Above every group, as it is about them all.
+    page.set_description(&i18n(
+        "Click an action to give it another key. The arrow keys, the number keys for tags and the keys held with Ctrl are not editable.",
+    ));
     for group in Group::ALL {
         let section = adw::PreferencesGroup::builder()
             .title(i18n(group.title()))
             .build();
-        if group == Group::Move {
-            section.set_description(Some(&i18n(
-                "Click an action to give it another key. The arrow keys, the number keys for tags and the keys held with Ctrl are not editable.",
-            )));
-        }
         for binding in keymap::bindings(scheme).filter(|b| b.group == group) {
             let row = adw::ActionRow::builder()
                 .title(i18n(binding.title(scheme)))
@@ -109,15 +108,7 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
     }
     refresh();
 
-    let subtitle = match scheme {
-        Scheme::Hylki => i18n("Single-key shortcuts"),
-        Scheme::Gmail => i18n("Gmail keys"),
-    };
     let header = adw::HeaderBar::new();
-    header.set_title_widget(Some(&adw::WindowTitle::new(
-        &i18n("Customize Shortcuts"),
-        &subtitle,
-    )));
     let view = adw::ToolbarView::new();
     view.add_top_bar(&header);
     view.set_content(Some(&page));

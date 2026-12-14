@@ -242,6 +242,9 @@ pub(crate) struct Preferences {
     /// but one set from `#[watch]` on every update hung GTK's list-item
     /// manager in an unmapped window.
     files_rows: Option<(adw::ComboRow, adw::ComboRow, adw::SpinRow)>,
+    /// System's Customize Shortcuts row, which the shortcut list opens
+    /// (#803).
+    keys_editor_row: Option<adw::ActionRow>,
     /// Composing → Spelling → Languages, kept to follow a change made from
     /// a composer's right-click menu (#365).
     spell_langs: Option<SpellLangRows>,
@@ -422,6 +425,7 @@ impl Component for Preferences {
             nautilus_cmd: crate::desktop::platform::nautilus_python_install_command(),
             files: init.files,
             files_rows: None,
+            keys_editor_row: None,
             search_start: init.list_search_start,
             search_start_row: None,
             lone_account: init.lone_account,
@@ -792,6 +796,7 @@ impl Component for Preferences {
                 self.select_row("accounts");
             }
             PrefInput::RevealColumns => self.on_reveal_columns(),
+            PrefInput::OpenKeysEditor => self.on_open_keys_editor(),
             PrefInput::LeaveEditorPrompt(id) => self.ask_to_leave_editor(&id, &sender),
             PrefInput::LeaveEditorTo(id) => self.on_leave_editor_to(id, sender),
             PrefInput::EditorOpen(page) => self.on_editor_open(page),

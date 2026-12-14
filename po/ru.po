@@ -1552,6 +1552,14 @@ msgstr ""
 msgid "Your tags"
 msgstr "Ваши теги"
 
+#, fuzzy
+msgid "Customize…"
+msgstr "Пользовательский…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Настроить столбцы…"
+
 msgid "Hide Status Bar"
 msgstr "Скрыть строку состояния"
 
@@ -8202,6 +8210,7 @@ msgstr "Системное по умолчанию"
 msgid "Restore Defaults"
 msgstr "Восстановить по умолчанию"
 
+#. Above every group, as it is about them all.
 msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
@@ -8209,16 +8218,6 @@ msgstr ""
 
 msgid "Restore Default"
 msgstr "Восстановить настройки по умолчанию"
-
-msgid "Single-key shortcuts"
-msgstr "Одноклавишные сочетания"
-
-msgid "Gmail keys"
-msgstr "Ключи Gmail"
-
-#, fuzzy
-msgid "Customize Shortcuts"
-msgstr "Настроить столбцы…"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
@@ -10956,8 +10955,14 @@ msgstr ""
 "Для использования в GNOME установите расширение док-станции, например Dash "
 "to Dock."
 
+msgid "Single-key shortcuts"
+msgstr "Одноклавишные сочетания"
+
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Нажать Ctrl+? чтобы перечислить все ярлыки."
+
+msgid "Gmail keys"
+msgstr "Ключи Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Заменяет одноклавишные сочетания клавиш эквивалентами Gmail."
