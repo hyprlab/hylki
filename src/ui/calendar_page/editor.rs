@@ -413,7 +413,14 @@ pub(crate) fn open(
     notes.set_bottom_margin(10);
     notes.set_left_margin(12);
     notes.set_right_margin(12);
-    notes.buffer().set_text(&draft.description);
+    // HTML notes (Google's) are edited as their text; left untouched, the
+    // original HTML is what gets saved.
+    let shown_notes = if crate::mail::markdown::looks_like_html(&draft.description) {
+        crate::mail::markdown::plain_text(&draft.description)
+    } else {
+        draft.description.clone()
+    };
+    notes.buffer().set_text(&shown_notes);
     let notes_scroll = gtk::ScrolledWindow::new();
     notes_scroll.set_hscrollbar_policy(gtk::PolicyType::Never);
     notes_scroll.set_min_content_height(120);
@@ -482,7 +489,10 @@ pub(crate) fn open(
         out.location = place.text().trim().to_string();
         out.url = url.text().trim().to_string();
         let b = notes.buffer();
-        out.description = b.text(&b.start_iter(), &b.end_iter(), false).trim().to_string();
+        let text = b.text(&b.start_iter(), &b.end_iter(), false).trim().to_string();
+        if text != shown_notes.trim() {
+            out.description = text;
+        }
         let s = starts.at().map(|t| t.naive_local()).unwrap_or(start_wall);
         let e = ends.at().map(|t| t.naive_local()).unwrap_or(end_wall).max(s);
         out.span = if all_day.is_active() {

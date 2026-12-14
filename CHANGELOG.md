@@ -98,6 +98,14 @@
   counts the messages as they come, with Cancel, and goes when the dialog
   opens.
 
+- **Fix: HTML event notes showed their tags** (#223, reported by 3v1n0).
+  Google Calendar and others store an event's notes as HTML, and the event
+  popover showed `<br>`, `<i>` and `<a href=…>` as text. The popover now
+  draws bold, italic, underline, links, line breaks and lists, and the links
+  open in the browser; web addresses in plain notes are links too. The edit
+  dialog shows HTML notes as their text, and saves the original HTML unless
+  the notes are changed.
+
 - **Fix: opening an invitation's .ics attachment could fail with "os error
   2"** (#804, reported by andreamoro). A calendar file opened from a message
   went to the desktop's calendar application, and when that was Hylki it
