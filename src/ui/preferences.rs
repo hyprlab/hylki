@@ -25,6 +25,7 @@ mod hover_editor;
 mod init_layout;
 mod init_message_rows;
 mod init_rows;
+mod keys_editor;
 mod lazy;
 mod messages;
 mod navigation;

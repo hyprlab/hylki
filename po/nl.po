@@ -1276,54 +1276,8 @@ msgstr "Bericht versturen…"
 msgid "Sending “{subject}”…"
 msgstr "“{subject}” verzenden…"
 
-msgid "Move around"
-msgstr "Beweeg rond"
-
-msgid "Next message"
-msgstr "Volgend bericht"
-
-msgid "Previous message"
-msgstr "Vorig bericht"
-
-msgid "Open the selected message"
-msgstr "Open het geselecteerde bericht"
-
-msgid "Back to the message list"
-msgstr "Terug naar de berichtenlijst"
-
 msgid "Open or fold a conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
-
-msgid "Next message in the conversation"
-msgstr "Volgende bericht in het gesprek"
-
-msgid "Previous message in the conversation"
-msgstr "Vorig bericht in het gesprek"
-
-msgid "Search"
-msgstr "Zoeken"
-
-msgid "Act on a message"
-msgstr "Handel naar aanleiding van een bericht"
-
-msgid "Reply to all"
-msgstr "Allen beantwoorden"
-
-msgid "Delete permanently, without going to Trash"
-msgstr "Verwijder permanent, zonder naar de prullenbak te gaan"
-
-msgid "Mark as spam"
-msgstr "Markeren als spam"
-
-#, fuzzy
-msgid "Star or remove star"
-msgstr "Ster geven of weghalen"
-
-msgid "Mark as read or unread"
-msgstr "Markeer als gelezen of ongelezen"
-
-msgid "Select this row (for a bulk action)"
-msgstr "Selecteer deze rij (voor een bulkactie)"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
@@ -1345,12 +1299,6 @@ msgstr "Druk het bericht af dat je aan het lezen bent"
 
 msgid "Preview before printing"
 msgstr ""
-
-msgid "Writing"
-msgstr "Schrijven"
-
-msgid "Compose"
-msgstr "Opstellen"
 
 msgid "New message from a template"
 msgstr "Nieuw bericht vanuit een sjabloon"
@@ -1379,24 +1327,6 @@ msgstr ""
 msgid "Bold, italic, underline"
 msgstr "Vet, cursief, onderstrepen"
 
-msgid "Attachments"
-msgstr "Bijlagen"
-
-msgid "Preview the highlighted attachment"
-msgstr "Bekijk een voorbeeld van de gemarkeerde bijlage"
-
-msgid "Open the highlighted attachment"
-msgstr "Open de gemarkeerde bijlage"
-
-msgid "Previous or next in the gallery’s preview"
-msgstr "Vorige of volgende in het voorbeeld van de galerij"
-
-msgid "Close the gallery’s preview"
-msgstr "Sluit het voorbeeld van de galerij"
-
-msgid "Everything else"
-msgstr "Al het andere"
-
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr ""
 "Maak de laatste actie of de laatste bewerking ongedaan terwijl je schrijft"
@@ -1410,9 +1340,6 @@ msgstr "Geef de statusbalk weer (ook: houd Vernieuwen lang ingedrukt)"
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Toon of verberg de accounts in de zijbalk"
-
-msgid "Check for new mail"
-msgstr "Controleren op nieuwe mail"
 
 #, fuzzy
 msgid "Collapse or expand the sidebar"
@@ -1460,27 +1387,17 @@ msgstr "Commandopalet: zoekacties, mappen en tags"
 msgid "Command palette, actions only"
 msgstr "Commandopalet, alleen acties"
 
-msgid "This list"
-msgstr "Deze lijst"
+msgid "Preview the highlighted attachment"
+msgstr "Bekijk een voorbeeld van de gemarkeerde bijlage"
 
-msgid ""
-"Move down or up the list without opening; while reading, open the next or "
-"previous conversation"
-msgstr ""
-"Ga naar beneden of naar boven in de lijst zonder te openen; open tijdens het "
-"lezen het volgende of vorige gesprek"
+msgid "Open the highlighted attachment"
+msgstr "Open de gemarkeerde bijlage"
 
-msgid "Open the message the cursor is on"
-msgstr "Open het bericht waar de cursor op staat"
+msgid "Previous or next in the gallery’s preview"
+msgstr "Vorige of volgende in het voorbeeld van de galerij"
 
-msgid "Close the conversation, back to the list"
-msgstr "Sluit het gesprek, terug naar de lijst"
-
-msgid "Next or previous message in the conversation"
-msgstr "Volgende of vorige bericht in het gesprek"
-
-msgid "Expand or collapse every message of the conversation"
-msgstr "Vouw elk bericht van het gesprek uit of samen"
+msgid "Close the gallery’s preview"
+msgstr "Sluit het voorbeeld van de galerij"
 
 msgid "Go to Inbox"
 msgstr "Ga naar Postvak IN"
@@ -1500,27 +1417,6 @@ msgstr "Ga naar Archief"
 msgid "Go to Contacts"
 msgstr "Ga naar Contacten"
 
-msgid "Archive the conversation"
-msgstr "Archiveer het gesprek"
-
-msgid "Archive the conversation and open the older one"
-msgstr "Archiveer het gesprek en open het oudere gesprek"
-
-msgid "Archive the conversation and open the newer one"
-msgstr "Archiveer het gesprek en open het nieuwere gesprek"
-
-msgid "Mark the conversation as read"
-msgstr "Markeer het gesprek als gelezen"
-
-msgid "Mark the conversation as unread and close it"
-msgstr "Markeer het gesprek als ongelezen en sluit het"
-
-msgid "Mark as unread from this message on and close it"
-msgstr "Markeer vanaf dit bericht als ongelezen en sluit het"
-
-msgid "Select this row without opening it"
-msgstr "Selecteer deze rij zonder deze te openen"
-
 msgid "Select every row, or none"
 msgstr "Selecteer elke rij, of geen"
 
@@ -1530,20 +1426,8 @@ msgstr "Selecteer de gelezen of ongelezen gesprekken"
 msgid "Select the starred or the unstarred conversations"
 msgstr "Selecteer de gesprekken met of zonder ster"
 
-msgid "Move to a folder"
-msgstr "Verplaats naar een map"
-
-msgid "Undo the last action"
-msgstr "Maak de laatste actie ongedaan"
-
-msgid "Reply, or reply to all, in a window"
-msgstr "Reageer, of beantwoord iedereen, in een venster"
-
-msgid "Forward in a window"
-msgstr "Doorsturen in een venster"
-
-msgid "Compose in a window"
-msgstr "Opstellen in een venster"
+msgid "Attachments"
+msgstr "Bijlagen"
 
 msgid "Action"
 msgstr "Actie"
@@ -3274,10 +3158,6 @@ msgstr "En waar"
 msgid "Automatic"
 msgstr "Automatisch"
 
-#. "Disabled", not "Automatic": the rows around it auto-detect a folder
-#. from the server's markings, and this one detects nothing. It is an
-#. override that is either set or not, and unset means the Sent folder
-#. above keeps taking the copies as it always has.
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
@@ -6003,6 +5883,9 @@ msgstr "Poort"
 msgid "Search base, such as dc=example,dc=com"
 msgstr "Zoekbasis, zoals dc=example,dc=com"
 
+msgid "Search"
+msgstr "Zoeken"
+
 msgid "Whole tree"
 msgstr "Hele boom"
 
@@ -6681,6 +6564,149 @@ msgstr "Zoek in mappen"
 
 msgid "Whole conversation"
 msgstr "Hele gesprek"
+
+msgid "Move around"
+msgstr "Beweeg rond"
+
+msgid "Act on a message"
+msgstr "Handel naar aanleiding van een bericht"
+
+msgid "Writing"
+msgstr "Schrijven"
+
+msgid "Everything else"
+msgstr "Al het andere"
+
+msgid "Next message"
+msgstr "Volgend bericht"
+
+msgid "Previous message"
+msgstr "Vorig bericht"
+
+#, fuzzy
+msgid "Move down the list without opening"
+msgstr "Selecteer deze rij zonder deze te openen"
+
+#, fuzzy
+msgid "Move up the list without opening"
+msgstr "Selecteer deze rij zonder deze te openen"
+
+msgid "Open the message the cursor is on"
+msgstr "Open het bericht waar de cursor op staat"
+
+msgid "Open the selected message"
+msgstr "Open het geselecteerde bericht"
+
+msgid "Close the conversation, back to the list"
+msgstr "Sluit het gesprek, terug naar de lijst"
+
+msgid "Back to the message list"
+msgstr "Terug naar de berichtenlijst"
+
+msgid "Next message in the conversation"
+msgstr "Volgende bericht in het gesprek"
+
+msgid "Previous message in the conversation"
+msgstr "Vorig bericht in het gesprek"
+
+#, fuzzy
+msgid "Expand every message of the conversation"
+msgstr "Vouw elk bericht van het gesprek uit of samen"
+
+#, fuzzy
+msgid "Collapse every message of the conversation"
+msgstr "Vouw elk bericht van het gesprek uit of samen"
+
+msgid "Reply to all"
+msgstr "Allen beantwoorden"
+
+#, fuzzy
+msgid "Reply in a window"
+msgstr "Opstellen in een venster"
+
+#, fuzzy
+msgid "Reply to all in a window"
+msgstr "Reageer, of beantwoord iedereen, in een venster"
+
+msgid "Forward in a window"
+msgstr "Doorsturen in een venster"
+
+msgid "Archive the conversation"
+msgstr "Archiveer het gesprek"
+
+msgid "Archive the conversation and open the older one"
+msgstr "Archiveer het gesprek en open het oudere gesprek"
+
+msgid "Archive the conversation and open the newer one"
+msgstr "Archiveer het gesprek en open het nieuwere gesprek"
+
+msgid "Delete permanently, without going to Trash"
+msgstr "Verwijder permanent, zonder naar de prullenbak te gaan"
+
+msgid "Mark as spam"
+msgstr "Markeren als spam"
+
+#, fuzzy
+msgid "Star or remove star"
+msgstr "Ster geven of weghalen"
+
+msgid "Mark as read or unread"
+msgstr "Markeer als gelezen of ongelezen"
+
+msgid "Mark the conversation as read"
+msgstr "Markeer het gesprek als gelezen"
+
+msgid "Mark as read"
+msgstr "Markeren als gelezen"
+
+msgid "Mark the conversation as unread and close it"
+msgstr "Markeer het gesprek als ongelezen en sluit het"
+
+#, fuzzy
+msgid "Mark as unread"
+msgstr "Markeren als ongelezen"
+
+msgid "Mark as unread from this message on and close it"
+msgstr "Markeer vanaf dit bericht als ongelezen en sluit het"
+
+#, fuzzy
+msgid "Mark as unread from this message on"
+msgstr "Markeer vanaf dit bericht als ongelezen en sluit het"
+
+msgid "Select this row without opening it"
+msgstr "Selecteer deze rij zonder deze te openen"
+
+msgid "Select this row (for a bulk action)"
+msgstr "Selecteer deze rij (voor een bulkactie)"
+
+msgid "Move to a folder"
+msgstr "Verplaats naar een map"
+
+msgid "Undo the last action"
+msgstr "Maak de laatste actie ongedaan"
+
+msgid "Compose"
+msgstr "Opstellen"
+
+msgid "Compose in a window"
+msgstr "Opstellen in een venster"
+
+msgid "Check for new mail"
+msgstr "Controleren op nieuwe mail"
+
+#, fuzzy
+msgid "Show the keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+#, fuzzy
+msgid "The number keys add and remove tags."
+msgstr "Tags toevoegen en verwijderen"
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "Later vandaag ({time})"
@@ -8057,6 +8083,61 @@ msgstr "Upload naar cloudopslag en koppel ze"
 msgid "System default"
 msgstr "Systeemstandaard"
 
+msgid "Restore Defaults"
+msgstr "Standaardinstellingen herstellen"
+
+msgid ""
+"Click an action to give it another key. The arrow keys, the number keys for "
+"tags and the keys held with Ctrl are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr "Standaard herstellen"
+
+msgid "Single-key shortcuts"
+msgstr "Sneltoetsen met één toets"
+
+msgid "Gmail keys"
+msgstr "Gmail-sleutels"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Kolommen aanpassen…"
+
+msgid "Press a key for “{action}”. Backspace removes its key."
+msgstr ""
+
+#, fuzzy
+msgid "Set Shortcut"
+msgstr "Sneltoetsen"
+
+#, fuzzy
+msgid "Remove Key"
+msgstr "Deze sleutel verwijderen?"
+
+#, fuzzy
+msgid "Replace"
+msgstr "Beantwoord"
+
+msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+msgstr ""
+
+msgid ""
+"{key} is already the key for “{action}”. Press Return to replace it, or "
+"press another key."
+msgstr ""
+
+#, fuzzy
+msgid "Restore the Default Shortcuts?"
+msgstr "Standaardinstellingen herstellen"
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+#, fuzzy
+msgid "Restore"
+msgstr "Opnieuw opstarten"
+
 msgid "Filters"
 msgstr "Filters"
 
@@ -8224,9 +8305,6 @@ msgstr "Alles behalve Prullenbak en Spam"
 msgid "Trash and Junk are hidden until you allow them."
 msgstr ""
 "Ongewenste berichten en prullenbak zijn verborgen totdat je ze toestaat."
-
-msgid "Restore Defaults"
-msgstr "Standaardinstellingen herstellen"
 
 msgid "Reset Permissions?"
 msgstr "Machtigingen opnieuw instellen?"
@@ -8470,9 +8548,6 @@ msgstr ""
 #, fuzzy
 msgid "Leave as is"
 msgstr "Opslaan als PDF"
-
-msgid "Mark as read"
-msgstr "Markeren als gelezen"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
@@ -10513,9 +10588,6 @@ msgstr ""
 msgid "Line above the quoted message"
 msgstr "Lijn boven het geciteerde bericht"
 
-msgid "Restore Default"
-msgstr "Standaard herstellen"
-
 msgid "Send new messages from"
 msgstr "Stuur nieuwe berichten van"
 
@@ -10760,17 +10832,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "Om op GNOME te gebruiken, installeer je een dock-extensie zoals Dash to Dock."
 
-msgid "Single-key shortcuts"
-msgstr "Sneltoetsen met één toets"
-
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Druk op Ctrl+? om alle snelkoppelingen weer te geven."
 
-msgid "Gmail keys"
-msgstr "Gmail-sleutels"
-
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Wisselt de sneltoetsen met één toets om voor Gmail-equivalenten."
+
+msgid "Give an action another single key."
+msgstr ""
 
 msgid "Status bar"
 msgstr "Statusbalk"
@@ -11016,6 +11085,19 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "This list"
+#~ msgstr "Deze lijst"
+
+#~ msgid ""
+#~ "Move down or up the list without opening; while reading, open the next or "
+#~ "previous conversation"
+#~ msgstr ""
+#~ "Ga naar beneden of naar boven in de lijst zonder te openen; open tijdens "
+#~ "het lezen het volgende of vorige gesprek"
+
+#~ msgid "Next or previous message in the conversation"
+#~ msgstr "Volgende of vorige bericht in het gesprek"
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

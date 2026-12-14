@@ -1282,54 +1282,8 @@ msgstr "A enviar mensagem…"
 msgid "Sending “{subject}”…"
 msgstr "A enviar “{subject}”…"
 
-msgid "Move around"
-msgstr "Navegação"
-
-msgid "Next message"
-msgstr "Mensagem seguinte"
-
-msgid "Previous message"
-msgstr "Mensagem anterior"
-
-msgid "Open the selected message"
-msgstr "Abrir a mensagem selecionada"
-
-msgid "Back to the message list"
-msgstr "Voltar à lista de mensagens"
-
 msgid "Open or fold a conversation in the list"
 msgstr "Expandir ou recolher uma conversa na lista"
-
-msgid "Next message in the conversation"
-msgstr "Mensagem seguinte na conversa"
-
-msgid "Previous message in the conversation"
-msgstr "Mensagem anterior na conversa"
-
-msgid "Search"
-msgstr "Pesquisar"
-
-msgid "Act on a message"
-msgstr "Ações numa mensagem"
-
-msgid "Reply to all"
-msgstr "Responder a todos"
-
-msgid "Delete permanently, without going to Trash"
-msgstr "Eliminar permanentemente, sem passar pelo Lixo"
-
-msgid "Mark as spam"
-msgstr "Marcar como lixo eletrónico"
-
-#, fuzzy
-msgid "Star or remove star"
-msgstr "Adicionar ou remover estrela"
-
-msgid "Mark as read or unread"
-msgstr "Marcar como lida ou não lida"
-
-msgid "Select this row (for a bulk action)"
-msgstr "Selecionar esta linha (para uma ação em massa)"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
@@ -1351,12 +1305,6 @@ msgstr "Imprimir a mensagem que está a ler"
 
 msgid "Preview before printing"
 msgstr ""
-
-msgid "Writing"
-msgstr "Escrita"
-
-msgid "Compose"
-msgstr "Compor"
 
 msgid "New message from a template"
 msgstr "Nova mensagem a partir de um modelo"
@@ -1385,24 +1333,6 @@ msgstr ""
 msgid "Bold, italic, underline"
 msgstr "Negrito, itálico, sublinhado"
 
-msgid "Attachments"
-msgstr "Anexos"
-
-msgid "Preview the highlighted attachment"
-msgstr "Pré-visualizar o anexo selecionado"
-
-msgid "Open the highlighted attachment"
-msgstr "Abrir o anexo realçado"
-
-msgid "Previous or next in the gallery’s preview"
-msgstr "Anterior ou seguinte na pré-visualização da galeria"
-
-msgid "Close the gallery’s preview"
-msgstr "Fechar a pré-visualização da galeria"
-
-msgid "Everything else"
-msgstr "Tudo o resto"
-
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "Anular a última ação ou a última edição enquanto está a escrever"
 
@@ -1415,9 +1345,6 @@ msgstr "Mostrar a barra de estado (também: premir sem soltar Atualizar)"
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Mostrar ou ocultar as contas na barra lateral"
-
-msgid "Check for new mail"
-msgstr "Procurar novas mensagens"
 
 #, fuzzy
 msgid "Collapse or expand the sidebar"
@@ -1465,27 +1392,17 @@ msgstr "Paleta de comandos: pesquisar ações, pastas e etiquetas"
 msgid "Command palette, actions only"
 msgstr "Paleta de comandos, apenas ações"
 
-msgid "This list"
-msgstr "Esta lista"
+msgid "Preview the highlighted attachment"
+msgstr "Pré-visualizar o anexo selecionado"
 
-msgid ""
-"Move down or up the list without opening; while reading, open the next or "
-"previous conversation"
-msgstr ""
-"Descer ou subir na lista sem abrir; durante a leitura, abrir a conversa "
-"seguinte ou anterior"
+msgid "Open the highlighted attachment"
+msgstr "Abrir o anexo realçado"
 
-msgid "Open the message the cursor is on"
-msgstr "Abrir a mensagem onde está o cursor"
+msgid "Previous or next in the gallery’s preview"
+msgstr "Anterior ou seguinte na pré-visualização da galeria"
 
-msgid "Close the conversation, back to the list"
-msgstr "Fechar a conversa e voltar à lista"
-
-msgid "Next or previous message in the conversation"
-msgstr "Mensagem seguinte ou anterior na conversa"
-
-msgid "Expand or collapse every message of the conversation"
-msgstr "Expandir ou recolher todas as mensagens da conversa"
+msgid "Close the gallery’s preview"
+msgstr "Fechar a pré-visualização da galeria"
 
 msgid "Go to Inbox"
 msgstr "Ir para a Caixa de entrada"
@@ -1505,27 +1422,6 @@ msgstr "Ir para Arquivo"
 msgid "Go to Contacts"
 msgstr "Ir para Contactos"
 
-msgid "Archive the conversation"
-msgstr "Arquivar a conversa"
-
-msgid "Archive the conversation and open the older one"
-msgstr "Arquivar a conversa e abrir a mais antiga"
-
-msgid "Archive the conversation and open the newer one"
-msgstr "Arquivar a conversa e abrir a mais recente"
-
-msgid "Mark the conversation as read"
-msgstr "Marcar a conversa como lida"
-
-msgid "Mark the conversation as unread and close it"
-msgstr "Marcar a conversa como não lida e fechá-la"
-
-msgid "Mark as unread from this message on and close it"
-msgstr "Marcar como não lida a partir desta mensagem e fechar"
-
-msgid "Select this row without opening it"
-msgstr "Selecionar esta linha sem a abrir"
-
 msgid "Select every row, or none"
 msgstr "Selecionar todas as linhas ou nenhuma"
 
@@ -1535,20 +1431,8 @@ msgstr "Selecionar as conversas lidas ou não lidas"
 msgid "Select the starred or the unstarred conversations"
 msgstr "Selecionar as conversas com ou sem estrela"
 
-msgid "Move to a folder"
-msgstr "Mover para uma pasta"
-
-msgid "Undo the last action"
-msgstr "Anular a última ação"
-
-msgid "Reply, or reply to all, in a window"
-msgstr "Responder ou responder a todos numa janela"
-
-msgid "Forward in a window"
-msgstr "Reencaminhar numa janela"
-
-msgid "Compose in a window"
-msgstr "Compor numa janela"
+msgid "Attachments"
+msgstr "Anexos"
 
 msgid "Action"
 msgstr "Ação"
@@ -3290,10 +3174,6 @@ msgstr "E onde"
 msgid "Automatic"
 msgstr "Automático"
 
-#. "Disabled", not "Automatic": the rows around it auto-detect a folder
-#. from the server's markings, and this one detects nothing. It is an
-#. override that is either set or not, and unset means the Sent folder
-#. above keeps taking the copies as it always has.
 msgid "Disabled"
 msgstr "Desativado"
 
@@ -6040,6 +5920,9 @@ msgstr "Porta"
 msgid "Search base, such as dc=example,dc=com"
 msgstr "Base de pesquisa, como dc=example,dc=com"
 
+msgid "Search"
+msgstr "Pesquisar"
+
 msgid "Whole tree"
 msgstr "Toda a árvore"
 
@@ -6720,6 +6603,149 @@ msgstr "Pesquisar pastas"
 
 msgid "Whole conversation"
 msgstr "Conversa completa"
+
+msgid "Move around"
+msgstr "Navegação"
+
+msgid "Act on a message"
+msgstr "Ações numa mensagem"
+
+msgid "Writing"
+msgstr "Escrita"
+
+msgid "Everything else"
+msgstr "Tudo o resto"
+
+msgid "Next message"
+msgstr "Mensagem seguinte"
+
+msgid "Previous message"
+msgstr "Mensagem anterior"
+
+#, fuzzy
+msgid "Move down the list without opening"
+msgstr "Selecionar esta linha sem a abrir"
+
+#, fuzzy
+msgid "Move up the list without opening"
+msgstr "Selecionar esta linha sem a abrir"
+
+msgid "Open the message the cursor is on"
+msgstr "Abrir a mensagem onde está o cursor"
+
+msgid "Open the selected message"
+msgstr "Abrir a mensagem selecionada"
+
+msgid "Close the conversation, back to the list"
+msgstr "Fechar a conversa e voltar à lista"
+
+msgid "Back to the message list"
+msgstr "Voltar à lista de mensagens"
+
+msgid "Next message in the conversation"
+msgstr "Mensagem seguinte na conversa"
+
+msgid "Previous message in the conversation"
+msgstr "Mensagem anterior na conversa"
+
+#, fuzzy
+msgid "Expand every message of the conversation"
+msgstr "Expandir ou recolher todas as mensagens da conversa"
+
+#, fuzzy
+msgid "Collapse every message of the conversation"
+msgstr "Expandir ou recolher todas as mensagens da conversa"
+
+msgid "Reply to all"
+msgstr "Responder a todos"
+
+#, fuzzy
+msgid "Reply in a window"
+msgstr "Compor numa janela"
+
+#, fuzzy
+msgid "Reply to all in a window"
+msgstr "Responder ou responder a todos numa janela"
+
+msgid "Forward in a window"
+msgstr "Reencaminhar numa janela"
+
+msgid "Archive the conversation"
+msgstr "Arquivar a conversa"
+
+msgid "Archive the conversation and open the older one"
+msgstr "Arquivar a conversa e abrir a mais antiga"
+
+msgid "Archive the conversation and open the newer one"
+msgstr "Arquivar a conversa e abrir a mais recente"
+
+msgid "Delete permanently, without going to Trash"
+msgstr "Eliminar permanentemente, sem passar pelo Lixo"
+
+msgid "Mark as spam"
+msgstr "Marcar como lixo eletrónico"
+
+#, fuzzy
+msgid "Star or remove star"
+msgstr "Adicionar ou remover estrela"
+
+msgid "Mark as read or unread"
+msgstr "Marcar como lida ou não lida"
+
+msgid "Mark the conversation as read"
+msgstr "Marcar a conversa como lida"
+
+msgid "Mark as read"
+msgstr "Marcar como lida"
+
+msgid "Mark the conversation as unread and close it"
+msgstr "Marcar a conversa como não lida e fechá-la"
+
+#, fuzzy
+msgid "Mark as unread"
+msgstr "Marcar como não lida"
+
+msgid "Mark as unread from this message on and close it"
+msgstr "Marcar como não lida a partir desta mensagem e fechar"
+
+#, fuzzy
+msgid "Mark as unread from this message on"
+msgstr "Marcar como não lida a partir desta mensagem e fechar"
+
+msgid "Select this row without opening it"
+msgstr "Selecionar esta linha sem a abrir"
+
+msgid "Select this row (for a bulk action)"
+msgstr "Selecionar esta linha (para uma ação em massa)"
+
+msgid "Move to a folder"
+msgstr "Mover para uma pasta"
+
+msgid "Undo the last action"
+msgstr "Anular a última ação"
+
+msgid "Compose"
+msgstr "Compor"
+
+msgid "Compose in a window"
+msgstr "Compor numa janela"
+
+msgid "Check for new mail"
+msgstr "Procurar novas mensagens"
+
+#, fuzzy
+msgid "Show the keyboard shortcuts"
+msgstr "Atalhos de teclado"
+
+#, fuzzy
+msgid "The number keys add and remove tags."
+msgstr "Adicionar e remover etiquetas"
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "Mais tarde, hoje ({time})"
@@ -8093,6 +8119,61 @@ msgstr "Carregar para o armazenamento na nuvem e criar ligações"
 msgid "System default"
 msgstr "Predefinição do sistema"
 
+msgid "Restore Defaults"
+msgstr "Restaurar predefinições"
+
+msgid ""
+"Click an action to give it another key. The arrow keys, the number keys for "
+"tags and the keys held with Ctrl are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr "Repor predefinição"
+
+msgid "Single-key shortcuts"
+msgstr "Atalhos de uma só tecla"
+
+msgid "Gmail keys"
+msgstr "Teclas do Gmail"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Personalizar colunas…"
+
+msgid "Press a key for “{action}”. Backspace removes its key."
+msgstr ""
+
+#, fuzzy
+msgid "Set Shortcut"
+msgstr "Atalhos de teclado"
+
+#, fuzzy
+msgid "Remove Key"
+msgstr "Remover esta chave?"
+
+#, fuzzy
+msgid "Replace"
+msgstr "Respondida"
+
+msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+msgstr ""
+
+msgid ""
+"{key} is already the key for “{action}”. Press Return to replace it, or "
+"press another key."
+msgstr ""
+
+#, fuzzy
+msgid "Restore the Default Shortcuts?"
+msgstr "Restaurar predefinições"
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+#, fuzzy
+msgid "Restore"
+msgstr "Reiniciar"
+
 msgid "Filters"
 msgstr "Filtros"
 
@@ -8257,9 +8338,6 @@ msgstr "Todas exceto Lixo e Lixo eletrónico"
 #, fuzzy
 msgid "Trash and Junk are hidden until you allow them."
 msgstr "O spam e o Lixo ficam ocultos até permitir o acesso."
-
-msgid "Restore Defaults"
-msgstr "Restaurar predefinições"
 
 msgid "Reset Permissions?"
 msgstr "Repor permissões?"
@@ -8501,9 +8579,6 @@ msgstr ""
 #, fuzzy
 msgid "Leave as is"
 msgstr "Guardar como PDF"
-
-msgid "Mark as read"
-msgstr "Marcar como lida"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
@@ -10569,9 +10644,6 @@ msgstr ""
 msgid "Line above the quoted message"
 msgstr "Linha acima da mensagem citada"
 
-msgid "Restore Default"
-msgstr "Repor predefinição"
-
 msgid "Send new messages from"
 msgstr "Enviar novas mensagens a partir de"
 
@@ -10817,17 +10889,14 @@ msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 "Para utilizar no GNOME, instale uma extensão de dock como o Dash to Dock."
 
-msgid "Single-key shortcuts"
-msgstr "Atalhos de uma só tecla"
-
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Prima Ctrl+? para listar todos os atalhos."
 
-msgid "Gmail keys"
-msgstr "Teclas do Gmail"
-
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Substitui os atalhos de uma só tecla pelos equivalentes do Gmail."
+
+msgid "Give an action another single key."
+msgstr ""
 
 msgid "Status bar"
 msgstr "Barra de estado"
@@ -11072,6 +11141,19 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "This list"
+#~ msgstr "Esta lista"
+
+#~ msgid ""
+#~ "Move down or up the list without opening; while reading, open the next or "
+#~ "previous conversation"
+#~ msgstr ""
+#~ "Descer ou subir na lista sem abrir; durante a leitura, abrir a conversa "
+#~ "seguinte ou anterior"
+
+#~ msgid "Next or previous message in the conversation"
+#~ msgstr "Mensagem seguinte ou anterior na conversa"
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

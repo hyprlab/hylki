@@ -1364,55 +1364,9 @@ msgstr "{n} üzenet indexelése…"
 msgid "Sending “{subject}”…"
 msgstr ""
 
-msgid "Move around"
-msgstr "Navigáció"
-
-msgid "Next message"
-msgstr "Következő üzenet"
-
-msgid "Previous message"
-msgstr "Előző üzenet"
-
-msgid "Open the selected message"
-msgstr "Kijelölt üzenet megnyitása"
-
-msgid "Back to the message list"
-msgstr "Vissza az üzenetlistához"
-
 #, fuzzy
 msgid "Open or fold a conversation in the list"
 msgstr "A teljes beszélgetés"
-
-msgid "Next message in the conversation"
-msgstr "A beszélgetés következő üzenete"
-
-msgid "Previous message in the conversation"
-msgstr "A beszélgetés előző üzenete"
-
-msgid "Search"
-msgstr "Keresés"
-
-msgid "Act on a message"
-msgstr "Művelet az üzeneten"
-
-msgid "Reply to all"
-msgstr "Válasz mindenkinek"
-
-msgid "Delete permanently, without going to Trash"
-msgstr ""
-
-msgid "Mark as spam"
-msgstr "Megjelölés levélszemétként"
-
-#, fuzzy
-msgid "Star or remove star"
-msgstr "Csillag eltávolítása"
-
-msgid "Mark as read or unread"
-msgstr "Megjelölés olvasottként vagy olvasatlanként"
-
-msgid "Select this row (for a bulk action)"
-msgstr "Sor kijelölése (csoportos művelethez)"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
@@ -1434,13 +1388,6 @@ msgstr "Olvasott üzenet nyomtatása"
 
 msgid "Preview before printing"
 msgstr ""
-
-#, fuzzy
-msgid "Writing"
-msgstr "Írás:"
-
-msgid "Compose"
-msgstr "Levélírás"
 
 #, fuzzy
 msgid "New message from a template"
@@ -1467,26 +1414,6 @@ msgstr ""
 msgid "Bold, italic, underline"
 msgstr ""
 
-msgid "Attachments"
-msgstr "Mellékletek"
-
-#, fuzzy
-msgid "Preview the highlighted attachment"
-msgstr "Mellékletek elrejtése"
-
-#, fuzzy
-msgid "Open the highlighted attachment"
-msgstr "Mellékletek elrejtése"
-
-msgid "Previous or next in the gallery’s preview"
-msgstr ""
-
-msgid "Close the gallery’s preview"
-msgstr ""
-
-msgid "Everything else"
-msgstr "Minden egyéb"
-
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr ""
 "Visszavonhatja az utolsó műveletet vagy az írás közben végzett utolsó "
@@ -1501,9 +1428,6 @@ msgstr "Állapotsáv megjelenítése (vagy a Frissítés hosszan lenyomva tartá
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
-
-msgid "Check for new mail"
-msgstr "Új levelek keresése"
 
 #, fuzzy
 msgid "Collapse or expand the sidebar"
@@ -1551,29 +1475,19 @@ msgstr ""
 msgid "Command palette, actions only"
 msgstr ""
 
-msgid "This list"
-msgstr "Ez a lista"
+#, fuzzy
+msgid "Preview the highlighted attachment"
+msgstr "Mellékletek elrejtése"
 
-msgid ""
-"Move down or up the list without opening; while reading, open the next or "
-"previous conversation"
+#, fuzzy
+msgid "Open the highlighted attachment"
+msgstr "Mellékletek elrejtése"
+
+msgid "Previous or next in the gallery’s preview"
 msgstr ""
 
-#, fuzzy
-msgid "Open the message the cursor is on"
-msgstr "Megnyitja az üzenetet, amelyben már megkezdődött az átirányítás."
-
-#, fuzzy
-msgid "Close the conversation, back to the list"
-msgstr "A teljes beszélgetés"
-
-#, fuzzy
-msgid "Next or previous message in the conversation"
-msgstr "A beszélgetés előző üzenete"
-
-#, fuzzy
-msgid "Expand or collapse every message of the conversation"
-msgstr "A beszélgetés előző üzenete"
+msgid "Close the gallery’s preview"
+msgstr ""
 
 #, fuzzy
 msgid "Go to Inbox"
@@ -1599,34 +1513,6 @@ msgstr "Archiválás"
 msgid "Go to Contacts"
 msgstr "Hozzáadás a névjegyekhez"
 
-#, fuzzy
-msgid "Archive the conversation"
-msgstr "A teljes beszélgetés"
-
-#, fuzzy
-msgid "Archive the conversation and open the older one"
-msgstr "A teljes beszélgetés"
-
-#, fuzzy
-msgid "Archive the conversation and open the newer one"
-msgstr "A teljes beszélgetés"
-
-#, fuzzy
-msgid "Mark the conversation as read"
-msgstr "A teljes beszélgetés"
-
-#, fuzzy
-msgid "Mark the conversation as unread and close it"
-msgstr "Megjelölés olvasottként vagy olvasatlanként"
-
-#, fuzzy
-msgid "Mark as unread from this message on and close it"
-msgstr "Üzenet küldésének megkísérlése most"
-
-#, fuzzy
-msgid "Select this row without opening it"
-msgstr "Sor kijelölése (csoportos művelethez)"
-
 msgid "Select every row, or none"
 msgstr ""
 
@@ -1638,25 +1524,8 @@ msgstr "Beszélgetés törlése"
 msgid "Select the starred or the unstarred conversations"
 msgstr "A beszélgetés következő üzenete"
 
-#, fuzzy
-msgid "Move to a folder"
-msgstr "Mappa áthelyezése"
-
-#, fuzzy
-msgid "Undo the last action"
-msgstr "Legutóbbi áthelyezés vagy törlés visszavonása"
-
-#, fuzzy
-msgid "Reply, or reply to all, in a window"
-msgstr "Válasz és továbbítás a főablakban"
-
-#, fuzzy
-msgid "Forward in a window"
-msgstr "Válasz és továbbítás a főablakban"
-
-#, fuzzy
-msgid "Compose in a window"
-msgstr "Levélírás a főablakban"
+msgid "Attachments"
+msgstr "Mellékletek"
 
 #, fuzzy
 msgid "Action"
@@ -3416,10 +3285,6 @@ msgstr "És ahol"
 msgid "Automatic"
 msgstr "Automatikus"
 
-#. "Disabled", not "Automatic": the rows around it auto-detect a folder
-#. from the server's markings, and this one detects nothing. It is an
-#. override that is either set or not, and unset means the Sent folder
-#. above keeps taking the copies as it always has.
 msgid "Disabled"
 msgstr "Letiltva"
 
@@ -6220,6 +6085,9 @@ msgstr "Végpont (port)"
 msgid "Search base, such as dc=example,dc=com"
 msgstr "Keresési alap, például dc=example,dc=com"
 
+msgid "Search"
+msgstr "Keresés"
+
 msgid "Whole tree"
 msgstr "Teljes fa"
 
@@ -6905,6 +6773,162 @@ msgstr "Keresés a mappákban"
 
 msgid "Whole conversation"
 msgstr "A teljes beszélgetés"
+
+msgid "Move around"
+msgstr "Navigáció"
+
+msgid "Act on a message"
+msgstr "Művelet az üzeneten"
+
+#, fuzzy
+msgid "Writing"
+msgstr "Írás:"
+
+msgid "Everything else"
+msgstr "Minden egyéb"
+
+msgid "Next message"
+msgstr "Következő üzenet"
+
+msgid "Previous message"
+msgstr "Előző üzenet"
+
+#, fuzzy
+msgid "Move down the list without opening"
+msgstr "Sor kijelölése (csoportos művelethez)"
+
+#, fuzzy
+msgid "Move up the list without opening"
+msgstr "Sor kijelölése (csoportos művelethez)"
+
+#, fuzzy
+msgid "Open the message the cursor is on"
+msgstr "Megnyitja az üzenetet, amelyben már megkezdődött az átirányítás."
+
+msgid "Open the selected message"
+msgstr "Kijelölt üzenet megnyitása"
+
+#, fuzzy
+msgid "Close the conversation, back to the list"
+msgstr "A teljes beszélgetés"
+
+msgid "Back to the message list"
+msgstr "Vissza az üzenetlistához"
+
+msgid "Next message in the conversation"
+msgstr "A beszélgetés következő üzenete"
+
+msgid "Previous message in the conversation"
+msgstr "A beszélgetés előző üzenete"
+
+#, fuzzy
+msgid "Expand every message of the conversation"
+msgstr "A beszélgetés előző üzenete"
+
+#, fuzzy
+msgid "Collapse every message of the conversation"
+msgstr "A beszélgetés előző üzenete"
+
+msgid "Reply to all"
+msgstr "Válasz mindenkinek"
+
+#, fuzzy
+msgid "Reply in a window"
+msgstr "Levélírás a főablakban"
+
+#, fuzzy
+msgid "Reply to all in a window"
+msgstr "Válasz és továbbítás a főablakban"
+
+#, fuzzy
+msgid "Forward in a window"
+msgstr "Válasz és továbbítás a főablakban"
+
+#, fuzzy
+msgid "Archive the conversation"
+msgstr "A teljes beszélgetés"
+
+#, fuzzy
+msgid "Archive the conversation and open the older one"
+msgstr "A teljes beszélgetés"
+
+#, fuzzy
+msgid "Archive the conversation and open the newer one"
+msgstr "A teljes beszélgetés"
+
+msgid "Delete permanently, without going to Trash"
+msgstr ""
+
+msgid "Mark as spam"
+msgstr "Megjelölés levélszemétként"
+
+#, fuzzy
+msgid "Star or remove star"
+msgstr "Csillag eltávolítása"
+
+msgid "Mark as read or unread"
+msgstr "Megjelölés olvasottként vagy olvasatlanként"
+
+#, fuzzy
+msgid "Mark the conversation as read"
+msgstr "A teljes beszélgetés"
+
+msgid "Mark as read"
+msgstr "Megjelölés olvasottként"
+
+#, fuzzy
+msgid "Mark the conversation as unread and close it"
+msgstr "Megjelölés olvasottként vagy olvasatlanként"
+
+msgid "Mark as unread"
+msgstr "Megjelölés olvasatlanként"
+
+#, fuzzy
+msgid "Mark as unread from this message on and close it"
+msgstr "Üzenet küldésének megkísérlése most"
+
+#, fuzzy
+msgid "Mark as unread from this message on"
+msgstr "Üzenet küldésének megkísérlése most"
+
+#, fuzzy
+msgid "Select this row without opening it"
+msgstr "Sor kijelölése (csoportos művelethez)"
+
+msgid "Select this row (for a bulk action)"
+msgstr "Sor kijelölése (csoportos művelethez)"
+
+#, fuzzy
+msgid "Move to a folder"
+msgstr "Mappa áthelyezése"
+
+#, fuzzy
+msgid "Undo the last action"
+msgstr "Legutóbbi áthelyezés vagy törlés visszavonása"
+
+msgid "Compose"
+msgstr "Levélírás"
+
+#, fuzzy
+msgid "Compose in a window"
+msgstr "Levélírás a főablakban"
+
+msgid "Check for new mail"
+msgstr "Új levelek keresése"
+
+#, fuzzy
+msgid "Show the keyboard shortcuts"
+msgstr "Billentyűparancsok"
+
+#, fuzzy
+msgid "The number keys add and remove tags."
+msgstr "Címke eltávolítása"
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
 
 #, fuzzy
 msgid "Later today ({time})"
@@ -8360,6 +8384,63 @@ msgstr "Töltsd fel őket a felhőbe, és hozd létre hozzájuk a linkeket"
 msgid "System default"
 msgstr "Rendszer alapértelmezés"
 
+msgid "Restore Defaults"
+msgstr "Alapértelmezett beállítások visszaállítása"
+
+msgid ""
+"Click an action to give it another key. The arrow keys, the number keys for "
+"tags and the keys held with Ctrl are not editable."
+msgstr ""
+
+#, fuzzy
+msgid "Restore Default"
+msgstr "Alapértelmezett beállítások visszaállítása"
+
+msgid "Single-key shortcuts"
+msgstr "Egybillentyűs "
+
+#, fuzzy
+msgid "Gmail keys"
+msgstr "E-mail-cím"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Eszköztár testreszabása…"
+
+msgid "Press a key for “{action}”. Backspace removes its key."
+msgstr ""
+
+#, fuzzy
+msgid "Set Shortcut"
+msgstr "Billentyűparancsok"
+
+#, fuzzy
+msgid "Remove Key"
+msgstr "Eltávolítja ezt a kulcsot?"
+
+#, fuzzy
+msgid "Replace"
+msgstr "Válasz"
+
+msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+msgstr ""
+
+msgid ""
+"{key} is already the key for “{action}”. Press Return to replace it, or "
+"press another key."
+msgstr ""
+
+#, fuzzy
+msgid "Restore the Default Shortcuts?"
+msgstr "Alapértelmezett beállítások visszaállítása"
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+#, fuzzy
+msgid "Restore"
+msgstr "Újraindítás"
+
 msgid "Filters"
 msgstr "Szűrők"
 
@@ -8531,9 +8612,6 @@ msgstr "Keresés a mappákban"
 
 msgid "Trash and Junk are hidden until you allow them."
 msgstr ""
-
-msgid "Restore Defaults"
-msgstr "Alapértelmezett beállítások visszaállítása"
 
 msgid "Reset Permissions?"
 msgstr ""
@@ -8777,9 +8855,6 @@ msgstr ""
 #, fuzzy
 msgid "Leave as is"
 msgstr "Mentés PDF-ként"
-
-msgid "Mark as read"
-msgstr "Megjelölés olvasottként"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
@@ -10868,10 +10943,6 @@ msgstr ""
 msgid "Line above the quoted message"
 msgstr "Az idézett üzenet felett"
 
-#, fuzzy
-msgid "Restore Default"
-msgstr "Alapértelmezett beállítások visszaállítása"
-
 msgid "Send new messages from"
 msgstr "Új üzenetek küldése a következő helyről:"
 
@@ -11126,17 +11197,13 @@ msgstr "Az alkalmazás ikonján megjelenő olvasatlan üzenetek száma"
 msgid "To use on GNOME, install a dock extension such as Dash to Dock."
 msgstr ""
 
-msgid "Single-key shortcuts"
-msgstr "Egybillentyűs "
-
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr ""
 
-#, fuzzy
-msgid "Gmail keys"
-msgstr "E-mail-cím"
-
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
+msgstr ""
+
+msgid "Give an action another single key."
 msgstr ""
 
 #, fuzzy
@@ -11387,6 +11454,13 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "This list"
+#~ msgstr "Ez a lista"
+
+#, fuzzy
+#~ msgid "Next or previous message in the conversation"
+#~ msgstr "A beszélgetés előző üzenete"
 
 #, fuzzy
 #~ msgid ""
@@ -11829,9 +11903,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Add sender to Contacts"
 #~ msgstr "Feladó hozzáadása a névjegyekhez"
-
-#~ msgid "Mark as unread"
-#~ msgstr "Megjelölés olvasatlanként"
 
 #~ msgid "Remove star"
 #~ msgstr "Csillag eltávolítása"

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **New: change the single-key shortcuts** (#803, requested by jecogeo).
+  **Settings → System → Customize Shortcuts** lists every action a single
+  key can run, with its key, and a click on one asks for its new key. A key
+  another action has is named, and Return or Replace moves it; Backspace or
+  Remove Key leaves the action without one. Each changed action has a button
+  for its default key, and Restore Defaults puts them all back. Hylki's keys
+  and Gmail's keep their own changes. Actions that had a key in one scheme
+  only, such as Mark as read, Move to a folder and Tags, can have one in the
+  other. The digits, the arrows and the Ctrl keys do not change. The menus'
+  key hints and the Ctrl+? list follow the changes, and that list now shows
+  the Ctrl keys for a message under Gmail keys too. Stored as `key_changes`
+  in `privacy.toml`.
+
 - **New: tasks in the calendar** (#783, requested by davidgmccall).
   **Settings → Calendars → Tasks → Show tasks in the calendar**, off by
   default, puts each task with a due date in the Day, Week, Month and List

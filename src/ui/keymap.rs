@@ -1,11 +1,19 @@
-//! Keyboard shortcuts as data: which key does what in the main window, under
-//! the single-key and Gmail-style maps, and the focus checks that decide
-//! whether a key is the window's or the focused editor's.
+//! Keyboard shortcuts: what a single key runs in the main window, under
+//! Hylki's keys or Gmail's with the changes made in Settings (`bindings`),
+//! and the focus checks that decide whether a key is the window's or the
+//! focused editor's.
 
 use adw::prelude::*;
 
 use crate::models::FolderKind;
 use crate::ui::message_list::CheckFilter;
+
+mod bindings;
+
+pub(crate) use bindings::{
+    accel, assign, bindings, clear, first_key, held, help_rows, holder, key_changes, label, refusal,
+    reset, reset_all, any_changed, set_key_changes, Binding, Group, Scheme,
+};
 
 /// One single-key shortcut. Gmail-compatible where Gmail and the request agree
 /// (issue #5); where they differ, the request wins — `a` archives here, rather
@@ -152,46 +160,10 @@ pub(crate) fn tag_key(index: usize) -> Option<&'static str> {
     }
 }
 
-/// The shortcut for a key press, if any. `shift` distinguishes `r` from `R`.
+/// The shortcut for a key press under Hylki's own single keys, with the
+/// changes made in Settings (#803). `shift` distinguishes `r` from `R`.
 pub(crate) fn shortcut_for(key: gtk::gdk::Key, shift: bool) -> Option<Shortcut> {
-    use gtk::gdk::Key;
-    let action = match key {
-        Key::j | Key::Down => Shortcut::NextMessage,
-        Key::k | Key::Up => Shortcut::PrevMessage,
-        Key::l | Key::Right => Shortcut::OpenMessage,
-        Key::h | Key::Left | Key::u => Shortcut::BackToList,
-        Key::w => Shortcut::NextInThread,
-        Key::b => Shortcut::PrevInThread,
-        Key::x => Shortcut::ToggleSelect,
-        Key::r if !shift => Shortcut::Reply,
-        Key::R => Shortcut::ReplyAll,
-        Key::f => Shortcut::Forward,
-        Key::a => Shortcut::Archive,
-        Key::d => Shortcut::Delete,
-        Key::D => Shortcut::DeleteForever,
-        Key::exclam => Shortcut::Spam,
-        Key::s => Shortcut::Star,
-        Key::m => Shortcut::ToggleRead,
-        // b steps back through a conversation here: Gmail's key for it is
-        // taken.
-        Key::z => Shortcut::Snooze,
-        Key::c => Shortcut::Compose,
-        Key::slash => Shortcut::Search,
-        Key::question => Shortcut::Shortcuts,
-        // Tags by number, the way Evolution labels mail (#157). 0 clears.
-        Key::_1 | Key::KP_1 => Shortcut::Tag(1),
-        Key::_2 | Key::KP_2 => Shortcut::Tag(2),
-        Key::_3 | Key::KP_3 => Shortcut::Tag(3),
-        Key::_4 | Key::KP_4 => Shortcut::Tag(4),
-        Key::_5 | Key::KP_5 => Shortcut::Tag(5),
-        Key::_6 | Key::KP_6 => Shortcut::Tag(6),
-        Key::_7 | Key::KP_7 => Shortcut::Tag(7),
-        Key::_8 | Key::KP_8 => Shortcut::Tag(8),
-        Key::_9 | Key::KP_9 => Shortcut::Tag(9),
-        Key::_0 | Key::KP_0 => Shortcut::ClearTags,
-        _ => return None,
-    };
-    Some(action)
+    bindings::lookup(Scheme::Hylki, key, shift)
 }
 
 /// Gmail's single keys (#392), in place of `shortcut_for` when Settings asks
@@ -199,49 +171,16 @@ pub(crate) fn shortcut_for(key: gtk::gdk::Key, shift: bool) -> Option<Shortcut> 
 /// opening, o or Enter opens, and the action keys are Gmail's. The digits
 /// still toggle tags. `g` and `*` start a sequence (`gmail_sequence`).
 pub(crate) fn gmail_shortcut_for(key: gtk::gdk::Key, shift: bool) -> Option<Shortcut> {
-    use gtk::gdk::Key;
-    let action = match key {
-        Key::j => Shortcut::MoveCursor(1),
-        Key::k => Shortcut::MoveCursor(-1),
-        Key::o => Shortcut::OpenCursor,
-        Key::u if !shift => Shortcut::BackToList,
-        Key::n => Shortcut::NextInThread,
-        Key::p => Shortcut::PrevInThread,
-        Key::x => Shortcut::ToggleSelect,
-        Key::s => Shortcut::Star,
-        Key::e => Shortcut::Archive,
-        Key::numbersign => Shortcut::Delete,
-        Key::exclam => Shortcut::Spam,
-        Key::r => Shortcut::Reply,
-        Key::a => Shortcut::ReplyAll,
-        Key::f => Shortcut::Forward,
-        Key::c => Shortcut::Compose,
-        Key::slash => Shortcut::Search,
-        Key::question => Shortcut::Shortcuts,
-        Key::U => Shortcut::MarkRead(false),
-        Key::underscore => Shortcut::MarkUnreadFrom,
-        Key::I => Shortcut::MarkRead(true),
-        Key::semicolon => Shortcut::FoldAll(false),
-        Key::colon => Shortcut::FoldAll(true),
-        Key::z => Shortcut::Undo,
-        Key::v => Shortcut::MoveTo,
-        Key::b => Shortcut::Snooze,
-        Key::l => Shortcut::Label,
-        Key::bracketright | Key::braceright => Shortcut::ArchiveAndStep(1),
-        Key::bracketleft | Key::braceleft => Shortcut::ArchiveAndStep(-1),
-        Key::R => Shortcut::InWindow(WindowCompose::Reply),
-        Key::A => Shortcut::InWindow(WindowCompose::ReplyAll),
-        Key::F => Shortcut::InWindow(WindowCompose::Forward),
-        Key::d => Shortcut::InWindow(WindowCompose::New),
-        Key::N => Shortcut::Refresh,
-        Key::Down => Shortcut::NextMessage,
-        Key::Up => Shortcut::PrevMessage,
-        _ => {
-            return shortcut_for(key, shift)
-                .filter(|s| matches!(s, Shortcut::Tag(_) | Shortcut::ClearTags))
-        }
-    };
-    Some(action)
+    bindings::lookup(Scheme::Gmail, key, shift)
+}
+
+/// The scheme the single keys follow now, while they are on.
+pub(crate) fn scheme() -> Option<Scheme> {
+    match key_mode() {
+        KeyMode::Off => None,
+        KeyMode::Single => Some(Scheme::Hylki),
+        KeyMode::Gmail => Some(Scheme::Gmail),
+    }
 }
 
 /// The second key of a Gmail sequence: `g` goes to a folder, `*` selects.

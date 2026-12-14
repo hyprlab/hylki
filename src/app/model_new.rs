@@ -93,6 +93,7 @@ impl AppModel {
             sidebar_section,
         } = main_menu;
         crate::ui::keymap::set_key_mode(prefs.single_key_shortcuts, prefs.gmail_keys);
+        crate::ui::keymap::set_key_changes(prefs.key_changes.clone());
         crate::worker::set_prefer_plain(prefs.prefer_plain);
         let launcher_badge = prefs.launcher_badge();
         let remember_sidebar = prefs.remember_sidebar;

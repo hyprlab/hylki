@@ -35,6 +35,31 @@ are reading, opening a folded one; outside a conversation they move along the
 list. The keys keep working after a click in the message, apart from the ones
 that scroll it (the arrows, Page Up and Down, Space).
 
+## Changing the keys
+
+**Settings → System → Customize Shortcuts** gives any single-key action
+another key. It lists every action a single key can run, with its key,
+under Hylki's keys or Gmail's, whichever **Gmail keys** has on. The two keep
+their changes apart, so switching between them loses neither.
+
+Click an action and press its new key. A key no other action has is taken at
+once. A key another action has is named first: <kbd>Enter</kbd> or
+**Replace** moves it, and the other action is left without a key until it is
+given one. <kbd>Backspace</kbd> or **Remove Key** leaves the action without a
+key, <kbd>Esc</kbd> keeps it as it was. An action with a key other than its
+default has a button that gives it the default back, and **Restore Defaults**
+at the end puts every key back. For example, the action **Mark as read**,
+which has no key of its own, can be given <kbd>r</kbd> in place of Reply,
+which then keeps <kbd>Ctrl+R</kbd>.
+
+The single keys are letters and symbols, with or without Shift. The digits
+stay with the tags, the arrow keys, <kbd>Esc</kbd> and <kbd>Delete</kbd> do
+as the tables above say, and keys held with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>
+do not change. Under Gmail keys, <kbd>g</kbd> and <kbd>*</kbd> stay the
+start of the two-key shortcuts. The menus and the list under
+<kbd>Ctrl+?</kbd> name the keys as they are set. The changes are stored as
+`key_changes` in `privacy.toml`.
+
 ## Gmail keys
 
 **Settings → System → Gmail keys** swaps in Gmail's single keys. It needs

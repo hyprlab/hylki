@@ -535,6 +535,7 @@ impl AppModel {
             | PrefOutput::SetStartFullscreen(..)
             | PrefOutput::SetKeepDownloads(..)
             | PrefOutput::SetGmailKeys(..)
+            | PrefOutput::KeysChanged
             | PrefOutput::SetDesktopIcons(..)
             | PrefOutput::SetReadMark(..)
             | PrefOutput::SetStatusBarTop(..)

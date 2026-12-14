@@ -1305,54 +1305,8 @@ msgstr "Отправка сообщения…"
 msgid "Sending “{subject}”…"
 msgstr "Отправка «{subject}»…"
 
-msgid "Move around"
-msgstr "Перемещаться"
-
-msgid "Next message"
-msgstr "Следующее сообщение"
-
-msgid "Previous message"
-msgstr "Предыдущее сообщение"
-
-msgid "Open the selected message"
-msgstr "Открыть выбранное сообщение"
-
-msgid "Back to the message list"
-msgstr "Вернуться к списку сообщений"
-
 msgid "Open or fold a conversation in the list"
 msgstr "Открыть или свернуть переписку в списке"
-
-msgid "Next message in the conversation"
-msgstr "Следующее сообщение в обсуждении"
-
-msgid "Previous message in the conversation"
-msgstr "Предыдущее сообщение в обсуждении"
-
-msgid "Search"
-msgstr "Поиск"
-
-msgid "Act on a message"
-msgstr "Выполнить действие над сообщением"
-
-msgid "Reply to all"
-msgstr "Ответить всем"
-
-msgid "Delete permanently, without going to Trash"
-msgstr "Удалить навсегда, не отправляя в корзину"
-
-msgid "Mark as spam"
-msgstr "Отметить как спам"
-
-#, fuzzy
-msgid "Star or remove star"
-msgstr "Пометить или снять отметку"
-
-msgid "Mark as read or unread"
-msgstr "Отметить как прочитанное или непрочитанное"
-
-msgid "Select this row (for a bulk action)"
-msgstr "Выбрать эту строку (для массового действия)"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Добавить или удалить тег (первые девять — в порядке настроек)"
@@ -1372,12 +1326,6 @@ msgstr "Печать открытого сообщения"
 
 msgid "Preview before printing"
 msgstr ""
-
-msgid "Writing"
-msgstr "Составление писем"
-
-msgid "Compose"
-msgstr "Написать"
 
 msgid "New message from a template"
 msgstr "Новое сообщение из шаблона"
@@ -1406,24 +1354,6 @@ msgstr ""
 msgid "Bold, italic, underline"
 msgstr "Полужирный, курсив, подчёркнутый"
 
-msgid "Attachments"
-msgstr "Вложения"
-
-msgid "Preview the highlighted attachment"
-msgstr "Предпросмотр выделенного вложения"
-
-msgid "Open the highlighted attachment"
-msgstr "Открыть выделенное вложение"
-
-msgid "Previous or next in the gallery’s preview"
-msgstr "Предыдущее или следующее в окне предпросмотра галереи"
-
-msgid "Close the gallery’s preview"
-msgstr "Закрыть предпросмотр галереи"
-
-msgid "Everything else"
-msgstr "Всё остальное"
-
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr ""
 "Отменить последнее действие или последнее изменение при написании письма"
@@ -1437,9 +1367,6 @@ msgstr "Показать строку состояния (также: удерж
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Показывать или скрывать учётные записи на боковой панели"
-
-msgid "Check for new mail"
-msgstr "Проверка новой почты"
 
 #, fuzzy
 msgid "Collapse or expand the sidebar"
@@ -1487,27 +1414,17 @@ msgstr "Палитра команд: действия поиска, папки �
 msgid "Command palette, actions only"
 msgstr "Палитра команд, только действия"
 
-msgid "This list"
-msgstr "Этот список"
+msgid "Preview the highlighted attachment"
+msgstr "Предпросмотр выделенного вложения"
 
-msgid ""
-"Move down or up the list without opening; while reading, open the next or "
-"previous conversation"
-msgstr ""
-"Переместиться вниз или вверх по списку, не открывая его; во время чтения "
-"открыть следующую или предыдущую переписку"
+msgid "Open the highlighted attachment"
+msgstr "Открыть выделенное вложение"
 
-msgid "Open the message the cursor is on"
-msgstr "Откройте сообщение, на котором находится курсор"
+msgid "Previous or next in the gallery’s preview"
+msgstr "Предыдущее или следующее в окне предпросмотра галереи"
 
-msgid "Close the conversation, back to the list"
-msgstr "Закрыть переписку и вернуться к списку"
-
-msgid "Next or previous message in the conversation"
-msgstr "Следующее или предыдущее сообщение в переписке"
-
-msgid "Expand or collapse every message of the conversation"
-msgstr "Развернуть или свернуть каждое сообщение переписки"
+msgid "Close the gallery’s preview"
+msgstr "Закрыть предпросмотр галереи"
 
 msgid "Go to Inbox"
 msgstr "Перейти в папку «Входящие»"
@@ -1527,27 +1444,6 @@ msgstr "Перейти в архив"
 msgid "Go to Contacts"
 msgstr "Перейти в Контакты"
 
-msgid "Archive the conversation"
-msgstr "Архивировать переписку"
-
-msgid "Archive the conversation and open the older one"
-msgstr "Архивируйте переписку и откройте старую"
-
-msgid "Archive the conversation and open the newer one"
-msgstr "Архивируйте переписку и откройте новую"
-
-msgid "Mark the conversation as read"
-msgstr "Отметить переписку как прочитанную"
-
-msgid "Mark the conversation as unread and close it"
-msgstr "Отметьте переписку как непрочитанную и закройте ее."
-
-msgid "Mark as unread from this message on and close it"
-msgstr "Отметьте это сообщение как непрочитанное и закройте его."
-
-msgid "Select this row without opening it"
-msgstr "Выберите эту строку, не открывая ее"
-
 msgid "Select every row, or none"
 msgstr "Выбрать каждую строку или ни одной"
 
@@ -1557,20 +1453,8 @@ msgstr "Выберите прочитанные или непрочитанны�
 msgid "Select the starred or the unstarred conversations"
 msgstr "Выберите отмеченные или не отмеченные переписки"
 
-msgid "Move to a folder"
-msgstr "Переместить в папку"
-
-msgid "Undo the last action"
-msgstr "Отменить последнее действие"
-
-msgid "Reply, or reply to all, in a window"
-msgstr "Ответить или ответить всем в окне"
-
-msgid "Forward in a window"
-msgstr "Вперед в окно"
-
-msgid "Compose in a window"
-msgstr "Написать в окне"
+msgid "Attachments"
+msgstr "Вложения"
 
 msgid "Action"
 msgstr "Действие"
@@ -3317,10 +3201,6 @@ msgstr "И где"
 msgid "Automatic"
 msgstr "Автоматически"
 
-#. "Disabled", not "Automatic": the rows around it auto-detect a folder
-#. from the server's markings, and this one detects nothing. It is an
-#. override that is either set or not, and unset means the Sent folder
-#. above keeps taking the copies as it always has.
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -6089,6 +5969,9 @@ msgstr "Порт"
 msgid "Search base, such as dc=example,dc=com"
 msgstr "База поиска, например dc=example,dc=com"
 
+msgid "Search"
+msgstr "Поиск"
+
 msgid "Whole tree"
 msgstr "Всё дерево"
 
@@ -6784,6 +6667,148 @@ msgstr "Папки поиска"
 
 msgid "Whole conversation"
 msgstr "Всё обсуждение"
+
+msgid "Move around"
+msgstr "Перемещаться"
+
+msgid "Act on a message"
+msgstr "Выполнить действие над сообщением"
+
+msgid "Writing"
+msgstr "Составление писем"
+
+msgid "Everything else"
+msgstr "Всё остальное"
+
+msgid "Next message"
+msgstr "Следующее сообщение"
+
+msgid "Previous message"
+msgstr "Предыдущее сообщение"
+
+#, fuzzy
+msgid "Move down the list without opening"
+msgstr "Выберите эту строку, не открывая ее"
+
+#, fuzzy
+msgid "Move up the list without opening"
+msgstr "Выберите эту строку, не открывая ее"
+
+msgid "Open the message the cursor is on"
+msgstr "Откройте сообщение, на котором находится курсор"
+
+msgid "Open the selected message"
+msgstr "Открыть выбранное сообщение"
+
+msgid "Close the conversation, back to the list"
+msgstr "Закрыть переписку и вернуться к списку"
+
+msgid "Back to the message list"
+msgstr "Вернуться к списку сообщений"
+
+msgid "Next message in the conversation"
+msgstr "Следующее сообщение в обсуждении"
+
+msgid "Previous message in the conversation"
+msgstr "Предыдущее сообщение в обсуждении"
+
+#, fuzzy
+msgid "Expand every message of the conversation"
+msgstr "Развернуть или свернуть каждое сообщение переписки"
+
+#, fuzzy
+msgid "Collapse every message of the conversation"
+msgstr "Развернуть или свернуть каждое сообщение переписки"
+
+msgid "Reply to all"
+msgstr "Ответить всем"
+
+#, fuzzy
+msgid "Reply in a window"
+msgstr "Написать в окне"
+
+#, fuzzy
+msgid "Reply to all in a window"
+msgstr "Ответить или ответить всем в окне"
+
+msgid "Forward in a window"
+msgstr "Вперед в окно"
+
+msgid "Archive the conversation"
+msgstr "Архивировать переписку"
+
+msgid "Archive the conversation and open the older one"
+msgstr "Архивируйте переписку и откройте старую"
+
+msgid "Archive the conversation and open the newer one"
+msgstr "Архивируйте переписку и откройте новую"
+
+msgid "Delete permanently, without going to Trash"
+msgstr "Удалить навсегда, не отправляя в корзину"
+
+msgid "Mark as spam"
+msgstr "Отметить как спам"
+
+#, fuzzy
+msgid "Star or remove star"
+msgstr "Пометить или снять отметку"
+
+msgid "Mark as read or unread"
+msgstr "Отметить как прочитанное или непрочитанное"
+
+msgid "Mark the conversation as read"
+msgstr "Отметить переписку как прочитанную"
+
+msgid "Mark as read"
+msgstr "Отметить как прочитанное"
+
+msgid "Mark the conversation as unread and close it"
+msgstr "Отметьте переписку как непрочитанную и закройте ее."
+
+msgid "Mark as unread"
+msgstr "Отметить как непрочитанное"
+
+msgid "Mark as unread from this message on and close it"
+msgstr "Отметьте это сообщение как непрочитанное и закройте его."
+
+#, fuzzy
+msgid "Mark as unread from this message on"
+msgstr "Отметьте это сообщение как непрочитанное и закройте его."
+
+msgid "Select this row without opening it"
+msgstr "Выберите эту строку, не открывая ее"
+
+msgid "Select this row (for a bulk action)"
+msgstr "Выбрать эту строку (для массового действия)"
+
+msgid "Move to a folder"
+msgstr "Переместить в папку"
+
+msgid "Undo the last action"
+msgstr "Отменить последнее действие"
+
+msgid "Compose"
+msgstr "Написать"
+
+msgid "Compose in a window"
+msgstr "Написать в окне"
+
+msgid "Check for new mail"
+msgstr "Проверка новой почты"
+
+#, fuzzy
+msgid "Show the keyboard shortcuts"
+msgstr "Сочетания клавиш"
+
+#, fuzzy
+msgid "The number keys add and remove tags."
+msgstr "Добавляйте и удаляйте теги"
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "Позже сегодня ({time})"
@@ -8174,6 +8199,61 @@ msgstr "Загрузить в облачное хранилище и добав�
 msgid "System default"
 msgstr "Системное по умолчанию"
 
+msgid "Restore Defaults"
+msgstr "Восстановить по умолчанию"
+
+msgid ""
+"Click an action to give it another key. The arrow keys, the number keys for "
+"tags and the keys held with Ctrl are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr "Восстановить настройки по умолчанию"
+
+msgid "Single-key shortcuts"
+msgstr "Одноклавишные сочетания"
+
+msgid "Gmail keys"
+msgstr "Ключи Gmail"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "Настроить столбцы…"
+
+msgid "Press a key for “{action}”. Backspace removes its key."
+msgstr ""
+
+#, fuzzy
+msgid "Set Shortcut"
+msgstr "Сочетания клавиш"
+
+#, fuzzy
+msgid "Remove Key"
+msgstr "Удалить этот ключ?"
+
+#, fuzzy
+msgid "Replace"
+msgstr "Ответил"
+
+msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+msgstr ""
+
+msgid ""
+"{key} is already the key for “{action}”. Press Return to replace it, or "
+"press another key."
+msgstr ""
+
+#, fuzzy
+msgid "Restore the Default Shortcuts?"
+msgstr "Восстановить по умолчанию"
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+#, fuzzy
+msgid "Restore"
+msgstr "Перезапустить"
+
 msgid "Filters"
 msgstr "Фильтры"
 
@@ -8341,9 +8421,6 @@ msgid "Trash and Junk are hidden until you allow them."
 msgstr ""
 "Нежелательная и мусорная корзина скрыты до тех пор, пока вы не разрешите это "
 "сделать."
-
-msgid "Restore Defaults"
-msgstr "Восстановить по умолчанию"
 
 msgid "Reset Permissions?"
 msgstr "Сбросить разрешения?"
@@ -8581,9 +8658,6 @@ msgstr ""
 #, fuzzy
 msgid "Leave as is"
 msgstr "Сохранить как PDF"
-
-msgid "Mark as read"
-msgstr "Отметить как прочитанное"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
@@ -10639,9 +10713,6 @@ msgstr "{name}, {address}, {date} и {time} заполняются из ориг
 msgid "Line above the quoted message"
 msgstr "Строка над цитируемым сообщением"
 
-msgid "Restore Default"
-msgstr "Восстановить настройки по умолчанию"
-
 msgid "Send new messages from"
 msgstr "Отправлять новые сообщения с адреса"
 
@@ -10885,17 +10956,14 @@ msgstr ""
 "Для использования в GNOME установите расширение док-станции, например Dash "
 "to Dock."
 
-msgid "Single-key shortcuts"
-msgstr "Одноклавишные сочетания"
-
 msgid "Press Ctrl+? to list all shortcuts."
 msgstr "Нажать Ctrl+? чтобы перечислить все ярлыки."
 
-msgid "Gmail keys"
-msgstr "Ключи Gmail"
-
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Заменяет одноклавишные сочетания клавиш эквивалентами Gmail."
+
+msgid "Give an action another single key."
+msgstr ""
 
 msgid "Status bar"
 msgstr "Строка состояния"
@@ -11140,6 +11208,19 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "This list"
+#~ msgstr "Этот список"
+
+#~ msgid ""
+#~ "Move down or up the list without opening; while reading, open the next or "
+#~ "previous conversation"
+#~ msgstr ""
+#~ "Переместиться вниз или вверх по списку, не открывая его; во время чтения "
+#~ "открыть следующую или предыдущую переписку"
+
+#~ msgid "Next or previous message in the conversation"
+#~ msgstr "Следующее или предыдущее сообщение в переписке"
 
 #, fuzzy
 #~ msgid ""
@@ -11737,9 +11818,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Add sender to Contacts"
 #~ msgstr "Добавить отправителя в «Контакты»"
-
-#~ msgid "Mark as unread"
-#~ msgstr "Отметить как непрочитанное"
 
 #~ msgid "Remove star"
 #~ msgstr "Снять отметку"

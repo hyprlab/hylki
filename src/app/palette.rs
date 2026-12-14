@@ -7,6 +7,7 @@ use relm4::prelude::*;
 use crate::i18n::{i18n, i18n_noop};
 use crate::models::FolderKind;
 use crate::ui::preferences::PrefOutput;
+use crate::ui::keymap::{help_rows, Group, Scheme};
 use crate::ui::sidebar::CtxAction;
 
 use super::types::UnifiedView;
@@ -54,41 +55,19 @@ pub(super) fn keyed_item(label: &str, action: &str, accel: &str) -> gtk::gio::Me
     item
 }
 
-/// Every shortcut with its key and description, for the reference window.
-const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
+/// The rows of the reference window that no setting changes, by section:
+/// the single keys' own rows come first, from the keymap's table (#803).
+const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
     (
-        i18n_noop("Move around"),
-        &[
-            ("j  or  ↓", i18n_noop("Next message")),
-            ("k  or  ↑", i18n_noop("Previous message")),
-            ("l  or  →", i18n_noop("Open the selected message")),
-            ("h  or  ←  or  u", i18n_noop("Back to the message list")),
-            (
-                "→  and  ←",
-                i18n_noop("Open or fold a conversation in the list"),
-            ),
-            ("w", i18n_noop("Next message in the conversation")),
-            ("b", i18n_noop("Previous message in the conversation")),
-            ("/  or  Ctrl+F", i18n_noop("Search")),
-        ],
+        Group::Move,
+        &[(
+            "→  and  ←",
+            i18n_noop("Open or fold a conversation in the list"),
+        )],
     ),
     (
-        i18n_noop("Act on a message"),
+        Group::Act,
         &[
-            ("r  or  Ctrl+R", i18n_noop("Reply")),
-            ("R  or  Ctrl+Shift+R", i18n_noop("Reply to all")),
-            ("f", i18n_noop("Forward")),
-            ("a", i18n_noop("Archive")),
-            ("z", i18n_noop("Snooze")),
-            ("d  or  Delete", i18n_noop("Delete")),
-            (
-                "D  or  Shift+Delete",
-                i18n_noop("Delete permanently, without going to Trash"),
-            ),
-            ("!", i18n_noop("Mark as spam")),
-            ("s", i18n_noop("Star or remove star")),
-            ("m", i18n_noop("Mark as read or unread")),
-            ("x", i18n_noop("Select this row (for a bulk action)")),
             (
                 "1 … 9",
                 i18n_noop("Add or remove a tag (the first nine, in Settings order)"),
@@ -105,9 +84,8 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
         ],
     ),
     (
-        i18n_noop("Writing"),
+        Group::Write,
         &[
-            ("c  or  Ctrl+N", i18n_noop("Compose")),
             ("Ctrl+Shift+N", i18n_noop("New message from a template")),
             ("Ctrl+Enter", i18n_noop("Send the message you are writing")),
             ("Ctrl+Shift+A", i18n_noop("Attach files")),
@@ -134,19 +112,7 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
         ],
     ),
     (
-        i18n_noop("Attachments"),
-        &[
-            ("Space", i18n_noop("Preview the highlighted attachment")),
-            ("Enter", i18n_noop("Open the highlighted attachment")),
-            (
-                "←  /  →",
-                i18n_noop("Previous or next in the gallery’s preview"),
-            ),
-            ("Esc", i18n_noop("Close the gallery’s preview")),
-        ],
-    ),
-    (
-        i18n_noop("Everything else"),
+        Group::Other,
         &[
             (
                 "Ctrl+Z",
@@ -161,7 +127,6 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
                 "Ctrl+Shift+A",
                 i18n_noop("Show or hide the accounts in the sidebar"),
             ),
-            ("F5", i18n_noop("Check for new mail")),
             ("F9", i18n_noop("Collapse or expand the sidebar")),
             ("Ctrl+Shift+F", i18n_noop("Turn Focus Mode on or off")),
             ("F11", i18n_noop("Turn fullscreen on or off")),
@@ -191,64 +156,73 @@ const SHORTCUT_HELP: &[(&str, &[(&str, &str)])] = &[
                 i18n_noop("Command palette: search actions, folders and tags"),
             ),
             ("Ctrl+Shift+K", i18n_noop("Command palette, actions only")),
-            ("?  or  Ctrl+?  or  F1", i18n_noop("This list")),
         ],
     ),
 ];
 
-/// Gmail's keys (#392), shown in place of the first two sections of
-/// `SHORTCUT_HELP` when Settings turns them on.
-const GMAIL_HELP: &[(&str, &[(&str, &str)])] = &[
+/// The attachment keys, a section of their own after Writing.
+const ATTACHMENT_HELP: &[(&str, &str)] = &[
+    ("Space", i18n_noop("Preview the highlighted attachment")),
+    ("Enter", i18n_noop("Open the highlighted attachment")),
     (
-        i18n_noop("Move around"),
+        "←  /  →",
+        i18n_noop("Previous or next in the gallery’s preview"),
+    ),
+    ("Esc", i18n_noop("Close the gallery’s preview")),
+];
+
+/// Gmail's two-key sequences (#392), which no setting changes either.
+const GMAIL_SEQUENCES: [(Group, &[(&str, &str)]); 2] = [
+    (
+        Group::Move,
         &[
-            ("j  /  k", i18n_noop("Move down or up the list without opening; while reading, open the next or previous conversation")),
-            ("o  or  Enter", i18n_noop("Open the message the cursor is on")),
-            ("u  or  Esc", i18n_noop("Close the conversation, back to the list")),
-            ("n  /  p", i18n_noop("Next or previous message in the conversation")),
-            (";  /  :", i18n_noop("Expand or collapse every message of the conversation")),
             ("g  i", i18n_noop("Go to Inbox")),
             ("g  s", i18n_noop("Go to Starred")),
             ("g  t", i18n_noop("Go to Sent")),
             ("g  d", i18n_noop("Go to Drafts")),
             ("g  a", i18n_noop("Go to Archive")),
             ("g  c", i18n_noop("Go to Contacts")),
-            ("/", i18n_noop("Search")),
         ],
     ),
     (
-        i18n_noop("Act on a message"),
+        Group::Act,
         &[
-            ("r", i18n_noop("Reply")),
-            ("a", i18n_noop("Reply to all")),
-            ("f", i18n_noop("Forward")),
-            ("e", i18n_noop("Archive the conversation")),
-            ("]  or  }", i18n_noop("Archive the conversation and open the older one")),
-            ("[  or  {", i18n_noop("Archive the conversation and open the newer one")),
-            ("#", i18n_noop("Delete")),
-            ("Shift+Delete", i18n_noop("Delete permanently, without going to Trash")),
-            ("!", i18n_noop("Mark as spam")),
-            ("s", i18n_noop("Star or remove star")),
-            ("Shift+I", i18n_noop("Mark the conversation as read")),
-            ("Shift+U", i18n_noop("Mark the conversation as unread and close it")),
-            ("_", i18n_noop("Mark as unread from this message on and close it")),
-            ("x", i18n_noop("Select this row without opening it")),
             ("*  a  /  *  n", i18n_noop("Select every row, or none")),
             ("*  r  /  *  u", i18n_noop("Select the read or the unread conversations")),
             ("*  s  /  *  t", i18n_noop("Select the starred or the unstarred conversations")),
-            ("v", i18n_noop("Move to a folder")),
-            ("b", i18n_noop("Snooze")),
-            ("l", i18n_noop("Tags")),
-            ("z", i18n_noop("Undo the last action")),
-            ("1 … 9", i18n_noop("Add or remove a tag (the first nine, in Settings order)")),
-            ("Shift+R  /  Shift+A", i18n_noop("Reply, or reply to all, in a window")),
-            ("Shift+F", i18n_noop("Forward in a window")),
-            ("c", i18n_noop("Compose")),
-            ("d", i18n_noop("Compose in a window")),
-            ("Shift+N", i18n_noop("Check for new mail")),
         ],
     ),
 ];
+
+/// The reference window's sections under `scheme`, translated: the single
+/// keys as they are now, then the keys that stay.
+fn help_sections(scheme: Scheme) -> Vec<(String, Vec<(String, String)>)> {
+    let fixed = |table: &[(Group, &[(&str, &str)])], group: Group| -> Vec<(String, String)> {
+        table
+            .iter()
+            .filter(|(g, _)| *g == group)
+            .flat_map(|(_, rows)| rows.iter())
+            .map(|(keys, what)| ((*keys).to_string(), i18n(what)))
+            .collect()
+    };
+    let mut out = Vec::new();
+    for group in Group::ALL {
+        let mut rows = help_rows(scheme, group);
+        if scheme == Scheme::Gmail {
+            rows.extend(fixed(&GMAIL_SEQUENCES, group));
+        }
+        rows.extend(fixed(&FIXED_HELP, group));
+        out.push((i18n(group.title()), rows));
+        if group == Group::Write {
+            let rows = ATTACHMENT_HELP
+                .iter()
+                .map(|(keys, what)| ((*keys).to_string(), i18n(what)))
+                .collect();
+            out.push((i18n("Attachments"), rows));
+        }
+    }
+    out
+}
 
 impl AppModel {
     /// What the command palette offers now (#399): the actions that apply
@@ -518,16 +492,13 @@ impl AppModel {
             page.append(&off);
         }
 
-        let sections: Vec<&(&str, &[(&str, &str)])> = if self.gmail_keys.get() {
-            GMAIL_HELP
-                .iter()
-                .chain(SHORTCUT_HELP.iter().skip(2))
-                .collect()
+        let scheme = if self.gmail_keys.get() {
+            Scheme::Gmail
         } else {
-            SHORTCUT_HELP.iter().collect()
+            Scheme::Hylki
         };
-        for (section, keys) in sections {
-            let title = gtk::Label::new(Some(i18n(section).as_str()));
+        for (section, keys) in help_sections(scheme) {
+            let title = gtk::Label::new(Some(section.as_str()));
             title.add_css_class("heading");
             title.set_halign(gtk::Align::Start);
             title.set_margin_top(14);
@@ -537,9 +508,9 @@ impl AppModel {
             let list = gtk::ListBox::new();
             list.add_css_class("boxed-list");
             list.set_selection_mode(gtk::SelectionMode::None);
-            for (key, what) in *keys {
-                let row = adw::ActionRow::builder().title(i18n(what)).build();
-                let label = gtk::Label::new(Some(key));
+            for (key, what) in keys {
+                let row = adw::ActionRow::builder().title(what).build();
+                let label = gtk::Label::new(Some(key.as_str()));
                 label.add_css_class("shortcut-key");
                 label.set_valign(gtk::Align::Center);
                 row.add_suffix(&label);
@@ -641,16 +612,17 @@ mod tests {
 
     #[test]
     fn every_shortcut_is_documented() {
-        // The reference window is the only place the keys are written down, so a
-        // new shortcut without a line there would be invisible.
-        let documented: Vec<&str> = SHORTCUT_HELP
-            .iter()
-            .flat_map(|(_, keys)| keys.iter().map(|(key, _)| *key))
+        // The reference window is the only place in the app the keys are
+        // written down, so a shortcut without a line there would be
+        // invisible.
+        let documented: Vec<String> = help_sections(Scheme::Hylki)
+            .into_iter()
+            .flat_map(|(_, rows)| rows.into_iter().map(|(key, _)| key))
             .collect();
         for key in [
             "j  or  ↓",
             "r  or  Ctrl+R",
-            "R  or  Ctrl+Shift+R",
+            "Shift+R  or  Ctrl+Shift+R",
             "c  or  Ctrl+N",
             "Ctrl+U",
             "Ctrl+Shift+T",
@@ -664,14 +636,41 @@ mod tests {
             "0",
             "/  or  Ctrl+F",
             "Ctrl+.  or  Ctrl+;",
+            "F5",
         ] {
-            assert!(documented.contains(&key), "{key} is not in the reference");
+            assert!(documented.iter().any(|d| d == key), "{key} is not in the reference");
+        }
+        let gmail: Vec<String> = help_sections(Scheme::Gmail)
+            .into_iter()
+            .flat_map(|(_, rows)| rows.into_iter().map(|(key, _)| key))
+            .collect();
+        for key in ["e", "#  or  Delete", "g  i", "Shift+N  or  F5", "]  or  }"] {
+            assert!(gmail.iter().any(|d| d == key), "{key} is not in Gmail's reference");
         }
         // Every documented line has a description.
-        for (_, keys) in SHORTCUT_HELP {
-            for (key, what) in *keys {
-                assert!(!key.trim().is_empty() && !what.trim().is_empty());
+        for scheme in [Scheme::Hylki, Scheme::Gmail] {
+            for (_, rows) in help_sections(scheme) {
+                for (key, what) in rows {
+                    assert!(!key.trim().is_empty() && !what.trim().is_empty());
+                }
             }
         }
+    }
+
+    /// A key changed in Settings is the one the reference names (#803).
+    #[test]
+    fn the_reference_follows_a_change() {
+        use crate::ui::keymap::{assign, bindings};
+        let mark_read = bindings(Scheme::Hylki)
+            .find(|b| b.id == "mark-read")
+            .unwrap();
+        assign(Scheme::Hylki, mark_read, gtk::gdk::Key::r);
+        let rows: Vec<(String, String)> = help_sections(Scheme::Hylki)
+            .into_iter()
+            .flat_map(|(_, rows)| rows)
+            .collect();
+        assert!(rows.iter().any(|(k, w)| k == "r" && w == "Mark as read"));
+        assert!(rows.iter().any(|(k, w)| k == "Ctrl+R" && w == "Reply"));
+        crate::ui::keymap::set_key_changes(Default::default());
     }
 }

@@ -671,6 +671,9 @@ pub(crate) enum PrefOutput {
     SetSingleKey(bool),
     SetStartFullscreen(bool),
     SetGmailKeys(bool),
+    /// A single key changed in Settings → System → Customize Shortcuts
+    /// (#803); the keymap holds it, and the app saves it.
+    KeysChanged,
     /// How many days downloaded mail is kept; 0 keeps it (#394).
     SetKeepDownloads(u32),
     SetRunInBackground(bool),
