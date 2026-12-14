@@ -2,6 +2,28 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.2.0-beta.4
+
+### New features:
+
+- Tasks with a due date in the calendar's views and the day panel - (#783)
+- On This Computer calendars and task lists can be left out - (#800)
+- An account's folders under its rail circle on a long press
+- Greyed-out sidebar settings say why under the pointer
+- The version in the update dialog's heading
+
+### Fixes:
+
+- a read-only ~/.gnupg failing as a missing key - (#792)
+- Outlook and Microsoft 365 accounts failing to sync after a suspend - (#790)
+- Delete Calendar on the Personal calendar failing without a word - (#800)
+
+## What's new in 2.1.3
+
+### Fixes:
+
+- Outlook and Microsoft 365 accounts failing to sync after a suspend - (#790)
+
 ## What's new in 2.2.0-beta.3
 
 ### New features:

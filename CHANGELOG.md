@@ -1,5 +1,77 @@
 # Changelog
 
+## 2.2.0-beta.4 — 2026-12-13
+
+Tasks can show in the calendar's views, the calendars on this computer
+can be left out, and the collapsed account rail lists an account's
+folders on a long press. Also the fix in 2.1.3.
+
+- **New: tasks in the calendar** (#783, requested by davidgmccall).
+  **Settings → Calendars → Tasks → Show tasks in the calendar**, off by
+  default, puts each task with a due date in the Day, Week, Month and List
+  views and the day panel, beside the events: in the all-day row and the
+  month's cells on the day it is due, and on the hour grid where it is due at
+  a time. A task has a round check in its list's color where an event has
+  its stripe or dot. The check completes it, with Undo; a click shows its
+  list, due date and note, with Delete, Mark as Completed and Edit; a double
+  click or Edit opens the task dialog; dragging it moves the due date, or the
+  due time on the hour grid, its start along with it. Its right-click menu
+  sets the due date, completes and deletes it, and the menu on an empty day
+  has **New Task Here**. An open task whose day has gone by shows on today
+  with a red check (**Show overdue tasks on today**, on by default); off, it
+  stays on its own day. **Show completed tasks**, off by default, keeps
+  completed ones, faded and struck through. Lists hidden in the task panel
+  are hidden here too, and a search finds tasks as well. The task panel
+  reads and writes the tasks for both, so a change in either shows in the
+  other at once. Stored as `calendar_tasks`, `calendar_done_tasks` and
+  `overdue_today` in `calendar.toml`.
+- **New: the calendars on this computer can be left out** (#800, requested
+  by andreamoro). Settings → Accounts → Calendars lists **On This
+  Computer** first, with the Personal calendar and task list that
+  Evolution Data Server makes and that cannot be deleted. Switched off, its
+  calendars and task lists are gone from the calendar's list, the views,
+  the task panel and New Events → Calendar, and new events go to another
+  calendar. Its page has a switch for each. Stored as `left_out` in
+  `calendar.toml`. **Delete Calendar…** on the Personal calendar, which
+  failed without a word, now says it cannot be deleted and opens that page.
+- **New: folders under the collapsed account rail's circles.** **Settings
+  → Sidebar → Show folders on long press in rail**, off by default, brings
+  back what a long press did in the collapsed classic sidebar: held, an
+  account's circle lists its folders under it, the account's own folders
+  behind a Folders row, and the Inboxes button lists each inbox. Another
+  long press folds the list. On a touch screen a hold opens the list in
+  place of the account's menu. Only in the collapsed strip. Stored as
+  `rail_hold_lists` in `privacy.toml`.
+- **New: greyed-out sidebar settings say why.** In Settings → Sidebar, a setting
+  the layout in use has no use for shows "Disabled when classic layout is
+  enabled" or "Disabled when standard layout is enabled" under the pointer:
+  Refresh button position and Show folders on long press in rail in the
+  classic layout, Fold accounts with one click and the Icon rail group in
+  the standard one.
+- **Fix: a read-only ~/.gnupg failed as a missing key** (#792, reported by
+  BlauerHunger). FlatPark repackages Hylki's .deb as a Flatpak of its own
+  that mounts `~/.gnupg` read-only, and an override can do the same. With
+  no gpg-agent on the host, the sandbox's gpg cannot start one there, so
+  decryption failed with "not in your keyring" and your own keys were
+  listed among other people's. Hylki now says so in the message's OpenPGP
+  details, under Settings → Encryption and in a signing or encryption
+  error, names FlatPark when the build is theirs, and gives the
+  `flatpak override --user --filesystem=~/.gnupg` command that lifts it,
+  with a Copy button.
+
+## 2.1.3 — 2026-12-13
+
+A patch release with one fix: Outlook and Microsoft 365 accounts after a
+suspend.
+
+- **Fix: Outlook and Microsoft 365 accounts failed to sync after a
+  suspend** (#790, reported by CDrummond). An account signed in through
+  Hylki remembered each access token's expiry on a clock that stops while
+  the machine sleeps, so after waking it kept sending a token that had run
+  out, and Graph answered "401: AuthenticationException" for up to an
+  hour. The expiry now follows the wall clock, and a token Graph turns
+  down is dropped so the next sync asks Microsoft for a new one.
+
 ## 2.2.0-beta.3 — 2026-12-13
 
 Task lists can be hidden, and the day and task panels float when the
