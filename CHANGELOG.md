@@ -22,14 +22,6 @@
   other at once. Stored as `calendar_tasks`, `calendar_done_tasks` and
   `overdue_today` in `calendar.toml`.
 
-- **Outlook and Microsoft 365 accounts signed in through Hylki sync again
-  right after a suspend** (#790, reported by CDrummond). Hylki remembered
-  each access token's expiry on a clock that stops while the machine
-  sleeps, so after waking it kept sending a token that had run out, and
-  Graph answered "401: AuthenticationException" for up to an hour. The
-  expiry now follows the wall clock, and a token Graph turns down is
-  dropped so the next sync asks Microsoft for a new one.
-
 - **Greyed-out sidebar settings say why.** In Settings → Sidebar, a setting
   the layout in use has no use for shows "Disabled when classic layout is
   enabled" or "Disabled when standard layout is enabled" under the pointer:
@@ -150,6 +142,19 @@
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2987
   strings translated.
+
+## 2.1.3 — 2026-12-13
+
+A patch release with one fix: Outlook and Microsoft 365 accounts after a
+suspend.
+
+- **Fix: Outlook and Microsoft 365 accounts failed to sync after a
+  suspend** (#790, reported by CDrummond). An account signed in through
+  Hylki remembered each access token's expiry on a clock that stops while
+  the machine sleeps, so after waking it kept sending a token that had run
+  out, and Graph answered "401: AuthenticationException" for up to an
+  hour. The expiry now follows the wall clock, and a token Graph turns
+  down is dropped so the next sync asks Microsoft for a new one.
 
 ## 2.1.2 — 2026-12-13
 
