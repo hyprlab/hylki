@@ -1,6 +1,9 @@
 //! Loading a folder's list: the newest window, merged over the cached index,
 //! with the attachment flags reconciled.
 
+use async_imap::types::Fetch;
+use futures::TryStreamExt;
+
 use crate::cache::Cache;
 use crate::models::Message;
 use crate::worker::imap::fetch_mode::inline_previews_wanted;
@@ -12,8 +15,8 @@ use crate::worker::imap::preview_fetch::{
     PREVIEW_REDECODE_ROWS,
 };
 use crate::worker::imap::summary::{build_summary, summary_from_headers};
-use crate::worker::imap::sync_stamp::{self, Stamp};
-use crate::worker::imap::wire::{logged_fetch, search_uids, sel};
+use crate::worker::imap::sync_stamp::{self, Since, Stamp};
+use crate::worker::imap::wire::{fetch_uids, logged_fetch, search_uids, sel, uid_set};
 use crate::worker::imap::{ImapSession, FIRST_PAGE, PAGE_SIZE, REFS_FETCH_ITEM};
 
 /// Load a folder's message index for immediate display.
@@ -65,21 +68,33 @@ pub(in crate::worker) async fn load_messages(
         sync_stamp::record(account_id, path, Stamp::new(&mailbox, previews, &messages));
         Ok(messages)
     } else {
-        let unchanged =
-            sync_stamp::unchanged(account_id, path, Stamp::new(&mailbox, previews, &cached));
-        let quick = if unchanged {
-            sync_stamp::window_flags(session, &cached, total, PAGE_SIZE).await?
-        } else {
-            None
+        let since =
+            sync_stamp::since_last(account_id, path, Stamp::new(&mailbox, previews, &cached));
+        let held = match since {
+            Since::Unknown => None,
+            _ => Some(sync_stamp::window_flags(session, &cached, total, PAGE_SIZE).await?),
         };
-        let quiet = quick.is_some();
-        if quiet {
-            tracing::debug!("sync: {path} unchanged since its last load, flags only");
-        }
-        let recent = match quick {
-            Some(recent) => recent,
-            None => {
-                fetch_window(
+        let (recent, quiet) = match (since, held) {
+            (Since::Unchanged, Some((window, missing))) if missing.is_empty() => {
+                tracing::debug!("sync: {path} unchanged since its last load, flags only");
+                (window, true)
+            }
+            (Since::Arrived, Some((mut window, missing))) => {
+                tracing::debug!(
+                    "sync: new mail in {path}, {} of its window to fetch",
+                    missing.len()
+                );
+                if !missing.is_empty() {
+                    let set = Summaries::Uids(uid_set(&missing));
+                    let fetched =
+                        fetch_summaries(account_id, session, folder_id, set, use_envelope).await?;
+                    window.extend(fetched);
+                    window.sort_by_key(|m| std::cmp::Reverse(m.uid));
+                }
+                (window, false)
+            }
+            _ => {
+                let window = fetch_window(
                     account_id,
                     session,
                     folder_id,
@@ -87,7 +102,8 @@ pub(in crate::worker) async fn load_messages(
                     PAGE_SIZE,
                     use_envelope,
                 )
-                .await?
+                .await?;
+                (window, false)
             }
         };
         let window: Vec<u32> = recent.iter().map(|m| m.uid).collect();
@@ -187,8 +203,27 @@ async fn fetch_window(
     use_envelope: bool,
 ) -> Result<Vec<Message>, async_imap::error::Error> {
     let start = total.saturating_sub(count - 1).max(1);
-    let range = format!("{start}:{total}");
+    let range = Summaries::Seq(format!("{start}:{total}"));
+    fetch_summaries(account_id, session, folder_id, range, use_envelope).await
+}
 
+/// Which messages a summary fetch asks for.
+enum Summaries {
+    /// A sequence-number range, as the newest window is.
+    Seq(String),
+    /// A UID set, as the new mail in a window is (#805).
+    Uids(String),
+}
+
+/// The summaries of `set` (newest first), with their previews unless those
+/// are switched off.
+async fn fetch_summaries(
+    account_id: u32,
+    session: &mut ImapSession,
+    folder_id: u32,
+    set: Summaries,
+    use_envelope: bool,
+) -> Result<Vec<Message>, async_imap::error::Error> {
     // Normally we fetch the structured ENVELOPE + BODYSTRUCTURE (compact, and the
     // latter gives the attachment indicator). But some servers (notably iCloud)
     // emit RFC-noncompliant ENVELOPE/BODYSTRUCTURE (e.g. NIL transfer-encodings,
@@ -218,7 +253,7 @@ async fn fetch_window(
         let query = format!(
             "(UID ENVELOPE FLAGS BODYSTRUCTURE INTERNALDATE{REFS_FETCH_ITEM}{preview_part})"
         );
-        let fetches = logged_fetch(session, &range, &query).await?;
+        let fetches = summary_fetch(session, &set, &query).await?;
         fetches
             .iter()
             .map(|f| {
@@ -229,7 +264,7 @@ async fn fetch_window(
             .collect()
     } else {
         let query = format!("(UID FLAGS BODY.PEEK[HEADER] INTERNALDATE{preview_part})");
-        let fetches = logged_fetch(session, &range, &query).await?;
+        let fetches = summary_fetch(session, &set, &query).await?;
         fetches
             .iter()
             .map(|f| {
@@ -251,8 +286,20 @@ async fn fetch_window(
             .collect();
         retry_missing_previews(session, &mut messages, missing).await;
     }
-    messages.reverse(); // IMAP returns oldest-first; show newest at the top.
+    // IMAP returns a range oldest-first, and a UID FETCH in no promised order.
+    messages.sort_by_key(|m| std::cmp::Reverse(m.uid));
     Ok(messages)
+}
+
+async fn summary_fetch(
+    session: &mut ImapSession,
+    set: &Summaries,
+    query: &str,
+) -> Result<Vec<Fetch>, async_imap::error::Error> {
+    match set {
+        Summaries::Seq(range) => logged_fetch(session, range, query).await,
+        Summaries::Uids(uids) => fetch_uids(session, uids, query).await?.try_collect().await,
+    }
 }
 
 /// Overlay a freshly-fetched recent window onto the cached index: recent rows

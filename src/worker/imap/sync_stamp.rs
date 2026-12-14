@@ -10,6 +10,12 @@
 //! in the cache as that load left there means the index still matches them.
 //! Only flags can differ then, and a `(UID FLAGS)` fetch of the window and
 //! the folder-wide flag searches that follow it catch those.
+//!
+//! A moved UIDNEXT under the same UIDVALIDITY is new mail (#805). The window's
+//! flags are fetched the same way and only the messages the index lacks in
+//! full: refetching the newest 50 summaries with their previews held the list
+//! seconds behind the tray number on Gmail. The full UID search still runs,
+//! so mail that left meanwhile goes too.
 
 use std::collections::hash_map::DefaultHasher;
 use std::collections::HashMap;
@@ -63,14 +69,38 @@ pub(super) fn record(account_id: u32, path: &str, stamp: Option<Stamp>) {
     };
 }
 
-/// Whether the folder and its index are as the last full load left them.
-pub(super) fn unchanged(account_id: u32, path: &str, now: Option<Stamp>) -> bool {
-    let Some(now) = now else { return false };
-    LOADED
+/// How a folder stands against its last full load in this session.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Since {
+    /// The folder and its index are as that load left them.
+    Unchanged,
+    /// New mail arrived: the same UIDVALIDITY and preview setting, a later
+    /// UIDNEXT. Whatever else changed, the cached rows are still the
+    /// server's messages.
+    Arrived,
+    /// Never loaded, or something only a full window fetch settles.
+    Unknown,
+}
+
+pub(super) fn since_last(account_id: u32, path: &str, now: Option<Stamp>) -> Since {
+    let Some(now) = now else {
+        return Since::Unknown;
+    };
+    let last = LOADED
         .lock()
         .ok()
-        .and_then(|loaded| loaded.get(&(account_id, path.to_string())).copied())
-        == Some(now)
+        .and_then(|loaded| loaded.get(&(account_id, path.to_string())).copied());
+    match last {
+        Some(last) if last == now => Since::Unchanged,
+        Some(last)
+            if last.validity == now.validity
+                && last.previews == now.previews
+                && now.uid_next > last.uid_next =>
+        {
+            Since::Arrived
+        }
+        _ => Since::Unknown,
+    }
 }
 
 fn uid_set_hash(messages: &[Message]) -> u64 {
@@ -81,15 +111,15 @@ fn uid_set_hash(messages: &[Message]) -> u64 {
     h.finish()
 }
 
-/// The newest `count` of `cached`, newest first, with the server's flags.
-/// `None` when the server lists a message the index does not hold, which
-/// only a full fetch can fill in.
+/// The newest `count` messages on the server: those `cached` holds, newest
+/// first and with the server's flags, and the UIDs of those it does not,
+/// which only a summary fetch can fill in.
 pub(super) async fn window_flags(
     session: &mut ImapSession,
     cached: &[Message],
     total: u32,
     count: u32,
-) -> Result<Option<Vec<Message>>, async_imap::error::Error> {
+) -> Result<(Vec<Message>, Vec<u32>), async_imap::error::Error> {
     let start = total.saturating_sub(count - 1).max(1);
     let fetches = logged_fetch(session, &format!("{start}:{total}"), "(UID FLAGS)").await?;
     let flags: Vec<(u32, Vec<Flag<'_>>)> = fetches
@@ -99,16 +129,21 @@ pub(super) async fn window_flags(
     Ok(refreshed(cached, &flags))
 }
 
-fn refreshed(cached: &[Message], flags: &[(u32, Vec<Flag<'_>>)]) -> Option<Vec<Message>> {
+fn refreshed(cached: &[Message], flags: &[(u32, Vec<Flag<'_>>)]) -> (Vec<Message>, Vec<u32>) {
     let by_uid: HashMap<u32, &Message> = cached.iter().map(|m| (m.uid, m)).collect();
     let mut window = Vec::with_capacity(flags.len());
+    let mut missing = Vec::new();
     for (uid, flags) in flags {
-        let mut m = (*by_uid.get(uid)?).clone();
+        let Some(held) = by_uid.get(uid) else {
+            missing.push(*uid);
+            continue;
+        };
+        let mut m = (*held).clone();
         apply_flags(&mut m, flags);
         window.push(m);
     }
     window.sort_by_key(|m| std::cmp::Reverse(m.uid));
-    Some(window)
+    (window, missing)
 }
 
 #[cfg(test)]
@@ -140,57 +175,90 @@ mod tests {
         let path = "INBOX-676-test";
         let held = messages(&[1, 2, 3]);
         let stamp = |mb: &Mailbox, held: &[Message]| Stamp::new(mb, true, held);
-        assert!(
-            !unchanged(99, path, stamp(&mailbox(7, 4, 3), &held)),
+        let since = |now| since_last(99, path, now);
+        assert_eq!(
+            since(stamp(&mailbox(7, 4, 3), &held)),
+            Since::Unknown,
             "never loaded"
         );
         record(99, path, stamp(&mailbox(7, 4, 3), &held));
-        assert!(unchanged(99, path, stamp(&mailbox(7, 4, 3), &held)));
+        assert_eq!(since(stamp(&mailbox(7, 4, 3), &held)), Since::Unchanged);
         // In the order the cache hands them back, not the load's.
         let reversed: Vec<Message> = held.iter().rev().cloned().collect();
-        assert!(unchanged(99, path, stamp(&mailbox(7, 4, 3), &reversed)));
-        assert!(
-            !unchanged(99, path, stamp(&mailbox(7, 5, 4), &held)),
-            "new mail"
-        );
-        assert!(
-            !unchanged(99, path, stamp(&mailbox(7, 4, 2), &held)),
+        assert_eq!(since(stamp(&mailbox(7, 4, 3), &reversed)), Since::Unchanged);
+        assert_eq!(
+            since(stamp(&mailbox(7, 4, 2), &held)),
+            Since::Unknown,
             "mail gone"
         );
-        assert!(
-            !unchanged(99, path, stamp(&mailbox(8, 4, 3), &held)),
+        assert_eq!(
+            since(stamp(&mailbox(8, 4, 3), &held)),
+            Since::Unknown,
             "new UIDVALIDITY"
         );
-        assert!(
-            !unchanged(98, path, stamp(&mailbox(7, 4, 3), &held)),
+        assert_eq!(
+            since_last(98, path, stamp(&mailbox(7, 4, 3), &held)),
+            Since::Unknown,
             "another account"
         );
         let moved_out = messages(&[1, 3]);
-        assert!(
-            !unchanged(99, path, stamp(&mailbox(7, 4, 3), &moved_out)),
+        assert_eq!(
+            since(stamp(&mailbox(7, 4, 3), &moved_out)),
+            Since::Unknown,
             "index changed"
         );
-        assert!(
-            !unchanged(99, path, Stamp::new(&mailbox(7, 4, 3), false, &held)),
+        assert_eq!(
+            since(Stamp::new(&mailbox(7, 4, 3), false, &held)),
+            Since::Unknown,
             "no previews"
         );
         let no_next = Mailbox {
             uid_next: None,
             ..mailbox(7, 4, 3)
         };
-        assert!(!unchanged(99, path, Stamp::new(&no_next, true, &held)));
+        assert_eq!(since(Stamp::new(&no_next, true, &held)), Since::Unknown);
         record(99, path, None);
-        assert!(
-            !unchanged(99, path, stamp(&mailbox(7, 4, 3), &held)),
+        assert_eq!(
+            since(stamp(&mailbox(7, 4, 3), &held)),
+            Since::Unknown,
             "forgotten"
         );
+    }
+
+    /// #805: a later UIDNEXT is new mail, whatever else moved with it.
+    #[test]
+    fn a_later_uid_next_is_an_arrival() {
+        let path = "INBOX-805-test";
+        let held = messages(&[1, 2, 3]);
+        let stamp = |mb: &Mailbox, held: &[Message], previews| Stamp::new(mb, previews, held);
+        let since = |now| since_last(99, path, now);
+        record(99, path, stamp(&mailbox(7, 4, 3), &held, true));
+        assert_eq!(since(stamp(&mailbox(7, 5, 4), &held, true)), Since::Arrived);
+        // The backfill grew the index and a message left meanwhile.
+        let grown = messages(&[0, 1, 3]);
+        assert_eq!(
+            since(stamp(&mailbox(7, 6, 4), &grown, true)),
+            Since::Arrived
+        );
+        assert_eq!(
+            since(stamp(&mailbox(8, 5, 4), &held, true)),
+            Since::Unknown,
+            "new UIDVALIDITY"
+        );
+        assert_eq!(
+            since(stamp(&mailbox(7, 5, 4), &held, false)),
+            Since::Unknown,
+            "previews switched off"
+        );
+        record(99, path, None);
     }
 
     #[test]
     fn the_window_takes_the_servers_flags_over_the_cached_rows() {
         let cached = messages(&[1, 2, 3]);
         let flags = vec![(2, vec![]), (3, vec![Flag::Seen, Flag::Answered])];
-        let window = refreshed(&cached, &flags).expect("all held");
+        let (window, missing) = refreshed(&cached, &flags);
+        assert!(missing.is_empty());
         let uids: Vec<u32> = window.iter().map(|m| m.uid).collect();
         assert_eq!(uids, [3, 2], "newest first");
         assert!(!window[0].unread && window[0].answered && !window[0].starred);
@@ -202,8 +270,10 @@ mod tests {
     }
 
     #[test]
-    fn a_message_the_index_lacks_needs_a_full_fetch() {
+    fn a_message_the_index_lacks_is_left_to_fetch() {
         let cached = messages(&[1, 2]);
-        assert!(refreshed(&cached, &[(3, vec![])]).is_none());
+        let (window, missing) = refreshed(&cached, &[(2, vec![]), (3, vec![])]);
+        assert_eq!(window.len(), 1);
+        assert_eq!(missing, [3]);
     }
 }

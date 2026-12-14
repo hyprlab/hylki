@@ -98,6 +98,14 @@
   counts the messages as they come, with Cancel, and goes when the dialog
   opens.
 
+- **Fix: new mail reached the list seconds after the tray number** (#805,
+  reported by infosun). The sync that new mail starts fetched the folder's
+  newest 50 messages again with their previews, which on Gmail took two
+  seconds or more while the tray number already showed the mail. When the
+  only change since the folder's last load is new mail, the sync now takes
+  the window's flags and fetches only the new messages, so the list follows
+  the tray number within about a second.
+
 - **Fix: HTML event notes showed their tags** (#223, reported by 3v1n0).
   Google Calendar and others store an event's notes as HTML, and the event
   popover showed `<br>`, `<i>` and `<a href=…>` as text. The popover now
