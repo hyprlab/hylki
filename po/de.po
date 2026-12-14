@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-11 15:59+0100\n"
+"PO-Revision-Date: 2026-12-14 20:22+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -313,9 +313,8 @@ msgstr "Lesenbereich"
 msgid "Day Panel"
 msgstr "Tagesansicht"
 
-#, fuzzy
 msgid "Task Panel"
-msgstr "Tagesansicht"
+msgstr "Aufgabenansicht"
 
 msgid "Focus Mode"
 msgstr "Fokusmodus"
@@ -1476,7 +1475,7 @@ msgid "New Smart Folder…"
 msgstr "Neuer Smart Folder…"
 
 msgid "Keyboard Shortcuts"
-msgstr "Tastenkombinationen"
+msgstr "Tastenkürzel"
 
 msgid "About Hylki"
 msgstr "Über Hylki"
@@ -1506,8 +1505,8 @@ msgid ""
 "Single-key shortcuts are switched off, and Gmail keys with them. Turn them "
 "on in Settings → System."
 msgstr ""
-"Einzeltasten-Kürzel und Gmail-Tastenkombinationen deaktiviert. Aktivierung "
-"unter »Einstellungen → System«."
+"Einzeltasten-Kürzel und Gmail-Tastenkürzel deaktiviert. Aktivierung unter "
+"»Einstellungen → System«."
 
 msgid ""
 "Single-key shortcuts are switched off. Turn them on in Settings → System."
@@ -1517,13 +1516,11 @@ msgstr ""
 msgid "Your tags"
 msgstr "Eigene Tags"
 
-#, fuzzy
 msgid "Customize…"
-msgstr "Benutzerdefiniert…"
+msgstr "Anpassen…"
 
-#, fuzzy
 msgid "Customize Shortcuts"
-msgstr "Spalten anpassen…"
+msgstr "Tastenkürzel anpassen"
 
 msgid "Hide Status Bar"
 msgstr "Statusleiste ausblenden"
@@ -1758,21 +1755,18 @@ msgstr "Kein Posteingangsordner für dieses Konto verfügbar"
 msgid "No {v1} folder available for some messages"
 msgstr "Für einige Nachrichten ist kein Ordner für {v1} verfügbar"
 
-#, fuzzy
 msgid "Fetching the message to save…"
-msgstr "Server wird durchsucht…"
+msgstr "Nachricht zum Speichern wird abgerufen…"
 
-#, fuzzy
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] "Sende {n} Nachricht…"
-msgstr[1] "Sende {n} Nachrichten…"
+msgstr[0] "{n} Nachricht zum Speichern wird abgerufen…"
+msgstr[1] "{n} Nachrichten zum Speichern werden abgerufen…"
 
-#, fuzzy
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] "{n} von {total} E-Mail gesendet"
-msgstr[1] "{n} von {total} E-Mails gesendet"
+msgstr[0] "{n} von {total} Nachricht abgerufen…"
+msgstr[1] "{n} von {total} Nachrichten abgerufen…"
 
 msgid "Remove Account?"
 msgstr "Konto entfernen?"
@@ -2026,10 +2020,10 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Die Abmeldeseite der Liste wird im Browser geöffnet."
 
 msgid "Hylki {version} Is Available"
-msgstr ""
+msgstr "Hylki {version} ist verfügbar"
 
 msgid "You have {old}."
-msgstr ""
+msgstr "Es läuft Version {old}."
 
 msgid "Update Available"
 msgstr "Update verfügbar"
@@ -2049,9 +2043,8 @@ msgstr "Kommando kopieren"
 msgid "Update"
 msgstr "Aktualisieren"
 
-#, fuzzy
 msgid "Updating to {version}"
-msgstr "OpenPGP-Schlüssel"
+msgstr "Aktualisiere auf {version}"
 
 msgid "Updating Hylki"
 msgstr "Aktualisiere Hylki"
@@ -2059,13 +2052,11 @@ msgstr "Aktualisiere Hylki"
 msgid "Hide"
 msgstr "Ausblenden"
 
-#, fuzzy
 msgid "Updated to {version}"
-msgstr "OpenPGP-Schlüssel"
+msgstr "Auf {version} aktualisiert"
 
-#, fuzzy
 msgid "Restart to use it."
-msgstr "Zum Aktualisieren neu starten"
+msgstr "Zum Verwenden neu starten."
 
 msgid "Restart to Update"
 msgstr "Zum Aktualisieren neu starten"
@@ -2162,9 +2153,8 @@ msgstr "Nachrichten durchsuchen (»Strg+F«)"
 msgid "Search, filters and sort"
 msgstr "Suchen, Filtern und Sortieren"
 
-#, fuzzy
 msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Tagesansicht (»Strg+Umschalt+D«)"
+msgstr "Aufgabenansicht (»Strg+Umschalt+O«)"
 
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "Tagesansicht (»Strg+Umschalt+D«)"
@@ -2343,29 +2333,35 @@ msgid ""
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
+"Diese Hylki-Installation stammt aus einer Neupaketierung von »FlatPark«, die "
+"»~/.gnupg« schreibgeschützt macht, sodass GnuPG seinen Agenten nicht starten "
+"kann und geheime Schlüssel nicht verwendbar sind. Zum Freigeben folgenden "
+"Befehl im Terminal ausführen und Hylki neu starten:"
 
 msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
 "and your secret keys cannot be used. To allow it, run this in a terminal and "
 "restart Hylki:"
 msgstr ""
+"»~/.gnupg« ist in der Sandbox von Hylki schreibgeschützt, sodass GnuPG "
+"seinen Agenten nicht starten kann und geheime Schlüssel nicht verwendbar "
+"sind. Zum Freigeben folgenden Befehl im Terminal ausführen und Hylki neu "
+"starten:"
 
 msgid "certifies"
-msgstr ""
+msgstr "zertifiziert"
 
 msgid "signs"
-msgstr ""
+msgstr "signiert"
 
-#, fuzzy
 msgid "encrypts"
-msgstr "Verschlüsseln"
+msgstr "verschlüsselt"
 
 msgid "authenticates"
-msgstr ""
+msgstr "authentifiziert"
 
-#, fuzzy
 msgid "No usage set"
-msgstr "Keine Nachricht ausgewählt"
+msgstr "Kein Verwendungszweck festgelegt"
 
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
@@ -2418,9 +2414,8 @@ msgstr "Vertrauenswürdig"
 msgid "Your own key"
 msgstr "Ihr eigener Schlüssel"
 
-#, fuzzy
 msgid "OpenPGP v{version}"
-msgstr "OpenPGP-Schlüssel"
+msgstr "OpenPGP v{version}"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr "{uid} ({id}, Sequoia)"
@@ -3710,13 +3705,13 @@ msgstr "Vom Server löschen…"
 msgid "Key imported"
 msgstr "Schlüssel importiert"
 
-#, fuzzy
 msgid ""
 "The key is in your keyring now. Trust it under Settings → Encryption, once "
 "you have checked its fingerprint with its owner."
 msgstr ""
 "Schlüssel im Schlüsselbund gespeichert. Nach Prüfung des Fingerabdrucks mit "
-"der Person unter »Einstellungen → OpenPGP« als vertrauenswürdig einstufen."
+"der Person unter »Einstellungen → Verschlüsselung« als vertrauenswürdig "
+"einstufen."
 
 msgid "Already in your keyring"
 msgstr "Bereits im Schlüsselbund"
@@ -4060,9 +4055,8 @@ msgstr "Nachrichten unverschlüsselt speichern?"
 msgid "Store Unencrypted"
 msgstr "Unverschlüsselte Speicherung"
 
-#, fuzzy
 msgid "Edit Task"
-msgstr "Tag bearbeiten"
+msgstr "Aufgabe bearbeiten"
 
 msgid "New Event"
 msgstr "Neuer Termin"
@@ -4225,16 +4219,14 @@ msgstr "Morgen"
 msgid "Repeats"
 msgstr "Wiederholung"
 
-#, fuzzy
 msgid "Mark as Not Completed"
-msgstr "E-Mail-Zwischenspeicher nicht konvertiert"
+msgstr "Als nicht erledigt markieren"
 
-#, fuzzy
 msgid "Mark as Completed"
-msgstr "Als gelesen markieren"
+msgstr "Als erledigt markieren"
 
 msgid "Overdue"
-msgstr ""
+msgstr "Überfällig"
 
 msgid "Loading the calendar list"
 msgstr "Kalenderliste wird geladen"
@@ -4471,21 +4463,18 @@ msgstr "»{name}« löschen?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Der Kalender und alle Termine darin werden von diesem Gerät gelöscht."
 
-#, fuzzy
 msgid "{name} Cannot Be Deleted"
-msgstr "E-Mail-Zwischenspeicher kann nicht entsperrt werden"
+msgstr "{name} kann nicht gelöscht werden"
 
-#, fuzzy
 msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
 msgstr ""
-"Nachricht in dieser Unterhaltung wird gelöscht. Diese Warnung lässt sich "
-"unter »Einstellungen → Unterhaltungen« ausschalten."
+"Der Evolution Data Server lässt das Löschen nicht zu. Stattdessen lässt sich "
+"der Kalender in den Einstellungen deaktivieren."
 
-#, fuzzy
 msgid "Open Settings"
-msgstr "Einstellungen"
+msgstr "Zu den Einstellungen"
 
 msgid "Could not read the file: {e}"
 msgstr "Datei konnte nicht gelesen werden: {e}"
@@ -4678,30 +4667,24 @@ msgstr "Aktualisieren"
 msgid "Delete Calendar…"
 msgstr "Kalender löschen…"
 
-#, fuzzy
 msgid "Overdue since {date}"
-msgstr "Seit {date}"
+msgstr "Überfällig seit {date}"
 
-#, fuzzy
 msgid "Due {date}"
-msgstr "Datum: {date}"
+msgstr "Fällig am {date}"
 
-#, fuzzy
 msgid "Due Today"
-msgstr "Heute"
+msgstr "Heute fällig"
 
-#, fuzzy
 msgid "Due Tomorrow"
-msgstr "Morgen"
+msgstr "Morgen fällig"
 
 msgid "Due in a Week"
-msgstr ""
+msgstr "In einer Woche fällig"
 
-#, fuzzy
 msgid "No Due Date"
-msgstr "Fälligkeitsdatum"
+msgstr "Kein Fälligkeitsdatum"
 
-#, fuzzy
 msgid "New Task Here"
 msgstr "Neue Aufgabe"
 
@@ -4764,27 +4747,24 @@ msgid_plural "{n} minutes"
 msgstr[0] "{n} Minute"
 msgstr[1] "{n} Minuten"
 
-#, fuzzy
 msgid "Tasks"
-msgstr "Neue Aufgabe"
+msgstr "Aufgaben"
 
-#, fuzzy
 msgid "Show tasks in the calendar"
-msgstr "Zugehörige Kalender anzeigen"
+msgstr "Aufgaben im Kalender anzeigen"
 
 msgid "Each task with a due date, on its day beside the events."
 msgstr ""
+"Jede Aufgabe mit Fälligkeitsdatum am jeweiligen Tag neben den Terminen."
 
-#, fuzzy
 msgid "Show completed tasks"
-msgstr "Formatierten Text anzeigen"
+msgstr "Erledigte Aufgaben anzeigen"
 
 msgid "Show overdue tasks on today"
-msgstr ""
+msgstr "Überfällige Aufgaben bei »Heute« anzeigen"
 
-#, fuzzy
 msgid "Disabled when tasks are not shown in the calendar"
-msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
+msgstr "Nicht verfügbar, wenn Aufgaben nicht im Kalender angezeigt werden"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -5457,27 +5437,24 @@ msgstr "Kontaktlisten"
 msgid "Choose a CSV File…"
 msgstr "CSV-Datei auswählen…"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
 "→ Encryption, or choose a key in the account’s settings."
 msgstr ""
 "Es ist kein OpenPGP-Schlüssel für {addr} vorhanden. Einen Schlüssel unter "
-"»Einstellungen → OpenPGP« generieren oder in den Kontoeinstellungen "
+"»Einstellungen → Verschlüsselung« generieren oder in den Kontoeinstellungen "
 "auswählen."
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
 "it under Settings → Encryption."
 msgstr ""
 "Es ist kein OpenPGP-Schlüssel für {addr} vorhanden. Den öffentlichen "
-"Schlüssel anfragen oder unter »Einstellungen → OpenPGP« abrufen."
+"Schlüssel anfragen oder unter »Einstellungen → Verschlüsselung« abrufen."
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "An nicht verifizierte Schlüssel verschlüsseln?"
 
-#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
@@ -5488,13 +5465,12 @@ msgstr ""
 "einem fremden Schlüssel kann die Nachricht von einer anderen Person anstelle "
 "des Empfängers gelesen werden. Zur Überprüfung eines Schlüssels den "
 "Fingerabdruck mit dem des Eigentümers vergleichen und in den Einstellungen "
-"unter »OpenPGP« das Vertrauen bestätigen. »Trotzdem senden« fragt für diese "
-"Schlüssel nicht erneut nach."
+"unter »Verschlüsselung« das Vertrauen bestätigen. »Trotzdem senden« fragt "
+"für diese Schlüssel nicht erneut nach."
 
 msgid "OpenPGP Key"
 msgstr "OpenPGP-Schlüssel"
 
-#, fuzzy
 msgid "In Sequoia’s key store"
 msgstr "im Sequoia-Schlüsselspeicher"
 
@@ -6491,13 +6467,11 @@ msgstr "Nächste Nachricht"
 msgid "Previous message"
 msgstr "Vorherige Nachricht"
 
-#, fuzzy
 msgid "Move down the list without opening"
-msgstr "Diese Zeile auswählen ohne Öffnen (für eine Sammelaktion)"
+msgstr "In der Liste nach unten navigieren, ohne zu öffnen"
 
-#, fuzzy
 msgid "Move up the list without opening"
-msgstr "Diese Zeile auswählen ohne Öffnen (für eine Sammelaktion)"
+msgstr "In der Liste nach oben navigieren, ohne zu öffnen"
 
 msgid "Open the message the cursor is on"
 msgstr "Die ausgewählte Nachricht öffnen"
@@ -6517,24 +6491,20 @@ msgstr "Nächste Nachricht in der Unterhaltung"
 msgid "Previous message in the conversation"
 msgstr "Vorherige Nachricht in der Unterhaltung"
 
-#, fuzzy
 msgid "Expand every message of the conversation"
-msgstr "Alle Nachrichten der Unterhaltung ausklappen oder einklappen"
+msgstr "Alle Nachrichten der Unterhaltung ausklappen"
 
-#, fuzzy
 msgid "Collapse every message of the conversation"
-msgstr "Alle Nachrichten der Unterhaltung ausklappen oder einklappen"
+msgstr "Alle Nachrichten der Unterhaltung einklappen"
 
 msgid "Reply to all"
 msgstr "Allen antworten"
 
-#, fuzzy
 msgid "Reply in a window"
-msgstr "In einem eigenen Fenster verfassen"
+msgstr "In einem eigenen Fenster antworten"
 
-#, fuzzy
 msgid "Reply to all in a window"
-msgstr "In einem eigenen Fenster antworten oder allen antworten"
+msgstr "In einem eigenen Fenster allen antworten"
 
 msgid "Forward in a window"
 msgstr "In einem eigenen Fenster weiterleiten"
@@ -6575,9 +6545,8 @@ msgstr "Als ungelesen markieren"
 msgid "Mark as unread from this message on and close it"
 msgstr "Ab dieser Nachricht als ungelesen markieren und schließen"
 
-#, fuzzy
 msgid "Mark as unread from this message on"
-msgstr "Ab dieser Nachricht als ungelesen markieren und schließen"
+msgstr "Ab dieser Nachricht als ungelesen markieren"
 
 msgid "Select this row without opening it"
 msgstr "Diese Zeile auswählen ohne Öffnen (für eine Sammelaktion)"
@@ -6600,19 +6569,20 @@ msgstr "In einem eigenen Fenster verfassen"
 msgid "Check for new mail"
 msgstr "Auf neue Nachrichten prüfen"
 
-#, fuzzy
 msgid "Show the keyboard shortcuts"
-msgstr "Tastenkombinationen"
+msgstr "Tastenkürzel anzeigen"
 
-#, fuzzy
 msgid "The number keys add and remove tags."
-msgstr "Tags hinzufügen und entfernen"
+msgstr "Mit den Zahlentasten lassen sich Tags hinzufügen und entfernen."
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
+"Bei Gmail-Tastenkürzeln starten »g« und »*« eine Kombination aus zwei Tasten."
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr ""
+"Als Tastenkürzel mit nur einer Taste sind ausschließlich Buchstaben oder "
+"Symbole möglich."
 
 msgid "Later today ({time})"
 msgstr "Heute später ({time})"
@@ -6899,9 +6869,8 @@ msgstr "Kopiert"
 msgid "Puts the code on the clipboard"
 msgstr "Kopiert den Code in die Zwischenablage"
 
-#, fuzzy
 msgid "Not sent:"
-msgstr "Nicht angezeigt"
+msgstr "Nicht gesendet:"
 
 msgid "The actions above the list apply to all of them."
 msgstr "Die Aktionen oberhalb der Liste gelten für alle Einträge."
@@ -7113,13 +7082,12 @@ msgstr "Dieser Schlüssel befindet sich nicht mehr im Schlüsselring."
 msgid "Key trusted."
 msgstr "Schlüssel als vertrauenswürdig markiert"
 
-#, fuzzy
 msgid ""
 "Generate a key of your own first (Settings → Encryption): trusting a key "
 "means signing it with yours."
 msgstr ""
-"Zuerst einen eigenen Schlüssel erzeugen (»Einstellungen → OpenPGP«): Einem "
-"Schlüssel zu vertrauen bedeutet, ihn mit dem eigenen zu signieren."
+"Zuerst einen eigenen Schlüssel erzeugen (»Einstellungen → Verschlüsselung«): "
+"Einem Schlüssel zu vertrauen bedeutet, ihn mit dem eigenen zu signieren."
 
 msgid "From:"
 msgstr "Von:"
@@ -7295,79 +7263,72 @@ msgstr ""
 "vertraut werden."
 
 msgid "Primary key"
-msgstr ""
+msgstr "Primärschlüssel"
 
 msgid "Subkey"
-msgstr ""
+msgstr "Unterschlüssel"
 
-#, fuzzy
 msgid "created {date}"
-msgstr "Datum: {date}"
+msgstr "erstellt am {date}"
 
 msgid "expires {date}"
-msgstr "läuft ab {date}"
+msgstr "läuft ab am {date}"
 
 msgid "expired {date}"
-msgstr "abgelaufen {date}"
+msgstr "abgelaufen am {date}"
 
-#, fuzzy
 msgid "Not valid"
-msgstr "Nicht installiert"
+msgstr "Nicht gültig"
 
-#, fuzzy
 msgid "secret key available"
-msgstr "Keine Vorschau verfügbar"
+msgstr "geheimer Schlüssel verfügbar"
 
 msgid "Fingerprint"
-msgstr ""
+msgstr "Fingerabdruck"
 
 msgid "Copy Fingerprint"
-msgstr ""
+msgstr "Fingerabdruck kopieren"
 
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
-#, fuzzy
 msgid "Sequoia’s key store"
-msgstr "im Sequoia-Schlüsselspeicher"
+msgstr "Sequoia-Schlüsselspeicher"
 
-#, fuzzy
 msgid "Sequoia’s certificate store"
-msgstr "im Sequoia-Schlüsselspeicher"
+msgstr "Sequoia-Zertifikatsspeicher"
 
 msgid "GnuPG"
 msgstr "GnuPG"
 
 msgid "Kept by"
-msgstr ""
+msgstr "Aufbewahrt von"
 
 msgid "User IDs"
-msgstr ""
+msgstr "Benutzer-IDs"
 
 msgid "Keys"
-msgstr ""
+msgstr "Schlüssel"
 
-#, fuzzy
 msgid "Key Details"
-msgstr "Details"
+msgstr "Schlüsseldetails"
 
-#, fuzzy
 msgid "issued by {issuer}"
-msgstr "Unterzeichnet von {signer}"
+msgstr "ausgestellt von {issuer}"
 
-#, fuzzy
 msgid "gpgsm {version} found."
-msgstr "GnuPG {version} gefunden."
+msgstr "»gpgsm« {version} gefunden."
 
 msgid "gpgsm was not found. Install it to sign mail with S/MIME."
 msgstr ""
+"»gpgsm« wurde nicht gefunden. Zum Signieren von E-Mails mit S/MIME »gpgsm« "
+"installieren."
 
-#, fuzzy
 msgid "No certificate of your own"
-msgstr "Schaltflächen in Benachrichtigungen"
+msgstr "Kein eigenes Zertifikat"
 
 msgid "Import one with gpgsm --import."
-msgstr ""
+msgstr "Mit »gpgsm --import« importieren."
 
 msgid "2 years"
 msgstr "2 Jahre"
@@ -7450,6 +7411,8 @@ msgstr "Diesen Schlüssel entfernen"
 msgid ""
 "Each account chooses its key and whether it signs and encrypts by default."
 msgstr ""
+"Jedes Konto wählt seinen Schlüssel sowie aus, ob standardmäßig signiert und "
+"verschlüsselt wird."
 
 msgid "Finding keys"
 msgstr "Schlüsselsuche"
@@ -7504,6 +7467,8 @@ msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
 "its settings."
 msgstr ""
+"Eigene Zertifikate, aufbewahrt von »gpgsm«. Jedes Konto aktiviert die S/MIME-"
+"Signierung in seinen Einstellungen."
 
 msgid "No keys from other people yet."
 msgstr "Noch keine Schlüssel von anderen Personen."
@@ -7978,43 +7943,47 @@ msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
 msgstr ""
+"Aktion auswählen, um ihr eine andere Taste zuzuweisen. Pfeiltasten, "
+"Zahlentasten für Tags sowie mit »Strg« gedrückte Tasten sind nicht "
+"bearbeitbar."
 
 msgid "Restore Default"
 msgstr "Standardeinstellungen wiederherstellen"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
+"Taste für »{action}« drücken. Die Rücktaste entfernt die zugewiesene Taste."
 
-#, fuzzy
 msgid "Set Shortcut"
-msgstr "Tastenkombinationen"
+msgstr "Tastenkürzel zuweisen"
 
-#, fuzzy
 msgid "Remove Key"
-msgstr "Diesen Schlüssel entfernen?"
+msgstr "Tastenkürzel entfernen"
 
-#, fuzzy
 msgid "Replace"
-msgstr "Replied"
+msgstr "Ersetzen"
 
 msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
 msgstr ""
+"Mit »Strg« oder »Alt« gedrückte Tasten sind nicht bearbeitbar. Eine einzelne "
+"Taste drücken."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
 msgstr ""
+"»{key}« ist bereits das Kürzel für »{action}«. Zum Ersetzen »Eingabe« "
+"drücken oder eine andere Taste drücken."
 
-#, fuzzy
 msgid "Restore the Default Shortcuts?"
-msgstr "Standardeinstellungen wiederherstellen"
+msgstr "Voreingestellte Tastenkürzel wiederherstellen?"
 
 msgid "Every key changed here goes back to its default."
 msgstr ""
+"Jedes hier geänderte Tastenkürzel kehrt zu seiner Voreinstellung zurück."
 
-#, fuzzy
 msgid "Restore"
-msgstr "Neu starten"
+msgstr "Wiederherstellen"
 
 msgid "Filters"
 msgstr "Filter"
@@ -8593,12 +8562,11 @@ msgstr "Schaltfläche »Neue Nachricht« anzeigen"
 msgid "Refresh button position"
 msgstr "Position der Schaltfläche »Aktualisieren«"
 
-#, fuzzy
 msgid "Show folders on long press in rail"
-msgstr "Absender-Logos anzeigen"
+msgstr "Ordner durch langes Drücken in der Leiste anzeigen"
 
 msgid "Disabled when sidebar is expanded"
-msgstr ""
+msgstr "Nicht verfügbar, wenn die Seitenleiste ausgeklappt ist"
 
 msgid "Open at startup"
 msgstr "Beim Start öffnen"
@@ -8699,13 +8667,11 @@ msgstr ""
 "Die folgenden Einträge sind in der Leiste zu Beginn eingeklappt. Langes "
 "Drücken zum Öffnen."
 
-#, fuzzy
 msgid "Disabled when classic layout is enabled"
-msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
+msgstr "Nicht verfügbar, wenn das klassische Layout aktiviert ist"
 
-#, fuzzy
 msgid "Disabled when standard layout is enabled"
-msgstr "Wird nur verwendet, wenn das klassische Layout aktiviert ist."
+msgstr "Nicht verfügbar, wenn das Standard-Layout aktiviert ist"
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8928,88 +8894,74 @@ msgstr "Link einfügen"
 msgid "Insert"
 msgstr "Einfügen"
 
-#, fuzzy
 msgid "Could not read the task lists: {e}"
-msgstr "Aufgabe konnte nicht erstellt werden: {e}"
+msgstr "Aufgabenlisten konnten nicht gelesen werden: {e}"
 
 #. Never narrower than All Tasks: the panel is held wide enough for it
 #. and every button beside it, and a longer name shortens instead.
-#, fuzzy
 msgid "All Tasks"
-msgstr "Alle Schlüssel"
+msgstr "Alle Aufgaben"
 
-#, fuzzy
 msgid "Next due {date}"
-msgstr "läuft ab {date}"
+msgstr "Nächste fällige Aufgabe: {date}"
 
-#, fuzzy
 msgid "Task completed"
-msgstr "Aufgabenliste"
+msgstr "Aufgabe erledigt"
 
-#, fuzzy
 msgid "Task moved"
-msgstr "Aufgabenliste"
+msgstr "Aufgabe verschoben"
 
-#, fuzzy
 msgid "Task deleted"
-msgstr "Aufgabenliste"
+msgstr "Aufgabe gelöscht"
 
-#, fuzzy
 msgid "Task Lists"
-msgstr "Aufgabenliste"
+msgstr "Aufgabenlisten"
 
-#, fuzzy
 msgid "Show Only This List"
-msgstr "Nur diesen Typ anzeigen"
+msgstr "Nur diese Liste anzeigen"
 
-#, fuzzy
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] "Kalender: {n} ausgeblendet"
-msgstr[1] "Kalender: {n} ausgeblendet"
+msgstr[0] "Aufgabenlisten: {n} ausgeblendet"
+msgstr[1] "Aufgabenlisten: {n} ausgeblendet"
 
-#, fuzzy
 msgid "This Week"
-msgstr "Woche"
+msgstr "Diese Woche"
 
 msgid "Completed ({n})"
-msgstr ""
+msgstr "Erledigt ({n})"
 
-#, fuzzy
 msgid "Add to {list}"
-msgstr "Alias hinzufügen"
+msgstr "Zu {list} hinzufügen"
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
 msgstr ""
+"Ein Wochentag im Text legt das Fälligkeitsdatum fest: »Miete am Freitag "
+"bezahlen«."
 
-#, fuzzy
 msgid "No Task Lists"
-msgstr "Aufgabenliste"
+msgstr "Keine Aufgabenlisten"
 
-#, fuzzy
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
 msgstr ""
-"Google- und Microsoft 365-Konten werden über GNOME-Online-Konten "
-"eingebunden. Wird das Konto dort mit aktiviertem »Kalender« hinzugefügt, "
-"erscheinen dessen Kalender hier."
+"In GNOME-Online-Konten bei Google, Microsoft 365 oder Nextcloud anmelden und "
+"»Kalender« aktivieren."
 
 msgid "Every Task List Hidden"
-msgstr ""
+msgstr "Alle Aufgabenlisten sind ausgeblendet"
 
-#, fuzzy
 msgid "No Tasks"
-msgstr "Neue Aufgabe"
+msgstr "Keine Aufgaben"
 
-#, fuzzy
 msgid "Delete “{task}”?"
-msgstr "Lösche »{name}«?"
+msgstr "»{task}« löschen?"
 
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Die Unteraufgabe wird ebenfalls gelöscht."
+msgstr[1] "Die {n} Unteraufgaben werden ebenfalls gelöscht."
 
 msgid "Show or hide favorites"
 msgstr "Favoriten ein- oder ausblenden"
@@ -9369,12 +9321,11 @@ msgstr "Bei dem Entwurf handelt es sich nicht um eine OpenPGP-Nachricht."
 msgid "The draft could not be decrypted."
 msgstr "Der Entwurf konnte nicht entschlüsselt werden."
 
-#, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 "kein eigener OpenPGP-Schlüssel für {addr} vorhanden; unter »Einstellungen → "
-"OpenPGP« einen Schlüssel erzeugen"
+"Verschlüsselung« einen Schlüssel erzeugen"
 
 msgid ""
 "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign "
@@ -9477,24 +9428,22 @@ msgstr "Anhang konnte nicht entfernt werden: {e}"
 
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-#, fuzzy
 msgid ""
 "Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
 "Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
-"Microsoft hat die gespeicherte Anmeldung für {email} nicht akzeptiert. Unter "
-"Hylkis »Einstellungen → E-Mail-Konten« erneut anmelden."
+"Microsoft hat die gespeicherte Anmeldung für {email} ({reason}) nicht "
+"akzeptiert. Unter Hylkis »Einstellungen → E-Mail-Konten« erneut anmelden."
 
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
-#, fuzzy
 msgid ""
 "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
 "next sync."
 msgstr ""
-"Passwort für {email} konnte nicht aus dem Schlüsselbund gelesen werden "
-"({e}). Erneuter Versuch bei der nächsten Verbindung."
+"Die Anmeldung für {email} konnte nicht erneuert werden ({reason}). Erneuter "
+"Versuch bei der nächsten Synchronisierung."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "Der Anhang ist nicht mehr in der Nachricht auf dem Server vorhanden"
@@ -9830,9 +9779,9 @@ msgstr "Filter hinzufügen…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Alle Regeln auf vorhandene Nachrichten in den Posteingängen anwenden"
 
-#, fuzzy
 msgid "Keys are managed under Encryption in the sidebar."
-msgstr "Schlüssel werden unter »OpenPGP« in der Seitenleiste verwaltet."
+msgstr ""
+"Schlüssel werden unter »Verschlüsselung« in der Seitenleiste verwaltet."
 
 msgid "Automatic uses the key whose address matches."
 msgstr "»Automatisch« verwendet den Schlüssel mit der passenden Adresse."
@@ -9865,9 +9814,9 @@ msgstr ""
 "E-Mails werden verschlüsselt, sofern die empfangende Person dies ebenfalls "
 "wünscht."
 
-#, fuzzy
 msgid "Certificates are listed under Encryption in the sidebar."
-msgstr "Schlüssel werden unter »OpenPGP« in der Seitenleiste verwaltet."
+msgstr ""
+"Zertifikate werden unter »Verschlüsselung« in der Seitenleiste aufgeführt."
 
 msgid "The Send menu turns it off for one message."
 msgstr "Das Menü »Senden« deaktiviert dies für eine einzelne Nachricht."
@@ -10202,12 +10151,13 @@ msgstr ""
 "Verwaltet durch den Evolution Data Server; die Anmeldung wird in »Evolution« "
 "geändert."
 
-#, fuzzy
 msgid "Kept on this computer"
-msgstr "Gespeichert auf diesem Gerät."
+msgstr "Gespeichert auf diesem Gerät"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+"Bei deaktiviertem »Kalender« werden Kalender auch nicht mehr in der "
+"Kalenderliste angezeigt."
 
 msgid "Add Account"
 msgstr "Konto hinzufügen"
@@ -10257,9 +10207,8 @@ msgstr "Zugehörige Kalender wurden noch nicht hinzugefügt."
 msgid "Show its calendars"
 msgstr "Zugehörige Kalender anzeigen"
 
-#, fuzzy
 msgid "Show its calendars and task lists"
-msgstr "Zugehörige Kalender anzeigen"
+msgstr "Zugehörige Kalender und Aufgabenlisten anzeigen"
 
 msgid "A CardDAV account in Settings → Contacts"
 msgstr "Ein CardDAV-Konto in »Einstellungen → Kontakte«"
@@ -10669,18 +10618,17 @@ msgid "Single-key shortcuts"
 msgstr "Einzeltasten-Kürzel"
 
 msgid "Press Ctrl+? to list all shortcuts."
-msgstr "»Strg+?« drücken, um alle Tastenkombinationen aufzulisten."
+msgstr "»Strg+?« drücken, um alle Tastenkürzel aufzulisten."
 
 msgid "Gmail keys"
 msgstr "Gmail-Tastenkürzel"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr ""
-"Wechsel der Einzeltastenkürzel zu den entsprechenden Gmail-"
-"Tastenkombinationen."
+"Wechsel der Einzeltastenkürzel zu den entsprechenden Gmail-Tastenkürzeln."
 
 msgid "Give an action another single key."
-msgstr ""
+msgstr "Einer Aktion eine andere einzelne Taste zuweisen."
 
 msgid "Status bar"
 msgstr "Statusleiste"
@@ -10911,8 +10859,8 @@ msgid ""
 "Gmail-style single-key shortcuts, notifications with actions, an optional "
 "tray icon and background running"
 msgstr ""
-"Ein-Tasten-Tastenkombinationen im Gmail-Stil, interaktive "
-"Benachrichtigungen, optionales Statusleisten-Symbol und Hintergrundmodus"
+"Ein-Tasten-Kürzel im Gmail-Stil, interaktive Benachrichtigungen, optionales "
+"Statusleisten-Symbol und Hintergrundmodus"
 
 msgid ""
 "GNOME Contacts integration, your choice of language and clock, and passwords "
