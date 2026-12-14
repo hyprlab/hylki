@@ -1,5 +1,61 @@
 # Changelog
 
+## 2.2.0-beta.5 — 2026-12-14
+
+The single-key shortcuts can be changed, new mail reaches the list with the
+tray number, and HTML event notes are drawn instead of showing their tags.
+Czech is a new language.
+
+- **New: change the single-key shortcuts** (#803, requested by jecogeo).
+  **Settings → System → Customize Shortcuts**, also opened by Customize… in
+  the Ctrl+? list, lists every action a single key can run, with its key,
+  and a click on one asks for its new key. A key another action has is
+  named, and Return or Replace moves it; Backspace or Remove Key leaves the
+  action without one. Each changed action has a button for its default key,
+  and Restore Defaults puts them all back. Hylki's keys and Gmail's keep
+  their own changes. Actions that had a key in one scheme only, such as Mark
+  as read, Move to a folder and Tags, can have one in the other. The digits,
+  the arrows and the Ctrl keys do not change. The menus' key hints and the
+  Ctrl+? list follow the changes, and that list now shows the Ctrl keys for
+  a message under Gmail keys too. Stored as `key_changes` in `privacy.toml`.
+
+- **Fix: Save as File on a long conversation gave no sign it was working**
+  (#398, reported by 3v1n0). The save dialog opens only once every message
+  is fetched from its server, which for a long conversation takes several
+  seconds. A save still fetching after half a second now shows a toast that
+  counts the messages as they come, with Cancel, and goes when the dialog
+  opens.
+
+- **Fix: new mail reached the list seconds after the tray number** (#805,
+  reported by infosun). The sync that new mail starts fetched the folder's
+  newest 50 messages again with their previews, which on Gmail took two
+  seconds or more while the tray number already showed the mail. When the
+  only change since the folder's last load is new mail, the sync now takes
+  the window's flags and fetches only the new messages, so the list follows
+  the tray number within about a second.
+
+- **Fix: HTML event notes showed their tags** (#223, reported by 3v1n0).
+  Google Calendar and others store an event's notes as HTML, and the event
+  popover showed `<br>`, `<i>` and `<a href=…>` as text. The popover now
+  draws bold, italic, underline, links, line breaks and lists, and the links
+  open in the browser; web addresses in plain notes are links too. The edit
+  dialog shows HTML notes as their text, and saves the original HTML unless
+  the notes are changed.
+
+- **Fix: opening an invitation's .ics attachment could fail with "os error
+  2"** (#804, reported by andreamoro). A calendar file opened from a message
+  went to the desktop's calendar application, and when that was Hylki it
+  came back as a path that was not always there to read. It now goes
+  straight to Import Events in Hylki's calendar, which asks which calendar
+  takes it. On a system with no calendar here at all, it still opens in the
+  desktop's calendar application. An .ics opened from Files with Hylki as
+  the calendar application is read the moment it arrives, before the copy
+  handed in can go.
+
+- **Translations:** Czech (PR #807 by Radomil Martinec), new, 3000 of 3027
+  strings translated. German (PR #806 by Samuel Edlmeier), complete, 3027 of
+  3027.
+
 ## 2.2.0-beta.4 — 2026-12-13
 
 Tasks can show in the calendar's views, the calendars on this computer

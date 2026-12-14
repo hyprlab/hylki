@@ -1813,7 +1813,7 @@ dependencies = [
 
 [[package]]
 name = "hylki"
-version = "2.1.3"
+version = "2.2.0-beta.5"
 dependencies = [
  "ammonia",
  "async-imap",
