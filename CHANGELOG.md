@@ -104,7 +104,9 @@
   came back as a path that was not always there to read. It now goes
   straight to Import Events in Hylki's calendar, which asks which calendar
   takes it. On a system with no calendar here at all, it still opens in the
-  desktop's calendar application.
+  desktop's calendar application. An .ics opened from Files with Hylki as
+  the calendar application is read the moment it arrives, before the copy
+  handed in can go.
 
 - **Fix: a read-only ~/.gnupg failed as a missing key** (#792, reported by
   BlauerHunger). FlatPark repackages Hylki's .deb as a Flatpak of its own

@@ -205,7 +205,21 @@ pub(crate) fn is_message_file(path: &std::path::Path) -> bool {
 /// `connect_open`, #767): what opening an `.ics` with Hylki as the desktop's
 /// calendar application does.
 pub(crate) fn queue_calendar_file(path: std::path::PathBuf) {
-    send_or_park(&CALENDAR_PENDING, Incoming::File(path), AppMsg::ImportCalendar);
+    // Read now, while the launch that handed the path in is still waiting on
+    // this `open`: a file staged for it (a document portal entry, another
+    // app's temporary copy) can be gone by the time the calendar asks for it
+    // (#804). An unreadable one goes on as a path, so the import says why.
+    let file = match std::fs::read_to_string(&path) {
+        Ok(text) => Incoming::Text {
+            name: path
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+            text,
+        },
+        Err(_) => Incoming::File(path),
+    };
+    send_or_park(&CALENDAR_PENDING, file, AppMsg::ImportCalendar);
 }
 
 /// Route an attachment's calendar file to the calendar's import (#804).
