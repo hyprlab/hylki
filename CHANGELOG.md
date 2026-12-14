@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.3 — 2026-12-13
+
+A patch release with one fix: Outlook and Microsoft 365 accounts after a
+suspend.
+
+- **Fix: Outlook and Microsoft 365 accounts failed to sync after a
+  suspend** (#790, reported by CDrummond). An account signed in through
+  Hylki remembered each access token's expiry on a clock that stops while
+  the machine sleeps, so after waking it kept sending a token that had run
+  out, and Graph answered "401: AuthenticationException" for up to an
+  hour. The expiry now follows the wall clock, and a token Graph turns
+  down is dropped so the next sync asks Microsoft for a new one.
+
 ## 2.1.2 — 2026-12-13
 
 A patch release with fixes from the 2.2.0 betas and since: Sequoia's v4
