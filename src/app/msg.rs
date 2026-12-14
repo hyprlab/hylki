@@ -137,9 +137,9 @@ pub(crate) enum AppMsg {
     // ---- on_calendar (calendar.rs) ----
     /// Show the calendar (sidebar "Calendar" row, #715).
     ShowCalendar,
-    /// A calendar file handed to the app (#767): show the calendar and
-    /// offer to import it.
-    ImportCalendarFile(std::path::PathBuf),
+    /// A calendar file handed to the app (#767), or an attachment's (#804):
+    /// show the calendar and offer to import it.
+    ImportCalendar(crate::ui::calendar_page::Incoming),
     /// What the calendar asks of the rest of the app.
     Calendar(crate::ui::calendar_page::CalendarOutput),
 

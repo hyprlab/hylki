@@ -118,8 +118,8 @@ impl CalendarPage {
             });
         }
         self.refresh();
-        for path in std::mem::take(&mut self.imports) {
-            self.import_file(path, sender);
+        for file in std::mem::take(&mut self.imports) {
+            self.import(file, sender);
         }
     }
 

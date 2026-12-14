@@ -78,7 +78,7 @@ impl AppModel {
             | AppMsg::ToggleNotifications
             | AppMsg::StatusBarShown(..)) => self.on_notifications(msg, sender),
             msg @ (AppMsg::ShowCalendar
-            | AppMsg::ImportCalendarFile(..)
+            | AppMsg::ImportCalendar(..)
             | AppMsg::Calendar(..)) => self.on_calendar(msg, sender),
             msg @ (AppMsg::ToggleDayPanel
             | AppMsg::ToggleTaskPanel

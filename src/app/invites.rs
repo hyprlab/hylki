@@ -68,7 +68,7 @@ impl AppModel {
             self.notice_error(i18n("This message carries no calendar file to open."));
             return;
         }
-        if crate::config::data_base().is_some() || crate::contacts::calendar_factory_dest().is_some() {
+        if crate::calendar::store::has_home() {
             self.invite_to_calendar(invite.ics.clone(), None, false);
             return;
         }

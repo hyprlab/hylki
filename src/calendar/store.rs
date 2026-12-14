@@ -80,6 +80,12 @@ pub(crate) fn backend() -> Backend {
     }
 }
 
+/// Whether events have somewhere to go here: Evolution Data Server, or a
+/// data folder for Hylki's own calendars. Only a sandbox can have neither.
+pub(crate) fn has_home() -> bool {
+    crate::config::data_base().is_some() || crate::contacts::calendar_factory_dest().is_some()
+}
+
 /// Every calendar and task list in use, local ones first: those left out
 /// in Settings → Accounts → Calendars aside (#800).
 pub(crate) fn calendars(backend: Backend, names: AccountNames) -> Result<Vec<CalInfo>, String> {

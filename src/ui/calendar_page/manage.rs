@@ -197,16 +197,17 @@ impl CalendarPage {
         let window = self.parts.views.root().and_downcast::<gtk::Window>();
         chooser.open(window.as_ref(), gtk::gio::Cancellable::NONE, move |r| {
             if let Some(path) = r.ok().and_then(|f| f.path()) {
-                importer.ask(&path);
+                importer.ask(Incoming::File(path));
             }
         });
     }
 
-    /// A calendar file opened with Hylki from elsewhere (#767): the same
-    /// question as Import Events, without the file chooser.
-    pub(super) fn import_file(&self, path: std::path::PathBuf, sender: &ComponentSender<Self>) {
+    /// A calendar file opened with Hylki from elsewhere (#767), or an
+    /// attachment opened here (#804): the same question as Import Events,
+    /// without the file chooser.
+    pub(super) fn import(&self, file: Incoming, sender: &ComponentSender<Self>) {
         if let Some(importer) = self.importer(sender) {
-            importer.ask(&path);
+            importer.ask(file);
         }
     }
 
@@ -301,6 +302,16 @@ impl CalendarPage {
     }
 }
 
+/// A calendar file to import: one on disk, or an attachment's text.
+#[derive(Debug)]
+pub(crate) enum Incoming {
+    File(std::path::PathBuf),
+    /// Read here rather than handed to the desktop, whose calendar
+    /// application may be Hylki: the file then came back as a path that
+    /// was not always there by the time it was read (#804).
+    Text { name: String, text: String },
+}
+
 /// An import's question: which calendar takes the file's events.
 struct Importer {
     targets: Vec<CalInfo>,
@@ -312,8 +323,8 @@ struct Importer {
 }
 
 impl Importer {
-    /// Read `path`, ask which calendar it goes to, and import it there.
-    fn ask(self, path: &std::path::Path) {
+    /// Read `file`, ask which calendar it goes to, and import it there.
+    fn ask(self, file: Incoming) {
         let Importer {
             targets,
             default,
@@ -322,19 +333,21 @@ impl Importer {
             cmd,
             out,
         } = self;
-        let text = match std::fs::read_to_string(path) {
-            Ok(t) => t,
-            Err(e) => {
-                let _ = out.send(CalendarOutput::Notice {
-                    text: i18n_f("Could not read the file: {e}", &[("e", &e.to_string())]),
-                    error: true,
-                });
-                return;
-            }
+        let (name, text) = match file {
+            Incoming::File(path) => match std::fs::read_to_string(&path) {
+                Ok(t) => (path.file_name().map(|n| n.to_string_lossy().into_owned()), t),
+                Err(e) => {
+                    let _ = out.send(CalendarOutput::Notice {
+                        text: i18n_f("Could not read the file: {e}", &[("e", &e.to_string())]),
+                        error: true,
+                    });
+                    return;
+                }
+            },
+            Incoming::Text { name, text } => (Some(name), text),
         };
         // The file's name says which one is being imported: a file opened
         // from Files or a browser arrives with no chooser before it.
-        let name = path.file_name().map(|n| n.to_string_lossy().into_owned());
         let d = adw::AlertDialog::new(Some(&i18n("Import Events")), name.as_deref());
         d.add_response("cancel", &i18n("Cancel"));
         d.add_response("import", &i18n("Import"));

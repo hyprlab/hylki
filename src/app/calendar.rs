@@ -119,9 +119,11 @@ impl AppModel {
                 self.show_calendar_view();
                 return;
             }
-            AppMsg::ImportCalendarFile(path) => {
+            AppMsg::ImportCalendar(file) => {
+                // An attachment can be opened from a pop-out, over the window.
+                crate::desktop::session::present_window(&self.window);
                 self.show_calendar_view();
-                self.calendar_page.emit(CalendarInput::ImportFile(path));
+                self.calendar_page.emit(CalendarInput::Import(file));
                 return;
             }
             AppMsg::Calendar(out) => out,

@@ -91,6 +91,14 @@
   did the same. The panel now floats as soon as it does not fit, and its
   edge stops where the window has no more room.
 
+- **Fix: opening an invitation's .ics attachment could fail with "os error
+  2"** (#804, reported by andreamoro). A calendar file opened from a message
+  went to the desktop's calendar application, and when that was Hylki it
+  came back as a path that was not always there to read. It now goes
+  straight to Import Events in Hylki's calendar, which asks which calendar
+  takes it. On a system with no calendar here at all, it still opens in the
+  desktop's calendar application.
+
 - **Fix: a read-only ~/.gnupg failed as a missing key** (#792, reported by
   BlauerHunger). FlatPark repackages Hylki's .deb as a Flatpak of its own
   that mounts `~/.gnupg` read-only, and an override can do the same. With

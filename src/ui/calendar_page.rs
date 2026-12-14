@@ -33,6 +33,7 @@ mod grid;
 mod grid_draw;
 mod inspect;
 mod manage;
+pub(crate) use manage::Incoming;
 mod month;
 mod panel;
 mod phone;
@@ -126,9 +127,9 @@ pub(crate) enum CalendarInput {
         organizer: Option<InvitePerson>,
         names: AccountNames,
     },
-    /// A calendar file opened with Hylki (#767): ask which calendar takes
-    /// its events, once the calendars are listed.
-    ImportFile(std::path::PathBuf),
+    /// A calendar file opened with Hylki (#767) or an attachment's (#804):
+    /// ask which calendar takes its events, once the calendars are listed.
+    Import(Incoming),
     /// The task panel's tasks, for the views (#783).
     Tasks(std::sync::Arc<crate::ui::task_panel::Feed>),
     /// What the task panel did, to say here, and whether it can be undone.
@@ -260,7 +261,7 @@ pub(crate) struct CalendarPage {
     /// Settings → Calendar's switch for the whole calendar.
     enabled: bool,
     /// Calendar files opened before the calendars were listed (#767).
-    imports: Vec<std::path::PathBuf>,
+    imports: Vec<Incoming>,
     /// The task panel's tasks, shown in the views with the setting on.
     tasks: std::sync::Arc<crate::ui::task_panel::Feed>,
 }
@@ -440,14 +441,14 @@ impl Component for CalendarPage {
             CalendarInput::TaskToast(text, undo) => self.task_toast(&text, undo, &sender),
             CalendarInput::Hidden(list) => self.set_hidden(list),
             CalendarInput::Phone(on) => self.parts.phone.set(on),
-            CalendarInput::ImportFile(path) => {
+            CalendarInput::Import(file) => {
                 if self.calendars.is_empty() {
                     // Listed again, so a computer with no calendar at all
                     // still hears that there is nowhere to import to.
-                    self.imports.push(path);
+                    self.imports.push(file);
                     self.list(&sender, false);
                 } else {
-                    self.import_file(path, &sender);
+                    self.import(file, &sender);
                 }
             }
             CalendarInput::Identities {

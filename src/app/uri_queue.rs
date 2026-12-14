@@ -6,6 +6,7 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::desktop::single_instance::StartView;
+use crate::ui::calendar_page::Incoming;
 use crate::i18n::i18n_f;
 use crate::worker::MailRequest;
 
@@ -204,11 +205,20 @@ pub(crate) fn is_message_file(path: &std::path::Path) -> bool {
 /// `connect_open`, #767): what opening an `.ics` with Hylki as the desktop's
 /// calendar application does.
 pub(crate) fn queue_calendar_file(path: std::path::PathBuf) {
-    send_or_park(&CALENDAR_PENDING, path, AppMsg::ImportCalendarFile);
+    send_or_park(&CALENDAR_PENDING, Incoming::File(path), AppMsg::ImportCalendar);
+}
+
+/// Route an attachment's calendar file to the calendar's import (#804).
+pub(crate) fn queue_calendar_text(name: &str, text: String) {
+    let file = Incoming::Text {
+        name: name.to_string(),
+        text,
+    };
+    send_or_park(&CALENDAR_PENDING, file, AppMsg::ImportCalendar);
 }
 
 /// Calendar files that arrived before the component was up (see `MAILTO_PENDING`).
-static CALENDAR_PENDING: std::sync::Mutex<Vec<std::path::PathBuf>> = std::sync::Mutex::new(Vec::new());
+static CALENDAR_PENDING: std::sync::Mutex<Vec<Incoming>> = std::sync::Mutex::new(Vec::new());
 
 /// Whether a file handed in is a calendar to import (#767), see
 /// `calendar::is_calendar_file`.
@@ -391,8 +401,8 @@ impl AppModel {
         for path in parked(&FILE_PENDING).drain(..) {
             sender.input(AppMsg::OpenMessageFile(path));
         }
-        for path in parked(&CALENDAR_PENDING).drain(..) {
-            sender.input(AppMsg::ImportCalendarFile(path));
+        for file in parked(&CALENDAR_PENDING).drain(..) {
+            sender.input(AppMsg::ImportCalendar(file));
         }
         for paths in parked(&ATTACH_PENDING).drain(..) {
             sender.input(AppMsg::OpenWithFiles(paths));

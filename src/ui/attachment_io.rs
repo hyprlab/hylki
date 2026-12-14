@@ -124,6 +124,14 @@ pub(crate) fn open_bytes(name: &str, data: &[u8], parent: Option<&gtk::Window>) 
         }
         return;
     }
+    // A calendar file goes to the calendar here (#804). Handed to the
+    // desktop, it came back when Hylki is the calendar application, as a
+    // path that was not always there by the time it was read. With no
+    // calendar here, it still goes out (an invitation's Add to Calendar).
+    if crate::calendar::is_calendar_file(name, data) && crate::calendar::store::has_home() {
+        crate::app::queue_calendar_text(name, String::from_utf8_lossy(data).into_owned());
+        return;
+    }
     if !is_risky_attachment(name, data) {
         open_now(name, data, parent);
         return;
