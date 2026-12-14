@@ -1,0 +1,594 @@
+//! The single keys as data (#803): every action a single key can run, its
+//! default keys under Hylki's scheme and under Gmail's, and the changes made
+//! in Settings on top. The windows' key handlers, the menus' hints, the
+//! Ctrl+? list and the Settings editor all read this one table, so they
+//! cannot disagree about which key does what.
+
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+
+use gtk::gdk::Key;
+use gtk::glib::translate::IntoGlib;
+
+use super::{Shortcut, WindowCompose};
+use crate::config::KeyChanges;
+use crate::i18n::{i18n, i18n_noop};
+
+/// Which defaults the single keys start from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Scheme {
+    Hylki,
+    Gmail,
+}
+
+/// The sections of the Ctrl+? list and of the Settings editor.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Group {
+    Move,
+    Act,
+    Write,
+    Other,
+}
+
+impl Group {
+    pub(crate) const ALL: [Group; 4] = [Group::Move, Group::Act, Group::Write, Group::Other];
+
+    /// The heading, untranslated.
+    pub(crate) fn title(self) -> &'static str {
+        match self {
+            Group::Move => i18n_noop("Move around"),
+            Group::Act => i18n_noop("Act on a message"),
+            Group::Write => i18n_noop("Writing"),
+            Group::Other => i18n_noop("Everything else"),
+        }
+    }
+}
+
+/// One action a single key can run.
+pub(crate) struct Binding {
+    /// The stable name `privacy.toml` keeps a change under.
+    pub(crate) id: &'static str,
+    pub(crate) action: Shortcut,
+    pub(crate) group: Group,
+    title: &'static str,
+    gmail_title: Option<&'static str>,
+    /// `None` where the action means nothing under Hylki's scheme: Gmail's
+    /// cursor, which the list draws only with Gmail's keys.
+    hylki: Option<&'static [&'static str]>,
+    gmail: &'static [&'static str],
+    /// The keys that do the same whatever the single keys are, for the
+    /// Ctrl+? list: under Hylki's scheme, then under Gmail's.
+    also: (&'static str, &'static str),
+}
+
+const fn b(id: &'static str, action: Shortcut, group: Group, title: &'static str) -> Binding {
+    Binding {
+        id,
+        action,
+        group,
+        title,
+        gmail_title: None,
+        hylki: Some(&[]),
+        gmail: &[],
+        also: ("", ""),
+    }
+}
+
+/// Every action, in the order the lists show them.
+static BINDINGS: [Binding; 38] = [
+    // Move around.
+    Binding {
+        hylki: Some(&["j"]),
+        also: ("↓", "↓"),
+        ..b("next-message", Shortcut::NextMessage, Group::Move, i18n_noop("Next message"))
+    },
+    Binding {
+        hylki: Some(&["k"]),
+        also: ("↑", "↑"),
+        ..b("previous-message", Shortcut::PrevMessage, Group::Move, i18n_noop("Previous message"))
+    },
+    Binding {
+        hylki: None,
+        gmail: &["j"],
+        ..b("cursor-down", Shortcut::MoveCursor(1), Group::Move, i18n_noop("Move down the list without opening"))
+    },
+    Binding {
+        hylki: None,
+        gmail: &["k"],
+        ..b("cursor-up", Shortcut::MoveCursor(-1), Group::Move, i18n_noop("Move up the list without opening"))
+    },
+    Binding {
+        hylki: None,
+        gmail: &["o"],
+        also: ("", "Enter"),
+        ..b("open-cursor", Shortcut::OpenCursor, Group::Move, i18n_noop("Open the message the cursor is on"))
+    },
+    Binding {
+        hylki: Some(&["l"]),
+        also: ("→", ""),
+        ..b("open-message", Shortcut::OpenMessage, Group::Move, i18n_noop("Open the selected message"))
+    },
+    Binding {
+        gmail_title: Some(i18n_noop("Close the conversation, back to the list")),
+        hylki: Some(&["h", "u"]),
+        gmail: &["u"],
+        also: ("←  or  Esc", "Esc"),
+        ..b("back-to-list", Shortcut::BackToList, Group::Move, i18n_noop("Back to the message list"))
+    },
+    Binding {
+        hylki: Some(&["w"]),
+        gmail: &["n"],
+        ..b("next-in-conversation", Shortcut::NextInThread, Group::Move, i18n_noop("Next message in the conversation"))
+    },
+    Binding {
+        hylki: Some(&["b"]),
+        gmail: &["p"],
+        ..b("previous-in-conversation", Shortcut::PrevInThread, Group::Move, i18n_noop("Previous message in the conversation"))
+    },
+    Binding {
+        gmail: &["semicolon"],
+        ..b("expand-all", Shortcut::FoldAll(false), Group::Move, i18n_noop("Expand every message of the conversation"))
+    },
+    Binding {
+        gmail: &["colon"],
+        ..b("collapse-all", Shortcut::FoldAll(true), Group::Move, i18n_noop("Collapse every message of the conversation"))
+    },
+    Binding {
+        hylki: Some(&["slash"]),
+        gmail: &["slash"],
+        also: ("Ctrl+F", "Ctrl+F"),
+        ..b("search", Shortcut::Search, Group::Move, i18n_noop("Search"))
+    },
+    // Act on a message.
+    Binding {
+        hylki: Some(&["r"]),
+        gmail: &["r"],
+        also: ("Ctrl+R", "Ctrl+R"),
+        ..b("reply", Shortcut::Reply, Group::Act, i18n_noop("Reply"))
+    },
+    Binding {
+        hylki: Some(&["R"]),
+        gmail: &["a"],
+        also: ("Ctrl+Shift+R", "Ctrl+Shift+R"),
+        ..b("reply-all", Shortcut::ReplyAll, Group::Act, i18n_noop("Reply to all"))
+    },
+    Binding {
+        hylki: Some(&["f"]),
+        gmail: &["f"],
+        ..b("forward", Shortcut::Forward, Group::Act, i18n_noop("Forward"))
+    },
+    Binding {
+        gmail: &["R"],
+        ..b("reply-in-window", Shortcut::InWindow(WindowCompose::Reply), Group::Act, i18n_noop("Reply in a window"))
+    },
+    Binding {
+        gmail: &["A"],
+        ..b("reply-all-in-window", Shortcut::InWindow(WindowCompose::ReplyAll), Group::Act, i18n_noop("Reply to all in a window"))
+    },
+    Binding {
+        gmail: &["F"],
+        ..b("forward-in-window", Shortcut::InWindow(WindowCompose::Forward), Group::Act, i18n_noop("Forward in a window"))
+    },
+    Binding {
+        gmail_title: Some(i18n_noop("Archive the conversation")),
+        hylki: Some(&["a"]),
+        gmail: &["e"],
+        ..b("archive", Shortcut::Archive, Group::Act, i18n_noop("Archive"))
+    },
+    Binding {
+        gmail: &["bracketright", "braceright"],
+        ..b("archive-open-older", Shortcut::ArchiveAndStep(1), Group::Act, i18n_noop("Archive the conversation and open the older one"))
+    },
+    Binding {
+        gmail: &["bracketleft", "braceleft"],
+        ..b("archive-open-newer", Shortcut::ArchiveAndStep(-1), Group::Act, i18n_noop("Archive the conversation and open the newer one"))
+    },
+    Binding {
+        hylki: Some(&["z"]),
+        gmail: &["b"],
+        ..b("snooze", Shortcut::Snooze, Group::Act, i18n_noop("Snooze"))
+    },
+    Binding {
+        hylki: Some(&["d"]),
+        gmail: &["numbersign"],
+        also: ("Delete", "Delete"),
+        ..b("delete", Shortcut::Delete, Group::Act, i18n_noop("Delete"))
+    },
+    Binding {
+        hylki: Some(&["D"]),
+        also: ("Shift+Delete", "Shift+Delete"),
+        ..b("delete-forever", Shortcut::DeleteForever, Group::Act, i18n_noop("Delete permanently, without going to Trash"))
+    },
+    Binding {
+        hylki: Some(&["exclam"]),
+        gmail: &["exclam"],
+        ..b("spam", Shortcut::Spam, Group::Act, i18n_noop("Mark as spam"))
+    },
+    Binding {
+        hylki: Some(&["s"]),
+        gmail: &["s"],
+        ..b("star", Shortcut::Star, Group::Act, i18n_noop("Star or remove star"))
+    },
+    Binding {
+        hylki: Some(&["m"]),
+        ..b("toggle-read", Shortcut::ToggleRead, Group::Act, i18n_noop("Mark as read or unread"))
+    },
+    Binding {
+        gmail_title: Some(i18n_noop("Mark the conversation as read")),
+        gmail: &["I"],
+        ..b("mark-read", Shortcut::MarkRead(true), Group::Act, i18n_noop("Mark as read"))
+    },
+    Binding {
+        gmail_title: Some(i18n_noop("Mark the conversation as unread and close it")),
+        gmail: &["U"],
+        ..b("mark-unread", Shortcut::MarkRead(false), Group::Act, i18n_noop("Mark as unread"))
+    },
+    Binding {
+        gmail_title: Some(i18n_noop("Mark as unread from this message on and close it")),
+        gmail: &["underscore"],
+        ..b("mark-unread-from-here", Shortcut::MarkUnreadFrom, Group::Act, i18n_noop("Mark as unread from this message on"))
+    },
+    Binding {
+        gmail_title: Some(i18n_noop("Select this row without opening it")),
+        hylki: Some(&["x"]),
+        gmail: &["x"],
+        ..b("select-row", Shortcut::ToggleSelect, Group::Act, i18n_noop("Select this row (for a bulk action)"))
+    },
+    Binding {
+        gmail: &["v"],
+        ..b("move-to", Shortcut::MoveTo, Group::Act, i18n_noop("Move to a folder"))
+    },
+    Binding {
+        gmail: &["l"],
+        ..b("tags", Shortcut::Label, Group::Act, i18n_noop("Tags"))
+    },
+    Binding {
+        gmail: &["z"],
+        ..b("undo", Shortcut::Undo, Group::Act, i18n_noop("Undo the last action"))
+    },
+    // Writing.
+    Binding {
+        hylki: Some(&["c"]),
+        gmail: &["c"],
+        also: ("Ctrl+N", "Ctrl+N"),
+        ..b("compose", Shortcut::Compose, Group::Write, i18n_noop("Compose"))
+    },
+    Binding {
+        gmail: &["d"],
+        ..b("compose-in-window", Shortcut::InWindow(WindowCompose::New), Group::Write, i18n_noop("Compose in a window"))
+    },
+    // Everything else.
+    Binding {
+        gmail: &["N"],
+        also: ("F5", "F5"),
+        ..b("check-mail", Shortcut::Refresh, Group::Other, i18n_noop("Check for new mail"))
+    },
+    Binding {
+        hylki: Some(&["question"]),
+        gmail: &["question"],
+        also: ("Ctrl+?  or  F1", "Ctrl+?  or  F1"),
+        ..b("keyboard-shortcuts", Shortcut::Shortcuts, Group::Other, i18n_noop("Show the keyboard shortcuts"))
+    },
+];
+
+impl Binding {
+    /// Its name in the lists, untranslated.
+    pub(crate) fn title(&self, scheme: Scheme) -> &'static str {
+        match (scheme, self.gmail_title) {
+            (Scheme::Gmail, Some(title)) => title,
+            _ => self.title,
+        }
+    }
+
+    fn offered(&self, scheme: Scheme) -> bool {
+        scheme == Scheme::Gmail || self.hylki.is_some()
+    }
+
+    fn defaults(&self, scheme: Scheme) -> Vec<Key> {
+        let names = match scheme {
+            Scheme::Hylki => self.hylki.unwrap_or(&[]),
+            Scheme::Gmail => self.gmail,
+        };
+        names.iter().filter_map(|n| Key::from_name(*n)).collect()
+    }
+
+    /// The single keys that run it now.
+    pub(crate) fn keys(&self, scheme: Scheme) -> Vec<Key> {
+        CHANGES.with(|c| match changed(&c.borrow(), scheme).get(self.id) {
+            Some(names) => names.iter().filter_map(|n| Key::from_name(n.as_str())).collect(),
+            None => self.defaults(scheme),
+        })
+    }
+
+    /// Whether Settings changed its keys.
+    pub(crate) fn is_changed(&self, scheme: Scheme) -> bool {
+        CHANGES.with(|c| changed(&c.borrow(), scheme).contains_key(self.id))
+    }
+}
+
+thread_local! {
+    /// What Settings changed, kept by the app from start-up on and by
+    /// the editor as it changes it.
+    static CHANGES: RefCell<KeyChanges> = RefCell::new(KeyChanges::default());
+    /// Menu accelerators by keyval: menus want a `&'static str`, and there
+    /// is one per key ever bound.
+    static ACCELS: RefCell<std::collections::HashMap<u32, &'static str>> = Default::default();
+}
+
+fn changed(changes: &KeyChanges, scheme: Scheme) -> &BTreeMap<String, Vec<String>> {
+    match scheme {
+        Scheme::Hylki => &changes.hylki,
+        Scheme::Gmail => &changes.gmail,
+    }
+}
+
+fn changed_mut(changes: &mut KeyChanges, scheme: Scheme) -> &mut BTreeMap<String, Vec<String>> {
+    match scheme {
+        Scheme::Hylki => &mut changes.hylki,
+        Scheme::Gmail => &mut changes.gmail,
+    }
+}
+
+pub(crate) fn set_key_changes(changes: KeyChanges) {
+    CHANGES.with(|c| *c.borrow_mut() = changes);
+}
+
+pub(crate) fn key_changes() -> KeyChanges {
+    CHANGES.with(|c| c.borrow().clone())
+}
+
+/// The actions a key can be given under `scheme`, in the lists' order.
+pub(crate) fn bindings(scheme: Scheme) -> impl Iterator<Item = &'static Binding> {
+    BINDINGS.iter().filter(move |b| b.offered(scheme))
+}
+
+/// The key as the table holds it: Shift and a letter is the capital.
+pub(crate) fn held(key: Key, shift: bool) -> Key {
+    if shift && key.to_upper() != key {
+        key.to_upper()
+    } else {
+        key
+    }
+}
+
+/// The keys no change reaches: the digits toggle tags (#157), and the
+/// arrows move as in every list.
+fn fixed(scheme: Scheme, key: Key) -> Option<Shortcut> {
+    let action = match key {
+        Key::_1 | Key::KP_1 => Shortcut::Tag(1),
+        Key::_2 | Key::KP_2 => Shortcut::Tag(2),
+        Key::_3 | Key::KP_3 => Shortcut::Tag(3),
+        Key::_4 | Key::KP_4 => Shortcut::Tag(4),
+        Key::_5 | Key::KP_5 => Shortcut::Tag(5),
+        Key::_6 | Key::KP_6 => Shortcut::Tag(6),
+        Key::_7 | Key::KP_7 => Shortcut::Tag(7),
+        Key::_8 | Key::KP_8 => Shortcut::Tag(8),
+        Key::_9 | Key::KP_9 => Shortcut::Tag(9),
+        Key::_0 | Key::KP_0 => Shortcut::ClearTags,
+        Key::Down => Shortcut::NextMessage,
+        Key::Up => Shortcut::PrevMessage,
+        Key::Right if scheme == Scheme::Hylki => Shortcut::OpenMessage,
+        Key::Left if scheme == Scheme::Hylki => Shortcut::BackToList,
+        _ => return None,
+    };
+    Some(action)
+}
+
+/// What a key press runs under `scheme`, with Settings' changes.
+pub(crate) fn lookup(scheme: Scheme, key: Key, shift: bool) -> Option<Shortcut> {
+    let key = held(key, shift);
+    fixed(scheme, key).or_else(|| holder(scheme, key).map(|b| b.action))
+}
+
+/// The action `key` runs under `scheme`, if a single key of the table.
+pub(crate) fn holder(scheme: Scheme, key: Key) -> Option<&'static Binding> {
+    bindings(scheme).find(|b| b.keys(scheme).contains(&key))
+}
+
+/// The first key that runs `action`, for a menu's hint.
+pub(crate) fn first_key(scheme: Scheme, action: Shortcut) -> Option<Key> {
+    bindings(scheme)
+        .find(|b| b.action == action)
+        .and_then(|b| b.keys(scheme).first().copied())
+}
+
+/// Why `key` cannot be given to an action under `scheme`, if it cannot.
+pub(crate) fn refusal(scheme: Scheme, key: Key) -> Option<String> {
+    let c = key.to_unicode();
+    if c.is_some_and(|c| c.is_ascii_digit()) {
+        return Some(i18n("The number keys add and remove tags."));
+    }
+    if scheme == Scheme::Gmail && matches!(key, Key::g | Key::asterisk) {
+        return Some(i18n("With Gmail keys, g and * start a two-key shortcut."));
+    }
+    if !c.is_some_and(|c| !c.is_control() && !c.is_whitespace()) {
+        return Some(i18n("Only a letter or a symbol can be a single-key shortcut."));
+    }
+    None
+}
+
+/// Give `b` the one key `key`, taking it from any other action.
+pub(crate) fn assign(scheme: Scheme, b: &Binding, key: Key) {
+    take_from_others(scheme, b, key);
+    set_keys(scheme, b, vec![key]);
+}
+
+/// Leave `b` without a key.
+pub(crate) fn clear(scheme: Scheme, b: &Binding) {
+    set_keys(scheme, b, Vec::new());
+}
+
+/// Give `b` its default keys back, taking them from any other action.
+pub(crate) fn reset(scheme: Scheme, b: &Binding) {
+    CHANGES.with(|c| changed_mut(&mut c.borrow_mut(), scheme).remove(b.id));
+    for key in b.defaults(scheme) {
+        take_from_others(scheme, b, key);
+    }
+}
+
+/// Every action of `scheme` back to its default keys.
+pub(crate) fn reset_all(scheme: Scheme) {
+    CHANGES.with(|c| changed_mut(&mut c.borrow_mut(), scheme).clear());
+}
+
+pub(crate) fn any_changed(scheme: Scheme) -> bool {
+    CHANGES.with(|c| !changed(&c.borrow(), scheme).is_empty())
+}
+
+fn take_from_others(scheme: Scheme, b: &Binding, key: Key) {
+    for other in bindings(scheme).filter(|o| o.id != b.id) {
+        let keys = other.keys(scheme);
+        if keys.contains(&key) {
+            set_keys(scheme, other, keys.into_iter().filter(|k| *k != key).collect());
+        }
+    }
+}
+
+/// Note `keys` for `b`; keys that are its defaults are no change at all.
+fn set_keys(scheme: Scheme, b: &Binding, keys: Vec<Key>) {
+    CHANGES.with(|c| {
+        let mut c = c.borrow_mut();
+        let map = changed_mut(&mut c, scheme);
+        if keys == b.defaults(scheme) {
+            map.remove(b.id);
+        } else {
+            let names = keys
+                .iter()
+                .filter_map(|k| k.name().map(|n| n.to_string()))
+                .collect();
+            map.insert(b.id.to_string(), names);
+        }
+    });
+}
+
+/// The key as a GTK accelerator, for a menu entry or a shortcut label: a
+/// capital letter is Shift and the letter.
+pub(crate) fn accel(key: Key) -> &'static str {
+    ACCELS.with(|a| {
+        *a.borrow_mut().entry(key.into_glib()).or_insert_with(|| {
+            let name = |k: Key| k.name().map(|n| n.to_string()).unwrap_or_default();
+            let text = if key.to_lower() != key {
+                format!("<Shift>{}", name(key.to_lower()))
+            } else {
+                name(key)
+            };
+            Box::leak(text.into_boxed_str())
+        })
+    })
+}
+
+/// The key as the Ctrl+? list writes it.
+pub(crate) fn label(key: Key) -> String {
+    let c = key.to_unicode();
+    match c {
+        Some(c) if key.to_lower() != key => format!("Shift+{c}"),
+        Some(c) => c.to_string(),
+        None => key.name().map(|n| n.to_string()).unwrap_or_default(),
+    }
+}
+
+/// The Ctrl+? list's rows for `group`: each action with a key, its single
+/// keys first and then the ones no setting changes.
+pub(crate) fn help_rows(scheme: Scheme, group: Group) -> Vec<(String, String)> {
+    bindings(scheme)
+        .filter(|b| b.group == group)
+        .filter_map(|b| {
+            let mut keys: Vec<String> = b.keys(scheme).into_iter().map(label).collect();
+            let also = match scheme {
+                Scheme::Hylki => b.also.0,
+                Scheme::Gmail => b.also.1,
+            };
+            if !also.is_empty() {
+                keys.push(also.to_string());
+            }
+            (!keys.is_empty()).then(|| (keys.join("  or  "), i18n(b.title(scheme))))
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn binding(id: &str) -> &'static Binding {
+        BINDINGS.iter().find(|b| b.id == id).unwrap()
+    }
+
+    #[test]
+    fn every_default_key_is_a_key() {
+        let mut ids = std::collections::HashSet::new();
+        for b in &BINDINGS {
+            assert!(ids.insert(b.id), "{} twice", b.id);
+            for name in b.hylki.unwrap_or(&[]).iter().chain(b.gmail) {
+                let key = Key::from_name(*name).unwrap_or_else(|| panic!("{name}"));
+                assert!(refusal(Scheme::Hylki, key).is_none(), "{name}");
+            }
+        }
+        // No default key is two actions'.
+        for scheme in [Scheme::Hylki, Scheme::Gmail] {
+            let mut seen = std::collections::HashSet::new();
+            for b in bindings(scheme) {
+                for key in b.defaults(scheme) {
+                    assert!(seen.insert(key), "{:?} twice under {scheme:?}", key.name());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_key_moves_to_the_action_it_is_given() {
+        set_key_changes(KeyChanges::default());
+        // #803: r marks read instead of replying.
+        assign(Scheme::Hylki, binding("mark-read"), Key::r);
+        assert_eq!(
+            lookup(Scheme::Hylki, Key::r, false),
+            Some(Shortcut::MarkRead(true))
+        );
+        assert!(binding("reply").keys(Scheme::Hylki).is_empty());
+        assert!(binding("reply").is_changed(Scheme::Hylki));
+        // Gmail's keys are their own.
+        assert_eq!(lookup(Scheme::Gmail, Key::r, false), Some(Shortcut::Reply));
+        // Shift and a letter is the capital, whatever the keyval says.
+        assert_eq!(lookup(Scheme::Hylki, Key::r, true), Some(Shortcut::ReplyAll));
+        let saved = key_changes();
+        assert_eq!(saved.hylki["mark-read"], vec!["r".to_string()]);
+        assert!(saved.hylki["reply"].is_empty() && saved.gmail.is_empty());
+
+        // Reply takes its key back, and mark-read loses it again.
+        reset(Scheme::Hylki, binding("reply"));
+        assert_eq!(lookup(Scheme::Hylki, Key::r, false), Some(Shortcut::Reply));
+        assert!(binding("mark-read").keys(Scheme::Hylki).is_empty());
+        assert!(!binding("mark-read").is_changed(Scheme::Hylki));
+        assert!(!any_changed(Scheme::Hylki));
+
+        clear(Scheme::Hylki, binding("archive"));
+        assert_eq!(lookup(Scheme::Hylki, Key::a, false), None);
+        reset_all(Scheme::Hylki);
+        assert_eq!(lookup(Scheme::Hylki, Key::a, false), Some(Shortcut::Archive));
+        // The digits and arrows stay.
+        assert_eq!(lookup(Scheme::Hylki, Key::KP_3, false), Some(Shortcut::Tag(3)));
+        assert_eq!(lookup(Scheme::Gmail, Key::Down, false), Some(Shortcut::NextMessage));
+        assert_eq!(lookup(Scheme::Gmail, Key::Left, false), None);
+    }
+
+    #[test]
+    fn some_keys_are_not_for_giving() {
+        assert!(refusal(Scheme::Hylki, Key::_5).is_some());
+        assert!(refusal(Scheme::Hylki, Key::KP_5).is_some());
+        assert!(refusal(Scheme::Hylki, Key::space).is_some());
+        assert!(refusal(Scheme::Hylki, Key::Left).is_some());
+        assert!(refusal(Scheme::Hylki, Key::F5).is_some());
+        assert!(refusal(Scheme::Gmail, Key::g).is_some());
+        assert!(refusal(Scheme::Gmail, Key::asterisk).is_some());
+        assert!(refusal(Scheme::Hylki, Key::g).is_none());
+        assert!(refusal(Scheme::Hylki, Key::numbersign).is_none());
+    }
+
+    #[test]
+    fn keys_read_as_they_are_pressed() {
+        assert_eq!(accel(Key::R), "<Shift>r");
+        assert_eq!(accel(Key::exclam), "exclam");
+        assert_eq!(label(Key::I), "Shift+I");
+        assert_eq!(label(Key::numbersign), "#");
+    }
+}

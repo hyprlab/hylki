@@ -508,6 +508,27 @@ impl Preferences {
             .bind_property("active", &p.gmail_keys_row, "sensitive")
             .sync_create()
             .build();
+        p.single_key_row
+            .bind_property("active", &p.keys_editor_row, "sensitive")
+            .sync_create()
+            .build();
+        {
+            // The keys the editor changes are the scheme's the Gmail
+            // switch shows now; each change is saved as it is made (#803).
+            let gmail = p.gmail_keys_row.clone();
+            let s = sender.clone();
+            p.keys_editor_row.connect_activated(move |row| {
+                let scheme = if gmail.is_active() {
+                    crate::ui::keymap::Scheme::Gmail
+                } else {
+                    crate::ui::keymap::Scheme::Hylki
+                };
+                let s = s.clone();
+                super::keys_editor::open(row, scheme, move || {
+                    let _ = s.output(PrefOutput::KeysChanged);
+                });
+            });
+        }
         p.keep_downloads_row.set_model(Some(&gtk::StringList::new(&[
             &i18n("Always"),
             &i18n("A year"),
@@ -545,6 +566,7 @@ impl Preferences {
         p.files_large_row
             .set_selected(files_large_index(self.files.large));
         p.files_limit_row.set_value(self.files.limit_mb as f64);
+        self.keys_editor_row = Some(p.keys_editor_row.clone());
         self.files_rows = Some((
             p.files_action_row.clone(),
             p.files_large_row.clone(),

@@ -421,6 +421,18 @@ impl Preferences {
         }
     }
 
+    /// System, with Customize Shortcuts opened over it once the page is
+    /// shown (#803).
+    pub(super) fn on_open_keys_editor(&mut self) {
+        self.ensure_page("system");
+        self.select_row("system");
+        if let Some(row) = self.keys_editor_row.clone() {
+            gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(200), move || {
+                row.emit_by_name::<()>("activated", &[]);
+            });
+        }
+    }
+
     pub(super) fn on_leave_editor_to(&mut self, id: String, sender: ComponentSender<Self>) {
         // The row the user clicked is already the selected one — the
         // click selected it before any of this — so re-selecting it

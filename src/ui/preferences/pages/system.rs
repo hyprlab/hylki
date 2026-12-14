@@ -22,6 +22,7 @@ pub(in crate::ui::preferences) struct SystemPage {
     pub(in crate::ui::preferences) launcher_badge_row: adw::ComboRow,
     pub(in crate::ui::preferences) single_key_row: adw::SwitchRow,
     pub(in crate::ui::preferences) gmail_keys_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) keys_editor_row: adw::ActionRow,
     pub(in crate::ui::preferences) status_bar_row: adw::ComboRow,
     pub(in crate::ui::preferences) console_mode_row: adw::SwitchRow,
     pub(in crate::ui::preferences) storage_row: adw::ActionRow,
@@ -138,6 +139,18 @@ impl SystemPage {
                         set_subtitle: &i18n("Swaps the single-key shortcuts for Gmail equivalents."),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetGmailKeys(row.is_active()));
+                        },
+                    },
+
+                    // Opened in init_rows, which has the Gmail switch to
+                    // read the scheme from (#803).
+                    #[name = "keys_editor_row"]
+                    adw::ActionRow {
+                        set_title: &i18n("Customize Shortcuts"),
+                        set_subtitle: &i18n("Give an action another single key."),
+                        set_activatable: true,
+                        add_suffix = &gtk::Image {
+                            set_icon_name: Some("go-next-symbolic"),
                         },
                     },
 
@@ -342,6 +355,7 @@ impl SystemPage {
             launcher_badge_row,
             single_key_row,
             gmail_keys_row,
+            keys_editor_row,
             status_bar_row,
             console_mode_row,
             storage_row,

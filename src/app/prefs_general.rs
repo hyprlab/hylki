@@ -299,6 +299,7 @@ impl AppModel {
                     self.save_settings();
                 }
             }
+            PrefOutput::KeysChanged => self.save_settings(),
             PrefOutput::SetDesktopIcons(on) => {
                 if pref!(self.desktop_icons = on) {
                     apply_icon_theme(on);

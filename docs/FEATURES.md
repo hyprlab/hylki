@@ -207,7 +207,8 @@ The full list. The [README](../README.md) carries a shorter one.
   dragged wide.
 - **Swipe actions** on message rows, with an adjustable sensitivity.
 - **Single-key shortcuts:** Gmail-style `j`/`k`, `r`, `a`, `d` and friends,
-  without a modifier. See [Keyboard shortcuts](KEYBOARD_SHORTCUTS.md).
+  without a modifier, each one changeable in Settings. See
+  [Keyboard shortcuts](KEYBOARD_SHORTCUTS.md).
 - **Updates from the app:** the Flatpak, AppImage and RPM and DEB packages
   say when a newer version is out. The Flatpak and the AppImage install it
   and restart. See [Updates](DOCUMENTATION.md#updates).

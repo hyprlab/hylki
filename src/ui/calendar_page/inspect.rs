@@ -115,7 +115,10 @@ pub(crate) fn show(
     }
 
     if !c.description.trim().is_empty() {
-        let notes = gtk::Label::new(Some(c.description.trim()));
+        // Google writes notes as HTML; a label showing them as text shows
+        // the tags (#223).
+        let notes = gtk::Label::new(None);
+        notes.set_markup(&crate::mail::markdown::notes_markup(&c.description));
         notes.set_wrap(true);
         notes.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         notes.set_xalign(0.0);
@@ -365,7 +368,7 @@ pub(crate) fn meeting_link(c: &Comp) -> Option<String> {
     let links = |text: &str| -> Vec<String> {
         text.split(|ch: char| ch.is_whitespace() || ch == '<' || ch == '>' || ch == '"')
             .filter(|w| w.starts_with("https://"))
-            .map(|w| w.trim_end_matches(['.', ',', ')', ';']).to_string())
+            .map(|w| w.trim_end_matches(['.', ',', ')', ';']).replace("&amp;", "&"))
             .collect()
     };
     let is_meeting = |l: &str| HOSTS.iter().any(|h| l.contains(h));
@@ -406,6 +409,13 @@ mod tests {
         assert_eq!(
             meeting_link(&comp("LOCATION:https://meet.google.com/abc-defg-hij\n")).as_deref(),
             Some("https://meet.google.com/abc-defg-hij")
+        );
+        assert_eq!(
+            meeting_link(&comp(
+                "DESCRIPTION:<a href=\"https://zoom.us/j/1?pwd=x&amp;from=y\">Join</a>\n"
+            ))
+            .as_deref(),
+            Some("https://zoom.us/j/1?pwd=x&from=y")
         );
         assert_eq!(meeting_link(&comp("DESCRIPTION:see https://example.org\n")), None);
     }

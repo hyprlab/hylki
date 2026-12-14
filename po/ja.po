@@ -1235,53 +1235,8 @@ msgstr "メッセージを送信中…"
 msgid "Sending “{subject}”…"
 msgstr "「{subject}」を送信中…"
 
-msgid "Move around"
-msgstr "移動"
-
-msgid "Next message"
-msgstr "次のメッセージ"
-
-msgid "Previous message"
-msgstr "前のメッセージ"
-
-msgid "Open the selected message"
-msgstr "選択したメッセージを開く"
-
-msgid "Back to the message list"
-msgstr "メッセージ一覧に戻る"
-
 msgid "Open or fold a conversation in the list"
 msgstr "一覧でスレッドを展開・折りたたみ"
-
-msgid "Next message in the conversation"
-msgstr "スレッド内の次のメッセージ"
-
-msgid "Previous message in the conversation"
-msgstr "スレッド内の前のメッセージ"
-
-msgid "Search"
-msgstr "検索"
-
-msgid "Act on a message"
-msgstr "メッセージの操作"
-
-msgid "Reply to all"
-msgstr "全員に返信"
-
-msgid "Delete permanently, without going to Trash"
-msgstr "ごみ箱を経由せず完全に削除"
-
-msgid "Mark as spam"
-msgstr "迷惑メールにする"
-
-msgid "Star or remove star"
-msgstr "スターを付ける・外す"
-
-msgid "Mark as read or unread"
-msgstr "既読・未読を切り替え"
-
-msgid "Select this row (for a bulk action)"
-msgstr "この行を選択（一括操作用）"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "タグを付ける・外す（「設定」での並び順で先頭の9個）"
@@ -1300,12 +1255,6 @@ msgstr "表示中のメッセージを印刷"
 
 msgid "Preview before printing"
 msgstr "印刷プレビューを表示"
-
-msgid "Writing"
-msgstr "メッセージの作成"
-
-msgid "Compose"
-msgstr "作成"
 
 msgid "New message from a template"
 msgstr "テンプレートから新規メッセージを作成"
@@ -1331,24 +1280,6 @@ msgstr "新しい段落を挿入（既定ではEnterキーで改行。「設定�
 msgid "Bold, italic, underline"
 msgstr "太字・斜体・下線"
 
-msgid "Attachments"
-msgstr "添付ファイル"
-
-msgid "Preview the highlighted attachment"
-msgstr "選択中の添付ファイルをプレビュー"
-
-msgid "Open the highlighted attachment"
-msgstr "選択中の添付ファイルを開く"
-
-msgid "Previous or next in the gallery’s preview"
-msgstr "ギャラリーのプレビューで前後の項目へ移動"
-
-msgid "Close the gallery’s preview"
-msgstr "ギャラリーのプレビューを閉じる"
-
-msgid "Everything else"
-msgstr "その他の操作"
-
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "直前の操作を元に戻す（メッセージ作成中は直前の編集を元に戻す）"
 
@@ -1360,9 +1291,6 @@ msgstr "ステータスバーを表示（「更新」の長押しでも可）"
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "サイドバーのアカウントの表示を切り替え"
-
-msgid "Check for new mail"
-msgstr "新着メールを確認"
 
 msgid "Collapse or expand the sidebar"
 msgstr "サイドバーを折りたたむ・展開する"
@@ -1403,25 +1331,17 @@ msgstr "コマンドパレットで操作・フォルダー・タグを検索"
 msgid "Command palette, actions only"
 msgstr "コマンドパレットで操作のみを検索"
 
-msgid "This list"
-msgstr "この一覧を表示"
+msgid "Preview the highlighted attachment"
+msgstr "選択中の添付ファイルをプレビュー"
 
-msgid ""
-"Move down or up the list without opening; while reading, open the next or "
-"previous conversation"
-msgstr "一覧で項目を開かずに上下に移動。閲覧中は次または前のスレッドを開く"
+msgid "Open the highlighted attachment"
+msgstr "選択中の添付ファイルを開く"
 
-msgid "Open the message the cursor is on"
-msgstr "カーソル位置のメッセージを開く"
+msgid "Previous or next in the gallery’s preview"
+msgstr "ギャラリーのプレビューで前後の項目へ移動"
 
-msgid "Close the conversation, back to the list"
-msgstr "スレッドを閉じて一覧に戻る"
-
-msgid "Next or previous message in the conversation"
-msgstr "スレッド内の次または前のメッセージに移動"
-
-msgid "Expand or collapse every message of the conversation"
-msgstr "スレッド内のすべてのメッセージを展開・折りたたみ"
+msgid "Close the gallery’s preview"
+msgstr "ギャラリーのプレビューを閉じる"
 
 msgid "Go to Inbox"
 msgstr "受信トレイを開く"
@@ -1441,27 +1361,6 @@ msgstr "アーカイブを開く"
 msgid "Go to Contacts"
 msgstr "連絡先を開く"
 
-msgid "Archive the conversation"
-msgstr "スレッドをアーカイブ"
-
-msgid "Archive the conversation and open the older one"
-msgstr "スレッドをアーカイブして1つ古いスレッドを開く"
-
-msgid "Archive the conversation and open the newer one"
-msgstr "スレッドをアーカイブして1つ新しいスレッドを開く"
-
-msgid "Mark the conversation as read"
-msgstr "スレッドを既読にする"
-
-msgid "Mark the conversation as unread and close it"
-msgstr "スレッドを未読にして閉じる"
-
-msgid "Mark as unread from this message on and close it"
-msgstr "このメッセージ以降を未読にしてスレッドを閉じる"
-
-msgid "Select this row without opening it"
-msgstr "この行を開かずに選択"
-
 msgid "Select every row, or none"
 msgstr "すべての行を選択・選択解除"
 
@@ -1471,20 +1370,8 @@ msgstr "既読または未読のスレッドを選択"
 msgid "Select the starred or the unstarred conversations"
 msgstr "スター付きまたはスターなしのスレッドを選択"
 
-msgid "Move to a folder"
-msgstr "フォルダーに移動"
-
-msgid "Undo the last action"
-msgstr "直前の操作を元に戻す"
-
-msgid "Reply, or reply to all, in a window"
-msgstr "別ウィンドウで返信・全員に返信"
-
-msgid "Forward in a window"
-msgstr "別ウィンドウで転送"
-
-msgid "Compose in a window"
-msgstr "別ウィンドウでメッセージを作成"
+msgid "Attachments"
+msgstr "添付ファイル"
 
 msgid "Action"
 msgstr "操作"
@@ -1576,6 +1463,14 @@ msgstr ""
 
 msgid "Your tags"
 msgstr "自分のタグ"
+
+#, fuzzy
+msgid "Customize…"
+msgstr "カスタム…"
+
+#, fuzzy
+msgid "Customize Shortcuts"
+msgstr "列をカスタマイズ…"
 
 msgid "Hide Status Bar"
 msgstr "ステータスバーを隠す"
@@ -1791,6 +1686,20 @@ msgstr "このアカウントでは受信トレイを利用できません"
 
 msgid "No {v1} folder available for some messages"
 msgstr "一部のメッセージで{v1}フォルダーを利用できません"
+
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "サーバーを検索中…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "{n} 件のメッセージを送信中…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "{total} 件中 {n} 件のメッセージを送信しました"
 
 msgid "Remove Account?"
 msgstr "アカウントを削除しますか？"
@@ -3104,10 +3013,6 @@ msgstr "かつ"
 msgid "Automatic"
 msgstr "自動"
 
-#. "Disabled", not "Automatic": the rows around it auto-detect a folder
-#. from the server's markings, and this one detects nothing. It is an
-#. override that is either set or not, and unset means the Sent folder
-#. above keeps taking the copies as it always has.
 msgid "Disabled"
 msgstr "無効"
 
@@ -4387,6 +4292,8 @@ msgstr "購読できませんでした（{e}）"
 msgid "Calendar files"
 msgstr "カレンダーファイル"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "予定をインポート"
 
@@ -5662,6 +5569,9 @@ msgstr "ポート"
 msgid "Search base, such as dc=example,dc=com"
 msgstr "検索ベース（例：dc=example,dc=com）"
 
+msgid "Search"
+msgstr "検索"
+
 msgid "Whole tree"
 msgstr "ツリー全体"
 
@@ -6282,6 +6192,148 @@ msgstr "フォルダーを検索"
 
 msgid "Whole conversation"
 msgstr "スレッド全体"
+
+msgid "Move around"
+msgstr "移動"
+
+msgid "Act on a message"
+msgstr "メッセージの操作"
+
+msgid "Writing"
+msgstr "メッセージの作成"
+
+msgid "Everything else"
+msgstr "その他の操作"
+
+msgid "Next message"
+msgstr "次のメッセージ"
+
+msgid "Previous message"
+msgstr "前のメッセージ"
+
+#, fuzzy
+msgid "Move down the list without opening"
+msgstr "この行を開かずに選択"
+
+#, fuzzy
+msgid "Move up the list without opening"
+msgstr "この行を開かずに選択"
+
+msgid "Open the message the cursor is on"
+msgstr "カーソル位置のメッセージを開く"
+
+msgid "Open the selected message"
+msgstr "選択したメッセージを開く"
+
+msgid "Close the conversation, back to the list"
+msgstr "スレッドを閉じて一覧に戻る"
+
+msgid "Back to the message list"
+msgstr "メッセージ一覧に戻る"
+
+msgid "Next message in the conversation"
+msgstr "スレッド内の次のメッセージ"
+
+msgid "Previous message in the conversation"
+msgstr "スレッド内の前のメッセージ"
+
+#, fuzzy
+msgid "Expand every message of the conversation"
+msgstr "スレッド内のすべてのメッセージを展開・折りたたみ"
+
+#, fuzzy
+msgid "Collapse every message of the conversation"
+msgstr "スレッド内のすべてのメッセージを展開・折りたたみ"
+
+msgid "Reply to all"
+msgstr "全員に返信"
+
+#, fuzzy
+msgid "Reply in a window"
+msgstr "別ウィンドウでメッセージを作成"
+
+#, fuzzy
+msgid "Reply to all in a window"
+msgstr "別ウィンドウで返信・全員に返信"
+
+msgid "Forward in a window"
+msgstr "別ウィンドウで転送"
+
+msgid "Archive the conversation"
+msgstr "スレッドをアーカイブ"
+
+msgid "Archive the conversation and open the older one"
+msgstr "スレッドをアーカイブして1つ古いスレッドを開く"
+
+msgid "Archive the conversation and open the newer one"
+msgstr "スレッドをアーカイブして1つ新しいスレッドを開く"
+
+msgid "Delete permanently, without going to Trash"
+msgstr "ごみ箱を経由せず完全に削除"
+
+msgid "Mark as spam"
+msgstr "迷惑メールにする"
+
+msgid "Star or remove star"
+msgstr "スターを付ける・外す"
+
+msgid "Mark as read or unread"
+msgstr "既読・未読を切り替え"
+
+msgid "Mark the conversation as read"
+msgstr "スレッドを既読にする"
+
+msgid "Mark as read"
+msgstr "既読にする"
+
+msgid "Mark the conversation as unread and close it"
+msgstr "スレッドを未読にして閉じる"
+
+#, fuzzy
+msgid "Mark as unread"
+msgstr "未読にする"
+
+msgid "Mark as unread from this message on and close it"
+msgstr "このメッセージ以降を未読にしてスレッドを閉じる"
+
+#, fuzzy
+msgid "Mark as unread from this message on"
+msgstr "このメッセージ以降を未読にしてスレッドを閉じる"
+
+msgid "Select this row without opening it"
+msgstr "この行を開かずに選択"
+
+msgid "Select this row (for a bulk action)"
+msgstr "この行を選択（一括操作用）"
+
+msgid "Move to a folder"
+msgstr "フォルダーに移動"
+
+msgid "Undo the last action"
+msgstr "直前の操作を元に戻す"
+
+msgid "Compose"
+msgstr "作成"
+
+msgid "Compose in a window"
+msgstr "別ウィンドウでメッセージを作成"
+
+msgid "Check for new mail"
+msgstr "新着メールを確認"
+
+#, fuzzy
+msgid "Show the keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#, fuzzy
+msgid "The number keys add and remove tags."
+msgstr "タグの追加と削除"
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "今日中（{time}）"
@@ -7612,6 +7664,52 @@ msgstr "クラウドストレージにアップロードしてリンクを挿入
 msgid "System default"
 msgstr "システムの既定値"
 
+msgid "Restore Defaults"
+msgstr "既定値に戻す"
+
+#. Above every group, as it is about them all.
+msgid ""
+"Click an action to give it another key. The arrow keys, the number keys for "
+"tags and the keys held with Ctrl are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr "既定値に戻す"
+
+msgid "Press a key for “{action}”. Backspace removes its key."
+msgstr ""
+
+#, fuzzy
+msgid "Set Shortcut"
+msgstr "キーボードショートカット"
+
+#, fuzzy
+msgid "Remove Key"
+msgstr "この鍵を取り除きますか？"
+
+#, fuzzy
+msgid "Replace"
+msgstr "返信済み"
+
+msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+msgstr ""
+
+msgid ""
+"{key} is already the key for “{action}”. Press Return to replace it, or "
+"press another key."
+msgstr ""
+
+#, fuzzy
+msgid "Restore the Default Shortcuts?"
+msgstr "既定値に戻す"
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+#, fuzzy
+msgid "Restore"
+msgstr "再起動"
+
 msgid "Filters"
 msgstr "フィルター"
 
@@ -7768,9 +7866,6 @@ msgstr "ごみ箱と迷惑メールを除くすべてのフォルダー。"
 
 msgid "Trash and Junk are hidden until you allow them."
 msgstr "ごみ箱と迷惑メールは、許可するまで非表示です。"
-
-msgid "Restore Defaults"
-msgstr "既定値に戻す"
 
 msgid "Reset Permissions?"
 msgstr "権限をリセットしますか？"
@@ -7997,9 +8092,6 @@ msgstr "通知からコピーした後の動作"
 
 msgid "Leave as is"
 msgstr "何もしない"
-
-msgid "Mark as read"
-msgstr "既読にする"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "通知しない差出人（アドレスまたはドメイン）"
@@ -9925,9 +10017,6 @@ msgstr ""
 msgid "Line above the quoted message"
 msgstr "引用文の上に入れる行"
 
-msgid "Restore Default"
-msgstr "既定値に戻す"
-
 msgid "Send new messages from"
 msgstr "新規メッセージの送信元"
 
@@ -10175,6 +10264,9 @@ msgstr "Gmail のキー操作"
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "単一キーのショートカットを Gmail と同じ割り当てに切り替えます。"
 
+msgid "Give an action another single key."
+msgstr ""
+
 msgid "Status bar"
 msgstr "ステータスバー"
 
@@ -10409,6 +10501,17 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "This list"
+#~ msgstr "この一覧を表示"
+
+#~ msgid ""
+#~ "Move down or up the list without opening; while reading, open the next or "
+#~ "previous conversation"
+#~ msgstr "一覧で項目を開かずに上下に移動。閲覧中は次または前のスレッドを開く"
+
+#~ msgid "Next or previous message in the conversation"
+#~ msgstr "スレッド内の次または前のメッセージに移動"
 
 #~ msgid "Hylki {new} is available. You have {old}."
 #~ msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"

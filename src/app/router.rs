@@ -78,7 +78,7 @@ impl AppModel {
             | AppMsg::ToggleNotifications
             | AppMsg::StatusBarShown(..)) => self.on_notifications(msg, sender),
             msg @ (AppMsg::ShowCalendar
-            | AppMsg::ImportCalendarFile(..)
+            | AppMsg::ImportCalendar(..)
             | AppMsg::Calendar(..)) => self.on_calendar(msg, sender),
             msg @ (AppMsg::ToggleDayPanel
             | AppMsg::ToggleTaskPanel
@@ -334,6 +334,7 @@ impl AppModel {
             | AppMsg::DeleteDraft { .. }
             | AppMsg::DraftSaved { .. }) => self.on_drafts(msg, sender),
             msg @ (AppMsg::ShowSettingsPage(..)
+            | AppMsg::CustomizeShortcuts
             | AppMsg::AddCalendarAccount
             | AppMsg::ShowLocalCalendars
             | AppMsg::OpenSettings
@@ -353,9 +354,11 @@ impl AppModel {
             | AppMsg::FileListClosed(..)
             | AppMsg::FileListCopyAll { .. }
             | AppMsg::CopyFilesTo { .. }) => self.on_message_files(msg, sender),
-            msg @ (AppMsg::SaveAsFileCurrent | AppMsg::OpenMid(..) | AppMsg::MidLocated { .. }) => {
-                self.on_uri_queue(msg, sender)
-            }
+            msg @ (AppMsg::SaveAsFileCurrent
+            | AppMsg::SaveSlow(..)
+            | AppMsg::StopSave(..)
+            | AppMsg::OpenMid(..)
+            | AppMsg::MidLocated { .. }) => self.on_uri_queue(msg, sender),
             AppMsg::PlainText { message, entry } => self.show_plain_text(*message, entry),
             AppMsg::PlainBodiesDropped => self.reload_for_prefer_plain(),
             msg @ (AppMsg::FindTags
@@ -535,6 +538,7 @@ impl AppModel {
             | PrefOutput::SetStartFullscreen(..)
             | PrefOutput::SetKeepDownloads(..)
             | PrefOutput::SetGmailKeys(..)
+            | PrefOutput::KeysChanged
             | PrefOutput::SetDesktopIcons(..)
             | PrefOutput::SetReadMark(..)
             | PrefOutput::SetStatusBarTop(..)

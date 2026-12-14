@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
 use super::hover_actions::default_hover_actions;
+use super::keys::KeyChanges;
 use super::look::{
     default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListLayout,
     MessageTheme, ReadingPane, TrayIcon,
@@ -570,6 +571,9 @@ pub(crate) struct PrivacyFile {
     /// then a letter goes to a folder. Off by default.
     #[serde(default)]
     pub(crate) gmail_keys: bool,
+    /// The single keys changed in Settings (#803), for each scheme.
+    #[serde(default, skip_serializing_if = "KeyChanges::is_empty")]
+    pub(crate) key_changes: KeyChanges,
     /// How many days downloaded mail (bodies and attachment files) is kept
     /// on this computer (#394); 0 keeps it. The message index always stays.
     #[serde(default)]
@@ -960,6 +964,7 @@ impl Default for PrivacyFile {
             list_column_widths: Default::default(),
             single_key_shortcuts: true,
             gmail_keys: false,
+            key_changes: KeyChanges::default(),
             keep_downloads_days: 0,
             run_in_background: false,
             autostart: false,

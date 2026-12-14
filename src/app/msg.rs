@@ -137,9 +137,9 @@ pub(crate) enum AppMsg {
     // ---- on_calendar (calendar.rs) ----
     /// Show the calendar (sidebar "Calendar" row, #715).
     ShowCalendar,
-    /// A calendar file handed to the app (#767): show the calendar and
-    /// offer to import it.
-    ImportCalendarFile(std::path::PathBuf),
+    /// A calendar file handed to the app (#767), or an attachment's (#804):
+    /// show the calendar and offer to import it.
+    ImportCalendar(crate::ui::calendar_page::Incoming),
     /// What the calendar asks of the rest of the app.
     Calendar(crate::ui::calendar_page::CalendarOutput),
 
@@ -946,6 +946,9 @@ pub(crate) enum AppMsg {
     CustomizeToolbar,
     /// Settings, at Message List → Columns (#443).
     CustomizeColumns,
+    /// Settings → System with Customize Shortcuts open, from the
+    /// shortcut list (#803).
+    CustomizeShortcuts,
 
     // ---- on_tray (tray.rs) ----
     /// The welcome wizard's first page picked a language: save it and
@@ -1193,6 +1196,10 @@ pub(crate) enum AppMsg {
     /// Save the message or conversation open in the reader as a file
     /// (#398), from the command palette.
     SaveAsFileCurrent,
+    /// A save still fetching its messages shows its toast (#398).
+    SaveSlow(u64),
+    /// Cancel on a save's toast (#398).
+    StopSave(u64),
     /// A card's Show Plain Text or Show Formatted Text (#747).
     PlainText {
         message: Box<crate::models::Message>,
