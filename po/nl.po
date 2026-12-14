@@ -1771,6 +1771,22 @@ msgstr "Er is geen map Inbox beschikbaar voor dit account"
 msgid "No {v1} folder available for some messages"
 msgstr "Voor sommige berichten is geen {v1}-map beschikbaar"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Zoeken op de server…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "{n} bericht aan het versturen…"
+msgstr[1] "{n} berichten aan het versturen…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "{n} van {total} bericht verstuurd"
+msgstr[1] "{n} van de {total} berichten verstuurd"
+
 msgid "Remove Account?"
 msgstr "Account verwijderen?"
 
@@ -4513,6 +4529,8 @@ msgstr "Kon niet vertalen: {why}"
 msgid "Calendar files"
 msgstr "Kalender"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importeren in"

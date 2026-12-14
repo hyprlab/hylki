@@ -1828,6 +1828,22 @@ msgstr "Δεν υπάρχει φάκελος Εισερχομένων για α�
 msgid "No {v1} folder available for some messages"
 msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1} για ορισμένα μηνύματα"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Αναζήτηση στον διακομιστή…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Αποστολή {n} μηνύματος…"
+msgstr[1] "Αποστολή {n} μηνυμάτων…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Εισαγωγή {done} από {total} μηνύματα…"
+msgstr[1] "Εισαγωγή {done} από {total} μηνύματα…"
+
 msgid "Remove Account?"
 msgstr "Αφαίρεση λογαριασμού;"
 
@@ -4564,6 +4580,8 @@ msgstr "Δεν ήταν δυνατή η μετάφραση: {why}"
 msgid "Calendar files"
 msgstr "Ημερολόγιο"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Εισαγωγή υπογραφής"

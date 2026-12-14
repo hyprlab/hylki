@@ -1758,6 +1758,22 @@ msgstr "Kein Posteingangsordner für dieses Konto verfügbar"
 msgid "No {v1} folder available for some messages"
 msgstr "Für einige Nachrichten ist kein Ordner für {v1} verfügbar"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Server wird durchsucht…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Sende {n} Nachricht…"
+msgstr[1] "Sende {n} Nachrichten…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "{n} von {total} E-Mail gesendet"
+msgstr[1] "{n} von {total} E-Mails gesendet"
+
 msgid "Remove Account?"
 msgstr "Konto entfernen?"
 
@@ -4436,6 +4452,8 @@ msgstr "Abonnieren fehlgeschlagen: {e}"
 msgid "Calendar files"
 msgstr "Kalenderdateien"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "Termine importieren"
 

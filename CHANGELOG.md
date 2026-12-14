@@ -91,6 +91,13 @@
   did the same. The panel now floats as soon as it does not fit, and its
   edge stops where the window has no more room.
 
+- **Fix: Save as File on a long conversation gave no sign it was working**
+  (#398, reported by 3v1n0). The save dialog opens only once every message
+  is fetched from its server, which for a long conversation takes several
+  seconds. A save still fetching after half a second now shows a toast that
+  counts the messages as they come, with Cancel, and goes when the dialog
+  opens.
+
 - **Fix: opening an invitation's .ics attachment could fail with "os error
   2"** (#804, reported by andreamoro). A calendar file opened from a message
   went to the desktop's calendar application, and when that was Hylki it

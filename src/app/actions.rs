@@ -376,7 +376,7 @@ impl AppModel {
             RowAction::MoveToInbox => self.move_to(m, FolderKind::Inbox),
             RowAction::Delete => self.delete_messages(vec![m], &sender),
             RowAction::ViewSource => self.request_source(&m),
-            RowAction::SaveAsFile => self.save_as_file(&m, conversation),
+            RowAction::SaveAsFile => self.save_as_file(&m, conversation, &sender),
             RowAction::AddContact => {
                 self.show_add_contact_dialog(&m.from_name, &m.from_addr, &sender);
             }

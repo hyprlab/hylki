@@ -1767,6 +1767,22 @@ msgstr "Bu hesap için kullanılabilir Gelen Kutusu klasörü yok"
 msgid "No {v1} folder available for some messages"
 msgstr "Bazı iletiler için kullanılabilir {v1} klasörü yok"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Sunucuda aranıyor…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "{n} ileti gönderiliyor…"
+msgstr[1] "{n} ileti gönderiliyor…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "{total} iletiden {n} tanesi gönderildi"
+msgstr[1] "{total} iletiden {n} tanesi gönderildi"
+
 msgid "Remove Account?"
 msgstr "Hesap Kaldırılsın mı?"
 
@@ -4510,6 +4526,8 @@ msgstr "Çeviri yapılamadı: {why}"
 msgid "Calendar files"
 msgstr "Takvim"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Şuraya içe aktar"

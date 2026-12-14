@@ -1754,6 +1754,22 @@ msgstr "No hay ninguna Bandeja de entrada disponible para esta cuenta"
 msgid "No {v1} folder available for some messages"
 msgstr "No hay ninguna carpeta {v1} disponible para algunos mensajes"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Buscando en el servidor…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Enviando {n} mensaje…"
+msgstr[1] "Enviando {n} mensajes…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Se ha enviado {n} de {total} mensaje"
+msgstr[1] "Se han enviado {n} de {total} mensajes"
+
 msgid "Remove Account?"
 msgstr "¿Eliminar cuenta?"
 
@@ -4406,6 +4422,8 @@ msgstr "No se pudo suscribir: {e}"
 msgid "Calendar files"
 msgstr "Archivos de calendario"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "Importar eventos"
 

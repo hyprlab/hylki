@@ -1827,6 +1827,22 @@ msgstr "No hi ha cap bústia d'entrada disponible per a aquest compte"
 msgid "No {v1} folder available for some messages"
 msgstr "No hi ha cap carpeta {v1} disponible per a alguns missatges"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "S'està cercant…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "S'està enviant el missatge…"
+msgstr[1] "S'està enviant el missatge…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Carpeta {done} de {total}"
+msgstr[1] "Carpeta {done} de {total}"
+
 msgid "Remove Account?"
 msgstr "Vols eliminar el compte?"
 
@@ -4592,6 +4608,8 @@ msgstr "No s'ha pogut traduir: {why}"
 msgid "Calendar files"
 msgstr "Afegeix al calendari"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importa una signatura"

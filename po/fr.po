@@ -1756,6 +1756,22 @@ msgstr "Aucun dossier de réception disponible pour ce compte"
 msgid "No {v1} folder available for some messages"
 msgstr "Aucun dossier {v1} disponible pour certains messages"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Recherche sur le serveur…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Envoi de {n} message…"
+msgstr[1] "Envoi de {n} messages…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "{n} message envoyé sur {total}"
+msgstr[1] "{n} messages envoyés sur {total}"
+
 msgid "Remove Account?"
 msgstr "Supprimer le compte ?"
 
@@ -4423,6 +4439,8 @@ msgstr "Impossible de s’abonner : {e}"
 msgid "Calendar files"
 msgstr "Fichiers d’agenda"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "Importer des événements"
 

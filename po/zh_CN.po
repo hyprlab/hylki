@@ -1635,6 +1635,20 @@ msgstr "此账户没有可用的收件箱文件夹"
 msgid "No {v1} folder available for some messages"
 msgstr "部分邮件没有可用的 {v1} 文件夹"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "正在搜索服务器…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "正在发送 {n} 封邮件…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "已发送 {n}/{total} 封邮件"
+
 msgid "Remove Account?"
 msgstr "移除账户？"
 
@@ -4117,6 +4131,8 @@ msgstr "无法订阅：{e}"
 msgid "Calendar files"
 msgstr "日历文件"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "导入事件"
 

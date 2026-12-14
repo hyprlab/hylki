@@ -1919,6 +1919,24 @@ msgstr "To konto nie ma skrzynki odbiorczej"
 msgid "No {v1} folder available for some messages"
 msgstr "Brak katalogu {v1} dla części wiadomości"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Wyszukiwanie…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Indeksowanie wiadomości ({n})…"
+msgstr[1] "Indeksowanie wiadomości ({n})…"
+msgstr[2] "Indeksowanie wiadomości ({n})…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Katalog {done} z {total}"
+msgstr[1] "Katalog {done} z {total}"
+msgstr[2] "Katalog {done} z {total}"
+
 msgid "Remove Account?"
 msgstr "Czy usunąć konto?"
 
@@ -4756,6 +4774,8 @@ msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
 msgid "Calendar files"
 msgstr "Dodaj do kalendarza"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importuj podpis"

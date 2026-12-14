@@ -1727,6 +1727,22 @@ msgstr "Ingen indbakke er tilgængelig for denne konto"
 msgid "No {v1} folder available for some messages"
 msgstr "Ingen {v1}-mappe tilgængelig for visse meddelelser"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Søger på serveren…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Sender {n} meddelelse…"
+msgstr[1] "Sender {n} meddelelser…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Sendte {n} af {total} meddelelse"
+msgstr[1] "Sendte {n} af {total} meddelelser"
+
 msgid "Remove Account?"
 msgstr "Fjern konto?"
 
@@ -4359,6 +4375,8 @@ msgstr "Kunne ikke abonnere: {e}"
 msgid "Calendar files"
 msgstr "Kalenderfiler"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "Importér begivenheder"
 

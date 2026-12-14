@@ -1196,6 +1196,10 @@ pub(crate) enum AppMsg {
     /// Save the message or conversation open in the reader as a file
     /// (#398), from the command palette.
     SaveAsFileCurrent,
+    /// A save still fetching its messages shows its toast (#398).
+    SaveSlow(u64),
+    /// Cancel on a save's toast (#398).
+    StopSave(u64),
     /// A card's Show Plain Text or Show Formatted Text (#747).
     PlainText {
         message: Box<crate::models::Message>,

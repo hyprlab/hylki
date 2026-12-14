@@ -354,9 +354,11 @@ impl AppModel {
             | AppMsg::FileListClosed(..)
             | AppMsg::FileListCopyAll { .. }
             | AppMsg::CopyFilesTo { .. }) => self.on_message_files(msg, sender),
-            msg @ (AppMsg::SaveAsFileCurrent | AppMsg::OpenMid(..) | AppMsg::MidLocated { .. }) => {
-                self.on_uri_queue(msg, sender)
-            }
+            msg @ (AppMsg::SaveAsFileCurrent
+            | AppMsg::SaveSlow(..)
+            | AppMsg::StopSave(..)
+            | AppMsg::OpenMid(..)
+            | AppMsg::MidLocated { .. }) => self.on_uri_queue(msg, sender),
             AppMsg::PlainText { message, entry } => self.show_plain_text(*message, entry),
             AppMsg::PlainBodiesDropped => self.reload_for_prefer_plain(),
             msg @ (AppMsg::FindTags

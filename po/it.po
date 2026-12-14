@@ -1768,6 +1768,22 @@ msgstr "Nessuna cartella Posta in arrivo disponibile per questo account"
 msgid "No {v1} folder available for some messages"
 msgstr "Nessuna cartella {v1} disponibile per alcuni messaggi"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Ricerca del server…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Lettura di {n} messaggi…"
+msgstr[1] "Lettura di {n} messaggi…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Inviato {n} messaggio su {total}"
+msgstr[1] "Inviati {n} messaggi su {total}"
+
 msgid "Remove Account?"
 msgstr "Rimuovere l'account?"
 
@@ -4510,6 +4526,8 @@ msgstr "Traduzione non riuscita: {why}"
 msgid "Calendar files"
 msgstr "Calendario"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Importa in"
@@ -12634,9 +12652,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Could not move {len} messages: {e}"
 #~ msgstr "Impossibile spostare {len} messaggi: {e}"
-
-#~ msgid "Reading {n} messages…"
-#~ msgstr "Lettura di {n} messaggi…"
 
 #~ msgid "POP3 accounts don't support folders"
 #~ msgstr "Gli account POP3 non supportano le cartelle"

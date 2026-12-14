@@ -1809,6 +1809,24 @@ msgstr "Для этой учётной записи недоступна пап�
 msgid "No {v1} folder available for some messages"
 msgstr "Для некоторых сообщений нет доступной папки {v1}"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "Ищем сервер…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "Отправка {n} сообщения…"
+msgstr[1] "Отправка {n} сообщений…"
+msgstr[2] "Отправка {n} сообщений…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "Отправлено {n} из {total} сообщений"
+msgstr[1] "Отправлено {n} из {total} сообщений"
+msgstr[2] "Отправлено {n} из {total} сообщений"
+
 msgid "Remove Account?"
 msgstr "Удалить учётную запись?"
 
@@ -4572,6 +4590,8 @@ msgstr "Не удалось перевести: {why}"
 msgid "Calendar files"
 msgstr "Календарь"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 #, fuzzy
 msgid "Import Events"
 msgstr "Импортировать в"

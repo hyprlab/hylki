@@ -1687,6 +1687,20 @@ msgstr "このアカウントでは受信トレイを利用できません"
 msgid "No {v1} folder available for some messages"
 msgstr "一部のメッセージで{v1}フォルダーを利用できません"
 
+#, fuzzy
+msgid "Fetching the message to save…"
+msgstr "サーバーを検索中…"
+
+#, fuzzy
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] "{n} 件のメッセージを送信中…"
+
+#, fuzzy
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] "{total} 件中 {n} 件のメッセージを送信しました"
+
 msgid "Remove Account?"
 msgstr "アカウントを削除しますか？"
 
@@ -4278,6 +4292,8 @@ msgstr "購読できませんでした（{e}）"
 msgid "Calendar files"
 msgstr "カレンダーファイル"
 
+#. The file's name says which one is being imported: a file opened
+#. from Files or a browser arrives with no chooser before it.
 msgid "Import Events"
 msgstr "予定をインポート"
 

@@ -298,7 +298,9 @@ impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_uri_queue(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
-            AppMsg::SaveAsFileCurrent => self.save_open_as_file(),
+            AppMsg::SaveAsFileCurrent => self.save_open_as_file(&sender),
+            AppMsg::SaveSlow(save) => self.save_slow(save),
+            AppMsg::StopSave(save) => self.stop_save(save),
 
             AppMsg::OpenMid(uri) => self.open_mid(uri, sender),
 
