@@ -239,6 +239,9 @@ impl Sidebar {
         self.rail_badges.clear();
         self.rail_unified_badge = None;
         self.rail_outbox_badge = None;
+        self.rail_list_rows.clear();
+        self.rail_list_badges.clear();
+        self.rail_list_heading_badges.clear();
         self.place_strip(widgets, sender);
         let on = self.account_rail && !self.sections.is_empty();
         rail.set_visible(on);
@@ -295,15 +298,18 @@ impl Sidebar {
             badge.set_visible(self.unified_unread > 0);
             self.rail_unified_badge = Some(badge);
             let row = rail_row(&overlay, &i18n("Unified"));
+            self.hold_for_rail_list(&row, RailScope::Unified, sender);
             list.append(&row);
             self.rail_rows.push((RailScope::Unified, row));
+            self.build_rail_list(&list, RailScope::Unified, sender);
         }
-        let shown: &[SectionData] = if self.show_accounts {
-            &self.sections
+        // A copy: the lists under the circles are built from `self`.
+        let shown: Vec<SectionData> = if self.show_accounts {
+            self.sections.clone()
         } else {
-            &[]
+            Vec::new()
         };
-        for section in shown {
+        for section in &shown {
             let id = section.account.id;
             let name = account_display_name(section);
             let circle = account_circle(section, &name, RAIL_CIRCLE);
@@ -316,10 +322,14 @@ impl Sidebar {
                 format!("{name}\n{}", section.account.email)
             };
             let row = rail_row(&overlay, &tip);
-            // The account's menu, as its header has in the classic layout.
-            super::account_section::attach_account_menu(&row, section, true, true, sender);
+            // The account's menu, as its header has in the classic layout;
+            // a touch held opens the account's list instead when it has one.
+            let hold_menu = !self.rail_hold_opens_list();
+            super::account_section::attach_account_menu(&row, section, hold_menu, true, sender);
+            self.hold_for_rail_list(&row, RailScope::Account(id), sender);
             list.append(&row);
             self.rail_rows.push((RailScope::Account(id), row));
+            self.build_rail_list(&list, RailScope::Account(id), sender);
         }
         // A rule between the unified views and the accounts, drawn like the
         // one over the foot.
@@ -337,12 +347,23 @@ impl Sidebar {
             });
         }
         let rows = self.rail_rows.clone();
+        let items: Vec<_> = self
+            .rail_list_rows
+            .iter()
+            .map(|(item, row)| (item.clone(), row.downgrade()))
+            .collect();
         let s = sender.input_sender().clone();
         list.connect_row_activated(move |_, row| {
             if let Some((scope, _)) = rows.iter().find(|(_, r)| r == row) {
                 let _ = s.send(SidebarInput::RailPick(*scope));
+            } else if let Some((item, _)) = items
+                .iter()
+                .find(|(_, r)| r.upgrade().as_ref() == Some(row))
+            {
+                let _ = s.send(item.input());
             }
         });
+        self.mark_rail_lists();
         // Contacts, the calendar or the gallery open, the sidebar lists
         // none of them.
         if let Some((_, row)) = self.rail_rows.iter().find(|(s, _)| {
@@ -440,6 +461,7 @@ impl Sidebar {
 
     /// Keep the strip's counts current between rebuilds.
     pub(super) fn update_rail_badges(&self, folders: &HashMap<(u32, u32), u32>, unified: u32) {
+        self.update_rail_list_badges(folders);
         if let Some(badge) = &self.rail_unified_badge {
             badge.set_text(&unified.to_string());
             badge.set_visible(unified > 0);

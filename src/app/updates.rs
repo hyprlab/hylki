@@ -70,6 +70,8 @@ pub(crate) enum UpdateMsg {
     Installed,
     Failed(String),
     Restart,
+    /// The version of what the Flatpak's portal found, looked up after.
+    Version(Version),
 }
 
 fn send(sender: &ComponentSender<AppModel>, msg: UpdateMsg) {
@@ -236,6 +238,7 @@ impl AppModel {
                 }
             }
             UpdateMsg::Restart => self.restart_into_update(),
+            UpdateMsg::Version(version) => self.fill_in_version(version, &sender),
         }
         self.rebuild_help_menu();
         self.sidebars_emit(SidebarInput::SetUpdate(self.update_indicator()));
@@ -265,23 +268,66 @@ impl AppModel {
         });
     }
 
+    /// The portal knows commits, not versions: the channel says which
+    /// version it found.
+    fn look_up_version(&self, sender: &ComponentSender<Self>) {
+        let s = sender.clone();
+        std::thread::spawn(move || {
+            if let Some(version) = crate::desktop::updates::newer_on_channel() {
+                send(&s, UpdateMsg::Version(version));
+            }
+        });
+    }
+
+    /// The looked-up version, where the update has none yet; an open dialog
+    /// is shown again to say it.
+    fn fill_in_version(&mut self, version: Version, sender: &ComponentSender<Self>) {
+        let slot = match &mut self.updates.state {
+            State::Available(found) => &mut found.version,
+            State::Ready(v) => v,
+            _ => return,
+        };
+        if slot.is_some() {
+            return;
+        }
+        *slot = Some(version);
+        // A dialog the person closed stays closed.
+        if self.updates.dialog.as_ref().is_some_and(gtk::prelude::WidgetExt::is_visible) {
+            self.show_update_dialog(sender);
+        }
+    }
+
     fn on_flatpak_event(&mut self, event: flatpak::Event, sender: &ComponentSender<Self>) {
         match event {
             flatpak::Event::Available => {
                 if matches!(self.updates.state, State::Idle | State::Checking) {
                     self.updates.state =
                         State::Available(Found { version: None, bundle: None });
+                    self.look_up_version(sender);
                 }
             }
-            flatpak::Event::Installed => {
+            flatpak::Event::Installed { newest } => {
+                if matches!(self.updates.state, State::Ready(_)) {
+                    return;
+                }
                 // After Update, the restart is the next step; after
                 // Software updated it in the background, only news.
                 let asked = matches!(self.updates.state, State::Installing(..));
-                if self.updates.state != State::Ready(None) {
-                    self.updates.state = State::Ready(None);
-                    if asked {
-                        self.show_update_dialog(sender);
+                let version = match &self.updates.state {
+                    State::Available(found) | State::Installing(found, _) if newest => {
+                        found.version.clone()
                     }
+                    _ => None,
+                };
+                let unknown = version.is_none();
+                self.updates.state = State::Ready(version);
+                if asked {
+                    self.show_update_dialog(sender);
+                }
+                // An older build than the remote's has a version the
+                // channel no longer says.
+                if unknown && newest {
+                    self.look_up_version(sender);
                 }
             }
             flatpak::Event::Progress(share) => {

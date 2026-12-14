@@ -22,6 +22,9 @@ pub(crate) fn sign_detached(
         None,
     );
     if out.stdout.is_empty() {
+        if let Some(b) = super::agent_blocked(gpg) {
+            return Err(b.one_line());
+        }
         return Err(out
             .detail
             .unwrap_or_else(|| i18n("gpg did not sign the message.")));
@@ -100,6 +103,9 @@ pub(crate) fn encrypt(
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let out = run(gpg, &args, data, None);
     if out.stdout.is_empty() {
+        if let Some(b) = super::agent_blocked(gpg) {
+            return Err(b.one_line());
+        }
         return Err(out
             .detail
             .unwrap_or_else(|| i18n("gpg did not encrypt the message.")));

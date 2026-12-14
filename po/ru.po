@@ -2209,18 +2209,21 @@ msgstr "Вы отписались от «{name}»."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Страница отписки этого списка рассылки открыта в вашем браузере."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Предварительный просмотр недоступен"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "Предварительный просмотр недоступен"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2233,14 +2236,27 @@ msgid "Update"
 msgstr "Обновить"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "Ключи OpenPGP"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "Перезапуск Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Ключи OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Перезапустить сейчас"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Перезапустить сейчас"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2248,10 +2264,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Отправить создаваемое сообщение"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Перезапустить сейчас"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
@@ -2507,6 +2519,18 @@ msgstr "Файл пуст."
 
 msgid "The file has no rows below its first."
 msgstr "В файле нет строк ниже первой."
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -4402,6 +4426,17 @@ msgid "Repeats"
 msgstr "Повторяется"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Кэш почты не преобразован"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Отметить как прочитанное"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Ищем адресные книги…"
 
@@ -4668,6 +4703,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 #, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Не удаётся разблокировать кэш почты"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Сообщение в этом обсуждении будет удалено. Это предупреждение можно "
+"отключить в разделе «Параметры»."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Настройки"
+
+#, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Не удалось создать папку: {e}"
 
@@ -4906,6 +4957,33 @@ msgstr "Обновить"
 msgid "Delete Calendar…"
 msgstr "Удалить папку…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "С {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Дата: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Сегодня"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "завтра"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Срок исполнения"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Новая задача"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4974,6 +5052,27 @@ msgid_plural "{n} minutes"
 msgstr[0] "{n} минут назад"
 msgstr[1] "{n} минут назад"
 msgstr[2] "{n} минут назад"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Новая задача"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Календарь"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Показать цитируемый текст"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8668,6 +8767,13 @@ msgstr "Показать сообщение"
 msgid "Refresh button position"
 msgstr "Позиция редактора ответа"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Показывать логотипы отправителей"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Открывать при запуске"
 
@@ -8773,6 +8879,12 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Элементы ниже изначально свёрнуты на боковой панели. Нажмите и удерживайте "
 "элемент, чтобы открыть его."
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -9017,6 +9129,10 @@ msgid "Task completed"
 msgstr "Список задач"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Список задач"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Список задач"
 
@@ -9035,27 +9151,12 @@ msgstr[0] "Календарь"
 msgstr[1] "Календарь"
 msgstr[2] "Календарь"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Эта папка"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Срок исполнения"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Кэш почты не преобразован"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Отметить как прочитанное"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9083,17 +9184,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Новая задача"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Сегодня"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "завтра"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -10323,6 +10413,13 @@ msgstr ""
 "Служба Evolution Data Server, хранящая каталоги, недоступна в этой системе."
 
 #, fuzzy
+msgid "Kept on this computer"
+msgstr "Папки на этом компьютере"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+#, fuzzy
 msgid "Add Account"
 msgstr "Добавить учётную запись"
 
@@ -11043,6 +11140,14 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Служба Evolution Data Server, хранящая каталоги, недоступна в этой "
+#~ "системе."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

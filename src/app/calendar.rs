@@ -223,9 +223,14 @@ impl AppModel {
             }
             CalendarOutput::Open => self.show_calendar_view(),
             CalendarOutput::ToggleTasks => sender.input(AppMsg::ToggleTaskPanel),
+            CalendarOutput::Task(act) => self.on_calendar_task(act),
             CalendarOutput::AddAccount => {
                 sender.input(AppMsg::OpenSettings);
                 sender.input(AppMsg::AddCalendarAccount);
+            }
+            CalendarOutput::LeaveOut => {
+                sender.input(AppMsg::OpenSettings);
+                sender.input(AppMsg::ShowLocalCalendars);
             }
         }
     }

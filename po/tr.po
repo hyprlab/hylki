@@ -2147,18 +2147,21 @@ msgstr "{name} aboneliğinden çıkıldı."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Listenin abonelikten çıkma sayfası tarayıcınızda açık."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Önizleme kullanılamıyor"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "Önizleme kullanılamıyor"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2171,14 +2174,27 @@ msgid "Update"
 msgstr "Güncelle"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP anahtarları"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "Hylki Yeniden Başlatılıyor"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP anahtarları"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Şimdi Yeniden Başlat"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Şimdi Yeniden Başlat"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2186,10 +2202,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Yazdığın iletiyi gönder"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Şimdi Yeniden Başlat"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
@@ -2454,6 +2466,18 @@ msgstr "Dosya boş."
 
 msgid "The file has no rows below its first."
 msgstr "Dosyada ilk satırın altında başka satır yok."
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -4342,6 +4366,17 @@ msgid "Repeats"
 msgstr "Tekrarlanma"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Posta Önbelleği Dönüştürülemedi"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Okundu Olarak İşaretle"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Kişi defterleri aranıyor…"
 
@@ -4606,6 +4641,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
 #, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Posta Önbelleğinin Kilidi Açılamıyor"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Bu ileti dizisindeki ileti silinecek. Bu uyarıyı Ayarlar bölümünden "
+"kapatabilirsiniz."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Ayarlar"
+
+#, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Klasör oluşturulamadı: {e}"
 
@@ -4831,6 +4882,33 @@ msgstr "Yenile"
 msgid "Delete Calendar…"
 msgstr "Klasörü Sil…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "{date} tarihinden itibaren"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Tarih: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Bugün"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "yarın"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Son Tarih"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Yeni Görev"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4897,6 +4975,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} dakika önce"
 msgstr[1] "{n} dakika önce"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Yeni Görev"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Takvim"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Alıntılanan metni göster"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8541,6 +8640,13 @@ msgstr "İletiyi Göster"
 msgid "Refresh button position"
 msgstr "Yanıt düzenleyici konumu"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Gönderen logolarını göster"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Başlangıçta aç"
 
@@ -8641,6 +8747,12 @@ msgstr "Genişletilmiş öğeleri yukarı katla"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "Aşağıdaki öğeler şeritte katlanmış başlar. Açmak için uzun basın."
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -8883,6 +8995,10 @@ msgid "Task completed"
 msgstr "Görev listesi"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Görev listesi"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Görev listesi"
 
@@ -8900,27 +9016,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Takvim"
 msgstr[1] "Takvim"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Bu Klasör"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Son Tarih"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Posta Önbelleği Dönüştürülemedi"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Okundu Olarak İşaretle"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8948,17 +9049,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Yeni Görev"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Bugün"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "yarın"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -10160,6 +10250,13 @@ msgid "Set up in Evolution"
 msgstr "Hylki'de Yapılandır"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Bu bilgisayardaki klasörler"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

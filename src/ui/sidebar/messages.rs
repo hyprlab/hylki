@@ -37,6 +37,8 @@ pub(crate) enum SidebarInput {
         compose_button: bool,
         /// Refresh in the account rail's strip, above Settings (#780).
         refresh_bottom: bool,
+        /// A long press on a strip item lists its folders under it.
+        rail_hold_lists: bool,
         rail_fold: crate::config::RailFold,
         unified_unread: u32,
         /// Filter-rule folders to list inside All Inboxes (already
@@ -91,6 +93,13 @@ pub(crate) enum SidebarInput {
     CalendarRowSelected,
     /// An item of the account rail was clicked.
     RailPick(RailScope),
+    /// An item of the collapsed account rail was held: open or fold the
+    /// list under it (see `rail_lists`).
+    ToggleRailList(RailScope),
+    /// A folder or an inbox in such a list was picked.
+    RailListPick(Sel),
+    /// An account's Folders row in such a list was picked.
+    ToggleRailCustom(u32),
     /// The Contacts row over the address books was clicked: every contact.
     ContactsRowClicked,
     /// The footer's (or the account rail's) Contacts button was clicked.

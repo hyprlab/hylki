@@ -64,6 +64,12 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetRailHoldLists(on) => {
+                if pref!(self.rail_hold_lists = on) {
+                    self.rebuild_sidebar();
+                }
+            }
+
             PrefOutput::SetRailFold(fold) => {
                 if pref!(self.rail_fold = fold) {
                     // The sidebar folds (or reopens) the sections concerned

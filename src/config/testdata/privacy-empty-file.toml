@@ -98,6 +98,7 @@ message_totals = false
 trash_junk_unread = false
 compose_button = true
 refresh_bottom = false
+rail_hold_lists = false
 app_theme = "system"
 text_scale = 100
 theme = ""

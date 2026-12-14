@@ -2212,18 +2212,21 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 "Η σελίδα διαγραφής από τη λίστα είναι ανοιχτή στο πρόγραμμα περιήγησής σας."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2236,14 +2239,27 @@ msgid "Update"
 msgstr "Ενημέρωση"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "Κλειδιά OpenPGP"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "Επανεκκίνηση Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Κλειδιά OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Επανεκκίνηση τώρα"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Επανεκκίνηση τώρα"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2251,10 +2267,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Αποστολή του μηνύματος που συντάσσετε"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Επανεκκίνηση τώρα"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
@@ -2509,6 +2521,18 @@ msgstr "Το αρχείο είναι κενό."
 
 msgid "The file has no rows below its first."
 msgstr "Το αρχείο δεν περιέχει γραμμές μετά την πρώτη."
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -4396,6 +4420,17 @@ msgid "Repeats"
 msgstr "Επαναλαμβάνεται"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Έχει επισημανθεί ως μη αξιόπιστο"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Σήμανση ως αναγνωσμένο"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Αναζήτηση καταλόγων διευθύνσεων…"
 
@@ -4659,6 +4694,18 @@ msgstr "Διαγραφή του «{name}»;"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Ρυθμίσεις"
+
 #, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "Δεν ήταν δυνατή η δημιουργία φακέλου: {e}"
@@ -4885,6 +4932,32 @@ msgstr "Ανανέωση"
 msgid "Delete Calendar…"
 msgstr "Διαγραφή φακέλου…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Από {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Ημερομηνία: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Σήμερα"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Ημερομηνία λήξης"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Νέα εργασία"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4951,6 +5024,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "πριν από {n} λεπτά"
 msgstr[1] "πριν από {n} λεπτά"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Νέα εργασία"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Ημερολόγιο"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Εμφάνιση παρατιθέμενου κειμένου"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8680,6 +8774,13 @@ msgstr "Εμφάνιση στο μήνυμα"
 msgid "Refresh button position"
 msgstr "Θέση επεξεργαστή απάντησης"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Εμφάνιση λογοτύπων αποστολέων"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Άνοιγμα κατά την εκκίνηση"
 
@@ -8783,6 +8884,12 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Τα παρακάτω στοιχεία ξεκινούν συμπτυγμένα στη λωρίδα. Πατήστε παρατεταμένα "
 "για να ανοίξετε ένα."
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -9028,6 +9135,10 @@ msgid "Task completed"
 msgstr "Λίστα εργασιών"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Λίστα εργασιών"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Λίστα εργασιών"
 
@@ -9045,27 +9156,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Ημερολόγιο"
 msgstr[1] "Ημερολόγιο"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Αυτός ο φάκελος"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Ημερομηνία λήξης"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Έχει επισημανθεί ως μη αξιόπιστο"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Σήμανση ως αναγνωσμένο"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9093,16 +9189,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Νέα εργασία"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Σήμερα"
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -10353,6 +10439,13 @@ msgstr ""
 "διαθέσιμος σε αυτό το σύστημα."
 
 #, fuzzy
+msgid "Kept on this computer"
+msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+#, fuzzy
 msgid "Add Account"
 msgstr "Προσθήκη λογαριασμού"
 
@@ -11092,6 +11185,14 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Ο Evolution Data Server, ο οποίος διαχειρίζεται τους καταλόγους, δεν "
+#~ "είναι διαθέσιμος σε αυτό το σύστημα."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

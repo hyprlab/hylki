@@ -293,6 +293,16 @@ button.flat.peek-sidebar-button:active {
   min-height: 34px;
   opacity: 1;
 }
+/* The folders a long press lists under an item of the collapsed strip
+   (Settings → Sidebar → Show folders on long press in rail): icon
+   rows, as in the icon rail, and a shorter marker for the one on screen. */
+.account-rail-list > row.account-rail-row.rail-list-row {
+  padding: 4px 0;
+}
+.account-rail-list > row.rail-sub-picked .rail-edge-marker {
+  min-height: 20px;
+  opacity: 1;
+}
 .account-rail .account-circle {
   min-width: 34px;
   min-height: 34px;

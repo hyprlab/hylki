@@ -425,6 +425,7 @@ impl Month {
         let font = EVENT_FONT.bold().strike(standing.struck());
         let (_, th) = paint::measure(area, "Ag", font);
         let ty = y + (h - th) / 2.0;
+        let task = ctx.task(occ);
         if it.bar {
             paint::event_box(cr, &colors, x, y, w, h, standing.hatched(), false);
             let mut text = title;
@@ -434,7 +435,13 @@ impl Month {
             if !occ.all_day {
                 text = format!("{} {text}", crate::datefmt::time(occ.start));
             }
-            paint::text(cr, area, &text, x + 6.0, ty, Some(w - 10.0), font, colors.text);
+            let mut lead = 6.0;
+            if let Some(t) = task {
+                let color = super::grid_draw::check_color(t, &colors, selected);
+                paint::check(cr, x + 4.0 + paint::CHECK_R, y + h / 2.0, paint::CHECK_R, color, t.done);
+                lead = super::ctx::CHECK_ROOM;
+            }
+            paint::text(cr, area, &text, x + lead, ty, Some(w - lead - 4.0), font, colors.text);
             return;
         }
         if selected {
@@ -443,7 +450,14 @@ impl Month {
             let _ = cr.fill();
         }
         let dot_color = if selected { colors.text } else { base.with_alpha(if past || faded { 0.5 } else { 1.0 }) };
-        paint::dot(cr, x + 7.0, y + h / 2.0, 3.5, dot_color);
+        match task {
+            Some(t) => {
+                let color = super::grid_draw::check_color(t, &colors, selected);
+                let color = if selected || t.late { color } else { dot_color.with_alpha(colors.edge.a) };
+                paint::check(cr, x + 7.0, y + h / 2.0, paint::CHECK_R - 1.0, color, t.done);
+            }
+            None => paint::dot(cr, x + 7.0, y + h / 2.0, 3.5, dot_color),
+        }
         let time = crate::datefmt::time(occ.start);
         let tfont = Font::new(0.75).tabular();
         let (tw, _) = paint::measure(area, &time, tfont);
@@ -652,13 +666,19 @@ impl MonthGrid {
                 Some(Drag::Pending { .. }) if this.double.replace(false) => {}
                 Some(Drag::Pending { x, y, on }) => match on {
                     Some(item) => {
-                        let (key, anchor) = {
+                        let (key, anchor, tick) = {
                             let m = this.model.borrow();
                             let (w, h) = (f64::from(this.body.width()), f64::from(this.body.height()));
                             let (ix, iy, iw, ih) = m.item_rect(&m.items[item], w, h);
-                            (m.occs[m.items[item].occ].key.clone(), Anchor::new(&this.body, ix, iy, iw, ih))
+                            let occ = &m.occs[m.items[item].occ];
+                            let tick = m.ctx.borrow().on_check(occ, x - ix);
+                            (occ.key.clone(), Anchor::new(&this.body, ix, iy, iw, ih), tick)
                         };
-                        this.emit(Act::Select(Some(key), Some(anchor)));
+                        if tick {
+                            this.emit(Act::Tick(key));
+                        } else {
+                            this.emit(Act::Select(Some(key), Some(anchor)));
+                        }
                     }
                     None => {
                         let (day, _, special) = this.hit(x, y);
@@ -819,6 +839,7 @@ mod tests {
             work: (8, 18),
             dim_past: false,
             me: Vec::new(),
+            tasks: Default::default(),
             act: Rc::new(|_| {}),
         })));
         for width in [700, 360] {

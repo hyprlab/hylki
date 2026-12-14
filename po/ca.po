@@ -2213,18 +2213,21 @@ msgstr "T'has donat de baixa de {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pàgina de baixa de la llista s'ha obert al navegador."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "No hi ha cap carpeta {v1} disponible"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "No hi ha cap carpeta {v1} disponible"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2237,14 +2240,27 @@ msgid "Update"
 msgstr "Actualitza"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "Claus OpenPGP"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "S'està reiniciant l'Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Claus OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Reinicia ara"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Reinicia ara"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2252,10 +2268,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Envia el missatge que estàs escrivint"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Reinicia ara"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
@@ -2521,6 +2533,18 @@ msgstr "El fitxer no és un fitxer de text"
 #, fuzzy
 msgid "The file has no rows below its first."
 msgstr "El fitxer no és un fitxer de text"
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -4423,6 +4447,17 @@ msgid "Repeats"
 msgstr "Es repeteix"
 
 #, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Marcada com a no confiable"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Marca com a llegit"
+
+msgid "Overdue"
+msgstr ""
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "S'estan cercant llibretes d'adreces…"
 
@@ -4687,6 +4722,18 @@ msgstr "Vols suprimir «{name}»?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Paràmetres"
+
 #, fuzzy
 msgid "Could not read the file: {e}"
 msgstr "No s'ha pogut crear la carpeta: {e}"
@@ -4914,6 +4961,32 @@ msgstr "Actualitza"
 msgid "Delete Calendar…"
 msgstr "Suprimeix la carpeta…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "caduca el {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "caduca el {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Avui"
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Data de venciment"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "No hi ha etiquetes noves"
+
 msgid "Go to today (T)"
 msgstr ""
 
@@ -4980,6 +5053,27 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "fa {n} minuts"
 msgstr[1] "fa {n} minuts"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "No hi ha etiquetes noves"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Afegeix al calendari"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Mostra el text citat"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8693,6 +8787,13 @@ msgstr "Mostra al missatge"
 msgid "Refresh button position"
 msgstr "Posició de l'editor de respostes"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Mostra els logotips dels remitents"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Obre en iniciar"
 
@@ -8795,6 +8896,12 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Els elements de sota comencen replegats a la barra. Mantén premut per obrir-"
 "ne un."
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -9039,6 +9146,10 @@ msgid "Task completed"
 msgstr "Aquesta llista"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Aquesta llista"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Aquesta llista"
 
@@ -9056,27 +9167,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Afegeix al calendari"
 msgstr[1] "Afegeix al calendari"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Aquesta carpeta"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Data de venciment"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Marcada com a no confiable"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Marca com a llegit"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -9103,16 +9199,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "No hi ha etiquetes noves"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Avui"
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -10342,6 +10428,13 @@ msgid "Set up in Evolution"
 msgstr "Configurada a l'Hylki"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Hylki, en aquest ordinador"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 #, fuzzy

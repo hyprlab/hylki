@@ -335,6 +335,7 @@ impl AppModel {
             | AppMsg::DraftSaved { .. }) => self.on_drafts(msg, sender),
             msg @ (AppMsg::ShowSettingsPage(..)
             | AppMsg::AddCalendarAccount
+            | AppMsg::ShowLocalCalendars
             | AppMsg::OpenSettings
             | AppMsg::SettingsPageShown(..)
             | AppMsg::OpenPreferences
@@ -484,6 +485,7 @@ impl AppModel {
             | PrefOutput::SetComposeButton(..)
             | PrefOutput::SetRailDots(..)
             | PrefOutput::SetRefreshBottom(..)
+            | PrefOutput::SetRailHoldLists(..)
             | PrefOutput::SetRailFold(..)
             | PrefOutput::SetShowUnified(..)
             | PrefOutput::SetUnifiedEnabled(..)

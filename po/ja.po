@@ -2021,8 +2021,14 @@ msgstr "「{name}」の購読を解除しました。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "ブラウザーでメーリングリストの購読解除ページを開きました。"
 
-msgid "Hylki {new} is available. You have {old}."
-msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"
+msgid "Hylki {version} Is Available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr "アップデートがあります"
 
 msgid "A newer version of Hylki is available."
 msgstr "Hylkiの新しいバージョンが利用できます。"
@@ -2031,9 +2037,6 @@ msgid "Install it with Software, or in a terminal:"
 msgstr ""
 "「ソフトウェア」からインストールするか、端末で次のコマンドを実行してくださ"
 "い。"
-
-msgid "Update Available"
-msgstr "アップデートがあります"
 
 msgid "Skip This Version"
 msgstr "このバージョンをスキップ"
@@ -2044,24 +2047,32 @@ msgstr "コマンドをコピー"
 msgid "Update"
 msgstr "更新"
 
+#, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP v{version}"
+
 msgid "Updating Hylki"
 msgstr "Hylkiを更新中"
 
 msgid "Hide"
 msgstr "非表示"
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
-"Hylki {new} をインストールしました。再起動すると新しいバージョンを使えます。"
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "再起動して更新"
+
+msgid "Restart to Update"
+msgstr "再起動して更新"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr "Hylkiの新しいバージョンをインストールしました。再起動すると使えます。"
 
 msgid "Close the messages you are writing first."
 msgstr "先に作成中のメッセージを閉じてください。"
-
-msgid "Restart to Update"
-msgstr "再起動して更新"
 
 msgid "Hylki Is Up to Date"
 msgstr "Hylkiは最新です"
@@ -2314,6 +2325,18 @@ msgstr "ファイルは空です。"
 
 msgid "The file has no rows below its first."
 msgstr "ファイルに先頭行しかありません。"
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr "証明"
@@ -4145,6 +4168,15 @@ msgstr "明日"
 msgid "Repeats"
 msgstr "繰り返しあり"
 
+msgid "Mark as Not Completed"
+msgstr "未完了に戻す"
+
+msgid "Mark as Completed"
+msgstr "完了にする"
+
+msgid "Overdue"
+msgstr "期限切れ"
+
 msgid "Loading the calendar list"
 msgstr "カレンダーの一覧を読み込み中"
 
@@ -4373,6 +4405,22 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 "カレンダーと、それに含まれるすべての予定をこのコンピューターから削除します。"
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "メールキャッシュのロックを解除できません"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"このスレッド内の {n} 件のメッセージをすべて削除します。この確認は「設定」でオ"
+"フにできます。"
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "設定"
+
 msgid "Could not read the file: {e}"
 msgstr "ファイルを読み取れませんでした（{e}）"
 
@@ -4548,6 +4596,30 @@ msgstr "更新"
 msgid "Delete Calendar…"
 msgstr "カレンダーを削除…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "{date}以降"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "日付: {date}"
+
+msgid "Due Today"
+msgstr "期限を今日に設定"
+
+msgid "Due Tomorrow"
+msgstr "期限を明日に設定"
+
+msgid "Due in a Week"
+msgstr "期限を1週間後に設定"
+
+msgid "No Due Date"
+msgstr "期限なし"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "新しいタスク"
+
 msgid "Go to today (T)"
 msgstr "今日に移動（T）"
 
@@ -4603,6 +4675,28 @@ msgstr "{n}時間"
 msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n}分"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "タスクがありません"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "このアカウントのカレンダーを表示"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "書式付きで表示"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "クラシックレイアウトでのみ使用します。"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8079,6 +8173,13 @@ msgstr "「新規メッセージ」ボタンを表示する"
 msgid "Refresh button position"
 msgstr "更新ボタンの位置"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "差出人のロゴを表示する"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "起動時に開く"
 
@@ -8174,6 +8275,14 @@ msgstr "展開中の項目を折りたたむ"
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "以下の項目はアイコンバー内で折りたたんで表示します。長押しすると開きます。"
+
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "クラシックレイアウトでのみ使用します。"
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "クラシックレイアウトでのみ使用します。"
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8407,6 +8516,10 @@ msgstr "次の期限は {date} です"
 msgid "Task completed"
 msgstr "タスクを完了しました"
 
+#, fuzzy
+msgid "Task moved"
+msgstr "タスクを完了しました"
+
 msgid "Task deleted"
 msgstr "タスクを削除しました"
 
@@ -8420,23 +8533,11 @@ msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
 msgstr[0] ""
 
-msgid "Overdue"
-msgstr "期限切れ"
-
 msgid "This Week"
 msgstr "今週"
 
-msgid "No Due Date"
-msgstr "期限なし"
-
 msgid "Completed ({n})"
 msgstr "完了済み（{n}件）"
-
-msgid "Mark as Not Completed"
-msgstr "未完了に戻す"
-
-msgid "Mark as Completed"
-msgstr "完了にする"
 
 msgid "Add to {list}"
 msgstr "{list} に追加"
@@ -8459,15 +8560,6 @@ msgstr ""
 
 msgid "No Tasks"
 msgstr "タスクがありません"
-
-msgid "Due Today"
-msgstr "期限を今日に設定"
-
-msgid "Due Tomorrow"
-msgstr "期限を明日に設定"
-
-msgid "Due in a Week"
-msgstr "期限を1週間後に設定"
 
 msgid "Delete “{task}”?"
 msgstr "「{task}」を削除しますか？"
@@ -9633,6 +9725,13 @@ msgstr ""
 "Evolution Data Server が管理しています。サインイン情報は Evolution で変更でき"
 "ます。"
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "このコンピューターに保存します。"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "アカウントを追加"
 
@@ -10310,6 +10409,22 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hylki {new} is available. You have {old}."
+#~ msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"
+
+#~ msgid "Hylki {new} is installed. Restart to use it."
+#~ msgstr ""
+#~ "Hylki {new} をインストールしました。再起動すると新しいバージョンを使えま"
+#~ "す。"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Evolution Data Server が管理しています。サインイン情報は Evolution で変更"
+#~ "できます。"
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

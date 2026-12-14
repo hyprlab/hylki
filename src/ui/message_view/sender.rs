@@ -172,6 +172,11 @@ impl MessageView {
                 notes.add_css_class("dim-label");
                 content.append(&notes);
             }
+            // The way past a read-only ~/.gnupg is a terminal command
+            // (#792): shown whole, selectable, and one click to copy.
+            if let Some(command) = &pgp.fix_command {
+                content.append(&crate::ui::carry_over::command_row(command));
+            }
             // The signing key's whole fingerprint, to compare with the one
             // its owner gives (#759).
             if let crate::models::PgpSignature::Good { key_id, .. } = &pgp.signature {

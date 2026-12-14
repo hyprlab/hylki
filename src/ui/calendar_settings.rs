@@ -4,6 +4,7 @@
 //! `calendar.toml`, which the calendar reads; the switch for the whole
 //! calendar is in `privacy.toml`.
 
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -41,6 +42,55 @@ fn combo(title: &str, labels: &[String], selected: usize) -> adw::ComboRow {
     row
 }
 
+/// Have New Events' Calendar `row` offer the calendars that take events,
+/// the chosen one picked; the call it answers reads them again. They come
+/// from EDS, which can take a moment.
+fn calendar_choice(row: &adw::ComboRow, changed: Rc<dyn Fn(CalendarPrefs)>) -> Rc<dyn Fn()> {
+    let uids: Rc<RefCell<Vec<String>>> = Rc::default();
+    let filling = Rc::new(Cell::new(false));
+    {
+        let (uids, filling) = (uids.clone(), filling.clone());
+        row.connect_selected_notify(move |r| {
+            if filling.get() {
+                return;
+            }
+            if let Some(uid) = uids.borrow().get(r.selected() as usize).cloned() {
+                let mut p = CalendarPrefs::load();
+                p.default_calendar = uid;
+                p.save();
+                changed(p);
+            }
+        });
+    }
+    row.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
+    row.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
+    let row = row.clone();
+    Rc::new(move || {
+        let (row, uids, filling) = (row.clone(), uids.clone(), filling.clone());
+        gtk::glib::spawn_future_local(async move {
+            let list = gtk::gio::spawn_blocking(|| {
+                let backend = crate::calendar::store::backend();
+                crate::calendar::store::calendars(backend, Default::default()).unwrap_or_default()
+            })
+            .await
+            .unwrap_or_default();
+            let list: Vec<_> = list
+                .into_iter()
+                .filter(|c| c.writable && !c.tasks)
+                .collect();
+            let names: Vec<String> = list.iter().map(|c| c.full_name()).collect();
+            let names: Vec<&str> = names.iter().map(String::as_str).collect();
+            let chosen = CalendarPrefs::load().default_calendar;
+            filling.set(true);
+            row.set_model(Some(&gtk::StringList::new(&names)));
+            row.set_selected(list.iter().position(|c| c.uid == chosen).unwrap_or(0) as u32);
+            filling.set(false);
+            row.set_sensitive(!list.is_empty());
+            *uids.borrow_mut() = list.into_iter().map(|c| c.uid).collect();
+        });
+    })
+}
+
 /// What Settings gets told by the page.
 pub(crate) struct Hooks {
     /// The calendar's switch changed.
@@ -53,6 +103,39 @@ pub(crate) struct Hooks {
     pub(crate) accounts_changed: Box<dyn Fn()>,
     /// The calendars hidden now, saved.
     pub(crate) hidden: Box<dyn Fn(Vec<String>)>,
+}
+
+/// Tasks in the views (#783): whether they show, and which.
+fn tasks_group(prefs: &CalendarPrefs, update: &Rc<impl Fn(&dyn Fn(&mut CalendarPrefs)) + 'static>) -> adw::PreferencesGroup {
+    let group = adw::PreferencesGroup::new();
+    group.set_title(&i18n("Tasks"));
+    let switch = |title: String, on: bool, set: fn(&mut CalendarPrefs, bool)| {
+        let row = adw::SwitchRow::new();
+        row.set_title(&title);
+        row.set_active(on);
+        let u = update.clone();
+        row.connect_active_notify(move |r| {
+            let on = r.is_active();
+            u(&|p| set(p, on));
+        });
+        group.add(&row);
+        row
+    };
+    let shown = switch(i18n("Show tasks in the calendar"), prefs.calendar_tasks, |p, on| p.calendar_tasks = on);
+    shown.set_subtitle(&i18n("Each task with a due date, on its day beside the events."));
+    let done = switch(i18n("Show completed tasks"), prefs.calendar_done_tasks, |p, on| p.calendar_done_tasks = on);
+    let late = switch(i18n("Show overdue tasks on today"), prefs.overdue_today, |p, on| p.overdue_today = on);
+    // Greyed out, a row says why, as Settings → Sidebar's do.
+    let sync = move |on: bool| {
+        let tip = (!on).then(|| i18n("Disabled when tasks are not shown in the calendar"));
+        for row in [&done, &late] {
+            row.set_sensitive(on);
+            row.set_tooltip_text(tip.as_deref());
+        }
+    };
+    sync(prefs.calendar_tasks);
+    shown.connect_active_notify(move |r| sync(r.is_active()));
+    group
 }
 
 /// The page, its accounts' handle and the calendar's switch (Settings →
@@ -77,6 +160,16 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     enabled.set_active(on);
     master.add(&enabled);
     page.add(&master);
+    // New events' calendar, filled again when the calendars change.
+    let cal_row = adw::ComboRow::new();
+    cal_row.set_title(&i18n("Calendar"));
+    cal_row.set_sensitive(false);
+    let fill_calendars = calendar_choice(&cal_row, changed.clone());
+    fill_calendars();
+    let accounts_changed: Box<dyn Fn()> = Box::new(move || {
+        accounts_changed();
+        fill_calendars();
+    });
     let (handle, [servers, suggested], root) = Accounts::new(
         &page,
         accounts::Calls {
@@ -113,6 +206,9 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     });
     look.add(&past);
     page.add(&look);
+
+    let tasks = tasks_group(&prefs, &update);
+    page.add(&tasks);
 
     let panel = adw::PreferencesGroup::new();
     panel.set_title(&i18n("Day Panel"));
@@ -265,48 +361,7 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
         u(&|p| p.default_alarm = a);
     });
     new.add(&alert);
-    // The calendars are read from EDS, which can take a moment.
-    let cal_row = adw::ComboRow::new();
-    cal_row.set_title(&i18n("Calendar"));
-    cal_row.set_sensitive(false);
     new.add(&cal_row);
-    {
-        let (row, u, chosen) = (
-            cal_row.clone(),
-            update.clone(),
-            prefs.default_calendar.clone(),
-        );
-        gtk::glib::spawn_future_local(async move {
-            let list = gtk::gio::spawn_blocking(|| {
-                let backend = crate::calendar::store::backend();
-                crate::calendar::store::calendars(backend, Default::default()).unwrap_or_default()
-            })
-            .await
-            .unwrap_or_default();
-            let list: Vec<_> = list
-                .into_iter()
-                .filter(|c| c.writable && !c.tasks)
-                .collect();
-            if list.is_empty() {
-                return;
-            }
-            let names: Vec<String> = list.iter().map(|c| c.full_name()).collect();
-            let names: Vec<&str> = names.iter().map(String::as_str).collect();
-            row.set_model(Some(&gtk::StringList::new(&names)));
-            row.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
-            row.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
-            if let Some(i) = list.iter().position(|c| c.uid == chosen) {
-                row.set_selected(i as u32);
-            }
-            row.set_sensitive(true);
-            let uids: Vec<String> = list.into_iter().map(|c| c.uid).collect();
-            row.connect_selected_notify(move |r| {
-                if let Some(uid) = uids.get(r.selected() as usize).cloned() {
-                    u(&|p| p.default_calendar = uid.clone());
-                }
-            });
-        });
-    }
     page.add(&new);
 
     let other = adw::PreferencesGroup::new();
@@ -340,7 +395,7 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     other.add(&reminders);
     page.add(&other);
     // The rest only matters with the calendar on.
-    let groups = [servers, suggested, look, panel, week, day, new, other];
+    let groups = [servers, suggested, look, tasks, panel, week, day, new, other];
     for g in &groups {
         g.set_sensitive(on);
     }

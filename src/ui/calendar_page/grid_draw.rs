@@ -332,7 +332,8 @@ impl Grid {
         _cut_end: bool,
     ) {
         let standing = ctx.standing(occ);
-        let colors = theme.event(ctx.color(occ), ctx.is_selected(occ), standing.faded() || ctx.past(occ));
+        let selected = ctx.is_selected(occ);
+        let colors = theme.event(ctx.color(occ), selected, standing.faded() || ctx.past(occ));
         paint::event_box(cr, &colors, x, y, w, h, standing.hatched(), false);
         let mut title = occ.comp.summary.clone();
         if title.is_empty() {
@@ -341,9 +342,14 @@ impl Grid {
         if cut_start {
             title = format!("‹ {title}");
         }
+        let mut lead = 6.0;
+        if let Some(t) = ctx.task(occ) {
+            paint::check(cr, x + 4.0 + paint::CHECK_R, y + h / 2.0, paint::CHECK_R, check_color(t, &colors, selected), t.done);
+            lead = super::ctx::CHECK_ROOM;
+        }
         let font = Font::new(0.8).bold().strike(standing.struck());
         let (_, th) = paint::measure(area, &title, font);
-        paint::text(cr, area, &title, x + 6.0, y + (h - th) / 2.0, Some(w - 10.0), font, colors.text);
+        paint::text(cr, area, &title, x + lead, y + (h - th) / 2.0, Some(w - lead - 4.0), font, colors.text);
     }
 
     pub(super) fn draw_body(&self, area: &gtk::DrawingArea, cr: &cairo::Context, width: f64, height: f64) {
@@ -464,8 +470,17 @@ impl Grid {
         let selected = ctx.is_selected(occ) && !faded;
         let colors = theme.event(ctx.color(occ), selected, standing.faded() || ctx.past(occ) || faded);
         let (x, y, w, h) = r;
-        paint::event_box(cr, &colors, x, y, w, h, standing.hatched(), true);
-        self.event_text(area, cr, occ, &colors, r, None, standing.struck());
+        let Some(t) = ctx.task(occ) else {
+            paint::event_box(cr, &colors, x, y, w, h, standing.hatched(), true);
+            self.event_text(area, cr, occ, &colors, r, None, standing.struck());
+            return;
+        };
+        // A task has its check where an event has its stripe.
+        paint::event_box(cr, &colors, x, y, w, h, false, false);
+        let cy = y + (h / 2.0).min(paint::CHECK_R + 4.0);
+        paint::check(cr, x + 4.0 + paint::CHECK_R, cy, paint::CHECK_R, check_color(t, &colors, selected), t.done);
+        let lead = super::ctx::CHECK_ROOM - 7.0;
+        self.event_text(area, cr, occ, &colors, (x + lead, y, w - lead, h), None, standing.struck());
     }
 
     /// An event's words: its title, then its time and place where the box
@@ -510,7 +525,8 @@ impl Grid {
             ty += paint::text(cr, area, &title, x + 7.0, ty, Some(tw), title_font.lines(lines), colors.text);
             let sub = Font::new(0.75).tabular();
             if ty + line_h * 0.8 < y + h {
-                let span = if occ.end > start && tw >= 130.0 {
+                // A task is due at a moment, whatever its box's height.
+                let span = if occ.end > start && tw >= 130.0 && !occ.comp.task {
                     format!("{time} – {}", crate::datefmt::time(end))
                 } else {
                     time
@@ -553,5 +569,14 @@ impl Grid {
             }
             _ => None,
         }
+    }
+}
+
+/// A task's check: in its text's color, or red while it is overdue.
+pub(super) fn check_color(t: &super::ctx::TaskMark, colors: &paint::EventColors, selected: bool) -> paint::Rgba {
+    if t.late && !selected {
+        NOW
+    } else {
+        colors.text
     }
 }

@@ -5,7 +5,7 @@
 use relm4::prelude::*;
 
 use crate::calendar::prefs::{CalendarPrefs, SidePanel};
-use crate::ui::calendar_page::CalendarInput;
+use crate::ui::calendar_page::{CalendarInput, TaskAct};
 use crate::ui::task_panel::{TaskInput, TaskOutput};
 
 use super::model::AppModel;
@@ -14,6 +14,10 @@ use super::msg::AppMsg;
 /// Both panels in their frame, for the window's right.
 pub(super) fn build(day: &gtk::Widget, tasks: &gtk::Widget) -> (gtk::Box, gtk::Stack) {
     let stack = gtk::Stack::new();
+    // As wide as the panel on screen: the task panel is filled while the
+    // day panel shows when the calendar shows tasks (#783), and its rows
+    // would hold the day panel to their width.
+    stack.set_hhomogeneous(false);
     stack.add_named(day, Some("day"));
     stack.add_named(tasks, Some("tasks"));
     (crate::ui::side_panel::frame(&stack), stack)
@@ -114,7 +118,27 @@ impl AppModel {
                 }
             }
             AppMsg::Tasks(TaskOutput::Error(text)) => self.notice_error(text),
+            AppMsg::Tasks(TaskOutput::Feed(feed)) => self.calendar_page.emit(CalendarInput::Tasks(feed)),
+            AppMsg::Tasks(TaskOutput::Toast { text, undo }) => {
+                self.calendar_page.emit(CalendarInput::TaskToast(text, undo));
+            }
             _ => unreachable!("not routed to on_side_panel"),
         }
+    }
+
+    /// What the calendar asks done to a task it shows: the task panel does
+    /// it, which reads and writes the tasks for both (#783).
+    pub(super) fn on_calendar_task(&self, act: TaskAct) {
+        let msg = match act {
+            TaskAct::Want(on) => TaskInput::Feed(on, self.calendar_account_names()),
+            TaskAct::Done(key, done) => TaskInput::SetDone(key, done),
+            TaskAct::Open(key) => TaskInput::Open(key),
+            TaskAct::Move(key, to) => TaskInput::MoveTo(key, to),
+            TaskAct::Due(key, day) => TaskInput::Due(key, day),
+            TaskAct::Delete(key) => TaskInput::Delete(key),
+            TaskAct::New(day) => TaskInput::NewOn(day),
+            TaskAct::Undo => TaskInput::Undo,
+        };
+        self.task_panel.emit(msg);
     }
 }

@@ -1953,18 +1953,21 @@ msgstr "已退订 {name}。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "邮件列表的退订页面已在你的浏览器中打开。"
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "无可用预览"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "无可用预览"
 
 msgid "Skip This Version"
 msgstr ""
@@ -1977,14 +1980,27 @@ msgid "Update"
 msgstr "更新"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP 密钥"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "正在重启 Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP 密钥"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "立即重启"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "立即重启"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -1992,10 +2008,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "发送正在撰写的邮件"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "立即重启"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
@@ -2245,6 +2257,18 @@ msgstr "文件为空。"
 
 msgid "The file has no rows below its first."
 msgstr "该文件除首行外没有任何数据行。"
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -3984,6 +4008,17 @@ msgstr "明天"
 msgid "Repeats"
 msgstr "重复"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "邮件缓存未转换"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "标记为已读"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "正在加载日历列表"
 
@@ -4206,6 +4241,20 @@ msgstr "删除 {name}？"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "该日历及其中的所有事件都将从本机删除。"
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "无法解锁邮件缓存"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr "此会话中的全部 {n} 封邮件将被删除。你可以在设置中关闭此警告。"
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "设置"
+
 msgid "Could not read the file: {e}"
 msgstr "无法读取文件：{e}"
 
@@ -4382,6 +4431,33 @@ msgstr "刷新"
 msgid "Delete Calendar…"
 msgstr "删除日历…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "自 {date} 起"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "日期：{date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "今天"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "明天"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "截止日期"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "新建任务"
+
 msgid "Go to today (T)"
 msgstr "转到今天（T）"
 
@@ -4437,6 +4513,28 @@ msgstr "{n} 小时"
 msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} 分钟"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "新建任务"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "显示其日历"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "显示格式化文本"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "仅在启用经典布局时使用。"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr "关闭后它会从侧边栏移除，并停止提醒。"
@@ -7815,6 +7913,13 @@ msgstr "显示“新邮件”按钮"
 msgid "Refresh button position"
 msgstr "回复编辑器位置"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "显示发件人徽标"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "启动时打开"
 
@@ -7907,6 +8012,14 @@ msgstr "折叠已展开的项目"
 
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "下列项目在图标栏中初始为折叠状态。长按可展开其一。"
+
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "仅在启用经典布局时使用。"
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "仅在启用经典布局时使用。"
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8140,6 +8253,10 @@ msgid "Task completed"
 msgstr "任务列表"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "任务列表"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "任务列表"
 
@@ -8156,27 +8273,12 @@ msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "日历：已隐藏 {n} 个"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "周"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "截止日期"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "邮件缓存未转换"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "标记为已读"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8203,17 +8305,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "新建任务"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "今天"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "明天"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -9320,6 +9411,13 @@ msgstr "在 Evolution 中设置"
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr "由 Evolution Data Server 保存；其登录信息在 Evolution 中更改。"
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "保存在本机。"
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "添加账户"
 
@@ -9962,6 +10060,12 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr "由 Evolution Data Server 保存；其登录信息在 Evolution 中更改。"
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

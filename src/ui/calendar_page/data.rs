@@ -30,6 +30,7 @@ impl CalendarPage {
         if stale {
             self.list(sender, false);
         }
+        self.want_tasks(sender);
         self.refresh();
         let views = self.parts.views.clone();
         gtk::glib::idle_add_local_once(move || {

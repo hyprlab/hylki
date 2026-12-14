@@ -331,8 +331,12 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
             if by_found {
                 found_key_note(&signature, &outcome, &mut notes);
             }
+            let blocked = (!decrypted).then(|| super::agent_blocked(gpg)).flatten();
+            let fix_command = blocked.as_ref().map(|b| b.command.clone());
             if decrypted {
                 notes.insert(0, i18n("Decrypted with your key."));
+            } else if let Some(b) = blocked {
+                notes.insert(0, b.message);
             } else if let Some(e) = store_error {
                 notes.insert(0, e);
             } else if let Some(k) = outcome.named_missing_key() {
@@ -368,6 +372,7 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
                     signature,
                     notes,
                     subject,
+                    fix_command,
                     ..Default::default()
                 },
             }

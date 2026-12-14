@@ -300,6 +300,17 @@ button position** set to **Bottom of the sidebar** puts Refresh in the strip
 above the gear instead, folded or not, and the circles move up into its
 place; the classic layout keeps it at the top, and the setting is greyed out there. Focus Mode keeps the strip and
 folds the sidebar down to it while it is on.
+**Settings → Sidebar → Show folders on long press in rail**, off by
+default, makes the collapsed strip work as the classic icon rail does: a long press on an
+account's circle lists its folders under it, and a long press on the
+Inboxes button at the top lists each inbox of the accounts in All Inboxes.
+Another long press folds the list. The account's own folders sit behind a
+Folders row (Labels on Gmail), open or folded as in the sidebar, and a click
+on that row shows or hides them. A click on a folder or an inbox in the list
+opens it. On a touch screen, holding a circle opens its list rather than
+the account's menu, which a right click still opens. The lists are only in
+the collapsed strip, fold again when Hylki restarts, and the setting is
+greyed out in the classic layout.
 **Show Accounts** off (the main menu, <kbd>Ctrl+Shift+A</kbd> or **Settings →
 Sidebar → Show accounts**) leaves the strip with the unified views alone, as
 it leaves the sidebar with the unified section; it is greyed out, the
@@ -1288,6 +1299,30 @@ latest 100 listed.
   today, or takes it away, and deletes the task. **Delete** does too. A
   task with subtasks asks first and takes them with it.
 
+**Settings → Calendars → Tasks → Show tasks in the calendar** puts each task
+with a due date in the calendar's views and the day panel as well, beside
+the events: in the all-day row and the month's cells on the day it is due,
+and on the hour grid where it is due at a time. A task has a round check in
+its list's color where an event has its stripe or dot. A task with no due
+date stays in the task panel only.
+
+- The check completes a task, as the panel's circle does, with **Undo**.
+- A click shows its list, its due date and its note, with **Delete**,
+  **Mark as Completed** and **Edit**. A double click or **Edit** opens the
+  task dialog, and Delete or Backspace deletes the task selected.
+- Dragging a task to another day moves its due date; on the hour grid it
+  moves the time, and its start goes with it.
+- The right-click menu sets the due date, completes and deletes the task.
+  The menu on an empty day or time has **New Task Here**, due that day.
+
+An open task whose day has gone by shows on today, its check red, while
+**Show overdue tasks on today** is on; off, it stays on the day it was due.
+**Show completed tasks** keeps completed tasks in the views, faded and
+struck through. The lists hidden with the panel's **Task Lists** button are
+hidden in the calendar too, and a search of the calendar finds tasks as
+well. The task panel reads and writes the tasks for both, so what is done in
+one shows in the other at once.
+
 Tasks made from a message with **Create Task…** (see
 [Events and tasks from mail](#events-and-tasks-from-mail)) go to the same
 lists. Without Evolution Data Server there are no task lists.
@@ -1304,6 +1339,15 @@ Calendars menu does; other apps go on showing them. Its page has a switch
 for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
+
+**On This Computer**, first in the list, holds the calendars and task lists
+kept on this computer: the **Personal** calendar and task list Evolution
+Data Server makes, which cannot be deleted, **Birthdays & Anniversaries**,
+and calendars made with **Add Calendar**. Switched off, they are left out of
+Hylki altogether: the calendar's list, the views, the task panel and the
+calendars new events can go to. Other apps go on showing them. Stored as
+`left_out` in `calendar.toml`. **Delete Calendar…** on the Personal
+calendar says it cannot be deleted, and **Open Settings** opens this page.
 
 Mail accounts set up in Hylki whose service keeps calendars (iCloud,
 Fastmail, Yahoo, Google and Microsoft 365), but whose calendars no account
@@ -2189,6 +2233,11 @@ here needs a terminal.
   prompt; on another desktop, run
   `systemctl --user enable --now gpg-agent.socket` once so the computer's
   agent is always there.
+- A Flatpak that mounts `~/.gnupg` read-only, such as FlatPark's repackage
+  of Hylki, cannot start that agent. Settings → Encryption and the message's
+  OpenPGP details then give the command that allows it,
+  `flatpak override --user --filesystem=~/.gnupg co.hyprlab.Hylki`; restart
+  Hylki after running it.
 - Hylki never stores a decrypted message on disk: an encrypted message is
   decrypted for the reading pane each time you open it, and its body and
   attachments are kept out of the cache.

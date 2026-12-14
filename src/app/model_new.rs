@@ -364,6 +364,7 @@ impl AppModel {
             trash_junk_unread: prefs.trash_junk_unread,
             compose_button: prefs.compose_button,
             refresh_bottom: prefs.refresh_bottom,
+            rail_hold_lists: prefs.rail_hold_lists,
             compose_button_action,
             unread_seen: std::cell::RefCell::new(config::load_unread_seen()),
             rail_fold: prefs.rail_fold,

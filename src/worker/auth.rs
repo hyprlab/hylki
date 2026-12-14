@@ -162,8 +162,13 @@ fn refreshed_access_token(
 /// connection, SMTP send and Graph request asked the provider for a new one
 /// before; a token is good for an hour. Keyed by refresh token, so a fresh
 /// sign-in never picks up the old account's token.
+///
+/// The end is wall-clock time, not `Instant`: Linux's monotonic clock stops
+/// while the machine sleeps, so after a night's suspend a token dead for
+/// hours still looked fresh, and Graph turned every request down until the
+/// suspended hour had run out awake (#790).
 static ACCESS_TOKENS: std::sync::Mutex<
-    Option<std::collections::HashMap<String, (String, std::time::Instant)>>,
+    Option<std::collections::HashMap<String, (String, std::time::SystemTime)>>,
 > = std::sync::Mutex::new(None);
 
 /// How long before its stated expiry a token is no longer handed out, so a
@@ -174,7 +179,7 @@ fn cached_access_token(refresh: &str) -> Option<String> {
     let mut g = ACCESS_TOKENS.lock().ok()?;
     let map = g.get_or_insert_with(Default::default);
     match map.get(refresh) {
-        Some((token, until)) if std::time::Instant::now() < *until => Some(token.clone()),
+        Some((token, until)) if std::time::SystemTime::now() < *until => Some(token.clone()),
         Some(_) => {
             map.remove(refresh);
             None
@@ -191,7 +196,7 @@ fn remember_access_token(refresh: &str, token: &str, expires_in: u64) {
         return;
     };
     if let Ok(mut g) = ACCESS_TOKENS.lock() {
-        let until = std::time::Instant::now() + Duration::from_secs(secs);
+        let until = std::time::SystemTime::now() + Duration::from_secs(secs);
         g.get_or_insert_with(Default::default)
             .insert(refresh.to_string(), (token.to_string(), until));
     }
@@ -209,6 +214,17 @@ pub(crate) fn forget_access_token(account: &AccountConfig) {
     if let Ok(mut g) = ACCESS_TOKENS.lock() {
         if let Some(map) = g.as_mut() {
             map.remove(&refresh);
+        }
+    }
+}
+
+/// [`forget_access_token`] for whichever account `token` belongs to: Graph
+/// requests carry the token, not the account, and a turned-down one has to
+/// go before the next sync asks for it again (#790).
+pub(crate) fn forget_access_token_value(token: &str) {
+    if let Ok(mut g) = ACCESS_TOKENS.lock() {
+        if let Some(map) = g.as_mut() {
+            map.retain(|_, (held, _)| held != token);
         }
     }
 }
@@ -352,6 +368,24 @@ mod tests {
             ..sample_account()
         };
         assert_eq!(sign_in_password_blocking(&oauth, false).as_deref(), Ok(""));
+    }
+
+    /// A token Graph turned down is no longer handed out, and the other
+    /// accounts keep theirs.
+    #[test]
+    fn a_refused_token_is_forgotten() {
+        remember_access_token("refresh-790-a", "token-790-a", 3600);
+        remember_access_token("refresh-790-b", "token-790-b", 3600);
+        assert_eq!(
+            cached_access_token("refresh-790-a").as_deref(),
+            Some("token-790-a")
+        );
+        forget_access_token_value("token-790-a");
+        assert_eq!(cached_access_token("refresh-790-a"), None);
+        assert_eq!(
+            cached_access_token("refresh-790-b").as_deref(),
+            Some("token-790-b")
+        );
     }
 
     /// The events a keyring read sends, from a closure standing in for it.

@@ -234,7 +234,9 @@ The full list. The [README](../README.md) carries a shorter one.
   [Calendar](DOCUMENTATION.md#calendar).
 - **Tasks:** Google Tasks, Microsoft To Do and CalDAV task lists in a panel
   beside the mail, grouped by when they are due. Tasks are added in a line,
-  completed with a click, and changed or moved to another list. See
+  completed with a click, and changed or moved to another list. With a
+  setting on, the calendar's views show them on their days too, where they
+  are completed and dragged to another day like events. See
   [Tasks](DOCUMENTATION.md#tasks).
 - **CalDAV and CardDAV accounts:** the calendars and address books of
   Nextcloud, iCloud, Fastmail or any CalDAV and CardDAV server, set up in

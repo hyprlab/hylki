@@ -2115,17 +2115,20 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr ""
 "La page de désabonnement de la liste est ouverte dans votre navigateur."
 
-msgid "Hylki {new} is available. You have {old}."
-msgstr "Hylki {new} est disponible. Vous avez la version {old}."
+msgid "Hylki {version} Is Available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr "Mise à jour disponible"
 
 msgid "A newer version of Hylki is available."
 msgstr "Une version plus récente de Hylki est disponible."
 
 msgid "Install it with Software, or in a terminal:"
 msgstr "Installez-la avec Logiciels, ou dans un terminal :"
-
-msgid "Update Available"
-msgstr "Mise à jour disponible"
 
 msgid "Skip This Version"
 msgstr "Ignorer cette version"
@@ -2136,14 +2139,26 @@ msgstr "Copier la commande"
 msgid "Update"
 msgstr "Mettre à jour"
 
+#, fuzzy
+msgid "Updating to {version}"
+msgstr "Clés OpenPGP"
+
 msgid "Updating Hylki"
 msgstr "Mise à jour de Hylki"
 
 msgid "Hide"
 msgstr "Masquer"
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr "Hylki {new} est installé. Redémarrez pour l’utiliser."
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "Clés OpenPGP"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Redémarrer pour mettre à jour"
+
+msgid "Restart to Update"
+msgstr "Redémarrer pour mettre à jour"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2151,9 +2166,6 @@ msgstr ""
 
 msgid "Close the messages you are writing first."
 msgstr "Fermez d’abord les messages en cours de rédaction."
-
-msgid "Restart to Update"
-msgstr "Redémarrer pour mettre à jour"
 
 msgid "Hylki Is Up to Date"
 msgstr "Hylki est à jour"
@@ -2411,6 +2423,18 @@ msgstr "Le fichier est vide."
 
 msgid "The file has no rows below its first."
 msgstr "Le fichier ne contient aucune ligne après la première."
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -4287,6 +4311,17 @@ msgstr "Demain"
 msgid "Repeats"
 msgstr "Se répète"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Cache de messages non converti"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Marquer comme lu"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "Chargement de la liste des agendas"
 
@@ -4514,6 +4549,22 @@ msgstr "Supprimer {name} ?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "L’agenda et tous ses événements sont supprimés de cet ordinateur."
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Impossible de déverrouiller le cache de messages"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Le message de cette conversation sera supprimé. Vous pouvez désactiver cet "
+"avertissement dans les Paramètres."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Paramètres"
+
 msgid "Could not read the file: {e}"
 msgstr "Impossible de lire le fichier : {e}"
 
@@ -4702,6 +4753,33 @@ msgstr "Actualiser"
 msgid "Delete Calendar…"
 msgstr "Supprimer l’agenda…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Depuis le {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Date : {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "Aujourd’hui"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "Demain"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Date d’échéance"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Nouvelle tâche"
+
 msgid "Go to today (T)"
 msgstr "Aller à aujourd’hui (T)"
 
@@ -4759,6 +4837,28 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minute"
 msgstr[1] "{n} minutes"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Nouvelle tâche"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Afficher ses agendas"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Afficher le texte mis en forme"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8350,6 +8450,13 @@ msgstr "Afficher le bouton Nouveau message"
 msgid "Refresh button position"
 msgstr "Position du bouton Actualiser"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Afficher les logos de l’expéditeur"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Ouvrir au démarrage"
 
@@ -8445,6 +8552,14 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Les éléments ci-dessous démarrent repliés dans la barre d’icônes. Appuyez "
 "longuement pour en ouvrir un."
+
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "Utilisé uniquement lorsque la disposition classique est activée."
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8685,6 +8800,10 @@ msgid "Task completed"
 msgstr "Liste de tâches"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Liste de tâches"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Liste de tâches"
 
@@ -8702,27 +8821,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Agendas : {n} masqué"
 msgstr[1] "Agendas : {n} masqués"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Semaine"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Date d’échéance"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Cache de messages non converti"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Marquer comme lu"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8750,17 +8854,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Nouvelle tâche"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "Aujourd’hui"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "Demain"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -9957,6 +10050,13 @@ msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr ""
 "Evolution Data Server le conserve ; sa connexion se modifie dans Evolution."
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Conservé sur cet ordinateur."
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "Ajouter un compte"
 
@@ -10658,6 +10758,20 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hylki {new} is available. You have {old}."
+#~ msgstr "Hylki {new} est disponible. Vous avez la version {old}."
+
+#~ msgid "Hylki {new} is installed. Restart to use it."
+#~ msgstr "Hylki {new} est installé. Redémarrez pour l’utiliser."
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr ""
+#~ "Evolution Data Server le conserve ; sa connexion se modifie dans "
+#~ "Evolution."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

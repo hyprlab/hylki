@@ -2093,18 +2093,21 @@ msgstr "Afmeldt {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Listens afmeldingsside er åben i browseren."
 
-msgid "Hylki {new} is available. You have {old}."
+msgid "Hylki {version} Is Available"
 msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+#, fuzzy
+msgid "Update Available"
+msgstr "Ingen forhåndsvisning tilgængelig"
 
 msgid "A newer version of Hylki is available."
 msgstr ""
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
-
-#, fuzzy
-msgid "Update Available"
-msgstr "Ingen forhåndsvisning tilgængelig"
 
 msgid "Skip This Version"
 msgstr ""
@@ -2117,14 +2120,27 @@ msgid "Update"
 msgstr "Opdatér"
 
 #, fuzzy
+msgid "Updating to {version}"
+msgstr "OpenPGP-nøgler"
+
+#, fuzzy
 msgid "Updating Hylki"
 msgstr "Genstarter Hylki"
 
 msgid "Hide"
 msgstr ""
 
-msgid "Hylki {new} is installed. Restart to use it."
-msgstr ""
+#, fuzzy
+msgid "Updated to {version}"
+msgstr "OpenPGP-nøgler"
+
+#, fuzzy
+msgid "Restart to use it."
+msgstr "Genstart nu"
+
+#, fuzzy
+msgid "Restart to Update"
+msgstr "Genstart nu"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
@@ -2132,10 +2148,6 @@ msgstr ""
 #, fuzzy
 msgid "Close the messages you are writing first."
 msgstr "Send den meddelelse, du skriver"
-
-#, fuzzy
-msgid "Restart to Update"
-msgstr "Genstart nu"
 
 msgid "Hylki Is Up to Date"
 msgstr ""
@@ -2396,6 +2408,18 @@ msgstr "Filen er tom."
 
 msgid "The file has no rows below its first."
 msgstr "Filen indeholder kun den første række."
+
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot start its agent and your secret keys cannot be used. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
+"and your secret keys cannot be used. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
 
 msgid "certifies"
 msgstr ""
@@ -4224,6 +4248,17 @@ msgstr "I morgen"
 msgid "Repeats"
 msgstr "Gentages"
 
+#, fuzzy
+msgid "Mark as Not Completed"
+msgstr "Mailcachen er ikke konverteret"
+
+#, fuzzy
+msgid "Mark as Completed"
+msgstr "Markér som læst"
+
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr "Indlæser kalenderlisten"
 
@@ -4451,6 +4486,22 @@ msgstr "Slet {name}?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Kalenderen og alle dens begivenheder slettes fra denne computer."
 
+#, fuzzy
+msgid "{name} Cannot Be Deleted"
+msgstr "Mailcachen kan ikke låses op"
+
+#, fuzzy
+msgid ""
+"Evolution Data Server will not allow this to be deleted. You can instead "
+"switch it off in Settings."
+msgstr ""
+"Meddelelsen i denne samtale slettes. Du kan slå denne advarsel fra i "
+"Indstillinger."
+
+#, fuzzy
+msgid "Open Settings"
+msgstr "Indstillinger"
+
 msgid "Could not read the file: {e}"
 msgstr "Kunne ikke læse filen: {e}"
 
@@ -4640,6 +4691,33 @@ msgstr "Opdatér"
 msgid "Delete Calendar…"
 msgstr "Slet kalender…"
 
+#, fuzzy
+msgid "Overdue since {date}"
+msgstr "Siden {date}"
+
+#, fuzzy
+msgid "Due {date}"
+msgstr "Dato: {date}"
+
+#, fuzzy
+msgid "Due Today"
+msgstr "I dag"
+
+#, fuzzy
+msgid "Due Tomorrow"
+msgstr "I morgen"
+
+msgid "Due in a Week"
+msgstr ""
+
+#, fuzzy
+msgid "No Due Date"
+msgstr "Forfaldsdato"
+
+#, fuzzy
+msgid "New Task Here"
+msgstr "Ny opgave"
+
 msgid "Go to today (T)"
 msgstr "Gå til i dag (T)"
 
@@ -4697,6 +4775,28 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minut"
 msgstr[1] "{n} minutter"
+
+#, fuzzy
+msgid "Tasks"
+msgstr "Ny opgave"
+
+#, fuzzy
+msgid "Show tasks in the calendar"
+msgstr "Vis kontoens kalendere"
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+#, fuzzy
+msgid "Show completed tasks"
+msgstr "Vis formateret tekst"
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+#, fuzzy
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr "Bruges kun, når klassisk layout er aktiveret."
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -8231,6 +8331,13 @@ msgstr "Vis knappen Ny meddelelse"
 msgid "Refresh button position"
 msgstr "Placering af svarfeltet"
 
+#, fuzzy
+msgid "Show folders on long press in rail"
+msgstr "Vis afsenderlogoer"
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
 msgid "Open at startup"
 msgstr "Åbn ved start"
 
@@ -8328,6 +8435,14 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "Elementerne nedenfor er foldet sammen i ikonbjælken ved opstart. Hold et "
 "element nede for at åbne det."
+
+#, fuzzy
+msgid "Disabled when classic layout is enabled"
+msgstr "Bruges kun, når klassisk layout er aktiveret."
+
+#, fuzzy
+msgid "Disabled when standard layout is enabled"
+msgstr "Bruges kun, når klassisk layout er aktiveret."
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8566,6 +8681,10 @@ msgid "Task completed"
 msgstr "Opgaveliste"
 
 #, fuzzy
+msgid "Task moved"
+msgstr "Opgaveliste"
+
+#, fuzzy
 msgid "Task deleted"
 msgstr "Opgaveliste"
 
@@ -8583,27 +8702,12 @@ msgid_plural "Task Lists: {n} hidden"
 msgstr[0] "Kalendere: {n} skjult"
 msgstr[1] "Kalendere: {n} skjulte"
 
-msgid "Overdue"
-msgstr ""
-
 #, fuzzy
 msgid "This Week"
 msgstr "Uge"
 
-#, fuzzy
-msgid "No Due Date"
-msgstr "Forfaldsdato"
-
 msgid "Completed ({n})"
 msgstr ""
-
-#, fuzzy
-msgid "Mark as Not Completed"
-msgstr "Mailcachen er ikke konverteret"
-
-#, fuzzy
-msgid "Mark as Completed"
-msgstr "Markér som læst"
 
 #, fuzzy
 msgid "Add to {list}"
@@ -8630,17 +8734,6 @@ msgstr ""
 #, fuzzy
 msgid "No Tasks"
 msgstr "Ny opgave"
-
-#, fuzzy
-msgid "Due Today"
-msgstr "I dag"
-
-#, fuzzy
-msgid "Due Tomorrow"
-msgstr "I morgen"
-
-msgid "Due in a Week"
-msgstr ""
 
 #, fuzzy
 msgid "Delete “{task}”?"
@@ -9806,6 +9899,13 @@ msgstr "Konfigureret i Evolution"
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr "Evolution Data Server opbevarer den; login ændres i Evolution."
 
+#, fuzzy
+msgid "Kept on this computer"
+msgstr "Gemt på denne computer."
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
 msgid "Add Account"
 msgstr "Tilføj konto"
 
@@ -10485,6 +10585,12 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
+#~ "Settings leaves it out here instead."
+#~ msgstr "Evolution Data Server opbevarer den; login ændres i Evolution."
 
 #~ msgid ""
 #~ "Your key signs what you send and opens what is encrypted to you. Share "

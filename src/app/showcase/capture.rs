@@ -133,12 +133,27 @@ pub(super) fn showcase_log_focus(main: &adw::ApplicationWindow) {
 }
 
 /// HYLKI_SHOWCASE_SETTINGS=accounts|prefs opens the Settings window on
-/// that panel at 3 s (about: the About window; any other value names a
-/// sidebar category), so its pages can be checked in stills too.
+/// that panel at 3 s (about: the About window; leaveout: the page of the
+/// calendars on this computer; any other value names a sidebar category),
+/// so its pages can be checked in stills too.
 pub(super) fn stage_settings_window(sender: &ComponentSender<AppModel>, settings: Option<String>) {
     if let Some(panel) = settings {
         let s = sender.clone();
         gtk::glib::timeout_add_seconds_local_once(3, move || {
+            // leaveout: Open Settings in the calendar's dialog for a
+            // calendar EDS keeps (#800).
+            // leaveout-warm: the same over Settings → Accounts open already.
+            if panel == "leaveout" {
+                s.input(AppMsg::OpenSettings);
+                s.input(AppMsg::ShowLocalCalendars);
+                return;
+            }
+            if panel == "leaveout-warm" {
+                s.input(AppMsg::OpenAccounts);
+                input_after(&s, 3, AppMsg::OpenSettings);
+                input_after(&s, 3, AppMsg::ShowLocalCalendars);
+                return;
+            }
             s.input(if panel == "accounts" {
                 AppMsg::OpenAccounts
             } else if panel == "about" {
