@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
-"PO-Revision-Date: 2026-12-14 22:00+0100\n"
+"PO-Revision-Date: 2026-12-15 00:15+0100\n"
 "Last-Translator: Radomil Martinec "
 "<107274849+radomilcz@users.noreply.github.com>\n"
 "Language-Team: Czech\n"
@@ -1520,10 +1520,10 @@ msgid "Your tags"
 msgstr "Vaše štítky"
 
 msgid "Customize…"
-msgstr ""
+msgstr "Přizpůsobit…"
 
 msgid "Customize Shortcuts"
-msgstr ""
+msgstr "Přizpůsobit zkratky"
 
 msgid "Hide Status Bar"
 msgstr "Skrýt stavovou lištu"
@@ -1765,19 +1765,19 @@ msgid "No {v1} folder available for some messages"
 msgstr "Pro některé zprávy není k dispozici složka {v1}"
 
 msgid "Fetching the message to save…"
-msgstr ""
+msgstr "Načítání zprávy k uložení…"
 
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Načítání {n} zprávy k uložení…"
+msgstr[1] "Načítání {n} zpráv k uložení…"
+msgstr[2] "Načítání {n} zpráv k uložení…"
 
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Načteno {n} z {total} zprávy…"
+msgstr[1] "Načteno {n} z {total} zpráv…"
+msgstr[2] "Načteno {n} z {total} zpráv…"
 
 msgid "Remove Account?"
 msgstr "Odebrat účet?"
@@ -6409,10 +6409,10 @@ msgid "Previous message"
 msgstr "Předchozí zpráva"
 
 msgid "Move down the list without opening"
-msgstr ""
+msgstr "Posunout se v seznamu dolů bez otevření"
 
 msgid "Move up the list without opening"
-msgstr ""
+msgstr "Posunout se v seznamu nahoru bez otevření"
 
 msgid "Open the message the cursor is on"
 msgstr "Otevřít zprávu pod kurzorem"
@@ -6433,19 +6433,19 @@ msgid "Previous message in the conversation"
 msgstr "Předchozí zpráva v konverzaci"
 
 msgid "Expand every message of the conversation"
-msgstr ""
+msgstr "Rozbalit všechny zprávy v konverzaci"
 
 msgid "Collapse every message of the conversation"
-msgstr ""
+msgstr "Sbalit všechny zprávy v konverzaci"
 
 msgid "Reply to all"
 msgstr "Odpovědět všem"
 
 msgid "Reply in a window"
-msgstr ""
+msgstr "Odpovědět v okně"
 
 msgid "Reply to all in a window"
-msgstr ""
+msgstr "Odpovědět všem v okně"
 
 msgid "Forward in a window"
 msgstr "Přeposlat v okně"
@@ -6487,7 +6487,7 @@ msgid "Mark as unread from this message on and close it"
 msgstr "Označit jako nepřečtené od této zprávy dále a zavřít konverzaci"
 
 msgid "Mark as unread from this message on"
-msgstr ""
+msgstr "Označit jako nepřečtené od této zprávy dále"
 
 msgid "Select this row without opening it"
 msgstr "Vybrat tento řádek bez jeho otevření"
@@ -6511,16 +6511,16 @@ msgid "Check for new mail"
 msgstr "Zkontrolovat novou poštu"
 
 msgid "Show the keyboard shortcuts"
-msgstr ""
+msgstr "Zobrazit klávesové zkratky"
 
 msgid "The number keys add and remove tags."
-msgstr ""
+msgstr "Číselné klávesy přidávají a odebírají štítky."
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
+msgstr "U klávesových zkratek Gmail zahajují klávesy g a * dvouklávesovou zkratku."
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
+msgstr "Jednoklávesovou zkratkou může být pouze písmeno nebo symbol."
 
 msgid "Later today ({time})"
 msgstr "Později dnes ({time})"
@@ -7885,38 +7885,44 @@ msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
 msgstr ""
+"Kliknutím na akci jí přiřadíte jinou klávesu. Šipky, číselné klávesy pro "
+"štítky a zkratky s klávesou Ctrl nelze upravovat."
 
 msgid "Restore Default"
 msgstr "Obnovit výchozí"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
-msgstr ""
+msgstr "Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
 
 msgid "Set Shortcut"
-msgstr ""
+msgstr "Nastavit zkratku"
 
 msgid "Remove Key"
-msgstr ""
+msgstr "Odebrat klávesu"
 
 msgid "Replace"
-msgstr ""
+msgstr "Nahradit"
 
 msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
 msgstr ""
+"Zkratky s klávesou Ctrl nebo Alt nelze upravovat. Stiskněte samostatnou "
+"klávesu."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
 msgstr ""
+"Klávesa {key} je již přiřazena akci „{action}“. Stisknutím klávesy Enter ji "
+"nahradíte, nebo stiskněte jinou klávesu."
 
 msgid "Restore the Default Shortcuts?"
-msgstr ""
+msgstr "Obnovit výchozí zkratky?"
 
 msgid "Every key changed here goes back to its default."
-msgstr ""
+msgstr "Všechny zde změněné klávesy se vrátí na výchozí hodnoty."
 
 msgid "Restore"
-msgstr ""
+msgstr "Obnovit"
 
 msgid "Filters"
 msgstr "Filtry"
@@ -10461,7 +10467,7 @@ msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Nahradí jednoklávesové zkratky jejich ekvivalenty z Gmailu."
 
 msgid "Give an action another single key."
-msgstr ""
+msgstr "Přiřadit akci jinou jednoklávesovou zkratku."
 
 msgid "Status bar"
 msgstr "Stavová lišta"
