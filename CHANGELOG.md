@@ -1,5 +1,47 @@
 # Changelog
 
+## 2.2.0-beta.6 — 2026-12-15
+
+A reply can move its conversation up the list, and a cancelled passphrase
+prompt asks once instead of for every message. Czech and French are
+brought up to date.
+
+- **New: a reply moves its conversation up the list** (#809, requested by
+  frederiksemmel). **Settings → Conversations → Move conversations up when
+  you reply**, off by default and greyed until **Show your own replies in
+  the message list** is on, places a conversation by your newest reply in
+  Sent when that is later than anything the folder holds, so its position
+  matches the time its row shows. It applies when the list is sorted by
+  date, newest first, and the date headings follow. The reply times come
+  from each account's newest 5,000 sent messages in the cache, read again
+  after every sync. Stored as `thread_sort_replies` in `privacy.toml`.
+
+- **Fix: cancelling the passphrase prompt in an encrypted conversation
+  asked again for every message** (#792, reported by ProjectMoon). Each
+  message is decrypted on its own, and gpg-agent remembers a passphrase
+  typed but not a cancel. After a cancel, Hylki now runs gpg with
+  `--pinentry-mode error` until you open something again: messages the
+  agent can decrypt without asking still decrypt, and the rest say the
+  prompt was cancelled instead of that the key is not in your keyring.
+  Opening the conversation again asks once.
+
+- **Fix: importing a key into a read-only ~/.gnupg said only "secret keys
+  read: 1"** (#792, reported by ProjectMoon). A failed import showed the
+  last line gpg printed, which is its count of the keys it read. It now
+  shows the first thing gpg says went wrong, such as "no writable keyring
+  found". In a Flatpak whose `~/.gnupg` is read-only, as FlatPark's is,
+  importing from Settings → Encryption or from an attachment opens a dialog
+  that says so and gives the `flatpak override` command, with a Copy button.
+
+- **Fix: the update dialog opened with empty space around its text.** With
+  three buttons, libadwaita sized the dialog for the buttons stacked and then
+  opened it with them in a row. Message dialogs now take the height of the
+  width they open at, and the update dialog's Release Notes is a link under
+  the version line instead of a button.
+
+- **Translations:** Czech (PR #808 by Radomil Martinec), 3027 of 3032
+  strings translated. French (PR #810 by frenchy82), 3027 of 3032.
+
 ## 2.2.0-beta.5 — 2026-12-14
 
 The single-key shortcuts can be changed, new mail reaches the list with the

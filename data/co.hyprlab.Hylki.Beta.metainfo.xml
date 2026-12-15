@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0-beta.6" date="2026-12-15" type="development">
+      <description>
+        <p>Settings → Conversations can move a conversation up the list when you reply. Cancelling the passphrase prompt in an encrypted conversation asks once instead of for every message, a failed key import says why, and the update dialog has no empty space around its text.</p>
+      </description>
+    </release>
     <release version="2.2.0-beta.5" date="2026-12-14" type="development">
       <description>
         <p>The single-key shortcuts can be changed in Settings → System → Customize Shortcuts. New mail reaches the list with the tray number, HTML event notes are drawn instead of showing their tags, and an invitation's .ics attachment opens in Hylki's calendar. Czech is a new language.</p>
