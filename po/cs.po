@@ -2369,6 +2369,26 @@ msgstr ""
 "takže GnuPG nemůže spustit svého agenta a vaše tajné klíče nelze použít. "
 "Chcete-li to povolit, spusťte v terminálu tento příkaz a restartujte Hylki:"
 
+#, fuzzy
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot save the key. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+"Tato kopie aplikace Hylki je přebalená verze z FlatParku, která nastavuje "
+"~/.gnupg pouze pro čtení, takže GnuPG nemůže spustit svého agenta a vaše "
+"tajné klíče nelze použít. Chcete-li to povolit, spusťte v terminálu tento "
+"příkaz a restartujte Hylki:"
+
+#, fuzzy
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+"Adresář ~/.gnupg je v izolovaném prostředí aplikace Hylki pouze pro čtení, "
+"takže GnuPG nemůže spustit svého agenta a vaše tajné klíče nelze použít. "
+"Chcete-li to povolit, spusťte v terminálu tento příkaz a restartujte Hylki:"
+
 msgid "certifies"
 msgstr "certifikuje"
 

@@ -141,3 +141,18 @@ pub(super) fn alert(parent: Option<&gtk::Window>, heading: &str, body: &str) {
     dialog.add_response("ok", &i18n("OK"));
     dialog.present();
 }
+
+/// [`alert`] with a terminal command under the text, in a field with a
+/// Copy button, for a fix only the user can make (#792).
+#[allow(deprecated)] // adw::MessageDialog, see the module comment
+pub(crate) fn alert_with_command(
+    parent: Option<&gtk::Window>,
+    heading: &str,
+    body: &str,
+    command: &str,
+) {
+    let dialog = message_dialog(parent, Some(heading), Some(body));
+    dialog.set_extra_child(Some(&super::carry_over::command_row(command)));
+    dialog.add_response("ok", &i18n("OK"));
+    dialog.present();
+}

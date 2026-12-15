@@ -2234,8 +2234,9 @@ here needs a terminal.
   `systemctl --user enable --now gpg-agent.socket` once so the computer's
   agent is always there.
 - A Flatpak that mounts `~/.gnupg` read-only, such as FlatPark's repackage
-  of Hylki, cannot start that agent. Settings → Encryption and the message's
-  OpenPGP details then give the command that allows it,
+  of Hylki, cannot start that agent or import a key. Settings → Encryption,
+  the message's OpenPGP details and a failed import then give the command
+  that allows it,
   `flatpak override --user --filesystem=~/.gnupg co.hyprlab.Hylki`; restart
   Hylki after running it.
 - Hylki never stores a decrypted message on disk: an encrypted message is

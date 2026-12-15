@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Fix: importing a key into a read-only ~/.gnupg said only "secret keys
+  read: 1"** (#792, reported by ProjectMoon). A failed import showed the
+  last line gpg printed, which is its count of the keys it read. It now
+  shows the first thing gpg says went wrong, such as "no writable keyring
+  found". In a Flatpak whose `~/.gnupg` is read-only, as FlatPark's is,
+  importing from Settings → Encryption or from an attachment opens a dialog
+  that says so and gives the `flatpak override` command, with a Copy button.
+
 - **New: change the single-key shortcuts** (#803, requested by jecogeo).
   **Settings → System → Customize Shortcuts**, also opened by Customize… in
   the Ctrl+? list, lists every action a single key can run, with its key, and a click on one asks for its new key. A key
