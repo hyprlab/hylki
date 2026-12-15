@@ -196,7 +196,7 @@
 
 - **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2987
   strings translated. German (PR #806 by Samuel Edlmeier), complete, 3027 of
-  3027. Czech (PR #807 by Radomil Martinec), new, 3000 of 3027.
+  3027. Czech (PRs #807 and #808 by Radomil Martinec), new, 3027 of 3029.
 
 ## 2.1.3 — 2026-12-13
 
