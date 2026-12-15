@@ -2219,6 +2219,10 @@ msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
 msgid "Decrypted with your key."
 msgstr "已使用你的密钥解密。"
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "已加密至密钥 {id}，该密钥不在你的密钥环中。"
 

@@ -2371,6 +2371,10 @@ msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 msgid "Decrypted with your key."
 msgstr "Dekrypteret med din nøgle."
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Krypteret med nøglen {id}, som ikke findes i din nøglering."
 

@@ -2428,6 +2428,10 @@ msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
 msgid "Decrypted with your key."
 msgstr "Anahtarınızla şifresi çözüldü."
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
 "{id} anahtarına şifrelenmiş ancak bu anahtar anahtarlığınızda bulunmuyor."

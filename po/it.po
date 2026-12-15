@@ -2422,6 +2422,10 @@ msgstr ""
 msgid "Decrypted with your key."
 msgstr "Decrittografato con la chiave."
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Crittografato per la chiave {id}, che non è nel portachiavi."
 

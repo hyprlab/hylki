@@ -12,6 +12,15 @@
   from each account's newest 5,000 sent messages in the cache, read again
   after every sync. Stored as `thread_sort_replies` in `privacy.toml`.
 
+- **Fix: cancelling the passphrase prompt in an encrypted conversation
+  asked again for every message** (#792, reported by ProjectMoon). Each
+  message is decrypted on its own, and gpg-agent remembers a passphrase
+  typed but not a cancel. After a cancel, Hylki now runs gpg with
+  `--pinentry-mode error` until you open something again: messages the
+  agent can decrypt without asking still decrypt, and the rest say the
+  prompt was cancelled instead of that the key is not in your keyring.
+  Opening the conversation again asks once.
+
 - **Fix: importing a key into a read-only ~/.gnupg said only "secret keys
   read: 1"** (#792, reported by ProjectMoon). A failed import showed the
   last line gpg printed, which is its count of the keys it read. It now

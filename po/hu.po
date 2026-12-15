@@ -2548,6 +2548,10 @@ msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 msgid "Decrypted with your key."
 msgstr "A saját kulcsával dekódolva."
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "A(z) {id} kulccsal titkosítva, amely nincs a kulcstartóján."
 

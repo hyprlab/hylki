@@ -2504,6 +2504,9 @@ signature** or **Signed, unknown key**.
 - *No passphrase prompt appears when you expect one*: gpg-agent remembers a
   passphrase for a while after you type it. `gpg-connect-agent reloadagent /bye`
   clears it, or shorten `default-cache-ttl` in `~/.gnupg/gpg-agent.conf`.
+- *The passphrase prompt was cancelled*: cancelling the prompt answers for
+  the whole conversation, so the other messages in it are not asked for
+  again. Open the conversation again to be asked once more.
 - *Could not be decrypted*: the message was encrypted to a key you do not
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;

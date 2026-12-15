@@ -142,6 +142,10 @@ pub(crate) struct PgpStatus {
     /// every read rather than cached: running it changes the answer.
     #[serde(skip)]
     pub(crate) fix_command: Option<String>,
+    /// The user cancelled the passphrase prompt (#792): the message is
+    /// decrypted at the next open, so nothing of this read is kept.
+    #[serde(skip)]
+    pub(crate) passphrase_cancelled: bool,
 }
 
 impl PgpStatus {

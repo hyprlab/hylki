@@ -2417,6 +2417,10 @@ msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 msgid "Decrypted with your key."
 msgstr "Dešifrováno vaším klíčem."
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Zašifrováno pro klíč {id}, který není ve vaší klíčence."
 

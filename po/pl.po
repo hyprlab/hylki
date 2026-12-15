@@ -2620,6 +2620,10 @@ msgstr ""
 msgid "Decrypted with your key."
 msgstr "Odszyfrowano za pomocą własnego klucza."
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Zaszyfrowano dla klucza {id}, którego nie ma w bazie kluczy."
 

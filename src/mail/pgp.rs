@@ -25,6 +25,9 @@ pub(crate) mod discovery;
 mod inbound;
 mod keys;
 mod outbound;
+mod prompt;
+#[cfg(test)]
+mod prompt_tests;
 mod status;
 #[cfg(test)]
 mod tests;
@@ -42,6 +45,7 @@ pub(crate) use keys::{
     KeyValidity,
 };
 pub(crate) use outbound::{encrypt, sign_detached, Recipient};
+pub(crate) use prompt::new_open;
 
 /// A GnuPG to talk to: the system one by default, or one with its own home
 /// directory (tests build a throwaway keyring).

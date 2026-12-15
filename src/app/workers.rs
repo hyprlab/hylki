@@ -444,6 +444,11 @@ impl AppModel {
         let Some(worker) = self.workers.get(&account_id) else {
             return;
         };
+        // One message's body is asked for by something the user did: a
+        // passphrase prompt cancelled before may be asked again (#792).
+        if matches!(req, MailRequest::LoadBody { .. }) {
+            crate::mail::pgp::new_open();
+        }
         let taken = match &req {
             MailRequest::MoveMessage { path, uid, dest }
             | MailRequest::MarkSpam { path, uid, dest }

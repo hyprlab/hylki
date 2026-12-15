@@ -2287,6 +2287,10 @@ msgstr ""
 msgid "Decrypted with your key."
 msgstr "自分の鍵で復号しました。"
 
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "鍵 {id} 宛てに暗号化されています。この鍵はキーリングにありません。"
 
