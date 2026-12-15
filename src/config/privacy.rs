@@ -119,6 +119,11 @@ pub(crate) struct PrivacyFile {
     /// default, so the row goes on describing the last mail that arrived.
     #[serde(default)]
     pub(crate) thread_row_newest: bool,
+    /// Whether a reply you sent moves its conversation up the list, by the
+    /// time it was sent, as the row with `thread_row_newest` already says
+    /// (#809). Off by default.
+    #[serde(default)]
+    pub(crate) thread_sort_replies: bool,
     /// Whether a conversation's row names everyone who wrote in it, as
     /// "Ann … Carol, me", rather than only who wrote last (#752).
     #[serde(default = "default_on")]
@@ -855,6 +860,7 @@ impl Default for PrivacyFile {
             threads_expanded: false,
             thread_expansion: default_thread_expansion(),
             thread_row_newest: false,
+            thread_sort_replies: false,
             thread_senders: true,
             thread_newest_first: false,
             fold_messages: FoldMessages::Never,

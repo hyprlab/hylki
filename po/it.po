@@ -2058,7 +2058,7 @@ msgstr "Disiscritto da {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pagina di disiscrizione della lista è aperta nel browser."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."
@@ -2380,6 +2380,17 @@ msgid ""
 "restart Hylki:"
 msgstr ""
 
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot save the key. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
 msgid "certifies"
 msgstr ""
 
@@ -2410,6 +2421,10 @@ msgstr ""
 
 msgid "Decrypted with your key."
 msgstr "Decrittografato con la chiave."
+
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Crittografato per la chiave {id}, che non è nel portachiavi."
@@ -8365,6 +8380,12 @@ msgstr "Includere le risposte nell'elenco messaggi"
 
 msgid "Off shows the last message that arrived."
 msgstr "Se disattivato, è visibile l'ultimo messaggio arrivato."
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
 
 #, fuzzy
 msgid "Show all senders"

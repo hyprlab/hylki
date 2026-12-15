@@ -25,12 +25,15 @@ pub(crate) mod discovery;
 mod inbound;
 mod keys;
 mod outbound;
+mod prompt;
+#[cfg(test)]
+mod prompt_tests;
 mod status;
 #[cfg(test)]
 mod tests;
 mod v6;
 
-pub(crate) use blocked::agent_blocked;
+pub(crate) use blocked::{agent_blocked, import_blocked, AgentBlocked};
 pub(crate) use details::{key_details, KeyDetails, KeyPart, PartState};
 #[cfg(test)]
 pub(crate) use inbound::Shape;
@@ -42,6 +45,7 @@ pub(crate) use keys::{
     KeyValidity,
 };
 pub(crate) use outbound::{encrypt, sign_detached, Recipient};
+pub(crate) use prompt::new_open;
 
 /// A GnuPG to talk to: the system one by default, or one with its own home
 /// directory (tests build a throwaway keyring).
@@ -232,6 +236,9 @@ struct Run {
     status_lines: Vec<String>,
     /// The last human line gpg printed, for a failure nobody parsed.
     detail: Option<String>,
+    /// Every human line, `gpg: ` stripped, for a caller that knows which
+    /// one names the cause.
+    said: Vec<String>,
 }
 
 /// Run gpg with `input` on stdin and, for a detached verification, the
@@ -302,13 +309,19 @@ fn run(gpg: &Gpg, args: &[&str], input: &[u8], detached_sig: Option<&[u8]>) -> R
     }
     let mut status_lines = Vec::new();
     let mut detail = None;
+    let mut said = Vec::new();
     for line in stderr.lines() {
         if let Some(s) = line.strip_prefix("[GNUPG:] ") {
             status_lines.push(s.to_string());
         } else if !line.trim().is_empty() {
             let l = line.trim_start_matches("gpg: ").trim().to_string();
             tracing::debug!(target: "hylki::pgp", "gpg: {l}");
-            detail = Some(l);
+            // An import ends with its tally, so a failed one reported
+            // "secret keys read: 1" instead of why it failed (#792).
+            if !is_tally(&l) {
+                detail = Some(l.clone());
+            }
+            said.push(l);
         }
     }
     for s in &status_lines {
@@ -318,7 +331,18 @@ fn run(gpg: &Gpg, args: &[&str], input: &[u8], detached_sig: Option<&[u8]>) -> R
         stdout: output.stdout,
         status_lines,
         detail,
+        said,
     }
+}
+
+/// A line of the counts gpg prints after an import, as in
+/// "secret keys read: 1": words, a colon, a number.
+fn is_tally(line: &str) -> bool {
+    line.rsplit_once(": ").is_some_and(|(label, n)| {
+        !n.is_empty()
+            && n.bytes().all(|b| b.is_ascii_digit())
+            && label.chars().all(|c| c.is_alphabetic() || c == ' ' || c == '-')
+    })
 }
 
 /// The key ids an encrypted message names (all zeros for a hidden

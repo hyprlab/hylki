@@ -262,8 +262,24 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
     }
     match shape {
         Shape::Encrypted { armored } | Shape::InlineEncrypted { armored } => {
-            let out = run(gpg, &["--decrypt"], &armored, None);
+            // A prompt cancelled earlier in this open is not raised again.
+            let hold = super::prompt::held(gpg);
+            let out = if hold {
+                run(
+                    gpg,
+                    &["--pinentry-mode", "error", "--decrypt"],
+                    &armored,
+                    None,
+                )
+            } else {
+                run(gpg, &["--decrypt"], &armored, None)
+            };
             let mut outcome = parse_status(&out.status_lines);
+            let not_given =
+                !outcome.decryption_ok && super::prompt::not_given(&out.status_lines, hold);
+            if not_given && !hold {
+                super::prompt::cancelled(gpg);
+            }
             let mut plaintext = out.stdout.clone();
             let mut by_found = false;
             // gpg decrypts mail signed with a key it cannot read (#759) and
@@ -294,7 +310,7 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
             // Encrypted to a key of the user's in Sequoia's key store, which
             // gpg has no secret half for.
             let mut store_error = None;
-            if !outcome.decryption_ok {
+            if !outcome.decryption_ok && !not_given {
                 match super::v6::decrypt(gpg, &armored) {
                     Some(Ok((o, text, found))) => {
                         outcome = o;
@@ -337,6 +353,13 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
                 notes.insert(0, i18n("Decrypted with your key."));
             } else if let Some(b) = blocked {
                 notes.insert(0, b.message);
+            } else if not_given {
+                // gpg names the key as one it has no secret for, which it
+                // does have.
+                notes.insert(
+                    0,
+                    i18n("The passphrase prompt was cancelled. Open the message again to decrypt it."),
+                );
             } else if let Some(e) = store_error {
                 notes.insert(0, e);
             } else if let Some(k) = outcome.named_missing_key() {
@@ -373,6 +396,7 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
                     notes,
                     subject,
                     fix_command,
+                    passphrase_cancelled: not_given,
                     ..Default::default()
                 },
             }

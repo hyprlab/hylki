@@ -15,9 +15,34 @@ use crate::app::AppModel;
 use crate::desktop::updates::{Found, Install};
 use crate::i18n::{i18n, i18n_f};
 
+/// The update alert's height: a little room around its two short lines.
+/// One with a command to copy is taller, as tall as it needs.
+const AVAILABLE_HEIGHT: i32 = 210;
+
 /// The release page for a version, where its notes are.
 fn release_notes_url(version: &str) -> String {
     format!("https://github.com/hyprlab/hylki/releases/tag/v{version}")
+}
+
+/// The body's links open as every other link in the app does, in the
+/// browser chosen in Settings.
+#[allow(deprecated)]
+fn open_links_in_body(dialog: &adw::MessageDialog, parent: &adw::ApplicationWindow) {
+    let mut pending: Vec<gtk::Widget> = vec![dialog.clone().upcast()];
+    while let Some(w) = pending.pop() {
+        if let Some(label) = w.downcast_ref::<gtk::Label>().filter(|l| l.has_css_class("body")) {
+            let parent = parent.clone();
+            label.connect_activate_link(move |_, uri| {
+                crate::ui::launch::open_link(uri, Some(parent.upcast_ref()));
+                gtk::glib::Propagation::Stop
+            });
+        }
+        let mut child = w.first_child();
+        while let Some(c) = child {
+            child = c.next_sibling();
+            pending.push(c);
+        }
+    }
 }
 
 impl AppModel {
@@ -44,45 +69,51 @@ impl AppModel {
         let install = self.updates.install.clone();
         let version = found.version.as_ref().map(|v| v.display());
         // The version leads, in the heading: it is what the dialog is about.
-        let (heading, mut body) = match &version {
+        let (heading, body) = match &version {
             Some(v) => (
-                i18n_f("Hylki {version} Is Available", &[("version", v)]),
+                i18n_f("Hylki {version} is available", &[("version", v)]),
                 i18n_f("You have {old}.", &[("old", crate::VERSION)]),
             ),
             None => (i18n("Update Available"), i18n("A newer version of Hylki is available.")),
         };
+        // The release notes are a link under the version line rather than
+        // a button of their own, a row shorter.
+        let escape = crate::encoding::escape_html;
+        let mut body = escape(&body);
+        if let Some(v) = &version {
+            body.push_str(&format!(
+                "\n<a href=\"{}\">{}</a>",
+                escape(&release_notes_url(v)),
+                escape(&i18n("Release Notes"))
+            ));
+        }
         let command = install.as_ref().and_then(Install::command);
         if command.is_some() {
             body.push_str("\n\n");
-            body.push_str(&i18n("Install it with Software, or in a terminal:"));
+            body.push_str(&escape(&i18n("Install it with Software, or in a terminal:")));
         }
         let dialog = crate::ui::dialog::message_dialog(
             Some(&self.window),
             Some(heading.as_str()),
             Some(body.as_str()),
         );
-        let extra = gtk::Box::new(gtk::Orientation::Vertical, 12);
+        dialog.set_body_use_markup(true);
+        open_links_in_body(&dialog, &self.window);
+        // After message_dialog's own realize handler, which sets the size
+        // it opens at.
+        dialog.connect_realize(|dialog| {
+            let (width, height) = dialog.default_size();
+            if height < AVAILABLE_HEIGHT {
+                dialog.set_default_size(if width > 0 { width } else { -1 }, AVAILABLE_HEIGHT);
+            }
+        });
         if let Some(command) = command {
             let label = gtk::Label::new(Some(command));
             label.set_selectable(true);
             label.set_wrap(true);
             label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
             label.add_css_class("monospace");
-            extra.append(&label);
-        }
-        if let Some(v) = &version {
-            let url = release_notes_url(v);
-            let link = gtk::Button::with_label(&i18n("Release Notes"));
-            link.add_css_class("link");
-            link.set_halign(gtk::Align::Center);
-            let parent = self.window.clone();
-            link.connect_clicked(move |_| {
-                crate::ui::launch::open_link(&url, Some(parent.upcast_ref()));
-            });
-            extra.append(&link);
-        }
-        if extra.first_child().is_some() {
-            dialog.set_extra_child(Some(&extra));
+            dialog.set_extra_child(Some(&label));
         }
         if version.is_some() {
             dialog.add_response("skip", &i18n("Skip This Version"));

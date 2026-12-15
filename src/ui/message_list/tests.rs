@@ -169,7 +169,7 @@ fn a_row_speaks_for_the_reply_filed_in_sent() {
     );
 }
 
-fn msg(id: u32, message_id: &str, references: &str) -> Message {
+pub(super) fn msg(id: u32, message_id: &str, references: &str) -> Message {
     Message {
         id,
         account_id: 1,

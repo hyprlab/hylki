@@ -28,6 +28,7 @@ impl Preferences {
         p.attachment_drawer_row.set_active(init.attachment_drawer);
         p.thread_expansion_row.set_active(init.thread_expansion);
         p.thread_row_newest_row.set_active(init.thread_row_newest);
+        p.thread_sort_replies_row.set_active(init.thread_sort_replies);
         p.thread_senders_row.set_active(init.thread_senders);
         p.confirm_thread_delete_row
             .set_active(init.confirm_thread_delete);

@@ -1427,6 +1427,8 @@ pub(crate) enum AppMsg {
     UnifiedStarredLoaded {
         rows: HashMap<u32, Vec<(String, Message)>>,
     },
+    /// What each account's sent mail answers, and when (#809).
+    ReplyTimesLoaded(crate::ui::message_list::ReplyTimes),
 
     // ---- on_move_tag (move_tag.rs) ----
     /// Put a tag on one message, or take it off (row menu, palette, card).

@@ -21,8 +21,10 @@ use crate::i18n::i18n;
 /// this width, so one that fits on a line sat in the room of two, with space
 /// above and below it.
 const HEADING_MAX_CHARS: i32 = 24;
+/// The dialog's width when its text is long.
+const DIALOG_WIDTH: i32 = 372;
 /// The room a heading has: the dialog's 372 less 24 each side.
-const HEADING_WIDTH: i32 = 324;
+const HEADING_WIDTH: i32 = DIALOG_WIDTH - 48;
 
 /// An `adw::MessageDialog` that keeps the narrow GNOME width whatever the
 /// length of its heading. Every message dialog in the app is made here.
@@ -38,6 +40,7 @@ pub(crate) fn message_dialog(
     // The template's large heading is the one label with this class; the
     // small one beside it, for narrow parents, already wraps.
     let mut pending: Vec<gtk::Widget> = vec![dialog.clone().upcast()];
+    let mut responses = None;
     while let Some(w) = pending.pop() {
         if let Some(label) = w.downcast_ref::<gtk::Label>() {
             if label.has_css_class("title-2") {
@@ -48,11 +51,36 @@ pub(crate) fn message_dialog(
                 }
             }
         }
+        if w.has_css_class("response-area") {
+            responses = Some(w.clone());
+        }
         let mut child = w.first_child();
         while let Some(c) = child {
             child = c.next_sibling();
             pending.push(c);
         }
+    }
+    // Buttons too wide for a row at the dialog's width (three, as a rule)
+    // make libadwaita open it as wide as their row, but with the height it
+    // has at its own width, where they stack: the stacked buttons' height
+    // was left as empty space around the body. The window is given the
+    // height of the width it opens at, before its size is settled.
+    if let Some(responses) = responses.map(|r| r.downgrade()) {
+        dialog.connect_realize(move |dialog| {
+            let Some(responses) = responses.upgrade() else {
+                return;
+            };
+            let (_, row, _, _) = responses.measure(gtk::Orientation::Horizontal, -1);
+            let mut width = row;
+            if let Some(parent) = dialog.transient_for().filter(|p| p.width() > 0) {
+                width = width.min(parent.width());
+            }
+            if width <= DIALOG_WIDTH {
+                return;
+            }
+            let (_, height, _, _) = dialog.measure(gtk::Orientation::Vertical, width);
+            dialog.set_default_size(width, height);
+        });
     }
     dialog
 }
@@ -110,6 +138,21 @@ pub(crate) fn confirm_destructive_with(
 #[allow(deprecated)] // adw::MessageDialog, see the module comment
 pub(super) fn alert(parent: Option<&gtk::Window>, heading: &str, body: &str) {
     let dialog = message_dialog(parent, Some(heading), Some(body));
+    dialog.add_response("ok", &i18n("OK"));
+    dialog.present();
+}
+
+/// [`alert`] with a terminal command under the text, in a field with a
+/// Copy button, for a fix only the user can make (#792).
+#[allow(deprecated)] // adw::MessageDialog, see the module comment
+pub(crate) fn alert_with_command(
+    parent: Option<&gtk::Window>,
+    heading: &str,
+    body: &str,
+    command: &str,
+) {
+    let dialog = message_dialog(parent, Some(heading), Some(body));
+    dialog.set_extra_child(Some(&super::carry_over::command_row(command)));
     dialog.add_response("ok", &i18n("OK"));
     dialog.present();
 }

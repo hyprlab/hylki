@@ -31,6 +31,9 @@ impl AppModel {
                 let key = self.event_key(account_id, &path, message_id);
                 if let Some(k) = key {
                     self.sender_cache.insert(k, check.clone());
+                    if check.pgp.as_ref().is_some_and(|p| p.passphrase_cancelled) {
+                        self.forget_body(k);
+                    }
                 }
                 // Learn the account's provider from it. Cards already shown
                 // with a verdict this changes are shown again.

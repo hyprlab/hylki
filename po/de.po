@@ -2019,7 +2019,7 @@ msgstr "Von {name} abgemeldet."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Die Abmeldeseite der Liste wird im Browser geöffnet."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr "Hylki {version} ist verfügbar"
 
 msgid "You have {old}."
@@ -2348,6 +2348,27 @@ msgstr ""
 "sind. Zum Freigeben folgenden Befehl im Terminal ausführen und Hylki neu "
 "starten:"
 
+#, fuzzy
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot save the key. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+"Diese Hylki-Installation stammt aus einer Neupaketierung von »FlatPark«, die "
+"»~/.gnupg« schreibgeschützt macht, sodass GnuPG seinen Agenten nicht starten "
+"kann und geheime Schlüssel nicht verwendbar sind. Zum Freigeben folgenden "
+"Befehl im Terminal ausführen und Hylki neu starten:"
+
+#, fuzzy
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+"»~/.gnupg« ist in der Sandbox von Hylki schreibgeschützt, sodass GnuPG "
+"seinen Agenten nicht starten kann und geheime Schlüssel nicht verwendbar "
+"sind. Zum Freigeben folgenden Befehl im Terminal ausführen und Hylki neu "
+"starten:"
+
 msgid "certifies"
 msgstr "zertifiziert"
 
@@ -2377,6 +2398,10 @@ msgstr ""
 
 msgid "Decrypted with your key."
 msgstr "Mit eigenem Schlüssel entschlüsselt."
+
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
@@ -8192,6 +8217,12 @@ msgstr "Eigene Antworten in der Nachrichtenliste anzeigen"
 
 msgid "Off shows the last message that arrived."
 msgstr "Wenn deaktiviert, wird die zuletzt eingegangene Nachricht angezeigt."
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
 
 msgid "Show all senders"
 msgstr "Alle Absender anzeigen"

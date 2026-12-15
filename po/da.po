@@ -2002,7 +2002,7 @@ msgstr "Afmeldt {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Listens afmeldingsside er åben i browseren."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."
@@ -2330,6 +2330,17 @@ msgid ""
 "restart Hylki:"
 msgstr ""
 
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot save the key. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
 msgid "certifies"
 msgstr ""
 
@@ -2359,6 +2370,10 @@ msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 msgid "Decrypted with your key."
 msgstr "Dekrypteret med din nøgle."
+
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Krypteret med nøglen {id}, som ikke findes i din nøglering."
@@ -8070,6 +8085,12 @@ msgstr "Vis dine egne svar i meddelelseslisten"
 
 msgid "Off shows the last message that arrived."
 msgstr "Når slået fra, vises den senest modtagne meddelelse."
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
 
 msgid "Show all senders"
 msgstr "Vis alle afsendere"

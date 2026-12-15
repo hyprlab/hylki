@@ -419,6 +419,7 @@ impl AppModel {
             | AppMsg::CountSmartFolders
             | AppMsg::SmartCounts(..)
             | AppMsg::SetSmartFolders(..)) => self.on_smart(msg, sender),
+            AppMsg::ReplyTimesLoaded(times) => self.on_reply_times_loaded(times, &sender),
             msg @ (AppMsg::RefreshUnifiedStarred | AppMsg::UnifiedStarredLoaded { .. }) => {
                 self.on_unified_starred(msg, sender)
             }
@@ -587,6 +588,7 @@ impl AppModel {
             | PrefOutput::SetPlainFont(..)
             | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref),
             PrefOutput::SetPreferPlain(on) => self.set_prefer_plain(on, &sender),
+            PrefOutput::SetThreadSortReplies(on) => self.set_thread_sort_replies(on, &sender),
             pref @ (PrefOutput::SetListLayout(..)
             | PrefOutput::SetListHeadings(..)
             | PrefOutput::SetListColumnScroll(..)

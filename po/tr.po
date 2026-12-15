@@ -2055,7 +2055,7 @@ msgstr "{name} aboneliğinden çıkıldı."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Listenin abonelikten çıkma sayfası tarayıcınızda açık."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."
@@ -2387,6 +2387,17 @@ msgid ""
 "restart Hylki:"
 msgstr ""
 
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot save the key. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
 msgid "certifies"
 msgstr ""
 
@@ -2416,6 +2427,10 @@ msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
 
 msgid "Decrypted with your key."
 msgstr "Anahtarınızla şifresi çözüldü."
+
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
@@ -8370,6 +8385,12 @@ msgstr "Kendi yanıtlarınızı ileti listesinde göster"
 
 msgid "Off shows the last message that arrived."
 msgstr "Kapalıyken gelen son ileti gösterilir."
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
 
 #, fuzzy
 msgid "Show all senders"

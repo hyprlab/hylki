@@ -14,6 +14,7 @@ use crate::models::{Message, ThreadSummary};
 pub(crate) use crate::ui::message_row::{tag_menu_entries, RowAction};
 use crate::ui::message_row::{RowData, RowShared};
 
+mod activity;
 mod component;
 mod conversations;
 mod day_fold;
@@ -40,6 +41,7 @@ mod types;
 mod views;
 mod writers;
 
+pub(crate) use activity::ReplyTimes;
 pub(crate) use filters::{CheckFilter, DateBound, QuickFilter, QuickFilters};
 pub(crate) use layout::after_next_paint;
 pub(crate) use on_flags::RowFlag;
@@ -203,6 +205,15 @@ pub(crate) struct MessageList {
     /// Off by default: the row describes the newest message this folder holds,
     /// as it always has. The sizes on the badges are not affected either way.
     thread_row_newest: bool,
+    /// Whether a reply you sent moves its conversation up the list, as its
+    /// row already says it does with `thread_row_newest` (#809). Off by
+    /// default.
+    thread_sort_replies: bool,
+    /// What your sent mail answers, per account, for `thread_sort_replies`;
+    /// read from the cache by the app, and empty until it is.
+    reply_times: Rc<activity::ReplyTimes>,
+    /// Bumped whenever `reply_times` changes, for a kept view's signature.
+    reply_times_gen: u64,
     /// Whether a conversation's row names everyone who wrote in it rather
     /// than only who wrote last (#752). On by default.
     thread_senders: bool,

@@ -1930,7 +1930,7 @@ msgstr "「{name}」の購読を解除しました。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "ブラウザーでメーリングリストの購読解除ページを開きました。"
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."
@@ -2247,6 +2247,17 @@ msgid ""
 "restart Hylki:"
 msgstr ""
 
+msgid ""
+"This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
+"so GnuPG cannot save the key. To allow it, run this in a terminal and "
+"restart Hylki:"
+msgstr ""
+
+msgid ""
+"~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
+"allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
 msgid "certifies"
 msgstr "証明"
 
@@ -2275,6 +2286,10 @@ msgstr ""
 
 msgid "Decrypted with your key."
 msgstr "自分の鍵で復号しました。"
+
+msgid ""
+"The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "鍵 {id} 宛てに暗号化されています。この鍵はキーリングにありません。"
@@ -7914,6 +7929,12 @@ msgstr "メッセージ一覧に自分の返信を表示する"
 
 msgid "Off shows the last message that arrived."
 msgstr "オフにすると、最後に届いたメッセージが表示されます。"
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
 
 msgid "Show all senders"
 msgstr "差出人を全員表示する"

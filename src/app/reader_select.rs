@@ -486,6 +486,8 @@ impl AppModel {
             self.open_draft(m, true, HandOffFiles::default(), &sender);
             return;
         }
+        // A passphrase prompt cancelled before may be asked again (#792).
+        crate::mail::pgp::new_open();
         self.follow_keyboard_into_reader();
         self.attachments.clear();
         self.attachments_loading = false;

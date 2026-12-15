@@ -572,11 +572,25 @@ pub(crate) fn import_keys(gpg: &Gpg, bytes: &[u8]) -> Result<ImportSummary, Stri
     let out = import_run(gpg, bytes, None);
     let s = import_summary(&out);
     if s.fingerprints.is_empty() {
-        return Err(out
-            .detail
+        return Err(import_failure(&out.said)
+            .or(out.detail)
             .unwrap_or_else(|| i18n("No key was found in that file.")));
     }
     Ok(s)
+}
+
+/// Why gpg imported nothing: the first thing it said that is not a note
+/// or a count. What follows the cause only repeats it ("import from
+/// '[stdin]' failed: No public key" after "no writable keyring found").
+pub(super) fn import_failure(said: &[String]) -> Option<String> {
+    said.iter()
+        .find(|l| {
+            !super::is_tally(l)
+                && !l.ends_with(" created")
+                && !l.starts_with("WARNING")
+                && !l.starts_with("Note")
+        })
+        .cloned()
 }
 
 /// An import as gpg reports it: keys gpg can hold go to gpg, the others

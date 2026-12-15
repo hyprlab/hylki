@@ -100,6 +100,8 @@ pub(super) enum PgpKeysCmd {
     Fetched(Result<ImportSummary, String>),
     /// What an import, delete or trust has to say, if anything.
     Done(Option<String>),
+    /// An import gpg had nowhere to write (#792).
+    ImportBlocked(pgp::AgentBlocked),
     Listed {
         generation: u64,
         own: Vec<KeyInfo>,
@@ -511,6 +513,15 @@ impl Component for PgpKeys {
             }
             PgpKeysCmd::Fetched(Ok(s)) => self.toast(&import_message(&s)),
             PgpKeysCmd::Fetched(Err(e)) => self.toast(&i18n_f("No key found: {e}", &[("e", &e)])),
+            PgpKeysCmd::ImportBlocked(b) => {
+                let parent = relm4::main_application().active_window();
+                crate::ui::dialog::alert_with_command(
+                    parent.as_ref(),
+                    &i18n("Could not import the key"),
+                    &b.message,
+                    &b.command,
+                );
+            }
             PgpKeysCmd::Done(text) => {
                 if let Some(text) = text {
                     self.toast(&text);
@@ -661,13 +672,19 @@ impl PgpKeys {
     /// Import the keys in a file's bytes.
     fn on_import_bytes(&mut self, bytes: Vec<u8>, sender: &ComponentSender<Self>) {
         sender.oneshot_command(async move {
-            let r = tokio::task::spawn_blocking(move || pgp::import_keys(&Gpg::system(), &bytes))
-                .await
-                .unwrap_or_else(|_| Err("task failed".into()));
-            PgpKeysCmd::Done(Some(match r {
-                Ok(s) => import_message(&s),
-                Err(e) => i18n_f("Could not import: {e}", &[("e", &e)]),
-            }))
+            let r = tokio::task::spawn_blocking(move || {
+                let gpg = Gpg::system();
+                pgp::import_keys(&gpg, &bytes).map_err(|e| (e, pgp::import_blocked(&gpg)))
+            })
+            .await
+            .unwrap_or_else(|_| Err(("task failed".into(), None)));
+            match r {
+                Ok(s) => PgpKeysCmd::Done(Some(import_message(&s))),
+                Err((_, Some(b))) => PgpKeysCmd::ImportBlocked(b),
+                Err((e, None)) => {
+                    PgpKeysCmd::Done(Some(i18n_f("Could not import: {e}", &[("e", &e)])))
+                }
+            }
         });
     }
 

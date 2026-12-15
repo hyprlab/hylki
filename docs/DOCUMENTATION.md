@@ -2234,8 +2234,9 @@ here needs a terminal.
   `systemctl --user enable --now gpg-agent.socket` once so the computer's
   agent is always there.
 - A Flatpak that mounts `~/.gnupg` read-only, such as FlatPark's repackage
-  of Hylki, cannot start that agent. Settings → Encryption and the message's
-  OpenPGP details then give the command that allows it,
+  of Hylki, cannot start that agent or import a key. Settings → Encryption,
+  the message's OpenPGP details and a failed import then give the command
+  that allows it,
   `flatpak override --user --filesystem=~/.gnupg co.hyprlab.Hylki`; restart
   Hylki after running it.
 - Hylki never stores a decrypted message on disk: an encrypted message is
@@ -2503,6 +2504,9 @@ signature** or **Signed, unknown key**.
 - *No passphrase prompt appears when you expect one*: gpg-agent remembers a
   passphrase for a while after you type it. `gpg-connect-agent reloadagent /bye`
   clears it, or shorten `default-cache-ttl` in `~/.gnupg/gpg-agent.conf`.
+- *The passphrase prompt was cancelled*: cancelling the prompt answers for
+  the whole conversation, so the other messages in it are not asked for
+  again. Open the conversation again to be asked once more.
 - *Could not be decrypted*: the message was encrypted to a key you do not
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;
@@ -2990,6 +2994,15 @@ ellipsis, as in "Ann … Carol, me", keeping as many of the latest as fit.
 The name's tooltip lists everyone in full and who started the
 conversation. The names of those with unread mail in the folder are bold. **Settings → Conversations → Show all senders**, on
 by default, switched off, shows only who wrote last.
+
+A conversation sits in the list by the newest message the folder holds.
+With **Settings → Conversations → Show your own replies in the message
+list** on, its row describes the newest message anywhere in the account,
+usually your reply in Sent. **Move conversations up when you reply**, below
+it and off by default, places the conversation by that reply too, so one you
+answered today sits with today's mail. It applies when the list is sorted by
+date, newest first, and reads the newest 5,000 messages of each account's
+Sent folder.
 
 **Settings → Message List → Columns** chooses what a single line shows and
 in what order: drag a column between **Shown** and **Not shown**, or along

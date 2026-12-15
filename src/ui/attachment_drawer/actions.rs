@@ -205,17 +205,28 @@ impl AttachmentDrawer {
             let window = self.window();
             gtk::glib::spawn_future_local(async move {
                 let r = gtk::gio::spawn_blocking(move || {
-                    crate::mail::pgp::import_keys(&crate::mail::pgp::Gpg::system(), &data)
+                    let gpg = crate::mail::pgp::Gpg::system();
+                    crate::mail::pgp::import_keys(&gpg, &data)
+                        .map_err(|e| (e, crate::mail::pgp::import_blocked(&gpg)))
                 })
                 .await
-                .unwrap_or_else(|_| Err("task failed".into()));
+                .unwrap_or_else(|_| Err(("task failed".into(), None)));
                 let (title, body) = match r {
                     Ok(s) if s.imported > 0 => (
                         i18n("Key imported"),
                         i18n("The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."),
                     ),
                     Ok(_) => (i18n("Already in your keyring"), String::new()),
-                    Err(e) => (i18n("Could not import the key"), e),
+                    Err((_, Some(b))) => {
+                        crate::ui::dialog::alert_with_command(
+                            window.as_ref(),
+                            &i18n("Could not import the key"),
+                            &b.message,
+                            &b.command,
+                        );
+                        return;
+                    }
+                    Err((e, None)) => (i18n("Could not import the key"), e),
                 };
                 crate::ui::dialog::alert(window.as_ref(), &title, &body);
             });
