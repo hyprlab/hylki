@@ -2021,7 +2021,7 @@ msgstr ""
 "La página para cancelar la suscripción de la lista está abierta en su "
 "navegador."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."

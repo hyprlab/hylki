@@ -2119,7 +2119,7 @@ msgstr "Вы отписались от «{name}»."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Страница отписки этого списка рассылки открыта в вашем браузере."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."

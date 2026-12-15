@@ -2019,7 +2019,7 @@ msgstr "Von {name} abgemeldet."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Die Abmeldeseite der Liste wird im Browser geöffnet."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr "Hylki {version} ist verfügbar"
 
 msgid "You have {old}."

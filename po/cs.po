@@ -2044,7 +2044,7 @@ msgstr "Odběr z {name} byl odhlášen."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "Stránka pro odhlášení odběru je otevřena v prohlížeči."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr "Je k dispozici Hylki {version}"
 
 msgid "You have {old}."

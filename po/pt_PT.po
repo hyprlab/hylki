@@ -2069,7 +2069,7 @@ msgstr "Subscrição de {name} cancelada."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "A página para cancelar a subscrição da lista está aberta no navegador."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."

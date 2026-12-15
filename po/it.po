@@ -2058,7 +2058,7 @@ msgstr "Disiscritto da {name}."
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pagina di disiscrizione della lista è aperta nel browser."
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."

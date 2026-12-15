@@ -1930,7 +1930,7 @@ msgstr "「{name}」の購読を解除しました。"
 msgid "The list’s unsubscribe page is open in your browser."
 msgstr "ブラウザーでメーリングリストの購読解除ページを開きました。"
 
-msgid "Hylki {version} Is Available"
+msgid "Hylki {version} is available"
 msgstr ""
 
 msgid "You have {old}."
