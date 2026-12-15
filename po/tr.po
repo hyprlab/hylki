@@ -8382,6 +8382,12 @@ msgstr "Kendi yanıtlarınızı ileti listesinde göster"
 msgid "Off shows the last message that arrived."
 msgstr "Kapalıyken gelen son ileti gösterilir."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Gönderen logolarını göster"

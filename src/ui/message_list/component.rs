@@ -408,6 +408,8 @@ impl SimpleComponent for MessageList {
                 size,
             } => self.on_conversation_size(account_id, id, size),
             MessageListInput::SetThreadRowNewest(on) => self.on_set_thread_row_newest(on),
+            MessageListInput::SetThreadSortReplies(on) => self.on_set_thread_sort_replies(on),
+            MessageListInput::SetReplyTimes(times) => self.on_set_reply_times(times),
             MessageListInput::SetThreadSenders(on) => self.on_set_thread_senders(on),
             MessageListInput::SetOwnAddresses(addresses) => self.on_set_own_addresses(addresses),
             MessageListInput::SetThreading(on) => self.on_set_threading(on),

@@ -8501,6 +8501,12 @@ msgstr "Отображать ваши ответы в списке сообще�
 msgid "Off shows the last message that arrived."
 msgstr "Если отключено, отображается последнее полученное сообщение."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Показывать логотипы отправителей"

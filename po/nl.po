@@ -8385,6 +8385,12 @@ msgstr "Toon je eigen antwoorden in de berichtenlijst"
 msgid "Off shows the last message that arrived."
 msgstr "Uit toont het laatste bericht dat is binnengekomen."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Toon afzenderlogo's"

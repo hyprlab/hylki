@@ -8818,6 +8818,12 @@ msgstr "Wyświetlanie własnych odpowiedzi na liście wiadomości"
 msgid "Off shows the last message that arrived."
 msgstr "Po wyłączeniu wyświetlana jest ostatnia otrzymana wiadomość."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Logo nadawców"

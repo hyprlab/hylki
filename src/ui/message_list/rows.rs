@@ -2,6 +2,7 @@
 //! the window of rows shown, and patching one row in place. A hot path:
 //! the algorithms here are tuned and kept as they are.
 
+use super::activity::order_by_activity;
 use super::layout::after_next_paint;
 use super::sort::{correspondents, message_cmp, tag_sort_key, text_key_cmp, SortOrder};
 use super::threading::{compute_thread_keys, latest_elsewhere, nested_members, thread_slot};
@@ -29,7 +30,7 @@ const FULL_ROWS_AT_MOST: usize = 3000;
 const PREVIEW_ROWS: usize = 2000;
 
 /// One conversation while the rows are built: its key and its messages.
-type Group = ((u32, String), Vec<Rc<Message>>);
+pub(super) type Group = ((u32, String), Vec<Rc<Message>>);
 
 /// What a conversation's row says of its newest message: when it came, who
 /// sent it, its preview and its time. The newer one in another folder
@@ -573,6 +574,10 @@ impl MessageList {
         if sort == SortOrder::Correspondents {
             grouped = self.sort_by_correspondents(grouped);
         }
+        // Your replies from Sent move a conversation up (#809).
+        let placed = self
+            .by_activity()
+            .then(|| order_by_activity(&mut grouped, &self.reply_times));
 
         // A reply that is sliding open, or shut, keeps doing so.
         let appearing: std::collections::HashSet<(u32, u32, u32)> = (0..self.shared.model.len())
@@ -590,7 +595,7 @@ impl MessageList {
         let day_starts = by_date.then(|| crate::datefmt::day_starts(crate::datefmt::now()));
 
         let (mut shown, mut rows, any_expanded) =
-            self.flatten_groups(grouped, &passes, day_starts.as_ref(), &appearing);
+            self.flatten_groups(grouped, placed, &passes, day_starts.as_ref(), &appearing);
 
         self.follow_renumbered_selection(&shown);
         // On screen, the window: as many rows as were before (so a rebuild
@@ -625,6 +630,7 @@ impl MessageList {
     fn flatten_groups(
         &mut self,
         grouped: Vec<Group>,
+        placed: Option<Vec<i64>>,
         passes: &impl Fn(&Message) -> bool,
         day_starts: Option<&[i64; 4]>,
         appearing: &std::collections::HashSet<(u32, u32, u32)>,
@@ -654,11 +660,12 @@ impl MessageList {
             .copied()
             .chain(self.selected_id)
             .collect();
-        for (key, mut msgs) in grouped {
+        for (i, (key, mut msgs)) in grouped.into_iter().enumerate() {
             let key = &key;
+            let at = placed.as_ref().map_or(msgs[0].timestamp, |p| p[i]);
             let section = day_starts
                 .as_ref()
-                .map_or(DaySection::None, |d| DaySection::of(msgs[0].timestamp, d));
+                .map_or(DaySection::None, |d| DaySection::of(at, d));
             if section != DaySection::None && self.folded_days.contains(&section) {
                 for m in &msgs {
                     unseen.remove(&(m.account_id, m.id));

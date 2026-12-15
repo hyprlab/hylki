@@ -8501,6 +8501,13 @@ msgid "Off shows the last message that arrived."
 msgstr "Ανενεργό: εμφανίζεται το τελευταίο μήνυμα που έφτασε."
 
 #, fuzzy
+msgid "Move conversations up when you reply"
+msgstr "Σήμανση της συνομιλίας ως μη αναγνωσμένης"
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+#, fuzzy
 msgid "Show all senders"
 msgstr "Εμφάνιση λογοτύπων αποστολέων"
 
@@ -13275,9 +13282,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Sort messages"
 #~ msgstr "Ταξινόμηση μηνυμάτων"
-
-#~ msgid "Mark the conversation as unread"
-#~ msgstr "Σήμανση της συνομιλίας ως μη αναγνωσμένης"
 
 #~ msgid ""
 #~ "The sender's organization labeled this message, without saying the "

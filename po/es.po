@@ -8179,6 +8179,12 @@ msgstr "Mostrar sus propias respuestas en la lista de mensajes"
 msgid "Off shows the last message that arrived."
 msgstr "Desactivado muestra el último mensaje recibido."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 msgid "Show all senders"
 msgstr "Mostrar todos los remitentes"
 

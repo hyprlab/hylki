@@ -6537,7 +6537,8 @@ msgid "The number keys add and remove tags."
 msgstr "Číselné klávesy přidávají a odebírají štítky."
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr "U klávesových zkratek Gmail zahajují klávesy g a * dvouklávesovou zkratku."
+msgstr ""
+"U klávesových zkratek Gmail zahajují klávesy g a * dvouklávesovou zkratku."
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Jednoklávesovou zkratkou může být pouze písmeno nebo symbol."
@@ -7912,7 +7913,8 @@ msgid "Restore Default"
 msgstr "Obnovit výchozí"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
-msgstr "Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
+msgstr ""
+"Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
 
 msgid "Set Shortcut"
 msgstr "Nastavit zkratku"
@@ -8148,6 +8150,12 @@ msgstr "Zobrazovat vlastní odpovědi v seznamu zpráv"
 
 msgid "Off shows the last message that arrived."
 msgstr "Při vypnutí se zobrazí poslední doručená zpráva."
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
 
 msgid "Show all senders"
 msgstr "Zobrazovat všechny odesílatele"

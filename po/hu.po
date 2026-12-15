@@ -8689,6 +8689,12 @@ msgstr "Jelenítse meg saját válaszait az üzenetlistában"
 msgid "Off shows the last message that arrived."
 msgstr "A legutóbb beérkezett üzenetet jeleníti meg."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Feladói logók megjelenítése"

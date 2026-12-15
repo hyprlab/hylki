@@ -70,6 +70,8 @@ pub(crate) struct PrefInit {
     /// A conversation's row speaks for the newest message anywhere in the
     /// account, the replies you sent included (#236).
     pub(crate) thread_row_newest: bool,
+    /// A reply you sent moves its conversation up the list (#809).
+    pub(crate) thread_sort_replies: bool,
     /// A conversation's row names everyone who wrote in it (#752).
     pub(crate) thread_senders: bool,
     /// Deleting a whole selected conversation asks for confirmation.
@@ -543,6 +545,7 @@ pub(crate) enum PrefOutput {
     SetPreviewerPictures(bool),
     SetThreadExpansion(bool),
     SetThreadRowNewest(bool),
+    SetThreadSortReplies(bool),
     SetThreadSenders(bool),
     SetConfirmThreadDelete(bool),
     SetSwipeEnabled(bool),

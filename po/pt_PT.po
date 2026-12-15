@@ -8418,6 +8418,12 @@ msgstr "Mostrar as suas próprias respostas na lista de mensagens"
 msgid "Off shows the last message that arrived."
 msgstr "Se estiver desativado, mostra a última mensagem recebida."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Mostrar logótipos dos remetentes"

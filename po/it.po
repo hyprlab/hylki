@@ -8377,6 +8377,12 @@ msgstr "Includere le risposte nell'elenco messaggi"
 msgid "Off shows the last message that arrived."
 msgstr "Se disattivato, è visibile l'ultimo messaggio arrivato."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Mostra loghi mittenti"

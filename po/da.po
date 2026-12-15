@@ -8082,6 +8082,12 @@ msgstr "Vis dine egne svar i meddelelseslisten"
 msgid "Off shows the last message that arrived."
 msgstr "Når slået fra, vises den senest modtagne meddelelse."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 msgid "Show all senders"
 msgstr "Vis alle afsendere"
 

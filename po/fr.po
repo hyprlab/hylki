@@ -8198,6 +8198,12 @@ msgstr "Afficher vos propres réponses dans la liste des messages"
 msgid "Off shows the last message that arrived."
 msgstr "Désactivé, affiche le dernier message reçu."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 msgid "Show all senders"
 msgstr "Afficher tous les expéditeurs"
 

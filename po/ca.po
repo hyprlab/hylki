@@ -8521,6 +8521,12 @@ msgstr "Mostra les teves pròpies respostes a la llista de missatges"
 msgid "Off shows the last message that arrived."
 msgstr "Desactivat mostra l'últim missatge que ha arribat."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 #, fuzzy
 msgid "Show all senders"
 msgstr "Mostra els logotips dels remitents"

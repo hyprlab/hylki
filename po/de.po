@@ -8214,6 +8214,12 @@ msgstr "Eigene Antworten in der Nachrichtenliste anzeigen"
 msgid "Off shows the last message that arrived."
 msgstr "Wenn deaktiviert, wird die zuletzt eingegangene Nachricht angezeigt."
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 msgid "Show all senders"
 msgstr "Alle Absender anzeigen"
 

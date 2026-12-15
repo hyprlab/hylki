@@ -7926,6 +7926,12 @@ msgstr "メッセージ一覧に自分の返信を表示する"
 msgid "Off shows the last message that arrived."
 msgstr "オフにすると、最後に届いたメッセージが表示されます。"
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 msgid "Show all senders"
 msgstr "差出人を全員表示する"
 

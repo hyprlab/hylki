@@ -152,7 +152,7 @@ impl MessageList {
             Some(ms) if self.sort == SortOrder::DateOldest => {
                 ms.iter().map(|m| m.timestamp).min()
             }
-            Some(ms) => ms.iter().map(|m| m.timestamp).max(),
+            Some(ms) => Some(self.activity_of(ms)),
             None => None,
         }
         .unwrap_or(m.timestamp);

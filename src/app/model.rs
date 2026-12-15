@@ -869,6 +869,9 @@ pub(crate) struct AppModel {
     /// Whether a conversation's row speaks for the newest message anywhere in
     /// the account, the replies you sent included (#236). Off by default.
     pub(super) thread_row_newest: bool,
+    /// Whether a reply you sent moves its conversation up the list (#809).
+    pub(super) thread_sort_replies: bool,
+    pub(super) reply_times_load: super::reply_times::ReplyTimesLoad,
     /// Whether a conversation's row names everyone who wrote in it (#752).
     pub(super) thread_senders: bool,
     /// Whether deleting a whole selected conversation asks for confirmation.

@@ -7539,6 +7539,12 @@ msgstr ""
 msgid "Off shows the last message that arrived."
 msgstr ""
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
 msgid "Show all senders"
 msgstr ""
 

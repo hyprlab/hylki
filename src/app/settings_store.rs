@@ -35,6 +35,7 @@ impl AppModel {
             threads_expanded: self.threads_expanded,
             thread_expansion: self.thread_expansion,
             thread_row_newest: self.thread_row_newest,
+            thread_sort_replies: self.thread_sort_replies,
             thread_senders: self.thread_senders,
             thread_newest_first: self.thread_newest_first,
             fold_messages: self.fold_messages,
@@ -254,6 +255,8 @@ impl AppModel {
             .emit(MessageListInput::SetThreadExpansion(self.thread_expansion));
         self.message_list
             .emit(MessageListInput::SetThreadRowNewest(self.thread_row_newest));
+        self.message_list
+            .emit(MessageListInput::SetThreadSortReplies(self.thread_sort_replies));
         self.message_list
             .emit(MessageListInput::SetThreadSenders(self.thread_senders));
         self.message_list

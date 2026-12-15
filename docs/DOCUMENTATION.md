@@ -2992,6 +2992,15 @@ The name's tooltip lists everyone in full and who started the
 conversation. The names of those with unread mail in the folder are bold. **Settings → Conversations → Show all senders**, on
 by default, switched off, shows only who wrote last.
 
+A conversation sits in the list by the newest message the folder holds.
+With **Settings → Conversations → Show your own replies in the message
+list** on, its row describes the newest message anywhere in the account,
+usually your reply in Sent. **Move conversations up when you reply**, below
+it and off by default, places the conversation by that reply too, so one you
+answered today sits with today's mail. It applies when the list is sorted by
+date, newest first, and reads the newest 5,000 messages of each account's
+Sent folder.
+
 **Settings → Message List → Columns** chooses what a single line shows and
 in what order: drag a column between **Shown** and **Not shown**, or along
 the row. Any number of columns can be shown. The subject always stays, and

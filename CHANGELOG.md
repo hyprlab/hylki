@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **New: a reply moves its conversation up the list** (#809, requested by
+  frederiksemmel). **Settings → Conversations → Move conversations up when
+  you reply**, off by default and greyed until **Show your own replies in
+  the message list** is on, places a conversation by your newest reply in
+  Sent when that is later than anything the folder holds, so its position
+  matches the time its row shows. It applies when the list is sorted by
+  date, newest first, and the date headings follow. The reply times come
+  from each account's newest 5,000 sent messages in the cache, read again
+  after every sync. Stored as `thread_sort_replies` in `privacy.toml`.
+
 - **Fix: importing a key into a read-only ~/.gnupg said only "secret keys
   read: 1"** (#792, reported by ProjectMoon). A failed import showed the
   last line gpg printed, which is its count of the keys it read. It now

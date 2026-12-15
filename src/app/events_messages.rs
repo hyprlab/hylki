@@ -540,6 +540,8 @@ impl AppModel {
         // rather than kept from before it (#222).
         self.message_list
             .emit(MessageListInput::RecheckThreadSummaries(account_id));
+        // A reply sent or filed since may move its conversation (#809).
+        self.load_reply_times(sender);
     }
 
     /// Runs after `after_list_changed` forgets the stored conversations,

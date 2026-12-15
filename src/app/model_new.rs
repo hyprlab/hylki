@@ -578,6 +578,8 @@ impl AppModel {
             previewer_pictures: prefs.previewer_pictures,
             thread_expansion: prefs.thread_expansion,
             thread_row_newest: prefs.thread_row_newest,
+            thread_sort_replies: prefs.thread_sort_replies,
+            reply_times_load: Default::default(),
             thread_senders: prefs.thread_senders,
             confirm_thread_delete: prefs.confirm_thread_delete,
             selection_from_cards: false,
