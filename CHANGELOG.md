@@ -29,6 +29,12 @@
   importing from Settings → Encryption or from an attachment opens a dialog
   that says so and gives the `flatpak override` command, with a Copy button.
 
+- **Fix: the update dialog opened with empty space around its text.** With
+  three buttons, libadwaita sized the dialog for the buttons stacked and then
+  opened it with them in a row. Message dialogs now take the height of the
+  width they open at, and the update dialog's Release Notes is a link under
+  the version line instead of a button.
+
 - **New: change the single-key shortcuts** (#803, requested by jecogeo).
   **Settings → System → Customize Shortcuts**, also opened by Customize… in
   the Ctrl+? list, lists every action a single key can run, with its key, and a click on one asks for its new key. A key
