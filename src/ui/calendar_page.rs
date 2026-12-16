@@ -35,6 +35,7 @@ mod inspect;
 mod manage;
 pub(crate) use manage::Incoming;
 mod month;
+mod organizer;
 mod panel;
 mod phone;
 mod paint;
@@ -63,8 +64,9 @@ pub(crate) struct CalendarInit {
     pub(crate) names: AccountNames,
     /// The user's addresses, for their own answers to meetings.
     pub(crate) me: Vec<String>,
-    /// Who a meeting made here is organized by.
-    pub(crate) organizer: Option<InvitePerson>,
+    /// The identities mail can go out as, the first account's first: a
+    /// meeting is organized by the one its calendar belongs to (#814).
+    pub(crate) senders: Vec<InvitePerson>,
 }
 
 #[derive(Debug)]
@@ -124,7 +126,7 @@ pub(crate) enum CalendarInput {
     Hidden(Vec<String>),
     Identities {
         me: Vec<String>,
-        organizer: Option<InvitePerson>,
+        senders: Vec<InvitePerson>,
         names: AccountNames,
     },
     /// A calendar file opened with Hylki (#767) or an attachment's (#804):
@@ -244,7 +246,7 @@ pub(crate) struct CalendarPage {
     /// Reloads waiting out a burst of changes.
     reloading: HashSet<String>,
     names: AccountNames,
-    organizer: Option<InvitePerson>,
+    senders: Vec<InvitePerson>,
     /// The last change made, and what undoes it.
     undo: Option<data::Undo>,
     listed_at: Option<std::time::Instant>,
@@ -315,7 +317,7 @@ impl Component for CalendarPage {
             watched: HashMap::new(),
             reloading: HashSet::new(),
             names: init.names,
-            organizer: init.organizer,
+            senders: init.senders,
             undo: None,
             listed_at: None,
             shown: Rc::new(Vec::new()),
@@ -453,11 +455,11 @@ impl Component for CalendarPage {
             }
             CalendarInput::Identities {
                 me,
-                organizer,
+                senders,
                 names,
             } => {
-                self.ctx.borrow_mut().me = me;
-                self.organizer = organizer;
+                self.ctx.borrow_mut().me = organizer::with_calendars(me, &self.calendars);
+                self.senders = senders;
                 self.names = names;
             }
         }

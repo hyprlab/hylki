@@ -41,6 +41,18 @@
   where Up found no line above it and typing went under the quote. The
   caret now stays at the end of the last line that shows.
 
+- **Fix: a meeting was organized and sent by the first mail account**
+  (#814, reported by jecogeo). A meeting with invitees took the first
+  account in Settings → Accounts as its organizer, whichever calendar it was
+  made in, so the invitation went out from that account and Google listed
+  the calendar's own account as an attendee. The organizer is now the
+  account of the calendar the meeting is saved in, by the address that
+  calendar schedules as, and the invitation goes out from that account; a
+  calendar on this computer still takes the first account. Hylki also no
+  longer mails invitations for a calendar whose server sends them itself
+  (iCloud, Microsoft 365, Exchange and other servers that save schedules),
+  as Evolution does, so attendees get one each.
+
 - **Fix: mail that only talks about verification codes offered one to
   copy.** A GitHub notice whose subject mentioned verification codes raised
   a Copy Code notification for four characters of an ID in it: two

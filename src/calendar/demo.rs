@@ -31,6 +31,7 @@ fn cal(uid: &str, name: &str, account: Option<&str>, color: &str, kind: CalKind)
         uid: uid.into(),
         name: name.into(),
         account: account.map(Into::into),
+        address: None,
         color: color.into(),
         writable: matches!(kind, CalKind::Local | CalKind::Remote),
         tasks: false,

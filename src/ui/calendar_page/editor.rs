@@ -3,6 +3,7 @@
 //! this is for the rest (how it repeats, its alarms, who is invited).
 
 use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -49,7 +50,7 @@ pub(crate) fn open(
     calendar: &str,
     existing: bool,
     writable: bool,
-    me: Option<InvitePerson>,
+    organizers: HashMap<String, InvitePerson>,
     done: impl Fn(Outcome) + 'static,
 ) {
     let dialog = adw::Dialog::new();
@@ -554,7 +555,13 @@ pub(crate) fn open(
         out.private = private.is_active();
         out.color = color_row.color();
         out.attendees = invitees.borrow().clone();
+        let calendar = cal_uids
+            .get(cal_row.selected() as usize)
+            .cloned()
+            .unwrap_or_default();
+        // The calendar chosen last decides who organizes (#814).
         if !out.attendees.is_empty() && out.organizer.is_none() {
+            let me = organizers.get(&calendar).cloned();
             out.organizer = me.clone();
             if let Some(me) = &me {
                 if !out.attendees.iter().any(|a| a.email.eq_ignore_ascii_case(&me.email)) {
@@ -569,10 +576,6 @@ pub(crate) fn open(
                 }
             }
         }
-        let calendar = cal_uids
-            .get(cal_row.selected() as usize)
-            .cloned()
-            .unwrap_or_default();
         d.close();
         done(Outcome::Save {
             draft: Box::new(out),

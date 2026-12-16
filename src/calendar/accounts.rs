@@ -265,6 +265,7 @@ mod tests {
             uid: uid.into(),
             name: name.into(),
             account: None,
+            address: None,
             color: "#3584e4".into(),
             writable: true,
             tasks: false,

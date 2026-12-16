@@ -96,6 +96,7 @@ impl CalendarPage {
                 .filter(|c| c.writable)
                 .map(|c| c.uid.clone())
                 .collect();
+            ctx.me = super::organizer::with_calendars(std::mem::take(&mut ctx.me), &self.calendars);
         }
         self.parts.side.set_calendars(&self.calendars, &self.hidden);
         let mut pending = Vec::new();

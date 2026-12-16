@@ -20,7 +20,7 @@ use crate::calendar::answer;
 use crate::calendar::edit::{self, Change, Draft, Scope, Span};
 use crate::calendar::model::{Comp, Occ, OccKey};
 use crate::calendar::prefs::View;
-use crate::calendar::store::{self, CalInfo};
+use crate::calendar::store::{self, Backend, CalInfo};
 use crate::calendar::time::{local_unix, local_wall};
 use crate::i18n::{i18n, i18n_f};
 
@@ -280,7 +280,7 @@ impl CalendarPage {
         let text = i18n_f("Added “{title}”", &[("title", &draft.summary)]);
         self.done_toast(&text, sender);
         if attendees {
-            self.send_invites(&node, &draft, false, sender);
+            self.send_invites(calendar, &node, &draft, false, sender);
         }
     }
 
@@ -360,6 +360,7 @@ impl CalendarPage {
         let parent = self.parts.views.clone();
         let original_cal = calendar.to_string();
         let is_existing = existing.is_some();
+        let organizers = self.organizers(&calendars);
         editor::open(
             &parent,
             draft,
@@ -367,7 +368,7 @@ impl CalendarPage {
             calendar,
             is_existing,
             writable,
-            self.organizer.clone(),
+            organizers,
             move |outcome| {
                 let _ = s.send(CalendarInput::EditorDone {
                     outcome,
@@ -448,7 +449,7 @@ impl CalendarPage {
         self.done_toast(&i18n("Event saved"), sender);
         if organized {
             if let Some(n) = sent {
-                self.send_invites(&n, draft, false, sender);
+                self.send_invites(&cal, &n, draft, false, sender);
             }
         }
     }
@@ -569,7 +570,7 @@ impl CalendarPage {
         if organized {
             if let Some(n) = before.first() {
                 let d = Draft::from_occ(occ, master.as_deref(), &mut crate::calendar::time::Zones::default());
-                self.send_invites(n, &d, true, sender);
+                self.send_invites(&cal, n, &d, true, sender);
             }
         }
     }
@@ -655,10 +656,21 @@ impl CalendarPage {
         }
     }
 
-    /// Mail the attendees of an event the user organizes: the invitation,
-    /// or with `cancel` the news that it's off.
-    fn send_invites(&self, node: &crate::calendar::tree::Node, draft: &Draft, cancel: bool, sender: &ComponentSender<Self>) {
-        let Some(org) = draft.organizer.clone().or_else(|| self.organizer.clone()) else {
+    /// Mail the attendees of an event the user organizes in `calendar`:
+    /// the invitation, or with `cancel` the news that it's off. Not when
+    /// the calendar's server mails them itself (#814).
+    fn send_invites(
+        &self,
+        calendar: &str,
+        node: &crate::calendar::tree::Node,
+        draft: &Draft,
+        cancel: bool,
+        sender: &ComponentSender<Self>,
+    ) {
+        if self.backend == Backend::Eds && crate::calendar::server_invites(calendar) {
+            return;
+        }
+        let Some(org) = draft.organizer.clone().or_else(|| self.organizer(calendar)) else {
             return;
         };
         let to: Vec<String> = draft

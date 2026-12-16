@@ -63,6 +63,7 @@ fn info(e: &Entry) -> CalInfo {
         uid: e.uid.clone(),
         name: e.name.clone(),
         account: None,
+        address: None,
         color: e.color.clone(),
         writable: true,
         tasks: false,

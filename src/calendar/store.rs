@@ -34,6 +34,9 @@ pub(crate) struct CalInfo {
     pub(crate) name: String,
     /// The account it belongs to, named as elsewhere here.
     pub(crate) account: Option<String>,
+    /// The address its account schedules meetings as, the organizer of
+    /// one made in it (#814). None for a calendar on this computer.
+    pub(crate) address: Option<String>,
     /// `#rrggbb`.
     pub(crate) color: String,
     pub(crate) writable: bool,
@@ -336,6 +339,7 @@ mod tests {
             uid: uid.into(),
             name: uid.into(),
             account: None,
+            address: None,
             color: "#3584e4".into(),
             writable: true,
             tasks: false,
