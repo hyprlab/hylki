@@ -41,6 +41,12 @@
   where Up found no line above it and typing went under the quote. The
   caret now stays at the end of the last line that shows.
 
+- **Fix: a declined meeting looked like one that had ended** (#816,
+  requested by jecogeo). Declined meetings were only drawn faded, the look
+  **Dim past events** gives every event that is over. They are now struck
+  through as well, in every view and in the day panel, as cancelled events
+  are. **Settings → Calendar → Show declined meetings** hides them.
+
 - **Fix: a deleted occurrence of a meeting you were invited to came back**
   (#815, reported by jecogeo). Google lets a guest change only their own
   answer to a meeting: taking one date out of the series, which is how an
