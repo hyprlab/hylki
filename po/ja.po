@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
-"PO-Revision-Date: 2026-12-11 18:57+0000\n"
+"PO-Revision-Date: 2026-12-16 13:27+0000\n"
 "Last-Translator: inryoku <317369492+yukionr@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -1464,13 +1464,11 @@ msgstr ""
 msgid "Your tags"
 msgstr "自分のタグ"
 
-#, fuzzy
 msgid "Customize…"
-msgstr "カスタム…"
+msgstr "カスタマイズ…"
 
-#, fuzzy
 msgid "Customize Shortcuts"
-msgstr "列をカスタマイズ…"
+msgstr "ショートカットをカスタマイズ"
 
 msgid "Hide Status Bar"
 msgstr "ステータスバーを隠す"
@@ -1687,19 +1685,16 @@ msgstr "このアカウントでは受信トレイを利用できません"
 msgid "No {v1} folder available for some messages"
 msgstr "一部のメッセージで{v1}フォルダーを利用できません"
 
-#, fuzzy
 msgid "Fetching the message to save…"
-msgstr "サーバーを検索中…"
+msgstr "保存するメッセージを取得中…"
 
-#, fuzzy
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] "{n} 件のメッセージを送信中…"
+msgstr[0] "保存するメッセージを {n} 件取得中…"
 
-#, fuzzy
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] "{total} 件中 {n} 件のメッセージを送信しました"
+msgstr[0] "メッセージを {total} 件中 {n} 件取得しました…"
 
 msgid "Remove Account?"
 msgstr "アカウントを削除しますか？"
@@ -1931,10 +1926,10 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr "ブラウザーでメーリングリストの購読解除ページを開きました。"
 
 msgid "Hylki {version} is available"
-msgstr ""
+msgstr "Hylki {version} が利用できます"
 
 msgid "You have {old}."
-msgstr ""
+msgstr "現在のバージョンは {old} です。"
 
 msgid "Update Available"
 msgstr "アップデートがあります"
@@ -1956,9 +1951,8 @@ msgstr "コマンドをコピー"
 msgid "Update"
 msgstr "更新"
 
-#, fuzzy
 msgid "Updating to {version}"
-msgstr "OpenPGP v{version}"
+msgstr "{version} に更新中"
 
 msgid "Updating Hylki"
 msgstr "Hylkiを更新中"
@@ -1966,13 +1960,11 @@ msgstr "Hylkiを更新中"
 msgid "Hide"
 msgstr "非表示"
 
-#, fuzzy
 msgid "Updated to {version}"
-msgstr "OpenPGP v{version}"
+msgstr "{version} に更新しました"
 
-#, fuzzy
 msgid "Restart to use it."
-msgstr "再起動して更新"
+msgstr "再起動すると新しいバージョンを使えます。"
 
 msgid "Restart to Update"
 msgstr "再起動して更新"
@@ -2240,23 +2232,35 @@ msgid ""
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
+"FlatPark が再パッケージしたこの Hylki では、~/.gnupg が読み取り専用です。"
+"GnuPG がエージェントを起動できないため、秘密鍵を使えません。書き込みを許可する"
+"には、端末で次のコマンドを実行し、Hylki を再起動してください。"
 
 msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
 "and your secret keys cannot be used. To allow it, run this in a terminal and "
 "restart Hylki:"
 msgstr ""
+"Hylki のサンドボックスでは ~/.gnupg が読み取り専用です。GnuPG がエージェントを"
+"起動できないため、秘密鍵を使えません。書き込みを許可するには、端末で次のコマン"
+"ドを実行し、Hylki を再起動してください。"
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot save the key. To allow it, run this in a terminal and "
 "restart Hylki:"
 msgstr ""
+"FlatPark が再パッケージしたこの Hylki では、~/.gnupg が読み取り専用です。"
+"GnuPG が鍵を保存できません。書き込みを許可するには、端末で次のコマンドを実行"
+"し、Hylki を再起動してください。"
 
 msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
+"Hylki のサンドボックスでは ~/.gnupg が読み取り専用のため、GnuPG が鍵を保存でき"
+"ません。書き込みを許可するには、端末で次のコマンドを実行し、Hylki を再起動して"
+"ください。"
 
 msgid "certifies"
 msgstr "証明"
@@ -2290,6 +2294,8 @@ msgstr "自分の鍵で復号しました。"
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+"パスフレーズの入力をキャンセルしました。復号するには、メッセージをもう一度開い"
+"てください。"
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "鍵 {id} 宛てに暗号化されています。この鍵はキーリングにありません。"
@@ -4331,21 +4337,18 @@ msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 "カレンダーと、それに含まれるすべての予定をこのコンピューターから削除します。"
 
-#, fuzzy
 msgid "{name} Cannot Be Deleted"
-msgstr "メールキャッシュのロックを解除できません"
+msgstr "「{name}」を削除できません"
 
-#, fuzzy
 msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
 msgstr ""
-"このスレッド内の {n} 件のメッセージをすべて削除します。この確認は「設定」でオ"
-"フにできます。"
+"Evolution Data Server がこの項目の削除を許可していません。「設定」でオフにする"
+"と非表示にできます。"
 
-#, fuzzy
 msgid "Open Settings"
-msgstr "設定"
+msgstr "設定を開く"
 
 msgid "Could not read the file: {e}"
 msgstr "ファイルを読み取れませんでした（{e}）"
@@ -4522,13 +4525,11 @@ msgstr "更新"
 msgid "Delete Calendar…"
 msgstr "カレンダーを削除…"
 
-#, fuzzy
 msgid "Overdue since {date}"
-msgstr "{date}以降"
+msgstr "期限：{date}（期限切れ）"
 
-#, fuzzy
 msgid "Due {date}"
-msgstr "日付: {date}"
+msgstr "期限：{date}"
 
 msgid "Due Today"
 msgstr "期限を今日に設定"
@@ -4542,9 +4543,8 @@ msgstr "期限を1週間後に設定"
 msgid "No Due Date"
 msgstr "期限なし"
 
-#, fuzzy
 msgid "New Task Here"
-msgstr "新しいタスク"
+msgstr "ここにタスクを作成"
 
 msgid "Go to today (T)"
 msgstr "今日に移動（T）"
@@ -4602,27 +4602,23 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n}分"
 
-#, fuzzy
 msgid "Tasks"
-msgstr "タスクがありません"
+msgstr "タスク"
 
-#, fuzzy
 msgid "Show tasks in the calendar"
-msgstr "このアカウントのカレンダーを表示"
+msgstr "カレンダーにタスクを表示する"
 
 msgid "Each task with a due date, on its day beside the events."
-msgstr ""
+msgstr "タスクを期限の日に、その日の予定と一緒に表示します。"
 
-#, fuzzy
 msgid "Show completed tasks"
-msgstr "書式付きで表示"
+msgstr "完了済みのタスクを表示する"
 
 msgid "Show overdue tasks on today"
-msgstr ""
+msgstr "期限を過ぎたタスクを今日の欄に表示する"
 
-#, fuzzy
 msgid "Disabled when tasks are not shown in the calendar"
-msgstr "クラシックレイアウトでのみ使用します。"
+msgstr "カレンダーにタスクを表示しない場合は使用できません"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -6230,13 +6226,11 @@ msgstr "次のメッセージ"
 msgid "Previous message"
 msgstr "前のメッセージ"
 
-#, fuzzy
 msgid "Move down the list without opening"
-msgstr "この行を開かずに選択"
+msgstr "メッセージを開かずに次の行に移動"
 
-#, fuzzy
 msgid "Move up the list without opening"
-msgstr "この行を開かずに選択"
+msgstr "メッセージを開かずに前の行に移動"
 
 msgid "Open the message the cursor is on"
 msgstr "カーソル位置のメッセージを開く"
@@ -6256,24 +6250,20 @@ msgstr "スレッド内の次のメッセージ"
 msgid "Previous message in the conversation"
 msgstr "スレッド内の前のメッセージ"
 
-#, fuzzy
 msgid "Expand every message of the conversation"
-msgstr "スレッド内のすべてのメッセージを展開・折りたたみ"
+msgstr "スレッド内のすべてのメッセージを展開"
 
-#, fuzzy
 msgid "Collapse every message of the conversation"
-msgstr "スレッド内のすべてのメッセージを展開・折りたたみ"
+msgstr "スレッド内のすべてのメッセージを折りたたむ"
 
 msgid "Reply to all"
 msgstr "全員に返信"
 
-#, fuzzy
 msgid "Reply in a window"
-msgstr "別ウィンドウでメッセージを作成"
+msgstr "別ウィンドウで返信"
 
-#, fuzzy
 msgid "Reply to all in a window"
-msgstr "別ウィンドウで返信・全員に返信"
+msgstr "別ウィンドウで全員に返信"
 
 msgid "Forward in a window"
 msgstr "別ウィンドウで転送"
@@ -6308,16 +6298,14 @@ msgstr "既読にする"
 msgid "Mark the conversation as unread and close it"
 msgstr "スレッドを未読にして閉じる"
 
-#, fuzzy
 msgid "Mark as unread"
 msgstr "未読にする"
 
 msgid "Mark as unread from this message on and close it"
 msgstr "このメッセージ以降を未読にしてスレッドを閉じる"
 
-#, fuzzy
 msgid "Mark as unread from this message on"
-msgstr "このメッセージ以降を未読にしてスレッドを閉じる"
+msgstr "このメッセージ以降を未読にする"
 
 msgid "Select this row without opening it"
 msgstr "この行を開かずに選択"
@@ -6340,19 +6328,19 @@ msgstr "別ウィンドウでメッセージを作成"
 msgid "Check for new mail"
 msgstr "新着メールを確認"
 
-#, fuzzy
 msgid "Show the keyboard shortcuts"
-msgstr "キーボードショートカット"
+msgstr "キーボードショートカットを表示"
 
-#, fuzzy
 msgid "The number keys add and remove tags."
-msgstr "タグの追加と削除"
+msgstr "数字キーはタグの追加と削除に使います。"
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
+"Gmail のキー操作では、g または * に続けて別のキーを押すとショートカットが使え"
+"ます。"
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
+msgstr "単一キーのショートカットには、文字か記号だけを割り当てられます。"
 
 msgid "Later today ({time})"
 msgstr "今日中（{time}）"
@@ -6634,9 +6622,8 @@ msgstr "コピーしました"
 msgid "Puts the code on the clipboard"
 msgstr "コードをクリップボードにコピー"
 
-#, fuzzy
 msgid "Not sent:"
-msgstr "非表示"
+msgstr "送信できませんでした："
 
 msgid "The actions above the list apply to all of them."
 msgstr "一覧の上にある操作は、選択したすべての項目に適用されます。"
@@ -7691,43 +7678,46 @@ msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
 msgstr ""
+"操作をクリックすると、別のキーを割り当てられます。矢印キー、タグ用の数字キー、"
+"Ctrl キーと組み合わせて使うキーは変更できません。"
 
 msgid "Restore Default"
 msgstr "既定値に戻す"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
+"「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除で"
+"きます。"
 
-#, fuzzy
 msgid "Set Shortcut"
-msgstr "キーボードショートカット"
+msgstr "ショートカットを設定"
 
-#, fuzzy
 msgid "Remove Key"
-msgstr "この鍵を取り除きますか？"
+msgstr "割り当てを解除"
 
-#, fuzzy
 msgid "Replace"
-msgstr "返信済み"
+msgstr "置き換える"
 
 msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
 msgstr ""
+"Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単独で"
+"押してください。"
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
 msgstr ""
+"{key} はすでに「{action}」に割り当てられています。割り当てを置き換えるには "
+"Enter キーを押してください。別のキーを押して選び直すこともできます。"
 
-#, fuzzy
 msgid "Restore the Default Shortcuts?"
-msgstr "既定値に戻す"
+msgstr "ショートカットを既定値に戻しますか？"
 
 msgid "Every key changed here goes back to its default."
-msgstr ""
+msgstr "ここで変更したキーの割り当てをすべて既定値に戻します。"
 
-#, fuzzy
 msgid "Restore"
-msgstr "再起動"
+msgstr "既定値に戻す"
 
 msgid "Filters"
 msgstr "フィルター"
@@ -7935,10 +7925,10 @@ msgid "Off shows the last message that arrived."
 msgstr "オフにすると、最後に届いたメッセージが表示されます。"
 
 msgid "Move conversations up when you reply"
-msgstr ""
+msgstr "返信したスレッドを一覧の上部に移動する"
 
 msgid "Only when sorted newest first."
-msgstr ""
+msgstr "新しい順に並べている場合にのみ有効です。"
 
 msgid "Show all senders"
 msgstr "差出人を全員表示する"
@@ -8290,12 +8280,11 @@ msgstr "「新規メッセージ」ボタンを表示する"
 msgid "Refresh button position"
 msgstr "更新ボタンの位置"
 
-#, fuzzy
 msgid "Show folders on long press in rail"
-msgstr "差出人のロゴを表示する"
+msgstr "アイコンバーで長押ししてフォルダーを表示する"
 
 msgid "Disabled when sidebar is expanded"
-msgstr ""
+msgstr "サイドバーを展開しているときは無効です"
 
 msgid "Open at startup"
 msgstr "起動時に開く"
@@ -8393,13 +8382,11 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 "以下の項目はアイコンバー内で折りたたんで表示します。長押しすると開きます。"
 
-#, fuzzy
 msgid "Disabled when classic layout is enabled"
-msgstr "クラシックレイアウトでのみ使用します。"
+msgstr "クラシックレイアウトでは使用できません"
 
-#, fuzzy
 msgid "Disabled when standard layout is enabled"
-msgstr "クラシックレイアウトでのみ使用します。"
+msgstr "標準レイアウトでは使用できません"
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8633,22 +8620,21 @@ msgstr "次の期限は {date} です"
 msgid "Task completed"
 msgstr "タスクを完了しました"
 
-#, fuzzy
 msgid "Task moved"
-msgstr "タスクを完了しました"
+msgstr "タスクを移動しました"
 
 msgid "Task deleted"
 msgstr "タスクを削除しました"
 
 msgid "Task Lists"
-msgstr ""
+msgstr "タスクリスト"
 
 msgid "Show Only This List"
-msgstr ""
+msgstr "このリストだけを表示"
 
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] ""
+msgstr[0] "タスクリスト：{n}個を非表示"
 
 msgid "This Week"
 msgstr "今週"
@@ -8673,7 +8659,7 @@ msgstr ""
 "インし、カレンダーを有効にしてください。"
 
 msgid "Every Task List Hidden"
-msgstr ""
+msgstr "すべてのタスクリストが非表示です"
 
 msgid "No Tasks"
 msgstr "タスクがありません"
@@ -9842,12 +9828,11 @@ msgstr ""
 "Evolution Data Server が管理しています。サインイン情報は Evolution で変更でき"
 "ます。"
 
-#, fuzzy
 msgid "Kept on this computer"
-msgstr "このコンピューターに保存します。"
+msgstr "このコンピューターに保存"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
+msgstr "オフにしたカレンダーは、カレンダーの一覧にも表示されなくなります。"
 
 msgid "Add Account"
 msgstr "アカウントを追加"
@@ -9897,7 +9882,7 @@ msgid "Show its calendars"
 msgstr "このアカウントのカレンダーを表示"
 
 msgid "Show its calendars and task lists"
-msgstr ""
+msgstr "このアカウントのカレンダーとタスクリストを表示"
 
 msgid "A CardDAV account in Settings → Contacts"
 msgstr "「設定 → 連絡先」にある CardDAV アカウント"
@@ -10290,7 +10275,7 @@ msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "単一キーのショートカットを Gmail と同じ割り当てに切り替えます。"
 
 msgid "Give an action another single key."
-msgstr ""
+msgstr "単一キーのショートカットを変更します。"
 
 msgid "Status bar"
 msgstr "ステータスバー"

@@ -279,10 +279,10 @@
   day that keeps its own time and zone, and the next occurrence is found
   from the panel's midnight.
 
-- **Translations:** Japanese (PRs #794 and #798 by inryoku), 2974 of 2987
-  strings translated. German (PR #806 by Samuel Edlmeier), complete, 3027 of
-  3027. Czech (PRs #807, #808 and #811 by Radomil Martinec), new, 3032 of
-  3033. French (PRs #810 and #817 by frenchy82), 3032 of 3033.
+- **Translations:** Japanese (PRs #794, #798 and #818 by inryoku), 3032 of
+  3033 strings translated. German (PR #806 by Samuel Edlmeier), complete,
+  3027 of 3027. Czech (PRs #807, #808 and #811 by Radomil Martinec), new,
+  3032 of 3033. French (PRs #810 and #817 by frenchy82), 3032 of 3033.
 
 ## 2.1.3 — 2026-12-13
 
