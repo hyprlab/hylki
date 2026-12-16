@@ -35,6 +35,12 @@
   width they open at, and the update dialog's Release Notes is a link under
   the version line instead of a button.
 
+- **Fix: Up from the bottom of a reply went to the top of the message**
+  (#812, reported by andreamoro). With the quote folded, moving below the
+  last line put the caret past the hidden quote, next to the ••• button,
+  where Up found no line above it and typing went under the quote. The
+  caret now stays at the end of the last line that shows.
+
 - **New: change the single-key shortcuts** (#803, requested by jecogeo).
   **Settings → System → Customize Shortcuts**, also opened by Customize… in
   the Ctrl+? list, lists every action a single key can run, with its key, and a click on one asks for its new key. A key
