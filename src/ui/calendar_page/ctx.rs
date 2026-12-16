@@ -140,7 +140,7 @@ impl Ctx {
     }
 
     /// How the user stands on a meeting: drawn hatched while unanswered or
-    /// tentative, faded once declined.
+    /// tentative, faded and struck through once declined.
     pub(crate) fn standing(&self, occ: &Occ) -> Standing {
         let c = &occ.comp;
         // A task done is drawn as a cancelled event is: faded and struck.
@@ -186,8 +186,10 @@ impl Standing {
     pub(crate) fn faded(self) -> bool {
         matches!(self, Standing::Declined | Standing::Cancelled)
     }
+    /// Struck through as well as faded: fading alone looks like an event
+    /// that has ended, with past events dimmed (#816).
     pub(crate) fn struck(self) -> bool {
-        self == Standing::Cancelled
+        matches!(self, Standing::Declined | Standing::Cancelled)
     }
 }
 

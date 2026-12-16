@@ -27,6 +27,11 @@ const MAX_CHARS: usize = 30_000;
 /// How far either side of a candidate its context reaches, in characters.
 const WINDOW: usize = 60;
 
+/// How far either side of a candidate its sentence is looked for, in
+/// characters: text with no full stop and no line break is one sentence
+/// as long as the message.
+const CLAUSE: usize = 5 * WINDOW;
+
 /// How strongly the text right around a candidate says it is the code
 /// delivered. The order is the ranking: a lower variant wins.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -165,6 +170,25 @@ static COMMAND_DE: LazyLock<Regex> = re!(
 
 static COMMAND_ZH: LazyLock<Regex> = re!(
     r"(?:请|請)?\s*(?:输入|輸入|使用)\s*(?:以下)?\s*(?:授权|授權|安全|登录|登入)?\s*(?:验证码|驗證碼|动态码|口令|代码|代碼)[：:]?\s*$",
+);
+
+/// "Use 482913 to sign in": the instruction before the value, its purpose
+/// after it.
+static USE_BEFORE: LazyLock<Regex> =
+    re!(r"(?i)\b(?:use|enter|type|input|verwenden\s+sie|nutzen\s+sie|verwende|nutze)\s*$");
+
+static USE_AFTER: LazyLock<Regex> = re!(
+    r"(?i)^\s*(?:to|for|um|zur|zum)\s+(?:verify|confirm|sign\s*in|sign\s+into|log\s*in|log\s+into|authenticate|complete|continue|finish|reset|access|activate|bestätigen|bestaetigen|anmelden|anmeldung|verifizieren|bestätigung)\b",
+);
+
+/// A clause that ends by handing over what follows: "the following code to
+/// proceed: 9X3K21", "Ihre TAN für die Anmeldung lautet: 482193".
+static CLAUSE_END: LazyLock<Regex> =
+    re!(r"(?i)(?:[:：]|\b(?:is|lautet|ist|est|es|è)\s*[:：]?)\s*$");
+
+/// A clause about some other kind of code or number.
+static CLAUSE_OTHER: LazyLock<Regex> = re!(
+    r"(?i)promo|discount|coupon|voucher|gift|referral|invit|einladung|rabatt|gutschein|aktion|postal|zip|area\s+code|country\s+code|qr|bar\s*code|order|bestell|tracking|sendung|meeting|zoom|booking|reservation|error|fehler|优惠|邀请|订单|会议",
 );
 
 /// A line ending in this, then a line with only the code on it.
@@ -332,10 +356,22 @@ fn normalize(text: &str) -> String {
             continue;
         }
         blank = false;
+        // A body with no block element and no line break is one line of
+        // any length, and each candidate is weighed against the text
+        // around it: the limit holds inside a line too, at a whole word,
+        // so that half a number is never taken for a code.
+        let room = MAX_CHARS - chars;
+        let (line, cut) = match line.char_indices().nth(room) {
+            Some((at, _)) => (
+                line[..at].rsplit_once(' ').map_or("", |(kept, _)| kept),
+                true,
+            ),
+            None => (line.as_str(), false),
+        };
         chars += line.chars().count() + 1;
-        out.push_str(&line);
+        out.push_str(line);
         out.push('\n');
-        if chars >= MAX_CHARS {
+        if cut || chars >= MAX_CHARS {
             break;
         }
     }
@@ -547,6 +583,13 @@ fn detect(text: &str) -> Option<Candidate> {
             if !keywords_enough && !c.binding.bound() && !weak_label_will_do {
                 return false;
             }
+            // Nothing binds it, so only the layout can say it is the code: a
+            // code is set apart on a line of its own. Inline, it is a
+            // reference, an issue number or a piece of an ID
+            // ("GHSA-39c2-6jcg-4cj9") in mail that talks about codes.
+            if c.binding == Binding::Unbound && !alone_on_line(text, c.start, c.end) {
+                return false;
+            }
             // Nothing binds it, and no verification word is near.
             if c.binding >= Binding::Generic && is_digits(&c.code) && c.distance > 100 {
                 return false;
@@ -560,6 +603,29 @@ fn detect(text: &str) -> Option<Candidate> {
             .cmp(&(b.binding, b.distance, b.priority, b.start))
     });
     valid.into_iter().next()
+}
+
+/// Whether the value at `start..end` is all its line holds, give or take
+/// the punctuation around it. Only a window either side is looked at, so a
+/// body that is one long line costs no more than a short one: `normalize`
+/// has folded runs of spaces, so a window without a line break that holds
+/// more than punctuation means other words share the line.
+fn alone_on_line(text: &str, start: usize, end: usize) -> bool {
+    let filler = |s: &str| {
+        s.chars().all(|c| {
+            c.is_whitespace()
+                || matches!(
+                    c,
+                    '.' | ',' | ':' | ';' | '!' | '*' | '"' | '\'' | '“' | '”' | '：'
+                )
+        })
+    };
+    let head = before(text, start, WINDOW)
+        .rsplit('\n')
+        .next()
+        .unwrap_or("");
+    let tail = after(text, end, WINDOW).split('\n').next().unwrap_or("");
+    filler(head) && filler(tail)
 }
 
 /// Digits written in groups at token `i`: "123 456", "12-34-56",
@@ -625,7 +691,12 @@ fn binding(text: &str, start: usize, end: usize) -> Option<Binding> {
     if POSTFIX.is_match(post) || POSTFIX_ZH.is_match(post) {
         return Some(Binding::Postfix);
     }
-    if command(pre) {
+    if command(pre) || (USE_BEFORE.is_match(pre) && USE_AFTER.is_match(post)) {
+        return Some(Binding::Command);
+    }
+    let clause = pre.rsplit(['.', '!', '?', '\n', '。']).next().unwrap_or("");
+    if CLAUSE_END.is_match(clause) && LABEL_WORD.is_match(clause) && !CLAUSE_OTHER.is_match(clause)
+    {
         return Some(Binding::Command);
     }
     // A label ending its line, the code alone on the next one (an empty
@@ -682,12 +753,18 @@ fn contradicted(text: &str, urls: &[(usize, usize)], c: &Candidate) -> bool {
     }
     // Safety boilerplate ("never share this code, call our hotline") drops
     // the unbound numbers in it, never a code delivered above it.
-    let clause_start = text[..c.start].rfind(['.', '\n']).map_or(0, |i| i + 1);
-    let clause_end = text[c.end..]
-        .find(['.', '\n'])
-        .map_or(text.len(), |i| c.end + i);
-    let clause = &text[clause_start..clause_end];
+    let clause = clause(text, c.start, c.end);
     SAFETY_WARNING.is_match(clause) && SAFETY_CONTACT.is_match(clause)
+}
+
+/// The sentence `start..end` stands in: back to a full stop or a line
+/// break and on to the next, [`CLAUSE`] characters either way at most.
+fn clause(text: &str, start: usize, end: usize) -> &str {
+    let head = before(text, start, CLAUSE);
+    let tail = after(text, end, CLAUSE);
+    let from = start - head.len() + head.rfind(['.', '\n']).map_or(0, |i| i + 1);
+    let to = end + tail.find(['.', '\n']).unwrap_or(tail.len());
+    &text[from..to]
 }
 
 /// Whether the value is part of a link: inside one of `urls` (the links'
@@ -846,6 +923,10 @@ mod tests {
             &*COMMAND_EN,
             &*COMMAND_DE,
             &*COMMAND_ZH,
+            &*USE_BEFORE,
+            &*USE_AFTER,
+            &*CLAUSE_END,
+            &*CLAUSE_OTHER,
             &*LABEL_WORD,
             &*GENERIC,
             &*GENERIC_ZH,
@@ -1040,8 +1121,13 @@ mod tests {
             Some(Binding::Postfix)
         );
         assert_eq!(
-            bound("Verification login notice. Reference 908172."),
+            bound("Verification login notice.\n\n908172\n\nIt expires soon."),
             Some(Binding::Unbound)
+        );
+        assert_eq!(bound("Verification login notice. Reference 908172."), None);
+        assert_eq!(
+            bound("Use 482913 to sign in to your account."),
+            Some(Binding::Command)
         );
         assert_eq!(
             bound("G-482913 is your Google verification code."),
@@ -1263,6 +1349,42 @@ mod tests {
     }
 
     #[test]
+    fn mail_about_verification_codes_has_no_code() {
+        // An advisory whose title talks about verification codes: the
+        // pieces of its ID are not one.
+        assert_eq!(
+            find(
+                "[hyprlab/hylki] Verification code search is quadratic on one-line HTML bodies and blocks the UI thread (GHSA-39c2-6jcg-4cj9)",
+                "James Reilly reported a vulnerability.\nVerification code search is quadratic on one-line HTML bodies and blocks the UI thread\nhttps://github.com/hyprlab/hylki/security/advisories/GHSA-39c2-6jcg-4cj9\nYou are receiving this because you are a maintainer."
+            ),
+            None
+        );
+        assert_eq!(
+            find(
+                "Re: [hyprlab/hylki] Login verification code not copied (#1234)",
+                "The sign-in code from my bank is not offered for copying since 2.2.0, see commit b3faa347.\nReply to this email directly or view it on GitHub."
+            ),
+            None
+        );
+        assert_eq!(
+            code("Verification login notice. Use promo code at checkout: SAVE2026"),
+            None
+        );
+    }
+
+    #[test]
+    fn a_code_used_for_something() {
+        assert_eq!(
+            find(
+                "Sign in to Example",
+                "Hi,\nUse 482913 to sign in. It expires in 10 minutes."
+            )
+            .as_deref(),
+            Some("482913")
+        );
+    }
+
+    #[test]
     fn ordinary_mail_has_no_code() {
         assert_eq!(
             code("Hi, the meeting moved to room 4012 on Tuesday. See you there."),
@@ -1273,5 +1395,54 @@ mod tests {
             None
         );
         assert_eq!(code(""), None);
+    }
+
+    #[test]
+    fn a_body_of_one_line_is_looked_at_up_to_the_limit() {
+        // No block element and no line break: the body is one line.
+        let line = normalize(&"a1b2 ".repeat(MAX_CHARS));
+        assert!(line.chars().count() <= MAX_CHARS + 1, "{}", line.len());
+        let filler = "lorem ".repeat(MAX_CHARS / 6 + 1);
+        assert_eq!(
+            code(&format!("Your verification code is 483920 {filler}")).as_deref(),
+            Some("483920")
+        );
+        assert_eq!(
+            code(&format!("{filler} your verification code is 483920")),
+            None
+        );
+    }
+
+    #[test]
+    fn the_limit_falls_on_a_whole_word() {
+        // The limit lands after "4839": half a number is not the code.
+        let label = "Your verification code is ";
+        let pad = "x".repeat(MAX_CHARS - label.len() - 5);
+        assert_eq!(code(&format!("{pad} {label}48392017")), None);
+    }
+
+    #[test]
+    fn a_sentence_reaches_no_further_than_its_limit() {
+        assert_eq!(
+            clause("One. Two 123456 three. Four", 9, 15),
+            " Two 123456 three"
+        );
+        let text = format!("{}123456{}", "é ".repeat(1000), " é".repeat(1000));
+        let at = text.find("123456").unwrap_or_default();
+        assert_eq!(clause(&text, at, at + 6).chars().count(), 2 * CLAUSE + 6);
+    }
+
+    #[test]
+    fn a_long_line_does_not_hold_the_reader_up() {
+        // Text with no full stop and no line break was read through again
+        // for every candidate, verification word and link in it: at this
+        // size, minutes. The limit is far above what a slow machine needs.
+        for unit in ["é a1b2 ", "http://a 1234 ", "otp 1234 "] {
+            let body = unit.repeat(150_000 / unit.len());
+            let started = std::time::Instant::now();
+            let _ = find_in_html("", &body);
+            let took = started.elapsed();
+            assert!(took.as_secs() < 30, "{unit:?}: {took:?}");
+        }
     }
 }

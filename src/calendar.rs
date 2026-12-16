@@ -24,6 +24,7 @@ pub(crate) mod time;
 pub(crate) mod tree;
 
 pub(crate) use eds::{create, sources};
+pub(crate) use eds_cal::server_invites;
 pub(crate) use extract::{find, title, Found, Words};
 pub(crate) use ical::{calendar_file, is_calendar_file, new_uid};
 

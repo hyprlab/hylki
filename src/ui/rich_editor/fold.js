@@ -61,6 +61,32 @@
       e.preventDefault();
       fold(false);
     }, true);
+    /* A caret below the last line (Down or Ctrl+End, a click under the
+       text) lands past the hidden quote, beside the button (#812). From
+       there Up finds no line above it and goes to the top of the message,
+       and typing writes under the quote, out of sight. It goes back to the
+       end of the last line that shows instead. Only a caret: a selection
+       reaching into the quote is how Select All and Delete unfold it. */
+    document.addEventListener('selectionchange', function(){
+      if(!folded() || !btn.isConnected || btn.previousElementSibling !== quote) return;
+      var s = getSelection();
+      if(!s.rangeCount || !s.isCollapsed) return;
+      var end = btn;
+      while(end.nextSibling && end.nextSibling.nodeType === 3 && !/\S/.test(end.nextSibling.data)) end = end.nextSibling;
+      var hidden = document.createRange();
+      hidden.setStartBefore(attr);
+      hidden.setEndAfter(end);
+      if(!hidden.isPointInRange(s.focusNode, s.focusOffset)) return;
+      var last = attr.previousElementSibling;
+      while(last && last.hasAttribute('data-hylki-ui')) last = last.previousElementSibling;
+      if(!last) return;
+      /* In the last text, where End puts it: after the line's last node
+         instead, Up goes nowhere. */
+      var at = last;
+      while(at.lastChild && at.lastChild.nodeName !== 'BR') at = at.lastChild;
+      if(at.nodeType === 3) s.collapse(at, at.length);
+      else s.collapse(at, at.childNodes.length);
+    });
     /* With the quote or the button edited away, or the quote no longer
        right under its "wrote:" line, there is nothing left to fold. */
     document.addEventListener('input', function(){

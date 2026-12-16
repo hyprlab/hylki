@@ -31,6 +31,7 @@ fn cal(uid: &str, name: &str, account: Option<&str>, color: &str, kind: CalKind)
         uid: uid.into(),
         name: name.into(),
         account: account.map(Into::into),
+        address: None,
         color: color.into(),
         writable: matches!(kind, CalKind::Local | CalKind::Remote),
         tasks: false,
@@ -264,6 +265,7 @@ pub(crate) fn load(cal: &CalInfo) -> Loaded {
         zones,
         writable: Some(cal.writable),
         watch: None,
+        read_at: None,
     }
 }
 

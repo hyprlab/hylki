@@ -4193,6 +4193,10 @@ msgstr[1] "Indlæser kalendere: {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Kunne ikke gemme ændringen i {calendar}: {e}"
 
+#, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Kunne ikke føje til kalenderen: {e}"
+
 msgid "{n} minutes after"
 msgstr "{n} minutter efter"
 

@@ -20,7 +20,7 @@ use crate::calendar::answer;
 use crate::calendar::edit::{self, Change, Draft, Scope, Span};
 use crate::calendar::model::{Comp, Occ, OccKey};
 use crate::calendar::prefs::View;
-use crate::calendar::store::{self, CalInfo};
+use crate::calendar::store::{self, Backend, CalInfo};
 use crate::calendar::time::{local_unix, local_wall};
 use crate::i18n::{i18n, i18n_f};
 
@@ -85,7 +85,7 @@ impl CalendarPage {
         self.parts.year.redraw();
     }
 
-    fn cal(&self, uid: &str) -> Option<&CalInfo> {
+    pub(super) fn cal(&self, uid: &str) -> Option<&CalInfo> {
         self.calendars.iter().find(|c| c.uid == uid)
     }
 
@@ -274,13 +274,14 @@ impl CalendarPage {
             Some(Undo {
                 calendar: calendar.to_string(),
                 changes: vec![Change::Remove { uid }],
+                dropped: None,
             }),
             sender,
         );
         let text = i18n_f("Added “{title}”", &[("title", &draft.summary)]);
         self.done_toast(&text, sender);
         if attendees {
-            self.send_invites(&node, &draft, false, sender);
+            self.send_invites(calendar, &node, &draft, false, sender);
         }
     }
 
@@ -360,6 +361,7 @@ impl CalendarPage {
         let parent = self.parts.views.clone();
         let original_cal = calendar.to_string();
         let is_existing = existing.is_some();
+        let organizers = self.organizers(&calendars);
         editor::open(
             &parent,
             draft,
@@ -367,7 +369,7 @@ impl CalendarPage {
             calendar,
             is_existing,
             writable,
-            self.organizer.clone(),
+            organizers,
             move |outcome| {
                 let _ = s.send(CalendarInput::EditorDone {
                     outcome,
@@ -444,11 +446,11 @@ impl CalendarPage {
             Change::Replace(n) | Change::Create(n) => Some(n.clone()),
             _ => None,
         });
-        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo }), sender);
+        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
         self.done_toast(&i18n("Event saved"), sender);
         if organized {
             if let Some(n) = sent {
-                self.send_invites(&n, draft, false, sender);
+                self.send_invites(&cal, &n, draft, false, sender);
             }
         }
     }
@@ -480,6 +482,7 @@ impl CalendarPage {
             Some(Undo {
                 calendar: from.to_string(),
                 changes: before.into_iter().map(Change::Create).collect(),
+                dropped: None,
             }),
             sender,
         );
@@ -552,6 +555,10 @@ impl CalendarPage {
     }
 
     fn apply_remove(&mut self, occ: &Occ, master: Option<Arc<Comp>>, scope: Scope, sender: &ComponentSender<Self>) {
+        if self.declines_instead(occ, master.as_deref(), scope) {
+            self.decline_removed(occ, scope, sender);
+            return;
+        }
         let cal = occ.key.calendar.clone();
         let Some(l) = self.loaded.get_mut(&cal) else {
             return;
@@ -561,15 +568,17 @@ impl CalendarPage {
         let mut undo = vec![Change::Remove { uid: occ.key.uid.clone() }];
         undo.extend(before.iter().cloned().map(Change::Create));
         let me = self.ctx.borrow().me.clone();
-        let organized = !occ.comp.attendees.is_empty() && !occ.comp.invited(&me) && scope == Scope::All;
+        let guest = super::organizer::is_guest(&occ.comp, self.cal(&cal), &me);
+        let organized = !occ.comp.attendees.is_empty() && !guest && scope == Scope::All;
         self.ctx.borrow_mut().selected = None;
-        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo }), sender);
+        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
+        self.expect_gone(occ, scope == Scope::All);
         let title = if occ.comp.summary.is_empty() { i18n("Untitled") } else { occ.comp.summary.clone() };
         self.done_toast(&i18n_f("Deleted “{title}”", &[("title", &title)]), sender);
         if organized {
             if let Some(n) = before.first() {
                 let d = Draft::from_occ(occ, master.as_deref(), &mut crate::calendar::time::Zones::default());
-                self.send_invites(n, &d, true, sender);
+                self.send_invites(&cal, n, &d, true, sender);
             }
         }
     }
@@ -625,40 +634,30 @@ impl CalendarPage {
         let Some(series) = l.book.series.get(&uid) else {
             return;
         };
-        let given = answer::answer(occ, series, &me, status, scope, crate::datefmt::now(), &mut l.zones);
+        let mut given = answer::answer(occ, series, &me, status, scope, crate::datefmt::now(), &mut l.zones);
         let before = store::whole(&l.book, &uid);
         let mut undo = vec![Change::Remove { uid }];
         undo.extend(before.into_iter().map(Change::Create));
-        self.write(&cal, given.changes, Some(Undo { calendar: cal.clone(), changes: undo }), sender);
-        let c = &occ.comp;
-        if let Some(org) = &c.organizer {
-            let invite = crate::models::Invite {
-                uid: c.uid.clone(),
-                summary: c.summary.clone(),
-                organizer: Some(org.clone()),
-                ..Default::default()
-            };
-            let name = c
-                .attendees
-                .iter()
-                .find(|a| a.email.eq_ignore_ascii_case(&given.address))
-                .map(|a| a.name.clone())
-                .unwrap_or_default();
-            let ics = crate::mail::invite::reply_to(&invite, &given.reply, &name, &given.address);
-            let _ = sender.output(CalendarOutput::Answer {
-                ics,
-                organizer: org.email.clone(),
-                summary: c.summary.clone(),
-                status: status.to_string(),
-                from: given.address,
-            });
-        }
+        let changes = std::mem::take(&mut given.changes);
+        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
+        self.mail_answer(occ, given, status, sender);
     }
 
-    /// Mail the attendees of an event the user organizes: the invitation,
-    /// or with `cancel` the news that it's off.
-    fn send_invites(&self, node: &crate::calendar::tree::Node, draft: &Draft, cancel: bool, sender: &ComponentSender<Self>) {
-        let Some(org) = draft.organizer.clone().or_else(|| self.organizer.clone()) else {
+    /// Mail the attendees of an event the user organizes in `calendar`:
+    /// the invitation, or with `cancel` the news that it's off. Not when
+    /// the calendar's server mails them itself (#814).
+    fn send_invites(
+        &self,
+        calendar: &str,
+        node: &crate::calendar::tree::Node,
+        draft: &Draft,
+        cancel: bool,
+        sender: &ComponentSender<Self>,
+    ) {
+        if self.backend == Backend::Eds && crate::calendar::server_invites(calendar) {
+            return;
+        }
+        let Some(org) = draft.organizer.clone().or_else(|| self.organizer(calendar)) else {
             return;
         };
         let to: Vec<String> = draft

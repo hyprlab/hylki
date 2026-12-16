@@ -4395,6 +4395,10 @@ msgid "Could not save the change to {calendar}: {e}"
 msgstr "No s'ha pogut desar el missatge: {e}"
 
 #, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "No s'ha pogut desar el missatge: {e}"
+
+#, fuzzy
 msgid "{n} minutes after"
 msgstr "fa {n} minuts"
 

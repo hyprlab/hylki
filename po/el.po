@@ -4368,6 +4368,10 @@ msgid "Could not save the change to {calendar}: {e}"
 msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
 
 #, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντος: {e}"
+
+#, fuzzy
 msgid "{n} minutes after"
 msgstr "πριν από {n} λεπτά"
 

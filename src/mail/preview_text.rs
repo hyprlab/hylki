@@ -163,7 +163,15 @@ fn tag_len(s: &str) -> Option<(usize, bool)> {
 /// for a bare `&` (`AT&T`, `R & D`). A well-formed named entity HTML does
 /// not know stands for nothing.
 fn entity(s: &str) -> Option<(usize, Option<char>)> {
-    let semi = s[1..].find(';').filter(|&i| (1..=32).contains(&i))? + 1;
+    // A name is 32 characters at most, so the `;` is looked for no further
+    // than that: a text of bare `&` is otherwise read to its end once for
+    // each of them.
+    let semi = s.as_bytes()[1..]
+        .iter()
+        .take(33)
+        .position(|&b| b == b';')
+        .filter(|&i| i >= 1)?
+        + 1;
     let name = &s[1..semi];
     let len = semi + 1;
     if let Some(num) = name.strip_prefix('#') {
@@ -244,5 +252,29 @@ mod tests {
         }
         assert!(has_markup("Iberia &zwnj;"));
         assert!(has_markup("<div>x</div>"));
+    }
+
+    #[test]
+    fn the_longest_entity_name_is_still_read() {
+        assert_eq!(
+            speaking_text("a &CounterClockwiseContourIntegral; b"),
+            "a \u{2233} b"
+        );
+        // A name may be 32 characters long; one more and the `&` is bare.
+        let unknown = format!("a &{}; b", "x".repeat(32));
+        assert_eq!(speaking_text(&unknown), "a  b");
+        let bare = format!("a &{}; b", "x".repeat(33));
+        assert_eq!(speaking_text(&bare), bare);
+    }
+
+    #[test]
+    fn bare_ampersands_are_each_read_once() {
+        // Each `&` was followed to the end of the text in search of its
+        // `;`: at this size, most of a minute.
+        let text = "&".repeat(1_000_000);
+        let started = std::time::Instant::now();
+        assert_eq!(speaking_text(&text), text);
+        let took = started.elapsed();
+        assert!(took.as_secs() < 10, "{took:?}");
     }
 }

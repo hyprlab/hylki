@@ -129,6 +129,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 Some(c) => Some(c.name(names, |i| identities.get(i).copied().unwrap_or(0) > 1)),
                 None => None,
             };
+            let address = schedules_as(data, collection.as_ref());
             let provider = collection.and_then(|c| c.provider);
             let kind = match backend.as_str() {
                 "local" => CalKind::Local,
@@ -150,6 +151,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 // Local calendars sit under "On This Computer", which says
                 // nothing the calendar's own name doesn't.
                 account: account.filter(|_| kind != CalKind::Local),
+                address: address.filter(|_| kind == CalKind::Remote),
                 name,
                 color,
                 writable: !READ_ONLY_BACKENDS.contains(&backend.as_str()),
@@ -232,6 +234,18 @@ impl Collection {
             .cloned()
             .unwrap_or_else(|| self.uid.clone())
     }
+}
+
+/// The address a server's calendar schedules meetings as (#814): its own
+/// (EDS's WebDAV `EmailAddress`, the CalDAV calendar-user address), else
+/// the one its account signs in with. Nextcloud signs in as a user name
+/// and schedules as an address, iCloud may schedule as an alias.
+fn schedules_as(data: &str, collection: Option<&Collection>) -> Option<String> {
+    let looks = |a: &String| a.contains('@');
+    keyfile_value(data, "WebDAV Backend", "EmailAddress")
+        .map(|a| a.trim().to_string())
+        .filter(looks)
+        .or_else(|| collection.and_then(|c| c.identity.clone()).filter(looks))
 }
 
 /// The account collection above a source, walked up its parents.
@@ -562,6 +576,39 @@ mod tests {
         assert_eq!(drops("m365-cal").as_deref(), Some("Microsoft 365"));
         assert_eq!(drops("work"), None);
         assert_eq!(drops("system-calendar"), None);
+    }
+
+    /// A meeting is organized by the calendar's own account (#814): the
+    /// address the calendar schedules as, else its account's sign-in.
+    #[test]
+    fn a_calendar_schedules_as_its_accounts_address() {
+        let mut registry = registry();
+        registry.insert(
+            "nextcloud".into(),
+            "[Data Source]\nDisplayName=Nextcloud\nEnabled=true\n\
+             [Collection]\nBackendName=webdav\nIdentity=admin\n"
+                .into(),
+        );
+        registry.insert(
+            "nc-cal".into(),
+            "[Data Source]\nDisplayName=Personal\nEnabled=true\nParent=nextcloud\n\
+             [Calendar]\nBackendName=caldav\n\
+             [WebDAV Backend]\nEmailAddress=ada@example.org\n"
+                .into(),
+        );
+        registry.insert(
+            "nc-bare".into(),
+            "[Data Source]\nDisplayName=Shared\nEnabled=true\nParent=nextcloud\n\
+             [Calendar]\nBackendName=caldav\n"
+                .into(),
+        );
+        let cals = calendars_from(&registry, &AccountNames::default());
+        let address = |uid: &str| cals.iter().find(|c| c.uid == uid).unwrap().address.clone();
+        assert_eq!(address("work").as_deref(), Some("ada@icloud.com"));
+        assert_eq!(address("nc-cal").as_deref(), Some("ada@example.org"));
+        assert_eq!(address("nc-bare"), None, "a user name is no address");
+        assert_eq!(address("system-calendar"), None);
+        assert_eq!(address("holidays"), None);
     }
 
     #[test]

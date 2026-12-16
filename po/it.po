@@ -4314,6 +4314,10 @@ msgid "Could not save the change to {calendar}: {e}"
 msgstr "Impossibile salvare il messaggio: {e}"
 
 #, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Impossibile aggiungere l'evento: {e}"
+
+#, fuzzy
 msgid "{n} minutes after"
 msgstr "{n} minuti fa"
 

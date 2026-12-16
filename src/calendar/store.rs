@@ -34,6 +34,9 @@ pub(crate) struct CalInfo {
     pub(crate) name: String,
     /// The account it belongs to, named as elsewhere here.
     pub(crate) account: Option<String>,
+    /// The address its account schedules meetings as, the organizer of
+    /// one made in it (#814). None for a calendar on this computer.
+    pub(crate) address: Option<String>,
     /// `#rrggbb`.
     pub(crate) color: String,
     pub(crate) writable: bool,
@@ -136,15 +139,22 @@ pub(crate) struct Loaded {
     pub(crate) writable: Option<bool>,
     /// The bus name and object path to watch for changes (EDS only).
     pub(crate) watch: Option<(String, String)>,
+    /// When the read began: a change written after it may not be in it.
+    pub(crate) read_at: Option<std::time::Instant>,
 }
 
 /// Read every event of `cal`.
 pub(crate) fn load(backend: Backend, cal: &CalInfo) -> Result<Loaded, String> {
-    match backend {
+    let began = std::time::Instant::now();
+    let mut r = match backend {
         Backend::Eds => super::eds_cal::load(cal),
         Backend::Files => super::files::load(cal),
         Backend::Demo => Ok(super::demo::load(cal)),
+    };
+    if let Ok(l) = &mut r {
+        l.read_at = Some(began);
     }
+    r
 }
 
 /// Ask `cal` to fetch what changed on its server.
@@ -336,6 +346,7 @@ mod tests {
             uid: uid.into(),
             name: uid.into(),
             account: None,
+            address: None,
             color: "#3584e4".into(),
             writable: true,
             tasks: false,
