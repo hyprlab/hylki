@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0-beta.7" date="2026-12-16" type="development">
+      <description>
+        <p>Declined meetings are struck through, an occurrence deleted from a Google meeting you were invited to stays deleted, and a meeting is organized and sent by its calendar's account. Up below a folded quote stays in the reply, and verification codes are found only where a message hands one over. Czech, French, Japanese and German are brought up to date.</p>
+      </description>
+    </release>
     <release version="2.2.0-beta.6" date="2026-12-15" type="development">
       <description>
         <p>Settings → Conversations can move a conversation up the list when you reply. Cancelling the passphrase prompt in an encrypted conversation asks once instead of for every message, a failed key import says why, and the update dialog has no empty space around its text.</p>
