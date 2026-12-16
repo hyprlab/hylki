@@ -42,14 +42,25 @@
   caret now stays at the end of the last line that shows.
 
 - **Fix: mail that only talks about verification codes offered one to
-  copy.** A GitHub notice titled "Verification code search is quadratic …
-  (GHSA-39c2-6jcg-4cj9)" raised a Copy Code notification for "4cj9": two
+  copy.** A GitHub notice whose subject mentioned verification codes raised
+  a Copy Code notification for four characters of an ID in it: two
   verification words anywhere in a message were enough for any run of four
   to eight letters and digits near them. A value no label binds now counts
   only when it stands alone on its line, as an unlabelled code does, so an
   issue number, a reference or a piece of an ID in the middle of a
   sentence is never one. "Use 482913 to sign in" and "the following code
   to proceed: 9X3K21" now bind the value they hand over.
+
+- **Fix: a message with a long body on one line could stop the window for
+  minutes.** The verification code search runs when a message arrives and
+  when it is opened, and parts of it read the text again for every number,
+  link or `&` in it. On a body with no line break the time grew with the
+  square of its size: about a minute for 90 kB. The search now reads at
+  most the first 30,000 characters of a line, looks for the sentence
+  around a value no more than 300 characters either way, and looks for the
+  end of an HTML entity no further than its longest name; a body made for
+  it now takes well under a second. Reported privately, with the fix, by
+  [James Reilly](https://github.com/hanthor).
 
 - **New: change the single-key shortcuts** (#803, requested by jecogeo).
   **Settings → System → Customize Shortcuts**, also opened by Customize… in

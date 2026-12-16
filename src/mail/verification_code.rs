@@ -27,6 +27,11 @@ const MAX_CHARS: usize = 30_000;
 /// How far either side of a candidate its context reaches, in characters.
 const WINDOW: usize = 60;
 
+/// How far either side of a candidate its sentence is looked for, in
+/// characters: text with no full stop and no line break is one sentence
+/// as long as the message.
+const CLAUSE: usize = 5 * WINDOW;
+
 /// How strongly the text right around a candidate says it is the code
 /// delivered. The order is the ranking: a lower variant wins.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -351,10 +356,22 @@ fn normalize(text: &str) -> String {
             continue;
         }
         blank = false;
+        // A body with no block element and no line break is one line of
+        // any length, and each candidate is weighed against the text
+        // around it: the limit holds inside a line too, at a whole word,
+        // so that half a number is never taken for a code.
+        let room = MAX_CHARS - chars;
+        let (line, cut) = match line.char_indices().nth(room) {
+            Some((at, _)) => (
+                line[..at].rsplit_once(' ').map_or("", |(kept, _)| kept),
+                true,
+            ),
+            None => (line.as_str(), false),
+        };
         chars += line.chars().count() + 1;
-        out.push_str(&line);
+        out.push_str(line);
         out.push('\n');
-        if chars >= MAX_CHARS {
+        if cut || chars >= MAX_CHARS {
             break;
         }
     }
@@ -736,12 +753,18 @@ fn contradicted(text: &str, urls: &[(usize, usize)], c: &Candidate) -> bool {
     }
     // Safety boilerplate ("never share this code, call our hotline") drops
     // the unbound numbers in it, never a code delivered above it.
-    let clause_start = text[..c.start].rfind(['.', '\n']).map_or(0, |i| i + 1);
-    let clause_end = text[c.end..]
-        .find(['.', '\n'])
-        .map_or(text.len(), |i| c.end + i);
-    let clause = &text[clause_start..clause_end];
+    let clause = clause(text, c.start, c.end);
     SAFETY_WARNING.is_match(clause) && SAFETY_CONTACT.is_match(clause)
+}
+
+/// The sentence `start..end` stands in: back to a full stop or a line
+/// break and on to the next, [`CLAUSE`] characters either way at most.
+fn clause(text: &str, start: usize, end: usize) -> &str {
+    let head = before(text, start, CLAUSE);
+    let tail = after(text, end, CLAUSE);
+    let from = start - head.len() + head.rfind(['.', '\n']).map_or(0, |i| i + 1);
+    let to = end + tail.find(['.', '\n']).unwrap_or(tail.len());
+    &text[from..to]
 }
 
 /// Whether the value is part of a link: inside one of `urls` (the links'
@@ -1372,5 +1395,54 @@ mod tests {
             None
         );
         assert_eq!(code(""), None);
+    }
+
+    #[test]
+    fn a_body_of_one_line_is_looked_at_up_to_the_limit() {
+        // No block element and no line break: the body is one line.
+        let line = normalize(&"a1b2 ".repeat(MAX_CHARS));
+        assert!(line.chars().count() <= MAX_CHARS + 1, "{}", line.len());
+        let filler = "lorem ".repeat(MAX_CHARS / 6 + 1);
+        assert_eq!(
+            code(&format!("Your verification code is 483920 {filler}")).as_deref(),
+            Some("483920")
+        );
+        assert_eq!(
+            code(&format!("{filler} your verification code is 483920")),
+            None
+        );
+    }
+
+    #[test]
+    fn the_limit_falls_on_a_whole_word() {
+        // The limit lands after "4839": half a number is not the code.
+        let label = "Your verification code is ";
+        let pad = "x".repeat(MAX_CHARS - label.len() - 5);
+        assert_eq!(code(&format!("{pad} {label}48392017")), None);
+    }
+
+    #[test]
+    fn a_sentence_reaches_no_further_than_its_limit() {
+        assert_eq!(
+            clause("One. Two 123456 three. Four", 9, 15),
+            " Two 123456 three"
+        );
+        let text = format!("{}123456{}", "é ".repeat(1000), " é".repeat(1000));
+        let at = text.find("123456").unwrap_or_default();
+        assert_eq!(clause(&text, at, at + 6).chars().count(), 2 * CLAUSE + 6);
+    }
+
+    #[test]
+    fn a_long_line_does_not_hold_the_reader_up() {
+        // Text with no full stop and no line break was read through again
+        // for every candidate, verification word and link in it: at this
+        // size, minutes. The limit is far above what a slow machine needs.
+        for unit in ["é a1b2 ", "http://a 1234 ", "otp 1234 "] {
+            let body = unit.repeat(150_000 / unit.len());
+            let started = std::time::Instant::now();
+            let _ = find_in_html("", &body);
+            let took = started.elapsed();
+            assert!(took.as_secs() < 30, "{unit:?}: {took:?}");
+        }
     }
 }
