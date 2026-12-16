@@ -3899,6 +3899,9 @@ msgstr[1] ""
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""
 
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
 msgid "{n} minutes after"
 msgstr ""
 

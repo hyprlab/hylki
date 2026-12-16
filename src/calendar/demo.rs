@@ -265,6 +265,7 @@ pub(crate) fn load(cal: &CalInfo) -> Loaded {
         zones,
         writable: Some(cal.writable),
         watch: None,
+        read_at: None,
     }
 }
 

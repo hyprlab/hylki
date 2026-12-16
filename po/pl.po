@@ -4561,6 +4561,10 @@ msgid "Could not save the change to {calendar}: {e}"
 msgstr "Nie udało się zaktualizować wiadomości: {e}"
 
 #, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Nie udało się zaktualizować wiadomości: {e}"
+
+#, fuzzy
 msgid "{n} minutes after"
 msgstr "{n} godzin"
 

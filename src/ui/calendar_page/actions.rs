@@ -85,7 +85,7 @@ impl CalendarPage {
         self.parts.year.redraw();
     }
 
-    fn cal(&self, uid: &str) -> Option<&CalInfo> {
+    pub(super) fn cal(&self, uid: &str) -> Option<&CalInfo> {
         self.calendars.iter().find(|c| c.uid == uid)
     }
 
@@ -274,6 +274,7 @@ impl CalendarPage {
             Some(Undo {
                 calendar: calendar.to_string(),
                 changes: vec![Change::Remove { uid }],
+                dropped: None,
             }),
             sender,
         );
@@ -445,7 +446,7 @@ impl CalendarPage {
             Change::Replace(n) | Change::Create(n) => Some(n.clone()),
             _ => None,
         });
-        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo }), sender);
+        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
         self.done_toast(&i18n("Event saved"), sender);
         if organized {
             if let Some(n) = sent {
@@ -481,6 +482,7 @@ impl CalendarPage {
             Some(Undo {
                 calendar: from.to_string(),
                 changes: before.into_iter().map(Change::Create).collect(),
+                dropped: None,
             }),
             sender,
         );
@@ -553,6 +555,10 @@ impl CalendarPage {
     }
 
     fn apply_remove(&mut self, occ: &Occ, master: Option<Arc<Comp>>, scope: Scope, sender: &ComponentSender<Self>) {
+        if self.declines_instead(occ, master.as_deref(), scope) {
+            self.decline_removed(occ, scope, sender);
+            return;
+        }
         let cal = occ.key.calendar.clone();
         let Some(l) = self.loaded.get_mut(&cal) else {
             return;
@@ -562,9 +568,11 @@ impl CalendarPage {
         let mut undo = vec![Change::Remove { uid: occ.key.uid.clone() }];
         undo.extend(before.iter().cloned().map(Change::Create));
         let me = self.ctx.borrow().me.clone();
-        let organized = !occ.comp.attendees.is_empty() && !occ.comp.invited(&me) && scope == Scope::All;
+        let guest = super::organizer::is_guest(&occ.comp, self.cal(&cal), &me);
+        let organized = !occ.comp.attendees.is_empty() && !guest && scope == Scope::All;
         self.ctx.borrow_mut().selected = None;
-        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo }), sender);
+        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
+        self.expect_gone(occ, scope == Scope::All);
         let title = if occ.comp.summary.is_empty() { i18n("Untitled") } else { occ.comp.summary.clone() };
         self.done_toast(&i18n_f("Deleted “{title}”", &[("title", &title)]), sender);
         if organized {
@@ -626,34 +634,13 @@ impl CalendarPage {
         let Some(series) = l.book.series.get(&uid) else {
             return;
         };
-        let given = answer::answer(occ, series, &me, status, scope, crate::datefmt::now(), &mut l.zones);
+        let mut given = answer::answer(occ, series, &me, status, scope, crate::datefmt::now(), &mut l.zones);
         let before = store::whole(&l.book, &uid);
         let mut undo = vec![Change::Remove { uid }];
         undo.extend(before.into_iter().map(Change::Create));
-        self.write(&cal, given.changes, Some(Undo { calendar: cal.clone(), changes: undo }), sender);
-        let c = &occ.comp;
-        if let Some(org) = &c.organizer {
-            let invite = crate::models::Invite {
-                uid: c.uid.clone(),
-                summary: c.summary.clone(),
-                organizer: Some(org.clone()),
-                ..Default::default()
-            };
-            let name = c
-                .attendees
-                .iter()
-                .find(|a| a.email.eq_ignore_ascii_case(&given.address))
-                .map(|a| a.name.clone())
-                .unwrap_or_default();
-            let ics = crate::mail::invite::reply_to(&invite, &given.reply, &name, &given.address);
-            let _ = sender.output(CalendarOutput::Answer {
-                ics,
-                organizer: org.email.clone(),
-                summary: c.summary.clone(),
-                status: status.to_string(),
-                from: given.address,
-            });
-        }
+        let changes = std::mem::take(&mut given.changes);
+        self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
+        self.mail_answer(occ, given, status, sender);
     }
 
     /// Mail the attendees of an event the user organizes in `calendar`:

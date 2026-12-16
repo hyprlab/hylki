@@ -115,6 +115,31 @@ pub(crate) fn answer(
     out
 }
 
+/// `status` given for each of `occs` on its own, as one answer: for
+/// Google, which keeps what a guest says of an occurrence but not of the
+/// series from one on (#815).
+pub(crate) fn each(occs: &[Occ], series: &Series, me: &[String], status: &str, now: i64, zones: &mut Zones) -> Answer {
+    let mut out = Answer {
+        changes: Vec::new(),
+        reply: ReplyTo::default(),
+        address: String::new(),
+    };
+    for occ in occs {
+        let a = answer(occ, series, me, status, Scope::This, now, zones);
+        out.changes.extend(a.changes);
+        out.reply.events.extend(a.reply.events);
+        for z in a.reply.zones {
+            if !out.reply.zones.iter().any(|x| x.text("TZID") == z.text("TZID")) {
+                out.reply.zones.push(z);
+            }
+        }
+        if !a.address.is_empty() {
+            out.address = a.address;
+        }
+    }
+    out
+}
+
 impl Answer {
     /// Write `node`, an occurrence or the whole of `comp`, with the answer
     /// on it, and tell the organizer.

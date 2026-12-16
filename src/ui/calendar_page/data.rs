@@ -19,7 +19,32 @@ use crate::i18n::{i18n, i18n_f, ni18n_f};
 pub(crate) struct Undo {
     pub(crate) calendar: String,
     pub(crate) changes: Vec<Change>,
+    /// Occurrences deleted as a guest, shown again.
+    pub(crate) dropped: Option<crate::calendar::prefs::Dropped>,
 }
+
+/// An occurrence just deleted, watched for in the reads that follow: a
+/// server can take a change without an error and hand the event back,
+/// as Google does with one a guest deletes from a meeting (#815).
+#[derive(Debug, Clone)]
+pub(crate) struct Removing {
+    pub(crate) calendar: String,
+    pub(crate) uid: String,
+    /// The occurrence, or empty for the whole event.
+    pub(crate) rid: String,
+    /// Where it was (Unix seconds), to find it again.
+    pub(crate) start: i64,
+    pub(crate) end: i64,
+    pub(crate) title: String,
+    pub(crate) since: Instant,
+    /// When the deletion was written: only a read begun after it counts.
+    pub(crate) written: Option<Instant>,
+}
+
+/// How long after a deletion a read that still has the event counts as the
+/// server putting it back: EDS reads the server's copy straight after
+/// writing, and a slow server may take a while.
+const REMOVAL_WATCH: StdDuration = StdDuration::from_secs(60);
 
 /// How long the calendar list is trusted before a visit lists it again.
 const LIST_AGAIN: StdDuration = StdDuration::from_secs(20);
@@ -152,7 +177,9 @@ impl CalendarPage {
                     }
                 }
                 self.errors.remove(&uid);
-                self.loaded.insert(uid, l);
+                self.loaded.insert(uid.clone(), l);
+                self.check_removals(&uid, sender);
+                self.prune_dropped(&uid);
             }
             Err(e) => {
                 tracing::warn!(calendar = %uid, "calendar did not load: {e}");
@@ -261,6 +288,21 @@ impl CalendarPage {
                 error: true,
             });
             self.undo = None;
+            // The error says it already.
+            self.removing.retain(|r| r.calendar != uid);
+        } else {
+            let now = Instant::now();
+            let mut watching = false;
+            for r in self.removing.iter_mut().filter(|r| r.calendar == uid && r.written.is_none()) {
+                r.written = Some(now);
+                watching = true;
+            }
+            // A read already under way began too early to tell.
+            if watching && self.reloading.contains(&uid) {
+                if let Some(cal) = self.calendars.iter().find(|c| c.uid == uid).cloned() {
+                    self.load(&cal, sender);
+                }
+            }
         }
         // What the calendar holds now: the change as the server kept it,
         // or as it was before a change that failed.
@@ -272,7 +314,76 @@ impl CalendarPage {
         let Some(u) = self.undo.take() else {
             return;
         };
+        self.removing.retain(|r| r.calendar != u.calendar);
+        if let Some(d) = &u.dropped {
+            self.set_dropped(|v| v.retain(|x| x != d));
+        }
         self.write(&u.calendar, u.changes, None, sender);
+    }
+
+    /// Watch for `occ` coming back after it was deleted.
+    pub(super) fn expect_gone(&mut self, occ: &crate::calendar::model::Occ, whole: bool) {
+        self.removing.retain(|r| r.since.elapsed() < REMOVAL_WATCH);
+        self.removing.push(Removing {
+            calendar: occ.key.calendar.clone(),
+            uid: occ.key.uid.clone(),
+            rid: if whole { String::new() } else { occ.key.rid.clone() },
+            start: occ.start,
+            end: occ.end.max(occ.start + 1),
+            title: if occ.comp.summary.is_empty() { i18n("Untitled") } else { occ.comp.summary.clone() },
+            since: Instant::now(),
+            written: None,
+        });
+    }
+
+    /// Say so when a calendar just read still has an event deleted from it.
+    fn check_removals(&mut self, uid: &str, sender: &ComponentSender<Self>) {
+        self.removing.retain(|r| r.since.elapsed() < REMOVAL_WATCH);
+        let Some(l) = self.loaded.get_mut(uid) else {
+            return;
+        };
+        let read_at = l.read_at;
+        let mut back = Vec::new();
+        self.removing.retain(|r| {
+            let after = r.written.zip(read_at).is_some_and(|(w, at)| at >= w);
+            if r.calendar != uid || !after {
+                return true;
+            }
+            let there = if r.rid.is_empty() {
+                l.book.series.contains_key(&r.uid)
+            } else {
+                l.book
+                    .occurrences(uid, &mut l.zones, r.start, r.end)
+                    .iter()
+                    .any(|o| o.key.uid == r.uid && o.key.rid == r.rid)
+            };
+            if there {
+                back.push(r.title.clone());
+            }
+            !there
+        });
+        if back.is_empty() {
+            return;
+        }
+        // Undo would only delete it again.
+        if self.undo.as_ref().is_some_and(|u| u.calendar == uid) {
+            self.undo = None;
+        }
+        let name = self
+            .calendars
+            .iter()
+            .find(|c| c.uid == uid)
+            .map(CalInfo::full_name)
+            .unwrap_or_default();
+        for title in back {
+            let _ = sender.output(CalendarOutput::Notice {
+                text: i18n_f(
+                    "Could not delete “{title}”: {calendar} kept it",
+                    &[("title", &title), ("calendar", &name)],
+                ),
+                error: true,
+            });
+        }
     }
 
     /// Show a toast that says what was done, with Undo when it can be.

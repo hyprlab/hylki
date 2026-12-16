@@ -4477,6 +4477,10 @@ msgid "Could not save the change to {calendar}: {e}"
 msgstr "Az üzenet nem frissíthető: {e}"
 
 #, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Az üzenet nem frissíthető: {e}"
+
+#, fuzzy
 msgid "{n} minutes after"
 msgstr "{n} órája"
 

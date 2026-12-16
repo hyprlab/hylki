@@ -31,6 +31,7 @@ mod editor;
 mod event_color;
 mod grid;
 mod grid_draw;
+mod guest;
 mod inspect;
 mod manage;
 pub(crate) use manage::Incoming;
@@ -249,6 +250,8 @@ pub(crate) struct CalendarPage {
     senders: Vec<InvitePerson>,
     /// The last change made, and what undoes it.
     undo: Option<data::Undo>,
+    /// Deletions to check against the next reads (#815).
+    removing: Vec<data::Removing>,
     listed_at: Option<std::time::Instant>,
     /// Occurrences on screen, for the selection and the day lists.
     shown: Rc<Vec<Occ>>,
@@ -319,6 +322,7 @@ impl Component for CalendarPage {
             names: init.names,
             senders: init.senders,
             undo: None,
+            removing: Vec::new(),
             listed_at: None,
             shown: Rc::new(Vec::new()),
             reminded_to: None,
@@ -830,7 +834,8 @@ impl CalendarPage {
     }
 
     /// Every visible occurrence in `[from, to)`, sorted by start, declined
-    /// meetings left out unless the settings keep them.
+    /// meetings left out unless the settings keep them, and those deleted
+    /// as a guest.
     fn occurrences(&mut self, from: i64, to: i64) -> Vec<Occ> {
         let me = self.ctx.borrow().me.clone();
         let mut out = Vec::new();
@@ -841,9 +846,7 @@ impl CalendarPage {
             out.extend(l.book.occurrences(uid, &mut l.zones, from, to));
         }
         out.extend(self.task_occs(from, to));
-        if !self.prefs.show_declined {
-            out.retain(|o| o.comp.my_status(&me) != Some("DECLINED"));
-        }
+        out.retain(|o| self.prefs.shows(o, &me));
         out.sort_by(|a, b| {
             (a.start, b.end - b.start, &a.comp.summary).cmp(&(b.start, a.end - a.start, &b.comp.summary))
         });
@@ -951,9 +954,7 @@ impl CalendarPage {
                     .filter(|o| wanted(&o.comp)),
             );
         }
-        if !self.prefs.show_declined {
-            found.retain(|o| o.comp.my_status(&me) != Some("DECLINED"));
-        }
+        found.retain(|o| self.prefs.shows(o, &me));
         found.extend(self.task_results(&wanted));
         // What is coming first, soonest first, then what has been, the
         // latest day first: a long past would otherwise bury the next one.

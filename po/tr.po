@@ -4314,6 +4314,10 @@ msgid "Could not save the change to {calendar}: {e}"
 msgstr "İleti kaydedilemedi: {e}"
 
 #, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Etkinlik eklenemedi: {e}"
+
+#, fuzzy
 msgid "{n} minutes after"
 msgstr "{n} dakika önce"
 

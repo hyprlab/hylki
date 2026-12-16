@@ -4241,6 +4241,10 @@ msgstr[1] "Cargando los calendarios: {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "No se pudo guardar el cambio en {calendar}: {e}"
 
+#, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "No se pudo añadir al calendario: {e}"
+
 msgid "{n} minutes after"
 msgstr "{n} minutos después"
 

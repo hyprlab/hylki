@@ -41,6 +41,21 @@
   where Up found no line above it and typing went under the quote. The
   caret now stays at the end of the last line that shows.
 
+- **Fix: a deleted occurrence of a meeting you were invited to came back**
+  (#815, reported by jecogeo). Google lets a guest change only their own
+  answer to a meeting: taking one date out of the series, which is how an
+  occurrence is deleted, was dropped without an error and the occurrence
+  came back after the Deleted toast. In a Google calendar, **Only This
+  Event** and **This and Following** on a repeating meeting someone else
+  organizes now decline those occurrences, one by one, mail the organizer
+  the decline, and hide them, even with declined meetings shown. **Undo**
+  shows them again. The hidden occurrences are kept as `dropped` in
+  `calendar.toml`. **All Events** still deletes the series. Calendars
+  whose server schedules meetings itself (iCloud, Microsoft 365) delete as
+  before. On any calendar, an event that a server puts back within a
+  minute of being deleted now brings an error that names it, instead of
+  coming back silently.
+
 - **Fix: a meeting was organized and sent by the first mail account**
   (#814, reported by jecogeo). A meeting with invitees took the first
   account in Settings → Accounts as its organizer, whichever calendar it was

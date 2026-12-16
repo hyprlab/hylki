@@ -6,6 +6,7 @@
 
 use std::collections::HashMap;
 
+use crate::calendar::model::Comp;
 use crate::calendar::store::CalInfo;
 use crate::models::InvitePerson;
 
@@ -30,6 +31,23 @@ pub(super) fn organizer_for(senders: &[InvitePerson], cal: Option<&CalInfo>) -> 
                 ..Default::default()
             }),
     )
+}
+
+/// Whether `comp`, kept in `cal`, is a meeting someone else organizes:
+/// its organizer is not the calendar's own address, or, in a calendar
+/// that has none, not one of the user's. The calendar's address counts
+/// most: the user's other addresses may well invite this one.
+pub(super) fn is_guest(comp: &Comp, cal: Option<&CalInfo>, me: &[String]) -> bool {
+    match cal.and_then(|c| c.address.as_deref()) {
+        Some(address) => {
+            !comp.attendees.is_empty()
+                && comp
+                    .organizer
+                    .as_ref()
+                    .is_some_and(|o| !o.email.eq_ignore_ascii_case(address))
+        }
+        None => comp.invited(me),
+    }
 }
 
 /// The user's addresses: their mail identities and the addresses their
@@ -119,5 +137,24 @@ mod tests {
     fn a_calendars_address_is_one_of_the_users() {
         let me = with_calendars(vec!["a@proton.me".into()], &[cal(Some("Ada@iCloud.com")), cal(None)]);
         assert_eq!(me, ["a@proton.me", "ada@icloud.com"]);
+    }
+
+    fn meeting(organizer: &str) -> Comp {
+        let text = format!(
+            "BEGIN:VEVENT\nUID:m\nDTSTART:20261218T150000Z\nORGANIZER:mailto:{organizer}\n\
+             ATTENDEE:mailto:{organizer}\nATTENDEE:mailto:b@gmail.com\nEND:VEVENT\n"
+        );
+        Comp::read(&crate::calendar::tree::Node::parse_all(&text)[0]).unwrap()
+    }
+
+    /// #815: the user's own iCloud address invites their Google one. In the
+    /// Google calendar that is a meeting its owner was invited to.
+    #[test]
+    fn a_guest_is_known_by_the_calendars_address() {
+        let me = ["a@icloud.com".to_string(), "b@gmail.com".to_string()];
+        assert!(is_guest(&meeting("a@icloud.com"), Some(&cal(Some("B@gmail.com"))), &me));
+        assert!(!is_guest(&meeting("b@gmail.com"), Some(&cal(Some("b@gmail.com"))), &me));
+        assert!(!is_guest(&meeting("a@icloud.com"), Some(&cal(None)), &me));
+        assert!(is_guest(&meeting("x@example.com"), Some(&cal(None)), &me));
     }
 }

@@ -3952,6 +3952,10 @@ msgstr[0] "正在加载日历：{names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "无法将更改保存到 {calendar}：{e}"
 
+#, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "无法将其添加到日历：{e}"
+
 msgid "{n} minutes after"
 msgstr "{n} 分钟后"
 

@@ -4,6 +4,38 @@
 use chrono::Weekday;
 use serde::{Deserialize, Serialize};
 
+use super::model::Occ;
+
+/// Occurrences of a meeting the user deleted as a guest: declined with
+/// the organizer, and hidden here even where declined meetings show.
+/// Google keeps a guest's copy of each occurrence however it is deleted,
+/// and gives it back declined (#815).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Dropped {
+    pub(crate) calendar: String,
+    pub(crate) uid: String,
+    /// The occurrence, as its `RECURRENCE-ID` writes it.
+    pub(crate) rid: String,
+    /// With every one after it: those that start from `from` on (Unix
+    /// seconds).
+    #[serde(default)]
+    pub(crate) following: bool,
+    #[serde(default)]
+    pub(crate) from: i64,
+}
+
+impl Dropped {
+    pub(crate) fn covers(&self, occ: &Occ) -> bool {
+        occ.key.calendar == self.calendar
+            && occ.key.uid == self.uid
+            && if self.following {
+                occ.start >= self.from
+            } else {
+                occ.key.rid == self.rid
+            }
+    }
+}
+
 /// Which view the calendar shows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -74,6 +106,8 @@ pub(crate) struct CalendarPrefs {
     /// A new event's alarm, in minutes before; `None` for no alarm.
     pub(crate) default_alarm: Option<u32>,
     pub(crate) show_declined: bool,
+    /// Occurrences deleted as a guest (#815).
+    pub(crate) dropped: Vec<Dropped>,
     /// Events that have ended drawn faded, like declined ones (#760).
     pub(crate) dim_past: bool,
     pub(crate) reminders: Reminders,
@@ -124,6 +158,7 @@ impl Default for CalendarPrefs {
             default_minutes: 60,
             default_alarm: Some(15),
             show_declined: true,
+            dropped: Vec::new(),
             dim_past: true,
             reminders: Reminders::Automatic,
             default_calendar: String::new(),
@@ -157,6 +192,13 @@ impl CalendarPrefs {
         p.hour_height = p.hour_height.clamp(24.0, 160.0);
         p.coming_up_days = p.coming_up_days.clamp(1, 366);
         p
+    }
+
+    /// Whether the views show `occ`: not a meeting declined, unless they
+    /// keep those, nor one deleted as a guest.
+    pub(crate) fn shows(&self, occ: &Occ, me: &[String]) -> bool {
+        (self.show_declined || occ.comp.my_status(me) != Some("DECLINED"))
+            && !self.dropped.iter().any(|d| d.covers(occ))
     }
 
     /// The panel docked on the window's right.
@@ -209,4 +251,47 @@ pub(crate) fn system_week_start() -> Weekday {
             _ => Weekday::Mon,
         }
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::calendar::model::Book;
+    use crate::calendar::time::Zones;
+
+    /// A meeting the user's Google address was invited to, daily for four
+    /// days from 18 December 2026, 15:00 UTC.
+    fn occs() -> Vec<Occ> {
+        let text = "BEGIN:VEVENT\nUID:m\nDTSTART:20261218T150000Z\nDTEND:20261218T153000Z\n\
+                    RRULE:FREQ=DAILY;COUNT=4\nORGANIZER:mailto:a@icloud.com\n\
+                    ATTENDEE;PARTSTAT=DECLINED:mailto:b@gmail.com\nEND:VEVENT\n";
+        let mut zones = Zones::default();
+        let book = Book::read(&[text.to_string()], &mut zones);
+        let mut out = book.occurrences("c", &mut zones, 1_796_083_200, 1_798_761_600);
+        out.sort_by_key(|o| o.start);
+        out
+    }
+
+    #[test]
+    fn an_occurrence_deleted_as_a_guest_is_hidden_even_with_declined_shown() {
+        let o = occs();
+        let me = ["b@gmail.com".to_string()];
+        let mut p = CalendarPrefs::default();
+        assert!(o.iter().all(|x| p.shows(x, &me)));
+        p.dropped.push(Dropped {
+            calendar: "c".into(),
+            uid: "m".into(),
+            rid: o[1].key.rid.clone(),
+            following: false,
+            from: o[1].start,
+        });
+        let shown: Vec<bool> = o.iter().map(|x| p.shows(x, &me)).collect();
+        assert_eq!(shown, [true, false, true, true]);
+        p.dropped[0].following = true;
+        let shown: Vec<bool> = o.iter().map(|x| p.shows(x, &me)).collect();
+        assert_eq!(shown, [true, false, false, false]);
+        p.dropped.clear();
+        p.show_declined = false;
+        assert!(o.iter().all(|x| !p.shows(x, &me)));
+    }
 }

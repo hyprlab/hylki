@@ -128,6 +128,7 @@ pub(crate) fn load(cal: &CalInfo) -> Result<Loaded, String> {
         zones,
         writable: Some(true),
         watch: None,
+        read_at: None,
     })
 }
 

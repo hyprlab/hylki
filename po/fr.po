@@ -4246,6 +4246,10 @@ msgstr[1] "Chargement des agendas : {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Impossible d’enregistrer la modification dans {calendar} : {e}"
 
+#, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Impossible de l’ajouter à l’agenda : {e}"
+
 msgid "{n} minutes after"
 msgstr "{n} minutes après"
 

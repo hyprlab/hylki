@@ -4239,6 +4239,10 @@ msgstr[2] "Načítání kalendářů: {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Nepodařilo se uložit změnu do „{calendar}“: {e}"
 
+#, fuzzy
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr "Nepodařilo se přidat do kalendáře: {e}"
+
 msgid "{n} minutes after"
 msgstr "{n} minut po"
 
