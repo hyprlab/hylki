@@ -1,0 +1,20 @@
+#!/bin/sh
+# Before every commit: refuse the agent files where they are local only, then
+# the documentation checker when Markdown is staged. Quick on purpose; the
+# full suite runs in CI and before a release.
+set -e
+
+exclude="$(git rev-parse --git-path info/exclude)"
+if [ -f "$exclude" ] && grep -qx 'CLAUDE.md' "$exclude"; then
+    staged=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^(CLAUDE\.md|AGENTS\.md|\.claude/)' || true)
+    if [ -n "$staged" ]; then
+        echo "pre-commit: these files are local only and must not be committed:" >&2
+        echo "$staged" | sed 's/^/            /' >&2
+        echo "            git rm --cached <file>" >&2
+        exit 1
+    fi
+fi
+
+if [ -f tools/check-docs.py ] && git diff --cached --name-only --diff-filter=ACMRD | grep -qE '\.md$'; then
+    python3 tools/check-docs.py >/dev/null || { python3 tools/check-docs.py; exit 1; }
+fi
