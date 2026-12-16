@@ -41,6 +41,16 @@
   where Up found no line above it and typing went under the quote. The
   caret now stays at the end of the last line that shows.
 
+- **Fix: mail that only talks about verification codes offered one to
+  copy.** A GitHub notice titled "Verification code search is quadratic …
+  (GHSA-39c2-6jcg-4cj9)" raised a Copy Code notification for "4cj9": two
+  verification words anywhere in a message were enough for any run of four
+  to eight letters and digits near them. A value no label binds now counts
+  only when it stands alone on its line, as an unlabelled code does, so an
+  issue number, a reference or a piece of an ID in the middle of a
+  sentence is never one. "Use 482913 to sign in" and "the following code
+  to proceed: 9X3K21" now bind the value they hand over.
+
 - **New: change the single-key shortcuts** (#803, requested by jecogeo).
   **Settings → System → Customize Shortcuts**, also opened by Customize… in
   the Ctrl+? list, lists every action a single key can run, with its key, and a click on one asks for its new key. A key
