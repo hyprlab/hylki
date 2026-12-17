@@ -22,9 +22,15 @@
     <file>icons/scalable/actions/adw-tab-new-symbolic.svg</file>
     <file>icons/scalable/actions/adw-tab-overflow-symbolic.svg</file>
     <file>icons/scalable/actions/adw-tab-unpin-symbolic.svg</file>
+    <file>icons/scalable/actions/airplane-mode-symbolic.svg</file>
     <file>icons/scalable/actions/alarm-symbolic.svg</file>
+    <file>icons/scalable/actions/application-certificate-symbolic.svg</file>
+    <file>icons/scalable/actions/applications-engineering-symbolic.svg</file>
+    <file>icons/scalable/actions/applications-games-symbolic.svg</file>
+    <file>icons/scalable/actions/applications-science-symbolic.svg</file>
     <file>icons/scalable/actions/applications-system-symbolic.svg</file>
     <file>icons/scalable/actions/application-x-executable-symbolic.svg</file>
+    <file>icons/scalable/actions/appointment-soon-symbolic.svg</file>
     <file>icons/scalable/actions/arrow-into-box-symbolic.svg</file>
     <file>icons/scalable/actions/arrows-circle-rotated-symbolic.svg</file>
     <file>icons/scalable/actions/audio-volume-high-symbolic.svg</file>
@@ -34,6 +40,7 @@
     <file>icons/scalable/actions/audio-x-generic-symbolic.svg</file>
     <file>icons/scalable/actions/avatar-default-symbolic.svg</file>
     <file>icons/scalable/actions/bookmark-new-symbolic.svg</file>
+    <file>icons/scalable/actions/camera-photo-symbolic.svg</file>
     <file>icons/scalable/actions/caps-lock-symbolic.svg</file>
     <file>icons/scalable/actions/changes-allow-symbolic.svg</file>
     <file>icons/scalable/actions/changes-prevent-symbolic.svg</file>
@@ -79,6 +86,7 @@
     <file>icons/scalable/actions/emoji-recent-symbolic.svg</file>
     <file>icons/scalable/actions/emoji-symbols-symbolic.svg</file>
     <file>icons/scalable/actions/emoji-travel-symbolic.svg</file>
+    <file>icons/scalable/actions/emote-love-symbolic.svg</file>
     <file>icons/scalable/actions/eye-open-negative-filled-symbolic.svg</file>
     <file>icons/scalable/actions/face-smile-big-symbolic.svg</file>
     <file>icons/scalable/actions/face-smile-symbolic.svg</file>
@@ -89,6 +97,7 @@
     <file>icons/scalable/actions/folder-music-symbolic.svg</file>
     <file>icons/scalable/actions/folder-new-symbolic.svg</file>
     <file>icons/scalable/actions/folder-pictures-symbolic.svg</file>
+    <file>icons/scalable/actions/folder-projects-symbolic.svg</file>
     <file>icons/scalable/actions/folder-publicshare-symbolic.svg</file>
     <file>icons/scalable/actions/folder-remote-symbolic.svg</file>
     <file>icons/scalable/actions/folder-saved-search-symbolic.svg</file>
@@ -140,6 +149,7 @@
     <file>icons/scalable/actions/mail-attachment-symbolic.svg</file>
     <file>icons/scalable/actions/mail-forward-symbolic.svg</file>
     <file>icons/scalable/actions/mail-inbox-symbolic.svg</file>
+    <file>icons/scalable/actions/mail-mark-important-symbolic.svg</file>
     <file>icons/scalable/actions/mail-mark-junk-symbolic.svg</file>
     <file>icons/scalable/actions/mail-mark-notjunk-symbolic.svg</file>
     <file>icons/scalable/actions/mail-message-new-symbolic.svg</file>
@@ -148,6 +158,7 @@
     <file>icons/scalable/actions/mail-send-symbolic.svg</file>
     <file>icons/scalable/actions/mail-unread-symbolic.svg</file>
     <file>icons/scalable/actions/markdown-symbolic.svg</file>
+    <file>icons/scalable/actions/mark-location-symbolic.svg</file>
     <file>icons/scalable/actions/media-eject-symbolic.svg</file>
     <file>icons/scalable/actions/media-playback-pause-symbolic.svg</file>
     <file>icons/scalable/actions/media-playback-start-symbolic.svg</file>
@@ -169,6 +180,7 @@
     <file>icons/scalable/actions/pan-end-symbolic.svg</file>
     <file>icons/scalable/actions/pan-start-symbolic.svg</file>
     <file>icons/scalable/actions/pan-up-symbolic.svg</file>
+    <file>icons/scalable/actions/phone-symbolic.svg</file>
     <file>icons/scalable/actions/preferences-desktop-appearance-symbolic.svg</file>
     <file>icons/scalable/actions/preferences-system-notifications-symbolic.svg</file>
     <file>icons/scalable/actions/printer-symbolic.svg</file>
@@ -193,6 +205,7 @@
     <file>icons/scalable/actions/user-home-symbolic.svg</file>
     <file>icons/scalable/actions/user-trash-full-symbolic.svg</file>
     <file>icons/scalable/actions/user-trash-symbolic.svg</file>
+    <file>icons/scalable/actions/utilities-terminal-symbolic.svg</file>
     <file>icons/scalable/actions/value-decrease-symbolic.svg</file>
     <file>icons/scalable/actions/value-increase-symbolic.svg</file>
     <file>icons/scalable/actions/verified-checkmark-symbolic.svg</file>
@@ -210,6 +223,8 @@
     <file>icons/scalable/actions/view-reveal-symbolic.svg</file>
     <file>icons/scalable/actions/view-sort-ascending-symbolic.svg</file>
     <file>icons/scalable/actions/view-sort-descending-symbolic.svg</file>
+    <file>icons/scalable/actions/weather-clear-night-symbolic.svg</file>
+    <file>icons/scalable/actions/weather-clear-symbolic.svg</file>
     <file>icons/scalable/actions/web-browser-symbolic.svg</file>
     <file>icons/scalable/actions/window-close-symbolic.svg</file>
     <file>icons/scalable/actions/window-maximize-symbolic.svg</file>

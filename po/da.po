@@ -2993,6 +2993,7 @@ msgstr "Fjern handling"
 msgid "Addresses, separated by commas"
 msgstr "Adresser, adskilt med komma"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Mappe"
 
@@ -3619,16 +3620,6 @@ msgstr "begynder ikke med"
 msgid "does not end with"
 msgstr "slutter ikke med"
 
-msgid "Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "Medtag andre mapper"
-
-msgid "Choose…"
-msgstr "Vælg…"
-
 msgid "Edit Smart Folder"
 msgstr "Rediger smartmappe"
 
@@ -4030,6 +4021,7 @@ msgstr "Åbn i kalender"
 msgid "Title"
 msgstr "Titel"
 
+#. Time.
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -6358,6 +6350,34 @@ msgstr "Ingen resultater"
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
 
+#, fuzzy
+msgid "Icon"
+msgstr "Ikonbjælke"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Medtag andre mapper"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Symbolsk"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "Medtag andre mapper"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "Denne konto har ingen skabelonmappe."
+
 msgid "Search folders"
 msgstr "Søg i mapper"
 
@@ -6587,6 +6607,9 @@ msgstr "CSV-fil"
 
 msgid "Its first row names the fields."
 msgstr "Den første række angiver felternes navne."
+
+msgid "Choose…"
+msgstr "Vælg…"
 
 msgid "Fields"
 msgstr "Felter"
@@ -8985,15 +9008,196 @@ msgstr "Rediger smartmappe…"
 msgid "Delete Smart Folder…"
 msgstr "Slet smartmappe…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Hent"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projekt"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Indsæt som ren tekst"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Prioritet"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Samtaler"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Personlig"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Signatur"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Dokumenter"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "destination"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Bekræftelseskode"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Udskriv…"
+
+#, fuzzy
+msgid "Code"
+msgstr "Kopiér kode"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Lys"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Skrivevindue"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Billede"
+
+#, fuzzy
+msgid "Music note"
+msgstr "er ikke"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Lyd"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Felter"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Nøgle"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Bekræftet afsender"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Kontrolværktøj"
+
+#, fuzzy
+msgid "Information"
+msgstr "Invitation"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Ingen forslag"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Symbolsk"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Bruger en oversættelsestjeneste med din egen nøgle. En meddelelses tekst "
 "sendes kun, når du oversætter den."
-
-msgid "Key"
-msgstr "Nøgle"
 
 msgid "Region (empty for a global resource)"
 msgstr "Region (tom for en global ressource)"
@@ -9811,8 +10015,8 @@ msgstr "Cirkelikonet viser"
 msgid "Initials or emoji"
 msgstr "Initialer eller emoji"
 
-msgid "Picture"
-msgstr "Billede"
+msgid "Emoji"
+msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "I stedet for initialer."

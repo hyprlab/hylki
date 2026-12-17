@@ -2,11 +2,17 @@
 
 ## Unreleased
 
-- **New: an emoji for a smart folder** (#821, requested by 3v1n0). The
-  smart folder editor has an **Emoji** row; the emoji takes the place of
-  the folder icon in the sidebar and in **Settings → Smart Folders**, so
-  smart folders can be told apart when the sidebar is collapsed to icons.
-  Stored as `emoji` in `smart_folders.toml`.
+- **New: an emoji or a symbol for a smart folder** (#821, requested by
+  3v1n0). The smart folder editor has an **Icon** row with **Emoji…** and
+  **Symbol…**; the choice takes the place of the folder icon in the sidebar
+  and in **Settings → Smart Folders**, so smart folders can be told apart
+  when the sidebar is collapsed to icons. **Symbol…** offers 73 of the
+  symbolic icons Hylki carries; **Plain Emoji** draws an emoji in one
+  color, like the icons around it, from the bundled Noto Emoji font. The
+  choosers are built only when opened: the symbol grid is dropped as soon as
+  it closes, and the emoji chooser and its glyphs about ten seconds after
+  the editor closes. Stored as `emoji`, `emoji_plain` and `icon` in
+  `smart_folders.toml`.
 
 - **Fix: connections outside IMAP, POP3 and SMTP trusted certificates
   from a distrusted authority.** JMAP and Microsoft 365 mail, sign-in

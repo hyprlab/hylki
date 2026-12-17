@@ -21,13 +21,13 @@ pub(crate) struct UnifiedFolderRef {
     pub(crate) folder: Folder,
 }
 
-/// A smart folder (#417) as the sidebar lists it: its emoji (#821) in
-/// place of the folder icon when it has one.
+/// A smart folder (#417) as the sidebar lists it: its emoji or symbol
+/// (#821) in place of the folder icon when it has one.
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct SmartRow {
     pub(crate) id: String,
     pub(crate) name: String,
-    pub(crate) emoji: Option<String>,
+    pub(crate) mark: crate::ui::folder_mark::Mark,
 }
 
 /// Which copy of the Filtered Folders / Tags section a widget belongs to:

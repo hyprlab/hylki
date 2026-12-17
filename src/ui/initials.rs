@@ -255,20 +255,6 @@ pub(crate) fn emoji_picture(emoji: &str, size: i32) -> gtk::Picture {
     sized_glyph(emoji, ink, 0.9, size)
 }
 
-/// A 16px row icon, or the emoji chosen in its place (#821).
-pub(crate) fn emoji_or_icon(emoji: Option<&str>, icon: &str) -> gtk::Widget {
-    match emoji.filter(|e| !e.is_empty()) {
-        Some(e) => emoji_picture(e, 16).upcast(),
-        None => {
-            let image = gtk::Image::from_icon_name(icon);
-            image.set_pixel_size(16);
-            image.set_halign(gtk::Align::Center);
-            image.set_valign(gtk::Align::Center);
-            image.upcast()
-        }
-    }
-}
-
 /// The On This Computer account's glyph (#552) in place of initials: the
 /// computer icon, in the color that reads on `bg_hex`, centred in a `size`
 /// px square. An icon rather than letters, since the account is a place on

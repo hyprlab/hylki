@@ -240,7 +240,7 @@ impl AppModel {
                 .map(|f| crate::ui::sidebar::SmartRow {
                     id: f.id.clone(),
                     name: f.name.clone(),
-                    emoji: f.emoji.clone(),
+                    mark: crate::ui::folder_mark::Mark::of(f),
                 })
                 .collect(),
         });

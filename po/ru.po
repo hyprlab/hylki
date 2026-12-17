@@ -3120,6 +3120,7 @@ msgstr "Удалить действие"
 msgid "Addresses, separated by commas"
 msgstr "Адреса через запятую"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Папка"
 
@@ -3773,16 +3774,6 @@ msgstr "не начинается с"
 msgid "does not end with"
 msgstr "не заканчивается на"
 
-msgid "Emoji"
-msgstr "Эмодзи"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "Включать другие папки"
-
-msgid "Choose…"
-msgstr "Выбрать…"
-
 msgid "Edit Smart Folder"
 msgstr "Редактировать смарт-папку"
 
@@ -4198,6 +4189,7 @@ msgstr "Открыть в календаре"
 msgid "Title"
 msgstr "Название"
 
+#. Time.
 msgid "Calendar"
 msgstr "Календарь"
 
@@ -6722,6 +6714,34 @@ msgstr "Ничего не найдено"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+#, fuzzy
+msgid "Icon"
+msgstr "Полоса со значками"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Включать другие папки"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Эмодзи"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Символическая"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "Эмодзи"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "Включать другие папки"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "В этой учётной записи не может быть папок верхнего уровня."
+
 msgid "Search folders"
 msgstr "Папки поиска"
 
@@ -6954,6 +6974,9 @@ msgstr "CSV-файл"
 
 msgid "Its first row names the fields."
 msgstr "Его первая строка называет поля."
+
+msgid "Choose…"
+msgstr "Выбрать…"
 
 msgid "Fields"
 msgstr "Поля"
@@ -9438,15 +9461,197 @@ msgstr "Редактировать смарт-папку…"
 msgid "Delete Smart Folder…"
 msgstr "Удалить смарт-папку…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Скачать"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Проект"
+
+#, fuzzy
+msgid "Envelope"
+msgstr "Конверт, белый"
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Обычный текст"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Важность"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Переписки"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Личное"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Подпись"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Документы"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "пункт назначения"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Уведомления"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Печать"
+
+#, fuzzy
+msgid "Code"
+msgstr "Копировать адрес"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Светлая"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Написать"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Картинка"
+
+#, fuzzy
+msgid "Music note"
+msgstr "не равно"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Звук"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Поля"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Ключ"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Проверенный отправитель"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Шашка"
+
+#, fuzzy
+msgid "Information"
+msgstr "Приглашение"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Нет предложений"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Символическая"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Пользуется услугой перевода под свой ключ. Текст сообщения отправляется "
 "только после его перевода."
-
-msgid "Key"
-msgstr "Ключ"
 
 msgid "Region (empty for a global resource)"
 msgstr "Регион (оставьте пустым для глобального ресурса)"
@@ -10310,8 +10515,8 @@ msgstr "Что показывает кружок"
 msgid "Initials or emoji"
 msgstr "Инициалы или эмодзи"
 
-msgid "Picture"
-msgstr "Картинка"
+msgid "Emoji"
+msgstr "Эмодзи"
 
 msgid "Instead of initials."
 msgstr "Вместо инициалов."
@@ -11322,10 +11527,6 @@ msgstr "Hyprlab"
 #~ msgstr "Проверка соединения…"
 
 #, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Обычный текст"
-
-#, fuzzy
 #~ msgid "Copy every message to a folder"
 #~ msgstr "Переместить это сообщение в папку"
 
@@ -11506,9 +11707,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Предпросмотр в формате PDF"
-
-#~ msgid "Print"
-#~ msgstr "Печать"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Показать или скрыть боковую панель"
@@ -13254,9 +13452,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Иконка Hylki"
-
-#~ msgid "Envelope, white"
-#~ msgstr "Конверт, белый"
 
 #~ msgid "Envelope, black"
 #~ msgstr "Конверт, чёрный"

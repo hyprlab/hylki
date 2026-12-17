@@ -19,6 +19,13 @@ can fill a sender's avatar: they come from
 [Simple Icons](https://simpleicons.org) (CC0), remain their owners' marks, and
 are listed with their sources in [data/logos/README.md](../data/logos/README.md).
 
+## Plain emoji
+
+Plain emoji (a smart folder's **Plain Emoji** switch) are drawn with
+[Noto Emoji](https://github.com/googlefonts/noto-emoji), © 2013 Google LLC,
+under the SIL Open Font License 1.1, unmodified; the licence is in
+[data/fonts/NotoEmoji-OFL.txt](../data/fonts/NotoEmoji-OFL.txt).
+
 ## New-mail sounds
 
 The built-in new-mail sounds (Click, Hum, String and Swing) are GNOME's alert

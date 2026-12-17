@@ -733,10 +733,7 @@ impl Sidebar {
     fn fill_smart(&mut self, sub: &gtk::ListBox, sender: &ComponentSender<Self>) {
         self.smart_badges.clear();
         for f in &self.smart_folders {
-            let icon = crate::ui::initials::emoji_or_icon(
-                f.emoji.as_deref(),
-                "folder-saved-search-symbolic",
-            );
+            let icon = crate::ui::folder_mark::widget(&f.mark, "folder-saved-search-symbolic");
             let unread = self.smart_unread.get(&f.id).copied().unwrap_or(0);
             let (row, badge) = build_unified_sub_row(
                 &icon,

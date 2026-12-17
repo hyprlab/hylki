@@ -144,6 +144,7 @@ fn stored(owner: &impl IsA<glib::Object>) -> Option<gtk::EmojiChooser> {
 fn make(text: &gtk::Text) -> gtk::EmojiChooser {
     use glib::translate::ToGlibPtr;
     let chooser = gtk::EmojiChooser::new();
+    release::made();
     chooser.set_parent(text);
     let obj: *mut glib::gobject_ffi::GObject = text.upcast_ref::<glib::Object>().to_glib_none().0;
     let ptr: *mut gtk::ffi::GtkEmojiChooser = chooser.to_glib_none().0;
@@ -172,6 +173,13 @@ pub(crate) fn release_later() {
     release::schedule();
 }
 
+/// The user is done with a place that offered an emoji chooser (an editor
+/// page closing): let the chooser and its glyphs go shortly, not after the
+/// usual five minutes.
+pub(crate) fn done() {
+    release::soon();
+}
+
 /// Give `button` an emoji chooser made only when it is opened, so that one
 /// nobody opens costs nothing, and that [`release`] may take back once it
 /// has gone unused. `on_pick` gets the emoji chosen.
@@ -182,6 +190,7 @@ pub(crate) fn lazy_button(button: &gtk::MenuButton, on_pick: impl Fn(&str) + 'st
             return;
         }
         let chooser = gtk::EmojiChooser::new();
+        release::made();
         let on_pick = on_pick.clone();
         chooser.connect_emoji_picked(move |_, emoji| on_pick(emoji));
         btn.set_popover(Some(&chooser));

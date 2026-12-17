@@ -3133,6 +3133,7 @@ msgstr "Αφαίρεση ενέργειας"
 msgid "Addresses, separated by commas"
 msgstr "Διευθύνσεις χωρισμένες με κόμματα"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Φάκελος"
 
@@ -3793,16 +3794,6 @@ msgstr "αρχίζει με"
 msgid "does not end with"
 msgstr "τελειώνει με"
 
-msgid "Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "Συμπερίληψη άλλων φακέλων"
-
-msgid "Choose…"
-msgstr "Επιλογή…"
-
 msgid "Edit Smart Folder"
 msgstr "Επεξεργασία έξυπνου φακέλου"
 
@@ -4195,6 +4186,7 @@ msgstr "Άνοιγμα στο Ημερολόγιο"
 msgid "Title"
 msgstr "Τίτλος"
 
+#. Time.
 msgid "Calendar"
 msgstr "Ημερολόγιο"
 
@@ -6718,6 +6710,34 @@ msgstr "Δεν βρέθηκαν αποτελέσματα"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+#, fuzzy
+msgid "Icon"
+msgstr "Γραμμή εικονιδίων"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Συμπερίληψη άλλων φακέλων"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Συμβολικό"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "Συμπερίληψη άλλων φακέλων"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "Αυτός ο λογαριασμός δεν επιτρέπει φακέλους στο ανώτατο επίπεδο."
+
 msgid "Search folders"
 msgstr "Αναζήτηση φακέλων"
 
@@ -6949,6 +6969,9 @@ msgstr "Αρχείο CSV"
 
 msgid "Its first row names the fields."
 msgstr "Η πρώτη γραμμή περιέχει τα ονόματα των πεδίων."
+
+msgid "Choose…"
+msgstr "Επιλογή…"
 
 msgid "Fields"
 msgstr "Πεδία"
@@ -9440,15 +9463,196 @@ msgstr "Επεξεργασία έξυπνου φακέλου…"
 msgid "Delete Smart Folder…"
 msgstr "Διαγραφή έξυπνου φακέλου…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Λήψη"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Έργο"
+
+#, fuzzy
+msgid "Envelope"
+msgstr "Φάκελος, λευκός"
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Απλό κείμενο"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Σπουδαιότητα"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Συζητήσεις"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Προσωπικό"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Υπογραφή"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Έγγραφα"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "προορισμός"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Ειδοποιήσεις"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Εκτύπωση"
+
+#, fuzzy
+msgid "Code"
+msgstr "Αντιγραφή διεύθυνσης"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Φωτεινό"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Σύνταξη"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Εικόνα"
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Ήχος"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Πεδία"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Κλειδί"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Αποστολέας επαληθευμένος"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Ελεγκτής"
+
+#, fuzzy
+msgid "Information"
+msgstr "Πρόσκληση"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Δεν υπάρχουν προτάσεις"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Συμβολικό"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Χρησιμοποιεί υπηρεσία μετάφρασης με δικό σας κλειδί. Το κείμενο ενός "
 "μηνύματος αποστέλλεται μόνο όταν ζητάτε μετάφραση."
-
-msgid "Key"
-msgstr "Κλειδί"
 
 msgid "Region (empty for a global resource)"
 msgstr "Περιοχή (κενό για καθολικό πόρο)"
@@ -10325,8 +10529,8 @@ msgstr "Ο κύκλος εμφανίζει"
 msgid "Initials or emoji"
 msgstr "Αρχικά ή emoji"
 
-msgid "Picture"
-msgstr "Εικόνα"
+msgid "Emoji"
+msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "Αντί για αρχικά."
@@ -11364,10 +11568,6 @@ msgstr "Hyprlab"
 #~ msgstr "Έλεγχος σύνδεσης…"
 
 #, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Απλό κείμενο"
-
-#, fuzzy
 #~ msgid "Copy every message to a folder"
 #~ msgstr "Μετακίνηση αυτού του μηνύματος σε φάκελο"
 
@@ -11538,9 +11738,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Προεπισκόπηση πρώτα ως PDF"
-
-#~ msgid "Print"
-#~ msgstr "Εκτύπωση"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Εμφάνιση ή απόκρυψη της πλευρικής στήλης"
@@ -13405,9 +13602,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Εικονίδιο Hylki"
-
-#~ msgid "Envelope, white"
-#~ msgstr "Φάκελος, λευκός"
 
 #~ msgid "Envelope, black"
 #~ msgstr "Φάκελος, μαύρος"

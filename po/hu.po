@@ -3202,6 +3202,7 @@ msgstr "Feltétel eltávolítása"
 msgid "Addresses, separated by commas"
 msgstr ""
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Mappa"
 
@@ -3883,16 +3884,6 @@ msgstr "ezzel kezdődik"
 msgid "does not end with"
 msgstr "ezzel végződik"
 
-msgid "Emoji"
-msgstr "Hangulatjelek"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "Egyéb mappák bevonása"
-
-msgid "Choose…"
-msgstr "Választás…"
-
 #, fuzzy
 msgid "Edit Smart Folder"
 msgstr "Mappák rendezése"
@@ -4296,6 +4287,7 @@ msgstr "Megnyitás ablakban"
 msgid "Title"
 msgstr ""
 
+#. Time.
 #, fuzzy
 msgid "Calendar"
 msgstr "Hozzáadás a naptárhoz"
@@ -6826,6 +6818,34 @@ msgstr "Nincs találat"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+#, fuzzy
+msgid "Icon"
+msgstr "Ikonok sora"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Egyéb mappák bevonása"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Hangulatjelek"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Szimbolikus"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "Hangulatjelek"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "Egyéb mappák bevonása"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "Ajánld fel ezt a fiókot a programnak "
+
 msgid "Search folders"
 msgstr "Keresés a mappákban"
 
@@ -7077,6 +7097,9 @@ msgstr "Hangfájl"
 
 msgid "Its first row names the fields."
 msgstr ""
+
+msgid "Choose…"
+msgstr "Választás…"
 
 msgid "Fields"
 msgstr ""
@@ -9644,13 +9667,192 @@ msgstr "Szűrő szerkesztése…"
 msgid "Delete Smart Folder…"
 msgstr "Mappa törlése…"
 
-msgid ""
-"Uses a translation service under your own key. A message’s text is sent only "
-"when you translate it."
+#, fuzzy
+msgid "Downloads"
+msgstr "Letöltés…"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projekt"
+
+#, fuzzy
+msgid "Envelope"
+msgstr "Boríték, fehér"
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Egyszerű szöveg"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Kulcs importálása"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Beszélgetések"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "{n} címzett"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Aláírás"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Dokumentumok"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "Frissített meghívó"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Értesítések"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Nyomtatás"
+
+#, fuzzy
+msgid "Code"
+msgstr "Hivatkozás másolása"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Világos"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Levélírás"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Kép"
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Hang"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
 msgstr ""
 
 msgid "Key"
 msgstr "Kulcs"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Feladók keresése"
+
+msgid "Check mark"
+msgstr ""
+
+#, fuzzy
+msgid "Information"
+msgstr "Meghívás"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Frissített meghívó"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Szimbolikus"
+
+msgid ""
+"Uses a translation service under your own key. A message’s text is sent only "
+"when you translate it."
+msgstr ""
 
 msgid "Region (empty for a global resource)"
 msgstr ""
@@ -10513,8 +10715,8 @@ msgstr "A kör megjelenítése"
 msgid "Initials or emoji"
 msgstr "Kezdőbetűk vagy hangulatjelek"
 
-msgid "Picture"
-msgstr "Kép"
+msgid "Emoji"
+msgstr "Hangulatjelek"
 
 #, fuzzy
 msgid "Instead of initials."
@@ -11554,10 +11756,6 @@ msgstr "Hyprlab"
 #~ msgstr "Kapcsolat ellenőrzése…"
 
 #, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Egyszerű szöveg"
-
-#, fuzzy
 #~ msgid "Copy every message to a folder"
 #~ msgstr "Üzenet mappába helyezése"
 
@@ -11726,9 +11924,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Először PDF-ként való megtekintés"
-
-#~ msgid "Print"
-#~ msgstr "Nyomtatás"
 
 #, fuzzy
 #~ msgid "Show or Hide the Sidebar"
@@ -13291,9 +13486,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Hylki ikonja"
-
-#~ msgid "Envelope, white"
-#~ msgstr "Boríték, fehér"
 
 #~ msgid "Envelope, black"
 #~ msgstr "Boríték, fekete"

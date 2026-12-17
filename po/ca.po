@@ -3159,6 +3159,7 @@ msgstr "Elimina la condició"
 msgid "Addresses, separated by commas"
 msgstr ""
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Carpeta"
 
@@ -3807,16 +3808,6 @@ msgstr "comença per"
 msgid "does not end with"
 msgstr "acaba amb"
 
-msgid "Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "Inclou altres carpetes"
-
-msgid "Choose…"
-msgstr "Tria…"
-
 msgid "Edit Smart Folder"
 msgstr "Edita la carpeta intel·ligent"
 
@@ -4213,6 +4204,7 @@ msgstr "Obre en una finestra"
 msgid "Title"
 msgstr "Càrrec"
 
+#. Time.
 #, fuzzy
 msgid "Calendar"
 msgstr "Afegeix al calendari"
@@ -6712,6 +6704,34 @@ msgstr "No hi ha resultats"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+#, fuzzy
+msgid "Icon"
+msgstr "Barra d'icones"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Inclou altres carpetes"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Simbòlica"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "Inclou altres carpetes"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "Ofereix aquest compte al redactor"
+
 msgid "Search folders"
 msgstr "Cerca carpetes"
 
@@ -6948,6 +6968,9 @@ msgstr "Fitxer de so"
 
 msgid "Its first row names the fields."
 msgstr ""
+
+msgid "Choose…"
+msgstr "Tria…"
 
 msgid "Fields"
 msgstr ""
@@ -9451,15 +9474,194 @@ msgstr "Edita la carpeta intel·ligent…"
 msgid "Delete Smart Folder…"
 msgstr "Suprimeix la carpeta intel·ligent…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Baixa"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projecte"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Text pla"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Importància"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Converses"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Personal"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Signatura"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Documents"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "Destinació"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Notificacions"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Imprimeix"
+
+#, fuzzy
+msgid "Code"
+msgstr "Copia l'adreça de l'enllaç"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Clar"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Redacta"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Imatge"
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "So"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Clau"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Remitent verificat"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Comprova"
+
+#, fuzzy
+msgid "Information"
+msgstr "Invitació"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Destinació"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Simbòlica"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Utilitza un servei de traducció amb la teva pròpia clau. El text d'un "
 "missatge només s'envia quan el tradueixes."
-
-msgid "Key"
-msgstr "Clau"
 
 msgid "Region (empty for a global resource)"
 msgstr "Regió (buit per a un recurs global)"
@@ -10322,8 +10524,8 @@ msgstr "El cercle mostra"
 msgid "Initials or emoji"
 msgstr "Inicials o emoji"
 
-msgid "Picture"
-msgstr "Imatge"
+msgid "Emoji"
+msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "En lloc de les inicials."
@@ -11331,10 +11533,6 @@ msgstr "Hyprlab"
 #~ msgstr "S'està comprovant la connexió…"
 
 #, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Text pla"
-
-#, fuzzy
 #~ msgid "Copy every message to a folder"
 #~ msgstr "Mou aquest missatge a una carpeta"
 
@@ -11511,9 +11709,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Previsualitza'l primer com a PDF"
-
-#~ msgid "Print"
-#~ msgstr "Imprimeix"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Mostra o amaga la barra lateral"

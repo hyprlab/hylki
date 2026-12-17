@@ -243,6 +243,7 @@ field = "unread"
 id = "b2"
 name = "Work"
 emoji = "💼"
+emoji_plain = true
 account_email = "ada@example.org"
 folder = "inbox"
 any = true
@@ -255,6 +256,14 @@ value = "$label1"
 field = "subject"
 matcher = "ends_with"
 value = "report"
+
+[[folders]]
+id = "c3"
+name = "Travel"
+icon = "airplane-mode-symbolic"
+
+[[folders.conditions]]
+field = "unread"
 "#,
     );
 }

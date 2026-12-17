@@ -2912,6 +2912,7 @@ msgstr "操作を削除"
 msgid "Addresses, separated by commas"
 msgstr "アドレス（半角カンマ区切り）"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "フォルダー"
 
@@ -3550,16 +3551,6 @@ msgstr "次で始まらない"
 msgid "does not end with"
 msgstr "次で終わらない"
 
-msgid "Emoji"
-msgstr "絵文字"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "その他のフォルダーを含める"
-
-msgid "Choose…"
-msgstr "選択…"
-
 msgid "Edit Smart Folder"
 msgstr "スマートフォルダーを編集"
 
@@ -3962,6 +3953,7 @@ msgstr "カレンダーで開く"
 msgid "Title"
 msgstr "タイトル"
 
+#. Time.
 msgid "Calendar"
 msgstr "カレンダー"
 
@@ -6215,6 +6207,34 @@ msgstr "該当なし"
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}、{subject}、{date}"
 
+#, fuzzy
+msgid "Icon"
+msgstr "アイコンバー"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "その他のフォルダーを含める"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "絵文字"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "シンボリック"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "絵文字"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "その他のフォルダーを含める"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "このアカウントにはテンプレートフォルダーがありません。"
+
 msgid "Search folders"
 msgstr "フォルダーを検索"
 
@@ -6435,6 +6455,9 @@ msgstr "CSV ファイル"
 
 msgid "Its first row names the fields."
 msgstr "1行目をフィールド名として使用します。"
+
+msgid "Choose…"
+msgstr "選択…"
 
 msgid "Fields"
 msgstr "フィールド"
@@ -8795,15 +8818,196 @@ msgstr "スマートフォルダーを編集…"
 msgid "Delete Smart Folder…"
 msgstr "スマートフォルダーを削除…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "プロジェクト"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "プレーンテキストとして貼り付ける"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "重要度"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "スレッド"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "個人用"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "署名"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "文書"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "移動先"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "証明"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "印刷…"
+
+#, fuzzy
+msgid "Code"
+msgstr "コードをコピー"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "ライト"
+
+#, fuzzy
+msgid "Computer"
+msgstr "メッセージ作成"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "画像"
+
+#, fuzzy
+msgid "Music note"
+msgstr "次と一致しない"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "サウンド"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "フィールド"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "キー"
+
+#, fuzzy
+msgid "Verified"
+msgstr "証明"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "校正ツール"
+
+#, fuzzy
+msgid "Information"
+msgstr "招待"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "候補なし"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "シンボリック"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "自分のキーで翻訳サービスを利用します。メッセージの本文は、翻訳を実行したとき"
 "だけ送信されます。"
-
-msgid "Key"
-msgstr "キー"
 
 msgid "Region (empty for a global resource)"
 msgstr "リージョン（グローバルリソースの場合は空欄）"
@@ -9615,8 +9819,8 @@ msgstr "丸いアイコンに表示するもの"
 msgid "Initials or emoji"
 msgstr "イニシャルまたは絵文字"
 
-msgid "Picture"
-msgstr "画像"
+msgid "Emoji"
+msgstr "絵文字"
 
 msgid "Instead of initials."
 msgstr "イニシャルの代わりに表示します。"

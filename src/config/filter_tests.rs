@@ -28,6 +28,8 @@ fn smart(any: bool, conditions: Vec<SmartCondition>) -> SmartFolder {
         id: "x".into(),
         name: "Test".into(),
         emoji: None,
+        emoji_plain: false,
+        icon: None,
         account_email: String::new(),
         folder: Some(SmartFolderKind::Sent),
         any,

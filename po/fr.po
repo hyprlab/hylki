@@ -3032,6 +3032,7 @@ msgstr "Supprimer l’action"
 msgid "Addresses, separated by commas"
 msgstr "Adresses, séparées par des virgules"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Dossier"
 
@@ -3680,16 +3681,6 @@ msgstr "ne commence pas par"
 msgid "does not end with"
 msgstr "ne se termine pas par"
 
-msgid "Emoji"
-msgstr "Émoji"
-
-#, fuzzy
-msgid "Instead of the folder icon."
-msgstr "Inclure les autres dossiers"
-
-msgid "Choose…"
-msgstr "Choisir…"
-
 msgid "Edit Smart Folder"
 msgstr "Modifier le dossier intelligent"
 
@@ -4095,6 +4086,7 @@ msgstr "Ouvrir dans Agenda"
 msgid "Title"
 msgstr "Titre"
 
+#. Time.
 msgid "Calendar"
 msgstr "Agenda"
 
@@ -6441,6 +6433,34 @@ msgstr "Aucun résultat"
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
 
+#, fuzzy
+msgid "Icon"
+msgstr "Barre d’icônes"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Inclure les autres dossiers"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Émoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Symbolique"
+
+#, fuzzy
+msgid "Plain Emoji"
+msgstr "Émoji"
+
+#, fuzzy
+msgid "In one color, like the other icons."
+msgstr "Inclure les autres dossiers"
+
+#, fuzzy
+msgid "This emoji has no plain version."
+msgstr "Ce compte n’a pas de dossier Modèles."
+
 msgid "Search folders"
 msgstr "Rechercher des dossiers"
 
@@ -6664,6 +6684,9 @@ msgstr "Fichier CSV"
 
 msgid "Its first row names the fields."
 msgstr "Sa première ligne nomme les champs."
+
+msgid "Choose…"
+msgstr "Choisir…"
 
 msgid "Fields"
 msgstr "Champs"
@@ -9058,15 +9081,197 @@ msgstr "Modifier le dossier intelligent…"
 msgid "Delete Smart Folder…"
 msgstr "Supprimer le dossier intelligent…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Télécharger"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projet"
+
+#, fuzzy
+msgid "Envelope"
+msgstr "Enveloppe, blanche"
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Coller comme texte brut"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Importance"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Conversations"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Personnel"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Signature"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Documents"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "destination"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "certifie"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Imprimer"
+
+#, fuzzy
+msgid "Code"
+msgstr "Copier le code"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Clair"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Rédaction"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Photo"
+
+#, fuzzy
+msgid "Music note"
+msgstr "n’est pas"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Son"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Champs"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Clé"
+
+#, fuzzy
+msgid "Verified"
+msgstr "certifie"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Correcteur"
+
+#, fuzzy
+msgid "Information"
+msgstr "Invitation"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Aucune suggestion"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Symbolique"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Utilise un service de traduction avec votre propre clé. Le texte d’un "
 "message n’est envoyé que lorsque vous le traduisez."
-
-msgid "Key"
-msgstr "Clé"
 
 msgid "Region (empty for a global resource)"
 msgstr "Région (vide pour une ressource globale)"
@@ -9894,8 +10099,8 @@ msgstr "Le cercle affiche"
 msgid "Initials or emoji"
 msgstr "Initiales ou émoji"
 
-msgid "Picture"
-msgstr "Photo"
+msgid "Emoji"
+msgstr "Émoji"
 
 msgid "Instead of initials."
 msgstr "Au lieu des initiales."
@@ -11024,9 +11229,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Commencez par le prévisualiser au format PDF"
-
-#~ msgid "Print"
-#~ msgstr "Imprimer"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Afficher ou masquer la barre latérale"
@@ -13065,9 +13267,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Icône Hylki"
-
-#~ msgid "Envelope, white"
-#~ msgstr "Enveloppe, blanche"
 
 #~ msgid "Envelope, black"
 #~ msgstr "Enveloppe, noire"
