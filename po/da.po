@@ -6333,6 +6333,10 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Start en meddelelse med et downloadlink"
 msgstr[1] "Start en meddelelse med downloadlinks"
 
+#, fuzzy
+msgid "One Color"
+msgstr "Farve"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Én meddelelse"
@@ -6365,18 +6369,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Symbolsk"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Medtag andre mapper"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Denne konto har ingen skabelonmappe."
 
 msgid "Search folders"
 msgstr "Søg i mapper"
@@ -10913,6 +10905,18 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Medtag andre mapper"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Denne konto har ingen skabelonmappe."
 
 #~ msgid "This list"
 #~ msgstr "Denne liste"

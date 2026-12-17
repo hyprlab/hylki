@@ -397,6 +397,7 @@ impl Component for AccountsWindow {
             }
             AccountsInput::ImportGoa(index) => self.on_import_goa(index, widgets, sender),
             AccountsInput::SetEmoji(text) => self.on_set_emoji(text, widgets),
+            AccountsInput::SetEmojiStyle(one) => self.on_set_emoji_style(one, widgets),
             AccountsInput::ClearGlyph => self.on_clear_glyph(widgets),
             AccountsInput::SetServerSavesSent(on) => self.on_set_server_saves_sent(on, widgets),
             AccountsInput::SetFolderSort { email, sort } => {

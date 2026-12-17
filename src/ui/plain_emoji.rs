@@ -1,6 +1,11 @@
-//! Emoji drawn in one color, like a symbolic icon (#821): a smart folder's
-//! emoji can be shown plain, in the text color of wherever it sits, rather
-//! than in full color.
+//! Emoji drawn in one color, like a symbolic icon (#821).
+//!
+//! Every emoji chooser in the app offers Color or One Color
+//! ([`super::emoji`]). One color is not a setting kept beside the emoji but
+//! part of it: the emoji is followed by U+FE0E, Unicode's request for text
+//! presentation ([`styled`]). So it holds wherever the emoji goes, typed
+//! into a subject or a message, or kept as an account's or a smart folder's
+//! emoji, and another program that honours the request shows it the same.
 //!
 //! The glyphs come from Noto Emoji, the outline companion of Noto Color
 //! Emoji, which Hylki carries (`data/fonts`, SIL Open Font License) since
@@ -25,9 +30,33 @@ const FONT: &[u8] = include_bytes!("../../data/fonts/NotoEmoji-Regular.ttf");
 const FILE_NAME: &str = "NotoEmoji-Regular.ttf";
 const FAMILY: &str = "Noto Emoji";
 
-/// Emoji presentation (VS16): Noto Emoji has no glyph for it, and with
-/// fallback off it would draw as a missing-glyph box.
+/// Text presentation (VS15): the emoji before it in one color.
+const VS15: char = '\u{FE0E}';
+/// Emoji presentation (VS16): the emoji before it in color.
 const VS16: char = '\u{FE0F}';
+
+/// `emoji` as chosen in color or in one color: without either selector for
+/// color (the emoji's own look), with VS15 after its first character for one
+/// color, where the selector applies.
+pub(crate) fn styled(emoji: &str, one_color: bool) -> String {
+    let bare: String = emoji.chars().filter(|c| *c != VS15 && *c != VS16).collect();
+    if !one_color {
+        return bare;
+    }
+    let mut chars = bare.chars();
+    let mut out = String::with_capacity(bare.len() + 3);
+    if let Some(first) = chars.next() {
+        out.push(first);
+        out.push(VS15);
+    }
+    out.extend(chars);
+    out
+}
+
+/// Whether `text` asks for one color.
+pub(crate) fn is_one_color(text: &str) -> bool {
+    text.contains(VS15)
+}
 
 thread_local! {
     /// Whether the font is in Pango's hands: unknown until first needed.
@@ -36,9 +65,11 @@ thread_local! {
     static FONT_SOURCE: gtk::Label = gtk::Label::new(None);
 }
 
-/// Make the font known to Pango, once. False when it cannot be, and plain
-/// emoji then fall back to color.
-fn ensure_font() -> bool {
+/// Make the font known to Pango, once. False when it cannot be, and
+/// one-color emoji then fall back to whatever the system has. Text fields
+/// draw VS15 emoji through Pango's own font choice, which takes this font
+/// once it is known.
+pub(crate) fn ensure_font() -> bool {
     if let Some(ready) = READY.with(Cell::get) {
         return ready;
     }
@@ -135,7 +166,7 @@ fn add_font_file(path: &std::path::Path) -> bool {
 
 /// `emoji` laid out in Noto Emoji alone, at `px` pixels.
 fn layout(emoji: &str, px: f64) -> pango::Layout {
-    let text: String = emoji.chars().filter(|c| *c != VS16).collect();
+    let text: String = emoji.chars().filter(|c| *c != VS15 && *c != VS16).collect();
     let layout = FONT_SOURCE.with(|l| l.create_pango_layout(Some(&text)));
     let mut desc = pango::FontDescription::new();
     desc.set_family(FAMILY);
@@ -174,6 +205,23 @@ pub(crate) fn covers(emoji: &str) -> bool {
         }
     }
     glyphs == 1
+}
+
+/// The layout drawing `text` in one color at `px` pixels, when it asks for
+/// one color and Noto Emoji has it: for the paintables that draw an emoji
+/// themselves.
+pub(crate) fn layout_for(text: &str, px: f64) -> Option<pango::Layout> {
+    (is_one_color(text) && covers(text)).then(|| layout(text, px))
+}
+
+/// The attributes that draw a label's emoji from Noto Emoji alone, at
+/// `scale`: for the emoji chooser's One Color.
+pub(crate) fn label_attributes(scale: f64) -> pango::AttrList {
+    let attrs = pango::AttrList::new();
+    attrs.insert(pango::AttrFloat::new_scale(scale));
+    attrs.insert(pango::AttrString::new_family(FAMILY));
+    attrs.insert(pango::AttrInt::new_fallback(false));
+    attrs
 }
 
 mod imp {
@@ -260,4 +308,23 @@ pub(crate) fn image(emoji: &str, size: i32) -> Option<gtk::Image> {
     image.set_halign(gtk::Align::Center);
     image.set_valign(gtk::Align::Center);
     Some(image)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_color_travels_with_the_emoji() {
+        assert_eq!(styled("💼", true), "💼\u{FE0E}");
+        assert_eq!(styled("💼\u{FE0E}", false), "💼");
+        // GTK hands over some emoji with VS16, which one color replaces.
+        assert_eq!(styled("☺\u{FE0F}", true), "☺\u{FE0E}");
+        assert_eq!(styled("☺\u{FE0F}", false), "☺");
+        // A sequence keeps its joiners and modifiers after the selector.
+        assert_eq!(styled("#\u{FE0F}\u{20E3}", true), "#\u{FE0E}\u{20E3}");
+        assert!(is_one_color(&styled("🪿", true)));
+        assert!(!is_one_color("🪿"));
+        assert_eq!(styled("", true), "");
+    }
 }

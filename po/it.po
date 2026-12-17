@@ -6589,6 +6589,10 @@ msgstr[0] "Inizia un messaggio con un link di download"
 msgstr[1] "Inizia un messaggio con link di download"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Colore"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Un nuovo messaggio"
@@ -6623,18 +6627,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Simbolica"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Includi altre cartelle"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Offri questo account nel compositore"
 
 msgid "Search folders"
 msgstr "Cerca cartelle"
@@ -11328,6 +11320,18 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Includi altre cartelle"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Offri questo account nel compositore"
 
 #~ msgid "This list"
 #~ msgstr "Questo elenco"

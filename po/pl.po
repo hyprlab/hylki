@@ -6912,6 +6912,10 @@ msgstr[1] "Utwórz wiadomość z odnośnikami do pobrania"
 msgstr[2] "Utwórz wiadomość z odnośnikami do pobrania"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Kolor"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Nowa wiadomość"
@@ -6947,18 +6951,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Symboliczna"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Uwzględnianie innych katalogów"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Proponuj to konto w oknie tworzenia wiadomości"
 
 msgid "Search folders"
 msgstr "Wyszukaj katalogi"
@@ -11840,6 +11832,18 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Uwzględnianie innych katalogów"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Proponuj to konto w oknie tworzenia wiadomości"
 
 #~ msgid "This list"
 #~ msgstr "Ta lista"

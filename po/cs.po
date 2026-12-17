@@ -6398,6 +6398,10 @@ msgstr[0] "Vytvořit zprávu s odkazem ke stažení"
 msgstr[1] "Vytvořit zprávu s odkazy ke stažení"
 msgstr[2] "Vytvořit zprávu s odkazy ke stažení"
 
+#, fuzzy
+msgid "One Color"
+msgstr "Barva"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Jedna zpráva"
@@ -6431,18 +6435,6 @@ msgstr "Emodži"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Symbolická"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emodži"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Zahrnout ostatní složky"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Tento účet nemá složku Šablony."
 
 msgid "Search folders"
 msgstr "Hledat složky"
@@ -10960,3 +10952,15 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emodži"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Zahrnout ostatní složky"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Tento účet nemá složku Šablony."

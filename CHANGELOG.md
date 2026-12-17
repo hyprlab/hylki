@@ -7,12 +7,19 @@
   **Symbol…**; the choice takes the place of the folder icon in the sidebar
   and in **Settings → Smart Folders**, so smart folders can be told apart
   when the sidebar is collapsed to icons. **Symbol…** offers 73 of the
-  symbolic icons Hylki carries; **Plain Emoji** draws an emoji in one
-  color, like the icons around it, from the bundled Noto Emoji font. The
-  choosers are built only when opened: the symbol grid is dropped as soon as
-  it closes, and the emoji chooser and its glyphs about ten seconds after
-  the editor closes. Stored as `emoji`, `emoji_plain` and `icon` in
-  `smart_folders.toml`.
+  symbolic icons Hylki carries. The choosers are built only when opened:
+  the symbol grid is dropped as soon as it closes, and the emoji chooser and
+  its glyphs about ten seconds after the editor closes. Stored as `emoji`
+  and `icon` in `smart_folders.toml`.
+- **New: Color or One Color in every emoji chooser** (#821). The emoji
+  chooser of the text fields, the composer, an account's emoji and a smart
+  folder's emoji has a **Color / One Color** switch beside its search
+  field. One Color shows the emoji as outlines, from the bundled Noto Emoji
+  font, and puts them in followed by U+FE0E, Unicode's request for text
+  presentation, so the look goes with the emoji: an account's or a smart
+  folder's one-color emoji is drawn in the color of the text around it, and
+  other programs that honour the request show it the same way. The last
+  choice is remembered.
 
 - **Fix: connections outside IMAP, POP3 and SMTP trusted certificates
   from a distrusted authority.** JMAP and Microsoft 365 mail, sign-in

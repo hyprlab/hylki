@@ -158,11 +158,15 @@ mod imp {
                 _ => 0.5,
             };
             let px = size * share;
-            let layout = FONT_SOURCE.with(|l| l.create_pango_layout(Some(initials.as_str())));
-            let mut desc = layout.context().font_description().unwrap_or_default();
-            desc.set_weight(pango::Weight::Bold);
-            desc.set_absolute_size(px * f64::from(pango::SCALE));
-            layout.set_font_description(Some(&desc));
+            // A one-color emoji (#821) from the outline font, in `fg`.
+            let layout = crate::ui::plain_emoji::layout_for(&initials, px).unwrap_or_else(|| {
+                let layout = FONT_SOURCE.with(|l| l.create_pango_layout(Some(initials.as_str())));
+                let mut desc = layout.context().font_description().unwrap_or_default();
+                desc.set_weight(pango::Weight::Bold);
+                desc.set_absolute_size(px * f64::from(pango::SCALE));
+                layout.set_font_description(Some(&desc));
+                layout
+            });
 
             // Centre the ink, not the logical box.
             let scale = f64::from(pango::SCALE);

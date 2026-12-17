@@ -138,6 +138,9 @@ pub(super) struct StateFile {
     last_calendar: String,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     last_task_list: String,
+    /// The emoji choosers' last choice of One Color over Color (#821).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    emoji_one_color: bool,
     /// The alarms the last such event had, in minutes before its start.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     last_event_alarms: Vec<u32>,
@@ -300,6 +303,15 @@ pub(crate) fn load_merge_rate() -> MergeRate {
 
 pub(crate) fn save_merge_rate(rate: MergeRate) {
     update_state(|s| s.merge_rate = rate);
+}
+
+/// Whether the emoji choosers last showed One Color (#821).
+pub(crate) fn load_emoji_one_color() -> bool {
+    load_state().emoji_one_color
+}
+
+pub(crate) fn save_emoji_one_color(one: bool) {
+    update_state(|s| s.emoji_one_color = one);
 }
 
 /// The alarms the last event made from a message had (#564).

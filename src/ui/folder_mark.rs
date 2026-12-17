@@ -1,5 +1,5 @@
 //! What a smart folder shows in place of its folder icon (#821): an emoji,
-//! in color or plain, or a symbol; and the editor row that picks it.
+//! in color or in one color, or a symbol; and the editor row that picks it.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -10,18 +10,21 @@ use adw::prelude::*;
 /// A folder's own mark. Empty means its usual icon.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub(crate) struct Mark {
+    /// In one color when it carries the text-presentation selector
+    /// ([`super::plain_emoji::styled`]).
     pub(crate) emoji: Option<String>,
-    /// The emoji in one color, like the icons around it.
-    pub(crate) plain: bool,
     /// One of [`super::symbol_chooser::SYMBOLS`].
     pub(crate) icon: Option<String>,
 }
 
 impl Mark {
     pub(crate) fn of(f: &crate::config::SmartFolder) -> Self {
+        let emoji = match &f.emoji {
+            Some(e) if f.emoji_plain => Some(super::plain_emoji::styled(e, true)),
+            e => e.clone(),
+        };
         Self {
-            emoji: f.emoji.clone(),
-            plain: f.emoji_plain,
+            emoji,
             icon: f.icon.clone(),
         }
     }
@@ -42,10 +45,11 @@ impl Mark {
 }
 
 /// A 16px row icon: the folder's mark, or `fallback` when it has none. An
-/// emoji wins over a symbol; the editor keeps only one.
+/// emoji wins over a symbol; the editor keeps only one. A one-color emoji
+/// takes the row's text color, as the icons do.
 pub(crate) fn widget(mark: &Mark, fallback: &str) -> gtk::Widget {
     if let Some(e) = mark.emoji() {
-        if mark.plain {
+        if super::plain_emoji::is_one_color(e) {
             if let Some(image) = super::plain_emoji::image(e, 16) {
                 return image.upcast();
             }
@@ -59,9 +63,10 @@ pub(crate) fn widget(mark: &Mark, fallback: &str) -> gtk::Widget {
     image.upcast()
 }
 
-/// The editor's Icon row and the Plain Emoji switch under it, added to
-/// `group`. The row's prefix shows the mark as the sidebar will. Returns
-/// the mark as it stands, read when the folder is saved.
+/// The editor's Icon row, added to `group`. The row's prefix shows the
+/// mark as the sidebar will; the emoji chooser's Color / One Color decides
+/// the emoji's look. Returns the mark as it stands, read when the folder is
+/// saved.
 pub(crate) fn editor_rows(
     group: &adw::PreferencesGroup,
     init: Mark,
@@ -86,17 +91,8 @@ pub(crate) fn editor_rows(
     row.add_suffix(&remove);
     group.add(&row);
 
-    let plain_row = adw::SwitchRow::new();
-    plain_row.set_title(&i18n("Plain Emoji"));
-    group.add(&plain_row);
-
     let show = {
-        let (chosen, prefix, remove, plain_row) = (
-            chosen.clone(),
-            prefix.clone(),
-            remove.clone(),
-            plain_row.clone(),
-        );
+        let (chosen, prefix, remove) = (chosen.clone(), prefix.clone(), remove.clone());
         Rc::new(move || {
             while let Some(child) = prefix.first_child() {
                 prefix.remove(&child);
@@ -104,33 +100,41 @@ pub(crate) fn editor_rows(
             let mark = chosen.borrow();
             prefix.append(&widget(&mark, fallback));
             remove.set_visible(!mark.is_empty());
-            match mark.emoji() {
-                Some(e) => {
-                    let covered = super::plain_emoji::covers(e);
-                    plain_row.set_visible(true);
-                    plain_row.set_sensitive(covered);
-                    plain_row.set_active(mark.plain && covered);
-                    plain_row.set_subtitle(&if covered {
-                        i18n("In one color, like the other icons.")
-                    } else {
-                        i18n("This emoji has no plain version.")
-                    });
-                }
-                None => plain_row.set_visible(false),
-            }
         })
     };
     show();
     {
-        let (chosen, show) = (chosen.clone(), show.clone());
-        super::emoji::lazy_button(&emoji_btn, move |emoji| {
-            {
-                let mut mark = chosen.borrow_mut();
-                mark.emoji = Some(emoji.to_string());
-                mark.icon = None;
+        let current = {
+            let chosen = chosen.clone();
+            move || {
+                chosen
+                    .borrow()
+                    .emoji()
+                    .map(super::plain_emoji::is_one_color)
             }
-            show();
-        });
+        };
+        let (pick_chosen, pick_show) = (chosen.clone(), show.clone());
+        let (style_chosen, style_show) = (chosen.clone(), show.clone());
+        super::emoji::lazy_button(
+            &emoji_btn,
+            current,
+            move |emoji| {
+                {
+                    let mut mark = pick_chosen.borrow_mut();
+                    mark.emoji = Some(emoji.to_string());
+                    mark.icon = None;
+                }
+                pick_show();
+            },
+            move |one| {
+                {
+                    let mut mark = style_chosen.borrow_mut();
+                    let Some(e) = mark.emoji.take() else { return };
+                    mark.emoji = Some(super::plain_emoji::styled(&e, one));
+                }
+                style_show();
+            },
+        );
     }
     {
         let (chosen, show) = (chosen.clone(), show.clone());
@@ -147,17 +151,6 @@ pub(crate) fn editor_rows(
         let (chosen, show) = (chosen.clone(), show.clone());
         remove.connect_clicked(move |_| {
             *chosen.borrow_mut() = Mark::default();
-            show();
-        });
-    }
-    {
-        let (chosen, show) = (chosen.clone(), show.clone());
-        plain_row.connect_active_notify(move |r| {
-            // Only a change the user made: `show` sets the switch too.
-            if !r.is_sensitive() || chosen.borrow().plain == r.is_active() {
-                return;
-            }
-            chosen.borrow_mut().plain = r.is_active();
             show();
         });
     }

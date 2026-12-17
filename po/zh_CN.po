@@ -5972,6 +5972,10 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "开始撰写一封带有下载链接的邮件"
 
+#, fuzzy
+msgid "One Color"
+msgstr "颜色"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n} 封邮件"
@@ -6003,18 +6007,6 @@ msgstr "表情符号"
 #, fuzzy
 msgid "Symbol…"
 msgstr "符号图标"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "表情符号"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "包括其他文件夹"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "此账户没有模板文件夹。"
 
 msgid "Search folders"
 msgstr "搜索文件夹"
@@ -10388,6 +10380,18 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "表情符号"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "包括其他文件夹"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "此账户没有模板文件夹。"
 
 #~ msgid "This list"
 #~ msgstr "此列表"

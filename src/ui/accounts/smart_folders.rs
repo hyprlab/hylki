@@ -389,7 +389,7 @@ impl AccountsWindow {
                     id: id.clone(),
                     name,
                     emoji: mark.borrow().emoji.clone(),
-                    emoji_plain: mark.borrow().emoji.is_some() && mark.borrow().plain,
+                    emoji_plain: false,
                     icon: mark.borrow().icon.clone(),
                     account_email,
                     folder,

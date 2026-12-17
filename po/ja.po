@@ -6191,6 +6191,10 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "ダウンロードリンクを含むメッセージを作成"
 
+#, fuzzy
+msgid "One Color"
+msgstr "色"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n}件のメッセージ"
@@ -6222,18 +6226,6 @@ msgstr "絵文字"
 #, fuzzy
 msgid "Symbol…"
 msgstr "シンボリック"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "絵文字"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "その他のフォルダーを含める"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "このアカウントにはテンプレートフォルダーがありません。"
 
 msgid "Search folders"
 msgstr "フォルダーを検索"
@@ -10722,6 +10714,18 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "絵文字"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "その他のフォルダーを含める"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "このアカウントにはテンプレートフォルダーがありません。"
 
 #~ msgid "This list"
 #~ msgstr "この一覧を表示"

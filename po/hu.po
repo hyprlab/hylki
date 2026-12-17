@@ -6799,6 +6799,10 @@ msgstr[0] "Üzenet kezdése letöltési hivatkozással"
 msgstr[1] "Üzenet kezdése letöltési hivatkozásaival"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Szín"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Új üzenet"
@@ -6833,18 +6837,6 @@ msgstr "Hangulatjelek"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Szimbolikus"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Hangulatjelek"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Egyéb mappák bevonása"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Ajánld fel ezt a fiókot a programnak "
 
 msgid "Search folders"
 msgstr "Keresés a mappákban"
@@ -11711,6 +11703,18 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Hangulatjelek"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Egyéb mappák bevonása"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Ajánld fel ezt a fiókot a programnak "
 
 #~ msgid "This list"
 #~ msgstr "Ez a lista"

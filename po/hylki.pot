@@ -5875,6 +5875,9 @@ msgid_plural "Start a message with download links"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "One Color"
+msgstr ""
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] ""
@@ -5902,15 +5905,6 @@ msgid "Emoji…"
 msgstr ""
 
 msgid "Symbol…"
-msgstr ""
-
-msgid "Plain Emoji"
-msgstr ""
-
-msgid "In one color, like the other icons."
-msgstr ""
-
-msgid "This emoji has no plain version."
 msgstr ""
 
 msgid "Search folders"

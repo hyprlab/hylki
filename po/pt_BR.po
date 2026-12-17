@@ -6606,6 +6606,10 @@ msgstr[0] "Iniciar uma mensagem com um link de download"
 msgstr[1] "Iniciar uma mensagem com links de download"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Cor"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Uma nova mensagem"
@@ -6640,18 +6644,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Simbólico"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Incluir outras pastas"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Esta conta não permite criar pastas no nível superior."
 
 msgid "Search folders"
 msgstr "Pesquisar pastas"
@@ -11362,6 +11354,18 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Incluir outras pastas"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Esta conta não permite criar pastas no nível superior."
 
 #~ msgid "This list"
 #~ msgstr "Esta lista"

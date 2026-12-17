@@ -6416,6 +6416,10 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Rédiger un message avec un lien de téléchargement"
 msgstr[1] "Rédiger un message avec des liens de téléchargement"
 
+#, fuzzy
+msgid "One Color"
+msgstr "Couleur"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Un message"
@@ -6448,18 +6452,6 @@ msgstr "Émoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Symbolique"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Émoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Inclure les autres dossiers"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Ce compte n’a pas de dossier Modèles."
 
 msgid "Search folders"
 msgstr "Rechercher des dossiers"
@@ -11033,6 +11025,18 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Émoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Inclure les autres dossiers"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Ce compte n’a pas de dossier Modèles."
 
 #~ msgid "Hylki {version} Is Available"
 #~ msgstr "Hylki {version} est disponible"

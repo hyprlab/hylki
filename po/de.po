@@ -6459,6 +6459,10 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Neue Nachricht mit einem Download-Link beginnen"
 msgstr[1] "Neue Nachricht mit Download-Links beginnen"
 
+#, fuzzy
+msgid "One Color"
+msgstr "Farbe"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Eine Nachricht"
@@ -6491,18 +6495,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Symbolisch"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Weitere Ordner einbeziehen"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Dieses Konto hat keinen Ordner »Vorlagen«."
 
 msgid "Search folders"
 msgstr "Ordner durchsuchen"
@@ -11120,6 +11112,18 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Weitere Ordner einbeziehen"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Dieses Konto hat keinen Ordner »Vorlagen«."
 
 #~ msgid "This list"
 #~ msgstr "Diese Liste"

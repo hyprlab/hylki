@@ -20,8 +20,10 @@ pub(crate) struct SmartFolder {
     /// can be told apart where the sidebar shows icons alone.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) emoji: Option<String>,
-    /// The emoji drawn in one color, like the icons around it.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    /// One color as a setting of its own, read but no longer written: a
+    /// development build of 2026-12-17 wrote it before one color came to
+    /// travel with the emoji itself (U+FE0E).
+    #[serde(default, skip_serializing)]
     pub(crate) emoji_plain: bool,
     /// A symbolic icon in place of the folder icon, one of those the
     /// symbol chooser offers; the emoji wins when both are set.

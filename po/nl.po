@@ -6590,6 +6590,10 @@ msgstr[0] "Start een bericht met een downloadlink"
 msgstr[1] "Start een bericht met downloadlinks"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Kleur"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Een nieuw bericht"
@@ -6624,18 +6628,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Symbolisch"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Voeg andere mappen toe"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Dit account mag geen mappen op het hoogste niveau hebben."
 
 msgid "Search folders"
 msgstr "Zoek in mappen"
@@ -11344,6 +11336,18 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Voeg andere mappen toe"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Dit account mag geen mappen op het hoogste niveau hebben."
 
 #~ msgid "This list"
 #~ msgstr "Deze lijst"

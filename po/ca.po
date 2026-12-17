@@ -6685,6 +6685,10 @@ msgstr[0] "Comença un missatge amb un enllaç de descàrrega"
 msgstr[1] "Comença un missatge amb enllaços de descàrrega"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Color"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Un missatge nou"
@@ -6719,18 +6723,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Simbòlica"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Inclou altres carpetes"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Ofereix aquest compte al redactor"
 
 msgid "Search folders"
 msgstr "Cerca carpetes"
@@ -11486,6 +11478,18 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Inclou altres carpetes"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Ofereix aquest compte al redactor"
 
 #~ msgid "This list"
 #~ msgstr "Aquesta llista"

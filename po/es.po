@@ -6415,6 +6415,10 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Iniciar un mensaje con un enlace de descarga"
 msgstr[1] "Iniciar un mensaje con enlaces de descarga"
 
+#, fuzzy
+msgid "One Color"
+msgstr "Color"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Un mensaje"
@@ -6447,18 +6451,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Simbólico"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Incluir otras carpetas"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Esta cuenta no tiene carpeta de Plantillas."
 
 msgid "Search folders"
 msgstr "Buscar carpetas"
@@ -11056,6 +11048,18 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Incluir otras carpetas"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Esta cuenta no tiene carpeta de Plantillas."
 
 #~ msgid "This list"
 #~ msgstr "Esta lista"

@@ -6694,6 +6694,10 @@ msgstr[1] "Написать письмо со ссылками на скачив
 msgstr[2] "Написать письмо со ссылками на скачивание"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Цвет"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Новое сообщение"
@@ -6729,18 +6733,6 @@ msgstr "Эмодзи"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Символическая"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Эмодзи"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Включать другие папки"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "В этой учётной записи не может быть папок верхнего уровня."
 
 msgid "Search folders"
 msgstr "Папки поиска"
@@ -11470,6 +11462,18 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Эмодзи"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Включать другие папки"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "В этой учётной записи не может быть папок верхнего уровня."
 
 #~ msgid "This list"
 #~ msgstr "Этот список"

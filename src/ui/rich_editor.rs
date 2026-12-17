@@ -574,13 +574,15 @@ const PLACE_CARET: &str = "(function(){var b=document.body;\
     if(!r){r=document.createRange();r.setStart(b,0);r.collapse(true);}\
     s.removeAllRanges();s.addRange(r);})()";
 
-/// GTK's emoji chooser over the editor, pointing at the caret (#348).
+/// GTK's emoji chooser over the editor, pointing at the caret (#348),
+/// with the Color / One Color control every chooser has (#821).
 fn show_emoji_chooser(webview: &webkit6::WebView, anchor: &gtk::Stack) {
     let chooser = gtk::EmojiChooser::new();
+    crate::ui::emoji::style::add_control(&chooser, crate::ui::emoji::style::one_color(), |_| {});
     let weak = webview.downgrade();
     chooser.connect_emoji_picked(move |_, emoji| {
         if let Some(v) = weak.upgrade() {
-            put_at_caret(&v, emoji);
+            put_at_caret(&v, &crate::ui::emoji::as_chosen(emoji));
         }
     });
     popup_at_caret(webview, anchor, chooser.upcast());

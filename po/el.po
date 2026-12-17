@@ -6691,6 +6691,10 @@ msgstr[0] "Έναρξη μηνύματος με σύνδεσμο λήψης"
 msgstr[1] "Έναρξη μηνύματος με σύνδεσμο λήψης"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Χρώμα"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Νέο μήνυμα"
@@ -6725,18 +6729,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Συμβολικό"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Συμπερίληψη άλλων φακέλων"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Αυτός ο λογαριασμός δεν επιτρέπει φακέλους στο ανώτατο επίπεδο."
 
 msgid "Search folders"
 msgstr "Αναζήτηση φακέλων"
@@ -11512,6 +11504,18 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Συμπερίληψη άλλων φακέλων"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Αυτός ο λογαριασμός δεν επιτρέπει φακέλους στο ανώτατο επίπεδο."
 
 #~ msgid "This list"
 #~ msgstr "Αυτή η λίστα"

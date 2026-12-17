@@ -6593,6 +6593,10 @@ msgstr[0] "Bir indirme bağlantısı içeren yeni bir ileti oluştur"
 msgstr[1] "İndirme bağlantıları içeren yeni bir ileti oluştur"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Renk"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Yeni bir ileti"
@@ -6627,18 +6631,6 @@ msgstr "Emoji"
 #, fuzzy
 msgid "Symbol…"
 msgstr "Sembolik"
-
-#, fuzzy
-msgid "Plain Emoji"
-msgstr "Emoji"
-
-#, fuzzy
-msgid "In one color, like the other icons."
-msgstr "Diğer klasörleri dahil et"
-
-#, fuzzy
-msgid "This emoji has no plain version."
-msgstr "Bu hesapta en üst düzeyde klasör oluşturulamaz."
 
 msgid "Search folders"
 msgstr "Klasörlerde ara"
@@ -11300,6 +11292,18 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Diğer klasörleri dahil et"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Bu hesapta en üst düzeyde klasör oluşturulamaz."
 
 #~ msgid "This list"
 #~ msgstr "Bu Liste"
