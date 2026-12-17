@@ -3372,6 +3372,15 @@ msgstr ""
 msgid "does not end with"
 msgstr ""
 
+msgid "Emoji"
+msgstr ""
+
+msgid "Instead of the folder icon."
+msgstr ""
+
+msgid "Choose…"
+msgstr ""
+
 msgid "Edit Smart Folder"
 msgstr ""
 
@@ -6103,9 +6112,6 @@ msgid "CSV file"
 msgstr ""
 
 msgid "Its first row names the fields."
-msgstr ""
-
-msgid "Choose…"
 msgstr ""
 
 msgid "Fields"
@@ -9134,9 +9140,6 @@ msgid "Initials or emoji"
 msgstr ""
 
 msgid "Picture"
-msgstr ""
-
-msgid "Emoji"
 msgstr ""
 
 msgid "Instead of initials."

@@ -16,6 +16,10 @@ pub(crate) struct SmartFolder {
     /// A name of its own for the sidebar to find it by, kept when renamed.
     pub(crate) id: String,
     pub(crate) name: String,
+    /// An emoji shown in place of the folder icon (#821), so the folder
+    /// can be told apart where the sidebar shows icons alone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) emoji: Option<String>,
     /// The account it looks in; empty for every account in the unified
     /// section.
     #[serde(default, skip_serializing_if = "String::is_empty")]

@@ -3807,6 +3807,16 @@ msgstr "comença per"
 msgid "does not end with"
 msgstr "acaba amb"
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Inclou altres carpetes"
+
+msgid "Choose…"
+msgstr "Tria…"
+
 msgid "Edit Smart Folder"
 msgstr "Edita la carpeta intel·ligent"
 
@@ -6938,9 +6948,6 @@ msgstr "Fitxer de so"
 
 msgid "Its first row names the fields."
 msgstr ""
-
-msgid "Choose…"
-msgstr "Tria…"
 
 msgid "Fields"
 msgstr ""
@@ -10317,9 +10324,6 @@ msgstr "Inicials o emoji"
 
 msgid "Picture"
 msgstr "Imatge"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "En lloc de les inicials."

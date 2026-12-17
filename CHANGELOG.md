@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New: an emoji for a smart folder** (#821, requested by 3v1n0). The
+  smart folder editor has an **Emoji** row; the emoji takes the place of
+  the folder icon in the sidebar and in **Settings → Smart Folders**, so
+  smart folders can be told apart when the sidebar is collapsed to icons.
+  Stored as `emoji` in `smart_folders.toml`.
+
 - **Fix: connections outside IMAP, POP3 and SMTP trusted certificates
   from a distrusted authority.** JMAP and Microsoft 365 mail, sign-in
   tokens, remote images, one-click unsubscribe, cloud storage, update

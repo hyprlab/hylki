@@ -3969,6 +3969,16 @@ msgstr "Uruchom ponownie teraz"
 msgid "does not end with"
 msgstr ""
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Uwzględnianie innych katalogów"
+
+msgid "Choose…"
+msgstr "Wybierz…"
+
 #, fuzzy
 msgid "Edit Smart Folder"
 msgstr "Sortuj katalogi"
@@ -7182,9 +7192,6 @@ msgstr "Plik dźwiękowy"
 
 msgid "Its first row names the fields."
 msgstr ""
-
-msgid "Choose…"
-msgstr "Wybierz…"
 
 msgid "Fields"
 msgstr ""
@@ -10645,9 +10652,6 @@ msgstr "Inicjały lub emoji"
 
 msgid "Picture"
 msgstr "Obraz"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 #, fuzzy
 msgid "Instead of initials."

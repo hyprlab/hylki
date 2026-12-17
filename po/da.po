@@ -3619,6 +3619,16 @@ msgstr "begynder ikke med"
 msgid "does not end with"
 msgstr "slutter ikke med"
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Medtag andre mapper"
+
+msgid "Choose…"
+msgstr "Vælg…"
+
 msgid "Edit Smart Folder"
 msgstr "Rediger smartmappe"
 
@@ -6577,9 +6587,6 @@ msgstr "CSV-fil"
 
 msgid "Its first row names the fields."
 msgstr "Den første række angiver felternes navne."
-
-msgid "Choose…"
-msgstr "Vælg…"
 
 msgid "Fields"
 msgstr "Felter"
@@ -9806,9 +9813,6 @@ msgstr "Initialer eller emoji"
 
 msgid "Picture"
 msgstr "Billede"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "I stedet for initialer."

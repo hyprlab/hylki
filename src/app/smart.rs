@@ -513,6 +513,7 @@ mod tests {
         let folder = |field, value: &str| SmartFolder {
             id: "s".into(),
             name: "S".into(),
+            emoji: None,
             account_email: String::new(),
             folder: None,
             any: false,

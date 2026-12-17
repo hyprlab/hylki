@@ -3665,6 +3665,16 @@ msgstr "no empieza por"
 msgid "does not end with"
 msgstr "no termina en"
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Incluir otras carpetas"
+
+msgid "Choose…"
+msgstr "Elegir…"
+
 msgid "Edit Smart Folder"
 msgstr "Editar carpeta inteligente"
 
@@ -6664,9 +6674,6 @@ msgstr "Archivo CSV"
 
 msgid "Its first row names the fields."
 msgstr "La primera fila contiene los nombres de los campos."
-
-msgid "Choose…"
-msgstr "Elegir…"
 
 msgid "Fields"
 msgstr "Campos"
@@ -9913,9 +9920,6 @@ msgstr "Iniciales o emoji"
 
 msgid "Picture"
 msgstr "Imagen"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "En lugar de las iniciales."

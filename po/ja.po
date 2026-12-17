@@ -3550,6 +3550,16 @@ msgstr "次で始まらない"
 msgid "does not end with"
 msgstr "次で終わらない"
 
+msgid "Emoji"
+msgstr "絵文字"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "その他のフォルダーを含める"
+
+msgid "Choose…"
+msgstr "選択…"
+
 msgid "Edit Smart Folder"
 msgstr "スマートフォルダーを編集"
 
@@ -6425,9 +6435,6 @@ msgstr "CSV ファイル"
 
 msgid "Its first row names the fields."
 msgstr "1行目をフィールド名として使用します。"
-
-msgid "Choose…"
-msgstr "選択…"
 
 msgid "Fields"
 msgstr "フィールド"
@@ -9610,9 +9617,6 @@ msgstr "イニシャルまたは絵文字"
 
 msgid "Picture"
 msgstr "画像"
-
-msgid "Emoji"
-msgstr "絵文字"
 
 msgid "Instead of initials."
 msgstr "イニシャルの代わりに表示します。"

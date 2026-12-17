@@ -52,7 +52,9 @@ pub(crate) use tree::{
 };
 pub(crate) use types::kind_label;
 use types::{InboxRef, KindWidgets, SectionWidgets, UnifiedRow};
-pub(crate) use types::{SectionData, Sel, SidebarInit, Slot, StartTarget, UnifiedFolderRef};
+pub(crate) use types::{
+    SectionData, Sel, SidebarInit, Slot, SmartRow, StartTarget, UnifiedFolderRef,
+};
 pub(crate) use widgets::{account_initials, build_unified_sub_row, pin_icon_size};
 
 pub(crate) struct Sidebar {
@@ -244,7 +246,7 @@ pub(crate) struct Sidebar {
     favorites_expanded: bool,
     /// The smart folders (#417) as (id, name), in their saved order, with
     /// each one's unread count and the badge showing it.
-    smart_folders: Vec<(String, String)>,
+    smart_folders: Vec<SmartRow>,
     smart_expanded: bool,
     /// Whether the Contacts row's address books are shown.
     contacts_expanded: bool,

@@ -242,6 +242,7 @@ field = "unread"
 [[folders]]
 id = "b2"
 name = "Work"
+emoji = "💼"
 account_email = "ada@example.org"
 folder = "inbox"
 any = true

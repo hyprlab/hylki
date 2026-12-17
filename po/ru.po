@@ -3773,6 +3773,16 @@ msgstr "не начинается с"
 msgid "does not end with"
 msgstr "не заканчивается на"
 
+msgid "Emoji"
+msgstr "Эмодзи"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Включать другие папки"
+
+msgid "Choose…"
+msgstr "Выбрать…"
+
 msgid "Edit Smart Folder"
 msgstr "Редактировать смарт-папку"
 
@@ -6944,9 +6954,6 @@ msgstr "CSV-файл"
 
 msgid "Its first row names the fields."
 msgstr "Его первая строка называет поля."
-
-msgid "Choose…"
-msgstr "Выбрать…"
 
 msgid "Fields"
 msgstr "Поля"
@@ -10305,9 +10312,6 @@ msgstr "Инициалы или эмодзи"
 
 msgid "Picture"
 msgstr "Картинка"
-
-msgid "Emoji"
-msgstr "Эмодзи"
 
 msgid "Instead of initials."
 msgstr "Вместо инициалов."

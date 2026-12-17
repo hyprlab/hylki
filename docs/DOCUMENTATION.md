@@ -371,6 +371,9 @@ Folder…** makes one; so do **New Smart Folder…** in the row's right-click
 menu and in the command palette. Right-clicking a smart folder edits or
 deletes it. Deleting one takes only the search away, never the mail.
 
+- **Emoji:** shown in place of the folder icon, in the sidebar and in
+  Settings, so smart folders can be told apart when the sidebar is
+  collapsed to icons.
 - **Account:** one account, or all accounts, meaning those in the unified
   section.
 - **Folders:** one kind of folder (Inbox, Sent, Drafts, Archive, Junk or

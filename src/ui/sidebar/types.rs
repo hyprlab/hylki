@@ -21,6 +21,15 @@ pub(crate) struct UnifiedFolderRef {
     pub(crate) folder: Folder,
 }
 
+/// A smart folder (#417) as the sidebar lists it: its emoji (#821) in
+/// place of the folder icon when it has one.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct SmartRow {
+    pub(crate) id: String,
+    pub(crate) name: String,
+    pub(crate) emoji: Option<String>,
+}
+
 /// Which copy of the Filtered Folders / Tags section a widget belongs to:
 /// the unified section's, or an account's own.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

@@ -3409,6 +3409,16 @@ msgstr "开头不是"
 msgid "does not end with"
 msgstr "结尾不是"
 
+msgid "Emoji"
+msgstr "表情符号"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "包括其他文件夹"
+
+msgid "Choose…"
+msgstr "选择…"
+
 msgid "Edit Smart Folder"
 msgstr "编辑智能文件夹"
 
@@ -6212,9 +6222,6 @@ msgstr "CSV 文件"
 
 msgid "Its first row names the fields."
 msgstr "其第一行为字段名称。"
-
-msgid "Choose…"
-msgstr "选择…"
 
 msgid "Fields"
 msgstr "字段"
@@ -9325,9 +9332,6 @@ msgstr "姓名首字母或表情符号"
 
 msgid "Picture"
 msgstr "图片"
-
-msgid "Emoji"
-msgstr "表情符号"
 
 msgid "Instead of initials."
 msgstr "代替姓名首字母。"

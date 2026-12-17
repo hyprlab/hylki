@@ -169,7 +169,7 @@ impl Sidebar {
                 .sections
                 .iter()
                 .any(|s| s.account.id == *acc && s.folders.iter().any(|f| &f.path == path)),
-            Sel::Smart(id) => self.smart_folders.iter().any(|(i, _)| i == id),
+            Sel::Smart(id) => self.smart_folders.iter().any(|f| &f.id == id),
             Sel::Favorite(acc, path) => self
                 .favorite_folders
                 .iter()

@@ -3721,6 +3721,16 @@ msgstr "şununla başlamaz"
 msgid "does not end with"
 msgstr "şununla bitmez"
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Diğer klasörleri dahil et"
+
+msgid "Choose…"
+msgstr "Seç…"
+
 msgid "Edit Smart Folder"
 msgstr "Akıllı Klasörü Düzenle"
 
@@ -6840,9 +6850,6 @@ msgstr "CSV dosyası"
 
 msgid "Its first row names the fields."
 msgstr "İlk satırında alan adları bulunur."
-
-msgid "Choose…"
-msgstr "Seç…"
 
 msgid "Fields"
 msgstr "Alanlar"
@@ -10149,9 +10156,6 @@ msgstr "Baş harfler veya emoji"
 
 msgid "Picture"
 msgstr "Resim"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "Baş harfler yerine."

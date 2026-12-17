@@ -44,7 +44,10 @@ impl AccountsWindow {
             row.set_subtitle(&gtk::glib::markup_escape_text(&format!(
                 "{account} · {folder}"
             )));
-            row.add_prefix(&gtk::Image::from_icon_name("folder-saved-search-symbolic"));
+            row.add_prefix(&crate::ui::initials::emoji_or_icon(
+                f.emoji.as_deref(),
+                "folder-saved-search-symbolic",
+            ));
             let rm = gtk::Button::from_icon_name("user-trash-symbolic");
             rm.add_css_class("flat");
             rm.set_valign(gtk::Align::Center);
@@ -109,6 +112,59 @@ impl AccountsWindow {
         }
     }
 
+    /// The Emoji row (#821): an emoji in place of the folder icon, shown
+    /// in the row's own prefix as the sidebar will show it. Returns the
+    /// emoji chosen, read when the folder is saved.
+    fn smart_emoji_row(
+        group: &adw::PreferencesGroup,
+        init: Option<String>,
+    ) -> std::rc::Rc<std::cell::RefCell<Option<String>>> {
+        let chosen = std::rc::Rc::new(std::cell::RefCell::new(init));
+        let row = adw::ActionRow::new();
+        row.set_title(&i18n("Emoji"));
+        row.set_subtitle(&i18n("Instead of the folder icon."));
+        let prefix = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        row.add_prefix(&prefix);
+        let choose = gtk::MenuButton::new();
+        choose.set_valign(gtk::Align::Center);
+        choose.set_label(&i18n("Choose…"));
+        row.add_suffix(&choose);
+        let remove = gtk::Button::with_label(&i18n("Remove"));
+        remove.set_valign(gtk::Align::Center);
+        row.add_suffix(&remove);
+        let show = {
+            let (chosen, prefix, remove) = (chosen.clone(), prefix.clone(), remove.clone());
+            std::rc::Rc::new(move || {
+                while let Some(child) = prefix.first_child() {
+                    prefix.remove(&child);
+                }
+                let emoji = chosen.borrow();
+                prefix.append(&crate::ui::initials::emoji_or_icon(
+                    emoji.as_deref(),
+                    "folder-saved-search-symbolic",
+                ));
+                remove.set_visible(emoji.is_some());
+            })
+        };
+        show();
+        {
+            let (chosen, show) = (chosen.clone(), show.clone());
+            crate::ui::emoji::lazy_button(&choose, move |emoji| {
+                *chosen.borrow_mut() = Some(emoji.to_string());
+                show();
+            });
+        }
+        {
+            let chosen = chosen.clone();
+            remove.connect_clicked(move |_| {
+                *chosen.borrow_mut() = None;
+                show();
+            });
+        }
+        group.add(&row);
+        chosen
+    }
+
     /// The smart folder editor (#417): a name, where it looks, and its
     /// conditions, each a group of its own as in the filter editor. With
     /// `edit` it opens on that folder and saves over it.
@@ -134,6 +190,10 @@ impl AccountsWindow {
         let name_row = adw::EntryRow::new();
         name_row.set_title(&i18n("Name"));
         where_group.add(&name_row);
+        let emoji = Self::smart_emoji_row(
+            &where_group,
+            edit.as_ref().and_then(|(_, f)| f.emoji.clone()),
+        );
         let account_row = adw::ComboRow::new();
         account_row.set_title(&i18n("Account"));
         {
@@ -378,6 +438,7 @@ impl AccountsWindow {
                 let folder = SmartFolder {
                     id: id.clone(),
                     name,
+                    emoji: emoji.borrow().clone(),
                     account_email,
                     folder,
                     any: combine_row.selected() == 1,

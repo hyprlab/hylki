@@ -3662,6 +3662,16 @@ msgstr "nezačíná na"
 msgid "does not end with"
 msgstr "nekončí na"
 
+msgid "Emoji"
+msgstr "Emodži"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Zahrnout ostatní složky"
+
+msgid "Choose…"
+msgstr "Vybrat…"
+
 msgid "Edit Smart Folder"
 msgstr "Upravit chytrou složku"
 
@@ -6637,9 +6647,6 @@ msgstr "Soubor CSV"
 
 msgid "Its first row names the fields."
 msgstr "Jeho první řádek určuje názvy polí."
-
-msgid "Choose…"
-msgstr "Vybrat…"
 
 msgid "Fields"
 msgstr "Pole"
@@ -9850,9 +9857,6 @@ msgstr "Iniciály nebo emodži"
 
 msgid "Picture"
 msgstr "Obrázek"
-
-msgid "Emoji"
-msgstr "Emodži"
 
 msgid "Instead of initials."
 msgstr "Místo iniciál."

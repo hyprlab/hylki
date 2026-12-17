@@ -137,7 +137,7 @@ impl Sidebar {
         // The open smart folder was deleted: fall back to the
         // default view.
         if let Sel::Smart(id) = &self.selected {
-            if !self.smart_folders.iter().any(|(i, _)| i == id) {
+            if !self.smart_folders.iter().any(|f| &f.id == id) {
                 self.selected = Sel::None;
             }
         }

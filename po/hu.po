@@ -3883,6 +3883,16 @@ msgstr "ezzel kezdődik"
 msgid "does not end with"
 msgstr "ezzel végződik"
 
+msgid "Emoji"
+msgstr "Hangulatjelek"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Egyéb mappák bevonása"
+
+msgid "Choose…"
+msgstr "Választás…"
+
 #, fuzzy
 msgid "Edit Smart Folder"
 msgstr "Mappák rendezése"
@@ -7067,9 +7077,6 @@ msgstr "Hangfájl"
 
 msgid "Its first row names the fields."
 msgstr ""
-
-msgid "Choose…"
-msgstr "Választás…"
 
 msgid "Fields"
 msgstr ""
@@ -10508,9 +10515,6 @@ msgstr "Kezdőbetűk vagy hangulatjelek"
 
 msgid "Picture"
 msgstr "Kép"
-
-msgid "Emoji"
-msgstr "Hangulatjelek"
 
 #, fuzzy
 msgid "Instead of initials."

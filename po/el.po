@@ -3793,6 +3793,16 @@ msgstr "αρχίζει με"
 msgid "does not end with"
 msgstr "τελειώνει με"
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Συμπερίληψη άλλων φακέλων"
+
+msgid "Choose…"
+msgstr "Επιλογή…"
+
 msgid "Edit Smart Folder"
 msgstr "Επεξεργασία έξυπνου φακέλου"
 
@@ -6939,9 +6949,6 @@ msgstr "Αρχείο CSV"
 
 msgid "Its first row names the fields."
 msgstr "Η πρώτη γραμμή περιέχει τα ονόματα των πεδίων."
-
-msgid "Choose…"
-msgstr "Επιλογή…"
 
 msgid "Fields"
 msgstr "Πεδία"
@@ -10320,9 +10327,6 @@ msgstr "Αρχικά ή emoji"
 
 msgid "Picture"
 msgstr "Εικόνα"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "Αντί για αρχικά."

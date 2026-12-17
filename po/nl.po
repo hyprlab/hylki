@@ -3722,6 +3722,16 @@ msgstr "begint niet mee"
 msgid "does not end with"
 msgstr "eindigt niet met"
 
+msgid "Emoji"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Instead of the folder icon."
+msgstr "Voeg andere mappen toe"
+
+msgid "Choose…"
+msgstr "Kies…"
+
 msgid "Edit Smart Folder"
 msgstr "Slimme map bewerken"
 
@@ -6838,9 +6848,6 @@ msgstr "CSV-bestand"
 
 msgid "Its first row names the fields."
 msgstr "De eerste rij noemt de velden."
-
-msgid "Choose…"
-msgstr "Kies…"
 
 msgid "Fields"
 msgstr "Velden"
@@ -10180,9 +10187,6 @@ msgstr "Initialen of emoji"
 
 msgid "Picture"
 msgstr "Beeld"
-
-msgid "Emoji"
-msgstr "Emoji"
 
 msgid "Instead of initials."
 msgstr "In plaats van initialen."

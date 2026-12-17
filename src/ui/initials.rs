@@ -229,6 +229,11 @@ impl InitialsPaintable {
 /// flag would climb into the row and stretch it.
 pub(super) fn glyph_picture(text: &str, bg_hex: &str, scale: f64, size: i32) -> gtk::Picture {
     let fg = gdk::RGBA::parse(crate::color::readable_text(bg_hex)).unwrap_or(gdk::RGBA::WHITE);
+    sized_glyph(text, fg, scale, size)
+}
+
+/// `text` ink-centred in `fg`, exactly `size` square.
+fn sized_glyph(text: &str, fg: gdk::RGBA, scale: f64, size: i32) -> gtk::Picture {
     let picture = gtk::Picture::for_paintable(&InitialsPaintable::glyph(text, fg, scale));
     picture.set_content_fit(gtk::ContentFit::Fill);
     picture.set_can_shrink(true);
@@ -236,6 +241,32 @@ pub(super) fn glyph_picture(text: &str, bg_hex: &str, scale: f64, size: i32) -> 
     picture.set_halign(gtk::Align::Center);
     picture.set_valign(gtk::Align::Center);
     picture
+}
+
+/// An emoji standing in for an icon (#821), ink-centred in a `size` px
+/// square as the icon would be. Color emoji ignore the ink color; it is
+/// the theme's text color for a font that draws them in outline.
+pub(crate) fn emoji_picture(emoji: &str, size: i32) -> gtk::Picture {
+    let ink = if adw::StyleManager::default().is_dark() {
+        gdk::RGBA::WHITE
+    } else {
+        gdk::RGBA::BLACK
+    };
+    sized_glyph(emoji, ink, 0.9, size)
+}
+
+/// A 16px row icon, or the emoji chosen in its place (#821).
+pub(crate) fn emoji_or_icon(emoji: Option<&str>, icon: &str) -> gtk::Widget {
+    match emoji.filter(|e| !e.is_empty()) {
+        Some(e) => emoji_picture(e, 16).upcast(),
+        None => {
+            let image = gtk::Image::from_icon_name(icon);
+            image.set_pixel_size(16);
+            image.set_halign(gtk::Align::Center);
+            image.set_valign(gtk::Align::Center);
+            image.upcast()
+        }
+    }
 }
 
 /// The On This Computer account's glyph (#552) in place of initials: the
