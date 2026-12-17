@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.2.0-beta.8" date="2026-12-17" type="development">
+      <description>
+        <p>Smart folders can show an emoji or a symbol in place of the folder icon, and every emoji chooser offers Color or One Color. Connections outside IMAP, POP3 and SMTP no longer trust a distrusted certificate authority, a removed account's last message can no longer land on the account in its place, and the libraries that send mail and read JSON, URLs and OpenPGP armor carry their security fixes. German is brought up to date.</p>
+      </description>
+    </release>
     <release version="2.2.0-beta.7" date="2026-12-16" type="development">
       <description>
         <p>Declined meetings are struck through, an occurrence deleted from a Google meeting you were invited to stays deleted, and a meeting is organized and sent by its calendar's account. Up below a folded quote stays in the reply, and verification codes are found only where a message hands one over. Czech, French, Japanese and German are brought up to date.</p>
