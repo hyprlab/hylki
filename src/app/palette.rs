@@ -162,6 +162,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
                 "Ctrl+W",
                 i18n_noop("Close the window (background sync keeps running)"),
             ),
+            ("Ctrl+T", i18n_noop("Group messages by conversation")),
             ("Ctrl+Q", i18n_noop("Quit Hylki entirely")),
             (
                 "Ctrl+K",
@@ -353,6 +354,9 @@ impl AppModel {
         });
         add(i18n("Keyboard Shortcuts"), &action, "Ctrl+?", || {
             AppMsg::ShowShortcuts
+        });
+        add(i18n("Toggle group messages by conversation"), &action, "Ctrl+T", || {
+            AppMsg::ToggleThreading
         });
         add(i18n("About Hylki"), &action, "", || AppMsg::OpenAbout);
         {

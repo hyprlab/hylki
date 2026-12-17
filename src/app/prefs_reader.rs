@@ -7,7 +7,7 @@ use crate::config;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
-use crate::ui::preferences::PrefOutput;
+use crate::ui::preferences::{PrefInput, PrefOutput};
 use crate::worker::MailRequest;
 
 use super::model::AppModel;
@@ -168,6 +168,9 @@ impl AppModel {
             PrefOutput::SetThreading(on) => {
                 if pref!(self.threading = on) {
                     self.message_list.emit(MessageListInput::SetThreading(on));
+                    if let Some(p) = &self.prefs {
+                        p.emit(PrefInput::SetThreading(on));
+                    }
                 }
             }
 
