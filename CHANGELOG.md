@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 2.2.0 — 2026-12-17
+
+Everything from 2.2.0-beta.1 to 2.2.0-beta.8. A task panel with the task
+lists of Google Tasks, Microsoft To Do, CalDAV and this computer, and tasks
+in the calendar's views; single-key shortcuts that can be changed; replies
+that move their conversation up the list; an emoji or a symbol for a smart
+folder and Color or One Color in every emoji chooser; Settings → Encryption
+with key details, and keys `sq` authenticates trusted. Declined meetings are
+struck through, a meeting is organized by its calendar's account, and new
+mail reaches the list with the tray number. Security fixes: connections
+outside IMAP, POP3 and SMTP no longer trust a distrusted certificate
+authority, a removed account's last message can no longer land on the
+account in its place, a long one-line message can no longer stop the
+window, and the libraries Hylki uses carry their own fixes. Czech is a new
+language.
+
 - **New: an emoji or a symbol for a smart folder** (#821, requested by
   3v1n0). The smart folder editor has an **Icon** row with **Emoji…** and
   **Symbol…**; the choice takes the place of the folder icon in the sidebar
@@ -11,6 +27,7 @@
   the symbol grid is dropped as soon as it closes, and the emoji chooser and
   its glyphs about ten seconds after the editor closes. Stored as `emoji`
   and `icon` in `smart_folders.toml`.
+
 - **New: Color or One Color in every emoji chooser** (#821). The emoji
   chooser of the text fields, the composer, an account's emoji and a smart
   folder's emoji has a **Color / One Color** switch beside its search
