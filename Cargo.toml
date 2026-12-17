@@ -57,7 +57,7 @@ futures = "0.3"
 async-imap = { version = "0.10", default-features = false, features = ["runtime-tokio"] }
 async-native-tls = { version = "0.5", default-features = false, features = ["runtime-tokio"] }
 mail-parser = "0.9"
-lettre = { version = "0.11", default-features = false, features = ["tokio1-native-tls", "smtp-transport", "builder"] }
+lettre = { version = "0.11.26", default-features = false, features = ["tokio1-native-tls", "smtp-transport", "builder"] }
 rfc2047-decoder = "1"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 # SQLCipher, built from the copy rusqlite bundles, so the mail cache is
@@ -91,7 +91,7 @@ getrandom = "0.2"
 # (the soft keys `sq key import` writes), never copied anywhere else. OpenSSL is
 # Sequoia's production backend and already linked; its bindings need libclang
 # at build time.
-sequoia-openpgp = { version = "2.5", default-features = false, features = ["crypto-openssl", "compression"] }
+sequoia-openpgp = { version = "2.6", default-features = false, features = ["crypto-openssl", "compression"] }
 openpgp-cert-d = "0.3"
 sequoia-keystore-backend = "0.7"
 sequoia-keystore-softkeys = "0.7"
@@ -140,7 +140,7 @@ libc = "0.2"
 zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 tar = { version = "0.4", default-features = false }
 flate2 = "1"
-rmcp = { version = "3.8", features = ["server", "client", "transport-io", "macros"] }
+rmcp = { version = "3.9", features = ["server", "client", "transport-io", "macros"] }
 schemars = "1"
 
 [build-dependencies]

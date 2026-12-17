@@ -11,6 +11,12 @@
   chains through them. Both are updated. Reported privately by
   [Daniel Pedersen](https://github.com/daniielp).
 
+- **Fix: security fixes in the libraries that send mail, read JSON and
+  URLs, and parse OpenPGP armor.** Among them: a reply forged during
+  STARTTLS by someone on the network was accepted, and mail to an address
+  with a quoted local part, such as `"bob smith"@example.org`, could go to
+  a different address.
+
 - **New: a reply moves its conversation up the list** (#809, requested by
   frederiksemmel). **Settings → Conversations → Move conversations up when
   you reply**, off by default and greyed until **Show your own replies in
