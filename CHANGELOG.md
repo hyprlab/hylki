@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Fix: connections outside IMAP, POP3 and SMTP trusted certificates
+  from a distrusted authority.** JMAP and Microsoft 365 mail, sign-in
+  tokens, remote images, one-click unsubscribe, cloud storage, update
+  checks and the grammar download check certificates against a list built
+  into the app instead of the system's. That list still trusted emSign ECC
+  Root CA - G3, whose intermediate keys are public, and the check accepted
+  chains through them. Both are updated. Reported privately by
+  [Daniel Pedersen](https://github.com/daniielp).
+
 - **New: a reply moves its conversation up the list** (#809, requested by
   frederiksemmel). **Settings → Conversations → Move conversations up when
   you reply**, off by default and greyed until **Show your own replies in
