@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 17:46+0100\n"
+"PO-Revision-Date: 2026-12-17 18:17+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -2143,6 +2143,8 @@ msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
+"Zwischengespeicherte Nachrichten werden nicht angezeigt: Sie konnten keinem "
+"Konto zugeordnet werden"
 
 msgid "Main Menu"
 msgstr "Hauptmenü"
@@ -6476,33 +6478,26 @@ msgstr "Keine Ergebnisse"
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
 
-#, fuzzy
 msgid "Icon"
-msgstr "Symbolleiste"
+msgstr "Symbol"
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "Weitere Ordner einbeziehen"
+msgstr "Wird anstelle des Ordnersymbols angezeigt."
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "Emoji"
+msgstr "Emoji…"
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "Symbolisch"
+msgstr "Symbol…"
 
-#, fuzzy
 msgid "Plain Emoji"
-msgstr "Emoji"
+msgstr "Einfarbiges Emoji"
 
-#, fuzzy
 msgid "In one color, like the other icons."
-msgstr "Weitere Ordner einbeziehen"
+msgstr "Einfarbig, wie die anderen Symbole."
 
-#, fuzzy
 msgid "This emoji has no plain version."
-msgstr "Dieses Konto hat keinen Ordner »Vorlagen«."
+msgstr "Dieses Emoji hat keine einfarbige Variante."
 
 msgid "Search folders"
 msgstr "Ordner durchsuchen"
@@ -9144,190 +9139,167 @@ msgstr "Bearbeite Smart Folder…"
 msgid "Delete Smart Folder…"
 msgstr "Lösche Smart Folder…"
 
-#, fuzzy
 msgid "Downloads"
-msgstr "Herunterladen"
+msgstr "Downloads"
 
 msgid "Music"
-msgstr ""
+msgstr "Musik"
 
 msgid "Videos"
-msgstr ""
+msgstr "Videos"
 
-#, fuzzy
 msgid "Projects"
-msgstr "Projekt"
+msgstr "Projekte"
 
-#, fuzzy
 msgid "Envelope"
-msgstr "Umschlag, weiß"
+msgstr "Umschlag"
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "Nur Text"
+msgstr "Papierflieger"
 
 msgid "Paperclip"
-msgstr ""
+msgstr "Büroklammer"
 
-#, fuzzy
 msgid "Important"
-msgstr "Wichtigkeit"
+msgstr "Wichtig"
 
 msgid "Bookmark"
-msgstr ""
+msgstr "Lesezeichen"
 
-#, fuzzy
 msgid "Conversation"
-msgstr "Unterhaltungen"
+msgstr "Unterhaltung"
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "Persönlich"
+msgstr "Person"
 
 msgid "People"
-msgstr ""
+msgstr "Menschen"
 
 msgid "Heart"
-msgstr ""
+msgstr "Herz"
 
 msgid "Smile"
-msgstr ""
+msgstr "Lachen"
 
 msgid "Network"
-msgstr ""
+msgstr "Netwzerk"
 
 msgid "Globe"
-msgstr ""
+msgstr "Globus"
 
 msgid "Airplane"
-msgstr ""
+msgstr "Flugzeug"
 
 msgid "Travel"
-msgstr ""
+msgstr "Reisen"
 
 msgid "Food"
-msgstr ""
+msgstr "Essen"
 
-#, fuzzy
 msgid "Nature"
-msgstr "Signatur"
+msgstr "Natur"
 
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitäten"
 
 msgid "Games"
-msgstr ""
+msgstr "Spiele"
 
 msgid "Bell"
-msgstr ""
+msgstr "Glocke"
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
-msgstr "Dokumente"
+msgstr "Dokument"
 
 msgid "Spreadsheet"
-msgstr ""
+msgstr "Tabellenkalkulation"
 
-#, fuzzy
 msgid "Presentation"
-msgstr "Ziel"
+msgstr "Präsentation"
 
 msgid "Pencil"
-msgstr ""
+msgstr "Pinsel"
 
 msgid "Book"
-msgstr ""
+msgstr "Buch"
 
-#, fuzzy
 msgid "Certificate"
-msgstr "zertifiziert"
+msgstr "Zertifikat"
 
 msgid "Package"
-msgstr ""
+msgstr "Paket"
 
-#, fuzzy
 msgid "Printer"
-msgstr "Drucken"
+msgstr "Drucker"
 
-#, fuzzy
 msgid "Code"
-msgstr "Code kopieren"
+msgstr "Code"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Engineering"
-msgstr ""
+msgstr "Technik"
 
 msgid "Science"
-msgstr ""
+msgstr "Wissenschaft"
 
 msgid "Puzzle"
-msgstr ""
+msgstr "Puzzle"
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "Hell"
+msgstr "Glühbirne"
 
-#, fuzzy
 msgid "Computer"
-msgstr "Nachrichten-Editor"
+msgstr "Computer"
 
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 msgid "Picture"
 msgstr "Bild"
 
-#, fuzzy
 msgid "Music note"
-msgstr "ist nicht"
+msgstr "Musiknote"
 
 msgid "Cloud"
-msgstr ""
+msgstr "Wolke"
 
-#, fuzzy
 msgid "Sun"
-msgstr "Ton"
+msgstr "Sonne"
 
 msgid "Moon"
-msgstr ""
+msgstr "Mond"
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "Felder"
+msgstr "Schild"
 
 msgid "Lock"
-msgstr ""
+msgstr "Schloss"
 
 msgid "Key"
 msgstr "Schlüssel"
 
-#, fuzzy
 msgid "Verified"
-msgstr "zertifiziert"
+msgstr "Verifiziert"
 
-#, fuzzy
 msgid "Check mark"
-msgstr "Prüfen"
+msgstr "Häkchen"
 
-#, fuzzy
 msgid "Information"
-msgstr "Einladung"
+msgstr "Information"
 
 msgid "Warning"
-msgstr ""
+msgstr "Warnung"
 
-#, fuzzy
 msgid "Question"
-msgstr "Keine Vorschläge"
+msgstr "Frage"
 
-#, fuzzy
 msgid "Symbols"
-msgstr "Symbolisch"
+msgstr "Symbole"
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
