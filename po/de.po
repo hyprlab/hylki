@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 17:46+0100\n"
+"PO-Revision-Date: 2026-12-17 17:08+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -2143,6 +2143,8 @@ msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
+"Zwischengespeicherte Nachrichten werden nicht angezeigt: Sie konnten keinem "
+"Konto zugeordnet werden"
 
 msgid "Main Menu"
 msgstr "Hauptmenü"
@@ -3693,9 +3695,8 @@ msgstr "endet nicht mit"
 msgid "Emoji"
 msgstr "Emoji"
 
-#, fuzzy
 msgid "Instead of the folder icon."
-msgstr "Weitere Ordner einbeziehen"
+msgstr "Wird anstelle des Ordnersymbols angezeigt."
 
 msgid "Choose…"
 msgstr "Auswählen…"
