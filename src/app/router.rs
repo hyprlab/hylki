@@ -17,7 +17,7 @@ impl AppModel {
     pub(super) fn route(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
             AppMsg::FromWorker { generation, msg } => {
-                if generation == self.worker_generation || super::workers::outlives_worker(&msg) {
+                if generation == self.worker_generation || super::worker_events::outlives_worker(&msg) {
                     self.route(*msg, sender);
                 }
             }
