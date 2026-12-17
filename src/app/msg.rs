@@ -1287,6 +1287,12 @@ pub(crate) enum AppMsg {
     /// An account's worker panicked (#684): its sends are kept and it is
     /// started again.
     WorkerStopped { account_id: u32 },
+    /// What a worker said, with the generation of workers it belongs to: a
+    /// worker of an earlier one may serve an account id now another's.
+    FromWorker {
+        generation: u64,
+        msg: Box<AppMsg>,
+    },
     /// A message nothing could keep, back for a composer (#340).
     Unsent {
         account_id: u32,

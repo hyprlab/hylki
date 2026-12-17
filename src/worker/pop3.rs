@@ -54,7 +54,7 @@ pub(super) async fn run_pop3(
     mut rx: mpsc::UnboundedReceiver<MailRequest>,
     emit: impl Fn(WorkerEvent),
 ) {
-    let cache = Cache::open()
+    let cache = Cache::open_for(account_id, &account.email)
         .map_err(|e| tracing::warn!("cache unavailable: {e}"))
         .ok();
 

@@ -5,6 +5,7 @@ use relm4::prelude::*;
 use tokio::sync::mpsc::UnboundedSender;
 
 use crate::config::{AccountConfig, Protocol};
+use crate::i18n::i18n;
 use crate::models::FolderKind;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
@@ -18,6 +19,23 @@ use super::msg::AppMsg;
 use super::sidebar::set_sidebar_header_compact;
 use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
 use super::AppModelWidgets;
+
+/// Whether what a replaced worker said is still taken: the end of a send or
+/// a bulk change the person is waiting on, a message coming back to them,
+/// a file they asked for. The rest is about the mail of an account id that
+/// may now be another account's, and its new worker says it again.
+pub(super) fn outlives_worker(msg: &AppMsg) -> bool {
+    matches!(
+        msg,
+        AppMsg::SendDone { .. }
+            | AppMsg::Unsent { .. }
+            | AppMsg::BulkComplete
+            | AppMsg::CopyProgress { .. }
+            | AppMsg::RawExported { .. }
+            | AppMsg::RawImported { .. }
+            | AppMsg::Notice(_)
+    )
+}
 
 fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
     match event {
@@ -479,8 +497,11 @@ impl AppModel {
 
     /// Before anything reads the cache on disk: an account removed since the
     /// last start has moved the ones after it up a place, and their cached
-    /// mail has to move with them (see `Cache::claim_accounts`).
-    fn claim_cached_accounts(&self) {
+    /// mail has to move with them (see `Cache::claim_accounts`). Unmatched,
+    /// an account would read the mail of the one that held its place, so
+    /// the cache stays shut, the app's connection included, until a later
+    /// claim succeeds.
+    fn claim_cached_accounts(&mut self) {
         if self.config.is_empty() {
             return;
         }
@@ -490,9 +511,21 @@ impl AppModel {
             .enumerate()
             .map(|(i, a)| (i as u32 + 1, a.email.clone()))
             .collect();
-        if let Err(e) = crate::cache::Cache::open().and_then(|cache| cache.claim_accounts(&owners))
-        {
-            tracing::warn!("cache: could not match the cached mail to the accounts: {e}");
+        let Some(cache) = self.cache.take().or_else(|| {
+            crate::cache::Cache::open_to_claim()
+                .map_err(|e| tracing::warn!("cache unavailable to match to the accounts: {e}"))
+                .ok()
+        }) else {
+            return;
+        };
+        match cache.claim_for(&owners) {
+            Ok(()) => self.cache = Some(cache),
+            Err(e) => {
+                tracing::error!("cache: could not match the cached mail to the accounts: {e}");
+                self.notice_error(i18n(
+                    "Cached mail is not shown: it could not be matched to the accounts",
+                ));
+            }
         }
     }
 
@@ -593,6 +626,8 @@ impl AppModel {
     /// account is configured).
     fn spawn_workers(&mut self, sender: &ComponentSender<Self>) {
         self.workers.clear();
+        // What the workers dropped here have yet to say goes unheard.
+        self.worker_generation += 1;
         // Account ids can shift with the accounts changed: what is left of a
         // sweeping change is not sent on to whoever holds its id now.
         self.drop_sweeps();
@@ -607,8 +642,8 @@ impl AppModel {
         if self.config.is_empty() {
             if demo_mode() {
                 for account_id in [1, 2, 3] {
-                    self.workers
-                        .insert(account_id, Self::spawn_worker(account_id, None, sender));
+                    let worker = self.spawn_worker(account_id, None, sender);
+                    self.workers.insert(account_id, worker);
                 }
             }
         } else {
@@ -617,7 +652,7 @@ impl AppModel {
                 let Some(account) = self.worker_account(account_id) else {
                     continue;
                 };
-                let worker = Self::spawn_worker(account_id, Some(account), sender);
+                let worker = self.spawn_worker(account_id, Some(account), sender);
                 self.workers.insert(account_id, worker);
                 // Anything left queued by a previous run has to show up now, not
                 // only after the next failed send.
@@ -639,13 +674,18 @@ impl AppModel {
     }
 
     pub(super) fn spawn_worker(
+        &self,
         account_id: u32,
         account: Option<AccountConfig>,
         sender: &ComponentSender<Self>,
     ) -> UnboundedSender<MailRequest> {
         let input = sender.input_sender().clone();
+        let generation = self.worker_generation;
         worker::spawn(account_id, account, move |event| {
-            let _ = input.send(map_event(account_id, event));
+            let _ = input.send(AppMsg::FromWorker {
+                generation,
+                msg: Box::new(map_event(account_id, event)),
+            });
         })
     }
 
@@ -957,6 +997,30 @@ mod tests {
     use crate::app::children::sidebar_output_msg;
     use crate::app::types::UnifiedView;
     use crate::ui::sidebar::SidebarOutput;
+
+    /// A replaced worker's word on mail is not taken: its account id may be
+    /// another account's now. The end of a send still is.
+    #[test]
+    fn a_replaced_worker_is_heard_only_on_what_outlives_it() {
+        let body = map_event(
+            1,
+            WorkerEvent::Body {
+                message_id: 7,
+                path: "INBOX".into(),
+                body: "<p>a's mail</p>".into(),
+            },
+        );
+        assert!(!outlives_worker(&body));
+        assert!(!outlives_worker(&map_event(1, WorkerEvent::Stopped)));
+        assert!(outlives_worker(&map_event(
+            1,
+            WorkerEvent::SendDone {
+                ticket: 4,
+                sent: false
+            }
+        )));
+        assert!(outlives_worker(&map_event(1, WorkerEvent::BulkComplete)));
+    }
 
     #[test]
     fn sidebar_and_worker_outputs_map_to_app_messages() {

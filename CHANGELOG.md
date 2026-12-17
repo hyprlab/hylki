@@ -11,6 +11,17 @@
   chains through them. Both are updated. Reported privately by
   [Daniel Pedersen](https://github.com/daniielp).
 
+- **Fix: after an account was removed, the account that took its place
+  could show the removed account's message.** Accounts after a removed one
+  move up a place and their cached mail moves with them. A message the
+  removed account was still saving at that moment could land on the
+  account now in its place, at a message in the same folder with the same
+  number, and be shown and quoted there. A connection that is no longer
+  its account's now saves nothing, and what it still reports is not shown.
+  If the cached mail cannot be moved, it is not shown until it can be,
+  and an error says so. Reported privately by
+  [inryoku](https://github.com/yukionr).
+
 - **Fix: security fixes in the libraries that send mail, read JSON and
   URLs, and parse OpenPGP armor.** Among them: a reply forged during
   STARTTLS by someone on the network was accepted, and mail to an address

@@ -121,10 +121,11 @@ pub(crate) fn spawn(
     let (ui_tx, lane_rx) = mpsc::unbounded_channel();
     {
         let protocol = account.as_ref().map(|a| a.protocol);
+        let owner = account.as_ref().map(|a| a.email.clone());
         let emit = emit.clone();
         std::thread::Builder::new()
             .name(format!("hylki-cache-{account_id}"))
-            .spawn(move || cache_lane(account_id, protocol, lane_rx, tx, emit))
+            .spawn(move || cache_lane(account_id, protocol, owner, lane_rx, tx, emit))
             .expect("failed to spawn cache lane thread");
     }
 

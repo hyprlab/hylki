@@ -2198,6 +2198,9 @@ msgstr ""
 "A ligação a {account} continua a ser interrompida após um erro interno. "
 "Reinicie o Hylki para voltar a ligar."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Menu principal"
 

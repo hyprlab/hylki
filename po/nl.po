@@ -2190,6 +2190,9 @@ msgstr ""
 "De verbinding met {account} stopt steeds na een interne fout. Start Hylki "
 "opnieuw om opnieuw verbinding te maken."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Hoofdmenu"
 

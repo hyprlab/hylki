@@ -105,6 +105,7 @@ impl AppModel {
         let plain_style = config::load_plain_style();
         AppModel {
             workers: HashMap::new(),
+            worker_generation: 0,
             mid_searches: HashMap::new(),
             tag_scan: None,
             tag_scan_gen: 0,

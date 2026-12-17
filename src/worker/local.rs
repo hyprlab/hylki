@@ -94,7 +94,7 @@ pub(super) async fn run_local(
         }
     };
     tracing::info!("local mail in {}", store.root().display());
-    let cache = Cache::open()
+    let cache = Cache::open_for(account_id, &account.email)
         .map_err(|e| tracing::warn!("cache unavailable: {e}"))
         .ok();
     let mut worker = LocalWorker::new(account_id, account, store, cache, emit);

@@ -2292,6 +2292,9 @@ msgid ""
 "Hylki to connect again."
 msgstr ""
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Főmenü"
 

@@ -1,5 +1,7 @@
 //! Rows the cache tests put in place.
 
+use std::path::PathBuf;
+
 use rusqlite::params;
 
 use super::messages::kind_to_i64;
@@ -40,4 +42,31 @@ pub(super) fn add_meta(c: &Cache, folder: &str, uid: u32, idx: u32, name: &str, 
             section: format!("{}", idx + 1),
         }],
     );
+}
+
+/// A database file of its own in the temp dir, removed (with its WAL
+/// sidecars) when dropped.
+pub(super) struct TempDb(pub(super) PathBuf);
+
+impl TempDb {
+    pub(super) fn new(name: &str) -> TempDb {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        TempDb(std::env::temp_dir().join(format!(
+            "hylki-schema-{name}-{}-{nanos}.db",
+            std::process::id()
+        )))
+    }
+}
+
+impl Drop for TempDb {
+    fn drop(&mut self) {
+        for suffix in ["", "-wal", "-shm", "-journal"] {
+            let mut path = self.0.as_os_str().to_os_string();
+            path.push(suffix);
+            let _ = std::fs::remove_file(path);
+        }
+    }
 }

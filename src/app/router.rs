@@ -16,6 +16,11 @@ impl AppModel {
     /// Hand `msg` to the module that handles it.
     pub(super) fn route(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
+            AppMsg::FromWorker { generation, msg } => {
+                if generation == self.worker_generation || super::workers::outlives_worker(&msg) {
+                    self.route(*msg, sender);
+                }
+            }
             // Building a composer holds the window a moment, longest the
             // first time in a session: the pointer turns busy, and that is
             // drawn before the build starts, so the key or click is seen to

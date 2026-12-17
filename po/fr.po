@@ -2137,6 +2137,9 @@ msgstr ""
 "La connexion à {account} s’arrête de façon répétée à la suite d’une erreur "
 "interne. Redémarrez Hylki pour vous reconnecter."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Menu principal"
 

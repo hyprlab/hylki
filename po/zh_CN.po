@@ -1985,6 +1985,9 @@ msgid ""
 "Hylki to connect again."
 msgstr "与 {account} 的连接反复因内部错误而中断。请重新启动 Hylki 以再次连接。"
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "主菜单"
 
