@@ -1985,6 +1985,9 @@ msgid ""
 "Hylki to connect again."
 msgstr "与 {account} 的连接反复因内部错误而中断。请重新启动 Hylki 以再次连接。"
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "主菜单"
 
@@ -2805,6 +2808,7 @@ msgstr "移除操作"
 msgid "Addresses, separated by commas"
 msgstr "地址，以逗号分隔"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "文件夹"
 
@@ -3787,6 +3791,7 @@ msgstr "在日历中打开"
 msgid "Title"
 msgstr "标题"
 
+#. Time.
 msgid "Calendar"
 msgstr "日历"
 
@@ -5967,6 +5972,10 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "开始撰写一封带有下载链接的邮件"
 
+#, fuzzy
+msgid "One Color"
+msgstr "颜色"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n} 封邮件"
@@ -5982,6 +5991,22 @@ msgstr "无结果"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}，{subject}，{date}"
+
+#, fuzzy
+msgid "Icon"
+msgstr "图标栏"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "包括其他文件夹"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "表情符号"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "符号图标"
 
 msgid "Search folders"
 msgstr "搜索文件夹"
@@ -8545,15 +8570,196 @@ msgstr "编辑智能文件夹…"
 msgid "Delete Smart Folder…"
 msgstr "删除智能文件夹…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "项目"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "纯文本"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "重要性"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "会话"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "个人"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "签名"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "文档"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "目标位置"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "验证码"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "打印"
+
+#, fuzzy
+msgid "Code"
+msgstr "复制验证码"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "浅色"
+
+#, fuzzy
+msgid "Computer"
+msgstr "撰写"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "图片"
+
+#, fuzzy
+msgid "Music note"
+msgstr "不是"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "声音"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "字段"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "密钥"
+
+#, fuzzy
+msgid "Verified"
+msgstr "发件人已验证"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "检查器"
+
+#, fuzzy
+msgid "Information"
+msgstr "邀请"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "无建议"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "符号图标"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "使用你自己的密钥通过翻译服务翻译。只有在你翻译某封邮件时，该邮件的文本才会被"
 "发送。"
-
-msgid "Key"
-msgstr "密钥"
 
 msgid "Region (empty for a global resource)"
 msgstr "区域（全球资源请留空）"
@@ -9319,9 +9525,6 @@ msgstr "圆形头像显示"
 
 msgid "Initials or emoji"
 msgstr "姓名首字母或表情符号"
-
-msgid "Picture"
-msgstr "图片"
 
 msgid "Emoji"
 msgstr "表情符号"
@@ -10178,6 +10381,18 @@ msgstr "浅色模式下的统一收件箱"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "表情符号"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "包括其他文件夹"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "此账户没有模板文件夹。"
+
 #~ msgid "This list"
 #~ msgstr "此列表"
 
@@ -10223,10 +10438,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Copying the code…"
 #~ msgstr "正在检查连接…"
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "纯文本"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"
@@ -10404,9 +10615,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "先以 PDF 预览"
-
-#~ msgid "Print"
-#~ msgstr "打印"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "显示或隐藏侧边栏"

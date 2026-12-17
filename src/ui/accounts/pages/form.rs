@@ -61,6 +61,9 @@ pub(in crate::ui::accounts) struct EditorForm {
     pub(in crate::ui::accounts) mode_picture_btn: gtk::ToggleButton,
     pub(in crate::ui::accounts) emoji_row: adw::ActionRow,
     pub(in crate::ui::accounts) emoji_clear_btn: gtk::Button,
+    /// Whether the emoji shown is in one color, `None` with no emoji: the
+    /// look its chooser opens on (#821).
+    pub(in crate::ui::accounts) emoji_style: std::rc::Rc<std::cell::Cell<Option<bool>>>,
     pub(in crate::ui::accounts) picture_row: adw::ActionRow,
     pub(in crate::ui::accounts) avatar_clear_btn: gtk::Button,
     pub(in crate::ui::accounts) aliases_group: adw::PreferencesGroup,
@@ -873,9 +876,15 @@ impl EditorForm {
         // emoji there is, and held about 190 MB from the moment the Settings
         // window was built, whether or not anyone opened it.
         let emoji_sender = sender.input_sender().clone();
-        crate::ui::emoji::lazy_button(&emoji_btn, move |emoji| {
-            emoji_sender.emit(AccountsInput::SetEmoji(emoji.to_string()));
-        });
+        let style_sender = sender.input_sender().clone();
+        let emoji_style = std::rc::Rc::new(std::cell::Cell::new(None));
+        let shown_style = emoji_style.clone();
+        crate::ui::emoji::lazy_button(
+            &emoji_btn,
+            move || shown_style.get(),
+            move |emoji| emoji_sender.emit(AccountsInput::SetEmoji(emoji.to_string())),
+            move |one| style_sender.emit(AccountsInput::SetEmojiStyle(one)),
+        );
         Self {
             page,
             provider_mark,
@@ -923,6 +932,7 @@ impl EditorForm {
             mode_picture_btn,
             emoji_row,
             emoji_clear_btn,
+            emoji_style,
             picture_row,
             avatar_clear_btn,
             aliases_group,

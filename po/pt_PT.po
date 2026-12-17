@@ -2198,6 +2198,9 @@ msgstr ""
 "A ligação a {account} continua a ser interrompida após um erro interno. "
 "Reinicie o Hylki para voltar a ligar."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Menu principal"
 
@@ -3090,6 +3093,7 @@ msgstr "Remover ação"
 msgid "Addresses, separated by commas"
 msgstr "Endereços separados por vírgulas"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Pasta"
 
@@ -4157,6 +4161,7 @@ msgstr "Abrir no calendário"
 msgid "Title"
 msgstr "Cargo"
 
+#. Time.
 msgid "Calendar"
 msgstr "Calendário"
 
@@ -6624,6 +6629,10 @@ msgstr[0] "Iniciar uma mensagem com uma ligação de transferência"
 msgstr[1] "Iniciar uma mensagem com ligações de transferência"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Cor"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Uma nova mensagem"
@@ -6642,6 +6651,22 @@ msgstr "Nenhum resultado"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+#, fuzzy
+msgid "Icon"
+msgstr "Barra de ícones"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Incluir outras pastas"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Simbólico"
 
 msgid "Search folders"
 msgstr "Pesquisar pastas"
@@ -9339,15 +9364,196 @@ msgstr "Editar pasta de pesquisa…"
 msgid "Delete Smart Folder…"
 msgstr "Eliminar pasta de pesquisa…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Transferir"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projeto"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Texto simples"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Importância"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Conversas"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Pessoal"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Assinatura"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Documentos"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "destino"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Notificações"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Imprimir"
+
+#, fuzzy
+msgid "Code"
+msgstr "Copiar endereço"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Claro"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Compor"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Imagem"
+
+#, fuzzy
+msgid "Music note"
+msgstr "não é"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Som"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Campos"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Chave"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Remetente verificado"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Corretor"
+
+#, fuzzy
+msgid "Information"
+msgstr "Convite"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Sem sugestões"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Simbólico"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Utiliza um serviço de tradução com a sua própria chave. O texto de uma "
 "mensagem só é enviado quando a traduz."
-
-msgid "Key"
-msgstr "Chave"
 
 msgid "Region (empty for a global resource)"
 msgstr "Região (em branco para um recurso global)"
@@ -10217,9 +10423,6 @@ msgstr "Conteúdo do círculo"
 
 msgid "Initials or emoji"
 msgstr "Iniciais ou emoji"
-
-msgid "Picture"
-msgstr "Imagem"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -11190,6 +11393,18 @@ msgstr "A caixa de entrada unificada no modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Incluir outras pastas"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Esta conta não permite criar pastas no nível superior."
+
 #~ msgid "This list"
 #~ msgstr "Esta lista"
 
@@ -11236,10 +11451,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Copying the code…"
 #~ msgstr "A verificar a ligação…"
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Texto simples"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"
@@ -11423,9 +11634,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Pré-visualizá-la primeiro como PDF"
-
-#~ msgid "Print"
-#~ msgstr "Imprimir"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Mostrar ou ocultar a barra lateral"

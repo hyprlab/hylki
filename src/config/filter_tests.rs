@@ -27,6 +27,9 @@ fn smart(any: bool, conditions: Vec<SmartCondition>) -> SmartFolder {
     SmartFolder {
         id: "x".into(),
         name: "Test".into(),
+        emoji: None,
+        emoji_plain: false,
+        icon: None,
         account_email: String::new(),
         folder: Some(SmartFolderKind::Sent),
         any,
@@ -186,6 +189,7 @@ fn smart_folders_file_round_trips() {
         FilterMatch::Contains
     );
     assert!(short.folders[0].folder.is_none() && !short.folders[0].any);
+    assert!(short.folders[0].emoji.is_none());
     assert!(!short.folders[0].conditions[0].not);
     // A negation is written only where there is one.
     let not = smart(

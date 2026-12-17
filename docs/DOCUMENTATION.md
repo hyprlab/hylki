@@ -371,6 +371,11 @@ Folder…** makes one; so do **New Smart Folder…** in the row's right-click
 menu and in the command palette. Right-clicking a smart folder edits or
 deletes it. Deleting one takes only the search away, never the mail.
 
+- **Icon:** an emoji (**Emoji…**) or a symbol (**Symbol…**) shown in place
+  of the folder icon, in the sidebar and in Settings, so smart folders can
+  be told apart when the sidebar is collapsed to icons. The emoji chooser's
+  **Color / One Color** switch decides the emoji's look: in one color it
+  takes the color of the text around it, like the icons.
 - **Account:** one account, or all accounts, meaning those in the unified
   section.
 - **Folders:** one kind of folder (Inbox, Sent, Drafts, Archive, Junk or
@@ -1949,6 +1954,11 @@ rest of what a mail can carry:
   under the one above it.
 - **Insert emoji** (also <kbd>Ctrl+.</kbd>) and **Insert picture**, which puts
   pictures in the message at the cursor, as dropping or pasting them does.
+  Every emoji chooser in Hylki, here and in any text field, has **Color /
+  One Color** beside its search field: One Color puts the emoji in as an
+  outline (followed by U+FE0E, the request for text presentation, which
+  the recipient's mail program honours if it has a one-color emoji font).
+  The last choice is remembered.
 
 Colors, fonts and sizes go out as inline styles, which every mail client keeps.
 Markdown has no words for them, so switching such a message to Markdown or

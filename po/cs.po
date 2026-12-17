@@ -2163,6 +2163,9 @@ msgstr ""
 "Připojení k účtu {account} se po vnitřní chybě opakovaně ukončuje. Chcete-li "
 "se znovu připojit, restartujte Hylki."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Hlavní nabídka"
 
@@ -3029,6 +3032,7 @@ msgstr "Odebrat akci"
 msgid "Addresses, separated by commas"
 msgstr "Adresy oddělené čárkami"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Složka"
 
@@ -4062,6 +4066,7 @@ msgstr "Otevřít v kalendáři"
 msgid "Title"
 msgstr "Název"
 
+#. Time.
 msgid "Calendar"
 msgstr "Kalendář"
 
@@ -6393,6 +6398,10 @@ msgstr[0] "Vytvořit zprávu s odkazem ke stažení"
 msgstr[1] "Vytvořit zprávu s odkazy ke stažení"
 msgstr[2] "Vytvořit zprávu s odkazy ke stažení"
 
+#, fuzzy
+msgid "One Color"
+msgstr "Barva"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Jedna zpráva"
@@ -6410,6 +6419,22 @@ msgstr "Žádné výsledky"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+#, fuzzy
+msgid "Icon"
+msgstr "Lišta ikon"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Zahrnout ostatní složky"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emodži"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Symbolická"
 
 msgid "Search folders"
 msgstr "Hledat složky"
@@ -9015,15 +9040,196 @@ msgstr "Upravit chytrou složku…"
 msgid "Delete Smart Folder…"
 msgstr "Smazat chytrou složku…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Stáhnout"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projekt"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Vkládat jako prostý text"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Důležitost"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Konverzace"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Osobní"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Podpis"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Dokumenty"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "cíl"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "certifikuje"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Vytisknout…"
+
+#, fuzzy
+msgid "Code"
+msgstr "Kopírovat kód"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Světlý"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Editor zpráv"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Obrázek"
+
+#, fuzzy
+msgid "Music note"
+msgstr "není"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Zvuk"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Pole"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Klíč"
+
+#, fuzzy
+msgid "Verified"
+msgstr "certifikuje"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Nástroj pro kontrolu"
+
+#, fuzzy
+msgid "Information"
+msgstr "Pozvánka"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Žádné návrhy"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Symbolická"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Používá překladovou službu s vaším vlastním klíčem. Text zprávy je odeslán "
 "pouze tehdy, když jej přeložíte."
-
-msgid "Key"
-msgstr "Klíč"
 
 msgid "Region (empty for a global resource)"
 msgstr "Oblast (prázdné pro globální prostředek)"
@@ -9844,9 +10050,6 @@ msgstr "Kruh zobrazuje"
 
 msgid "Initials or emoji"
 msgstr "Iniciály nebo emodži"
-
-msgid "Picture"
-msgstr "Obrázek"
 
 msgid "Emoji"
 msgstr "Emodži"
@@ -10749,3 +10952,15 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emodži"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Zahrnout ostatní složky"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Tento účet nemá složku Šablony."

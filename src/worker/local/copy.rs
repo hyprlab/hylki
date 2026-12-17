@@ -94,7 +94,7 @@ pub(in crate::worker) fn register_at(account_id: u32, account: &AccountConfig, r
     }
     let ledger = root.join("hylki-copied").join(ledger_name(&account.email));
     let keys = read_ledger(&ledger);
-    if let Ok(c) = Cache::open() {
+    if let Ok(c) = Cache::open_for(account_id, &account.email) {
         if c.local_copy_count(account_id) < keys.len() {
             c.note_local_copies(account_id, &keys);
         }

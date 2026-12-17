@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 17:46+0100\n"
+"PO-Revision-Date: 2026-12-17 18:17+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -2141,6 +2141,11 @@ msgstr ""
 "Die Verbindung zu {account} wird nach einem internen Fehler wiederholt "
 "unterbrochen. Hylki neu starten, um die Verbindung wiederherzustellen."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+"Zwischengespeicherte Nachrichten werden nicht angezeigt: Sie konnten keinem "
+"Konto zugeordnet werden"
+
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
@@ -3041,6 +3046,7 @@ msgstr "Aktion entfernen"
 msgid "Addresses, separated by commas"
 msgstr "E-Mail-Adressen, kommagetrennt"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Ordner"
 
@@ -4094,6 +4100,7 @@ msgstr "Im Kalender öffnen"
 msgid "Title"
 msgstr "Titel"
 
+#. Time.
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -6454,6 +6461,9 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Neue Nachricht mit einem Download-Link beginnen"
 msgstr[1] "Neue Nachricht mit Download-Links beginnen"
 
+msgid "One Color"
+msgstr ""
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Eine Nachricht"
@@ -6470,6 +6480,18 @@ msgstr "Keine Ergebnisse"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+msgid "Icon"
+msgstr "Symbol"
+
+msgid "In place of the folder icon."
+msgstr "Wird anstelle des Ordnersymbols angezeigt."
+
+msgid "Emoji…"
+msgstr "Emoji…"
+
+msgid "Symbol…"
+msgstr "Symbol…"
 
 msgid "Search folders"
 msgstr "Ordner durchsuchen"
@@ -9111,6 +9133,168 @@ msgstr "Bearbeite Smart Folder…"
 msgid "Delete Smart Folder…"
 msgstr "Lösche Smart Folder…"
 
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Videos"
+msgstr "Videos"
+
+msgid "Projects"
+msgstr "Projekte"
+
+msgid "Envelope"
+msgstr "Umschlag"
+
+msgid "Paper plane"
+msgstr "Papierflieger"
+
+msgid "Paperclip"
+msgstr "Büroklammer"
+
+msgid "Important"
+msgstr "Wichtig"
+
+msgid "Bookmark"
+msgstr "Lesezeichen"
+
+msgid "Conversation"
+msgstr "Unterhaltung"
+
+#. People and places.
+msgid "Person"
+msgstr "Person"
+
+msgid "People"
+msgstr "Menschen"
+
+msgid "Heart"
+msgstr "Herz"
+
+msgid "Smile"
+msgstr "Lächeln"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "Globe"
+msgstr "Globus"
+
+msgid "Airplane"
+msgstr "Flugzeug"
+
+msgid "Travel"
+msgstr "Reisen"
+
+msgid "Food"
+msgstr "Essen"
+
+msgid "Nature"
+msgstr "Natur"
+
+msgid "Activities"
+msgstr "Aktivitäten"
+
+msgid "Games"
+msgstr "Spiele"
+
+msgid "Bell"
+msgstr "Glocke"
+
+#. Work and things.
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Spreadsheet"
+msgstr "Tabellenkalkulation"
+
+msgid "Presentation"
+msgstr "Präsentation"
+
+msgid "Pencil"
+msgstr "Bleistift"
+
+msgid "Book"
+msgstr "Buch"
+
+msgid "Certificate"
+msgstr "Zertifikat"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Printer"
+msgstr "Drucker"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Engineering"
+msgstr "Technik"
+
+msgid "Science"
+msgstr "Wissenschaft"
+
+msgid "Puzzle"
+msgstr "Puzzle"
+
+msgid "Light bulb"
+msgstr "Glühbirne"
+
+msgid "Computer"
+msgstr "Computer"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Music note"
+msgstr "Musiknote"
+
+msgid "Cloud"
+msgstr "Wolke"
+
+msgid "Sun"
+msgstr "Sonne"
+
+msgid "Moon"
+msgstr "Mond"
+
+#. Signs.
+msgid "Shield"
+msgstr "Schild"
+
+msgid "Lock"
+msgstr "Schloss"
+
+msgid "Key"
+msgstr "Schlüssel"
+
+msgid "Verified"
+msgstr "Verifiziert"
+
+msgid "Check mark"
+msgstr "Häkchen"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Warning"
+msgstr "Warnung"
+
+msgid "Question"
+msgstr "Frage"
+
+msgid "Symbols"
+msgstr "Symbole"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
@@ -9118,9 +9302,6 @@ msgstr ""
 "Nutzt einen externen Übersetzungsdienst mit benutzerdefiniertem Schlüssel. "
 "Eine Übertragung von Nachrichtentexten erfolgt nur zum Zeitpunkt der "
 "Übersetzung."
-
-msgid "Key"
-msgstr "Schlüssel"
 
 msgid "Region (empty for a global resource)"
 msgstr "Region (leer für eine globale Ressource)"
@@ -9956,9 +10137,6 @@ msgstr "Im Kreis anzeigen"
 
 msgid "Initials or emoji"
 msgstr "Initialen oder Emoji"
-
-msgid "Picture"
-msgstr "Bild"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -10909,6 +11087,15 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Plain Emoji"
+#~ msgstr "Einfarbiges Emoji"
+
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Einfarbig, wie die anderen Symbole."
+
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Dieses Emoji hat keine einfarbige Variante."
+
 #~ msgid "This list"
 #~ msgstr "Diese Liste"
 
@@ -10975,10 +11162,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Der Code konnte nicht kopiert werden. Den Code auswählen, um ihn manuell "
 #~ "zu kopieren."
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Nur Text"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"
@@ -11134,9 +11317,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Vorschau als PDF"
-
-#~ msgid "Print"
-#~ msgstr "Drucken"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Seitenleiste ein- oder ausblenden"
@@ -13044,9 +13224,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hylki icon"
 #~ msgstr "Hylki-Symbol"
-
-#~ msgid "Envelope, white"
-#~ msgstr "Umschlag, weiß"
 
 #~ msgid "Envelope, black"
 #~ msgstr "Umschlag, schwarz"

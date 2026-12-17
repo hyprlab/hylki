@@ -2190,6 +2190,9 @@ msgstr ""
 "De verbinding met {account} stopt steeds na een interne fout. Start Hylki "
 "opnieuw om opnieuw verbinding te maken."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Hoofdmenu"
 
@@ -3075,6 +3078,7 @@ msgstr "Actie verwijderen"
 msgid "Addresses, separated by commas"
 msgstr "Adressen, gescheiden door komma's"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Map"
 
@@ -4130,6 +4134,7 @@ msgstr "Openen in Agenda"
 msgid "Title"
 msgstr "Titel"
 
+#. Time.
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -6585,6 +6590,10 @@ msgstr[0] "Start een bericht met een downloadlink"
 msgstr[1] "Start een bericht met downloadlinks"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Kleur"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Een nieuw bericht"
@@ -6603,6 +6612,22 @@ msgstr "Geen resultaten"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+#, fuzzy
+msgid "Icon"
+msgstr "Icoonrail"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Voeg andere mappen toe"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Symbolisch"
 
 msgid "Search folders"
 msgstr "Zoek in mappen"
@@ -9306,15 +9331,196 @@ msgstr "Slimme map bewerken…"
 msgid "Delete Smart Folder…"
 msgstr "Slimme map verwijderen…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "Downloaden"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Project"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Platte tekst"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Belang"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Gesprekken"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Persoonlijk"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Handtekening"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Documenten"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "bestemming"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Meldingen"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Afdrukken"
+
+#, fuzzy
+msgid "Code"
+msgstr "Adres kopiëren"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Licht"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Opstellen"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Beeld"
+
+#, fuzzy
+msgid "Music note"
+msgstr "niet"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Geluid"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Velden"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Sleutel"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Geverifieerde afzender"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Controleur"
+
+#, fuzzy
+msgid "Information"
+msgstr "Uitnodiging"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Geen suggesties"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Symbolisch"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Maakt gebruik van een vertaalservice onder je eigen sleutel. De tekst van "
 "een bericht wordt alleen verzonden als je deze vertaalt."
-
-msgid "Key"
-msgstr "Sleutel"
 
 msgid "Region (empty for a global resource)"
 msgstr "Regio (leeg voor een mondiale hulpbron)"
@@ -10174,9 +10380,6 @@ msgstr "Cirkel toont"
 
 msgid "Initials or emoji"
 msgstr "Initialen of emoji"
-
-msgid "Picture"
-msgstr "Beeld"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -11134,6 +11337,18 @@ msgstr "De uniforme inbox in lichte modus"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Voeg andere mappen toe"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Dit account mag geen mappen op het hoogste niveau hebben."
+
 #~ msgid "This list"
 #~ msgstr "Deze lijst"
 
@@ -11177,10 +11392,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Copying the code…"
 #~ msgstr "De verbinding controleren…"
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Platte tekst"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"
@@ -11365,9 +11576,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Bekijk het eerst als pdf"
-
-#~ msgid "Print"
-#~ msgstr "Afdrukken"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Toon of verberg de zijbalk"

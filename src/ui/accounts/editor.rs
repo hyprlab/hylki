@@ -515,6 +515,10 @@ impl AccountsWindow {
             .saved_avatar()
             .and_then(|n| crate::config::avatar_path(&n));
         let emoji = self.saved_emoji();
+        widgets
+            .form
+            .emoji_style
+            .set(emoji.as_deref().map(crate::ui::plain_emoji::is_one_color));
         // The Gravatar this address has, when it was asked for and found
         // (#189) — the same order the sidebar circle and the cards use.
         let gravatar = widgets

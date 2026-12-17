@@ -95,7 +95,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         rx: mpsc::UnboundedReceiver<MailRequest>,
         emit: E,
     ) -> Self {
-        let cache = Cache::open()
+        let cache = Cache::open_for(account_id, &account.email)
             .map_err(|e| tracing::warn!("cache unavailable: {e}"))
             .ok();
         let mut worker = GraphWorker {

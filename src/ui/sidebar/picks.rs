@@ -202,7 +202,7 @@ impl Sidebar {
     }
 
     pub(super) fn on_smart_row_selected(&mut self, index: i32, sender: ComponentSender<Self>) {
-        let Some((id, _)) = self.smart_folders.get(index as usize).cloned() else {
+        let Some(id) = self.smart_folders.get(index as usize).map(|f| f.id.clone()) else {
             return;
         };
         let key = Sel::Smart(id.clone());

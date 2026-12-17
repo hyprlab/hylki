@@ -237,7 +237,11 @@ impl AppModel {
             smart_folders: self
                 .smart_folders
                 .iter()
-                .map(|f| (f.id.clone(), f.name.clone()))
+                .map(|f| crate::ui::sidebar::SmartRow {
+                    id: f.id.clone(),
+                    name: f.name.clone(),
+                    mark: crate::ui::folder_mark::Mark::of(f),
+                })
                 .collect(),
         });
 

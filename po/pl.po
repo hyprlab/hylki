@@ -2360,6 +2360,9 @@ msgid ""
 "Hylki to connect again."
 msgstr ""
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Menu główne"
 
@@ -3279,6 +3282,7 @@ msgstr "Usuń warunek"
 msgid "Addresses, separated by commas"
 msgstr ""
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Katalog"
 
@@ -4362,6 +4366,7 @@ msgstr "Otwórz w osobnym oknie"
 msgid "Title"
 msgstr ""
 
+#. Time.
 #, fuzzy
 msgid "Calendar"
 msgstr "Dodaj do kalendarza"
@@ -6907,6 +6912,10 @@ msgstr[1] "Utwórz wiadomość z odnośnikami do pobrania"
 msgstr[2] "Utwórz wiadomość z odnośnikami do pobrania"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Kolor"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Nowa wiadomość"
@@ -6926,6 +6935,22 @@ msgstr "Brak wyników"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+#, fuzzy
+msgid "Icon"
+msgstr "Pasek ikon"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Uwzględnianie innych katalogów"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Symboliczna"
 
 msgid "Search folders"
 msgstr "Wyszukaj katalogi"
@@ -9761,13 +9786,191 @@ msgstr "Modyfikuj filtr…"
 msgid "Delete Smart Folder…"
 msgstr "Usuń katalog…"
 
-msgid ""
-"Uses a translation service under your own key. A message’s text is sent only "
-"when you translate it."
+#, fuzzy
+msgid "Downloads"
+msgstr "Pobierz…"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Projekt"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Zwykły tekst"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Importuj klucz"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Rozmowy"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "{n} odbiorca"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "Podpis"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Dokumenty"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "Zaktualizowane zaproszenie"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Powiadomienia"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Drukuj"
+
+#, fuzzy
+msgid "Code"
+msgstr "Adres e-mail"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Jasny"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Napisz nową wiadomość"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Obraz"
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Dźwięk"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
 msgstr ""
 
 msgid "Key"
 msgstr "Klucz"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Wyszukaj nadawców"
+
+msgid "Check mark"
+msgstr ""
+
+#, fuzzy
+msgid "Information"
+msgstr "Zaproszenie"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Zaktualizowane zaproszenie"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Symboliczna"
+
+msgid ""
+"Uses a translation service under your own key. A message’s text is sent only "
+"when you translate it."
+msgstr ""
 
 msgid "Region (empty for a global resource)"
 msgstr ""
@@ -10639,9 +10842,6 @@ msgstr "Zawartość kółka"
 
 msgid "Initials or emoji"
 msgstr "Inicjały lub emoji"
-
-msgid "Picture"
-msgstr "Obraz"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -11633,6 +11833,18 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Uwzględnianie innych katalogów"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Proponuj to konto w oknie tworzenia wiadomości"
+
 #~ msgid "This list"
 #~ msgstr "Ta lista"
 
@@ -11668,10 +11880,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Copying the code…"
 #~ msgstr "Sprawdzanie połączenia…"
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Zwykły tekst"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"
@@ -11834,9 +12042,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Najpierw wyświetl podgląd w formacie PDF"
-
-#~ msgid "Print"
-#~ msgstr "Drukuj"
 
 #, fuzzy
 #~ msgid "Show or Hide the Sidebar"

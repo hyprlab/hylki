@@ -44,7 +44,10 @@ impl AccountsWindow {
             row.set_subtitle(&gtk::glib::markup_escape_text(&format!(
                 "{account} · {folder}"
             )));
-            row.add_prefix(&gtk::Image::from_icon_name("folder-saved-search-symbolic"));
+            row.add_prefix(&crate::ui::folder_mark::widget(
+                &crate::ui::folder_mark::Mark::of(f),
+                "folder-saved-search-symbolic",
+            ));
             let rm = gtk::Button::from_icon_name("user-trash-symbolic");
             rm.add_css_class("flat");
             rm.set_valign(gtk::Align::Center);
@@ -134,6 +137,13 @@ impl AccountsWindow {
         let name_row = adw::EntryRow::new();
         name_row.set_title(&i18n("Name"));
         where_group.add(&name_row);
+        let mark = crate::ui::folder_mark::editor_rows(
+            &where_group,
+            edit.as_ref()
+                .map(|(_, f)| crate::ui::folder_mark::Mark::of(f))
+                .unwrap_or_default(),
+            "folder-saved-search-symbolic",
+        );
         let account_row = adw::ComboRow::new();
         account_row.set_title(&i18n("Account"));
         {
@@ -378,6 +388,9 @@ impl AccountsWindow {
                 let folder = SmartFolder {
                     id: id.clone(),
                     name,
+                    emoji: mark.borrow().emoji.clone(),
+                    emoji_plain: false,
+                    icon: mark.borrow().icon.clone(),
                     account_email,
                     folder,
                     any: combine_row.selected() == 1,

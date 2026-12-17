@@ -98,6 +98,9 @@ pub(crate) enum AccountsInput {
     /// Open GNOME Settings → Online Accounts (the Google path).
     OpenOnlineAccounts,
     SetEmoji(String),
+    /// The emoji chooser's Color / One Color changed (#821): the emoji
+    /// already chosen takes the new look.
+    SetEmojiStyle(bool),
     /// Choose an avatar picture from disk (#162).
     PickAvatar,
     /// A picture was imported under this file name.

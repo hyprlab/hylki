@@ -16,6 +16,19 @@ pub(crate) struct SmartFolder {
     /// A name of its own for the sidebar to find it by, kept when renamed.
     pub(crate) id: String,
     pub(crate) name: String,
+    /// An emoji shown in place of the folder icon (#821), so the folder
+    /// can be told apart where the sidebar shows icons alone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) emoji: Option<String>,
+    /// One color as a setting of its own, read but no longer written: a
+    /// development build of 2026-12-17 wrote it before one color came to
+    /// travel with the emoji itself (U+FE0E).
+    #[serde(default, skip_serializing)]
+    pub(crate) emoji_plain: bool,
+    /// A symbolic icon in place of the folder icon, one of those the
+    /// symbol chooser offers; the emoji wins when both are set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) icon: Option<String>,
     /// The account it looks in; empty for every account in the unified
     /// section.
     #[serde(default, skip_serializing_if = "String::is_empty")]

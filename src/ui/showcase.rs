@@ -42,4 +42,24 @@ pub(crate) fn showcase_capture(win: &gtk::Widget, path: &str) {
         Ok(()) => tracing::info!("showcase: saved {path}"),
         Err(e) => tracing::error!("showcase: could not save {path}: {e}"),
     }
+    // An open popover is a surface of its own, not in the window's
+    // picture: each one goes beside it, as <path>-pop<n>.png.
+    let mut popovers = Vec::new();
+    open_popovers(win, &mut popovers);
+    for (i, popover) in popovers.iter().enumerate() {
+        let pop_path = format!("{}-pop{i}.png", path.trim_end_matches(".png"));
+        showcase_capture(popover.upcast_ref(), &pop_path);
+    }
+}
+
+fn open_popovers(widget: &gtk::Widget, out: &mut Vec<gtk::Popover>) {
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        match c.downcast_ref::<gtk::Popover>() {
+            Some(p) if p.is_mapped() => out.push(p.clone()),
+            Some(_) => {}
+            None => open_popovers(&c, out),
+        }
+        child = c.next_sibling();
+    }
 }

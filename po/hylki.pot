@@ -1968,6 +1968,9 @@ msgid ""
 "Hylki to connect again."
 msgstr ""
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr ""
 
@@ -2777,6 +2780,7 @@ msgstr ""
 msgid "Addresses, separated by commas"
 msgstr ""
 
+#. Mail and folders.
 msgid "Folder"
 msgstr ""
 
@@ -3733,6 +3737,7 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
+#. Time.
 msgid "Calendar"
 msgstr ""
 
@@ -5870,6 +5875,9 @@ msgid_plural "Start a message with download links"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "One Color"
+msgstr ""
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] ""
@@ -5885,6 +5893,18 @@ msgid "No Results"
 msgstr ""
 
 msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
+msgid "Emoji…"
+msgstr ""
+
+msgid "Symbol…"
 msgstr ""
 
 msgid "Search folders"
@@ -8376,12 +8396,171 @@ msgstr ""
 msgid "Delete Smart Folder…"
 msgstr ""
 
-msgid ""
-"Uses a translation service under your own key. A message’s text is sent only "
-"when you translate it."
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
 msgstr ""
 
 msgid "Key"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Check mark"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid ""
+"Uses a translation service under your own key. A message’s text is sent only "
+"when you translate it."
 msgstr ""
 
 msgid "Region (empty for a global resource)"
@@ -9128,9 +9307,6 @@ msgid "Circle shows"
 msgstr ""
 
 msgid "Initials or emoji"
-msgstr ""
-
-msgid "Picture"
 msgstr ""
 
 msgid "Emoji"

@@ -303,7 +303,7 @@ impl Sidebar {
             Sel::UnifiedTags => self.select_row_header(UnifiedRow::Tags),
             Sel::Smart(id) => {
                 if let Some(w) = self.kind_widgets.get(&UnifiedRow::Smart) {
-                    if let Some(idx) = self.smart_folders.iter().position(|(i, _)| *i == id) {
+                    if let Some(idx) = self.smart_folders.iter().position(|f| f.id == id) {
                         w.list.select_row(w.list.row_at_index(idx as i32).as_ref());
                     }
                 }

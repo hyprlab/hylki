@@ -2185,6 +2185,9 @@ msgstr ""
 "{account} hesabıyla bağlantı, dahili bir hata nedeniyle sürekli kesiliyor. "
 "Yeniden bağlanmak için Hylki'yi yeniden başlatın."
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "Ana Menü"
 
@@ -3068,6 +3071,7 @@ msgstr "İşlemi kaldır"
 msgid "Addresses, separated by commas"
 msgstr "Virgülle ayrılmış adresler"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "Klasör"
 
@@ -4127,6 +4131,7 @@ msgstr "Takvimde Aç"
 msgid "Title"
 msgstr "Başlık"
 
+#. Time.
 msgid "Calendar"
 msgstr "Takvim"
 
@@ -6588,6 +6593,10 @@ msgstr[0] "Bir indirme bağlantısı içeren yeni bir ileti oluştur"
 msgstr[1] "İndirme bağlantıları içeren yeni bir ileti oluştur"
 
 #, fuzzy
+msgid "One Color"
+msgstr "Renk"
+
+#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Yeni bir ileti"
@@ -6606,6 +6615,22 @@ msgstr "Sonuç Yok"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+#, fuzzy
+msgid "Icon"
+msgstr "Simge şeridi"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "Diğer klasörleri dahil et"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "Emoji"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "Sembolik"
 
 msgid "Search folders"
 msgstr "Klasörlerde ara"
@@ -9291,15 +9316,196 @@ msgstr "Akıllı Klasörü Düzenle…"
 msgid "Delete Smart Folder…"
 msgstr "Akıllı Klasörü Sil…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "İndir"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "Proje"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "Düz metin"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "Önem"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "Konuşmalar"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "Kişisel"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "İmza"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "Belgeler"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "hedef"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "Bildirimler"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "Yazdır"
+
+#, fuzzy
+msgid "Code"
+msgstr "Adresi Kopyala"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "Açık"
+
+#, fuzzy
+msgid "Computer"
+msgstr "Yeni İleti Oluştur"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "Resim"
+
+#, fuzzy
+msgid "Music note"
+msgstr "eşit değildir"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "Ses"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "Alanlar"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "Anahtar"
+
+#, fuzzy
+msgid "Verified"
+msgstr "Doğrulanmış Gönderen"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "Denetleyici"
+
+#, fuzzy
+msgid "Information"
+msgstr "Davet"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "Öneri yok"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "Sembolik"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "Kendi anahtarınızla bir çeviri hizmeti kullanır. İleti metni yalnızca siz "
 "çevirdiğinizde gönderilir."
-
-msgid "Key"
-msgstr "Anahtar"
 
 msgid "Region (empty for a global resource)"
 msgstr "Bölge (küresel kaynak için boş bırakın)"
@@ -10143,9 +10349,6 @@ msgstr "Çemberde gösterilen"
 
 msgid "Initials or emoji"
 msgstr "Baş harfler veya emoji"
-
-msgid "Picture"
-msgstr "Resim"
 
 msgid "Emoji"
 msgstr "Emoji"
@@ -11090,6 +11293,18 @@ msgstr "Açık kipte birleşik gelen kutusu"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "Emoji"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "Diğer klasörleri dahil et"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "Bu hesapta en üst düzeyde klasör oluşturulamaz."
+
 #~ msgid "This list"
 #~ msgstr "Bu Liste"
 
@@ -11135,10 +11350,6 @@ msgstr "Hyprlab"
 #, fuzzy
 #~ msgid "Copying the code…"
 #~ msgstr "Bağlantı denetleniyor…"
-
-#, fuzzy
-#~ msgid "Prefer plain text"
-#~ msgstr "Düz metin"
 
 #, fuzzy
 #~ msgid "Copy every message to a folder"
@@ -11320,9 +11531,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Önce PDF olarak önizle"
-
-#~ msgid "Print"
-#~ msgstr "Yazdır"
 
 #~ msgid "Show or Hide the Sidebar"
 #~ msgstr "Kenar Çubuğunu Göster veya Gizle"

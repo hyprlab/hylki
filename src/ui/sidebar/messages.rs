@@ -54,8 +54,8 @@ pub(crate) enum SidebarInput {
         tags_placement: crate::config::SectionPlacement,
         favorites_placement: crate::config::SectionPlacement,
         contacts_placement: crate::config::SectionPlacement,
-        /// The smart folders (#417) as (id, name).
-        smart_folders: Vec<(String, String)>,
+        /// The smart folders (#417).
+        smart_folders: Vec<super::SmartRow>,
     },
     /// A tag row in a Tags section was chosen.
     TagRowSelected {

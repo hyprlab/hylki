@@ -158,11 +158,15 @@ mod imp {
                 _ => 0.5,
             };
             let px = size * share;
-            let layout = FONT_SOURCE.with(|l| l.create_pango_layout(Some(initials.as_str())));
-            let mut desc = layout.context().font_description().unwrap_or_default();
-            desc.set_weight(pango::Weight::Bold);
-            desc.set_absolute_size(px * f64::from(pango::SCALE));
-            layout.set_font_description(Some(&desc));
+            // A one-color emoji (#821) from the outline font, in `fg`.
+            let layout = crate::ui::plain_emoji::layout_for(&initials, px).unwrap_or_else(|| {
+                let layout = FONT_SOURCE.with(|l| l.create_pango_layout(Some(initials.as_str())));
+                let mut desc = layout.context().font_description().unwrap_or_default();
+                desc.set_weight(pango::Weight::Bold);
+                desc.set_absolute_size(px * f64::from(pango::SCALE));
+                layout.set_font_description(Some(&desc));
+                layout
+            });
 
             // Centre the ink, not the logical box.
             let scale = f64::from(pango::SCALE);
@@ -229,6 +233,11 @@ impl InitialsPaintable {
 /// flag would climb into the row and stretch it.
 pub(super) fn glyph_picture(text: &str, bg_hex: &str, scale: f64, size: i32) -> gtk::Picture {
     let fg = gdk::RGBA::parse(crate::color::readable_text(bg_hex)).unwrap_or(gdk::RGBA::WHITE);
+    sized_glyph(text, fg, scale, size)
+}
+
+/// `text` ink-centred in `fg`, exactly `size` square.
+fn sized_glyph(text: &str, fg: gdk::RGBA, scale: f64, size: i32) -> gtk::Picture {
     let picture = gtk::Picture::for_paintable(&InitialsPaintable::glyph(text, fg, scale));
     picture.set_content_fit(gtk::ContentFit::Fill);
     picture.set_can_shrink(true);
@@ -236,6 +245,18 @@ pub(super) fn glyph_picture(text: &str, bg_hex: &str, scale: f64, size: i32) -> 
     picture.set_halign(gtk::Align::Center);
     picture.set_valign(gtk::Align::Center);
     picture
+}
+
+/// An emoji standing in for an icon (#821), ink-centred in a `size` px
+/// square as the icon would be. Color emoji ignore the ink color; it is
+/// the theme's text color for a font that draws them in outline.
+pub(crate) fn emoji_picture(emoji: &str, size: i32) -> gtk::Picture {
+    let ink = if adw::StyleManager::default().is_dark() {
+        gdk::RGBA::WHITE
+    } else {
+        gdk::RGBA::BLACK
+    };
+    sized_glyph(emoji, ink, 0.9, size)
 }
 
 /// The On This Computer account's glyph (#552) in place of initials: the

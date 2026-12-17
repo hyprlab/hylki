@@ -2043,6 +2043,9 @@ msgstr ""
 "内部エラーで {account} との接続が繰り返し中断しています。再接続するにはHylki"
 "を再起動してください。"
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
 msgid "Main Menu"
 msgstr "メインメニュー"
 
@@ -2233,17 +2236,17 @@ msgid ""
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
 "FlatPark が再パッケージしたこの Hylki では、~/.gnupg が読み取り専用です。"
-"GnuPG がエージェントを起動できないため、秘密鍵を使えません。書き込みを許可する"
-"には、端末で次のコマンドを実行し、Hylki を再起動してください。"
+"GnuPG がエージェントを起動できないため、秘密鍵を使えません。書き込みを許可す"
+"るには、端末で次のコマンドを実行し、Hylki を再起動してください。"
 
 msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
 "and your secret keys cannot be used. To allow it, run this in a terminal and "
 "restart Hylki:"
 msgstr ""
-"Hylki のサンドボックスでは ~/.gnupg が読み取り専用です。GnuPG がエージェントを"
-"起動できないため、秘密鍵を使えません。書き込みを許可するには、端末で次のコマン"
-"ドを実行し、Hylki を再起動してください。"
+"Hylki のサンドボックスでは ~/.gnupg が読み取り専用です。GnuPG がエージェント"
+"を起動できないため、秘密鍵を使えません。書き込みを許可するには、端末で次のコ"
+"マンドを実行し、Hylki を再起動してください。"
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2258,9 +2261,9 @@ msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
-"Hylki のサンドボックスでは ~/.gnupg が読み取り専用のため、GnuPG が鍵を保存でき"
-"ません。書き込みを許可するには、端末で次のコマンドを実行し、Hylki を再起動して"
-"ください。"
+"Hylki のサンドボックスでは ~/.gnupg が読み取り専用のため、GnuPG が鍵を保存で"
+"きません。書き込みを許可するには、端末で次のコマンドを実行し、Hylki を再起動"
+"してください。"
 
 msgid "certifies"
 msgstr "証明"
@@ -2294,8 +2297,8 @@ msgstr "自分の鍵で復号しました。"
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
-"パスフレーズの入力をキャンセルしました。復号するには、メッセージをもう一度開い"
-"てください。"
+"パスフレーズの入力をキャンセルしました。復号するには、メッセージをもう一度開"
+"いてください。"
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "鍵 {id} 宛てに暗号化されています。この鍵はキーリングにありません。"
@@ -2909,6 +2912,7 @@ msgstr "操作を削除"
 msgid "Addresses, separated by commas"
 msgstr "アドレス（半角カンマ区切り）"
 
+#. Mail and folders.
 msgid "Folder"
 msgstr "フォルダー"
 
@@ -3949,6 +3953,7 @@ msgstr "カレンダーで開く"
 msgid "Title"
 msgstr "タイトル"
 
+#. Time.
 msgid "Calendar"
 msgstr "カレンダー"
 
@@ -4344,8 +4349,8 @@ msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
 msgstr ""
-"Evolution Data Server がこの項目の削除を許可していません。「設定」でオフにする"
-"と非表示にできます。"
+"Evolution Data Server がこの項目の削除を許可していません。「設定」でオフにす"
+"ると非表示にできます。"
 
 msgid "Open Settings"
 msgstr "設定を開く"
@@ -6186,6 +6191,10 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "ダウンロードリンクを含むメッセージを作成"
 
+#, fuzzy
+msgid "One Color"
+msgstr "色"
+
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n}件のメッセージ"
@@ -6201,6 +6210,22 @@ msgstr "該当なし"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}、{subject}、{date}"
+
+#, fuzzy
+msgid "Icon"
+msgstr "アイコンバー"
+
+#, fuzzy
+msgid "In place of the folder icon."
+msgstr "その他のフォルダーを含める"
+
+#, fuzzy
+msgid "Emoji…"
+msgstr "絵文字"
+
+#, fuzzy
+msgid "Symbol…"
+msgstr "シンボリック"
 
 msgid "Search folders"
 msgstr "フォルダーを検索"
@@ -7678,16 +7703,16 @@ msgid ""
 "Click an action to give it another key. The arrow keys, the number keys for "
 "tags and the keys held with Ctrl are not editable."
 msgstr ""
-"操作をクリックすると、別のキーを割り当てられます。矢印キー、タグ用の数字キー、"
-"Ctrl キーと組み合わせて使うキーは変更できません。"
+"操作をクリックすると、別のキーを割り当てられます。矢印キー、タグ用の数字"
+"キー、Ctrl キーと組み合わせて使うキーは変更できません。"
 
 msgid "Restore Default"
 msgstr "既定値に戻す"
 
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
-"「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除で"
-"きます。"
+"「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除"
+"できます。"
 
 msgid "Set Shortcut"
 msgstr "ショートカットを設定"
@@ -7700,8 +7725,8 @@ msgstr "置き換える"
 
 msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
 msgstr ""
-"Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単独で"
-"押してください。"
+"Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単独"
+"で押してください。"
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8785,15 +8810,196 @@ msgstr "スマートフォルダーを編集…"
 msgid "Delete Smart Folder…"
 msgstr "スマートフォルダーを削除…"
 
+#, fuzzy
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#, fuzzy
+msgid "Projects"
+msgstr "プロジェクト"
+
+msgid "Envelope"
+msgstr ""
+
+#, fuzzy
+msgid "Paper plane"
+msgstr "プレーンテキストとして貼り付ける"
+
+msgid "Paperclip"
+msgstr ""
+
+#, fuzzy
+msgid "Important"
+msgstr "重要度"
+
+msgid "Bookmark"
+msgstr ""
+
+#, fuzzy
+msgid "Conversation"
+msgstr "スレッド"
+
+#. People and places.
+#, fuzzy
+msgid "Person"
+msgstr "個人用"
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+#, fuzzy
+msgid "Nature"
+msgstr "署名"
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+#, fuzzy
+msgid "Document"
+msgstr "文書"
+
+msgid "Spreadsheet"
+msgstr ""
+
+#, fuzzy
+msgid "Presentation"
+msgstr "移動先"
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+#, fuzzy
+msgid "Certificate"
+msgstr "証明"
+
+msgid "Package"
+msgstr ""
+
+#, fuzzy
+msgid "Printer"
+msgstr "印刷…"
+
+#, fuzzy
+msgid "Code"
+msgstr "コードをコピー"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+#, fuzzy
+msgid "Light bulb"
+msgstr "ライト"
+
+#, fuzzy
+msgid "Computer"
+msgstr "メッセージ作成"
+
+msgid "Camera"
+msgstr ""
+
+msgid "Picture"
+msgstr "画像"
+
+#, fuzzy
+msgid "Music note"
+msgstr "次と一致しない"
+
+msgid "Cloud"
+msgstr ""
+
+#, fuzzy
+msgid "Sun"
+msgstr "サウンド"
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+#, fuzzy
+msgid "Shield"
+msgstr "フィールド"
+
+msgid "Lock"
+msgstr ""
+
+msgid "Key"
+msgstr "キー"
+
+#, fuzzy
+msgid "Verified"
+msgstr "証明"
+
+#, fuzzy
+msgid "Check mark"
+msgstr "校正ツール"
+
+#, fuzzy
+msgid "Information"
+msgstr "招待"
+
+msgid "Warning"
+msgstr ""
+
+#, fuzzy
+msgid "Question"
+msgstr "候補なし"
+
+#, fuzzy
+msgid "Symbols"
+msgstr "シンボリック"
+
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
 "when you translate it."
 msgstr ""
 "自分のキーで翻訳サービスを利用します。メッセージの本文は、翻訳を実行したとき"
 "だけ送信されます。"
-
-msgid "Key"
-msgstr "キー"
 
 msgid "Region (empty for a global resource)"
 msgstr "リージョン（グローバルリソースの場合は空欄）"
@@ -9604,9 +9810,6 @@ msgstr "丸いアイコンに表示するもの"
 
 msgid "Initials or emoji"
 msgstr "イニシャルまたは絵文字"
-
-msgid "Picture"
-msgstr "画像"
 
 msgid "Emoji"
 msgstr "絵文字"
@@ -10511,6 +10714,18 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Plain Emoji"
+#~ msgstr "絵文字"
+
+#, fuzzy
+#~ msgid "In one color, like the other icons."
+#~ msgstr "その他のフォルダーを含める"
+
+#, fuzzy
+#~ msgid "This emoji has no plain version."
+#~ msgstr "このアカウントにはテンプレートフォルダーがありません。"
 
 #~ msgid "This list"
 #~ msgstr "この一覧を表示"

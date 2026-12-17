@@ -1,343 +1,25 @@
-//! The mail workers: one per account, and their events turned into AppMsg.
+//! The mail workers: one per account.
 
 use adw::prelude::*;
 use relm4::prelude::*;
 use tokio::sync::mpsc::UnboundedSender;
 
 use crate::config::{AccountConfig, Protocol};
+use crate::i18n::i18n;
 use crate::models::FolderKind;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::notifications::NotifyInput;
 use crate::ui::sidebar::SidebarInput;
-use crate::worker::{self, MailRequest, WorkerEvent};
+use crate::worker::{self, MailRequest};
 
 use super::demo::demo_mode;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::sidebar::set_sidebar_header_compact;
 use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
+use super::worker_events::map_event;
 use super::AppModelWidgets;
-
-fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
-    match event {
-        WorkerEvent::AttachmentsScanned {
-            folder_path,
-            added,
-            remaining,
-        } => AppMsg::AttachmentsScanned {
-            account_id,
-            folder_path,
-            added,
-            remaining,
-        },
-        WorkerEvent::BulkComplete => AppMsg::BulkComplete,
-        WorkerEvent::BulkSettled { path, uids, ok } => AppMsg::BulkSettled {
-            account_id,
-            path,
-            uids,
-            ok,
-        },
-        WorkerEvent::Related {
-            message_id,
-            messages,
-        } => AppMsg::Related {
-            account_id,
-            message_id,
-            messages,
-        },
-        WorkerEvent::ThreadSummaries { summaries } => AppMsg::ThreadSummaries {
-            account_id,
-            summaries,
-        },
-        WorkerEvent::Account(a) => AppMsg::SetAccount(a),
-        WorkerEvent::Identities(identities) => AppMsg::ServerIdentities {
-            account_id,
-            identities,
-        },
-        WorkerEvent::Folders(folders) => AppMsg::SetFolders {
-            account_id,
-            folders,
-        },
-        WorkerEvent::Hierarchy(hierarchy) => AppMsg::SetHierarchy {
-            account_id,
-            hierarchy,
-        },
-        WorkerEvent::FolderMadeAt { asked, made } => AppMsg::FolderMadeAt {
-            account_id,
-            asked,
-            made,
-        },
-        WorkerEvent::Messages {
-            folder_id,
-            messages,
-        } => AppMsg::Messages {
-            account_id,
-            folder_id,
-            messages,
-        },
-        WorkerEvent::TextFound { gen, hits, done } => AppMsg::TextFound {
-            account_id,
-            gen,
-            hits,
-            done,
-        },
-        WorkerEvent::BodyHits { folder_id, hits } => AppMsg::BodyHits {
-            account_id,
-            folder_id,
-            hits,
-        },
-        WorkerEvent::MessagesAppend {
-            folder_id,
-            messages,
-        } => AppMsg::MessagesAppend {
-            account_id,
-            folder_id,
-            messages,
-        },
-        WorkerEvent::Located { message_id, hit } => AppMsg::MidLocated {
-            account_id,
-            message_id,
-            hit,
-        },
-        WorkerEvent::KeywordsFound(findings) => AppMsg::KeywordsFound {
-            account_id,
-            findings,
-        },
-        WorkerEvent::Quota(quota) => AppMsg::QuotaFound { account_id, quota },
-        WorkerEvent::FolderCounted { path, count } => AppMsg::FolderCounted {
-            account_id,
-            path,
-            count,
-        },
-        WorkerEvent::KeywordsSynced { paths } => AppMsg::KeywordsSynced { account_id, paths },
-        WorkerEvent::FlagsSynced { paths } => AppMsg::FlagsSynced { account_id, paths },
-        WorkerEvent::Restored {
-            folder_id,
-            message_ids,
-        } => AppMsg::UndoRestored {
-            account_id,
-            folder_id,
-            message_ids,
-        },
-        WorkerEvent::Unsnoozed { message_ids, done } => AppMsg::Unsnoozed {
-            account_id,
-            message_ids,
-            done,
-        },
-        WorkerEvent::BackfillDone { folder_id } => AppMsg::BackfillDone {
-            account_id,
-            folder_id,
-        },
-        WorkerEvent::FolderSynced { folder_id } => AppMsg::FolderSynced {
-            account_id,
-            folder_id,
-        },
-        WorkerEvent::FolderUnread {
-            folder_id,
-            unread,
-            total,
-        } => AppMsg::FolderUnread {
-            account_id,
-            folder_id,
-            unread,
-            total,
-        },
-        WorkerEvent::SnoozedCount { path, count } => AppMsg::SnoozedCount {
-            account_id,
-            path,
-            count,
-        },
-        WorkerEvent::FolderUnreadByPath {
-            path,
-            unread,
-            total,
-        } => AppMsg::FolderUnreadByPath {
-            account_id,
-            path,
-            unread,
-            total,
-        },
-        WorkerEvent::SeenSettled { path, uid } => AppMsg::SeenSettled {
-            account_id,
-            path,
-            uid,
-        },
-        WorkerEvent::FlagsSettled {
-            path,
-            uids,
-            flag,
-            ok,
-        } => AppMsg::FlagsSettled {
-            account_id,
-            path,
-            uids,
-            flag,
-            ok,
-        },
-        WorkerEvent::Answered {
-            path,
-            uid,
-            forwarded,
-        } => AppMsg::Answered {
-            account_id,
-            path,
-            uid,
-            forwarded,
-        },
-        WorkerEvent::TagsSettled {
-            path,
-            uids,
-            keyword,
-            ok,
-        } => AppMsg::TagsSettled {
-            account_id,
-            path,
-            uids,
-            keyword,
-            ok,
-        },
-        WorkerEvent::TagSettled { path, uid, keyword } => AppMsg::TagSettled {
-            account_id,
-            path,
-            uid,
-            keyword,
-        },
-        WorkerEvent::MovesSettled { path, uids } => AppMsg::MovesSettled {
-            account_id,
-            path,
-            uids,
-        },
-        WorkerEvent::RawExported { token, raw } => AppMsg::RawExported { token, raw },
-        WorkerEvent::RawImported { token, result } => AppMsg::RawImported { token, result },
-        WorkerEvent::AttachmentDeleted {
-            message_id,
-            path,
-            uid,
-            new_uid,
-            name,
-            size,
-        } => AppMsg::AttachmentDeleted {
-            account_id,
-            message_id,
-            path,
-            uid,
-            new_uid,
-            name,
-            size,
-        },
-        WorkerEvent::AttachmentNotDeleted {
-            message_id,
-            name,
-            size,
-        } => AppMsg::AttachmentNotDeleted {
-            account_id,
-            message_id,
-            name,
-            size,
-        },
-        WorkerEvent::Gone {
-            message_id,
-            path,
-            uid,
-        } => AppMsg::MessageGone {
-            account_id,
-            message_id,
-            path,
-            uid,
-        },
-        WorkerEvent::RefsRepaired { folder_id } => AppMsg::RefsRepaired {
-            account_id,
-            folder_id,
-        },
-        WorkerEvent::Body {
-            message_id,
-            path,
-            body,
-        } => {
-            let body = crate::desktop::legacy::current_markup(body);
-            AppMsg::Body {
-                account_id,
-                message_id,
-                path,
-                body,
-            }
-        }
-        WorkerEvent::SenderChecked {
-            path,
-            message_id,
-            check,
-        } => AppMsg::SenderChecked {
-            account_id,
-            path,
-            message_id,
-            check: Box::new(check),
-        },
-        WorkerEvent::Source { message_id, text } => AppMsg::Source {
-            account_id,
-            message_id,
-            text,
-        },
-        WorkerEvent::Attachments {
-            path,
-            message_id,
-            items,
-        } => AppMsg::Attachments {
-            account_id,
-            path,
-            message_id,
-            items,
-        },
-        WorkerEvent::AttachmentsPending { path, message_id } => AppMsg::AttachmentsPending {
-            account_id,
-            path,
-            message_id,
-        },
-        WorkerEvent::NoAttachments { path, message_id } => AppMsg::NoAttachments {
-            account_id,
-            path,
-            message_id,
-        },
-        WorkerEvent::HasAttachments { path, message_id } => AppMsg::HasAttachments {
-            account_id,
-            path,
-            message_id,
-        },
-        WorkerEvent::Sent => AppMsg::Sent { account_id },
-        WorkerEvent::SendDone { ticket, sent } => AppMsg::SendDone { ticket, sent },
-        WorkerEvent::Stopped => AppMsg::WorkerStopped { account_id },
-        WorkerEvent::Unsent(message) => AppMsg::Unsent {
-            account_id,
-            message,
-        },
-        WorkerEvent::Outbox { items } => AppMsg::OutboxItems { account_id, items },
-        WorkerEvent::Notice(text) => AppMsg::Notice(text),
-        WorkerEvent::DraftSaved {
-            autosave,
-            message_id,
-            template,
-        } => AppMsg::DraftSaved {
-            account_id,
-            autosave,
-            message_id,
-            template,
-        },
-        WorkerEvent::Status(text) => AppMsg::Status { account_id, text },
-        WorkerEvent::CopyProgress { left } => AppMsg::CopyProgress { left },
-        WorkerEvent::SentFiledHere => AppMsg::SentFiledHere,
-        WorkerEvent::Keyring(read) => AppMsg::KeyringRead { account_id, read },
-        WorkerEvent::Error {
-            text,
-            connectivity,
-            stays,
-        } => AppMsg::Error {
-            account_id,
-            text,
-            connectivity,
-            stays,
-        },
-    }
-}
 
 /// A Refresh button's two faces: the icon, and the spinner shown while
 /// any account is busy.
@@ -479,8 +161,11 @@ impl AppModel {
 
     /// Before anything reads the cache on disk: an account removed since the
     /// last start has moved the ones after it up a place, and their cached
-    /// mail has to move with them (see `Cache::claim_accounts`).
-    fn claim_cached_accounts(&self) {
+    /// mail has to move with them (see `Cache::claim_accounts`). Unmatched,
+    /// an account would read the mail of the one that held its place, so
+    /// the cache stays shut, the app's connection included, until a later
+    /// claim succeeds.
+    fn claim_cached_accounts(&mut self) {
         if self.config.is_empty() {
             return;
         }
@@ -490,9 +175,21 @@ impl AppModel {
             .enumerate()
             .map(|(i, a)| (i as u32 + 1, a.email.clone()))
             .collect();
-        if let Err(e) = crate::cache::Cache::open().and_then(|cache| cache.claim_accounts(&owners))
-        {
-            tracing::warn!("cache: could not match the cached mail to the accounts: {e}");
+        let Some(cache) = self.cache.take().or_else(|| {
+            crate::cache::Cache::open_to_claim()
+                .map_err(|e| tracing::warn!("cache unavailable to match to the accounts: {e}"))
+                .ok()
+        }) else {
+            return;
+        };
+        match cache.claim_for(&owners) {
+            Ok(()) => self.cache = Some(cache),
+            Err(e) => {
+                tracing::error!("cache: could not match the cached mail to the accounts: {e}");
+                self.notice_error(i18n(
+                    "Cached mail is not shown: it could not be matched to the accounts",
+                ));
+            }
         }
     }
 
@@ -593,6 +290,8 @@ impl AppModel {
     /// account is configured).
     fn spawn_workers(&mut self, sender: &ComponentSender<Self>) {
         self.workers.clear();
+        // What the workers dropped here have yet to say goes unheard.
+        self.worker_generation += 1;
         // Account ids can shift with the accounts changed: what is left of a
         // sweeping change is not sent on to whoever holds its id now.
         self.drop_sweeps();
@@ -607,8 +306,8 @@ impl AppModel {
         if self.config.is_empty() {
             if demo_mode() {
                 for account_id in [1, 2, 3] {
-                    self.workers
-                        .insert(account_id, Self::spawn_worker(account_id, None, sender));
+                    let worker = self.spawn_worker(account_id, None, sender);
+                    self.workers.insert(account_id, worker);
                 }
             }
         } else {
@@ -617,7 +316,7 @@ impl AppModel {
                 let Some(account) = self.worker_account(account_id) else {
                     continue;
                 };
-                let worker = Self::spawn_worker(account_id, Some(account), sender);
+                let worker = self.spawn_worker(account_id, Some(account), sender);
                 self.workers.insert(account_id, worker);
                 // Anything left queued by a previous run has to show up now, not
                 // only after the next failed send.
@@ -639,13 +338,18 @@ impl AppModel {
     }
 
     pub(super) fn spawn_worker(
+        &self,
         account_id: u32,
         account: Option<AccountConfig>,
         sender: &ComponentSender<Self>,
     ) -> UnboundedSender<MailRequest> {
         let input = sender.input_sender().clone();
+        let generation = self.worker_generation;
         worker::spawn(account_id, account, move |event| {
-            let _ = input.send(map_event(account_id, event));
+            let _ = input.send(AppMsg::FromWorker {
+                generation,
+                msg: Box::new(map_event(account_id, event)),
+            });
         })
     }
 
@@ -955,6 +659,8 @@ pub(super) fn watch_system_events(sender: &ComponentSender<AppModel>) {
 mod tests {
     use super::*;
     use crate::app::children::sidebar_output_msg;
+    use crate::app::worker_events::map_event;
+    use crate::worker::WorkerEvent;
     use crate::app::types::UnifiedView;
     use crate::ui::sidebar::SidebarOutput;
 

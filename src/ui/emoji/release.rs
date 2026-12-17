@@ -9,7 +9,8 @@
 //! cache, and cairo keeps the last few hundred fonts nobody uses any more,
 //! glyphs and all, in case one is asked for again.
 //!
-//! So five minutes after the last chooser closed, every chooser not on
+//! So five minutes after the last chooser closed, or ten seconds after the
+//! user left a page that offered one ([`soon`]), every chooser not on
 //! screen is taken off its owner, Pango's font cache is cleared so nothing
 //! refers to the emoji fonts any more, and enough throwaway fonts pass
 //! through cairo's list of unused ones to push the emoji fonts off it. The
@@ -34,8 +35,30 @@ const PUSH_THROUGH: usize = 300;
 /// it is next opened, so taking it away leaves the button working.
 pub(super) const LAZY: &str = "hylki-emoji-lazy";
 
+/// How long after the user is done with an editor that offered a chooser
+/// ([`soon`]) its memory is let go of: long enough for a page that comes
+/// straight back, not so long that it lingers.
+const DONE_FOR: Duration = Duration::from_secs(10);
+
 thread_local! {
     static TIMER: RefCell<Option<glib::SourceId>> = const { RefCell::new(None) };
+    /// Whether a chooser has been made since memory was last let go of:
+    /// with none, there is nothing to let go of.
+    static MADE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Note that a chooser was made.
+pub(super) fn made() {
+    MADE.with(|m| m.set(true));
+}
+
+/// The user is done with the place that offered a chooser: let go of it
+/// and its glyphs shortly, rather than after the usual wait, if one was
+/// made at all.
+pub(super) fn soon() {
+    if MADE.with(std::cell::Cell::get) {
+        schedule_in(DONE_FOR.min(unused_for()));
+    }
 }
 
 /// Start the timer whenever any chooser closes, in any window, whoever made
@@ -96,11 +119,15 @@ fn unused_for() -> Duration {
 
 /// (Re)start the wait from now.
 pub(super) fn schedule() {
+    schedule_in(unused_for());
+}
+
+fn schedule_in(wait: Duration) {
     TIMER.with(|t| {
         if let Some(id) = t.borrow_mut().take() {
             id.remove();
         }
-        let id = glib::timeout_add_local_once(unused_for(), || {
+        let id = glib::timeout_add_local_once(wait, || {
             TIMER.with(|t| t.borrow_mut().take());
             release();
         });
@@ -129,6 +156,7 @@ fn release() {
             return;
         }
         let taken = choosers.iter().filter(|c| take_away(c)).count();
+        MADE.with(|m| m.set(false));
         let kept = choosers.len() - taken;
         drop(choosers);
         let detached = started.elapsed();

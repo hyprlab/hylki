@@ -732,14 +732,13 @@ impl Sidebar {
     /// Every smart folder (#417).
     fn fill_smart(&mut self, sub: &gtk::ListBox, sender: &ComponentSender<Self>) {
         self.smart_badges.clear();
-        for (id, name) in &self.smart_folders {
-            let icon = gtk::Image::from_icon_name("folder-saved-search-symbolic");
-            pin_icon_size(&icon);
-            let unread = self.smart_unread.get(id).copied().unwrap_or(0);
+        for f in &self.smart_folders {
+            let icon = crate::ui::folder_mark::widget(&f.mark, "folder-saved-search-symbolic");
+            let unread = self.smart_unread.get(&f.id).copied().unwrap_or(0);
             let (row, badge) = build_unified_sub_row(
                 &icon,
-                name,
-                name,
+                &f.name,
+                &f.name,
                 unread,
                 self.collapsed,
                 self.chevrons_left,
@@ -747,7 +746,7 @@ impl Sidebar {
             );
             sub.append(&row);
             self.add_blank_total(&row);
-            self.smart_badges.insert(id.clone(), badge);
+            self.smart_badges.insert(f.id.clone(), badge);
         }
         let ss = sender.input_sender().clone();
         let quiet = self.quiet.clone();
@@ -763,11 +762,7 @@ impl Sidebar {
         click.set_button(gtk::gdk::BUTTON_SECONDARY);
         let cs = sender.clone();
         let sub_w = sub.clone();
-        let ids: Vec<String> = self
-            .smart_folders
-            .iter()
-            .map(|(id, _)| id.clone())
-            .collect();
+        let ids: Vec<String> = self.smart_folders.iter().map(|f| f.id.clone()).collect();
         click.connect_pressed(move |_, _, x, y| {
             if let Some(id) = sub_w
                 .row_at_y(y as i32)

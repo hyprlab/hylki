@@ -31,12 +31,13 @@ use crate::worker::{MailRequest, WorkerEvent};
 pub(super) fn cache_lane(
     account_id: u32,
     protocol: Option<crate::config::Protocol>,
+    owner: Option<String>,
     mut rx: mpsc::UnboundedReceiver<MailRequest>,
     tx: mpsc::UnboundedSender<MailRequest>,
     emit: impl Fn(WorkerEvent) + Clone + Send + 'static,
 ) {
-    let cache = protocol.and_then(|_| {
-        Cache::open()
+    let cache = protocol.zip(owner).and_then(|(_, owner)| {
+        Cache::open_for(account_id, &owner)
             .map_err(|e| tracing::warn!("cache lane unavailable: {e}"))
             .ok()
     });

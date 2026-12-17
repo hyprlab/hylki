@@ -27,6 +27,13 @@ impl AccountsWindow {
         self.refresh_preview(widgets);
     }
 
+    pub(super) fn on_set_emoji_style(&mut self, one: bool, widgets: &AccountsWindowWidgets) {
+        if let Some(emoji) = self.emoji.take() {
+            self.emoji = Some(crate::ui::plain_emoji::styled(&emoji, one));
+        }
+        self.refresh_preview(widgets);
+    }
+
     pub(super) fn on_clear_glyph(&mut self, widgets: &AccountsWindowWidgets) {
         if self.picture_mode {
             self.avatar = None;

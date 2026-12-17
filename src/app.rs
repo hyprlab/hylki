@@ -156,6 +156,7 @@ mod updates;
 mod uri_queue;
 mod view_flags;
 mod window;
+mod worker_events;
 mod worker_stop;
 mod workers;
 
