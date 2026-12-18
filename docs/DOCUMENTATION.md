@@ -1567,6 +1567,9 @@ Keep compose windows above the main window**, switched off, lets the main
 window come in front of it, so other mail can be read while a message is
 being written.
 
+A compose window opens at the size the last one was given, maximized if
+that one was.
+
 A reply opens with a line above the quoted message, "On Oct 25, 2026 at
 14:03, Ada wrote:" in the app's language. **Settings → Composing → Reply
 Header** changes it: `{name}`, `{address}`, `{date}` and `{time}` are

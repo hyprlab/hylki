@@ -1,5 +1,6 @@
 //! The main window's remembered layout: sidebar.toml (account order,
-//! open sections, folder order, favorites) and window.toml (size).
+//! open sections, folder order, favorites) and window.toml (the main and
+//! compose windows' sizes).
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -104,6 +105,17 @@ pub(super) struct WindowFile {
     height: i32,
     #[serde(default)]
     maximized: bool,
+    /// The compose window's own size (#828), from the last one resized.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    compose: Option<WindowSize>,
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, Serialize)]
+struct WindowSize {
+    width: i32,
+    height: i32,
+    #[serde(default)]
+    maximized: bool,
 }
 
 impl Default for WindowFile {
@@ -112,6 +124,7 @@ impl Default for WindowFile {
             width: 1280,
             height: 840,
             maximized: false,
+            compose: None,
         }
     }
 }
@@ -120,12 +133,21 @@ pub(super) fn window_path() -> Option<PathBuf> {
     config_file("window.toml")
 }
 
+fn load_window_file() -> WindowFile {
+    read_toml::<WindowFile>(window_path()).unwrap_or_default()
+}
+
+/// A saved size, or `fallback` where the file holds an absurd or zero one.
+fn sane_size(width: i32, height: i32, fallback: (i32, i32)) -> (i32, i32) {
+    let width = if width >= 360 { width } else { fallback.0 };
+    let height = if height >= 294 { height } else { fallback.1 };
+    (width, height)
+}
+
 /// Returns the saved `(width, height, maximized)`, or sensible defaults.
 pub(crate) fn load_window_state() -> (i32, i32, bool) {
-    let file = read_toml::<WindowFile>(window_path()).unwrap_or_default();
-    // Guard against absurd/zero sizes from a bad file.
-    let width = if file.width >= 360 { file.width } else { 1280 };
-    let height = if file.height >= 294 { file.height } else { 840 };
+    let file = load_window_file();
+    let (width, height) = sane_size(file.width, file.height, (1280, 840));
     (width, height, file.maximized)
 }
 
@@ -134,6 +156,62 @@ pub(crate) fn save_window_state(width: i32, height: i32, maximized: bool) {
         width,
         height,
         maximized,
+        ..load_window_file()
     };
     save_plain_toml(window_path(), &file);
+}
+
+/// The size a compose window opens at, room for its full toolbar before
+/// one has been resized.
+const COMPOSE_SIZE: (i32, i32) = (720, 760);
+
+/// Returns the compose window's saved `(width, height, maximized)`.
+pub(crate) fn load_compose_window_state() -> (i32, i32, bool) {
+    let Some(size) = load_window_file().compose else {
+        return (COMPOSE_SIZE.0, COMPOSE_SIZE.1, false);
+    };
+    let (width, height) = sane_size(size.width, size.height, COMPOSE_SIZE);
+    (width, height, size.maximized)
+}
+
+pub(crate) fn save_compose_window_state(width: i32, height: i32, maximized: bool) {
+    let mut file = load_window_file();
+    file.compose = Some(WindowSize {
+        width,
+        height,
+        maximized,
+    });
+    save_plain_toml(window_path(), &file);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_file_without_the_compose_size_reads_and_writes_as_before() {
+        let text = "width = 1695\nheight = 908\nmaximized = true\n";
+        let file: WindowFile = toml::from_str(text).unwrap();
+        assert!(file.compose.is_none());
+        assert_eq!(toml::to_string_pretty(&file).unwrap(), text);
+    }
+
+    #[test]
+    fn the_compose_size_sits_in_its_own_table() {
+        let file = WindowFile {
+            compose: Some(WindowSize {
+                width: 900,
+                height: 1000,
+                maximized: false,
+            }),
+            ..WindowFile::default()
+        };
+        let text = toml::to_string_pretty(&file).unwrap();
+        assert!(
+            text.contains("[compose]\nwidth = 900\nheight = 1000\n"),
+            "{text}"
+        );
+        let back: WindowFile = toml::from_str(&text).unwrap();
+        assert_eq!(back.compose.map(|c| (c.width, c.height)), Some((900, 1000)));
+    }
 }

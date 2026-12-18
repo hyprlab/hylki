@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **New: compose windows keep their size** (#828, requested by c-s-1). A
+  compose window opens at the size the last one was given, maximized if
+  that one was, instead of the same size every time.
 - **New: go back to the message you were reading** (#824, requested by
   3v1n0). <kbd>Alt+←</kbd> and <kbd>Alt+→</kbd>, and the mouse's back and
   forward buttons, step back and forward through the messages read, each in
