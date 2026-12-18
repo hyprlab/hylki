@@ -101,6 +101,42 @@ fn startup_only_clears_dash_prefixes_with_mime_evidence() {
     assert_eq!(preview(5), "");
 }
 
+#[test]
+fn worker_connections_do_not_repeat_startup_writes() {
+    let db = TempDb::new("workers");
+    let session = Default::default();
+    let first = Cache::open_in_session(&db.0, Protection::Plain, &session).unwrap();
+    first.conn.execute_batch(FIXTURE).unwrap();
+    let worker = Cache::open_in_session(&db.0, Protection::Plain, &session).unwrap();
+    assert_eq!(worker.conn.total_changes(), 0);
+    assert_eq!(worker.count_messages(1, "INBOX"), 5);
+    worker
+        .conn
+        .execute("UPDATE folders SET unread = 2", [])
+        .unwrap();
+    assert_eq!(first.load_folders(1)[0].unread, 2);
+
+    // Encrypting swaps in a file of the same version, without the log.
+    drop((first, worker));
+    let rewritten = Cache::open_in_session(&db.0, Protection::Plain, &session).unwrap();
+    let mode: String = rewritten
+        .conn
+        .query_row("PRAGMA journal_mode = DELETE", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(mode, "delete");
+    drop(rewritten);
+    let reopened = Cache::open_in_session(&db.0, Protection::Plain, &session).unwrap();
+    let mode: String = reopened
+        .conn
+        .query_row("PRAGMA journal_mode", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(mode, "wal");
+
+    // A new launch must still repair the previous run's previews.
+    let next = Cache::open_in_session(&db.0, Protection::Plain, &Default::default()).unwrap();
+    assert!(next.conn.total_changes() > 0);
+}
+
 /// The three tables as layout v6 created them, before the columns that
 /// `migrate` adds in place.
 const V6_TABLES: &str = "
