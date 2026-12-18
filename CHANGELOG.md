@@ -35,6 +35,12 @@
   inryoku). At launch the list could open on the first account to report and
   fill in the others seconds later, moving the rows about. It now opens with
   the cached mail of every account.
+- **Fix: the open folder was lost when the accounts reconnected** (#833).
+  After an account was saved, removed or switched on or off, or instant new
+  mail was switched, All Inboxes filled in one account at a time. With the
+  account rail, an account's own folder stayed empty for eight seconds and
+  then gave way to All Inboxes. The view now comes back as it was. When its
+  account is gone, All Inboxes opens at once.
 - **Fix: the cache was checked and cleaned each time it was opened** (PR #833
   by inryoku). This read the whole message list once for every account at
   launch and again while the app ran. It is now done once per launch.

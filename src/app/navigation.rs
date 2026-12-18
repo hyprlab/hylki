@@ -105,8 +105,8 @@ impl AppModel {
             }
         };
         if listed {
-            // A reconnect has emptied the account list; each account's
-            // folders asks for its slice again as they arrive.
+            // After a reconnect an account with nothing cached has no folders
+            // yet; it asks for its slice as they arrive.
             self.unified_boot_requested.clear();
             let account = self
                 .unified_account

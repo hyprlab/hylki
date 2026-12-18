@@ -375,8 +375,12 @@ impl AppModel {
 
     /// Tear down all workers and reconnect from the current config.
     pub(super) fn reconnect_all(&mut self, sender: &ComponentSender<Self>) {
-        self.accounts.clear();
+        self.workers.clear();
+        // What the workers dropped here have yet to say goes unheard.
+        self.worker_generation += 1;
         self.folders.clear();
+        self.folder_unread.clear();
+        self.hierarchies.clear();
         self.selected = None;
         self.unified = false;
         self.tag_view = None;
@@ -394,19 +398,19 @@ impl AppModel {
         self.show_message(None, false);
         self.message_list.emit(MessageListInput::SetLoading);
         // The sidebar still shows the view selected; it picks it again, and
-        // says so, once the account behind it has listed its folders.
+        // says so, once the account behind it is listed with its folders.
         // Without this the list stayed empty until another folder was
         // clicked and the first one clicked again.
         self.sidebar.emit(SidebarInput::Reannounce);
-        self.rebuild_sidebar();
-        self.workers.clear();
-        // What the workers dropped here have yet to say goes unheard.
-        self.worker_generation += 1;
         // Account ids can shift with the accounts changed: what is left of a
         // sweeping change is not sent on to whoever holds its id now.
         self.drop_sweeps();
         self.unified_boot_requested.clear();
         self.claim_cached_accounts();
+        // Their folders only: the view picked again reads its newest messages
+        // from the cache itself, and whole inboxes would hold up the window.
+        self.list_accounts_from_cache();
+        self.rebuild_sidebar();
         self.spawn_workers(sender);
     }
 
