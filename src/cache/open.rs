@@ -3,6 +3,8 @@
 //! accounts change places.
 
 use rusqlite::{params, Connection, OpenFlags};
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use std::time::Duration;
 
 use super::at_rest::{self, Protection};
@@ -228,20 +230,37 @@ impl Cache {
     /// [`Self::open`], whether or not the rows are matched to the accounts.
     pub(super) fn open_unchecked() -> rusqlite::Result<Cache> {
         let protection = at_rest::unlocked()?;
-        Self::open_at(&Self::db_path()?, protection)
+        static SESSION: Mutex<Option<PathBuf>> = Mutex::new(None);
+        Self::open_in_session(&Self::db_path()?, protection, &SESSION)
     }
 
-    /// Open (creating if needed) the cache database at `db`, bring it to the
-    /// current schema, and share it in WAL mode.
-    pub(super) fn open_at(db: &std::path::Path, protection: Protection) -> rusqlite::Result<Cache> {
+    #[cfg(test)]
+    pub(super) fn open_at(db: &Path, protection: Protection) -> rusqlite::Result<Cache> {
+        Self::open_in_session(db, protection, &Mutex::new(None))
+    }
+
+    /// Every worker needs its own connection, but only the first one should
+    /// migrate and clean the database. Retry a failed startup on the next open.
+    pub(super) fn open_in_session(
+        db: &Path,
+        protection: Protection,
+        session: &Mutex<Option<PathBuf>>,
+    ) -> rusqlite::Result<Cache> {
         let conn = at_rest::connect(db, OpenFlags::default(), &protection)?;
         // The whole mailbox lives here, so it gets at least the care
         // `accounts.toml` gets.
         restrict(db, 0o600);
-        Self::migrate(&conn)?;
+        let mut initialized = session.lock().unwrap_or_else(|e| e.into_inner());
+        // A cache recreated at the same path also needs its schema.
+        if initialized.as_deref() != Some(db)
+            || conn.query_row("PRAGMA user_version", [], |r| r.get::<_, i64>(0))? != SCHEMA_VERSION
+        {
+            Self::migrate(&conn)?;
+            let _ = conn.pragma_update(None, "journal_mode", "WAL");
+            *initialized = Some(db.to_owned());
+        }
+        drop(initialized);
 
-        // Concurrency: multiple account workers share this file.
-        let _ = conn.pragma_update(None, "journal_mode", "WAL");
         let _ = conn.busy_timeout(Duration::from_secs(5));
 
         // SQLite creates the WAL sidecars itself, and only once WAL mode is on —
@@ -268,7 +287,7 @@ impl Cache {
         for sql in ADDED_COLUMNS {
             let _ = conn.execute(sql, []);
         }
-        clean_on_every_open(conn);
+        clean_on_startup(conn);
         Self::repair_rows_from(conn, version);
         let _ = conn.execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION};"));
         Ok(())
@@ -630,8 +649,8 @@ const ADDED_COLUMNS: [&str; 21] = [
     "ALTER TABLE folders ADD COLUMN total INTEGER NOT NULL DEFAULT 0",
 ];
 
-/// The cleanups run at every open, whatever the version.
-fn clean_on_every_open(conn: &Connection) {
+/// The cleanups run at every startup, whatever the version.
+fn clean_on_startup(conn: &Connection) {
     delete_downloaded_where_check(conn, "s.pgp != ''");
     // Previews cached by a build that showed MIME machinery or a tracking
     // link instead of the message: a multipart's boundary ("--b2=_cipk…") or
