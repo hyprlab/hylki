@@ -71,3 +71,8 @@ pub(super) const TABLES_SCRIPT: &str = concat!("<script>", include_str!("tables.
 /// the host switches them on. See [`super::grammar`].
 pub(super) const GRAMMAR_SCRIPT: &str =
     concat!("<script>", include_str!("grammar.js"), "</script>");
+
+/// Find in the message being written (#825), for the bar above the body:
+/// `__hylkiFind`, `__hylkiFindStep` and `__hylkiFindEnd`. See
+/// [`super::find`].
+pub(super) const FIND_SCRIPT: &str = concat!("<script>", include_str!("find.js"), "</script>");

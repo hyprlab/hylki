@@ -158,6 +158,22 @@ impl Compose {
                 s.input_sender().emit(ComposeInput::Zoom(step));
                 return Propagation::Stop;
             }
+            // Ctrl+F finds in the text (#825). This is a composer window's;
+            // inline, the main window's Find gets there first and passes
+            // it on (app/reader_select.rs).
+            if matches!(keyval, gtk::gdk::Key::f | gtk::gdk::Key::F)
+                && state & gtk::accelerator_get_default_mod_mask()
+                    == gtk::gdk::ModifierType::CONTROL_MASK
+            {
+                editor.toggle_find();
+                return Propagation::Stop;
+            }
+            // Escape closes an open find bar before anything else, from
+            // wherever the keyboard is in the composer.
+            if keyval == gtk::gdk::Key::Escape && editor.find_open() {
+                editor.close_find();
+                return Propagation::Stop;
+            }
             // Ctrl+Enter sends (#238), as it does in Gmail, Apple Mail and
             // Thunderbird. Ahead of the suggestion list's own Enter, so a
             // press with the list open never both accepts a name and sends.

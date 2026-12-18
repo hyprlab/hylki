@@ -1667,18 +1667,6 @@ msgstr "请先打开一封邮件，然后再打印。"
 msgid "Message Source"
 msgstr "邮件源码"
 
-msgid "Find in message"
-msgstr "在邮件中查找"
-
-msgid "Previous match"
-msgstr "上一个匹配项"
-
-msgid "Next match"
-msgstr "下一个匹配项"
-
-msgid "Close find"
-msgstr "关闭查找"
-
 msgid "Expand Sidebar"
 msgstr "展开侧边栏"
 
@@ -5991,6 +5979,18 @@ msgstr "无结果"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}，{subject}，{date}"
+
+msgid "Find in message"
+msgstr "在邮件中查找"
+
+msgid "Previous match"
+msgstr "上一个匹配项"
+
+msgid "Next match"
+msgstr "下一个匹配项"
+
+msgid "Close find"
+msgstr "关闭查找"
 
 #, fuzzy
 msgid "Icon"

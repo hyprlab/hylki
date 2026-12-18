@@ -1797,18 +1797,6 @@ msgstr "Nejprve otevřete zprávu, poté ji vytiskněte."
 msgid "Message Source"
 msgstr "Zdrojový kód zprávy"
 
-msgid "Find in message"
-msgstr "Najít ve zprávě"
-
-msgid "Previous match"
-msgstr "Předchozí výskyt"
-
-msgid "Next match"
-msgstr "Další výskyt"
-
-msgid "Close find"
-msgstr "Zavřít hledání"
-
 msgid "Expand Sidebar"
 msgstr "Rozbalit postranní panel"
 
@@ -6419,6 +6407,18 @@ msgstr "Žádné výsledky"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+msgid "Find in message"
+msgstr "Najít ve zprávě"
+
+msgid "Previous match"
+msgstr "Předchozí výskyt"
+
+msgid "Next match"
+msgstr "Další výskyt"
+
+msgid "Close find"
+msgstr "Zavřít hledání"
 
 #, fuzzy
 msgid "Icon"

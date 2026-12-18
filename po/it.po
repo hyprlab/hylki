@@ -1802,18 +1802,6 @@ msgstr "Apri prima un messaggio, poi stampalo."
 msgid "Message Source"
 msgstr "Sorgente del messaggio"
 
-msgid "Find in message"
-msgstr "Trova nel messaggio"
-
-msgid "Previous match"
-msgstr "Corrispondenza precedente"
-
-msgid "Next match"
-msgstr "Corrispondenza successiva"
-
-msgid "Close find"
-msgstr "Chiudi ricerca"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Espandi barra laterale"
@@ -6611,6 +6599,18 @@ msgstr "Nessun risultato"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Trova nel messaggio"
+
+msgid "Previous match"
+msgstr "Corrispondenza precedente"
+
+msgid "Next match"
+msgstr "Corrispondenza successiva"
+
+msgid "Close find"
+msgstr "Chiudi ricerca"
 
 #, fuzzy
 msgid "Icon"

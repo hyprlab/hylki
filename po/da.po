@@ -1761,18 +1761,6 @@ msgstr "Åbn først en meddelelse, og udskriv den derefter."
 msgid "Message Source"
 msgstr "Meddelelsens kildekode"
 
-msgid "Find in message"
-msgstr "Find i meddelelse"
-
-msgid "Previous match"
-msgstr "Forrige forekomst"
-
-msgid "Next match"
-msgstr "Næste forekomst"
-
-msgid "Close find"
-msgstr "Luk søgning"
-
 msgid "Expand Sidebar"
 msgstr "Fold sidepanelet ud"
 
@@ -6353,6 +6341,18 @@ msgstr "Ingen resultater"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+msgid "Find in message"
+msgstr "Find i meddelelse"
+
+msgid "Previous match"
+msgstr "Forrige forekomst"
+
+msgid "Next match"
+msgstr "Næste forekomst"
+
+msgid "Close find"
+msgstr "Luk søgning"
 
 #, fuzzy
 msgid "Icon"

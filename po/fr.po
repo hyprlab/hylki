@@ -1783,18 +1783,6 @@ msgstr "Ouvrez d’abord un message, puis imprimez-le."
 msgid "Message Source"
 msgstr "Code source du message"
 
-msgid "Find in message"
-msgstr "Rechercher dans le message"
-
-msgid "Previous match"
-msgstr "Résultat précédent"
-
-msgid "Next match"
-msgstr "Résultat suivant"
-
-msgid "Close find"
-msgstr "Fermer la recherche"
-
 msgid "Expand Sidebar"
 msgstr "Développer la barre latérale"
 
@@ -6436,6 +6424,18 @@ msgstr "Aucun résultat"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+msgid "Find in message"
+msgstr "Rechercher dans le message"
+
+msgid "Previous match"
+msgstr "Résultat précédent"
+
+msgid "Next match"
+msgstr "Résultat suivant"
+
+msgid "Close find"
+msgstr "Fermer la recherche"
 
 #, fuzzy
 msgid "Icon"

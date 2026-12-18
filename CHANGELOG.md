@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **New: find in the message you are writing** (#825, requested by 3v1n0).
+  <kbd>Ctrl+F</kbd> in the composer, inline or in its own window, opens a
+  find bar above the text instead of the message list's search. Matches are
+  marked as in the reader, case ignored, starting from the cursor;
+  <kbd>Enter</kbd> goes to the next one. <kbd>Esc</kbd> closes the bar and
+  leaves the match selected. Markdown and HTML messages are searched too.
+
 ## 2.2.0 — 2026-12-17
 
 Everything from 2.2.0-beta.1 to 2.2.0-beta.8. A task panel with the task

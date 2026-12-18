@@ -1861,18 +1861,6 @@ msgstr "Obre primer un missatge i després imprimeix-lo."
 msgid "Message Source"
 msgstr "Codi font del missatge"
 
-msgid "Find in message"
-msgstr "Cerca al missatge"
-
-msgid "Previous match"
-msgstr "Coincidència anterior"
-
-msgid "Next match"
-msgstr "Coincidència següent"
-
-msgid "Close find"
-msgstr "Tanca la cerca"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Expandeix la barra lateral"
@@ -6707,6 +6695,18 @@ msgstr "No hi ha resultats"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Cerca al missatge"
+
+msgid "Previous match"
+msgstr "Coincidència anterior"
+
+msgid "Next match"
+msgstr "Coincidència següent"
+
+msgid "Close find"
+msgstr "Tanca la cerca"
 
 #, fuzzy
 msgid "Icon"

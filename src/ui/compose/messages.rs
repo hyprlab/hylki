@@ -279,6 +279,8 @@ pub(crate) enum ComposeInput {
     },
     /// Zoom the body one step in (1) or out (-1), or back to 100% (0).
     Zoom(i8),
+    /// Ctrl+F: find in the text (#825). Inline, the main window's key.
+    Find,
     /// The Light / Dark Mode switch: on draws the editor opposite the
     /// system's scheme.
     EditorDark(bool),

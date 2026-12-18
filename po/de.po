@@ -1786,18 +1786,6 @@ msgstr "Zuerst eine Nachricht öffnen, dann drucken."
 msgid "Message Source"
 msgstr "Nachrichtenquelle"
 
-msgid "Find in message"
-msgstr "In Nachricht suchen"
-
-msgid "Previous match"
-msgstr "Vorheriger Treffer"
-
-msgid "Next match"
-msgstr "Nächster Treffer"
-
-msgid "Close find"
-msgstr "Suche schließen"
-
 msgid "Expand Sidebar"
 msgstr "Seitenleiste ausklappen"
 
@@ -6480,6 +6468,18 @@ msgstr "Keine Ergebnisse"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+msgid "Find in message"
+msgstr "In Nachricht suchen"
+
+msgid "Previous match"
+msgstr "Vorheriger Treffer"
+
+msgid "Next match"
+msgstr "Nächster Treffer"
+
+msgid "Close find"
+msgstr "Suche schließen"
 
 msgid "Icon"
 msgstr "Symbol"

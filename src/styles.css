@@ -2649,6 +2649,11 @@ textview.console-view text selection {
   border-bottom: none;
   border-top: 1px solid alpha(currentColor, 0.1);
 }
+/* The composer's (#825), between the format bar and the text's card. */
+.compose-find > .reader-find {
+  padding: 0;
+  border: none;
+}
 .calendar-sidebar-footer > button,
 .calendar-sidebar-footer > menubutton > button {
   padding-left: 8px;

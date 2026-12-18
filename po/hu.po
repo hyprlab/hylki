@@ -1911,18 +1911,6 @@ msgstr "Előbb nyisson meg egy üzenetet, majd nyomtassa ki."
 msgid "Message Source"
 msgstr "Üzenetforrás"
 
-msgid "Find in message"
-msgstr "Keresés az üzenetben"
-
-msgid "Previous match"
-msgstr "Előző találat"
-
-msgid "Next match"
-msgstr "Következő találat"
-
-msgid "Close find"
-msgstr "Keresés bezárása"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Oldalsáv kibontása"
@@ -6821,6 +6809,18 @@ msgstr "Nincs találat"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Keresés az üzenetben"
+
+msgid "Previous match"
+msgstr "Előző találat"
+
+msgid "Next match"
+msgstr "Következő találat"
+
+msgid "Close find"
+msgstr "Keresés bezárása"
 
 #, fuzzy
 msgid "Icon"

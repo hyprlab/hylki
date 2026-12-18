@@ -1714,18 +1714,6 @@ msgstr "印刷するには、先にメッセージを開いてください。"
 msgid "Message Source"
 msgstr "メッセージのソース"
 
-msgid "Find in message"
-msgstr "メッセージ内を検索"
-
-msgid "Previous match"
-msgstr "前の一致"
-
-msgid "Next match"
-msgstr "次の一致"
-
-msgid "Close find"
-msgstr "検索を閉じる"
-
 msgid "Expand Sidebar"
 msgstr "サイドバーを展開"
 
@@ -6210,6 +6198,18 @@ msgstr "該当なし"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}、{subject}、{date}"
+
+msgid "Find in message"
+msgstr "メッセージ内を検索"
+
+msgid "Previous match"
+msgstr "前の一致"
+
+msgid "Next match"
+msgstr "次の一致"
+
+msgid "Close find"
+msgstr "検索を閉じる"
 
 #, fuzzy
 msgid "Icon"

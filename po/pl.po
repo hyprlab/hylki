@@ -1956,18 +1956,6 @@ msgstr "Najpierw otwórz wiadomość, a potem ją wydrukuj."
 msgid "Message Source"
 msgstr "Źródło wiadomości"
 
-msgid "Find in message"
-msgstr "Znajdź w wiadomości"
-
-msgid "Previous match"
-msgstr "Poprzedni wynik"
-
-msgid "Next match"
-msgstr "Następny wynik"
-
-msgid "Close find"
-msgstr "Zamknij wyszukiwanie"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Rozwiń panel boczny"
@@ -6935,6 +6923,18 @@ msgstr "Brak wyników"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Znajdź w wiadomości"
+
+msgid "Previous match"
+msgstr "Poprzedni wynik"
+
+msgid "Next match"
+msgstr "Następny wynik"
+
+msgid "Close find"
+msgstr "Zamknij wyszukiwanie"
 
 #, fuzzy
 msgid "Icon"

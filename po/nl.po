@@ -1805,18 +1805,6 @@ msgstr "Open eerst een bericht en druk het vervolgens af."
 msgid "Message Source"
 msgstr "Berichtbron"
 
-msgid "Find in message"
-msgstr "Zoeken in bericht"
-
-msgid "Previous match"
-msgstr "Vorige overeenkomst"
-
-msgid "Next match"
-msgstr "Volgende overeenkomst"
-
-msgid "Close find"
-msgstr "Zoekbalk sluiten"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Vouw zijbalk uit"
@@ -6612,6 +6600,18 @@ msgstr "Geen resultaten"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Zoeken in bericht"
+
+msgid "Previous match"
+msgstr "Vorige overeenkomst"
+
+msgid "Next match"
+msgstr "Volgende overeenkomst"
+
+msgid "Close find"
+msgstr "Zoekbalk sluiten"
 
 #, fuzzy
 msgid "Icon"

@@ -243,7 +243,10 @@ These work with or without single-key shortcuts too:
 
 In the composer, <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd> undo and redo
 your typing instead, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
-<kbd>Ctrl+U</kbd> set bold, italic and underline.
+<kbd>Ctrl+U</kbd> set bold, italic and underline. <kbd>Ctrl+F</kbd> finds in
+the text you are writing: <kbd>Enter</kbd> or <kbd>Ctrl+G</kbd> goes to the
+next match, <kbd>Ctrl+Shift+G</kbd> to the one before, and <kbd>Esc</kbd> closes the find bar with the match selected, so
+typing replaces it.
 
 In the attachment drawer, <kbd>Space</kbd> previews the highlighted
 attachment, in the GNOME file previewer when it is installed and the file is

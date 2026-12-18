@@ -1649,18 +1649,6 @@ msgstr ""
 msgid "Message Source"
 msgstr ""
 
-msgid "Find in message"
-msgstr ""
-
-msgid "Previous match"
-msgstr ""
-
-msgid "Next match"
-msgstr ""
-
-msgid "Close find"
-msgstr ""
-
 msgid "Expand Sidebar"
 msgstr ""
 
@@ -5893,6 +5881,18 @@ msgid "No Results"
 msgstr ""
 
 msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Find in message"
+msgstr ""
+
+msgid "Previous match"
+msgstr ""
+
+msgid "Next match"
+msgstr ""
+
+msgid "Close find"
 msgstr ""
 
 msgid "Icon"

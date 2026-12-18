@@ -1788,18 +1788,6 @@ msgstr "Abra primero un mensaje y después imprímalo."
 msgid "Message Source"
 msgstr "Código fuente del mensaje"
 
-msgid "Find in message"
-msgstr "Buscar en el mensaje"
-
-msgid "Previous match"
-msgstr "Coincidencia anterior"
-
-msgid "Next match"
-msgstr "Coincidencia siguiente"
-
-msgid "Close find"
-msgstr "Cerrar búsqueda"
-
 msgid "Expand Sidebar"
 msgstr "Expandir la barra lateral"
 
@@ -6435,6 +6423,18 @@ msgstr "Sin resultados"
 
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}, {subject}, {date}"
+
+msgid "Find in message"
+msgstr "Buscar en el mensaje"
+
+msgid "Previous match"
+msgstr "Coincidencia anterior"
+
+msgid "Next match"
+msgstr "Coincidencia siguiente"
+
+msgid "Close find"
+msgstr "Cerrar búsqueda"
 
 #, fuzzy
 msgid "Icon"

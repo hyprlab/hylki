@@ -1845,18 +1845,6 @@ msgstr "Сначала откройте сообщение, затем расп�
 msgid "Message Source"
 msgstr "Исходный текст сообщения"
 
-msgid "Find in message"
-msgstr "Найти в сообщении"
-
-msgid "Previous match"
-msgstr "Предыдущее совпадение"
-
-msgid "Next match"
-msgstr "Следующее совпадение"
-
-msgid "Close find"
-msgstr "Закрыть поиск"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Развернуть боковую панель"
@@ -6717,6 +6705,18 @@ msgstr "Ничего не найдено"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Найти в сообщении"
+
+msgid "Previous match"
+msgstr "Предыдущее совпадение"
+
+msgid "Next match"
+msgstr "Следующее совпадение"
+
+msgid "Close find"
+msgstr "Закрыть поиск"
 
 #, fuzzy
 msgid "Icon"

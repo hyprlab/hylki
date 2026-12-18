@@ -1801,18 +1801,6 @@ msgstr "Önce bir ileti açın, ardından yazdırın."
 msgid "Message Source"
 msgstr "İleti Kaynağı"
 
-msgid "Find in message"
-msgstr "İletide bul"
-
-msgid "Previous match"
-msgstr "Önceki eşleşme"
-
-msgid "Next match"
-msgstr "Sonraki eşleşme"
-
-msgid "Close find"
-msgstr "Aramayı kapat"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Kenar çubuğunu genişlet"
@@ -6615,6 +6603,18 @@ msgstr "Sonuç Yok"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "İletide bul"
+
+msgid "Previous match"
+msgstr "Önceki eşleşme"
+
+msgid "Next match"
+msgstr "Sonraki eşleşme"
+
+msgid "Close find"
+msgstr "Aramayı kapat"
 
 #, fuzzy
 msgid "Icon"

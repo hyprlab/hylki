@@ -1862,18 +1862,6 @@ msgstr "Ανοίξτε πρώτα ένα μήνυμα και έπειτα εκτ
 msgid "Message Source"
 msgstr "Πηγαίος κώδικας μηνύματος"
 
-msgid "Find in message"
-msgstr "Εύρεση στο μήνυμα"
-
-msgid "Previous match"
-msgstr "Προηγούμενη αντιστοιχία"
-
-msgid "Next match"
-msgstr "Επόμενη αντιστοιχία"
-
-msgid "Close find"
-msgstr "Κλείσιμο εύρεσης"
-
 #, fuzzy
 msgid "Expand Sidebar"
 msgstr "Ανάπτυξη πλευρικής στήλης"
@@ -6713,6 +6701,18 @@ msgstr "Δεν βρέθηκαν αποτελέσματα"
 
 msgid "{sender}, {subject}, {date}"
 msgstr ""
+
+msgid "Find in message"
+msgstr "Εύρεση στο μήνυμα"
+
+msgid "Previous match"
+msgstr "Προηγούμενη αντιστοιχία"
+
+msgid "Next match"
+msgstr "Επόμενη αντιστοιχία"
+
+msgid "Close find"
+msgstr "Κλείσιμο εύρεσης"
 
 #, fuzzy
 msgid "Icon"

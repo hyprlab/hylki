@@ -10,6 +10,7 @@ mod colors;
 mod context_menu;
 mod documents;
 mod files;
+mod find;
 mod fonts;
 mod grammar;
 mod scripts;
@@ -43,6 +44,8 @@ pub(super) struct RichEditor {
     toolbar_end: gtk::Box,
     /// Swaps the editor for the rendered preview of a source message.
     stack: gtk::Stack,
+    /// Find in the text (#825), above it.
+    find: crate::ui::find_bar::FindBar,
     /// The preview view, built the first time a preview is asked for: a
     /// second WebView per composer is not something to open speculatively
     /// (issue #106).
@@ -388,6 +391,24 @@ impl RichEditor {
         } else {
             exec(&self.webview, PLACE_CARET);
         }
+    }
+
+    /// Ctrl+F (#825): open the find bar, close it from inside it, or bring
+    /// the keyboard back to it. Not over the preview, which is no text to
+    /// edit.
+    pub(super) fn toggle_find(&self) {
+        if self.stack.visible_child_name().as_deref() == Some("edit") {
+            self.find.toggle();
+        }
+    }
+
+    /// Whether the find bar is open, for Escape to close it first.
+    pub(super) fn find_open(&self) -> bool {
+        self.find.is_open()
+    }
+
+    pub(super) fn close_find(&self) {
+        self.find.close();
     }
 
     /// Open `popover` at the body's caret, as the emoji chooser opens; text
