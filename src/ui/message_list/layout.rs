@@ -212,6 +212,34 @@ impl MessageList {
         }
     }
 
+    /// Ensure `idx` is visible and centred in the viewport when possible.
+    /// `SELECT` first realizes the row, then `after_next_paint` centres via
+    /// `vadjustment` (`avg = upper/n`, `target = row_center - page/2`).
+    pub(super) fn scroll_to_centered(&self, idx: usize) {
+        self.list_view
+            .scroll_to(idx as u32, gtk::ListScrollFlags::SELECT, None);
+        self.reveal_first_heading(idx);
+        if let (Some(scroller), Some(clock)) =
+            (self.scroller.clone(), self.list_view.frame_clock())
+        {
+            let n = self.shown.len() as f64;
+            let idx_f = idx as f64;
+            let scroller2 = scroller.clone();
+            after_next_paint(&clock, move || {
+                let adj = scroller2.vadjustment();
+                let upper = adj.upper();
+                let page = adj.page_size();
+                if upper <= page || page <= 0.0 || n <= 0.0 {
+                    return;
+                }
+                let avg = upper / n;
+                let row_center = idx_f * avg + avg / 2.0;
+                let target = (row_center - page / 2.0).clamp(adj.lower(), adj.upper() - page);
+                adj.set_value(target);
+            });
+        }
+    }
+
     /// The single-line columns on screen: the setting's, less Due without
     /// Microsoft 365 mail in view and the marks Focus Mode has taken away. The
     /// setting itself keeps them for when they return.

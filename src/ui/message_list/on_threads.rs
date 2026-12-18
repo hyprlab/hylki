@@ -147,7 +147,24 @@ impl MessageList {
     pub(super) fn on_set_threading(&mut self, on: bool) {
         if self.threading != on {
             self.threading = on;
+            let follow = self
+                .selected_id
+                .or_else(|| self.selected_ids.first().copied());
             self.rebuild();
+            if let Some(key) = follow {
+                let pos = self
+                    .shown
+                    .iter()
+                    .position(|m| (m.account_id, m.id) == key)
+                    .or_else(|| {
+                        self.thread_head_for(key)
+                            .and_then(|h| self.shown.iter().position(|m| (m.account_id, m.id) == h))
+                    });
+                if let Some(idx) = pos {
+                    self.scroll_to_centered(idx);
+                    return;
+                }
+            }
             self.scroll_top();
         }
     }
