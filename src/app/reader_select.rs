@@ -544,6 +544,10 @@ impl AppModel {
         // included) is only handled once it returns, under the freeze.
         if thread.len() > 1 {
             self.reader_swap.freeze();
+            // A reply picked out of a reply tree, with the replies under it
+            // (#820): a part of a conversation, never stored as the whole
+            // of the one its first message would open.
+            self.thread_is_branch = solo;
             self.open_conversation(&m, &thread, &current, needs_body, related, &sender);
         } else {
             self.current_thread.clear();
@@ -700,7 +704,10 @@ impl AppModel {
             thread.len(),
             self.thread_cache.contains_key(&body_key(m)),
         );
-        if let Some(cached) = self.thread_cache.get(&body_key(m)).cloned() {
+        let cached = (!self.thread_is_branch)
+            .then(|| self.thread_cache.get(&body_key(m)).cloned())
+            .flatten();
+        if let Some(cached) = cached {
             self.current_thread = cached;
             // The row's message as the list has it now, whatever
             // the stored copy said when it was put away.

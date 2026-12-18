@@ -6507,6 +6507,14 @@ msgstr "Déplier tous les messages de la conversation"
 msgid "Collapse every message of the conversation"
 msgstr "Replier tous les messages de la conversation"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Ouvrir ou replier une conversation dans la liste"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Ouvrir ou replier une conversation dans la liste"
+
 msgid "Reply to all"
 msgstr "Répondre à tous"
 
@@ -6842,6 +6850,14 @@ msgstr "Transféré"
 
 msgid "Snoozed until {when}"
 msgstr "En veille jusqu’à {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Dossiers"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Afficher les destinataires"
 
 msgid "In {folder}"
 msgstr "Dans {folder}"
@@ -8195,6 +8211,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Déplier les conversations par défaut"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Afficher sous forme de liste"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Afficher vos propres réponses dans la liste des messages"

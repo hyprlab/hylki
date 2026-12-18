@@ -6690,6 +6690,14 @@ msgstr "İleti dizisindeki tüm iletileri genişlet veya daralt"
 msgid "Collapse every message of the conversation"
 msgstr "İleti dizisindeki tüm iletileri genişlet veya daralt"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Listedeki bir ileti dizisini aç veya daralt"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Listedeki bir ileti dizisini aç veya daralt"
+
 msgid "Reply to all"
 msgstr "Tümünü yanıtla"
 
@@ -7031,6 +7039,14 @@ msgstr "İletildi"
 
 msgid "Snoozed until {when}"
 msgstr "{when} tarihine kadar ertelendi"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Klasörler"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Alıcıları göster"
 
 msgid "In {folder}"
 msgstr "{folder} içinde"
@@ -8408,6 +8424,13 @@ msgstr "Kapalıyken konuşma iletileri yalnızca okuma bölmesinde görünür."
 
 msgid "Expand conversations by default"
 msgstr "Konuşmaları varsayılan olarak genişlet"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Liste olarak göster"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Kendi yanıtlarınızı ileti listesinde göster"

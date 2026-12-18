@@ -192,6 +192,13 @@ impl AppModel {
                 }
             }
 
+            PrefOutput::SetThreadTree(on) => {
+                if pref!(self.thread_tree = on) {
+                    self.message_list
+                        .emit(MessageListInput::SetThreadTree(on));
+                }
+            }
+
             PrefOutput::SetConfirmThreadDelete(on) => {
                 pref!(self.confirm_thread_delete = on);
             }

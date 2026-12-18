@@ -3015,6 +3015,27 @@ answered today sits with today's mail. It applies when the list is sorted by
 date, newest first, and reads the newest 5,000 messages of each account's
 Sent folder.
 
+With **Settings → Conversations → Expandable conversations** on, a
+conversation's row opens out into its messages. On one line, **Show replies
+as a tree**, on by default, puts each reply under the message it answers,
+set in a step further at each level: a patch series reads with the replies
+to each patch under that patch. A reply is placed by its References and
+In-Reply-To headers; one whose parent is not in the list goes under the
+nearest message it descends from, or under the conversation's row. A reply
+with replies of its own has an arrow before its subject that folds them away
+and opens them again, and the conversation's row has one for the whole
+conversation, as its count does. Clicking a reply that has replies opens it
+in the reader with them and none of the rest; one without opens alone, as
+before. With the list focused, <kbd>→</kbd> opens a reply's folded replies
+and <kbd>←</kbd> folds them, or, on a reply with none open, folds the
+branch it is in and selects the message it answers. With single-key
+shortcuts, <kbd>*</kbd> opens out every conversation in the list and
+<kbd>\</kbd> folds them all; Gmail keys leave both without a key, as
+<kbd>*</kbd> starts Gmail's selection shortcuts there. Cards keep a
+conversation in time order, and
+so does one line with the setting off. The setting is stored as
+`thread_tree` in `privacy.toml`.
+
 **Settings → Message List → Columns** chooses what a single line shows and
 in what order: drag a column between **Shown** and **Not shown**, or along
 the row. Any number of columns can be shown. The subject always stays, and

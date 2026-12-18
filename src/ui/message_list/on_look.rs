@@ -20,7 +20,12 @@ impl MessageList {
 
     pub(super) fn on_set_single_line(&mut self, on: bool) {
         if self.single_line != on {
+            let tree = self.tree_active();
             self.single_line = on;
+            // An opened-out conversation is a tree on one line only (#820).
+            if tree != self.tree_active() {
+                self.queue_rebuild(true);
+            }
             // The date headings line up with a single line's text.
             if on {
                 self.list_view.add_css_class("single-line");

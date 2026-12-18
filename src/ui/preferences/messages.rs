@@ -74,6 +74,8 @@ pub(crate) struct PrefInit {
     pub(crate) thread_sort_replies: bool,
     /// A conversation's row names everyone who wrote in it (#752).
     pub(crate) thread_senders: bool,
+    /// An opened-out conversation in the one-line list is a reply tree (#820).
+    pub(crate) thread_tree: bool,
     /// Deleting a whole selected conversation asks for confirmation.
     pub(crate) confirm_thread_delete: bool,
     /// Message rows take a sideways swipe to archive / delete (#92).
@@ -547,6 +549,7 @@ pub(crate) enum PrefOutput {
     SetThreadRowNewest(bool),
     SetThreadSortReplies(bool),
     SetThreadSenders(bool),
+    SetThreadTree(bool),
     SetConfirmThreadDelete(bool),
     SetSwipeEnabled(bool),
     /// Whether rows show their hover actions, and which.

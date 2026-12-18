@@ -5,10 +5,10 @@
 use super::threading::{
     heads_its_row, source_threads_of, thread_inputs, thread_slot, SourceThreads, THREADS_OFF_MAIN,
 };
+use super::branches::reply_row_data;
 use super::types::{MessageListInput, MessageListOutput};
 use super::MessageList;
 use crate::models::Message;
-use crate::ui::message_row::{RowData, RowMeta};
 use relm4::prelude::*;
 use std::rc::Rc;
 
@@ -167,22 +167,22 @@ impl MessageList {
         else {
             return;
         };
-        // `members` is already oldest-first (see `rebuild`).
+        // `members` is already oldest-first (see `rebuild`), head first.
         let children: Vec<Rc<Message>> = {
             let source = self.active_source();
-            members
-                .iter()
-                .skip(1)
-                .filter_map(|k| {
+            std::iter::once(self.shown[head_pos].clone())
+                .chain(members.iter().skip(1).filter_map(|k| {
                     source
                         .iter()
                         .find(|m| (m.account_id, m.id) == *k)
                         .or_else(|| self.nested.get(k))
                         .cloned()
-                })
+                }))
                 .collect()
         };
-        if children.is_empty() {
+        // In time order, or as a reply tree on one line (#820).
+        let replies = self.reply_rows(&children);
+        if replies.is_empty() {
             return;
         }
         // The head survives the toggle (only its replies are put in), so its
@@ -196,24 +196,8 @@ impl MessageList {
             .row(head_pos)
             .map(|r| r.section)
             .unwrap_or_default();
-        let n = children.len();
-        let rows: Vec<Rc<RowData>> = children
-            .iter()
-            .enumerate()
-            .map(|(i, m)| {
-                Rc::new(RowData {
-                    msg: m.clone(),
-                    meta: RowMeta {
-                        is_child: true,
-                        is_last: i + 1 == n,
-                        revealed: true,
-                        appear: true,
-                        ..Default::default()
-                    },
-                    section,
-                })
-            })
-            .collect();
+        let children: Vec<Rc<Message>> = replies.iter().map(|r| r.msg.clone()).collect();
+        let rows = reply_row_data(replies, section, true, |_| true);
         self.shared.model.splice(head_pos + 1, 0, rows);
         self.shown.splice(head_pos + 1..head_pos + 1, children);
     }

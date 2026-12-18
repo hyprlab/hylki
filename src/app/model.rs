@@ -675,6 +675,9 @@ pub(crate) struct AppModel {
     pub(super) thread_cache_order: Vec<BodyKey>,
     /// Which conversation `current_thread` is, for storing it back.
     pub(super) thread_key: Option<BodyKey>,
+    /// `current_thread` is a branch of a reply tree (#820), not a whole
+    /// conversation: it is not stored.
+    pub(super) thread_is_branch: bool,
     /// Whether conversation threads start expanded in the message list.
     pub(super) threads_expanded: bool,
     /// Reading pane shows conversations newest-message-first.
@@ -876,6 +879,9 @@ pub(crate) struct AppModel {
     pub(super) reply_times_load: super::reply_times::ReplyTimesLoad,
     /// Whether a conversation's row names everyone who wrote in it (#752).
     pub(super) thread_senders: bool,
+    /// Whether an opened-out conversation in the one-line list is a reply
+    /// tree (#820).
+    pub(super) thread_tree: bool,
     /// Whether deleting a whole selected conversation asks for confirmation.
     pub(super) confirm_thread_delete: bool,
     /// Whether the current `list_selection` came from card clicks in the

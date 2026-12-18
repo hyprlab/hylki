@@ -75,7 +75,7 @@ const fn b(id: &'static str, action: Shortcut, group: Group, title: &'static str
 }
 
 /// Every action, in the order the lists show them.
-static BINDINGS: [Binding; 38] = [
+static BINDINGS: [Binding; 40] = [
     // Move around.
     Binding {
         hylki: Some(&["j"]),
@@ -132,6 +132,15 @@ static BINDINGS: [Binding; 38] = [
     Binding {
         gmail: &["colon"],
         ..b("collapse-all", Shortcut::FoldAll(true), Group::Move, i18n_noop("Collapse every message of the conversation"))
+    },
+    // As Thunderbird has them (#820). Gmail's * starts a two-key shortcut.
+    Binding {
+        hylki: Some(&["asterisk"]),
+        ..b("open-conversations", Shortcut::OpenConversations(true), Group::Move, i18n_noop("Open every conversation in the list"))
+    },
+    Binding {
+        hylki: Some(&["backslash"]),
+        ..b("fold-conversations", Shortcut::OpenConversations(false), Group::Move, i18n_noop("Fold every conversation in the list"))
     },
     Binding {
         hylki: Some(&["slash"]),

@@ -25,8 +25,8 @@ tags in a Tags menu shows its number.
 | <kbd>/</kbd> | Search | <kbd>s</kbd> | Star or remove star |
 | <kbd>c</kbd> | Compose | <kbd>m</kbd> | Mark as read or unread |
 | <kbd>?</kbd> | This list | <kbd>x</kbd> | Select the row (for a bulk action) |
-| | | <kbd>1</kbd> … <kbd>9</kbd> | Add or remove a tag (the first nine, in Settings order) |
-| | | <kbd>0</kbd> | Remove every tag |
+| <kbd>*</kbd> | Open every conversation in the list | <kbd>1</kbd> … <kbd>9</kbd> | Add or remove a tag (the first nine, in Settings order) |
+| <kbd>\</kbd> | Fold every conversation in the list | <kbd>0</kbd> | Remove every tag |
 | | | <kbd>D</kbd> | Delete permanently, without going to Trash |
 | | | <kbd>z</kbd> | Snooze |
 
@@ -217,7 +217,7 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+K</kbd> | Command palette with `>` already typed: actions only |
 | <kbd>Delete</kbd> | Delete the selected messages, or the message you are reading, in the main window or its own |
 | <kbd>Backspace</kbd> | Delete the selected messages, with the list focused |
-| <kbd>→</kbd> <kbd>←</kbd> | Open a conversation out in the list, or fold it back up, with the list focused; <kbd>←</kbd> works from any of its replies |
+| <kbd>→</kbd> <kbd>←</kbd> | Open a conversation out in the list, or fold it back up, with the list focused; <kbd>←</kbd> works from any of its replies. In a [reply tree](DOCUMENTATION.md#message-list-layout) they open and fold a reply's own replies, and <kbd>←</kbd> on a reply with none open folds the branch it is in |
 | <kbd>←</kbd> <kbd>→</kbd> | Fold the date section of a message whose conversation is folded or that stands alone, and open a folded section from its heading, with the list grouped by date |
 | <kbd>Shift+Delete</kbd> | Delete the selected messages permanently, without going to Trash, after asking |
 | <kbd>Ctrl+F</kbd> | Search the message list, or find in the message when it has the focus; in the message source, find in the source |

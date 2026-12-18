@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **New: replies as a tree in the one-line list** (#820, requested by
+  glemco). An opened-out conversation puts each reply under the message it
+  answers, set in a step per level, so the replies to each patch of a
+  series sit under that patch. An arrow before a reply's subject folds its
+  replies away and opens them again; <kbd>→</kbd> and <kbd>←</kbd> do the
+  same with the list focused. Clicking a reply that has replies opens it in
+  the reader with them and no others. <kbd>*</kbd> opens out every
+  conversation in the list and <kbd>\</kbd> folds them all. **Settings →
+  Conversations → Show replies as a tree** is on by default; cards keep
+  time order.
 - **New: find in the message you are writing** (#825, requested by 3v1n0).
   <kbd>Ctrl+F</kbd> in the composer, inline or in its own window, opens a
   find bar above the text instead of the message list's search. Matches are

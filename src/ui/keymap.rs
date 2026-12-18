@@ -57,6 +57,9 @@ pub(crate) enum Shortcut {
     /// Gmail's ; (expand, `false`) and : (collapse, `true`): every message
     /// of the open conversation.
     FoldAll(bool),
+    /// Open out every conversation in the message list (`true`), or fold
+    /// them all (#820).
+    OpenConversations(bool),
     /// Gmail's z.
     Undo,
     /// Gmail's v: the Move To picker.

@@ -6782,6 +6782,14 @@ msgstr "Expandeix o replega tots els missatges de la conversa"
 msgid "Collapse every message of the conversation"
 msgstr "Expandeix o replega tots els missatges de la conversa"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Tanca la conversa i torna a la llista"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Tanca la conversa i torna a la llista"
+
 msgid "Reply to all"
 msgstr "Respon a tots"
 
@@ -7140,6 +7148,14 @@ msgstr "Reenviat"
 #, fuzzy
 msgid "Snoozed until {when}"
 msgstr "Programat per a {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Carpetes"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Mostra els destinataris"
 
 msgid "In {folder}"
 msgstr "A {folder}"
@@ -8547,6 +8563,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Expandeix les converses per defecte"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Mostra com a llista"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Mostra les teves pròpies respostes a la llista de missatges"

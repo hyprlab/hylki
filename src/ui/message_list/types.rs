@@ -113,6 +113,9 @@ pub(crate) enum MessageListInput {
     SetReplyTimes(super::activity::ReplyTimes),
     /// Whether a conversation's row names everyone who wrote in it (#752).
     SetThreadSenders(bool),
+    /// Whether an opened-out conversation in the one-line list is a reply
+    /// tree (#820).
+    SetThreadTree(bool),
     /// Gmail's keys (#392): Enter on a row the cursor is on opens it in the
     /// reader rather than a window of its own.
     SetGmailKeys(bool),
@@ -349,6 +352,13 @@ pub(crate) enum MessageListInput {
     DebugRowMenu,
     /// Expand/collapse a conversation thread.
     ToggleThread((u32, String)),
+    /// Fold away, or open again, the replies under a reply in a reply tree
+    /// (#820); `focus` selects it first.
+    ToggleBranch { key: (u32, u32), focus: bool },
+    /// A folded branch's replies have slid shut: drop them.
+    FinishFoldBranch((u32, u32)),
+    /// Open out every conversation in the list (true), or fold them all.
+    OpenAllConversations(bool),
     /// Right or Left on a conversation in the list (#540): open it out or
     /// fold it. `head` is where its row is when the key was pressed on one
     /// of its replies, which go with the fold, so the keyboard moves there.

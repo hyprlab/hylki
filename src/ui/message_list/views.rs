@@ -137,8 +137,10 @@ impl MessageList {
         own.sort();
         let mut graph: Vec<&u32> = self.graph_accounts.iter().collect();
         graph.sort();
+        let mut folded: Vec<&(u32, u32)> = self.folded_branches.iter().collect();
+        folded.sort();
         format!(
-            "{:?}{}{}{}{}{}{:?}{:?}{:?}{}{}{}{:?}{:?}{:?}{}",
+            "{:?}{}{}{}{}{}{:?}{:?}{:?}{}{}{}{}{:?}{:?}{:?}{:?}{}",
             sort,
             reversed,
             self.threading,
@@ -151,7 +153,9 @@ impl MessageList {
             self.thread_row_newest,
             self.thread_sort_replies,
             self.thread_senders,
+            self.tree_active(),
             expanded,
+            folded,
             own,
             graph,
             self.contact_addresses.as_ref().map_or(0, |c| c.len()),

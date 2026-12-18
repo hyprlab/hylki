@@ -13,6 +13,12 @@ use crate::ui::column_bin::ColumnBin;
 use adw::prelude::*;
 use relm4::prelude::*;
 
+/// How far each level of a reply tree sets its rows in (#820).
+const TWIG_INDENT_PX: i32 = 14;
+/// The deepest a reply is set in: a long thread's later replies line up at
+/// this depth rather than push their subjects out of the column.
+const TWIG_DEPTH_MAX: u16 = 12;
+
 impl Row {
     /// Fill the widgets from the bound message and the list's look.
     pub(crate) fn refresh(&self) {
@@ -36,6 +42,7 @@ impl Row {
         }
         self.refresh_date(&data, &look, &shared);
         self.refresh_subject(&data, &look, &shared, unread);
+        self.refresh_twig(&data, &look);
         self.refresh_preview(&data, &look);
         self.refresh_swipe_state(&shared, &look);
         self.sync_swipe_strip();
@@ -287,8 +294,9 @@ impl Row {
             .set_tooltip_text(mark.as_ref().map(|m| m.tooltip.as_str()));
         w.chip.set_visible(meta.count > 1);
         w.chip_count.set_label(&meta.count.to_string());
+        // A reply tree's own arrow opens the conversation instead (#820).
         w.chip_caret
-            .set_visible(look.thread_expansion && meta.expandable);
+            .set_visible(look.thread_expansion && meta.expandable && !look.tree);
         w.chip_caret.set_css_classes(if meta.expanded {
             &["thread-toggle-icon", "open"]
         } else {
@@ -349,6 +357,40 @@ impl Row {
             w.pills_line
                 .set_visible(below && look.show_subject && w.tags_box.first_child().is_some());
         }
+    }
+
+    /// A reply tree's fold arrow (#820), set in by the row's depth: on a
+    /// conversation's row it opens the conversation, on a reply its
+    /// replies. Every row keeps the room for it, so the subjects line up.
+    fn refresh_twig(&self, data: &RowData, look: &RowLook) {
+        let meta = &data.meta;
+        let w = &self.w;
+        let tree = look.single_line && look.tree;
+        w.twig.set_visible(tree);
+        if !tree {
+            return;
+        }
+        let (folds, open) = if meta.is_child {
+            (meta.replies > 0, !meta.branch_folded)
+        } else {
+            (meta.expandable && meta.key.is_some(), meta.expanded)
+        };
+        let depth = i32::from(meta.depth.saturating_sub(1).min(TWIG_DEPTH_MAX));
+        w.twig.set_margin_start(depth * TWIG_INDENT_PX);
+        w.twig.set_can_target(folds);
+        w.twig_caret.set_opacity(if folds { 1.0 } else { 0.0 });
+        w.twig_caret.set_css_classes(if open {
+            &["thread-toggle-icon", "open"]
+        } else {
+            &["thread-toggle-icon"]
+        });
+        let tip = match (folds, meta.is_child, open) {
+            (false, _, _) => None,
+            (true, false, _) => Some(i18n("Show conversation")),
+            (true, true, true) => Some(i18n("Fold replies")),
+            (true, true, false) => Some(i18n("Show replies")),
+        };
+        w.twig.set_tooltip_text(tip.as_deref());
     }
 
     /// The preview line and its lock.
@@ -572,6 +614,8 @@ impl Row {
         let tags: &gtk::Widget = w.tags_box.upcast_ref();
         let lock: &gtk::Widget = w.lock.upcast_ref();
         let preview: &gtk::Widget = w.preview.upcast_ref();
+        let twig: &gtk::Widget = w.twig.upcast_ref();
+        detach(twig);
         if let Some(columns) = columns {
             // In the setting's order; a column that is off keeps its widget
             // wherever it was, hidden. The conversation chip rides at the
@@ -588,9 +632,11 @@ impl Row {
                     ListColumn::Recipients => into(&w.line, &[w.recipients_col.upcast_ref()]),
                     ListColumn::Correspondents => into(&w.line, &[w.people_col.upcast_ref()]),
                     ListColumn::Subject => {
-                        detach(subject);
-                        w.subject_col.set_child(Some(subject));
-                        into(&w.line, &[lock, w.subject_col.upcast_ref(), receipt, chip]);
+                        // The fold arrow goes in the subject's own column,
+                        // so the heading over it lines up with the tree.
+                        into(&w.subject_cell, &[twig, lock, subject]);
+                        w.subject_col.set_child(Some(&w.subject_cell));
+                        into(&w.line, &[w.subject_col.upcast_ref(), receipt, chip]);
                     }
                     ListColumn::Tags => {
                         detach(tags);

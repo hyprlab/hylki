@@ -58,6 +58,13 @@ pub(super) struct RowWidgets {
     /// The bins the sender, the subject and the date move into on one line.
     pub(super) name_col: ColumnBin,
     pub(super) subject_col: ColumnBin,
+    /// What the subject column holds on one line: the reply tree's fold
+    /// arrow (#820), the lock and the subject.
+    pub(super) subject_cell: gtk::Box,
+    /// The fold arrow, set in by the reply's depth in its tree, and its
+    /// caret.
+    pub(super) twig: gtk::Button,
+    pub(super) twig_caret: gtk::Image,
     pub(super) date_col: ColumnBin,
     pub(super) name: super::name_fit::NameFit,
     /// The replied and forwarded arrows (#454), and the box that keeps them
@@ -300,6 +307,22 @@ impl Row {
                 }
             });
             self.w.chip.connect_clicked(move |_| toggle());
+        }
+        // A reply tree's fold arrow (#820): a reply's own replies, or on the
+        // conversation's row the conversation, as its chip.
+        {
+            let toggle = on(|r| {
+                let Some(data) = r.data() else { return };
+                if data.meta.is_child {
+                    r.send(MessageListInput::ToggleBranch {
+                        key: (data.msg.account_id, data.msg.id),
+                        focus: false,
+                    });
+                } else if let Some(key) = data.meta.key.clone() {
+                    r.send(MessageListInput::ToggleThread(key));
+                }
+            });
+            self.w.twig.connect_clicked(move |_| toggle());
         }
 
         self.wire_swipe();

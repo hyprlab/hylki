@@ -6281,6 +6281,14 @@ msgstr "スレッド内のすべてのメッセージを展開"
 msgid "Collapse every message of the conversation"
 msgstr "スレッド内のすべてのメッセージを折りたたむ"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "一覧でスレッドを展開・折りたたみ"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "一覧でスレッドを展開・折りたたみ"
+
 msgid "Reply to all"
 msgstr "全員に返信"
 
@@ -6608,6 +6616,14 @@ msgstr "転送済み"
 
 msgid "Snoozed until {when}"
 msgstr "{when} までスヌーズ中"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "フォルダー"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "宛先を表示"
 
 msgid "In {folder}"
 msgstr "{folder} 内"
@@ -7942,6 +7958,13 @@ msgstr "オフにすると、スレッド内のメッセージは閲覧ペイン
 
 msgid "Expand conversations by default"
 msgstr "既定でスレッドを展開する"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "リスト表示"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "メッセージ一覧に自分の返信を表示する"

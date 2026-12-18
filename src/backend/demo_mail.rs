@@ -461,6 +461,11 @@ pub(super) fn sample_messages() -> Vec<Message> {
         m.answered = answered.contains(&m.message_id);
         m.forwarded = m.id == 11;
     }
+    // HYLKI_DEMO_TREE=1 adds a patch series to answer in a reply tree (#820).
+    if std::env::var("HYLKI_DEMO_TREE").is_ok_and(|v| v == "1") {
+        let newest = out.iter().map(|m| m.timestamp).max().unwrap_or(1_700_000_000);
+        out.extend(super::demo_tree::patch_series(newest));
+    }
     // HYLKI_DEMO_BULK=N pads every account's Inbox and Sent with N more
     // messages, to exercise the list at a real mailbox's size.
     if let Some(n) = std::env::var("HYLKI_DEMO_BULK")

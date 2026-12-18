@@ -5961,6 +5961,12 @@ msgstr ""
 msgid "Collapse every message of the conversation"
 msgstr ""
 
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
 msgid "Reply to all"
 msgstr ""
 
@@ -6279,6 +6285,12 @@ msgid "Forwarded"
 msgstr ""
 
 msgid "Snoozed until {when}"
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
 msgstr ""
 
 msgid "In {folder}"
@@ -7558,6 +7570,12 @@ msgid "Off, a conversation’s messages show only in the reading pane."
 msgstr ""
 
 msgid "Expand conversations by default"
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
 msgstr ""
 
 msgid "Show your own replies in the message list"

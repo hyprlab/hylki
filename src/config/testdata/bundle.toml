@@ -24,6 +24,7 @@ thread_expansion = false
 thread_row_newest = false
 thread_sort_replies = false
 thread_senders = true
+thread_tree = true
 thread_newest_first = false
 fold_messages = "never"
 always_show_recipients = false

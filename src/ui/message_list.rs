@@ -15,6 +15,7 @@ pub(crate) use crate::ui::message_row::{tag_menu_entries, RowAction};
 use crate::ui::message_row::{RowData, RowShared};
 
 mod activity;
+mod branches;
 mod component;
 mod conversations;
 mod day_fold;
@@ -32,6 +33,7 @@ mod on_search;
 mod on_selection;
 mod on_threads;
 mod query;
+mod reply_tree;
 mod rows;
 mod scrub;
 mod search;
@@ -217,6 +219,14 @@ pub(crate) struct MessageList {
     /// Whether a conversation's row names everyone who wrote in it rather
     /// than only who wrote last (#752). On by default.
     thread_senders: bool,
+    /// Whether an opened-out conversation is a reply tree while the list is
+    /// one line per message (#820). On by default; cards keep time order.
+    thread_tree: bool,
+    /// The messages whose replies are folded away under them in a reply
+    /// tree (#820), by (account, id).
+    folded_branches: std::collections::HashSet<(u32, u32)>,
+    /// A branch whose replies are sliding shut, until they are dropped.
+    folding_branches: std::collections::HashMap<(u32, u32), gtk::glib::SourceId>,
     /// Every address you send from, lower case: with `thread_row_newest`
     /// off, the mail you sent is not nested under a conversation's row
     /// either (#388).

@@ -148,6 +148,9 @@ impl AppModel {
             }
             // The reader knows whether its messages are cards to fold.
             Shortcut::FoldAll(folded) => self.message_view.emit(MessageViewInput::FoldAll(folded)),
+            Shortcut::OpenConversations(open) => self
+                .message_list
+                .emit(MessageListInput::OpenAllConversations(open)),
             Shortcut::Delete => sender.input(AppMsg::Delete),
             Shortcut::DeleteForever => sender.input(AppMsg::DeleteForever),
             Shortcut::Spam => sender.input(AppMsg::MarkSpam),

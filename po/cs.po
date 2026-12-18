@@ -6490,6 +6490,14 @@ msgstr "Rozbalit všechny zprávy v konverzaci"
 msgid "Collapse every message of the conversation"
 msgstr "Sbalit všechny zprávy v konverzaci"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
+
 msgid "Reply to all"
 msgstr "Odpovědět všem"
 
@@ -6824,6 +6832,14 @@ msgstr "Přeposláno"
 
 msgid "Snoozed until {when}"
 msgstr "Odloženo do {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Složky"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Zobrazit příjemce"
 
 msgid "In {folder}"
 msgstr "Ve složce {folder}"
@@ -8176,6 +8192,13 @@ msgstr "Při vypnutí se zprávy konverzace zobrazují pouze v podokně čtení.
 
 msgid "Expand conversations by default"
 msgstr "Ve výchozím nastavení rozbalovat konverzace"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Zobrazit jako seznam"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Zobrazovat vlastní odpovědi v seznamu zpráv"

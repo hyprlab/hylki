@@ -6547,6 +6547,14 @@ msgstr "Alle Nachrichten der Unterhaltung ausklappen"
 msgid "Collapse every message of the conversation"
 msgstr "Alle Nachrichten der Unterhaltung einklappen"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Unterhaltung in der Liste öffnen oder einklappen"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Unterhaltung in der Liste öffnen oder einklappen"
+
 msgid "Reply to all"
 msgstr "Allen antworten"
 
@@ -6878,6 +6886,14 @@ msgstr "Weitergeleitet"
 
 msgid "Snoozed until {when}"
 msgstr "Zurückgestellt bis {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Ordner"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Empfänger anzeigen"
 
 msgid "In {folder}"
 msgstr "In {folder}"
@@ -8236,6 +8252,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Unterhaltungen standardmäßig ausklappen"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Als Liste anzeigen"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Eigene Antworten in der Nachrichtenliste anzeigen"

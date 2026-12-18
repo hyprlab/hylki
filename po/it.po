@@ -6686,6 +6686,14 @@ msgstr "Espande o raggruppa ogni messaggio della conversazione"
 msgid "Collapse every message of the conversation"
 msgstr "Espande o raggruppa ogni messaggio della conversazione"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Apre o chiude una conversazione nella lista"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Apre o chiude una conversazione nella lista"
+
 msgid "Reply to all"
 msgstr "Rispondi a tutti"
 
@@ -7027,6 +7035,14 @@ msgstr "Inoltrati"
 
 msgid "Snoozed until {when}"
 msgstr "Posticipata fino a {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Cartelle"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Mostra destinatari"
 
 msgid "In {folder}"
 msgstr "In {folder}"
@@ -8403,6 +8419,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Conversazioni espanse per impostazione predefinita"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Mostra come elenco"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Includere le risposte nell'elenco messaggi"

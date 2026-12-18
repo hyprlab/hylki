@@ -113,6 +113,39 @@ impl AppModel {
         }
     }
 
+    /// HYLKI_SHOWCASE_BRANCH=<account>:<id>[@<seconds>] folds or opens the
+    /// replies under that reply in a reply tree (#820), as its arrow does,
+    /// several comma-separated; HYLKI_SHOWCASE_CONVERSATIONS=open|fold
+    /// [@<seconds>] opens out or folds every conversation, as * and \ do.
+    pub(super) fn probe_branches(&self) {
+        let list = self.message_list.sender().clone();
+        if let Ok(v) = std::env::var("HYLKI_SHOWCASE_BRANCH") {
+            for item in v.split(',') {
+                let (item, at) = showcase_at(item, 6);
+                let Some((a, id)) = item
+                    .split_once(':')
+                    .and_then(|(a, id)| Some((a.parse::<u32>().ok()?, id.parse::<u32>().ok()?)))
+                else {
+                    continue;
+                };
+                let list = list.clone();
+                gtk::glib::timeout_add_seconds_local_once(at, move || {
+                    let _ = list.send(MessageListInput::ToggleBranch {
+                        key: (a, id),
+                        focus: false,
+                    });
+                });
+            }
+        }
+        if let Ok(v) = std::env::var("HYLKI_SHOWCASE_CONVERSATIONS") {
+            let (which, at) = showcase_at(&v, 6);
+            let open = which == "open";
+            gtk::glib::timeout_add_seconds_local_once(at, move || {
+                let _ = list.send(MessageListInput::OpenAllConversations(open));
+            });
+        }
+    }
+
     /// HYLKI_SHOWCASE_TRANSLATE=<account>:<id>[@<seconds>] translates
     /// that message (open by then) at 8 s, as its A文 button would, so a
     /// translation can be captured (#327).

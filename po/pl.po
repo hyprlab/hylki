@@ -7013,6 +7013,14 @@ msgstr "Poprzednia wiadomość w rozmowie"
 msgid "Collapse every message of the conversation"
 msgstr "Poprzednia wiadomość w rozmowie"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Cała rozmowa"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Cała rozmowa"
+
 msgid "Reply to all"
 msgstr "Odpowiedz wszystkim"
 
@@ -7394,6 +7402,14 @@ msgstr "Przekaż dalej"
 #, fuzzy
 msgid "Snoozed until {when}"
 msgstr "Zaplanowano na {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Katalogi"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Wyświetl odbiorców"
 
 #, fuzzy
 msgid "In {folder}"
@@ -8844,6 +8860,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Domyślne rozwijanie rozmów"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Wyświetl jako listę"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Wyświetlanie własnych odpowiedzi na liście wiadomości"

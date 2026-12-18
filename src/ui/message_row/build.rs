@@ -223,6 +223,18 @@ pub(super) fn build_widgets() -> RowWidgets {
     let (account, account_col) = column_label(ACCOUNT_COLUMN_PX);
     let name_col = ColumnBin::new(SENDER_COLUMN_PX);
     let subject_col = ColumnBin::new(0);
+    let subject_cell = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+    // A reply tree's fold arrow (#820): the messages under one fold and
+    // open from it, as a conversation does from its chip.
+    let twig = gtk::Button::new();
+    twig.add_css_class("flat");
+    twig.add_css_class("thread-twig");
+    twig.set_valign(gtk::Align::Center);
+    twig.set_focus_on_click(false);
+    twig.set_visible(false);
+    let twig_caret = gtk::Image::from_icon_name("pan-end-symbolic");
+    twig_caret.add_css_class("thread-toggle-icon");
+    twig.set_child(Some(&twig_caret));
     let date_col = ColumnBin::new(-1);
     let tags_col = ColumnBin::new(TAGS_COLUMN_PX);
     tags_col.set_visible(false);
@@ -295,6 +307,9 @@ pub(super) fn build_widgets() -> RowWidgets {
         due_col,
         name_col,
         subject_col,
+        subject_cell,
+        twig,
+        twig_caret,
         date_col,
         avatar_revealer,
         avatar,

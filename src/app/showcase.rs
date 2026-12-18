@@ -31,6 +31,7 @@ impl AppModel {
         probes::probe_zoom(sender);
         probes::probe_delete_attachment(sender);
         self.probe_select();
+        self.probe_branches();
         self.probe_translate();
         self.probe_card_delete();
         probes::probe_inbox(sender);

@@ -560,6 +560,9 @@ impl AppModel {
     /// Store the conversation on screen so returning to it is instant.
     pub(super) fn remember_thread(&mut self) {
         let Some(key) = self.thread_key else { return };
+        if self.thread_is_branch {
+            return;
+        }
         let thread = self.current_thread.clone();
         self.remember_thread_for(key, thread);
     }

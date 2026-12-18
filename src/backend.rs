@@ -7,6 +7,7 @@
 
 mod demo_cache;
 mod demo_mail;
+mod demo_tree;
 
 pub(crate) use demo_cache::seed_demo_cache;
 pub(crate) use demo_mail::demo_arrival;

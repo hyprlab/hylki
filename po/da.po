@@ -6428,6 +6428,14 @@ msgstr "Fold alle meddelelser i samtalen ud eller sammen"
 msgid "Collapse every message of the conversation"
 msgstr "Fold alle meddelelser i samtalen ud eller sammen"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Åbn eller fold en samtale sammen i listen"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Åbn eller fold en samtale sammen i listen"
+
 msgid "Reply to all"
 msgstr "Svar alle"
 
@@ -6762,6 +6770,14 @@ msgstr "Videresendt"
 
 msgid "Snoozed until {when}"
 msgstr "Udskudt til {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Mapper"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Vis modtagere"
 
 msgid "In {folder}"
 msgstr "I {folder}"
@@ -8108,6 +8124,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Fold samtaler ud som standard"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Vis som liste"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Vis dine egne svar i meddelelseslisten"

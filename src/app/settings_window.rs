@@ -124,6 +124,7 @@ impl AppModel {
             thread_row_newest: self.thread_row_newest,
             thread_sort_replies: self.thread_sort_replies,
             thread_senders: self.thread_senders,
+            thread_tree: self.thread_tree,
             confirm_thread_delete: self.confirm_thread_delete,
             message_theme: self.message_theme,
             override_fonts: self.override_fonts,

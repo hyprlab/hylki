@@ -6788,6 +6788,14 @@ msgstr "Ανάπτυξη ή σύμπτυξη όλων των μηνυμάτων 
 msgid "Collapse every message of the conversation"
 msgstr "Ανάπτυξη ή σύμπτυξη όλων των μηνυμάτων της συνομιλίας"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Άνοιγμα ή σύμπτυξη συζήτησης στη λίστα"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Άνοιγμα ή σύμπτυξη συζήτησης στη λίστα"
+
 msgid "Reply to all"
 msgstr "Απάντηση σε όλους"
 
@@ -7134,6 +7142,14 @@ msgstr "Προωθήθηκε"
 
 msgid "Snoozed until {when}"
 msgstr "Σε αναβολή έως {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Φάκελοι"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Εμφάνιση παραληπτών"
 
 msgid "In {folder}"
 msgstr "Στον φάκελο {folder}"
@@ -8526,6 +8542,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Ανάπτυξη συζητήσεων από προεπιλογή"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Εμφάνιση ως λίστα"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Εμφάνιση των δικών σας απαντήσεων στη λίστα μηνυμάτων"

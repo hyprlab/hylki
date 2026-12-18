@@ -40,7 +40,9 @@ The full list. The [README](../README.md) carries a shorter one.
   another client sync back automatically (IMAP IDLE plus reconciliation).
 - **Conversation threading** across folders: the count covers the whole
   conversation, and an expanded conversation shows your replies from Sent
-  and its archived messages alongside the folder's own.
+  and its archived messages alongside the folder's own. On one line, its
+  replies form a tree, each under the message it answers, with branches
+  that fold.
 - **Moving mail between accounts:** Move To lists every account's folders,
   and mail dragged onto another account's folder goes there too. Copy To
   stores a copy anywhere and leaves the original.

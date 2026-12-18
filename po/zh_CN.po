@@ -6066,6 +6066,14 @@ msgstr "展开或折叠会话中的所有邮件"
 msgid "Collapse every message of the conversation"
 msgstr "展开或折叠会话中的所有邮件"
 
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "在列表中打开或折叠会话"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "在列表中打开或折叠会话"
+
 msgid "Reply to all"
 msgstr "全部回复"
 
@@ -6395,6 +6403,14 @@ msgstr "已转发"
 
 msgid "Snoozed until {when}"
 msgstr "已稍后处理至 {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "文件夹"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "显示收件人"
 
 msgid "In {folder}"
 msgstr "在 {folder} 中"
@@ -7701,6 +7717,13 @@ msgstr "关闭时，会话中的邮件只在阅读窗格中显示。"
 
 msgid "Expand conversations by default"
 msgstr "默认展开会话"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "以列表显示"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "在邮件列表中显示你自己的回复"
