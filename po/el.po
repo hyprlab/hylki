@@ -1420,6 +1420,10 @@ msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτ
 msgid "Turn fullscreen on or off"
 msgstr "Ενεργοποίηση ή απενεργοποίηση πλήρους οθόνης"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτουργίας συγκέντρωσης"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr ""
 "Παράθυρο ανάγνωσης δεξιά από τη λίστα, κάτω από αυτήν ή απενεργοποιημένο"
@@ -1551,6 +1555,13 @@ msgstr "Παράθυρο ανάγνωσης κάτω"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Παράθυρο ανάγνωσης"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Προσθήκη αστεριού στη συζήτηση"
 
 msgid "Mail Accounts"
 msgstr "Λογαριασμοί αλληλογραφίας"

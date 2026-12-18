@@ -142,6 +142,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
             ("F9", i18n_noop("Collapse or expand the sidebar")),
             ("Ctrl+Shift+F", i18n_noop("Turn Focus Mode on or off")),
             ("F11", i18n_noop("Turn fullscreen on or off")),
+            ("Ctrl+T", i18n_noop("Turn conversation grouping on or off")),
             (
                 "Ctrl+Alt+1  /  2  /  3",
                 i18n_noop("Reading pane right of the list, below it, or off"),
@@ -346,6 +347,12 @@ impl AppModel {
         add(i18n("Hide Reading Pane"), &action, "Ctrl+Alt+3", || {
             AppMsg::SetReadingPane(crate::config::ReadingPane::Off)
         });
+        let grouping = if self.threading {
+            i18n("Turn Conversation Grouping Off")
+        } else {
+            i18n("Turn Conversation Grouping On")
+        };
+        add(grouping, &action, "Ctrl+T", || AppMsg::ToggleThreading);
         add(i18n("Settings"), &action, "Ctrl+,", || AppMsg::OpenSettings);
         add(i18n("Mail Accounts"), &action, "", || AppMsg::OpenAccounts);
         add(i18n("New Smart Folder…"), &action, "", || {

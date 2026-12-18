@@ -100,6 +100,12 @@ pub(crate) struct MessageList {
     /// does not hold yet, and when: it is selected once a rebuild brings it,
     /// unless the user picks something first (#332).
     late_select: Option<((u32, u32), std::time::Instant)>,
+    /// Conversations were switched on and are still being worked out: the
+    /// rebuild that has them follows the open message (PR #834).
+    regrouping: bool,
+    /// The reply that was open when its conversation's row took it in, and
+    /// that row, to go back to when conversations are switched off again.
+    taken_in: Option<((u32, u32), (u32, u32))>,
     /// All messages for the current folder (full searchable index). Shared
     /// with the rows rather than copied: a large folder is listed whole.
     all: Vec<Rc<Message>>,

@@ -1391,6 +1391,10 @@ msgstr "Включить или выключить режим концентра
 msgid "Turn fullscreen on or off"
 msgstr "Полноэкранный режим включен или выключен"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Включить или выключить режим концентрации"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Область чтения справа от списка, под ним или выключена"
 
@@ -1520,6 +1524,13 @@ msgstr "Панель чтения ниже"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Панель чтения"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Отметить переписку"
 
 msgid "Mail Accounts"
 msgstr "Почтовые учётные записи"

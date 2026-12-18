@@ -1423,6 +1423,10 @@ msgstr "Activa o desactiva el mode d'enfocament"
 msgid "Turn fullscreen on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr ""
 
@@ -1553,6 +1557,13 @@ msgstr "Lectura"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Lectura"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Destaca la conversa"
 
 msgid "Mail Accounts"
 msgstr "Comptes de correu"

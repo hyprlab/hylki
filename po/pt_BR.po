@@ -1363,6 +1363,10 @@ msgstr "Ativar ou desativar o modo de foco"
 msgid "Turn fullscreen on or off"
 msgstr "Ativar ou desativar a tela inteira"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Ativar ou desativar o modo de foco"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Painel de leitura à direita da lista, abaixo da lista ou oculto"
 
@@ -1492,6 +1496,13 @@ msgstr "Painel de leitura abaixo"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Painel de leitura"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Adicionar estrela à conversa"
 
 msgid "Mail Accounts"
 msgstr "Contas de email"

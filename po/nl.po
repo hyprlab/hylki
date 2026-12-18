@@ -1363,6 +1363,10 @@ msgstr "Focusmodus aan of uit"
 msgid "Turn fullscreen on or off"
 msgstr "Volledig scherm aan of uit"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Focusmodus aan of uit"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
 
@@ -1492,6 +1496,13 @@ msgstr "Leesvenster hieronder"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Leesvenster"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Gesprek een ster geven"
 
 msgid "Mail Accounts"
 msgstr "Mailaccounts"

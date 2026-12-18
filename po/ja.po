@@ -1311,6 +1311,10 @@ msgstr "集中モードを切り替え"
 msgid "Turn fullscreen on or off"
 msgstr "全画面表示を切り替え"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "集中モードを切り替え"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
 
@@ -1432,6 +1436,13 @@ msgstr "閲覧ペインを一覧の下に表示"
 
 msgid "Hide Reading Pane"
 msgstr "閲覧ペインを非表示"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "スレッドにスターを付ける"
 
 msgid "Mail Accounts"
 msgstr "メールアカウント"

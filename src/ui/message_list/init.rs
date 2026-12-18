@@ -33,6 +33,8 @@ impl MessageList {
             look_stale: Default::default(),
             pending_select: None,
             late_select: None,
+            regrouping: false,
+            taken_in: None,
             all: Vec::new(),
             search_pool: Vec::new(),
             pool_folders: Default::default(),

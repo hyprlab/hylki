@@ -307,6 +307,8 @@ pub(crate) enum PrefInput {
     RemoveDownloadsNow,
     ChangeKeepDownloads(u32),
     ToggleThreading(bool),
+    /// Switched outside this window, with Ctrl+T.
+    SetThreading(bool),
     ChangeReaderDefault(u32),
     ChangeReaderZoom(u32),
     ToggleThreadExpansion(bool),

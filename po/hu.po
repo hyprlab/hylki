@@ -1451,6 +1451,10 @@ msgstr "Fókuszmód be- vagy kikapcsolása"
 msgid "Turn fullscreen on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr ""
 
@@ -1598,6 +1602,13 @@ msgstr "Olvasás"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Olvasás"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Beszélgetés csillagozása"
 
 msgid "Mail Accounts"
 msgstr "Levelezési fiókok"

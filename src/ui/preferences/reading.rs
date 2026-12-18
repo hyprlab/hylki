@@ -17,6 +17,19 @@ impl Preferences {
         let _ = sender.output(PrefOutput::SetThreading(on));
     }
 
+    pub(super) fn on_set_threading(&mut self, on: bool) {
+        // For the Conversations page, should it be built later.
+        if let Some(init) = self.init.as_mut() {
+            init.threading = on;
+        }
+        if self.threading != on {
+            self.threading = on;
+            if let Some(p) = &self.conversations {
+                p.threading_row.set_active(on);
+            }
+        }
+    }
+
     pub(super) fn on_toggle_thread_expansion(&mut self, on: bool, sender: ComponentSender<Self>) {
         self.thread_expansion = on;
         let _ = sender.output(PrefOutput::SetThreadExpansion(on));

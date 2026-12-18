@@ -3027,6 +3027,12 @@ The name's tooltip lists everyone in full and who started the
 conversation. The names of those with unread mail in the folder are bold. **Settings → Conversations → Show all senders**, on
 by default, switched off, shows only who wrote last.
 
+**Settings → Conversations → Group messages by conversation**, on by default,
+switched off lists every message separately; <kbd>Ctrl+T</kbd> switches it
+from the main window. The open message stays in view: when the list is
+grouped, a reply's conversation opens, and when it is not, the reply does
+again.
+
 A conversation sits in the list by the newest message the folder holds.
 With **Settings → Conversations → Show your own replies in the message
 list** on, its row describes the newest message anywhere in the account,

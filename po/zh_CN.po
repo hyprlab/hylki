@@ -1276,6 +1276,10 @@ msgstr "开启或关闭专注模式"
 msgid "Turn fullscreen on or off"
 msgstr "开启或关闭全屏"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "开启或关闭专注模式"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "阅读窗格位于列表右侧、下方，或关闭"
 
@@ -1397,6 +1401,13 @@ msgstr "在列表下方显示阅读窗格"
 
 msgid "Hide Reading Pane"
 msgstr "隐藏阅读窗格"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "为会话加星标"
 
 msgid "Mail Accounts"
 msgstr "邮件账户"

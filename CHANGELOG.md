@@ -24,6 +24,13 @@
   conversation in the list and <kbd>\</kbd> folds them all. **Settings →
   Conversations → Show replies as a tree** is on by default; cards keep
   time order.
+- **New: switch conversation grouping with a key** (PR #834 by Gabriele
+  Monaco). <kbd>Ctrl+T</kbd>, or the command palette, lists every message
+  separately and groups them by conversation again, as **Settings →
+  Conversations → Group messages by conversation** does. The list keeps the
+  open message in view instead of going back to the top: a reply's
+  conversation opens when the list is grouped, and the reply itself when it
+  is not.
 - **New: find in the message you are writing** (#825, requested by 3v1n0).
   <kbd>Ctrl+F</kbd> in the composer, inline or in its own window, opens a
   find bar above the text instead of the message list's search. Matches are

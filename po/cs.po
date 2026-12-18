@@ -1368,6 +1368,10 @@ msgstr "Zapnout nebo vypnout režim soustředění"
 msgid "Turn fullscreen on or off"
 msgstr "Zapnout nebo vypnout celou obrazovku"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"
 
@@ -1489,6 +1493,13 @@ msgstr "Zobrazit panel čtení pod seznamem"
 
 msgid "Hide Reading Pane"
 msgstr "Skrýt panel čtení"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Přidat konverzaci hvězdičku"
 
 msgid "Mail Accounts"
 msgstr "Poštovní účty"

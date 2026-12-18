@@ -1480,6 +1480,10 @@ msgstr "Włącz lub wyłącz tryb skupienia"
 msgid "Turn fullscreen on or off"
 msgstr "Włącz lub wyłącz tryb skupienia"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Włącz lub wyłącz tryb skupienia"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr ""
 
@@ -1627,6 +1631,13 @@ msgstr "Czytanie"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Czytanie"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Oznacz rozmowę gwiazdką"
 
 msgid "Mail Accounts"
 msgstr "Konta pocztowe"

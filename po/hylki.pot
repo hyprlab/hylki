@@ -1261,6 +1261,9 @@ msgstr ""
 msgid "Turn fullscreen on or off"
 msgstr ""
 
+msgid "Turn conversation grouping on or off"
+msgstr ""
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr ""
 
@@ -1379,6 +1382,12 @@ msgid "Show Reading Pane Below the List"
 msgstr ""
 
 msgid "Hide Reading Pane"
+msgstr ""
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+msgid "Turn Conversation Grouping On"
 msgstr ""
 
 msgid "Mail Accounts"

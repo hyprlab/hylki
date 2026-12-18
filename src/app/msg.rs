@@ -997,6 +997,8 @@ pub(crate) enum AppMsg {
     ZoomMessage(i8),
     /// Ctrl+C while the reader's view does not hold the keyboard.
     CopyReaderSelection,
+    /// Ctrl+T: group the list by conversation, or list messages separately.
+    ToggleThreading,
 
     // ---- on_prefs_reader (prefs_reader.rs) ----
     /// Settings → Reading: the zoom every launch starts at.

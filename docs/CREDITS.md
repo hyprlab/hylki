@@ -223,6 +223,8 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   day picked in the panel's time zone, month view clicks kept to the date
   and the count, every cached inbox shown at once at launch, and the
   Japanese translation.
+- [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834)):
+  Ctrl+T for conversation grouping, with the open message kept in view.
 
 ## Reports, design and ideas
 

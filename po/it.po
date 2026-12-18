@@ -1366,6 +1366,10 @@ msgstr "Modalità focus attiva/disattiva"
 msgid "Turn fullscreen on or off"
 msgstr "Modalità focus attiva/disattiva"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Modalità focus attiva/disattiva"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Pannello di lettura a destra della lista, sotto o disattivato"
 
@@ -1495,6 +1499,13 @@ msgstr "Lettura"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Lettura"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Contrassegna la conversazione"
 
 msgid "Mail Accounts"
 msgstr "Account email"

@@ -1,11 +1,14 @@
 //! Conversations: thread keys computed off the main thread, the cache's
 //! answers about threads, and expanding or collapsing one.
 
-use super::threading::{unasked_threads, SourceThreads};
+use super::threading::{row_holding, unasked_threads, SourceThreads};
 use super::types::MessageListOutput;
 use super::MessageList;
 use crate::models::ThreadSummary;
 use relm4::prelude::*;
+
+/// Rows put on screen past the one to centre: more than a tall window shows.
+const ROWS_PAST: usize = 100;
 
 impl MessageList {
     pub(super) fn on_threads_ready(&mut self, gen: u64, threads: SourceThreads) {
@@ -145,11 +148,78 @@ impl MessageList {
     }
 
     pub(super) fn on_set_threading(&mut self, on: bool) {
-        if self.threading != on {
-            self.threading = on;
-            self.rebuild();
-            self.scroll_top();
+        if self.threading == on {
+            return;
         }
+        self.threading = on;
+        let open = self.selected_id.is_some() || !self.selected_ids.is_empty();
+        // A large list's conversations are worked out off the main loop: the
+        // rows stay as they are until then, or the open message would be
+        // looked for among a few of them (`on_run_queued_rebuild`).
+        self.regrouping = on && open && self.threads_pending();
+        if !self.regrouping {
+            self.regroup();
+        }
+    }
+
+    /// Rebuild the list for conversations switched on or off, with the open
+    /// message kept in view (PR #834): its own row, or the row of the
+    /// conversation that took it in, which opens, as it is what the row
+    /// stands for. Switched back, the reply is open again.
+    pub(super) fn regroup(&mut self) {
+        self.regrouping = false;
+        let open = self
+            .selected_id
+            .or_else(|| self.selected_ids.first().copied());
+        let back = self
+            .taken_in
+            .take()
+            .filter(|(_, row)| !self.threading && Some(*row) == open)
+            .map(|(reply, _)| reply);
+        let focused = self.cursor_position().is_some();
+        self.rebuild();
+        let at = back
+            .or(open)
+            .and_then(|key| Some((key, self.row_holding(key)?)));
+        let Some((key, idx)) = at else {
+            self.scroll_top();
+            return;
+        };
+        // Rows past it as well, or the last one could not be centred.
+        let wanted = idx + ROWS_PAST;
+        if wanted > self.shown.len() {
+            self.grow_window(wanted - self.shown.len());
+        }
+        let row = self.shown.get(idx).map(|m| (m.account_id, m.id));
+        // Several selected stay selected, those that still have a row.
+        if self.selected_ids.len() <= 1 {
+            if let Some(row) = row.filter(|r| self.threading && *r != key) {
+                self.taken_in = Some((key, row));
+            }
+            self.select_positions(&[idx]);
+        }
+        if focused {
+            // The row that had the keyboard may be gone. Left to itself, GTK
+            // gives the keyboard to the first row and opens that one.
+            self.focus_row(idx);
+            self.hide_focus_ring();
+        }
+        self.scroll_to_centered(idx);
+    }
+
+    /// Where the message `key` is in the list, past the rows on screen too:
+    /// its own row, or the one its conversation has.
+    fn row_holding(&self, key: (u32, u32)) -> Option<usize> {
+        let rows = || {
+            let tail = self.tail.iter().map(|r| &r.msg);
+            self.shown.iter().chain(tail).map(|m| &**m)
+        };
+        if !self.threading {
+            return row_holding(key, rows(), None, &Default::default());
+        }
+        let source = self.active_source();
+        let m = source.iter().find(|m| (m.account_id, m.id) == key);
+        row_holding(key, rows(), m.map(|m| &**m), &self.source_threads().keys)
     }
 
     pub(super) fn on_set_thread_expansion(&mut self, on: bool) {

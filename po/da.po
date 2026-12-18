@@ -1339,6 +1339,10 @@ msgstr "Slå fokustilstand til eller fra"
 msgid "Turn fullscreen on or off"
 msgstr "Slå fuld skærm til eller fra"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Slå fokustilstand til eller fra"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Læserude til højre for listen, under den eller skjult"
 
@@ -1460,6 +1464,13 @@ msgstr "Vis læseruden under listen"
 
 msgid "Hide Reading Pane"
 msgstr "Skjul læseruden"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Stjernemarkér samtale"
 
 msgid "Mail Accounts"
 msgstr "Mailkonti"

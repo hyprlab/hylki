@@ -1363,6 +1363,10 @@ msgstr "Fokusmodus ein- oder ausschalten"
 msgid "Turn fullscreen on or off"
 msgstr "Vollbildmodus ein- oder ausschalten"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Fokusmodus ein- oder ausschalten"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Lesebereich rechts neben der Liste, unterhalb oder aus"
 
@@ -1485,6 +1489,13 @@ msgstr "Lesebereich unterhalb"
 
 msgid "Hide Reading Pane"
 msgstr "Lesebereich ausblenden"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Unterhaltung mit Stern markieren"
 
 msgid "Mail Accounts"
 msgstr "E-Mail-Konten"

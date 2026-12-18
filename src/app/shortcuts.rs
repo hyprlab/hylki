@@ -12,6 +12,7 @@ use crate::ui::compose::ComposeInput;
 use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::message_list::{BulkAction, MessageListInput, RowAction};
 use crate::ui::message_view::MessageViewInput;
+use crate::ui::preferences::PrefOutput;
 
 use super::flags::read_label;
 use crate::ui::keymap::{
@@ -569,6 +570,9 @@ impl AppModel {
 
             AppMsg::CopyReaderSelection => {
                 self.message_view.emit(MessageViewInput::CopySelection);
+            }
+            AppMsg::ToggleThreading => {
+                sender.input(AppMsg::Pref(PrefOutput::SetThreading(!self.threading)));
             }
             _ => unreachable!("not routed to on_shortcuts"),
         }

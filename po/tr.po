@@ -1359,6 +1359,10 @@ msgstr "Odak Modu'nu aç veya kapat"
 msgid "Turn fullscreen on or off"
 msgstr "Tam ekranı aç veya kapat"
 
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Odak Modu'nu aç veya kapat"
+
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Okuma bölmesini listenin sağına veya altına yerleştir ya da kapat"
 
@@ -1488,6 +1492,13 @@ msgstr "Okuma Bölmesi Altta"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Okuma Bölmesi"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Konuşmayı Yıldızla"
 
 msgid "Mail Accounts"
 msgstr "E-posta Hesapları"

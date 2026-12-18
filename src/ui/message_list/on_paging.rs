@@ -135,6 +135,8 @@ impl MessageList {
         self.switched = true;
         self.window = LIST_WINDOW;
         self.late_select = None;
+        self.regrouping = false;
+        self.taken_in = None;
         if std::mem::take(&mut self.checking) {
             let _ = sender.output(MessageListOutput::Checked(None));
         }
@@ -150,6 +152,7 @@ impl MessageList {
         if let Some(preserve) = self.rebuild_queued.take() {
             match self.pending_restore.take() {
                 Some(snap) => self.restore_view(snap),
+                None if self.regrouping && !self.threads_pending() => self.regroup(),
                 None => self.rebuild(),
             }
             if !preserve {
