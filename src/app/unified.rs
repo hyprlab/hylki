@@ -229,7 +229,7 @@ impl AppModel {
 
     /// Every message of the open unified view: its slices, and for a folder
     /// not copied yet, the folder's cache.
-    fn unified_content(&self) -> impl Iterator<Item = &Message> {
+    pub(super) fn unified_content(&self) -> impl Iterator<Item = &Message> {
         let filled = self
             .unified_slices
             .iter()

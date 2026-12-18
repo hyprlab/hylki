@@ -6,7 +6,7 @@ use tokio::sync::mpsc::UnboundedSender;
 
 use crate::config::{AccountConfig, Protocol};
 use crate::i18n::i18n;
-use crate::models::FolderKind;
+use crate::models::{Account, Folder, FolderKind};
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::notifications::NotifyInput;
@@ -14,12 +14,24 @@ use crate::ui::sidebar::SidebarInput;
 use crate::worker::{self, MailRequest};
 
 use super::demo::demo_mode;
+use super::folders::fit_to_account;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::sidebar::set_sidebar_header_compact;
 use super::sidebar_peek::SIDEBAR_RAIL_WIDTH;
 use super::worker_events::map_event;
 use super::AppModelWidgets;
+
+/// The sidebar must know all enabled accounts before it chooses the launch
+/// view. A worker reporting late must not leave its cached inbox out.
+fn startup_accounts(config: &[AccountConfig]) -> Vec<Account> {
+    config
+        .iter()
+        .enumerate()
+        .filter(|(_, c)| c.enabled)
+        .map(|(i, c)| Account::from_config(i as u32 + 1, c))
+        .collect()
+}
 
 /// A Refresh button's two faces: the icon, and the spinner shown while
 /// any account is busy.
@@ -196,9 +208,9 @@ impl AppModel {
     /// Once at start, with no worker writing yet: rows of folders the accounts
     /// do not have go (see `Cache::drop_rows_of_missing_folders`).
     fn tidy_cached_folders(&self) {
-        if demo_mode() {
+        let Some(cache) = self.cache.as_ref().filter(|_| !demo_mode()) else {
             return;
-        }
+        };
         let on_a_server: Vec<(u32, Vec<String>)> = self
             .config
             .iter()
@@ -212,9 +224,7 @@ impl AppModel {
             .map(|(i, a)| (i as u32 + 1, a.hidden_folders.clone()))
             .collect();
         let started = std::time::Instant::now();
-        match crate::cache::Cache::open()
-            .and_then(|cache| cache.drop_rows_of_missing_folders(&on_a_server))
-        {
+        match cache.drop_rows_of_missing_folders(&on_a_server) {
             Ok(0) => {}
             Ok(gone) => tracing::info!(
                 "cache: dropped {gone} messages of folders the accounts do not have, in {:?}",
@@ -224,77 +234,88 @@ impl AppModel {
         }
     }
 
-    /// Paint the mail panes straight from the disk cache, before any worker
-    /// has spoken: every enabled account's folder list and inbox slice is
-    /// loaded synchronously at startup, so "All Inboxes" (the launch view) is
-    /// full the instant the window appears. The workers' own cache-first
-    /// loads and syncs then replace each slice with whatever changed since
-    /// the app last ran.
-    fn prime_from_cache(&mut self) {
-        self.claim_cached_accounts();
-        self.tidy_cached_folders();
-        let cache = match crate::cache::Cache::open() {
-            Ok(cache) => cache,
-            Err(e) => {
-                tracing::error!("cache unavailable, nothing shown from it at start: {e}");
-                return;
+    /// List every enabled account with the folders the cache holds for it, so
+    /// the sidebar is whole before any worker has reported: they report one
+    /// by one, and the view picked on the first would miss the rest.
+    fn list_accounts_from_cache(&mut self) {
+        let accounts = startup_accounts(&self.config);
+        // Layout not remembered: an account starts folded up. Only on
+        // arrival, so opening it by hand sticks for the session.
+        if !self.remember_sidebar {
+            for a in &accounts {
+                let known = self.accounts.iter().any(|old| old.email == a.email);
+                if !known && !self.collapsed.contains(&a.email) {
+                    self.collapsed.push(a.email.clone());
+                }
             }
-        };
-        for (i, c) in self.config.iter().enumerate() {
-            if !c.enabled {
+        }
+        self.accounts = accounts;
+        let Some(cache) = &self.cache else { return };
+        for account in &self.accounts {
+            let account_id = account.id;
+            let Some(c) = self.config.get(account_id as usize - 1) else {
                 continue;
-            }
-            let account_id = (i + 1) as u32;
+            };
             let mut folders = cache.load_folders(account_id);
             if folders.is_empty() {
                 continue;
             }
-            crate::models::localize_special_folder_names(&mut folders);
-            if let Some(inbox) = folders.iter().find(|f| f.kind == FolderKind::Inbox) {
-                let messages = cache.load_messages(account_id, &inbox.path, inbox.id);
-                if !messages.is_empty() {
-                    self.message_cache
-                        .insert((account_id, inbox.id), messages.clone().into());
-                    self.unified_slices.insert((account_id, inbox.id), messages);
-                }
+            let hierarchy = cache.load_imap_hierarchy(account_id);
+            let delimiter = hierarchy
+                .as_ref()
+                .map_or_else(
+                    || crate::models::FolderHierarchy::inferred(&folders).delimiter,
+                    |h| h.delimiter,
+                )
+                .map(String::from);
+            if let Some(h) = hierarchy {
+                self.hierarchies.insert(account_id, h);
             }
+            fit_to_account(c, delimiter.as_deref(), &mut folders);
+            for f in folders.iter().filter(|f| f.unread > 0) {
+                self.folder_unread.insert((account_id, f.id), f.unread);
+            }
+            self.folders.insert(account_id, folders);
+        }
+    }
+
+    /// Paint the mail panes straight from the disk cache, before any worker
+    /// has spoken: every enabled account's inbox is loaded synchronously at
+    /// startup, so "All Inboxes" (the launch view) is full the instant the
+    /// window appears. The workers' own cache-first loads and syncs then
+    /// replace each slice with whatever changed since the app last ran.
+    fn prime_from_cache(&mut self) {
+        let Some(cache) = &self.cache else { return };
+        for account in &self.accounts {
+            let Some(folders) = self.folders.get(&account.id) else {
+                continue;
+            };
             // The folders counting filters file into (#116) as well, so the
             // tray menu can list their unread mail before any sync.
-            let counted = folders.iter().filter(|f| {
+            let counted = |f: &&Folder| {
                 !matches!(
                     f.kind,
                     FolderKind::Inbox | FolderKind::Trash | FolderKind::Junk
                 ) && self.filters.iter().any(|r| {
                     r.count_unread
-                        && r.account_email.eq_ignore_ascii_case(&c.email)
+                        && r.account_email.eq_ignore_ascii_case(&account.email)
                         && r.dest_path == f.path
                 })
-            });
-            for f in counted {
-                let messages = cache.load_messages(account_id, &f.path, f.id);
+            };
+            let inbox = folders.iter().find(|f| f.kind == FolderKind::Inbox);
+            for f in inbox.into_iter().chain(folders.iter().filter(counted)) {
+                let messages = cache.load_messages(account.id, &f.path, f.id);
                 if !messages.is_empty() {
                     self.message_cache
-                        .insert((account_id, f.id), messages.into());
+                        .insert((account.id, f.id), messages.into());
                 }
             }
-            for f in &folders {
-                if f.unread > 0 {
-                    self.folder_unread.insert((account_id, f.id), f.unread);
-                }
-            }
-            self.folders.insert(account_id, folders);
         }
     }
 
     /// Spawn one worker per configured account (or a single mock worker when no
     /// account is configured).
     fn spawn_workers(&mut self, sender: &ComponentSender<Self>) {
-        self.workers.clear();
-        // What the workers dropped here have yet to say goes unheard.
-        self.worker_generation += 1;
-        // Account ids can shift with the accounts changed: what is left of a
-        // sweeping change is not sent on to whoever holds its id now.
-        self.drop_sweeps();
         self.message_list
             .emit(MessageListInput::SetOwnAddresses(self.own_addresses()));
         // account_id is the config index + 1 (a load-bearing invariant), so we keep
@@ -311,7 +332,6 @@ impl AppModel {
                 }
             }
         } else {
-            self.claim_cached_accounts();
             for account_id in 1..=self.config.len() as u32 {
                 let Some(account) = self.worker_account(account_id) else {
                     continue;
@@ -379,6 +399,14 @@ impl AppModel {
         // clicked and the first one clicked again.
         self.sidebar.emit(SidebarInput::Reannounce);
         self.rebuild_sidebar();
+        self.workers.clear();
+        // What the workers dropped here have yet to say goes unheard.
+        self.worker_generation += 1;
+        // Account ids can shift with the accounts changed: what is left of a
+        // sweeping change is not sent on to whoever holds its id now.
+        self.drop_sweeps();
+        self.unified_boot_requested.clear();
+        self.claim_cached_accounts();
         self.spawn_workers(sender);
     }
 
@@ -584,6 +612,9 @@ impl AppModel {
     }
 
     pub(super) fn prime_and_connect(&mut self, sender: &ComponentSender<Self>) {
+        self.claim_cached_accounts();
+        self.tidy_cached_folders();
+        self.list_accounts_from_cache();
         self.prime_from_cache();
         self.refresh_tag_css();
         if self.filters.iter().any(|r| r.needs_contacts()) {
@@ -593,10 +624,13 @@ impl AppModel {
             .emit(MessageListInput::SetTags(self.tags.clone()));
         self.message_view
             .emit(MessageViewInput::SetTags(self.tags.clone()));
-        // What each mailbox of the user's own shows (#189), before the first
-        // cached message is painted: the sidebar refreshes this whenever the
-        // accounts change, but nothing has rebuilt it yet at this point.
-        self.refresh_own_faces();
+        // Build the whole sidebar once before the workers report individually.
+        // This also refreshes the faces on our own mail (#189).
+        if self.accounts.is_empty() {
+            self.refresh_own_faces();
+        } else {
+            self.rebuild_sidebar();
+        }
         self.warm_own_gravatars(sender);
         self.spawn_workers(sender);
         // The sidebar gives the launch view's account a while to list its
@@ -663,6 +697,17 @@ mod tests {
     use crate::worker::WorkerEvent;
     use crate::app::types::UnifiedView;
     use crate::ui::sidebar::SidebarOutput;
+
+    #[test]
+    fn startup_keeps_enabled_accounts_in_their_config_slots() {
+        let mut disabled = crate::config::blank_account();
+        disabled.enabled = false;
+        let mut separate = crate::config::blank_account();
+        separate.in_unified = false;
+        let accounts = startup_accounts(&[crate::config::blank_account(), disabled, separate]);
+        assert_eq!(accounts.iter().map(|a| a.id).collect::<Vec<_>>(), [1, 3]);
+        assert!(startup_accounts(&[]).is_empty());
+    }
 
     #[test]
     fn sidebar_and_worker_outputs_map_to_app_messages() {

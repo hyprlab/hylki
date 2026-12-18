@@ -217,10 +217,12 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   NetEase accounts that open their folders, Trash, Archive, Junk and folders
   of your own on a POP3 account, and the Simplified Chinese translation.
 - [**inryoku**](https://github.com/yukionr) ([#799](https://github.com/hyprlab/hylki/pull/799),
-  [#796](https://github.com/hyprlab/hylki/pull/796), [#795](https://github.com/hyprlab/hylki/pull/795)):
+  [#796](https://github.com/hyprlab/hylki/pull/796), [#795](https://github.com/hyprlab/hylki/pull/795),
+  [#833](https://github.com/hyprlab/hylki/pull/833)):
   previews that open with dashes kept at startup, task dates kept on the
   day picked in the panel's time zone, month view clicks kept to the date
-  and the count, and the Japanese translation.
+  and the count, every cached inbox shown at once at launch, and the
+  Japanese translation.
 
 ## Reports, design and ideas
 

@@ -31,6 +31,14 @@
   <kbd>Enter</kbd> goes to the next one. <kbd>Esc</kbd> closes the bar and
   leaves the match selected. Markdown and HTML messages are searched too.
 
+- **Fix: All Inboxes opened with some accounts missing** (PR #833 by
+  inryoku). At launch the list could open on the first account to report and
+  fill in the others seconds later, moving the rows about. It now opens with
+  the cached mail of every account.
+- **Fix: the cache was checked and cleaned each time it was opened** (PR #833
+  by inryoku). This read the whole message list once for every account at
+  launch and again while the app ran. It is now done once per launch.
+
 ## 2.2.0 — 2026-12-17
 
 Everything from 2.2.0-beta.1 to 2.2.0-beta.8. A task panel with the task
