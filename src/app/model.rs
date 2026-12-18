@@ -217,6 +217,11 @@ pub(crate) struct AppModel {
     pub(super) reader_tag_btn: gtk::Button,
     /// The toolbar's Snooze button (#527), the anchor its menu pops from.
     pub(super) reader_snooze_btn: gtk::Button,
+    /// The toolbar's Go Back button (#824), the anchor Recently Read
+    /// pops from.
+    pub(super) history_btn: gtk::Button,
+    /// The messages read this session (#824).
+    pub(super) read_history: super::read_history::ReadHistory,
     /// The reader toolbar's Move To… button (#164): the folder picker
     /// anchors to it.
     pub(super) reader_move_btn: gtk::Button,

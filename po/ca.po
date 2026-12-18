@@ -1341,6 +1341,16 @@ msgstr "S'està enviant «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Tanca la conversa i torna a la llista"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Es mostra a l'encapçalament de cada missatge."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Afegeix o treu una etiqueta (les nou primeres, en l'ordre dels paràmetres)"
@@ -1510,6 +1520,14 @@ msgstr "Marca com a llegit o no llegit"
 
 msgid "Move to Folder"
 msgstr "Mou a una carpeta"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Còpia de seguretat"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Reenvia"
 
 msgid "Redo"
 msgstr "Refés"

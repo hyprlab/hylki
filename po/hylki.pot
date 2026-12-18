@@ -1189,6 +1189,15 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr ""
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 
@@ -1343,6 +1352,12 @@ msgid "Mark as Read or Unread"
 msgstr ""
 
 msgid "Move to Folder"
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Go Forward"
 msgstr ""
 
 msgid "Redo"

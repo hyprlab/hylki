@@ -307,6 +307,7 @@ impl AppModel {
             | AppMsg::ComposerKey(..)
             | AppMsg::ZoomMessage(..)
             | AppMsg::CopyReaderSelection) => self.on_shortcuts(msg, sender),
+            AppMsg::History(step) => self.on_history(step, sender),
             msg @ (AppMsg::SetZoomDefault(..)
             | AppMsg::SetReaderMode(..)
             | AppMsg::SetReaderSwitchShown(..)

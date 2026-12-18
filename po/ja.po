@@ -1238,6 +1238,16 @@ msgstr "「{subject}」を送信中…"
 msgid "Open or fold a conversation in the list"
 msgstr "一覧でスレッドを展開・折りたたみ"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "メッセージヘッダーと作成画面に表示します。"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "タグを付ける・外す（「設定」での並び順で先頭の9個）"
 
@@ -1393,6 +1403,14 @@ msgstr "既読・未読を切り替え"
 
 msgid "Move to Folder"
 msgstr "フォルダーに移動"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "戻る"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "転送"
 
 msgid "Redo"
 msgstr "やり直す"

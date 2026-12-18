@@ -1401,6 +1401,16 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr "Cała rozmowa"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Wyświetla przełącznik w nagłówku wiadomości, obok nazwy konta."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Dodaj lub usuń etykietę (pierwsze dziewięć, w kolejności z ustawień)"
 
@@ -1582,6 +1592,14 @@ msgstr "Oznacz jako przeczytane lub nieprzeczytane"
 #, fuzzy
 msgid "Move to Folder"
 msgstr "Przenieś katalog"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Kopia zapasowa"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Przekaż dalej"
 
 msgid "Redo"
 msgstr "Ponów"

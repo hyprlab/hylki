@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **New: go back to the message you were reading** (#824, requested by
+  3v1n0). <kbd>Alt+←</kbd> and <kbd>Alt+→</kbd>, and the mouse's back and
+  forward buttons, step back and forward through the messages read, each in
+  the list it was read in. <kbd>Ctrl+Tab</kbd> switches to the message read
+  before and back again, so a message opened from a notification is one key
+  away from the one it interrupted. <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd>
+  <kbd>h</kbd> with Gmail keys) and the command palette open **Recently
+  Read**, the last twelve. A **Go Back** button, its right-click opening the
+  same list, can be added in **Settings → Appearance → Toolbar**.
 - **New: replies as a tree in the one-line list** (#820, requested by
   glemco). An opened-out conversation puts each reply under the message it
   answers, set in a step per level, so the replies to each patch of a

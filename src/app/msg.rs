@@ -983,6 +983,8 @@ pub(crate) enum AppMsg {
     PrintMessage,
     /// A single-key shortcut fired.
     Shortcut(Shortcut),
+    /// A step through the messages read (#824).
+    History(super::read_history::HistoryStep),
     /// The zoom keys in the main window: the inline composer's while it has
     /// the focus and its format zooms, else the message's.
     ZoomKey(i8),

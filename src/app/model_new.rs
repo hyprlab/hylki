@@ -217,6 +217,8 @@ impl AppModel {
                 b.add_css_class("flat");
                 b
             },
+            history_btn: super::read_history::history_button(sender),
+            read_history: Default::default(),
             reader_move_btn: {
                 let b = gtk::Button::from_icon_name("folder-symbolic");
                 b.set_tooltip_text(Some(i18n("Move To…").as_str()));

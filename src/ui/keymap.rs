@@ -82,6 +82,8 @@ pub(crate) enum Shortcut {
     InWindow(WindowCompose),
     /// Gmail's Shift+N.
     Refresh,
+    /// g then h under Gmail's keys: the messages read lately (#824).
+    RecentlyRead,
 }
 
 impl Shortcut {
@@ -196,6 +198,7 @@ pub(crate) fn gmail_sequence(first: char, key: gtk::gdk::Key) -> Option<Shortcut
         ('g', Key::d) => Some(Shortcut::GoTo(GoTarget::Kind(FolderKind::Drafts))),
         ('g', Key::a) => Some(Shortcut::GoTo(GoTarget::Kind(FolderKind::Archive))),
         ('g', Key::c) => Some(Shortcut::GoTo(GoTarget::Contacts)),
+        ('g', Key::h) => Some(Shortcut::RecentlyRead),
         ('*', Key::a) => Some(Shortcut::SelectAll),
         ('*', Key::n) => Some(Shortcut::SelectNone),
         ('*', Key::r) => Some(Shortcut::SelectWhere(CheckFilter::Read)),
@@ -370,6 +373,7 @@ mod tests {
             gmail_sequence('g', Key::t),
             Some(Shortcut::GoTo(GoTarget::Kind(FolderKind::Sent)))
         );
+        assert_eq!(gmail_sequence('g', Key::h), Some(Shortcut::RecentlyRead));
         assert_eq!(gmail_sequence('*', Key::a), Some(Shortcut::SelectAll));
         assert_eq!(
             gmail_sequence('*', Key::u),

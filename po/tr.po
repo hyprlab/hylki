@@ -1278,6 +1278,16 @@ msgstr "“{subject}” gönderiliyor…"
 msgid "Open or fold a conversation in the list"
 msgstr "Listedeki bir ileti dizisini aç veya daralt"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "İleti başlığında ve ileti düzenleyicide gösterilir."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Etiket ekle veya kaldır (Ayarlar'daki sıralamaya göre ilk dokuz etiket)"
@@ -1445,6 +1455,14 @@ msgstr "Okundu veya Okunmadı Olarak İşaretle"
 
 msgid "Move to Folder"
 msgstr "Klasöre Taşı"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Yedekleme"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "İlet"
 
 msgid "Redo"
 msgstr "Yinele"

@@ -107,6 +107,9 @@ impl AppModel {
             }
             Shortcut::InWindow(what) => sender.input(AppMsg::ComposeInWindow(what)),
             Shortcut::Refresh => sender.input(AppMsg::Refresh),
+            Shortcut::RecentlyRead => {
+                sender.input(AppMsg::History(super::read_history::HistoryStep::Menu))
+            }
             Shortcut::GoTo(GoTarget::Contacts) => sender.input(AppMsg::OpenContacts),
             Shortcut::GoTo(GoTarget::Kind(kind)) => {
                 // The merged view when the sidebar lists one, else the

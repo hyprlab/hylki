@@ -1279,6 +1279,16 @@ msgstr "“{subject}” verzenden…"
 msgid "Open or fold a conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Weergegeven in de berichtkop en de opsteller."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Een tag toevoegen of verwijderen (de eerste negen, in de volgorde "
@@ -1449,6 +1459,14 @@ msgstr "Markeren als gelezen of ongelezen"
 
 msgid "Move to Folder"
 msgstr "Verplaatsen naar map"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Back-up"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Doorsturen"
 
 msgid "Redo"
 msgstr "Opnieuw uitvoeren"

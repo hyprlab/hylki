@@ -1286,6 +1286,16 @@ msgstr "»{subject}« wird gesendet…"
 msgid "Open or fold a conversation in the list"
 msgstr "Unterhaltung in der Liste öffnen oder einklappen"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Anzeige im Nachrichtenkopf und beim Verfassen."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Hinzufügen oder Entfernen eines Tags (die ersten neun, in der Reihenfolge "
@@ -1446,6 +1456,14 @@ msgstr "Als gelesen oder ungelesen markieren"
 
 msgid "Move to Folder"
 msgstr "In Ordner verschieben"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Zurück"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Weiterleiten"
 
 msgid "Redo"
 msgstr "Wiederholen"

@@ -1202,6 +1202,16 @@ msgstr "正在发送“{subject}”…"
 msgid "Open or fold a conversation in the list"
 msgstr "在列表中打开或折叠会话"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "显示在邮件标头和撰写窗口中。"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "添加或移除标签（前九个，按设置中的顺序）"
 
@@ -1358,6 +1368,14 @@ msgstr "标记为已读或未读"
 
 msgid "Move to Folder"
 msgstr "移动到文件夹"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "返回"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "转发"
 
 msgid "Redo"
 msgstr "重做"

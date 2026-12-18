@@ -494,6 +494,8 @@ impl AppModel {
             self.open_draft(m, true, HandOffFiles::default(), &sender);
             return;
         }
+        // For going back to it (#824).
+        self.note_read(&m);
         // A passphrase prompt cancelled before may be asked again (#792).
         crate::mail::pgp::new_open();
         self.follow_keyboard_into_reader();

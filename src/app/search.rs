@@ -235,6 +235,7 @@ impl AppModel {
             }
             AppMsg::SearchActive(active) => {
                 self.search_gen += 1;
+                self.read_history.searching = active;
                 if active {
                     // Every folder's indexed messages, so the search can span
                     // the whole mailbox: the folders opened this run and the

@@ -86,7 +86,7 @@ followed by another goes somewhere.
 | <kbd>d</kbd> | Compose in a window | <kbd>*</kbd> <kbd>a</kbd> / <kbd>*</kbd> <kbd>n</kbd> | Select every row, or none |
 | <kbd>Shift+N</kbd> | Check for new mail | <kbd>*</kbd> <kbd>r</kbd> / <kbd>*</kbd> <kbd>u</kbd> | Select the read or the unread conversations |
 | <kbd>?</kbd> | This list | <kbd>*</kbd> <kbd>s</kbd> / <kbd>*</kbd> <kbd>t</kbd> | Select the starred or the unstarred conversations |
-| | | <kbd>v</kbd> | Move to a folder |
+| <kbd>g</kbd> <kbd>h</kbd> | Recently Read, the messages read lately | <kbd>v</kbd> | Move to a folder |
 | | | <kbd>b</kbd> | Snooze |
 | | | <kbd>l</kbd> | Tags |
 | | | <kbd>z</kbd> | Undo |
@@ -235,7 +235,9 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |
 | <kbd>F11</kbd> | Turn fullscreen on or off |
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
-| <kbd>Alt+←</kbd> | In the [phone layout](DOCUMENTATION.md#on-a-phone), back from a message to the list, as <kbd>Esc</kbd> and the mouse's back button do |
+| <kbd>Alt+←</kbd> <kbd>Alt+→</kbd> | Back to the message read before, in the list it was read in, or forward again; the mouse's back and forward buttons do the same. In the [phone layout](DOCUMENTATION.md#on-a-phone) <kbd>Alt+←</kbd> goes back from a message to the list first, as <kbd>Esc</kbd> does |
+| <kbd>Ctrl+Tab</kbd> | Switch to the message read before, and press again to come back: from a message a notification opened to the one you were reading |
+| <kbd>Ctrl+Shift+Tab</kbd> | Recently Read: the messages read lately, to pick one to go back to |
 | <kbd>Ctrl+O</kbd> | Open a message file: a `.eml`, an Outlook `.msg` or an mbox file |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |

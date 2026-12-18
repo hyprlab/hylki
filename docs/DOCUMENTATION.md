@@ -2768,12 +2768,30 @@ narrow for it.
 of the toolbar, by dragging them; right-clicking an empty part of the
 toolbar opens it there.
 
+### Going back to a message
+
+Hylki remembers the messages read since it started, and the list each was
+read in: a folder, a unified view, a tag or a smart folder. A message read
+from a search is gone back to in its own folder. <kbd>Alt+←</kbd> goes back
+to the message read before, list and all, and <kbd>Alt+→</kbd> forward
+again, as in a browser; the mouse's back and forward buttons do the same.
+<kbd>Ctrl+Tab</kbd> switches to the message read before, and a second press
+comes back, so a message a notification opened doesn't lose the one you
+were reading. <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd> <kbd>h</kbd> with Gmail
+keys) opens **Recently Read**, the last twelve messages read, to pick one;
+the command palette has it too. A message moved since is found in the folder
+it went to, when that folder has been opened.
+
+**Go Back** can also sit in the toolbar: drag it in from **Settings →
+Appearance → Toolbar**. A click goes back, and a right-click, or a finger
+held on it, opens Recently Read.
+
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a
 conversation, opens it in a window of its own. Its toolbar is the reader's:
-the same buttons in the order **Settings → Appearance → Toolbar** gives
-them, and the right-hand group folds into a ⋯ menu as it does in the main
+the same buttons, Go Back aside, in the order **Settings → Appearance →
+Toolbar** gives them, and the right-hand group folds into a ⋯ menu as it does in the main
 window. Its files are in the attachment drawer under the
 message, and on each message's card when those are switched on, and images
 and PDFs open in the same full-window preview. A conversation's window

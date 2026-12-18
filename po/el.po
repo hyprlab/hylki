@@ -1333,6 +1333,18 @@ msgstr "Αποστολή «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Άνοιγμα ή σύμπτυξη συζήτησης στη λίστα"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr ""
+"Εμφάνιση του διακόπτη στην κεφαλίδα του μηνύματος, δίπλα στο όνομα του "
+"λογαριασμού."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Προσθήκη ή αφαίρεση ετικέτας (οι πρώτες εννέα, με τη σειρά των Ρυθμίσεων)"
@@ -1506,6 +1518,14 @@ msgstr "Σήμανση ως αναγνωσμένου ή μη αναγνωσμέ�
 
 msgid "Move to Folder"
 msgstr "Μετακίνηση σε φάκελο"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Αντίγραφο ασφαλείας"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Προώθηση"
 
 msgid "Redo"
 msgstr "Επανάληψη"

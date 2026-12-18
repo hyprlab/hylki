@@ -30,10 +30,12 @@ pub(crate) enum ToolbarItem {
     MoveTo,
     Find,
     Print,
+    /// Back to the message read before (#824); hidden by default.
+    Back,
 }
 
 impl ToolbarItem {
-    pub(crate) const ALL: [ToolbarItem; 13] = [
+    pub(crate) const ALL: [ToolbarItem; 14] = [
         ToolbarItem::Reply,
         ToolbarItem::ReplyAll,
         ToolbarItem::Forward,
@@ -47,6 +49,7 @@ impl ToolbarItem {
         ToolbarItem::MoveTo,
         ToolbarItem::Find,
         ToolbarItem::Print,
+        ToolbarItem::Back,
     ];
 
     /// The stable name written to `toolbar.toml`.
@@ -65,6 +68,7 @@ impl ToolbarItem {
             ToolbarItem::MoveTo => "move_to",
             ToolbarItem::Find => "find",
             ToolbarItem::Print => "print",
+            ToolbarItem::Back => "back",
         }
     }
 
@@ -88,6 +92,7 @@ impl ToolbarItem {
             ToolbarItem::MoveTo => "folder-symbolic",
             ToolbarItem::Find => "loupe-with-arrow-symbolic",
             ToolbarItem::Print => "printer-symbolic",
+            ToolbarItem::Back => "go-previous-symbolic",
         }
     }
 
@@ -107,6 +112,7 @@ impl ToolbarItem {
             ToolbarItem::MoveTo => crate::i18n::i18n_noop("Move To"),
             ToolbarItem::Find => crate::i18n::i18n_noop("Find"),
             ToolbarItem::Print => crate::i18n::i18n_noop("Print Message…"),
+            ToolbarItem::Back => crate::i18n::i18n_noop("Go Back"),
         }
     }
 }
@@ -362,14 +368,18 @@ mod toolbar_tests {
         t.place(ToolbarItem::Reply, Some(ToolbarSide::Left), 99);
         assert_eq!(t.left.last(), Some(&ToolbarItem::Reply));
         assert_eq!(t.left.len(), TOOLBAR_LEFT_MAX);
-        // Hidden: on neither side, listed under hidden().
+        // Hidden: on neither side, listed under hidden(), with Go Back,
+        // which the default leaves out (#824).
         t.place(ToolbarItem::Spam, None, 0);
         assert_eq!(t.side(ToolbarItem::Spam), None);
-        assert_eq!(t.hidden(), vec![ToolbarItem::Star, ToolbarItem::Spam]);
+        assert_eq!(
+            t.hidden(),
+            vec![ToolbarItem::Star, ToolbarItem::Spam, ToolbarItem::Back]
+        );
         // Back from hidden into the right group's middle.
         t.place(ToolbarItem::Spam, Some(ToolbarSide::Right), 1);
         assert_eq!(t.right[1], ToolbarItem::Spam);
-        assert_eq!(t.hidden(), vec![ToolbarItem::Star]);
+        assert_eq!(t.hidden(), vec![ToolbarItem::Star, ToolbarItem::Back]);
         // The right group takes every button there is.
         for item in ToolbarItem::ALL {
             t.place(item, Some(ToolbarSide::Right), 99);
@@ -395,6 +405,13 @@ mod toolbar_tests {
         assert_eq!(back.layout().side(ToolbarItem::Snooze), None);
         // A button the old file knew of and left out stays out.
         assert_eq!(old.layout().side(ToolbarItem::Find), None);
+        // Go Back is new to every file before it (#824), and stays out:
+        // the default has it nowhere.
+        assert_eq!(old.layout().side(ToolbarItem::Back), None);
+        assert_eq!(
+            ReaderToolbar::default().side(ToolbarItem::Back),
+            None
+        );
     }
 
     #[test]

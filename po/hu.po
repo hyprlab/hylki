@@ -1368,6 +1368,16 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr "A teljes beszélgetés"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Címke hozzáadása vagy eltávolítása (az első kilenc, a Beállítások "
@@ -1553,6 +1563,14 @@ msgstr "Megjelölés olvasottként vagy olvasatlanként"
 #, fuzzy
 msgid "Move to Folder"
 msgstr "Mappa áthelyezése"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Biztonsági mentés"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Továbbítás"
 
 msgid "Redo"
 msgstr "Újra"

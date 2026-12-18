@@ -1294,6 +1294,16 @@ msgstr "Odesílání „{subject}“…"
 msgid "Open or fold a conversation in the list"
 msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Přidat nebo odebrat štítek (prvních devět v pořadí podle Nastavení)"
 
@@ -1450,6 +1460,14 @@ msgstr "Označit jako přečtené nebo nepřečtené"
 
 msgid "Move to Folder"
 msgstr "Přesunout do složky"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Zpět"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Přeposlat"
 
 msgid "Redo"
 msgstr "Znovu provést"

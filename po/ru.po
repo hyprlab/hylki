@@ -1308,6 +1308,17 @@ msgstr "Отправка «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Открыть или свернуть переписку в списке"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr ""
+"Отображать переключатель в заголовке сообщения рядом с именем учётной записи."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Добавить или удалить тег (первые девять — в порядке настроек)"
 
@@ -1476,6 +1487,14 @@ msgstr "Отметить как прочитанное или непрочита
 
 msgid "Move to Folder"
 msgstr "Переместить в папку"
+
+#, fuzzy
+msgid "Go Back"
+msgstr "Резервное копирование"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Переслать"
 
 msgid "Redo"
 msgstr "Повторить"
