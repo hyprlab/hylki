@@ -1238,6 +1238,16 @@ msgstr "「{subject}」を送信中…"
 msgid "Open or fold a conversation in the list"
 msgstr "一覧でスレッドを展開・折りたたみ"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "メッセージヘッダーと作成画面に表示します。"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "タグを付ける・外す（「設定」での並び順で先頭の9個）"
 
@@ -1300,6 +1310,10 @@ msgstr "集中モードを切り替え"
 
 msgid "Turn fullscreen on or off"
 msgstr "全画面表示を切り替え"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "集中モードを切り替え"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
@@ -1394,6 +1408,14 @@ msgstr "既読・未読を切り替え"
 msgid "Move to Folder"
 msgstr "フォルダーに移動"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "戻る"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "転送"
+
 msgid "Redo"
 msgstr "やり直す"
 
@@ -1414,6 +1436,13 @@ msgstr "閲覧ペインを一覧の下に表示"
 
 msgid "Hide Reading Pane"
 msgstr "閲覧ペインを非表示"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "スレッドにスターを付ける"
 
 msgid "Mail Accounts"
 msgstr "メールアカウント"
@@ -1713,18 +1742,6 @@ msgstr "印刷するには、先にメッセージを開いてください。"
 
 msgid "Message Source"
 msgstr "メッセージのソース"
-
-msgid "Find in message"
-msgstr "メッセージ内を検索"
-
-msgid "Previous match"
-msgstr "前の一致"
-
-msgid "Next match"
-msgstr "次の一致"
-
-msgid "Close find"
-msgstr "検索を閉じる"
 
 msgid "Expand Sidebar"
 msgstr "サイドバーを展開"
@@ -6211,6 +6228,18 @@ msgstr "該当なし"
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}、{subject}、{date}"
 
+msgid "Find in message"
+msgstr "メッセージ内を検索"
+
+msgid "Previous match"
+msgstr "前の一致"
+
+msgid "Next match"
+msgstr "次の一致"
+
+msgid "Close find"
+msgstr "検索を閉じる"
+
 #, fuzzy
 msgid "Icon"
 msgstr "アイコンバー"
@@ -6280,6 +6309,14 @@ msgstr "スレッド内のすべてのメッセージを展開"
 
 msgid "Collapse every message of the conversation"
 msgstr "スレッド内のすべてのメッセージを折りたたむ"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "一覧でスレッドを展開・折りたたみ"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "一覧でスレッドを展開・折りたたみ"
 
 msgid "Reply to all"
 msgstr "全員に返信"
@@ -6608,6 +6645,14 @@ msgstr "転送済み"
 
 msgid "Snoozed until {when}"
 msgstr "{when} までスヌーズ中"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "フォルダー"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "宛先を表示"
 
 msgid "In {folder}"
 msgstr "{folder} 内"
@@ -7942,6 +7987,13 @@ msgstr "オフにすると、スレッド内のメッセージは閲覧ペイン
 
 msgid "Expand conversations by default"
 msgstr "既定でスレッドを展開する"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "リスト表示"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "メッセージ一覧に自分の返信を表示する"

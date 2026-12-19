@@ -217,6 +217,8 @@ impl AppModel {
                 b.add_css_class("flat");
                 b
             },
+            history_btn: super::read_history::history_button(sender),
+            read_history: Default::default(),
             reader_move_btn: {
                 let b = gtk::Button::from_icon_name("folder-symbolic");
                 b.set_tooltip_text(Some(i18n("Move To…").as_str()));
@@ -465,6 +467,7 @@ impl AppModel {
             showcase_confirm_delete: false,
             thread_cache_order: Vec::new(),
             thread_key: None,
+            thread_is_branch: false,
             threads_expanded: prefs.threads_expanded,
             thread_newest_first: prefs.thread_newest_first,
             fold_messages: prefs.fold_messages,
@@ -582,6 +585,7 @@ impl AppModel {
             thread_sort_replies: prefs.thread_sort_replies,
             reply_times_load: Default::default(),
             thread_senders: prefs.thread_senders,
+            thread_tree: prefs.thread_tree,
             confirm_thread_delete: prefs.confirm_thread_delete,
             selection_from_cards: false,
             swipe_enabled: prefs.swipe_enabled,

@@ -29,5 +29,6 @@ known = [
     "move_to",
     "find",
     "print",
+    "back",
 ]
 revision = 1

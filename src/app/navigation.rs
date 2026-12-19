@@ -105,8 +105,8 @@ impl AppModel {
             }
         };
         if listed {
-            // A reconnect has emptied the account list; each account's
-            // folders asks for its slice again as they arrive.
+            // After a reconnect an account with nothing cached has no folders
+            // yet; it asks for its slice as they arrive.
             self.unified_boot_requested.clear();
             let account = self
                 .unified_account
@@ -195,6 +195,8 @@ impl AppModel {
         // Request every account's inbox; each result replaces that
         // account's slice as it arrives.
         for (account_id, folder_id, path) in reqs {
+            // The worker will also report the cached folders at startup.
+            self.unified_boot_requested.insert(account_id);
             self.send_to(account_id, MailRequest::LoadMessages { folder_id, path });
         }
         if view == UnifiedView::Kind(FolderKind::Starred) {
@@ -209,7 +211,7 @@ impl AppModel {
         tracing::info!(
             "unified {view:?}: opened in {:?} with {} cached messages",
             t_open.elapsed(),
-            self.unified_slices.values().map(Vec::len).sum::<usize>()
+            self.unified_content().count()
         );
     }
 

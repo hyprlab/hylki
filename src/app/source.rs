@@ -12,6 +12,7 @@ use crate::i18n::i18n;
 use crate::models::Message;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
+use crate::ui::find_bar::{FindBar, FindEngine, FocusBack};
 use crate::ui::source_find::{count_label, source_view, SourceFind};
 use crate::worker::MailRequest;
 
@@ -125,7 +126,7 @@ impl AppModel {
             .child(&view)
             .build();
 
-        let find = FindBar::new(&view, text, self.reader_find_bottom);
+        let find = source_find_bar(&view, text, self.reader_find_bottom);
 
         let toolbar = adw::ToolbarView::new();
         toolbar.add_top_bar(&adw::HeaderBar::new());
@@ -143,170 +144,77 @@ impl AppModel {
             .default_height(620)
             .content(&toolbar)
             .build();
-        find.attach_keys(&window);
+        attach_find_keys(&find, &window);
         window.present();
         view.grab_focus();
     }
 }
 
-/// The window's find bar, built like the reader's.
-#[derive(Clone)]
-struct FindBar {
-    revealer: gtk::Revealer,
-    entry: gtk::SearchEntry,
-    count: gtk::Label,
+/// The window's find bar, built like the reader's, over the source.
+struct SourceEngine {
     view: gtk::TextView,
-    find: Rc<RefCell<SourceFind>>,
-    /// Where the keyboard was when find opened, to hand it back on close.
-    focus_back: Rc<RefCell<Option<gtk::glib::WeakRef<gtk::Widget>>>>,
+    find: RefCell<SourceFind>,
 }
 
-impl FindBar {
-    fn new(view: &gtk::TextView, text: String, bottom: bool) -> Self {
-        let entry = gtk::SearchEntry::builder()
-            .hexpand(true)
-            .placeholder_text(i18n("Find in message"))
-            .build();
-        let count = gtk::Label::new(None);
-        count.add_css_class("dim-label");
-        let button = |icon: &str, tip: String| {
-            let b = gtk::Button::from_icon_name(icon);
-            b.set_tooltip_text(Some(&tip));
-            b.add_css_class("flat");
-            b
-        };
-        let prev = button("pan-up-symbolic", i18n("Previous match"));
-        let next = button("pan-down-symbolic", i18n("Next match"));
-        let close = button("window-close-symbolic", i18n("Close find"));
-
-        let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        row.add_css_class("reader-find");
-        if bottom {
-            row.add_css_class("bottom");
-        }
-        row.append(&entry);
-        row.append(&count);
-        row.append(&prev);
-        row.append(&next);
-        row.append(&close);
-
-        let revealer = gtk::Revealer::builder()
-            .transition_type(if bottom {
-                gtk::RevealerTransitionType::SlideUp
-            } else {
-                gtk::RevealerTransitionType::SlideDown
-            })
-            .child(&row)
-            .build();
-
-        let mut find = SourceFind::default();
-        find.load(view, text);
-        let bar = Self {
-            revealer,
-            entry: entry.clone(),
-            count,
-            view: view.clone(),
-            find: Rc::new(RefCell::new(find)),
-            focus_back: Rc::default(),
-        };
-
-        let b = bar.clone();
-        entry.connect_search_changed(move |e| b.search(&e.text()));
-        let b = bar.clone();
-        entry.connect_activate(move |_| b.step(1));
-        // Ctrl+G and Ctrl+Shift+G, which a search entry binds itself.
-        let b = bar.clone();
-        entry.connect_next_match(move |_| b.step(1));
-        let b = bar.clone();
-        entry.connect_previous_match(move |_| b.step(-1));
-        let b = bar.clone();
-        entry.connect_stop_search(move |_| b.close());
-        let b = bar.clone();
-        let focus = gtk::EventControllerFocus::new();
-        focus.connect_leave(move |_| {
-            let b2 = b.clone();
-            crate::ui::close_if_focus_left_row(&b.entry, move || b2.close());
-        });
-        entry.add_controller(focus);
-        let b = bar.clone();
-        prev.connect_clicked(move |_| b.step(-1));
-        let b = bar.clone();
-        next.connect_clicked(move |_| b.step(1));
-        let b = bar.clone();
-        close.connect_clicked(move |_| b.close());
-        bar
+impl FindEngine for SourceEngine {
+    fn search(&self, query: &str, count: &gtk::Label) {
+        let matches = self.find.borrow_mut().search(&self.view, query);
+        count.set_label(&count_label(matches));
     }
 
-    /// Ctrl+F toggles the bar and Esc closes it, from anywhere in the window.
-    /// Capture phase, so the text view never sees either key first.
-    fn attach_keys(&self, window: &adw::Window) {
-        let keys = gtk::EventControllerKey::new();
-        keys.set_propagation_phase(gtk::PropagationPhase::Capture);
-        let b = self.clone();
-        keys.connect_key_pressed(move |_, key, _, mods| {
-            let mods = mods & gtk::accelerator_get_default_mod_mask();
-            let find = matches!(key, gtk::gdk::Key::f | gtk::gdk::Key::F)
-                && mods == gtk::gdk::ModifierType::CONTROL_MASK;
-            if find {
-                if b.revealer.reveals_child() {
-                    b.close();
-                } else {
-                    b.open();
-                }
-                return gtk::glib::Propagation::Stop;
+    fn step(&self, dir: i32, count: &gtk::Label) {
+        if let Some(matches) = self.find.borrow_mut().step(&self.view, dir) {
+            count.set_label(&count_label(Some(matches)));
+        }
+    }
+
+    fn closed(&self, back: FocusBack) {
+        self.find.borrow_mut().search(&self.view, "");
+        match back {
+            FocusBack::Stays => {}
+            FocusBack::To(w) => {
+                w.grab_focus();
             }
-            if key == gtk::gdk::Key::Escape && mods.is_empty() && b.revealer.reveals_child() {
+            FocusBack::Text => {
+                self.view.grab_focus();
+            }
+        }
+    }
+}
+
+fn source_find_bar(view: &gtk::TextView, text: String, bottom: bool) -> FindBar {
+    let mut find = SourceFind::default();
+    find.load(view, text);
+    let engine = SourceEngine {
+        view: view.clone(),
+        find: RefCell::new(find),
+    };
+    FindBar::new(Rc::new(engine), bottom)
+}
+
+/// Ctrl+F toggles the bar and Esc closes it, from anywhere in the window.
+/// Capture phase, so the text view never sees either key first.
+fn attach_find_keys(bar: &FindBar, window: &adw::Window) {
+    let keys = gtk::EventControllerKey::new();
+    keys.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let b = bar.clone();
+    keys.connect_key_pressed(move |_, key, _, mods| {
+        let mods = mods & gtk::accelerator_get_default_mod_mask();
+        let find = matches!(key, gtk::gdk::Key::f | gtk::gdk::Key::F)
+            && mods == gtk::gdk::ModifierType::CONTROL_MASK;
+        if find {
+            if b.is_open() {
                 b.close();
-                return gtk::glib::Propagation::Stop;
+            } else {
+                b.open();
             }
-            gtk::glib::Propagation::Proceed
-        });
-        window.add_controller(keys);
-    }
-
-    fn open(&self) {
-        let back = self.entry.root().and_then(|r| r.focus());
-        *self.focus_back.borrow_mut() = back.map(|w| w.downgrade());
-        self.revealer.set_reveal_child(true);
-        let entry = self.entry.clone();
-        gtk::glib::idle_add_local_once(move || {
-            entry.grab_focus();
-        });
-    }
-
-    fn close(&self) {
-        if !self.revealer.reveals_child() {
-            return;
+            return gtk::glib::Propagation::Stop;
         }
-        self.revealer.set_reveal_child(false);
-        self.entry.set_text("");
-        self.search("");
-        let back = self.focus_back.borrow_mut().take();
-        let in_bar = self
-            .entry
-            .root()
-            .and_then(|r| r.focus())
-            .is_some_and(|f| f.is_ancestor(&self.revealer));
-        if in_bar {
-            match back.and_then(|w| w.upgrade()) {
-                Some(w) if w.is_mapped() && !w.is_ancestor(&self.revealer) => {
-                    w.grab_focus();
-                }
-                _ => {
-                    self.view.grab_focus();
-                }
-            }
+        if key == gtk::gdk::Key::Escape && mods.is_empty() && b.is_open() {
+            b.close();
+            return gtk::glib::Propagation::Stop;
         }
-    }
-
-    fn search(&self, query: &str) {
-        let count = self.find.borrow_mut().search(&self.view, query);
-        self.count.set_label(&count_label(count));
-    }
-
-    fn step(&self, dir: i32) {
-        if let Some(count) = self.find.borrow_mut().step(&self.view, dir) {
-            self.count.set_label(&count_label(Some(count)));
-        }
-    }
+        gtk::glib::Propagation::Proceed
+    });
+    window.add_controller(keys);
 }

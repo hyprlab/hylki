@@ -25,8 +25,8 @@ tags in a Tags menu shows its number.
 | <kbd>/</kbd> | Search | <kbd>s</kbd> | Star or remove star |
 | <kbd>c</kbd> | Compose | <kbd>m</kbd> | Mark as read or unread |
 | <kbd>?</kbd> | This list | <kbd>x</kbd> | Select the row (for a bulk action) |
-| | | <kbd>1</kbd> … <kbd>9</kbd> | Add or remove a tag (the first nine, in Settings order) |
-| | | <kbd>0</kbd> | Remove every tag |
+| <kbd>*</kbd> | Open every conversation in the list | <kbd>1</kbd> … <kbd>9</kbd> | Add or remove a tag (the first nine, in Settings order) |
+| <kbd>\</kbd> | Fold every conversation in the list | <kbd>0</kbd> | Remove every tag |
 | | | <kbd>D</kbd> | Delete permanently, without going to Trash |
 | | | <kbd>z</kbd> | Snooze |
 
@@ -86,7 +86,7 @@ followed by another goes somewhere.
 | <kbd>d</kbd> | Compose in a window | <kbd>*</kbd> <kbd>a</kbd> / <kbd>*</kbd> <kbd>n</kbd> | Select every row, or none |
 | <kbd>Shift+N</kbd> | Check for new mail | <kbd>*</kbd> <kbd>r</kbd> / <kbd>*</kbd> <kbd>u</kbd> | Select the read or the unread conversations |
 | <kbd>?</kbd> | This list | <kbd>*</kbd> <kbd>s</kbd> / <kbd>*</kbd> <kbd>t</kbd> | Select the starred or the unstarred conversations |
-| | | <kbd>v</kbd> | Move to a folder |
+| <kbd>g</kbd> <kbd>h</kbd> | Recently Read, the messages read lately | <kbd>v</kbd> | Move to a folder |
 | | | <kbd>b</kbd> | Snooze |
 | | | <kbd>l</kbd> | Tags |
 | | | <kbd>z</kbd> | Undo |
@@ -217,7 +217,7 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+K</kbd> | Command palette with `>` already typed: actions only |
 | <kbd>Delete</kbd> | Delete the selected messages, or the message you are reading, in the main window or its own |
 | <kbd>Backspace</kbd> | Delete the selected messages, with the list focused |
-| <kbd>→</kbd> <kbd>←</kbd> | Open a conversation out in the list, or fold it back up, with the list focused; <kbd>←</kbd> works from any of its replies |
+| <kbd>→</kbd> <kbd>←</kbd> | Open a conversation out in the list, or fold it back up, with the list focused; <kbd>←</kbd> works from any of its replies. In a [reply tree](DOCUMENTATION.md#message-list-layout) they open and fold a reply's own replies, and <kbd>←</kbd> on a reply with none open folds the branch it is in |
 | <kbd>←</kbd> <kbd>→</kbd> | Fold the date section of a message whose conversation is folded or that stands alone, and open a folded section from its heading, with the list grouped by date |
 | <kbd>Shift+Delete</kbd> | Delete the selected messages permanently, without going to Trash, after asking |
 | <kbd>Ctrl+F</kbd> | Search the message list, or find in the message when it has the focus; in the message source, find in the source |
@@ -234,8 +234,11 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+B</kbd> | Show or hide the sidebar's New Message button; off, the **+** in the message list's header starts a new message |
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |
 | <kbd>F11</kbd> | Turn fullscreen on or off |
+| <kbd>Ctrl+T</kbd> | Group the message list by conversation, or list every message separately, as **Settings → Conversations → Group messages by conversation** does; the open message stays in view |
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
-| <kbd>Alt+←</kbd> | In the [phone layout](DOCUMENTATION.md#on-a-phone), back from a message to the list, as <kbd>Esc</kbd> and the mouse's back button do |
+| <kbd>Alt+←</kbd> <kbd>Alt+→</kbd> | Back to the message read before, in the list it was read in, or forward again; the mouse's back and forward buttons do the same. In the [phone layout](DOCUMENTATION.md#on-a-phone) <kbd>Alt+←</kbd> goes back from a message to the list first, as <kbd>Esc</kbd> does |
+| <kbd>Ctrl+Tab</kbd> | Switch to the message read before, and press again to come back: from a message a notification opened to the one you were reading |
+| <kbd>Ctrl+Shift+Tab</kbd> | Recently Read: the messages read lately, to pick one to go back to |
 | <kbd>Ctrl+O</kbd> | Open a message file: a `.eml`, an Outlook `.msg` or an mbox file |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |
@@ -243,7 +246,10 @@ These work with or without single-key shortcuts too:
 
 In the composer, <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd> undo and redo
 your typing instead, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
-<kbd>Ctrl+U</kbd> set bold, italic and underline.
+<kbd>Ctrl+U</kbd> set bold, italic and underline. <kbd>Ctrl+F</kbd> finds in
+the text you are writing: <kbd>Enter</kbd> or <kbd>Ctrl+G</kbd> goes to the
+next match, <kbd>Ctrl+Shift+G</kbd> to the one before, and <kbd>Esc</kbd> closes the find bar with the match selected, so
+typing replaces it.
 
 In the attachment drawer, <kbd>Space</kbd> previews the highlighted
 attachment, in the GNOME file previewer when it is installed and the file is

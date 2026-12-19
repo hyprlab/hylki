@@ -850,12 +850,18 @@ impl WorkerEvent {
 
     /// The account as the sidebar shows it: sent first, before any network.
     pub(super) fn account(account_id: u32, account: &AccountConfig) -> Self {
-        WorkerEvent::Account(Account {
+        WorkerEvent::Account(Account::from_config(account_id, account))
+    }
+}
+
+impl Account {
+    pub(crate) fn from_config(account_id: u32, account: &AccountConfig) -> Self {
+        Self {
             id: account_id,
             name: account.name.clone(),
             email: account.email.clone(),
             label: account.display_label(),
             accent: accent_for(account_id).into(),
-        })
+        }
     }
 }

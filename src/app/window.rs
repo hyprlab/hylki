@@ -15,39 +15,80 @@ use super::{
     ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
 };
 
-/// Saves the window's size and maximized state. Only the geometry: on
+/// Which saved size a window keeps: the main window's, or the one every
+/// compose window opens at (#828).
+#[derive(Clone, Copy)]
+pub(super) enum Geometry {
+    Main,
+    Compose,
+}
+
+impl Geometry {
+    pub(super) fn load(self) -> (i32, i32, bool) {
+        match self {
+            Self::Main => config::load_window_state(),
+            Self::Compose => config::load_compose_window_state(),
+        }
+    }
+
+    fn save(self, width: i32, height: i32, maximized: bool) {
+        match self {
+            Self::Main => config::save_window_state(width, height, maximized),
+            Self::Compose => config::save_compose_window_state(width, height, maximized),
+        }
+    }
+}
+
+/// Saves the main window's size and maximized state.
+pub(super) fn save_window_geometry(w: &adw::ApplicationWindow) {
+    save_geometry(w.upcast_ref(), Geometry::Main);
+}
+
+/// Saves a window's size and maximized state. Only the geometry: on
 /// Wayland the compositor owns placement and the monitor. A maximized
 /// window keeps the size saved before it was maximized, and a fullscreen
 /// one leaves the saved state alone: its size is the monitor's.
-pub(super) fn save_window_geometry(w: &adw::ApplicationWindow) {
+fn save_geometry(w: &gtk::Window, which: Geometry) {
     if w.is_fullscreen() {
         return;
     }
     let maximized = w.is_maximized();
     let (width, height) = if maximized {
-        let (sw, sh, _) = crate::config::load_window_state();
+        let (sw, sh, _) = which.load();
         (sw, sh)
-    } else {
+    } else if w.width() > 0 {
         (w.width(), w.height())
+    } else {
+        // Unmapped, it has no size of its own, but its default size
+        // follows every resize.
+        w.default_size()
     };
-    crate::config::save_window_state(width, height, maximized);
+    if width > 0 && height > 0 {
+        which.save(width, height, maximized);
+    }
 }
 
 /// Save the geometry a second after it changes, not only on close (#642):
 /// a logout or a restart ends Hylki without a close, and with Run in
-/// Background the window was closed long before, at another size.
-fn save_geometry_on_change(window: &adw::ApplicationWindow) {
+/// Background the window was closed long before, at another size. A
+/// window hidden before that second is up saves at once, as it goes: a
+/// compose window resized and then sent at once still counts.
+pub(super) fn save_geometry_on_change(window: &impl IsA<gtk::Window>, which: Geometry) {
+    let window: &gtk::Window = window.upcast_ref();
     let due = std::rc::Rc::new(std::cell::Cell::new(false));
-    let changed = move |w: &adw::ApplicationWindow| {
+    let pending = due.clone();
+    let changed = move |w: &gtk::Window| {
         if due.replace(true) {
             return;
         }
         let (w, due) = (w.downgrade(), due.clone());
         gtk::glib::timeout_add_seconds_local_once(1, move || {
-            due.set(false);
-            // A hidden window's size is not one the user chose.
-            if let Some(w) = w.upgrade().filter(|w| w.is_visible()) {
-                save_window_geometry(&w);
+            // A hidden window's size is not one the user chose, and one
+            // hidden since was saved as it went.
+            if due.replace(false) {
+                if let Some(w) = w.upgrade().filter(|w| w.is_visible()) {
+                    save_geometry(&w, which);
+                }
             }
         });
     };
@@ -55,6 +96,11 @@ fn save_geometry_on_change(window: &adw::ApplicationWindow) {
         let changed = changed.clone();
         window.connect_notify_local(Some(property), move |w, _| changed(w));
     }
+    window.connect_unmap(move |w| {
+        if pending.replace(false) {
+            save_geometry(w, which);
+        }
+    });
 }
 
 /// Exits the process the moment state is saved. Letting GTK, WebKit and
@@ -220,7 +266,7 @@ impl AppModel {
         widgets: &AppModelWidgets,
         sender: &ComponentSender<Self>,
     ) {
-        let (win_w, win_h, win_max) = config::load_window_state();
+        let (win_w, win_h, win_max) = Geometry::Main.load();
         root.set_default_size(win_w, win_h);
         if win_max {
             root.maximize();
@@ -228,7 +274,7 @@ impl AppModel {
         if self.start_fullscreen {
             root.fullscreen();
         }
-        save_geometry_on_change(root);
+        save_geometry_on_change(root, Geometry::Main);
         // Below this width the sidebar drops to its icon rail automatically,
         // which leaves the list and the reader their room when the window is
         // tiled to half of a 1920px screen. The width is a start: once laid

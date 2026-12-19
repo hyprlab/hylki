@@ -1285,6 +1285,16 @@ msgstr "A enviar “{subject}”…"
 msgid "Open or fold a conversation in the list"
 msgstr "Expandir ou recolher uma conversa na lista"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Mostrado no cabeçalho da mensagem e no editor de mensagens."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Adicionar ou remover uma etiqueta (uma das nove primeiras pela ordem "
@@ -1357,6 +1367,10 @@ msgstr "Ativar ou desativar o modo de foco"
 #, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Ativar ou desativar o ecrã inteiro"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Ativar ou desativar o modo de foco"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Painel de leitura à direita da lista, abaixo da lista ou oculto"
@@ -1455,6 +1469,14 @@ msgstr "Marcar como lida ou não lida"
 msgid "Move to Folder"
 msgstr "Mover para uma pasta"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Cópia de segurança"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Reencaminhar"
+
 msgid "Redo"
 msgstr "Refazer"
 
@@ -1479,6 +1501,13 @@ msgstr "Painel de leitura abaixo"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Painel de leitura"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Adicionar estrela à conversa"
 
 msgid "Mail Accounts"
 msgstr "Contas de correio"
@@ -1812,18 +1841,6 @@ msgstr "Abra primeiro uma mensagem e, em seguida, imprima-a."
 
 msgid "Message Source"
 msgstr "Código fonte da mensagem"
-
-msgid "Find in message"
-msgstr "Localizar na mensagem"
-
-msgid "Previous match"
-msgstr "Correspondência anterior"
-
-msgid "Next match"
-msgstr "Correspondência seguinte"
-
-msgid "Close find"
-msgstr "Fechar pesquisa"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6652,6 +6669,18 @@ msgstr "Nenhum resultado"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "Localizar na mensagem"
+
+msgid "Previous match"
+msgstr "Correspondência anterior"
+
+msgid "Next match"
+msgstr "Correspondência seguinte"
+
+msgid "Close find"
+msgstr "Fechar pesquisa"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Barra de ícones"
@@ -6725,6 +6754,14 @@ msgstr "Expandir ou recolher todas as mensagens da conversa"
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "Expandir ou recolher todas as mensagens da conversa"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Expandir ou recolher uma conversa na lista"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Expandir ou recolher uma conversa na lista"
 
 msgid "Reply to all"
 msgstr "Responder a todos"
@@ -7064,6 +7101,14 @@ msgstr "Reencaminhada"
 
 msgid "Snoozed until {when}"
 msgstr "Adiado até {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Pastas"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Mostrar destinatários"
 
 msgid "In {folder}"
 msgstr "Em {folder}"
@@ -8444,6 +8489,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Expandir conversas por predefinição"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Mostrar como lista"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Mostrar as suas próprias respostas na lista de mensagens"

@@ -67,10 +67,15 @@ impl Sidebar {
         }
     }
 
-    /// The account the launch view names, while it is still to be picked.
+    /// Where the view still to be picked belongs: the account the launch view
+    /// names, or after a reconnect the place of the view to pick again. Its
+    /// row is only there to pick with the rail on it.
     fn start_scope(&self) -> Option<RailScope> {
         if self.selected != Sel::None {
             return None;
+        }
+        if let Some(sel) = self.reannounced() {
+            return sel.rail_scope();
         }
         let (StartTarget::Inbox(email) | StartTarget::Folder(email, _)) = self.start.as_ref()?;
         self.sections

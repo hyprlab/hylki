@@ -10,6 +10,7 @@ use crate::ui::preferences::PrefOutput;
 use crate::ui::keymap::{help_rows, Group, Scheme};
 use crate::ui::sidebar::CtxAction;
 
+use super::read_history::HistoryStep;
 use super::types::UnifiedView;
 use super::{AppModel, AppMsg};
 
@@ -60,10 +61,21 @@ pub(super) fn keyed_item(label: &str, action: &str, accel: &str) -> gtk::gio::Me
 const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
     (
         Group::Move,
-        &[(
-            "→  and  ←",
-            i18n_noop("Open or fold a conversation in the list"),
-        )],
+        &[
+            (
+                "→  and  ←",
+                i18n_noop("Open or fold a conversation in the list"),
+            ),
+            (
+                "Alt+←  /  Alt+→",
+                i18n_noop("Back to the message read before, or forward again"),
+            ),
+            (
+                "Ctrl+Tab",
+                i18n_noop("Switch to the message read before, and back"),
+            ),
+            ("Ctrl+Shift+Tab", i18n_noop("Recently Read")),
+        ],
     ),
     (
         Group::Act,
@@ -130,6 +142,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
             ("F9", i18n_noop("Collapse or expand the sidebar")),
             ("Ctrl+Shift+F", i18n_noop("Turn Focus Mode on or off")),
             ("F11", i18n_noop("Turn fullscreen on or off")),
+            ("Ctrl+T", i18n_noop("Turn conversation grouping on or off")),
             (
                 "Ctrl+Alt+1  /  2  /  3",
                 i18n_noop("Reading pane right of the list, below it, or off"),
@@ -182,6 +195,7 @@ const GMAIL_SEQUENCES: [(Group, &[(&str, &str)]); 2] = [
             ("g  d", i18n_noop("Go to Drafts")),
             ("g  a", i18n_noop("Go to Archive")),
             ("g  c", i18n_noop("Go to Contacts")),
+            ("g  h", i18n_noop("Recently Read")),
         ],
     ),
     (
@@ -296,6 +310,20 @@ impl AppModel {
             add(i18n("Move to Folder"), &action, "", || AppMsg::MoveToMenu);
             add(i18n("Tags"), &action, "", || AppMsg::ReaderTagMenu);
         }
+        // The messages read before (#824).
+        if self.read_history.can_go_back() {
+            add(i18n("Go Back"), &action, "Alt+←", || {
+                AppMsg::History(HistoryStep::Back)
+            });
+        }
+        if self.read_history.can_go_forward() {
+            add(i18n("Go Forward"), &action, "Alt+→", || {
+                AppMsg::History(HistoryStep::Forward)
+            });
+        }
+        add(i18n("Recently Read"), &action, "Ctrl+Shift+Tab", || {
+            AppMsg::History(HistoryStep::Menu)
+        });
         add(i18n("Open Message File…"), &action, "Ctrl+O", || {
             AppMsg::PickMessageFile
         });
@@ -319,6 +347,12 @@ impl AppModel {
         add(i18n("Hide Reading Pane"), &action, "Ctrl+Alt+3", || {
             AppMsg::SetReadingPane(crate::config::ReadingPane::Off)
         });
+        let grouping = if self.threading {
+            i18n("Turn Conversation Grouping Off")
+        } else {
+            i18n("Turn Conversation Grouping On")
+        };
+        add(grouping, &action, "Ctrl+T", || AppMsg::ToggleThreading);
         add(i18n("Settings"), &action, "Ctrl+,", || AppMsg::OpenSettings);
         add(i18n("Mail Accounts"), &action, "", || AppMsg::OpenAccounts);
         add(i18n("New Smart Folder…"), &action, "", || {
@@ -651,6 +685,8 @@ mod tests {
             "/  or  Ctrl+F",
             "Ctrl+.  or  Ctrl+;",
             "F5",
+            "Alt+←  /  Alt+→",
+            "Ctrl+Tab",
         ] {
             assert!(documented.iter().any(|d| d == key), "{key} is not in the reference");
         }
@@ -658,7 +694,7 @@ mod tests {
             .into_iter()
             .flat_map(|(_, rows)| rows.into_iter().map(|(key, _)| key))
             .collect();
-        for key in ["e", "#  or  Delete", "g  i", "Shift+N  or  F5", "]  or  }"] {
+        for key in ["e", "#  or  Delete", "g  i", "g  h", "Shift+N  or  F5", "]  or  }"] {
             assert!(gmail.iter().any(|d| d == key), "{key} is not in Gmail's reference");
         }
         // Every documented line has a description.

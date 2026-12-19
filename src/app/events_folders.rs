@@ -10,7 +10,7 @@ use crate::models::Folder;
 use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
-use super::folders::{apply_folder_roles, keep_known_totals, merged_unread, same_folder_list};
+use super::folders::{fit_to_account, keep_known_totals, merged_unread, same_folder_list};
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::pending::{PENDING_MOVE_MAX, PENDING_SEEN_MAX, PENDING_TAG_SETTLED};
@@ -336,20 +336,15 @@ impl AppModel {
         // A listing from before a hide (the cache at startup, an
         // answer already on its way) still carries what is hidden.
         if let Some(cfg) = self.config.get(account_id as usize - 1) {
-            if !cfg.hidden_folders.is_empty() {
-                let hidden = cfg.hidden_folders.clone();
-                let d = self.drawn_hierarchy(account_id).delimiter.map(String::from);
-                folders
-                    .retain(|f| !crate::models::folder_is_hidden(&f.path, d.as_deref(), &hidden));
-            }
+            let d = self.drawn_hierarchy(account_id).delimiter.map(String::from);
+            // Manual special-folder assignments (#82) ride over whatever the
+            // worker detected; the names come after the look-over above,
+            // which goes by the English ones.
+            fit_to_account(cfg, d.as_deref(), folders);
+        } else {
+            // The demo's accounts are not in the config.
+            crate::models::localize_special_folder_names(folders);
         }
-        // Manual special-folder assignments (#82) ride over whatever
-        // the worker detected.
-        if let Some(cfg) = self.config.get(account_id as usize - 1) {
-            apply_folder_roles(&cfg.folder_roles.clone(), folders);
-        }
-        // After the look-over above, which goes by the English names.
-        crate::models::localize_special_folder_names(folders);
     }
 
     /// Store a folder's total (#720) as its count brought it, unless mail

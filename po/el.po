@@ -1333,6 +1333,18 @@ msgstr "Αποστολή «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Άνοιγμα ή σύμπτυξη συζήτησης στη λίστα"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr ""
+"Εμφάνιση του διακόπτη στην κεφαλίδα του μηνύματος, δίπλα στο όνομα του "
+"λογαριασμού."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Προσθήκη ή αφαίρεση ετικέτας (οι πρώτες εννέα, με τη σειρά των Ρυθμίσεων)"
@@ -1407,6 +1419,10 @@ msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτ
 #, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Ενεργοποίηση ή απενεργοποίηση πλήρους οθόνης"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτουργίας συγκέντρωσης"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr ""
@@ -1507,6 +1523,14 @@ msgstr "Σήμανση ως αναγνωσμένου ή μη αναγνωσμέ�
 msgid "Move to Folder"
 msgstr "Μετακίνηση σε φάκελο"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Αντίγραφο ασφαλείας"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Προώθηση"
+
 msgid "Redo"
 msgstr "Επανάληψη"
 
@@ -1531,6 +1555,13 @@ msgstr "Παράθυρο ανάγνωσης κάτω"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Παράθυρο ανάγνωσης"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Προσθήκη αστεριού στη συζήτηση"
 
 msgid "Mail Accounts"
 msgstr "Λογαριασμοί αλληλογραφίας"
@@ -1861,18 +1892,6 @@ msgstr "Ανοίξτε πρώτα ένα μήνυμα και έπειτα εκτ
 
 msgid "Message Source"
 msgstr "Πηγαίος κώδικας μηνύματος"
-
-msgid "Find in message"
-msgstr "Εύρεση στο μήνυμα"
-
-msgid "Previous match"
-msgstr "Προηγούμενη αντιστοιχία"
-
-msgid "Next match"
-msgstr "Επόμενη αντιστοιχία"
-
-msgid "Close find"
-msgstr "Κλείσιμο εύρεσης"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6714,6 +6733,18 @@ msgstr "Δεν βρέθηκαν αποτελέσματα"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "Εύρεση στο μήνυμα"
+
+msgid "Previous match"
+msgstr "Προηγούμενη αντιστοιχία"
+
+msgid "Next match"
+msgstr "Επόμενη αντιστοιχία"
+
+msgid "Close find"
+msgstr "Κλείσιμο εύρεσης"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Γραμμή εικονιδίων"
@@ -6787,6 +6818,14 @@ msgstr "Ανάπτυξη ή σύμπτυξη όλων των μηνυμάτων 
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "Ανάπτυξη ή σύμπτυξη όλων των μηνυμάτων της συνομιλίας"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Άνοιγμα ή σύμπτυξη συζήτησης στη λίστα"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Άνοιγμα ή σύμπτυξη συζήτησης στη λίστα"
 
 msgid "Reply to all"
 msgstr "Απάντηση σε όλους"
@@ -7134,6 +7173,14 @@ msgstr "Προωθήθηκε"
 
 msgid "Snoozed until {when}"
 msgstr "Σε αναβολή έως {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Φάκελοι"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Εμφάνιση παραληπτών"
 
 msgid "In {folder}"
 msgstr "Στον φάκελο {folder}"
@@ -8526,6 +8573,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Ανάπτυξη συζητήσεων από προεπιλογή"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Εμφάνιση ως λίστα"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Εμφάνιση των δικών σας απαντήσεων στη λίστα μηνυμάτων"

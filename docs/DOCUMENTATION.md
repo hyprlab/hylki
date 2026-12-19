@@ -1567,6 +1567,9 @@ Keep compose windows above the main window**, switched off, lets the main
 window come in front of it, so other mail can be read while a message is
 being written.
 
+A compose window opens at the size the last one was given, maximized if
+that one was.
+
 A reply opens with a line above the quoted message, "On Oct 25, 2026 at
 14:03, Ada wrote:" in the app's language. **Settings → Composing → Reply
 Header** changes it: `{name}`, `{address}`, `{date}` and `{time}` are
@@ -2768,12 +2771,30 @@ narrow for it.
 of the toolbar, by dragging them; right-clicking an empty part of the
 toolbar opens it there.
 
+### Going back to a message
+
+Hylki remembers the messages read since it started, and the list each was
+read in: a folder, a unified view, a tag or a smart folder. A message read
+from a search is gone back to in its own folder. <kbd>Alt+←</kbd> goes back
+to the message read before, list and all, and <kbd>Alt+→</kbd> forward
+again, as in a browser; the mouse's back and forward buttons do the same.
+<kbd>Ctrl+Tab</kbd> switches to the message read before, and a second press
+comes back, so a message a notification opened doesn't lose the one you
+were reading. <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd> <kbd>h</kbd> with Gmail
+keys) opens **Recently Read**, the last twelve messages read, to pick one;
+the command palette has it too. A message moved since is found in the folder
+it went to, when that folder has been opened.
+
+**Go Back** can also sit in the toolbar: drag it in from **Settings →
+Appearance → Toolbar**. A click goes back, and a right-click, or a finger
+held on it, opens Recently Read.
+
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a
 conversation, opens it in a window of its own. Its toolbar is the reader's:
-the same buttons in the order **Settings → Appearance → Toolbar** gives
-them, and the right-hand group folds into a ⋯ menu as it does in the main
+the same buttons, Go Back aside, in the order **Settings → Appearance →
+Toolbar** gives them, and the right-hand group folds into a ⋯ menu as it does in the main
 window. Its files are in the attachment drawer under the
 message, and on each message's card when those are switched on, and images
 and PDFs open in the same full-window preview. A conversation's window
@@ -3006,6 +3027,12 @@ The name's tooltip lists everyone in full and who started the
 conversation. The names of those with unread mail in the folder are bold. **Settings → Conversations → Show all senders**, on
 by default, switched off, shows only who wrote last.
 
+**Settings → Conversations → Group messages by conversation**, on by default,
+switched off lists every message separately; <kbd>Ctrl+T</kbd> switches it
+from the main window. The open message stays in view: when the list is
+grouped, a reply's conversation opens, and when it is not, the reply does
+again.
+
 A conversation sits in the list by the newest message the folder holds.
 With **Settings → Conversations → Show your own replies in the message
 list** on, its row describes the newest message anywhere in the account,
@@ -3014,6 +3041,27 @@ it and off by default, places the conversation by that reply too, so one you
 answered today sits with today's mail. It applies when the list is sorted by
 date, newest first, and reads the newest 5,000 messages of each account's
 Sent folder.
+
+With **Settings → Conversations → Expandable conversations** on, a
+conversation's row opens out into its messages. On one line, **Show replies
+as a tree**, on by default, puts each reply under the message it answers,
+set in a step further at each level: a patch series reads with the replies
+to each patch under that patch. A reply is placed by its References and
+In-Reply-To headers; one whose parent is not in the list goes under the
+nearest message it descends from, or under the conversation's row. A reply
+with replies of its own has an arrow before its subject that folds them away
+and opens them again, and the conversation's row has one for the whole
+conversation, as its count does. Clicking a reply that has replies opens it
+in the reader with them and none of the rest; one without opens alone, as
+before. With the list focused, <kbd>→</kbd> opens a reply's folded replies
+and <kbd>←</kbd> folds them, or, on a reply with none open, folds the
+branch it is in and selects the message it answers. With single-key
+shortcuts, <kbd>*</kbd> opens out every conversation in the list and
+<kbd>\</kbd> folds them all; Gmail keys leave both without a key, as
+<kbd>*</kbd> starts Gmail's selection shortcuts there. Cards keep a
+conversation in time order, and
+so does one line with the setting off. The setting is stored as
+`thread_tree` in `privacy.toml`.
 
 **Settings → Message List → Columns** chooses what a single line shows and
 in what order: drag a column between **Shown** and **Not shown**, or along

@@ -295,6 +295,11 @@ impl AppModel {
                     T::Print => {
                         section.push(item(A::PrintPreview, || AppMsg::PrintPreview, has_current))
                     }
+                    // Its menu, as its right-click opens it (#824).
+                    T::Back => section.push(
+                        MenuEntry::submenu(i18n("Recently Read"), self.history_sections(sender))
+                            .icon("go-previous-symbolic"),
+                    ),
                 }
             }
             if !section.is_empty() {
@@ -709,8 +714,13 @@ impl AppModel {
         let full = header.measure(gtk::Orientation::Horizontal, -1).1;
         let mut controls = 0;
         measure_controls(&header, &mut controls);
-        let buttons = toolbar_buttons(widgets);
+        let mut buttons = toolbar_buttons(widgets);
         let (packed_sum, button_w) = button_widths(&buttons);
+        // Go Back (#824) is made in code and packed by the relayout below:
+        // the row was measured without it.
+        if let Some(revealer) = self.history_btn.parent() {
+            buttons.push((config::ToolbarItem::Back, revealer));
+        }
         let base = if full <= 0 {
             0
         } else {

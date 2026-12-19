@@ -1189,6 +1189,15 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr ""
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 
@@ -1250,6 +1259,9 @@ msgid "Turn Focus Mode on or off"
 msgstr ""
 
 msgid "Turn fullscreen on or off"
+msgstr ""
+
+msgid "Turn conversation grouping on or off"
 msgstr ""
 
 msgid "Reading pane right of the list, below it, or off"
@@ -1345,6 +1357,12 @@ msgstr ""
 msgid "Move to Folder"
 msgstr ""
 
+msgid "Go Back"
+msgstr ""
+
+msgid "Go Forward"
+msgstr ""
+
 msgid "Redo"
 msgstr ""
 
@@ -1364,6 +1382,12 @@ msgid "Show Reading Pane Below the List"
 msgstr ""
 
 msgid "Hide Reading Pane"
+msgstr ""
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+msgid "Turn Conversation Grouping On"
 msgstr ""
 
 msgid "Mail Accounts"
@@ -1647,18 +1671,6 @@ msgid "Open a message first, then print it."
 msgstr ""
 
 msgid "Message Source"
-msgstr ""
-
-msgid "Find in message"
-msgstr ""
-
-msgid "Previous match"
-msgstr ""
-
-msgid "Next match"
-msgstr ""
-
-msgid "Close find"
 msgstr ""
 
 msgid "Expand Sidebar"
@@ -5895,6 +5907,18 @@ msgstr ""
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr ""
+
+msgid "Previous match"
+msgstr ""
+
+msgid "Next match"
+msgstr ""
+
+msgid "Close find"
+msgstr ""
+
 msgid "Icon"
 msgstr ""
 
@@ -5959,6 +5983,12 @@ msgid "Expand every message of the conversation"
 msgstr ""
 
 msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
 msgstr ""
 
 msgid "Reply to all"
@@ -6279,6 +6309,12 @@ msgid "Forwarded"
 msgstr ""
 
 msgid "Snoozed until {when}"
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
 msgstr ""
 
 msgid "In {folder}"
@@ -7558,6 +7594,12 @@ msgid "Off, a conversation’s messages show only in the reading pane."
 msgstr ""
 
 msgid "Expand conversations by default"
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
 msgstr ""
 
 msgid "Show your own replies in the message list"

@@ -224,6 +224,7 @@ impl AppModel {
         sender: &ComponentSender<Self>,
     ) {
         self.release_reader_compose();
+        self.note_read(&m);
         self.attachments.clear();
         self.attachments_loading = false;
         self.sync_attachment_drawer();

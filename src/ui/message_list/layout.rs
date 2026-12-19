@@ -212,6 +212,32 @@ impl MessageList {
         }
     }
 
+    /// Bring row `idx` to the middle of the view (PR #834). The view lays out
+    /// only the rows near it, so the row is brought on screen first and moved
+    /// by where it then is, whatever the heights of the rows before it.
+    pub(super) fn scroll_to_centered(&self, idx: usize) {
+        self.list_view
+            .scroll_to(idx as u32, gtk::ListScrollFlags::NONE, None);
+        self.reveal_first_heading(idx);
+        let (Some(scroller), Some(clock)) = (self.scroller.clone(), self.list_view.frame_clock())
+        else {
+            return;
+        };
+        let shared = self.shared.clone();
+        after_next_paint(&clock, move || {
+            let Some(bounds) = shared
+                .row_at(idx)
+                .and_then(|r| r.widget())
+                .and_then(|w| w.compute_bounds(&scroller))
+            else {
+                return;
+            };
+            let adj = scroller.vadjustment();
+            let middle = f64::from(bounds.y() + bounds.height() / 2.0);
+            adj.set_value(adj.value() + middle - adj.page_size() / 2.0);
+        });
+    }
+
     /// The single-line columns on screen: the setting's, less Due without
     /// Microsoft 365 mail in view and the marks Focus Mode has taken away. The
     /// setting itself keeps them for when they return.
@@ -249,6 +275,7 @@ impl MessageList {
             look.hover_actions = self.hover_actions.clone();
             look.show_recipient = self.show_recipient;
             look.thread_expansion = self.thread_expansion;
+            look.tree = self.tree_active();
             // One account's results need no tint to tell them apart.
             look.ringed = if self.colorize && self.search_kept_to().is_none() {
                 self.account_colors.keys().copied().collect()

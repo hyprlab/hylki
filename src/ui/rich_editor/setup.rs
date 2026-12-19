@@ -132,8 +132,11 @@ impl RichEditor {
 
         bind_emoji_keys(&webview, &stack);
 
+        let find = super::find::find_bar(&webview);
+
         let bx = gtk::Box::new(gtk::Orientation::Vertical, 6);
         bx.append(&toolbar);
+        bx.append(&find.revealer);
         bx.append(&frame);
 
         RichEditor {
@@ -142,6 +145,7 @@ impl RichEditor {
             toolbar_commands,
             toolbar_end,
             stack,
+            find,
             preview: std::rc::Rc::new(std::cell::RefCell::new(None)),
             source: source.clone(),
             plain,

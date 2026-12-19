@@ -1341,6 +1341,16 @@ msgstr "S'està enviant «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Tanca la conversa i torna a la llista"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Es mostra a l'encapçalament de cada missatge."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Afegeix o treu una etiqueta (les nou primeres, en l'ordre dels paràmetres)"
@@ -1411,6 +1421,10 @@ msgstr "Activa o desactiva el mode d'enfocament"
 
 #, fuzzy
 msgid "Turn fullscreen on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
 msgid "Reading pane right of the list, below it, or off"
@@ -1511,6 +1525,14 @@ msgstr "Marca com a llegit o no llegit"
 msgid "Move to Folder"
 msgstr "Mou a una carpeta"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Còpia de seguretat"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Reenvia"
+
 msgid "Redo"
 msgstr "Refés"
 
@@ -1535,6 +1557,13 @@ msgstr "Lectura"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Lectura"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Destaca la conversa"
 
 msgid "Mail Accounts"
 msgstr "Comptes de correu"
@@ -1860,18 +1889,6 @@ msgstr "Obre primer un missatge i després imprimeix-lo."
 
 msgid "Message Source"
 msgstr "Codi font del missatge"
-
-msgid "Find in message"
-msgstr "Cerca al missatge"
-
-msgid "Previous match"
-msgstr "Coincidència anterior"
-
-msgid "Next match"
-msgstr "Coincidència següent"
-
-msgid "Close find"
-msgstr "Tanca la cerca"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6708,6 +6725,18 @@ msgstr "No hi ha resultats"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "Cerca al missatge"
+
+msgid "Previous match"
+msgstr "Coincidència anterior"
+
+msgid "Next match"
+msgstr "Coincidència següent"
+
+msgid "Close find"
+msgstr "Tanca la cerca"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Barra d'icones"
@@ -6781,6 +6810,14 @@ msgstr "Expandeix o replega tots els missatges de la conversa"
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "Expandeix o replega tots els missatges de la conversa"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Tanca la conversa i torna a la llista"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Tanca la conversa i torna a la llista"
 
 msgid "Reply to all"
 msgstr "Respon a tots"
@@ -7140,6 +7177,14 @@ msgstr "Reenviat"
 #, fuzzy
 msgid "Snoozed until {when}"
 msgstr "Programat per a {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Carpetes"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Mostra els destinataris"
 
 msgid "In {folder}"
 msgstr "A {folder}"
@@ -8547,6 +8592,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Expandeix les converses per defecte"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Mostra com a llista"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Mostra les teves pròpies respostes a la llista de missatges"

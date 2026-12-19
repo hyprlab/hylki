@@ -306,7 +306,9 @@ impl AppModel {
             | AppMsg::ZoomKey(..)
             | AppMsg::ComposerKey(..)
             | AppMsg::ZoomMessage(..)
-            | AppMsg::CopyReaderSelection) => self.on_shortcuts(msg, sender),
+            | AppMsg::CopyReaderSelection
+            | AppMsg::ToggleThreading) => self.on_shortcuts(msg, sender),
+            AppMsg::History(step) => self.on_history(step, sender),
             msg @ (AppMsg::SetZoomDefault(..)
             | AppMsg::SetReaderMode(..)
             | AppMsg::SetReaderSwitchShown(..)
@@ -571,6 +573,7 @@ impl AppModel {
             | PrefOutput::SetThreadExpansion(..)
             | PrefOutput::SetThreadRowNewest(..)
             | PrefOutput::SetThreadSenders(..)
+            | PrefOutput::SetThreadTree(..)
             | PrefOutput::SetConfirmThreadDelete(..)
             | PrefOutput::SetThreadsExpanded(..)
             | PrefOutput::SetThreadNewestFirst(..)

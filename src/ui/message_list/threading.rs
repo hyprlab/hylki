@@ -52,6 +52,23 @@ pub(super) fn row_for_reader_key<M: std::borrow::Borrow<Message>>(
     own_row.or_else(thread_row).or_else(viewed_row)
 }
 
+/// Where the message `key` is among `rows`: its own row, or the one whose
+/// conversation it is in. `m` is the message itself, when the list holds it,
+/// and `threads` the conversations, empty with messages listed separately.
+pub(super) fn row_holding<'a>(
+    key: (u32, u32),
+    rows: impl Iterator<Item = &'a Message> + Clone,
+    m: Option<&Message>,
+    threads: &std::collections::HashMap<(u32, u32, u32), (u32, String)>,
+) -> Option<usize> {
+    let own = rows.clone().position(|r| (r.account_id, r.id) == key);
+    own.or_else(|| {
+        let thread = threads.get(&thread_slot(m?))?;
+        let mut rows = rows;
+        rows.position(|r| threads.get(&thread_slot(r)) == Some(thread))
+    })
+}
+
 /// The conversation the reader is showing, for [`row_for_reader_key`]: what
 /// this list `emitted` when the row was opened, plus whatever the app has
 /// `merged` into it since from other folders — the user's own replies from

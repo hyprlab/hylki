@@ -173,6 +173,14 @@ pub(crate) struct RowMeta {
     pub(super) is_child: bool,
     /// The last reply of its thread: the dotted rail stops at its node.
     pub(super) is_last: bool,
+    /// How far under its conversation's row a reply sits in a reply tree
+    /// (#820): 1 for a reply to the row, 2 for a reply to that. 0 on a row
+    /// that is not a reply.
+    pub(super) depth: u16,
+    /// How many messages answer this reply in the tree.
+    pub(super) replies: u16,
+    /// Those replies are folded away under it.
+    pub(super) branch_folded: bool,
     /// The head's conversation is opened out in the list.
     pub(super) expanded: bool,
     /// The conversation key, on a head that can toggle.

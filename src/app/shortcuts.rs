@@ -12,6 +12,7 @@ use crate::ui::compose::ComposeInput;
 use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::message_list::{BulkAction, MessageListInput, RowAction};
 use crate::ui::message_view::MessageViewInput;
+use crate::ui::preferences::PrefOutput;
 
 use super::flags::read_label;
 use crate::ui::keymap::{
@@ -107,6 +108,9 @@ impl AppModel {
             }
             Shortcut::InWindow(what) => sender.input(AppMsg::ComposeInWindow(what)),
             Shortcut::Refresh => sender.input(AppMsg::Refresh),
+            Shortcut::RecentlyRead => {
+                sender.input(AppMsg::History(super::read_history::HistoryStep::Menu))
+            }
             Shortcut::GoTo(GoTarget::Contacts) => sender.input(AppMsg::OpenContacts),
             Shortcut::GoTo(GoTarget::Kind(kind)) => {
                 // The merged view when the sidebar lists one, else the
@@ -148,6 +152,9 @@ impl AppModel {
             }
             // The reader knows whether its messages are cards to fold.
             Shortcut::FoldAll(folded) => self.message_view.emit(MessageViewInput::FoldAll(folded)),
+            Shortcut::OpenConversations(open) => self
+                .message_list
+                .emit(MessageListInput::OpenAllConversations(open)),
             Shortcut::Delete => sender.input(AppMsg::Delete),
             Shortcut::DeleteForever => sender.input(AppMsg::DeleteForever),
             Shortcut::Spam => sender.input(AppMsg::MarkSpam),
@@ -563,6 +570,9 @@ impl AppModel {
 
             AppMsg::CopyReaderSelection => {
                 self.message_view.emit(MessageViewInput::CopySelection);
+            }
+            AppMsg::ToggleThreading => {
+                sender.input(AppMsg::Pref(PrefOutput::SetThreading(!self.threading)));
             }
             _ => unreachable!("not routed to on_shortcuts"),
         }

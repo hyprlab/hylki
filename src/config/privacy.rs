@@ -128,6 +128,11 @@ pub(crate) struct PrivacyFile {
     /// "Ann … Carol, me", rather than only who wrote last (#752).
     #[serde(default = "default_on")]
     pub(crate) thread_senders: bool,
+    /// Whether an opened-out conversation in the one-line list puts each
+    /// reply under the message it answers, rather than in time order (#820).
+    /// Cards keep time order.
+    #[serde(default = "default_on")]
+    pub(crate) thread_tree: bool,
     /// Whether the reading pane shows a conversation newest-message-first.
     #[serde(default)]
     pub(crate) thread_newest_first: bool,
@@ -862,6 +867,7 @@ impl Default for PrivacyFile {
             thread_row_newest: false,
             thread_sort_replies: false,
             thread_senders: true,
+            thread_tree: true,
             thread_newest_first: false,
             fold_messages: FoldMessages::Never,
             always_show_recipients: false,

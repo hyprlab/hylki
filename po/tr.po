@@ -1278,6 +1278,16 @@ msgstr "“{subject}” gönderiliyor…"
 msgid "Open or fold a conversation in the list"
 msgstr "Listedeki bir ileti dizisini aç veya daralt"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "İleti başlığında ve ileti düzenleyicide gösterilir."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Etiket ekle veya kaldır (Ayarlar'daki sıralamaya göre ilk dokuz etiket)"
@@ -1348,6 +1358,10 @@ msgstr "Odak Modu'nu aç veya kapat"
 #, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Tam ekranı aç veya kapat"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Odak Modu'nu aç veya kapat"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Okuma bölmesini listenin sağına veya altına yerleştir ya da kapat"
@@ -1446,6 +1460,14 @@ msgstr "Okundu veya Okunmadı Olarak İşaretle"
 msgid "Move to Folder"
 msgstr "Klasöre Taşı"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Yedekleme"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "İlet"
+
 msgid "Redo"
 msgstr "Yinele"
 
@@ -1470,6 +1492,13 @@ msgstr "Okuma Bölmesi Altta"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Okuma Bölmesi"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Konuşmayı Yıldızla"
 
 msgid "Mail Accounts"
 msgstr "E-posta Hesapları"
@@ -1800,18 +1829,6 @@ msgstr "Önce bir ileti açın, ardından yazdırın."
 
 msgid "Message Source"
 msgstr "İleti Kaynağı"
-
-msgid "Find in message"
-msgstr "İletide bul"
-
-msgid "Previous match"
-msgstr "Önceki eşleşme"
-
-msgid "Next match"
-msgstr "Sonraki eşleşme"
-
-msgid "Close find"
-msgstr "Aramayı kapat"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6616,6 +6633,18 @@ msgstr "Sonuç Yok"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "İletide bul"
+
+msgid "Previous match"
+msgstr "Önceki eşleşme"
+
+msgid "Next match"
+msgstr "Sonraki eşleşme"
+
+msgid "Close find"
+msgstr "Aramayı kapat"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Simge şeridi"
@@ -6689,6 +6718,14 @@ msgstr "İleti dizisindeki tüm iletileri genişlet veya daralt"
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "İleti dizisindeki tüm iletileri genişlet veya daralt"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Listedeki bir ileti dizisini aç veya daralt"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Listedeki bir ileti dizisini aç veya daralt"
 
 msgid "Reply to all"
 msgstr "Tümünü yanıtla"
@@ -7031,6 +7068,14 @@ msgstr "İletildi"
 
 msgid "Snoozed until {when}"
 msgstr "{when} tarihine kadar ertelendi"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Klasörler"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Alıcıları göster"
 
 msgid "In {folder}"
 msgstr "{folder} içinde"
@@ -8408,6 +8453,13 @@ msgstr "Kapalıyken konuşma iletileri yalnızca okuma bölmesinde görünür."
 
 msgid "Expand conversations by default"
 msgstr "Konuşmaları varsayılan olarak genişlet"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Liste olarak göster"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Kendi yanıtlarınızı ileti listesinde göster"

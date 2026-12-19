@@ -37,8 +37,10 @@ pub(super) fn build_toolbar(
     };
     // The icons are the main toolbar's own (`ToolbarItem::icon`); the
     // tooltips name the shortcut where the main window's menu would.
+    // Go Back (#824) is the main window's: a window holds one message.
     let buttons = ToolbarItem::ALL
         .iter()
+        .filter(|item| **item != ToolbarItem::Back)
         .map(|item| {
             let (tooltip, msg): (String, fn() -> MessageWindowInput) = match item {
                 ToolbarItem::Reply => (i18n("Reply"), || MessageWindowInput::Reply),
@@ -64,6 +66,7 @@ pub(super) fn build_toolbar(
                 ToolbarItem::Print => (i18n("Print Preview (Ctrl+Shift+P)"), || {
                     MessageWindowInput::PrintPreview
                 }),
+                ToolbarItem::Back => unreachable!("left out above"),
             };
             (*item, button(item.icon(), tooltip, msg))
         })
@@ -391,6 +394,7 @@ impl MessageWindow {
                 ToolbarItem::Print => {
                     section.push(entry(A::PrintPreview, || MessageWindowInput::PrintPreview))
                 }
+                ToolbarItem::Back => {}
             }
         }
         let b = &self.bar.overflow;

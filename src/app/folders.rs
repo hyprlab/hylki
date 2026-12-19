@@ -38,6 +38,23 @@ pub(super) fn apply_folder_roles(
     });
 }
 
+/// A listing as the sidebar keeps it: without the folders the account hides,
+/// its manual roles laid over, its special folders named in the app's
+/// language. `delimiter` is the server's, where a hidden folder's own
+/// subfolders go with it.
+pub(super) fn fit_to_account(
+    account: &crate::config::AccountConfig,
+    delimiter: Option<&str>,
+    folders: &mut Vec<Folder>,
+) {
+    let hidden = &account.hidden_folders;
+    if !hidden.is_empty() {
+        folders.retain(|f| !crate::models::folder_is_hidden(&f.path, delimiter, hidden));
+    }
+    apply_folder_roles(&account.folder_roles, folders);
+    crate::models::localize_special_folder_names(folders);
+}
+
 /// The folder a sent copy is filed in (#199): the chosen one when the account
 /// still has it, else the Sent folder, else nowhere. A choice whose folder was
 /// renamed or removed server-side falls back rather than appending into a
@@ -723,6 +740,27 @@ mod tests {
             total: 0,
             childless: false,
         }
+    }
+
+    #[test]
+    fn a_listing_leaves_out_hidden_folders_and_takes_the_accounts_roles() {
+        let mut account = crate::config::blank_account();
+        account.hidden_folders = vec!["Old".into()];
+        account.folder_roles = [("archive".to_string(), "Kept".to_string())].into();
+        let listing = || {
+            ["Old", "Old.2020", "Older", "Kept"]
+                .iter()
+                .zip(1..)
+                .map(|(path, id)| folder(id, path, 0))
+                .collect::<Vec<_>>()
+        };
+        let mut folders = listing();
+        fit_to_account(&account, Some("."), &mut folders);
+        let paths: Vec<&str> = folders.iter().map(|f| f.path.as_str()).collect();
+        assert_eq!(paths, ["Kept", "Older"]);
+        assert_eq!(folders[0].kind, FolderKind::Archive);
+        // The ids are the worker's: cached messages name them.
+        assert_eq!(folders[0].id, 4);
     }
 
     #[test]

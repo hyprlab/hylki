@@ -5,7 +5,7 @@ use super::filters::{QuickFilter, QuickFilterContext, QuickFilters};
 use super::sort::{column_sort, correspondents, message_cmp, text_key_cmp, SortOrder};
 use super::threading::{
     compute_thread_keys, heads_its_row, latest_elsewhere, nested_members, reader_conversation,
-    row_for_reader_key, thread_slot, unasked_threads,
+    row_for_reader_key, row_holding, thread_slot, unasked_threads,
 };
 use super::writers::thread_writers;
 use crate::models::Message;
@@ -652,6 +652,38 @@ fn a_hidden_reply_selects_its_conversation_row() {
     assert_eq!(row((1, 9)), Some(1));
     // And one from neither is no row at all.
     assert_eq!(row((1, 42)), None);
+}
+
+/// PR #834: switching conversations on or off finds the open message again,
+/// at its own row or at the row of the conversation that took it in.
+#[test]
+fn the_open_message_is_found_when_conversations_are_switched() {
+    let all = [
+        msg(1, "head@them", ""),
+        msg(2, "reply@them", "head@them"),
+        msg(9, "other@them", ""),
+    ];
+    let threads = compute_thread_keys(&all, &[]);
+    let separate = Default::default();
+
+    // Grouped, the reply has no row of its own: its conversation's is it.
+    let grouped = [&all[2], &all[0]];
+    let at = |key, m| row_holding(key, grouped.into_iter(), m, &threads);
+    assert_eq!(at((1, 2), Some(&all[1])), Some(1));
+    assert_eq!(at((1, 1), Some(&all[0])), Some(1));
+    assert_eq!(at((1, 9), Some(&all[2])), Some(0));
+    // A message the list does not hold is in none of its rows.
+    assert_eq!(at((1, 42), None), None);
+
+    // Opened out, or listed separately, the reply's own row wins.
+    let open = [&all[0], &all[1], &all[2]];
+    let m = Some(&all[1]);
+    assert_eq!(row_holding((1, 2), open.into_iter(), m, &threads), Some(1));
+    assert_eq!(row_holding((1, 2), open.into_iter(), m, &separate), Some(1));
+    // With no conversations, a message without a row is not found at
+    // another's.
+    let without = [&all[0], &all[2]];
+    assert_eq!(row_holding((1, 2), without.into_iter(), m, &separate), None);
 }
 
 /// #435: each day falls under its heading, the boundaries at midnight,

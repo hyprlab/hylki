@@ -1202,6 +1202,16 @@ msgstr "正在发送“{subject}”…"
 msgid "Open or fold a conversation in the list"
 msgstr "在列表中打开或折叠会话"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "显示在邮件标头和撰写窗口中。"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "添加或移除标签（前九个，按设置中的顺序）"
 
@@ -1265,6 +1275,10 @@ msgstr "开启或关闭专注模式"
 
 msgid "Turn fullscreen on or off"
 msgstr "开启或关闭全屏"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "开启或关闭专注模式"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "阅读窗格位于列表右侧、下方，或关闭"
@@ -1359,6 +1373,14 @@ msgstr "标记为已读或未读"
 msgid "Move to Folder"
 msgstr "移动到文件夹"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "返回"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "转发"
+
 msgid "Redo"
 msgstr "重做"
 
@@ -1379,6 +1401,13 @@ msgstr "在列表下方显示阅读窗格"
 
 msgid "Hide Reading Pane"
 msgstr "隐藏阅读窗格"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "为会话加星标"
 
 msgid "Mail Accounts"
 msgstr "邮件账户"
@@ -1666,18 +1695,6 @@ msgstr "请先打开一封邮件，然后再打印。"
 
 msgid "Message Source"
 msgstr "邮件源码"
-
-msgid "Find in message"
-msgstr "在邮件中查找"
-
-msgid "Previous match"
-msgstr "上一个匹配项"
-
-msgid "Next match"
-msgstr "下一个匹配项"
-
-msgid "Close find"
-msgstr "关闭查找"
 
 msgid "Expand Sidebar"
 msgstr "展开侧边栏"
@@ -5992,6 +6009,18 @@ msgstr "无结果"
 msgid "{sender}, {subject}, {date}"
 msgstr "{sender}，{subject}，{date}"
 
+msgid "Find in message"
+msgstr "在邮件中查找"
+
+msgid "Previous match"
+msgstr "上一个匹配项"
+
+msgid "Next match"
+msgstr "下一个匹配项"
+
+msgid "Close find"
+msgstr "关闭查找"
+
 #, fuzzy
 msgid "Icon"
 msgstr "图标栏"
@@ -6065,6 +6094,14 @@ msgstr "展开或折叠会话中的所有邮件"
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "展开或折叠会话中的所有邮件"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "在列表中打开或折叠会话"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "在列表中打开或折叠会话"
 
 msgid "Reply to all"
 msgstr "全部回复"
@@ -6395,6 +6432,14 @@ msgstr "已转发"
 
 msgid "Snoozed until {when}"
 msgstr "已稍后处理至 {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "文件夹"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "显示收件人"
 
 msgid "In {folder}"
 msgstr "在 {folder} 中"
@@ -7701,6 +7746,13 @@ msgstr "关闭时，会话中的邮件只在阅读窗格中显示。"
 
 msgid "Expand conversations by default"
 msgstr "默认展开会话"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "以列表显示"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "在邮件列表中显示你自己的回复"

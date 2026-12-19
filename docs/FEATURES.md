@@ -40,7 +40,9 @@ The full list. The [README](../README.md) carries a shorter one.
   another client sync back automatically (IMAP IDLE plus reconciliation).
 - **Conversation threading** across folders: the count covers the whole
   conversation, and an expanded conversation shows your replies from Sent
-  and its archived messages alongside the folder's own.
+  and its archived messages alongside the folder's own. On one line, its
+  replies form a tree, each under the message it answers, with branches
+  that fold.
 - **Moving mail between accounts:** Move To lists every account's folders,
   and mail dragged onto another account's folder goes there too. Copy To
   stores a copy anywhere and leaves the original.
@@ -153,6 +155,10 @@ The full list. The [README](../README.md) carries a shorter one.
   write it to a calendar or task list of GNOME Online Accounts or
   Evolution. Made from selected text, they take the date and times
   written in it.
+- **Back to where you were:** Alt+← and Alt+→ step through the messages
+  read, each in the list it was read in, Ctrl+Tab switches to the one read
+  before and back, and Recently Read lists the last twelve. See
+  [Going back to a message](DOCUMENTATION.md#going-back-to-a-message).
 - **Folding conversations:** a click on a message's header folds it to its
   sender and first lines, and earlier messages can start folded, so
   a long conversation opens on what is new.

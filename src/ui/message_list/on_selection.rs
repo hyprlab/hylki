@@ -133,7 +133,7 @@ impl MessageList {
                     .find(|m| (m.account_id, m.id) == *key)
                     .map(|m| Message::clone(m))
                 {
-                    let (thread, solo) = self.conversation_for(&m);
+                    let (thread, solo) = self.reader_conversation_for(&m);
                     self.emitted_thread = thread.iter().map(|t| (t.account_id, t.id)).collect();
                     let ahead = self.rows_ahead(*key);
                     let _ = sender.output(MessageListOutput::Selected {
@@ -421,7 +421,7 @@ impl MessageList {
             return;
         }
         if let Some(m) = self.shown.get(index as usize).map(|m| Message::clone(m)) {
-            let (thread, _solo) = self.conversation_for(&m);
+            let (thread, _solo) = self.reader_conversation_for(&m);
             let _ = sender.output(MessageListOutput::Activated { message: m, thread });
         }
     }
@@ -504,7 +504,7 @@ impl MessageList {
                     }
                 });
             }
-            let (thread, solo) = self.conversation_for(&m);
+            let (thread, solo) = self.reader_conversation_for(&m);
             self.emitted_thread = thread.iter().map(|t| (t.account_id, t.id)).collect();
             let ahead = self.rows_ahead(key);
             let _ = sender.output(MessageListOutput::Selected {

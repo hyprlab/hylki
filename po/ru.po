@@ -1308,6 +1308,17 @@ msgstr "Отправка «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Открыть или свернуть переписку в списке"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr ""
+"Отображать переключатель в заголовке сообщения рядом с именем учётной записи."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Добавить или удалить тег (первые девять — в порядке настроек)"
 
@@ -1379,6 +1390,10 @@ msgstr "Включить или выключить режим концентра
 #, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Полноэкранный режим включен или выключен"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Включить или выключить режим концентрации"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Область чтения справа от списка, под ним или выключена"
@@ -1477,6 +1492,14 @@ msgstr "Отметить как прочитанное или непрочита
 msgid "Move to Folder"
 msgstr "Переместить в папку"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Резервное копирование"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Переслать"
+
 msgid "Redo"
 msgstr "Повторить"
 
@@ -1501,6 +1524,13 @@ msgstr "Панель чтения ниже"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Панель чтения"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Отметить переписку"
 
 msgid "Mail Accounts"
 msgstr "Почтовые учётные записи"
@@ -1844,18 +1874,6 @@ msgstr "Сначала откройте сообщение, затем расп�
 
 msgid "Message Source"
 msgstr "Исходный текст сообщения"
-
-msgid "Find in message"
-msgstr "Найти в сообщении"
-
-msgid "Previous match"
-msgstr "Предыдущее совпадение"
-
-msgid "Next match"
-msgstr "Следующее совпадение"
-
-msgid "Close find"
-msgstr "Закрыть поиск"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6718,6 +6736,18 @@ msgstr "Ничего не найдено"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "Найти в сообщении"
+
+msgid "Previous match"
+msgstr "Предыдущее совпадение"
+
+msgid "Next match"
+msgstr "Следующее совпадение"
+
+msgid "Close find"
+msgstr "Закрыть поиск"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Полоса со значками"
@@ -6791,6 +6821,14 @@ msgstr "Развернуть или свернуть каждое сообщен
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "Развернуть или свернуть каждое сообщение переписки"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Открыть или свернуть переписку в списке"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Открыть или свернуть переписку в списке"
 
 msgid "Reply to all"
 msgstr "Ответить всем"
@@ -7137,6 +7175,14 @@ msgstr "Переадресовано"
 
 msgid "Snoozed until {when}"
 msgstr "Отложено до {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Папки"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Показать получателей"
 
 msgid "In {folder}"
 msgstr "В {folder}"
@@ -8527,6 +8573,13 @@ msgstr "Выключено: сообщения переписки отображ
 
 msgid "Expand conversations by default"
 msgstr "Раскрывать обсуждения по умолчанию"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Показывать списком"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Отображать ваши ответы в списке сообщений"

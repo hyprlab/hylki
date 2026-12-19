@@ -112,26 +112,9 @@ impl AppModel {
             view.set_reveal_bottom_bars(false);
             let _ = self.phone.view.set(view);
         }
-        let s = self.self_sender.clone();
-        let back = gtk::Shortcut::new(
-            gtk::ShortcutTrigger::parse_string("<Alt>Left"),
-            Some(gtk::CallbackAction::new(move |_, _| {
-                let _ = s.send(AppMsg::PhonePage { reading: false });
-                gtk::glib::Propagation::Stop
-            })),
-        );
-        let keys = gtk::ShortcutController::new();
-        keys.set_scope(gtk::ShortcutScope::Global);
-        keys.add_shortcut(back);
-        root.add_controller(keys);
-        // The mouse's own back button.
-        let click = gtk::GestureClick::new();
-        click.set_button(8);
-        let s = self.self_sender.clone();
-        click.connect_pressed(move |_, _, _, _| {
-            let _ = s.send(AppMsg::PhonePage { reading: false });
-        });
-        root.add_controller(click);
+        // Alt+Left and the mouse's back button go back to the list from
+        // a message; anywhere else they step back to the one read before.
+        self.install_history_keys(root);
     }
 
     /// The reading pane in effect: the one beside the list in the phone

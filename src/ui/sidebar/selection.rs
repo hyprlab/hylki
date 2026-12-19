@@ -220,19 +220,15 @@ impl Sidebar {
             return self.select_sel(selected);
         }
         // A view to pick again after a reconnect, once its account is back.
-        if let Some((sel, email)) = self.reannounce.clone() {
-            let sel = match email {
-                Some(email) => match self
-                    .sections
-                    .iter()
-                    .find(|s| s.account.email.eq_ignore_ascii_case(&email))
-                {
-                    Some(section) => sel.with_account(section.account.id),
-                    // Not listed (yet, or removed): wait, and the timeout
-                    // falls back to the usual first view.
-                    None => return,
-                },
-                None => sel,
+        if self.reannounce.is_some() {
+            if self.sections.is_empty() {
+                return;
+            }
+            let Some(sel) = self.reannounced() else {
+                // Every account is listed at once, so its own was removed or
+                // switched off: the usual first view.
+                self.reannounce = None;
+                return self.restore_selection_inner();
             };
             if !self.sel_ready(&sel) {
                 return;
@@ -329,6 +325,19 @@ impl Sidebar {
             }
             Sel::None => {}
         }
+    }
+
+    /// The view to pick again after a reconnect, its account under the id it
+    /// has now. `None` with nothing to pick, or with that account not listed.
+    pub(super) fn reannounced(&self) -> Option<Sel> {
+        let (sel, email) = self.reannounce.clone()?;
+        let Some(email) = email else {
+            return Some(sel);
+        };
+        self.sections
+            .iter()
+            .find(|s| s.account.email.eq_ignore_ascii_case(&email))
+            .map(|s| sel.with_account(s.account.id))
     }
 
     /// Whether the row for `sel` can be picked: its account (or, for the

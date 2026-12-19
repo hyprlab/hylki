@@ -1279,6 +1279,16 @@ msgstr "“{subject}” verzenden…"
 msgid "Open or fold a conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Weergegeven in de berichtkop en de opsteller."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Een tag toevoegen of verwijderen (de eerste negen, in de volgorde "
@@ -1352,6 +1362,10 @@ msgstr "Focusmodus aan of uit"
 #, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Volledig scherm aan of uit"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Focusmodus aan of uit"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
@@ -1450,6 +1464,14 @@ msgstr "Markeren als gelezen of ongelezen"
 msgid "Move to Folder"
 msgstr "Verplaatsen naar map"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Back-up"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Doorsturen"
+
 msgid "Redo"
 msgstr "Opnieuw uitvoeren"
 
@@ -1474,6 +1496,13 @@ msgstr "Leesvenster hieronder"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Leesvenster"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Gesprek een ster geven"
 
 msgid "Mail Accounts"
 msgstr "Mailaccounts"
@@ -1804,18 +1833,6 @@ msgstr "Open eerst een bericht en druk het vervolgens af."
 
 msgid "Message Source"
 msgstr "Berichtbron"
-
-msgid "Find in message"
-msgstr "Zoeken in bericht"
-
-msgid "Previous match"
-msgstr "Vorige overeenkomst"
-
-msgid "Next match"
-msgstr "Volgende overeenkomst"
-
-msgid "Close find"
-msgstr "Zoekbalk sluiten"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6613,6 +6630,18 @@ msgstr "Geen resultaten"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "Zoeken in bericht"
+
+msgid "Previous match"
+msgstr "Vorige overeenkomst"
+
+msgid "Next match"
+msgstr "Volgende overeenkomst"
+
+msgid "Close find"
+msgstr "Zoekbalk sluiten"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Icoonrail"
@@ -6686,6 +6715,14 @@ msgstr "Vouw elk bericht van het gesprek uit of samen"
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "Vouw elk bericht van het gesprek uit of samen"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "Open of vouw een gesprek in de lijst"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "Open of vouw een gesprek in de lijst"
 
 msgid "Reply to all"
 msgstr "Allen beantwoorden"
@@ -7027,6 +7064,14 @@ msgstr "Doorgestuurd"
 
 msgid "Snoozed until {when}"
 msgstr "Uitgesteld tot {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Mappen"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Ontvangers tonen"
 
 msgid "In {folder}"
 msgstr "In {folder}"
@@ -8411,6 +8456,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Vouw gesprekken standaard uit"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Toon als een lijst"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Toon je eigen antwoorden in de berichtenlijst"

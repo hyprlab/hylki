@@ -16,6 +16,7 @@ use crate::ui::preferences::PrefOutput;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::palette::palette_key;
+use super::window::{save_geometry_on_change, Geometry};
 
 /// Selectable "from" identities, in display order: each account, then
 /// one entry per send-as alias it defines (#34) — same transport and
@@ -416,14 +417,18 @@ impl AppModel {
         id: u32,
         sender: &ComponentSender<Self>,
     ) -> adw::Window {
+        // The last compose window's size (#828); before one is resized,
+        // room for the full toolbar (Cancel, Save Draft, the action icons,
+        // Send) before it folds into its ⋯ menu.
+        let (width, height, maximized) = Geometry::Compose.load();
         let win = adw::Window::builder()
             .modal(false)
-            // Room for the full compose toolbar (Cancel, Save Draft, the
-            // action icons, Send) before it folds into its ⋯ menu.
-            .default_width(720)
-            .default_height(760)
+            .default_width(width)
+            .default_height(height)
+            .maximized(maximized)
             .title(i18n("New Message"))
             .build();
+        save_geometry_on_change(&win, Geometry::Compose);
         self.stack_compose_window(&win);
         win.set_content(Some(content));
         win.add_controller(palette_key(sender));

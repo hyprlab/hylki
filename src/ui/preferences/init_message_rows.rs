@@ -30,6 +30,7 @@ impl Preferences {
         p.thread_row_newest_row.set_active(init.thread_row_newest);
         p.thread_sort_replies_row.set_active(init.thread_sort_replies);
         p.thread_senders_row.set_active(init.thread_senders);
+        p.thread_tree_row.set_active(init.thread_tree);
         p.confirm_thread_delete_row
             .set_active(init.confirm_thread_delete);
         p.reply_position_row.set_model(Some(&gtk::StringList::new(&[

@@ -7,6 +7,7 @@ use crate::config;
 use crate::models::{thread_ids, Message, ThreadSummary};
 use crate::ui::compose::ComposeInput;
 use crate::ui::contacts_page::ContactsPageInput;
+use crate::ui::keymap::focus_in_compose;
 use crate::ui::message_list::{DateBound, MessageListInput, QuickFilters};
 use crate::ui::message_view::MessageViewInput;
 use crate::worker::MailRequest;
@@ -174,7 +175,14 @@ impl AppModel {
                 // Ctrl+F routes by focus (#102/#103): in the reader it finds
                 // within the message, everywhere else it searches the list
                 // shown, Contacts' included.
-                if self.showing_contacts {
+                // In a composer it finds in the text being written (#825).
+                let compose = self
+                    .reader_compose
+                    .as_ref()
+                    .filter(|r| r.window.is_none() && focus_in_compose(&self.window));
+                if let Some(r) = compose {
+                    r.controller.emit(ComposeInput::Find);
+                } else if self.showing_contacts {
                     self.contacts_page.emit(ContactsPageInput::FocusSearch);
                 } else if self.open_module_search() {
                     // The gallery's or the calendar's own.
@@ -486,6 +494,8 @@ impl AppModel {
             self.open_draft(m, true, HandOffFiles::default(), &sender);
             return;
         }
+        // For going back to it (#824).
+        self.note_read(&m);
         // A passphrase prompt cancelled before may be asked again (#792).
         crate::mail::pgp::new_open();
         self.follow_keyboard_into_reader();
@@ -536,6 +546,10 @@ impl AppModel {
         // included) is only handled once it returns, under the freeze.
         if thread.len() > 1 {
             self.reader_swap.freeze();
+            // A reply picked out of a reply tree, with the replies under it
+            // (#820): a part of a conversation, never stored as the whole
+            // of the one its first message would open.
+            self.thread_is_branch = solo;
             self.open_conversation(&m, &thread, &current, needs_body, related, &sender);
         } else {
             self.current_thread.clear();
@@ -692,7 +706,10 @@ impl AppModel {
             thread.len(),
             self.thread_cache.contains_key(&body_key(m)),
         );
-        if let Some(cached) = self.thread_cache.get(&body_key(m)).cloned() {
+        let cached = (!self.thread_is_branch)
+            .then(|| self.thread_cache.get(&body_key(m)).cloned())
+            .flatten();
+        if let Some(cached) = cached {
             self.current_thread = cached;
             // The row's message as the list has it now, whatever
             // the stored copy said when it was put away.

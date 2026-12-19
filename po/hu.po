@@ -1368,6 +1368,16 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr "A teljes beszélgetés"
 
+msgid "Back to the message read before, or forward again"
+msgstr ""
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Címke hozzáadása vagy eltávolítása (az első kilenc, a Beállítások "
@@ -1439,6 +1449,10 @@ msgstr "Fókuszmód be- vagy kikapcsolása"
 
 #, fuzzy
 msgid "Turn fullscreen on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
 msgid "Reading pane right of the list, below it, or off"
@@ -1554,6 +1568,14 @@ msgstr "Megjelölés olvasottként vagy olvasatlanként"
 msgid "Move to Folder"
 msgstr "Mappa áthelyezése"
 
+#, fuzzy
+msgid "Go Back"
+msgstr "Biztonsági mentés"
+
+#, fuzzy
+msgid "Go Forward"
+msgstr "Továbbítás"
+
 msgid "Redo"
 msgstr "Újra"
 
@@ -1580,6 +1602,13 @@ msgstr "Olvasás"
 #, fuzzy
 msgid "Hide Reading Pane"
 msgstr "Olvasás"
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+#, fuzzy
+msgid "Turn Conversation Grouping On"
+msgstr "Beszélgetés csillagozása"
 
 msgid "Mail Accounts"
 msgstr "Levelezési fiókok"
@@ -1910,18 +1939,6 @@ msgstr "Előbb nyisson meg egy üzenetet, majd nyomtassa ki."
 
 msgid "Message Source"
 msgstr "Üzenetforrás"
-
-msgid "Find in message"
-msgstr "Keresés az üzenetben"
-
-msgid "Previous match"
-msgstr "Előző találat"
-
-msgid "Next match"
-msgstr "Következő találat"
-
-msgid "Close find"
-msgstr "Keresés bezárása"
 
 #, fuzzy
 msgid "Expand Sidebar"
@@ -6822,6 +6839,18 @@ msgstr "Nincs találat"
 msgid "{sender}, {subject}, {date}"
 msgstr ""
 
+msgid "Find in message"
+msgstr "Keresés az üzenetben"
+
+msgid "Previous match"
+msgstr "Előző találat"
+
+msgid "Next match"
+msgstr "Következő találat"
+
+msgid "Close find"
+msgstr "Keresés bezárása"
+
 #, fuzzy
 msgid "Icon"
 msgstr "Ikonok sora"
@@ -6898,6 +6927,14 @@ msgstr "A beszélgetés előző üzenete"
 #, fuzzy
 msgid "Collapse every message of the conversation"
 msgstr "A beszélgetés előző üzenete"
+
+#, fuzzy
+msgid "Open every conversation in the list"
+msgstr "A teljes beszélgetés"
+
+#, fuzzy
+msgid "Fold every conversation in the list"
+msgstr "A teljes beszélgetés"
 
 msgid "Reply to all"
 msgstr "Válasz mindenkinek"
@@ -7277,6 +7314,14 @@ msgstr "Továbbítás"
 #, fuzzy
 msgid "Snoozed until {when}"
 msgstr "Ütemezve ekkorra: {when}"
+
+#, fuzzy
+msgid "Fold replies"
+msgstr "Mappák"
+
+#, fuzzy
+msgid "Show replies"
+msgstr "Címzettek megjelenítése"
 
 #, fuzzy
 msgid "In {folder}"
@@ -8715,6 +8760,13 @@ msgstr ""
 
 msgid "Expand conversations by default"
 msgstr "Beszélgetések kibontása alapértelmezés szerint"
+
+#, fuzzy
+msgid "Show replies as a tree"
+msgstr "Megjelenítés listaként"
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
 
 msgid "Show your own replies in the message list"
 msgstr "Jelenítse meg saját válaszait az üzenetlistában"

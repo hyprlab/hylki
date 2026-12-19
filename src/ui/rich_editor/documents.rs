@@ -5,8 +5,8 @@ use super::exec;
 use super::fonts::EDITOR_FONT;
 use super::fonts::{body_font, font_style};
 use super::scripts::{
-    EMOJI_SCRIPT, FOLD_SCRIPT, GRAMMAR_SCRIPT, HISTORY_SCRIPT, LINES_SCRIPT, PASTE_SCRIPT,
-    SHEETS_SCRIPT, TABLES_SCRIPT,
+    EMOJI_SCRIPT, FIND_SCRIPT, FOLD_SCRIPT, GRAMMAR_SCRIPT, HISTORY_SCRIPT, LINES_SCRIPT,
+    PASTE_SCRIPT, SHEETS_SCRIPT, TABLES_SCRIPT,
 };
 use super::signature::{find_src_attr, quoted_value};
 use super::toolbar::js_str;
@@ -53,7 +53,7 @@ pub(super) fn document(
          window.__hylkiFoldTips={fold_tips};\
          window.__hylkiPlain={plain};</script>\
          {LINES_SCRIPT}{SHEETS_SCRIPT}{PASTE_SCRIPT}{FOLD_SCRIPT}{HISTORY_SCRIPT}{EMOJI_SCRIPT}\
-         {GRAMMAR_SCRIPT}{TABLES_SCRIPT}"
+         {GRAMMAR_SCRIPT}{TABLES_SCRIPT}{FIND_SCRIPT}"
     );
     let (plain_attr, plain_css) = if plain {
         let mono = monospace_family();
@@ -99,6 +99,11 @@ pub(super) fn document(
              background-color:rgba(53,132,228,0.10);}}\
            ::highlight(hylki-style){{\
              text-decoration:underline dotted #3584e4;}}\
+           /* Find (#825), in the reader's colors. */\
+           ::highlight(hylki-find){{\
+             background-color:rgba(255,198,0,0.5);color:#000;}}\
+           ::highlight(hylki-find-current){{\
+             background-color:#ffc600;color:#000;}}\
            blockquote{{margin:0;margin-inline-start:8px;padding-inline-start:10px;\
              border-inline-start:3px solid rgba(128,128,128,0.4);}}\
            /* Each paragraph written here takes the direction of its own\
@@ -197,7 +202,7 @@ pub(super) fn source_document(text: &str, webview: &webkit6::WebView, dark: bool
            }});\
            t.focus();t.setSelectionRange(0,0);\
          }})();\
-         </script>{HISTORY_SCRIPT}{EMOJI_SCRIPT}</body></html>",
+         </script>{HISTORY_SCRIPT}{EMOJI_SCRIPT}{FIND_SCRIPT}</body></html>",
         text = gtk::glib::markup_escape_text(text),
         mono = monospace_family(),
     )

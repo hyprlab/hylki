@@ -3,6 +3,7 @@
 //! the algorithms here are tuned and kept as they are.
 
 use super::activity::order_by_activity;
+use super::branches::{branch_key, reply_row_data};
 use super::layout::after_next_paint;
 use super::sort::{correspondents, message_cmp, tag_sort_key, text_key_cmp, SortOrder};
 use super::threading::{compute_thread_keys, latest_elsewhere, nested_members, thread_slot};
@@ -708,8 +709,7 @@ impl MessageList {
                 self.groups.insert(key.clone(), msgs);
             }
             let expanded = meta.expanded;
-            let mut it = members.into_iter();
-            let head = it.next().expect("a group holds at least one message");
+            let head = members[0].clone();
             shown.push(head.clone());
             rows.push(Rc::new(RowData {
                 msg: head,
@@ -719,23 +719,11 @@ impl MessageList {
             if expanded {
                 any_expanded = true;
                 let closing = self.collapsing_threads.contains_key(key);
-                let rest: Vec<Rc<Message>> = it.collect();
-                let n = rest.len();
-                for (j, child) in rest.into_iter().enumerate() {
-                    let slot = thread_slot(&child);
-                    shown.push(child.clone());
-                    rows.push(Rc::new(RowData {
-                        msg: child,
-                        meta: RowMeta {
-                            is_child: true,
-                            is_last: j + 1 == n,
-                            revealed: !closing,
-                            appear: appearing.contains(&slot),
-                            ..Default::default()
-                        },
-                        section,
-                    }));
-                }
+                let replies = self.reply_rows(&members);
+                shown.extend(replies.iter().map(|r| r.msg.clone()));
+                rows.extend(reply_row_data(replies, section, !closing, |m| {
+                    appearing.contains(&thread_slot(m))
+                }));
             }
         }
         *self.shared.thread_drag.borrow_mut() = thread_drag;
@@ -994,6 +982,9 @@ fn fold_key(
             section: here.section,
             fold: false,
         });
+    }
+    if let Some(branch) = branch_key(shared, pos, open) {
+        return Some(branch);
     }
     let mut head = pos;
     while head > 0 && shared.model.row(head).is_some_and(|r| r.meta.is_child) {

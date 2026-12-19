@@ -59,6 +59,9 @@ pub(crate) struct RowLook {
     pub(crate) ringed: std::collections::HashSet<u32>,
     /// Whether conversations open out in the list at all.
     pub(crate) thread_expansion: bool,
+    /// Whether an opened-out conversation is a reply tree (#820): one line
+    /// per message, with the setting on.
+    pub(crate) tree: bool,
     /// Bumped whenever the circles must be looked up again (contact photos
     /// changed, Gravatar or logos switched).
     pub(crate) face_gen: u64,
@@ -88,6 +91,7 @@ impl Default for RowLook {
             show_recipient: false,
             ringed: Default::default(),
             thread_expansion: true,
+            tree: false,
             face_gen: 0,
             tags_gen: 0,
         }
