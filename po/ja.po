@@ -8593,6 +8593,10 @@ msgstr "文法チェックに失敗しました：{error}"
 msgid "No suggestions"
 msgstr "候補なし"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "操作を削除"
+
 msgid "Spelling Language"
 msgstr "スペルチェックの言語"
 

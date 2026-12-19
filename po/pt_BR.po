@@ -9107,6 +9107,10 @@ msgstr "A verificação gramatical falhou: {error}"
 msgid "No suggestions"
 msgstr "Sem sugestões"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Remover ação"
+
 msgid "Spelling Language"
 msgstr "Idioma da correção ortográfica"
 

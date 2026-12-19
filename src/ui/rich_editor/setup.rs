@@ -181,6 +181,8 @@ fn editor_view(dark: bool) -> (webkit6::WebView, webkit6::UserContentManager) {
     // The block state under the caret (quote, bulleted or numbered list)
     // comes out through this one, to light the matching toolbar button.
     ucm.register_script_message_handler("hylkiFormat", None);
+    // A link opened with Ctrl+click.
+    ucm.register_script_message_handler("hylkiLink", None);
     let webview = webkit6::WebView::builder()
         .web_context(&crate::ui::message_view::shared_web_context())
         .user_content_manager(&ucm)
@@ -205,6 +207,7 @@ fn editor_view(dark: bool) -> (webkit6::WebView, webkit6::UserContentManager) {
             exec(&v, &format!("window.__hylkiSpellMark({bad})"));
         });
     }
+    super::links::connect(&webview, &ucm);
     let settings = crate::ui::message_view::private_settings();
     settings.set_enable_javascript(true);
     // A script error in the editor document (all our own code) is

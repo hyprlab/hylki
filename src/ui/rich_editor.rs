@@ -13,6 +13,7 @@ mod files;
 mod find;
 mod fonts;
 mod grammar;
+mod links;
 mod scripts;
 mod setup;
 mod signature;
@@ -782,7 +783,7 @@ mod pinned_tests {
         assert_eq!(fnv(HISTORY_SCRIPT), (1287, 0x8e997368982bb599));
         assert_eq!(fnv(EMOJI_SCRIPT), (1621, 0x748b009b19f3f0ec));
         assert_eq!(fnv(LINES_SCRIPT), (5153, 0xb927290405c83fda));
-        assert_eq!(fnv(PASTE_SCRIPT), (44407, 0x3784d6ff90bc45b1));
+        assert_eq!(fnv(PASTE_SCRIPT), (43907, 0x6b93a4b57663edfa));
     }
 
     #[test]

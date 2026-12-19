@@ -9221,6 +9221,10 @@ msgstr "Ο έλεγχος γραμματικής απέτυχε: {error}"
 msgid "No suggestions"
 msgstr "Δεν υπάρχουν προτάσεις"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Αφαίρεση ενέργειας"
+
 msgid "Spelling Language"
 msgstr "Γλώσσα ορθογραφικού ελέγχου"
 

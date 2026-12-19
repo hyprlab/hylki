@@ -9080,6 +9080,10 @@ msgstr "Dil bilgisi denetimi başarısız: {error}"
 msgid "No suggestions"
 msgstr "Öneri yok"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "İşlemi kaldır"
+
 msgid "Spelling Language"
 msgstr "Yazım Dili"
 

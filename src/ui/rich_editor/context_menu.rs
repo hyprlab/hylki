@@ -23,7 +23,9 @@ pub(super) fn connect_context_menu(
     webview.connect_context_menu(move |view, menu, hit| {
         // The problem goes on top, above Undo and the spelling guesses,
         // so it is put in after them.
+        // A link's entries go above Undo too, and under the problem's.
         let lead = |menu: &webkit6::ContextMenu| {
+            super::links::lead_menu(menu, view, hit);
             if !hit.context_is_image() {
                 lead_menu(menu, view, &grammar);
             }

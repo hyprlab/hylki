@@ -44,6 +44,12 @@ pub(super) const LINES_SCRIPT: &str = concat!("<script>", include_str!("lines.js
 /// (#623), for [`PASTE_SCRIPT`].
 pub(super) const SHEETS_SCRIPT: &str = concat!("<script>", include_str!("sheets.js"), "</script>");
 
+/// Web addresses as links: typed ones become links as each word is finished,
+/// `__hylkiUnlink` takes the one the menu was opened on off again, and
+/// Ctrl+click posts one to the app to open. What counts as an address
+/// reaches [`PASTE_SCRIPT`] through `__hylkiLinks`, so it goes in first.
+pub(super) const LINKS_SCRIPT: &str = concat!("<script>", include_str!("links.js"), "</script>");
+
 /// The paste choke point: every paste — shortcut, context menu, editing
 /// command — raises a DOM `paste` event here, where the clipboard's flavours
 /// can be inspected. `__hylkiPasteRich` is the standing mode (the user's

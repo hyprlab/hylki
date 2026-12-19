@@ -9096,6 +9096,10 @@ msgstr "Grammaticacontrole mislukt: {error}"
 msgid "No suggestions"
 msgstr "Geen suggesties"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Actie verwijderen"
+
 msgid "Spelling Language"
 msgstr "Spellingstaal"
 

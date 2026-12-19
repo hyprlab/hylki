@@ -8766,6 +8766,10 @@ msgstr "Grammatikkontrol mislykkedes: {error}"
 msgid "No suggestions"
 msgstr "Ingen forslag"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Fjern handling"
+
 msgid "Spelling Language"
 msgstr "Stavekontrollens sprog"
 

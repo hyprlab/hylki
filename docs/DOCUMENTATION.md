@@ -1918,6 +1918,19 @@ still starts the next item, and pressed twice in a quote it still leaves the
 quote. The setting applies when a composer opens. Markdown, HTML and plain
 text are written as source, where <kbd>Return</kbd> is always a new line.
 
+### Links
+
+In the rich text editor a web address that starts with `http://`,
+`https://` or `www.` becomes a link once it is typed: at the next space or
+<kbd>Return</kbd>, when the cursor leaves it, or when the message is sent.
+Editing the address changes where the link goes. <kbd>Ctrl</kbd> and a click
+opens a link; a plain click puts the cursor in it.
+
+<kbd>Ctrl+Z</kbd> right after the link appears takes it off and keeps the
+address. So does **Remove Link** in the right-click menu, at any time and
+for any link. An address whose link was taken off stays text while the
+message is open. The menu also has **Open Link** and **Copy Link Address**.
+
 ### Pasting
 
 **Settings → Composing → Paste as plain text**, on by default, makes

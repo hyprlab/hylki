@@ -29,7 +29,7 @@ return 'no picture in any frame';})()";
 /// An allowlist, not a blocklist: every scheme a desktop registers is a program
 /// that would be started with a sender-controlled argument, and there is no way
 /// to enumerate the dangerous ones ahead of time.
-pub(super) fn is_launchable_uri(uri: &str) -> bool {
+pub(crate) fn is_launchable_uri(uri: &str) -> bool {
     match uri.split_once(':') {
         Some((scheme, rest)) => {
             matches!(
@@ -56,7 +56,7 @@ pub(crate) fn set_clean_links(on: bool) {
 /// The address to open or copy for a link in a message: without its trackers and
 /// redirectors while the Privacy switch is on (see
 /// [`crate::mail::link_clean`]).
-pub(super) fn link_to_open(uri: &str) -> String {
+pub(crate) fn link_to_open(uri: &str) -> String {
     if CLEAN_LINKS.with(std::cell::Cell::get) {
         crate::mail::link_clean::clean_link(uri)
     } else {

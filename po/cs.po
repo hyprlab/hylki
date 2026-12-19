@@ -8819,6 +8819,10 @@ msgstr "Kontrola gramatiky se nezdařila: {error}"
 msgid "No suggestions"
 msgstr "Žádné návrhy"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Odebrat akci"
+
 msgid "Spelling Language"
 msgstr "Jazyk kontroly pravopisu"
 

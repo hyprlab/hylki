@@ -9216,6 +9216,10 @@ msgstr "Проверка грамматики не удалась: {error}"
 msgid "No suggestions"
 msgstr "Нет предложений"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Удалить действие"
+
 msgid "Spelling Language"
 msgstr "Язык проверки орфографии"
 

@@ -8338,6 +8338,10 @@ msgstr "语法检查失败：{error}"
 msgid "No suggestions"
 msgstr "无建议"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "移除操作"
+
 msgid "Spelling Language"
 msgstr "拼写语言"
 

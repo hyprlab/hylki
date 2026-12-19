@@ -8912,6 +8912,10 @@ msgstr "Grammatikprüfung fehlgeschlagen: {error}"
 msgid "No suggestions"
 msgstr "Keine Vorschläge"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Aktion entfernen"
+
 msgid "Spelling Language"
 msgstr "Sprache für Rechtschreibprüfung"
 

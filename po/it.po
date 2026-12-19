@@ -9086,6 +9086,10 @@ msgstr "Controllo ortografico non riuscito: {error}"
 msgid "No suggestions"
 msgstr "Nessun suggerimento"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Rimuovi azione"
+
 msgid "Spelling Language"
 msgstr "Lingua di ortografia"
 

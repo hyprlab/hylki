@@ -9403,6 +9403,10 @@ msgid "No suggestions"
 msgstr ""
 
 #, fuzzy
+msgid "Remove Link"
+msgstr "Feltétel eltávolítása"
+
+#, fuzzy
 msgid "Spelling Language"
 msgstr "Helyesírás"
 

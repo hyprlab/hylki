@@ -8865,6 +8865,10 @@ msgstr "Ha fallado la comprobación gramatical: {error}"
 msgid "No suggestions"
 msgstr "Sin sugerencias"
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Quitar acción"
+
 msgid "Spelling Language"
 msgstr "Idioma del corrector ortográfico"
 

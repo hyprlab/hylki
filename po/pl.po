@@ -9528,6 +9528,10 @@ msgid "No suggestions"
 msgstr ""
 
 #, fuzzy
+msgid "Remove Link"
+msgstr "Usuń warunek"
+
+#, fuzzy
 msgid "Spelling Language"
 msgstr "Pisownia"
 

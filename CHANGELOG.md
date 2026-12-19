@@ -37,6 +37,12 @@
   marked as in the reader, case ignored, starting from the cursor;
   <kbd>Enter</kbd> goes to the next one. <kbd>Esc</kbd> closes the bar and
   leaves the match selected. Markdown and HTML messages are searched too.
+- **New: typed web addresses become links.** An address starting with
+  `http://`, `https://` or `www.` typed in a rich text message or a
+  signature becomes a link at the next space or <kbd>Return</kbd>, or when
+  the message is sent. <kbd>Ctrl+Z</kbd> right after takes the link off and
+  keeps the address. Right-clicking a link has **Open Link**, **Copy Link
+  Address** and **Remove Link**, and <kbd>Ctrl</kbd> and a click opens it.
 
 - **Fix: All Inboxes opened with some accounts missing** (PR #833 by
   inryoku). At launch the list could open on the first account to report and

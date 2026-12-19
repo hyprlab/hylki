@@ -9231,6 +9231,10 @@ msgstr ""
 msgid "No suggestions"
 msgstr ""
 
+#, fuzzy
+msgid "Remove Link"
+msgstr "Elimina la condició"
+
 msgid "Spelling Language"
 msgstr "Idioma de correcció ortogràfica"
 
