@@ -2,6 +2,75 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.3.0-beta.1
+
+### New features:
+
+- Alt+Left and Alt+Right through the messages you have read - (#824)
+- Ctrl+Tab back to the message read before - (#824)
+- Recently Read list and a Go Back toolbar button - (#824)
+- Replies as a tree in the one-line list - (#820)
+- Ctrl+T switches conversation grouping by @glemco - (#834)
+- Find in the message you are writing with Ctrl+F - (#825)
+- Compose windows open at the size last given - (#828)
+
+### Fixes:
+
+- All Inboxes opening with some accounts missing by @yukionr - (#833)
+- the open folder lost when the accounts reconnected - (#833)
+- the cache checked and cleaned each time it was opened by @yukionr - (#833)
+
+## What's new in 2.2.0
+
+### New features:
+
+- An emoji or a symbol for a smart folder - (#821)
+- Color or One Color in every emoji chooser - (#821)
+- Task panel with the lists of Google Tasks, Microsoft To Do and CalDAV - (#783)
+- Task lists shown and hidden from the task panel's header - (#783)
+- Tasks with a due date in the calendar's views and the day panel - (#783)
+- Single-key shortcuts changed in Settings → System → Customize Shortcuts - (#803)
+- Conversations moved up the list by your replies in Settings → Conversations - (#809)
+- On This Computer calendars and task lists can be left out - (#800)
+- Coming Up as the day panel's title when the hours are hidden - (#791)
+- Keys authenticated by sq are trusted - (#759)
+- Key details from a click on a key in Settings → Encryption - (#759)
+- Composer key list naming each key's address and fingerprint - (#759)
+- Settings → Encryption page with each account's OpenPGP and S/MIME settings - (#759)
+- An account's folders under its rail circle on a long press
+- Greyed-out sidebar settings say why under the pointer
+- The version in the update dialog's heading
+
+### Fixes:
+
+- web connections trusting a distrusted certificate authority
+- a removed account's message showing on the account in its place
+- security fixes in the mail, JSON, URL and OpenPGP libraries
+- a message with a long body on one line stopping the window
+- a Copy Code notification for mail that only talks about verification codes
+- Up below a folded quote going to the top of the message - (#812)
+- declined meetings looking like ones that had ended - (#816)
+- a deleted occurrence of a Google meeting you were invited to coming back - (#815)
+- meetings organized and sent by the first mail account - (#814)
+- the passphrase prompt asking again for every message after a cancel - (#792)
+- a failed key import saying only "secret keys read: 1" - (#792)
+- a read-only ~/.gnupg failing as a missing key - (#792)
+- empty space around the update dialog's text
+- Save as File on a long conversation giving no sign it was working - (#398)
+- new mail reaching the list seconds after the tray number - (#805)
+- HTML event notes showing their tags - (#223)
+- an invitation's .ics attachment failing with "os error 2" - (#804)
+- Delete Calendar on the Personal calendar failing without a word - (#800)
+- the day and task panels pushing the window's controls past its edge - (#783)
+- task dates moved by the panel's time zone - (#796)
+
+### Translations:
+
+- Czech by @radomilcz - (#807, #808, #811)
+- German by @samuel-edlmeier - (#806, #819, #823)
+- French by @frenchy82 - (#810, #817)
+- Japanese by @yukionr - (#794, #818)
+
 ## What's new in 2.2.0-beta.8
 
 ### New features:

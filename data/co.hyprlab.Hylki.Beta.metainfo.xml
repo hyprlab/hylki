@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.0-beta.1" date="2026-12-18" type="development">
+      <description>
+        <p>Step back and forward through the messages you have read, switch to the one before with Ctrl+Tab, and see replies as a tree in the one-line list. Ctrl+T switches conversation grouping, Ctrl+F finds in the message being written, and compose windows open at the size last given. All Inboxes opens with the cached mail of every account and comes back whole after a reconnect.</p>
+      </description>
+    </release>
     <release version="2.2.0-beta.8" date="2026-12-17" type="development">
       <description>
         <p>Smart folders can show an emoji or a symbol in place of the folder icon, and every emoji chooser offers Color or One Color. Connections outside IMAP, POP3 and SMTP no longer trust a distrusted certificate authority, a removed account's last message can no longer land on the account in its place, and the libraries that send mail and read JSON, URLs and OpenPGP armor carry their security fixes. German is brought up to date.</p>
