@@ -51,6 +51,9 @@
 - **Fix: the cache was checked and cleaned each time it was opened** (PR #833
   by inryoku). This read the whole message list once for every account at
   launch and again while the app ran. It is now done once per launch.
+- **Fix: Reply All left out some mailing lists** (#836). A list that puts its own
+  address in From, with the author in Reply-To, was taken for the sender and
+  dropped, so the answer went to the author alone. The list is now in Cc.
 
 ## 2.2.0 — 2026-12-17
 
