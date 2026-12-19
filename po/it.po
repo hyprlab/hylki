@@ -1,13 +1,14 @@
 # Translation template for Hylki.
 # This file is distributed under the same license as the Hylki package.
 # Jimmy Scionti <jimmy.scionti@gmail.com>, 2026.
+# Gabriele Monaco <32201227+glemco@users.noreply.github.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
-"PO-Revision-Date: 2026-11-26 14:21+0100\n"
-"Last-Translator: Jimmy Scionti <jimmy.scionti@gmail.com>\n"
+"PO-Revision-Date: 2026-12-19 17:24+0100\n"
+"Last-Translator: Gabriele Monaco <32201227+glemco@users.noreply.github.com>\n"
 "Language-Team: Italian\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -18,17 +19,16 @@ msgstr ""
 
 #. One-sentence description, directly under the version chip.
 msgid "A fast, GNOME-native email client"
-msgstr "Un client email veloce, nativo di GNOME"
+msgstr "Un client email veloce, nativo di GNOME\n"
 
-#, fuzzy
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
 "report anything broken on GitHub. It shares your accounts and mail with the "
 "stable install."
 msgstr ""
 "Questa è una versione beta per provare le modifiche in arrivo in anticipo. "
-"Aspettati bug e instabilità — segnala qualsiasi problema su GitHub. "
-"Condivide gli account e la posta con l'installazione stabile di Hylki."
+"Aspettati bug e segnala qualsiasi problema su GitHub. Condivide gli account "
+"e la posta con l'installazione stabile di Hylki."
 
 msgid "Release Notes"
 msgstr "Note di rilascio"
@@ -49,9 +49,8 @@ msgstr "Progetto"
 msgid "Website"
 msgstr "Sito web"
 
-#, fuzzy
 msgid "Issues and Feature Requests"
-msgstr "Segnala un problema o una richiesta di funzionalità"
+msgstr "Segnala un problema o richiedi una funzionalità"
 
 msgid "Source Code"
 msgstr "Codice sorgente"
@@ -76,9 +75,8 @@ msgstr "© 2026 Hyprlab"
 msgid "About"
 msgstr "Informazioni"
 
-#, fuzzy
 msgid "Could Not Save Your Password"
-msgstr "Proteggi con una password"
+msgstr "Salvataggio Password Fallito"
 
 msgid "Keyring Setup on Linux Mint"
 msgstr "Configurazione del portachiavi su Linux Mint"
@@ -88,18 +86,27 @@ msgid ""
 "on disk. The keyring did not accept the password, so this account will not "
 "stay signed in after you close the app."
 msgstr ""
+"Le password degli account sono conservate nel portachiavi di sistema (il "
+"Secret Service), mai su disco. Il portachiavi non ha accettato la password, "
+"quindi questo account non rimarrà connesso dopo la chiusura dell'app."
 
 msgid ""
 "Account passwords are kept in the system keyring (the Secret Service), never "
 "on disk. On Linux Mint with Cinnamon the keyring can need a one-time setup "
 "to keep them, and to stop asking to be unlocked at every login."
 msgstr ""
+"Le password degli account sono conservate nel portachiavi di sistema (il "
+"Secret Service), mai su disco. Su Linux Mint con Cinnamon, potrebbe essere "
+"necessaria una configurazione iniziale del portachiavi per salvarle ed "
+"evitare che venga richiesto di sbloccarlo ad ogni accesso."
 
 #. The command stays out of the translation: it is typed as is.
 msgid ""
 "Set it up:\n"
 "1. Install the keyring tools if needed:"
 msgstr ""
+"Impostalo:\n"
+"1. Installa gli strumenti portachiavi se necessario:"
 
 msgid ""
 "2. Open Passwords and Keys (Seahorse). Make sure a keyring named “Login” "
@@ -113,11 +120,26 @@ msgid ""
 "passwords are then stored unencrypted, so do this only on a computer you "
 "trust."
 msgstr ""
+"2. Apri “Password e Chiavi” (Seahorse). Assicurati che esista un portachiavi "
+"chiamato “Login” e che sia impostato come predefinito (clic con il tasto "
+"destro → Imposta come predefinito).\n"
+"\n"
+"Per evitare che venga richiesto lo sblocco ad ogni accesso, scegli una delle "
+"seguenti opzioni:\n"
+"• Assegna al portachiavi “Login” la stessa password del tuo account utente "
+"(clic con il tasto destro → Modifica password) ed effettua l’accesso con la "
+"password, anziché utilizzare l’accesso automatico. Il portachiavi si "
+"sbloccherà al momento dell’accesso. Questa è l’opzione più sicura.\n"
+"• Se utilizzi l’accesso automatico, imposta una password vuota per il "
+"portachiavi “Login”. Le tue password salvate verranno quindi memorizzate in "
+"chiaro, quindi utilizza questa opzione solo su un computer di cui ti fidi."
 
 msgid ""
 "Run these steps on the host system, not inside the Flatpak: the app uses "
 "your desktop’s keyring."
 msgstr ""
+"Esegui questi passaggi sul sistema host, non all’interno di Flatpak: l’app "
+"utilizza il portachiavi del tuo desktop."
 
 msgid ""
 "Make sure a Secret Service keyring is installed, running and unlocked. For "
@@ -125,8 +147,12 @@ msgid ""
 "default “Login” keyring and give it your login password so it unlocks when "
 "you log in."
 msgstr ""
+"Assicurati che un portachiavi del Secret Service sia installato, in "
+"esecuzione e sbloccato. Ad esempio, installa gnome-keyring e seahorse "
+"(Password e Chiavi), crea un portachiavi predefinito chiamato “Login” e "
+"inserisci la tua password di accesso in modo che si sblocchi al momento "
+"dell’accesso."
 
-#, fuzzy
 msgid "Got It"
 msgstr "Capito"
 
@@ -263,16 +289,14 @@ msgstr "Stampa messaggio…"
 msgid "Quit"
 msgstr "Esci"
 
-#, fuzzy
 msgid "Classic Layout"
-msgstr "Classico"
+msgstr "Layout Classico"
 
 msgid "Show Accounts"
 msgstr "Mostra account"
 
-#, fuzzy
 msgid "New Message Button"
-msgstr "Nuovo messaggio"
+msgstr "Pulsante Nuovo Messaggio"
 
 msgid "Right"
 msgstr "Destra"
@@ -284,11 +308,10 @@ msgid "Reading Pane"
 msgstr "Pannello di lettura"
 
 msgid "Day Panel"
-msgstr ""
+msgstr "Pannello Agenda"
 
-#, fuzzy
 msgid "Task Panel"
-msgstr "Elenco impegni"
+msgstr "Pannello Attività"
 
 msgid "Focus Mode"
 msgstr "Modalità focus"
@@ -332,17 +355,14 @@ msgstr "Comprimi tutti i messaggi"
 msgid "Back to My Fonts and Colors"
 msgstr "Torna ai miei caratteri e colori"
 
-#, fuzzy
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Mostra i caratteri e i colori del mittente"
 
-#, fuzzy
 msgid "Show Plain Text"
-msgstr "Passare al testo normale?"
+msgstr "Mostra Testo Normale"
 
-#, fuzzy
 msgid "Show Formatted Text"
-msgstr "Mostra testo citato"
+msgstr "Mostra testo formattato"
 
 msgid "Create Event from Selection…"
 msgstr "Creare filtro dalla selezione…"
@@ -419,13 +439,11 @@ msgstr "Stampa…"
 msgid "New Message"
 msgstr "Nuovo messaggio"
 
-#, fuzzy
 msgid "That is not a web address."
-msgstr "Non è il nome di una cartella"
+msgstr "Non è un indirizzo web"
 
-#, fuzzy
 msgid "The calendar is no longer there."
-msgstr "Il messaggio è troppo lungo per il server."
+msgstr "Il calendario non è più qui."
 
 #. Translators: words in a message that mean today, for Create Event
 #. from Selection; lower case, separated by spaces. English already works.
@@ -439,28 +457,28 @@ msgstr "domani"
 msgid "Personal"
 msgstr "Personale"
 
-#, fuzzy
 msgid "There is no data folder to keep calendars in."
-msgstr "Manca la cartella di installazione."
+msgstr "Non esiste una cartella dati dove salvare i calendari."
 
-#, fuzzy
 msgid "Subscriptions need Evolution Data Server, which is not available."
-msgstr "Evolution Data Server non è disponibile"
+msgstr ""
+"Le iscrizioni hanno bisogno di Evolution Data Server, che non è disponibile"
 
-#, fuzzy
 msgid "The file holds no events."
-msgstr "Impossibile aprire il file"
+msgstr "Il file non ha nessun evento."
 
 msgid "A group needs a name."
-msgstr "Un gruppo necessita di un nome."
+msgstr "Un gruppo ha bisogno di un nome."
 
 msgid ""
 "A group in this address book is kept on its people’s cards, so it needs at "
 "least one person."
 msgstr ""
+"Un gruppo in questa rubrica è associato alle schede dei suoi membri, quindi "
+"deve contenere almeno una persona."
 
 msgid "This kind of group cannot be changed here"
-msgstr ""
+msgstr "Questo tipo di gruppo non può essere modificato qui"
 
 msgid "Home"
 msgstr "Casa"
@@ -580,15 +598,14 @@ msgstr "Su questo dispositivo"
 msgid "CardDAV Address Book"
 msgstr "Rubrica CardDAV"
 
-#, fuzzy
 msgid "Enter the server’s address."
-msgstr "Inserisci il server della directory."
+msgstr "Inserisci l'indirizzo del server."
 
 msgid "“{text}” is not a server address."
 msgstr "“{text}” non è un indirizzo server."
 
 msgid "The address must start with https:// or http://."
-msgstr ""
+msgstr "L'indirizzo deve iniziare con https:// o http://."
 
 msgid "Enter the password to sign in."
 msgstr "Inserire la password per accedere."
@@ -596,13 +613,11 @@ msgstr "Inserire la password per accedere."
 msgid "The server did not accept the user name or password."
 msgstr "Il server non ha accettato il nome utente o la password."
 
-#, fuzzy
 msgid "The server’s certificate could not be verified."
-msgstr "Il certificato della directory non può essere verificato."
+msgstr "Il certificato del server non può essere verificato."
 
-#, fuzzy
 msgid "The server’s certificate could not be verified: {error}"
-msgstr "Il certificato della directory non può essere verificato: {error}"
+msgstr "Il certificato del server non può essere verificato: {error}"
 
 msgid "Could not connect to the server."
 msgstr "Impossibile connettersi al server."
@@ -678,9 +693,8 @@ msgstr ""
 msgid "{name} did not answer: {error}"
 msgstr "{name} non ha risposto: {error}"
 
-#, fuzzy
 msgid "No Thunderbird address books were found in this folder"
-msgstr "Nessuna rubrica disponibile per aggiungere contatti"
+msgstr "Nessuna rubrica di Thunderbird trovata in questa cartella"
 
 msgid "A contact needs a name, an email address or a phone number"
 msgstr ""
@@ -699,17 +713,14 @@ msgstr "Il file non è un file di testo"
 msgid "The file is larger than {size} MB"
 msgstr "Il file è più grande di {size} MB"
 
-#, fuzzy
 msgid "Personal Address Book"
-msgstr "Rubrica"
+msgstr "Rubrica Personale"
 
-#, fuzzy
 msgid "Collected Addresses"
-msgstr "Controlla l'indirizzo"
+msgstr "Indirizzi Raccolti"
 
-#, fuzzy
 msgid "This is not a Thunderbird address book"
-msgstr "Salvare la directory?"
+msgstr "Questa non è una rubrica di Thunderbird"
 
 msgid "{n} person, in Bcc"
 msgid_plural "{n} people, in Bcc"
@@ -721,9 +732,8 @@ msgid_plural "{n} people"
 msgstr[0] "{n} persona"
 msgstr[1] "{n} persone"
 
-#, fuzzy
 msgid "Turn on Console mode in Settings → System."
-msgstr "Abilita la modalità Console in Impostazioni → Sistema e aspetto"
+msgstr "Abilita la modalità Console in Impostazioni → Sistema."
 
 msgid ""
 "No templates yet. Save one from the composer’s ⋯ menu with Save as Template."
@@ -764,20 +774,17 @@ msgstr "Allega a questa bozza"
 msgid "Discard"
 msgstr "Scarta"
 
-#, fuzzy
 msgid "Message discarded"
-msgstr "Corpo del messaggio"
+msgstr "Messaggio scartato"
 
 msgid "Undo"
 msgstr "Annulla"
 
-#, fuzzy
 msgid "This account has no Drafts folder."
-msgstr "Gli account POP3 non supportano le cartelle"
+msgstr "Questo account non ha una cartella Bozze."
 
-#, fuzzy
 msgid "This account has no Templates folder."
-msgstr "Offri questo account nel compositore"
+msgstr "Questo account non ha una cartella Modelli."
 
 msgid "Empty “{name}”?"
 msgstr "Svuotare \"{name}\"?"
@@ -785,7 +792,6 @@ msgstr "Svuotare \"{name}\"?"
 msgid "Empty"
 msgstr "Svuota"
 
-#, fuzzy
 msgid ""
 "{count} message will be erased from the server.\n"
 "This cannot be undone."
@@ -793,11 +799,11 @@ msgid_plural ""
 "{count} messages will be erased from the server.\n"
 "This cannot be undone."
 msgstr[0] ""
-"Ogni messaggio in essa verrà cancellato dal server. Questa azione non può "
-"essere annullata."
+"{count} messaggio verrà cancellato dal server.\n"
+"Questa operazione non può essere annullata."
 msgstr[1] ""
-"Ogni messaggio in essa verrà cancellato dal server. Questa azione non può "
-"essere annullata."
+"{count} messaggi verranno cancellati dal server.\n"
+"Questa operazione non può essere annullata."
 
 msgid ""
 "Every message in it will be erased from the server.\n"
@@ -819,7 +825,6 @@ msgstr ""
 "Ogni messaggio in essi verrà cancellato dal server.\n"
 "Questa azione non può essere annullata."
 
-#, fuzzy
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{n} messaggio"
@@ -829,6 +834,8 @@ msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
 "will be tried again."
 msgstr ""
+"L'inoltro del filtro {rule} è stato rifiutato. Il messaggio rimane dove si "
+"trova e verrà riprovato."
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "L'inoltro del filtro {rule} è in attesa in Posta in uscita"
@@ -930,9 +937,8 @@ msgstr "Filtri applicati"
 msgid "Close"
 msgstr "Chiudi"
 
-#, fuzzy
 msgid "Disable"
-msgstr "Disabilitato"
+msgstr "Disabilita"
 
 msgid "Turn Focus Mode Off"
 msgstr "Disattiva modalità focus"
@@ -969,18 +975,16 @@ msgstr ""
 "server. Questa operazione non può essere annullata."
 
 msgid "This account cannot have folders at the top level."
-msgstr ""
+msgstr "Questo account non può contenere cartelle al livello principale."
 
-#, fuzzy
 msgid "Folders on this account cannot hold other folders."
-msgstr "Offri questo account nel compositore"
+msgstr "Le cartelle di questo account non possono contenere altre cartelle."
 
 msgid "Create Folder"
 msgstr "Crea cartella"
 
-#, fuzzy
 msgid "{name} cannot hold other folders."
-msgstr "Includi altre cartelle"
+msgstr "{name} non può contenere altre cartelle."
 
 msgid "archive"
 msgstr "archivio"
@@ -992,7 +996,7 @@ msgid "destination"
 msgstr "destinazione"
 
 msgid "A folder cannot be moved into itself."
-msgstr ""
+msgstr "Non è possibile spostare una cartella verso sè stessa."
 
 msgid "Move Folder"
 msgstr "Sposta cartella"
@@ -1003,12 +1007,11 @@ msgstr "Attiva/disattiva barra laterale"
 msgid "Always do this (change it in Settings → System → GNOME Files)"
 msgstr "Fai sempre così (cambialo in Impostazioni → Sistema → File GNOME)"
 
-#, fuzzy
 msgid "Could not read {names}, so it was not attached."
 msgid_plural "Could not read {n} files, so they were not attached: {names}"
-msgstr[0] "Impossibile allegare {names}: Hylki non riesce a leggere il file."
+msgstr[0] "Impossibile leggere {names}, quindi non è stato allegato."
 msgstr[1] ""
-"Impossibile allegare {n} file (Hylki non riesce a leggerli): {names}"
+"Impossibile leggere {n} file, quindi non sono stati allegati: {names}"
 
 msgid "Send {n} file with Hylki"
 msgid_plural "Send {n} files with Hylki"
@@ -1017,6 +1020,8 @@ msgstr[1] "Invia {n} file con Hylki"
 
 msgid "{names} ({size}). Attach to a new message, a reply or a draft?"
 msgstr ""
+"{names} ({size}). Allegare a un nuovo messaggio, a una risposta o a una "
+"bozza?"
 
 msgid "Reply to a Message…"
 msgstr "Rispondi a un messaggio…"
@@ -1065,7 +1070,6 @@ msgstr ""
 msgid "This message carries no calendar file to open."
 msgstr "Questo messaggio non contiene nessun file calendario da aprire."
 
-#, fuzzy
 msgid "This invitation names no organizer to answer."
 msgstr "Questo invito non indica nessun organizzatore a cui rispondere."
 
@@ -1102,9 +1106,8 @@ msgstr "Riprova"
 msgid "Waiting for the Keyring"
 msgstr "In attesa del portachiavi"
 
-#, fuzzy
 msgid "Could Not Read the Password"
-msgstr "Proteggi con una password"
+msgstr "Impossibile Leggere la Password"
 
 msgid "The keyring gave an error for {accounts}: {error}"
 msgstr "Il portachiavi ha restituito un errore per {accounts}: {error}"
@@ -1112,6 +1115,8 @@ msgstr "Il portachiavi ha restituito un errore per {accounts}: {error}"
 msgid ""
 "The keyring has not answered for {accounts}. Mail connects once it does."
 msgstr ""
+"Il portachiavi non ha risposto per {account}. La mail si connetterà appena "
+"lo farà."
 
 msgid ""
 "Unlock the keyring, for example the Login keyring in Passwords and Keys."
@@ -1126,11 +1131,9 @@ msgstr ""
 "Sbloccare il portachiavi, ad esempio il portachiavi Login in Password e "
 "chiavi, quindi scegliere Riprova."
 
-#, fuzzy
 msgid "Date (Newest First)"
 msgstr "Data (più recenti prima)"
 
-#, fuzzy
 msgid "Date (Oldest First)"
 msgstr "Data (più vecchi prima)"
 
@@ -1140,11 +1143,9 @@ msgstr "Mittente (A–Z)"
 msgid "Subject (A–Z)"
 msgstr "Oggetto (A–Z)"
 
-#, fuzzy
 msgid "Unread First"
 msgstr "Non letti prima"
 
-#, fuzzy
 msgid "Starred First"
 msgstr "Contrassegnati prima"
 
@@ -1237,9 +1238,8 @@ msgstr "Mostra Posta in uscita"
 msgid "it is not an Outlook message"
 msgstr "non è un messaggio Outlook"
 
-#, fuzzy
 msgid "it holds no messages"
-msgstr "Modifica questo messaggio"
+msgstr "non contiene nessun messaggio"
 
 msgid "Save Message"
 msgstr "Salva messaggio"
@@ -1253,9 +1253,8 @@ msgstr "Apri file messaggio"
 msgid "Email messages"
 msgstr "Messaggi email"
 
-#, fuzzy
 msgid "Opening {file}…"
-msgstr "Apri file messaggio…"
+msgstr "Apertura {file}…"
 
 msgid "Could not open {file}: {e}"
 msgstr "Impossibile aprire {file}: {e}"
@@ -1264,7 +1263,6 @@ msgstr "Impossibile aprire {file}: {e}"
 msgid "Actions"
 msgstr "Azioni"
 
-#, fuzzy
 msgid "Refresh, or long-press for the status bar"
 msgstr "Aggiorna o tieni premuto per la barra di stato"
 
@@ -1283,16 +1281,13 @@ msgid "Open or fold a conversation in the list"
 msgstr "Apre o chiude una conversazione nella lista"
 
 msgid "Back to the message read before, or forward again"
-msgstr ""
+msgstr "Torna al messaggio letto prima, oppure vai avanti di nuovo"
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr ""
-"Mostra l'interruttore nell'intestazione del messaggio, accanto al nome "
-"dell'account."
+msgstr "Torna al messaggio letto prima, e torna indietro"
 
 msgid "Recently Read"
-msgstr ""
+msgstr "Letto di Recente"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
@@ -1302,17 +1297,16 @@ msgid "Remove every tag"
 msgstr "Rimuovi tutte le etichette"
 
 msgid "Show the plain text or the formatted text"
-msgstr ""
+msgstr "Mostra il testo normale o il testo formattato"
 
-#, fuzzy
 msgid "Load remote content"
-msgstr "Carica sempre il contenuto remoto"
+msgstr "Carica il contenuto remoto"
 
 msgid "Print the message you are reading"
 msgstr "Stampa il messaggio che stai leggendo"
 
 msgid "Preview before printing"
-msgstr ""
+msgstr "Mostra l'anteprima prima di stampare"
 
 msgid "New message from a template"
 msgstr "Nuovo messaggio da un modello"
@@ -1329,9 +1323,8 @@ msgstr "Va a A, CC, CCN, mostrando la riga"
 msgid "Back out of a reply and return to the list"
 msgstr "Esci da una risposta e torna all'elenco"
 
-#, fuzzy
 msgid "Insert an emoji at the cursor"
-msgstr "Selettore emoji, in corrispondenza del cursore"
+msgstr "Inserisci emoji in corrispondenza del cursore"
 
 msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
 msgstr ""
@@ -1347,50 +1340,41 @@ msgstr "Annulla l'ultima azione, o l'ultima modifica durante la scrittura"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Ripristina (Ctrl+Y fa lo stesso)"
 
-#, fuzzy
 msgid "Show the status bar (also: long-press Refresh)"
 msgstr "Mostra la barra di stato (anche: tieni premuto Aggiorna)"
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Mostra o nascondi gli account nella barra laterale"
 
-#, fuzzy
 msgid "Collapse or expand the sidebar"
-msgstr "Comprimi barra laterale"
+msgstr "Comprimi o espandi barra laterale"
 
-#, fuzzy
 msgid "Turn Focus Mode on or off"
-msgstr "Modalità focus attiva/disattiva"
+msgstr "Modalità focus attiva o disattiva"
 
-#, fuzzy
 msgid "Turn fullscreen on or off"
-msgstr "Modalità focus attiva/disattiva"
+msgstr "Modalità schermo intero attiva o disattiva"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "Modalità focus attiva/disattiva"
+msgstr "Attiva o disattiva raggruppa per conversazioni"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Pannello di lettura a destra della lista, sotto o disattivato"
 
-#, fuzzy
 msgid "Zoom the message in or out"
 msgstr "Zoom del messaggio avanti o indietro"
 
-#, fuzzy
 msgid "Reset the message zoom"
-msgstr "Elimina questo messaggio"
+msgstr "Ripristina zoom messaggio"
 
-#, fuzzy
 msgid "Open a message or mbox file"
-msgstr "Apri file messaggio"
+msgstr "Apri un messaggio o file mbox"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca nella finestra Impostazioni, quando è aperta"
 
-#, fuzzy
 msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Modalità console (se abilitata in Impostazioni)"
+msgstr "Mostra la console (se la modalità Console è attiva nelle Impostazioni)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Chiudi la finestra (la sincronizzazione in background continua)"
@@ -1467,13 +1451,11 @@ msgstr "Segna come letto o non letto"
 msgid "Move to Folder"
 msgstr "Sposta nella cartella"
 
-#, fuzzy
 msgid "Go Back"
-msgstr "Backup"
+msgstr "Indietro"
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "Inoltra"
+msgstr "Avanti"
 
 msgid "Redo"
 msgstr "Ripeti"
@@ -1484,28 +1466,23 @@ msgstr "Controlla nuova posta"
 msgid "Search Messages"
 msgstr "Cerca messaggi"
 
-#, fuzzy
 msgid "Expand or Collapse the Sidebar"
-msgstr "Comprimi barra laterale"
+msgstr "Espandi o Comprimi la Barra Laterale"
 
-#, fuzzy
 msgid "Show Reading Pane on the Right"
-msgstr "Lettura"
+msgstr "Mostra Pannello di Lettura a Destra"
 
-#, fuzzy
 msgid "Show Reading Pane Below the List"
-msgstr "Lettura"
+msgstr "Mostra Pannello di Lettura sotto la Lista"
 
-#, fuzzy
 msgid "Hide Reading Pane"
-msgstr "Lettura"
+msgstr "Nascondi Pannello di Lettura"
 
 msgid "Turn Conversation Grouping Off"
-msgstr ""
+msgstr "Disattiva Raggruppa per Conversazioni"
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "Contrassegna la conversazione"
+msgstr "Attiva Raggruppa per Conversazioni"
 
 msgid "Mail Accounts"
 msgstr "Account email"
@@ -1528,9 +1505,8 @@ msgstr "Tutti gli account"
 msgid "Contacts"
 msgstr "Contatti"
 
-#, fuzzy
 msgid "Calendars"
-msgstr "Calendario"
+msgstr "Calendari"
 
 msgid "Outbox"
 msgstr "Posta in uscita"
@@ -1557,13 +1533,11 @@ msgstr ""
 msgid "Your tags"
 msgstr "Tag"
 
-#, fuzzy
 msgid "Customize…"
-msgstr "Personalizzato…"
+msgstr "Personalizza…"
 
-#, fuzzy
 msgid "Customize Shortcuts"
-msgstr "Personalizza le colonne…"
+msgstr "Personalizza le scorciatoie…"
 
 msgid "Hide Status Bar"
 msgstr "Nascondi barra di stato"
@@ -1574,9 +1548,8 @@ msgstr "Mostra barra di stato"
 msgid "Console"
 msgstr "Console"
 
-#, fuzzy
 msgid "Back"
-msgstr "Backup"
+msgstr "Indietro"
 
 msgid "New Message Instead"
 msgstr "Nuovo messaggio invece"
@@ -1587,9 +1560,8 @@ msgstr "Cerca per mittente, oggetto o account"
 msgid "(no subject)"
 msgstr "(nessun oggetto)"
 
-#, fuzzy
 msgid "Could not load the formatted message."
-msgstr "Impossibile caricare il modello."
+msgstr "Impossibile caricare il messaggio formattato."
 
 msgid "Forwarded message"
 msgstr "Messaggio inoltrato"
@@ -1683,17 +1655,14 @@ msgstr "Riavvia Hylki"
 msgid "Import failed: {e}"
 msgstr "Importazione non riuscita: {e}"
 
-#, fuzzy
 msgid "The new renderer applies after app restarts."
-msgstr "Il renderer verrà applicato al prossimo avvio di Hylki."
+msgstr "Il nuovo renderer sarà applicata dopo il riavvio dell'app."
 
-#, fuzzy
 msgid "The new language applies after app restarts."
-msgstr "La lingua verrà applicata al prossimo avvio di Hylki."
+msgstr "La nuova lingua sarà applicata dopo il riavvio dell'app."
 
-#, fuzzy
 msgid "Quote Selection"
-msgstr "Cancella selezione"
+msgstr "Cita Selezione"
 
 msgid "Edit this message"
 msgstr "Modifica questo messaggio"
@@ -1701,9 +1670,8 @@ msgstr "Modifica questo messaggio"
 msgid "Try to send this message now"
 msgstr "Prova a inviare questo messaggio ora"
 
-#, fuzzy
 msgid "Send All"
-msgstr "Invia tutti"
+msgstr "Invia Tutti"
 
 msgid "Delete {n} messages"
 msgstr "Elimina {n} messaggi"
@@ -1721,11 +1689,15 @@ msgid ""
 "This is a read receipt for the message sent to {to} on {date} with the "
 "subject “{subject}”."
 msgstr ""
+"Questa è una conferma di lettura per il messaggio inviato a {to} in data "
+"{date} con oggetto “{subject}”."
 
 msgid ""
 "It means the message was shown on the recipient’s screen, not that it was "
 "read or understood."
 msgstr ""
+"Significa che il messaggio è stato visualizzato sullo schermo del "
+"destinatario, non che sia stato letto o compreso."
 
 msgid "Read by {reader}"
 msgstr "Letto da: {reader}"
@@ -1771,21 +1743,19 @@ msgstr ""
 "Sono già nel Cestino, quindi verranno cancellati dal server. Questa azione "
 "non può essere annullata."
 
-#, fuzzy
 msgid ""
 "It will be erased from the server instead of going to Trash. This cannot be "
 "undone."
 msgstr ""
-"Ogni messaggio in essa verrà cancellato dal server. Questa azione non può "
-"essere annullata."
+"Sarà cancellato dal server invece che andare nel Cestino. Questa azione non "
+"può essere annullata."
 
-#, fuzzy
 msgid ""
 "They will be erased from the server instead of going to Trash. This cannot "
 "be undone."
 msgstr ""
-"Ogni messaggio in essa verrà cancellato dal server. Questa azione non può "
-"essere annullata."
+"Saranno cancellati dal server invece che andare nel Cestino. Questa azione "
+"non può essere annullata."
 
 msgid "No {v1} folder available"
 msgstr "Nessuna cartella {v1} disponibile"
@@ -1799,21 +1769,18 @@ msgstr "Nessuna cartella Posta in arrivo disponibile per questo account"
 msgid "No {v1} folder available for some messages"
 msgstr "Nessuna cartella {v1} disponibile per alcuni messaggi"
 
-#, fuzzy
 msgid "Fetching the message to save…"
-msgstr "Ricerca del server…"
+msgstr "Recupero del messaggio da salvare…"
 
-#, fuzzy
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] "Lettura di {n} messaggi…"
-msgstr[1] "Lettura di {n} messaggi…"
+msgstr[0] "Recupero di {n} messaggio da salvare…"
+msgstr[1] "Recupero di {n} messaggi da salvare…"
 
-#, fuzzy
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] "Inviato {n} messaggio su {total}"
-msgstr[1] "Inviati {n} messaggi su {total}"
+msgstr[0] "Recuperato {n} messaggio su {total}"
+msgstr[1] "Recuperati {n} messaggi su {total}"
 
 msgid "Remove Account?"
 msgstr "Rimuovere l'account?"
@@ -1833,13 +1800,11 @@ msgstr "Apri prima un messaggio, poi stampalo."
 msgid "Message Source"
 msgstr "Sorgente del messaggio"
 
-#, fuzzy
 msgid "Expand Sidebar"
-msgstr "Espandi barra laterale"
+msgstr "Espandi Barra Laterale"
 
-#, fuzzy
 msgid "Collapse Sidebar"
-msgstr "Comprimi barra laterale"
+msgstr "Comprimi Barra Laterale"
 
 msgid "Expand sidebar"
 msgstr "Espandi barra laterale"
@@ -1847,92 +1812,79 @@ msgstr "Espandi barra laterale"
 msgid "Delete “{name}”?"
 msgstr "Eliminare \"{name}\"?"
 
-#, fuzzy
 msgid ""
 "The smart folder is removed from the sidebar. The mail it shows stays where "
 "it is."
 msgstr ""
-"La cartella smart viene rimossa dalla barra laterale. La posta che mostra "
-"rimane dov'è."
+"La cartella smart viene rimossa dalla barra laterale. Il messaggio che "
+"mostra rimane dov'è."
 
 msgid "Snooze until"
 msgstr "Posticipa fino a"
 
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
-msgstr[0] "{n} messaggio segnato come letto"
-msgstr[1] "{n} messaggi segnati come letti"
+msgstr[0] "Contrassegnando un messaggio come letto…"
+msgstr[1] "Contrassegnando messaggi come letti: {done} su {n}…"
 
-#, fuzzy
 msgid "Marking one message as unread…"
 msgid_plural "Marking messages as unread: {done} of {n}…"
-msgstr[0] "{n} messaggio segnato come letto"
-msgstr[1] "{n} messaggi segnati come letti"
+msgstr[0] "Contrassegnando un messaggio come non letto…"
+msgstr[1] "Contrassegnando messaggi come non letti: {done} su {n}…"
 
-#, fuzzy
 msgid "Starring one message…"
 msgid_plural "Starring messages: {done} of {n}…"
-msgstr[0] "Invio di {n} messaggio…"
-msgstr[1] "Invio di {n} messaggi…"
+msgstr[0] "Aggiungendo la stella a un messaggio…"
+msgstr[1] "Aggiungendo la stella ai messaggi: {done} su {n}…"
 
-#, fuzzy
 msgid "Removing the star from one message…"
 msgid_plural "Removing the star from messages: {done} of {n}…"
-msgstr[0] "Crea filtro dal messaggio…"
-msgstr[1] "Crea filtro dal messaggio…"
+msgstr[0] "Rimuovendo la stella da un messaggio…"
+msgstr[1] "Rimuovendo la stella dai messaggi: {done} su {n}…"
 
-#, fuzzy
 msgid "Moving one message to {folder}…"
 msgid_plural "Moving messages to {folder}: {done} of {n}…"
-msgstr[0] "Spostamento di un messaggio in {account}…"
-msgstr[1] "Spostamento di {n} messaggi in {account}…"
+msgstr[0] "Spostamento di un messaggio a {folder}…"
+msgstr[1] "Spostamento di messaggi a {folder}: {done} su {n}…"
 
-#, fuzzy
 msgid "Erasing one message…"
 msgid_plural "Erasing messages: {done} of {n}…"
-msgstr[0] "Invio di {n} messaggio…"
-msgstr[1] "Invio di {n} messaggi…"
+msgstr[0] "Cancellando un messaggio…"
+msgstr[1] "Cancellando messaggi: {done} su {n}…"
 
-#, fuzzy
 msgid "Adding the tag {tag} to one message…"
 msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] "Crea filtro dal messaggio…"
-msgstr[1] "Crea filtro dal messaggio…"
+msgstr[0] "Aggiungendo l'etichetta a un messaggio…"
+msgstr[1] "Aggiungendo l'etichetta ai messaggi: {done} su {n}…"
 
-#, fuzzy
 msgid "Removing the tag {tag} from one message…"
 msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
-msgstr[0] "Crea filtro dal messaggio…"
-msgstr[1] "Crea filtro dal messaggio…"
+msgstr[0] "Rimuovendo l'etichetta da un messaggio…"
+msgstr[1] "Rimuovendo l'etichetta dai messaggi: {done} su {n}…"
 
-#, fuzzy
 msgid "One message could not be changed on the server."
 msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Impossibile copiare un messaggio in {account}: {error}"
-msgstr[1] "Impossibile copiare {n} messaggi in {account}: {error}"
+msgstr[0] "Impossibile cambiare un messaggio sul server."
+msgstr[1] "Impossibile cambiare {n} messaggi sul server."
 
-#, fuzzy
 msgid "One message could not be moved on the server."
 msgid_plural "{n} messages could not be moved on the server."
-msgstr[0] "Impossibile copiare un messaggio in {account}: {error}"
-msgstr[1] "Impossibile copiare {n} messaggi in {account}: {error}"
+msgstr[0] "Impossibile spostare un messaggio sul server."
+msgstr[1] "Impossibile spostare {n} messaggi sul server."
 
-#, fuzzy
 msgid "One message could not be erased on the server."
 msgid_plural "{n} messages could not be erased on the server."
-msgstr[0] "Impossibile copiare un messaggio in {account}: {error}"
-msgstr[1] "Impossibile copiare {n} messaggi in {account}: {error}"
+msgstr[0] "Impossibile cancellare un messaggio sul server."
+msgstr[1] "Impossibile cancellare {n} messaggi sul server."
 
 msgid "Could not add the event: {e}"
 msgstr "Impossibile aggiungere l'evento: {e}"
 
 msgid "Could not add the task: {e}"
-msgstr "Impossibile aggiungere l'impegno: {e}"
+msgstr "Impossibile aggiungere l'attività: {e}"
 
-#, fuzzy
 msgid "the connection to the server was restarted"
-msgstr "Impossibile connettersi al server."
+msgstr "la connessione al server è stata riavviata"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2078,102 +2030,89 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr "La pagina di disiscrizione della lista è aperta nel browser."
 
 msgid "Hylki {version} is available"
-msgstr ""
+msgstr "Hylki {version} disponibile"
 
 msgid "You have {old}."
-msgstr ""
+msgstr "Hai {old}."
 
-#, fuzzy
 msgid "Update Available"
-msgstr "Nessuna anteprima disponibile"
+msgstr "Aggiornamento Disponibile"
 
 msgid "A newer version of Hylki is available."
-msgstr ""
+msgstr "Una nuova versione di Hylki è disponibile."
 
 msgid "Install it with Software, or in a terminal:"
 msgstr ""
 
 msgid "Skip This Version"
-msgstr ""
+msgstr "Salta Questa Versione"
 
-#, fuzzy
 msgid "Copy Command"
-msgstr "Copia indirizzo"
+msgstr "Copia Comando"
 
 msgid "Update"
 msgstr "Aggiorna"
 
-#, fuzzy
 msgid "Updating to {version}"
-msgstr "Chiavi OpenPGP"
+msgstr "Aggiornamento a {version}"
 
-#, fuzzy
 msgid "Updating Hylki"
-msgstr "Riavvio di Hylki"
+msgstr "Aggiornamento di Hylki in corso"
 
 msgid "Hide"
-msgstr ""
+msgstr "Nascondi"
 
-#, fuzzy
 msgid "Updated to {version}"
-msgstr "Chiavi OpenPGP"
+msgstr "Aggiornato a {version}"
 
-#, fuzzy
 msgid "Restart to use it."
-msgstr "Riavvia ora"
+msgstr "Riavvia per usarla."
 
-#, fuzzy
 msgid "Restart to Update"
-msgstr "Riavvia ora"
+msgstr "Riavvia per Aggiornare"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
-msgstr ""
+msgstr "Una nuova versione di Hylki è stata installata. Riavvia per usarla."
 
-#, fuzzy
 msgid "Close the messages you are writing first."
-msgstr "Invia il messaggio che stai scrivendo"
+msgstr "Prima chiudi i messaggi che stai scrivendo."
 
 msgid "Hylki Is Up to Date"
-msgstr ""
+msgstr "Hylki È Aggiornata"
 
-#, fuzzy
 msgid "Version {version} is the newest."
-msgstr "Versione {version}, su questo dispositivo."
+msgstr "Versione {version} è la più recente."
 
 msgid "OK"
 msgstr "OK"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and open Hylki again to use the new "
 "version."
 msgstr ""
-"Impossibile riavviare automaticamente — esci e riapri Hylki per completare "
-"il cambio dell'icona."
+"Impossibile riavviare automaticamente. Esci e riapri Hylki per usare la "
+"nuova versione."
 
 msgid "Update Available…"
-msgstr ""
+msgstr "Aggiornamento Disponibile…"
 
-#, fuzzy
 msgid "Updating…"
-msgstr "Caricamento in corso…"
+msgstr "Aggiornamento in corso…"
 
 msgid "Restart to Update…"
-msgstr ""
+msgstr "Riavvia per Aggiornare…"
 
 msgid "Check for Updates…"
-msgstr ""
+msgstr "Controlla Aggiornamenti…"
 
-#, fuzzy
 msgid "Could Not Check for Updates"
-msgstr "Proteggi con una password"
+msgstr "Impossibile Controllare Aggiornamenti"
 
 msgid "Software, or flatpak update in a terminal, can install it instead."
 msgstr ""
 
-#, fuzzy
 msgid "Could Not Update"
-msgstr "Impossibile caricare {name}"
+msgstr "Impossibile Aggiornare"
 
 msgid "No message with the ID {id} was found"
 msgstr "Nessun messaggio trovato con l'ID {id}"
@@ -2213,13 +2152,11 @@ msgstr "Cerca messaggi (Ctrl+F)"
 msgid "Search, filters and sort"
 msgstr "Cerca, filtri e ordinamento"
 
-#, fuzzy
 msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Anteprima di stampa (Ctrl+Shift+P)"
+msgstr "Pannello Attività (Ctrl+Shift+O)"
 
-#, fuzzy
 msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Anteprima di stampa (Ctrl+Shift+P)"
+msgstr "Pannello Agenda (Ctrl+Shift+D)"
 
 #. The preview, not the print dialog: it shows what will come
 #. out and prints from there (#359).
@@ -2345,11 +2282,10 @@ msgstr "Nuovo messaggio"
 #. First, where a banner cut short still shows it. Hidden with the
 #. rest of the content: GNOME draws notifications on the lock screen.
 msgid "Verification code: {code}"
-msgstr ""
+msgstr "Codice di verifica: {code}"
 
-#, fuzzy
 msgid "Copy Code"
-msgstr "Copia indirizzo"
+msgstr "Copia Codice"
 
 msgid "Message ready to send"
 msgstr "Messaggio pronto per l'invio"
@@ -2414,21 +2350,19 @@ msgid ""
 msgstr ""
 
 msgid "certifies"
-msgstr ""
+msgstr "certifica"
 
 msgid "signs"
-msgstr ""
+msgstr "firma"
 
-#, fuzzy
 msgid "encrypts"
-msgstr "Crittografa"
+msgstr "crittografa"
 
 msgid "authenticates"
-msgstr ""
+msgstr "autentica"
 
-#, fuzzy
 msgid "No usage set"
-msgstr "Nessun messaggio selezionato"
+msgstr "Nessun uso impostato"
 
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
@@ -2454,13 +2388,13 @@ msgstr "Crittografato per la chiave {id}, che non è nel portachiavi."
 msgid "The encrypted block is damaged or not OpenPGP data."
 msgstr "Il blocco crittografato è danneggiato o non contiene dati OpenPGP."
 
-#, fuzzy
 msgid ""
 "Signing key {id} came with the sender’s mail or from their domain, not from "
 "your keyring; check its fingerprint with the sender before trusting it."
 msgstr ""
-"La chiave di firma {id} è nel tuo portachiavi ma non è contrassegnata come "
-"attendibile; verifica la sua impronta digitale con il mittente."
+"La chiave di firma {id} è arrivata con il messaggio del mittente o dal loro "
+"dominio, non dal tuo portachiavi; verifica la sua impronta digitale con il "
+"mittente prima di fidarti."
 
 msgid "Revoked"
 msgstr "Revocata"
@@ -2483,9 +2417,8 @@ msgstr "Attendibile"
 msgid "Your own key"
 msgstr "La propria chiave"
 
-#, fuzzy
 msgid "OpenPGP v{version}"
-msgstr "Chiavi OpenPGP"
+msgstr "OpenPGP v{version}"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -2547,11 +2480,10 @@ msgid "no OpenPGP key for {addr}"
 msgstr "nessuna chiave OpenPGP per {addr}"
 
 msgid "Key {id} cannot encrypt."
-msgstr ""
+msgstr "La chiave {id} non può crittografare."
 
-#, fuzzy
 msgid "There is no home directory."
-msgstr "Manca la cartella di installazione."
+msgstr "Non c'è nessuna cartella home."
 
 msgid "Sequoia’s key store has no signing key for this key."
 msgstr ""
@@ -2563,27 +2495,22 @@ msgid ""
 msgstr ""
 
 msgid "Wrong password. Try again."
-msgstr ""
+msgstr "Password sbagliata. Riprova."
 
-#, fuzzy
 msgid "The key could not be unlocked: the password was wrong."
-msgstr "Il file non può essere letto: {error}"
+msgstr "Impossibile sbloccare la chiave: la password è sbagliata."
 
-#, fuzzy
 msgid "Password:"
-msgstr "Password"
+msgstr "Password:"
 
-#, fuzzy
 msgid "Cancelled."
-msgstr "Annullato"
+msgstr "Annullato."
 
-#, fuzzy
 msgid "gpg-agent did not answer."
-msgstr "{name} non ha risposto: {error}"
+msgstr "gpg-agent non ha risposto."
 
-#, fuzzy
 msgid "That key is not in your keyring."
-msgstr "Quella chiave non è più nel portachiavi."
+msgstr "Quella chiave non è nel portachiavi."
 
 msgid "Labeled"
 msgstr "Etichettati"
@@ -2615,13 +2542,11 @@ msgstr ""
 "L'organizzazione del mittente ha etichettato questo messaggio come \"{label}"
 "\". Hylki mostra l'etichetta ma non ne applica le regole."
 
-#, fuzzy
 msgid "gpgsm did not sign the message."
-msgstr "gpg non ha firmato il messaggio."
+msgstr "gpgsm non ha firmato il messaggio."
 
-#, fuzzy
 msgid "Nothing here proves this came from {from}, or that it did not."
-msgstr "Niente qui prova che è arrivato da {from} — né che non lo sia."
+msgstr "Niente qui prova che è arrivato da {from}, né che non lo sia."
 
 msgid "These checks are not known to come from your mail provider"
 msgstr ""
@@ -2688,7 +2613,6 @@ msgstr "Le risposte andrebbero a {reply}, non a {from}"
 msgid "Bounces would go to {rp}"
 msgstr "I bounce andrebbero a {rp}"
 
-#, fuzzy
 msgid "The sender’s name says “{claimed}” but the address is {from}"
 msgstr "Il nome del mittente dice \"{claimed}\" ma l'indirizzo è {from}"
 
@@ -2702,7 +2626,7 @@ msgid "A folder needs a name."
 msgstr "Una cartella richiede un nome."
 
 msgid "A folder name cannot contain “{c}” on this account."
-msgstr ""
+msgstr "Il nome di una cartella non può contenere “{c}” su questo account."
 
 msgid "Encrypted message"
 msgstr "Messaggio crittografato"
@@ -2713,36 +2637,32 @@ msgstr "Oggi, {time}"
 msgid "just now"
 msgstr "adesso"
 
-#, fuzzy
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
-msgstr[0] "{n} minuti fa"
+msgstr[0] "{n} minuto fa"
 msgstr[1] "{n} minuti fa"
 
 msgid "an hour ago"
 msgstr "un'ora fa"
 
-#, fuzzy
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
-msgstr[0] "{n} ore fa"
+msgstr[0] "{n} ora fa"
 msgstr[1] "{n} ore fa"
 
 msgid "yesterday"
 msgstr "ieri"
 
-#, fuzzy
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
-msgstr[0] "{n} giorni fa"
+msgstr[0] "{n} giorno fa"
 msgstr[1] "{n} giorni fa"
 
 msgid "Queued {ago}"
-msgstr ""
+msgstr "Accodato {ago}"
 
-#, fuzzy
 msgid "(no recipients)"
-msgstr "Mostra destinatari"
+msgstr "(nessun destinatario)"
 
 msgid "Scheduled for {when}"
 msgstr "Programmato per {when}"
@@ -2877,9 +2797,8 @@ msgstr ""
 msgid "Harper could not be started: {e}"
 msgstr "Impossibile avviare Harper: {e}"
 
-#, fuzzy
 msgid "Harper’s answer could not be read."
-msgstr "Impossibile leggere la risposta del servizio."
+msgstr "Impossibile leggere la risposta di Harper."
 
 msgid "There is no folder to install to."
 msgstr "Manca la cartella di installazione."
@@ -2890,9 +2809,8 @@ msgstr "Spazio insufficiente: sono necessari {size}."
 msgid "The download could not start: {e}"
 msgstr "Impossibile scaricare: {e}"
 
-#, fuzzy
 msgid "The download was canceled."
-msgstr "La finestra di accesso è stata chiusa."
+msgstr "Il download è stato annullato."
 
 msgid "The download stopped: {e}"
 msgstr "Scaricamento fermato: {e}"
@@ -2910,21 +2828,18 @@ msgstr "Impossibile scrivere il file: {e}"
 msgid "{n} MB"
 msgstr "{n} MB"
 
-#, fuzzy
 msgid "The server’s answer could not be read."
-msgstr "Impossibile leggere la risposta del servizio."
+msgstr "Impossibile leggere la risposta del server."
 
 msgid "Nothing answers at that address. Check that the server is running."
 msgstr ""
 "Nessuna risposta da quell'indirizzo. Controllare che il server sia attivo."
 
-#, fuzzy
 msgid "The server’s name could not be found."
-msgstr "Impossibile leggere la risposta del servizio."
+msgstr "Impossibile leggere il nome del server."
 
-#, fuzzy
 msgid "The server’s address is not valid."
-msgstr "Inserisci il server della directory."
+msgstr "L'indirizzo del server non è valido."
 
 msgid "The server could not be reached: {e}"
 msgstr "Impossibile raggiungere il server: {e}"
@@ -2961,14 +2876,12 @@ msgstr "Non è stato possibile avviare LanguageTool."
 msgid "LanguageTool took too long to start."
 msgstr "LanguageTool ha richiesto troppo tempo per avviarsi."
 
-#, fuzzy
 msgid "Enter the LanguageTool server’s address in Settings → Composing."
 msgstr ""
-"Inserisci l'indirizzo del server LibreTranslate in Impostazioni → Traduzione."
+"Inserisci l'indirizzo del server LanguageTool in Impostazioni → Composizione."
 
-#, fuzzy
 msgid "Enter the server’s address first."
-msgstr "Inserisci il server della directory."
+msgstr "Inserisci prima l'indirizzo del server."
 
 msgid ""
 "GNOME Online Accounts could not provide a sign-in token for {email}. Open "
@@ -2979,7 +2892,7 @@ msgstr ""
 "l'accesso."
 
 msgid "Microsoft 365 has no mailbox at {address}."
-msgstr ""
+msgstr "Microsoft 365 non ha nessuna casella di posta in {address}."
 
 msgid ""
 "{email} has no access to {address}. Your organization gives access to a "
@@ -3032,16 +2945,14 @@ msgstr "Non c'è testo da tradurre."
 msgid "This message is too long to send for translation."
 msgstr "Questo messaggio è troppo lungo per essere inviato per la traduzione."
 
-#, fuzzy
 msgid "This text is too long to send for translation."
-msgstr "È troppo lungo per essere inviato per la traduzione."
+msgstr "Questo testo è troppo lungo per essere inviato per la traduzione."
 
 msgid "Mail"
 msgstr "Posta"
 
-#, fuzzy
 msgid "Use this account"
-msgstr "Abilita questo account"
+msgstr "Usa questo account"
 
 msgid "GOA"
 msgstr "GOA"
@@ -3049,9 +2960,8 @@ msgstr "GOA"
 msgid "Hylki"
 msgstr "Hylki"
 
-#, fuzzy
 msgid "Shared mailbox, opened with a GNOME Online Account"
-msgstr "GNOME Account online"
+msgstr "Casella di posta condivisa, aperta con un Account GNOME Online"
 
 msgid "Imported GNOME Online Account"
 msgstr "Account online GNOME importato"
@@ -3097,9 +3007,8 @@ msgstr "Indirizzi, separati da virgole"
 msgid "Folder"
 msgstr "Cartella"
 
-#, fuzzy
 msgid "Permanently deletes the message."
-msgstr "Traduci questo messaggio"
+msgstr "Elimina permanentemente questo messaggio."
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Riporta questa cartella nella barra laterale"
@@ -4134,15 +4043,14 @@ msgstr "Memorizzare la posta non crittografata?"
 msgid "Store Unencrypted"
 msgstr "Registra non crittografati"
 
-#, fuzzy
 msgid "Edit Task"
-msgstr "Modifica etichetta"
+msgstr "Modifica Attività"
 
 msgid "New Event"
 msgstr "Nuovo evento"
 
 msgid "New Task"
-msgstr "Nuovo impegno"
+msgstr "Nuova Attività"
 
 msgid "Open in Calendar"
 msgstr "Apri in Calendario"
@@ -4155,7 +4063,7 @@ msgid "Calendar"
 msgstr "Calendario"
 
 msgid "Task list"
-msgstr "Elenco impegni"
+msgstr "Elenco attività"
 
 msgid "All day"
 msgstr "Tutto il giorno"
@@ -4301,20 +4209,17 @@ msgstr "Inserire la password."
 msgid "Today"
 msgstr "Oggi"
 
-#, fuzzy
 msgid "Tomorrow"
-msgstr "domani"
+msgstr "Domani"
 
 msgid "Repeats"
 msgstr "Si ripete"
 
-#, fuzzy
 msgid "Mark as Not Completed"
-msgstr "Posta memorizzata non convertita"
+msgstr "Segna come Non Completato"
 
-#, fuzzy
 msgid "Mark as Completed"
-msgstr "Segna come letto"
+msgstr "Segna come Completato"
 
 msgid "Overdue"
 msgstr ""
@@ -4323,9 +4228,8 @@ msgstr ""
 msgid "Loading the calendar list"
 msgstr "Ricerca di rubriche…"
 
-#, fuzzy
 msgid "Could not read the calendars: {e}"
-msgstr "Impossibile aggiungere l'impegno: {e}"
+msgstr "Impossibile aggiungere l'attività: {e}"
 
 #, fuzzy
 msgid "Loading calendar: {names}"
@@ -4345,27 +4249,23 @@ msgstr "Impossibile aggiungere l'evento: {e}"
 msgid "{n} minutes after"
 msgstr "{n} minuti fa"
 
-#, fuzzy
 msgid "Edit Event"
-msgstr "Modifica contatto"
+msgstr "Modifica Evento"
 
-#, fuzzy
 msgid "Event"
-msgstr "Nuovo evento"
+msgstr "Evento"
 
-#, fuzzy
 msgid "Location"
-msgstr "Azione"
+msgstr "Posizione"
 
 msgid "Time zone"
 msgstr ""
 
-#, fuzzy
 msgid "Repeat"
-msgstr "Si ripete"
+msgstr "Ripeti"
 
 msgid "End repeat"
-msgstr ""
+msgstr "Termina ripetizione"
 
 #, fuzzy
 msgid "On date"
@@ -4374,40 +4274,35 @@ msgstr "Da {date}"
 msgid "After a number of times"
 msgstr ""
 
-#, fuzzy
 msgid "Last day"
-msgstr "Ultimi 7 giorni"
+msgstr "Ultimo giorno"
 
 msgid "Times"
-msgstr ""
+msgstr "Volte"
 
 msgid "Alert"
-msgstr ""
+msgstr "Avviso"
 
-#, fuzzy
 msgid "Second alert"
-msgstr "Secondo allarme"
+msgstr "Secondo avviso"
 
-#, fuzzy
 msgid "Show as"
-msgstr "Mostra"
+msgstr "Mostra come"
 
 msgid "Busy"
-msgstr ""
+msgstr "Occupato"
 
 msgid "Free"
-msgstr ""
+msgstr "Disponibile"
 
-#, fuzzy
 msgid "Status"
-msgstr "Barra di stato"
+msgstr "Stato"
 
 msgid "Confirmed"
-msgstr ""
+msgstr "Confermato"
 
-#, fuzzy
 msgid "Tentative"
-msgstr "Forse: {subject}"
+msgstr "Forse"
 
 msgid "Cancelled"
 msgstr "Annullato"
@@ -4417,15 +4312,13 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
+msgstr "Invitati"
 
-#, fuzzy
 msgid "Add an address"
-msgstr "Aggiungere indirizzo"
+msgstr "Aggiungi indirizzo"
 
-#, fuzzy
 msgid "Organizer"
-msgstr "Organizzazione"
+msgstr "Organizzatore"
 
 msgid "URL"
 msgstr ""
@@ -4433,75 +4326,67 @@ msgstr ""
 msgid "Notes"
 msgstr "Note"
 
-#, fuzzy
 msgid "Delete Event"
-msgstr "Crea evento…"
+msgstr "Cancella evento"
 
-#, fuzzy
 msgid "Every"
-msgstr "Ovunque"
+msgstr "Ogni"
 
 msgid "Unit"
-msgstr ""
+msgstr "Unità"
 
 msgid "Days"
-msgstr ""
+msgstr "Giorni"
 
 msgid "Weeks"
-msgstr ""
+msgstr "Settimane"
 
 msgid "Months"
-msgstr ""
+msgstr "Mesi"
 
-#, fuzzy
 msgid "Years"
-msgstr "Anno"
+msgstr "Anni"
 
 msgid "Day {n}"
-msgstr ""
+msgstr "Giorno {n}"
 
 msgid "The {nth} {day}"
-msgstr ""
+msgstr "Il {nth} {day}"
 
-#, fuzzy
 msgid "The last {day}"
-msgstr "L'ultima cartella"
+msgstr "L'ultimo {day}"
 
 msgid "first"
-msgstr ""
+msgstr "primo"
 
-#, fuzzy
 msgid "second"
-msgstr "{n} secondo"
+msgstr "secondo"
 
 msgid "third"
-msgstr ""
+msgstr "terzo"
 
 msgid "fourth"
-msgstr ""
+msgstr "quarto"
 
 msgid "fifth"
-msgstr ""
+msgstr "quinto"
 
-#, fuzzy
 msgid "Calendar color"
-msgstr "Calendario"
+msgstr "Colore calendario"
 
 msgid "Not supported by {provider}"
-msgstr ""
+msgstr "Non supportato da {provider}"
 
 msgid "all-day"
-msgstr ""
+msgstr "tutto il giorno"
 
-#, fuzzy
 msgid "{n} more"
 msgid_plural "{n} more"
-msgstr[0] "{n} altro indirizzo"
+msgstr[0] "altri {n}"
 msgstr[1] "{n} altri indirizzi"
 
-#, fuzzy
 msgid "Join Meeting"
-msgstr "Riunione"
+msgstr "Partecipa alla Riunione"
 
 msgid "Edit"
 msgstr "Modifica"
@@ -4509,71 +4394,60 @@ msgstr "Modifica"
 msgid "Details"
 msgstr "Dettagli"
 
-#, fuzzy
 msgid "{n} invited, {yes} going"
-msgstr "{n} minuti fa"
+msgstr "{n} invitati, {yes} accettato"
 
-#, fuzzy
 msgid "and {n} more"
-msgstr "Etichettato {n} messaggio"
+msgstr "e altri {n}"
 
 msgid "Going"
-msgstr ""
+msgstr "Accettato"
 
-#, fuzzy
 msgid "Not going"
-msgstr "Non trovato"
+msgstr "Rifiutato"
 
-#, fuzzy
 msgid "No answer yet"
-msgstr "Nessun account ancora"
+msgstr "Nessuna risposta"
 
-#, fuzzy
 msgid "{name} (you)"
-msgstr "{name} (link)"
+msgstr "{name} (tu)"
 
-#, fuzzy
 msgid "Name and Color"
-msgstr "Colore etichetta"
+msgstr "Nome e Colore"
 
-#, fuzzy
 msgid "New Calendar"
-msgstr "Calendario"
+msgstr "Nuovo Calendario"
 
 #, fuzzy
 msgid "Kept on this computer."
 msgstr "Cartelle su questo dispositivo"
 
-#, fuzzy
 msgid "Could not add the calendar: {e}"
-msgstr "Impossibile aggiungere l'evento: {e}"
+msgstr "Impossibile aggiungere il calendario: {e}"
 
-#, fuzzy
 msgid "Subscribe to a Calendar"
-msgstr "Aggiungi al calendario"
+msgstr "Iscriviti al calendario"
 
 msgid ""
 "The address of a published calendar, such as a webcal:// or .ics link. It is "
 "checked for changes every hour."
 msgstr ""
+"L'indirizzo di un calendario pubblicato, ad esempio un link webcal:// "
+"o .ics. Viene aggiornato ogni ora."
 
-#, fuzzy
 msgid "Subscribe"
-msgstr "Disiscriviti"
+msgstr "Iscriviti"
 
-#, fuzzy
 msgid "Could not subscribe: {e}"
-msgstr "Traduzione non riuscita: {why}"
+msgstr "Iscrizione non riuscita: {why}"
 
-#, fuzzy
 msgid "Calendar files"
-msgstr "Calendario"
+msgstr "File calendario"
 
 #. The file's name says which one is being imported: a file opened
 #. from Files or a browser arrives with no chooser before it.
-#, fuzzy
 msgid "Import Events"
-msgstr "Importa in"
+msgstr "Importa eventi"
 
 msgid "Unsubscribe from {name}?"
 msgstr "Disiscriversi da {name}?"
@@ -4581,364 +4455,305 @@ msgstr "Disiscriversi da {name}?"
 msgid "Its events go from here. The published calendar is not changed."
 msgstr ""
 
-#, fuzzy
 msgid "Delete {name}?"
-msgstr "Eliminare \"{name}\"?"
+msgstr "Eliminare {name}?"
 
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
+"Il calendario e tutti i suoi eventi sono stati eliminati da questo computer."
 
-#, fuzzy
 msgid "{name} Cannot Be Deleted"
-msgstr "Impossibile sbloccare la posta memorizzata"
+msgstr "Impossibile Cancellare {name}"
 
-#, fuzzy
 msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
 msgstr ""
-"Il messaggio in questa conversazione sarà cancellato. Questa notifica può "
-"essere disattivata nelle impostazioni."
+"Evolution Data Server non consente di eliminarlo. È invece possibile "
+"disattivarlo nelle Impostazioni."
 
-#, fuzzy
 msgid "Open Settings"
-msgstr "Impostazioni"
+msgstr "Apri Impostazioni"
 
-#, fuzzy
 msgid "Could not read the file: {e}"
-msgstr "Impossibile creare la cartella: {e}"
+msgstr "Impossibile leggere il file: {e}"
 
 msgid "Import"
 msgstr "Importa"
 
 msgid "Imported {n} event into {calendar}"
 msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Importato {n} evento in {calendar}"
+msgstr[1] "Importati {n} eventi in {calendar}"
 
 msgid "Could not import: {e}"
 msgstr "Impossibile importare: {e}"
 
-#, fuzzy
 msgid "Previous Day"
-msgstr "Precedente"
+msgstr "Giorno Precedente"
 
-#, fuzzy
 msgid "Next Day"
-msgstr "Corrispondenza successiva"
+msgstr "Giorno Successivo"
 
-#, fuzzy
 msgid "Coming Up"
-msgstr "Niente da esportare."
+msgstr "Prossimamente"
 
 msgid "Yesterday"
 msgstr "Ieri"
 
 msgid "No events in the week ahead."
-msgstr ""
+msgstr "Nessun evento nella prossima settimana"
 
 msgid "No events in the next {n} day."
 msgid_plural "No events in the next {n} days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Nessun evento nel prossimo {n} giorno"
+msgstr[1] "Nessun evento nei prossimi {n} giorni"
 
-#, fuzzy
 msgid "Nothing Coming Up"
-msgstr "Niente da esportare."
+msgstr "Niente in Programma"
 
-#, fuzzy
 msgid "More Details…"
-msgstr "Dettagli"
+msgstr "Più Dettagli"
 
-#, fuzzy
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
-msgstr[0] "{n} ore fa"
-msgstr[1] "{n} ore fa"
+msgstr[0] "Tra {n} ora"
+msgstr[1] "Tra {n} ore"
 
-#, fuzzy
 msgid "In {n} minute"
 msgid_plural "In {n} minutes"
-msgstr[0] "{n} minuti fa"
-msgstr[1] "{n} minuti fa"
+msgstr[0] "Tra {n} minuto"
+msgstr[1] "Tra {n} minuti"
 
-#, fuzzy
 msgid "{when}, at {time}"
-msgstr "{date} alle {time}"
+msgstr "{when}, alle {time}"
 
 #, fuzzy
 msgid "Now, until {time}"
 msgstr "Fino a {date}"
 
 msgid "Every Day"
-msgstr ""
+msgstr "Ogni Giorno"
 
-#, fuzzy
 msgid "Every Weekday"
-msgstr "Ovunque"
+msgstr "Ogni Giorno della Settimana"
 
-#, fuzzy
 msgid "Every Week"
-msgstr "Ovunque"
+msgstr "Ogni Settimana"
 
-#, fuzzy
 msgid "Every 2 Weeks"
-msgstr "Ogni 5 minuti"
+msgstr "Ogni 2 Settimane"
 
-#, fuzzy
 msgid "Every Month"
-msgstr "Ogni minuto"
+msgstr "Ogni Mese"
 
-#, fuzzy
 msgid "Every Year"
-msgstr "Ovunque"
+msgstr "Ogni Anno"
 
 msgid "Custom…"
 msgstr "Personalizzato…"
 
 msgid "last"
-msgstr ""
+msgstr "ultimo"
 
-#, fuzzy
 msgid "second to last"
-msgstr "Secondo allarme"
+msgstr "penultimo"
 
 msgid "{list} and {last}"
-msgstr ""
+msgstr "{list} e {last}"
 
 msgid "Every day"
 msgid_plural "Every {n} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ogni giorno"
+msgstr[1] "Ogni {n} giorni"
 
-#, fuzzy
 msgid "Every week"
 msgid_plural "Every {n} weeks"
-msgstr[0] "Ovunque"
-msgstr[1] "Ovunque"
+msgstr[0] "Ogni settimana"
+msgstr[1] "Ogni {n} settimane"
 
-#, fuzzy
 msgid "Every month"
 msgid_plural "Every {n} months"
-msgstr[0] "Ogni minuto"
-msgstr[1] "Ogni minuto"
+msgstr[0] "Ogni mese"
+msgstr[1] "Ogni {n} mesi"
 
-#, fuzzy
 msgid "Every year"
 msgid_plural "Every {n} years"
-msgstr[0] "Ovunque"
-msgstr[1] "Ovunque"
+msgstr[0] "Ogni anno"
+msgstr[1] "Ogni {n} anni"
 
-#, fuzzy
 msgid "Every hour"
 msgid_plural "Every {n} hours"
-msgstr[0] "all'ora"
-msgstr[1] "all'ora"
+msgstr[0] "Ogni ora"
+msgstr[1] "Ogni {n} ore"
 
-#, fuzzy
 msgid "Every minute"
 msgid_plural "Every {n} minutes"
 msgstr[0] "Ogni minuto"
-msgstr[1] "Ogni minuto"
+msgstr[1] "Ogni {n} minuti"
 
-#, fuzzy
 msgid "Every second"
 msgid_plural "Every {n} seconds"
-msgstr[0] "{n} secondo"
-msgstr[1] "{n} secondi"
+msgstr[0] "Ogni secondo"
+msgstr[1] "Ogni {n} secondi"
 
-#, fuzzy
 msgid "Every weekday"
-msgstr "Ovunque"
+msgstr "Ogni giorno della settimana"
 
 msgid "the {nth} {day}"
-msgstr ""
+msgstr "il {nth} {day}"
 
-#, fuzzy
 msgid "{every} on {days}"
-msgstr "Si ripete ogni {n} giorni"
+msgstr "{every} il {days}"
 
 msgid "{every} on day {days}"
 msgstr ""
 
 msgid "{rule}, once"
 msgid_plural "{rule}, {n} times"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{rule}, una volta"
+msgstr[1] "{rule}, {n} volte"
 
-#, fuzzy
 msgid "{rule}, until {date}"
-msgstr "Fino a {date}"
+msgstr "{rule}, fino a {date}"
 
-#, fuzzy
 msgid "Show All"
-msgstr "Mostra solo"
+msgstr "Mostra Tutti"
 
-#, fuzzy
 msgid "Add Calendar"
-msgstr "Aggiungi al calendario"
+msgstr "Aggiungi Calendario"
 
-#, fuzzy
 msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Calendario"
-msgstr[1] "Calendario"
+msgstr[0] "Calendari: {n} nascosto"
+msgstr[1] "Calendari: {n} nascosti"
 
-#, fuzzy
 msgid "Read-only"
-msgstr "Lettura"
+msgstr "Sola Lettura"
 
-#, fuzzy
 msgid "Subscriptions"
-msgstr "Sezioni"
+msgstr "Iscrizioni"
 
-#, fuzzy
 msgid "Online"
-msgstr "1 riga"
+msgstr "Online"
 
-#, fuzzy
 msgid "New Calendar…"
-msgstr "Nuova cartella…"
+msgstr "Nuovo Calendario…"
 
-#, fuzzy
 msgid "Subscribe to Calendar…"
-msgstr "Aggiungi al calendario"
+msgstr "Iscriviti al Calendario…"
 
-#, fuzzy
 msgid "Import Events…"
-msgstr "Importa file…"
+msgstr "Importa Eventi…"
 
-#, fuzzy
 msgid "Add CalDAV Account…"
-msgstr "Aggiungi account…"
+msgstr "Aggiungi Account CalDAV…"
 
-#, fuzzy
 msgid "Show Only This Calendar"
-msgstr "Apri in Calendario"
+msgstr "Mostra Solo Questo Calendario"
 
-#, fuzzy
 msgid "Name and Color…"
-msgstr "Rinomina cartella…"
+msgstr "Nome e Colore…"
 
-#, fuzzy
 msgid "Color…"
-msgstr "Colore"
+msgstr "Colore…"
 
 msgid "Refresh"
 msgstr "Aggiorna"
 
-#, fuzzy
 msgid "Delete Calendar…"
-msgstr "Elimina cartella…"
+msgstr "Elimina Calendario…"
 
-#, fuzzy
 msgid "Overdue since {date}"
-msgstr "Da {date}"
+msgstr "Scaduto da {date}"
 
-#, fuzzy
 msgid "Due {date}"
-msgstr "Data: {date}"
+msgstr "Scade {date}"
 
-#, fuzzy
 msgid "Due Today"
-msgstr "Oggi"
+msgstr "Scade Oggi"
 
-#, fuzzy
 msgid "Due Tomorrow"
-msgstr "domani"
+msgstr "Scade Domani"
 
 msgid "Due in a Week"
-msgstr ""
+msgstr "Scade in una settimana"
 
-#, fuzzy
 msgid "No Due Date"
-msgstr "Data di scadenza"
+msgstr "Nessuna Scadenza"
 
-#, fuzzy
 msgid "New Task Here"
-msgstr "Nuovo impegno"
+msgstr "Nuova Attività Qui"
 
 msgid "Go to today (T)"
-msgstr ""
+msgstr "Salta a oggi (T)"
 
-#, fuzzy
 msgid "New Event (Ctrl+N)"
-msgstr "Nuovo evento"
+msgstr "Nuovo Evento (Ctrl+N)"
 
-#, fuzzy
 msgid "Search Events (Ctrl+F)"
-msgstr "Ricerca contatti (Ctrl+F)"
+msgstr "Ricerca Eventi (Ctrl+F)"
 
 msgid "Day"
-msgstr ""
+msgstr "Giorno"
 
 msgid "Week"
-msgstr ""
+msgstr "Settimana"
 
 msgid "Month"
-msgstr ""
+msgstr "Mese"
 
 msgid "Year"
 msgstr "Anno"
 
 msgid "List"
-msgstr ""
+msgstr "Elenco"
 
-#, fuzzy
 msgid "Search events"
-msgstr "Cerca mittenti"
+msgstr "Cerca eventi"
 
 msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
+msgstr "Pranzo con Sam domani alle 12:30"
 
 msgid "Type what and when, then press Enter."
-msgstr ""
+msgstr "Scrivi cosa e quando, poi premi Invio."
 
-#, fuzzy
 msgid "New Event…"
-msgstr "Nuovo evento"
+msgstr "Nuovo Evento…"
 
-#, fuzzy
 msgid "No Calendars"
-msgstr "Calendario"
+msgstr "Nessun Calendario"
 
-#, fuzzy
 msgid "Calendars set up on this computer show here."
-msgstr "Cartelle su questo dispositivo"
+msgstr "Calendari impostati su questo computer sono mostrati qui."
 
 msgid "No events in the next 60 days."
-msgstr ""
+msgstr "Nessun evento nei prossimi 60 giorni."
 
-#, fuzzy
 msgid "{n} hour"
 msgid_plural "{n} hours"
-msgstr[0] "{n} ore fa"
-msgstr[1] "{n} ore fa"
+msgstr[0] "{n} ora"
+msgstr[1] "{n} ore"
 
-#, fuzzy
 msgid "{n} hours"
-msgstr "{n} ore fa"
+msgstr "{n} ore"
 
-#, fuzzy
 msgid "{n} minute"
 msgid_plural "{n} minutes"
-msgstr[0] "{n} minuti fa"
-msgstr[1] "{n} minuti fa"
+msgstr[0] "{n} minuto"
+msgstr[1] "{n} minuti"
 
-#, fuzzy
 msgid "Tasks"
-msgstr "Nuovo impegno"
+msgstr "Attività"
 
-#, fuzzy
 msgid "Show tasks in the calendar"
-msgstr "Calendario"
+msgstr "Mostra attività nel calendario"
 
 msgid "Each task with a due date, on its day beside the events."
 msgstr ""
 
-#, fuzzy
 msgid "Show completed tasks"
-msgstr "Mostra testo citato"
+msgstr "Mostra attività completate"
 
 msgid "Show overdue tasks on today"
 msgstr ""
@@ -4960,83 +4775,72 @@ msgstr "Importa in"
 msgid "Show the day's hours"
 msgstr "Mostra gli allegati"
 
-#, fuzzy
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] "{n} settimana prima"
-msgstr[1] "{n} settimane prima"
+msgstr[0] "{n} settimana"
+msgstr[1] "{n} settimane"
 
-#, fuzzy
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] "{n} giorni fa"
-msgstr[1] "{n} giorni fa"
+msgstr[0] "{n} giorno"
+msgstr[1] "{n} giorni"
 
-#, fuzzy
 msgid "Coming Up shows"
-msgstr "Niente da esportare."
+msgstr "In Programma mostra"
 
 msgid "First day of the week"
-msgstr ""
+msgstr "Primo giorno della settimana"
 
-#, fuzzy
 msgid "As the system has it"
-msgstr "All'inizio"
+msgstr "Come il sistema"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Domenica"
 
 msgid "Monday"
-msgstr ""
+msgstr "Lunedì"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Sabato"
 
 msgid "Week view shows"
-msgstr ""
+msgstr "La vista a settimana mostra"
 
-#, fuzzy
 msgid "All seven days"
-msgstr "Tutto il giorno"
+msgstr "Tutti e sette i giorni"
 
 msgid "Monday to Friday"
-msgstr ""
+msgstr "Da lunedì a venerdì"
 
-#, fuzzy
 msgid "Show week numbers"
-msgstr "Numeri di pagina"
+msgstr "Mostra numeri settimana"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "Ore Lavorative"
 
 msgid "Shaded outside them. Day and Week open scrolled to their start."
 msgstr ""
 
-#, fuzzy
 msgid "New Events"
-msgstr "Nuovo evento"
+msgstr "Nuovi Eventi"
 
 msgid "Length"
-msgstr ""
+msgstr "Lunghezza"
 
-#, fuzzy
 msgid "Meetings and Reminders"
-msgstr "firma e crittografa"
+msgstr "Appuntamenti e Promemoria"
 
-#, fuzzy
 msgid "Show declined meetings"
-msgstr "Intestazioni colonne visibili"
+msgstr "Mostra appuntamenti rifiutati"
 
-#, fuzzy
 msgid "Show reminders"
-msgstr "Mostra loghi mittenti"
+msgstr "Mostra promemoria"
 
 msgid "Always"
 msgstr "Sempre"
 
-#, fuzzy
 msgid "Automatic leaves them to the desktop where it shows them."
-msgstr "Automatico usa la chiave il cui indirizzo corrisponde."
+msgstr "Automatico li lascia mostrare al desktop."
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Benvenuto in Hylki, ex {old}"
@@ -5098,7 +4902,7 @@ msgid "Server is behind Cloudflare"
 msgstr "Il server è dietro Cloudflare"
 
 msgid "Files over 100 MB are uploaded in 90 MB pieces."
-msgstr ""
+msgstr "I file più grandi di 100 MB sono caricati in parti da 90 MB."
 
 msgid "Links expire after"
 msgstr "I link scadono dopo"
@@ -5309,10 +5113,9 @@ msgstr "Modifica account cloud"
 msgid "Add Cloud Account"
 msgstr "Aggiungi account cloud"
 
-#, fuzzy
 msgid "links expire after {n} day"
 msgid_plural "links expire after {n} days"
-msgstr[0] "i link scadono dopo {n} giorni"
+msgstr[0] "i link scadono dopo {n} giorno"
 msgstr[1] "i link scadono dopo {n} giorni"
 
 msgid "password-protected"
@@ -5321,17 +5124,14 @@ msgstr "protetto da password"
 msgid "Offer this account in the composer"
 msgstr "Offri questo account nel compositore"
 
-#, fuzzy
 msgid "Verification Code"
-msgstr "Notifiche"
+msgstr "Codice di Verifica"
 
-#, fuzzy
 msgid "Code copied"
-msgstr "Copiato"
+msgstr "Codice copiato"
 
-#, fuzzy
 msgid "The code could not be copied"
-msgstr "Impossibile aprire il file"
+msgstr "Impossibile copiare il codice"
 
 msgid "Command Palette"
 msgstr "Palette comandi"
@@ -5409,9 +5209,8 @@ msgstr "Aggiunto, all'esterno dei domini"
 msgid "Added"
 msgstr "Aggiunto"
 
-#, fuzzy
 msgid "Send Without an Attachment?"
-msgstr "Invia come allegato normale"
+msgstr "Inviare Senza Allegato?"
 
 msgid "The message mentions “{word}”, but nothing is attached."
 msgstr "Il messaggio menziona “{word}”, ma non c’è nulla in allegato."
@@ -5451,9 +5250,8 @@ msgstr[1] ""
 msgid "Upload"
 msgstr "Carica"
 
-#, fuzzy
 msgid "Download password (leave empty to generate one)"
-msgstr "Password di download (vuota: generata automaticamente)"
+msgstr "Password di download (lascia vuota per generare automaticamente)"
 
 msgid "link expires {date}"
 msgstr "il link scade il {date}"
@@ -5742,7 +5540,7 @@ msgid "Low"
 msgstr "Bassa"
 
 msgid "Sign with S/MIME"
-msgstr ""
+msgstr "Firma con S/MIME"
 
 msgid "Show the message as it will be sent"
 msgstr "Mostra il messaggio come verrà inviato"
@@ -5750,7 +5548,6 @@ msgstr "Mostra il messaggio come verrà inviato"
 msgid "Translate what you wrote"
 msgstr "Traduci quello che hai scritto"
 
-#, fuzzy
 msgid "Insert signature"
 msgstr "Inserisci firma"
 
@@ -5849,9 +5646,8 @@ msgstr "Rispondi a"
 msgid "Look in"
 msgstr ""
 
-#, fuzzy
 msgid "All Mail"
-msgstr "Aggiungi e-mail"
+msgstr "Tutte le Email"
 
 #, fuzzy
 msgid "Import from Mail"
@@ -5867,15 +5663,13 @@ msgstr "Cerca, filtri e ordinamento"
 msgid "Select All"
 msgstr "Seleziona tutto"
 
-#, fuzzy
 msgid "Select None"
-msgstr "Importa selezionati"
+msgstr "Seleziona niente"
 
-#, fuzzy
 msgid "{n} selected"
 msgid_plural "{n} selected"
-msgstr[0] "Nessun messaggio selezionato"
-msgstr[1] "Nessun messaggio selezionato"
+msgstr[0] "{n} selezionato"
+msgstr[1] "{n} selezionati"
 
 #, fuzzy
 msgid "Reading your mail…"
@@ -5887,9 +5681,8 @@ msgstr ""
 msgid "Everyone in this mail is in Contacts already."
 msgstr ""
 
-#, fuzzy
 msgid "No Results Found"
-msgstr "Nessun risultato"
+msgstr "Nessun Risultato"
 
 msgid "Match a column to a name, an email address or a phone number."
 msgstr ""
@@ -5923,9 +5716,8 @@ msgstr "Rubriche"
 msgid "Rename a book here, or switch it off to leave it out."
 msgstr ""
 
-#, fuzzy
 msgid "Use this address book"
-msgstr "Usa questo account in Hylki"
+msgstr "Usa questa rubrica"
 
 msgid "Address book"
 msgstr "Rubrica"
@@ -6053,8 +5845,7 @@ msgid "Evolution"
 msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
-msgstr ""
-"Tenuto da Evolution Data Server, inserito in Evolution o GNOME Contatti"
+msgstr "Tenuto da Evolution Data Server, imposta in Evolution o GNOME Contatti"
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6080,9 +5871,8 @@ msgstr[1] "Trovate {n} rubriche in {name}"
 msgid "Connected to {name}"
 msgstr "Connesso a {name}"
 
-#, fuzzy
 msgid "CalDAV and CardDAV Server"
-msgstr "Server CardDAV"
+msgstr "Server CalDAV e CardDAV"
 
 msgid ""
 "The server’s address is usually enough. Two-step verification needs an app "
@@ -6110,7 +5900,7 @@ msgid "Off removes it from the sidebar."
 msgstr "Trascinare per riordinarli nella barra laterale."
 
 msgid "Look again for address books"
-msgstr "Cerca rubriche di nuovo"
+msgstr "Cerca di nuovo rubriche"
 
 msgid "Add Address Book…"
 msgstr "Aggiungere rubrica…"
@@ -6572,9 +6362,8 @@ msgid_plural "Place the pictures where the cursor is"
 msgstr[0] "Inserisci l'immagine dove si trova il cursore"
 msgstr[1] "Inserisci le immagini dove si trova il cursore"
 
-#, fuzzy
 msgid "Place pictures where the cursor is and attach the other files"
-msgstr "Inserisci l'immagine dove si trova il cursore"
+msgstr "Inserisci le immagini dove si trova il cursore e allega gli altri file"
 
 msgid "Share a download link from {name}"
 msgstr "Condividi un link di download da {name}"
@@ -6607,23 +6396,19 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Inizia un messaggio con un link di download"
 msgstr[1] "Inizia un messaggio con link di download"
 
-#, fuzzy
 msgid "One Color"
-msgstr "Colore"
+msgstr "Un Colore"
 
-#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
-msgstr[0] "Un nuovo messaggio"
-msgstr[1] "Un nuovo messaggio"
+msgstr[0] "Un messaggio"
+msgstr[1] "{n} messaggi"
 
-#, fuzzy
 msgid "Copy All To…"
-msgstr "Copia in…"
+msgstr "Copia Tutto in…"
 
-#, fuzzy
 msgid "Search senders and subjects"
-msgstr "Mostra mittente e oggetto"
+msgstr "Cerca mittenti e oggetti"
 
 msgid "No Results"
 msgstr "Nessun risultato"
@@ -6643,21 +6428,17 @@ msgstr "Corrispondenza successiva"
 msgid "Close find"
 msgstr "Chiudi ricerca"
 
-#, fuzzy
 msgid "Icon"
-msgstr "Barra icone"
+msgstr "Icona"
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "Includi altre cartelle"
+msgstr "Al posto dell'icona della cartella."
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "Emoji"
+msgstr "Emoji…"
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "Simbolica"
+msgstr "Simbolo…"
 
 msgid "Search folders"
 msgstr "Cerca cartelle"
@@ -6728,13 +6509,11 @@ msgstr "Apre o chiude una conversazione nella lista"
 msgid "Reply to all"
 msgstr "Rispondi a tutti"
 
-#, fuzzy
 msgid "Reply in a window"
-msgstr "Componi in una finestra"
+msgstr "Rispondi in una finestra"
 
-#, fuzzy
 msgid "Reply to all in a window"
-msgstr "Rispondere, o rispondere a tutti, in una finestra"
+msgstr "Rispondi a tutti in una finestra"
 
 msgid "Forward in a window"
 msgstr "Inoltra in una finestra"
@@ -6770,16 +6549,14 @@ msgstr "Segna come letto"
 msgid "Mark the conversation as unread and close it"
 msgstr "Segna la conversazione come non letta e chiudila"
 
-#, fuzzy
 msgid "Mark as unread"
 msgstr "Segna come non letto"
 
 msgid "Mark as unread from this message on and close it"
-msgstr "Segna come non letta da questo messaggio e chiudila"
+msgstr "Segna come non letto da questo messaggio e chiudilo"
 
-#, fuzzy
 msgid "Mark as unread from this message on"
-msgstr "Segna come non letta da questo messaggio e chiudila"
+msgstr "Segna come non letto da questo messaggio in poi"
 
 msgid "Select this row without opening it"
 msgstr "Seleziona questa riga senza aprirla"
@@ -6802,9 +6579,8 @@ msgstr "Componi in una finestra"
 msgid "Check for new mail"
 msgstr "Controlla nuova posta"
 
-#, fuzzy
 msgid "Show the keyboard shortcuts"
-msgstr "Scorciatoie da tastiera"
+msgstr "Mostra le scorciatoie da tastiera"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7012,9 +6788,8 @@ msgstr "Ovunque"
 msgid "This folder"
 msgstr "Questa cartella"
 
-#, fuzzy
 msgid "This account"
-msgstr "Account e-mail"
+msgstr "Questo account"
 
 msgid "All folders"
 msgstr "Tutte le cartelle"
@@ -7067,13 +6842,11 @@ msgstr "Inoltrati"
 msgid "Snoozed until {when}"
 msgstr "Posticipata fino a {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "Cartelle"
+msgstr "Comprimi risposte"
 
-#, fuzzy
 msgid "Show replies"
-msgstr "Mostra destinatari"
+msgstr "Mostra risposte"
 
 msgid "In {folder}"
 msgstr "In {folder}"
@@ -7107,17 +6880,16 @@ msgid "No message selected"
 msgstr "Nessun messaggio selezionato"
 
 msgid "Verification code:"
-msgstr ""
+msgstr "Codice di verifica:"
 
 msgid "Copied"
 msgstr "Copiato"
 
 msgid "Puts the code on the clipboard"
-msgstr ""
+msgstr "Salva il codice negli appunti"
 
-#, fuzzy
 msgid "Not sent:"
-msgstr "Non mostrato"
+msgstr "Non inviato:"
 
 msgid "The actions above the list apply to all of them."
 msgstr "Le azioni sopra la lista si applicano a tutte."
@@ -7139,9 +6911,8 @@ msgstr ""
 msgid "Load"
 msgstr "Carica"
 
-#, fuzzy
 msgid "Always Allow Sender"
-msgstr "Autorizza sempre il mittente"
+msgstr "Autorizza Sempre il Mittente"
 
 msgid "No matches"
 msgstr "Nessuna corrispondenza"
@@ -7202,37 +6973,33 @@ msgstr "Clicca per aprire questo messaggio"
 msgid "Repeats daily"
 msgstr "Si ripete ogni giorno"
 
-#, fuzzy
 msgid "Repeats every {n} day"
 msgid_plural "Repeats every {n} days"
-msgstr[0] "Si ripete ogni {n} giorni"
+msgstr[0] "Si ripete ogni {n} giorno"
 msgstr[1] "Si ripete ogni {n} giorni"
 
 msgid "Repeats weekly"
 msgstr "Si ripete ogni settimana"
 
-#, fuzzy
 msgid "Repeats every {n} week"
 msgid_plural "Repeats every {n} weeks"
-msgstr[0] "Si ripete ogni {n} settimane"
+msgstr[0] "Si ripete ogni {n} settimana"
 msgstr[1] "Si ripete ogni {n} settimane"
 
 msgid "Repeats monthly"
 msgstr "Si ripete ogni mese"
 
-#, fuzzy
 msgid "Repeats every {n} month"
 msgid_plural "Repeats every {n} months"
-msgstr[0] "Si ripete ogni {n} mesi"
+msgstr[0] "Si ripete ogni {n} mese"
 msgstr[1] "Si ripete ogni {n} mesi"
 
 msgid "Repeats yearly"
 msgstr "Si ripete ogni anno"
 
-#, fuzzy
 msgid "Repeats every {n} year"
 msgid_plural "Repeats every {n} years"
-msgstr[0] "Si ripete ogni {n} anni"
+msgstr[0] "Si ripete ogni {n} anno"
 msgstr[1] "Si ripete ogni {n} anni"
 
 msgid "Somebody answered this invitation."
@@ -7250,7 +7017,6 @@ msgstr "{name} ha rifiutato questo invito."
 msgid "Meeting"
 msgstr "Riunione"
 
-#, fuzzy
 msgid "Canceled"
 msgstr "Annullato"
 
@@ -7260,7 +7026,6 @@ msgstr "Invito aggiornato"
 msgid "Invitation"
 msgstr "Invito"
 
-#, fuzzy
 msgid "Organized by {name}"
 msgstr "Organizzato da {name}"
 
@@ -7460,9 +7225,8 @@ msgstr "Questo messaggio è in {language}."
 msgid "Unsubscribing…"
 msgstr "Disiscrizione in corso…"
 
-#, fuzzy
 msgid "Could not unsubscribe: {why}"
-msgstr "Traduzione non riuscita: {why}"
+msgstr "Iscrizione non riuscita: {why}"
 
 #. Mail sent well after the request means the list did not
 #. act on it, or that the List-Id covers more than the one
@@ -7521,22 +7285,20 @@ msgstr "Barra di stato ({n})"
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
-#, fuzzy
 msgid "The fingerprints match."
-msgstr "Il file è vuoto."
+msgstr "Le impronte corrispondono."
 
 msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
+msgstr "Le impronte non corrispondono. Non ti fidare di questa chiave."
 
 msgid "Primary key"
-msgstr ""
+msgstr "Chiave principale"
 
 msgid "Subkey"
-msgstr ""
+msgstr "Sotto-chiave"
 
-#, fuzzy
 msgid "created {date}"
-msgstr "Data: {date}"
+msgstr "creato {date}"
 
 msgid "expires {date}"
 msgstr "scade il {date}"
@@ -7544,22 +7306,20 @@ msgstr "scade il {date}"
 msgid "expired {date}"
 msgstr "scaduta il {date}"
 
-#, fuzzy
 msgid "Not valid"
-msgstr "Non installato"
+msgstr "Non valido"
 
-#, fuzzy
 msgid "secret key available"
-msgstr "Nessuna anteprima disponibile"
+msgstr "chiave privata disponibile"
 
 msgid "Fingerprint"
-msgstr ""
+msgstr "Impronta"
 
 msgid "Copy Fingerprint"
-msgstr ""
+msgstr "Copia Impronta"
 
 msgid "Version"
-msgstr ""
+msgstr "Versione"
 
 msgid "Sequoia’s key store"
 msgstr ""
@@ -7577,26 +7337,23 @@ msgid "User IDs"
 msgstr ""
 
 msgid "Keys"
-msgstr ""
+msgstr "Chiavi"
 
-#, fuzzy
 msgid "Key Details"
-msgstr "Dettagli"
+msgstr "Dettagli Chiavi"
 
 #, fuzzy
 msgid "issued by {issuer}"
 msgstr "Firmato da {signer}"
 
-#, fuzzy
 msgid "gpgsm {version} found."
-msgstr "Trovato GnuPG {version}."
+msgstr "Trovato gpgsm {version}."
 
 msgid "gpgsm was not found. Install it to sign mail with S/MIME."
 msgstr ""
 
-#, fuzzy
 msgid "No certificate of your own"
-msgstr "Pulsanti notifica"
+msgstr "Nessun certificato tuo"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
@@ -8041,10 +7798,10 @@ msgid "Drop an action here to hide it"
 msgstr "Trascina un pulsante qui per nasconderlo"
 
 msgid "Lunch on Friday?"
-msgstr ""
+msgstr "Pranzo Venerdì?"
 
 msgid "Are you free at noon? There is a new place by the station."
-msgstr ""
+msgstr "Sei libero a mezzogiorno? C'è un nuovo locale vicino alla stazione."
 
 msgid "Messages already read"
 msgstr "Messaggi già letti"
@@ -8118,9 +7875,8 @@ msgstr "Aggiungi una parola"
 msgid "Top of the sidebar"
 msgstr "Attiva/disattiva barra laterale"
 
-#, fuzzy
 msgid "Bottom of the sidebar"
-msgstr "Fine della finestra"
+msgstr "Fine della barra laterale"
 
 msgid "All Inboxes"
 msgstr "Posta in arrivo unificata"
@@ -8220,37 +7976,34 @@ msgstr "Ripristina predefiniti"
 msgid "Press a key for “{action}”. Backspace removes its key."
 msgstr ""
 
-#, fuzzy
 msgid "Set Shortcut"
-msgstr "Scorciatoie da tastiera"
+msgstr "Imposta Scorciatoia"
 
-#, fuzzy
 msgid "Remove Key"
-msgstr "Rimuovere questa chiave?"
+msgstr "Rimuoveri Tasto"
 
-#, fuzzy
 msgid "Replace"
-msgstr "Risposto"
+msgstr "Sostituisci"
 
 msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
 msgstr ""
+"Le combinazioni con Ctrl o Alt non sono modificabili. Premi un tasto da solo."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
 msgstr ""
+"{key} è già il tasto per “{action}”. Premi Invio per sostituirlo, o premi un "
+"altro tasto."
 
-#, fuzzy
 msgid "Restore the Default Shortcuts?"
-msgstr "Ripristina predefiniti"
+msgstr "Ripristina Scorciatoie Predefinite?"
 
-#, fuzzy
 msgid "Every key changed here goes back to its default."
-msgstr "Ripristina lo zoom del messaggio al valore predefinito"
+msgstr "Ogni tasto modificato qui tornerà al suo valore predefinito."
 
-#, fuzzy
 msgid "Restore"
-msgstr "Riavvia"
+msgstr "Ripristina"
 
 msgid "Filters"
 msgstr "Filtri"
@@ -8267,7 +8020,7 @@ msgstr "Generale"
 #. The sidebar keeps the user's layout and settings; the mode only
 #. folds it, to the account rail's strip or the icon rail.
 msgid "Sidebar"
-msgstr "Barra laterale"
+msgstr "Barra Laterale"
 
 msgid "Message List"
 msgstr "Elenco messaggi"
@@ -8305,16 +8058,14 @@ msgstr "Salvare la cartella smart?"
 msgid "Save the tag?"
 msgstr "Salvare l'etichetta?"
 
-#, fuzzy
 msgid "Save the Address Book?"
-msgstr "Salvare la directory?"
+msgstr "Salvare la Rubrica?"
 
-#, fuzzy
 msgid "Save the CalDAV Account?"
-msgstr "Salvare l'account?"
+msgstr "Salvare l'Account CalDAV?"
 
 msgid "Save the Account?"
-msgstr "Salvare l'account?"
+msgstr "Salvare l'Account?"
 
 msgid "See message lists"
 msgstr "Vedere gli elenchi dei messaggi"
@@ -8380,7 +8131,7 @@ msgid "Allow AI agent access"
 msgstr "Permettere l'accesso ad agenti IA"
 
 msgid "Recent activity"
-msgstr ""
+msgstr "Attività recente"
 
 msgid ""
 "Nothing is shared until you allow it. Agents cannot send mail, delete it for "
@@ -8402,15 +8153,14 @@ msgstr "Da ogni account, condiviso o no."
 msgid "Full access"
 msgstr "Accesso completo"
 
-#, fuzzy
 msgid "Every folder but Trash and Junk."
-msgstr "Tutto tranne Cestino e Posta indesiderata"
+msgstr "Tutto tranne Cestino e Posta indesiderata."
 
 msgid "Trash and Junk are hidden until you allow them."
-msgstr ""
+msgstr "Cestino e Posta indesiderata sono nascoste finché non le abiliti."
 
 msgid "Reset Permissions?"
-msgstr ""
+msgstr "Ripristina Permessi?"
 
 msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
@@ -8451,9 +8201,8 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Conversazioni espanse per impostazione predefinita"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "Mostra come elenco"
+msgstr "Visualizza risposte ad albero"
 
 msgid "In the one-line list, under the message each one answers."
 msgstr ""
@@ -8465,17 +8214,16 @@ msgid "Off shows the last message that arrived."
 msgstr "Se disattivato, è visibile l'ultimo messaggio arrivato."
 
 msgid "Move conversations up when you reply"
-msgstr ""
+msgstr "Sposta la conversazione in cima quando rispondi"
 
 msgid "Only when sorted newest first."
-msgstr ""
+msgstr "Solo quando ordinato come prima i più nuovi."
 
-#, fuzzy
 msgid "Show all senders"
-msgstr "Mostra loghi mittenti"
+msgstr "Mostra tutti i mittenti"
 
 msgid "Off shows only who wrote last."
-msgstr ""
+msgstr "Spento mostra solo chi ha scritto per ultimo."
 
 msgid "Confirm conversation deletion"
 msgstr "Conferma eliminazione conversazione"
@@ -8502,13 +8250,11 @@ msgstr ""
 msgid "Attachments on each message"
 msgstr "Allegati su ogni messaggio"
 
-#, fuzzy
 msgid "Show attached messages in full"
-msgstr "Mostra il messaggio come verrà inviato"
+msgstr "Mostra il messaggio allegato come intero"
 
-#, fuzzy
 msgid "Below the message they came with."
-msgstr "Invia il messaggio che stai scrivendo"
+msgstr "Sotto il messaggio con cui sono arrivati."
 
 msgid "Attachment drawer"
 msgstr "Cassetto allegati"
@@ -8535,12 +8281,11 @@ msgstr ""
 msgid "Start in Focus Mode"
 msgstr "Avvia in Modalità focus"
 
-#, fuzzy
 msgid "Fold the sidebar"
-msgstr "Attiva/disattiva barra laterale"
+msgstr "Comprimi barra laterale"
 
 msgid "Everything else follows Settings → Sidebar."
-msgstr ""
+msgstr "Tutto il resto segue Impostazioni → Barra Laterale."
 
 msgid "Show column headings"
 msgstr "Intestazioni colonne visibili"
@@ -8636,35 +8381,30 @@ msgstr "Pulsanti notifica"
 msgid "Up to three buttons on a notification about one message."
 msgstr "Fino a tre pulsanti su una notifica relativa a un solo messaggio."
 
-#, fuzzy
 msgid "Verification Codes"
-msgstr "Notifiche"
+msgstr "Codici di Verifica"
 
-#, fuzzy
 msgid "Recognize verification codes"
-msgstr "Codice di verifica in due passaggi (se usato)"
+msgstr "Riconosce codici di verifica"
 
-#, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr ""
-"Le email su questo dispositivo non vengono inviate e non sono presenti bozze"
+"Le email sono lette su questo dispositivo. Non viene inviato nulla altrove."
 
 msgid "Always notify about codes"
-msgstr ""
+msgstr "Notifica sempre i codici"
 
-#, fuzzy
 msgid "Even with desktop notifications off."
-msgstr "Notifiche desktop"
+msgstr "Anche quando le notifiche desktop sono spente."
 
 msgid "After copying from a notification"
-msgstr ""
+msgstr "Dopo aver copiato da una notifica"
 
-#, fuzzy
 msgid "Leave as is"
-msgstr "Salva come PDF"
+msgstr "Lascia com'è"
 
 msgid "Ignore senders (addresses or domains)"
-msgstr ""
+msgstr "Ignora mittenti (indirizzi o domini)"
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatico mostra righe singole in finestre larghe."
@@ -8683,7 +8423,7 @@ msgid "Group by date"
 msgstr "Raggruppa per data"
 
 msgid "Avatars and Tags"
-msgstr ""
+msgstr "Avatar e Etichette"
 
 msgid "Show sender avatars"
 msgstr "Mostra l'avatar del mittente"
@@ -8691,11 +8431,8 @@ msgstr "Mostra l'avatar del mittente"
 msgid "Sent mail uses your account circle"
 msgstr "La posta inviata usa il cerchio dell'account"
 
-#, fuzzy
 msgid "The account’s picture or emoji, as in the sidebar."
-msgstr ""
-"I messaggi che hai inviato mostrano il Gravatar, la foto o l'emoji "
-"dell'account, come fa il suo cerchio nella barra laterale."
+msgstr "L'immagine o emoji dell'account, come nella barra laterale."
 
 msgid "Gives the subject its full width."
 msgstr "Mostra l'oggetto su una riga intera."
@@ -8706,23 +8443,20 @@ msgstr "Colora i messaggi etichettati"
 msgid "In the color of its first tag."
 msgstr "Usa il colore del primo tag."
 
-#, fuzzy
 msgid "Search and Selection"
-msgstr "Cancella selezione"
+msgstr "Ricerca e Selezione"
 
 msgid "Search field position"
 msgstr "Posizione del campo di ricerca"
 
-#, fuzzy
 msgid "Search starts in"
-msgstr "Cerca nelle impostazioni"
+msgstr "La ricerca iniza da"
 
 msgid "Selection bar position"
 msgstr "Posizione della barra di selezione"
 
-#, fuzzy
 msgid "Swipe Actions"
-msgstr "Azioni di scorrimento"
+msgstr "Azioni di Scorrimento"
 
 msgid "Swipe actions"
 msgstr "Azioni di scorrimento"
@@ -8744,13 +8478,11 @@ msgstr ""
 "Aumentare se lo scorrimento si interrompe troppo presto. Non si applica al "
 "trascinamento col mouse."
 
-#, fuzzy
 msgid "Hover Actions"
-msgstr "Azioni"
+msgstr "Azioni al passaggio del mouse"
 
-#, fuzzy
 msgid "Show actions on hover"
-msgstr "Apri la palette azioni al passaggio del mouse"
+msgstr "Mostra azioni al passaggio del mouse"
 
 msgid "Columns"
 msgstr "Colonne"
@@ -8769,7 +8501,7 @@ msgid "Off, a narrow list scrolls sideways."
 msgstr "Se disattivato, un elenco ristretto scorre lateralmente."
 
 msgid "No telemetry is collected and no analytics are sent."
-msgstr ""
+msgstr "Nessuna telemetria nè analisi è raccolta o inviata."
 
 msgid "Always load remote content"
 msgstr "Carica sempre il contenuto remoto"
@@ -8795,7 +8527,7 @@ msgid "Use Gravatar when a contact has no photo"
 msgstr "Usare Gravatar per i contatti senza foto"
 
 msgid "Sends a hash of the sender’s address to Gravatar."
-msgstr ""
+msgstr "Invia una hash del mittente a Gravatar."
 
 msgid "Show sender logos"
 msgstr "Mostra loghi mittenti"
@@ -8822,11 +8554,9 @@ msgstr ""
 msgid "Encrypt"
 msgstr "Crittografa"
 
-#, fuzzy
 msgid "Classic layout"
-msgstr "Classico"
+msgstr "Layout classico"
 
-#, fuzzy
 msgid "Show accounts"
 msgstr "Mostra account"
 
@@ -8837,20 +8567,17 @@ msgstr ""
 "Se disattivato, resta solo la sezione unificata. Si attiva con Maiusc+Ctrl+A "
 "o dal menu principale."
 
-#, fuzzy
 msgid "Show New Message button"
-msgstr "Mostra messaggio"
+msgstr "Mostra Pulsante Nuovo Messaggio"
 
-#, fuzzy
 msgid "Refresh button position"
-msgstr "Posizione dell'editor di risposta"
+msgstr "Posizione pulsante di aggiornamento"
 
-#, fuzzy
 msgid "Show folders on long press in rail"
-msgstr "Mostrare i caratteri e i colori del mittente"
+msgstr "Mostra le cartelle tenendo premuto nella barra"
 
 msgid "Disabled when sidebar is expanded"
-msgstr ""
+msgstr "Spento quando la barra di stato è aperta"
 
 msgid "Open at startup"
 msgstr "All'avvio si apre su"
@@ -8862,11 +8589,10 @@ msgid "Off starts every launch folded up."
 msgstr "Se disattivato, al riavvio i menu sono compressi."
 
 msgid "Show the sidebar when hovering its button"
-msgstr ""
+msgstr "Mostra la barra di stato se il mouse passa sul pulsante"
 
-#, fuzzy
 msgid "Unread dots instead of counts on rail"
-msgstr "Punti al posto di contatori di messaggi non letti"
+msgstr "Punti al posto di contatori per messaggi non letti"
 
 msgid "Folder order"
 msgstr "Ordine cartelle"
@@ -8883,12 +8609,11 @@ msgstr "Account comprimibili con un click"
 msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
 
-#, fuzzy
 msgid "Show message totals"
-msgstr "Mostra messaggio"
+msgstr "Mostra totale messaggi"
 
 msgid "Beside each folder's unread count."
-msgstr ""
+msgstr "A fianco del conteggio non letti di ciascuna cartella"
 
 #, fuzzy
 msgid "Show unread counts on Trash and Junk"
@@ -8898,7 +8623,7 @@ msgid "Highlight only new unread mail"
 msgstr "Evidenzia solo la nuova posta non letta"
 
 msgid "A count turns gray once you have looked at the folder."
-msgstr ""
+msgstr "Un conteggio diventa grigio dopo che hai guardato nella cartella."
 
 msgid "Unified"
 msgstr "Unificati"
@@ -8906,9 +8631,8 @@ msgstr "Unificati"
 msgid "Shown only with more than one account."
 msgstr "Visibile solo se esistono più account."
 
-#, fuzzy
 msgid "Show unified section"
-msgstr "Quelli nella sezione unificata."
+msgstr "Mostra sezione unificata"
 
 msgid "Inboxes"
 msgstr "Caselle in arrivo"
@@ -8932,13 +8656,13 @@ msgid "Footer"
 msgstr ""
 
 msgid "Every account’s attachments in one place."
-msgstr ""
+msgstr "Tutti gli allegati degli account in un posto solo."
 
 msgid "Icon rail"
 msgstr "Barra icone"
 
 msgid "Only used when Classic Layout is enabled."
-msgstr ""
+msgstr "Usato solo quando il Layout Classico è attivo."
 
 msgid "Remember icon rail state"
 msgstr "Ricorda lo stato della barra icone"
@@ -8952,10 +8676,10 @@ msgstr ""
 "a lungo per aprirli."
 
 msgid "Disabled when classic layout is enabled"
-msgstr ""
+msgstr "Disabilitato quando il layout classico è spento."
 
 msgid "Disabled when standard layout is enabled"
-msgstr ""
+msgstr "Disabilitato quando il layout standard è spento."
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -9032,14 +8756,13 @@ msgstr ""
 
 msgid "calendar calendars week working hours events alert reminders declined"
 msgstr ""
+"calendario calendari settimana ore lavorative avviso promemoria rifiutato"
 
-#, fuzzy
 msgid "address book vCard"
-msgstr "Rubrica"
+msgstr "vCard rubrica"
 
-#, fuzzy
 msgid "System language ({language})"
-msgstr "Lingua di sistema — {language}"
+msgstr "Lingua di sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Dimentica questa parola"
@@ -9176,63 +8899,52 @@ msgstr "Inserisci link"
 msgid "Insert"
 msgstr "Inserisci"
 
-#, fuzzy
 msgid "Could not read the task lists: {e}"
-msgstr "Impossibile aggiungere l'impegno: {e}"
+msgstr "Impossibile leggere l'elenco attività: {e}"
 
 #. Never narrower than All Tasks: the panel is held wide enough for it
 #. and every button beside it, and a longer name shortens instead.
-#, fuzzy
 msgid "All Tasks"
-msgstr "Tutte"
+msgstr "Tutte le Attività"
 
 #, fuzzy
 msgid "Next due {date}"
 msgstr "scade il {date}"
 
-#, fuzzy
 msgid "Task completed"
-msgstr "Elenco impegni"
+msgstr "Attività completata"
 
-#, fuzzy
 msgid "Task moved"
-msgstr "Elenco impegni"
+msgstr "Attività spostata"
 
-#, fuzzy
 msgid "Task deleted"
-msgstr "Elenco impegni"
+msgstr "Attività cancellata"
 
-#, fuzzy
 msgid "Task Lists"
-msgstr "Elenco impegni"
+msgstr "Elenco Attività"
 
-#, fuzzy
 msgid "Show Only This List"
-msgstr "Mostra solo questo tipo"
+msgstr "Mostra Solo Questo Elenco"
 
-#, fuzzy
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] "Calendario"
-msgstr[1] "Calendario"
+msgstr[0] "Elenchi Attività: {n} nascosta"
+msgstr[1] "Elenchi Attività: {n} nascoste"
 
-#, fuzzy
 msgid "This Week"
-msgstr "Questa cartella"
+msgstr "Questa Settimana"
 
 msgid "Completed ({n})"
-msgstr ""
+msgstr "Completate ({n})"
 
-#, fuzzy
 msgid "Add to {list}"
-msgstr "Aggiungi alias"
+msgstr "Aggiungi a {list}"
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
 msgstr ""
 
-#, fuzzy
 msgid "No Task Lists"
-msgstr "Elenco impegni"
+msgstr "Nessun Elenco Attività"
 
 #, fuzzy
 msgid ""
@@ -9245,25 +8957,22 @@ msgstr ""
 msgid "Every Task List Hidden"
 msgstr ""
 
-#, fuzzy
 msgid "No Tasks"
-msgstr "Nuovo impegno"
+msgstr "Nessuna Attività"
 
-#, fuzzy
 msgid "Delete “{task}”?"
-msgstr "Eliminare \"{name}\"?"
+msgstr "Eliminare “{task}”?"
 
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Anche la sua sotto-attività sarà cancellata"
+msgstr[1] "Anche le sue {n} sotto-attività saranno cancellate"
 
-#, fuzzy
 msgid "Show or hide favorites"
-msgstr "Mostra o nascondi le cartelle"
+msgstr "Mostra o nascondi preferiti"
 
 msgid "Show or hide folders"
-msgstr "Mostra o nascondi le cartelle"
+msgstr "Mostra o nascondi cartelle"
 
 msgid "Long-press to expand or collapse"
 msgstr "Tieni premuto per espandere o comprimere"
@@ -9373,189 +9082,167 @@ msgstr "Modifica cartella smart…"
 msgid "Delete Smart Folder…"
 msgstr "Elimina cartella smart…"
 
-#, fuzzy
 msgid "Downloads"
-msgstr "Scarica"
+msgstr "Scaricati"
 
 msgid "Music"
-msgstr ""
+msgstr "Musica"
 
 msgid "Videos"
-msgstr ""
+msgstr "Video"
 
-#, fuzzy
 msgid "Projects"
-msgstr "Progetto"
+msgstr "Progetti"
 
 msgid "Envelope"
 msgstr ""
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "Testo normale"
+msgstr "Aeroplanino di carta"
 
 msgid "Paperclip"
 msgstr ""
 
-#, fuzzy
 msgid "Important"
-msgstr "Importanza"
+msgstr "Importante"
 
 msgid "Bookmark"
-msgstr ""
+msgstr "Segnalibro"
 
-#, fuzzy
 msgid "Conversation"
-msgstr "Conversazioni"
+msgstr "Conversazione"
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "Personale"
+msgstr "Persona"
 
 msgid "People"
-msgstr ""
+msgstr "Persone"
 
 msgid "Heart"
-msgstr ""
+msgstr "Cuore"
 
 msgid "Smile"
-msgstr ""
+msgstr "Sorriso"
 
 msgid "Network"
-msgstr ""
+msgstr "Rete"
 
 msgid "Globe"
-msgstr ""
+msgstr "Globo"
 
 msgid "Airplane"
-msgstr ""
+msgstr "Aereo"
 
 msgid "Travel"
-msgstr ""
+msgstr "Viaggio"
 
 msgid "Food"
-msgstr ""
+msgstr "Cibo"
 
-#, fuzzy
 msgid "Nature"
-msgstr "Firma"
+msgstr "Natura"
 
 msgid "Activities"
-msgstr ""
+msgstr "Attività"
 
 msgid "Games"
-msgstr ""
+msgstr "Giochi"
 
 msgid "Bell"
-msgstr ""
+msgstr "Campanella"
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
-msgstr "Documenti"
+msgstr "Documento"
 
 msgid "Spreadsheet"
 msgstr ""
 
-#, fuzzy
 msgid "Presentation"
-msgstr "destinazione"
+msgstr "Presentazione"
 
 msgid "Pencil"
-msgstr ""
+msgstr "Matita"
 
 msgid "Book"
-msgstr ""
+msgstr "Libro"
 
-#, fuzzy
 msgid "Certificate"
-msgstr "Notifiche"
+msgstr "Certificato"
 
 msgid "Package"
-msgstr ""
+msgstr "Pacchetto"
 
-#, fuzzy
 msgid "Printer"
-msgstr "Stampa"
+msgstr "Stampante"
 
-#, fuzzy
 msgid "Code"
-msgstr "Copia indirizzo"
+msgstr "Codice"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminale"
 
 msgid "Engineering"
-msgstr ""
+msgstr "Ingegneria"
 
 msgid "Science"
-msgstr ""
+msgstr "Scienza"
 
 msgid "Puzzle"
-msgstr ""
+msgstr "Puzzle"
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "Chiaro"
+msgstr "Lampadina"
 
-#, fuzzy
 msgid "Computer"
-msgstr "Componi"
+msgstr "Computer"
 
 msgid "Camera"
-msgstr ""
+msgstr "Fotocamera"
 
 msgid "Picture"
 msgstr "Foto"
 
-#, fuzzy
 msgid "Music note"
-msgstr "non è"
+msgstr "Nota musicale"
 
 msgid "Cloud"
-msgstr ""
+msgstr "Nuvola"
 
-#, fuzzy
 msgid "Sun"
-msgstr "Suono"
+msgstr "Sole"
 
 msgid "Moon"
-msgstr ""
+msgstr "Luna"
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "Campi"
+msgstr "Scudo"
 
 msgid "Lock"
-msgstr ""
+msgstr "Lucchetto"
 
 msgid "Key"
 msgstr "Chiave"
 
-#, fuzzy
 msgid "Verified"
-msgstr "Mittente verificato"
+msgstr "Verificato"
 
-#, fuzzy
 msgid "Check mark"
-msgstr "Controllore"
+msgstr "Controllato"
 
-#, fuzzy
 msgid "Information"
-msgstr "Invito"
+msgstr "Informazione"
 
 msgid "Warning"
-msgstr ""
+msgstr "Avviso"
 
-#, fuzzy
 msgid "Question"
-msgstr "Nessun suggerimento"
+msgstr "Domanda"
 
-#, fuzzy
 msgid "Symbols"
-msgstr "Simbolica"
+msgstr "Simboli"
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -9568,9 +9255,8 @@ msgstr "Regione (vuoto per una risorsa globale)"
 msgid "Translates a greeting to test the service."
 msgstr "Traduce un saluto per testare il servizio."
 
-#, fuzzy
 msgid "App language ({language})"
-msgstr "La lingua di Hylki ({language})"
+msgstr "Lingua app ({language})"
 
 msgid "Offer to translate"
 msgstr "Offrire la traduzione"
@@ -9594,9 +9280,8 @@ msgstr "Accedi"
 msgid "The sign-in window was closed."
 msgstr "La finestra di accesso è stata chiusa."
 
-#, fuzzy
 msgid "✓ {email} added"
-msgstr "✓ {email} — aggiunto"
+msgstr "✓ {email} aggiunto"
 
 msgid "Add another email account"
 msgstr "Aggiungi un altro account email"
@@ -9623,21 +9308,17 @@ msgstr "Inserire prima l'indirizzo email e la password."
 msgid "Checking the connection…"
 msgstr "Verifica della connessione in corso…"
 
-#, fuzzy
 msgid "✓ {email} connected and added"
-msgstr "✓ {email} — connesso e aggiunto"
+msgstr "✓ {email} connesso e aggiunto"
 
-#, fuzzy
 msgid "{email} (incoming server): {e}"
-msgstr "{email} — server di posta: {e}"
+msgstr "{email} (server posta in arrivo): {e}"
 
-#, fuzzy
 msgid "{email} (outgoing server): {e}"
-msgstr "{email} — server di posta: {e}"
+msgstr "{email} (server posta in uscita): {e}"
 
-#, fuzzy
 msgid "✓ {email} signed in and added"
-msgstr "✓ {email} — accesso effettuato e aggiunto"
+msgstr "✓ {email} accesso effettuato e aggiunto"
 
 #, fuzzy
 msgid ""
@@ -9731,13 +9412,12 @@ msgstr "Scegliere l'icona dell'app"
 msgid "You are all set"
 msgstr "Sei pronto"
 
-#, fuzzy
 msgid ""
 "To report a problem or ask for a feature,\n"
 "open an issue on <a href=\"{url}\">GitHub</a>."
 msgstr ""
-"Buon utilizzo! Se incontri un problema o hai unarichiesta di funzionalità,\n"
-"aprila su <a href=\"{url}\">Github</a>."
+"Per segnalare un problema o richiedere una funzionalità,\n"
+"apri una segnalazione su <a href=\"{url}\">Github</a>."
 
 msgid "Welcome to Hylki"
 msgstr "Benvenuto in Hylki"
@@ -9983,21 +9663,18 @@ msgstr ""
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Messaggio inviato, ma il salvataggio in Inviata non è riuscito: {e}"
 
-#, fuzzy
 msgid ""
 "This server does not store tags, so they are kept on this computer only."
 msgstr ""
-"Questo server non memorizza le etichette, quindi Hylki le conserva solo su "
-"questo computer"
+"Questo server non memorizza le etichette, quindi saranno salvate solo su "
+"questo computer."
 
-#, fuzzy
 msgid "Could not tag messages: {e}"
 msgstr "Impossibile etichettare il messaggio: {e}"
 
 msgid "Could not update message: {e}"
 msgstr "Impossibile aggiornare il messaggio: {e}"
 
-#, fuzzy
 msgid "Could not update messages: {e}"
 msgstr "Impossibile aggiornare il messaggio: {e}"
 
@@ -10021,10 +9698,9 @@ msgstr ""
 "Gmail conserva una copia di ogni messaggio in Tutti i messaggi, quindi Hylki "
 "non può rimuovere un allegato da lì"
 
-#, fuzzy
 msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
-msgstr[0] "Impossibile spostare {len} messaggi: {e}"
+msgstr[0] "Impossibile spostare {len} messaggio: {e}"
 msgstr[1] "Impossibile spostare {len} messaggi: {e}"
 
 msgid "Could not delete permanently: {e}"
@@ -10080,11 +9756,10 @@ msgstr "Messaggio inviato, ma il salvataggio negli Inviati non è riuscito: {e}"
 msgid "Could not open the folders on this computer: {e}"
 msgstr "Impossibile aprire le cartelle su questo dispositivo: {e}"
 
-#, fuzzy
 msgid "Reading {n} message…"
 msgid_plural "Reading {n} messages…"
-msgstr[0] "Indicizzazione di {n} messaggi…"
-msgstr[1] "Indicizzazione di {n} messaggi…"
+msgstr[0] "Lettura di {n} messaggio…"
+msgstr[1] "Lettura di {n} messaggi…"
 
 #. Nothing failed: the message waits for the network, which the
 #. Refresh button already shows is down (#442).
@@ -10116,13 +9791,11 @@ msgstr "\"{subject}\" verrà inviato {when}"
 msgid "Could not schedule the message."
 msgstr "Impossibile pianificare il messaggio."
 
-#, fuzzy
 msgid "The connection stopped after an internal error."
-msgstr "La connessione IMAP ha smesso di fare progressi"
+msgstr "La connessione si è interrotta per un errore interno."
 
-#, fuzzy
 msgid "POP3 accounts do not keep drafts"
-msgstr "Gli account POP3 non supportano le cartelle"
+msgstr "Gli account POP3 non supportano le bozze"
 
 msgid "A POP3 account cannot receive mail from another account"
 msgstr "Un account POP3 non può ricevere posta da un altro account"
@@ -10135,9 +9808,8 @@ msgstr ""
 
 #. What a crash leaves in the Outbox says why it is there; a failure
 #. that is reported replaces it.
-#, fuzzy
 msgid "The app closed before the message was sent."
-msgstr "Cerca icone aziendali per l'elenco messaggi"
+msgstr "L'app si è chiusa prima che il messaggio fosse inviato."
 
 msgid "The message is signed or encrypted, and removing a file would break it"
 msgstr ""
@@ -10159,13 +9831,11 @@ msgstr "nessuna connessione di rete"
 msgid "runtime error: {e}"
 msgstr "errore di runtime: {e}"
 
-#, fuzzy
 msgid "Cancelled: {subject}"
-msgstr "Accettato: {subject}"
+msgstr "Annullato: {subject}"
 
-#, fuzzy
 msgid "Invitation: {subject}"
-msgstr "Forse: {subject}"
+msgstr "Invito: {subject}"
 
 msgid "The cancellation has been sent to {n} person."
 msgid_plural "The cancellation has been sent to {n} people."
@@ -10178,13 +9848,11 @@ msgid_plural "The invitation has been sent to {n} people."
 msgstr[0] "Questo invito non indica nessun organizzatore a cui rispondere."
 msgstr[1] "Questo invito non indica nessun organizzatore a cui rispondere."
 
-#, fuzzy
 msgid "Added to {calendar}"
-msgstr "Aggiungi al calendario"
+msgstr "Aggiunto a {calendar}"
 
-#, fuzzy
 msgid "Could not add it to the calendar: {e}"
-msgstr "Impossibile aggiungere l'evento: {e}"
+msgstr "Impossibile aggiungerlo al calendario: {e}"
 
 msgid "No contacts were found in the selected files"
 msgstr "Nessun contatto trovato nei file selezionati"
@@ -10280,7 +9948,7 @@ msgid "Hide the subject of encrypted mail"
 msgstr "Nascondere l'oggetto della posta crittografata"
 
 msgid "Only the recipients see the subject. Others see “…”."
-msgstr ""
+msgstr "Solo il destinatario vede l'oggetto. Gli altri vedono “…”."
 
 msgid "Send your key with your mail"
 msgstr "Inviare la propria chiave con la posta"
@@ -10321,19 +9989,15 @@ msgstr "Archiviazione"
 msgid "Mail Account"
 msgstr "Account email"
 
-#, fuzzy
 msgid "Display name"
 msgstr "Nome visualizzato"
 
-#, fuzzy
 msgid "Incoming protocol"
 msgstr "Protocollo in entrata"
 
-#, fuzzy
 msgid "SMTP server (optional)"
 msgstr "Server SMTP (opzionale)"
 
-#, fuzzy
 msgid "SMTP port (default 587)"
 msgstr "Porta SMTP (predefinita 587)"
 
@@ -10434,9 +10098,8 @@ msgstr "Aggiungi firma"
 msgid "Import File…"
 msgstr "Importa file…"
 
-#, fuzzy
 msgid "Delete signature"
-msgstr "Inserisci firma"
+msgstr "Cancella firma"
 
 msgid "Sender name"
 msgstr "Nome mittente"
@@ -10623,9 +10286,8 @@ msgstr ""
 "L'accesso e l'interruttore per i contatti si trovano nelle Impostazioni "
 "GNOME."
 
-#, fuzzy
 msgid "Set up under Contacts"
-msgstr "Mittente nei Contatti"
+msgstr "Imposta sotto Contatti"
 
 #, fuzzy
 msgid "Its sign-in and its Calendars switch are on its page there."
@@ -10633,27 +10295,23 @@ msgstr ""
 "L'accesso e l'interruttore per i contatti si trovano nelle Impostazioni "
 "GNOME."
 
-#, fuzzy
 msgid "Back to Accounts"
-msgstr "Mostra account"
+msgstr "Torna agli Account"
 
-#, fuzzy
 msgid "Set up in Evolution"
-msgstr "Inserito in Hylki"
+msgstr "Imposta in Evolution"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr ""
 
-#, fuzzy
 msgid "Kept on this computer"
-msgstr "Cartelle su questo dispositivo"
+msgstr "Tenuto su questo dispositivo"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
-#, fuzzy
 msgid "Add Account"
-msgstr "Nuovo account"
+msgstr "Aggiungi Account"
 
 #, fuzzy
 msgid ""
@@ -10671,67 +10329,54 @@ msgstr "Ricerca di rubriche su {name} in corso…"
 msgid "No calendars were found on {name} yet."
 msgstr "Nessuna rubrica è stata ancora trovata su {name}."
 
-#, fuzzy
 msgid "Found {n} calendar on {name}"
 msgid_plural "Found {n} calendars on {name}"
-msgstr[0] "Trovata {n} rubrica in {name}"
-msgstr[1] "Trovate {n} rubriche in {name}"
+msgstr[0] "Trovato {n} calendario in {name}"
+msgstr[1] "Trovati {n} calendari in {name}"
 
-#, fuzzy
 msgid "CalDAV Server"
-msgstr "Server CardDAV"
+msgstr "Server CalDAV"
 
-#, fuzzy
 msgid "Look again for calendars"
-msgstr "Cerca rubriche di nuovo"
+msgstr "Cerca di nuovo calendari"
 
-#, fuzzy
 msgid "Add a CalDAV server"
-msgstr "Server CardDAV"
+msgstr "Aggiungi server CalDAV"
 
-#, fuzzy
 msgid "No accounts with calendars"
-msgstr "Account comprimibili con un click"
+msgstr "Nessun account con calendari"
 
-#, fuzzy
 msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr "Evolution Data Server non è disponibile"
-
-#, fuzzy
-msgid "From Your Mail Accounts"
-msgstr "Account email"
-
-#, fuzzy
-msgid "Their calendars are not added yet."
-msgstr "Il messaggio non è ancora stato caricato."
-
-#, fuzzy
-msgid "Show its calendars"
-msgstr "Calendario"
-
-#, fuzzy
-msgid "Show its calendars and task lists"
-msgstr "Calendario"
-
-#, fuzzy
-msgid "A CardDAV account in Settings → Contacts"
 msgstr ""
-"La directory richiede una password. Aggiungerla in Impostazioni → Contatti."
+"Gli account calendario richiedono Evolution Data Server, che non è "
+"installato."
 
-#, fuzzy
+msgid "From Your Mail Accounts"
+msgstr "Dal Tuo Account Email"
+
+msgid "Their calendars are not added yet."
+msgstr "I suoi calendari non sono stati ancora aggiunti."
+
+msgid "Show its calendars"
+msgstr "Mostra i suoi calendari"
+
+msgid "Show its calendars and task lists"
+msgstr "Mostra i suoi calendari e elenchi attività"
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr "Un account CardDAV in Impostazioni → Contatti"
+
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
 msgstr ""
-"Tenuto da Evolution Data Server, inserito in Evolution o GNOME Contatti"
+"Tenuto da Evolution Data Server, imposta in Evolution o GNOME Calendario"
 
-#, fuzzy
 msgid "Looking for calendars…"
-msgstr "Ricerca di rubriche…"
+msgstr "Ricerca di calendari…"
 
-#, fuzzy
 msgid "{n} calendar"
 msgid_plural "{n} calendars"
-msgstr[0] "Calendario"
-msgstr[1] "Calendario"
+msgstr[0] "{n} calendario"
+msgstr[1] "{n} calendari"
 
 msgid "Style"
 msgstr "Stile"
@@ -10745,9 +10390,8 @@ msgstr "Dimensione testo"
 msgid "Adjusts the interface and message text size."
 msgstr "Aggiusta l'interfaccia e la dimensione del testo dei messaggi."
 
-#, fuzzy
 msgid "Use your desktop environment’s icon set"
-msgstr "Usa le icone del desktop"
+msgstr "Usa le icone del tuo ambiente desktop"
 
 msgid "This window opens to"
 msgstr "Questa finestra si apre su"
@@ -10761,9 +10405,8 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Ridurre sempre il gruppo di destra in ⋯"
 
-#, fuzzy
 msgid "Composer"
-msgstr "Componi"
+msgstr "Composizione"
 
 msgid "Compose in the main window"
 msgstr "Componi nella finestra principale"
@@ -10771,9 +10414,8 @@ msgstr "Componi nella finestra principale"
 msgid "Off opens new messages in their own window."
 msgstr "Se disattivato, i messaggi sono aperti in finestre separate."
 
-#, fuzzy
 msgid "Keep compose windows above the main window"
-msgstr "Componi nella finestra principale"
+msgstr "Mantieni finestra di composizione sopra quella principale"
 
 msgid "Reply and forward in the main window"
 msgstr "Rispondi e inoltra nella finestra principale"
@@ -10784,16 +10426,14 @@ msgstr "Mostra Da, A e Oggetto nel pannello di risposta"
 msgid "Off folds them behind a button."
 msgstr "Se disattivato, sono compressi in un pulsante."
 
-#, fuzzy
 msgid "Composer appearance"
-msgstr "Aspetto del messaggio"
+msgstr "Aspetto del compositore"
 
 msgid "Default zoom"
 msgstr "Zoom predefinito"
 
-#, fuzzy
 msgid "Formatting"
-msgstr "Barra per la formattazione"
+msgstr "Formattazione"
 
 msgid "Start new messages in"
 msgstr "Nuovi messaggi in"
@@ -10834,13 +10474,11 @@ msgstr "Invio inizia un nuovo paragrafo"
 msgid "Shift+Return does the other."
 msgstr "Maiusc+Return esegue l'altra azione."
 
-#, fuzzy
 msgid "Replies and Signatures"
-msgstr "Elimina firma"
+msgstr "Risposte e Firme"
 
-#, fuzzy
 msgid "Reply in the original’s format"
-msgstr "Rispondi con i file"
+msgstr "Rispondi nel formato dell'originale"
 
 msgid "Fold quoted text"
 msgstr "Testo citato compresso"
@@ -10882,14 +10520,14 @@ msgid "How long Undo is offered after sending."
 msgstr "Il tempo disponibile per annullare l'invio."
 
 msgid "Undo after Discard"
-msgstr ""
+msgstr "Annulla dopo aver Scartato"
 
 msgid "A notice offers the message back. Ctrl+Z works either way."
 msgstr ""
+"Un avviso permette di recuperare il messaggio. Ctrl+Z funziona comunque."
 
-#, fuzzy
 msgid "Ask before sending without a subject"
-msgstr "Chiedere prima di passare al testo non formattato"
+msgstr "Chiedere prima di inviare senza oggetto"
 
 msgid "Attachment Reminder"
 msgstr "Promemoria allegato"
@@ -10904,9 +10542,8 @@ msgstr ""
 msgid "Words, separated by commas"
 msgstr "Parole, separate da virgole"
 
-#, fuzzy
 msgid "Read Receipts"
-msgstr "Ricevute di lettura"
+msgstr "Ricevute di Lettura"
 
 msgid "Request read receipts"
 msgstr "Ricevuta di lettura richiesta"
@@ -10936,7 +10573,7 @@ msgid "Added words"
 msgstr "Parole aggiunte"
 
 msgid "Applies after app restarts."
-msgstr ""
+msgstr "Valido dopo il riavvio dell'app."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
@@ -10961,9 +10598,8 @@ msgstr "Posizione della barra di ricerca"
 msgid "Space shows pictures and PDFs in Sushi"
 msgstr "Foto e PDF in anteprima in Sushi premendo Spazio."
 
-#, fuzzy
 msgid "Message Header"
-msgstr "Messaggio pronto"
+msgstr "Intestazione Messaggio"
 
 msgid "Show account in message header"
 msgstr "Account visibile nell'intestazione del messaggio"
@@ -10980,19 +10616,15 @@ msgstr "Nomina il risultato OpenPGP"
 msgid "Off shows the icons alone."
 msgstr "Se disattivato, appaiono solo le icone."
 
-#, fuzzy
 msgid "Show Light / Dark Mode switch"
-msgstr "Interruttore Modalità chiara / scura"
+msgstr "Interruttore Modalità Chiara / Scura"
 
-#, fuzzy
 msgid "Shown in the message header and the composer."
 msgstr ""
-"Mostra l'interruttore nell'intestazione del messaggio, accanto al nome "
-"dell'account."
+"Visualizzato nell'intestazione del messaggio e durante la composizione."
 
-#, fuzzy
 msgid "Fonts and Colors"
-msgstr "Torna ai miei caratteri e colori"
+msgstr "Caratteri e Colori"
 
 msgid "Message appearance"
 msgstr "Aspetto del messaggio"
@@ -11001,7 +10633,7 @@ msgid "Use my own font"
 msgstr "Carattere personalizzato"
 
 msgid "The font below replaces the sender’s."
-msgstr ""
+msgstr "Il carattere di seguito sostituisce quello del mittente."
 
 msgid "Message font"
 msgstr "Carattere messaggio"
@@ -11014,14 +10646,14 @@ msgstr "Colori personalizzati"
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr ""
+"Ignora i colori del mittente. Le immagini rimangono invariate; i link "
+"assumono il colore d'accento."
 
-#, fuzzy
 msgid "Plain Text"
-msgstr "Testo normale"
+msgstr "Testo Normale"
 
-#, fuzzy
 msgid "Always display in plain text"
-msgstr "Incolla come testo normale"
+msgstr "Mostra sempre come testo normale"
 
 msgid "Plain-text messages in monospace"
 msgstr "Testo non formattato in spaziatura singola"
@@ -11036,11 +10668,10 @@ msgid "The system’s monospace font unless another is chosen."
 msgstr ""
 "Il carattere monospace del sistema a meno che non ne venga scelto un altro."
 
-#, fuzzy
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""
-"La modalità lettore mostra un messaggio solo come testo, in un formato "
-"semplice, senza il layout, i colori e i caratteri del mittente."
+"Solo il testo del messaggio, senza la disposizione, i colori e i caratteri "
+"scelti dal mittente."
 
 msgid "Show Reader View switch in message header"
 msgstr ""
@@ -11129,7 +10760,7 @@ msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Sostituire le scorciatoie a tasto singolo con equivalenti Gmail."
 
 msgid "Give an action another single key."
-msgstr ""
+msgstr "Assegna un altro tasto singolo a un'azione."
 
 msgid "Status bar"
 msgstr "Barra di stato"
@@ -11140,12 +10771,12 @@ msgstr "Modalità console"
 msgid "Shows a console in the status bar."
 msgstr "Mostrare una console nella barra di stato."
 
-#, fuzzy
 msgid "Check for updates"
-msgstr "Controlla nuova posta"
+msgstr "Controlla aggiornamenti"
 
 msgid "Asks the server this copy was installed from, once a day."
 msgstr ""
+"Chiede al server da cui è stata installata questa copia, una volta al giorno."
 
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr ""
@@ -11162,7 +10793,7 @@ msgid "Keep downloaded mail"
 msgstr "Conserva la posta scaricata"
 
 msgid "Mail inside an account’s offline period is kept."
-msgstr ""
+msgstr "I messaggi nel periodo in cui l'account è offline vengono conservati."
 
 msgid "GNOME Files Integration"
 msgstr "Integrazione con File GNOME"
@@ -11249,15 +10880,12 @@ msgstr "Inserisci emoji"
 msgid "Email Client"
 msgstr "Client email"
 
-#, fuzzy
 msgid "A GNOME-native email client built with Rust and libadwaita."
 msgstr ""
-"Un client e-mail veloce, nativo di GNOME, costruito con Rust e libadwaita. "
-"Open source e privato per impostazione predefinita."
+"Un client email veloce, nativo di GNOME, costruito con Rust e libadwaita."
 
-#, fuzzy
 msgid "Email;Mail;IMAP;Calendar;CalDAV;"
-msgstr "Email;Posta;IMAP;"
+msgstr "Email;Posta;IMAP;Calendario;CalDAV;"
 
 msgid ""
 "Hylki is an email client for the Linux desktop made to fit in with GNOME. It "
@@ -11265,6 +10893,11 @@ msgid ""
 "feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 "
 "accounts as well as iCloud, Gmail and Proton Bridge."
 msgstr ""
+"Hylki è un client email per il desktop Linux progettato per integrarsi "
+"perfettamente con GNOME. Non invia dati di telemetria né di analisi. È un "
+"software libero, progettato per essere al tempo stesso ricco di funzionalità "
+"ed esteticamente accattivante. Funziona con account IMAP, POP3, JMAP e "
+"Microsoft 365, oltre che con iCloud, Gmail e Proton Bridge."
 
 msgid "Accounts and mail:"
 msgstr "Account e posta:"
@@ -11313,13 +10946,12 @@ msgstr ""
 "Bozze, piegatura delle citazioni, risposte suddivise e inoltro che mantiene "
 "gli allegati"
 
-#, fuzzy
 msgid ""
 "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a "
 "“Send with Hylki” entry in GNOME Files"
 msgstr ""
 "File grandi caricati sul tuo Nextcloud, OneDrive, Dropbox o Seafile; una "
-"voce Invia con Hylki in File GNOME"
+"voce “Invia con Hylki” in GNOME File"
 
 msgid "Reading:"
 msgstr "Lettura:"
