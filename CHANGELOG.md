@@ -63,7 +63,8 @@
 - **Fix: the message body flashed dark as the composer opened** (#831,
   reported by samuel-edlmeier). The text area faded in before its first
   frame was drawn and showed black for a moment, longer on slower machines.
-  It now fades in once the text has been drawn.
+  It now fades in once the text has been drawn. The first preview of a
+  Markdown or HTML message flashed the same way and no longer does.
 
 ## 2.2.0 — 2026-12-17
 

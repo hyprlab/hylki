@@ -22,7 +22,7 @@ use super::{
 /// The opacity a view waits at for its first frame. Not 0: GTK skips such a
 /// view, WebKit then never gets a frame out, and the fade would start on a
 /// black surface (#831). One step of 255 is drawn and cannot be seen.
-const UNSEEN: f64 = 1.0 / 255.0;
+pub(super) const UNSEEN: f64 = 1.0 / 255.0;
 
 impl RichEditor {
     /// `remote_images` is `None` when the editor may load any picture. A
@@ -295,7 +295,7 @@ fn loading_spinner(webview: &webkit6::WebView) -> gtk::Spinner {
 /// window that draws nothing. A load finishes before the first frame reaches
 /// the view, whose surface is black until then (#831). `f` may run twice.
 /// A document replaced meanwhile does not count: its successor's load does.
-fn when_drawn(webview: &webkit6::WebView, f: std::rc::Rc<impl Fn() + 'static>) {
+pub(super) fn when_drawn(webview: &webkit6::WebView, f: std::rc::Rc<impl Fn() + 'static>) {
     let drawn = f.clone();
     webview.call_async_javascript_function(
         "await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));",
