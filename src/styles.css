@@ -3030,7 +3030,7 @@ scrolledwindow.merge-dialog-scroll {
   color: @error_color;
 }
 
-/* The hover actions' line under a row's text. */
+/* A row's actions, on a line under its text. */
 .row-hover-actions {
   margin-top: 4px;
 }
@@ -3039,6 +3039,29 @@ scrolledwindow.merge-dialog-scroll {
   min-width: 28px;
   min-height: 28px;
   padding: 0;
+}
+
+/* Beside the text they slide open at the row's end. */
+.row-hover-actions.beside {
+  margin-top: 0;
+}
+
+/* Smaller on one line, and let into the pill's padding, so the line keeps
+   its height. The width is LINE_BUTTON_PX. */
+.row-hover-actions.one-line button {
+  min-width: 24px;
+  min-height: 24px;
+  margin: -3px 0;
+}
+
+/* On every row they stay quiet until the pointer is on theirs; a star that
+   is set keeps its color. */
+.row-hover-actions.pinned button:not(.star-active) {
+  opacity: 0.55;
+}
+.message-list > row:hover .row-hover-actions.pinned button,
+.message-list > row:selected .row-hover-actions.pinned button {
+  opacity: 1;
 }
 
 .message-list > row:selected .row-hover-actions button:not(.star-active) {

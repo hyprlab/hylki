@@ -92,6 +92,8 @@ pub(super) fn install_scheme_css(window: &impl IsA<gtk::Widget>) {
                background: alpha(@window_fg_color, 0.1); }}\
              .message-list:not(:focus-within):not(:backdrop) > row:selected .message-row .thread-chip image {{ \
                color: @window_fg_color; }}\
+             .message-list:not(:focus-within):not(:backdrop) > row:selected .row-hover-actions button:not(.star-active) {{ \
+               color: @window_fg_color; }}\
              .remote-alert image {{ color: {shield}; }}\
              .refresh-offline {{ color: {offline}; }}\
              .rail-edge-marker {{ background-color: {marker}; }}\

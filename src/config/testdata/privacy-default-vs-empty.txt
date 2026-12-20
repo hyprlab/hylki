@@ -1,5 +1,6 @@
 account_rail: default true, empty file false
 account_rail_default_applied: default true, empty file false
+actions_place: default "right", empty file "under"
 compose_button: default false, empty file true
 contacts_footer_default_applied: default true, empty file false
 contacts_placement: default "footer", empty file "all_inboxes"

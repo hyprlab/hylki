@@ -1259,7 +1259,6 @@ msgstr "Apertura {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Impossibile aprire {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Azioni"
 
@@ -7919,6 +7918,10 @@ msgstr "Inizio dell'elenco"
 msgid "Bottom of the list"
 msgstr "Fine dell'elenco"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Nascondi testo citato"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8486,11 +8489,16 @@ msgstr ""
 "Aumentare se lo scorrimento si interrompe troppo presto. Non si applica al "
 "trascinamento col mouse."
 
-msgid "Hover Actions"
-msgstr "Azioni al passaggio del mouse"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Includere le risposte nell'elenco messaggi"
 
-msgid "Show actions on hover"
-msgstr "Mostra azioni al passaggio del mouse"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destinazione"
 
 msgid "Columns"
 msgstr "Colonne"
@@ -11026,6 +11034,12 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Azioni al passaggio del mouse"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Mostra azioni al passaggio del mouse"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

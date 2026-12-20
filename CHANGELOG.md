@@ -51,6 +51,13 @@
   <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
   <kbd>Ctrl+W</kbd> closes the message on show and <kbd>F9</kbd> hides the
   sidebar. The window can go behind the main one. It is off by default.
+- **New: the message list's actions can stay on show, and sit beside the
+  text** (#838, requested by c-s-1). **Settings → Message List → Hover
+  Actions** is now **Actions**. With **Only on hover** off, every row shows
+  its buttons all the time. **Position** puts them under the text as before,
+  or at the left or right of the row, where they slide open beside the text
+  instead of making the row taller. A new install has them at the right; an
+  update keeps them under the text until the setting is changed.
 
 - **Changed: a new install has no New Message button in the sidebar.** The
   **+** in the message list's header starts a new message. An install from

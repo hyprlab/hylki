@@ -1272,7 +1272,6 @@ msgstr "Otevírání {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Nepodařilo se otevřít {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Akce"
 
@@ -7933,6 +7932,10 @@ msgstr "Nahoře v seznamu"
 msgid "Bottom of the list"
 msgstr "Dole v seznamu"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Skrýt citovaný text"
+
 msgid "Theme"
 msgstr "Motiv"
 
@@ -8494,11 +8497,16 @@ msgstr "Citlivost přejetí na touchpadu"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "Zvyšte ji, pokud se přejetí nedokončí. Tažení myší to neovlivní."
 
-msgid "Hover Actions"
-msgstr "Akce po najetí myší"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Zobrazovat vlastní odpovědi v seznamu zpráv"
 
-msgid "Show actions on hover"
-msgstr "Zobrazit akce při najetí myší"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "cíl"
 
 msgid "Columns"
 msgstr "Sloupce"
@@ -11022,6 +11030,12 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Akce po najetí myší"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Zobrazit akce při najetí myší"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

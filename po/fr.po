@@ -1261,7 +1261,6 @@ msgstr "Ouverture de {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Impossible d’ouvrir {file} : {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Actions"
 
@@ -7944,6 +7943,10 @@ msgstr "Haut de la liste"
 msgid "Bottom of the list"
 msgstr "Bas de la liste"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Masquer le texte cité"
+
 msgid "Theme"
 msgstr "Thème"
 
@@ -8522,11 +8525,16 @@ msgstr ""
 "Augmentez-la si les balayages s’arrêtent trop tôt. Les glissements à la "
 "souris ne sont pas affectés."
 
-msgid "Hover Actions"
-msgstr "Actions au survol"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Palette d’actions dans la liste des messages"
 
-msgid "Show actions on hover"
-msgstr "Afficher les actions au survol"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destination"
 
 msgid "Columns"
 msgstr "Colonnes"
@@ -11096,6 +11104,12 @@ msgstr "La boîte de réception unifiée en mode clair"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Hover Actions"
+#~ msgstr "Actions au survol"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Afficher les actions au survol"
+
 #, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Émoji"
@@ -11685,9 +11699,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Comptes, préférences, filtres, tags et mise en page, dans un seul "
 #~ "fichier. Les mots de passe et les clés OpenPGP ne sont pas inclus."
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Palette d’actions dans la liste des messages"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "La ligne ⋯ sous chaque message."

@@ -1285,7 +1285,6 @@ msgstr "Открыть файл сообщения…"
 msgid "Could not open {file}: {e}"
 msgstr "Не удалось открыть {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Действия"
 
@@ -8274,6 +8273,10 @@ msgstr "Начало списка"
 msgid "Bottom of the list"
 msgstr "Внизу списка"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Скрыть цитируемый текст"
+
 msgid "Theme"
 msgstr "Тема"
 
@@ -8866,12 +8869,15 @@ msgstr ""
 "затрагивается."
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Действия"
+msgid "Show actions in the message list"
+msgstr "Палитра действий в списке сообщений"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Открывать палитру действий при наведении"
+msgid "Position"
+msgstr "Условия"
 
 msgid "Columns"
 msgstr "Столбцы"
@@ -11535,6 +11541,14 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Действия"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Открывать палитру действий при наведении"
+
+#, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Эмодзи"
 
@@ -12184,9 +12198,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Всегда показывать"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Палитра действий в списке сообщений"
 
 #, fuzzy
 #~ msgid "The ⋯ row under each message."
@@ -13651,9 +13662,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Показывается в доке, списке приложений, переключателе окон и значке в "
 #~ "трее."
-
-#~ msgid "Conditions"
-#~ msgstr "Условия"
 
 #~ msgid ""
 #~ "Where matching mail is filed; or leave it in the Inbox and only tag it"

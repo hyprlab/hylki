@@ -1168,7 +1168,6 @@ msgstr ""
 msgid "Could not open {file}: {e}"
 msgstr ""
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr ""
 
@@ -7324,6 +7323,9 @@ msgstr ""
 msgid "Bottom of the list"
 msgstr ""
 
+msgid "Under the text"
+msgstr ""
+
 msgid "Theme"
 msgstr ""
 
@@ -7863,10 +7865,13 @@ msgstr ""
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr ""
 
-msgid "Hover Actions"
+msgid "Show actions in the message list"
 msgstr ""
 
-msgid "Show actions on hover"
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
 msgstr ""
 
 msgid "Columns"

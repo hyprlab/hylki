@@ -1265,7 +1265,6 @@ msgstr "Öffne {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Datei {file} konnte nicht geöffnet werden: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -7987,6 +7986,10 @@ msgstr "Oberstes Element der Liste"
 msgid "Bottom of the list"
 msgstr "Unterstes Element der Liste"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Zitierten Text nicht anzeigen"
+
 msgid "Theme"
 msgstr "Erscheinungsbild"
 
@@ -8576,12 +8579,16 @@ msgstr ""
 "Den Wert erhöhen, falls Wischgesten vorzeitig abbrechen. Mauszug-Aktionen "
 "bleiben unbeeinflusst."
 
-# Kontext prüfen
-msgid "Hover Actions"
-msgstr "Aktionen"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Aktionspalette in der Nachrichtenliste"
 
-msgid "Show actions on hover"
-msgstr "Aktionen beim Darüberfahren anzeigen"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "Ziel"
 
 msgid "Columns"
 msgstr "Spalten"
@@ -11157,6 +11164,13 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+# Kontext prüfen
+#~ msgid "Hover Actions"
+#~ msgstr "Aktionen"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Aktionen beim Darüberfahren anzeigen"
+
 #~ msgid "Plain Emoji"
 #~ msgstr "Einfarbiges Emoji"
 
@@ -11782,9 +11796,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Immer sichtbar"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Aktionspalette in der Nachrichtenliste"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "Die »⋯« Zeile unter jeder Nachricht"

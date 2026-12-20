@@ -1375,7 +1375,6 @@ msgstr "Drukuj wiadomość…"
 msgid "Could not open {file}: {e}"
 msgstr "Nie udało się przenieść katalogu: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Działania"
 
@@ -8584,6 +8583,10 @@ msgstr "Pisanie w oknie głównym"
 msgid "Bottom of the list"
 msgstr "Pisanie w oknie głównym"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Ukrywanie podglądu treści"
+
 msgid "Theme"
 msgstr "Motyw"
 
@@ -9191,12 +9194,15 @@ msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr ""
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Działania"
+msgid "Show actions in the message list"
+msgstr "Paleta działań na liście wiadomości"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Otwieranie palety działań po najechaniu kursorem"
+msgid "Position"
+msgstr "Zaktualizowane zaproszenie"
 
 msgid "Columns"
 msgstr ""
@@ -11904,6 +11910,14 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Działania"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Otwieranie palety działań po najechaniu kursorem"
+
+#, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Emoji"
 
@@ -12367,9 +12381,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Zawsze widoczna"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Paleta działań na liście wiadomości"
 
 #, fuzzy
 #~ msgid "The ⋯ row under each message."

@@ -621,7 +621,7 @@ impl AppModel {
             | PrefOutput::SetCalendarsHidden(..)
             | PrefOutput::ResetColumnWidths
             | PrefOutput::SetSwipeEnabled(..)
-            | PrefOutput::SetHoverActions(..)
+            | PrefOutput::SetRowActions(..)
             | PrefOutput::SetSwipeReversed(..)
             | PrefOutput::SetSwipeSensitivity(..)) => self.on_prefs_list_pref(pref, sender),
             pref @ (PrefOutput::SetComposeInline(..)

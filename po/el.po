@@ -1311,7 +1311,6 @@ msgstr "Άνοιγμα αρχείου μηνύματος…"
 msgid "Could not open {file}: {e}"
 msgstr "Δεν ήταν δυνατό το άνοιγμα του {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Ενέργειες"
 
@@ -8273,6 +8272,10 @@ msgstr "Στην κορυφή της λίστας"
 msgid "Bottom of the list"
 msgstr "Στο κάτω μέρος της λίστας"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Απόκρυψη παρατιθέμενου κειμένου"
+
 msgid "Theme"
 msgstr "Θέμα"
 
@@ -8870,12 +8873,15 @@ msgstr ""
 "κινήσεις με το ποντίκι δεν επηρεάζονται."
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Ενέργειες"
+msgid "Show actions in the message list"
+msgstr "Παλέτα ενεργειών στη λίστα μηνυμάτων"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Άνοιγμα της παλέτας ενεργειών κατά την αιώρηση"
+msgid "Position"
+msgstr "προορισμός"
 
 msgid "Columns"
 msgstr "Στήλες"
@@ -11578,6 +11584,14 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Ενέργειες"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Άνοιγμα της παλέτας ενεργειών κατά την αιώρηση"
+
+#, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Emoji"
 
@@ -12217,9 +12231,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Πάντα ορατή"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Παλέτα ενεργειών στη λίστα μηνυμάτων"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "Η γραμμή ⋯ κάτω από κάθε μήνυμα."

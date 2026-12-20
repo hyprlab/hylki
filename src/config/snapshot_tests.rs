@@ -149,7 +149,8 @@ fn privacy_toml() {
 /// for an old file, and what is for a new install only (the account rail,
 /// the toolbar's folded right group, single-key shortcuts, the Automatic
 /// list layout, the hover actions, the sidebar button's hover, no New Message
-/// button). The two default sets must keep exactly this difference.
+/// button, the actions at the right). The two default sets must keep exactly
+/// this difference.
 #[test]
 fn privacy_defaults_differ_only_in_the_applied_flags() {
     let fresh = toml::Table::try_from(PrivacyFile::default()).unwrap();

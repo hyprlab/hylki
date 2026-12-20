@@ -610,9 +610,9 @@ impl SimpleComponent for MessageList {
             }
             MessageListInput::SetSwipeReversed(on) => self.shared.swipe_reversed.set(on),
             MessageListInput::SetSwipeEnabled(on) => self.on_set_swipe_enabled(on),
-            MessageListInput::SetHoverActions(actions) => {
-                if self.hover_actions != actions {
-                    self.hover_actions = actions;
+            MessageListInput::SetRowActions(actions) => {
+                if self.row_actions != actions {
+                    self.row_actions = actions;
                     self.sync_look();
                 }
             }

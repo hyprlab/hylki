@@ -1182,7 +1182,6 @@ msgstr "正在打开 {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "无法打开 {file}：{e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "操作"
 
@@ -7466,6 +7465,10 @@ msgstr "列表顶部"
 msgid "Bottom of the list"
 msgstr "列表底部"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "隐藏引用文本"
+
 msgid "Theme"
 msgstr "主题"
 
@@ -8020,11 +8023,16 @@ msgstr "触控板滑动灵敏度"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "如果滑动距离不足，请调高此值。鼠标拖动不受影响。"
 
-msgid "Hover Actions"
-msgstr "悬停操作"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "在邮件列表中显示你自己的回复"
 
-msgid "Show actions on hover"
-msgstr "悬停时显示操作"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "目标位置"
 
 msgid "Columns"
 msgstr "列"
@@ -10450,6 +10458,12 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "悬停操作"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "悬停时显示操作"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

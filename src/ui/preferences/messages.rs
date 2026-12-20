@@ -82,10 +82,8 @@ pub(crate) struct PrefInit {
     pub(crate) confirm_thread_delete: bool,
     /// Message rows take a sideways swipe to archive / delete (#92).
     pub(crate) swipe_enabled: bool,
-    /// Message rows show buttons under their text on hover.
-    pub(crate) hover_actions: bool,
-    /// Those buttons, in order.
-    pub(crate) hover_action_buttons: Vec<crate::config::HoverAction>,
+    /// The buttons message rows show, where and when.
+    pub(crate) row_actions: crate::config::RowActions,
     /// The message list's swipe-gesture sides are swapped (#swipe).
     pub(crate) swipe_reversed: bool,
     /// How far a trackpad two-finger swipe has to travel to fire the action.
@@ -315,8 +313,11 @@ pub(crate) enum PrefInput {
     ChangeReaderZoom(u32),
     ToggleThreadExpansion(bool),
     ToggleSwipeEnabled(bool),
-    ToggleHoverActions(bool),
-    /// A hover action's chip dropped on the preview's strip (`shown`) or
+    ToggleRowActions(bool),
+    ToggleActionsOnHover(bool),
+    /// An index into `ActionsPlace::ALL`.
+    ChangeActionsPlace(u32),
+    /// An action's chip dropped on the preview's strip (`shown`) or
     /// in the pool, at `index`.
     HoverDrop {
         key: String,
@@ -560,8 +561,7 @@ pub(crate) enum PrefOutput {
     SetThreadTree(bool),
     SetConfirmThreadDelete(bool),
     SetSwipeEnabled(bool),
-    /// Whether rows show their hover actions, and which.
-    SetHoverActions(bool, Vec<crate::config::HoverAction>),
+    SetRowActions(crate::config::RowActions),
     SetSwipeReversed(bool),
     SetSwipeSensitivity(f64),
     SetComposeInline(bool),

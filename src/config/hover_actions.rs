@@ -1,10 +1,10 @@
-//! The buttons a message row shows under its text while the pointer is on
-//! it (Settings → Message List → Hover Actions).
+//! The buttons a message row shows: which, where on the row, and whether
+//! only under the pointer (Settings → Message List → Actions).
 
 use super::load_privacy;
 use crate::i18n::i18n_noop;
 
-/// One button of a row's hover actions.
+/// One button of a row's actions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum HoverAction {
     Star,
@@ -99,17 +99,74 @@ impl HoverAction {
     }
 }
 
+/// Where on a row its buttons sit (#838).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case", from = "String")]
+pub(crate) enum ActionsPlace {
+    /// On a line of their own under the text.
+    #[default]
+    Under,
+    Left,
+    Right,
+}
+
+impl ActionsPlace {
+    /// In the order Settings lists them.
+    pub(crate) const ALL: [ActionsPlace; 3] =
+        [ActionsPlace::Under, ActionsPlace::Left, ActionsPlace::Right];
+}
+
+/// From the saved name, so a place a later version adds does not make this
+/// one throw the settings file away.
+impl From<String> for ActionsPlace {
+    fn from(key: String) -> Self {
+        match key.as_str() {
+            "left" => ActionsPlace::Left,
+            "right" => ActionsPlace::Right,
+            _ => ActionsPlace::Under,
+        }
+    }
+}
+
+/// The message list's actions setting.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct RowActions {
+    /// Whether rows show buttons at all.
+    pub(crate) on: bool,
+    /// Which, in order, kept while they are off.
+    pub(crate) buttons: Vec<HoverAction>,
+    /// Only on the row under the pointer, not on every row.
+    pub(crate) on_hover: bool,
+    pub(crate) place: ActionsPlace,
+}
+
+impl RowActions {
+    pub(crate) fn from_prefs(p: &super::PrivacyFile) -> Self {
+        RowActions {
+            on: p.hover_actions,
+            buttons: HoverAction::from_keys(&p.hover_action_buttons),
+            on_hover: p.actions_on_hover,
+            place: p.actions_place,
+        }
+    }
+
+    /// The buttons a list's rows show: none when the setting is off, and no
+    /// read toggle in Drafts, a draft being neither read nor unread.
+    pub(crate) fn shown(&self, in_drafts: bool) -> Vec<HoverAction> {
+        self.buttons
+            .iter()
+            .copied()
+            .filter(|a| self.on && !(in_drafts && *a == HoverAction::ReadUnread))
+            .collect()
+    }
+}
+
 pub(super) fn default_hover_actions() -> Vec<String> {
     HoverAction::to_keys(&HoverAction::DEFAULT)
 }
 
-/// The buttons rows show on hover, none when the setting is off.
-pub(crate) fn load_hover_actions() -> (bool, Vec<HoverAction>) {
-    let p = load_privacy();
-    (
-        p.hover_actions,
-        HoverAction::from_keys(&p.hover_action_buttons),
-    )
+pub(crate) fn load_row_actions() -> RowActions {
+    RowActions::from_prefs(&load_privacy())
 }
 
 #[cfg(test)]
@@ -148,5 +205,41 @@ mod tests {
             HoverAction::from_keys(&p.hover_action_buttons),
             HoverAction::DEFAULT.to_vec()
         );
+    }
+
+    #[test]
+    fn an_older_file_keeps_its_buttons_on_hover_under_the_text() {
+        let p: crate::config::PrivacyFile = toml::from_str("hover_actions = true").unwrap();
+        let actions = RowActions::from_prefs(&p);
+        assert!(actions.on && actions.on_hover);
+        assert_eq!(actions.place, ActionsPlace::Under);
+    }
+
+    #[test]
+    fn a_place_is_saved_by_name_and_a_strange_one_is_the_default() {
+        for place in ActionsPlace::ALL {
+            let p = crate::config::PrivacyFile {
+                actions_place: place,
+                ..Default::default()
+            };
+            let back: crate::config::PrivacyFile =
+                toml::from_str(&toml::to_string(&p).unwrap()).unwrap();
+            assert_eq!(back.actions_place, place);
+        }
+        let p: crate::config::PrivacyFile = toml::from_str("actions_place = \"above\"").unwrap();
+        assert_eq!(p.actions_place, ActionsPlace::Under);
+    }
+
+    #[test]
+    fn drafts_have_no_read_toggle_and_off_has_no_buttons() {
+        let mut actions = RowActions {
+            on: true,
+            buttons: vec![HoverAction::ReadUnread, HoverAction::Delete],
+            ..Default::default()
+        };
+        assert_eq!(actions.shown(false).len(), 2);
+        assert_eq!(actions.shown(true), vec![HoverAction::Delete]);
+        actions.on = false;
+        assert!(actions.shown(false).is_empty());
     }
 }

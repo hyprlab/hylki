@@ -1260,7 +1260,6 @@ msgstr "Abriendo {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "No se pudo abrir {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Acciones"
 
@@ -7960,6 +7959,10 @@ msgstr "Parte superior de la lista"
 msgid "Bottom of the list"
 msgstr "Parte inferior de la lista"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Ocultar texto citado"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8533,11 +8536,16 @@ msgstr ""
 "Auméntalo si los deslizamientos se quedan cortos. No afecta a los arrastres "
 "con el ratón."
 
-msgid "Hover Actions"
-msgstr "Acciones al pasar el cursor"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Paleta de acciones en la lista de mensajes"
 
-msgid "Show actions on hover"
-msgstr "Mostrar las acciones al pasar el cursor"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destino"
 
 msgid "Columns"
 msgstr "Columnas"
@@ -11119,6 +11127,12 @@ msgstr "La bandeja de entrada unificada en modo claro"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Hover Actions"
+#~ msgstr "Acciones al pasar el cursor"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Mostrar las acciones al pasar el cursor"
+
 #, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Emoji"
@@ -11780,9 +11794,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Siempre visible"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Paleta de acciones en la lista de mensajes"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "La fila ⋯ situada debajo de cada mensaje."

@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-use super::hover_actions::default_hover_actions;
+use super::hover_actions::{default_hover_actions, ActionsPlace};
 use super::keys::KeyChanges;
 use super::look::{
     default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListLayout,
@@ -281,8 +281,7 @@ pub(crate) struct PrivacyFile {
     /// left to delete and right to archive, on reverses them.
     #[serde(default)]
     pub(crate) swipe_reversed: bool,
-    /// Whether a message row shows buttons under its text while the pointer
-    /// is on it. On for a new install; a file from before the key keeps the
+    /// Whether a message row shows action buttons. On for a new install; a file from before the key keeps the
     /// rows as they were.
     #[serde(default)]
     pub(crate) hover_actions: bool,
@@ -290,6 +289,14 @@ pub(crate) struct PrivacyFile {
     /// later version adds does not make an older one throw the file away.
     #[serde(default = "default_hover_actions")]
     pub(crate) hover_action_buttons: Vec<String>,
+    /// Whether they show only on the row under the pointer, not on every
+    /// row (#838).
+    #[serde(default = "default_on")]
+    pub(crate) actions_on_hover: bool,
+    /// Where on the row they sit (#838). At the right for a new install; a
+    /// file without the key is an older one's and keeps them under the text.
+    #[serde(default)]
+    pub(crate) actions_place: ActionsPlace,
     /// How far a trackpad's two-finger swipe has to travel before a row
     /// commits (higher = shorter swipe). Trackpads differ enough that one
     /// fixed figure suits nobody, hence the knob; mouse and touchscreen
@@ -913,6 +920,8 @@ impl Default for PrivacyFile {
             swipe_enabled: true,
             hover_actions: true,
             hover_action_buttons: default_hover_actions(),
+            actions_on_hover: true,
+            actions_place: ActionsPlace::Right,
             swipe_reversed: false,
             swipe_sensitivity: default_swipe_sensitivity(),
             compose_inline: true,

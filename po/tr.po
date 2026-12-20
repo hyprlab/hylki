@@ -1256,7 +1256,6 @@ msgstr "İleti Dosyasını Aç…"
 msgid "Could not open {file}: {e}"
 msgstr "{file} açılamadı: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "İşlemler"
 
@@ -8156,6 +8155,10 @@ msgstr "Listenin en üstü"
 msgid "Bottom of the list"
 msgstr "Listenin en altı"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Alıntılanan metni gizle"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8739,11 +8742,16 @@ msgstr "Dokunmatik yüzey kaydırma duyarlılığı"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "Kaydırmalar yarım kalıyorsa artırın. Fare sürüklemeleri etkilenmez."
 
-msgid "Hover Actions"
-msgstr "Üzerine Gelme İşlemleri"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Kendi yanıtlarınızı ileti listesinde göster"
 
-msgid "Show actions on hover"
-msgstr "Üzerine gelindiğinde işlemleri göster"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "hedef"
 
 msgid "Columns"
 msgstr "Sütunlar"
@@ -11362,6 +11370,12 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Üzerine Gelme İşlemleri"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Üzerine gelindiğinde işlemleri göster"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

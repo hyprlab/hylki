@@ -1241,7 +1241,6 @@ msgstr "Åbner {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Kunne ikke åbne {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Handlinger"
 
@@ -7865,6 +7864,10 @@ msgstr "Øverst på listen"
 msgid "Bottom of the list"
 msgstr "Nederst på listen"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Skjul citeret tekst"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8433,11 +8436,16 @@ msgstr ""
 "Forøg følsomheden, hvis strygninger ikke når langt nok. Træk med musen "
 "påvirkes ikke."
 
-msgid "Hover Actions"
-msgstr "Handlinger ved markør"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Vis dine egne svar i meddelelseslisten"
 
-msgid "Show actions on hover"
-msgstr "Vis handlinger, når markøren føres over"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destination"
 
 msgid "Columns"
 msgstr "Kolonner"
@@ -10975,6 +10983,12 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Handlinger ved markør"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Vis handlinger, når markøren føres over"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

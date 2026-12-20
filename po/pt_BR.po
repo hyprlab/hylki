@@ -1258,7 +1258,6 @@ msgstr "Abrir arquivo de mensagem…"
 msgid "Could not open {file}: {e}"
 msgstr "Não foi possível abrir {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Ações"
 
@@ -8168,6 +8167,10 @@ msgstr "Acima da lista"
 msgid "Bottom of the list"
 msgstr "Abaixo da lista"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Ocultar texto citado"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8761,11 +8764,16 @@ msgstr ""
 "Aumente se os gestos de deslizar ficarem incompletos. Os arrastos com o "
 "mouse não são afetados."
 
-msgid "Hover Actions"
-msgstr "Ações ao passar o mouse"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Mostrar suas próprias respostas na lista de mensagens"
 
-msgid "Show actions on hover"
-msgstr "Mostrar ações ao passar o mouse"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destino"
 
 msgid "Columns"
 msgstr "Colunas"
@@ -11424,6 +11432,12 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Ações ao passar o mouse"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Mostrar ações ao passar o mouse"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

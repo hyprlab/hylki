@@ -1257,7 +1257,6 @@ msgstr "Berichtenbestand openen…"
 msgid "Could not open {file}: {e}"
 msgstr "Kon {file}: {e} niet openen"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Acties"
 
@@ -8155,6 +8154,10 @@ msgstr "Bovenaan de lijst"
 msgid "Bottom of the list"
 msgstr "Onderaan de lijst"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Geciteerde tekst verbergen"
+
 msgid "Theme"
 msgstr "Thema"
 
@@ -8751,11 +8754,16 @@ msgstr ""
 "Verhoog het als de veegbewegingen kort blijven. Muisbewegingen worden niet "
 "beïnvloed."
 
-msgid "Hover Actions"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Toon je eigen antwoorden in de berichtenlijst"
+
+msgid "Only on hover"
 msgstr ""
 
-msgid "Show actions on hover"
-msgstr ""
+#, fuzzy
+msgid "Position"
+msgstr "bestemming"
 
 msgid "Columns"
 msgstr "Kolommen"

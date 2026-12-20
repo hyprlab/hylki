@@ -3176,18 +3176,31 @@ tags, Gmail labels and folder pill on a line of their own under the
 message's text, so the subject keeps the row's full width. It is off unless
 switched on; a single-line list keeps them in its Tags column.
 
-**Settings → Message List → Hover Actions** puts a line of buttons under a
-row's text while the pointer is on it: Star, Archive and Delete unless
-changed. The row grows to make room, so the buttons never cover the date or
-the text, and shuts again when the pointer leaves. **Show actions on hover**
+**Settings → Message List → Actions** puts buttons on the rows of the list:
+Star, Archive and Delete unless changed. **Show actions in the message list**
 turns them on or off: on for a new install, off after an update from a
-version without them. Below it, a sample row shows the buttons as the list will:
-drag an action from **Not shown** onto the row to add it, along the row to
-move it, or back to **Not shown** to take it off. A row shows up to eight,
-from Star, Read/Unread, Archive, Delete, Spam, Reply, Reply All and Forward.
-Star and Read/Unread show the message's state, Spam is Not Spam in Junk, and
-Drafts leave out Read/Unread. A button acts on its row's message, or on the
-whole conversation on a conversation's row, as a swipe does.
+version without them. With **Only on hover** on, the default, a row shows
+them while the pointer is on it; off, every row shows them all the time.
+
+**Position** sets where they go: **Right** for a new install, **Under the
+text** after an update from a version without it. **Under the text** gives
+them a line of their own: the row grows to make room, so they never cover the
+date or the text, and shuts again when the pointer leaves. **Left** and
+**Right** put them at that end of the row, so the list is no taller. On
+hover they slide open there and push the text aside while the pointer is on
+the row; shown all the time, they keep their room on every row and in the
+headings, and the text has less width. A card stacks them in two rows, or
+keeps them in one when it has no preview line; a single line keeps them in
+one, and puts them under the text while the list is too narrow to have them
+beside it. A row never grows as they open, so the rows under it stay still.
+
+Below that, a sample row shows the buttons where the list will: drag an
+action from **Not shown** onto the row to add it, along the row to move it,
+or back to **Not shown** to take it off. A row shows up to eight, from Star,
+Read/Unread, Archive, Delete, Spam, Reply, Reply All and Forward. Star and
+Read/Unread show the message's state, Spam is Not Spam in Junk, and Drafts
+leave out Read/Unread. A button acts on its row's message, or on the whole
+conversation on a conversation's row, as a swipe does.
 
 **Settings → Message List → Keep the search field open** shows the search
 field with the list all the time, instead of only after the search button,

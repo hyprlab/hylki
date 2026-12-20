@@ -4,6 +4,7 @@
 
 use super::super::{default_on, save_private_toml};
 use super::{privacy_path, PrivacyFile, SectionPlacement};
+use crate::config::ActionsPlace;
 use std::path::PathBuf;
 
 /// The switches that once kept Filters, Tags, Favorites and Contacts in
@@ -125,6 +126,12 @@ fn settle_at(path: Option<PathBuf>, new_install: bool) {
     let file = PrivacyFile {
         // Off for new installs since 2.3.
         compose_button: !new_install,
+        // At the right for new installs since 2.3 (#838).
+        actions_place: if new_install {
+            ActionsPlace::Right
+        } else {
+            ActionsPlace::Under
+        },
         ..PrivacyFile::default()
     };
     save_private_toml(Some(path), &file, "privacy settings", true);
@@ -146,13 +153,16 @@ mod tests {
         let path = dir.join("new/privacy.toml");
         settle_at(Some(path.clone()), true);
         assert!(!read(&path).compose_button);
+        assert_eq!(read(&path).actions_place, ActionsPlace::Right);
         // The next launch finds the accounts the first one added.
         settle_at(Some(path.clone()), false);
         assert!(!read(&path).compose_button);
+        assert_eq!(read(&path).actions_place, ActionsPlace::Right);
 
         let path = dir.join("older/privacy.toml");
         settle_at(Some(path.clone()), false);
         assert!(read(&path).compose_button);
+        assert_eq!(read(&path).actions_place, ActionsPlace::Under);
 
         // A file there is never touched, one from before the key included.
         std::fs::write(&path, "threading = false\n").unwrap();
@@ -162,6 +172,7 @@ mod tests {
             "threading = false\n"
         );
         assert!(read(&path).compose_button);
+        assert_eq!(read(&path).actions_place, ActionsPlace::Under);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }

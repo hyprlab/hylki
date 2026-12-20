@@ -1317,7 +1317,6 @@ msgstr "Obre un fitxer de missatge…"
 msgid "Could not open {file}: {e}"
 msgstr "No s'ha pogut obrir {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Accions"
 
@@ -8291,6 +8290,10 @@ msgstr "A la part superior de la llista"
 msgid "Bottom of the list"
 msgstr "A la part inferior de la llista"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Amaga el text citat"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8883,12 +8886,15 @@ msgstr ""
 "no es veuen afectats."
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Accions"
+msgid "Show actions in the message list"
+msgstr "Paleta d'accions a la llista de missatges"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Obre la paleta d'accions en passar-hi per sobre"
+msgid "Position"
+msgstr "Destinació"
 
 msgid "Columns"
 msgstr "Columnes"
@@ -11550,6 +11556,14 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Accions"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Obre la paleta d'accions en passar-hi per sobre"
+
+#, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Emoji"
 
@@ -12157,9 +12171,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Sempre visible"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Paleta d'accions a la llista de missatges"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "La fila ⋯ sota cada missatge."
