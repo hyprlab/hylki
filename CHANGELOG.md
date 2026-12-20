@@ -66,6 +66,9 @@
   It now fades in once the text has been drawn. The first preview of a
   Markdown or HTML message flashed the same way and no longer does.
 
+- **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
+  throughout, 2814 of 3105 strings translated.
+
 ## 2.2.0 — 2026-12-17
 
 Everything from 2.2.0-beta.1 to 2.2.0-beta.8. A task panel with the task
