@@ -65,6 +65,12 @@
   frame was drawn and showed black for a moment, longer on slower machines.
   It now fades in once the text has been drawn. The first preview of a
   Markdown or HTML message flashed the same way and no longer does.
+- **Fix: Add CalDAV Account… opened Settings without a close button** (#830,
+  reported by samuel-edlmeier). Chosen in the calendar before **Settings →
+  Accounts** had been shown, it showed the list of accounts instead of the
+  form, and leaving the page asked to save an account that could not be seen.
+  The form now opens, with its back and close buttons. Settings closed on
+  such a form opens on the list again, not on the form under a second header.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.

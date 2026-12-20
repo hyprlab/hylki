@@ -172,6 +172,15 @@ struct Found {
     eds: bool,
 }
 
+/// A page asked for from outside Settings.
+#[derive(Clone, Copy)]
+enum Wanted {
+    /// The add page, on a CalDAV server (#830).
+    Add,
+    /// The calendars on this computer (#800), once the list is read.
+    Local,
+}
+
 /// What Settings gets told by the accounts.
 pub(crate) struct Calls {
     /// An account's page is up (or gone), holding a form or not.
@@ -204,9 +213,8 @@ struct Inner {
     /// The UID of the account whose page is open.
     editing: RefCell<String>,
     save: RefCell<Option<SaveAction>>,
-    /// The page of the calendars on this computer is asked for: opened
-    /// once the list is read and Settings → Accounts holds it.
-    open_local: std::cell::Cell<bool>,
+    /// The page asked for from outside, until it can be opened.
+    wanted: std::cell::Cell<Option<Wanted>>,
     /// Settings → Accounts holds the list (see `rehome`): a page opened
     /// before then would be left behind on Settings → Calendars.
     homed: std::cell::Cell<bool>,
@@ -309,7 +317,7 @@ impl Accounts {
             suggestion_rows: RefCell::new(Vec::new()),
             editing: RefCell::new(String::new()),
             save: RefCell::new(None),
-            open_local: std::cell::Cell::new(false),
+            wanted: std::cell::Cell::new(None),
             homed: std::cell::Cell::new(false),
             calls,
         }));
@@ -391,6 +399,8 @@ impl Accounts {
         nav: &adw::NavigationView,
         toasts: &adw::ToastOverlay,
     ) -> [adw::PreferencesGroup; 2] {
+        // An open page cannot change navigation.
+        self.close_editor();
         let old = self.0.nav.replace(nav.clone());
         old.remove(&self.0.editor);
         nav.add(&self.0.editor);
@@ -401,7 +411,7 @@ impl Accounts {
         self.0.homed.set(true);
         let w = self.weak();
         glib::idle_add_local_once(move || with(&w, |a| {
-            a.local_page_now();
+            a.open_wanted();
         }));
         [self.0.group.clone(), self.0.suggested.clone()]
     }
@@ -427,7 +437,7 @@ impl Accounts {
                 *a.0.rows.borrow_mut() = found.rows;
                 a.rebuild();
                 a.suggest(found.suggestions);
-                a.local_page_now();
+                a.open_wanted();
             });
         });
     }
@@ -647,35 +657,43 @@ impl Accounts {
     /// Open the page of the calendars on this computer, from the
     /// calendar's Delete Calendar… on one EDS keeps (#800).
     pub(crate) fn open_local(&self) {
-        self.0.open_local.set(true);
-        if !self.local_page_now() {
+        self.0.wanted.set(Some(Wanted::Local));
+        if !self.open_wanted() {
             self.load();
         }
     }
 
-    /// Open the page asked for by [`Self::open_local`] if it can be now:
-    /// answers whether it is open.
-    fn local_page_now(&self) -> bool {
-        if !self.0.open_local.get() || !self.0.homed.get() {
-            return false;
-        }
-        let i = self
-            .0
-            .rows
-            .borrow()
-            .iter()
-            .position(|r| matches!(r, Row::Local { .. }));
-        let Some(i) = i else {
-            return false;
-        };
-        self.0.open_local.set(false);
-        self.open(i);
-        true
+    /// Open the add page on a CalDAV server, from the calendar's Add
+    /// CalDAV Account….
+    pub(crate) fn add(&self) {
+        self.0.wanted.set(Some(Wanted::Add));
+        self.open_wanted();
     }
 
-    /// The add page, on a CalDAV server.
-    pub(crate) fn add(&self) {
-        self.open_add(0, String::new());
+    /// Open the page asked for from outside if it can be now: answers
+    /// whether it is open.
+    fn open_wanted(&self) -> bool {
+        if !self.0.homed.get() {
+            return false;
+        }
+        let local = match self.0.wanted.get() {
+            None => return false,
+            Some(Wanted::Add) => None,
+            Some(Wanted::Local) => {
+                let rows = self.0.rows.borrow();
+                let at = rows.iter().position(|r| matches!(r, Row::Local { .. }));
+                if at.is_none() {
+                    return false;
+                }
+                at
+            }
+        };
+        self.0.wanted.set(None);
+        match local {
+            Some(i) => self.open(i),
+            None => self.open_add(0, String::new()),
+        }
+        true
     }
 
     /// Close the open page, keeping nothing typed in it.

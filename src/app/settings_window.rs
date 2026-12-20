@@ -508,6 +508,9 @@ impl AppModel {
         if self.prefs.is_none() {
             self.build_settings_window(sender, on_accounts);
         } else if hidden {
+            if let Some(p) = &self.prefs {
+                p.emit(PrefInput::CloseHostedPages);
+            }
             // Accounts, filters, tags and senders may have changed since: a
             // fresh panel over today's state — or the kept one, when
             // nothing did, with any editor it was left in closed. Without

@@ -803,6 +803,7 @@ impl Component for Preferences {
             PrefInput::EditorOpen(page) => self.on_editor_open(page),
             PrefInput::CloudEditorOpen(open) => self.on_cloud_editor_open(open),
             PrefInput::CalendarPageOpen { open, form } => self.on_calendar_page_open(open, form),
+            PrefInput::CloseHostedPages => self.on_close_hosted_pages(),
             PrefInput::AddCalendarAccount => {
                 self.ensure_calendar();
                 if let Some(c) = &self.calendar_accounts {

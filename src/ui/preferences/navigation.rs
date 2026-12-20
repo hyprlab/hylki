@@ -446,6 +446,11 @@ impl Preferences {
     }
 
     pub(super) fn on_editor_open(&mut self, page: Option<&'static str>) {
+        // The accounts panel's word that none of its own pages is up can
+        // come after a Contacts or Calendars account's page opened.
+        if page.is_none() && (self.contacts_open || self.calendar_open) {
+            return;
+        }
         self.editor_open = page.is_some();
         self.editor_page = page.unwrap_or("accounts");
         if let Some(header) = &self.host_header {
@@ -459,6 +464,16 @@ impl Preferences {
         self.editor_page = "calendar";
         if let Some(header) = &self.host_header {
             header.set_visible(!open);
+        }
+    }
+
+    pub(super) fn on_close_hosted_pages(&mut self) {
+        // At once, not by a message: another page may open right after.
+        if let Some(c) = &self.contacts {
+            c.state().get_mut().model.close_editor();
+        }
+        if let Some(c) = &self.calendar_accounts {
+            c.close_editor();
         }
     }
 

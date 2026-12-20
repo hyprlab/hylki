@@ -482,6 +482,9 @@ pub(crate) enum PrefInput {
     /// A page about a CalDAV account is up over Settings → Calendars (or
     /// gone); `form` when it holds changes Save keeps.
     CalendarPageOpen { open: bool, form: bool },
+    /// Close the page of a Contacts or Calendars account the window was
+    /// closed on, before it is shown again.
+    CloseHostedPages,
     /// Open Settings → Calendars' add page.
     AddCalendarAccount,
     /// Open its page of the calendars on this computer (#800).
