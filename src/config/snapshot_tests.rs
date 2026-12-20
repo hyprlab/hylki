@@ -490,6 +490,7 @@ fn keyring_keys() {
     );
     assert_eq!(oauth_key("Ada@Example.org"), "oauth:Ada@Example.org");
     assert_eq!(KEYRING_SERVICE, "co.hyprlab.Hylki");
+    assert_eq!(KEYCHAIN_KEY, "keychain-key");
 }
 
 /// state.toml's fetch modes: every combination, and its name, read back.

@@ -1,6 +1,6 @@
 //! Hylki's settings: the files under `~/.config/hylki/` (accounts, the
 //! preferences in privacy.toml, filters, tags, sidebar and window state, and
-//! smaller ones), the secrets kept in the system keyring, and where the
+//! smaller ones), the secrets kept in Hylki's keychain, and where the
 //! config, cache and data directories are.
 //!
 //! Each file has its own child module; every public item is re-exported

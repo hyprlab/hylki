@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **New: passwords kept in Hylki's own keychain.** Account passwords,
+  sign-in tokens, the cloud, directory and service passwords, and the mail
+  cache's key are kept in an encrypted keychain file of Hylki's, no longer
+  one by one in the system keyring, where the keyring app and any app
+  listing it saw each of them. The system keyring keeps only the key to
+  that file, plus the calendar and contact passwords Evolution Data Server
+  reads itself. Each password already in the keyring moves the first time
+  Hylki reads it. An app that sets out to read Hylki's passwords can still
+  read the key and then the file; only a sandbox stops that. A key the
+  keyring does not give back (KeePassXC hides its items while locked) is
+  reported as a keyring that could not be read, and tried again; the
+  keychain is never replaced while it holds passwords.
 - **New: compose windows keep their size** (#828, requested by c-s-1). A
   compose window opens at the size the last one was given, maximized if
   that one was, instead of the same size every time.
