@@ -7279,6 +7279,13 @@ msgstr "Odhlásit odběr…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Otevře stránku pro odhlášení odběru v prohlížeči"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Otevřít soubor se zprávou"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Vymazat vše"
 
@@ -10601,6 +10608,13 @@ msgstr "Jednotlivé zprávy jako karty"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Při vypnutí zpráva vyplní panel od kraje ke kraji."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Otevírat zprávy v režimu čtení."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Umístění lišty hledání"

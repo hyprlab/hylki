@@ -7496,6 +7496,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Opent de afmeldingspagina van de lijst in je browser"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Berichtenbestand openen"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Alles wissen"
 
@@ -10976,6 +10983,13 @@ msgstr "Enkele berichten als kaarten"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Uit vult het venster van rand tot rand."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Open berichten in leesweergave."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Zoek de positie van de staaf"

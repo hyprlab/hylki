@@ -740,6 +740,27 @@ flowbox.attach-flow > flowboxchild {
   color: @accent_color;
 }
 
+/* The message window's sidebar of open messages: the button that closes one
+   stays out of the way until its row is pointed at, selected or focused. */
+.message-tabs > row {
+  padding: 6px 4px 6px 10px;
+}
+.message-tab-subject {
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+.message-tab-close {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  opacity: 0;
+}
+.message-tabs > row:hover .message-tab-close,
+.message-tabs > row:selected .message-tab-close,
+.message-tab-close:focus-visible {
+  opacity: 1;
+}
+
 /* Popout-window attachment popover rows. */
 .attach-row {
   padding: 4px 6px;

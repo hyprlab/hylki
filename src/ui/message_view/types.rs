@@ -76,6 +76,11 @@ pub(crate) enum MessageViewInput {
     Mapped,
     /// The window was hidden to run in the background (#727).
     Backgrounded,
+    /// Another message of the same window took the view's place, or it is
+    /// back on screen (#835).
+    SetAside(bool),
+    /// The view has been behind another message for a while.
+    ReleaseAside(u32),
     /// The OpenPGP chip's words on or off (#300), applied to the open
     /// document at once.
     SetPgpLabels(bool),

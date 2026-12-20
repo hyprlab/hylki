@@ -7261,6 +7261,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Apre la pagina di disiscrizione della lista nel browser"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Apri file messaggio"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Cancella tutto"
 
@@ -10596,6 +10603,13 @@ msgstr "Messaggi singoli come schede"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Se disattivato, viene riempito il pannello intero."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Messaggi aperti in visualizzazione Lettura."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Posizione della barra di ricerca"

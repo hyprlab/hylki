@@ -6825,6 +6825,13 @@ msgstr "退订…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "在浏览器中打开该列表的退订页面"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "打开邮件文件"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "全部清除"
 
@@ -10060,6 +10067,13 @@ msgstr "单封邮件显示为卡片"
 
 msgid "Off fills the pane edge to edge."
 msgstr "关闭时内容会填满整个窗格。"
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "在阅读器视图中打开邮件。"
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "查找栏位置"

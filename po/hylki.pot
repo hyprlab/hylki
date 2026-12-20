@@ -6703,6 +6703,12 @@ msgstr ""
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr ""
 
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr ""
 
@@ -9822,6 +9828,12 @@ msgid "Single messages as cards"
 msgstr ""
 
 msgid "Off fills the pane edge to edge."
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
 
 msgid "Find bar position"

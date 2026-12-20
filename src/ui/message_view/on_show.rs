@@ -13,6 +13,15 @@ use webkit6::prelude::WebViewExt;
 /// none, and a spinner flashed for a moment looks like a glitch.
 const LOADING_AFTER: std::time::Duration = std::time::Duration::from_millis(300);
 
+/// How long a message stays ready behind another one of its window before
+/// its web process is ended (#835). HYLKI_SHOWCASE_ASIDE says it in seconds.
+fn aside_release_after() -> std::time::Duration {
+    let staged = std::env::var("HYLKI_SHOWCASE_ASIDE")
+        .ok()
+        .and_then(|v| v.parse().ok());
+    std::time::Duration::from_secs(staged.unwrap_or(5 * 60))
+}
+
 impl MessageView {
     // The fields of `MessageViewInput::Show`, one to one.
     #[allow(clippy::too_many_arguments)]
@@ -219,13 +228,45 @@ impl MessageView {
         if self.webview.root().is_some_and(|r| r.is_visible()) {
             return;
         }
+        self.release_web_process();
+        tracing::debug!(target: "hylki::memory", "reader's web process ended for the background");
+    }
+
+    fn release_web_process(&mut self) {
         self.webview.terminate_web_process();
         self.web_released = true;
         self.shown_fingerprint = None;
         if self.current.is_some() {
             self.painted_hidden = true;
         }
-        tracing::debug!(target: "hylki::memory", "reader's web process ended for the background");
+    }
+
+    /// Behind another message of its window (#835), or back. A message left
+    /// there for a while gives up its web process, as a hidden window's
+    /// does, and the page is built again when it is back.
+    pub(super) fn on_set_aside(&mut self, aside: bool, sender: &ComponentSender<Self>) {
+        if self.aside == aside {
+            return;
+        }
+        self.aside = aside;
+        self.aside_stay = self.aside_stay.wrapping_add(1);
+        if !aside {
+            self.on_mapped();
+            return;
+        }
+        let s = sender.input_sender().clone();
+        let stay = self.aside_stay;
+        gtk::glib::timeout_add_local_once(aside_release_after(), move || {
+            let _ = s.send(MessageViewInput::ReleaseAside(stay));
+        });
+    }
+
+    pub(super) fn on_release_aside(&mut self, stay: u32) {
+        if !self.aside || self.aside_stay != stay || self.web_released {
+            return;
+        }
+        self.release_web_process();
+        tracing::debug!(target: "hylki::memory", "web process ended for a message out of sight");
     }
 
     pub(super) fn on_rendered(&mut self) {

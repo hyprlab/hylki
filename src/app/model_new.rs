@@ -261,6 +261,8 @@ impl AppModel {
                 choice
             },
             popouts: HashMap::new(),
+            message_tabs: None,
+            message_tabs_on: prefs.message_tabs,
             sources_wanted: Vec::new(),
             current_thread: Vec::new(),
             listed_thread: Vec::new(),

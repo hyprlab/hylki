@@ -7611,6 +7611,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Открывает страницу отписки от рассылки в браузере"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Открыть файл сообщения"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Очистить всё"
 
@@ -11106,6 +11113,13 @@ msgstr "Одиночные сообщения в виде карточек"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Выкл. заполняет панель от края до края."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Откройте сообщения в режиме чтения."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Положение панели поиска"

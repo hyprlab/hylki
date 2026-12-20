@@ -257,6 +257,10 @@ impl AppModel {
                     self.popouts_emit(|| MessageWindowInput::SetAttachedShown(on));
                 }
             }
+            // Messages open already stay where they are.
+            PrefOutput::SetMessageTabs(on) => {
+                let _ = pref!(self.message_tabs_on = on);
+            }
             PrefOutput::SetPreviewerPictures(on) => {
                 if pref!(self.previewer_pictures = on) {
                     crate::desktop::previewer::set_pictures(on);

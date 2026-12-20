@@ -339,9 +339,9 @@ impl AppModel {
             .filter_map(|p| {
                 let thread =
                     on_screen(at(&p.message)?, p.members.iter().filter_map(|(k, _)| at(k)));
-                let in_front = last
-                    .as_ref()
-                    .is_some_and(|w| p.window.upcast_ref::<gtk::Window>() == w);
+                let in_front = last.as_ref().is_some_and(|w| {
+                    p.place.window().upcast_ref::<gtk::Window>() == w && p.place.is_shown()
+                });
                 Some((in_front, thread))
             })
             .collect();

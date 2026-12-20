@@ -7765,6 +7765,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Megnyitja a lista leiratkozási oldalát a böngészőben"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Új üzenet"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Összes törlése"
 
@@ -11333,6 +11340,13 @@ msgid "Single messages as cards"
 msgstr "Önálló üzenetek kártyaként"
 
 msgid "Off fills the pane edge to edge."
+msgstr ""
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Ezt az üzenetet még nem ellenőrizték."
+
+msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
 
 #, fuzzy

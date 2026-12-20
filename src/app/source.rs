@@ -85,7 +85,7 @@ impl AppModel {
     /// own: the reading pane is off, or the row asked about is not open.
     fn source_target(&self, key: (u32, u32)) -> SourceTarget {
         let popout = self.popouts.iter().find(|(_, p)| {
-            p.window.is_active() && p.members.iter().any(|(_, k)| *k == key)
+            p.place.is_in_front() && p.members.iter().any(|(_, k)| *k == key)
         });
         if let Some((p, _)) = popout {
             return SourceTarget::Popout(*p);

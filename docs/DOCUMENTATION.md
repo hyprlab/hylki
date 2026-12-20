@@ -2815,6 +2815,26 @@ gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
 
+**Settings → Reading → Open messages in one window** puts every message
+opened this way in the same window. Once it holds two, a sidebar lists them by
+sender and subject, in the order they were opened, and a click shows one.
+Opening a message that is there already goes to it.
+
+- **Ctrl+Tab** and **Ctrl+Shift+Tab**, or **Ctrl+Page Down** and
+  **Ctrl+Page Up**, go to the next message and the one before. **Alt+1** to
+  **Alt+9** go to one by its place in the list.
+- The button on a row, a middle click on it, **Ctrl+W** or **Esc** closes a
+  message, and the window goes with the last one. A right-click on a row, or a
+  finger held on it, also has **Close Others**. Closing the window closes
+  every message in it.
+- Archiving, deleting or moving a message closes it and shows the next.
+- The sidebar button or **F9** hides the sidebar. In a narrow window it slides
+  over the message instead of sitting beside it.
+
+A message left behind another for five minutes gives its memory back, and is
+drawn again where it was when you return to it. Changing the setting leaves
+the windows already open as they are.
+
 ### Message files (.eml, .msg and .mbox)
 
 A message saved whole, as a `.eml` file or Outlook's `.msg`, opens in a

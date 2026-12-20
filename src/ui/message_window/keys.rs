@@ -2,10 +2,9 @@
 //! main window, read through the same maps.
 
 use super::types::{MessageWindowInput, MessageWindowOutput};
-use super::MessageWindow;
+use super::{MessageWindow, Place};
 use crate::ui::keymap::Shortcut;
 use crate::ui::message_view::MessageViewInput;
-use adw::prelude::*;
 use relm4::prelude::*;
 use std::cell::Cell;
 use std::rc::Rc;
@@ -13,16 +12,11 @@ use std::rc::Rc;
 impl MessageWindow {
     /// A single-key shortcut (#392). The window does what concerns its own
     /// message and reader, as its toolbar does; the rest goes to the app.
-    pub(super) fn run_key(
-        &mut self,
-        action: Shortcut,
-        sender: &ComponentSender<Self>,
-        root: &adw::Window,
-    ) {
+    pub(super) fn run_key(&mut self, action: Shortcut, sender: &ComponentSender<Self>) {
         let conversation = self.thread.len() > 1;
         let input = |msg| sender.input_sender().emit(msg);
         match action {
-            Shortcut::BackToList => root.close(),
+            Shortcut::BackToList => self.place.close(),
             Shortcut::OpenMessage => self.view.emit(MessageViewInput::FocusBody),
             Shortcut::NextInThread if conversation => self.view.emit(MessageViewInput::StepCard(1)),
             Shortcut::PrevInThread if conversation => {
@@ -79,7 +73,7 @@ impl MessageWindow {
                 if matches!(action, Shortcut::Archive | Shortcut::ArchiveAndStep(_))
                     || (unread && self.gmail_keys.get())
                 {
-                    root.close();
+                    self.place.close();
                 }
             }
             // The list's keys, and Gmail's g and * sequences, have nothing
@@ -96,18 +90,23 @@ impl MessageWindow {
 /// (#392), read through the same maps, so the two cannot drift.
 pub(super) fn key_controller(
     sender: &ComponentSender<MessageWindow>,
-    window: &adw::Window,
+    place: &Place,
     single_key: Rc<Cell<bool>>,
     gmail: Rc<Cell<bool>>,
 ) -> gtk::EventControllerKey {
     let keys = gtk::EventControllerKey::new();
     let s = sender.clone();
-    let window = window.clone();
+    let place = place.clone();
     // When Gmail's g or * came: the key after it names a folder or a
     // selection in the main window, and is no action here.
     let sequence: std::rc::Rc<std::cell::Cell<Option<std::time::Instant>>> = Default::default();
     keys.connect_key_pressed(move |_, keyval, _, state| {
         use gtk::gdk::Key;
+        // In a shared window the keys are for the message on show.
+        if !place.is_shown() {
+            return gtk::glib::Propagation::Proceed;
+        }
+        let window = place.window();
         let keyval = crate::ui::keymap::without_caps_lock(keyval, state);
         let key = |action| {
             s.input_sender().emit(MessageWindowInput::Key(action));
@@ -136,13 +135,13 @@ pub(super) fn key_controller(
                 s.input_sender().emit(MessageWindowInput::LoadRemoteContent);
                 return gtk::glib::Propagation::Stop;
             }
-            if keyval == Key::z && !shift && !crate::ui::keymap::focus_is_text(&window) {
+            if keyval == Key::z && !shift && !crate::ui::keymap::focus_is_text(window) {
                 return key(Shortcut::Undo);
             }
             return gtk::glib::Propagation::Proceed;
         }
         if state.contains(gtk::gdk::ModifierType::ALT_MASK)
-            || crate::ui::keymap::focus_is_text(&window)
+            || crate::ui::keymap::focus_is_text(window)
         {
             return gtk::glib::Propagation::Proceed;
         }
@@ -162,7 +161,7 @@ pub(super) fn key_controller(
         if !single_key.get() || matches!(keyval, Key::Shift_L | Key::Shift_R) {
             return gtk::glib::Propagation::Proceed;
         }
-        if crate::ui::keymap::focus_takes_keys(&window) && crate::ui::keymap::reader_keeps(keyval) {
+        if crate::ui::keymap::focus_takes_keys(window) && crate::ui::keymap::reader_keeps(keyval) {
             return gtk::glib::Propagation::Proceed;
         }
         if gmail.get() {

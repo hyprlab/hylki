@@ -339,7 +339,7 @@ impl AppModel {
                 message,
                 attachment,
             } => {
-                let Some(window) = self.popouts.get(&key).map(|p| p.window.clone()) else {
+                let Some(window) = self.popouts.get(&key).map(|p| p.place.window().clone()) else {
                     return;
                 };
                 let Some(path) = self.resolve_folder_path(&message) else {

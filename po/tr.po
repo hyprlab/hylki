@@ -7496,6 +7496,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Listenin abonelikten çıkma sayfasını tarayıcınızda açar"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "İleti Dosyasını Aç"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Tümünü temizle"
 
@@ -10937,6 +10944,13 @@ msgstr "Tek iletiler kart olarak"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Kapalıyken bölmeyi kenardan kenara doldurur."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "İletileri Okuyucu Görünümünde aç."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Bul çubuğu konumu"

@@ -61,6 +61,8 @@ pub(crate) struct PrefInit {
     pub(crate) card_attachments: bool,
     /// Attached messages are shown beneath their carrier (#778).
     pub(crate) attached_messages: bool,
+    /// Messages opened out of the list share one window (#835).
+    pub(crate) message_tabs: bool,
     /// The attachment drawer beneath the reader is shown (#213).
     pub(crate) attachment_drawer: bool,
     /// Space sends pictures and PDFs to the file previewer too (#625).
@@ -548,6 +550,7 @@ pub(crate) enum PrefOutput {
     SetReaderZoom(u32),
     SetCardAttachments(bool),
     SetAttachedMessages(bool),
+    SetMessageTabs(bool),
     SetAttachmentDrawer(bool),
     SetPreviewerPictures(bool),
     SetThreadExpansion(bool),

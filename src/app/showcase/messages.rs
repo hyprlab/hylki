@@ -16,9 +16,30 @@ impl AppModel {
     pub(in crate::app) fn on_showcase(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
             AppMsg::ShowcasePopout => {
-                if let Some(m) = self.current.clone() {
-                    let thread = self.current_thread.clone();
-                    sender.input(AppMsg::OpenMessageWindow { message: m, thread });
+                let Some(open) = self.current.clone() else {
+                    return;
+                };
+                let many = std::env::var("HYLKI_SHOWCASE_POPOUT")
+                    .ok()
+                    .and_then(|v| v.parse::<usize>().ok())
+                    .unwrap_or(1);
+                let mut others = self
+                    .message_cache
+                    .get(&(open.account_id, open.folder_id))
+                    .map(|ms| ms.to_vec())
+                    .unwrap_or_default();
+                others.retain(|m| m.id != open.id);
+                others.sort_by_key(|m| std::cmp::Reverse(m.timestamp));
+                let thread = self.current_thread.clone();
+                sender.input(AppMsg::OpenMessageWindow {
+                    message: open,
+                    thread,
+                });
+                for message in others.into_iter().take(many.saturating_sub(1)) {
+                    sender.input(AppMsg::OpenMessageWindow {
+                        message,
+                        thread: Vec::new(),
+                    });
                 }
             }
 

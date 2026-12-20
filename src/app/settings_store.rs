@@ -56,6 +56,7 @@ impl AppModel {
             reader_zoom: self.zoom_default,
             card_attachments: self.card_attachments,
             attached_messages: self.attached_messages,
+            message_tabs: self.message_tabs_on,
             attachment_drawer: self.drawer_enabled,
             previewer_pictures: self.previewer_pictures,
             confirm_thread_delete: self.confirm_thread_delete,

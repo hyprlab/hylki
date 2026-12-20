@@ -582,6 +582,7 @@ impl AppModel {
             | PrefOutput::SetFitWideMail(..)
             | PrefOutput::SetCardAttachments(..)
             | PrefOutput::SetAttachedMessages(..)
+            | PrefOutput::SetMessageTabs(..)
             | PrefOutput::SetAttachmentDrawer(..)
             | PrefOutput::SetPreviewerPictures(..)
             | PrefOutput::SetReaderDefault(..)

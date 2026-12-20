@@ -7046,6 +7046,13 @@ msgstr "購読を解除…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "ブラウザーでリストの購読解除ページを開きます"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "メッセージファイルを開く"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "すべて消去"
 
@@ -10369,6 +10376,13 @@ msgstr "個別のメッセージをカード形式で表示する"
 
 msgid "Off fills the pane edge to edge."
 msgstr "オフにすると、閲覧ペインの幅いっぱいに表示します。"
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "メッセージをリーダービューで開きます。"
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "検索バーの位置"

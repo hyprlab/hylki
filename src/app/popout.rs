@@ -1,4 +1,5 @@
-//! Messages opened in their own window.
+//! Messages opened out of the main window, each in a window of its own or
+//! all in one that lists them (#835).
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -6,7 +7,8 @@ use relm4::prelude::*;
 use crate::config;
 use crate::models::{Attachment, FolderKind, Message};
 use crate::ui::message_window::{
-    MessageWindow, MessageWindowInit, MessageWindowInput, MessageWindowOutput,
+    MessageTabs, MessageWindow, MessageWindowInit, MessageWindowInput, MessageWindowOutput, Place,
+    TabHead,
 };
 use crate::worker::MailRequest;
 
@@ -16,9 +18,10 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::uri_queue::FILE_FOLDER;
 
-/// A message displayed in its own top-level window (double-click to pop out).
+/// A message displayed outside the main window (double-click to pop out).
 pub(super) struct PopOut {
-    pub(super) window: adw::Window,
+    /// Its own window, or its place in the shared one.
+    pub(super) place: Place,
     pub(super) controller: Controller<MessageWindow>,
     /// The popped-out message, where it lives (see [`body_key`]), for the
     /// events that arrive about it by folder and UID.
@@ -104,7 +107,6 @@ fn popout_output_msg(key: (u32, u32), out: MessageWindowOutput) -> AppMsg {
             popout: Some(key),
         },
         MessageWindowOutput::PlainText { message, entry } => AppMsg::PlainText { message, entry },
-        MessageWindowOutput::Closed => AppMsg::PopoutClosed(key),
     }
 }
 
@@ -129,7 +131,7 @@ impl AppModel {
         let key = (m.account_id, m.id);
         // Already open? Just bring it forward.
         if let Some(p) = self.popouts.get(&key) {
-            p.window.present();
+            p.place.present();
             return;
         }
         let account_id = m.account_id;
@@ -177,7 +179,14 @@ impl AppModel {
             .map(|m| (body_key(m), (m.account_id, m.id)))
             .collect();
 
-        let init = self.popout_init(display, thread, needs_body, (atts, atts_loading));
+        let place = self.popout_place(&m, sender);
+        let init = self.popout_init(
+            place.clone(),
+            display,
+            thread,
+            needs_body,
+            (atts, atts_loading),
+        );
 
         let controller = MessageWindow::builder()
             .launch(init)
@@ -185,10 +194,7 @@ impl AppModel {
                 popout_output_msg(key, out)
             });
 
-        let window = controller.widget().clone();
-        window.set_transient_for(Some(&self.window));
-        super::assistant::follow_focus(&window);
-        window.present();
+        place.present();
         controller.emit(MessageWindowInput::SetUnsubscribed(self.unsubscribed_map()));
         controller.emit(MessageWindowInput::SetReceiptMarks(self.receipt_marks()));
         controller.emit(MessageWindowInput::SetIdentities(self.identities_map()));
@@ -205,12 +211,51 @@ impl AppModel {
         self.popouts.insert(
             key,
             PopOut {
-                window,
+                place,
                 controller,
                 message: body_key(&m),
                 members,
             },
         );
+    }
+
+    /// Where a message opens: a window of its own, or the next place in the
+    /// window that lists them, as Settings says now. What is open already
+    /// stays where it is.
+    fn popout_place(&mut self, m: &Message, sender: &ComponentSender<Self>) -> Place {
+        let key = (m.account_id, m.id);
+        let s = sender.input_sender().clone();
+        let closed = move || {
+            let _ = s.send(AppMsg::PopoutClosed(key));
+        };
+        let place_window = |window: &adw::Window| {
+            window.set_transient_for(Some(&self.window));
+            super::assistant::follow_focus(window);
+        };
+        if !self.message_tabs_on {
+            let place = Place::alone(closed);
+            place_window(place.window());
+            return place;
+        }
+        let tabs = match self.message_tabs.take().filter(|t| t.is_open()) {
+            Some(tabs) => tabs,
+            None => {
+                let tabs = MessageTabs::new();
+                place_window(tabs.toplevel());
+                tabs
+            }
+        };
+        self.message_tabs = Some(tabs.clone());
+        let sender = if m.from_name.trim().is_empty() {
+            m.shown_from_addr().to_string()
+        } else {
+            m.from_name.clone()
+        };
+        let head = TabHead {
+            sender,
+            subject: m.subject.clone(),
+        };
+        Place::tab(&tabs, head, closed)
     }
 
     /// A body already fetched, so the window renders at once: on the
@@ -300,6 +345,7 @@ impl AppModel {
     /// attachments, and the reader settings as they stand.
     fn popout_init(
         &self,
+        place: Place,
         display: Message,
         thread: Vec<Message>,
         needs_body: bool,
@@ -310,6 +356,7 @@ impl AppModel {
         let folder_kind = self.folder_kind(display.account_id, display.folder_id);
         let init_from_file = display.folder_id == FILE_FOLDER;
         MessageWindowInit {
+            place,
             message: display,
             thread,
             account_name: Some(self.account_name(account_id)),
@@ -392,6 +439,9 @@ impl AppModel {
                 // Every message of an mbox file was kept (#398), and one
                 // its list still shows stays.
                 let members = self.popouts.remove(&key).map(|p| p.members);
+                if self.message_tabs.as_ref().is_some_and(|t| !t.is_open()) {
+                    self.message_tabs = None;
+                }
                 for member in members.into_iter().flatten().map(|(_, k)| k).chain([key]) {
                     if !self.listed_in_file(member) {
                         self.file_raws.remove(&member);
@@ -404,9 +454,10 @@ impl AppModel {
             }
 
             AppMsg::PopoutMoveTo { key, message, x, y } => {
-                let Some(window) = self.popouts.get(&key).map(|p| p.window.clone()) else {
+                let Some(place) = self.popouts.get(&key).map(|p| p.place.clone()) else {
                     return;
                 };
+                let window = place.window().clone();
                 // A message from a file has nowhere to move from: the
                 // button copies every message of the window (#398).
                 if message.folder_id == FILE_FOLDER {
@@ -425,7 +476,6 @@ impl AppModel {
                 }
                 let s = sender.input_sender().clone();
                 let picked = (*message).clone();
-                let closing = window.clone();
                 crate::ui::folder_picker::show_folder_picker(
                     &window,
                     x,
@@ -439,13 +489,13 @@ impl AppModel {
                             messages: vec![picked.clone()],
                         });
                         // As Archive and Delete do: the message has left.
-                        closing.close();
+                        place.close();
                     },
                 );
             }
 
             AppMsg::PopoutCopyTo { key, message, x, y } => {
-                let Some(window) = self.popouts.get(&key).map(|p| p.window.clone()) else {
+                let Some(window) = self.popouts.get(&key).map(|p| p.place.window().clone()) else {
                     return;
                 };
                 // A message from a file is in no folder: every folder of

@@ -97,7 +97,7 @@ impl AppModel {
             let parent = self
                 .popouts
                 .get(&(m.account_id, m.id))
-                .map(|p| gtk::prelude::Cast::upcast(p.window.clone()));
+                .map(|p| gtk::prelude::Cast::upcast(p.place.window().clone()));
             self.save_message_file(eml_file_name(&m.subject), raw.clone(), parent);
             return;
         }

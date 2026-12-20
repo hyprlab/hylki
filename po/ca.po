@@ -7611,6 +7611,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Obre la pàgina de baixa de la llista al navegador"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Obre un fitxer de missatge"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Neteja-ho tot"
 
@@ -11116,6 +11123,13 @@ msgstr "Missatges individuals com a targetes"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Desactivat omple el panell d'extrem a extrem."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Obre els missatges a la vista de lector."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 #, fuzzy
 msgid "Find bar position"

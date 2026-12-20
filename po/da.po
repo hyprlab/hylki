@@ -7209,6 +7209,13 @@ msgstr "Afmeld…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Åbner listens afmeldingsside i din browser"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Åbn meddelelsesfil"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Ryd alle"
 
@@ -10560,6 +10567,13 @@ msgstr "Enkelte meddelelser som kort"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Når slået fra, fyldes ruden fra kant til kant."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Åbn meddelelser i læsevisning."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Søgelinjens placering"

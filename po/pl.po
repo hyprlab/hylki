@@ -7894,6 +7894,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Otwórz w przeglądarce stronę wypisania z listy"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Nowa wiadomość"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Wyczyść wszystko"
 
@@ -11464,6 +11471,13 @@ msgid "Single messages as cards"
 msgstr "Pojedyncze wiadomości jako karty"
 
 msgid "Off fills the pane edge to edge."
+msgstr ""
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Ta wiadomość nie została sprawdzona."
+
+msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
 
 #, fuzzy

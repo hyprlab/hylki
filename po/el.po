@@ -7606,6 +7606,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Ανοίγει τη σελίδα διαγραφής από τη λίστα στο πρόγραμμα περιήγησής σας"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Εκκαθάριση όλων"
 
@@ -11137,6 +11144,13 @@ msgstr "Μεμονωμένα μηνύματα ως κάρτες"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Ανενεργό: το περιεχόμενο καταλαμβάνει όλο το πλάτος του πλαισίου."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Άνοιγμα μηνυμάτων στην Προβολή ανάγνωσης."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Θέση γραμμής αναζήτησης"

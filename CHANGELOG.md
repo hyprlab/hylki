@@ -43,6 +43,14 @@
   the message is sent. <kbd>Ctrl+Z</kbd> right after takes the link off and
   keeps the address. Right-clicking a link has **Open Link**, **Copy Link
   Address** and **Remove Link**, and <kbd>Ctrl</kbd> and a click opens it.
+- **New: open messages in one window** (#835, requested by doodoobug-dot).
+  With **Settings → Reading → Open messages in one window** on, messages
+  opened from the list share a window instead of having one each, and a
+  sidebar switches between them once there are two. <kbd>Ctrl+Tab</kbd> and
+  <kbd>Ctrl+Shift+Tab</kbd> go to the next and the one before,
+  <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
+  <kbd>Ctrl+W</kbd> closes the message on show and <kbd>F9</kbd> hides the
+  sidebar. It is off by default.
 
 - **Changed: a new install has no New Message button in the sidebar.** The
   **+** in the message list's header starts a new message. An install from

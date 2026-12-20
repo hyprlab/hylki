@@ -7324,6 +7324,13 @@ msgstr "Abmelden…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Öffnet die Abmeldeseite der Liste im Browser"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Nachrichtdatei öffnen"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Alles löschen"
 
@@ -10723,6 +10730,13 @@ msgstr "Einzelne Nachrichten als Karten"
 msgid "Off fills the pane edge to edge."
 msgstr ""
 "Bei Deaktivierung erfolgt die Darstellung randlos über die gesamte Fläche."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Nachrichten in der Leseansicht öffnen."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Position der Suchleiste"

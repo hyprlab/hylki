@@ -39,6 +39,7 @@ reader_default = "remember"
 reader_zoom = 100
 card_attachments = true
 attached_messages = true
+message_tabs = false
 attachment_drawer = true
 previewer_pictures = false
 confirm_thread_delete = true
