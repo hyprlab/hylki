@@ -95,6 +95,11 @@
   samuel-edlmeier). In a long list the rows jumped up and down for as long
   as the scrollbar was held still. The month shown beside it could also be
   one the list was not at.
+- **Fix: Reader View showed text the message hides** (#826, reported by
+  rsx-xp). Text a message sets at a zero font size, which it never shows,
+  appeared in Reader View: in one booking confirmation, stray `%%=` and
+  `=%%` between the details of the stay. Reader View now leaves it out, as
+  the message's own layout does.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.
