@@ -44,6 +44,11 @@
   keeps the address. Right-clicking a link has **Open Link**, **Copy Link
   Address** and **Remove Link**, and <kbd>Ctrl</kbd> and a click opens it.
 
+- **Changed: a new install has no New Message button in the sidebar.** The
+  **+** in the message list's header starts a new message. An install from
+  before keeps its button as it was; **Settings → Sidebar → Show New Message
+  button** switches it either way.
+
 - **Fix: All Inboxes opened with some accounts missing** (PR #833 by
   inryoku). At launch the list could open on the first account to report and
   fill in the others seconds later, moving the rows about. It now opens with

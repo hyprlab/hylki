@@ -2,8 +2,9 @@
 //! that once placed the sidebar's sections, and the defaults that changed
 //! since (see `load_privacy`).
 
-use super::super::default_on;
-use super::{PrivacyFile, SectionPlacement};
+use super::super::{default_on, save_private_toml};
+use super::{privacy_path, PrivacyFile, SectionPlacement};
+use std::path::PathBuf;
 
 /// The switches that once kept Filters, Tags, Favorites and Contacts in
 /// the unified section. That section no longer holds them: a file from
@@ -107,4 +108,60 @@ pub(in crate::config) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
         changed = true;
     }
     changed
+}
+
+/// Write privacy.toml at the start of a launch that finds none. It is
+/// otherwise written only once a setting is changed, so an install that
+/// kept every default has no file, and a default changed for new installs
+/// would change it there too.
+pub(crate) fn settle_privacy(new_install: bool) {
+    settle_at(privacy_path(), new_install);
+}
+
+fn settle_at(path: Option<PathBuf>, new_install: bool) {
+    let Some(path) = path.filter(|p| matches!(p.try_exists(), Ok(false))) else {
+        return;
+    };
+    let file = PrivacyFile {
+        // Off for new installs since 2.3.
+        compose_button: !new_install,
+        ..PrivacyFile::default()
+    };
+    save_private_toml(Some(path), &file, "privacy settings", true);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The New Message button is off for a new install alone: one from
+    /// before, with a file or without, keeps what it had.
+    #[test]
+    fn only_a_new_install_starts_without_the_new_message_button() {
+        let dir = std::env::temp_dir().join(format!("hylki-settle-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let read = |path: &PathBuf| -> PrivacyFile {
+            toml::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+        };
+        let path = dir.join("new/privacy.toml");
+        settle_at(Some(path.clone()), true);
+        assert!(!read(&path).compose_button);
+        // The next launch finds the accounts the first one added.
+        settle_at(Some(path.clone()), false);
+        assert!(!read(&path).compose_button);
+
+        let path = dir.join("older/privacy.toml");
+        settle_at(Some(path.clone()), false);
+        assert!(read(&path).compose_button);
+
+        // A file there is never touched, one from before the key included.
+        std::fs::write(&path, "threading = false\n").unwrap();
+        settle_at(Some(path.clone()), true);
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            "threading = false\n"
+        );
+        assert!(read(&path).compose_button);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 }

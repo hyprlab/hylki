@@ -172,6 +172,9 @@ fn main() {
     }
 
     let first_run = is_first_run();
+    if std::env::var("HYLKI_DEMO").is_err() {
+        config::settle_privacy(first_run);
+    }
     install_startup_handlers(&adw_app);
     let app = RelmApp::from_app(adw_app)
         .with_args(args)

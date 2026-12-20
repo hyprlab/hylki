@@ -23,6 +23,7 @@ use super::sections::{
 use super::{config_file, default_on, is_zero, save_private_toml, write_private};
 
 mod upgrade;
+pub(crate) use upgrade::settle_privacy;
 pub(super) use upgrade::{apply_new_defaults, LegacySwitches};
 
 /// A sort a view keeps for itself: `SortOrder`'s key, and whether a heading
@@ -446,7 +447,8 @@ pub(crate) struct PrivacyFile {
     #[serde(default)]
     pub(crate) trash_junk_unread: bool,
     /// The sidebar's New Message button (#750). Off, the + in the message
-    /// list header stands in for it all the time.
+    /// list header stands in for it all the time. Off for a new install
+    /// since 2.3; a file without the key is an older one's and keeps it on.
     #[serde(default = "default_on")]
     pub(crate) compose_button: bool,
     /// Refresh at the foot of the account rail, above Settings, rather than
@@ -943,7 +945,7 @@ impl Default for PrivacyFile {
             seen_counts: false,
             message_totals: false,
             trash_junk_unread: false,
-            compose_button: true,
+            compose_button: false,
             refresh_bottom: false,
             rail_hold_lists: false,
             rail_fold: RailFold::default(),
