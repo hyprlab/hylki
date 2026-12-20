@@ -103,6 +103,7 @@ impl AppModel {
         let show_accounts = prefs.show_accounts;
         let reader_override = config::load_reader_override();
         let plain_style = config::load_plain_style();
+        let row_actions = config::RowActions::from_prefs(&prefs);
         AppModel {
             workers: HashMap::new(),
             worker_generation: 0,
@@ -261,6 +262,8 @@ impl AppModel {
                 choice
             },
             popouts: HashMap::new(),
+            message_tabs: None,
+            message_tabs_on: prefs.message_tabs,
             sources_wanted: Vec::new(),
             current_thread: Vec::new(),
             listed_thread: Vec::new(),
@@ -589,8 +592,7 @@ impl AppModel {
             confirm_thread_delete: prefs.confirm_thread_delete,
             selection_from_cards: false,
             swipe_enabled: prefs.swipe_enabled,
-            hover_actions: prefs.hover_actions,
-            hover_action_buttons: config::HoverAction::from_keys(&prefs.hover_action_buttons),
+            row_actions,
             swipe_reversed: prefs.swipe_reversed,
             swipe_sensitivity: config::load_swipe_sensitivity(),
             compose_inline: prefs.compose_inline,

@@ -1218,7 +1218,6 @@ msgstr "{file} を開いています…"
 msgid "Could not open {file}: {e}"
 msgstr "{file} を開けませんでした: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "操作"
 
@@ -7046,6 +7045,13 @@ msgstr "購読を解除…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "ブラウザーでリストの購読解除ページを開きます"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "メッセージファイルを開く"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "すべて消去"
 
@@ -7690,6 +7696,10 @@ msgstr "一覧の上部"
 msgid "Bottom of the list"
 msgstr "一覧の下部"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "引用文を隠す"
+
 msgid "Theme"
 msgstr "テーマ"
 
@@ -8259,11 +8269,16 @@ msgstr ""
 "スワイプが途中で止まるときは感度を上げてください。マウスでのドラッグには影響"
 "しません。"
 
-msgid "Hover Actions"
-msgstr "ポインターを重ねたときの操作"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "メッセージ一覧に自分の返信を表示する"
 
-msgid "Show actions on hover"
-msgstr "ポインターを重ねたときに操作ボタンを表示する"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "移動先"
 
 msgid "Columns"
 msgstr "列"
@@ -8592,6 +8607,10 @@ msgstr "文法チェックに失敗しました：{error}"
 
 msgid "No suggestions"
 msgstr "候補なし"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "操作を削除"
 
 msgid "Spelling Language"
 msgstr "スペルチェックの言語"
@@ -10366,6 +10385,13 @@ msgstr "個別のメッセージをカード形式で表示する"
 msgid "Off fills the pane edge to edge."
 msgstr "オフにすると、閲覧ペインの幅いっぱいに表示します。"
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "メッセージをリーダービューで開きます。"
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "検索バーの位置"
 
@@ -10766,6 +10792,12 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "ポインターを重ねたときの操作"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "ポインターを重ねたときに操作ボタンを表示する"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

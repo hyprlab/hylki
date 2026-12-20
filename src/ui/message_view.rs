@@ -54,7 +54,7 @@ use crate::models::Message;
 pub(crate) use faces::set_face_tiers;
 pub(crate) use frame::ground_rgba;
 pub(crate) use frame::theme_grounds_for;
-pub(crate) use links::set_clean_links;
+pub(crate) use links::{is_launchable_uri, link_to_open, set_clean_links};
 pub(crate) use menu::{hit_menu_entries, strip_navigation_items};
 pub(crate) use menu::{MenuHit, PlainTextEntry};
 pub(crate) use remote::remote_urls;
@@ -309,6 +309,11 @@ pub(crate) struct MessageView {
     /// The web process was ended while the window runs in the background
     /// (#727), and nothing is loaded until the view is on screen again.
     web_released: bool,
+    /// The view is behind another message of its window (#835): nothing is
+    /// loaded until it is back on screen. The number tells one stay there
+    /// from the next.
+    aside: bool,
+    aside_stay: u32,
     /// The open scroll went to a document loaded while the view was hidden,
     /// which never painted (#332): the next document loaded on screen is owed
     /// it, unless the reader has a place to keep by then.

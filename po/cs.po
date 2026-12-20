@@ -1272,7 +1272,6 @@ msgstr "Otevírání {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Nepodařilo se otevřít {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Akce"
 
@@ -7279,6 +7278,13 @@ msgstr "Odhlásit odběr…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Otevře stránku pro odhlášení odběru v prohlížeči"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Otevřít soubor se zprávou"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Vymazat vše"
 
@@ -7926,6 +7932,10 @@ msgstr "Nahoře v seznamu"
 msgid "Bottom of the list"
 msgstr "Dole v seznamu"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Skrýt citovaný text"
+
 msgid "Theme"
 msgstr "Motiv"
 
@@ -8487,11 +8497,16 @@ msgstr "Citlivost přejetí na touchpadu"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "Zvyšte ji, pokud se přejetí nedokončí. Tažení myší to neovlivní."
 
-msgid "Hover Actions"
-msgstr "Akce po najetí myší"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Zobrazovat vlastní odpovědi v seznamu zpráv"
 
-msgid "Show actions on hover"
-msgstr "Zobrazit akce při najetí myší"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "cíl"
 
 msgid "Columns"
 msgstr "Sloupce"
@@ -8818,6 +8833,10 @@ msgstr "Kontrola gramatiky se nezdařila: {error}"
 
 msgid "No suggestions"
 msgstr "Žádné návrhy"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Odebrat akci"
 
 msgid "Spelling Language"
 msgstr "Jazyk kontroly pravopisu"
@@ -10598,6 +10617,13 @@ msgstr "Jednotlivé zprávy jako karty"
 msgid "Off fills the pane edge to edge."
 msgstr "Při vypnutí zpráva vyplní panel od kraje ke kraji."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Otevírat zprávy v režimu čtení."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Umístění lišty hledání"
 
@@ -11004,6 +11030,12 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Akce po najetí myší"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Zobrazit akce při najetí myší"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

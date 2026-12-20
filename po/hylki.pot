@@ -1168,7 +1168,6 @@ msgstr ""
 msgid "Could not open {file}: {e}"
 msgstr ""
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr ""
 
@@ -6703,6 +6702,12 @@ msgstr ""
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr ""
 
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr ""
 
@@ -7318,6 +7323,9 @@ msgstr ""
 msgid "Bottom of the list"
 msgstr ""
 
+msgid "Under the text"
+msgstr ""
+
 msgid "Theme"
 msgstr ""
 
@@ -7857,10 +7865,13 @@ msgstr ""
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr ""
 
-msgid "Hover Actions"
+msgid "Show actions in the message list"
 msgstr ""
 
-msgid "Show actions on hover"
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
 msgstr ""
 
 msgid "Columns"
@@ -8167,6 +8178,9 @@ msgid "Grammar check failed: {error}"
 msgstr ""
 
 msgid "No suggestions"
+msgstr ""
+
+msgid "Remove Link"
 msgstr ""
 
 msgid "Spelling Language"
@@ -9819,6 +9833,12 @@ msgid "Single messages as cards"
 msgstr ""
 
 msgid "Off fills the pane edge to edge."
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
 
 msgid "Find bar position"

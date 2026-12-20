@@ -66,7 +66,8 @@ pub(crate) fn extract_blocks(body: &str) -> Vec<String> {
     }
     let dom = html5ever::parse_document(RcDom::default(), Default::default()).one(body);
     let mut out = Vec::new();
-    walk(&dom.document, &mut out, false, false);
+    let sheet = walk::Sheet::of(&dom.document);
+    walk(&dom.document, &mut out, &sheet, false, false, false);
     let out = tidy(out, true);
     out.iter()
         .map(|node| {

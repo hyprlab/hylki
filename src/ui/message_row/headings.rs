@@ -1,6 +1,7 @@
 //! The single line's column headings and their resize handles, and the
 //! small labels a row draws (due dates, pills, the tag menu).
 
+use super::hover::{at_start, line_actions_room};
 use super::shared::RowLook;
 use super::{column_width, default_width, resizable, LINE_ICON_PX};
 use crate::config::ListColumn;
@@ -40,6 +41,18 @@ pub(crate) fn fill_headings(
     bar.set_spacing(8);
     // As wide as the rows under it, so the two scroll sideways together.
     bar.set_size_request(look.min_width, -1);
+    // The actions' place, when they sit beside the line.
+    let actions = line_actions_room(&look.row_actions, look.in_drafts);
+    let actions = (actions > 0).then(|| {
+        let room = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        room.set_size_request(actions - COLUMN_GAP, -1);
+        room
+    });
+    if at_start(look.row_actions.place) {
+        if let Some(room) = &actions {
+            bar.append(room);
+        }
+    }
     // The avatar's and the unread dot's places.
     if look.avatars {
         let room = gtk::Box::new(gtk::Orientation::Horizontal, 0);
@@ -52,6 +65,11 @@ pub(crate) fn fill_headings(
     let line = gtk::Box::new(gtk::Orientation::Horizontal, COLUMN_GAP);
     line.set_hexpand(true);
     bar.append(&line);
+    if !at_start(look.row_actions.place) {
+        if let Some(room) = &actions {
+            bar.append(room);
+        }
+    }
 
     let subject_at = look
         .columns

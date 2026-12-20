@@ -160,17 +160,10 @@ impl AppModel {
                 }
             }
 
-            PrefOutput::SetHoverActions(on, actions) => {
-                if self.hover_actions != on || self.hover_action_buttons != actions {
-                    self.hover_actions = on;
-                    self.hover_action_buttons = actions.clone();
-                    self.save_settings();
+            PrefOutput::SetRowActions(actions) => {
+                if pref!(self.row_actions = actions.clone()) {
                     self.message_list
-                        .emit(MessageListInput::SetHoverActions(if on {
-                            actions
-                        } else {
-                            Vec::new()
-                        }));
+                        .emit(MessageListInput::SetRowActions(actions));
                 }
             }
 

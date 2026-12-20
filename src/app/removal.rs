@@ -471,7 +471,7 @@ impl AppModel {
     /// bulk via one `RemoveMany` + one push in `apply_bulk_move`).
     pub(super) fn discard_message_local(&mut self, m: &Message) {
         if let Some(p) = self.popouts.get(&(m.account_id, m.id)) {
-            p.window.close();
+            p.place.close();
         }
         self.discard_from_caches(m);
         self.close_gone_draft(m);
@@ -503,7 +503,7 @@ impl AppModel {
         let mut keys: HashSet<(u32, u32)> = HashSet::with_capacity(msgs.len());
         for m in msgs {
             if let Some(p) = self.popouts.get(&(m.account_id, m.id)) {
-                p.window.close();
+                p.place.close();
             }
             self.close_gone_draft(m);
             keys.insert((m.account_id, m.id));

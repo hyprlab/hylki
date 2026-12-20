@@ -296,7 +296,7 @@ pub(crate) struct MessageList {
     /// The list shows Junk: "Not Spam" stands where "Mark as Spam" would.
     in_junk: bool,
     /// The buttons rows show on hover, none when the setting is off.
-    hover_actions: Vec<crate::config::HoverAction>,
+    row_actions: crate::config::RowActions,
     /// The list shows Drafts (a folder or the unified row): drafts are
     /// neither read nor unread, so the toggles are not offered.
     in_drafts: bool,

@@ -136,9 +136,9 @@ pub(crate) struct Preferences {
     lone_account: bool,
     /// Whether swipe actions are on (the reverse switch follows it).
     swipe_enabled: bool,
-    /// Whether rows show hover actions (the editor follows it), and which.
-    hover_actions: bool,
-    hover_action_buttons: Vec<crate::config::HoverAction>,
+    /// The buttons message rows show, where and when (the rows under the
+    /// switch and the editor follow it).
+    row_actions: crate::config::RowActions,
     hover_editor: Option<HoverEditor>,
     /// Mirrors the threading switch, so the "threaded message list" row below
     /// it can grey out when conversations aren't grouped at all.
@@ -457,8 +457,7 @@ impl Component for Preferences {
             account_rail: init.account_rail,
             rail_fold: init.rail_fold,
             swipe_enabled: init.swipe_enabled,
-            hover_actions: init.hover_actions,
-            hover_action_buttons: init.hover_action_buttons.clone(),
+            row_actions: init.row_actions.clone(),
             hover_editor: None,
             threading: init.threading,
             thread_expansion: init.thread_expansion,
@@ -595,10 +594,15 @@ impl Component for Preferences {
             PrefInput::ChangeReaderDefault(idx) => self.on_change_reader_default(idx, sender),
             PrefInput::ChangeReaderZoom(idx) => self.on_change_reader_zoom(idx, sender),
             PrefInput::ToggleSwipeEnabled(on) => self.on_toggle_swipe_enabled(on, sender),
-            PrefInput::ToggleHoverActions(on) => {
-                self.hover_actions = on;
-                self.send_hover_actions(&sender);
+            PrefInput::ToggleRowActions(on) => {
+                self.row_actions.on = on;
+                self.send_row_actions(&sender);
             }
+            PrefInput::ToggleActionsOnHover(on) => {
+                self.row_actions.on_hover = on;
+                self.send_row_actions(&sender);
+            }
+            PrefInput::ChangeActionsPlace(at) => self.on_change_actions_place(at, sender),
             PrefInput::HoverDrop { key, shown, index } => {
                 self.on_hover_drop(key, shown, index, sender)
             }
@@ -803,6 +807,7 @@ impl Component for Preferences {
             PrefInput::EditorOpen(page) => self.on_editor_open(page),
             PrefInput::CloudEditorOpen(open) => self.on_cloud_editor_open(open),
             PrefInput::CalendarPageOpen { open, form } => self.on_calendar_page_open(open, form),
+            PrefInput::CloseHostedPages => self.on_close_hosted_pages(),
             PrefInput::AddCalendarAccount => {
                 self.ensure_calendar();
                 if let Some(c) = &self.calendar_accounts {

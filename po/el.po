@@ -1311,7 +1311,6 @@ msgstr "Άνοιγμα αρχείου μηνύματος…"
 msgid "Could not open {file}: {e}"
 msgstr "Δεν ήταν δυνατό το άνοιγμα του {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Ενέργειες"
 
@@ -7606,6 +7605,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Ανοίγει τη σελίδα διαγραφής από τη λίστα στο πρόγραμμα περιήγησής σας"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Εκκαθάριση όλων"
 
@@ -8266,6 +8272,10 @@ msgstr "Στην κορυφή της λίστας"
 msgid "Bottom of the list"
 msgstr "Στο κάτω μέρος της λίστας"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Απόκρυψη παρατιθέμενου κειμένου"
+
 msgid "Theme"
 msgstr "Θέμα"
 
@@ -8863,12 +8873,15 @@ msgstr ""
 "κινήσεις με το ποντίκι δεν επηρεάζονται."
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Ενέργειες"
+msgid "Show actions in the message list"
+msgstr "Παλέτα ενεργειών στη λίστα μηνυμάτων"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Άνοιγμα της παλέτας ενεργειών κατά την αιώρηση"
+msgid "Position"
+msgstr "προορισμός"
 
 msgid "Columns"
 msgstr "Στήλες"
@@ -9220,6 +9233,10 @@ msgstr "Ο έλεγχος γραμματικής απέτυχε: {error}"
 
 msgid "No suggestions"
 msgstr "Δεν υπάρχουν προτάσεις"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Αφαίρεση ενέργειας"
 
 msgid "Spelling Language"
 msgstr "Γλώσσα ορθογραφικού ελέγχου"
@@ -11134,6 +11151,13 @@ msgstr "Μεμονωμένα μηνύματα ως κάρτες"
 msgid "Off fills the pane edge to edge."
 msgstr "Ανενεργό: το περιεχόμενο καταλαμβάνει όλο το πλάτος του πλαισίου."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Άνοιγμα μηνυμάτων στην Προβολή ανάγνωσης."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Θέση γραμμής αναζήτησης"
 
@@ -11558,6 +11582,14 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Ενέργειες"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Άνοιγμα της παλέτας ενεργειών κατά την αιώρηση"
 
 #, fuzzy
 #~ msgid "Plain Emoji"
@@ -12199,9 +12231,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Πάντα ορατή"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Παλέτα ενεργειών στη λίστα μηνυμάτων"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "Η γραμμή ⋯ κάτω από κάθε μήνυμα."

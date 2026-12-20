@@ -1261,7 +1261,6 @@ msgstr "Ouverture de {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Impossible d’ouvrir {file} : {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Actions"
 
@@ -7290,6 +7289,13 @@ msgstr "Se désabonner…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Ouvre la page de désabonnement de la liste dans votre navigateur"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Ouvrir un fichier de message"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Tout effacer"
 
@@ -7937,6 +7943,10 @@ msgstr "Haut de la liste"
 msgid "Bottom of the list"
 msgstr "Bas de la liste"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Masquer le texte cité"
+
 msgid "Theme"
 msgstr "Thème"
 
@@ -8515,11 +8525,16 @@ msgstr ""
 "Augmentez-la si les balayages s’arrêtent trop tôt. Les glissements à la "
 "souris ne sont pas affectés."
 
-msgid "Hover Actions"
-msgstr "Actions au survol"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Palette d’actions dans la liste des messages"
 
-msgid "Show actions on hover"
-msgstr "Afficher les actions au survol"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destination"
 
 msgid "Columns"
 msgstr "Colonnes"
@@ -8851,6 +8866,10 @@ msgstr "Échec de la vérification grammaticale : {error}"
 
 msgid "No suggestions"
 msgstr "Aucune suggestion"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Supprimer l’action"
 
 msgid "Spelling Language"
 msgstr "Langue du correcteur orthographique"
@@ -10665,6 +10684,13 @@ msgstr "Messages isolés sous forme de cartes"
 msgid "Off fills the pane edge to edge."
 msgstr "Désactivé, le contenu remplit le volet de bord à bord."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Ouvre les messages en mode Lecture."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Position de la barre de recherche"
 
@@ -11077,6 +11103,12 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Actions au survol"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Afficher les actions au survol"
 
 #, fuzzy
 #~ msgid "Plain Emoji"
@@ -11667,9 +11699,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Comptes, préférences, filtres, tags et mise en page, dans un seul "
 #~ "fichier. Les mots de passe et les clés OpenPGP ne sont pas inclus."
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Palette d’actions dans la liste des messages"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "La ligne ⋯ sous chaque message."

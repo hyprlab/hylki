@@ -50,19 +50,34 @@ pub(super) fn watch_scrollbar(
         tick: RefCell::new(None),
         gen: Cell::new(0),
     });
-    // Watched, not handled: the bar drags as it always does.
+    // Watched, not handled: the bar drags as it always does, save for the
+    // motion GTK makes up after each layout. The list's height is partly a
+    // guess, made again as it is laid out, so the bar answered that motion
+    // by moving the list, which was laid out again, and a thumb held still
+    // shook the list for as long as it was held (#832).
     let events = gtk::EventControllerLegacy::new();
     events.set_propagation_phase(gtk::PropagationPhase::Capture);
     let input = sender.input_sender().clone();
+    let held_at = Cell::new(None::<(f64, f64)>);
     events.connect_event(move |_, event| {
         match event.event_type() {
+            gdk::EventType::MotionNotify if held_at.get().is_some() => {
+                let at = event.position();
+                if held_at.replace(at) == at {
+                    return glib::Propagation::Stop;
+                }
+            }
             gdk::EventType::ButtonPress | gdk::EventType::TouchBegin => {
+                held_at.set(event.position());
                 let _ = input.send(MessageListInput::ShowWholeList);
                 scrub.start();
             }
             gdk::EventType::ButtonRelease
             | gdk::EventType::TouchEnd
-            | gdk::EventType::TouchCancel => scrub.stop(),
+            | gdk::EventType::TouchCancel => {
+                held_at.set(None);
+                scrub.stop();
+            }
             _ => {}
         }
         glib::Propagation::Proceed
@@ -135,22 +150,32 @@ impl Scrub {
         self.label.add_css_class("shown");
     }
 
-    /// The date of the row across the middle of the view.
+    /// The date of the row across the middle of the view, or the nearest to
+    /// it where a heading is. Only rows on screen count: the view keeps many
+    /// more bound, each still placed where it was last drawn.
     fn middle_date(&self) -> Option<i64> {
         let view = self.scroller.child()?;
         let middle = view.height() as f32 / 2.0;
-        self.shared.bound_rows().into_iter().find_map(|row| {
-            let widget = row.widget()?;
-            let top = widget.compute_point(&view, &gtk::graphene::Point::new(0.0, 0.0))?;
-            let inside = top.y() <= middle && middle < top.y() + widget.height() as f32;
-            let data = row.data()?;
-            inside.then(|| {
-                data.meta
-                    .latest_at
-                    .as_ref()
-                    .map_or(data.msg.timestamp, |l| l.0)
+        let (_, row) = self
+            .shared
+            .bound_rows()
+            .into_iter()
+            .filter_map(|row| {
+                let widget = row.widget().filter(|w| w.is_mapped())?;
+                let top = widget
+                    .compute_point(&view, &gtk::graphene::Point::new(0.0, 0.0))?
+                    .y();
+                let bottom = top + widget.height() as f32;
+                Some(((top - middle).max(middle - bottom).max(0.0), row))
             })
-        })
+            .min_by(|a, b| a.0.total_cmp(&b.0))?;
+        let data = row.data()?;
+        Some(
+            data.meta
+                .latest_at
+                .as_ref()
+                .map_or(data.msg.timestamp, |l| l.0),
+        )
     }
 
     /// Level with the middle of the thumb, worked out as the bar draws it,

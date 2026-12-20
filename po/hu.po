@@ -1343,7 +1343,6 @@ msgstr "Nyomtatás…"
 msgid "Could not open {file}: {e}"
 msgstr "A mappa nem helyezhető át: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Műveletek"
 
@@ -7765,6 +7764,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Megnyitja a lista leiratkozási oldalát a böngészőben"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Új üzenet"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Összes törlése"
 
@@ -8445,6 +8451,10 @@ msgstr "Levélírás a főablakban"
 msgid "Bottom of the list"
 msgstr "Levélírás a főablakban"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Elrejtés a preview text"
+
 msgid "Theme"
 msgstr "Téma"
 
@@ -9055,12 +9065,15 @@ msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr ""
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Műveletek"
+msgid "Show actions in the message list"
+msgstr "Műveletpaletta az üzenetlistában"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Műveletpaletta megnyitása, amikor a kurzor fölé van helyezve"
+msgid "Position"
+msgstr "Beszélgetések"
 
 msgid "Columns"
 msgstr ""
@@ -9401,6 +9414,10 @@ msgstr ""
 
 msgid "No suggestions"
 msgstr ""
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Feltétel eltávolítása"
 
 #, fuzzy
 msgid "Spelling Language"
@@ -11332,6 +11349,13 @@ msgid "Off fills the pane edge to edge."
 msgstr ""
 
 #, fuzzy
+msgid "Open messages in one window"
+msgstr "Ezt az üzenetet még nem ellenőrizték."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+#, fuzzy
 msgid "Find bar position"
 msgstr "Műveletek"
 
@@ -11755,6 +11779,14 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Műveletek"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Műveletpaletta megnyitása, amikor a kurzor fölé van helyezve"
 
 #, fuzzy
 #~ msgid "Plain Emoji"
@@ -12246,9 +12278,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Mindig látható"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Műveletpaletta az üzenetlistában"
 
 #, fuzzy
 #~ msgid "The ⋯ row under each message."
@@ -13661,10 +13690,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Megjelenik a dokkban, az alkalmazásrácsban és a váltóban, valamint a "
 #~ "tálcaikonon."
-
-#, fuzzy
-#~ msgid "Conditions"
-#~ msgstr "Beszélgetések"
 
 #~ msgid ""
 #~ "Where matching mail is filed; or leave it in the Inbox and only tag it"

@@ -42,14 +42,10 @@ impl MessageWindow {
         });
     }
 
-    pub(super) fn on_set_sender_check(
-        &mut self,
-        check: Box<crate::models::SenderCheck>,
-        root: &adw::Window,
-    ) {
+    pub(super) fn on_set_sender_check(&mut self, check: Box<crate::models::SenderCheck>) {
         // Decrypted, the window is named by the subject inside (#493).
         if let Some(subject) = check.pgp.as_ref().and_then(|p| p.subject.as_deref()) {
-            root.set_title(Some(subject));
+            self.place.set_title(subject);
         }
         // Light the popout's header seal too (#88).
         self.view.emit(MessageViewInput::SenderCheckFor {
@@ -127,8 +123,8 @@ impl MessageWindow {
         id: u32,
         (index, inner): (usize, Option<usize>),
         action: ChipAction,
-        root: &adw::Window,
     ) {
+        let window = self.place.window();
         let Some((files, index)) = self
             .attachments
             .iter()
@@ -146,10 +142,10 @@ impl MessageWindow {
         };
         if action == ChipAction::Save {
             // A failed write is dropped.
-            save_attachment_as(&att.name, att.data, Some(root.upcast_ref()), |_| {});
+            save_attachment_as(&att.name, att.data, Some(window.upcast_ref()), |_| {});
         } else if let Some(time) = preview {
             // Space on a chip (#625).
-            crate::desktop::previewer::show(files, index, Some(root.upcast_ref()), time, None);
+            crate::desktop::previewer::show(files, index, Some(window.upcast_ref()), time, None);
         } else if crate::ui::attachment_drawer::previewable(&att) {
             // The lightbox pages through this message's previewable
             // files, starting at the one clicked.
@@ -162,7 +158,7 @@ impl MessageWindow {
                 .saturating_sub(1);
             self.lightbox.emit(LightboxInput::Show { items, start });
         } else {
-            crate::ui::attachment_io::open_bytes(&att.name, &att.data, Some(root.upcast_ref()));
+            crate::ui::attachment_io::open_bytes(&att.name, &att.data, Some(window.upcast_ref()));
         }
     }
 
@@ -176,17 +172,17 @@ impl MessageWindow {
         });
     }
 
-    pub(super) fn on_spam(&mut self, sender: &ComponentSender<Self>, root: &adw::Window) {
+    pub(super) fn on_spam(&mut self, sender: &ComponentSender<Self>) {
         let action = if self.in_junk {
             RowAction::NotSpam
         } else {
             RowAction::Spam
         };
         self.emit_action(action, sender);
-        root.close();
+        self.place.close();
     }
 
-    pub(super) fn on_move_to(&mut self, sender: &ComponentSender<Self>, root: &adw::Window) {
+    pub(super) fn on_move_to(&mut self, sender: &ComponentSender<Self>) {
         // Under the Move To button, or under the ⋯ that stands in
         // for it while the toolbar is folded.
         let button = self
@@ -194,7 +190,7 @@ impl MessageWindow {
             .filter(|b| b.is_mapped())
             .unwrap_or(&self.bar.overflow);
         let Some(point) = button.compute_point(
-            root,
+            self.place.window(),
             &gtk::graphene::Point::new(button.width() as f32 / 2.0, button.height() as f32),
         ) else {
             return;

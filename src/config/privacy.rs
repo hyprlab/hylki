@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-use super::hover_actions::default_hover_actions;
+use super::hover_actions::{default_hover_actions, ActionsPlace};
 use super::keys::KeyChanges;
 use super::look::{
     default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListLayout,
@@ -23,6 +23,7 @@ use super::sections::{
 use super::{config_file, default_on, is_zero, save_private_toml, write_private};
 
 mod upgrade;
+pub(crate) use upgrade::settle_privacy;
 pub(super) use upgrade::{apply_new_defaults, LegacySwitches};
 
 /// A sort a view keeps for itself: `SortOrder`'s key, and whether a heading
@@ -206,6 +207,10 @@ pub(crate) struct PrivacyFile {
     /// Messages attached to a message are shown in full beneath it (#778).
     #[serde(default = "default_on")]
     pub(crate) attached_messages: bool,
+    /// Messages opened out of the list share one window, with a sidebar that
+    /// lists them (#835); off, each has a window of its own.
+    #[serde(default)]
+    pub(crate) message_tabs: bool,
     /// The attachment drawer beneath the reader, gathering every attachment
     /// in the open conversation (#213).
     #[serde(default = "default_on")]
@@ -276,8 +281,7 @@ pub(crate) struct PrivacyFile {
     /// left to delete and right to archive, on reverses them.
     #[serde(default)]
     pub(crate) swipe_reversed: bool,
-    /// Whether a message row shows buttons under its text while the pointer
-    /// is on it. On for a new install; a file from before the key keeps the
+    /// Whether a message row shows action buttons. On for a new install; a file from before the key keeps the
     /// rows as they were.
     #[serde(default)]
     pub(crate) hover_actions: bool,
@@ -285,6 +289,14 @@ pub(crate) struct PrivacyFile {
     /// later version adds does not make an older one throw the file away.
     #[serde(default = "default_hover_actions")]
     pub(crate) hover_action_buttons: Vec<String>,
+    /// Whether they show only on the row under the pointer, not on every
+    /// row (#838).
+    #[serde(default = "default_on")]
+    pub(crate) actions_on_hover: bool,
+    /// Where on the row they sit (#838). At the right for a new install; a
+    /// file without the key is an older one's and keeps them under the text.
+    #[serde(default)]
+    pub(crate) actions_place: ActionsPlace,
     /// How far a trackpad's two-finger swipe has to travel before a row
     /// commits (higher = shorter swipe). Trackpads differ enough that one
     /// fixed figure suits nobody, hence the knob; mouse and touchscreen
@@ -446,7 +458,8 @@ pub(crate) struct PrivacyFile {
     #[serde(default)]
     pub(crate) trash_junk_unread: bool,
     /// The sidebar's New Message button (#750). Off, the + in the message
-    /// list header stands in for it all the time.
+    /// list header stands in for it all the time. Off for a new install
+    /// since 2.3; a file without the key is an older one's and keeps it on.
     #[serde(default = "default_on")]
     pub(crate) compose_button: bool,
     /// Refresh at the foot of the account rail, above Settings, rather than
@@ -886,6 +899,7 @@ impl Default for PrivacyFile {
             reader_zoom: default_reader_zoom(),
             card_attachments: true,
             attached_messages: true,
+            message_tabs: false,
             attachment_drawer: true,
             previewer_pictures: false,
             confirm_thread_delete: true,
@@ -906,6 +920,8 @@ impl Default for PrivacyFile {
             swipe_enabled: true,
             hover_actions: true,
             hover_action_buttons: default_hover_actions(),
+            actions_on_hover: true,
+            actions_place: ActionsPlace::Right,
             swipe_reversed: false,
             swipe_sensitivity: default_swipe_sensitivity(),
             compose_inline: true,
@@ -943,7 +959,7 @@ impl Default for PrivacyFile {
             seen_counts: false,
             message_totals: false,
             trash_junk_unread: false,
-            compose_button: true,
+            compose_button: false,
             refresh_bottom: false,
             rail_hold_lists: false,
             rail_fold: RailFold::default(),

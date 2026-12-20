@@ -535,6 +535,8 @@ impl Component for MessageView {
             } => self.on_folded(account_id, id, folded),
             MessageViewInput::Mapped => self.on_mapped(),
             MessageViewInput::Backgrounded => self.on_backgrounded(),
+            MessageViewInput::SetAside(aside) => self.on_set_aside(aside, &sender),
+            MessageViewInput::ReleaseAside(stay) => self.on_release_aside(stay),
             MessageViewInput::SetChecked {
                 count,
                 conversations,

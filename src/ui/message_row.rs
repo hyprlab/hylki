@@ -19,17 +19,20 @@ mod build;
 mod faces;
 mod fold;
 mod headings;
+mod height_lock;
 mod hover;
 mod model;
 mod name_fit;
 mod refresh;
 mod row;
 mod shared;
+mod strip_bin;
 mod swipe;
 
 pub(crate) use faces::recipient_names;
 pub(crate) use fold::{fold_stub, is_fold_stub};
 pub(crate) use headings::{fill_headings, pill_label, tag_menu_entries};
+pub(crate) use hover::{at_start, line_actions_room, line_strip_px};
 pub(crate) use model::{MessageModel, RowItem};
 pub(crate) use shared::{
     factory, header_factory, make_spare_rows, RowLook, RowShared, SnoozedRows,

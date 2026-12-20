@@ -1285,7 +1285,6 @@ msgstr "Открыть файл сообщения…"
 msgid "Could not open {file}: {e}"
 msgstr "Не удалось открыть {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Действия"
 
@@ -7611,6 +7610,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Открывает страницу отписки от рассылки в браузере"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Открыть файл сообщения"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Очистить всё"
 
@@ -8267,6 +8273,10 @@ msgstr "Начало списка"
 msgid "Bottom of the list"
 msgstr "Внизу списка"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Скрыть цитируемый текст"
+
 msgid "Theme"
 msgstr "Тема"
 
@@ -8859,12 +8869,15 @@ msgstr ""
 "затрагивается."
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Действия"
+msgid "Show actions in the message list"
+msgstr "Палитра действий в списке сообщений"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Открывать палитру действий при наведении"
+msgid "Position"
+msgstr "Условия"
 
 msgid "Columns"
 msgstr "Столбцы"
@@ -9215,6 +9228,10 @@ msgstr "Проверка грамматики не удалась: {error}"
 
 msgid "No suggestions"
 msgstr "Нет предложений"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Удалить действие"
 
 msgid "Spelling Language"
 msgstr "Язык проверки орфографии"
@@ -11103,6 +11120,13 @@ msgstr "Одиночные сообщения в виде карточек"
 msgid "Off fills the pane edge to edge."
 msgstr "Выкл. заполняет панель от края до края."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Откройте сообщения в режиме чтения."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Положение панели поиска"
 
@@ -11515,6 +11539,14 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Действия"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Открывать палитру действий при наведении"
 
 #, fuzzy
 #~ msgid "Plain Emoji"
@@ -12166,9 +12198,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Всегда показывать"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Палитра действий в списке сообщений"
 
 #, fuzzy
 #~ msgid "The ⋯ row under each message."
@@ -13633,9 +13662,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Показывается в доке, списке приложений, переключателе окон и значке в "
 #~ "трее."
-
-#~ msgid "Conditions"
-#~ msgstr "Условия"
 
 #~ msgid ""
 #~ "Where matching mail is filed; or leave it in the Inbox and only tag it"

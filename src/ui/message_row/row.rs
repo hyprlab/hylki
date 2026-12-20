@@ -4,15 +4,15 @@
 use super::build::build_widgets;
 use super::shared::RowShared;
 use super::{RowAction, RowData, RowItem, SwipeSurface};
-use crate::config::HoverAction;
 use crate::config::ListColumn;
+use crate::config::{ActionsPlace, HoverAction};
 use crate::ui::column_bin::ColumnBin;
 use crate::ui::message_list::MessageListInput;
 use adw::prelude::*;
 use gtk::glib;
 use gtk::subclass::prelude::ObjectSubclassIsExt;
 use relm4::prelude::*;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 
 /// The row's widgets, built once.
@@ -27,13 +27,25 @@ pub(super) struct RowWidgets {
     pub(super) swipe_label: gtk::Label,
     pub(super) overlay: gtk::Overlay,
     pub(super) hover_reveal: gtk::Revealer,
-    pub(super) hover_box: gtk::Box,
+    /// The strip's place at either end of the row (#838).
+    pub(super) side_reveal: gtk::Revealer,
+    /// Holds `side_reveal` in the row, asking for no height while it opens
+    /// on hover.
+    pub(super) side_bin: super::strip_bin::StripBin,
+    pub(super) hover_box: gtk::Grid,
     /// The strip's buttons, made again only when the setting changes.
     pub(super) hover_buttons: RefCell<Vec<(HoverAction, gtk::Button)>>,
+    /// Where the strip was last put: its place, its rows of buttons, and
+    /// whether on a single line.
+    pub(super) hover_place: Cell<Option<(ActionsPlace, usize, bool)>>,
     pub(super) hover_motion: gtk::EventControllerMotion,
     pub(super) rail_stub: gtk::Box,
     pub(super) node: gtk::Box,
     pub(super) content: gtk::Box,
+    /// The circle, the dot and the text, side by side.
+    pub(super) main: gtk::Box,
+    /// Holds the row's height while the actions slide open beside the text.
+    pub(super) main_lock: super::height_lock::HeightLock,
     pub(super) avatar_revealer: gtk::Revealer,
     pub(super) avatar: adw::Avatar,
     pub(super) dot: gtk::Box,
@@ -441,12 +453,18 @@ impl Row {
             a.pause();
         }
         self.w.surface.set_progress_px(0.0);
-        // A recycled row starts shut, not sliding shut from its last message.
-        self.w.hover_reveal.set_transition_duration(0);
-        self.w.hover_reveal.set_reveal_child(false);
-        self.w
-            .hover_reveal
-            .set_transition_duration(super::build::HOVER_REVEAL_MS);
+        // A recycled row starts shut, not sliding shut from its last message,
+        // unless every row keeps its actions open.
+        let pinned = self
+            .shared()
+            .is_some_and(|s| !s.look.borrow().row_actions.on_hover);
+        if !pinned {
+            for reveal in [&self.w.hover_reveal, &self.w.side_reveal] {
+                reveal.set_transition_duration(0);
+                reveal.set_reveal_child(false);
+            }
+            self.w.main_lock.unlock();
+        }
         self.w.revealer.set_transition_duration(0);
         self.w.revealer.set_reveal_child(true);
         self.w.revealer.set_transition_duration(200);

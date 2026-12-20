@@ -368,7 +368,8 @@ pub(super) fn stage_print(sender: &ComponentSender<AppModel>) {
 }
 
 /// HYLKI_SHOWCASE_POPOUT=1 opens the open message in a window
-/// of its own at 6s; HYLKI_SHOWCASE_TOP captures it.
+/// of its own at 6s, and a higher number that many messages, the
+/// folder's newest after it (#835); HYLKI_SHOWCASE_TOP captures it.
 pub(super) fn stage_popout(sender: &ComponentSender<AppModel>) {
     if std::env::var("HYLKI_SHOWCASE_POPOUT").is_ok() {
         let s = sender.input_sender().clone();

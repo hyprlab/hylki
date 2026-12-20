@@ -290,7 +290,7 @@ impl MessageList {
     pub(super) fn on_pane_width(&mut self, width: i32) {
         if self.pane_width != width {
             let fits = self.single_line && !self.column_scroll;
-            let before = fits.then(|| self.fitted_widths());
+            let before = fits.then(|| (self.fitted_widths(), self.actions_fitted()));
             self.pane_width = width;
             // Too narrow for the selection bar's buttons at their full size,
             // the last of them would run off the edge of the pane.
@@ -301,7 +301,7 @@ impl MessageList {
                     bars.bulk.remove_css_class("compact");
                 }
             }
-            if before.is_some_and(|b| b != self.fitted_widths()) {
+            if before.is_some_and(|b| b != (self.fitted_widths(), self.actions_fitted())) {
                 self.sync_look();
             }
         }

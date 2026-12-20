@@ -322,12 +322,12 @@ counts on rail**, in **Settings → Sidebar → Layout**, applies to both rails.
 **Main Menu → Layout → Collapse Sidebar** (**Expand Sidebar** while it is
 folded), or <kbd>F9</kbd>, does what the sidebar button does. While the
 sidebar is folded, a **+** at the end of the message list's header starts a
-new message. **Show New Message button** off, in the same group (or **Main
-Menu → Layout → New Message Button**, or <kbd>Ctrl+Shift+B</kbd>), takes the
-button out of the sidebar, and the **+** stays in the header whether the
-sidebar is folded or not. Right-clicking or holding the **+** offers **New
-Message from Template…**, as the button does. With
-**Show the sidebar when hovering its button**, in the same group, resting the
+new message. **Show New Message button**, in the same group (or **Main
+Menu → Layout → New Message Button**, or <kbd>Ctrl+Shift+B</kbd>), puts a
+button for it in the sidebar. Off, as a new install has it, the **+** stays
+in the header whether the sidebar is folded or not. Right-clicking or
+holding the **+** offers **New Message from Template…**, as the button does.
+With **Show the sidebar when hovering its button**, in the same group, resting the
 pointer on the sidebar button for half a second while the sidebar is folded
 slides the full sidebar out over the panes, with the button on its edge
 where it will be once the sidebar is open beside them; a click on it keeps
@@ -1918,6 +1918,19 @@ still starts the next item, and pressed twice in a quote it still leaves the
 quote. The setting applies when a composer opens. Markdown, HTML and plain
 text are written as source, where <kbd>Return</kbd> is always a new line.
 
+### Links
+
+In the rich text editor a web address that starts with `http://`,
+`https://` or `www.` becomes a link once it is typed: at the next space or
+<kbd>Return</kbd>, when the cursor leaves it, or when the message is sent.
+Editing the address changes where the link goes. <kbd>Ctrl</kbd> and a click
+opens a link; a plain click puts the cursor in it.
+
+<kbd>Ctrl+Z</kbd> right after the link appears takes it off and keeps the
+address. So does **Remove Link** in the right-click menu, at any time and
+for any link. An address whose link was taken off stays text while the
+message is open. The menu also has **Open Link** and **Copy Link Address**.
+
 ### Pasting
 
 **Settings → Composing → Paste as plain text**, on by default, makes
@@ -2802,6 +2815,28 @@ gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
 
+**Settings → Reading → Open messages in one window** puts every message
+opened this way in the same window. Once it holds two, a sidebar lists them by
+sender and subject, in the order they were opened, and a click shows one.
+Opening a message that is there already goes to it. Unlike a
+message's own window, which stays above the main one, this window can go
+behind it.
+
+- **Ctrl+Tab** and **Ctrl+Shift+Tab**, or **Ctrl+Page Down** and
+  **Ctrl+Page Up**, go to the next message and the one before. **Alt+1** to
+  **Alt+9** go to one by its place in the list.
+- The button on a row, a middle click on it, **Ctrl+W** or **Esc** closes a
+  message, and the window goes with the last one. A right-click on a row, or a
+  finger held on it, also has **Close Others**. Closing the window closes
+  every message in it.
+- Archiving, deleting or moving a message closes it and shows the next.
+- The sidebar button or **F9** hides the sidebar. In a narrow window it slides
+  over the message instead of sitting beside it.
+
+A message left behind another for five minutes gives its memory back, and is
+drawn again where it was when you return to it. Changing the setting leaves
+the windows already open as they are.
+
 ### Message files (.eml, .msg and .mbox)
 
 A message saved whole, as a `.eml` file or Outlook's `.msg`, opens in a
@@ -3141,18 +3176,31 @@ tags, Gmail labels and folder pill on a line of their own under the
 message's text, so the subject keeps the row's full width. It is off unless
 switched on; a single-line list keeps them in its Tags column.
 
-**Settings → Message List → Hover Actions** puts a line of buttons under a
-row's text while the pointer is on it: Star, Archive and Delete unless
-changed. The row grows to make room, so the buttons never cover the date or
-the text, and shuts again when the pointer leaves. **Show actions on hover**
+**Settings → Message List → Actions** puts buttons on the rows of the list:
+Star, Archive and Delete unless changed. **Show actions in the message list**
 turns them on or off: on for a new install, off after an update from a
-version without them. Below it, a sample row shows the buttons as the list will:
-drag an action from **Not shown** onto the row to add it, along the row to
-move it, or back to **Not shown** to take it off. A row shows up to eight,
-from Star, Read/Unread, Archive, Delete, Spam, Reply, Reply All and Forward.
-Star and Read/Unread show the message's state, Spam is Not Spam in Junk, and
-Drafts leave out Read/Unread. A button acts on its row's message, or on the
-whole conversation on a conversation's row, as a swipe does.
+version without them. With **Only on hover** on, the default, a row shows
+them while the pointer is on it; off, every row shows them all the time.
+
+**Position** sets where they go: **Right** for a new install, **Under the
+text** after an update from a version without it. **Under the text** gives
+them a line of their own: the row grows to make room, so they never cover the
+date or the text, and shuts again when the pointer leaves. **Left** and
+**Right** put them at that end of the row, so the list is no taller. On
+hover they slide open there and push the text aside while the pointer is on
+the row; shown all the time, they keep their room on every row and in the
+headings, and the text has less width. A card stacks them in two rows, or
+keeps them in one when it has no preview line; a single line keeps them in
+one, and puts them under the text while the list is too narrow to have them
+beside it. A row never grows as they open, so the rows under it stay still.
+
+Below that, a sample row shows the buttons where the list will: drag an
+action from **Not shown** onto the row to add it, along the row to move it,
+or back to **Not shown** to take it off. A row shows up to eight, from Star,
+Read/Unread, Archive, Delete, Spam, Reply, Reply All and Forward. Star and
+Read/Unread show the message's state, Spam is Not Spam in Junk, and Drafts
+leave out Read/Unread. A button acts on its row's message, or on the whole
+conversation on a conversation's row, as a swipe does.
 
 **Settings → Message List → Keep the search field open** shows the search
 field with the list all the time, instead of only after the search button,

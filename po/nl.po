@@ -1257,7 +1257,6 @@ msgstr "Berichtenbestand openen…"
 msgid "Could not open {file}: {e}"
 msgstr "Kon {file}: {e} niet openen"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Acties"
 
@@ -7496,6 +7495,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Opent de afmeldingspagina van de lijst in je browser"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Berichtenbestand openen"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Alles wissen"
 
@@ -8148,6 +8154,10 @@ msgstr "Bovenaan de lijst"
 msgid "Bottom of the list"
 msgstr "Onderaan de lijst"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Geciteerde tekst verbergen"
+
 msgid "Theme"
 msgstr "Thema"
 
@@ -8744,11 +8754,16 @@ msgstr ""
 "Verhoog het als de veegbewegingen kort blijven. Muisbewegingen worden niet "
 "beïnvloed."
 
-msgid "Hover Actions"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Toon je eigen antwoorden in de berichtenlijst"
+
+msgid "Only on hover"
 msgstr ""
 
-msgid "Show actions on hover"
-msgstr ""
+#, fuzzy
+msgid "Position"
+msgstr "bestemming"
 
 msgid "Columns"
 msgstr "Kolommen"
@@ -9095,6 +9110,10 @@ msgstr "Grammaticacontrole mislukt: {error}"
 
 msgid "No suggestions"
 msgstr "Geen suggesties"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Actie verwijderen"
 
 msgid "Spelling Language"
 msgstr "Spellingstaal"
@@ -10972,6 +10991,13 @@ msgstr "Enkele berichten als kaarten"
 
 msgid "Off fills the pane edge to edge."
 msgstr "Uit vult het venster van rand tot rand."
+
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Open berichten in leesweergave."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
 
 msgid "Find bar position"
 msgstr "Zoek de positie van de staaf"

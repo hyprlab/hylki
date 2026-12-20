@@ -9,6 +9,8 @@ use crate::ui::message_list::RowAction;
 /// Everything needed to open a popout reader for one message.
 #[derive(Debug)]
 pub(crate) struct MessageWindowInit {
+    /// The window it opens in, its own or a shared one (#835).
+    pub(crate) place: super::Place,
     pub(crate) message: Message,
     /// The whole conversation (oldest first) when the popped-out message heads
     /// one; empty for a plain single message.
@@ -130,6 +132,9 @@ pub(crate) enum MessageWindowInput {
     SetAttachmentDrawer(bool),
     SetCardAttachmentsShown(bool),
     SetAttachedShown(bool),
+    /// The sidebar beside the page came or went: the toolbar folds at
+    /// another width.
+    FitFold,
     /// The window crossed the width the whole toolbar needs.
     SetCollapsed(bool),
     /// Hand this to the attachment drawer (a deletion's progress, #289).
@@ -349,6 +354,4 @@ pub(crate) enum MessageWindowOutput {
         message: Box<Message>,
         entry: crate::ui::message_view::PlainTextEntry,
     },
-    /// The window was closed.
-    Closed,
 }

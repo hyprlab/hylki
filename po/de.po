@@ -1265,7 +1265,6 @@ msgstr "Öffne {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "Datei {file} konnte nicht geöffnet werden: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -7324,6 +7323,13 @@ msgstr "Abmelden…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Öffnet die Abmeldeseite der Liste im Browser"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Nachrichtdatei öffnen"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Alles löschen"
 
@@ -7980,6 +7986,10 @@ msgstr "Oberstes Element der Liste"
 msgid "Bottom of the list"
 msgstr "Unterstes Element der Liste"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Zitierten Text nicht anzeigen"
+
 msgid "Theme"
 msgstr "Erscheinungsbild"
 
@@ -8569,12 +8579,16 @@ msgstr ""
 "Den Wert erhöhen, falls Wischgesten vorzeitig abbrechen. Mauszug-Aktionen "
 "bleiben unbeeinflusst."
 
-# Kontext prüfen
-msgid "Hover Actions"
-msgstr "Aktionen"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Aktionspalette in der Nachrichtenliste"
 
-msgid "Show actions on hover"
-msgstr "Aktionen beim Darüberfahren anzeigen"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "Ziel"
 
 msgid "Columns"
 msgstr "Spalten"
@@ -8911,6 +8925,10 @@ msgstr "Grammatikprüfung fehlgeschlagen: {error}"
 
 msgid "No suggestions"
 msgstr "Keine Vorschläge"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Aktion entfernen"
 
 msgid "Spelling Language"
 msgstr "Sprache für Rechtschreibprüfung"
@@ -10720,6 +10738,13 @@ msgid "Off fills the pane edge to edge."
 msgstr ""
 "Bei Deaktivierung erfolgt die Darstellung randlos über die gesamte Fläche."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Nachrichten in der Leseansicht öffnen."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Position der Suchleiste"
 
@@ -11138,6 +11163,13 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+# Kontext prüfen
+#~ msgid "Hover Actions"
+#~ msgstr "Aktionen"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Aktionen beim Darüberfahren anzeigen"
 
 #~ msgid "Plain Emoji"
 #~ msgstr "Einfarbiges Emoji"
@@ -11764,9 +11796,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Immer sichtbar"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Aktionspalette in der Nachrichtenliste"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "Die »⋯« Zeile unter jeder Nachricht"

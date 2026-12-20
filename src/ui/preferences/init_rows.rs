@@ -182,7 +182,7 @@ impl Preferences {
         p.rail_fold_tags_row.set_active(init.rail_fold.tags);
     }
 
-    /// Settings → Message List, its columns and hover actions editors among it.
+    /// Settings → Message List, its columns and actions editors among it.
     pub(super) fn init_list_page(
         &mut self,
         p: &ListPage,
@@ -234,7 +234,21 @@ impl Preferences {
             .set_selected(list_layout_index(init.list_layout));
         p.swipe_enabled_row.set_active(init.swipe_enabled);
         p.swipe_reversed_row.set_active(init.swipe_reversed);
-        p.hover_actions_row.set_active(init.hover_actions);
+        let actions = &init.row_actions;
+        p.row_actions_row.set_active(actions.on);
+        p.actions_on_hover_row.set_active(actions.on_hover);
+        p.actions_place_row.set_model(Some(&gtk::StringList::new(&[
+            &i18n("Under the text"),
+            &i18n("Left"),
+            &i18n("Right"),
+        ])));
+        p.actions_place_row.set_selected(
+            crate::config::ActionsPlace::ALL
+                .iter()
+                .position(|place| *place == actions.place)
+                .unwrap_or(0) as u32,
+        );
+        no_truncate(&p.actions_place_row);
 
         // Trackpad swipe sensitivity: 1 (libadwaita's own, far too long a
         // swipe for most trackpads) to 10, in half steps.
@@ -251,7 +265,11 @@ impl Preferences {
         self.column_editor = Some(ColumnEditor::build(&p.column_editor_box, sender));
         self.columns_group = Some(p.columns_group.clone().upcast());
         self.rebuild_column_chips();
-        self.hover_editor = Some(HoverEditor::build(&p.hover_editor_box, sender));
+        self.hover_editor = Some(HoverEditor::build(
+            &p.actions_group,
+            &p.actions_place_row,
+            sender,
+        ));
         self.rebuild_hover_chips();
     }
 

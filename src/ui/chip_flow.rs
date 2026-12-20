@@ -44,6 +44,9 @@ mod imp {
         pub(super) anims: RefCell<HashMap<gtk::Widget, adw::TimedAnimation>>,
         /// The slot index a dragged chip would take (a gap opens there).
         pub(super) gap: Cell<Option<usize>>,
+        /// The rows the chips are shared out over, however much width there
+        /// is; 0 for as many to a row as fit.
+        pub(super) rows: Cell<usize>,
         /// The largest chip seen by any zone (shared), to size an empty
         /// zone by.
         pub(super) chip_size: RefCell<Option<SharedSize>>,
@@ -87,11 +90,16 @@ mod imp {
                     .max()
                     .unwrap_or(0)
                     .max(gap.0);
-                let mut nat = chips.iter().map(|(_, w, _)| w + SPACING).sum::<i32>();
-                if self.gap.get().is_some() {
-                    nat += gap.0 + SPACING;
+                let mut widths: Vec<i32> = chips.iter().map(|(_, w, _)| w + SPACING).collect();
+                if let Some(i) = self.gap.get() {
+                    widths.insert(i.min(widths.len()), gap.0 + SPACING);
                 }
-                let nat = (nat - SPACING).max(widest);
+                let nat = widths
+                    .chunks(obj.per_row(widths.len()))
+                    .map(|row| row.iter().sum::<i32>() - SPACING)
+                    .max()
+                    .unwrap_or(0)
+                    .max(widest);
                 (widest, nat, -1, -1)
             } else {
                 let width = if for_size < 0 { i32::MAX / 2 } else { for_size };
@@ -188,6 +196,21 @@ impl ChipFlow {
             c.unparent();
         }
         self.queue_resize();
+    }
+
+    /// Share the chips out over `rows` rows, the first ones fuller.
+    pub(super) fn set_rows(&self, rows: usize) {
+        if self.imp().rows.replace(rows) != rows {
+            self.queue_resize();
+        }
+    }
+
+    /// The most chips to a row, of `count` with the gap.
+    fn per_row(&self, count: usize) -> usize {
+        match self.imp().rows.get() {
+            0 => count.max(1),
+            rows => count.div_ceil(rows).max(1),
+        }
     }
 
     /// Open the gap at `index` (None closes it). The chips slide to make
@@ -320,8 +343,11 @@ impl ChipFlow {
         }
         let mut out = Vec::with_capacity(entries.len());
         let (mut x, mut y) = (0, 0);
+        let per_row = self.per_row(entries.len());
+        let mut in_row = 0;
         for (child, w, h) in entries {
-            if x > 0 && x + w > width {
+            if x > 0 && (x + w > width || in_row == per_row) {
+                in_row = 0;
                 x = 0;
                 y += row_h + SPACING;
             }
@@ -334,6 +360,7 @@ impl ChipFlow {
                 h,
             });
             x += w + SPACING;
+            in_row += 1;
         }
         (out, y + row_h)
     }

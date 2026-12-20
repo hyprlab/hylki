@@ -13,14 +13,16 @@ mod files;
 mod find;
 mod fonts;
 mod grammar;
+mod links;
 mod scripts;
+mod preview;
 mod setup;
 mod signature;
 mod spelling;
 mod toolbar;
 
 pub(crate) use documents::remote_image_urls;
-use documents::{document, preview_document, source_document};
+use documents::{document, source_document};
 pub(crate) use files::is_inline_image;
 pub(crate) use files::PasteAs;
 use files::{deliver_files, paste_into};
@@ -296,47 +298,6 @@ impl RichEditor {
         self.source_pictures.lift(text)
     }
 
-    /// Show `html` rendered in place of the editor, or go back to editing.
-    /// The preview is read-only and runs no scripts — it is a look at the
-    /// message, not a second editor.
-    pub(super) fn show_preview(&self, html: Option<&str>) {
-        let Some(html) = html else {
-            self.stack.set_visible_child_name("edit");
-            return;
-        };
-        // Taken out first: a `match` on `borrow()` holds that borrow for the
-        // whole match, and the arm below needs `borrow_mut()`.
-        let existing = self.preview.borrow().clone();
-        let view = match existing {
-            Some(v) => v,
-            None => {
-                let settings = super::message_view::private_settings();
-                settings.set_enable_javascript(false);
-                let v = webkit6::WebView::builder()
-                    .web_context(&super::message_view::shared_web_context())
-                    .settings(&settings)
-                    .build();
-                crate::desktop::memory_report::register_web_view(&v, "editor preview");
-                super::message_view::keep_tab_out_of_key_translator(&v);
-                v.set_zoom_level(self.zoom.get());
-                // Opaque for the same NVIDIA reason as the editor itself
-                // (see rich_editor/setup.rs).
-                self.ground_preview(&v);
-                self.stack.add_named(&v, Some("preview"));
-                *self.preview.borrow_mut() = Some(v.clone());
-                v
-            }
-        };
-        self.ground_preview(&view);
-        *self.preview_html.borrow_mut() = html.to_string();
-        crate::desktop::web_fonts::load_html(
-            &view,
-            &preview_document(html, &view, &self.image_policy, self.is_dark()),
-            Some("https://hylki.localhost/preview"),
-        );
-        self.stack.set_visible_child_name("preview");
-    }
-
     /// Whether the editor is drawn dark: the scheme picked for it, else the
     /// system's.
     pub(crate) fn is_dark(&self) -> bool {
@@ -351,12 +312,6 @@ impl RichEditor {
         self.dark_pick.clone()
     }
 
-    /// Paint the preview view's surface with the editor's current ground.
-    fn ground_preview(&self, view: &webkit6::WebView) {
-        let (ground, _, _) = crate::ui::message_view::theme_grounds_for(view, self.is_dark());
-        view.set_background_color(&crate::ui::message_view::ground_rgba(&ground));
-    }
-
     /// Draw this editor in the dark (`Some(true)`) or light (`Some(false)`)
     /// scheme whatever the system says, or follow the system again with
     /// `None`. It reaches the text surface and the preview only: the message
@@ -367,17 +322,9 @@ impl RichEditor {
         }
         self.dark_pick.set(pick);
         documents::reground(&self.webview.downgrade(), self.is_dark());
-        let preview = self.preview.borrow().clone();
-        let Some(view) = preview else { return };
         // The preview runs no scripts, so it is drawn again rather than
         // re-grounded.
-        let html = self.preview_html.borrow().clone();
-        self.ground_preview(&view);
-        crate::desktop::web_fonts::load_html(
-            &view,
-            &preview_document(&html, &view, &self.image_policy, self.is_dark()),
-            Some("https://hylki.localhost/preview"),
-        );
+        self.draw_preview();
     }
 
     pub(crate) fn grab_focus(&self) {
@@ -782,7 +729,7 @@ mod pinned_tests {
         assert_eq!(fnv(HISTORY_SCRIPT), (1287, 0x8e997368982bb599));
         assert_eq!(fnv(EMOJI_SCRIPT), (1621, 0x748b009b19f3f0ec));
         assert_eq!(fnv(LINES_SCRIPT), (5153, 0xb927290405c83fda));
-        assert_eq!(fnv(PASTE_SCRIPT), (44407, 0x3784d6ff90bc45b1));
+        assert_eq!(fnv(PASTE_SCRIPT), (43907, 0x6b93a4b57663edfa));
     }
 
     #[test]

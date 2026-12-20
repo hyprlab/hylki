@@ -27,12 +27,29 @@ fn attr<'a>(attrs: &'a [html5ever::Attribute], name: &str) -> Option<&'a str> {
 
 /// Emit `node` and what is under it into `out`. `pre` keeps whitespace as
 /// written; `in_link` drops nested links (they are invalid, and a table of
-/// links inside a link is a common newsletter mistake).
-pub(super) fn walk(node: &Handle, out: &mut Vec<Out>, pre: bool, in_link: bool) {
+/// links inside a link is a common newsletter mistake); `no_size` says the
+/// font size here is zero, so text right here is never seen (#826).
+pub(super) fn walk(
+    node: &Handle,
+    out: &mut Vec<Out>,
+    sheet: &Sheet,
+    pre: bool,
+    in_link: bool,
+    no_size: bool,
+) {
     match &node.data {
         NodeData::Document => {
             for c in node.children.borrow().iter() {
-                walk(c, out, pre, in_link);
+                walk(c, out, sheet, pre, in_link, no_size);
+            }
+        }
+        // Text at a zero font size: a preheader, or the stray characters a
+        // template leaves between the cells of a layout whose cells all set
+        // font-size:0 (MJML's way), which the sender's layout never shows.
+        // A space stays, so the words either side don't run together.
+        NodeData::Text { contents } if no_size => {
+            if contents.borrow().chars().any(char::is_whitespace) {
+                out.push(Out::Text(" ".into()));
             }
         }
         NodeData::Text { contents } => {
@@ -49,9 +66,16 @@ pub(super) fn walk(node: &Handle, out: &mut Vec<Out>, pre: bool, in_link: bool) 
             if is_hidden(&attrs) {
                 return;
             }
+            // Its own style beats the sender's style sheet; without one the
+            // zero passes on only where the sheet can't have set a size: a
+            // button under a zero-size cell sets its own by class.
+            let no_size = match zero_font(&attrs) {
+                Some(zero) => zero,
+                None => no_size && !sheet.may_size(&tag, &attrs),
+            };
             let children = |out: &mut Vec<Out>, pre: bool, in_link: bool| {
                 for c in node.children.borrow().iter() {
-                    walk(c, out, pre, in_link);
+                    walk(c, out, sheet, pre, in_link, no_size);
                 }
             };
             let push_elem = |out: &mut Vec<Out>, mut e: Elem, pre: bool, in_link: bool| {
@@ -201,6 +225,102 @@ pub(super) fn walk(node: &Handle, out: &mut Vec<Out>, pre: bool, in_link: bool) 
     }
 }
 
+/// What the sender's style sheets say about font sizes, read only as far
+/// as Reader View needs (#826): which elements a rule could size.
+#[derive(Default)]
+pub(super) struct Sheet {
+    /// Tag names a rule that sets a font size ends on (`p`, `h3`, `td`…).
+    tags: Vec<String>,
+    /// A rule that sets a font size could land on any element (`*`, a bare
+    /// `[attr]` or `:pseudo`).
+    any: bool,
+}
+
+impl Sheet {
+    /// The sheets of the document under `node`.
+    pub(super) fn of(node: &Handle) -> Sheet {
+        let mut css = String::new();
+        style_text(node, &mut css);
+        let mut sheet = Sheet::default();
+        let css = strip_comments(&css);
+        let mut rest = css.as_str();
+        // Each `}` closes a rule: its declarations follow the last `{`,
+        // its selectors come after the `{` of any @media around it.
+        while let Some(close) = rest.find('}') {
+            let chunk = &rest[..close];
+            rest = &rest[close + 1..];
+            let Some(open) = chunk.rfind('{') else {
+                continue;
+            };
+            let sizes = declarations(&chunk[open + 1..])
+                .iter()
+                .any(|(p, _)| p == "font-size" || p == "font");
+            if !sizes {
+                continue;
+            }
+            let selectors = chunk[..open].rsplit('{').next().unwrap_or_default();
+            for selector in selectors.split(',') {
+                // The element a selector lands on is its last compound.
+                let last = selector
+                    .trim()
+                    .rsplit(|c: char| c.is_whitespace() || matches!(c, '>' | '+' | '~'))
+                    .next()
+                    .unwrap_or_default();
+                let tag: String = last
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '-')
+                    .collect();
+                if !tag.is_empty() {
+                    sheet.tags.push(tag.to_ascii_lowercase());
+                } else if !last.starts_with(['.', '#']) && !last.is_empty() {
+                    sheet.any = true;
+                }
+            }
+        }
+        sheet
+    }
+
+    /// Whether a rule could set this element's font size: by its class, its
+    /// id or its tag.
+    fn may_size(&self, tag: &str, attrs: &[html5ever::Attribute]) -> bool {
+        self.any
+            || attr(attrs, "class").is_some()
+            || attr(attrs, "id").is_some()
+            || self.tags.iter().any(|t| t == tag)
+    }
+}
+
+/// The text of every `<style>` under `node`, one after another.
+fn style_text(node: &Handle, into: &mut String) {
+    if let NodeData::Element { name, .. } = &node.data {
+        if (*name.local).eq_ignore_ascii_case("style") {
+            for c in node.children.borrow().iter() {
+                if let NodeData::Text { contents } = &c.data {
+                    into.push_str(&contents.borrow());
+                    into.push('\n');
+                }
+            }
+            return;
+        }
+    }
+    for c in node.children.borrow().iter() {
+        style_text(c, into);
+    }
+}
+
+fn strip_comments(css: &str) -> String {
+    let mut out = String::with_capacity(css.len());
+    let mut rest = css;
+    while let Some(start) = rest.find("/*") {
+        out.push_str(&rest[..start]);
+        rest = rest[start + 2..]
+            .find("*/")
+            .map_or("", |end| &rest[start + 2 + end + 2..]);
+    }
+    out.push_str(rest);
+    out
+}
+
 /// Carry the quote/signature/plain markers over, and nothing else.
 fn mark(e: &mut Elem, attrs: &[html5ever::Attribute]) {
     if let Some(class) = attr(attrs, "class") {
@@ -312,6 +432,34 @@ pub(crate) fn is_hidden(attrs: &[html5ever::Attribute]) -> bool {
         && (get("max-height").is_some_and(is_zero_length)
             || get("height").is_some_and(is_zero_length)
             || get("width").is_some_and(is_zero_length))
+}
+
+/// Whether this element's own style sets its font size to zero, by
+/// `font-size` or by the `font` shorthand (`font: 0/0 a`): `None` when it
+/// sets none, or one relative to its parent's (which zero times anything
+/// keeps).
+fn zero_font(attrs: &[html5ever::Attribute]) -> Option<bool> {
+    let decls = declarations(attr(attrs, "style")?);
+    let size = decls.iter().rev().find_map(|(p, v)| match p.as_str() {
+        "font-size" => Some(v.as_str()),
+        // The size is the first number, before any `/line-height`, that
+        // isn't a weight (`700`: a whole number with no unit).
+        "font" => v
+            .split_ascii_whitespace()
+            .map(|t| t.split('/').next().unwrap_or(t))
+            .filter(|t| t.starts_with(|c: char| c.is_ascii_digit() || c == '.'))
+            .find(|t| *t == "0" || !t.bytes().all(|c| c.is_ascii_digit())),
+        _ => None,
+    })?;
+    if is_zero_length(size) {
+        return Some(true);
+    }
+    let relative = ["inherit", "unset", "revert", "larger", "smaller"].contains(&size)
+        || size.ends_with('%')
+        || (size.ends_with("em") && !size.ends_with("rem"))
+        || size.ends_with("ex")
+        || size.ends_with("ch");
+    (!relative).then_some(false)
 }
 
 /// A picture worth showing: a real source, and bigger than a tracking pixel.

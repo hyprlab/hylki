@@ -272,7 +272,7 @@ impl MessageList {
             look.columns = self.columns_shown();
             look.in_drafts = self.in_drafts;
             look.in_junk = self.in_junk;
-            look.hover_actions = self.hover_actions.clone();
+            look.row_actions = self.actions_fitted();
             look.show_recipient = self.show_recipient;
             look.thread_expansion = self.thread_expansion;
             look.tree = self.tree_active();
@@ -304,6 +304,23 @@ impl MessageList {
         self.sync_headings();
     }
 
+    /// The actions as the rows show them: the setting's, but under the text
+    /// when a single line fitted to a narrow pane has no room beside it. The
+    /// buttons do not give way as the columns do, so the last were cut off
+    /// at the pane's edge, kept for them or slid open.
+    pub(super) fn actions_fitted(&self) -> crate::config::RowActions {
+        let mut actions = self.row_actions.clone();
+        let room = crate::ui::message_row::line_strip_px(&actions, self.in_drafts);
+        if self.single_line
+            && !self.column_scroll
+            && self.pane_width > 0
+            && self.pane_width < LIST_MIN_WIDTH + room
+        {
+            actions.place = crate::config::ActionsPlace::Under;
+        }
+        actions
+    }
+
     /// What a single line's columns take, apart from the subject's room:
     /// the room the fixed ones need (with the pill's own and the spacing),
     /// and each column whose width can change, at its own or the one it
@@ -321,6 +338,7 @@ impl MessageList {
         if self.avatars {
             fixed += 16 + 8;
         }
+        fixed += crate::ui::message_row::line_actions_room(&self.actions_fitted(), self.in_drafts);
         let mut names = Vec::new();
         for c in &columns {
             let px = self

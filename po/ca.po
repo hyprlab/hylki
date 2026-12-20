@@ -1317,7 +1317,6 @@ msgstr "Obre un fitxer de missatge…"
 msgid "Could not open {file}: {e}"
 msgstr "No s'ha pogut obrir {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Accions"
 
@@ -7611,6 +7610,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Obre la pàgina de baixa de la llista al navegador"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "Obre un fitxer de missatge"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Neteja-ho tot"
 
@@ -8284,6 +8290,10 @@ msgstr "A la part superior de la llista"
 msgid "Bottom of the list"
 msgstr "A la part inferior de la llista"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Amaga el text citat"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8876,12 +8886,15 @@ msgstr ""
 "no es veuen afectats."
 
 #, fuzzy
-msgid "Hover Actions"
-msgstr "Accions"
+msgid "Show actions in the message list"
+msgstr "Paleta d'accions a la llista de missatges"
+
+msgid "Only on hover"
+msgstr ""
 
 #, fuzzy
-msgid "Show actions on hover"
-msgstr "Obre la paleta d'accions en passar-hi per sobre"
+msgid "Position"
+msgstr "Destinació"
 
 msgid "Columns"
 msgstr "Columnes"
@@ -9230,6 +9243,10 @@ msgstr ""
 
 msgid "No suggestions"
 msgstr ""
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Elimina la condició"
 
 msgid "Spelling Language"
 msgstr "Idioma de correcció ortogràfica"
@@ -11114,6 +11131,13 @@ msgid "Off fills the pane edge to edge."
 msgstr "Desactivat omple el panell d'extrem a extrem."
 
 #, fuzzy
+msgid "Open messages in one window"
+msgstr "Obre els missatges a la vista de lector."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+#, fuzzy
 msgid "Find bar position"
 msgstr "Posició de la barra de selecció"
 
@@ -11530,6 +11554,14 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Hover Actions"
+#~ msgstr "Accions"
+
+#, fuzzy
+#~ msgid "Show actions on hover"
+#~ msgstr "Obre la paleta d'accions en passar-hi per sobre"
 
 #, fuzzy
 #~ msgid "Plain Emoji"
@@ -12139,9 +12171,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Sempre visible"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Paleta d'accions a la llista de missatges"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "La fila ⋯ sota cada missatge."

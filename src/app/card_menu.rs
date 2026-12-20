@@ -272,7 +272,7 @@ impl AppModel {
         // buttons do; with the window gone there is nothing to anchor to.
         let parent: gtk::Widget = match popout {
             Some(key) => match self.popouts.get(&key) {
-                Some(p) => p.window.clone().upcast(),
+                Some(p) => p.place.window().clone().upcast(),
                 None => return,
             },
             None => self.window.clone().upcast(),

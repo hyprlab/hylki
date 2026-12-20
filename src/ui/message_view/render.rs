@@ -36,11 +36,12 @@ impl MessageView {
         // Only the window counts: behind the reader's spinner the view is off
         // screen just until the stack shows it, later in this same turn, and
         // loading the page a second time then made every open wait for two.
-        if !self.webview.root().is_some_and(|r| r.is_mapped()) {
+        // A view behind another message of its window waits as well (#835).
+        if self.aside || !self.webview.root().is_some_and(|r| r.is_mapped()) {
             self.painted_hidden = true;
             // Loading would start the web process again, for mail arriving
             // in the background that nobody sees yet (#727).
-            if self.web_released {
+            if self.web_released || self.aside {
                 self.shown_fingerprint = None;
                 return true;
             }

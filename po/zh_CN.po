@@ -1182,7 +1182,6 @@ msgstr "正在打开 {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "无法打开 {file}：{e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "操作"
 
@@ -6825,6 +6824,13 @@ msgstr "退订…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "在浏览器中打开该列表的退订页面"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "打开邮件文件"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "全部清除"
 
@@ -7459,6 +7465,10 @@ msgstr "列表顶部"
 msgid "Bottom of the list"
 msgstr "列表底部"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "隐藏引用文本"
+
 msgid "Theme"
 msgstr "主题"
 
@@ -8013,11 +8023,16 @@ msgstr "触控板滑动灵敏度"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "如果滑动距离不足，请调高此值。鼠标拖动不受影响。"
 
-msgid "Hover Actions"
-msgstr "悬停操作"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "在邮件列表中显示你自己的回复"
 
-msgid "Show actions on hover"
-msgstr "悬停时显示操作"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "目标位置"
 
 msgid "Columns"
 msgstr "列"
@@ -8337,6 +8352,10 @@ msgstr "语法检查失败：{error}"
 
 msgid "No suggestions"
 msgstr "无建议"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "移除操作"
 
 msgid "Spelling Language"
 msgstr "拼写语言"
@@ -10057,6 +10076,13 @@ msgstr "单封邮件显示为卡片"
 msgid "Off fills the pane edge to edge."
 msgstr "关闭时内容会填满整个窗格。"
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "在阅读器视图中打开邮件。"
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "查找栏位置"
 
@@ -10432,6 +10458,12 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "悬停操作"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "悬停时显示操作"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

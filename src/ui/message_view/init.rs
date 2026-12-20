@@ -128,6 +128,8 @@ impl MessageView {
             fold_preview_lines: 1,
             painted_hidden: false,
             web_released: false,
+            aside: false,
+            aside_stay: 0,
             scroll_owed: false,
             sent: std::collections::HashSet::new(),
             folds: std::collections::HashMap::new(),

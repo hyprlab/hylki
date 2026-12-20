@@ -1256,7 +1256,6 @@ msgstr "İleti Dosyasını Aç…"
 msgid "Could not open {file}: {e}"
 msgstr "{file} açılamadı: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "İşlemler"
 
@@ -7496,6 +7495,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Listenin abonelikten çıkma sayfasını tarayıcınızda açar"
 
 #, fuzzy
+msgid "Open Messages"
+msgstr "İleti Dosyasını Aç"
+
+msgid "Close Others"
+msgstr ""
+
+#, fuzzy
 msgid "Clear All"
 msgstr "Tümünü temizle"
 
@@ -8149,6 +8155,10 @@ msgstr "Listenin en üstü"
 msgid "Bottom of the list"
 msgstr "Listenin en altı"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Alıntılanan metni gizle"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8732,11 +8742,16 @@ msgstr "Dokunmatik yüzey kaydırma duyarlılığı"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "Kaydırmalar yarım kalıyorsa artırın. Fare sürüklemeleri etkilenmez."
 
-msgid "Hover Actions"
-msgstr "Üzerine Gelme İşlemleri"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Kendi yanıtlarınızı ileti listesinde göster"
 
-msgid "Show actions on hover"
-msgstr "Üzerine gelindiğinde işlemleri göster"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "hedef"
 
 msgid "Columns"
 msgstr "Sütunlar"
@@ -9079,6 +9094,10 @@ msgstr "Dil bilgisi denetimi başarısız: {error}"
 
 msgid "No suggestions"
 msgstr "Öneri yok"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "İşlemi kaldır"
 
 msgid "Spelling Language"
 msgstr "Yazım Dili"
@@ -10934,6 +10953,13 @@ msgstr "Tek iletiler kart olarak"
 msgid "Off fills the pane edge to edge."
 msgstr "Kapalıyken bölmeyi kenardan kenara doldurur."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "İletileri Okuyucu Görünümünde aç."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Bul çubuğu konumu"
 
@@ -11344,6 +11370,12 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Üzerine Gelme İşlemleri"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Üzerine gelindiğinde işlemleri göster"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

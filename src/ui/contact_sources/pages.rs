@@ -149,6 +149,8 @@ impl ContactSources {
         toasts: adw::ToastOverlay,
         input: relm4::Sender<ContactSourcesInput>,
     ) -> adw::PreferencesGroup {
+        // An open page cannot change navigation.
+        self.close_editor();
         self.nav.remove(&self.editor_page);
         nav.add(&self.editor_page);
         watch_editor(&nav, input);
@@ -158,7 +160,7 @@ impl ContactSources {
         self.books_group.clone()
     }
 
-    pub(super) fn close_editor(&mut self) {
+    pub(crate) fn close_editor(&mut self) {
         self.editing = None;
         if self.on_editor() {
             self.nav.pop();

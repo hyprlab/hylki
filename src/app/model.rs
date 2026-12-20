@@ -896,10 +896,8 @@ pub(crate) struct AppModel {
     pub(super) selection_from_cards: bool,
     /// Message rows take a sideways swipe to archive / delete (#92).
     pub(super) swipe_enabled: bool,
-    /// Message rows show buttons under their text on hover.
-    pub(super) hover_actions: bool,
-    /// Those buttons, in order.
-    pub(super) hover_action_buttons: Vec<config::HoverAction>,
+    /// The buttons message rows show, where and when.
+    pub(super) row_actions: config::RowActions,
     /// The message list's swipe-gesture sides are swapped (#swipe).
     pub(super) swipe_reversed: bool,
     /// How far a trackpad two-finger swipe has to travel to fire the action
@@ -1072,6 +1070,10 @@ pub(crate) struct AppModel {
     pub(super) gallery_scan_left: HashMap<(u32, String), u32>,
     /// Messages popped out into their own windows, keyed by (account, message).
     pub(super) popouts: HashMap<(u32, u32), PopOut>,
+    /// The window listing the messages opened out of the list, while one is
+    /// open, and whether they open there (#835, Settings).
+    pub(super) message_tabs: Option<std::rc::Rc<crate::ui::message_window::MessageTabs>>,
+    pub(super) message_tabs_on: bool,
     /// Sources asked for and not here yet, with where each goes (#658).
     pub(super) sources_wanted: Vec<((u32, u32), super::source::SourceTarget)>,
     /// The conversation currently shown in the reader (newest first), with bodies

@@ -19,6 +19,11 @@ use super::{
     SourceKind, SpellLangsCallback, ThemeHandlerGuard, PLACE_CARET,
 };
 
+/// The opacity a view waits at for its first frame. Not 0: GTK skips such a
+/// view, WebKit then never gets a frame out, and the fade would start on a
+/// black surface (#831). One step of 255 is drawn and cannot be seen.
+pub(super) const UNSEEN: f64 = 1.0 / 255.0;
+
 impl RichEditor {
     /// `remote_images` is `None` when the editor may load any picture. A
     /// quoted original whose remote content the reader has not loaded gives
@@ -181,6 +186,8 @@ fn editor_view(dark: bool) -> (webkit6::WebView, webkit6::UserContentManager) {
     // The block state under the caret (quote, bulleted or numbered list)
     // comes out through this one, to light the matching toolbar button.
     ucm.register_script_message_handler("hylkiFormat", None);
+    // A link opened with Ctrl+click.
+    ucm.register_script_message_handler("hylkiLink", None);
     let webview = webkit6::WebView::builder()
         .web_context(&crate::ui::message_view::shared_web_context())
         .user_content_manager(&ucm)
@@ -205,6 +212,7 @@ fn editor_view(dark: bool) -> (webkit6::WebView, webkit6::UserContentManager) {
             exec(&v, &format!("window.__hylkiSpellMark({bad})"));
         });
     }
+    super::links::connect(&webview, &ucm);
     let settings = crate::ui::message_view::private_settings();
     settings.set_enable_javascript(true);
     // A script error in the editor document (all our own code) is
@@ -224,7 +232,7 @@ fn editor_view(dark: bool) -> (webkit6::WebView, webkit6::UserContentManager) {
     // smoothly and the editor's content would land a beat later as a
     // pop. Start the view invisible and fade it in when its load
     // finishes — content arrives as a fade into the settled panel.
-    webview.set_opacity(0.0);
+    webview.set_opacity(UNSEEN);
     (webview, ucm)
 }
 
@@ -249,15 +257,25 @@ fn loading_spinner(webview: &webkit6::WebView) -> gtk::Spinner {
             }
         });
     }
-    let sp = spinner.downgrade();
-    webview.connect_load_changed(move |v, ev| {
-        if ev == webkit6::LoadEvent::Finished {
-            shown.set(true);
+    let reveal = {
+        let (v, sp) = (webview.downgrade(), spinner.downgrade());
+        std::rc::Rc::new(move || {
+            if shown.replace(true) {
+                return;
+            }
             if let Some(sp) = sp.upgrade() {
                 sp.stop();
                 sp.set_visible(false);
             }
-            fade_in(v);
+            if let Some(v) = v.upgrade() {
+                fade_in(&v);
+            }
+        })
+    };
+    let drawn = reveal.clone();
+    webview.connect_load_changed(move |v, ev| {
+        if ev == webkit6::LoadEvent::Finished {
+            when_drawn(v, drawn.clone());
             // Focus given before the document was there reached the
             // view but no caret: place it now.
             let root_focus = v.root().and_then(|r| r.focus());
@@ -266,21 +284,32 @@ fn loading_spinner(webview: &webkit6::WebView) -> gtk::Spinner {
             }
         }
     });
-    {
-        // Failsafe: whatever happens to the load, the editor must never
-        // stay invisible.
-        let (v, sp) = (webview.clone(), spinner.downgrade());
-        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(1200), move || {
-            if v.opacity() < 1.0 {
-                fade_in(&v);
-            }
-            if let Some(sp) = sp.upgrade() {
-                sp.stop();
-                sp.set_visible(false);
-            }
-        });
-    }
+    // Failsafe: whatever happens to the load, the editor must never stay
+    // invisible. Long enough that a slow machine's load is not cut short,
+    // which would show the view still black (#831).
+    gtk::glib::timeout_add_local_once(std::time::Duration::from_secs(5), move || reveal());
     spinner
+}
+
+/// Run `f` once the loaded document has been drawn, or after a second in a
+/// window that draws nothing. A load finishes before the first frame reaches
+/// the view, whose surface is black until then (#831). `f` may run twice.
+/// A document replaced meanwhile does not count: its successor's load does.
+pub(super) fn when_drawn(webview: &webkit6::WebView, f: std::rc::Rc<impl Fn() + 'static>) {
+    let drawn = f.clone();
+    webview.call_async_javascript_function(
+        "await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));",
+        None,
+        None,
+        None,
+        None::<&gtk::gio::Cancellable>,
+        move |done| {
+            if done.is_ok() {
+                drawn();
+            }
+        },
+    );
+    gtk::glib::timeout_add_local_once(std::time::Duration::from_secs(1), move || f());
 }
 
 /// Re-ground the document when the theme changes; the handler is

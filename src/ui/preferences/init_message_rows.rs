@@ -58,6 +58,7 @@ impl Preferences {
             .set_active(init.always_show_recipients);
         p.pgp_labels_row.set_active(init.pgp_labels);
         p.fit_wide_row.set_active(init.fit_wide_mail);
+        p.message_tabs_row.set_active(init.message_tabs);
         let find_place = &p.find_place_row;
         find_place.set_model(Some(&gtk::StringList::new(&[
             &i18n("Top of the message"),

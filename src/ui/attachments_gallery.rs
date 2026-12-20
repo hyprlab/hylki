@@ -550,6 +550,9 @@ impl Component for AttachmentsGallery {
                     #[name = "count_label"]
                     pack_end = &gtk::Label {
                         add_css_class: "dim-label",
+                        // Beside the account rail this is in the sidebar's
+                        // foot: shortened, never widening the sidebar (#840).
+                        set_ellipsize: gtk::pango::EllipsizeMode::End,
                         #[watch]
                         set_visible: !model.phone,
                         #[watch]
@@ -572,10 +575,17 @@ impl Component for AttachmentsGallery {
                             set_width_request: 16,
                             set_height_request: 16,
                         },
+                        // Its number changes all through a scan: shortened
+                        // where there is no room rather than widening the
+                        // sidebar each time (#840).
                         gtk::Label {
                             add_css_class: "dim-label",
+                            set_xalign: 0.0,
+                            set_ellipsize: gtk::pango::EllipsizeMode::End,
                             #[watch]
                             set_label: &scan_text(model.loading_more, model.scan_remaining),
+                            #[watch]
+                            set_tooltip_text: Some(&scan_text(model.loading_more, model.scan_remaining)),
                         },
                     },
 

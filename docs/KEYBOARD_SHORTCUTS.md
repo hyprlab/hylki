@@ -244,6 +244,14 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |
 | <kbd>Ctrl+Q</kbd> | Quit Hylki |
 
+In the window that holds several messages (**Settings → Reading → Open messages
+in one window**), <kbd>Ctrl+Tab</kbd> and <kbd>Ctrl+Shift+Tab</kbd>, or
+<kbd>Ctrl+Page Down</kbd> and <kbd>Ctrl+Page Up</kbd>, go to the next message
+and the one before, <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
+<kbd>Ctrl+W</kbd> or <kbd>Esc</kbd> closes the message on show, and
+<kbd>F9</kbd> shows or hides the sidebar. See
+[A message in its own window](DOCUMENTATION.md#a-message-in-its-own-window).
+
 In the composer, <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd> undo and redo
 your typing instead, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
 <kbd>Ctrl+U</kbd> set bold, italic and underline. <kbd>Ctrl+F</kbd> finds in

@@ -118,6 +118,7 @@ impl AppModel {
             reader_zoom: self.zoom_default,
             card_attachments: self.card_attachments,
             attached_messages: self.attached_messages,
+            message_tabs: self.message_tabs_on,
             attachment_drawer: self.drawer_enabled,
             previewer_pictures: self.previewer_pictures,
             thread_expansion: self.thread_expansion,
@@ -189,8 +190,7 @@ impl AppModel {
             reader_toolbar: self.reader_toolbar.clone(),
             focus: self.focus,
             swipe_enabled: self.swipe_enabled,
-            hover_actions: self.hover_actions,
-            hover_action_buttons: self.hover_action_buttons.clone(),
+            row_actions: self.row_actions.clone(),
             swipe_reversed: self.swipe_reversed,
             swipe_sensitivity: self.swipe_sensitivity,
             compose_inline: self.compose_inline,
@@ -508,6 +508,9 @@ impl AppModel {
         if self.prefs.is_none() {
             self.build_settings_window(sender, on_accounts);
         } else if hidden {
+            if let Some(p) = &self.prefs {
+                p.emit(PrefInput::CloseHostedPages);
+            }
             // Accounts, filters, tags and senders may have changed since: a
             // fresh panel over today's state — or the kept one, when
             // nothing did, with any editor it was left in closed. Without

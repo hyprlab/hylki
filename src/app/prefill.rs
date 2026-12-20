@@ -58,8 +58,8 @@ pub(super) fn reply_prefill(m: &Message, own: &[String], header: &str) -> Compos
 }
 
 /// Reply-all: To = the original sender (or their Reply-To); Cc = every other
-/// recipient of the original, de-duplicated, without the sender and without
-/// any of `own`, the account's addresses (#448). An answer to a message the
+/// recipient of the original, de-duplicated and without any of `own`, the
+/// account's addresses (#448). An answer to a message the
 /// account sent goes to that message's recipients instead, as other mail
 /// programs do: answering yourself is never what Reply All means.
 pub(super) fn reply_all_prefill(m: &Message, own: &[String], header: &str) -> ComposePrefill {
@@ -72,17 +72,18 @@ pub(super) fn reply_all_prefill(m: &Message, own: &[String], header: &str) -> Co
         return prefill;
     }
     // Whoever is already in To (the Reply-To address when one exists) must not
-    // be repeated in Cc.
+    // be repeated in Cc. A From address that is also a recipient stays: a
+    // mailing list that rewrites From to its own address, with the author in
+    // Reply-To, is only reached through it.
     let to_now = split_recipients(&prefill.to);
     let mut cc: Vec<String> = Vec::new();
     for a in split_recipients(&m.to)
         .into_iter()
         .chain(split_recipients(&m.cc))
     {
-        if is_own_address(&a, own) || bare_address(&a) == bare_address(&m.from_addr) {
-            continue;
+        if !is_own_address(&a, own) {
+            push_unique(&mut cc, &a, &to_now);
         }
-        push_unique(&mut cc, &a, &to_now);
     }
     prefill.cc = cc.join(", ");
     prefill
@@ -377,6 +378,39 @@ mod tests {
         assert_eq!(
             ra.cc, "other@example.com",
             "no sender, no self, no repeat of To"
+        );
+    }
+
+    /// A list that rewrites From to its own address, with the author in
+    /// Reply-To, is still answered by Reply All; Reply goes to the author.
+    #[test]
+    fn reply_all_keeps_a_list_that_rewrites_from() {
+        let own = vec!["me@example.com".to_string()];
+        let mut m = msg(1, 1, 10);
+        m.from_name = "Ada via team".into();
+        m.from_addr = "team@lists.example".into();
+        m.reply_to = "ada@example.com".into();
+        m.to = "team@lists.example".into();
+        assert_eq!(reply_prefill(&m, &own, "").cc, "");
+        let ra = reply_all_prefill(&m, &own, "");
+        assert_eq!(
+            (ra.to.as_str(), ra.cc.as_str()),
+            ("ada@example.com", "team@lists.example")
+        );
+        // The list in Cc, next to the author and the account.
+        m.to = "me@example.com, ada@example.com".into();
+        m.cc = "Team <Team@lists.example>".into();
+        let ra = reply_all_prefill(&m, &own, "");
+        assert_eq!(
+            (ra.to.as_str(), ra.cc.as_str()),
+            ("ada@example.com", "Team <Team@lists.example>")
+        );
+        // Without a Reply-To the list is in To, and only there.
+        m.reply_to = String::new();
+        let ra = reply_all_prefill(&m, &own, "");
+        assert_eq!(
+            (ra.to.as_str(), ra.cc.as_str()),
+            ("team@lists.example", "ada@example.com")
         );
     }
 

@@ -35,6 +35,54 @@ fn a_zero_font_size_column_is_not_hidden() {
 }
 
 #[test]
+fn text_at_a_zero_font_size_is_dropped() {
+    // #826: a booking template left `%%=` and `=%%` between its rows, in
+    // cells at font-size:0, which the sender's layout never shows; and a
+    // preheader hidden the same way.
+    let html = "<table><tr><td style=\"font-size:0px;padding:0\">%%=\
+                <div style=\"font-size:16px\">Ihr Abreisetag:</div>=%%\
+                <span style=\"font:700 0/0 a\">x</span><table><tr><td>%%=\
+                <span style=\"font-size:150%\">still zero</span></td></tr></table>\
+                </td></tr></table>\
+                <div style=\"font-size: 0\">Preheader</div><p>Body</p>";
+    assert_eq!(extract(html), "<p>Ihr Abreisetag:</p><p>Body</p>");
+}
+
+#[test]
+fn text_deeper_in_a_zero_font_size_stays() {
+    // A button whose size comes from the sender's style sheet, by class,
+    // under a cell at font-size:0: the sheet is never read here, so the
+    // zero doesn't pass through an element it could have sized.
+    let html = "<style>.btn{font-size:18px}</style>\
+                <table><tr><td style=\"font-size:0\"><table><tr>\
+                <td class=\"btn\"><a href=\"https://shop.example/\">Shop Now</a></td>\
+                </tr></table></td></tr></table>";
+    assert_eq!(
+        extract(html),
+        "<p><a href=\"https://shop.example/\">Shop Now</a></p>"
+    );
+}
+
+#[test]
+fn text_the_sheet_sizes_by_tag_stays() {
+    // A sheet that sizes `p` and `h3` makes them readable under a table at
+    // font-size:0; a sheet that sizes nothing leaves them at zero.
+    let body = "<table style=\"font-size:0\"><tr><td><h3>Point Rewards</h3>\
+                <p>You have 871 points!</p></td></tr></table>";
+    let sized = format!(
+        "<style>/* sizes */ @media screen {{ p, ul {{ font-size: 16px }} }} h3{{font-size:24px}}</style>{body}"
+    );
+    assert_eq!(
+        extract(&sized),
+        "<h3>Point Rewards</h3><p>You have 871 points!</p>"
+    );
+    let unsized_ = format!("<style>p {{ color: red }} .x {{ font-size: 9px }}</style>{body}");
+    assert_eq!(extract(&unsized_), "");
+    let any = format!("<style>* {{ font-size: 14px }}</style>{body}");
+    assert!(extract(&any).contains("871"));
+}
+
+#[test]
 fn a_heading_holds_a_line_not_boxes() {
     let html = "<h2><p>Your package</p><p>was delivered!</p></h2><p><div>a</div><div>b</div></p>";
     assert_eq!(

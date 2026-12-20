@@ -1260,7 +1260,6 @@ msgstr "Abriendo {file}…"
 msgid "Could not open {file}: {e}"
 msgstr "No se pudo abrir {file}: {e}"
 
-#. Rightmost, beside the window controls, as in the main window.
 msgid "Actions"
 msgstr "Acciones"
 
@@ -7304,6 +7303,13 @@ msgid "Opens the list’s unsubscribe page in your browser"
 msgstr ""
 "Abre en el navegador la página para cancelar la suscripción de la lista"
 
+#, fuzzy
+msgid "Open Messages"
+msgstr "Abrir archivo de mensaje"
+
+msgid "Close Others"
+msgstr ""
+
 msgid "Clear All"
 msgstr "Borrar todo"
 
@@ -7953,6 +7959,10 @@ msgstr "Parte superior de la lista"
 msgid "Bottom of the list"
 msgstr "Parte inferior de la lista"
 
+#, fuzzy
+msgid "Under the text"
+msgstr "Ocultar texto citado"
+
 msgid "Theme"
 msgstr "Tema"
 
@@ -8526,11 +8536,16 @@ msgstr ""
 "Auméntalo si los deslizamientos se quedan cortos. No afecta a los arrastres "
 "con el ratón."
 
-msgid "Hover Actions"
-msgstr "Acciones al pasar el cursor"
+#, fuzzy
+msgid "Show actions in the message list"
+msgstr "Paleta de acciones en la lista de mensajes"
 
-msgid "Show actions on hover"
-msgstr "Mostrar las acciones al pasar el cursor"
+msgid "Only on hover"
+msgstr ""
+
+#, fuzzy
+msgid "Position"
+msgstr "destino"
 
 msgid "Columns"
 msgstr "Columnas"
@@ -8864,6 +8879,10 @@ msgstr "Ha fallado la comprobación gramatical: {error}"
 
 msgid "No suggestions"
 msgstr "Sin sugerencias"
+
+#, fuzzy
+msgid "Remove Link"
+msgstr "Quitar acción"
 
 msgid "Spelling Language"
 msgstr "Idioma del corrector ortográfico"
@@ -10685,6 +10704,13 @@ msgstr "Mensajes individuales como tarjetas"
 msgid "Off fills the pane edge to edge."
 msgstr "Al desactivarlo, el contenido ocupa todo el ancho del panel."
 
+#, fuzzy
+msgid "Open messages in one window"
+msgstr "Abrir mensajes en la vista de lectura."
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr "Posición de la barra de búsqueda"
 
@@ -11100,6 +11126,12 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Hover Actions"
+#~ msgstr "Acciones al pasar el cursor"
+
+#~ msgid "Show actions on hover"
+#~ msgstr "Mostrar las acciones al pasar el cursor"
 
 #, fuzzy
 #~ msgid "Plain Emoji"
@@ -11762,9 +11794,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Always visible"
 #~ msgstr "Siempre visible"
-
-#~ msgid "Actions palette in the message list"
-#~ msgstr "Paleta de acciones en la lista de mensajes"
 
 #~ msgid "The ⋯ row under each message."
 #~ msgstr "La fila ⋯ situada debajo de cada mensaje."

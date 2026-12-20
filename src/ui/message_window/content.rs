@@ -71,7 +71,7 @@ impl MessageWindow {
 /// The window/title text for a message (its subject, or a placeholder).
 pub(super) fn title_text(m: &Message) -> String {
     if m.subject.trim().is_empty() {
-        "(No subject)".to_string()
+        crate::i18n::i18n("(no subject)")
     } else {
         m.subject.clone()
     }
@@ -185,8 +185,7 @@ mod tests {
     #[test]
     fn a_window_without_a_subject_says_so() {
         assert_eq!(title_text(&member(1, "Hello")), "Hello");
-        // Untranslated, a known quirk.
-        assert_eq!(title_text(&member(1, "  ")), "(No subject)");
+        assert_eq!(title_text(&member(1, "  ")), "(no subject)");
         assert_eq!(title_text(&member(1, " x ")), " x ");
     }
 }
