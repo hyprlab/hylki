@@ -100,6 +100,10 @@
   appeared in Reader View: in one booking confirmation, stray `%%=` and
   `=%%` between the details of the stay. Reader View now leaves it out, as
   the message's own layout does.
+- **Fix: the sidebar changed width while Attachments loaded** (#840,
+  reported by johanneskoester). Beside the account rail, the sidebar grew
+  and shrank with the number in "Indexing N messages…" at its foot. That
+  status now has a line of its own above the count.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.

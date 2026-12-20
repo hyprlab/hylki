@@ -22,11 +22,14 @@ pub(super) struct SideSlots {
     kind: gtk::Box,
     sort: gtk::Box,
     folders: gtk::Box,
-    /// The sidebar's foot: what the network is doing, and the count.
+    /// The sidebar's foot: what the network is doing above the count, a
+    /// line of its own so its changing number never widens the sidebar
+    /// (#840).
     foot: gtk::Box,
     foot_status: gtk::Box,
     foot_count: gtk::Box,
-    /// The account slot follows the drop-down's visibility, bound once.
+    /// The account and status slots follow their widgets' visibility,
+    /// bound once.
     bound: std::cell::Cell<bool>,
 }
 
@@ -63,11 +66,11 @@ impl SideSlots {
         }
         let search_row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         search_row.add_css_class("list-search-row");
-        let foot = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        let foot = gtk::Box::new(gtk::Orientation::Vertical, 4);
         foot.add_css_class("gallery-sidebar-footer");
         let foot_status = slot();
-        foot_status.set_hexpand(true);
         let foot_count = slot();
+        foot_count.set_halign(gtk::Align::End);
         foot.append(&foot_status);
         foot.append(&foot_count);
         SideSlots {
@@ -116,10 +119,14 @@ impl SideSlots {
             self.view.append(&w.view_toggles);
             self.view.append(&w.size_scale);
             self.account.append(&w.account_dropdown);
-            // The slot comes and goes with the drop-down.
+            // The slots come and go with what they hold.
             if !self.bound.replace(true) {
                 w.account_dropdown
                     .bind_property("visible", &self.account, "visible")
+                    .sync_create()
+                    .build();
+                w.status_box
+                    .bind_property("visible", &self.foot_status, "visible")
                     .sync_create()
                     .build();
             }
