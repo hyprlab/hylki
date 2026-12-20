@@ -228,20 +228,19 @@ impl AppModel {
         let closed = move || {
             let _ = s.send(AppMsg::PopoutClosed(key));
         };
-        let place_window = |window: &adw::Window| {
-            window.set_transient_for(Some(&self.window));
-            super::assistant::follow_focus(window);
-        };
         if !self.message_tabs_on {
             let place = Place::alone(closed);
-            place_window(place.window());
+            place.window().set_transient_for(Some(&self.window));
+            super::assistant::follow_focus(place.window());
             return place;
         }
+        // No parent for the shared window: the desktop keeps a transient one
+        // above the main window, and this one stays open to work beside it.
         let tabs = match self.message_tabs.take().filter(|t| t.is_open()) {
             Some(tabs) => tabs,
             None => {
                 let tabs = MessageTabs::new();
-                place_window(tabs.toplevel());
+                super::assistant::follow_focus(tabs.toplevel());
                 tabs
             }
         };

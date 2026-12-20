@@ -50,7 +50,7 @@
   <kbd>Ctrl+Shift+Tab</kbd> go to the next and the one before,
   <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
   <kbd>Ctrl+W</kbd> closes the message on show and <kbd>F9</kbd> hides the
-  sidebar. It is off by default.
+  sidebar. The window can go behind the main one. It is off by default.
 
 - **Changed: a new install has no New Message button in the sidebar.** The
   **+** in the message list's header starts a new message. An install from

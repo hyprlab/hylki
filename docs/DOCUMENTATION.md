@@ -2818,7 +2818,9 @@ they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
 **Settings → Reading → Open messages in one window** puts every message
 opened this way in the same window. Once it holds two, a sidebar lists them by
 sender and subject, in the order they were opened, and a click shows one.
-Opening a message that is there already goes to it.
+Opening a message that is there already goes to it. Unlike a
+message's own window, which stays above the main one, this window can go
+behind it.
 
 - **Ctrl+Tab** and **Ctrl+Shift+Tab**, or **Ctrl+Page Down** and
   **Ctrl+Page Up**, go to the next message and the one before. **Alt+1** to
