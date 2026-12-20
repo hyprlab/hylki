@@ -71,6 +71,10 @@
   form, and leaving the page asked to save an account that could not be seen.
   The form now opens, with its back and close buttons. Settings closed on
   such a form opens on the list again, not on the form under a second header.
+- **Fix: the list shook while its scrollbar was held** (#832, reported by
+  samuel-edlmeier). In a long list the rows jumped up and down for as long
+  as the scrollbar was held still. The month shown beside it could also be
+  one the list was not at.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.
