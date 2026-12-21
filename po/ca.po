@@ -2695,6 +2695,14 @@ msgstr ""
 "L'Hylki mostra l'etiqueta però no n'aplica les regles."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "El servidor ha trigat massa a respondre."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "No s'ha pogut llegir la resposta del servei."
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "Desxifrat amb la teva clau."
 
@@ -2749,6 +2757,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Hylki, en aquest ordinador"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Revocada"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2785,13 +2804,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "No s'ha pogut verificar el certificat del servidor: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "El gpg no ha xifrat el missatge."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -6069,6 +6087,12 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "Xifrat amb OpenPGP"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Destinataris"
+msgstr[1] "Destinataris"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "No desxifrat"
 
@@ -6561,6 +6585,10 @@ msgstr "Afegeix a contactes"
 
 msgid "Directory"
 msgstr "Directori"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Notificacions"
 
 msgid "Members"
 msgstr "Membres"
@@ -7966,6 +7994,15 @@ msgstr "Botons de notificació"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Les claus d'altres persones"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 anys"
@@ -10205,6 +10242,18 @@ msgstr ""
 "L'Hylki ho tornarà a provar a la propera connexió."
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Encara no s'ha pogut enviar «{subject}»: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Encara no s'ha pogut enviar «{subject}»: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "no és un missatge de l'Outlook"
 
@@ -10339,9 +10388,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Encara no s'ha pogut enviar «{subject}»: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "No s'ha pogut carregar el codi font: {e}"
@@ -10502,15 +10548,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "S'estan indexant {n} missatges…"
 msgstr[1] "S'estan indexant {n} missatges…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"No hi ha connexió de xarxa. El missatge és a la bústia de sortida i "
-"s'enviarà quan torni la connexió."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 #, fuzzy
@@ -10528,6 +10565,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "L'enviament ha fallat: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"No hi ha connexió de xarxa. El missatge és a la bústia de sortida i "
+"s'enviarà quan torni la connexió."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "«{subject}» s'enviarà {when}"
@@ -10722,6 +10766,23 @@ msgstr "Les claus es gestionen a OpenPGP, a la barra lateral."
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "La clau del remitent s'ha importat del missatge."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Xifrat i signat"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Xifra amb OpenPGP amb la clau de cada destinatari"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Notificacions"
 
 msgid "GNOME Online Account"
 msgstr "Compte en línia del GNOME"

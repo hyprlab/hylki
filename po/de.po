@@ -2603,6 +2603,14 @@ msgstr ""
 "gekennzeichnet. Die Regeln der Kennzeichnung werden hier nicht angewendet."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Zeitüberschreitung bei der Serverantwort."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Serverantwort konnte nicht verarbeitet werden."
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "Mit eigenem Schlüssel entschlüsselt."
 
@@ -2664,6 +2672,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Ordner auf diesem Gerät"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Zurückgezogen"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2705,13 +2724,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr "Das S/MIME-Zertifikat für {address} ist abgelaufen."
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Die Zertifikate des Servers konnten nicht verifiziert werden: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "gpg hat die Nachricht nicht verschlüsselt."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -5891,6 +5909,12 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "Mit S/MIME signieren"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Empfänger"
+msgstr[1] "Empfänger"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "Unverschlüsselte Speicherung"
 
@@ -6363,6 +6387,10 @@ msgstr "Zu Kontakten hinzufügen"
 
 msgid "Directory"
 msgstr "Verzeichnis"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Zertifikat"
 
 msgid "Members"
 msgstr "Mitglieder"
@@ -7695,6 +7723,15 @@ msgstr "Kein eigenes Zertifikat"
 
 msgid "Import one with gpgsm --import."
 msgstr "Mit »gpgsm --import« importieren."
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Schlüssel anderer Personen"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 Jahre"
@@ -9863,6 +9900,18 @@ msgstr ""
 "({e}). Erneuter Versuch bei der nächsten Verbindung."
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "»{subject}« konnte immer noch nicht gesendet werden: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "»{subject}« konnte immer noch nicht gesendet werden: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "Bei dem Entwurf handelt es sich nicht um eine OpenPGP-Nachricht."
 
@@ -10005,9 +10054,6 @@ msgid ""
 msgstr ""
 "Dieses Konto darf nicht von {address} senden. Die Organisation erteilt diese "
 "Berechtigung in »Exchange«."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "»{subject}« konnte immer noch nicht gesendet werden: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Quelltext konnte nicht geladen werden: {e}"
@@ -10162,15 +10208,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} Nachricht wird gelesen…"
 msgstr[1] "{n} Nachrichten werden gelesen…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Keine Netzwerkverbindung. Die Nachricht befindet sich im Postausgang und "
-"wird gesendet, sobald die Verbindung wiederhergestellt ist."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10185,6 +10222,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Senden fehlgeschlagen: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Keine Netzwerkverbindung. Die Nachricht befindet sich im Postausgang und "
+"wird gesendet, sobald die Verbindung wiederhergestellt ist."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "»{subject}« wird {when} gesendet"
@@ -10371,6 +10415,23 @@ msgstr ""
 
 msgid "The Send menu turns it off for one message."
 msgstr "Das Menü »Senden« deaktiviert dies für eine einzelne Nachricht."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Verschlüsselt und signiert"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Verschlüsseln, sofern alle Empfänger einen Schlüssel haben"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Zertifikat"
 
 msgid "GNOME Online Account"
 msgstr "GNOME-Online-Konto"

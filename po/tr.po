@@ -2628,6 +2628,14 @@ msgstr ""
 "gösterir ancak etiketin kurallarını uygulamaz."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Sunucunun yanıt vermesi çok uzun sürdü."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Sunucunun yanıtı okunamadı."
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "Anahtarınızla şifresi çözüldü."
 
@@ -2682,6 +2690,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Bu bilgisayardaki klasörler"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "İptal Edilmiş"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2718,13 +2737,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Sunucunun sertifikası doğrulanamadı: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "gpg iletiyi şifreleyemedi."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -6008,6 +6026,12 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "OpenPGP ile şifrelenmiş"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Alıcılar"
+msgstr[1] "Alıcılar"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "Şifrelemeden Sakla"
 
@@ -6483,6 +6507,10 @@ msgstr "Kişilere Ekle"
 
 msgid "Directory"
 msgstr "Dizin"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Bildirimler"
 
 msgid "Members"
 msgstr "Üyeler"
@@ -7856,6 +7884,15 @@ msgstr "Bildirim Düğmeleri"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Başkalarının anahtarları"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 yıl"
@@ -10060,6 +10097,18 @@ msgstr ""
 "yeniden dener."
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "“{subject}” yine de gönderilemedi: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "“{subject}” yine de gönderilemedi: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "Taslak bir OpenPGP iletisi değil."
 
@@ -10197,9 +10246,6 @@ msgid ""
 msgstr ""
 "Bu hesap {address} adresinden e-posta gönderemeyebilir. Kuruluşunuz bu "
 "yetkiyi Exchange üzerinden verir."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "“{subject}” yine de gönderilemedi: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Kaynak yüklenemedi: {e}"
@@ -10358,15 +10404,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} ileti okunuyor…"
 msgstr[1] "{n} ileti okunuyor…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Ağ bağlantısı yok. İleti Giden Kutusu'nda ve bağlantı geri geldiğinde "
-"gönderilecek."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10381,6 +10418,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Gönderim başarısız: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Ağ bağlantısı yok. İleti Giden Kutusu'nda ve bağlantı geri geldiğinde "
+"gönderilecek."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "“{subject}” şu zaman gönderilecek: {when}"
@@ -10565,6 +10609,23 @@ msgstr "Anahtarlar kenar çubuğundaki OpenPGP altından yönetilir."
 
 msgid "The Send menu turns it off for one message."
 msgstr ""
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Şifrelenmiş ve imzalanmış"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Her alıcının anahtarını kullanarak OpenPGP ile şifrele"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Bildirimler"
 
 msgid "GNOME Online Account"
 msgstr "GNOME Çevrimiçi Hesabı"

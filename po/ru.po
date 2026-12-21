@@ -2683,6 +2683,14 @@ msgstr ""
 "показывает метку, но не применяет ее правила."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Сервер отвечал слишком долго."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Ответ сервера не удалось прочитать."
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "Расшифровано с помощью вашего ключа."
 
@@ -2737,6 +2745,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Папки на этом компьютере"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Отозвано"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2773,13 +2792,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Сертификат сервера не удалось проверить: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "Программе gpg не удалось зашифровать сообщение."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -6083,6 +6101,13 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "Зашифровано с помощью OpenPGP"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Получатели"
+msgstr[1] "Получатели"
+msgstr[2] "Получатели"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "Хранить без шифрования"
 
@@ -6569,6 +6594,10 @@ msgstr "Добавить в Контакты"
 
 msgid "Directory"
 msgstr "Каталог"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Уведомления"
 
 msgid "Members"
 msgstr "Члены"
@@ -7971,6 +8000,16 @@ msgstr "Кнопки в уведомлениях"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Ключи других людей"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "2 years"
 msgstr "2 года"
@@ -10199,6 +10238,18 @@ msgstr ""
 "повторит попытку при следующем подключении."
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Всё ещё не удаётся отправить «{subject}»: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Всё ещё не удаётся отправить «{subject}»: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "Этот черновик не является сообщением OpenPGP."
 
@@ -10335,9 +10386,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Всё ещё не удаётся отправить «{subject}»: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Не удалось загрузить исходный код: {e}"
@@ -10500,15 +10548,6 @@ msgstr[0] "Чтение {n} сообщений…"
 msgstr[1] "Чтение {n} сообщений…"
 msgstr[2] "Чтение {n} сообщений…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Нет подключения к сети. Сообщение находится в папке «Исходящие» и будет "
-"отправлено, когда соединение восстановится."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10523,6 +10562,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Не удалось отправить: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Нет подключения к сети. Сообщение находится в папке «Исходящие» и будет "
+"отправлено, когда соединение восстановится."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "Письмо «{subject}» будет отправлено {when}"
@@ -10720,6 +10766,23 @@ msgstr "Ключи управляются в OpenPGP на боковой пан�
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "Ключ отправителя получен из сообщения."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Зашифровано и подписано"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Зашифровать с помощью OpenPGP для каждого получателя"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Уведомления"
 
 msgid "GNOME Online Account"
 msgstr "Сетевая учётная запись GNOME"

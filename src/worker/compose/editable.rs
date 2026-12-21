@@ -10,7 +10,7 @@ use crate::worker::{format_recipient, parse_recipients};
 /// Render an address header back into the form the composer's fields use —
 /// `Ada Lovelace <ada@example.com>, bob@example.com` — keeping display names so
 /// editing a queued message doesn't reduce everyone to a bare address.
-pub(in crate::worker) fn addr_list(header: Option<&mail_parser::Address>) -> String {
+pub(crate) fn addr_list(header: Option<&mail_parser::Address>) -> String {
     header
         .map(|a| {
             a.iter()
@@ -117,6 +117,31 @@ pub(in crate::worker) fn queued_with_bcc(raw: &[u8], envelope_rcpts: &[String]) 
     )
 }
 
+/// How long the header block of `raw` is, without the empty line after it.
+pub(super) fn headers_len(raw: &[u8]) -> usize {
+    raw.windows(4)
+        .position(|w| w == b"\r\n\r\n")
+        .map_or(0, |at| at + 2)
+}
+
+/// `raw` without its To and Cc.
+pub(in crate::worker) fn without_recipients(raw: &[u8]) -> Vec<u8> {
+    let end = headers_len(raw);
+    let mut out = Vec::with_capacity(raw.len());
+    let mut keep = true;
+    for line in raw[..end].split_inclusive(|b| *b == b'\n') {
+        if !line.starts_with(b" ") && !line.starts_with(b"\t") {
+            let name = line.split(|b| *b == b':').next().unwrap_or_default();
+            keep = !(name.eq_ignore_ascii_case(b"to") || name.eq_ignore_ascii_case(b"cc"));
+        }
+        if keep {
+            out.extend_from_slice(line);
+        }
+    }
+    out.extend_from_slice(&raw[end..]);
+    out
+}
+
 /// The Message-IDs of an `In-Reply-To` or `References` header, without
 /// their angle brackets, space-separated.
 fn msgid_list(hv: &mail_parser::HeaderValue) -> String {
@@ -152,7 +177,14 @@ pub(crate) fn decrypt_draft(raw: &[u8]) -> Result<Vec<u8>, String> {
     let u = crate::mail::protected::unwrap_message(raw)
         .ok_or_else(|| crate::i18n::i18n("The draft is not an encrypted message."))?;
     match u.inner {
-        Some(inner) if u.status.decrypted => Ok(merge_decrypted(raw, &inner)),
+        Some(inner) if u.status.decrypted => {
+            let merged = merge_decrypted(raw, &inner);
+            // It sits around the signature, not in what was signed.
+            Ok(match addr_list_of_bcc(&merged).is_empty() {
+                true => with_bcc(&merged, &u.status.bcc),
+                false => merged,
+            })
+        }
         _ => Err(u
             .status
             .notes
@@ -160,6 +192,13 @@ pub(crate) fn decrypt_draft(raw: &[u8]) -> Result<Vec<u8>, String> {
             .cloned()
             .unwrap_or_else(|| crate::i18n::i18n("The draft could not be decrypted."))),
     }
+}
+
+fn addr_list_of_bcc(raw: &[u8]) -> String {
+    mail_parser::MessageParser::default()
+        .parse_headers(raw)
+        .map(|p| addr_list(p.bcc()))
+        .unwrap_or_default()
 }
 
 /// The outer header fields of `outer` that `inner` (a decrypted entity)
@@ -186,10 +225,8 @@ pub(in crate::worker) fn merge_decrypted(outer: &[u8], inner: &[u8]) -> Vec<u8> 
                 .map(|(n, _)| n.trim().to_ascii_lowercase())
                 .unwrap_or_default();
             keep = !name.is_empty()
-                && !matches!(
-                    name.as_str(),
-                    "content-type" | "content-transfer-encoding" | "mime-version"
-                )
+                && !name.starts_with("content-")
+                && name != "mime-version"
                 && !inner_names.contains(&name);
         }
         if keep {

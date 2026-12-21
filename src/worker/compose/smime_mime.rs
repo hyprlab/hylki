@@ -2,19 +2,25 @@
 //! MIME entity, signed into `multipart/signed` (#478), laid out byte for byte
 //! as OpenPGP's is, and encrypted into `application/pkcs7-mime` (#847).
 //!
+//! CMS names every recipient's certificate to all the others, and gpgsm
+//! cannot leave that out as gpg can. So whoever is in Bcc gets a message of
+//! their own, encrypted to them alone (see [`Copies`]).
+//!
 //! Unlike OpenPGP mail, an encrypted message keeps its subject readable.
 //! Outlook, Apple Mail and Thunderbird all send it that way, and Outlook and
 //! Apple Mail would show the placeholder as the subject.
 
 use lettre::message::header::{ContentDisposition, ContentType, HeaderName, HeaderValue};
-use lettre::message::SinglePart;
+use lettre::message::{MessageBuilder, SinglePart};
+use lettre::{Address, Message as LettreMessage};
 
 use crate::i18n::{i18n, i18n_f};
-use crate::mail::smime::{bcc_problem, sign_detached, Encryptor, Gpgsm, SignError};
+use crate::mail::smime::{sign_detached, Encryptor, Gpgsm, SignError};
 use crate::worker::compose::build::file_body;
+use crate::worker::compose::editable::{headers_len, with_bcc};
 use crate::worker::compose::pgp_mime::{signed_multipart, split_recipients, PgpEntity};
 use crate::worker::smtp::SmtpError;
-use crate::worker::OutgoingMessage;
+use crate::worker::{parse_recipients, OutgoingMessage};
 
 /// On a draft of a message to be encrypted with S/MIME, so the composer has
 /// that ticked again when it is reopened.
@@ -67,45 +73,99 @@ impl Smime {
         }
     }
 
-    /// `entity` signed, then encrypted, as this says.
-    pub(super) fn wrap(
+    /// The message: `entity` signed, then encrypted, as this says, under
+    /// the headers of `builder`.
+    pub(super) fn finish(
         &self,
+        builder: MessageBuilder,
         msg: &OutgoingMessage,
         from_addr: &str,
         entity: PgpEntity,
-    ) -> Result<SinglePart, SmtpError> {
+    ) -> Result<Built, SmtpError> {
         let gpgsm = Gpgsm::system();
         if !self.encrypt {
-            return smime_sign(&gpgsm, from_addr, entity);
+            let signed = smime_sign(&gpgsm, from_addr, entity)?;
+            return Ok(Built::One(builder.singlepart(signed)?));
         }
         let data = if self.sign {
             smime_sign(&gpgsm, from_addr, entity)?.formatted()
         } else {
             entity.formatted()
         };
-        let (visible, hidden) = split_recipients(msg, from_addr);
-        let to = match self.draft {
+        // A draft is for its writer alone.
+        let (visible, hidden) = match self.draft {
             true => (Vec::new(), Vec::new()),
-            false => (visible, hidden),
+            false => split_recipients(msg, from_addr),
         };
-        smime_encrypt(&Encryptor::system(), from_addr, to, &data)
+        let seal = Encryptor::system().seal(from_addr, &[&visible[..], &hidden].concat())?;
+        if hidden.is_empty() {
+            let part = encrypted_part(seal.encrypt(&visible, &data)?);
+            return Ok(Built::One(builder.singlepart(part)?));
+        }
+
+        // The same message for each, at the same moment.
+        let builder = builder.date_now();
+        let from: Address = from_addr.parse()?;
+        let to = |rcpts: Vec<Address>, readers: &[String], data: &[u8]| {
+            let envelope = lettre::address::Envelope::new(Some(from.clone()), rcpts)?;
+            let part = encrypted_part(seal.encrypt(readers, data)?);
+            Ok::<_, SmtpError>(builder.clone().envelope(envelope).singlepart(part)?)
+        };
+        let mut open = Vec::new();
+        let mut own = Vec::new();
+        for (_, addr) in [&msg.to, &msg.cc, &msg.bcc]
+            .into_iter()
+            .flat_map(|field| parse_recipients(field))
+        {
+            let list = match hidden.iter().any(|h| h.eq_ignore_ascii_case(addr.trim())) {
+                true => &mut own,
+                false => &mut open,
+            };
+            let addr: Address = addr.trim().parse()?;
+            if !list.contains(&addr) {
+                list.push(addr);
+            }
+        }
+        let mut bcc = Vec::new();
+        for addr in own {
+            let reader = addr.to_string();
+            bcc.push(to(vec![addr], &[reader], &data)?);
+        }
+        let main = match open.is_empty() {
+            true => bcc.remove(0),
+            false => to(open, &visible, &data)?,
+        };
+        let sent = to(vec![from.clone()], &[], &bcc_inside(&data, &msg.bcc))?.formatted();
+        Ok(Built::Copies(Box::new(Copies { main, bcc, sent })))
     }
 }
 
-/// `data`, a MIME entity, encrypted to the `visible` recipients and to the
-/// sender. Every recipient can read off who the others are, so a message
-/// with any that were to stay `hidden` is not sent like this at all.
-fn smime_encrypt(
-    encryptor: &Encryptor,
-    from_addr: &str,
-    (visible, hidden): (Vec<String>, Vec<String>),
-    data: &[u8],
-) -> Result<SinglePart, SmtpError> {
-    if let Some(problem) = bcc_problem(&hidden) {
-        return Err(problem.into());
-    }
-    let sealed = encryptor.encrypt(from_addr, &visible, data)?;
-    Ok(SinglePart::builder()
+/// A message built to be sent.
+pub(in crate::worker) enum Built {
+    One(LettreMessage),
+    /// Encrypted with S/MIME, with recipients the others are not to know of.
+    Copies(Box<Copies>),
+}
+
+/// One message as the several that have to be sent (#847).
+pub(in crate::worker) struct Copies {
+    /// For To and Cc; for the first in Bcc when nobody else is named.
+    pub(in crate::worker) main: LettreMessage,
+    /// For each of the others in Bcc, encrypted to them alone.
+    pub(in crate::worker) bcc: Vec<LettreMessage>,
+    /// What is filed in Sent: encrypted to the sender alone, with the Bcc
+    /// inside, where nobody else can read it.
+    pub(in crate::worker) sent: Vec<u8>,
+}
+
+/// `entity` with a `Bcc` among its own headers.
+fn bcc_inside(entity: &[u8], bcc: &str) -> Vec<u8> {
+    let (headers, rest) = entity.split_at(headers_len(entity));
+    [headers, &with_bcc(&[], bcc), rest].concat()
+}
+
+fn encrypted_part(der: Vec<u8>) -> SinglePart {
+    SinglePart::builder()
         .header(
             ContentType::parse(
                 "application/pkcs7-mime; smime-type=enveloped-data; name=\"smime.p7m\"",
@@ -113,7 +173,7 @@ fn smime_encrypt(
             .expect("static content type"),
         )
         .header(ContentDisposition::attachment("smime.p7m"))
-        .body(file_body(sealed)))
+        .body(file_body(der))
 }
 
 /// `entity` signed with the certificate for the From address. An alias

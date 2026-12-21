@@ -1005,7 +1005,7 @@ impl Component for Compose {
                     generation,
                     badges,
                     statuses,
-                } => self.on_keys_found(generation, badges, statuses, widgets),
+                } => self.on_keys_found(generation, badges, statuses, widgets, &sender),
                 ComposeInput::ToggleReceipt(on) => self.on_toggle_receipt(on),
                 ComposeInput::Smime(input) => self.on_smime(input, widgets, &sender),
                 ComposeInput::SetImportance(importance) => self.on_set_importance(importance),

@@ -100,6 +100,9 @@ impl MessageView {
             .take()
             .map(|p| self.settle_smime(account_id, id, p, sender));
         self.member_checks.insert((account_id, id), *check);
+        if self.show_inner_bcc() && self.webview_ready {
+            self.render();
+        }
         if self.webview_ready {
             self.patch_verify_badge(account_id, id);
             self.patch_unsub(account_id, id);

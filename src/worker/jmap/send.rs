@@ -1,9 +1,12 @@
 //! Sending through EmailSubmission: identities, the Sent copy the server
 //! files, the answered mark, and the Outbox.
 
+use std::collections::VecDeque;
+
 use crate::cache::Cache;
 use crate::config::AccountConfig;
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::i18n;
+use crate::worker::bcc_copies::flush_failed;
 use crate::worker::compose::build::build_email;
 use crate::worker::compose::editable::{queued_with_bcc, with_bcc};
 use crate::worker::jmap::index::JmapState;
@@ -81,18 +84,8 @@ pub(super) fn jmap_identity_for(s: &JmapSession, from: &str) -> Result<String, S
         .ok_or_else(|| "the server offers no sending identity for this account".to_string())
 }
 
-/// Send raw RFC 5322 bytes: upload, import into the Sent folder, submit.
-/// The server files nothing else, so the copy is the imported message; a
-/// refused submission takes it back out.
-pub(super) fn jmap_submit(
-    s: &JmapSession,
-    raw: &[u8],
-    from: &str,
-    rcpts: &[String],
-    sent_mailbox: &str,
-) -> Result<String, String> {
-    let blob = jmap_upload(s, raw, "message/rfc822")?;
-    let identity = jmap_identity_for(s, from)?;
+/// Put an uploaded message into a mailbox, read; its id.
+fn jmap_import(s: &JmapSession, blob: &str, sent_mailbox: &str) -> Result<String, String> {
     let responses = jmap_call(
         s,
         &[CAP_CORE, CAP_MAIL],
@@ -110,7 +103,7 @@ pub(super) fn jmap_submit(
         )],
     )?;
     let imported = args(&responses, 0);
-    let email_id = imported["created"]["m"]["id"]
+    imported["created"]["m"]["id"]
         .as_str()
         .map(str::to_string)
         .ok_or_else(|| {
@@ -122,7 +115,39 @@ pub(super) fn jmap_submit(
                     .or(why["type"].as_str())
                     .unwrap_or("unknown reason")
             )
-        })?;
+        })
+}
+
+/// File `raw` in the mailbox where `submitted` is, and take that out: the
+/// server files what it sends, which is not always what the sender keeps
+/// (#847). The id of the copy left there.
+fn jmap_replace_sent(s: &JmapSession, submitted: String, raw: &[u8], mailbox: &str) -> String {
+    let filed = jmap_upload(s, raw, "message/rfc822").and_then(|b| jmap_import(s, &b, mailbox));
+    match filed {
+        Ok(id) => {
+            let _ = jmap_destroy_all(s, &[submitted]);
+            id
+        }
+        Err(e) => {
+            tracing::warn!("could not file the copy with the Bcc, keeping what was sent: {e}");
+            submitted
+        }
+    }
+}
+
+/// Send raw RFC 5322 bytes: upload, import into the Sent folder, submit.
+/// The server files nothing else, so the copy is the imported message; a
+/// refused submission takes it back out.
+pub(super) fn jmap_submit(
+    s: &JmapSession,
+    raw: &[u8],
+    from: &str,
+    rcpts: &[String],
+    sent_mailbox: &str,
+) -> Result<String, String> {
+    let blob = jmap_upload(s, raw, "message/rfc822")?;
+    let identity = jmap_identity_for(s, from)?;
+    let email_id = jmap_import(s, &blob, sent_mailbox)?;
     let envelope = serde_json::json!({
         "mailFrom": { "email": from },
         "rcptTo": rcpts.iter().map(|r| serde_json::json!({ "email": r })).collect::<Vec<_>>(),
@@ -211,7 +236,7 @@ pub(super) async fn jmap_send_message(
         .ok_or_else(|| "the account has no Sent folder to file the copy in".to_string())?;
     let reply = jmap_reply_target(account, account_id, state, cache, &message.in_reply_to);
     let sess = s.clone();
-    let ((folder_id, path), email_id) =
+    let ((folder_id, path, _), email_id) =
         blocking(move || jmap_submit_filed(&sess, &raw, &from, &rcpts, reply, sent)).await?;
     jmap_index_sent_copy(
         s, account_id, folder_id, &path, &email_id, cache, state, emit,
@@ -237,7 +262,8 @@ fn jmap_reply_target(
 
 /// [`jmap_submit`] with the copy filed in `reply` when there is one, and in
 /// `sent` when there is not or that mailbox will not take it (one the user
-/// may only read). The folder that took it, and the copy's id.
+/// may only read). The folder that took it (with its mailbox), and the
+/// copy's id.
 fn jmap_submit_filed(
     s: &JmapSession,
     raw: &[u8],
@@ -245,17 +271,17 @@ fn jmap_submit_filed(
     rcpts: &[String],
     reply: Option<(u32, String, String)>,
     sent: (u32, String, String),
-) -> Result<((u32, String), String), String> {
+) -> Result<((u32, String, String), String), String> {
     if let Some((folder_id, path, mailbox_id)) = reply {
         match jmap_submit(s, raw, from, rcpts, &mailbox_id) {
             Err(e) if e.starts_with(IMPORT_REFUSED) => {
                 tracing::warn!("could not file the reply's copy in {path}, using Sent: {e}");
             }
-            r => return r.map(|id| ((folder_id, path), id)),
+            r => return r.map(|id| ((folder_id, path, mailbox_id), id)),
         }
     }
     let (folder_id, path, mailbox_id) = sent;
-    jmap_submit(s, raw, from, rcpts, &mailbox_id).map(|id| ((folder_id, path), id))
+    jmap_submit(s, raw, from, rcpts, &mailbox_id).map(|id| ((folder_id, path, mailbox_id), id))
 }
 
 /// Put the sent copy in the cache and on screen before the app is told the
@@ -323,13 +349,13 @@ pub(super) async fn jmap_flush_outbox(
     emit: &impl Fn(WorkerEvent),
 ) {
     let Some(cache) = cache else { return };
-    let items = due_outbox_items(cache, account_id, id);
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
     if items.is_empty() {
         return;
     }
     emit(WorkerEvent::Status(i18n("Sending…")));
     let mut sent_any = false;
-    for item in items {
+    while let Some(item) = items.pop_front() {
         let Some(sent) = jmap_sent_target(account, state, item.sent_path.as_deref()) else {
             cache.record_outbox_failure(item.id, "no Sent folder to file the copy in");
             continue;
@@ -342,13 +368,37 @@ pub(super) async fn jmap_flush_outbox(
             &raw_in_reply_to(&item.raw),
         );
         let sess = s.clone();
-        let raw = queued_with_bcc(&item.raw, &item.rcpts);
+        // In copies (#847), nothing outside may name who is in Bcc.
+        let raw = match item.sent_raw.is_some() || item.bcc_of.is_some() {
+            true => item.raw.clone(),
+            false => queued_with_bcc(&item.raw, &item.rcpts),
+        };
         let from = item.from_addr.clone();
         let rcpts = item.rcpts.clone();
-        match blocking(move || jmap_submit_filed(&sess, &raw, &from, &rcpts, reply, sent)).await {
+        let (sent_raw, bcc_copy) = (item.sent_raw.clone(), item.bcc_of.is_some());
+        let submitted = blocking(move || {
+            let (place, id) = jmap_submit_filed(&sess, &raw, &from, &rcpts, reply, sent)?;
+            // Gone. What was imported to be sent makes way for the copy to
+            // keep, or, for a Bcc recipient's own, for nothing.
+            let id = match &sent_raw {
+                Some(own) => jmap_replace_sent(&sess, id, own, &place.2),
+                None => {
+                    if bcc_copy {
+                        let _ = jmap_destroy_all(&sess, std::slice::from_ref(&id));
+                    }
+                    id
+                }
+            };
+            Ok::<_, String>(((place.0, place.1), id))
+        })
+        .await;
+        match submitted {
             Ok(((folder_id, path), email_id)) => {
                 sent_any = true;
-                cache.delete_outbox(item.id);
+                items.extend(cache.outbox_sent(item.id, account_id));
+                if item.bcc_of.is_some() {
+                    continue;
+                }
                 jmap_mark_answered(
                     s,
                     state,
@@ -373,10 +423,7 @@ pub(super) async fn jmap_flush_outbox(
             }
             Err(e) => {
                 cache.record_outbox_failure(item.id, &e);
-                emit(WorkerEvent::error(i18n_f(
-                    "Still could not send “{subject}”: {e}",
-                    &[("subject", &item.subject), ("e", &e)],
-                )));
+                emit(flush_failed(&item, &e));
             }
         }
     }

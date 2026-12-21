@@ -13,6 +13,7 @@
 use std::sync::mpsc;
 use std::time::Duration;
 
+use super::directory::{self, Directory};
 use super::standing::{revocation, signer, Revocation, Standing};
 use super::{certificates, keybox, run, Certificate, Gpgsm};
 use crate::i18n::i18n_f;
@@ -111,6 +112,18 @@ pub(crate) struct RecipientCertificate {
 pub(crate) struct Encryptor {
     user: Gpgsm,
     checking: Option<Gpgsm>,
+    directory: Option<Directory>,
+}
+
+/// Why a message cannot be encrypted as it is, before a send.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct Obstacles {
+    /// A line each.
+    pub(crate) lines: Vec<String>,
+    /// The recipients some of them are about, without whom it could go.
+    pub(crate) recipients: Vec<String>,
+    /// One is about the sender's own certificate.
+    pub(crate) own: bool,
 }
 
 impl Encryptor {
@@ -120,7 +133,15 @@ impl Encryptor {
         Encryptor {
             checking: keybox::checking(&user),
             user,
+            directory: None,
         }
+    }
+
+    /// With the directory at `address`, as the account has it, to look for
+    /// certificates that are missing.
+    pub(crate) fn with_directory(mut self, address: &str) -> Encryptor {
+        self.directory = Directory::parse(address);
+        self
     }
 
     /// For a test: `user` alone, with none of the system's authorities.
@@ -129,6 +150,7 @@ impl Encryptor {
         Encryptor {
             checking: keybox::checking_with(user, &[]),
             user: user.clone(),
+            directory: None,
         }
     }
 
@@ -147,6 +169,19 @@ impl Encryptor {
             .collect()
     }
 
+    /// Ask the account's directory for whoever of `found` has no usable
+    /// certificate. `None` when there is nobody to ask for, or nothing to
+    /// ask; else what went wrong, if something did. Goes to the network.
+    pub(crate) fn fetch_missing(&self, found: &[RecipientCertificate]) -> Option<Option<String>> {
+        let missing: Vec<String> = found
+            .iter()
+            .filter(|r| r.found.is_err())
+            .map(|r| r.addr.clone())
+            .collect();
+        let (directory, checking) = self.directory.as_ref().zip(self.checking.as_ref())?;
+        (!missing.is_empty()).then(|| directory::fetch(directory, checking, &missing))
+    }
+
     /// The user's certificate for `address`, for the copy they keep: one
     /// they have the key of, or they could not read what they sent.
     pub(crate) fn own(&self, address: &str) -> Result<Certificate, Problem> {
@@ -163,17 +198,22 @@ impl Encryptor {
     }
 
     /// Before a send: everything that stands in the way of encrypting to
-    /// `addrs` and to the sender at `from`, in a line each. Asks the
-    /// certificate authorities whether a certificate was revoked, so this
-    /// can take a while; what they answer is remembered.
-    pub(crate) fn problems(&self, from: &str, addrs: &[String]) -> Vec<String> {
+    /// `addrs` and to the sender at `from`. Asks the directory for missing
+    /// certificates and the certificate authorities whether one was
+    /// revoked, so this can take a while; what they answer is remembered.
+    pub(crate) fn problems(&self, from: &str, addrs: &[String]) -> Obstacles {
+        let others: Vec<String> = addrs
+            .iter()
+            .filter(|a| !a.eq_ignore_ascii_case(from))
+            .cloned()
+            .collect();
+        let mut found = self.recipients(&others);
+        let asked = self.fetch_missing(&found);
+        if asked.is_some() {
+            found = self.recipients(&others);
+        }
         let mut all = vec![(true, from.to_string(), self.own(from))];
-        all.extend(
-            self.recipients(addrs)
-                .into_iter()
-                .filter(|r| !r.addr.eq_ignore_ascii_case(from))
-                .map(|r| (false, r.addr, r.found)),
-        );
+        all.extend(found.into_iter().map(|r| (false, r.addr, r.found)));
         let fingerprints: Vec<String> = all
             .iter()
             .filter_map(|(_, _, found)| Some(found.as_ref().ok()?.fingerprint.clone()))
@@ -182,28 +222,34 @@ impl Encryptor {
             Some(c) => revoked(c, fingerprints),
             None => Vec::new(),
         };
-        all.into_iter()
-            .filter_map(|(own, addr, found)| match found {
-                Ok(c) if revoked.contains(&c.fingerprint) => {
-                    Some(Problem::Revoked.text(&addr, own))
-                }
-                Ok(_) => None,
-                Err(p) => Some(p.text(&addr, own)),
-            })
-            .collect()
+        let mut obstacles = Obstacles::default();
+        for (own, addr, found) in all {
+            let problem = match found {
+                Ok(c) if revoked.contains(&c.fingerprint) => Problem::Revoked,
+                Ok(_) => continue,
+                Err(p) => p,
+            };
+            obstacles.lines.push(problem.text(&addr, own));
+            match own {
+                true => obstacles.own = true,
+                false => obstacles.recipients.push(addr),
+            }
+        }
+        if let (Some(Some(error)), false) = (asked, obstacles.recipients.is_empty()) {
+            obstacles.lines.push(i18n_f(
+                "The certificate directory could not be asked: {error}",
+                &[("error", &error)],
+            ));
+        }
+        obstacles
     }
 
-    /// `data` as CMS enveloped data (DER), encrypted to each of `addrs` and
-    /// to the sender at `from`. The certificates are looked up again: what
+    /// The certificates to encrypt one message with, whose recipients are
+    /// `addrs` and whose sender is at `from`. They are looked up again: what
     /// the composer saw of them can be long ago.
-    pub(crate) fn encrypt(
-        &self,
-        from: &str,
-        addrs: &[String],
-        data: &[u8],
-    ) -> Result<Vec<u8>, String> {
+    pub(crate) fn seal(&self, from: &str, addrs: &[String]) -> Result<Seal, String> {
         let own = self.own(from).map_err(|p| p.text(from, true))?;
-        let mut names = vec![format!("0x{}", own.fingerprint)];
+        let mut others = Vec::new();
         for r in self.recipients(addrs) {
             // Another certificate of the sender's own address would do too,
             // but it is `own` that they have the key of.
@@ -211,14 +257,38 @@ impl Encryptor {
                 continue;
             }
             let c = r.found.map_err(|p| p.text(&r.addr, false))?;
-            names.push(format!("0x{}", c.fingerprint));
+            others.push((r.addr.to_ascii_lowercase(), c.fingerprint));
+        }
+        Ok(Seal {
+            checking: self
+                .checking
+                .clone()
+                .ok_or_else(|| Problem::Missing.text(from, true))?,
+            own: own.fingerprint,
+            others,
+        })
+    }
+}
+
+/// The certificates of everyone one message is for, by fingerprint.
+pub(crate) struct Seal {
+    checking: Gpgsm,
+    own: String,
+    others: Vec<(String, String)>,
+}
+
+impl Seal {
+    /// `data` as CMS enveloped data (DER), encrypted to the sender and to
+    /// each of `addrs`, who are among those the seal was made for.
+    pub(crate) fn encrypt(&self, addrs: &[String], data: &[u8]) -> Result<Vec<u8>, String> {
+        let mut names = vec![format!("0x{}", self.own)];
+        for (addr, fingerprint) in &self.others {
+            if addrs.iter().any(|a| a.eq_ignore_ascii_case(addr)) {
+                names.push(format!("0x{fingerprint}"));
+            }
         }
         names.sort();
         names.dedup();
-        let checking = self
-            .checking
-            .as_ref()
-            .ok_or_else(|| Problem::Missing.text(from, true))?;
         // The composer asked for the revocation lists before the send. Asked
         // again here, a server that is down would refuse mail that may
         // already wait in the Outbox.
@@ -233,7 +303,7 @@ impl Encryptor {
         for name in &names {
             args.extend(["--recipient", name]);
         }
-        let out = run(checking, &args, data);
+        let out = run(&self.checking, &args, data);
         let refused = out.status().any(|l| l.starts_with("INV_RECP"));
         if !out.success || refused || out.stdout.is_empty() {
             let why = out.last_line().unwrap_or("no message").to_string();
@@ -336,18 +406,6 @@ fn names(certificate: &Certificate, address: &str) -> bool {
         .any(|e| e.eq_ignore_ascii_case(address.trim()))
 }
 
-/// Why nobody in Bcc can be sent the message encrypted. CMS names every
-/// recipient's certificate to all the others, and gpgsm cannot leave that
-/// out as gpg can.
-pub(crate) fn bcc_problem(hidden: &[String]) -> Option<String> {
-    (!hidden.is_empty()).then(|| {
-        i18n_f(
-            "S/MIME shows every recipient who else can read a message, so Bcc would not hide {addresses}. Write to them separately, or move them to Cc.",
-            &[("addresses", &hidden.join(", "))],
-        )
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -363,6 +421,7 @@ mod tests {
             unusable: false,
             signs: true,
             encrypts,
+            authority: false,
             validity: None,
         }
     }

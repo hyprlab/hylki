@@ -48,6 +48,7 @@ pub(super) fn show_local_state(widgets: &AccountsWindowWidgets, local: bool) {
         &f.signatures_group,
         &f.openpgp_group,
         &f.smime_group,
+        &f.smime_directory_group,
     ] {
         group.set_visible(!local);
     }

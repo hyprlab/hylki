@@ -2605,6 +2605,14 @@ msgstr ""
 "štítku se zde neuplatňují."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Odpověď serveru trvala příliš dlouho."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Odpověď serveru se nepodařilo přečíst."
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "Dešifrováno vaším klíčem."
 
@@ -2660,6 +2668,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Složky v tomto počítači"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Odvolaný"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2701,13 +2720,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Nepodařilo se ověřit certifikát serveru: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "Program gpg zprávu nezašifroval."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -5822,6 +5840,13 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "Podepsat pomocí S/MIME"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Příjemci"
+msgstr[1] "Příjemci"
+msgstr[2] "Příjemci"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "Ukládat nezašifrovaně"
 
@@ -6282,6 +6307,10 @@ msgstr "Přidat do kontaktů"
 
 msgid "Directory"
 msgstr "Katalog"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "certifikuje"
 
 msgid "Members"
 msgstr "Členové"
@@ -7635,6 +7664,16 @@ msgstr "Žádný vlastní certifikát"
 
 msgid "Import one with gpgsm --import."
 msgstr "Importujte jej pomocí příkazu gpgsm --import."
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Klíče ostatních"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "2 years"
 msgstr "2 roky"
@@ -9776,6 +9815,18 @@ msgstr ""
 "připojení proběhne nový pokus."
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "Koncept není zprávou OpenPGP."
 
@@ -9917,9 +9968,6 @@ msgid ""
 msgstr ""
 "Tento účet nemůže odesílat z adresy {address}. Toto oprávnění uděluje vaše "
 "organizace v Exchange."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Nepodařilo se načíst zdroj: {e}"
@@ -10073,15 +10121,6 @@ msgstr[0] "Čtení {n} zprávy…"
 msgstr[1] "Čtení {n} zpráv…"
 msgstr[2] "Čtení {n} zpráv…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Chybí připojení k síti. Zpráva je ve složce Pošta k odeslání a bude odeslána "
-"po obnovení připojení."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10096,6 +10135,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Odeslání selhalo: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Chybí připojení k síti. Zpráva je ve složce Pošta k odeslání a bude odeslána "
+"po obnovení připojení."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "Zpráva „{subject}“ bude odeslána {when}"
@@ -10275,6 +10321,23 @@ msgstr "Certifikáty jsou uvedeny v části Šifrování v postranním panelu."
 
 msgid "The Send menu turns it off for one message."
 msgstr "V nabídce Odeslat lze toto nastavení pro jednu zprávu vypnout."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Šifrováno a podepsáno"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Šifrovat, když mají klíč všichni příjemci"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "certifikuje"
 
 msgid "GNOME Online Account"
 msgstr "Účet on-line GNOME"

@@ -330,6 +330,7 @@ fn each_state_of_the_certificate_has_its_own_words() {
             unusable: false,
             signs: true,
             encrypts: true,
+            authority: false,
             validity: None,
         },
     };

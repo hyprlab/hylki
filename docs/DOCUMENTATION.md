@@ -2690,15 +2690,47 @@ issued it and until when it is valid. Hylki uses only certificates that allow
 encryption, have not expired and come from an authority you trust, as for
 [reading](#reading), and of several the one that is valid longest.
 
+To have mail encrypted without ticking it each time, open the account in
+*Settings → Accounts* and turn on *S/MIME → Encrypt when possible*, or set
+`smime_encrypt_when_possible = true` on the account in `accounts.toml`.
+*Encrypt with S/MIME* then comes on as soon as every recipient has a usable
+certificate, and goes off again when you add someone who has none. Once you
+tick or untick it yourself, it stays as you set it for that message.
+
+**A certificate directory.** Many universities and companies publish their
+people's certificates in an LDAP directory. Enter its address under
+*Certificate directory* in the account's settings, with the base to search,
+or set `smime_directory` on the account in `accounts.toml`:
+
+```toml
+smime_directory = "ldaps://ldap.example.edu/dc=example,dc=edu"
+```
+
+While a message is to be encrypted, or the account encrypts when possible,
+the directory is asked for whoever has no usable certificate yet. The server
+is then told those addresses; `ldaps://` keeps them from everybody else. What
+it answers has to come from an authority you trust like any other certificate.
+Hylki asks without signing in, so a directory that wants a password is not
+supported.
+
+*Settings → Encryption → S/MIME → Other People's Certificates* lists all that
+Hylki has, with the issuer, the fingerprint and until when each is valid. A
+contact's page shows theirs.
+
 Before the message leaves, Hylki asks the authorities whether a certificate was
 revoked, and goes ahead when one does not answer. If someone has no usable
-certificate, nothing is sent: you are told who and why, and can go back or send
-the message unencrypted.
+certificate, nothing is sent: you are told who and why, and can go back, leave
+that recipient out, or send the message unencrypted.
 
 - **The subject is not encrypted**, as in Outlook and Thunderbird. Neither is
   who the message is from and to.
-- **Bcc cannot be used.** S/MIME writes into the message whom it is encrypted
-  to, so the others could tell. Write to them separately.
+- **Bcc** recipients each get a message of their own. S/MIME writes into a
+  message whom it is encrypted to, so in a shared one the others could tell.
+  They are sent one after the other from the Outbox, and one that fails waits
+  there by itself. The copy in Sent is encrypted to you alone and has the Bcc
+  inside, where only you can read it.
+- **With Microsoft 365** the server files what it sends, so Sent has a copy for
+  each Bcc recipient, with their address readable on it.
 - **Drafts** are encrypted to you alone, with their Bcc inside. Without a
   certificate of your own a draft is kept readable.
 - A message goes out with OpenPGP or with S/MIME, not both. Mail merge, and
@@ -2709,6 +2741,9 @@ the message unencrypted.
 - *No S/MIME certificate for an address*: for your own, gpgsm has no
   certificate that names it. `gpgsm --list-keys` shows the ones it has; see
   step 1. For somebody else's, ask them for a signed message.
+- *The certificate directory could not be asked*: the server did not answer or
+  refused. Check the address in the account's settings; some directories
+  answer only inside the organization's network or VPN.
 - *Is only for signing*: some authorities issue two certificates, and only the
   one for signing is known. The other one usually comes with signed mail too.
 - *Has no private key*: the certificate was imported without its key. Import

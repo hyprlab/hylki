@@ -11,6 +11,7 @@ use crate::config::AccountConfig;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::{Folder, Message};
 use crate::worker::auth::{resolve_keyring_passwords, sign_in_password};
+use crate::worker::bcc_copies::{has_gone, queued_in_copies};
 use crate::worker::compose::build::restore_msgid_case;
 use crate::worker::ids::hash_uid;
 use crate::worker::imap::send::flush_outbox;
@@ -622,6 +623,12 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
         let cache = &self.cache;
         let emit = &self.emit;
         restore_msgid_case(cache.as_ref(), &mut message);
+        if let Some(id) = queued_in_copies(cache.as_ref(), account_id, account, &message, None) {
+            self.on_flush_outbox(Some(id)).await;
+            let sent = has_gone(self.cache.as_ref(), account_id, id);
+            (self.emit)(WorkerEvent::SendDone { ticket, sent });
+            return;
+        }
         match send_smtp(account, &message).await {
             Ok(raw) => {
                 // Gone: out of the Outbox it was journaled in (#678) at once, not

@@ -103,13 +103,15 @@ impl AppModel {
             return;
         };
         if crate::mail::protected::is_encrypted(&item.raw) {
+            // The copy to keep says who is in Bcc, which the message does not.
+            let raw = item.sent_raw.unwrap_or(item.raw);
             let s = sender.input_sender().clone();
             std::thread::spawn(move || {
                 let _ = s.send(AppMsg::OutboxDecrypted {
                     account_id,
                     id,
-                    smime: crate::mail::smime::is_encrypted(&item.raw),
-                    raw: crate::worker::decrypt_draft(&item.raw),
+                    smime: crate::mail::smime::is_encrypted(&raw),
+                    raw: crate::worker::decrypt_draft(&raw),
                 });
             });
             return;
@@ -257,6 +259,12 @@ impl AppModel {
                     Ok(plain) => {
                         let mut e = crate::worker::editable_from_raw(&plain, &item.rcpts);
                         (e.encrypt, e.smime_encrypt) = (!smime, smime);
+                        if item.bcc_of.is_some() {
+                            // The others have theirs: this is only for the
+                            // one it was made for.
+                            e.to = item.recipients.clone();
+                            (e.cc, e.bcc) = (String::new(), String::new());
+                        }
                         self.edit_queued(item, e, &sender);
                     }
                     Err(e) => {

@@ -17,8 +17,17 @@
   it on. Recipients' certificates come from the signed mail they sent you,
   and the lock on each recipient says whether there is one. A message that
   cannot be encrypted to everyone is not sent until you say what to do. The
-  copy in Sent and drafts are encrypted too. The subject is not, and Bcc
-  cannot be used, as S/MIME shows each recipient who the others are.
+  copy in Sent and drafts are encrypted too; the subject is not. Bcc
+  recipients each get a message of their own, as S/MIME would show the others
+  who they are.
+- **New: encrypt with S/MIME when possible** (#847, requested by c-s-1). With
+  this on in the account's settings, a message is encrypted whenever
+  everyone it goes to has a certificate.
+- **New: find S/MIME certificates in a directory** (#847, requested by
+  c-s-1). An account can have the address of its organization's LDAP
+  directory, which is asked for recipients whose certificate is missing.
+- **New: see other people's S/MIME certificates** (#847, requested by c-s-1).
+  Settings → Encryption lists them, and a contact's page shows theirs.
 - **Fix: an encrypted message in the Outbox opened empty.** Editing one now
   decrypts it first, with OpenPGP as well.
 - **New: compose windows keep their size** (#828, requested by c-s-1). A

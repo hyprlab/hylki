@@ -72,6 +72,7 @@ pub(in crate::ui::accounts) struct EditorForm {
     pub(in crate::ui::accounts) syncing_group: adw::PreferencesGroup,
     pub(in crate::ui::accounts) openpgp_group: adw::PreferencesGroup,
     pub(in crate::ui::accounts) smime_group: adw::PreferencesGroup,
+    pub(in crate::ui::accounts) smime_directory_group: adw::PreferencesGroup,
     pub(in crate::ui::accounts) sig_choice_row: adw::ComboRow,
     pub(in crate::ui::accounts) sig_name_row: adw::EntryRow,
     pub(in crate::ui::accounts) sig_sender_row: adw::EntryRow,
@@ -110,6 +111,8 @@ pub(in crate::ui::accounts) struct EditorForm {
     pub(in crate::ui::accounts) autocrypt_row: adw::SwitchRow,
     pub(in crate::ui::accounts) autocrypt_mutual_row: adw::SwitchRow,
     pub(in crate::ui::accounts) smime_sign_row: adw::SwitchRow,
+    pub(in crate::ui::accounts) smime_encrypt_row: adw::SwitchRow,
+    pub(in crate::ui::accounts) smime_directory_row: adw::EntryRow,
     pub(in crate::ui::accounts) keyring_note: gtk::Label,
 }
 
@@ -854,6 +857,7 @@ impl EditorForm {
                 // OpenPGP and S/MIME, built in `encryption`.
                 add: &encryption.openpgp_group,
                 add: &encryption.smime_group,
+                add: &encryption.smime_directory_group,
 
                 // For a GOA-imported account this removes it from
                 // Hylki only — it stays in GNOME Online Accounts and
@@ -941,6 +945,7 @@ impl EditorForm {
             syncing_group,
             openpgp_group: encryption.openpgp_group,
             smime_group: encryption.smime_group,
+            smime_directory_group: encryption.smime_directory_group,
             sig_choice_row,
             sig_name_row,
             sig_sender_row,
@@ -979,6 +984,8 @@ impl EditorForm {
             autocrypt_row: encryption.autocrypt_row,
             autocrypt_mutual_row: encryption.autocrypt_mutual_row,
             smime_sign_row: encryption.smime_sign_row,
+            smime_encrypt_row: encryption.smime_encrypt_row,
+            smime_directory_row: encryption.smime_directory_row,
             keyring_note,
         }
     }

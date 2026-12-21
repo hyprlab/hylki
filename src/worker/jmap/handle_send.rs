@@ -1,18 +1,49 @@
 //! The JMAP handlers for sending and drafts.
 
 use super::JmapWorker;
+use crate::cache::Cache;
 use crate::i18n::i18n;
+use crate::worker::bcc_copies::{has_gone, queued_in_copies};
 use crate::worker::compose::build::{build_draft, draft_message_id, restore_msgid_case};
 use crate::worker::drafts::{draft_not_saved, saving_text};
 use crate::worker::jmap::folders::jmap_ensure_mailbox;
-use crate::worker::jmap::index::jmap_load_folder;
+use crate::worker::jmap::index::{jmap_load_folder, JmapState};
 use crate::worker::jmap::ops::{jmap_drop_draft_origin, jmap_import_draft, jmap_import_template};
 use crate::worker::jmap::send::{
     jmap_flush_outbox, jmap_mark_answered, jmap_send_message, SUBMISSION_REFUSED,
 };
-use crate::worker::jmap::wire::{jmap_base_url, jmap_session};
-use crate::worker::outbox::{drop_superseded_outbox, schedule_send, send_failed};
+use crate::worker::jmap::wire::{jmap_base_url, jmap_session, JmapSession};
+use crate::worker::outbox::{
+    drop_superseded_outbox, emit_outbox, schedule_send, send_failed, waits_for_network,
+};
 use crate::worker::{blocking, offline_text, OutgoingMessage, WorkerEvent};
+
+/// Remove the draft a sent message was written in, if it is this account's,
+/// and list Drafts again.
+async fn drop_sent_draft(
+    s: &JmapSession,
+    account_id: u32,
+    message: &OutgoingMessage,
+    cache: Option<&Cache>,
+    state: &mut JmapState,
+    emit: &impl Fn(WorkerEvent),
+) {
+    let Some(o) = message
+        .draft_origin
+        .as_ref()
+        .filter(|o| o.account_id == account_id)
+    else {
+        return;
+    };
+    jmap_drop_draft_origin(s, account_id, o, cache, state).await;
+    if let Ok(messages) = jmap_load_folder(s, account_id, o.folder_id, &o.path, cache, state).await
+    {
+        emit(WorkerEvent::Messages {
+            folder_id: o.folder_id,
+            messages,
+        });
+    }
+}
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     /// Save a draft or a template, replacing the version it was edited from.
@@ -186,6 +217,37 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         emit(WorkerEvent::Status(i18n("Sending…")));
         restore_msgid_case(cache.as_ref(), &mut message);
         let reachable = crate::desktop::power::reaches_url(&jmap_base_url(account));
+        if let Some(id) = queued_in_copies(
+            cache.as_ref(),
+            account_id,
+            account,
+            &message,
+            sent_path.as_deref(),
+        ) {
+            let mut sent = false;
+            if let Some(s) = jmap_session(account, state, emit).await {
+                jmap_flush_outbox(
+                    &s,
+                    cache.as_ref(),
+                    account_id,
+                    account,
+                    Some(id),
+                    state,
+                    emit,
+                )
+                .await;
+                sent = has_gone(cache.as_ref(), account_id, id);
+                if sent {
+                    drop_sent_draft(&s, account_id, &message, cache.as_ref(), state, emit).await;
+                }
+            } else {
+                emit(WorkerEvent::Status(String::new()));
+                emit(waits_for_network());
+                emit_outbox(cache.as_ref(), account_id, emit);
+            }
+            emit(WorkerEvent::SendDone { ticket, sent });
+            return;
+        }
         let sent = match jmap_session(account, state, emit).await {
             Some(s) if reachable => jmap_send_message(
                 &s,
@@ -218,26 +280,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                     emit,
                 )
                 .await;
-                if let Some(o) = message.draft_origin.clone() {
-                    if o.account_id == account_id {
-                        jmap_drop_draft_origin(&s, account_id, &o, cache.as_ref(), state).await;
-                        if let Ok(messages) = jmap_load_folder(
-                            &s,
-                            account_id,
-                            o.folder_id,
-                            &o.path,
-                            cache.as_ref(),
-                            state,
-                        )
-                        .await
-                        {
-                            emit(WorkerEvent::Messages {
-                                folder_id: o.folder_id,
-                                messages,
-                            });
-                        }
-                    }
-                }
+                drop_sent_draft(&s, account_id, &message, cache.as_ref(), state, emit).await;
                 emit(WorkerEvent::Sent);
                 emit(WorkerEvent::SendDone { ticket, sent: true });
             }

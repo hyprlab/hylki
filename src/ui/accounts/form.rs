@@ -275,6 +275,8 @@ pub(super) fn read_account(
             .and_then(|i| crate::config::FolderSort::ALL.get(i as usize).copied()),
         sign_by_default: widgets.form.sign_default_row.is_active(),
         smime_sign: widgets.form.smime_sign_row.is_active(),
+        smime_encrypt_when_possible: widgets.form.smime_encrypt_row.is_active(),
+        smime_directory: trimmed(&widgets.form.smime_directory_row),
         plain_subject: !widgets.form.hide_subject_row.is_active(),
         autocrypt: widgets.form.autocrypt_row.is_active(),
         autocrypt_mutual: widgets.form.autocrypt_mutual_row.is_active(),
@@ -547,6 +549,14 @@ pub(super) fn fill_editor(widgets: &AccountsWindowWidgets, acc: &AccountConfig) 
     widgets.form.smime_sign_row.set_active(acc.smime_sign);
     widgets
         .form
+        .smime_encrypt_row
+        .set_active(acc.smime_encrypt_when_possible);
+    widgets
+        .form
+        .smime_directory_row
+        .set_text(&acc.smime_directory);
+    widgets
+        .form
         .reply_copies_row
         .set_selected(acc.reply_copies.index());
     // Show the effective label (custom, or the email address).
@@ -675,6 +685,8 @@ pub(super) fn clear_editor(widgets: &AccountsWindowWidgets) {
     widgets.form.autocrypt_row.set_active(false);
     widgets.form.autocrypt_mutual_row.set_active(false);
     widgets.form.smime_sign_row.set_active(false);
+    widgets.form.smime_encrypt_row.set_active(false);
+    widgets.form.smime_directory_row.set_text("");
     widgets.form.reply_copies_row.set_selected(0);
     widgets.form.graph_directory_row.set_active(false);
     widgets.form.directory_only_row.set_active(false);

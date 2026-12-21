@@ -28,6 +28,19 @@ pub(super) enum Standing {
     Revoked,
 }
 
+impl Standing {
+    /// From the validity a listing with `--with-validation` gives.
+    pub(super) fn of(validity: Option<char>) -> Standing {
+        match validity {
+            Some('f' | 'u') => Standing::Trusted,
+            Some('e') => Standing::Expired,
+            Some('r') => Standing::Revoked,
+            Some('n') => Standing::Untrusted,
+            _ => Standing::Incomplete,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Signer {
     pub(super) standing: Standing,
@@ -85,13 +98,7 @@ pub(super) fn signer(checking: &Gpgsm, fingerprint: &str) -> Option<Signer> {
     }
     let certificate = validated(checking, fingerprint, false)?;
     let signer = Signer {
-        standing: match certificate.validity {
-            Some('f' | 'u') => Standing::Trusted,
-            Some('e') => Standing::Expired,
-            Some('r') => Standing::Revoked,
-            Some('n') => Standing::Untrusted,
-            _ => Standing::Incomplete,
-        },
+        standing: Standing::of(certificate.validity),
         certificate,
     };
     remember(&SIGNERS, key, signer.clone());

@@ -21,6 +21,7 @@ use crate::i18n::{i18n, i18n_f};
 
 mod api;
 mod auth;
+mod bcc_copies;
 mod chores;
 mod compose;
 mod conn_test;
@@ -57,7 +58,7 @@ pub(crate) use api::{
 pub(crate) use api::{ServerFound, ServerSearch};
 pub(crate) use auth::{forget_access_token, oauth_token_blocking};
 pub(crate) use compose::build::sent_body_preview;
-pub(crate) use compose::editable::{decrypt_draft, editable_from_raw, EditableMessage};
+pub(crate) use compose::editable::{addr_list, decrypt_draft, editable_from_raw, EditableMessage};
 pub(crate) use compose::recipients::{
     clean_recipient_field, format_recipient, invalid_recipient, parse_recipients, split_addresses,
 };

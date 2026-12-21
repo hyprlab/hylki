@@ -78,6 +78,8 @@ impl GoaMailAccount {
             folder_sort: None,
             sign_by_default: false,
             smime_sign: false,
+            smime_encrypt_when_possible: false,
+            smime_directory: String::new(),
             plain_subject: false,
             autocrypt: false,
             autocrypt_mutual: false,

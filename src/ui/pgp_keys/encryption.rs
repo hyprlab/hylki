@@ -6,8 +6,8 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use super::{PgpKeys, PgpKeysInput};
-use crate::i18n::{i18n, i18n_f};
-use crate::mail::smime::{self, Certificate, Gpgsm};
+use crate::i18n::{i18n, i18n_f, ni18n_f};
+use crate::mail::smime::{self, Certificate, Gpgsm, Known};
 
 /// Read off the main thread with the keys.
 #[derive(Debug, Default)]
@@ -17,6 +17,7 @@ pub(crate) struct Extra {
     /// gpgsm's version, `None` without one.
     gpgsm: Option<String>,
     certificates: Vec<Certificate>,
+    correspondents: Vec<Known>,
 }
 
 impl Extra {
@@ -29,15 +30,16 @@ impl Extra {
             .collect();
         let gpgsm = Gpgsm::system();
         let version = smime::version(&gpgsm);
-        let certificates = if version.is_some() {
-            smime::own_certificates(&gpgsm)
+        let (certificates, correspondents) = if version.is_some() {
+            (smime::own_certificates(&gpgsm), smime::correspondents())
         } else {
-            Vec::new()
+            Default::default()
         };
         Extra {
             accounts,
             gpgsm: version,
             certificates,
+            correspondents,
         }
     }
 }
@@ -58,9 +60,14 @@ fn account_row(label: &str, email: &str, sender: &ComponentSender<PgpKeys>) -> a
     row
 }
 
-/// One of the user's S/MIME certificates: who it is for, who issued it,
-/// and until when.
-fn certificate_row(cert: &Certificate) -> adw::ActionRow {
+/// A correspondent's certificate, saying so when it cannot be used.
+pub(crate) fn known_row(known: &Known) -> adw::ActionRow {
+    certificate_row(&known.certificate, known.doubt())
+}
+
+/// An S/MIME certificate: who it is for, who issued it, until when, and
+/// the `doubt` there is about it.
+fn certificate_row(cert: &Certificate, doubt: Option<String>) -> adw::ActionRow {
     let row = adw::ActionRow::new();
     row.add_css_class(crate::ui::preferences::NOT_SEARCHED);
     let who = match cert.emails.first() {
@@ -79,13 +86,15 @@ fn certificate_row(cert: &Certificate) -> adw::ActionRow {
             i18n_f("expired {date}", &[("date", &date)])
         });
     }
+    let doubtful = doubt.is_some();
+    facts.extend(doubt);
     row.set_subtitle(&format!(
         "<span font_family=\"monospace\">{}</span>\n{}",
         crate::mail::pgp::fingerprint_markup(&cert.fingerprint, false),
         gtk::glib::markup_escape_text(&facts.join(" · "))
     ));
     row.set_subtitle_selectable(true);
-    if cert.unusable {
+    if cert.unusable || doubtful {
         row.add_css_class("dim-label");
     }
     row
@@ -128,7 +137,23 @@ impl PgpKeys {
             self.smime_list.append(&none);
         }
         for cert in &extra.certificates {
-            self.smime_list.append(&certificate_row(cert));
+            self.smime_list.append(&certificate_row(cert, None));
+        }
+        if !extra.correspondents.is_empty() {
+            let others = adw::ExpanderRow::new();
+            others.add_css_class(crate::ui::preferences::NOT_SEARCHED);
+            others.set_title(&i18n("Other People’s Certificates"));
+            let n = extra.correspondents.len();
+            others.set_subtitle(&ni18n_f(
+                "{n} certificate, from signed mail or a directory",
+                "{n} certificates, from signed mail or a directory",
+                n as u32,
+                &[("n", &n.to_string())],
+            ));
+            for known in &extra.correspondents {
+                others.add_row(&known_row(known));
+            }
+            self.smime_list.append(&others);
         }
     }
 }

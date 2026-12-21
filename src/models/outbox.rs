@@ -35,6 +35,11 @@ pub(crate) struct OutboxItem {
     /// The Message-ID of the message a forward forwards, to mark once it
     /// goes (#454); a reply's original is in its own In-Reply-To.
     pub(crate) forwards: String,
+    /// The copy to file in Sent, when it is not `raw` (#847).
+    pub(crate) sent_raw: Option<Vec<u8>>,
+    /// This is a Bcc recipient's own copy of the message with this id,
+    /// which has gone: nothing is filed in Sent for it.
+    pub(crate) bcc_of: Option<u32>,
     /// Set only for a message still on its way out (#434), never stored:
     /// what it is doing ("Sending…"), shown instead of how long it waited.
     pub(crate) status: String,

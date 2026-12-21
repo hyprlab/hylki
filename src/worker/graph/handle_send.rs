@@ -5,14 +5,17 @@ use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::i18n::i18n;
 use crate::models::FolderKind;
+use crate::worker::bcc_copies::{has_gone, queued_in_copies};
 use crate::worker::compose::build::{build_draft, draft_message_id, restore_msgid_case};
 use crate::worker::drafts::{draft_not_saved, saving_text};
 use crate::worker::graph::folders::graph_ensure_folder;
 use crate::worker::graph::http::{graph_post_mime, graph_send_json, graph_token};
 use crate::worker::graph::index::{graph_load_folder, GraphState};
 use crate::worker::graph::ops::graph_drop_draft_origin;
-use crate::worker::graph::send::{graph_mark_answered, graph_send_message};
-use crate::worker::outbox::{drop_superseded_outbox, schedule_send, send_failed};
+use crate::worker::graph::send::{graph_flush_outbox, graph_mark_answered, graph_send_message};
+use crate::worker::outbox::{
+    drop_superseded_outbox, emit_outbox, schedule_send, send_failed, waits_for_network,
+};
 use crate::worker::{blocking, OutgoingMessage, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
@@ -154,6 +157,54 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         }
     }
 
+    /// Once a message has gone: the draft it was written in goes, and the
+    /// copy the server filed is listed.
+    async fn after_send(&mut self, message: &OutgoingMessage) {
+        let account_id = self.account_id;
+        let account = &self.account;
+        let cache = &self.cache;
+        let state = &mut self.state;
+        let emit = &|ev| name_labels(&self.account, &self.emit, ev);
+        // If sending an edited draft, remove the obsolete draft.
+        if let Some(o) = message.draft_origin.clone() {
+            if o.account_id == account_id {
+                graph_drop_draft_origin(account, state, account_id, &o, cache.as_ref(), emit).await;
+                // Drafts as the cache has it, not listed again:
+                // sendMail leaves the message in Drafts until
+                // transport moves it to Sent Items under a new id, so
+                // a listing now could keep a copy whose id is about
+                // to go, and the conversation on screen would ask for
+                // its body and get a 404 (#538).
+                if let Some(c) = cache.as_ref() {
+                    emit(WorkerEvent::Messages {
+                        folder_id: o.folder_id,
+                        messages: c.load_messages(account_id, &o.path, o.folder_id),
+                    });
+                }
+            }
+        }
+        // The server files the copy in Sent Items itself; list
+        // that folder now so the copy is in the cache and can
+        // join the conversation it answers (#199).
+        let sent = cache.as_ref().and_then(|c| {
+            c.load_folders(account_id)
+                .into_iter()
+                .find(|f| f.kind == FolderKind::Sent)
+        });
+        if let (Some(c), Some(sent)) = (cache.as_ref(), sent) {
+            if let Some(token) = graph_token(account, emit).await {
+                if let Ok(messages) =
+                    graph_load_folder(&token, account_id, sent.id, &sent.path, Some(c), state).await
+                {
+                    emit(WorkerEvent::Messages {
+                        folder_id: sent.id,
+                        messages,
+                    });
+                }
+            }
+        }
+    }
+
     /// Send now through sendMail, which files the Sent copy itself.
     pub(super) async fn on_send(&mut self, mut message: Box<OutgoingMessage>, ticket: u64) {
         let account_id = self.account_id;
@@ -163,6 +214,23 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         let emit = &|ev| name_labels(&self.account, &self.emit, ev);
         emit(WorkerEvent::Status(i18n("Sending…")));
         restore_msgid_case(cache.as_ref(), &mut message);
+        if let Some(id) = queued_in_copies(cache.as_ref(), account_id, account, &message, None) {
+            if crate::desktop::power::reaches_internet() {
+                graph_flush_outbox(cache.as_ref(), account_id, account, Some(id), state, emit)
+                    .await;
+            } else {
+                emit(WorkerEvent::Status(String::new()));
+                emit(waits_for_network());
+            }
+            // Without a sign-in the flush ends before it says what waits.
+            emit_outbox(cache.as_ref(), account_id, emit);
+            let sent = has_gone(cache.as_ref(), account_id, id);
+            if sent {
+                self.after_send(&message).await;
+            }
+            (self.emit)(WorkerEvent::SendDone { ticket, sent });
+            return;
+        }
         match graph_send_message(account, &message, emit).await {
             Ok(()) => {
                 // Gone: out of the Outbox it was journaled in (#678) at once, not
@@ -179,59 +247,8 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                     emit,
                 )
                 .await;
-                // If sending an edited draft, remove the obsolete draft.
-                if let Some(o) = message.draft_origin.clone() {
-                    if o.account_id == account_id {
-                        graph_drop_draft_origin(
-                            account,
-                            state,
-                            account_id,
-                            &o,
-                            cache.as_ref(),
-                            emit,
-                        )
-                        .await;
-                        // Drafts as the cache has it, not listed again:
-                        // sendMail leaves the message in Drafts until
-                        // transport moves it to Sent Items under a new id, so
-                        // a listing now could keep a copy whose id is about
-                        // to go, and the conversation on screen would ask for
-                        // its body and get a 404 (#538).
-                        if let Some(c) = cache.as_ref() {
-                            emit(WorkerEvent::Messages {
-                                folder_id: o.folder_id,
-                                messages: c.load_messages(account_id, &o.path, o.folder_id),
-                            });
-                        }
-                    }
-                }
-                // The server files the copy in Sent Items itself; list
-                // that folder now so the copy is in the cache and can
-                // join the conversation it answers (#199).
-                let sent = cache.as_ref().and_then(|c| {
-                    c.load_folders(account_id)
-                        .into_iter()
-                        .find(|f| f.kind == FolderKind::Sent)
-                });
-                if let (Some(c), Some(sent)) = (cache.as_ref(), sent) {
-                    if let Some(token) = graph_token(account, emit).await {
-                        if let Ok(messages) = graph_load_folder(
-                            &token,
-                            account_id,
-                            sent.id,
-                            &sent.path,
-                            Some(c),
-                            state,
-                        )
-                        .await
-                        {
-                            emit(WorkerEvent::Messages {
-                                folder_id: sent.id,
-                                messages,
-                            });
-                        }
-                    }
-                }
+                self.after_send(&message).await;
+                let emit = &self.emit;
                 emit(WorkerEvent::Sent);
                 emit(WorkerEvent::SendDone { ticket, sent: true });
             }

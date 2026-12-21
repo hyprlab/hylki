@@ -2403,6 +2403,14 @@ msgid ""
 msgstr "发件人所在组织将此邮件标记为“{label}”。此处不会应用该标签的规则。"
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "服务器响应超时。"
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "无法读取服务器的响应。"
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "已使用你的密钥解密。"
 
@@ -2457,6 +2465,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "本机上的文件夹"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "已撤销"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2498,13 +2517,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr "{address} 的 S/MIME 证书已过期。"
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "无法验证服务器的证书：{error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "gpg 未能加密该邮件。"
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -5468,6 +5486,11 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "使用 S/MIME 签名"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "收件人"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "以未加密方式存储"
 
@@ -5902,6 +5925,10 @@ msgstr "添加到联系人"
 
 msgid "Directory"
 msgstr "目录"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "验证码"
 
 msgid "Members"
 msgstr "成员"
@@ -7181,6 +7208,14 @@ msgstr "通知按钮"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "其他人的密钥"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
 
 msgid "2 years"
 msgstr "2 年"
@@ -9286,6 +9321,18 @@ msgid ""
 msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会重试。"
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "仍无法发送“{subject}”：{e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "仍无法发送“{subject}”：{e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "该草稿不是 OpenPGP 邮件。"
 
@@ -9421,9 +9468,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr "此账户可能无法以 {address} 发送。该权限由你的组织在 Exchange 中授予。"
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "仍无法发送“{subject}”：{e}"
 
 msgid "Could not load source: {e}"
 msgstr "无法加载源：{e}"
@@ -9562,13 +9606,6 @@ msgid "Reading {n} message…"
 msgid_plural "Reading {n} messages…"
 msgstr[0] "正在读取 {n} 封邮件…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr "无网络连接。邮件已放入发件箱，连接恢复后将发送。"
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9581,6 +9618,11 @@ msgstr "发送失败：{e}。邮件已放入发件箱，连接恢复后将发送
 
 msgid "Send failed: {e}"
 msgstr "发送失败：{e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr "无网络连接。邮件已放入发件箱，连接恢复后将发送。"
 
 msgid "“{subject}” will be sent {when}"
 msgstr "“{subject}”将于 {when} 发送"
@@ -9751,6 +9793,23 @@ msgstr "密钥在侧边栏的 OpenPGP 下管理。"
 
 msgid "The Send menu turns it off for one message."
 msgstr "“发送”菜单可以针对单封邮件关闭它。"
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "已加密并签名"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "用 OpenPGP 加密到每个收件人的密钥"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "验证码"
 
 msgid "GNOME Online Account"
 msgstr "GNOME 在线账户"

@@ -137,7 +137,9 @@ CREATE TABLE IF NOT EXISTS outbox (
     attempts    INTEGER NOT NULL DEFAULT 0,
     last_error  TEXT    NOT NULL DEFAULT '',
     send_at     INTEGER,
-    forwards    TEXT    NOT NULL DEFAULT ''
+    forwards    TEXT    NOT NULL DEFAULT '',
+    sent_raw    BLOB,
+    bcc_of      INTEGER
 );
 -- A message that went out but whose copy the server would not take into
 -- Sent (#678). Kept until an APPEND succeeds: by then it is the only copy

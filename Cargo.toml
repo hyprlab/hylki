@@ -142,6 +142,11 @@ tar = { version = "0.4", default-features = false }
 flate2 = "1"
 rmcp = { version = "3.9", features = ["server", "client", "transport-io", "macros"] }
 schemars = "1"
+# Certificates of people who are written to encrypted, from their organization's
+# directory (#847). GnuPG's dirmngr can ask one too, but not inside the
+# Flatpak, whose runtime leaves its LDAP helper out. Only it and its BER parser
+# are new; TLS is the system's, as for mail.
+ldap3 = { version = "0.12", default-features = false, features = ["tls-native"] }
 
 [build-dependencies]
 # Compiles resources/veem.gresource.xml (the bundled symbolic icons) into a

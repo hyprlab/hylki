@@ -440,7 +440,7 @@ impl Compose {
             .map(|(_, addr)| addr)
             .or_else(|| self.accounts.get(idx).map(|a| a.email.clone()))
             .unwrap_or_default();
-        if self.smime_check_pending(from_addr, [&to, &cc, &bcc], sender) {
+        if self.smime_check_pending(from_addr, [&to, &cc, &bcc], widgets, sender) {
             return;
         }
 

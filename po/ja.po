@@ -2484,6 +2484,14 @@ msgstr ""
 "ベルのルールは適用されません。"
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "サーバーの応答がタイムアウトしました。"
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "サーバーからの応答を読み取れませんでした。"
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "自分の鍵で復号しました。"
 
@@ -2542,6 +2550,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "このコンピューターのフォルダー"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "失効済み"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2583,13 +2602,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "サーバーの証明書を検証できませんでした: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "gpgでメッセージを暗号化できませんでした。"
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -5673,6 +5691,11 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "S/MIME で署名"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "宛先"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "暗号化せずに保存"
 
@@ -6124,6 +6147,10 @@ msgstr "連絡先に追加"
 
 msgid "Directory"
 msgstr "ディレクトリ"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "証明"
 
 msgid "Members"
 msgstr "メンバー"
@@ -7403,6 +7430,14 @@ msgstr "自分の証明書がありません"
 
 msgid "Import one with gpgsm --import."
 msgstr "gpgsm --import で証明書をインポートしてください。"
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "ほかの人の鍵"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
 
 msgid "2 years"
 msgstr "2年"
@@ -9545,6 +9580,18 @@ msgstr ""
 "に再試行します。"
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "この下書きは OpenPGP メッセージではありません。"
 
@@ -9685,9 +9732,6 @@ msgid ""
 msgstr ""
 "このアカウントには {address} を差出人として送信する権限がありません。この権限"
 "は組織が Exchange で付与します。"
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
 
 msgid "Could not load source: {e}"
 msgstr "ソースを読み込めませんでした：{e}"
@@ -9838,15 +9882,6 @@ msgid "Reading {n} message…"
 msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} 通のメッセージを読み込み中…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"ネットワークに接続していません。メッセージは送信トレイにあり、再接続時に送信"
-"されます。"
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9861,6 +9896,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "送信できませんでした：{e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"ネットワークに接続していません。メッセージは送信トレイにあり、再接続時に送信"
+"されます。"
 
 msgid "“{subject}” will be sent {when}"
 msgstr "「{subject}」は {when} に送信されます"
@@ -10037,6 +10079,23 @@ msgstr "証明書の一覧はサイドバーの「暗号化」で確認できま
 
 msgid "The Send menu turns it off for one message."
 msgstr "個別のメッセージでは「送信」メニューでオフにできます。"
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "暗号化・署名済み"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "受信者全員の鍵がある場合は暗号化する"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "証明"
 
 msgid "GNOME Online Account"
 msgstr "GNOME オンラインアカウント"

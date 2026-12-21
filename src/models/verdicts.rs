@@ -137,6 +137,10 @@ pub(crate) struct PgpStatus {
     /// Thunderbird's "...". Plaintext, so never written to the cache.
     #[serde(skip)]
     pub(crate) subject: Option<String>,
+    /// The Bcc a sent copy keeps inside its encryption (#847), as an address
+    /// list. Never written to the cache either.
+    #[serde(skip)]
+    pub(crate) bcc: String,
     /// A terminal command that lets gpg reach the secret key, when the
     /// sandbox keeps it from starting an agent (#792). Checked again on
     /// every read rather than cached: running it changes the answer.

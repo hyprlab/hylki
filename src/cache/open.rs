@@ -618,13 +618,17 @@ fn drop_stale_tables(conn: &Connection, version: i64) {
 /// each is added in place rather than dropping the message index, which
 /// would cost every user a full re-sync; the error when a column is already
 /// there is the expected outcome, not a problem.
-const ADDED_COLUMNS: [&str; 22] = [
+const ADDED_COLUMNS: [&str; 24] = [
     // The list preview.
     "ALTER TABLE messages ADD COLUMN preview TEXT NOT NULL DEFAULT ''",
     // Send Later (#145): when a queued message is due; NULL sends at once.
     "ALTER TABLE outbox ADD COLUMN send_at INTEGER",
     // And the message a queued forward forwards (#454).
     "ALTER TABLE outbox ADD COLUMN forwards TEXT NOT NULL DEFAULT ''",
+    // What is filed in Sent when it is not what goes out, and the message
+    // that this one is a Bcc recipient's own copy of (#847).
+    "ALTER TABLE outbox ADD COLUMN sent_raw BLOB",
+    "ALTER TABLE outbox ADD COLUMN bcc_of INTEGER",
     // Same in-place treatment for `reply_to` (added later still): existing
     // rows carry an empty value until their folder's recent window
     // re-syncs, and Reply falls back to the sender until then.

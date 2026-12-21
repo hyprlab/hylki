@@ -136,6 +136,7 @@ pub(crate) fn unwrap_message(raw: &[u8], user: &Gpgsm) -> Option<pgp::Unwrapped>
     let mut encrypted = false;
     let mut signed: Option<SmimeSigned> = None;
     let mut inner = None;
+    let mut bcc = String::new();
     for _ in 0..LAYERS {
         let Some(this) = shape.take() else { break };
         let content = match this {
@@ -169,6 +170,10 @@ pub(crate) fn unwrap_message(raw: &[u8], user: &Gpgsm) -> Option<pgp::Unwrapped>
             pgp::text_entity(&content)
         };
         shape = detect(&content);
+        // Around the signature, on a copy its sender kept.
+        if encrypted && bcc.is_empty() {
+            bcc = bcc_of(&content);
+        }
         inner = Some(content);
     }
     if let Some(s) = &mut signed {
@@ -189,6 +194,7 @@ pub(crate) fn unwrap_message(raw: &[u8], user: &Gpgsm) -> Option<pgp::Unwrapped>
             .notes
             .insert(0, i18n("Decrypted with your certificate."));
         status.subject = inner.as_deref().and_then(pgp::protected_subject);
+        status.bcc = bcc;
         // Most S/MIME encryption does not notice a change: whoever can
         // alter the message on its way can add a picture whose address
         // carries the text out as it loads (EFAIL). A signature inside that
@@ -203,6 +209,14 @@ pub(crate) fn unwrap_message(raw: &[u8], user: &Gpgsm) -> Option<pgp::Unwrapped>
         }
     }
     Some(pgp::Unwrapped { inner, status })
+}
+
+/// The Bcc a decrypted entity names.
+fn bcc_of(entity: &[u8]) -> String {
+    mail_parser::MessageParser::default()
+        .parse_headers(entity)
+        .map(|p| crate::worker::addr_list(p.bcc()))
+        .unwrap_or_default()
 }
 
 /// A message that would not decrypt, and what the reader says about it.

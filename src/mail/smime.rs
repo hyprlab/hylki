@@ -11,18 +11,22 @@ use std::process::{Command, Stdio};
 
 use crate::i18n::i18n;
 
+mod directory;
 mod inbound;
 #[cfg(test)]
 mod inbound_tests;
 mod keybox;
+mod known;
 mod outbound;
 mod standing;
 #[cfg(test)]
 pub(crate) mod test_keybox;
 
+pub(crate) use directory::Directory;
 pub(crate) use inbound::{detect, is_encrypted, judge, unwrap_message, Shape};
 pub(crate) use keybox::stop;
-pub(crate) use outbound::{bcc_problem, own_uses, Encryptor, OwnUses, RecipientCertificate};
+pub(crate) use known::{certificates_for, correspondents, Known};
+pub(crate) use outbound::{own_uses, Encryptor, Obstacles, OwnUses, RecipientCertificate};
 pub(crate) use standing::{recheck, settled};
 
 /// A gpgsm to talk to: the user's, or one with its own home (tests).
@@ -319,6 +323,8 @@ pub(crate) struct Certificate {
     pub(crate) signs: bool,
     /// Its key usage allows encryption.
     pub(crate) encrypts: bool,
+    /// It is for signing other certificates.
+    pub(crate) authority: bool,
     /// The letter in gpgsm's validity field (doc/DETAILS). Its chain has
     /// been checked only where the listing asked for that.
     pub(crate) validity: Option<char>,
@@ -370,6 +376,7 @@ fn parse_certificates(text: &str) -> Vec<Certificate> {
                         || expires.is_some_and(|e| e <= crate::datefmt::now()),
                     signs: field(11).contains('s'),
                     encrypts: field(11).contains('e'),
+                    authority: field(11).contains('c') && !field(11).contains('e'),
                     validity: field(1).chars().next(),
                 });
                 expect_fpr = true;
@@ -504,6 +511,7 @@ mod tests {
                 unusable,
                 signs,
                 encrypts: false,
+                authority: false,
                 validity: None,
             };
         let all = vec![

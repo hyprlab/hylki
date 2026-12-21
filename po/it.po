@@ -2551,6 +2551,14 @@ msgstr ""
 "\". Hylki mostra l'etichetta ma non ne applica le regole."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Il server ha impiegato troppo tempo a rispondere."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Impossibile leggere la risposta del server."
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "Decrittografato con la chiave."
 
@@ -2608,6 +2616,17 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Cartelle su questo dispositivo"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Revocata"
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2644,13 +2663,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Il certificato del server non può essere verificato: {error}"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "gpg non ha crittografato il messaggio."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -5815,6 +5833,12 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "Firma con S/MIME"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Destinatari"
+msgstr[1] "Destinatari"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "Registra non crittografati"
 
@@ -6278,6 +6302,10 @@ msgstr "Aggiungi ai contatti"
 
 msgid "Directory"
 msgstr "Directory"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Certificato"
 
 msgid "Members"
 msgstr "Membri"
@@ -7619,6 +7647,15 @@ msgstr "Nessun certificato tuo"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Chiavi di altre persone"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 anni"
@@ -9747,6 +9784,18 @@ msgstr ""
 "riproverà alla prossima connessione."
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Ancora impossibile inviare \"{subject}\": {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Ancora impossibile inviare \"{subject}\": {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "La bozza non è un messaggio OpenPGP."
 
@@ -9881,9 +9930,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Ancora impossibile inviare \"{subject}\": {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Impossibile caricare il sorgente: {e}"
@@ -10034,15 +10080,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "Lettura di {n} messaggio…"
 msgstr[1] "Lettura di {n} messaggi…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Nessuna connessione di rete. Il messaggio è nella Posta in uscita e verrà "
-"inviato quando la connessione sarà ripristinata."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10057,6 +10094,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Invio non riuscito: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Nessuna connessione di rete. Il messaggio è nella Posta in uscita e verrà "
+"inviato quando la connessione sarà ripristinata."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "\"{subject}\" verrà inviato {when}"
@@ -10244,6 +10288,23 @@ msgstr "Le chiavi sono gestite sotto OpenPGP nella barra laterale."
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "La chiave del mittente è stata importata dal messaggio."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Crittografato e firmato"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Certificato"
 
 msgid "GNOME Online Account"
 msgstr "Account online GNOME"
@@ -11553,9 +11614,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The address starts with https:// or http://."
 #~ msgstr "L'indirizzo inizia con https:// o http://."
-
-#~ msgid "The server's certificate could not be verified: {error}"
-#~ msgstr "Il certificato del server non può essere verificato: {error}"
 
 #~ msgid ""
 #~ "The directory cannot be searched without signing in. Add a sign-in to it "

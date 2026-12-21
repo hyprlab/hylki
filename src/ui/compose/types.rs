@@ -58,6 +58,10 @@ pub(crate) struct ComposeAccount {
     /// The account signs its mail with S/MIME (#478): the Send menu offers
     /// it, ticked.
     pub(crate) smime_sign: bool,
+    /// Encrypt with S/MIME comes on by itself when every recipient has a
+    /// certificate, and where the account looks for missing ones (#847).
+    pub(crate) smime_encrypt_when_possible: bool,
+    pub(crate) smime_directory: String,
     /// The account's Autocrypt preference is `mutual` (and Autocrypt is
     /// on): encryption turns on by itself when every recipient agrees.
     pub(crate) autocrypt_mutual: bool,

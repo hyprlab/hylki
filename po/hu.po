@@ -2746,6 +2746,14 @@ msgid ""
 msgstr ""
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "A könyvtár nem fogadta el a jelszót."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "a lista e-mail-címét nem sikerült beolvasni"
+
+#, fuzzy
 msgid "Decrypted with your certificate."
 msgstr "A saját kulcsával dekódolva."
 
@@ -2797,6 +2805,16 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Ezen a számítógépen"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
@@ -2833,13 +2851,12 @@ msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
 #, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr "A gpg nem titkosította az üzenetet."
-
-msgid ""
-"S/MIME shows every recipient who else can read a message, so Bcc would not "
-"hide {addresses}. Write to them separately, or move them to Cc."
-msgstr ""
 
 #, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
@@ -6179,6 +6196,12 @@ msgid "Cannot Encrypt With S/MIME"
 msgstr "OpenPGP-vel titkosítva"
 
 #, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Címzettek elrejtése"
+msgstr[1] "Címzettek elrejtése"
+
+#, fuzzy
 msgid "Send Unencrypted"
 msgstr "Nincs dekódolva"
 
@@ -6683,6 +6706,10 @@ msgstr "Hozzáadás a névjegyekhez"
 #, fuzzy
 msgid "Directory"
 msgstr "Könyvtár hozzáadása"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Értesítések"
 
 msgid "Members"
 msgstr ""
@@ -8113,6 +8140,15 @@ msgstr "Értesítési gombok"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Mások kulcsai"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 év"
@@ -10387,6 +10423,18 @@ msgid ""
 msgstr ""
 
 #, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "A(z) „{subject}” továbbra sem küldhető el: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "A(z) „{subject}” továbbra sem küldhető el: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
 msgid "The draft is not an encrypted message."
 msgstr "A gpg nem írta alá az üzenetet."
 
@@ -10520,9 +10568,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "A(z) „{subject}” továbbra sem küldhető el: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "A forrás nem tölthető be: {e}"
@@ -10680,16 +10725,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} üzenet indexelése…"
 msgstr[1] "{n} üzenet indexelése…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-#, fuzzy
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"A küldés sikertelen volt: {e}. Az üzenet a Kimenő mappában található, és a "
-"kapcsolat helyreállása után elküldésre kerül."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 #, fuzzy
@@ -10707,6 +10742,14 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "A küldés sikertelen: {e}"
+
+#, fuzzy
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"A küldés sikertelen volt: {e}. Az üzenet a Kimenő mappában található, és a "
+"kapcsolat helyreállása után elküldésre kerül."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "A(z) „{subject}” küldése ekkor történik: {when}"
@@ -10902,6 +10945,23 @@ msgstr ""
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "A feladó kulcsa importálva az üzenetből."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Titkosítva és aláírva"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Titkosítás OpenPGP-vel minden címzett kulcsára"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Értesítések"
 
 msgid "GNOME Online Account"
 msgstr "GNOME Internetes Fiók"
