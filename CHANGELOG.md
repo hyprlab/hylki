@@ -110,6 +110,19 @@
   reported by johanneskoester). Beside the account rail, the sidebar grew
   and shrank with the number in "Indexing N messages…" at its foot. That
   status now has a line of its own above the count.
+- **Fix: signing with S/MIME said there was no certificate when there was
+  one** (#843, reported by c-s-1). With GnuPG's newer key storage, a
+  certificate that has the address only in its subject was not found. Hylki
+  now picks the certificate for the From address itself: one meant for
+  signing, still valid and the last to expire, so a renewed certificate
+  beside the old one no longer stops the message. An address that is only
+  part of the certificate's address no longer counts as a match.
+- **Fix: S/MIME errors name the problem** (#844, requested by c-s-1). A
+  certificate without its private key and a missing issuer certificate have
+  messages of their own. A revocation check that fails for lack of a
+  certificate no longer stops the message, as one that fails for lack of a
+  connection already did not; a revoked certificate is still refused.
+  gpgsm's last line is in the exported log.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.

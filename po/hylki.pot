@@ -8847,6 +8847,12 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr ""
 
@@ -8856,6 +8862,11 @@ msgstr ""
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
 msgid "Could not save template: {e}"

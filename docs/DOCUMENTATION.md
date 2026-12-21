@@ -2617,15 +2617,18 @@ address:
   filter's forward, a read receipt, an answer to an invitation.
 
 Before it signs, gpgsm checks the certificate authority's revocation list.
-When the list cannot be fetched (offline, or the authority's server is down),
-the message is signed without that check, as Thunderbird does. A certificate
+When the list cannot be fetched or checked (offline, the authority's server is
+down, or the certificate that signed the list is missing), the message is signed without that check, as Thunderbird does. A certificate
 the list says is revoked is refused.
 
 **Troubleshooting**
 
-- *No S/MIME certificate for an address*: gpgsm has no certificate with a
-  private key for it. `gpgsm --list-secret-keys` shows the ones it has; see
-  step 1.
+- *No S/MIME certificate for an address*: gpgsm has no certificate that names
+  it. `gpgsm --list-keys` shows the ones it has; see step 1.
+- *Has no private key*: the certificate was imported without its key. Import
+  the `.p12` file as in step 1.
+- *The certificate that issued it is missing*: import your certificate
+  authority's intermediate and root certificates with `gpgsm --import`.
 - *Has expired* or *has been revoked*: the certificate authority issues a
   new certificate, which you import as in step 1.
 

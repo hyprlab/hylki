@@ -9071,6 +9071,15 @@ msgstr ""
 "没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
 "用 S/MIME 签名”。"
 
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
+"用 S/MIME 签名”。"
+
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "{address} 的 S/MIME 证书已被吊销。"
 
@@ -9082,6 +9091,11 @@ msgid ""
 "certificate to gpgsm’s trustlist.txt."
 msgstr ""
 "{address} 的 S/MIME 证书不受信任。请将其根证书添加到 gpgsm 的 trustlist.txt。"
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "无法保存模板：{e}"

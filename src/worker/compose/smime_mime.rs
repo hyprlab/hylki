@@ -45,6 +45,10 @@ fn refusal(error: &SignError, address: &str) -> SmtpError {
             "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu.",
             &args,
         ),
+        SignError::NoPrivateKey => i18n_f(
+            "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu.",
+            &args,
+        ),
         SignError::Revoked => i18n_f(
             "The S/MIME certificate for {address} has been revoked.",
             &args,
@@ -52,6 +56,10 @@ fn refusal(error: &SignError, address: &str) -> SmtpError {
         SignError::Expired => i18n_f("The S/MIME certificate for {address} has expired.", &args),
         SignError::NotTrusted => i18n_f(
             "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt.",
+            &args,
+        ),
+        SignError::MissingIssuer => i18n_f(
+            "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm.",
             &args,
         ),
         SignError::Other(text) if text.is_empty() => i18n("gpgsm did not sign the message."),
@@ -81,9 +89,10 @@ mod tests {
         }
     }
 
-    /// A throwaway keybox holding a self-signed certificate for
-    /// `sender@hylki.invalid` that gpgsm trusts, or `None` without gpgsm.
-    fn keybox(home: &std::path::Path) -> Option<Gpgsm> {
+    /// A throwaway keybox holding a self-signed certificate that gpgsm
+    /// trusts, its subject and address given by `name` as gpgsm's
+    /// parameter lines, or `None` without gpgsm.
+    fn keybox(home: &std::path::Path, name: &str, keyboxd: bool) -> Option<Gpgsm> {
         let gpgsm = Gpgsm::at(home.to_path_buf());
         if gpgsm.command().arg("--version").output().is_err() {
             return None;
@@ -95,11 +104,13 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(home, std::fs::Permissions::from_mode(0o700)).unwrap();
         }
+        if keyboxd {
+            std::fs::write(home.join("common.conf"), "use-keyboxd\n").unwrap();
+        }
         let params = home.join("params");
         std::fs::write(
             &params,
-            "Key-Type: RSA\nKey-Length: 2048\nKey-Usage: sign\nSerial: random\n\
-             Name-DN: CN=Sender\nName-Email: sender@hylki.invalid\n",
+            format!("Key-Type: RSA\nKey-Length: 2048\nKey-Usage: sign\nSerial: random\n{name}\n"),
         )
         .unwrap();
         let cert = home.join("cert.der");
@@ -174,7 +185,8 @@ mod tests {
     fn signs_into_multipart_signed_that_verifies() {
         let home = std::env::temp_dir().join(format!("hylki-gpgsm-{}", std::process::id()));
         let _cleanup = DropKeybox(home.clone());
-        let Some(gpgsm) = keybox(&home) else {
+        let name = "Name-DN: CN=Sender\nName-Email: sender@hylki.invalid";
+        let Some(gpgsm) = keybox(&home, name, false) else {
             eprintln!("gpgsm not installed; skipping");
             return;
         };
@@ -209,5 +221,32 @@ mod tests {
             err.contains("No S/MIME certificate for alias@hylki.invalid"),
             "{err}"
         );
+        // Part of the certificate's address is not its address.
+        let err = smime_sign(&gpgsm, "ender@hylki.invalid", entity())
+            .expect_err("no certificate names the shorter address")
+            .to_string();
+        assert!(err.contains("No S/MIME certificate"), "{err}");
+    }
+
+    /// With keyboxd, gpgsm does not find a certificate by an address that is
+    /// only in its subject (#843). With its key gone the sender hears that,
+    /// not that there is no certificate (#844).
+    #[test]
+    fn signs_with_an_address_only_in_the_subject() {
+        let home = std::env::temp_dir().join(format!("hylki-gpgsm-dn-{}", std::process::id()));
+        let _cleanup = DropKeybox(home.clone());
+        let name = "Name-DN: CN=Sender,EMail=sender@hylki.invalid";
+        let Some(gpgsm) = keybox(&home, name, true) else {
+            eprintln!("gpgsm not installed; skipping");
+            return;
+        };
+        let entity = || PgpEntity::Single(SinglePart::plain(String::from("signed body text")));
+        smime_sign(&gpgsm, "Sender@hylki.invalid", entity()).expect("signed");
+
+        std::fs::remove_dir_all(home.join("private-keys-v1.d")).unwrap();
+        let err = smime_sign(&gpgsm, "sender@hylki.invalid", entity())
+            .expect_err("the key is gone")
+            .to_string();
+        assert!(err.contains("has no private key"), "{err}");
     }
 }

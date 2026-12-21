@@ -9559,6 +9559,15 @@ msgstr ""
 "Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
 "nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
 
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
+"nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
+
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "Certifikát S/MIME pro {address} byl odvolán."
 
@@ -9571,6 +9580,11 @@ msgid ""
 msgstr ""
 "Certifikát S/MIME pro {address} není důvěryhodný. Přidejte jeho kořenový "
 "certifikát do souboru trustlist.txt programu gpgsm."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "Nepodařilo se uložit šablonu: {e}"

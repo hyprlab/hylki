@@ -9894,6 +9894,15 @@ msgstr ""
 "Não existe um certificado S/MIME para {address}. Importe um com o gpgsm ou "
 "desative Assinar com S/MIME no menu Enviar."
 
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"Não existe um certificado S/MIME para {address}. Importe um com o gpgsm ou "
+"desative Assinar com S/MIME no menu Enviar."
+
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "O certificado S/MIME de {address} foi revogado."
 
@@ -9906,6 +9915,11 @@ msgid ""
 msgstr ""
 "O certificado S/MIME de {address} não é de confiança. Adicione o respetivo "
 "certificado raiz ao ficheiro trustlist.txt do gpgsm."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "Não foi possível guardar o modelo: {e}"
