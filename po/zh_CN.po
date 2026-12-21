@@ -4579,6 +4579,31 @@ msgstr "总是"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "“自动”会交由桌面显示（在其能够显示的地方）。"
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "日历文件"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "显示或隐藏"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "已显示"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "欢迎使用 Hylki（原 {old}）"
 
@@ -5494,9 +5519,6 @@ msgstr "在 Hylki 中设置"
 
 msgid "From GNOME Online Accounts"
 msgstr "来自 GNOME 在线账户"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr "由 Evolution Data Server 保存，在 Evolution 或 GNOME 联系人中设置"
@@ -9846,6 +9868,10 @@ msgstr "保存在本机。"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "在 {places} 中"
 
 msgid "Add Account"
 msgstr "添加账户"

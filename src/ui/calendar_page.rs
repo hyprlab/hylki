@@ -195,6 +195,8 @@ pub(crate) enum CalendarOutput {
     /// The page of the calendars on this computer there, whose switches
     /// leave them out (#800).
     LeaveOut,
+    /// Which of an account's copies show was chosen (#845).
+    AccountsChanged,
     /// Show the calendar (from the day panel).
     Open,
     /// Show or hide the task panel beside the calendar.

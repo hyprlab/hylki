@@ -5315,6 +5315,31 @@ msgstr "Zawsze widoczna"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Opcja „Automatycznie” używa klucza o pasującym adresie."
 
+msgid "Evolution"
+msgstr ""
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Dodaj do kalendarza"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Wyświetl lub ukryj etykiety"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Wyświetl"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Witamy w aplikacji Hylki (dawniej {old})"
 
@@ -6361,9 +6386,6 @@ msgstr "Wyświetlanie w aplikacji Hylki"
 #, fuzzy
 msgid "From GNOME Online Accounts"
 msgstr "Konta online GNOME"
-
-msgid "Evolution"
-msgstr ""
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -11197,6 +11219,10 @@ msgstr "Na tym komputerze"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Wyświetl poszczególne katalogi"
 
 #, fuzzy
 msgid "Add Account"

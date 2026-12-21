@@ -5052,6 +5052,31 @@ msgstr "Her zaman"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Otomatik, adresi eşleşen anahtarı kullanır."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Takvim"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Göster veya gizle"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Gösterilen"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Hylki'ye hoş geldiniz, eski adıyla {old}"
 
@@ -6051,9 +6076,6 @@ msgstr "Hylki'de Yapılandır"
 
 msgid "From GNOME Online Accounts"
 msgstr "GNOME Çevrimiçi Hesaplar'dan"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -10685,6 +10707,10 @@ msgstr "Bu bilgisayardaki klasörler"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "{places} içinde"
 
 #, fuzzy
 msgid "Add Account"

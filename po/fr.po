@@ -4891,6 +4891,31 @@ msgstr "Toujours"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "« Automatique » laisse le bureau décider de leur affichage."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Fichiers d’agenda"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Afficher ou masquer"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Affiché"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Bienvenue dans Hylki, anciennement {old}"
 
@@ -5878,9 +5903,6 @@ msgstr "Configuré dans Hylki"
 
 msgid "From GNOME Online Accounts"
 msgstr "Depuis Comptes en ligne de GNOME"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -10435,6 +10457,10 @@ msgstr "Conservé sur cet ordinateur"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "Une fois désactivé, un agenda disparaît aussi de la liste des agendas."
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Dans {places}"
 
 msgid "Add Account"
 msgstr "Ajouter un compte"

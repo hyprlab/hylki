@@ -490,7 +490,7 @@ mod tests {
         let mut cal = None;
         for _ in 0..50 {
             std::thread::sleep(std::time::Duration::from_millis(100));
-            cal = crate::calendar::eds::calendars(AccountNames::default())
+            cal = crate::calendar::eds::calendars(AccountNames::default(), &[])
                 .unwrap_or_default()
                 .into_iter()
                 .find(|c| c.uid == uid);
@@ -564,7 +564,7 @@ mod tests {
 
         set_look(&cal, "Rig renamed", "#2ec27e").expect("look set");
         std::thread::sleep(std::time::Duration::from_millis(500));
-        let again = crate::calendar::eds::calendars(AccountNames::default())
+        let again = crate::calendar::eds::calendars(AccountNames::default(), &[])
             .unwrap()
             .into_iter()
             .find(|c| c.uid == uid)
@@ -573,7 +573,7 @@ mod tests {
 
         let sub = subscribe("webcal://example.org/holidays.ics", "Holidays", "#c01c28").expect("subscribed");
         std::thread::sleep(std::time::Duration::from_millis(500));
-        let listed = crate::calendar::eds::calendars(AccountNames::default()).unwrap();
+        let listed = crate::calendar::eds::calendars(AccountNames::default(), &[]).unwrap();
         let s = listed.iter().find(|c| c.uid == sub).expect("subscription listed");
         assert_eq!(s.kind, CalKind::Subscription);
         delete(s).expect("unsubscribed");
@@ -598,7 +598,7 @@ mod tests {
         let mut cal = None;
         for _ in 0..50 {
             std::thread::sleep(std::time::Duration::from_millis(100));
-            cal = crate::calendar::eds::calendars(AccountNames::default())
+            cal = crate::calendar::eds::calendars(AccountNames::default(), &[])
                 .unwrap_or_default()
                 .into_iter()
                 .find(|c| c.uid == uid);
@@ -665,7 +665,7 @@ mod tests {
         let listed = |uid: &str| {
             for _ in 0..50 {
                 std::thread::sleep(std::time::Duration::from_millis(100));
-                if let Some(c) = crate::calendar::eds::calendars(AccountNames::default())
+                if let Some(c) = crate::calendar::eds::calendars(AccountNames::default(), &[])
                     .unwrap_or_default()
                     .into_iter()
                     .find(|c| c.uid == uid)

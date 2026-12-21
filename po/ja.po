@@ -4740,6 +4740,31 @@ msgstr ""
 "「自動」では、デスクトップにリマインダーを表示する機能がある場合、そちらを使"
 "います。"
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "カレンダーファイル"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "表示／非表示"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "表示"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Hylki（旧称 {old}）へようこそ"
 
@@ -5697,9 +5722,6 @@ msgstr "Hylki で設定"
 
 msgid "From GNOME Online Accounts"
 msgstr "GNOME オンラインアカウントから"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -10146,6 +10168,10 @@ msgstr "このコンピューターに保存"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "オフにしたカレンダーは、カレンダーの一覧にも表示されなくなります。"
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "使用箇所：{places}"
 
 msgid "Add Account"
 msgstr "アカウントを追加"

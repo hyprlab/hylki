@@ -147,6 +147,10 @@ impl CalendarPage {
         for file in std::mem::take(&mut self.imports) {
             self.import(file, sender);
         }
+        let out = sender.output_sender().clone();
+        crate::ui::calendar_twins::check(&self.parts.views, move || {
+            let _ = out.send(CalendarOutput::AccountsChanged);
+        });
     }
 
     fn load(&self, cal: &CalInfo, sender: &ComponentSender<Self>) {

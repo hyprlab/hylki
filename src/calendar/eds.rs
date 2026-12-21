@@ -1,14 +1,14 @@
 //! Calendars and task lists in Evolution Data Server: which ones can take a
 //! new item, and writing one there.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use gtk::gio;
 use gtk::glib;
 use gtk::prelude::*;
 
 use super::store::{CalInfo, CalKind};
-use super::{ical, AccountNames, Item, ItemKind, Source};
+use super::{ical, twins, AccountNames, Item, ItemKind, Source};
 use crate::desktop::platform::{keyfile, keyfile_value};
 
 pub(super) const FACTORY_PATH: &str = "/org/gnome/evolution/dataserver/CalendarFactory";
@@ -30,7 +30,11 @@ pub(crate) fn sources(kind: ItemKind, mut names: AccountNames) -> Option<Vec<Sou
         .map(|(_, uid, data)| (uid, data))
         .collect();
     names.given = crate::contacts::contact_sources::names();
-    Some(sources_from(kind, &data, &names))
+    let choices = super::prefs::CalendarPrefs::load().duplicates;
+    let dropped = twins::dropped(&twins::find(&data), &choices);
+    let mut found = sources_from(kind, &data, &names);
+    found.retain(|s| !dropped.contains(&(s.uid.clone(), kind == ItemKind::Task)));
+    Some(found)
 }
 
 /// [`sources`], from the registry's sources by UID.
@@ -40,14 +44,7 @@ fn sources_from(
     names: &AccountNames,
 ) -> Vec<Source> {
     let section = section(kind);
-    // An address two accounts sign in with (iCloud's and Microsoft's, say)
-    // can't say which mail account's nickname is meant.
-    let mut identities: HashMap<String, usize> = HashMap::new();
-    for data in registry.values() {
-        if let Some(i) = keyfile_value(data, "Collection", "Identity") {
-            *identities.entry(i.to_lowercase()).or_default() += 1;
-        }
-    }
+    let shared = shared_identities(registry);
     let mut found: Vec<(Option<String>, Source)> = Vec::new();
     for (uid, data) in registry {
         let Some(kf) = keyfile(data) else {
@@ -62,7 +59,7 @@ fn sources_from(
         }
         let account = match collection(data, registry) {
             Some(Collection { enabled: false, .. }) => continue,
-            Some(c) => Some(c.name(names, |i| identities.get(i).copied().unwrap_or(0) > 1)),
+            Some(c) => Some(c.name(names, |i| shared.contains(i))),
             None => None,
         };
         let own = keyfile_value(data, "Data Source", "DisplayName").unwrap_or_else(|| uid.clone());
@@ -83,15 +80,17 @@ fn sources_from(
             account.is_some(),
             account.as_ref().map(|a| a.to_lowercase()),
             s.name.to_lowercase(),
+            s.uid.clone(),
         )
     });
     found.into_iter().map(|(_, s)| s).collect()
 }
 
 /// Every calendar and task list EDS has that is switched on, for the
-/// calendar views: local ones first, then by account and name. `None` when
-/// EDS is not there to ask. Blocking: call it off the UI thread.
-pub(crate) fn calendars(mut names: AccountNames) -> Option<Vec<CalInfo>> {
+/// calendar views: local ones first, then by account and name. The copies
+/// `choices` leave out are not among them. `None` when EDS is not there to
+/// ask. Blocking: call it off the UI thread.
+pub(crate) fn calendars(mut names: AccountNames, choices: &[twins::Choice]) -> Option<Vec<CalInfo>> {
     crate::contacts::calendar_factory_dest()?;
     let registry = crate::contacts::registry_sources()?;
     let data: HashMap<String, String> = registry
@@ -99,17 +98,15 @@ pub(crate) fn calendars(mut names: AccountNames) -> Option<Vec<CalInfo>> {
         .map(|(_, uid, data)| (uid, data))
         .collect();
     names.given = crate::contacts::contact_sources::names();
-    Some(calendars_from(&data, &names))
+    let dropped = twins::dropped(&twins::find(&data), choices);
+    let mut found = calendars_from(&data, &names);
+    found.retain(|c| !dropped.contains(&(c.uid.clone(), c.tasks)));
+    Some(found)
 }
 
 /// [`calendars`], from the registry's sources by UID.
 fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> Vec<CalInfo> {
-    let mut identities: HashMap<String, usize> = HashMap::new();
-    for data in registry.values() {
-        if let Some(i) = keyfile_value(data, "Collection", "Identity") {
-            *identities.entry(i.to_lowercase()).or_default() += 1;
-        }
-    }
+    let shared = shared_identities(registry);
     let mut found: Vec<CalInfo> = Vec::new();
     for (uid, data) in registry {
         let Some(kf) = keyfile(data) else {
@@ -126,7 +123,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
             let collection = collection(data, registry);
             let account = match &collection {
                 Some(Collection { enabled: false, .. }) => continue,
-                Some(c) => Some(c.name(names, |i| identities.get(i).copied().unwrap_or(0) > 1)),
+                Some(c) => Some(c.name(names, |i| shared.contains(i))),
                 None => None,
             };
             let address = schedules_as(data, collection.as_ref());
@@ -174,6 +171,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
             },
             c.account.as_ref().map(|a| a.to_lowercase()),
             c.name.to_lowercase(),
+            c.uid.clone(),
         )
     });
     found
@@ -189,6 +187,25 @@ fn upgraded_reminders(data: &str) -> bool {
     host.ends_with("icloud.com") && name.contains('\u{26A0}')
 }
 
+/// The addresses, lowercase, more than one service's accounts sign in with
+/// (iCloud's and Microsoft's, say): these can't say which mail account's
+/// nickname is meant. One account set up in two places (#845) is one.
+fn shared_identities(registry: &HashMap<String, String>) -> HashSet<String> {
+    let mut services: HashMap<String, Vec<Option<String>>> = HashMap::new();
+    for data in registry.values() {
+        let Some(identity) = keyfile_value(data, "Collection", "Identity") else {
+            continue;
+        };
+        let service = provider(data);
+        let seen = services.entry(identity.to_lowercase()).or_default();
+        if service.is_none() || !seen.contains(&service) {
+            seen.push(service);
+        }
+    }
+    services.retain(|_, seen| seen.len() > 1);
+    services.into_keys().collect()
+}
+
 /// The keyfile group that marks a source as a calendar or a task list.
 fn section(kind: ItemKind) -> &'static str {
     match kind {
@@ -198,16 +215,16 @@ fn section(kind: ItemKind) -> &'static str {
 }
 
 /// The account a source belongs to.
-struct Collection {
-    uid: String,
+pub(super) struct Collection {
+    pub(super) uid: String,
     /// The address it signs in with.
-    identity: Option<String>,
+    pub(super) identity: Option<String>,
     /// Its name in EDS.
     display: Option<String>,
     /// Who serves it ("iCloud", "Google"), where that is known.
     provider: Option<String>,
     /// Whether calendars are switched on for it (GOA's Calendar switch).
-    enabled: bool,
+    pub(super) enabled: bool,
 }
 
 impl Collection {
@@ -249,7 +266,7 @@ fn schedules_as(data: &str, collection: Option<&Collection>) -> Option<String> {
 }
 
 /// The account collection above a source, walked up its parents.
-fn collection(data: &str, registry: &HashMap<String, String>) -> Option<Collection> {
+pub(super) fn collection(data: &str, registry: &HashMap<String, String>) -> Option<Collection> {
     let mut current = data;
     for _ in 0..4 {
         let parent = keyfile_value(current, "Data Source", "Parent")?;

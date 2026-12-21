@@ -123,6 +123,12 @@
   certificate no longer stops the message, as one that fails for lack of a
   connection already did not; a revoked certificate is still refused.
   gpgsm's last line is in the exported log.
+- **Fix: Google calendars listed twice** (#845, reported by
+  johanneskoester). An account set up both in GNOME Online Accounts and in
+  Evolution, or added here as a CalDAV account as well, showed every
+  calendar and task list twice. Hylki now asks once whether to show them
+  once or twice. Shown once, a calendar only one of the two has stays.
+  The switches in **Settings → Accounts → Calendars** change it later.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.

@@ -4848,6 +4848,31 @@ msgstr "Altid"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Automatisk overlader dem til skrivebordsmiljøet, hvis det viser dem."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Kalenderfiler"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Vis eller skjul"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Vises"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Velkommen til Hylki, tidligere {old}"
 
@@ -5810,9 +5835,6 @@ msgstr "Konfigureret i Hylki"
 
 msgid "From GNOME Online Accounts"
 msgstr "Fra GNOME Onlinekonti"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -10335,6 +10357,10 @@ msgstr "Gemt på denne computer."
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "I {places}"
 
 msgid "Add Account"
 msgstr "Tilføj konto"

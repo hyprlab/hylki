@@ -1366,6 +1366,15 @@ for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
 
+An account set up in two places, in GNOME Online Accounts and in Evolution
+say, brings each of its calendars and task lists twice. Hylki asks whether to
+show them once or twice, in the calendar or when this list is opened.
+**Show Once** keeps the ones from GNOME Online Accounts where it is one of
+the two, and those only the other has. In this list the other account then
+says **Shown from** and the place: its switch shows all of its calendars
+again, and the switches on its page one at a time. Two people's accounts that
+share a calendar are left alone. Stored as `duplicates` in `calendar.toml`.
+
 **On This Computer**, first in the list, holds the calendars and task lists
 kept on this computer: the **Personal** calendar and task list Evolution
 Data Server makes, which cannot be deleted, **Birthdays & Anniversaries**,

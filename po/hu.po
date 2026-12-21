@@ -5212,6 +5212,31 @@ msgstr "Mindig látható"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Az automatikus beállítás a megfelelő címhez tartozó kulcsot használja."
 
+msgid "Evolution"
+msgstr ""
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Címkék megjelenítése vagy elrejtése"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Megjelenítés"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Üdvözöljük a Hylki-n, korábban {old}"
 
@@ -6259,9 +6284,6 @@ msgstr "Megjelenítés a Hylkiben"
 #, fuzzy
 msgid "From GNOME Online Accounts"
 msgstr "GNOME Internetes Fiókok"
-
-msgid "Evolution"
-msgstr ""
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -11063,6 +11085,10 @@ msgstr "Ezen a számítógépen"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Minden mappa megjelenítése"
 
 #, fuzzy
 msgid "Add Account"

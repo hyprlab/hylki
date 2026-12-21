@@ -17,11 +17,13 @@ use gtk::glib;
 
 use crate::calendar::accounts::{CalAccount, Origin, Service, Suggestion};
 use crate::calendar::prefs::CalendarPrefs;
+use crate::calendar::twins::Twins;
 use crate::contacts::carddav::{self, Account, Status};
 use crate::i18n::{i18n, i18n_noop, ni18n_f};
 use crate::ui::preferences::CALENDAR_EDITOR as EDITOR;
 
 mod pages;
+mod twins;
 
 /// What can be added from **Add Account…**.
 #[derive(Debug, Clone, Copy)]
@@ -169,6 +171,8 @@ impl Row {
 struct Found {
     rows: Vec<Row>,
     suggestions: Vec<Suggestion>,
+    /// The accounts among them set up in more than one place (#845).
+    twins: Vec<Twins>,
     eds: bool,
 }
 
@@ -208,6 +212,7 @@ struct Inner {
     save_btn: gtk::Button,
     remove_btn: gtk::Button,
     rows: RefCell<Vec<Row>>,
+    twins: RefCell<Vec<Twins>>,
     /// The rows in the suggestions group, to take out when it is rebuilt.
     suggestion_rows: RefCell<Vec<gtk::Widget>>,
     /// The UID of the account whose page is open.
@@ -314,6 +319,7 @@ impl Accounts {
             save_btn: save_btn.clone(),
             remove_btn: remove_btn.clone(),
             rows: RefCell::new(Vec::new()),
+            twins: RefCell::default(),
             suggestion_rows: RefCell::new(Vec::new()),
             editing: RefCell::new(String::new()),
             save: RefCell::new(None),
@@ -435,9 +441,15 @@ impl Accounts {
                 a.0.add_btn.set_sensitive(found.eds);
                 a.0.no_eds.set_visible(!found.eds);
                 *a.0.rows.borrow_mut() = found.rows;
+                *a.0.twins.borrow_mut() = found.twins;
                 a.rebuild();
                 a.suggest(found.suggestions);
                 a.open_wanted();
+                let w = a.weak();
+                crate::ui::calendar_twins::check(&a.0.group, move || with(&w, |a| {
+                    a.load();
+                    (a.0.calls.changed)();
+                }));
             });
         });
     }
@@ -449,6 +461,7 @@ impl Accounts {
         }
         let (hidden, hidden_tasks) = hidden();
         let left_out = left_out();
+        let dropped = self.dropped();
         // Marks and badges each get a column, held to one width down the
         // list, as on Mail Accounts.
         let mark_widths = gtk::SizeGroup::new(gtk::SizeGroupMode::Horizontal);
@@ -476,7 +489,8 @@ impl Accounts {
             title.set_halign(gtk::Align::Start);
             title.set_ellipsize(gtk::pango::EllipsizeMode::End);
             title.add_css_class("account-name");
-            let (text, problem) = detail(r);
+            let elsewhere = twins::all_dropped(r, &dropped);
+            let (text, problem) = self.line(r, &dropped);
             let line = gtk::Label::new(Some(&text));
             line.set_halign(gtk::Align::Start);
             line.set_ellipsize(gtk::pango::EllipsizeMode::End);
@@ -507,10 +521,13 @@ impl Accounts {
             let toggle = gtk::Switch::new();
             toggle.set_valign(gtk::Align::Center);
             toggle.set_active(match r {
-                Row::CalDav { account, .. } => account.enabled,
+                Row::CalDav { account, .. } => account.enabled && !elsewhere,
                 Row::Other(a) => {
-                    a.calendars.iter().any(|(u, _)| !hidden.contains(u))
-                        || a.task_lists.iter().any(|(u, _)| !hidden_tasks.contains(u))
+                    let on = |off: &HashSet<String>, u: &String, tasks: bool| {
+                        !off.contains(u) && !dropped.contains(&(u.clone(), tasks))
+                    };
+                    a.calendars.iter().any(|(u, _)| on(&hidden, u, false))
+                        || a.task_lists.iter().any(|(u, _)| on(&hidden_tasks, u, true))
                 }
                 Row::Local { .. } => r
                     .calendars()
@@ -568,16 +585,28 @@ impl Accounts {
         let Some(row) = self.0.rows.borrow().get(i).cloned() else {
             return;
         };
+        let chose = match (&row, on) {
+            (_, true) => self.show_copies(&row),
+            (Row::Other(_), false) => self.leave_copies(&row),
+            _ => false,
+        };
         match row {
             Row::CalDav { account, .. } => {
                 if account.enabled != on {
+                    // Set up elsewhere too, it is asked about again.
+                    if on {
+                        CalendarPrefs::update(|p| p.forget_choice(&account.uid));
+                    }
                     self.run(move || carddav::set_enabled(&account, on).err());
                 }
             }
             Row::Other(a) => {
-                let uids: Vec<String> = a.calendars.into_iter().map(|(u, _)| u).collect();
-                let lists: Vec<String> = a.task_lists.into_iter().map(|(u, _)| u).collect();
-                self.show(&uids, &lists, on);
+                let dropped = self.dropped();
+                let uids = |of: Vec<(String, String)>, tasks: bool| -> Vec<String> {
+                    let of = of.into_iter().map(|(u, _)| u);
+                    of.filter(|u| !dropped.contains(&(u.clone(), tasks))).collect()
+                };
+                self.show(&uids(a.calendars, false), &uids(a.task_lists, true), on);
             }
             Row::Local {
                 calendars,
@@ -587,6 +616,10 @@ impl Accounts {
                     calendars.into_iter().chain(task_lists).map(|(u, _)| u).collect();
                 self.keep(&uids, on);
             }
+        }
+        if chose {
+            self.load();
+            (self.0.calls.changed)();
         }
     }
 
@@ -817,6 +850,7 @@ fn find() -> Found {
     Found {
         rows,
         suggestions,
+        twins: crate::calendar::twins::find(&registry),
         eds,
     }
 }
@@ -841,8 +875,8 @@ fn badge(r: &Row) -> (String, String) {
 }
 
 /// A row's line under its name, and whether it says what went wrong: the
-/// sign-in's problem, or the calendars.
-fn detail(r: &Row) -> (String, bool) {
+/// sign-in's problem, or the calendars, those in `dropped` aside.
+fn detail(r: &Row, dropped: &HashSet<(String, bool)>) -> (String, bool) {
     if let Row::CalDav {
         account, status, ..
     } = r
@@ -857,7 +891,10 @@ fn detail(r: &Row) -> (String, bool) {
         Row::CalDav {
             account, calendars, ..
         } if calendars.is_empty() => account.books.clone(),
-        _ => r.calendars().iter().map(|(_, n)| n.clone()).collect(),
+        _ => {
+            let shown = r.calendars().iter().filter(|(u, _)| !dropped.contains(&(u.clone(), false)));
+            shown.map(|(_, n)| n.clone()).collect()
+        }
     };
     let line = match names.len() {
         1..=3 => names.join(", "),

@@ -4893,6 +4893,31 @@ msgstr "Vždy"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Automaticky je přenechá pracovnímu prostředí, pokud je zobrazuje."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Soubory kalendáře"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Zobrazit nebo skrýt"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Zobrazeno"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Vítejte v aplikaci Hylki, dříve {old}"
 
@@ -5854,9 +5879,6 @@ msgstr "Nastaveno v Hylki"
 
 msgid "From GNOME Online Accounts"
 msgstr "Z Účtů on-line GNOME"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -10380,6 +10402,10 @@ msgstr "Uloženo na tomto počítači"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "Po vypnutí zmizí kalendář i ze seznamu kalendářů."
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "V: {places}"
 
 msgid "Add Account"
 msgstr "Přidat účet"

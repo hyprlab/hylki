@@ -5103,6 +5103,31 @@ msgid "Automatic leaves them to the desktop where it shows them."
 msgstr ""
 "Η Αυτόματη επιλογή χρησιμοποιεί το κλειδί του οποίου η διεύθυνση ταιριάζει."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Εμφάνιση ή απόκρυψη"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Εμφανίζεται"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Καλώς ορίσατε στο Hylki, πρώην {old}"
 
@@ -6134,9 +6159,6 @@ msgstr "Ρύθμιση στο Hylki"
 
 msgid "From GNOME Online Accounts"
 msgstr "Από τους Διαδικτυακούς λογαριασμούς GNOME"
-
-msgid "Evolution"
-msgstr "Evolution"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
@@ -10870,6 +10892,10 @@ msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Σε {places}"
 
 #, fuzzy
 msgid "Add Account"
