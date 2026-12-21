@@ -4079,12 +4079,12 @@ msgstr "{name} · {current} / {total}"
 msgid "Type"
 msgstr ""
 
+msgid "Folders to pull from"
+msgstr "Mappák melyekből lekérhető"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Üzenetek csoportosítása beszélgetés szerint"
-
-msgid "Folders to pull from"
-msgstr "Mappák melyekből lekérhető"
 
 msgid "File"
 msgstr ""

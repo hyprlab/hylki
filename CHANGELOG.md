@@ -62,8 +62,8 @@
   A file sent back and forth in a conversation, changed each time, can show
   once, as its newest version, with the number of versions on it. The list
   folds them out under it, and the preview steps from one to the next, with
-  who sent each and when. Turn it on with the **Group file versions**
-  button beside the sort order; it is off by default.
+  who sent each and when. Turn it on with **Group file versions**
+  by the sort order; it is off by default.
 
 - **Changed: a new install has no New Message button in the sidebar.** The
   **+** in the message list's header starts a new message. An install from

@@ -3738,12 +3738,12 @@ msgstr "{name} · {current} / {total}"
 msgid "Type"
 msgstr "種類"
 
+msgid "Folders to pull from"
+msgstr "取得元のフォルダー"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "メッセージをスレッドごとにまとめる"
-
-msgid "Folders to pull from"
-msgstr "取得元のフォルダー"
 
 msgid "File"
 msgstr "ファイル"

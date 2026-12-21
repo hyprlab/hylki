@@ -595,8 +595,9 @@ in Debian and Ubuntu. The Flatpak reaches it on the session bus as
 
 ### File versions in Attachments
 
-**Group file versions**, the button beside the sort order, shows a file that
-was sent back and forth in a conversation once, as its newest version. The
+**Group file versions**, the switch under the sort order, or without the
+account rail the button beside it, shows a file that was sent back and forth
+in a conversation once, as its newest version. The
 number of versions is on its thumbnail; in the list view it is a button that
 folds the versions out, oldest first. In the preview, **Version 2 of 3** and
 the arrows beside it go from one to the next, and a click on it lists who

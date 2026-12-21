@@ -3912,12 +3912,12 @@ msgstr "{name} · {current} van {total}"
 msgid "Type"
 msgstr "Typ"
 
+msgid "Folders to pull from"
+msgstr "Mappen waaruit je kunt halen"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Groepeer berichten op gesprek"
-
-msgid "Folders to pull from"
-msgstr "Mappen waaruit je kunt halen"
 
 msgid "File"
 msgstr "Bestand"

@@ -3269,6 +3269,9 @@ scrolledwindow.merge-dialog-scroll {
 .gallery-sidebar-caption {
   margin: 14px 2px 6px;
 }
+.gallery-versions-switch {
+  margin: 0 2px;
+}
 .gallery-sidebar-footer {
   padding: 8px 14px;
   border-top: 1px solid alpha(currentColor, 0.1);

@@ -3544,10 +3544,10 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-msgid "Group file versions"
+msgid "Folders to pull from"
 msgstr ""
 
-msgid "Folders to pull from"
+msgid "Group file versions"
 msgstr ""
 
 msgid "File"

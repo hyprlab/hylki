@@ -3854,12 +3854,12 @@ msgstr "{name} · {current} z {total}"
 msgid "Type"
 msgstr "Typ"
 
+msgid "Folders to pull from"
+msgstr "Složky pro načítání"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Seskupovat zprávy podle konverzací"
-
-msgid "Folders to pull from"
-msgstr "Složky pro načítání"
 
 msgid "File"
 msgstr "Soubor"

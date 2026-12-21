@@ -3853,12 +3853,12 @@ msgstr "{name} · {current} de {total}"
 msgid "Type"
 msgstr "Tipo"
 
+msgid "Folders to pull from"
+msgstr "Carpetas de origen"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Agrupar mensajes por conversación"
-
-msgid "Folders to pull from"
-msgstr "Carpetas de origen"
 
 msgid "File"
 msgstr "Archivo"

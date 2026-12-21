@@ -4168,12 +4168,12 @@ msgstr "{name} · {current} z {total}"
 msgid "Type"
 msgstr ""
 
+msgid "Folders to pull from"
+msgstr "Katalogi źródłowe"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Grupowanie wiadomości w rozmowy"
-
-msgid "Folders to pull from"
-msgstr "Katalogi źródłowe"
 
 msgid "File"
 msgstr ""

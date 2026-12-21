@@ -3911,12 +3911,12 @@ msgstr "{name} · {current} / {total}"
 msgid "Type"
 msgstr "Tür"
 
+msgid "Folders to pull from"
+msgstr "Taranacak klasörler"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "İletileri konuşmaya göre grupla"
-
-msgid "Folders to pull from"
-msgstr "Taranacak klasörler"
 
 msgid "File"
 msgstr "Dosya"

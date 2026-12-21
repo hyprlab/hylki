@@ -72,11 +72,11 @@ fn fill(p: &FilterParts) {
     caption(&i18n("Sort by"));
     choices(&p.column, &p.sort);
 
-    let versions = gtk::CheckButton::with_label(&i18n("Group file versions"));
+    let versions = super::side::versions_switch(&p.versions);
     versions.set_margin_top(12);
-    versions.set_active(p.versions.is_active());
-    let toggle = p.versions.clone();
-    versions.connect_toggled(move |c| toggle.set_active(c.is_active()));
+    // In line with the captions.
+    versions.set_margin_start(6);
+    versions.set_margin_end(6);
     p.column.append(&versions);
 
     let folders = gtk::Button::new();

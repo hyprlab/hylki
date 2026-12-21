@@ -3824,12 +3824,12 @@ msgstr "{name} · {current} di {total}"
 msgid "Type"
 msgstr "Tipo"
 
+msgid "Folders to pull from"
+msgstr "Cartelle da cui recuperare"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Messaggi raggruppati per conversazione"
-
-msgid "Folders to pull from"
-msgstr "Cartelle da cui recuperare"
 
 msgid "File"
 msgstr "File"

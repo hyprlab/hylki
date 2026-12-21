@@ -3808,12 +3808,12 @@ msgstr "{name} · {current} af {total}"
 msgid "Type"
 msgstr "Type"
 
+msgid "Folders to pull from"
+msgstr "Mapper, der hentes fra"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Gruppér meddelelser efter samtale"
-
-msgid "Folders to pull from"
-msgstr "Mapper, der hentes fra"
 
 msgid "File"
 msgstr "Fil"

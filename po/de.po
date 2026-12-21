@@ -3882,12 +3882,12 @@ msgstr "{name} · {current} von {total}"
 msgid "Type"
 msgstr "Typ"
 
+msgid "Folders to pull from"
+msgstr "Ordner für Anhänge"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Nachrichten nach Unterhaltungen gruppieren"
-
-msgid "Folders to pull from"
-msgstr "Ordner für Anhänge"
 
 msgid "File"
 msgstr "Datei"

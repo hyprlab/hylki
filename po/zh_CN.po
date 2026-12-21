@@ -3592,12 +3592,12 @@ msgstr "{name} · 第 {current} 个，共 {total} 个"
 msgid "Type"
 msgstr "类型"
 
+msgid "Folders to pull from"
+msgstr "要获取的文件夹"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "按会话为邮件分组"
-
-msgid "Folders to pull from"
-msgstr "要获取的文件夹"
 
 msgid "File"
 msgstr "文件"

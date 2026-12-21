@@ -3998,12 +3998,12 @@ msgstr "{name} · {current} de {total}"
 msgid "Type"
 msgstr "Tipus"
 
+msgid "Folders to pull from"
+msgstr "Carpetes d'on extreure"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Agrupa els missatges per conversa"
-
-msgid "Folders to pull from"
-msgstr "Carpetes d'on extreure"
 
 msgid "File"
 msgstr "Fitxer"

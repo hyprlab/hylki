@@ -3870,12 +3870,12 @@ msgstr "{name} · {current} sur {total}"
 msgid "Type"
 msgstr "Type"
 
+msgid "Folders to pull from"
+msgstr "Dossiers à inclure"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Grouper les messages par conversation"
-
-msgid "Folders to pull from"
-msgstr "Dossiers à inclure"
 
 msgid "File"
 msgstr "Fichier"

@@ -44,7 +44,7 @@ impl SideSlots {
         let kind = slot();
         let sort = slot();
         let versions = slot();
-        versions.set_margin_top(6);
+        versions.set_margin_top(10);
         let folders = slot();
         for (title, b) in [
             (i18n("View"), &view),
@@ -140,10 +140,10 @@ impl SideSlots {
             }
             self.kind.append(&w.type_dropdown);
             self.sort.append(&w.sort_dropdown);
-            w.versions_toggle
-                .set_child(Some(&line("layers-symbolic", &i18n("Group file versions"))));
-            w.versions_toggle.set_hexpand(true);
-            self.versions.append(&w.versions_toggle);
+            // The footer's button, a switch where there is room for one.
+            if self.versions.first_child().is_none() {
+                self.versions.append(&versions_switch(&w.versions_toggle));
+            }
             w.folders_button
                 .set_child(Some(&line("folder-symbolic", &i18n("Folders to pull from"))));
             w.folders_button.set_hexpand(true);
@@ -154,8 +154,6 @@ impl SideSlots {
             w.toolbar.prepend(&w.search_entry);
             w.folders_button.set_icon_name("folder-symbolic");
             w.folders_button.set_hexpand(false);
-            w.versions_toggle.set_icon_name("layers-symbolic");
-            w.versions_toggle.set_hexpand(false);
             for c in [
                 w.view_toggles.upcast_ref::<gtk::Widget>(),
                 w.account_dropdown.upcast_ref(),
@@ -223,6 +221,38 @@ pub(super) fn wire(w: &AttachmentsGalleryWidgets) {
             });
         });
     }
+}
+
+/// "Group file versions" and its switch, as one with the footer's button.
+pub(super) fn versions_switch(button: &gtk::ToggleButton) -> gtk::Box {
+    let text = i18n("Group file versions");
+    let label = gtk::Label::new(Some(&text));
+    label.set_xalign(0.0);
+    label.set_hexpand(true);
+    label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    let switch = gtk::Switch::new();
+    switch.set_valign(gtk::Align::Center);
+    switch.update_property(&[gtk::accessible::Property::Label(&text)]);
+    button
+        .bind_property("active", &switch, "active")
+        .bidirectional()
+        .sync_create()
+        .build();
+    // The words work the switch too.
+    let click = gtk::GestureClick::new();
+    let s = switch.downgrade();
+    click.connect_released(move |_, _, _, _| {
+        if let Some(s) = s.upgrade() {
+            s.set_active(!s.is_active());
+        }
+    });
+    label.add_controller(click);
+    let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    row.set_hexpand(true);
+    row.add_css_class("gallery-versions-switch");
+    row.append(&label);
+    row.append(&switch);
+    row
 }
 
 /// An icon and its text, for a button with the sidebar's width to fill.

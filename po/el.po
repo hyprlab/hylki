@@ -3989,12 +3989,12 @@ msgstr "{name} · {current} από {total}"
 msgid "Type"
 msgstr "Τύπος"
 
+msgid "Folders to pull from"
+msgstr "Φάκελοι άντλησης"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Ομαδοποίηση μηνυμάτων κατά συζήτηση"
-
-msgid "Folders to pull from"
-msgstr "Φάκελοι άντλησης"
 
 msgid "File"
 msgstr "Αρχείο"

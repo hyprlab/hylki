@@ -3922,12 +3922,12 @@ msgstr "{name} · {current} de {total}"
 msgid "Type"
 msgstr "Tipo"
 
+msgid "Folders to pull from"
+msgstr "Pastas de origem"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Agrupar mensagens por conversa"
-
-msgid "Folders to pull from"
-msgstr "Pastas de origem"
 
 msgid "File"
 msgstr "Arquivo"

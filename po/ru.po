@@ -3969,12 +3969,12 @@ msgstr "{name} · {current} из {total}"
 msgid "Type"
 msgstr "Тип"
 
+msgid "Folders to pull from"
+msgstr "Папки для получения сообщений"
+
 #, fuzzy
 msgid "Group file versions"
 msgstr "Группировать сообщения по обсуждениям"
-
-msgid "Folders to pull from"
-msgstr "Папки для получения сообщений"
 
 msgid "File"
 msgstr "Файл"
