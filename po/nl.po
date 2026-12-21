@@ -2626,6 +2626,69 @@ msgstr ""
 "toont het label, maar past de regels niet toe."
 
 #, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Gedecodeerd met je sleutel."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Gecodeerd; ondertekend met een sleutel die je niet hebt ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Gecodeerd bericht"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg kon de sleutel niet verwijderen."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "{name} opgeslagen"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"De ondertekeningssleutel is niet voor {addr}, het adres waar dit bericht "
+"vandaan komt, dus uit de handtekening blijkt niet wie het bericht heeft "
+"verzonden."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Het certificaat van de server kon niet worden geverifieerd."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "gpg heeft het bericht niet ondertekend."
 
@@ -2768,27 +2831,14 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Gelezen door {count} of {total}"
 
-msgid "Verified sender"
-msgstr "Geverifieerde afzender"
-
-msgid "Sender not verified"
-msgstr "Afzender niet geverifieerd"
-
-msgid "Check this sender"
-msgstr "Controleer deze afzender"
-
-msgid "Possible forgery"
-msgstr "Mogelijke vervalsing"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
 
-msgid "Encrypted with OpenPGP"
-msgstr "Versleuteld met OpenPGP"
-
+#, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr ""
 "Gecodeerd en ondertekend door {signer}, waarvan de sleutel niet voor het "
 "adres van de afzender {addr} is"
@@ -2803,6 +2853,88 @@ msgid ""
 msgstr ""
 "Gecodeerd; de handtekening komt niet overeen, het bericht is mogelijk "
 "gewijzigd"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Gecodeerd en ondertekend door {signer} met een verlopen sleutel"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Gecodeerd en ondertekend door {signer} met een ingetrokken sleutel"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+"Ondertekend door {signer}, wiens sleutel niet het adres van de afzender is "
+"{addr}"
+
+msgid "Signed by {signer}"
+msgstr "Gesigneerd door {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"De OpenPGP-handtekening komt niet overeen; Het bericht is mogelijk gewijzigd"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Gesigneerd door {signer} met een verlopen sleutel"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Gesigneerd door {signer} met een ingetrokken sleutel"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGP-ondertekend; de handtekening kon niet worden gecontroleerd"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Gesigneerd, sleutel niet vertrouwd"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Ondertekend, sleutel verlopen"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Ondertekend, sleutel ingetrokken"
+
+msgid "Verified sender"
+msgstr "Geverifieerde afzender"
+
+msgid "Sender not verified"
+msgstr "Afzender niet geverifieerd"
+
+msgid "Check this sender"
+msgstr "Controleer deze afzender"
+
+msgid "Possible forgery"
+msgstr "Mogelijke vervalsing"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Versleuteld met OpenPGP"
+
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr ""
+"Gecodeerd en ondertekend door {signer}, waarvan de sleutel niet voor het "
+"adres van de afzender {addr} is"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Gecodeerd; ondertekend met een sleutel die je niet hebt ({id})"
@@ -2823,9 +2955,6 @@ msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
 "Ondertekend door {signer}, wiens sleutel niet het adres van de afzender is "
 "{addr}"
-
-msgid "Signed by {signer}"
-msgstr "Gesigneerd door {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -5875,6 +6004,11 @@ msgstr "Van"
 msgid "Reply-To"
 msgstr "Antwoord-aan"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr "Kijk naar binnen"
 
@@ -7439,8 +7573,10 @@ msgstr "De sleutel van de afzender is opgehaald en geïmporteerd."
 msgid "The sender’s key was already in your keyring."
 msgstr "De sleutel van de afzender zat al in je sleutelhanger."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7764,9 +7900,6 @@ msgstr "Niet-aangevinkte sleutels waarnaar je codeert"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Send Anyway stopte de waarschuwing voor deze sleutels."
-
-msgid "S/MIME"
-msgstr ""
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "

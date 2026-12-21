@@ -69,7 +69,7 @@ impl Rendered {
             body,
             check,
             has_attachment,
-            attachments: crate::worker::extract_attachments_of(raw),
+            attachments: crate::worker::attachments_of(raw).0,
         }
     }
 }

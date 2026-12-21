@@ -1,6 +1,7 @@
 //! The attachments of a raw message: which parts count as files (inline
 //! images only above a size, calendar parts always), and their names.
 
+use crate::worker::render::status_cacheable;
 use crate::worker::strip;
 
 /// Decoded size at or above which a part carrying a Content-ID counts as an
@@ -21,17 +22,18 @@ pub(crate) fn extract_attachments_of(raw: &[u8]) -> Vec<crate::models::Attachmen
     extract_attachments(raw)
 }
 
-/// The attachments of a raw message, through any OpenPGP wrapping, and
-/// whether they may be cached (never for OpenPGP mail, like its body).
-pub(in crate::worker) fn attachments_of(raw: &[u8]) -> (Vec<crate::models::Attachment>, bool) {
-    match crate::mail::pgp::detect(raw) {
+/// The attachments of a raw message, out of any encryption or signature
+/// around them, and whether they may be cached (like its body, see
+/// [`crate::worker::render::body_cacheable`]).
+pub(crate) fn attachments_of(raw: &[u8]) -> (Vec<crate::models::Attachment>, bool) {
+    match crate::mail::protected::unwrap_message(raw) {
         None => (extract_attachments(raw), true),
-        Some(_) => {
-            let items = crate::mail::pgp::unwrap_message(raw, &crate::mail::pgp::Gpg::system())
-                .and_then(|u| u.inner)
+        Some(u) => {
+            let items = u
+                .inner
                 .map(|inner| extract_attachments(&inner))
                 .unwrap_or_default();
-            (items, false)
+            (items, status_cacheable(&u.status))
         }
     }
 }

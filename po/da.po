@@ -2557,6 +2557,66 @@ msgstr ""
 "Afsenderens organisation har mærket meddelelsen »{label}«. Mærkatets regler "
 "anvendes ikke her."
 
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Dekrypteret med din nøgle."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Krypteret meddelelse"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg kunne ikke slette nøglen."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Startet af {name}"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"Signeringsnøglen tilhører ikke {addr}, som er meddelelsens afsenderadresse. "
+"Signaturen viser derfor ikke, hvem der sendte den."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Serverens certifikat kunne ikke verificeres."
+
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm signerede ikke meddelelsen."
 
@@ -2687,6 +2747,75 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Læst af {count} af {total}"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+"Krypteret og signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen "
+"{addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Krypteret og signeret af {signer}"
+
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr ""
+"Krypteret, men signaturen stemmer ikke overens: meddelelsen kan være ændret"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Krypteret og signeret af {signer} med en udløbet nøgle"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Krypteret og signeret af {signer} med en tilbagekaldt nøgle"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Signér med S/MIME"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen {addr}"
+
+msgid "Signed by {signer}"
+msgstr "Signeret af {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP-signaturen stemmer ikke overens; meddelelsen kan være ændret"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Signeret af {signer} med en udløbet nøgle"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Signeret af {signer} med en tilbagekaldt nøgle"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Signeret med OpenPGP; signaturen kunne ikke kontrolleres"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Signeret, nøglen er ikke betroet"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Signeret, nøglen er udløbet"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Signeret, nøglen er tilbagekaldt"
+
 msgid "Verified sender"
 msgstr "Bekræftet afsender"
 
@@ -2698,6 +2827,12 @@ msgstr "Kontrollér denne afsender"
 
 msgid "Possible forgery"
 msgstr "Mulig forfalskning"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
 
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
@@ -2711,15 +2846,6 @@ msgid ""
 msgstr ""
 "Krypteret og signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen "
 "{addr}"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Krypteret og signeret af {signer}"
-
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr ""
-"Krypteret, men signaturen stemmer ikke overens: meddelelsen kan være ændret"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
@@ -2738,9 +2864,6 @@ msgstr "Signeret med OpenPGP; signaturen kunne ikke kontrolleres"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "Signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen {addr}"
-
-msgid "Signed by {signer}"
-msgstr "Signeret af {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP-signaturen stemmer ikke overens; meddelelsen kan være ændret"
@@ -5648,6 +5771,11 @@ msgstr "Fra"
 msgid "Reply-To"
 msgstr "Svar til"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr "Søg i"
 
@@ -7158,8 +7286,10 @@ msgstr "Afsenderens nøgle blev hentet og importeret."
 msgid "The sender’s key was already in your keyring."
 msgstr "Afsenderens nøgle fandtes allerede i din nøglering."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 msgid "Fetch Sender’s Key"
 msgstr "Hent afsenderens nøgle"
@@ -7478,9 +7608,6 @@ msgstr "Ikke-kontrollerede nøgler, du krypterer med"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Send alligevel har deaktiveret advarslen for disse nøgler."
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "

@@ -181,6 +181,7 @@ fn main() {
         .visible_on_activate(!hidden && !first_run);
     app.run::<AppModel>(());
     app::finish_keyring_writes();
+    mail::smime::stop();
 }
 
 /// Two log sinks: stderr honours RUST_LOG as before, and the console-mode

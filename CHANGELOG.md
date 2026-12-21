@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **New: read encrypted and signed S/MIME mail** (#847, requested by
+  c-s-1). A message encrypted to your certificate is decrypted when you
+  open it, and gpg-agent asks for the passphrase then. The signature on a
+  signed message is checked and shown beside the sender, as OpenPGP's is:
+  valid, altered, by a certificate that has expired, was revoked or is not
+  trusted, or by somebody other than the sender. Text that was wrapped up
+  with its signature, which used to arrive as a `smime.p7m` file, is shown.
+  The certificate authorities your system trusts for email are trusted,
+  beside those in gpgsm's `trustlist.txt`. Encrypting with S/MIME is not
+  supported yet: answering or forwarding such a message says that yours
+  will be sent unencrypted.
 - **New: compose windows keep their size** (#828, requested by c-s-1). A
   compose window opens at the size the last one was given, maximized if
   that one was, instead of the same size every time.
@@ -129,6 +140,9 @@
   calendar and task list twice. Hylki now asks once whether to show them
   once or twice. Shown once, a calendar only one of the two has stays.
   The switches in **Settings → Accounts → Calendars** change it later.
+- **Fix: files inside an OpenPGP-encrypted message** are listed on
+  Microsoft 365, JMAP, POP3 and On This Computer too. Only IMAP accounts
+  looked inside; the others listed the encrypted file itself.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2814 of 3105 strings translated.

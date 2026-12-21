@@ -147,8 +147,7 @@ fn has_html_part(p: &mail_parser::Message) -> bool {
 /// addresses, Bcc too) in place of the outer ones. gpg may ask for the
 /// passphrase, so this runs off the main thread.
 pub(crate) fn decrypt_draft(raw: &[u8]) -> Result<Vec<u8>, String> {
-    let gpg = crate::mail::pgp::Gpg::system();
-    let u = crate::mail::pgp::unwrap_message(raw, &gpg)
+    let u = crate::mail::protected::unwrap_message(raw)
         .ok_or_else(|| crate::i18n::i18n("The draft is not an OpenPGP message."))?;
     match u.inner {
         Some(inner) if u.status.decrypted => Ok(merge_decrypted(raw, &inner)),

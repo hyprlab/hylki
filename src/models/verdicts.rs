@@ -146,9 +146,31 @@ pub(crate) struct PgpStatus {
     /// decrypted at the next open, so nothing of this read is kept.
     #[serde(skip)]
     pub(crate) passphrase_cancelled: bool,
+    /// It was S/MIME (#847), and what it said besides.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) smime: Option<super::SmimeDetails>,
 }
 
 impl PgpStatus {
+    /// What the message was protected with, by name.
+    pub(crate) fn method(&self) -> String {
+        if self.smime.is_some() {
+            i18n("S/MIME")
+        } else {
+            i18n("OpenPGP")
+        }
+    }
+
+    /// Whether the chip beside the sender is left out.
+    pub(crate) fn quiet(&self) -> bool {
+        !self.encrypted && self.smime.as_ref().is_some_and(|s| s.quiet)
+    }
+
+    /// Whether remote content stays out whatever the user allows.
+    pub(crate) fn remote_blocked(&self) -> bool {
+        self.smime.as_ref().is_some_and(|s| s.remote_blocked)
+    }
+
     /// Whether a signature was present at all.
     pub(crate) fn signed(&self) -> bool {
         !matches!(self.signature, PgpSignature::None)
@@ -168,8 +190,9 @@ impl PgpStatus {
     }
 
     /// Whether the signature is good but the key is not vouched for yet.
+    /// Never for S/MIME, where that is the certificate authority's to do.
     pub(crate) fn key_untrusted(&self) -> bool {
-        matches!(
+        self.smime.is_none() && matches!(
             self.signature,
             PgpSignature::Good { trust, from_mismatch: false, .. } if trust != PgpTrust::Full
         )
@@ -178,6 +201,9 @@ impl PgpStatus {
     /// One line for the chip's tooltip and the popover heading.
     pub(crate) fn summary(&self) -> String {
         use PgpSignature as S;
+        if self.smime.is_some() {
+            return super::smime::summary(self);
+        }
         let key = |k: &str| crate::mail::pgp::key_display(k);
         if self.encrypted && !self.decrypted {
             return i18n("Encrypted with OpenPGP; could not be decrypted");
@@ -255,6 +281,14 @@ impl PgpStatus {
     /// and the details popover carry the full sentence.
     pub(crate) fn short_label(&self) -> String {
         use PgpSignature as S;
+        if let Some(label) = self
+            .smime
+            .is_some()
+            .then(|| super::smime::short_label(self))
+            .flatten()
+        {
+            return label;
+        }
         if self.encrypted && !self.decrypted {
             return i18n("Not decrypted");
         }
@@ -534,7 +568,8 @@ pub(crate) struct SenderCheck {
     pub(crate) summary: String,
     /// Supporting detail, one line each, for the "Details" popover.
     pub(crate) findings: Vec<String>,
-    /// The OpenPGP verdict (#133), when the message carried any.
+    /// The OpenPGP (#133) or S/MIME (#847) verdict, when the message
+    /// carried any.
     pub(crate) pgp: Option<PgpStatus>,
     /// How to leave the list this came from, when it is from one. Read with
     /// the verdict: both come out of the raw headers at the one fetch.

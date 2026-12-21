@@ -273,6 +273,7 @@ pub(super) fn unsent_prefill(
         draft_origin: m.draft_origin,
         encrypt: m.encrypt,
         from_encrypted: false,
+        from_smime: false,
         receipt: Some(m.request_receipt),
         importance: m.importance,
         outbox_origin: m.outbox_origin,

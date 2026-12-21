@@ -2673,6 +2673,65 @@ msgstr ""
 "показывает метку, но не применяет ее правила."
 
 #, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Расшифровано с помощью вашего ключа."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Зашифровано; подписано ключом, которого у вас нет ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Зашифрованное сообщение"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "Программе gpg не удалось удалить ключ."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Сохранено: {name}"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"Ключ подписи не предназначен для {addr} — адреса, с которого отправлено это "
+"сообщение, поэтому подпись не подтверждает отправителя."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Сертификат сервера не удалось проверить."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "Программе gpg не удалось подписать сообщение."
 
@@ -2815,6 +2874,76 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Прочитано {count} из {total}"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "Зашифровано с помощью OpenPGP; не удалось расшифровать"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+"Зашифровано и подписано {signer}, но этот ключ не соответствует адресу "
+"отправителя {addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Зашифровано и подписано {signer}"
+
+#, fuzzy
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Зашифровано; подпись не совпадает, возможно, сообщение было изменено"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+"Зашифровано, подписано {signer} при помощи ключа с истёкшим сроком действия"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Зашифровано и подписано {signer} с использованием отозванного ключа"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Зашифровано с помощью OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Подписано {signer}; ключ не соответствует адресу отправителя {addr}"
+
+msgid "Signed by {signer}"
+msgstr "Подписано {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "Подпись OpenPGP не совпадает; возможно, сообщение было изменено"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Подписано {signer} с помощью ключа с истёкшим сроком действия"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Подписано {signer} с помощью отозванного ключа"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Подписано OpenPGP; не удалось проверить подпись"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Подписано, ненадёжный ключ"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Подписано, срок действия ключа истёк"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Подписано, ключ отозван"
+
 msgid "Verified sender"
 msgstr "Проверенный отправитель"
 
@@ -2826,6 +2955,12 @@ msgstr "Проверьте этого отправителя"
 
 msgid "Possible forgery"
 msgstr "Возможна подделка"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
 
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "Зашифровано с помощью OpenPGP; не удалось расшифровать"
@@ -2839,15 +2974,6 @@ msgid ""
 msgstr ""
 "Зашифровано и подписано {signer}, но этот ключ не соответствует адресу "
 "отправителя {addr}"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Зашифровано и подписано {signer}"
-
-#, fuzzy
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Зашифровано; подпись не совпадает, возможно, сообщение было изменено"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Зашифровано; подписано ключом, которого у вас нет ({id})"
@@ -2867,9 +2993,6 @@ msgstr "Подписано OpenPGP; не удалось проверить по�
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "Подписано {signer}; ключ не соответствует адресу отправителя {addr}"
-
-msgid "Signed by {signer}"
-msgstr "Подписано {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "Подпись OpenPGP не совпадает; возможно, сообщение было изменено"
@@ -5956,6 +6079,11 @@ msgstr "От"
 msgid "Reply-To"
 msgstr "Адрес для ответа"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -7556,8 +7684,10 @@ msgstr "Ключ отправителя получен и импортирова
 msgid "The sender’s key was already in your keyring."
 msgstr "Ключ отправителя уже находился в вашей связке ключей."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7881,9 +8011,6 @@ msgstr "Непроверенные ключи, для которых вы шиф
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "«Отправить в любом случае» отключило предупреждение для этих ключей."
-
-msgid "S/MIME"
-msgstr ""
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "

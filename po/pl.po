@@ -2805,6 +2805,68 @@ msgid ""
 msgstr ""
 
 #, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Odszyfrowano za pomocą własnego klucza."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"Program GnuPG (gpg) nie jest zainstalowany, dlatego nie można odczytać tej "
+"wiadomości."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Zaszyfrowana; podpisana nieznanym kluczem ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Wiadomość zaszyfrowana"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"Program GnuPG (gpg) nie jest zainstalowany, dlatego nie można odczytać tej "
+"wiadomości."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "Nie udało się usunąć klucza za pomocą programu gpg."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"Program GnuPG (gpg) nie jest zainstalowany, dlatego nie można odczytać tej "
+"wiadomości."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Usunięto konto {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "nie udało się odczytać adresu e-mail listy"
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "Nie udało się podpisać wiadomości za pomocą programu gpg."
 
@@ -2954,6 +3016,73 @@ msgid "Read by {count} of {total}"
 msgstr "{name} · {current} z {total}"
 
 #, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "Zaszyfrowana za pomocą OpenPGP; nie udało się jej odszyfrować"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr "Zaszyfrowana i podpisana przez {signer}; podpis wygasł"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Zaszyfrowana i podpisana przez {signer}"
+
+#, fuzzy
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Zaszyfrowana; podpis się nie zgadza, wiadomość mogła zostać zmieniona"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Zaszyfrowana i podpisana przez {signer} wygasłym kluczem"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Zaszyfrowana i podpisana przez {signer} unieważnionym kluczem"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Zaszyfrowana za pomocą OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Zaszyfrowana i podpisana przez {signer}; podpis wygasł"
+
+msgid "Signed by {signer}"
+msgstr "Podpisana przez {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "Podpis OpenPGP się nie zgadza; wiadomość mogła zostać zmieniona"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Podpisana przez {signer} wygasłym kluczem"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Podpisana przez {signer} unieważnionym kluczem"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Podpisana za pomocą OpenPGP; nie udało się sprawdzić podpisu"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Oznacz jako nieprzeczytane"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Podpisano kluczem {id}."
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Podpisane przez: {d}"
+
+#, fuzzy
 msgid "Verified sender"
 msgstr "Wyszukaj nadawców"
 
@@ -2968,6 +3097,12 @@ msgstr "Dodaj do zablokowanych nadawców"
 msgid "Possible forgery"
 msgstr ""
 
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "Zaszyfrowana za pomocą OpenPGP; nie udało się jej odszyfrować"
 
@@ -2979,15 +3114,6 @@ msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
 msgstr "Zaszyfrowana i podpisana przez {signer}; podpis wygasł"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Zaszyfrowana i podpisana przez {signer}"
-
-#, fuzzy
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Zaszyfrowana; podpis się nie zgadza, wiadomość mogła zostać zmieniona"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Zaszyfrowana; podpisana nieznanym kluczem ({id})"
@@ -3006,9 +3132,6 @@ msgstr "Podpisana za pomocą OpenPGP; nie udało się sprawdzić podpisu"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Podpisana przez {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "Podpis OpenPGP się nie zgadza; wiadomość mogła zostać zmieniona"
@@ -6172,6 +6295,11 @@ msgstr "Od"
 msgid "Reply-To"
 msgstr "Odpowiedź do"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -7831,8 +7959,10 @@ msgstr "Pobrano i zaimportowano klucz nadawcy."
 msgid "The sender’s key was already in your keyring."
 msgstr "Klucz nadawcy był już w bazie kluczy."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -8167,9 +8297,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""

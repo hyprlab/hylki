@@ -2687,6 +2687,65 @@ msgstr ""
 "L'Hylki mostra l'etiqueta però no n'aplica les regles."
 
 #, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Desxifrat amb la teva clau."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Xifrat; signat amb una clau que no tens ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Missatge xifrat"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "El gpg no ha pogut suprimir la clau."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "S'ha desat {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "No s'ha pogut verificar el certificat del servidor."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "El gpg no ha signat el missatge."
 
@@ -2829,28 +2888,14 @@ msgstr ""
 msgid "Read by {count} of {total}"
 msgstr "{name} · {current} de {total}"
 
-msgid "Verified sender"
-msgstr "Remitent verificat"
-
-msgid "Sender not verified"
-msgstr "Remitent no verificat"
-
-msgid "Check this sender"
-msgstr "Comprova aquest remitent"
-
-msgid "Possible forgery"
-msgstr "Possible falsificació"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
-
-msgid "Encrypted with OpenPGP"
-msgstr "Xifrat amb OpenPGP"
 
 #, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr "Xifrat i signat per {signer}; la signatura ha caducat"
 
 msgid "Encrypted, and signed by {signer}"
@@ -2863,6 +2908,86 @@ msgid ""
 msgstr ""
 "Xifrat; la signatura no coincideix, és possible que el missatge s'hagi "
 "alterat"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Xifrat i signat per {signer} amb una clau caducada"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Xifrat i signat per {signer} amb una clau revocada"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Xifrat i signat per {signer}; la signatura ha caducat"
+
+msgid "Signed by {signer}"
+msgstr "Signat per {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"La signatura OpenPGP no coincideix; és possible que el missatge s'hagi "
+"alterat"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Signat per {signer} amb una clau caducada"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Signat per {signer} amb una clau revocada"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Signat amb OpenPGP; no s'ha pogut comprovar la signatura"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Signat, clau no confiable"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Signat, clau caducada"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Signat, clau revocada"
+
+msgid "Verified sender"
+msgstr "Remitent verificat"
+
+msgid "Sender not verified"
+msgstr "Remitent no verificat"
+
+msgid "Check this sender"
+msgstr "Comprova aquest remitent"
+
+msgid "Possible forgery"
+msgstr "Possible falsificació"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr "Xifrat i signat per {signer}; la signatura ha caducat"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Xifrat; signat amb una clau que no tens ({id})"
@@ -2881,9 +3006,6 @@ msgstr "Signat amb OpenPGP; no s'ha pogut comprovar la signatura"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Signat per {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -5947,6 +6069,11 @@ msgstr "De"
 msgid "Reply-To"
 msgstr "Respon a"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -7553,8 +7680,10 @@ msgstr "La clau del remitent s'ha obtingut i importat."
 msgid "The sender’s key was already in your keyring."
 msgstr "La clau del remitent ja era al teu anell de claus."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7884,9 +8013,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""

@@ -92,14 +92,70 @@ impl MessageView {
         &mut self,
         account_id: u32,
         id: u32,
-        check: Box<crate::models::SenderCheck>,
+        mut check: Box<crate::models::SenderCheck>,
+        sender: &ComponentSender<Self>,
     ) {
+        check.pgp = check
+            .pgp
+            .take()
+            .map(|p| self.settle_smime(account_id, id, p, sender));
         self.member_checks.insert((account_id, id), *check);
         if self.webview_ready {
             self.patch_verify_badge(account_id, id);
             self.patch_unsub(account_id, id);
             self.patch_invite(account_id, id);
             self.patch_receipt(account_id, id);
+        }
+    }
+
+    /// Have an S/MIME signer's certificate checked for revocation, now that
+    /// the message is on screen: the first time over the network, with the
+    /// card patched when the answer comes.
+    fn settle_smime(
+        &self,
+        account_id: u32,
+        id: u32,
+        status: crate::models::PgpStatus,
+        sender: &ComponentSender<Self>,
+    ) -> crate::models::PgpStatus {
+        let (now, to_check) = crate::mail::smime::settled(status);
+        if !to_check {
+            return now;
+        }
+        let status = now.clone();
+        let input = sender.input_sender().clone();
+        sender.oneshot_command(async move {
+            let checked =
+                tokio::task::spawn_blocking(move || crate::mail::smime::recheck(status)).await;
+            if let Ok(status) = checked {
+                let _ = input.send(MessageViewInput::SmimeRechecked {
+                    account_id,
+                    id,
+                    status: Box::new(status),
+                });
+            }
+        });
+        now
+    }
+
+    pub(super) fn on_smime_rechecked(
+        &mut self,
+        account_id: u32,
+        id: u32,
+        status: crate::models::PgpStatus,
+    ) {
+        // Another message may have taken the card's place since.
+        let Some(shown) = self
+            .member_checks
+            .get_mut(&(account_id, id))
+            .and_then(|c| c.pgp.as_mut())
+            .filter(|p| p.smime == status.smime)
+        else {
+            return;
+        };
+        *shown = status;
+        if self.webview_ready {
+            self.patch_verify_badge(account_id, id);
         }
     }
 

@@ -19,7 +19,7 @@ keyboard.
 - [Grammar checking](#grammar-checking)
 - [Writing in Markdown or HTML](#writing-in-markdown-or-html)
 - [OpenPGP (encrypted and signed mail)](#openpgp-encrypted-and-signed-mail)
-- [S/MIME (signed mail)](#smime-signed-mail)
+- [S/MIME](#smime)
 - [Send with Hylki from GNOME Files](#send-with-hylki-from-gnome-files)
 - [Privacy](#privacy)
 
@@ -2568,13 +2568,58 @@ signature** or **Signed, unknown key**.
 - *Nothing to encrypt with for an address*: that person's key is missing;
   see step 3.
 
-### S/MIME (signed mail)
+### S/MIME
 
-Hylki can sign the mail an account sends with an S/MIME certificate, the
-kind a certificate authority issues for an email address. It signs through
-**gpgsm**, GnuPG's S/MIME program, so the certificate lives beside your
-OpenPGP keys and gpg-agent asks for its passphrase. Reading S/MIME mail and
-encrypting with it are not supported yet.
+Hylki reads encrypted and signed S/MIME mail, and can sign the mail an
+account sends with an S/MIME certificate, the kind a certificate authority
+issues for an email address. It works through **gpgsm**, GnuPG's S/MIME
+program, so the certificate lives beside your OpenPGP keys and gpg-agent asks
+for its passphrase. Encrypting with S/MIME is not supported yet.
+
+The Flatpak brings gpgsm along. Elsewhere it is a package of its own:
+`gnupg2-smime` on Fedora, `gpgsm` on Debian and Ubuntu.
+
+#### Reading
+
+**Encrypted mail** is decrypted when you open it, with the certificate you
+imported (step 1 below). Nothing decrypted is written to disk, and the list
+shows a lock in place of a preview. Remote content in it is never loaded
+unless the message was also signed: most S/MIME encryption does not notice
+when a message is altered on its way, and a picture added to it could carry
+its text to somebody else.
+
+An answer to an encrypted message is not encrypted with S/MIME, and the
+composer says so above the message.
+
+**Signed mail** needs no certificate of your own. The label beside the sender
+says what became of the signature, and clicking it gives the details:
+
+- *Signed*: the message is as it was sent, and the certificate is the
+  sender's and trusted.
+- *Signed, certificate not trusted*: nobody on this computer vouches for the
+  authority that issued the certificate.
+- *Signed, certificate expired* or *revoked*. Mail kept for longer than its
+  certificate was valid shows as expired; the details give the date it was
+  signed.
+- *Signed by another address*: the certificate is not for the address the
+  message is from.
+- *Bad signature*: the message is not what was signed.
+
+Hylki trusts the certificate authorities your system trusts for email, and
+those in gpgsm's `~/.gnupg/trustlist.txt`. A line there that starts with `!`
+marks an authority as not trusted, also when the system trusts it. Debian and
+Ubuntu keep one list of authorities for websites and email alike, so there it
+is that one.
+
+Whether a certificate has been revoked is looked up when a message signed by
+it is on screen, from the address its authority gives, and only for a
+certificate that is trusted. When that cannot be done, the signature stays
+valid and the details say so.
+
+The certificates in signed mail are kept in a keybox of Hylki's own, not in
+yours.
+
+#### Signing
 
 **1. Put your certificate in gpgsm**
 
@@ -2636,6 +2681,9 @@ the list says is revoked is refused.
   it. `gpgsm --list-keys` shows the ones it has; see step 1.
 - *Has no private key*: the certificate was imported without its key. Import
   the `.p12` file as in step 1.
+- *Encrypted to a certificate you do not have*: gpgsm has no private key the
+  message was encrypted to. Import the certificate it was sent to, also when
+  that is an old one, as in step 1.
 - *The certificate that issued it is missing*: import your certificate
   authority's intermediate and root certificates with `gpgsm --import`.
 - *Has expired* or *has been revoked*: the certificate authority issues a

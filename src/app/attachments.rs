@@ -89,7 +89,7 @@ pub(crate) fn carried_files(
         None => Some((files, index)),
         Some(inner) => {
             let carrier = files.get(index)?;
-            Some((crate::worker::extract_attachments_of(&carrier.data), inner))
+            Some((crate::worker::attachments_of(&carrier.data).0, inner))
         }
     }
 }
@@ -161,6 +161,10 @@ impl AppModel {
                 m.has_attachment = has;
             }
         }
+        self.message_view.emit(MessageViewInput::SetHasFiles(
+            (account_id, folder_id, uid),
+            has,
+        ));
         self.message_list.emit(MessageListInput::SetHasAttachment {
             account_id,
             folder_id,

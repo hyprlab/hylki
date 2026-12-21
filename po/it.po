@@ -2541,6 +2541,68 @@ msgstr ""
 "L'organizzazione del mittente ha etichettato questo messaggio come \"{label}"
 "\". Hylki mostra l'etichetta ma non ne applica le regole."
 
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Decrittografato con la chiave."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Crittografato; firmato con una chiave che non hai ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Messaggio crittografato"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg non è riuscito a eliminare la chiave."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Organizzato da {name}"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"La chiave di firma non corrisponde a {addr}, l'indirizzo da cui proviene "
+"questo messaggio; pertanto, la firma non indica chi lo ha inviato."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Il certificato del server non può essere verificato."
+
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm non ha firmato il messaggio."
 
@@ -2675,28 +2737,14 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Letto da {count} di {total}"
 
-msgid "Verified sender"
-msgstr "Mittente verificato"
-
-msgid "Sender not verified"
-msgstr "Mittente non verificato"
-
-msgid "Check this sender"
-msgstr "Verifica questo mittente"
-
-msgid "Possible forgery"
-msgstr "Possibile contraffazione"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Crittografato con OpenPGP; impossibile decrittografare"
-
-msgid "Encrypted with OpenPGP"
-msgstr "Crittografato con OpenPGP"
 
 #, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr "Crittografato e firmato da {signer}; la firma è scaduta"
 
 msgid "Encrypted, and signed by {signer}"
@@ -2709,6 +2757,87 @@ msgid ""
 msgstr ""
 "Crittografato; la firma non corrisponde, il messaggio potrebbe essere stato "
 "alterato"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Crittografato e firmato da {signer} con una chiave scaduta"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Crittografato e firmato da {signer} con una chiave revocata"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Firma con S/MIME"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+"Firmato da {signer}, la cui chiave non è disponibile per l'indirizzo del "
+"mittente {addr}"
+
+msgid "Signed by {signer}"
+msgstr "Firmato da {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"La firma OpenPGP non corrisponde; il messaggio potrebbe essere stato alterato"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Firmato da {signer} con una chiave scaduta"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Firmato da {signer} con una chiave revocata"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Firmato con OpenPGP; impossibile verificare la firma"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Firmato, chiave non attendibile"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Firmato, chiave scaduta"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Firmato, chiave revocata"
+
+msgid "Verified sender"
+msgstr "Mittente verificato"
+
+msgid "Sender not verified"
+msgstr "Mittente non verificato"
+
+msgid "Check this sender"
+msgstr "Verifica questo mittente"
+
+msgid "Possible forgery"
+msgstr "Possibile contraffazione"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Crittografato con OpenPGP; impossibile decrittografare"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Crittografato con OpenPGP"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr "Crittografato e firmato da {signer}; la firma è scaduta"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Crittografato; firmato con una chiave che non hai ({id})"
@@ -2727,9 +2856,6 @@ msgstr "Firmato con OpenPGP; impossibile verificare la firma"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Firmato da {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -5684,6 +5810,11 @@ msgstr "Da"
 msgid "Reply-To"
 msgstr "Rispondi a"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -7206,8 +7337,10 @@ msgstr "La chiave del mittente è stata recuperata e importata."
 msgid "The sender’s key was already in your keyring."
 msgstr "La chiave del mittente era già nel tuo portachiavi."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7527,9 +7660,6 @@ msgid "Send Anyway stopped the warning for these keys."
 msgstr ""
 "Invia lo stesso ha interrotto la visualizzazione dell'avviso per queste "
 "chiavi."
-
-msgid "S/MIME"
-msgstr ""
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -11348,9 +11478,6 @@ msgstr "Hyprlab"
 #~ msgid "The address starts with https:// or http://."
 #~ msgstr "L'indirizzo inizia con https:// o http://."
 
-#~ msgid "The server's certificate could not be verified."
-#~ msgstr "Il certificato del server non può essere verificato."
-
 #~ msgid "The server's certificate could not be verified: {error}"
 #~ msgstr "Il certificato del server non può essere verificato: {error}"
 
@@ -11736,11 +11863,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Encrypted; signed with a key you don't have ({id})"
 #~ msgstr "Crittografato; firmato con una chiave che non hai ({id})"
-
-#~ msgid "Signed by {signer}, whose key is not for the sender's address {addr}"
-#~ msgstr ""
-#~ "Firmato da {signer}, la cui chiave non è disponibile per l'indirizzo del "
-#~ "mittente {addr}"
 
 #~ msgid "Signed with a key you don't have ({id})"
 #~ msgstr "Firmato con una chiave che non hai ({id})"
@@ -12306,9 +12428,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Repeats every {n} years"
 #~ msgstr "Si ripete ogni {n} anni"
-
-#~ msgid "Organised by {name}"
-#~ msgstr "Organizzato da {name}"
 
 #~ msgid "Tells the organiser you will be there"
 #~ msgstr "Comunica all'organizzatore che sarai presente"

@@ -87,6 +87,9 @@ pub(crate) enum MessageViewInput {
     /// What each message on screen has attached (#213), patched into the
     /// cards live when the document is up.
     SetCardAttachments(std::collections::HashMap<(u32, u32), Vec<CardAttachment>>),
+    /// Whether a message (its account, folder and UID) has files after all,
+    /// as opening it showed: its card's paperclip follows.
+    SetHasFiles((u32, u32, u32), bool),
     /// Preference: cards list their own attachments (#213).
     SetCardAttachmentsShown(bool),
     /// Preference: attached messages are shown beneath their carrier (#778).
@@ -250,6 +253,12 @@ pub(crate) enum MessageViewInput {
         account_id: u32,
         id: u32,
         check: Box<crate::models::SenderCheck>,
+    },
+    /// Whether a signer's certificate was revoked has been looked up (#847).
+    SmimeRechecked {
+        account_id: u32,
+        id: u32,
+        status: Box<crate::models::PgpStatus>,
     },
     /// The lists left so far (key → unix seconds), from the app; the cards'
     /// banners are patched to match.

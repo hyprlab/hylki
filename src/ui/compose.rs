@@ -668,6 +668,20 @@ impl Component for Compose {
             widgets.toolbar_root.add_top_bar(&banner);
             model.assistant_banner = Some(banner);
         }
+        if prefill.from_smime {
+            // Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+            // Encrypt may still be turned on: then this goes away.
+            let note = adw::Banner::new(&i18n(
+                "The original was encrypted. This message will be sent unencrypted.",
+            ));
+            widgets
+                .encrypt_btn
+                .bind_property("active", &note, "revealed")
+                .sync_create()
+                .invert_boolean()
+                .build();
+            widgets.toolbar_root.add_top_bar(&note);
+        }
         widgets.toolbar_root.add_top_bar(&model.edit_bar);
 
         // The inline/window toggle: only reply/forward panes can toggle. Its icon

@@ -113,6 +113,7 @@ impl AppModel {
             draft_origin: None,
             encrypt: false,
             from_encrypted: false,
+            from_smime: false,
             receipt: Some(editable.receipt),
             importance: editable.importance,
             outbox_origin: Some(id),

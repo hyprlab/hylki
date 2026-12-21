@@ -201,6 +201,7 @@ are kept by Evolution Data Server, which GNOME installs; on other desktops
 install the `evolution-data-server` package. The Flatpak uses the system's,
 so it is needed there too. Everything else the Flatpak carries; a source, RPM
 or Debian install also wants `gnupg2` (`gnupg` on Debian) for
-[OpenPGP](DOCUMENTATION.md#openpgp-encrypted-and-signed-mail) and
+[OpenPGP](DOCUMENTATION.md#openpgp-encrypted-and-signed-mail),
+`gnupg2-smime` (`gpgsm` on Debian) for [S/MIME](DOCUMENTATION.md#smime) and
 `nautilus-python` (`python3-nautilus`) for the
 [Files entry](DOCUMENTATION.md#send-with-hylki-from-gnome-files).

@@ -2677,6 +2677,68 @@ msgstr ""
 "εμφανίζει την ετικέτα, αλλά δεν εφαρμόζει τους κανόνες της."
 
 #, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Αποκρυπτογραφήθηκε με το κλειδί σας."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Κρυπτογραφημένο· υπογεγραμμένο με κλειδί που δεν διαθέτετε ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Κρυπτογραφημένο μήνυμα"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "Το gpg δεν μπόρεσε να διαγράψει το κλειδί."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Αποθηκεύτηκε το {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Δεν ήταν δυνατή η επαλήθευση του πιστοποιητικού του διακομιστή."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "Το gpg δεν υπέγραψε το μήνυμα."
 
@@ -2823,28 +2885,14 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Αναγνώστηκε από {count} από {total}"
 
-msgid "Verified sender"
-msgstr "Αποστολέας επαληθευμένος"
-
-msgid "Sender not verified"
-msgstr "Ο αποστολέας δεν είναι επαληθευμένος"
-
-msgid "Check this sender"
-msgstr "Έλεγχος αυτού του αποστολέα"
-
-msgid "Possible forgery"
-msgstr "Πιθανή πλαστογράφηση"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Κρυπτογραφημένο με OpenPGP· δεν ήταν δυνατή η αποκρυπτογράφηση"
-
-msgid "Encrypted with OpenPGP"
-msgstr "Κρυπτογραφημένο με OpenPGP"
 
 #, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer}· η υπογραφή έχει λήξει"
 
 msgid "Encrypted, and signed by {signer}"
@@ -2857,6 +2905,85 @@ msgid ""
 msgstr ""
 "Κρυπτογραφημένο· η υπογραφή δεν ταιριάζει, το μήνυμα ενδέχεται να έχει "
 "αλλοιωθεί"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer} με ληγμένο κλειδί"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer} με ανακληθέν κλειδί"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer}· η υπογραφή έχει λήξει"
+
+msgid "Signed by {signer}"
+msgstr "Υπογεγραμμένο από {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"Η υπογραφή OpenPGP δεν ταιριάζει· το μήνυμα ενδέχεται να έχει τροποποιηθεί"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Υπογεγραμμένο από {signer} με ληγμένο κλειδί"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Υπογεγραμμένο από {signer} με ανακληθέν κλειδί"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Υπογεγραμμένο με OpenPGP· δεν ήταν δυνατός ο έλεγχος της υπογραφής"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Υπογεγραμμένο, το κλειδί δεν είναι έμπιστο"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Υπογεγραμμένο, το κλειδί έχει λήξει"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Υπογεγραμμένο, το κλειδί έχει ανακληθεί"
+
+msgid "Verified sender"
+msgstr "Αποστολέας επαληθευμένος"
+
+msgid "Sender not verified"
+msgstr "Ο αποστολέας δεν είναι επαληθευμένος"
+
+msgid "Check this sender"
+msgstr "Έλεγχος αυτού του αποστολέα"
+
+msgid "Possible forgery"
+msgstr "Πιθανή πλαστογράφηση"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Κρυπτογραφημένο με OpenPGP· δεν ήταν δυνατή η αποκρυπτογράφηση"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer}· η υπογραφή έχει λήξει"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Κρυπτογραφημένο· υπογεγραμμένο με κλειδί που δεν διαθέτετε ({id})"
@@ -2875,9 +3002,6 @@ msgstr "Υπογεγραμμένο με OpenPGP· δεν ήταν δυνατός
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Υπογεγραμμένο από {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -5949,6 +6073,11 @@ msgstr "Από"
 msgid "Reply-To"
 msgstr "Απάντηση προς"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -7547,8 +7676,10 @@ msgstr "Το κλειδί του αποστολέα ανακτήθηκε και 
 msgid "The sender’s key was already in your keyring."
 msgstr "Το κλειδί του αποστολέα υπήρχε ήδη στην κλειδοθήκη σας."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7876,9 +8007,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""

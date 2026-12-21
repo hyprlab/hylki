@@ -190,7 +190,7 @@ Architecture: $arch
 Maintainer: Hyprlab <hyprlab@proton.me>
 Installed-Size: $(du -sk --exclude=DEBIAN "$pkg" | cut -f1)
 Depends: $deps
-Recommends: gnome-keyring, gnupg, python3-nautilus
+Recommends: gnome-keyring, gnupg, gpgsm, python3-nautilus
 Conflicts: veem, vireo
 Replaces: veem, vireo
 Homepage: https://hylki.hyprlab.co

@@ -548,6 +548,7 @@ impl Component for MessageView {
             MessageViewInput::SetPgpLabels(on) => self.on_set_pgp_labels(on),
             MessageViewInput::SetFitWide(on) => self.on_set_fit_wide(on),
             MessageViewInput::SetCardAttachments(map) => self.on_set_card_attachments(map, &sender),
+            MessageViewInput::SetHasFiles(key, has) => self.on_set_has_files(key, has),
             MessageViewInput::SetAttachedShown(on) => self.on_set_attached_shown(on, &sender),
             MessageViewInput::AttachedRead(done) => self.on_attached_read(done),
             MessageViewInput::AttachedFolded {
@@ -615,7 +616,12 @@ impl Component for MessageView {
                 account_id,
                 id,
                 check,
-            } => self.on_sender_check_for(account_id, id, check),
+            } => self.on_sender_check_for(account_id, id, check, &sender),
+            MessageViewInput::SmimeRechecked {
+                account_id,
+                id,
+                status,
+            } => self.on_smime_rechecked(account_id, id, *status),
             MessageViewInput::SetUnsubscribed(lists) => self.on_set_unsubscribed(lists),
             MessageViewInput::SetReceiptMarks(marks) => self.on_set_receipt_marks(marks),
             MessageViewInput::Translate { account_id, id } => {

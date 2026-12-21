@@ -218,6 +218,9 @@ pub(super) fn frame_document(
     reader: bool,
     zoom: u32,
 ) -> String {
+    // Decrypted mail that may have been altered loads nothing from the
+    // network, whatever the user allows (#847).
+    let restrict = restrict || body.contains(crate::worker::NO_REMOTE_MARK);
     // Reader View: the message rebuilt from its content alone, in the
     // reader's own sheet. It carries no colors of the sender's to adapt
     // and needs none of the reader's color override over it; the reader's

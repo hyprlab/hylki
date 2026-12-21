@@ -1,5 +1,5 @@
 //! Getting mail for an assistant. Nothing here can decrypt: a body comes from
-//! the disk cache, which never holds OpenPGP mail, or is rendered here from
+//! the disk cache, which never holds encrypted mail, or is rendered here from
 //! the raw message, which is looked at first. The app's other route to a body
 //! (`MailRequest::LoadBody`) goes through GnuPG and may raise a passphrase
 //! prompt, and its memory holds what the user decrypted, so neither is used.
@@ -81,7 +81,12 @@ impl Mail {
             }
         };
         let (raw, encrypted) = tokio::task::spawn_blocking(move || {
-            let encrypted = crate::mail::pgp::is_encrypted(&raw);
+            let encrypted = crate::mail::protected::is_encrypted(&raw);
+            // Text wrapped up with its S/MIME signature is read out of it.
+            let raw = match encrypted {
+                false => crate::mail::protected::signed_content(&raw).unwrap_or(raw),
+                true => raw,
+            };
             (raw, encrypted)
         })
         .await

@@ -168,6 +168,29 @@ fn blocking_follows_the_users_choice_not_the_detector() {
     assert!(allowed.contains("tracker.example"), "{allowed}");
 }
 
+/// Decrypted S/MIME mail that may have been altered (#847) stays shut even
+/// where the user lets the sender's remote content in.
+#[test]
+fn a_marked_message_loads_nothing_whatever_the_user_allows() {
+    let body = format!(
+        "<p>Hi</p><img src=\"//tracker.example/p.gif\">{}",
+        crate::worker::NO_REMOTE_MARK
+    );
+    let frame = message_frame(
+        &body,
+        false,
+        false,
+        (1, 1),
+        None,
+        &crate::config::ReaderStyle::NONE,
+        "#3584e4",
+        false,
+        100,
+    );
+    assert!(!frame.contains("img-src http:"), "{frame}");
+    assert!(!frame.contains("tracker.example"), "{frame}");
+}
+
 #[test]
 fn only_web_and_mail_links_reach_the_desktop() {
     // An HTML body keeps its own `href` values, so a message can name any

@@ -2619,6 +2619,65 @@ msgstr ""
 "Gönderenin kuruluşu bu iletiyi “{label}” olarak etiketledi. Hylki etiketi "
 "gösterir ancak etiketin kurallarını uygulamaz."
 
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Anahtarınızla şifresi çözüldü."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Şifrelenmiş; sahip olmadığınız bir anahtarla imzalanmış ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Şifrelenmiş ileti"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg anahtarı silemedi."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "{name} kaydedildi"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"İmzalama anahtarı, bu iletinin gönderildiği adres olan {addr} adresine ait "
+"değil. Bu nedenle imza, iletiyi kimin gönderdiğini doğrulamıyor."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Sunucunun sertifikası doğrulanamadı."
+
 msgid "gpgsm did not sign the message."
 msgstr ""
 
@@ -2762,6 +2821,79 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "{total} kişiden {count} kişi tarafından okundu"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+"Şifrelenmiş ve anahtarı gönderenin {addr} adresine ait olmayan {signer} "
+"tarafından imzalanmış"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Şifrelenmiş ve {signer} tarafından imzalanmış"
+
+#, fuzzy
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Şifrelenmiş; imza eşleşmiyor, ileti değiştirilmiş olabilir"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+"Şifrelenmiş ve {signer} tarafından süresi dolmuş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+"Şifrelenmiş ve {signer} tarafından iptal edilmiş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+"{signer} tarafından imzalanmış ancak anahtarı gönderenin {addr} adresine ait "
+"değil"
+
+msgid "Signed by {signer}"
+msgstr "{signer} tarafından imzalanmış"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP imzası eşleşmiyor; ileti değiştirilmiş olabilir"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "{signer} tarafından süresi dolmuş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "{signer} tarafından iptal edilmiş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGP ile imzalanmış; imza doğrulanamadı"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "İmzalanmış, anahtar güvenilir değil"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "İmzalanmış, anahtarın süresi dolmuş"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "İmzalanmış, anahtar iptal edilmiş"
+
 msgid "Verified sender"
 msgstr "Doğrulanmış Gönderen"
 
@@ -2773,6 +2905,12 @@ msgstr "Bu Göndereni Kontrol Edin"
 
 msgid "Possible forgery"
 msgstr "Olası Sahte İleti"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
 
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
@@ -2786,15 +2924,6 @@ msgid ""
 msgstr ""
 "Şifrelenmiş ve anahtarı gönderenin {addr} adresine ait olmayan {signer} "
 "tarafından imzalanmış"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Şifrelenmiş ve {signer} tarafından imzalanmış"
-
-#, fuzzy
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Şifrelenmiş; imza eşleşmiyor, ileti değiştirilmiş olabilir"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Şifrelenmiş; sahip olmadığınız bir anahtarla imzalanmış ({id})"
@@ -2817,9 +2946,6 @@ msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
 "{signer} tarafından imzalanmış ancak anahtarı gönderenin {addr} adresine ait "
 "değil"
-
-msgid "Signed by {signer}"
-msgstr "{signer} tarafından imzalanmış"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP imzası eşleşmiyor; ileti değiştirilmiş olabilir"
@@ -5879,6 +6005,11 @@ msgstr "Kimden"
 msgid "Reply-To"
 msgstr "Yanıt Adresi"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr "Şurada ara"
 
@@ -7439,8 +7570,10 @@ msgstr "Gönderenin anahtarı alındı ve içe aktarıldı."
 msgid "The sender’s key was already in your keyring."
 msgstr "Gönderenin anahtarı zaten anahtarlığınızda bulunuyordu."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7764,9 +7897,6 @@ msgstr "Şifreleme için kullandığınız doğrulanmamış anahtarlar"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Yine de Gönder seçeneği bu anahtarlar için uyarıyı devre dışı bıraktı."
-
-msgid "S/MIME"
-msgstr ""
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "

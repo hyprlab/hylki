@@ -1,4 +1,4 @@
-user_version 25
+user_version 26
 
 table account_owner
 CREATE TABLE account_owner (
@@ -253,6 +253,7 @@ CREATE TABLE sender_checks (
     receipt     TEXT NOT NULL DEFAULT '',
     authority   TEXT,
     from_domain TEXT NOT NULL DEFAULT '',
+    smime       TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (account_id, folder_path, uid)
 )
 

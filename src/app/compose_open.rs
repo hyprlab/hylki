@@ -200,7 +200,7 @@ impl AppModel {
         extra: HandOffFiles,
         sender: &ComponentSender<Self>,
     ) {
-        if crate::mail::pgp::is_encrypted(raw) {
+        if crate::mail::protected::is_encrypted(raw) {
             let token = self.next_transfer;
             self.next_transfer += 1;
             self.pending_sealed_draft = Some((token, m, inline, extra));
@@ -425,13 +425,14 @@ impl AppModel {
 
     /// What a reply takes over from how the reader showed the original. A
     /// reply to an encrypted message starts with Encrypt on (#133): the
-    /// verdict the reader had for the original says whether it was.
+    /// verdict the reader had for the original says whether it was. Not
+    /// after S/MIME (#847), whose correspondents need not have a key.
     pub(super) fn reply_context(&self, m: &Message, mut prefill: ComposePrefill) -> ComposePrefill {
         prefill.encrypt = self
             .sender_cache
             .get(&body_key(m))
             .and_then(|c| c.pgp.as_ref())
-            .is_some_and(|p| p.encrypted);
+            .is_some_and(|p| p.encrypted && p.smime.is_none());
         if let Some(subject) = self.decrypted_subject(m) {
             prefill.subject = reply_subject(&subject);
         }
@@ -442,10 +443,12 @@ impl AppModel {
     /// own is a placeholder. Only answers use it: a reply to an encrypted
     /// message starts encrypted, and its subject travels inside again.
     pub(super) fn decrypted_subject(&self, m: &Message) -> Option<String> {
+        // An answer to S/MIME mail leaves unencrypted, its subject too.
         self.sender_cache
             .get(&body_key(m))?
             .pgp
-            .as_ref()?
+            .as_ref()
+            .filter(|p| p.smime.is_none())?
             .subject
             .clone()
     }
@@ -456,12 +459,14 @@ impl AppModel {
         prefill.block_remote_images = !self.remote_allowed(m);
         // An answer may turn Encrypt off, and a forward never has it on, yet
         // both hold what was decrypted.
-        prefill.from_encrypted = crate::models::preview_is_encrypted(&m.preview)
-            || self
-                .sender_cache
-                .get(&body_key(m))
-                .and_then(|c| c.pgp.as_ref())
-                .is_some_and(|p| p.encrypted);
+        let verdict = self
+            .sender_cache
+            .get(&body_key(m))
+            .and_then(|c| c.pgp.as_ref())
+            .filter(|p| p.encrypted);
+        prefill.from_encrypted =
+            crate::models::preview_is_encrypted(&m.preview) || verdict.is_some();
+        prefill.from_smime = verdict.is_some_and(|p| p.smime.is_some());
         prefill
     }
 

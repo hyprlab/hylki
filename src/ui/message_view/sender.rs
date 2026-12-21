@@ -79,7 +79,7 @@ impl MessageView {
         // The OpenPGP chip (#133) rides the same patch: shown with its
         // lock/shield and color once a verdict exists.
         let pgp = match &check.pgp {
-            Some(p) => format!(
+            Some(p) if !p.quiet() => format!(
                 "var p=document.querySelector('.hylki-pgp[data-key=\"{account_id}:{id}\"]');\
                  if(p){{p.className='hylki-pgp on{enc}{sig} {cls}';p.title={title:?};\
                  var t=p.querySelector('.hylki-pgp-text');if(t)t.textContent={label:?};}}",
@@ -89,7 +89,7 @@ impl MessageView {
                 title = p.summary(),
                 label = p.short_label(),
             ),
-            None => String::new(),
+            _ => String::new(),
         };
         // The sensitivity label (#411): read-only, shown as the sender's
         // organization named it, its icon in the label's color when the
@@ -150,10 +150,10 @@ impl MessageView {
         );
         let content = gtk::Box::new(gtk::Orientation::Vertical, 10);
         content.add_css_class("sender-detail");
-        // The OpenPGP verdict (#133) leads when there is one: what the
+        // The OpenPGP (#133) or S/MIME (#847) verdict leads when there is one: what the
         // encryption and signature say, then the sender check below it.
         if let Some(pgp) = &check.pgp {
-            let head = gtk::Label::new(Some(&i18n("OpenPGP")));
+            let head = gtk::Label::new(Some(&pgp.method()));
             head.set_halign(gtk::Align::Start);
             head.add_css_class("heading");
             content.append(&head);
@@ -163,8 +163,14 @@ impl MessageView {
             line.set_xalign(0.0);
             line.set_max_width_chars(44);
             content.append(&line);
-            if !pgp.notes.is_empty() {
-                let notes = gtk::Label::new(Some(&pgp.notes.join("\n")));
+            let mut lines = pgp.notes.clone();
+            if pgp.remote_blocked() {
+                lines.push(i18n(
+                    "Remote content is not loaded: nothing shows that the message was not altered on its way.",
+                ));
+            }
+            if !lines.is_empty() {
+                let notes = gtk::Label::new(Some(&lines.join("\n")));
                 notes.set_halign(gtk::Align::Start);
                 notes.set_wrap(true);
                 notes.set_xalign(0.0);

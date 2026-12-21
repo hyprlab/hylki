@@ -2736,6 +2736,62 @@ msgid ""
 msgstr ""
 
 #, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "A saját kulcsával dekódolva."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Titkosítva; az aláíráshoz használt kulcs nincs meg ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Titkosított üzenet"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "A gpg nem tudta törölni a kulcsot."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Eltávolítva: {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "a lista e-mail-címét nem sikerült beolvasni"
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "A gpg nem írta alá az üzenetet."
 
@@ -2883,6 +2939,73 @@ msgid "Read by {count} of {total}"
 msgstr "{name} · {current} / {total}"
 
 #, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "OpenPGP-vel titkosítva; nem sikerült visszafejteni"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr "Titkosítva és aláírva: {signer}; az aláírás lejárt"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Titkosítva és aláírva: {signer}"
+
+#, fuzzy
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Titkosítva; az aláírás nem egyezik, az üzenetet módosíthatták"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Titkosítva és aláírva: {signer}, lejárt kulccsal"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Titkosítva és aláírva: {signer}, visszavont kulccsal"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "OpenPGP-vel titkosítva"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Titkosítva és aláírva: {signer}; az aláírás lejárt"
+
+msgid "Signed by {signer}"
+msgstr "Aláírta: {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "Az OpenPGP-aláírás nem egyezik; az üzenetet módosíthatták"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Aláírta: {signer}, lejárt kulccsal"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Aláírta: {signer}, visszavont kulccsal"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGP-vel aláírva; az aláírás nem ellenőrizhető"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Aláírva, a kulcs nem megbízható"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Aláírva, lejárt kulcs "
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Aláírva, visszavont kulcs"
+
+#, fuzzy
 msgid "Verified sender"
 msgstr "Feladók keresése"
 
@@ -2897,6 +3020,12 @@ msgstr "Feladó blokkolása"
 msgid "Possible forgery"
 msgstr ""
 
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "OpenPGP-vel titkosítva; nem sikerült visszafejteni"
 
@@ -2908,15 +3037,6 @@ msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
 msgstr "Titkosítva és aláírva: {signer}; az aláírás lejárt"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Titkosítva és aláírva: {signer}"
-
-#, fuzzy
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Titkosítva; az aláírás nem egyezik, az üzenetet módosíthatták"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Titkosítva; az aláíráshoz használt kulcs nincs meg ({id})"
@@ -2935,9 +3055,6 @@ msgstr "OpenPGP-vel aláírva; az aláírás nem ellenőrizhető"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Aláírta: {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "Az OpenPGP-aláírás nem egyezik; az üzenetet módosíthatták"
@@ -6069,6 +6186,11 @@ msgstr "Feladó"
 msgid "Reply-To"
 msgstr "Válaszcím"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -7700,8 +7822,10 @@ msgstr "A feladó kulcsa lekérve és importálva."
 msgid "The sender’s key was already in your keyring."
 msgstr "A feladó kulcsa már a kulcstartóján volt."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -8036,9 +8160,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""

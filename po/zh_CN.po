@@ -2394,6 +2394,65 @@ msgid ""
 "are not applied here."
 msgstr "发件人所在组织将此邮件标记为“{label}”。此处不会应用该标签的规则。"
 
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "已使用你的密钥解密。"
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "已加密；使用你没有的密钥（{id}）签名"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "加密邮件"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg 无法删除该密钥。"
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "由 {name} 发起"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"签名密钥并不属于 {addr}（此邮件的发件地址），因此该签名无法表明是谁发送的。"
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "无法验证服务器的证书。"
+
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm 未对邮件进行签名。"
 
@@ -2516,6 +2575,72 @@ msgstr "{who}，{when}"
 msgid "Read by {count} of {total}"
 msgstr "{total} 人中有 {count} 人已读"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "已使用 OpenPGP 加密；无法解密"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr "已加密，并由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "已加密，并由 {signer} 签名"
+
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "已加密；签名不匹配，邮件可能已被篡改"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "已加密，并由 {signer} 使用已过期的密钥签名"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "已加密，并由 {signer} 使用已撤销的密钥签名"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
+
+msgid "Signed by {signer}"
+msgstr "由 {signer} 签名"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP 签名不匹配；邮件可能已被篡改"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "由 {signer} 使用已过期的密钥签名"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "由 {signer} 使用已撤销的密钥签名"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "已使用 OpenPGP 签名；无法检查该签名"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "已签名，密钥不受信任"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "已签名，密钥已过期"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "已签名，密钥已撤销"
+
 msgid "Verified sender"
 msgstr "发件人已验证"
 
@@ -2528,6 +2653,12 @@ msgstr "检查此发件人"
 msgid "Possible forgery"
 msgstr "可能是伪造邮件"
 
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "已使用 OpenPGP 加密；无法解密"
 
@@ -2538,14 +2669,6 @@ msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
 msgstr "已加密，并由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "已加密，并由 {signer} 签名"
-
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "已加密；签名不匹配，邮件可能已被篡改"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "已加密；使用你没有的密钥（{id}）签名"
@@ -2564,9 +2687,6 @@ msgstr "已使用 OpenPGP 签名；无法检查该签名"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
-
-msgid "Signed by {signer}"
-msgstr "由 {signer} 签名"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP 签名不匹配；邮件可能已被篡改"
@@ -5337,6 +5457,11 @@ msgstr "发件人"
 msgid "Reply-To"
 msgstr "回复至"
 
+#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
+#. Encrypt may still be turned on: then this goes away.
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Look in"
 msgstr "查找范围"
 
@@ -6775,8 +6900,10 @@ msgstr "发件人的密钥已获取并导入。"
 msgid "The sender’s key was already in your keyring."
 msgstr "发件人的密钥已在你的密钥环中。"
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 msgid "Fetch Sender’s Key"
 msgstr "获取发件人的密钥"
@@ -7089,9 +7216,6 @@ msgstr "你向其加密但未核实的密钥"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "“仍然发送”已停止对这些密钥发出警告。"
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "

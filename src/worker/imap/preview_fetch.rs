@@ -9,7 +9,8 @@ use crate::worker::imap::fetch_mode::inline_previews_wanted;
 use crate::worker::imap::wire::{fetch_uids, uid_set};
 use crate::worker::imap::ImapSession;
 use crate::worker::preview::{
-    charset_param, finish_preview, mime_header, preview_from_part, text_in_multipart, text_like,
+    charset_param, finish_preview, mime_header, preview_from_part, smime_preview, text_in_multipart,
+    text_like,
 };
 
 /// What the BODY[TEXT] retry found for a row, as (account, folder id, uid) →
@@ -33,8 +34,8 @@ pub(super) fn preview_of(fetch: &Fetch) -> String {
     // file — has no text to show. An empty preview here lets the BODY[TEXT]
     // retry look further into the message for the text part, instead of the
     // row wearing the file's first bytes.
-    if ctype.as_deref().is_some_and(|t| !text_like(t)) {
-        return String::new();
+    if let Some(t) = ctype.as_deref().filter(|t| !text_like(t)) {
+        return smime_preview(t).unwrap_or_default();
     }
     let charset = ctype.as_deref().and_then(charset_param);
     let encoding = section_encoding(fetch);

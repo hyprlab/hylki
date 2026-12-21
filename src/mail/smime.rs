@@ -1,8 +1,9 @@
-//! S/MIME signing (#478): outgoing mail signed with the user's X.509
-//! certificate through `gpgsm`, the S/MIME half of the GnuPG that OpenPGP
-//! already goes through. The certificate sits in gpgsm's keybox and its key
-//! in gpg-agent, which asks for a passphrase through pinentry; Hylki never
-//! sees the key.
+//! S/MIME through `gpgsm`, the S/MIME half of the GnuPG that OpenPGP
+//! already goes through: outgoing mail signed with the user's X.509
+//! certificate (#478), and mail that arrives decrypted and its signature
+//! checked (#847, in `inbound`). The certificate sits in gpgsm's keybox and
+//! its key in gpg-agent, which asks for a passphrase through pinentry;
+//! Hylki never sees the key.
 
 use std::io::Write;
 use std::path::PathBuf;
@@ -10,8 +11,20 @@ use std::process::{Command, Stdio};
 
 use crate::i18n::i18n;
 
+mod inbound;
+#[cfg(test)]
+mod inbound_tests;
+mod keybox;
+mod standing;
+#[cfg(test)]
+pub(crate) mod test_keybox;
+
+pub(crate) use inbound::{detect, is_encrypted, judge, unwrap_message, Shape};
+pub(crate) use keybox::stop;
+pub(crate) use standing::{recheck, settled};
+
 /// A gpgsm to talk to: the user's, or one with its own home (tests).
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
 pub(crate) struct Gpgsm {
     /// `GNUPGHOME` for the child process; `None` = the user's own.
     home: Option<PathBuf>,
@@ -38,6 +51,89 @@ impl Gpgsm {
         }
         crate::mail::pgp::sandbox_free_env(&mut c);
         c
+    }
+}
+
+/// Whether there is a `gpgsm`. Checked once per process.
+pub(crate) fn available() -> bool {
+    static AVAILABLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *AVAILABLE.get_or_init(|| version(&Gpgsm::default()).is_some())
+}
+
+/// What one gpgsm run produced.
+#[derive(Debug, Default)]
+struct Run {
+    success: bool,
+    stdout: Vec<u8>,
+    /// Status (`[GNUPG:] …`) and log lines as gpgsm wrote them, the log in
+    /// English whatever the locale.
+    log: String,
+}
+
+impl Run {
+    /// The status lines, prefix stripped.
+    fn status(&self) -> impl Iterator<Item = &str> {
+        self.log
+            .lines()
+            .filter_map(|l| l.strip_prefix("[GNUPG:] "))
+    }
+
+    /// The last thing gpgsm said, for a failure nobody parsed.
+    fn last_line(&self) -> Option<&str> {
+        last_line(&self.log)
+    }
+}
+
+/// The last log line that is not a status line.
+fn last_line(log: &str) -> Option<&str> {
+    log.lines()
+        .rfind(|l| !l.starts_with("[GNUPG:]") && !l.trim().is_empty())
+}
+
+/// Run gpgsm with `input` on stdin.
+fn run(gpgsm: &Gpgsm, args: &[&str], input: &[u8]) -> Run {
+    let spawned = gpgsm
+        .command()
+        .args(args)
+        // The log lines are read, so they have to be in English. No "en"
+        // translation exists, so this gives the untranslated text and leaves
+        // the locale, which gpgsm hands on to pinentry, as it is.
+        .env("LANGUAGE", "en")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn();
+    let failed = |e: std::io::Error| Run {
+        log: format!("gpgsm: {e}"),
+        ..Default::default()
+    };
+    let mut child = match spawned {
+        Ok(c) => c,
+        Err(e) => return failed(e),
+    };
+    // Fed from a thread: gpgsm may write before it has read everything, and
+    // a pipe full both ways is a deadlock.
+    let stdin = child.stdin.take();
+    let input = input.to_vec();
+    let feeder = std::thread::spawn(move || {
+        if let Some(mut s) = stdin {
+            let _ = s.write_all(&input);
+        }
+    });
+    let out = child.wait_with_output();
+    let _ = feeder.join();
+    let out = match out {
+        Ok(o) => o,
+        Err(e) => return failed(e),
+    };
+    let log = String::from_utf8_lossy(&out.stderr).into_owned();
+    for line in log.lines().filter(|l| !l.starts_with("gpgsm: DBG:")) {
+        tracing::debug!(target: "hylki::smime", "{line}");
+    }
+    Run {
+        success: out.status.success(),
+        stdout: out.stdout,
+        log,
     }
 }
 
@@ -130,45 +226,18 @@ fn run_sign(
     signer: &str,
     skip_crl: bool,
 ) -> Result<(Vec<u8>, &'static str), Refused> {
-    let mut command = gpgsm.command();
+    let mut args = vec!["--detach-sign", "--local-user", signer];
     if skip_crl {
-        command.arg("--disable-crl-checks");
+        args.insert(0, "--disable-crl-checks");
     }
-    // `refusal` reads the log lines, so they have to be in English. No "en"
-    // translation exists, so this gives the untranslated text and leaves
-    // the locale, which gpgsm hands on to pinentry, as it is.
-    command.env("LANGUAGE", "en");
-    let spawned = command
-        .args(["--detach-sign", "--local-user", signer])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn();
-    let other = |e: std::io::Error| Refused {
-        error: SignError::Other(format!("gpgsm: {e}")),
-        crl_failed: false,
-    };
-    let mut child = spawned.map_err(other)?;
-    // Fed from a thread: gpgsm may write before it has read everything, and
-    // a pipe full both ways is a deadlock.
-    let stdin = child.stdin.take();
-    let input = data.to_vec();
-    let feeder = std::thread::spawn(move || {
-        if let Some(mut s) = stdin {
-            let _ = s.write_all(&input);
-        }
-    });
-    let out = child.wait_with_output().map_err(other)?;
-    let _ = feeder.join();
-    let stderr = String::from_utf8_lossy(&out.stderr);
-    let created = stderr
-        .lines()
-        .find_map(|l| l.strip_prefix("[GNUPG:] SIG_CREATED "));
+    let out = run(gpgsm, &args, data);
+    let created = out.status().find_map(|l| l.strip_prefix("SIG_CREATED "));
     match created {
-        Some(rest) if out.status.success() && !out.stdout.is_empty() => {
-            Ok((out.stdout, micalg(rest)))
+        Some(rest) if out.success && !out.stdout.is_empty() => {
+            let micalg = micalg(rest);
+            Ok((out.stdout, micalg))
         }
-        _ => Err(refusal(&stderr)),
+        _ => Err(refusal(&out.log)),
     }
 }
 
@@ -183,9 +252,7 @@ fn refusal(stderr: &str) -> Refused {
         .lines()
         .find_map(|l| l.strip_prefix("[GNUPG:] INV_SGNR "))
         .and_then(|rest| rest.split(' ').next());
-    let last_line = stderr
-        .lines()
-        .rfind(|l| !l.starts_with("[GNUPG:]") && !l.trim().is_empty());
+    let last_line = last_line(stderr);
     tracing::warn!(
         reason = reason.unwrap_or("none"),
         "gpgsm did not sign: {}",
@@ -244,6 +311,9 @@ pub(crate) struct Certificate {
     /// Its key usage allows signing: some authorities issue one certificate
     /// for signing and another for encryption.
     pub(crate) signs: bool,
+    /// The letter in gpgsm's validity field (doc/DETAILS). Its chain has
+    /// been checked only where the listing asked for that.
+    pub(crate) validity: Option<char>,
 }
 
 /// gpgsm's version ("2.4.9"), or `None` when there is no gpgsm.
@@ -291,6 +361,7 @@ fn parse_certificates(text: &str) -> Vec<Certificate> {
                     unusable: field(1).starts_with(['r', 'e'])
                         || expires.is_some_and(|e| e <= crate::datefmt::now()),
                     signs: field(11).contains('s'),
+                    validity: field(1).chars().next(),
                 });
                 expect_fpr = true;
             }
@@ -423,6 +494,7 @@ mod tests {
                 revoked: unusable,
                 unusable,
                 signs,
+                validity: None,
             };
         let all = vec![
             cert("OLD", "Jane@Example.org", 10, true, false),
