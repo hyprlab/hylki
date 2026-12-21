@@ -212,6 +212,7 @@ impl Preferences {
         p.list_headings_row.set_active(init.list_headings);
         p.list_fit_row.set_active(!init.list_column_scroll);
         p.group_by_date_row.set_active(init.list_group_by_date);
+        p.trash_mark_read_row.set_active(init.trash_mark_read);
         p.pills_below_row.set_active(init.list_pills_below);
         p.list_follows_window_row
             .set_active(init.list_follows_window);

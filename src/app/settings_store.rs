@@ -162,6 +162,7 @@ impl AppModel {
             seen_counts: self.seen_counts,
             message_totals: self.message_totals,
             trash_junk_unread: self.trash_junk_unread,
+            trash_mark_read: self.trash_mark_read,
             compose_button: self.compose_button,
             refresh_bottom: self.refresh_bottom,
             rail_hold_lists: self.rail_hold_lists,

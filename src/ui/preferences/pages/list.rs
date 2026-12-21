@@ -22,6 +22,7 @@ pub(in crate::ui::preferences) struct ListPage {
     pub(in crate::ui::preferences) list_search_start_row: adw::ComboRow,
     pub(in crate::ui::preferences) list_bulk_place_row: adw::ComboRow,
     pub(in crate::ui::preferences) tag_row_tint_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) trash_mark_read_row: adw::SwitchRow,
     pub(in crate::ui::preferences) swipe_enabled_row: adw::SwitchRow,
     pub(in crate::ui::preferences) swipe_reversed_row: adw::SwitchRow,
     pub(in crate::ui::preferences) swipe_sensitivity_row: adw::SpinRow,
@@ -77,6 +78,15 @@ impl ListPage {
                         set_title: &i18n("Group by date"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetGroupByDate(row.is_active()));
+                        },
+                    },
+
+                    #[name = "trash_mark_read_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Mark as read when moved to Trash"),
+                        set_subtitle: &i18n("Deleted messages will not stay unread."),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetTrashMarkRead(row.is_active()));
                         },
                     },
                 },
@@ -300,6 +310,7 @@ impl ListPage {
             list_follows_window_row,
             preview_lines_row,
             group_by_date_row,
+            trash_mark_read_row,
             pills_below_row,
             list_search_open_row,
             list_search_place_row,

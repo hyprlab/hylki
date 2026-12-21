@@ -9,7 +9,7 @@ use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::{FolderKind, Message};
 use crate::ui::message_list::MessageListInput;
 use crate::ui::notifications::NotifyInput;
-use crate::worker::MailRequest;
+use crate::worker::{MailFlag, MailRequest};
 
 use super::demo::demo_mode;
 use super::model::AppModel;
@@ -436,6 +436,19 @@ impl AppModel {
                 row,
             });
         }
+        if let Some(dest) = trash.as_deref() {
+            if self.trash_mark_read && self.is_trash_dest(t.src_account, dest) && !t.seen {
+                // t.seen tracks read state (!unread) of the source message.
+                self.send_to(
+                    t.src_account,
+                    MailRequest::SetSeen {
+                        path: t.src_path.clone(),
+                        uid: t.uid,
+                        seen: true,
+                    },
+                );
+            }
+        }
         let req = match trash {
             Some(dest) => MailRequest::MoveMessage {
                 path: t.src_path,
@@ -735,6 +748,18 @@ impl AppModel {
         }
         if groups.is_empty() {
             return;
+        }
+        if self.trash_mark_read && self.is_trash_dest(dest_account, &dest) {
+            for (src, (_, rows)) in &groups {
+                let uids: Vec<u32> = rows
+                    .iter()
+                    .filter(|m| self.should_mark_trash_read(m))
+                    .map(|m| m.uid)
+                    .collect();
+                if !uids.is_empty() {
+                    self.start_sweep(dest_account, src.clone(), uids, MailFlag::Seen, true, None);
+                }
+            }
         }
         for (src, (uids, rows)) in groups {
             self.push_undo_move(dest_account, &dest, &src, rows);

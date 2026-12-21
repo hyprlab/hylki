@@ -47,6 +47,19 @@ impl AppModel {
         self.reply_target().is_some_and(|m| self.in_junk(&m))
     }
 
+    /// Whether `dest` is the account's Trash folder.
+    pub(super) fn is_trash_dest(&self, account_id: u32, dest: &str) -> bool {
+        self.folder_path_for(account_id, FolderKind::Trash)
+            .is_some_and(|p| p == dest)
+    }
+
+    /// Whether `m` should be marked read when moved to Trash: the
+    /// preference is on, it is still unread, and it is not a draft
+    /// (drafts are neither read nor unread).
+    pub(super) fn should_mark_trash_read(&self, m: &Message) -> bool {
+        self.trash_mark_read && m.unread && !self.is_drafts_folder(m.account_id, m.folder_id)
+    }
+
     /// Delete `messages`: the ones still outside Trash are moved there, and any
     /// already in Trash are erased for good once the user confirms.
     pub(super) fn delete_messages(
@@ -179,6 +192,16 @@ impl AppModel {
         };
         if src == dest {
             return; // already in that folder
+        }
+        if self.is_trash_dest(m.account_id, &dest) && self.should_mark_trash_read(&m) {
+            self.send_to(
+                m.account_id,
+                MailRequest::SetSeen {
+                    path: src.clone(),
+                    uid: m.uid,
+                    seen: true,
+                },
+            );
         }
         self.push_undo_move(m.account_id, &dest, &src, vec![m.clone()]);
         self.send_to(
@@ -335,6 +358,21 @@ impl AppModel {
             slot.1.push(m.uid);
             slot.2.push(m.clone());
             taken.push(m);
+        }
+        if self.trash_mark_read && kind == FolderKind::Trash {
+            for ((account_id, src), (dest, _, rows)) in &groups {
+                if !self.is_trash_dest(*account_id, dest) {
+                    continue;
+                }
+                let uids: Vec<u32> = rows
+                    .iter()
+                    .filter(|m| self.should_mark_trash_read(m))
+                    .map(|m| m.uid)
+                    .collect();
+                if !uids.is_empty() {
+                    self.start_sweep(*account_id, src.clone(), uids, MailFlag::Seen, true, None);
+                }
+            }
         }
         let moving: HashSet<(u32, u32)> = messages.iter().map(|m| (m.account_id, m.id)).collect();
         let removed_ids = self.discard_moved_many(&taken, &moving);

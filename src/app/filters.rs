@@ -83,6 +83,16 @@ impl AppModel {
         for m in messages {
             if self.is_blacklisted(&m.from_addr) {
                 if let (Some(trash), Some(src)) = (&trash, &src) {
+                    if self.trash_mark_read && self.should_mark_trash_read(&m) {
+                        self.send_to(
+                            account_id,
+                            MailRequest::SetSeen {
+                                path: src.clone(),
+                                uid: m.uid,
+                                seen: true,
+                            },
+                        );
+                    }
                     self.send_to(
                         account_id,
                         MailRequest::MoveMessage {
@@ -430,6 +440,16 @@ impl AppModel {
             .map(|r| r.label())
             .unwrap_or_default();
         tracing::info!("filter: {} → {dest} [{label}]", m.from_addr);
+        if self.is_trash_dest(account_id, dest) && self.should_mark_trash_read(m) {
+            self.send_to(
+                account_id,
+                MailRequest::SetSeen {
+                    path: src.to_string(),
+                    uid: m.uid,
+                    seen: true,
+                },
+            );
+        }
         self.send_to(
             account_id,
             MailRequest::MoveMessage {

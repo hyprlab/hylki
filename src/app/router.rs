@@ -623,7 +623,8 @@ impl AppModel {
             | PrefOutput::SetSwipeEnabled(..)
             | PrefOutput::SetRowActions(..)
             | PrefOutput::SetSwipeReversed(..)
-            | PrefOutput::SetSwipeSensitivity(..)) => self.on_prefs_list_pref(pref, sender),
+            | PrefOutput::SetSwipeSensitivity(..)
+            | PrefOutput::SetTrashMarkRead(..)) => self.on_prefs_list_pref(pref, sender),
             pref @ (PrefOutput::SetComposeInline(..)
             | PrefOutput::SetComposeWindowAbove(..)
             | PrefOutput::SetReplyInline(..)
