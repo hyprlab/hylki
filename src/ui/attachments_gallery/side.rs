@@ -44,7 +44,8 @@ impl SideSlots {
         let kind = slot();
         let sort = slot();
         let versions = slot();
-        versions.set_margin_top(10);
+        // As far from the drop-down as from the caption below it.
+        versions.set_margin_top(17);
         let folders = slot();
         for (title, b) in [
             (i18n("View"), &view),
