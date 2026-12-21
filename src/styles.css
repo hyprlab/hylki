@@ -2251,6 +2251,26 @@ headerbar box.list-tools.compact button {
   opacity: 1;
 }
 
+/* A file's versions in one conversation (#841): how many, on its thumbnail,
+   and the lines its table row folds out. */
+.gallery-versions {
+  margin: 6px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.gallery-versions-fold {
+  min-height: 0;
+  padding: 2px 8px;
+}
+.gallery-version-line {
+  padding: 4px 6px;
+  font-weight: normal;
+}
+.gallery-version-detail {
+  opacity: 0.7;
+}
+
 /* Lightbox preview overlay. */
 .gallery-lightbox {
   background: alpha(black, 0.82);

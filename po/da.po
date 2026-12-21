@@ -3784,8 +3784,33 @@ msgstr "Indlæser flere…"
 msgid "{shown} of {total}"
 msgstr "{shown} af {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} person"
+msgstr[1] "{n} personer"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "No preview available"
+msgstr "Ingen forhåndsvisning tilgængelig"
+
+msgid "Next"
+msgstr "Næste"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} af {total}"
+
 msgid "Type"
 msgstr "Type"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Gruppér meddelelser efter samtale"
 
 msgid "Folders to pull from"
 msgstr "Mapper, der hentes fra"
@@ -3880,15 +3905,6 @@ msgstr "Type (A–Å)"
 
 msgid "Type (Z–A)"
 msgstr "Type (Å–A)"
-
-msgid "Previous"
-msgstr "Forrige"
-
-msgid "No preview available"
-msgstr "Ingen forhåndsvisning tilgængelig"
-
-msgid "Next"
-msgstr "Næste"
 
 msgid "Open in the default app"
 msgstr "Åbn i standardprogrammet"
@@ -6589,9 +6605,6 @@ msgstr ""
 "• Højreklik på linket, kopiér det, og åbn det i browseren\n"
 "• Opdatering af “xdg-desktop-portal” efterfulgt af nyt login kan løse "
 "problemet med at åbne links direkte"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} af {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Til-feltet skal indeholde feltet med adressen, f.eks. {{Email}}."
@@ -10271,6 +10284,18 @@ msgstr "Tilføj mærkat…"
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Søg i alle postkasser efter mærkater tilføjet af andre mailklienter"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP-nøgler"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Slet samtale"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} af {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Login og aktivering af Kalender findes i GNOME-indstillingerne."

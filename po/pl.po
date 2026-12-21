@@ -4142,8 +4142,35 @@ msgstr "Wczytywanie kolejnych…"
 msgid "{shown} of {total}"
 msgstr "{shown} z {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} odbiorca"
+msgstr[1] "{n} odbiorców"
+msgstr[2] "{n} odbiorców"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Poprzedni"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "Brak katalogu {v1}"
+
+msgid "Next"
+msgstr "Następny"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} z {total}"
+
 msgid "Type"
 msgstr ""
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Grupowanie wiadomości w rozmowy"
 
 msgid "Folders to pull from"
 msgstr "Katalogi źródłowe"
@@ -4239,16 +4266,6 @@ msgstr "Typ (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Typ (Z–A)"
-
-msgid "Previous"
-msgstr "Poprzedni"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "Brak katalogu {v1}"
-
-msgid "Next"
-msgstr "Następny"
 
 msgid "Open in the default app"
 msgstr "Otwórz w domyślnej aplikacji"
@@ -7187,9 +7204,6 @@ msgstr ""
 "przeglądarce\n"
 "• Zaktualizowanie pakietu „xdg-desktop-portal” i ponowne zalogowanie się "
 "może rozwiązać problem z bezpośrednim otwieraniem odnośników"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} z {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -11132,6 +11146,18 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Wyszukaj we wszystkich skrzynkach etykiety ustawione przez inne klienty "
 "poczty"
+
+#, fuzzy
+msgid "Older version"
+msgstr "Klucze OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Usuń rozmowę"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{shown} z {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""

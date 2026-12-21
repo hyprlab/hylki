@@ -375,6 +375,7 @@ drawer_sort_desc = true
 gallery_table_view = true
 gallery_columns = 3
 gallery_sort = 3
+gallery_group_versions = true
 gallery_archive = false
 gallery_other = false
 gallery_folders = ["1	INBOX/Sub	1", "2	Work	0"]

@@ -4054,8 +4054,34 @@ msgstr "Továbbiak betöltése…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} címzett"
+msgstr[1] "{n} címzett"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Előző"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "Nem érhető el a(z) {v1} mappa"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} / {total}"
+
 msgid "Type"
 msgstr ""
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Üzenetek csoportosítása beszélgetés szerint"
 
 msgid "Folders to pull from"
 msgstr "Mappák melyekből lekérhető"
@@ -4151,16 +4177,6 @@ msgstr "Típus (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Típus (Z–A)"
-
-msgid "Previous"
-msgstr "Előző"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "Nem érhető el a(z) {v1} mappa"
-
-msgid "Next"
-msgstr "Következő"
 
 msgid "Open in the default app"
 msgstr "Megnyitás az alapértelmezett alkalmazásban"
@@ -7074,9 +7090,6 @@ msgstr ""
 "böngésződben\n"
 "• Az „xdg-desktop-portal” frissítése és az újbóli bejelentkezés megoldhatja "
 "a hivatkozások közvetlen megnyitásának problémáját"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} / {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10996,6 +11009,18 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Keressen címkéket minden olyan postafiókban, amelyeket más kliensek "
 "állítottak be"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP-kulcsok"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Beszélgetés törlése"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{shown} / {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""

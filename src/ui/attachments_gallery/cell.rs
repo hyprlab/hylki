@@ -63,6 +63,13 @@ pub(super) fn build_cell(
         thumb_overlay.add_overlay(&actions);
     }
 
+    if item.versions > 1 {
+        let badge = super::versions::badge(item.versions);
+        badge.set_halign(gtk::Align::Start);
+        badge.set_valign(gtk::Align::Start);
+        thumb_overlay.add_overlay(&badge);
+    }
+
     cell.append(&thumb_overlay);
     append_cell_labels(&cell, item, width);
 

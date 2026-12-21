@@ -53,6 +53,10 @@ pub(super) struct StateFile {
     /// Attachments gallery sort criterion (the sort dropdown's row index).
     #[serde(default)]
     gallery_sort: u32,
+    /// Attachments gallery: each file once, as its newest version in a
+    /// conversation (#841).
+    #[serde(default)]
+    gallery_group_versions: bool,
     /// Attachments gallery: pull from Archive folders.
     #[serde(default = "default_on")]
     pub(super) gallery_archive: bool,
@@ -609,6 +613,15 @@ pub(crate) fn save_gallery_columns(columns: u32) {
 /// Persist the attachments gallery's sort criterion (dropdown row index).
 pub(crate) fn save_gallery_sort(sort: u32) {
     update_state(|s| s.gallery_sort = sort);
+}
+
+/// Whether the attachments gallery groups the versions of a file.
+pub(crate) fn load_gallery_group_versions() -> bool {
+    load_state().gallery_group_versions
+}
+
+pub(crate) fn save_gallery_group_versions(on: bool) {
+    update_state(|s| s.gallery_group_versions = on);
 }
 
 /// One per-folder gallery override as it is stored: "<account id>\t<path>\t<0|1>".

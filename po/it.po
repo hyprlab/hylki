@@ -3799,8 +3799,34 @@ msgstr "Caricamento altro…"
 msgid "{shown} of {total}"
 msgstr "{shown} di {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} persona"
+msgstr[1] "{n} persone"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "Versione"
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "No preview available"
+msgstr "Nessuna anteprima disponibile"
+
+msgid "Next"
+msgstr "Successivo"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} di {total}"
+
 msgid "Type"
 msgstr "Tipo"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Messaggi raggruppati per conversazione"
 
 msgid "Folders to pull from"
 msgstr "Cartelle da cui recuperare"
@@ -3896,15 +3922,6 @@ msgstr "Tipo (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tipo (Z–A)"
-
-msgid "Previous"
-msgstr "Precedente"
-
-msgid "No preview available"
-msgstr "Nessuna anteprima disponibile"
-
-msgid "Next"
-msgstr "Successivo"
 
 msgid "Open in the default app"
 msgstr "Apri nell'app predefinita"
@@ -6627,9 +6644,6 @@ msgstr ""
 "• Fai clic destro sul link, copialo e aprilo nel browser\n"
 "• Aggiornare “xdg-desktop-portal” e rieseguire l'accesso potrebbe risolvere "
 "l'apertura diretta dei link"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} di {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10299,6 +10313,18 @@ msgstr "Aggiungi etichetta…"
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Cerca in tutte le caselle di posta i tag impostati da altri client"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Elimina conversazione"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} di {total}"
 
 #, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."

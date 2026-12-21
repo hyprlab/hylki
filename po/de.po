@@ -3857,8 +3857,34 @@ msgstr "Weitere werden geladen…"
 msgid "{shown} of {total}"
 msgstr "{shown} von {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} Person"
+msgstr[1] "{n} Personen"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "Version"
+
+msgid "Previous"
+msgstr "Vorherige"
+
+msgid "No preview available"
+msgstr "Keine Vorschau verfügbar"
+
+msgid "Next"
+msgstr "Nächste"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} von {total}"
+
 msgid "Type"
 msgstr "Typ"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Nachrichten nach Unterhaltungen gruppieren"
 
 msgid "Folders to pull from"
 msgstr "Ordner für Anhänge"
@@ -3953,15 +3979,6 @@ msgstr "Typ (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Typ (Z–A)"
-
-msgid "Previous"
-msgstr "Vorherige"
-
-msgid "No preview available"
-msgstr "Keine Vorschau verfügbar"
-
-msgid "Next"
-msgstr "Nächste"
 
 msgid "Open in the default app"
 msgstr "Mit der Standardanwendung öffnen"
@@ -6705,9 +6722,6 @@ msgstr ""
 "• Rechtsklick auf den Link, kopieren und im Browser öffnen\n"
 "• Aktualisieren von »xdg-desktop-portal« und Wiedereinloggen können das "
 "Öffnen von Links direkt beheben"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} von {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Das Feld »An« erfordert ein Adressfeld, beispielsweise {{Email}}."
@@ -10410,6 +10424,18 @@ msgstr "Tag hinzufügen…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Alle Postfächer nach Tags durchsuchen, die andere Programme gesetzt haben"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Unterhaltung löschen"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} von {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""

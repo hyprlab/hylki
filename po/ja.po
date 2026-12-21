@@ -3714,8 +3714,33 @@ msgstr "追加で読み込み中…"
 msgid "{shown} of {total}"
 msgstr "{total}件中{shown}件"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} 人"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "バージョン"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "No preview available"
+msgstr "プレビューできません"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} / {total}"
+
 msgid "Type"
 msgstr "種類"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "メッセージをスレッドごとにまとめる"
 
 msgid "Folders to pull from"
 msgstr "取得元のフォルダー"
@@ -3810,15 +3835,6 @@ msgstr "種類（昇順）"
 
 msgid "Type (Z–A)"
 msgstr "種類（降順）"
-
-msgid "Previous"
-msgstr "前へ"
-
-msgid "No preview available"
-msgstr "プレビューできません"
-
-msgid "Next"
-msgstr "次へ"
 
 msgid "Open in the default app"
 msgstr "既定のアプリで開く"
@@ -6438,9 +6454,6 @@ msgstr ""
 "• リンクを右クリックしてコピーし、ブラウザーで開いてください。\n"
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} / {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10079,6 +10092,18 @@ msgstr "タグを追加…"
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "すべてのメールボックスで、他のメールアプリが設定したタグを探す"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "スレッドを削除"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} / {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "サインインと「カレンダー」の切り替えは GNOME 設定で行います。"

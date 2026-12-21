@@ -58,6 +58,12 @@
   or at the left or right of the row, where they slide open beside the text
   instead of making the row taller. A new install has them at the right; an
   update keeps them under the text until the setting is changed.
+- **New: file versions in Attachments** (#841, requested by johanneskoester).
+  A file sent back and forth in a conversation, changed each time, can show
+  once, as its newest version, with the number of versions on it. The list
+  folds them out under it, and the preview steps from one to the next, with
+  who sent each and when. Turn it on with the **Group file versions**
+  button beside the sort order; it is off by default.
 
 - **Changed: a new install has no New Message button in the sidebar.** The
   **+** in the message list's header starts a new message. An install from

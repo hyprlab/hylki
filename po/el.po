@@ -3964,8 +3964,34 @@ msgstr "Φόρτωση περισσότερων…"
 msgid "{shown} of {total}"
 msgstr "{shown} από {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} άτομο"
+msgstr[1] "{n} άτομα"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} από {total}"
+
 msgid "Type"
 msgstr "Τύπος"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Ομαδοποίηση μηνυμάτων κατά συζήτηση"
 
 msgid "Folders to pull from"
 msgstr "Φάκελοι άντλησης"
@@ -4061,16 +4087,6 @@ msgstr "Τύπος (Α–Ω)"
 
 msgid "Type (Z–A)"
 msgstr "Τύπος (Ω–Α)"
-
-msgid "Previous"
-msgstr "Προηγούμενο"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
-
-msgid "Next"
-msgstr "Επόμενο"
 
 msgid "Open in the default app"
 msgstr "Άνοιγμα στην προεπιλεγμένη εφαρμογή"
@@ -6951,9 +6967,6 @@ msgstr ""
 "πρόγραμμα περιήγησής σας\n"
 "• Η ενημέρωση του «xdg-desktop-portal» και η εκ νέου σύνδεση ενδέχεται να "
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} από {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10801,6 +10814,18 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Έλεγχος όλων των γραμματοκιβωτίων για ετικέτες που έχουν οριστεί από άλλους "
 "πελάτες"
+
+#, fuzzy
+msgid "Older version"
+msgstr "Κλειδιά OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Διαγραφή συνομιλίας"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} από {total}"
 
 #, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."

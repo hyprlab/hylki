@@ -3888,8 +3888,33 @@ msgstr "Meer laden…"
 msgid "{shown} of {total}"
 msgstr "{shown} van {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} persoon"
+msgstr[1] "{n} personen"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "No preview available"
+msgstr "Geen voorbeeld beschikbaar"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} van {total}"
+
 msgid "Type"
 msgstr "Typ"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Groepeer berichten op gesprek"
 
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
@@ -3985,15 +4010,6 @@ msgstr "Type (A-Z)"
 
 msgid "Type (Z–A)"
 msgstr "Type (Z-A)"
-
-msgid "Previous"
-msgstr "Vorige"
-
-msgid "No preview available"
-msgstr "Geen voorbeeld beschikbaar"
-
-msgid "Next"
-msgstr "Volgende"
 
 msgid "Open in the default app"
 msgstr "Openen in de standaardapp"
@@ -6850,9 +6866,6 @@ msgstr ""
 "browser \n"
 " • Het updaten van \"xdg-desktop-portal\" en opnieuw inloggen kan het openen "
 "van links direct verhelpen"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} van {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Hiervoor heb je het veld nodig dat het adres bevat, zoals {{Email}}."
@@ -10650,6 +10663,18 @@ msgstr "Tag toevoegen…"
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Kijk in elke mailbox naar tags die andere klanten hebben ingesteld"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP-sleutels"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Gesprek verwijderen"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} van {total}"
 
 #, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."

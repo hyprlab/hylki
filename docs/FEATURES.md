@@ -73,7 +73,9 @@ The full list. The [README](../README.md) carries a shorter one.
   and move old newsletter and mailing-list mail out of the Inbox the same way.
 - **Attachment gallery:** every attachment in an account or folder in one
   place, with PDF first-page thumbnails, scoped by account and folder, and a
-  deep archive scan that finds old attachments without downloading them.
+  deep archive scan that finds old attachments without downloading them. A
+  file sent back and forth in a conversation can show once, with its versions
+  in order.
 - **Delete an attachment from the server:** take a large file out of a
   message and keep the rest of it, on IMAP, JMAP and Microsoft 365.
 - **Printing:** a message with its sender, recipients and date, page

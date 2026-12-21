@@ -3521,7 +3521,30 @@ msgstr ""
 msgid "{shown} of {total}"
 msgstr ""
 
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "No preview available"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "{name} · {current} of {total}"
+msgstr ""
+
 msgid "Type"
+msgstr ""
+
+msgid "Group file versions"
 msgstr ""
 
 msgid "Folders to pull from"
@@ -3614,15 +3637,6 @@ msgid "Type (A–Z)"
 msgstr ""
 
 msgid "Type (Z–A)"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Next"
 msgstr ""
 
 msgid "Open in the default app"
@@ -6103,9 +6117,6 @@ msgid ""
 "• Right-click the link, copy it, and open it in your browser\n"
 "• Updating “xdg-desktop-portal” and logging back in may fix opening links "
 "directly"
-msgstr ""
-
-msgid "{name} · {current} of {total}"
 msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
@@ -9543,6 +9554,15 @@ msgid "Add Tag…"
 msgstr ""
 
 msgid "Look through every mailbox for tags other clients have set"
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
 msgstr ""
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."

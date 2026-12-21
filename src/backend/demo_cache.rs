@@ -13,6 +13,7 @@ pub(crate) fn seed_demo_cache(cache: &crate::cache::Cache) {
     let mock = MockBackend::new();
     seed_sample_mail(cache, &mock);
     seed_sample_attachments(cache, &mock);
+    seed_versions(cache);
     // HYLKI_DEMO_ATTACHMENTS=N adds N more attachments per account, spread back
     // over twenty years — the shape of a real archive, for exercising the
     // gallery's paging and its scroll.
@@ -61,6 +62,31 @@ fn seed_sample_attachments(cache: &crate::cache::Cache, mock: &MockBackend) {
             );
             seed_attachment(cache, folder, &message, name.to_string(), kb);
         }
+    }
+}
+
+/// One document sent back and forth in a conversation, changed each time,
+/// for the gallery's file versions (#841).
+fn seed_versions(cache: &crate::cache::Cache) {
+    let sent = [
+        ("Inbox", "Venue proposal.docx", "Dana Whitfield", 48u64, 9i64),
+        ("Archive", "Venue proposal_v2.docx", "Priya Raman", 61, 8),
+        ("Inbox", "Venue proposal_v3.docx", "Tomas Weber", 66, 6),
+        ("Inbox", "Venue proposal final.docx", "Dana Whitfield", 64, 4),
+    ];
+    let id = |i: usize| format!("venue-{i}@example.com");
+    for (i, (folder, name, from, kb, ago)) in sent.into_iter().enumerate() {
+        let mut message = attachment_message(
+            1,
+            9101 + i as u32,
+            from.to_string(),
+            format!("{}@example.com", from.to_lowercase().replace(' ', ".")),
+            if i == 0 { "Venue proposal" } else { "Re: Venue proposal" }.to_string(),
+            crate::datefmt::now() - ago * 86_400,
+        );
+        message.message_id = id(i);
+        message.references = (0..i).map(id).collect::<Vec<_>>().join(" ");
+        seed_attachment(cache, folder, &message, name.to_string(), kb);
     }
 }
 

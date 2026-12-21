@@ -3887,8 +3887,33 @@ msgstr "Daha fazlası yükleniyor…"
 msgid "{shown} of {total}"
 msgstr "{total} öğeden {shown} tanesi"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} kişi"
+msgstr[1] "{n} kişi"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "No preview available"
+msgstr "Önizleme kullanılamıyor"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} / {total}"
+
 msgid "Type"
 msgstr "Tür"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "İletileri konuşmaya göre grupla"
 
 msgid "Folders to pull from"
 msgstr "Taranacak klasörler"
@@ -3984,15 +4009,6 @@ msgstr "Tür (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tür (Z–A)"
-
-msgid "Previous"
-msgstr "Önceki"
-
-msgid "No preview available"
-msgstr "Önizleme kullanılamıyor"
-
-msgid "Next"
-msgstr "Sonraki"
 
 msgid "Open in the default app"
 msgstr "Varsayılan uygulamada aç"
@@ -6852,9 +6868,6 @@ msgstr ""
 "• Bağlantıya sağ tıklayın, kopyalayın ve tarayıcınızda açın\n"
 "• “xdg-desktop-portal” paketini güncellemek ve yeniden oturum açmak, "
 "bağlantıların doğrudan açılması sorununu çözebilir"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} / {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Kime alanında, {{Email}} gibi adresi içeren bir alan belirtilmelidir."
@@ -10619,6 +10632,18 @@ msgstr "Etiket Ekle…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Diğer istemcilerin ayarladığı etiketler için tüm posta kutularına göz at"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP anahtarları"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "İleti Dizisini Sil"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} / {total}"
 
 #, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."

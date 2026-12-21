@@ -261,14 +261,14 @@ and while it is open the sidebar lists its address books instead of the
 mail.
 
 With the account rail, **Attachments** has the sidebar to itself in the same
-way: under its search come the gallery's controls, which
-otherwise sit in its footer (thumbnails or a list and their size, the
-account, the type, the order, and the folders it pulls from), with the
-count at the sidebar's foot. The size slider sets how many thumbnails go
-in a row: six in the middle, up to eleven toward its start and one at its
-end, fewer when the window is too narrow for them. With the rail, each
-module's sidebar starts with its search, always shown: <kbd>Ctrl+F</kbd>
-puts the cursor in it, and **Esc** empties it.
+way: under its search come the gallery's controls, which otherwise sit in
+its footer (thumbnails or a list and their size, the account, the type, the
+order, whether file versions are grouped, and the folders it pulls from),
+with the count at the sidebar's foot. The size slider sets how many
+thumbnails go in a row: six in the middle, up to eleven toward its start and
+one at its end, fewer when the window is too narrow for them. With the rail,
+each module's sidebar starts with its search, always shown:
+<kbd>Ctrl+F</kbd> puts the cursor in it, and **Esc** empties it.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -592,6 +592,25 @@ Hylki's preview prints the file it shows from its printer button or
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as
 `org.gnome.NautilusPreviewer`.
+
+### File versions in Attachments
+
+**Group file versions**, the button beside the sort order, shows a file that
+was sent back and forth in a conversation once, as its newest version. The
+number of versions is on its thumbnail; in the list view it is a button that
+folds the versions out, oldest first. In the preview, **Version 2 of 3** and
+the arrows beside it go from one to the next, and a click on it lists who
+sent each one, when, and its size. The buttons and the right-click menu act
+on the newest version, and in the preview on the one shown. Off, as it
+starts, every attachment has a place of its own.
+
+Versions are files of one conversation with the same type and the same name,
+apart from endings such as `(2)`, `_v3`, `final` or a date. A bare number is
+part of the name: `invoice 1` and `invoice 2` are two files. A file passed on
+unchanged is not a new version, nor is the copy of a message in another
+folder. Two such files in one message stay apart, and so do names a camera
+or a mail program makes up, such as `image001.png`. Only the folders
+Attachments pulls from count, so turn on Sent to see your own versions.
 
 ### Deleting an attachment from the server
 
@@ -3364,8 +3383,8 @@ The other pages fit a phone too:
   edit and a new message to a contact open there too.
 - **Attachments**: thumbnails go two to a row, and the list view keeps the
   name and the size. The footer gives way to a sort and filter button beside
-  the search, whose sheet holds the view, the account, the type, the order
-  and the folders to pull from.
+  the search, whose sheet holds the view, the account, the type, the order,
+  **Group file versions** and the folders to pull from.
 
 ### Text size
 

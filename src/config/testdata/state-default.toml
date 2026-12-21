@@ -6,6 +6,7 @@ drawer_sort_desc = false
 gallery_table_view = false
 gallery_columns = 0
 gallery_sort = 0
+gallery_group_versions = false
 gallery_archive = false
 gallery_other = false
 gallery_folders = []

@@ -94,6 +94,16 @@ pub(super) fn count_text(shown: usize, total: usize) -> String {
     }
 }
 
+/// How many versions of a file there are.
+pub(super) fn versions_text(n: u32) -> String {
+    ni18n_f("{n} version", "{n} versions", n, &[("n", &n.to_string())])
+}
+
+/// The name of the version at place `at`, the oldest at 0.
+pub(super) fn version_name(at: usize) -> String {
+    i18n_f("Version {n}", &[("n", &(at + 1).to_string())])
+}
+
 /// "Aug 26, 2026" for a table row, or nothing when the timestamp is unknown.
 pub(super) fn date_text(timestamp: i64) -> String {
     glib::DateTime::from_unix_local(timestamp)
@@ -130,6 +140,8 @@ mod tests {
             subject: subject.into(),
             timestamp: ts,
             data: None,
+            versions: 1,
+            version_key: String::new(),
         }
     }
 

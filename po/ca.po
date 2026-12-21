@@ -3973,8 +3973,34 @@ msgstr "S'està carregant més…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} persona"
+msgstr[1] "{n} persones"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Anterior"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "No hi ha cap carpeta {v1} disponible"
+
+msgid "Next"
+msgstr "Següent"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} de {total}"
+
 msgid "Type"
 msgstr "Tipus"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Agrupa els missatges per conversa"
 
 msgid "Folders to pull from"
 msgstr "Carpetes d'on extreure"
@@ -4070,16 +4096,6 @@ msgstr "Tipus (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tipus (Z–A)"
-
-msgid "Previous"
-msgstr "Anterior"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "No hi ha cap carpeta {v1} disponible"
-
-msgid "Next"
-msgstr "Següent"
 
 msgid "Open in the default app"
 msgstr "Obre amb l'aplicació per defecte"
@@ -6945,9 +6961,6 @@ msgstr ""
 "• Fes clic dret a l'enllaç, copia'l i obre'l al navegador\n"
 "• Actualitzar «xdg-desktop-portal» i tornar a iniciar sessió pot arreglar "
 "l'obertura directa d'enllaços"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} de {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10789,6 +10802,18 @@ msgstr "Afegeix una etiqueta…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Repassa totes les bústies per trobar etiquetes que altres clients hagin posat"
+
+#, fuzzy
+msgid "Older version"
+msgstr "Claus OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Suprimeix la conversa"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{shown} de {total}"
 
 #, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."

@@ -3845,8 +3845,34 @@ msgstr "Chargement de la suite…"
 msgid "{shown} of {total}"
 msgstr "{shown} sur {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} personne"
+msgstr[1] "{n} personnes"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "Version"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "No preview available"
+msgstr "Aucun aperçu disponible"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} sur {total}"
+
 msgid "Type"
 msgstr "Type"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Grouper les messages par conversation"
 
 msgid "Folders to pull from"
 msgstr "Dossiers à inclure"
@@ -3941,15 +3967,6 @@ msgstr "Type (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Type (Z–A)"
-
-msgid "Previous"
-msgstr "Précédent"
-
-msgid "No preview available"
-msgstr "Aucun aperçu disponible"
-
-msgid "Next"
-msgstr "Suivant"
 
 msgid "Open in the default app"
 msgstr "Ouvrir dans l’application par défaut"
@@ -6664,9 +6681,6 @@ msgstr ""
 "navigateur\n"
 "• Mettre à jour « xdg-desktop-portal » et vous reconnecter peut résoudre "
 "l’ouverture directe des liens"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} sur {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10367,6 +10381,18 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Rechercher dans toutes les boîtes aux lettres les tags définis par d’autres "
 "clients"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Supprimer la conversation"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} sur {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""

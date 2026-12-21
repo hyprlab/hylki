@@ -21,6 +21,7 @@ pub(super) struct FilterParts {
     pub(super) account: gtk::DropDown,
     pub(super) kind: gtk::DropDown,
     pub(super) sort: gtk::DropDown,
+    pub(super) versions: gtk::ToggleButton,
     pub(super) folders: gtk::MenuButton,
     pub(super) sender: ComponentSender<AttachmentsGallery>,
 }
@@ -70,6 +71,13 @@ fn fill(p: &FilterParts) {
     choices(&p.column, &p.kind);
     caption(&i18n("Sort by"));
     choices(&p.column, &p.sort);
+
+    let versions = gtk::CheckButton::with_label(&i18n("Group file versions"));
+    versions.set_margin_top(12);
+    versions.set_active(p.versions.is_active());
+    let toggle = p.versions.clone();
+    versions.connect_toggled(move |c| toggle.set_active(c.is_active()));
+    p.column.append(&versions);
 
     let folders = gtk::Button::new();
     folders.add_css_class("flat");

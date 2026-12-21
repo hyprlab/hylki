@@ -19,6 +19,7 @@ use crate::models::{GalleryItem, GallerySort};
 mod cell;
 mod items;
 mod labels;
+mod lightbox;
 mod msg;
 mod phone;
 mod ratio_box;
@@ -26,6 +27,7 @@ mod scope;
 mod side;
 mod table;
 mod update;
+mod versions;
 
 use cell::build_cell;
 pub(crate) use cell::{deleting_label, deleting_over, deleting_veil, fade_out};
@@ -138,6 +140,9 @@ pub(crate) struct AttachmentsGallery {
     /// account rail, in these boxes (see `side`).
     in_sidebar: bool,
     side: side::SideSlots,
+    /// What is known of files' versions, when they are grouped (#841).
+    versions: versions::Versions,
+    version_bar: lightbox::VersionBar,
 }
 
 #[relm4::component(pub(crate))]
@@ -545,6 +550,16 @@ impl Component for AttachmentsGallery {
                                 sender.input(GalleryInput::SetSort(d.selected()));
                             },
                         },
+
+                        #[name = "versions_toggle"]
+                        append = &gtk::ToggleButton {
+                            set_icon_name: "layers-symbolic",
+                            set_tooltip_text: Some(i18n("Group file versions").as_str()),
+                            set_active: model.versions.grouped,
+                            connect_toggled[sender] => move |b| {
+                                sender.input(GalleryInput::SetGroupVersions(b.is_active()));
+                            },
+                        },
                     },
 
                     #[name = "count_label"]
@@ -627,6 +642,7 @@ impl Component for AttachmentsGallery {
                         set_halign: gtk::Align::Start,
                         add_css_class: "gallery-lightbox-title",
                     },
+                    set_center_widget: Some(model.version_bar.widget()),
                     #[wrap(Some)]
                     set_end_widget = &gtk::Button {
                         set_icon_name: "window-close-symbolic",
@@ -806,6 +822,8 @@ impl Component for AttachmentsGallery {
             deleting: Vec::new(),
             in_sidebar: false,
             side: side::SideSlots::new(),
+            versions: versions::Versions::load(),
+            version_bar: lightbox::VersionBar::new(&sender),
         };
         let flow = &model.flow;
         let table = &model.table;
@@ -821,6 +839,7 @@ impl Component for AttachmentsGallery {
                 account: widgets.account_dropdown.clone(),
                 kind: widgets.type_dropdown.clone(),
                 sort: widgets.sort_dropdown.clone(),
+                versions: widgets.versions_toggle.clone(),
                 folders: widgets.folders_button.clone(),
                 sender: sender.clone(),
             },
@@ -831,30 +850,7 @@ impl Component for AttachmentsGallery {
             glib::timeout_add_local_once(std::time::Duration::from_secs(6), move || b.popup());
         }
 
-        // Double-clicking the preview opens the document in its external app.
-        let dbl = gtk::GestureClick::new();
-        dbl.set_button(gtk::gdk::BUTTON_PRIMARY);
-        let ds = sender.clone();
-        dbl.connect_pressed(move |_, n, _, _| {
-            if n == 2 {
-                ds.input(GalleryInput::OpenCurrent);
-            }
-        });
-        widgets.preview_picture.add_controller(dbl);
-
-        // Arrow keys navigate the lightbox; Escape closes it.
-        let key = gtk::EventControllerKey::new();
-        let ks = sender.clone();
-        key.connect_key_pressed(move |_, keyval, _, _| {
-            match keyval {
-                gdk::Key::Left => ks.input(GalleryInput::Prev),
-                gdk::Key::Right => ks.input(GalleryInput::Next),
-                gdk::Key::Escape => ks.input(GalleryInput::ClosePreview),
-                _ => return glib::Propagation::Proceed,
-            }
-            glib::Propagation::Stop
-        });
-        root.add_controller(key);
+        lightbox::wire(&widgets.preview_picture, &root, &sender);
 
         ComponentParts { model, widgets }
     }
@@ -944,12 +940,15 @@ impl Component for AttachmentsGallery {
                 on,
             } => self.on_set_folder(account_id, path, on, &sender),
             GalleryInput::SetLoading(on) => self.loading = on,
-            GalleryInput::Activate(i) => {
-                if (i as usize) < self.all_items.len() {
-                    self.preview = Some(i as usize);
-                    self.refresh_preview(&sender);
-                }
+            GalleryInput::Activate(i) => self.show_preview(i as usize, None, &sender),
+            GalleryInput::Versions { key, items } => self.on_versions(key, items, &sender),
+            GalleryInput::SetGroupVersions(on) => self.on_set_group_versions(on, &sender),
+            GalleryInput::ToggleVersions(i) => self.on_toggle_versions(i, &sender),
+            GalleryInput::ShowVersion { index, version } => {
+                self.show_preview(index, Some(version), &sender)
             }
+            GalleryInput::StepVersion(delta) => self.step_version(delta, &sender),
+            GalleryInput::PickVersion(version) => self.pick_version(version, &sender),
             GalleryInput::Prev => self.step(-1, &sender),
             GalleryInput::Next => self.step(1, &sender),
             GalleryInput::ClosePreview => {
@@ -957,16 +956,8 @@ impl Component for AttachmentsGallery {
                 self.preview_texture = None;
             }
             GalleryInput::PreviewRendered(key) => self.on_preview_rendered(key, &sender),
-            GalleryInput::OpenCurrent => {
-                if let Some(i) = self.preview {
-                    self.open_item(i, &sender);
-                }
-            }
-            GalleryInput::GoToCurrent => {
-                if let Some(i) = self.preview {
-                    self.goto_item(i, &sender);
-                }
-            }
+            GalleryInput::OpenCurrent => self.open_current(&sender),
+            GalleryInput::GoToCurrent => self.goto_current(&sender),
             GalleryInput::OpenItem(i) => self.open_item(i, &sender),
             GalleryInput::PreviewItem(i) => self.preview_item(i, &sender),
             GalleryInput::DownloadItem(i) => self.download_item(i, &sender),
@@ -984,6 +975,7 @@ impl Component for AttachmentsGallery {
             GalleryInput::ShowcaseSearch(text) => self.on_showcase_search(text, widgets),
             GalleryInput::ShowcaseFolders => self.on_showcase_folders(widgets),
         }
+        self.sync_version_bar();
         self.update_view(widgets, sender);
     }
 }

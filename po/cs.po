@@ -3828,8 +3828,35 @@ msgstr "Načítání dalších…"
 msgid "{shown} of {total}"
 msgstr "{shown} z {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} osoba"
+msgstr[1] "{n} osoby"
+msgstr[2] "{n} osob"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "Verze"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "No preview available"
+msgstr "Náhled není k dispozici"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} z {total}"
+
 msgid "Type"
 msgstr "Typ"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Seskupovat zprávy podle konverzací"
 
 msgid "Folders to pull from"
 msgstr "Složky pro načítání"
@@ -3924,15 +3951,6 @@ msgstr "Typ (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Typ (Z–A)"
-
-msgid "Previous"
-msgstr "Předchozí"
-
-msgid "No preview available"
-msgstr "Náhled není k dispozici"
-
-msgid "Next"
-msgstr "Další"
 
 msgid "Open in the default app"
 msgstr "Otevřít ve výchozí aplikaci"
@@ -6647,9 +6665,6 @@ msgstr ""
 "prohlížeči\n"
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} z {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Pole „Komu“ vyžaduje sloupec obsahující adresu, například {{Email}}."
@@ -10315,6 +10330,18 @@ msgstr "Přidat štítek…"
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Prohledat všechny schránky na štítky nastavené jinými klienty"
+
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Smazat konverzaci"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} z {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Přihlášení a přepínač Kalendáře jsou v Nastavení GNOME."

@@ -3829,8 +3829,33 @@ msgstr "Cargando más…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} persona"
+msgstr[1] "{n} personas"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "No preview available"
+msgstr "Vista previa no disponible"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} de {total}"
+
 msgid "Type"
 msgstr "Tipo"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Agrupar mensajes por conversación"
 
 msgid "Folders to pull from"
 msgstr "Carpetas de origen"
@@ -3925,15 +3950,6 @@ msgstr "Tipo (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tipo (Z–A)"
-
-msgid "Previous"
-msgstr "Anterior"
-
-msgid "No preview available"
-msgstr "Vista previa no disponible"
-
-msgid "Next"
-msgstr "Siguiente"
 
 msgid "Open in the default app"
 msgstr "Abrir en la aplicación predeterminada"
@@ -6674,9 +6690,6 @@ msgstr ""
 "• Haga clic derecho en el enlace, cópielo y ábralo en el navegador\n"
 "• Actualizar «xdg-desktop-portal» y volver a iniciar sesión puede solucionar "
 "la apertura directa de enlaces"
-
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} de {total}"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -10388,6 +10401,18 @@ msgstr "Añadir etiqueta…"
 
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Buscar en todos los buzones etiquetas creadas por otros clientes"
+
+#, fuzzy
+msgid "Older version"
+msgstr "Claves OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Eliminar conversación"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} de {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
