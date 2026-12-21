@@ -1268,6 +1268,14 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Bir ileti Bu Bilgisayarda konumuna kopyalanıyor…"
 msgstr[1] "{n} ileti Bu Bilgisayarda konumuna kopyalanıyor…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "İleti imzalı veya şifreli ve bir dosyayı kaldırmak bunu bozar"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "İleti kaydedilemedi: {e}"
+
 msgid "Sending message…"
 msgstr "İleti gönderiliyor…"
 
@@ -2672,6 +2680,50 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg iletiyi şifreleyemedi."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5764,7 +5816,9 @@ msgstr "keys.openpgp.org anahtar sunucusundan alınan OpenPGP anahtarı."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Şifrelenmiş bir ileti birleştirilemez"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Her ileti için alıcının anahtarı gerekir. Birleştirmek için Şifrele "
 "seçeneğini devre dışı bırakın."
@@ -5901,9 +5955,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr "Düşük"
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "İletiyi gönderileceği biçimde göster"
 
@@ -5923,8 +5974,42 @@ msgstr "Metinden Önce Ekle"
 msgid "Insert After the Text"
 msgstr "Metinden Sonra Ekle"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Şifreli postaların konusunu gizle"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Şifrelemeden Sakla"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6004,11 +6089,6 @@ msgstr "Kimden"
 
 msgid "Reply-To"
 msgstr "Yanıt Adresi"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr "Şurada ara"
@@ -7764,8 +7844,11 @@ msgstr "{signer} tarafından imzalanmış"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} bulundu."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG bulunamadı. Şifrelenmiş e-postaları okumak ve imzaları doğrulamak için "
+"gnupg paketini yükleyin."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -9976,7 +10059,8 @@ msgstr ""
 "{email} için parola anahtarlıktan okunamadı ({e}). Hylki sonraki bağlantıda "
 "yeniden dener."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Taslak bir OpenPGP iletisi değil."
 
 msgid "The draft could not be decrypted."
@@ -10000,20 +10084,9 @@ msgid ""
 "off Sign with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
 msgid "Could not save template: {e}"

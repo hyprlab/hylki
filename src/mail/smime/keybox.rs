@@ -80,7 +80,7 @@ fn update(private: &Gpgsm, home: &Path, user: &Gpgsm, authorities: &[u8]) {
         from("dirmngr.conf"),
         Some(PathBuf::from("/etc/gnupg/trustlist.txt")),
     ];
-    let mut stamp = format!("1 {}\n", sha1_hex(authorities));
+    let mut stamp = format!("2 {}\n", sha1_hex(authorities));
     for path in sources.iter().flatten() {
         let seen = std::fs::metadata(path)
             .ok()
@@ -115,7 +115,8 @@ fn update(private: &Gpgsm, home: &Path, user: &Gpgsm, authorities: &[u8]) {
     // The user's keybox may hold an authority's intermediate certificate
     // that a sender left out of the signature.
     if theirs.as_ref().is_some_and(|h| h.is_dir()) {
-        let own = super::run(user, &["--export"], b"").stdout;
+        // Armored, as gpgsm puts only the first certificate in a binary export.
+        let own = super::run(user, &["--armor", "--export"], b"").stdout;
         if !own.is_empty() {
             super::run(private, &["--import"], &own);
         }

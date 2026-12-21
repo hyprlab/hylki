@@ -1270,6 +1270,15 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copia di un messaggio su questo dispositivo…"
 msgstr[1] "Copia di {n} messaggi su questo dispositivo…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Il messaggio è firmato o crittografato e rimuovere un file lo romperebbe"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Impossibile salvare il messaggio: {e}"
+
 msgid "Sending message…"
 msgstr "Invio messaggio…"
 
@@ -2597,6 +2606,50 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg non ha crittografato il messaggio."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5573,8 +5626,12 @@ msgstr "Chiave OpenPGP dal keyserver keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Messaggio crittografato"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
+"Ogni messaggio richiederebbe la chiave del destinatario. Disattivare la "
+"crittografia per eseguire l'unione."
 
 msgid "Check the From Address"
 msgstr "Controlla l'indirizzo Da"
@@ -5706,9 +5763,6 @@ msgstr "Normale"
 msgid "Low"
 msgstr "Bassa"
 
-msgid "Sign with S/MIME"
-msgstr "Firma con S/MIME"
-
 msgid "Show the message as it will be sent"
 msgstr "Mostra il messaggio come verrà inviato"
 
@@ -5727,8 +5781,42 @@ msgstr "Inserisci prima del testo"
 msgid "Insert After the Text"
 msgstr "Inserisci dopo il testo"
 
+msgid "Sign with S/MIME"
+msgstr "Firma con S/MIME"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Firma con S/MIME"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Crittografato con OpenPGP; impossibile decrittografare"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Crittografato con OpenPGP; impossibile decrittografare"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Crittografato con OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Nascondere l'oggetto della posta crittografata"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Firma con S/MIME"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Registra non crittografati"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -5809,11 +5897,6 @@ msgstr "Da"
 
 msgid "Reply-To"
 msgstr "Rispondi a"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr ""
@@ -7525,8 +7608,11 @@ msgstr "Firmato da {signer}"
 msgid "gpgsm {version} found."
 msgstr "Trovato gpgsm {version}."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG non è stato trovato. Installare il pacchetto gnupg per leggere le "
+"email crittografate e verificare le firme."
 
 msgid "No certificate of your own"
 msgstr "Nessun certificato tuo"
@@ -9660,7 +9746,8 @@ msgstr ""
 "Impossibile leggere la password per {email} dal portachiavi ({e}). Hylki "
 "riproverà alla prossima connessione."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "La bozza non è un messaggio OpenPGP."
 
 msgid "The draft could not be decrypted."
@@ -9683,20 +9770,9 @@ msgid ""
 "off Sign with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
 msgid "Could not save template: {e}"
@@ -12182,12 +12258,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Cannot merge an encrypted message"
 #~ msgstr "Impossibile unire un messaggio crittografato"
-
-#~ msgid ""
-#~ "Each message would need its recipient's key. Turn off Encrypt to merge."
-#~ msgstr ""
-#~ "Ogni messaggio richiederebbe la chiave del destinatario. Disattivare la "
-#~ "crittografia per eseguire l'unione."
 
 #~ msgid "Check the From address"
 #~ msgstr "Controlla l'indirizzo Da"

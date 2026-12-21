@@ -278,9 +278,9 @@ window.__hylkiDirty=true;})()"#
 
     /// Put Sign where the From account's default has it (#267), until the
     /// user has set it by hand. While encrypting it stays on: encrypted
-    /// mail is always signed.
+    /// mail is always signed. S/MIME's Encrypt goes without OpenPGP.
     pub(super) fn follow_account_signing(&mut self, widgets: &ComposeWidgets) {
-        if self.sign_touched || self.encrypt || !crate::mail::pgp::available() {
+        if self.sign_touched || self.encrypts() || !crate::mail::pgp::available() {
             return;
         }
         let idx = widgets.from_row.selected() as usize;

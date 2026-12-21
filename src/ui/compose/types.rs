@@ -96,11 +96,13 @@ pub(crate) struct ComposePrefill {
     pub(crate) draft_origin: Option<DraftOrigin>,
     /// Start with Encrypt (and so Sign) on: a reply to an encrypted message (#133).
     pub(crate) encrypt: bool,
+    /// The same with S/MIME (#847).
+    pub(crate) smime_encrypt: bool,
     /// It quotes or copies a message that arrived encrypted: an assistant
     /// never sees into the composer, whatever becomes of Encrypt.
     pub(crate) from_encrypted: bool,
-    /// And it was S/MIME that encrypted it (#847), which nothing sent from
-    /// here can be yet: the composer says so.
+    /// And it was S/MIME that encrypted it (#847): the composer says so
+    /// while the message is to go out readable.
     pub(crate) from_smime: bool,
     /// Ask for a read receipt (#520): as the message being edited did, or
     /// `None` for the setting's default.

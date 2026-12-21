@@ -1,14 +1,120 @@
-//! S/MIME signing of an outgoing message (#478): the body as one MIME
-//! entity, signed through gpgsm into `multipart/signed` (RFC 8551), laid out
-//! byte for byte as OpenPGP's is.
+//! S/MIME for an outgoing message (RFC 8551), through gpgsm: the body as one
+//! MIME entity, signed into `multipart/signed` (#478), laid out byte for byte
+//! as OpenPGP's is, and encrypted into `application/pkcs7-mime` (#847).
+//!
+//! Unlike OpenPGP mail, an encrypted message keeps its subject readable.
+//! Outlook, Apple Mail and Thunderbird all send it that way, and Outlook and
+//! Apple Mail would show the placeholder as the subject.
 
-use lettre::message::header::{ContentDisposition, ContentType};
+use lettre::message::header::{ContentDisposition, ContentType, HeaderName, HeaderValue};
 use lettre::message::SinglePart;
 
 use crate::i18n::{i18n, i18n_f};
-use crate::mail::smime::{sign_detached, Gpgsm, SignError};
-use crate::worker::compose::pgp_mime::{signed_multipart, PgpEntity};
+use crate::mail::smime::{bcc_problem, sign_detached, Encryptor, Gpgsm, SignError};
+use crate::worker::compose::build::file_body;
+use crate::worker::compose::pgp_mime::{signed_multipart, split_recipients, PgpEntity};
 use crate::worker::smtp::SmtpError;
+use crate::worker::OutgoingMessage;
+
+/// On a draft of a message to be encrypted with S/MIME, so the composer has
+/// that ticked again when it is reopened.
+const DRAFT_HEADER: &str = "X-Hylki-Smime";
+
+pub(super) fn draft_header() -> HeaderValue {
+    HeaderValue::new(
+        HeaderName::new_from_ascii_str(DRAFT_HEADER),
+        "encrypt".to_string(),
+    )
+}
+
+/// Whether a draft was saved with [`draft_header`].
+pub(super) fn draft_wants_encryption(raw: &[u8]) -> bool {
+    crate::mail::pgp::autocrypt::header_fields(raw)
+        .into_iter()
+        .any(|(name, value)| {
+            name.eq_ignore_ascii_case(DRAFT_HEADER) && value.trim().eq_ignore_ascii_case("encrypt")
+        })
+}
+
+/// What S/MIME does to one message.
+pub(super) struct Smime {
+    pub(super) sign: bool,
+    pub(super) encrypt: bool,
+    draft: bool,
+}
+
+impl Smime {
+    pub(super) fn of(msg: &OutgoingMessage, from_addr: &str, draft: bool) -> Smime {
+        let encrypt = msg.smime_encrypt && !msg.encrypt;
+        if draft {
+            let seals = encrypt && Encryptor::system().own(from_addr).is_ok();
+            if encrypt && !seals {
+                tracing::warn!(
+                    "no S/MIME certificate of your own for {from_addr}; draft kept unencrypted"
+                );
+            }
+            return Smime {
+                sign: false,
+                encrypt: seals,
+                draft,
+            };
+        }
+        Smime {
+            // OpenPGP signs it otherwise, but never around S/MIME.
+            sign: msg.smime_sign && !msg.encrypt && (encrypt || !msg.sign),
+            encrypt,
+            draft,
+        }
+    }
+
+    /// `entity` signed, then encrypted, as this says.
+    pub(super) fn wrap(
+        &self,
+        msg: &OutgoingMessage,
+        from_addr: &str,
+        entity: PgpEntity,
+    ) -> Result<SinglePart, SmtpError> {
+        let gpgsm = Gpgsm::system();
+        if !self.encrypt {
+            return smime_sign(&gpgsm, from_addr, entity);
+        }
+        let data = if self.sign {
+            smime_sign(&gpgsm, from_addr, entity)?.formatted()
+        } else {
+            entity.formatted()
+        };
+        let (visible, hidden) = split_recipients(msg, from_addr);
+        let to = match self.draft {
+            true => (Vec::new(), Vec::new()),
+            false => (visible, hidden),
+        };
+        smime_encrypt(&Encryptor::system(), from_addr, to, &data)
+    }
+}
+
+/// `data`, a MIME entity, encrypted to the `visible` recipients and to the
+/// sender. Every recipient can read off who the others are, so a message
+/// with any that were to stay `hidden` is not sent like this at all.
+fn smime_encrypt(
+    encryptor: &Encryptor,
+    from_addr: &str,
+    (visible, hidden): (Vec<String>, Vec<String>),
+    data: &[u8],
+) -> Result<SinglePart, SmtpError> {
+    if let Some(problem) = bcc_problem(&hidden) {
+        return Err(problem.into());
+    }
+    let sealed = encryptor.encrypt(from_addr, &visible, data)?;
+    Ok(SinglePart::builder()
+        .header(
+            ContentType::parse(
+                "application/pkcs7-mime; smime-type=enveloped-data; name=\"smime.p7m\"",
+            )
+            .expect("static content type"),
+        )
+        .header(ContentDisposition::attachment("smime.p7m"))
+        .body(file_body(sealed)))
+}
 
 /// `entity` signed with the certificate for the From address. An alias
 /// the account's certificate does not name is not signed with it: Outlook

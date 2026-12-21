@@ -8,3 +8,5 @@ mod pgp_mime;
 pub(super) mod recipients;
 mod report;
 mod smime_mime;
+#[cfg(test)]
+mod smime_tests;

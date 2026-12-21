@@ -40,6 +40,14 @@ pub(crate) enum AppMsg {
     },
     /// Edit the queued message currently open in the reader.
     EditCurrentOutbox,
+    /// The queued message to edit was encrypted: what is in it, or why it
+    /// could not be decrypted, and whether that was S/MIME.
+    OutboxDecrypted {
+        account_id: u32,
+        id: u32,
+        smime: bool,
+        raw: Result<Vec<u8>, String>,
+    },
     /// Try to send the queued message currently open in the reader.
     SendCurrentOutbox,
     /// Send Later (#145): the half-minute clock that sends due queued mail.
@@ -1635,9 +1643,10 @@ pub(crate) enum AppMsg {
     },
     /// An encrypted draft decrypted for its editor (the pending sealed
     /// draft's `token`): the message with its protected headers, or why
-    /// it could not be.
+    /// it could not be. `smime`: with that rather than OpenPGP.
     DraftDecrypted {
         token: u64,
+        smime: bool,
         raw: Result<Vec<u8>, String>,
     },
 

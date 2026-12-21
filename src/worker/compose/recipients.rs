@@ -6,6 +6,35 @@ use lettre::Address;
 
 use crate::worker::smtp::SmtpError;
 
+/// The To and Cc addresses, lowercased, and the Bcc ones that are neither of
+/// those nor the sender: the readers the others are not to know of.
+pub(crate) fn split_addresses(
+    to: &str,
+    cc: &str,
+    bcc: &str,
+    from_addr: &str,
+) -> (Vec<String>, Vec<String>) {
+    let addrs = |field: &str| -> Vec<String> {
+        parse_recipients(field)
+            .into_iter()
+            .map(|(_, a)| a.trim().to_ascii_lowercase())
+            .filter(|a| !a.is_empty())
+            .collect()
+    };
+    let mut visible = addrs(to);
+    visible.extend(addrs(cc));
+    visible.sort();
+    visible.dedup();
+    let from = from_addr.trim().to_ascii_lowercase();
+    let mut hidden: Vec<String> = addrs(bcc)
+        .into_iter()
+        .filter(|a| !visible.contains(a) && *a != from)
+        .collect();
+    hidden.sort();
+    hidden.dedup();
+    (visible, hidden)
+}
+
 /// Parse a recipient field ("Name <a@b>, c@d") into (name, email) pairs.
 ///
 /// A comma inside a quoted name (`"Martin, Jason" <j@x>`) or inside the

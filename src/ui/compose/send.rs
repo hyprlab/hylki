@@ -214,7 +214,8 @@ impl Compose {
             outbox_origin: self.outbox_origin,
             sign: self.sign,
             encrypt: self.encrypt,
-            smime_sign: self.smime,
+            smime_sign: self.smime.sign,
+            smime_encrypt: self.smime.encrypt,
             calendar: None,
             request_receipt: self.request_receipt,
             importance: self.importance,
@@ -270,9 +271,13 @@ impl Compose {
     }
 
     /// Handles [`ComposeInput::AccountChanged`].
-    pub(super) fn on_account_changed(&mut self, widgets: &ComposeWidgets) {
+    pub(super) fn on_account_changed(
+        &mut self,
+        widgets: &ComposeWidgets,
+        sender: &ComponentSender<Self>,
+    ) {
         self.follow_account_signing(widgets);
-        self.follow_account_smime(widgets);
+        self.follow_account_smime(widgets, sender);
         let idx = widgets.from_row.selected() as usize;
         // Another account may suggest from elsewhere: what a
         // directory answered for the last one is not kept.
@@ -322,6 +327,9 @@ impl Compose {
         sender: &ComponentSender<Self>,
     ) {
         self.encrypt = on;
+        if on {
+            self.smime.encrypt = false;
+        }
         // Anything but the composer's own setting is the user's choice,
         // which Autocrypt then leaves alone.
         let by_user = self.encrypt_expected.take() != Some(on);
@@ -425,6 +433,16 @@ impl Compose {
                 return;
             }
         };
+
+        let from_addr = from_alias
+            .as_deref()
+            .and_then(|f| crate::worker::parse_recipients(f).into_iter().next())
+            .map(|(_, addr)| addr)
+            .or_else(|| self.accounts.get(idx).map(|a| a.email.clone()))
+            .unwrap_or_default();
+        if self.smime_check_pending(from_addr, [&to, &cc, &bcc], sender) {
+            return;
+        }
 
         // Pull the body out of the editor (async), then finish
         // sending via SendBody. The send-time reader also recuts any

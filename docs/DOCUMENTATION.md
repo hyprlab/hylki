@@ -2570,11 +2570,11 @@ signature** or **Signed, unknown key**.
 
 ### S/MIME
 
-Hylki reads encrypted and signed S/MIME mail, and can sign the mail an
-account sends with an S/MIME certificate, the kind a certificate authority
+Hylki reads encrypted and signed S/MIME mail, and signs and encrypts the mail
+you send with an S/MIME certificate, the kind a certificate authority
 issues for an email address. It works through **gpgsm**, GnuPG's S/MIME
 program, so the certificate lives beside your OpenPGP keys and gpg-agent asks
-for its passphrase. Encrypting with S/MIME is not supported yet.
+for its passphrase.
 
 The Flatpak brings gpgsm along. Elsewhere it is a package of its own:
 `gnupg2-smime` on Fedora, `gpgsm` on Debian and Ubuntu.
@@ -2588,8 +2588,8 @@ unless the message was also signed: most S/MIME encryption does not notice
 when a message is altered on its way, and a picture added to it could carry
 its text to somebody else.
 
-An answer to an encrypted message is not encrypted with S/MIME, and the
-composer says so above the message.
+An answer to an encrypted message starts out encrypted too. A forward does not,
+and the composer says so above the message.
 
 **Signed mail** needs no certificate of your own. The label beside the sender
 says what became of the signature, and clicking it gives the details:
@@ -2675,10 +2675,42 @@ When the list cannot be fetched or checked (offline, the authority's server is
 down, or the certificate that signed the list is missing), the message is signed without that check, as Thunderbird does. A certificate
 the list says is revoked is refused.
 
+#### Encrypting
+
+Tick *Encrypt with S/MIME* in the menu beside *Send*. It is there when gpgsm has
+a certificate of your own for the address you write from (step 1 above), as
+your copy in Sent is encrypted to it. A blue lock in the header then shows that
+the message goes out encrypted. It is signed as well, unless you untick *Sign
+with S/MIME*.
+
+You need a certificate for everyone the message goes to. **It comes with any
+signed message from them**, once you have opened it, or you can import one with
+`gpgsm --import`. The lock on each recipient says whether there is one, who
+issued it and until when it is valid. Hylki uses only certificates that allow
+encryption, have not expired and come from an authority you trust, as for
+[reading](#reading), and of several the one that is valid longest.
+
+Before the message leaves, Hylki asks the authorities whether a certificate was
+revoked, and goes ahead when one does not answer. If someone has no usable
+certificate, nothing is sent: you are told who and why, and can go back or send
+the message unencrypted.
+
+- **The subject is not encrypted**, as in Outlook and Thunderbird. Neither is
+  who the message is from and to.
+- **Bcc cannot be used.** S/MIME writes into the message whom it is encrypted
+  to, so the others could tell. Write to them separately.
+- **Drafts** are encrypted to you alone, with their Bcc inside. Without a
+  certificate of your own a draft is kept readable.
+- A message goes out with OpenPGP or with S/MIME, not both. Mail merge, and
+  mail Hylki sends by itself, is not encrypted.
+
 **Troubleshooting**
 
-- *No S/MIME certificate for an address*: gpgsm has no certificate that names
-  it. `gpgsm --list-keys` shows the ones it has; see step 1.
+- *No S/MIME certificate for an address*: for your own, gpgsm has no
+  certificate that names it. `gpgsm --list-keys` shows the ones it has; see
+  step 1. For somebody else's, ask them for a signed message.
+- *Is only for signing*: some authorities issue two certificates, and only the
+  one for signing is known. The other one usually comes with signed mail too.
 - *Has no private key*: the certificate was imported without its key. Import
   the `.p12` file as in step 1.
 - *Encrypted to a certificate you do not have*: gpgsm has no private key the

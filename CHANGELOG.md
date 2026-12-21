@@ -10,9 +10,17 @@
   trusted, or by somebody other than the sender. Text that was wrapped up
   with its signature, which used to arrive as a `smime.p7m` file, is shown.
   The certificate authorities your system trusts for email are trusted,
-  beside those in gpgsm's `trustlist.txt`. Encrypting with S/MIME is not
-  supported yet: answering or forwarding such a message says that yours
-  will be sent unencrypted.
+  beside those in gpgsm's `trustlist.txt`.
+- **New: encrypt mail with S/MIME** (#847, requested by c-s-1). The menu
+  beside Send has Encrypt with S/MIME when you have a certificate for the
+  address you write from, and an answer to an encrypted message starts with
+  it on. Recipients' certificates come from the signed mail they sent you,
+  and the lock on each recipient says whether there is one. A message that
+  cannot be encrypted to everyone is not sent until you say what to do. The
+  copy in Sent and drafts are encrypted too. The subject is not, and Bcc
+  cannot be used, as S/MIME shows each recipient who the others are.
+- **Fix: an encrypted message in the Outbox opened empty.** Editing one now
+  decrypts it first, with OpenPGP as well.
 - **New: compose windows keep their size** (#828, requested by c-s-1). A
   compose window opens at the size the last one was given, maximized if
   that one was, instead of the same size every time.

@@ -329,6 +329,7 @@ fn each_state_of_the_certificate_has_its_own_words() {
             revoked: false,
             unusable: false,
             signs: true,
+            encrypts: true,
             validity: None,
         },
     };

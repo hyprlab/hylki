@@ -321,6 +321,7 @@ impl Compose {
                 })
                 .icon("security-high-symbolic")
                 .checked(self.sign)
+                .enabled(!self.smime.encrypt)
                 .tooltip(pgp_tooltip(&i18n("Sign with your OpenPGP key"), self.sign)),
             );
             let encrypt = widgets.encrypt_btn.clone();
@@ -331,6 +332,7 @@ impl Compose {
                 )
                 .icon("channel-secure-symbolic")
                 .checked(self.encrypt)
+                .enabled(!self.smime.encrypt)
                 .tooltip(pgp_tooltip(
                     &i18n("Encrypt with OpenPGP to every recipient’s key"),
                     self.encrypt,

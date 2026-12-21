@@ -67,7 +67,7 @@ impl Encryption {
                 },
             },
 
-            // S/MIME (#478): signing only, through gpgsm. On, the Send
+            // S/MIME (#478): whether to sign, through gpgsm. On, the Send
             // menu's Sign with S/MIME starts ticked, as OpenPGP's Sign
             // does for an account that signs by default.
             smime_group = adw::PreferencesGroup {

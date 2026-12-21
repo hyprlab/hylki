@@ -813,7 +813,7 @@ impl AppModel {
                 Ok(()) => self.transfer_landed(token),
                 Err(e) => self.transfer_failed(token, e),
             },
-            AppMsg::DraftDecrypted { token, raw } => {
+            AppMsg::DraftDecrypted { token, smime, raw } => {
                 let Some((t, m, inline, extra)) = self.pending_sealed_draft.take() else {
                     return;
                 };
@@ -827,7 +827,7 @@ impl AppModel {
                         let mut e = crate::worker::editable_from_raw(&plain, &[]);
                         // It was encrypted, so it goes out encrypted, whatever
                         // wrote it and whether or not it said so.
-                        e.encrypt = true;
+                        (e.encrypt, e.smime_encrypt) = (!smime, smime);
                         self.compose_from_editable(m, e, inline, extra, &sender);
                     }
                     Err(e) => {

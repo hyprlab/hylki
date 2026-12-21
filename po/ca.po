@@ -1330,6 +1330,14 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "S'està movent un missatge a {account}…"
 msgstr[1] "S'estan movent {n} missatges a {account}…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "El missatge està signat o xifrat, i eliminar un fitxer el trencaria"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "No s'ha pogut desar el missatge: {e}"
+
 msgid "Sending message…"
 msgstr "S'està enviant el missatge…"
 
@@ -2739,6 +2747,50 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "El gpg no ha xifrat el missatge."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5837,7 +5889,8 @@ msgstr ""
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Missatge xifrat"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 
 msgid "Check the From Address"
@@ -5963,9 +6016,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr ""
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Mostra el missatge tal com s'enviarà"
 
@@ -5985,8 +6035,42 @@ msgstr "Insereix abans del text"
 msgid "Insert After the Text"
 msgstr "Insereix després del text"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Amaga l'assumpte del correu xifrat"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "No desxifrat"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6068,11 +6152,6 @@ msgstr "De"
 
 msgid "Reply-To"
 msgstr "Respon a"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr ""
@@ -7875,8 +7954,11 @@ msgstr "Signat per {signer}"
 msgid "gpgsm {version} found."
 msgstr "S'ha trobat el GnuPG {version}."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"No s'ha trobat el GnuPG. Instal·la el paquet gnupg per llegir correu xifrat "
+"i comprovar signatures."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -10123,7 +10205,7 @@ msgstr ""
 "L'Hylki ho tornarà a provar a la propera connexió."
 
 #, fuzzy
-msgid "The draft is not an OpenPGP message."
+msgid "The draft is not an encrypted message."
 msgstr "no és un missatge de l'Outlook"
 
 #, fuzzy
@@ -10148,20 +10230,9 @@ msgid ""
 "off Sign with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
 msgid "Could not save template: {e}"

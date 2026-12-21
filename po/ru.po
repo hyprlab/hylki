@@ -1298,6 +1298,16 @@ msgstr[0] "Копирование {n} сообщения на этот комп�
 msgstr[1] "Копирование {n} сообщений на этот компьютер…"
 msgstr[2] "Копирование {n} сообщений на этот компьютер…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Сообщение подписано или зашифровано, поэтому удаление файла нарушит его "
+"целостность"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Не удалось сохранить сообщение: {e}"
+
 msgid "Sending message…"
 msgstr "Отправка сообщения…"
 
@@ -2725,6 +2735,50 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "Программе gpg не удалось зашифровать сообщение."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5839,7 +5893,9 @@ msgstr "Ключ OpenPGP получен с сервера ключей keys.open
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Невозможно объединить зашифрованное сообщение"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Каждому сообщению потребуется ключ получателя. Отключите шифрование для "
 "объединения."
@@ -5974,9 +6030,6 @@ msgstr "Обычный"
 msgid "Low"
 msgstr "Низкая"
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Показать сообщение в том виде, в котором оно будет отправлено"
 
@@ -5996,8 +6049,42 @@ msgstr "Вставить перед текстом"
 msgid "Insert After the Text"
 msgstr "Вставить после текста"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Зашифровано с помощью OpenPGP"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Зашифровано с помощью OpenPGP; не удалось расшифровать"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Зашифровано с помощью OpenPGP; не удалось расшифровать"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Зашифровано с помощью OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Скрыть тему зашифрованного письма"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Зашифровано с помощью OpenPGP"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Хранить без шифрования"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6078,11 +6165,6 @@ msgstr "От"
 
 msgid "Reply-To"
 msgstr "Адрес для ответа"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr ""
@@ -7877,8 +7959,11 @@ msgstr "Подписано {signer}"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} найдена."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG не найден. Установите пакет gnupg для чтения зашифрованной почты и "
+"проверки подписей."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -10113,7 +10198,8 @@ msgstr ""
 "Не удалось прочитать пароль для {email} из связки ключей ({e}). Hylki "
 "повторит попытку при следующем подключении."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Этот черновик не является сообщением OpenPGP."
 
 msgid "The draft could not be decrypted."
@@ -10137,20 +10223,9 @@ msgid ""
 "off Sign with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
 msgid "Could not save template: {e}"

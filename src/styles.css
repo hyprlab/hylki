@@ -736,7 +736,8 @@ flowbox.attach-flow > flowboxchild {
    the header, so a message about to go out signed or encrypted is plain to
    see. */
 .context-menu-item:checked image,
-.pgp-toggle:checked image {
+.pgp-toggle:checked image,
+.smime-on image {
   color: @accent_color;
 }
 

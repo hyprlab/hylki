@@ -122,7 +122,10 @@ impl OutboxItem {
                     n => format!(" · {n} attempts"),
                 };
                 let reason = if self.last_error.trim().is_empty() {
-                    self.preview.trim().to_string()
+                    match self.preview.trim() {
+                        p if crate::models::preview_is_encrypted(p) => i18n("Encrypted message"),
+                        p => p.to_string(),
+                    }
                 } else {
                     self.last_error.trim().to_string()
                 };

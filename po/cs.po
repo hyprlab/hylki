@@ -1284,6 +1284,14 @@ msgstr[0] "Kopírování jedné zprávy do složky Na tomto počítači…"
 msgstr[1] "Kopírování {n} zpráv do složky Na tomto počítači…"
 msgstr[2] "Kopírování {n} zpráv do složky Na tomto počítači…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "Zpráva je podepsaná nebo šifrovaná a odebrání souboru by ji porušilo"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Nepodařilo se uložit zprávu: {e}"
+
 msgid "Sending message…"
 msgstr "Odesílání zprávy…"
 
@@ -2650,6 +2658,55 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "Program gpg zprávu nezašifroval."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5584,7 +5641,9 @@ msgstr "Klíč OpenPGP ze serveru klíčů keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Nelze použít hromadnou korespondenci pro šifrovanou zprávu"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Každá zpráva by vyžadovala klíč svého příjemce. Pro použití hromadné "
 "korespondence vypněte šifrování."
@@ -5711,9 +5770,6 @@ msgstr "Normální"
 msgid "Low"
 msgstr "Nízká"
 
-msgid "Sign with S/MIME"
-msgstr "Podepsat pomocí S/MIME"
-
 msgid "Show the message as it will be sent"
 msgstr "Zobrazit zprávu tak, jak bude odeslána"
 
@@ -5732,8 +5788,42 @@ msgstr "Vložit před text"
 msgid "Insert After the Text"
 msgstr "Vložit za text"
 
+msgid "Sign with S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Pošta odesílaná přes OpenPGP se nepodepisuje pomocí S/MIME."
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Šifrováno pomocí OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Skrýt předmět šifrovaných zpráv"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Ukládat nezašifrovaně"
 
 msgid "Send Without a Subject?"
 msgstr "Odeslat bez předmětu?"
@@ -5812,11 +5902,6 @@ msgstr "Od"
 
 msgid "Reply-To"
 msgstr "Odpovědět na"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr "Hledat v"
@@ -7539,7 +7624,8 @@ msgstr "vydavatel: {issuer}"
 msgid "gpgsm {version} found."
 msgstr "Nalezen nástroj gpgsm {version}."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
 "Nástroj gpgsm nebyl nalezen. Chcete-li podepisovat poštu pomocí S/MIME, "
 "nainstalujte jej."
@@ -9689,7 +9775,8 @@ msgstr ""
 "Nepodařilo se načíst heslo pro {email} z klíčenky ({e}). Při dalším "
 "připojení proběhne nový pokus."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Koncept není zprávou OpenPGP."
 
 msgid "The draft could not be decrypted."
@@ -9717,23 +9804,12 @@ msgstr ""
 "Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
 "nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "Certifikát S/MIME pro {address} byl odvolán."
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
 msgstr ""
 "Certifikát S/MIME pro {address} není důvěryhodný. Přidejte jeho kořenový "
 "certifikát do souboru trustlist.txt programu gpgsm."
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
-msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "Nepodařilo se uložit šablonu: {e}"

@@ -117,7 +117,7 @@ fn validated(checking: &Gpgsm, fingerprint: &str, online: bool) -> Option<Certif
         .find(|c| c.fingerprint.eq_ignore_ascii_case(fingerprint))
 }
 
-fn revocation(checking: &Gpgsm, fingerprint: &str) -> Revocation {
+pub(super) fn revocation(checking: &Gpgsm, fingerprint: &str) -> Revocation {
     let key = (checking.clone(), fingerprint.to_string());
     if let Some(r) = recall(&REVOCATIONS, &key, kept) {
         return r;

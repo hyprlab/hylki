@@ -121,6 +121,7 @@ pub(super) fn sample_outgoing() -> OutgoingMessage {
         sign: false,
         encrypt: false,
         smime_sign: false,
+        smime_encrypt: false,
         send_at: None,
         calendar: None,
         request_receipt: false,

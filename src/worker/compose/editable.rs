@@ -56,6 +56,8 @@ pub(crate) struct EditableMessage {
     /// It is to be sent encrypted: a draft saved with an
     /// `Autocrypt-Draft-State` asking for it.
     pub(crate) encrypt: bool,
+    /// The same with S/MIME (#847).
+    pub(crate) smime_encrypt: bool,
 }
 
 /// Whoever the envelope names that none of the `headers` (address lists)
@@ -142,13 +144,13 @@ fn has_html_part(p: &mail_parser::Message) -> bool {
         .any(|part| matches!(part.body, mail_parser::PartType::Html(_)))
 }
 
-/// An encrypted draft (Autocrypt Level 1, "Message Drafts") opened again:
-/// decrypted with the user's key, its protected headers (Subject, the
+/// An encrypted draft (Autocrypt Level 1, "Message Drafts"; S/MIME, #847)
+/// or queued message opened again: decrypted with the user's key, its protected headers (Subject, the
 /// addresses, Bcc too) in place of the outer ones. gpg may ask for the
 /// passphrase, so this runs off the main thread.
 pub(crate) fn decrypt_draft(raw: &[u8]) -> Result<Vec<u8>, String> {
     let u = crate::mail::protected::unwrap_message(raw)
-        .ok_or_else(|| crate::i18n::i18n("The draft is not an OpenPGP message."))?;
+        .ok_or_else(|| crate::i18n::i18n("The draft is not an encrypted message."))?;
     match u.inner {
         Some(inner) if u.status.decrypted => Ok(merge_decrypted(raw, &inner)),
         _ => Err(u
@@ -337,6 +339,7 @@ pub(crate) fn editable_from_raw(raw: &[u8], envelope_rcpts: &[String]) -> Editab
         }),
         plain: parsed.as_ref().is_some_and(|p| !has_html_part(p)),
         encrypt: crate::mail::pgp::autocrypt::draft_wants_encryption(raw),
+        smime_encrypt: super::smime_mime::draft_wants_encryption(raw),
     }
 }
 

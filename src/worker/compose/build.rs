@@ -55,6 +55,7 @@ pub(crate) fn sent_body_preview(account: &AccountConfig, msg: &OutgoingMessage) 
     msg.sign = false;
     msg.encrypt = false;
     msg.smime_sign = false;
+    msg.smime_encrypt = false;
     let email = build_email(account, &msg).ok()?;
     Some(extract_body(&email.formatted()))
 }
@@ -109,6 +110,9 @@ fn build_message(
     } else {
         msg
     };
+    // S/MIME (#847), unless this one goes out with OpenPGP: a draft like an
+    // OpenPGP one, to the user alone, and kept readable without a certificate.
+    let smime = super::smime_mime::Smime::of(msg, &from_addr, draft);
     let sender_address = from.email.clone();
     let from_mailbox = from.clone();
     let mut builder = LettreMessage::builder().from(from);
@@ -133,7 +137,7 @@ fn build_message(
     }
     // An encrypted draft keeps its Bcc inside, with the rest of what only
     // the user is to read (see `protect_headers`).
-    let sealed_draft = draft && msg.encrypt;
+    let sealed_draft = draft && (msg.encrypt || smime.encrypt);
     if !sealed_draft {
         for (name, addr) in parse_recipients(&msg.bcc) {
             builder = builder.bcc(recipient(&name, &addr)?);
@@ -219,6 +223,9 @@ fn build_message(
             crate::mail::pgp::autocrypt::draft_state(true),
         ));
     }
+    if draft && msg.smime_encrypt && !draft_encrypts {
+        builder = builder.raw_header(super::smime_mime::draft_header());
+    }
 
     use lettre::message::{header::ContentType, Attachment, MultiPart, SinglePart};
     // An answer to an invitation (#223): plain text for the person,
@@ -269,10 +276,8 @@ fn build_message(
     // OpenPGP (#133): the body as one MIME entity, signed and/or encrypted
     // into the PGP/MIME shape the reader recognises. A draft is never
     // signed (Level 1: its signature would mean nothing), only encrypted.
-    // S/MIME (#478): signed into the same layout, unless this one goes out
-    // with OpenPGP.
-    let smime = msg.smime_sign && !draft && !msg.sign && !msg.encrypt;
-    if (msg.sign && !draft) || msg.encrypt || smime {
+    let smime_wraps = smime.sign || smime.encrypt;
+    if (msg.sign && !draft) || msg.encrypt || smime_wraps {
         let entity = if msg.attachments.is_empty() {
             match content {
                 Some(content) => PgpEntity::Multi(content),
@@ -281,16 +286,14 @@ fn build_message(
         } else {
             PgpEntity::Multi(attachments_multipart(content, msg)?)
         };
-        if smime {
-            let gpgsm = crate::mail::smime::Gpgsm::system();
-            let signed = super::smime_mime::smime_sign(&gpgsm, &from_addr, entity)?;
-            return Ok(builder.singlepart(signed)?);
-        }
         let entity = if protect || sealed_draft {
             protect_headers(entity, msg, &from_mailbox, sealed_draft)?
         } else {
             entity
         };
+        if smime_wraps {
+            return Ok(builder.singlepart(smime.wrap(msg, &from_addr, entity)?)?);
+        }
         return Ok(match pgp_wrap(account, msg, &from_addr, entity, draft)? {
             PgpEntity::Multi(m) => builder.multipart(m)?,
             PgpEntity::Single(s) => builder.singlepart(s)?,
@@ -365,7 +368,7 @@ fn attachments_multipart(
 /// 7bit without touching their line endings, so a text file with Unix ones
 /// went out with bare LFs that strict servers refuse (#414); rewriting them
 /// would change the file.
-fn file_body(bytes: Vec<u8>) -> lettre::message::Body {
+pub(super) fn file_body(bytes: Vec<u8>) -> lettre::message::Body {
     use lettre::message::{header::ContentTransferEncoding, Body};
     Body::new_with_encoding(bytes, ContentTransferEncoding::Base64).expect("base64 takes any bytes")
 }

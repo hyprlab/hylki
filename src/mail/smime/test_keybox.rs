@@ -5,6 +5,19 @@ use std::process::Command;
 
 use super::Gpgsm;
 
+thread_local! {
+    static STANDS_IN: std::cell::RefCell<Option<Gpgsm>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Until the test ends, `gpgsm` is the user's own for code on this thread.
+pub(crate) fn stand_in(gpgsm: &Gpgsm) {
+    STANDS_IN.with(|s| *s.borrow_mut() = Some(gpgsm.clone()));
+}
+
+pub(super) fn standing_in() -> Option<Gpgsm> {
+    STANDS_IN.with(|s| s.borrow().clone())
+}
+
 /// Stops the keybox's gpg-agent and removes it, also when the test
 /// fails: a live agent would outlast the test run.
 pub(crate) struct DropKeybox(pub(crate) std::path::PathBuf);

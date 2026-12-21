@@ -17,7 +17,7 @@ Recommends:     gnome-keyring
 # The GNOME Files right-click entry (Settings -> System -> GNOME Files) is
 # a Python extension; this is the loader Files needs for it.
 Recommends:     nautilus-python
-# S/MIME mail is read and signed through gpgsm, a package of its own.
+# S/MIME mail is read, signed and encrypted through gpgsm, a package of its own.
 Recommends:     gnupg2-smime
 
 # Renamed from "veem" in 1.6.0 and from "vireo" in 1.35.0 — upgrades

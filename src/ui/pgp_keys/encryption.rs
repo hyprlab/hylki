@@ -114,7 +114,7 @@ impl PgpKeys {
             }
             None => {
                 status.set_subtitle(&i18n(
-                    "gpgsm was not found. Install it to sign mail with S/MIME.",
+                    "gpgsm was not found. Install it to sign and encrypt mail with S/MIME.",
                 ));
                 status.add_css_class("error");
             }

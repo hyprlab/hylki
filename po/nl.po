@@ -1269,6 +1269,16 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Eén bericht kopiëren naar Op deze computer…"
 msgstr[1] "{n} berichten kopiëren naar op deze computer…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Het bericht is ondertekend of gecodeerd en het verwijderen van een bestand "
+"zou het bericht kapot maken"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Kon het bericht niet opslaan: {e}"
+
 msgid "Sending message…"
 msgstr "Bericht versturen…"
 
@@ -2682,6 +2692,50 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg heeft het bericht niet gecodeerd."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5766,7 +5820,9 @@ msgstr "OpenPGP-sleutel van de sleutelserver keyservers.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Kan een gecodeerd bericht niet samenvoegen"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Voor elk bericht is de sleutel van de ontvanger nodig. Schakel Versleutelen "
 "uit om samen te voegen."
@@ -5899,9 +5955,6 @@ msgstr "Normaal"
 msgid "Low"
 msgstr "Laag"
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Toon het bericht zoals het wordt verzonden"
 
@@ -5921,8 +5974,42 @@ msgstr "Invoegen vóór de tekst"
 msgid "Insert After the Text"
 msgstr "Invoegen na de tekst"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Verberg het onderwerp van gecodeerde e-mail"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Onversleuteld opslaan"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6003,11 +6090,6 @@ msgstr "Van"
 
 msgid "Reply-To"
 msgstr "Antwoord-aan"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr "Kijk naar binnen"
@@ -7767,8 +7849,11 @@ msgstr "Gesigneerd door {signer}"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} gevonden."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG is niet gevonden. Installeer het gnupg-pakket om gecodeerde e-mail te "
+"lezen en handtekeningen te controleren."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -9996,7 +10081,8 @@ msgstr ""
 "Kan het wachtwoord voor {email} niet lezen van de sleutelhanger ({e}). Hylki "
 "probeert het bij de volgende verbinding opnieuw."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Het concept is geen OpenPGP-bericht."
 
 msgid "The draft could not be decrypted."
@@ -10020,20 +10106,9 @@ msgid ""
 "off Sign with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
 msgid "Could not save template: {e}"

@@ -1,7 +1,7 @@
 //! S/MIME through `gpgsm`, the S/MIME half of the GnuPG that OpenPGP
 //! already goes through: outgoing mail signed with the user's X.509
-//! certificate (#478), and mail that arrives decrypted and its signature
-//! checked (#847, in `inbound`). The certificate sits in gpgsm's keybox and
+//! certificate (#478) and encrypted to its recipients' (#847, in `outbound`),
+//! and mail that arrives decrypted and its signature checked (`inbound`). The certificate sits in gpgsm's keybox and
 //! its key in gpg-agent, which asks for a passphrase through pinentry;
 //! Hylki never sees the key.
 
@@ -15,12 +15,14 @@ mod inbound;
 #[cfg(test)]
 mod inbound_tests;
 mod keybox;
+mod outbound;
 mod standing;
 #[cfg(test)]
 pub(crate) mod test_keybox;
 
 pub(crate) use inbound::{detect, is_encrypted, judge, unwrap_message, Shape};
 pub(crate) use keybox::stop;
+pub(crate) use outbound::{bcc_problem, own_uses, Encryptor, OwnUses, RecipientCertificate};
 pub(crate) use standing::{recheck, settled};
 
 /// A gpgsm to talk to: the user's, or one with its own home (tests).
@@ -33,6 +35,10 @@ pub(crate) struct Gpgsm {
 impl Gpgsm {
     /// The user's gpgsm, honoring `HYLKI_GNUPGHOME` as OpenPGP does.
     pub(crate) fn system() -> Gpgsm {
+        #[cfg(test)]
+        if let Some(gpgsm) = test_keybox::standing_in() {
+            return gpgsm;
+        }
         Gpgsm {
             home: std::env::var_os("HYLKI_GNUPGHOME").map(PathBuf::from),
         }
@@ -311,6 +317,8 @@ pub(crate) struct Certificate {
     /// Its key usage allows signing: some authorities issue one certificate
     /// for signing and another for encryption.
     pub(crate) signs: bool,
+    /// Its key usage allows encryption.
+    pub(crate) encrypts: bool,
     /// The letter in gpgsm's validity field (doc/DETAILS). Its chain has
     /// been checked only where the listing asked for that.
     pub(crate) validity: Option<char>,
@@ -361,6 +369,7 @@ fn parse_certificates(text: &str) -> Vec<Certificate> {
                     unusable: field(1).starts_with(['r', 'e'])
                         || expires.is_some_and(|e| e <= crate::datefmt::now()),
                     signs: field(11).contains('s'),
+                    encrypts: field(11).contains('e'),
                     validity: field(1).chars().next(),
                 });
                 expect_fpr = true;
@@ -494,6 +503,7 @@ mod tests {
                 revoked: unusable,
                 unusable,
                 signs,
+                encrypts: false,
                 validity: None,
             };
         let all = vec![
@@ -527,6 +537,6 @@ mod tests {
         assert_eq!(c.fingerprint, "CA34DBB32ACB95166619B398DF93FEDE2F7C57ED");
         assert_eq!(c.expires, Some(1830297600));
         assert!(!c.unusable);
-        assert!(c.signs);
+        assert!(c.signs && c.encrypts);
     }
 }

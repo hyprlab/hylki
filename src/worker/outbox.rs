@@ -219,7 +219,12 @@ pub(super) fn build_for_outbox(
         .map(|s| s.trim().to_string())
         .collect::<Vec<_>>()
         .join(", ");
-    let preview: String = msg.body.split_whitespace().collect::<Vec<_>>().join(" ");
+    // Encrypted, its text is kept nowhere in the clear.
+    let preview: String = if msg.encrypt || msg.smime_encrypt {
+        crate::models::ENCRYPTED_PREVIEW.to_string()
+    } else {
+        msg.body.split_whitespace().collect::<Vec<_>>().join(" ")
+    };
     Some(BuiltForOutbox {
         from: envelope.from().map(|f| f.to_string()).unwrap_or_default(),
         rcpts: envelope.to().iter().map(|a| a.to_string()).collect(),

@@ -207,8 +207,9 @@ impl AppModel {
             let raw = raw.to_vec();
             let s = sender.input_sender().clone();
             std::thread::spawn(move || {
+                let smime = crate::mail::smime::is_encrypted(&raw);
                 let raw = crate::worker::decrypt_draft(&raw);
-                let _ = s.send(AppMsg::DraftDecrypted { token, raw });
+                let _ = s.send(AppMsg::DraftDecrypted { token, smime, raw });
             });
             return;
         }
@@ -242,6 +243,7 @@ impl AppModel {
             receipt: Some(e.receipt),
             importance: e.importance,
             encrypt: e.encrypt,
+            smime_encrypt: e.smime_encrypt,
             from_address: first_recipient(&e.from)
                 .map(|(_, addr)| addr)
                 .unwrap_or_default(),
@@ -425,14 +427,16 @@ impl AppModel {
 
     /// What a reply takes over from how the reader showed the original. A
     /// reply to an encrypted message starts with Encrypt on (#133): the
-    /// verdict the reader had for the original says whether it was. Not
-    /// after S/MIME (#847), whose correspondents need not have a key.
+    /// verdict the reader had for the original says whether it was, and
+    /// whether with S/MIME (#847).
     pub(super) fn reply_context(&self, m: &Message, mut prefill: ComposePrefill) -> ComposePrefill {
-        prefill.encrypt = self
+        let verdict = self
             .sender_cache
             .get(&body_key(m))
             .and_then(|c| c.pgp.as_ref())
-            .is_some_and(|p| p.encrypted && p.smime.is_none());
+            .filter(|p| p.encrypted);
+        prefill.encrypt = verdict.is_some_and(|p| p.smime.is_none());
+        prefill.smime_encrypt = verdict.is_some_and(|p| p.smime.is_some());
         if let Some(subject) = self.decrypted_subject(m) {
             prefill.subject = reply_subject(&subject);
         }
@@ -443,7 +447,7 @@ impl AppModel {
     /// own is a placeholder. Only answers use it: a reply to an encrypted
     /// message starts encrypted, and its subject travels inside again.
     pub(super) fn decrypted_subject(&self, m: &Message) -> Option<String> {
-        // An answer to S/MIME mail leaves unencrypted, its subject too.
+        // Mail encrypted with S/MIME leaves with its subject readable.
         self.sender_cache
             .get(&body_key(m))?
             .pgp

@@ -1192,6 +1192,14 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "正在将 {n} 封邮件复制到本机…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "该邮件已签名或加密，移除文件会使其损坏"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "无法保存邮件：{e}"
+
 msgid "Sending message…"
 msgstr "正在发送邮件…"
 
@@ -2447,6 +2455,55 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg 未能加密该邮件。"
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5234,7 +5291,9 @@ msgstr "来自密钥服务器 keys.openpgp.org 的 OpenPGP 密钥。"
 msgid "Cannot Merge an Encrypted Message"
 msgstr "无法合并加密邮件"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr "每封邮件都需要其收件人的密钥。请关闭“加密”以合并。"
 
 msgid "Check the From Address"
@@ -5357,9 +5416,6 @@ msgstr "普通"
 msgid "Low"
 msgstr "低"
 
-msgid "Sign with S/MIME"
-msgstr "使用 S/MIME 签名"
-
 msgid "Show the message as it will be sent"
 msgstr "按将要发送的样子显示邮件"
 
@@ -5378,8 +5434,42 @@ msgstr "插入到正文之前"
 msgid "Insert After the Text"
 msgstr "插入到正文之后"
 
+msgid "Sign with S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "已使用 OpenPGP 加密；无法解密"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "已使用 OpenPGP 加密；无法解密"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "使用 OpenPGP 发送的邮件不会再用 S/MIME 签名。"
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "已使用 OpenPGP 加密"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "隐藏加密邮件的主题"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "以未加密方式存储"
 
 msgid "Send Without a Subject?"
 msgstr "不带主题发送？"
@@ -5456,11 +5546,6 @@ msgstr "发件人"
 
 msgid "Reply-To"
 msgstr "回复至"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr "查找范围"
@@ -7086,8 +7171,9 @@ msgstr "由 {signer} 签名"
 msgid "gpgsm {version} found."
 msgstr "已找到 GnuPG {version}。"
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
-msgstr ""
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr "未找到 GnuPG。请安装 gnupg 软件包以阅读加密邮件并验证签名。"
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -9199,7 +9285,8 @@ msgid ""
 "again at the next connection."
 msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会重试。"
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "该草稿不是 OpenPGP 邮件。"
 
 msgid "The draft could not be decrypted."
@@ -9226,22 +9313,11 @@ msgstr ""
 "没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
 "用 S/MIME 签名”。"
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "{address} 的 S/MIME 证书已被吊销。"
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "{address} 的 S/MIME 证书已过期。"
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
 msgstr ""
 "{address} 的 S/MIME 证书不受信任。请将其根证书添加到 gpgsm 的 trustlist.txt。"
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
-msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "无法保存模板：{e}"

@@ -1276,6 +1276,16 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopiere {n} Nachricht nach »Auf diesem Rechner« …"
 msgstr[1] "Kopiere {n} Nachrichten nach »Auf diesem Rechner« …"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Die Nachricht ist signiert oder verschlüsselt; das Entfernen einer Datei "
+"würde sie beschädigen"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Nachricht konnte nicht gespeichert werden: {e}"
+
 msgid "Sending message…"
 msgstr "Nachricht wird gesendet…"
 
@@ -2652,6 +2662,55 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "Das S/MIME-Zertifikat für {address} wurde widerrufen."
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "Das S/MIME-Zertifikat für {address} wurde widerrufen."
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "Das S/MIME-Zertifikat für {address} ist abgelaufen."
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "Das S/MIME-Zertifikat für {address} wurde widerrufen."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "Das S/MIME-Zertifikat für {address} wurde widerrufen."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "Das S/MIME-Zertifikat für {address} ist abgelaufen."
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "Das S/MIME-Zertifikat für {address} ist abgelaufen."
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg hat die Nachricht nicht verschlüsselt."
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5647,7 +5706,9 @@ msgstr "OpenPGP-Schlüssel vom Schlüsselserver keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Serienmail für verschlüsselte Nachricht nicht möglich"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Für jede Nachricht wird der Schlüssel des Empfängers benötigt. "
 "Verschlüsselung vor dem Zusammenführen deaktivieren."
@@ -5778,9 +5839,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr "Niedrig"
 
-msgid "Sign with S/MIME"
-msgstr "Mit S/MIME signieren"
-
 msgid "Show the message as it will be sent"
 msgstr "Zeige die Nachricht, wie sie gesendet wird"
 
@@ -5799,8 +5857,42 @@ msgstr "Vor dem Text einfügen"
 msgid "Insert After the Text"
 msgstr "Nach dem Text einfügen"
 
+msgid "Sign with S/MIME"
+msgstr "Mit S/MIME signieren"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Mit S/MIME signieren"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Mit OpenPGP verschlüsselt; konnte nicht entschlüsselt werden"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Mit OpenPGP verschlüsselt; konnte nicht entschlüsselt werden"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Mit OpenPGP gesendete Nachrichten werden nicht mit S/MIME signiert."
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Mit OpenPGP verschlüsselt"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Betreff verschlüsselter Nachrichten ausblenden"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Mit S/MIME signieren"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Unverschlüsselte Speicherung"
 
 msgid "Send Without a Subject?"
 msgstr "Ohne Betreff senden?"
@@ -5880,11 +5972,6 @@ msgstr "Von"
 
 msgid "Reply-To"
 msgstr "Antwort an"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr "Suchen in"
@@ -7597,7 +7684,8 @@ msgstr "ausgestellt von {issuer}"
 msgid "gpgsm {version} found."
 msgstr "»gpgsm« {version} gefunden."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
 "»gpgsm« wurde nicht gefunden. Zum Signieren von E-Mails mit S/MIME »gpgsm« "
 "installieren."
@@ -9774,7 +9862,8 @@ msgstr ""
 "Passwort für {email} konnte nicht aus dem Schlüsselbund gelesen werden "
 "({e}). Erneuter Versuch bei der nächsten Verbindung."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Bei dem Entwurf handelt es sich nicht um eine OpenPGP-Nachricht."
 
 msgid "The draft could not be decrypted."
@@ -9802,12 +9891,6 @@ msgstr ""
 "Kein S/MIME-Zertifikat für {address} vorhanden. Ein Zertifikat mit »gpgsm« "
 "importieren oder »Mit S/MIME signieren« im Menü »Senden« deaktivieren."
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "Das S/MIME-Zertifikat für {address} wurde widerrufen."
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "Das S/MIME-Zertifikat für {address} ist abgelaufen."
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
@@ -9815,11 +9898,6 @@ msgstr ""
 "Das S/MIME-Zertifikat für {address} ist nicht vertrauenswürdig. Das "
 "zugehörige Stammzertifikat muss zur Datei »trustlist.txt« von »gpgsm« "
 "hinzugefügt werden."
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
-msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "Konnte die Vorlage nicht speichern: {e}"

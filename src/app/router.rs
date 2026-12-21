@@ -62,6 +62,7 @@ impl AppModel {
             | AppMsg::SnoozedCount { .. }) => self.on_snooze(msg, sender),
             msg @ (AppMsg::ShowOutbox
             | AppMsg::OutboxItems { .. }
+            | AppMsg::OutboxDecrypted { .. }
             | AppMsg::EditCurrentOutbox
             | AppMsg::SendCurrentOutbox
             | AppMsg::SendDueScheduled

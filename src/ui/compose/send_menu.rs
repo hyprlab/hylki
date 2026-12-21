@@ -1,6 +1,5 @@
 //! The menu beside Send: send now or later, Mail Merge (#447), a read
-//! receipt (#520), S/MIME signing (#478) and the message's importance
-//! (#563).
+//! receipt (#520), S/MIME (#478, #847) and the message's importance (#563).
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -74,7 +73,8 @@ pub(super) fn send_menu(sender: &ComponentSender<Compose>, model: &Compose) -> g
     let input = sender.input_sender().clone();
     receipt.connect_toggled(move |b| input.emit(ComposeInput::ToggleReceipt(b.is_active())));
     list.append(&receipt);
-    list.append(&model.smime_check);
+    list.append(&model.smime.sign_check);
+    list.append(&model.smime.encrypt_check);
 
     // One of three, as Thunderbird's Priority menu and Outlook's pair of
     // toggles allow: a radio group.
@@ -108,17 +108,6 @@ pub(super) fn send_menu(sender: &ComponentSender<Compose>, model: &Compose) -> g
     let popover = gtk::Popover::new();
     popover.set_child(Some(&list));
     popover
-}
-
-/// The Send menu's S/MIME check, which the composer shows, ticks and
-/// greys as the From account and the OpenPGP toggles say.
-pub(super) fn smime_check(sender: &ComponentSender<Compose>) -> gtk::CheckButton {
-    let check = gtk::CheckButton::with_label(&i18n("Sign with S/MIME"));
-    check.add_css_class("context-menu-item");
-    check.set_visible(false);
-    let input = sender.input_sender().clone();
-    check.connect_toggled(move |b| input.emit(ComposeInput::ToggleSmime(b.is_active())));
-    check
 }
 
 impl Compose {

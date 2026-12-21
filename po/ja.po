@@ -1228,6 +1228,16 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"このメッセージは署名または暗号化されているため、ファイルを削除すると署名や暗"
+"号化が壊れます"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "メッセージを保存できませんでした: {e}"
+
 msgid "Sending message…"
 msgstr "メッセージを送信中…"
 
@@ -2530,6 +2540,55 @@ msgid ""
 msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpgでメッセージを暗号化できませんでした。"
+
+msgid ""
+"S/MIME shows every recipient who else can read a message, so Bcc would not "
+"hide {addresses}. Write to them separately, or move them to Cc."
 msgstr ""
 
 #, fuzzy
@@ -5434,7 +5493,9 @@ msgstr "鍵サーバー keys.openpgp.org から取得した OpenPGP 鍵です。
 msgid "Cannot Merge an Encrypted Message"
 msgstr "暗号化したメッセージは差し込み送信できません"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "メッセージごとに受信者の鍵が必要です。差し込み送信するには暗号化をオフにして"
 "ください。"
@@ -5560,9 +5621,6 @@ msgstr "標準"
 msgid "Low"
 msgstr "低"
 
-msgid "Sign with S/MIME"
-msgstr "S/MIME で署名"
-
 msgid "Show the message as it will be sent"
 msgstr "送信時のメッセージをプレビュー"
 
@@ -5581,8 +5639,42 @@ msgstr "本文の前に挿入"
 msgid "Insert After the Text"
 msgstr "本文の後に挿入"
 
+msgid "Sign with S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "OpenPGP で送信するメールには S/MIME で署名しません。"
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "OpenPGPで暗号化されています"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "暗号化したメールの件名を隠す"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "暗号化せずに保存"
 
 msgid "Send Without a Subject?"
 msgstr "件名なしで送信しますか？"
@@ -5660,11 +5752,6 @@ msgstr "差出人"
 
 msgid "Reply-To"
 msgstr "返信先"
-
-#. Encrypting with S/MIME is not there yet (#847), and OpenPGP's
-#. Encrypt may still be turned on: then this goes away.
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
 
 msgid "Look in"
 msgstr "検索対象"
@@ -7305,7 +7392,8 @@ msgstr "発行者：{issuer}"
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} が見つかりました。"
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
 "gpgsm が見つかりません。S/MIME でメールに署名するには、gpgsm をインストールし"
 "てください。"
@@ -9456,7 +9544,8 @@ msgstr ""
 "キーリングから {email} のパスワードを読み取れませんでした（{e}）。次回接続時"
 "に再試行します。"
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "この下書きは OpenPGP メッセージではありません。"
 
 msgid "The draft could not be decrypted."
@@ -9484,23 +9573,12 @@ msgstr ""
 "{address} の S/MIME 証明書がありません。gpgsm でインポートするか、「送信」メ"
 "ニューで「S/MIME で署名」をオフにしてください。"
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "{address} の S/MIME 証明書は失効しています。"
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
-
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
 "certificate to gpgsm’s trustlist.txt."
 msgstr ""
 "{address} の S/MIME 証明書は信頼されていません。ルート証明書を gpgsm の "
 "trustlist.txt に追加してください。"
-
-msgid ""
-"The certificate that issued the S/MIME certificate for {address} is missing. "
-"Import your certificate authority’s certificates with gpgsm."
-msgstr ""
 
 msgid "Could not save template: {e}"
 msgstr "テンプレートを保存できませんでした：{e}"

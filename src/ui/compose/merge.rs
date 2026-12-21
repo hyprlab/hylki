@@ -27,11 +27,11 @@ impl Compose {
             return;
         }
         let parent = widgets.to_row.root().and_downcast::<gtk::Window>();
-        if self.encrypt {
+        if self.encrypts() {
             alert(
                 parent.as_ref(),
                 &i18n("Cannot Merge an Encrypted Message"),
-                &i18n("Each message would need its recipient’s key. Turn off Encrypt to merge."),
+                &i18n("Each message would need its recipient’s key. Turn off encryption to merge."),
             );
             return;
         }

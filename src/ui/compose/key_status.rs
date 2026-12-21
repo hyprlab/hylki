@@ -189,7 +189,10 @@ impl Compose {
     ) {
         self.key_generation += 1;
         self.show_key_badges(widgets);
-        if !crate::mail::pgp::available() && std::env::var_os("HYLKI_DEMO").is_none() {
+        if !crate::mail::pgp::available()
+            && !self.smime.encrypt
+            && std::env::var_os("HYLKI_DEMO").is_none()
+        {
             return;
         }
         let generation = self.key_generation;
@@ -224,6 +227,10 @@ impl Compose {
         }
         let addrs = Self::recipient_addresses(widgets);
         if addrs.is_empty() {
+            return;
+        }
+        if self.smime.encrypt {
+            self.look_up_certificates(generation, addrs, sender);
             return;
         }
         let idx = widgets.from_row.selected() as usize;
@@ -262,7 +269,7 @@ impl Compose {
             self.key_statuses.insert(s.addr.clone(), s);
         }
         self.show_key_badges(widgets);
-        if generation != self.key_generation || self.encrypt_touched {
+        if generation != self.key_generation || self.encrypt_touched || self.smime.encrypt {
             return;
         }
         if self.encrypt && self.auto_encrypt.is_none() {
@@ -300,6 +307,10 @@ impl Compose {
 
     /// Put each recipient's badge on their pill, from what is known.
     pub(super) fn show_key_badges(&self, widgets: &ComposeWidgets) {
+        if self.smime.encrypt {
+            self.show_certificate_badges(widgets);
+            return;
+        }
         let badge = |addr: &str| -> Option<KeyBadge> {
             if !self.key_badges {
                 return None;
