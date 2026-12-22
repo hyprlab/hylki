@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-16 17:11+0100\n"
+"PO-Revision-Date: 2026-12-22 10:33+0100\n"
 "Last-Translator: cartes <cartes341@free.fr>\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -1272,14 +1272,11 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copie d’un message vers « Sur cet ordinateur »…"
 msgstr[1] "Copie de {n} messages vers « Sur cet ordinateur »…"
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
-msgstr ""
-"Le message est signé ou chiffré, et supprimer un fichier le rendrait invalide"
+msgstr "Ce message est chiffré. Modifiez-le pour le lire."
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "Impossible d’enregistrer le message : {e}"
+msgstr "Impossible de déchiffrer le message : {e}"
 
 msgid "Sending message…"
 msgstr "Envoi du message…"
@@ -1291,14 +1288,13 @@ msgid "Open or fold a conversation in the list"
 msgstr "Ouvrir ou replier une conversation dans la liste"
 
 msgid "Back to the message read before, or forward again"
-msgstr ""
+msgstr "Revenir au message lu avant, ou avancer à nouveau"
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "Affiché dans l’en-tête du message et dans l’éditeur."
+msgstr "Passer au message lu avant, et revenir"
 
 msgid "Recently Read"
-msgstr ""
+msgstr "Lus récemment"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
@@ -1369,9 +1365,8 @@ msgstr "Activer ou désactiver le mode Focus"
 msgid "Turn fullscreen on or off"
 msgstr "Activer ou désactiver le plein écran"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "Activer ou désactiver le mode Focus"
+msgstr "Activer ou désactiver le regroupement des conversations"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Volet de lecture à droite de la liste, en dessous ou désactivé"
@@ -1468,13 +1463,11 @@ msgstr "Marquer comme lu ou non lu"
 msgid "Move to Folder"
 msgstr "Déplacer vers un dossier"
 
-#, fuzzy
 msgid "Go Back"
-msgstr "Retour"
+msgstr "Revenir en arrière"
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "Transférer"
+msgstr "Avancer"
 
 msgid "Redo"
 msgstr "Rétablir"
@@ -1498,11 +1491,10 @@ msgid "Hide Reading Pane"
 msgstr "Masquer le volet de lecture"
 
 msgid "Turn Conversation Grouping Off"
-msgstr ""
+msgstr "Désactiver le regroupement des conversations"
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "Ajouter une étoile à la conversation"
+msgstr "Activer le regroupement des conversations"
 
 msgid "Mail Accounts"
 msgstr "Comptes e-mail"
@@ -2164,6 +2156,8 @@ msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
+"Les messages en cache ne sont pas affichés : ils n’ont pas pu être associés "
+"aux comptes"
 
 msgid "Main Menu"
 msgstr "Menu principal"
@@ -2591,95 +2585,91 @@ msgstr ""
 "L’organisation de l’expéditeur a étiqueté ce message « {label} ». Les règles "
 "de l’étiquette ne sont pas appliquées ici."
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "Le serveur a mis trop de temps à répondre."
+msgstr "Le serveur n’a pas répondu."
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "La réponse du serveur n’a pas pu être lue."
+msgstr "La réponse du serveur n’est pas du LDAP."
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "Déchiffré à l’aide de votre clé."
+msgstr "Déchiffré avec votre certificat."
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
-msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
+msgstr "gpgsm n’est pas installé ; ce message ne peut donc pas être lu."
 
-#, fuzzy
 msgid "Encrypted to a certificate you do not have."
-msgstr "Chiffré ; signé avec une clé dont vous ne disposez pas ({id})"
+msgstr "Chiffré pour un certificat que vous n’avez pas."
 
-#, fuzzy
 msgid "The encrypted message is damaged."
-msgstr "Message chiffré"
+msgstr "Le message chiffré est endommagé."
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
+msgstr ""
+"gpg-agent n’est pas en cours d’exécution ; le message ne peut donc pas être "
+"déchiffré."
 
-#, fuzzy
 msgid "gpgsm could not check the signature."
-msgstr "gpg n’a pas pu supprimer la clé."
+msgstr "gpgsm n’a pas pu vérifier la signature."
 
-#, fuzzy
 msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
+msgstr ""
+"gpgsm n’est pas installé ; la signature ne peut donc pas être vérifiée."
 
-#, fuzzy
 msgid "Issued by {name}."
-msgstr "Lancé par {name}"
+msgstr "Émis par {name}."
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"La clé de signature n’est pas associée à {addr}, l’adresse de l’expéditeur "
-"de ce message ; la signature ne permet donc pas de savoir qui l’a envoyé."
+"Le certificat n’est pas associé à {addr}, l’adresse de l’expéditeur de ce "
+"message ; la signature ne permet donc pas de savoir qui l’a envoyé."
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
 "{signed}, before that."
 msgstr ""
+"Le certificat a expiré le {expired}. La signature indique la date du "
+"{signed}, antérieure à cette expiration."
 
-#, fuzzy
 msgid "The certificate expired on {expired}."
-msgstr "Le certificat S/MIME de {address} a expiré."
+msgstr "Le certificat a expiré le {expired}."
 
 msgid ""
 "The authority that issued the certificate is not trusted on this computer."
 msgstr ""
+"L’autorité qui a émis le certificat n’est pas approuvée sur cet ordinateur."
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
+"Il manque un certificat entre celui de l’expéditeur et une autorité "
+"approuvée."
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "Dossiers sur cet ordinateur"
+msgstr "non approuvé sur cet ordinateur"
 
 msgid "its issuer’s certificate is missing"
-msgstr ""
+msgstr "le certificat de son émetteur est manquant"
 
-#, fuzzy
 msgid "revoked"
-msgstr "Révoquée"
+msgstr "révoqué"
 
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
 msgstr ""
+"Vous n’avez pas de certificat S/MIME personnel pour {address} ; vous ne "
+"pourriez donc pas lire le message dans Envoyés."
 
-#, fuzzy
 msgid ""
 "There is no S/MIME certificate for {address}. It comes with any signed "
 "message from them."
-msgstr "Le certificat S/MIME de {address} a été révoqué."
+msgstr ""
+"Il n’y a pas de certificat S/MIME pour {address}. Il est fourni avec tout "
+"message signé de cette personne."
 
-#, fuzzy
 msgid "The S/MIME certificate for {address} is only for signing."
-msgstr "Le certificat S/MIME de {address} a été révoqué."
+msgstr "Le certificat S/MIME de {address} sert uniquement à signer."
 
 msgid "The S/MIME certificate for {address} has expired."
 msgstr "Le certificat S/MIME de {address} a expiré."
@@ -2687,36 +2677,34 @@ msgstr "Le certificat S/MIME de {address} a expiré."
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "Le certificat S/MIME de {address} a été révoqué."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} was issued by {issuer}, which is not "
 "trusted on this computer."
-msgstr "Le certificat S/MIME de {address} a été révoqué."
+msgstr ""
+"Le certificat S/MIME de {address} a été émis par {issuer}, qui n’est pas "
+"approuvé sur cet ordinateur."
 
 msgid ""
 "The certificate that issued the S/MIME certificate for {address} is missing. "
 "Import your certificate authority’s certificates with gpgsm."
 msgstr ""
+"Le certificat qui a émis le certificat S/MIME de {address} est manquant. "
+"Importez les certificats de votre autorité de certification avec gpgsm."
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr "Le certificat S/MIME de {address} a expiré."
+msgstr "Certificat S/MIME de {issuer}, valable jusqu’au {date}."
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}."
-msgstr "Le certificat S/MIME de {address} a expiré."
+msgstr "Certificat S/MIME de {issuer}."
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "Le certificat du serveur n’a pas pu être vérifié : {error}"
+msgstr "L’annuaire de certificats n’a pas pu être interrogé : {error}"
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "gpg n’a pas chiffré le message."
+msgstr "gpgsm n’a pas chiffré le message : {error}"
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "Le certificat du serveur n’a pas pu être vérifié."
+msgstr "Il n’a pas été possible de vérifier si le certificat a été révoqué."
 
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm n’a pas signé le message."
@@ -2857,17 +2845,15 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Lu par {count} sur {total}"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "Chiffré avec OpenPGP ; impossible à déchiffrer"
+msgstr "Chiffré avec S/MIME ; impossible à déchiffrer"
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
 msgstr ""
-"Chiffré et signé par {signer}, dont la clé n’est pas associée à l’adresse de "
-"l’expéditeur {addr}"
+"Chiffré et signé par {signer}, dont le certificat n’est pas associé à "
+"l’adresse de l’expéditeur {addr}"
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "Chiffré et signé par {signer}"
@@ -2879,56 +2865,45 @@ msgstr ""
 "Chiffré, mais la signature ne correspond pas : le message a peut-être été "
 "modifié"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "Chiffré et signé par {signer} à l’aide d’une clé expirée"
+msgstr "Chiffré et signé par {signer} avec un certificat expiré"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "Chiffré et signé par {signer} à l’aide d’une clé révoquée"
+msgstr "Chiffré et signé par {signer} avec un certificat révoqué"
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "Signer avec S/MIME"
+msgstr "Chiffré avec S/MIME"
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
-"Signé par {signer}, dont la clé n’est pas associée à l’adresse de "
+"Signé par {signer}, dont le certificat n’est pas associé à l’adresse de "
 "l’expéditeur {addr}"
 
 msgid "Signed by {signer}"
 msgstr "Signé par {signer}"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
 msgstr ""
-"La signature OpenPGP ne correspond pas ; le message a peut-être été modifié"
+"La signature S/MIME ne correspond pas ; le message a peut-être été modifié"
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "Signé par {signer} avec une clé expirée"
+msgstr "Signé par {signer} avec un certificat expiré"
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "Signé par {signer} avec une clé révoquée"
+msgstr "Signé par {signer} avec un certificat révoqué"
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "Signé avec OpenPGP ; la signature n’a pas pu être vérifiée"
+msgstr "Signé avec S/MIME ; la signature n’a pas pu être vérifiée"
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "Signé, clé non fiable"
+msgstr "Signé, certificat non fiable"
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "Signé, clé expirée"
+msgstr "Signé, certificat expiré"
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "Signé, clé révoquée"
+msgstr "Signé, certificat révoqué"
 
 msgid "Verified sender"
 msgstr "Expéditeur vérifié"
@@ -4047,15 +4022,13 @@ msgstr "Chargement de la suite…"
 msgid "{shown} of {total}"
 msgstr "{shown} sur {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} personne"
-msgstr[1] "{n} personnes"
+msgstr[0] "{n} version"
+msgstr[1] "{n} versions"
 
-#, fuzzy
 msgid "Version {n}"
-msgstr "Version"
+msgstr "Version {n}"
 
 msgid "Previous"
 msgstr "Précédent"
@@ -4075,9 +4048,8 @@ msgstr "Type"
 msgid "Folders to pull from"
 msgstr "Dossiers à inclure"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "Grouper les messages par conversation"
+msgstr "Grouper les versions d’un même fichier"
 
 msgid "File"
 msgstr "Fichier"
@@ -4494,9 +4466,8 @@ msgstr[1] "Chargement des agendas : {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Impossible d’enregistrer la modification dans {calendar} : {e}"
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "Impossible de l’ajouter à l’agenda : {e}"
+msgstr "Impossible de supprimer « {title} » : {calendar} l’a conservé"
 
 msgid "{n} minutes after"
 msgstr "{n} minutes après"
@@ -5100,23 +5071,24 @@ msgid ""
 "{account} is set up in {place} and in {other}. Settings → Accounts can "
 "change this later."
 msgstr ""
+"{account} est configuré dans {place} et dans {other}. Paramètres → Comptes "
+"permet de le modifier plus tard."
 
 msgid ""
 "{account} is set up more than once. Settings → Accounts can change this "
 "later."
 msgstr ""
+"{account} est configuré plusieurs fois. Paramètres → Comptes permet de le "
+"modifier plus tard."
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "Fichiers d’agenda"
+msgstr "Agendas affichés en double"
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "Afficher ou masquer"
+msgstr "Afficher en double"
 
-#, fuzzy
 msgid "Show Once"
-msgstr "Affiché"
+msgstr "Afficher une seule fois"
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Bienvenue dans Hylki, anciennement {old}"
@@ -5678,7 +5650,6 @@ msgstr "Clé OpenPGP provenant du serveur de clés keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Le publipostage est impossible avec un message chiffré"
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
@@ -5831,45 +5802,38 @@ msgstr "Insérer après le texte"
 msgid "Sign with S/MIME"
 msgstr "Signer avec S/MIME"
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "Signer avec S/MIME"
+msgstr "Chiffrer avec S/MIME"
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "Chiffré avec OpenPGP ; impossible à déchiffrer"
+msgstr "Chiffré et signé avec S/MIME. L’objet n’est pas chiffré."
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "Chiffré avec OpenPGP ; impossible à déchiffrer"
+msgstr "Chiffré avec S/MIME. L’objet n’est pas chiffré."
 
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
+"Le message d’origine était chiffré. Celui-ci sera envoyé sans chiffrement."
 
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Le courrier envoyé avec OpenPGP n’est pas signé avec S/MIME."
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "Chiffré avec OpenPGP"
+msgstr "Ce message est chiffré avec OpenPGP."
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "Masquer l’objet des e-mails chiffrés"
+msgstr "L’objet n’est pas chiffré."
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "Signer avec S/MIME"
+msgstr "Impossible de chiffrer avec S/MIME"
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "Destinataires"
-msgstr[1] "Destinataires"
+msgstr[0] "Retirer le destinataire"
+msgstr[1] "Retirer les destinataires"
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "Stocker sans chiffrement"
+msgstr "Envoyer sans chiffrement"
 
 msgid "Send Without a Subject?"
 msgstr "Envoyer sans objet ?"
@@ -6336,9 +6300,8 @@ msgstr "Ajouter aux contacts"
 msgid "Directory"
 msgstr "Annuaire"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "certifie"
+msgstr "Certificats S/MIME"
 
 msgid "Members"
 msgstr "Membres"
@@ -6716,9 +6679,8 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Rédiger un message avec un lien de téléchargement"
 msgstr[1] "Rédiger un message avec des liens de téléchargement"
 
-#, fuzzy
 msgid "One Color"
-msgstr "Couleur"
+msgstr "Une seule couleur"
 
 msgid "One message"
 msgid_plural "{n} messages"
@@ -6749,21 +6711,17 @@ msgstr "Résultat suivant"
 msgid "Close find"
 msgstr "Fermer la recherche"
 
-#, fuzzy
 msgid "Icon"
-msgstr "Barre d’icônes"
+msgstr "Icône"
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "Inclure les autres dossiers"
+msgstr "À la place de l’icône du dossier."
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "Émoji"
+msgstr "Émoji…"
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "Symbolique"
+msgstr "Symbole…"
 
 msgid "Search folders"
 msgstr "Rechercher des dossiers"
@@ -6819,13 +6777,11 @@ msgstr "Déplier tous les messages de la conversation"
 msgid "Collapse every message of the conversation"
 msgstr "Replier tous les messages de la conversation"
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "Ouvrir ou replier une conversation dans la liste"
+msgstr "Ouvrir toutes les conversations de la liste"
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "Ouvrir ou replier une conversation dans la liste"
+msgstr "Replier toutes les conversations de la liste"
 
 msgid "Reply to all"
 msgstr "Répondre à tous"
@@ -7160,13 +7116,11 @@ msgstr "Transféré"
 msgid "Snoozed until {when}"
 msgstr "En veille jusqu’à {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "Dossiers"
+msgstr "Replier les réponses"
 
-#, fuzzy
 msgid "Show replies"
-msgstr "Afficher les destinataires"
+msgstr "Afficher les réponses"
 
 msgid "In {folder}"
 msgstr "Dans {folder}"
@@ -7487,6 +7441,8 @@ msgid ""
 "Remote content is not loaded: nothing shows that the message was not altered "
 "on its way."
 msgstr ""
+"Le contenu distant n’est pas chargé : rien ne montre que le message n’a pas "
+"été modifié en chemin."
 
 msgid "Fetch Sender’s Key"
 msgstr "Récupérer la clé de l’expéditeur"
@@ -7572,12 +7528,11 @@ msgstr "Se désabonner…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Ouvre la page de désabonnement de la liste dans votre navigateur"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "Ouvrir un fichier de message"
+msgstr "Ouvrir des messages"
 
 msgid "Close Others"
-msgstr ""
+msgstr "Fermer les autres"
 
 msgid "Clear All"
 msgstr "Tout effacer"
@@ -7667,10 +7622,10 @@ msgstr "émis par {issuer}"
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} détecté."
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
-"gpgsm est introuvable. Installez-le pour signer le courrier avec S/MIME."
+"gpgsm est introuvable. Installez-le pour signer et chiffrer le courrier avec "
+"S/MIME."
 
 msgid "No certificate of your own"
 msgstr "Aucun certificat personnel"
@@ -7678,14 +7633,13 @@ msgstr "Aucun certificat personnel"
 msgid "Import one with gpgsm --import."
 msgstr "Importez-en un avec gpgsm --import."
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "Les clés des autres"
+msgstr "Certificats des autres"
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} certificat, issu de messages signés ou d’un annuaire"
+msgstr[1] "{n} certificats, issus de messages signés ou d’un annuaire"
 
 msgid "2 years"
 msgstr "2 ans"
@@ -8233,9 +8187,8 @@ msgstr "Haut de la liste"
 msgid "Bottom of the list"
 msgstr "Bas de la liste"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "Masquer le texte cité"
+msgstr "Sous le texte"
 
 msgid "Theme"
 msgstr "Thème"
@@ -8541,12 +8494,11 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Déplier les conversations par défaut"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "Afficher sous forme de liste"
+msgstr "Afficher les réponses sous forme d’arborescence"
 
 msgid "In the one-line list, under the message each one answers."
-msgstr ""
+msgstr "Dans la liste sur une ligne, sous le message auquel chacune répond."
 
 msgid "Show your own replies in the message list"
 msgstr "Afficher vos propres réponses dans la liste des messages"
@@ -8815,16 +8767,14 @@ msgstr ""
 "Augmentez-la si les balayages s’arrêtent trop tôt. Les glissements à la "
 "souris ne sont pas affectés."
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "Palette d’actions dans la liste des messages"
+msgstr "Afficher les actions dans la liste des messages"
 
 msgid "Only on hover"
-msgstr ""
+msgstr "Uniquement au survol"
 
-#, fuzzy
 msgid "Position"
-msgstr "destination"
+msgstr "Position"
 
 msgid "Columns"
 msgstr "Colonnes"
@@ -9157,9 +9107,8 @@ msgstr "Échec de la vérification grammaticale : {error}"
 msgid "No suggestions"
 msgstr "Aucune suggestion"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "Supprimer l’action"
+msgstr "Supprimer le lien"
 
 msgid "Spelling Language"
 msgstr "Langue du correcteur orthographique"
@@ -9434,190 +9383,167 @@ msgstr "Modifier le dossier intelligent…"
 msgid "Delete Smart Folder…"
 msgstr "Supprimer le dossier intelligent…"
 
-#, fuzzy
 msgid "Downloads"
-msgstr "Télécharger"
+msgstr "Téléchargements"
 
 msgid "Music"
-msgstr ""
+msgstr "Musique"
 
 msgid "Videos"
-msgstr ""
+msgstr "Vidéos"
 
-#, fuzzy
 msgid "Projects"
-msgstr "Projet"
+msgstr "Projets"
 
-#, fuzzy
 msgid "Envelope"
-msgstr "Enveloppe, blanche"
+msgstr "Enveloppe"
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "Coller comme texte brut"
+msgstr "Avion en papier"
 
 msgid "Paperclip"
-msgstr ""
+msgstr "Trombone"
 
-#, fuzzy
 msgid "Important"
-msgstr "Importance"
+msgstr "Important"
 
 msgid "Bookmark"
-msgstr ""
+msgstr "Marque-page"
 
-#, fuzzy
 msgid "Conversation"
-msgstr "Conversations"
+msgstr "Conversation"
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "Personnel"
+msgstr "Personne"
 
 msgid "People"
-msgstr ""
+msgstr "Personnes"
 
 msgid "Heart"
-msgstr ""
+msgstr "Cœur"
 
 msgid "Smile"
-msgstr ""
+msgstr "Sourire"
 
 msgid "Network"
-msgstr ""
+msgstr "Réseau"
 
 msgid "Globe"
-msgstr ""
+msgstr "Globe"
 
 msgid "Airplane"
-msgstr ""
+msgstr "Avion"
 
 msgid "Travel"
-msgstr ""
+msgstr "Voyage"
 
 msgid "Food"
-msgstr ""
+msgstr "Nourriture"
 
-#, fuzzy
 msgid "Nature"
-msgstr "Signature"
+msgstr "Nature"
 
 msgid "Activities"
-msgstr ""
+msgstr "Activités"
 
 msgid "Games"
-msgstr ""
+msgstr "Jeux"
 
 msgid "Bell"
-msgstr ""
+msgstr "Cloche"
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
-msgstr "Documents"
+msgstr "Document"
 
 msgid "Spreadsheet"
-msgstr ""
+msgstr "Tableur"
 
-#, fuzzy
 msgid "Presentation"
-msgstr "destination"
+msgstr "Présentation"
 
 msgid "Pencil"
-msgstr ""
+msgstr "Crayon"
 
 msgid "Book"
-msgstr ""
+msgstr "Livre"
 
-#, fuzzy
 msgid "Certificate"
-msgstr "certifie"
+msgstr "Certificat"
 
 msgid "Package"
-msgstr ""
+msgstr "Colis"
 
-#, fuzzy
 msgid "Printer"
-msgstr "Imprimer"
+msgstr "Imprimante"
 
-#, fuzzy
 msgid "Code"
-msgstr "Copier le code"
+msgstr "Code"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Engineering"
-msgstr ""
+msgstr "Ingénierie"
 
 msgid "Science"
-msgstr ""
+msgstr "Science"
 
 msgid "Puzzle"
-msgstr ""
+msgstr "Puzzle"
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "Clair"
+msgstr "Ampoule"
 
-#, fuzzy
 msgid "Computer"
-msgstr "Rédaction"
+msgstr "Ordinateur"
 
 msgid "Camera"
-msgstr ""
+msgstr "Appareil photo"
 
 msgid "Picture"
 msgstr "Photo"
 
-#, fuzzy
 msgid "Music note"
-msgstr "n’est pas"
+msgstr "Note de musique"
 
 msgid "Cloud"
-msgstr ""
+msgstr "Nuage"
 
-#, fuzzy
 msgid "Sun"
-msgstr "Son"
+msgstr "Soleil"
 
 msgid "Moon"
-msgstr ""
+msgstr "Lune"
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "Champs"
+msgstr "Bouclier"
 
 msgid "Lock"
-msgstr ""
+msgstr "Cadenas"
 
 msgid "Key"
 msgstr "Clé"
 
-#, fuzzy
 msgid "Verified"
-msgstr "certifie"
+msgstr "Vérifié"
 
-#, fuzzy
 msgid "Check mark"
-msgstr "Correcteur"
+msgstr "Coche"
 
-#, fuzzy
 msgid "Information"
-msgstr "Invitation"
+msgstr "Information"
 
 msgid "Warning"
-msgstr ""
+msgstr "Avertissement"
 
-#, fuzzy
 msgid "Question"
-msgstr "Aucune suggestion"
+msgstr "Question"
 
-#, fuzzy
 msgid "Symbols"
-msgstr "Symbolique"
+msgstr "Symboles"
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -9851,9 +9777,9 @@ msgstr ""
 "Impossible de lire le mot de passe de {email} depuis le trousseau ({e}). Une "
 "nouvelle tentative aura lieu à la prochaine connexion."
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "Impossible d’envoyer « {subject} » : {e}"
+msgstr ""
+"Impossible d’envoyer « {subject} » : {e}. Il se trouve dans la Boîte d’envoi."
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "Impossible d’envoyer « {subject} » : {e}"
@@ -9862,10 +9788,11 @@ msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."
 msgstr ""
+"Un message chiffré avec des destinataires en Cci est envoyé depuis la Boîte "
+"d’envoi, qui n’a pas pu être ouverte."
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "Le brouillon n’est pas un message OpenPGP."
+msgstr "Le brouillon n’est pas un message chiffré."
 
 msgid "The draft could not be decrypted."
 msgstr "Le brouillon n’a pas pu être déchiffré."
@@ -9883,14 +9810,14 @@ msgstr ""
 "Aucun certificat S/MIME pour {address}. Importez-en un avec gpgsm, ou "
 "désactivez Signer avec S/MIME dans le menu Envoyer."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} has no private key. Import the "
 "certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
 "off Sign with S/MIME in the Send menu."
 msgstr ""
-"Aucun certificat S/MIME pour {address}. Importez-en un avec gpgsm, ou "
-"désactivez Signer avec S/MIME dans le menu Envoyer."
+"Le certificat S/MIME de {address} n’a pas de clé privée. Importez le "
+"certificat avec sa clé (un fichier .p12 ou .pfx) avec gpgsm, ou désactivez "
+"Signer avec S/MIME dans le menu Envoyer."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -10361,22 +10288,22 @@ msgstr "Les certificats figurent sous Chiffrement dans la barre latérale."
 msgid "The Send menu turns it off for one message."
 msgstr "Le menu Envoyer permet de le désactiver pour un message."
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "Chiffré et signé"
+msgstr "Chiffrer si possible"
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "Chiffrer quand chaque destinataire a une clé"
+msgstr "Lorsque chaque destinataire a un certificat."
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
+"Les certificats arrivent avec les messages signés. L’annuaire LDAP d’une "
+"organisation peut en contenir d’autres, par exemple à {address}. Il est "
+"informé des adresses auxquelles vous écrivez."
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "certifie"
+msgstr "Annuaire de certificats"
 
 msgid "GNOME Online Account"
 msgstr "Compte en ligne de GNOME"
@@ -10686,17 +10613,14 @@ msgstr ""
 "Rechercher dans toutes les boîtes aux lettres les tags définis par d’autres "
 "clients"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP v{version}"
+msgstr "Version plus ancienne"
 
-#, fuzzy
 msgid "Newer version"
-msgstr "Supprimer la conversation"
+msgstr "Version plus récente"
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} sur {total}"
+msgstr "Version {n} sur {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
@@ -10726,9 +10650,8 @@ msgstr "Conservé sur cet ordinateur"
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "Une fois désactivé, un agenda disparaît aussi de la liste des agendas."
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "Dans {places}"
+msgstr "Affiché depuis {place}"
 
 msgid "Add Account"
 msgstr "Ajouter un compte"
@@ -11006,9 +10929,8 @@ msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "Les conversations marquent chaque message au moment où il apparaît à l’écran."
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "Marquer comme lu ou non lu"
+msgstr "Marquer comme lu lors du déplacement vers la Corbeille"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 revient à la valeur par défaut."
@@ -11022,12 +10944,13 @@ msgstr "Messages isolés sous forme de cartes"
 msgid "Off fills the pane edge to edge."
 msgstr "Désactivé, le contenu remplit le volet de bord à bord."
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "Ouvre les messages en mode Lecture."
+msgstr "Ouvrir les messages dans une seule fenêtre"
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
+"Une barre latérale permet de passer de l’un à l’autre. Désactivé, chacun "
+"s’ouvre dans sa propre fenêtre."
 
 msgid "Find bar position"
 msgstr "Position de la barre de recherche"
