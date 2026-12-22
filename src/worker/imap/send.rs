@@ -511,7 +511,9 @@ mod tests {
             .unwrap();
         rt.block_on(async {
             let cache = Cache::in_memory().unwrap();
-            let id = send_journal::write_to(&cache, 1, &account, &msg, None).expect("written");
+            let id = send_journal::write_to(&cache, 1, &account, &msg, None)
+                .expect("built")
+                .expect("written");
             let mut session = Some(connect(&account).await.expect("connect"));
             let mut use_envelope = true;
             // In hand: the flush leaves it to the worker that has it.

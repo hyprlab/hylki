@@ -1,5 +1,5 @@
-//! Talking to gpg-agent itself, and stopping one that gpg started inside
-//! the Flatpak (#847).
+//! Talking to gpg-agent itself, and stopping the daemons that gpg started
+//! inside the Flatpak (#847).
 
 use std::io::Write;
 use std::os::fd::AsRawFd;
@@ -43,35 +43,44 @@ pub(in crate::mail) fn takes_passphrase(home: &Option<PathBuf>) -> bool {
         .map_or(true, |lines| !lines.iter().any(|l| l.starts_with("ERR ")))
 }
 
-/// Stop the agent for the user's GnuPG if it runs in this sandbox, as one
-/// does when the computer has none. It listens on the socket every gpg of
-/// the user's looks for: left behind, it goes on answering there with a
-/// pinentry that no longer reaches a desktop, and gpg in a terminal fails
-/// too. One of the computer's own is left alone, with the passphrases it
-/// remembers.
+/// GnuPG's daemons and their sockets, which are all in one directory.
+const DAEMONS: [(&str, &str); 3] = [
+    ("dirmngr", "S.dirmngr"),
+    ("keyboxd", "S.keyboxd"),
+    ("gpg-agent", "S.gpg-agent"),
+];
+
+/// Stop the daemons for the user's GnuPG that run in this sandbox, as they
+/// do when the computer has none. They keep the sandbox running, and listen
+/// on the sockets every gpg of the user's looks for: left behind, the agent
+/// goes on answering there with a pinentry that no longer reaches a desktop,
+/// and gpg in a terminal fails too. The computer's own are left alone, with
+/// the passphrases the agent remembers.
 pub(crate) fn stop() {
     if !crate::desktop::platform::is_flatpak() {
         return;
     }
     let gpg = Gpg::system();
-    let Some(agent) = agent_socket(gpg.home.clone()).and_then(|s| UnixStream::connect(s).ok())
-    else {
+    let Some(sockets) = agent_socket(gpg.home.clone()) else {
         return;
     };
-    if !in_this_sandbox(&agent) {
-        return;
+    for (daemon, socket) in DAEMONS {
+        let own = UnixStream::connect(sockets.with_file_name(socket))
+            .is_ok_and(|daemon| in_this_sandbox(&daemon));
+        if !own {
+            continue;
+        }
+        tracing::info!("stopping the {daemon} started in the sandbox");
+        let mut c = Command::new("gpgconf");
+        if let Some(home) = &gpg.home {
+            c.env("GNUPGHOME", home);
+        }
+        let _ = c
+            .args(["--kill", daemon])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status();
     }
-    drop(agent);
-    tracing::info!("stopping the gpg-agent started in the sandbox");
-    let mut c = Command::new("gpgconf");
-    if let Some(home) = &gpg.home {
-        c.env("GNUPGHOME", home);
-    }
-    let _ = c
-        .args(["--kill", "gpg-agent"])
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .status();
 }
 
 /// Whether whoever listens at the other end runs in this sandbox. It has

@@ -353,6 +353,9 @@ impl AppModel {
         let merges = self.merges.clone();
         let quit = gtk::gio::SimpleAction::new("quit", None);
         quit.connect_activate(move |_, _| {
+            if crate::ui::passphrase::holds_a_message() {
+                return;
+            }
             // Same teardown as closing the last window: save the geometry,
             // then exit rather than unwinding through GTK and WebKit.
             save_window_geometry(&window);

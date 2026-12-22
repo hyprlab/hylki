@@ -17,6 +17,7 @@ use crate::ui::attachments_gallery::GalleryRequest;
 use crate::ui::message_list::{BulkAction, DateBound, QuickFilter, RowAction};
 use crate::ui::preferences::PrefOutput;
 use crate::ui::sidebar::CtxAction;
+use crate::worker::send_journal::Written;
 use crate::worker::OutgoingMessage;
 
 use super::attachments::AttachmentTarget;
@@ -1286,9 +1287,8 @@ pub(crate) enum AppMsg {
     /// A message's Undo Send delay is over, or Send now was asked for it in
     /// the Outbox: it goes to its worker (#434).
     DispatchSend(u64),
-    /// A message's copy is in the Outbox under this id, or could not be
-    /// written there (#678).
-    Journaled { ticket: u64, id: Option<u32> },
+    /// What became of writing a message's copy to the Outbox (#678).
+    Journaled { ticket: u64, written: Written },
     /// Undo on a message still waiting out its delay (#434).
     UndoSend(u64),
     /// The worker is done with a message on its way out (#434).

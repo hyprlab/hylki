@@ -4,9 +4,12 @@
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
-use super::passphrase::{Answer, Desk, Purpose, Request, TEST_DESK};
+use super::passphrase::{declined, Answer, Desk, Purpose, Request, TEST_DESK};
 use super::pgp::{self, Gpg};
 use super::smime::{self, Gpgsm};
 
@@ -17,6 +20,7 @@ struct User {
     types: Mutex<Vec<Option<(&'static str, bool)>>>,
     asked: Mutex<Vec<Request>>,
     kept: Mutex<Vec<(String, String)>>,
+    on_main_thread: AtomicBool,
 }
 
 impl User {
@@ -38,6 +42,10 @@ impl User {
 }
 
 impl Desk for User {
+    fn can_ask(&self) -> bool {
+        !self.on_main_thread.load(Ordering::Relaxed)
+    }
+
     fn ask(&self, request: &Request) -> Option<Answer> {
         self.asked.lock().unwrap().push(request.clone());
         let next = self.types.lock().unwrap().pop();
@@ -203,7 +211,7 @@ fn openpgp_asks_in_our_own_window() {
     // Signing asks for itself, a cancelled decryption or not.
     user.will_type(&[None, Some(("right one", true))]);
     let refused = pgp::sign_detached(&gpg, TEXT, &fpr).unwrap_err();
-    assert!(refused.contains("canceled"), "{refused}");
+    assert!(declined(&refused), "{refused}");
     pgp::sign_detached(&gpg, TEXT, &fpr).expect("signed");
     assert_eq!(user.asked()[1].purpose, Purpose::Sign);
 
@@ -219,6 +227,51 @@ fn openpgp_asks_in_our_own_window() {
     status_of(mail.as_bytes(), open);
     assert!(user.kept.lock().unwrap().is_empty());
     assert!(!user.asked()[0].wrong, "the user typed nothing wrong");
+
+    // Quitting signs on the main thread, which the window runs on: with the
+    // agent's help alone, and without waiting for whoever has it open.
+    home.forget();
+    let (opened, open_now) = channel();
+    let (quit, quitting) = channel();
+    let waits = std::thread::spawn({
+        let (home, fpr) = (home.0.clone(), fpr.clone());
+        move || {
+            struct Open(Mutex<(Sender<()>, Receiver<()>)>);
+            impl Desk for Open {
+                fn can_ask(&self) -> bool {
+                    true
+                }
+                fn ask(&self, _: &Request) -> Option<Answer> {
+                    let ends = self.0.lock().unwrap();
+                    ends.0.send(()).unwrap();
+                    ends.1.recv_timeout(Duration::from_secs(20)).expect("quit");
+                    None
+                }
+                fn remembered(&self, _: &str) -> Option<String> {
+                    None
+                }
+                fn remember(&self, _: &str, _: &str) {}
+                fn forget(&self, _: &str) {}
+            }
+            let desk = Arc::new(Open(Mutex::new((opened, quitting))));
+            TEST_DESK.with(|d| *d.borrow_mut() = Some(desk));
+            pgp::sign_detached(&Gpg::at(home), TEXT, &fpr).unwrap_err()
+        }
+    });
+    open_now.recv().expect("the window is open");
+    user.on_main_thread.store(true, Ordering::Relaxed);
+    let refused = pgp::sign_detached(&gpg, TEXT, &fpr).unwrap_err();
+    assert!(declined(&refused), "{refused}");
+    quit.send(()).expect("still open");
+    assert!(declined(&waits.join().unwrap()));
+    user.on_main_thread.store(false, Ordering::Relaxed);
+    user.will_type(&[Some(("right one", false))]);
+    pgp::sign_detached(&gpg, TEXT, &fpr).expect("signed");
+    user.on_main_thread.store(true, Ordering::Relaxed);
+    pgp::sign_detached(&gpg, TEXT, &fpr).expect("the agent has it");
+    assert_eq!(user.asked().len(), 1);
+    user.on_main_thread.store(false, Ordering::Relaxed);
+    home.forget();
 
     // An agent that takes no passphrase from us says so.
     home.configure("no-allow-loopback-pinentry");

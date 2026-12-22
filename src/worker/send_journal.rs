@@ -30,30 +30,50 @@ fn in_hand_set() -> MutexGuard<'static, Option<HashSet<u32>>> {
     IN_HAND.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Write `msg` to the Outbox, in hand, and return its Outbox id, which goes
-/// with it to its worker as its `outbox_origin`. The version it was edited
-/// from, if any, is dropped once this one is written. Blocking: it builds
-/// the message, which reads its attachments and may sign or encrypt it.
+/// What became of writing a message to the Outbox.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum Written {
+    /// It is there, under this id.
+    Kept(u32),
+    /// It could not be written, and is in memory alone.
+    NotKept,
+    /// The user cancelled the prompt for the key to sign it with, as this
+    /// says: it is not to go. Building it again, to send it, would only ask
+    /// again.
+    NotSigned(String),
+}
+
+/// Write `msg` to the Outbox, in hand. Its Outbox id goes with it to its
+/// worker as its `outbox_origin`. The version it was edited from, if any, is
+/// dropped once this one is written. Blocking: it builds the message, which
+/// reads its attachments and may sign or encrypt it.
 pub(crate) fn write(
     account_id: u32,
     account: &AccountConfig,
     msg: &OutgoingMessage,
     sent_path: Option<&str>,
-) -> Option<u32> {
-    let cache = Cache::open()
-        .map_err(|e| tracing::warn!("could not open the cache to journal a send: {e}"))
-        .ok()?;
-    write_to(&cache, account_id, account, msg, sent_path)
+) -> Written {
+    match Cache::open() {
+        Ok(cache) => match write_to(&cache, account_id, account, msg, sent_path) {
+            Ok(Some(id)) => Written::Kept(id),
+            Err(e) if crate::mail::passphrase::declined(&e) => Written::NotSigned(e),
+            Ok(None) | Err(_) => Written::NotKept,
+        },
+        Err(e) => {
+            tracing::warn!("could not open the cache to journal a send: {e}");
+            Written::NotKept
+        }
+    }
 }
 
-/// [`write`] into `cache`.
+/// [`write`] into `cache`: the id there, or why the message was not built.
 pub(super) fn write_to(
     cache: &Cache,
     account_id: u32,
     account: &AccountConfig,
     msg: &OutgoingMessage,
     sent_path: Option<&str>,
-) -> Option<u32> {
+) -> Result<Option<u32>, String> {
     let mut msg = msg.clone();
     restore_msgid_case(Some(cache), &mut msg);
     let built = build_for_outbox(account, &msg)?;
@@ -64,7 +84,9 @@ pub(super) fn write_to(
         // Held while the row is written, so a flush that reads the Outbox
         // meanwhile cannot see the row before it is in hand.
         let mut guard = in_hand_set();
-        let id = built.insert(cache, account_id, &msg, sent_path, &note, msg.send_at)?;
+        let Some(id) = built.insert(cache, account_id, &msg, sent_path, &note, msg.send_at) else {
+            return Ok(None);
+        };
         guard.get_or_insert_with(HashSet::new).insert(id);
         id
     };
@@ -72,7 +94,7 @@ pub(super) fn write_to(
         cache.delete_outbox(old);
     }
     crate::desktop::send_log::note_message(&account.email, &msg, "written to the Outbox");
-    Some(id)
+    Ok(Some(id))
 }
 
 /// Whether the Outbox row `id` is a message this session's worker has.
@@ -115,7 +137,9 @@ mod tests {
     fn journaled(cache: &Cache) -> (OutgoingMessage, u32) {
         let mut msg = sample_outgoing();
         msg.to = "ann@example.com".into();
-        let id = write_to(cache, 1, &sample_account(), &msg, Some("Sent")).expect("written");
+        let id = write_to(cache, 1, &sample_account(), &msg, Some("Sent"))
+            .expect("built")
+            .expect("written");
         msg.outbox_origin = Some(id);
         (msg, id)
     }
@@ -216,7 +240,9 @@ mod tests {
         let (mut msg, old) = journaled(&cache);
         release(old);
         msg.subject = "Edited".into();
-        let id = write_to(&cache, 1, &sample_account(), &msg, None).expect("written");
+        let id = write_to(&cache, 1, &sample_account(), &msg, None)
+            .expect("built")
+            .expect("written");
         let items = cache.outbox_items(1);
         assert_eq!(items.len(), 1);
         assert_eq!(items[0].id, id);

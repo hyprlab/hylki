@@ -2572,7 +2572,9 @@ signature** or **Signed, unknown key**.
   `gpg-connect-agent reloadagent /bye`.
 - *The passphrase prompt was cancelled*: cancelling the prompt answers for
   the whole conversation, so the other messages in it are not asked for
-  again. Open the conversation again to be asked once more.
+  again. Open the conversation again to be asked once more. Cancelled while
+  sending, the message is not sent and goes back to its composer, and a mail
+  merge stops. Hylki does not quit while a message waits for this passphrase.
 - *Could not be decrypted*: the message was encrypted to a key you do not
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;

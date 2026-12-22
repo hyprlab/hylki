@@ -16,12 +16,12 @@ use crate::mail::pgp::key_display;
 pub(crate) struct Prompt;
 
 impl Desk for Prompt {
+    fn can_ask(&self) -> bool {
+        !gtk::glib::MainContext::default().is_owner()
+    }
+
     fn ask(&self, request: &Request) -> Option<Answer> {
         let context = gtk::glib::MainContext::default();
-        if context.is_owner() {
-            tracing::error!("a passphrase is needed on the main thread, which cannot wait for it");
-            return None;
-        }
         let (tx, rx) = sync_channel(1);
         let request = request.clone();
         context.invoke(move || show(&request, tx));
@@ -42,6 +42,22 @@ impl Desk for Prompt {
     fn forget(&self, fingerprint: &str) {
         crate::config::delete_passphrase(fingerprint);
     }
+}
+
+thread_local! {
+    /// The window that asks for the key to sign a message with.
+    static SIGNING: RefCell<Option<gtk::glib::WeakRef<gtk::Window>>> = const { RefCell::new(None) };
+}
+
+/// Whether a message waits for its key's passphrase, whose window comes to
+/// the front. It is not in the Outbox yet, so quitting now would lose it.
+pub(crate) fn holds_a_message() -> bool {
+    let open = SIGNING.with_borrow(|w| w.as_ref().and_then(|w| w.upgrade()));
+    let open = open.filter(|w| w.is_visible());
+    if let Some(window) = &open {
+        window.present();
+    }
+    open.is_some()
 }
 
 #[allow(deprecated)] // adw::MessageDialog: as every dialog here, see `dialog`
@@ -110,6 +126,10 @@ fn show(request: &Request, answer: SyncSender<Option<Answer>>) {
             }));
         }
     });
+    if request.purpose == Purpose::Sign {
+        let window = dialog.upcast_ref::<gtk::Window>().downgrade();
+        SIGNING.set(Some(window));
+    }
     dialog.present();
 }
 

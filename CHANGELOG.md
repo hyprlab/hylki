@@ -10,6 +10,10 @@
   cannot, for S/MIME and OpenPGP. The window can remember the passphrase in
   the keyring, and **Settings → Encryption** has **Forget Passphrase** beside
   such a key.
+- **Fix: a cancelled passphrase asked for again and again when sending**
+  (#847). Cancelling the prompt for the key to sign a message with brought it
+  back twice. The message now goes back to its composer at once, and a mail
+  merge stops.
 - **Fix: the wrong reason for encrypted mail that would not open** (#847,
   reported by c-s-1). A message encrypted to several people was called
   "Encrypted to a certificate you do not have" when your certificate had
@@ -18,8 +22,9 @@
 - **Fix: gpg in a terminal failing after Hylki was used** (#847, reported by
   c-s-1). A gpg-agent the Flatpak started for itself went on running after
   Hylki quit and answered the computer's gpg without a way to ask for
-  passphrases. It is stopped when Hylki quits, and so is the one Hylki
-  checks S/MIME signatures with, outside the Flatpak too.
+  passphrases. It is stopped when Hylki quits, with the other GnuPG services
+  that kept the Flatpak running, and so is the one Hylki checks S/MIME
+  signatures with, outside the Flatpak too.
 - **New: read encrypted and signed S/MIME mail** (#847, requested by
   c-s-1). A message encrypted to your certificate is decrypted when you
   open it, and gpg-agent asks for the passphrase then. The signature on a

@@ -138,6 +138,9 @@ pub(crate) struct Answer {
 /// Where passphrases come from: the app's window and the keyring, or a
 /// test's own.
 pub(crate) trait Desk: Send + Sync {
+    /// Whether `ask` can wait for the user here. The app's window runs on the
+    /// main thread, so that one can never wait for it.
+    fn can_ask(&self) -> bool;
     /// Ask the user and wait. `None` when they cancelled.
     fn ask(&self, request: &Request) -> Option<Answer>;
     fn remembered(&self, fingerprint: &str) -> Option<String>;
@@ -218,6 +221,14 @@ pub(super) fn unlock<R>(
         Outcome::Stuck | Outcome::NoPinentry => {}
         _ => return ended(first),
     }
+    // Quitting signs what is still to be written to the Outbox. Waiting for
+    // the window from there would never end, nor would waiting for a thread
+    // that has it open.
+    if !with_desk(|d| d.can_ask()).unwrap_or(true) {
+        let quiet = attempt(Mode::Quiet);
+        let locked = (outcome(&quiet) != Outcome::Done).then_some(Locked::NotGiven);
+        return Unlocked { run: quiet, locked };
+    }
     // One window at a time. Whoever waited for it finds the passphrase with
     // the agent, or the prompt cancelled.
     static ONE: Mutex<()> = Mutex::new(());
@@ -281,6 +292,12 @@ pub(super) fn unlock<R>(
             _ => return ended(run),
         }
     }
+}
+
+/// Whether a message was not signed because the user cancelled the prompt,
+/// from what `not_signed` said.
+pub(crate) fn declined(error: &str) -> bool {
+    error == Locked::NotGiven.not_signed()
 }
 
 /// Why nothing asked for the passphrase, for the reader and a failed send.
