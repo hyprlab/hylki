@@ -3941,7 +3941,8 @@ Hylki collects no telemetry and sends no analytics. Remote content in messages i
 blocked by default to defeat tracking pixels. The only request Hylki makes
 of its own server is the daily update check (see [Updates](#updates)), which
 sends nothing but the request itself and can be turned off. Passwords and OAuth refresh tokens
-live in the system keyring (secret-service), never in plain files.
+live in the system keyring (secret-service), with an encrypted copy in Hylki's
+own keychain, never in plain files.
 
 **Where things live.** Settings are TOML files in `~/.config/hylki/`
 (`accounts.toml`, `privacy.toml`, `filters.toml`, `tags.toml` and friends), the
@@ -3953,6 +3954,21 @@ views' caches in `~/.cache/hylki/`, and account pictures in
 
 Passwords and tokens are never in those files: they go to the system keyring
 through the Secret Service. Decrypted OpenPGP messages are never cached at all.
+
+**Hylki's keychain.** Every password, token and key Hylki puts in the system
+keyring is also copied into an encrypted file,
+`~/.local/share/hylki/keyrings/hylki.keyring`. Its own key is the entry
+`keychain-key` in the system keyring, so the file, or a backup of it, is
+unreadable without that keyring. The calendar and contact passwords Evolution
+Data Server reads are not in it. The system keyring is still what Hylki goes
+by, and the file is brought in step whenever a secret is read or saved, so
+this version, an earlier one and the beta can be used on the same accounts.
+The copy is there for a later version to take the passwords out of the system
+keyring, where every app with access to it can read them; this version does
+not protect them any further yet. When the file's key is lost, for example
+because the login keyring was reset, Hylki puts the file aside as
+`hylki.keyring.unreadable-…` and starts a new one at the next password it
+reads or saves. The file can be deleted at any time.
 
 **Settings → Privacy → Encrypt stored mail** encrypts the mail cache. It is
 off by default. `cache.db` holds the message list, every message and

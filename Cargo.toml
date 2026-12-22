@@ -48,6 +48,11 @@ pangocairo = "0.20"
 # blocking calls are made from inside the worker's tokio runtime, where zbus's
 # tokio block_on would panic; async-io's blocks the thread like dbus did.
 keyring = { version = "3", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+# Hylki's own keychain file (config/keychain.rs), encrypted under a key kept in
+# the system keyring. "async-std", not "tokio": it is used from the keyring
+# thread, which has no tokio runtime. "openssl_crypto": the openssl crate
+# native-tls already brings in, instead of a second crypto stack.
+oo7 = { version = "0.7", default-features = false, features = ["async-std", "openssl_crypto"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 

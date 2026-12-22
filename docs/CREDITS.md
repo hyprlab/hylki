@@ -226,6 +226,8 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834), [#837](https://github.com/hyprlab/hylki/pull/837)):
   Ctrl+T for conversation grouping, with the open message kept in view, and
   a review of the Italian translation.
+- [**Guillaume Fourrier**](https://github.com/EkilDeew) ([#839](https://github.com/hyprlab/hylki/pull/839)):
+  a keychain of Hylki's own for its passwords and sign-in tokens.
 
 ## Reports, design and ideas
 

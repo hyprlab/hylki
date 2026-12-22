@@ -30,6 +30,14 @@
   Settings → Encryption lists them, and a contact's page shows theirs.
 - **Fix: an encrypted message in the Outbox opened empty.** Editing one now
   decrypts it first, with OpenPGP as well.
+- **Passwords are also kept in a keychain of Hylki's own** (#829, PR #839 by
+  Guillaume Fourrier). Each password, sign-in token and key Hylki has in the
+  system keyring is copied into an encrypted file, whose own key is in the
+  keyring. The keyring still holds them all and is what Hylki goes by, so
+  nothing changes in use, and an earlier version or the beta can be run on
+  the same accounts. It prepares for a later version that takes the
+  passwords out of the keyring, where every app with access to it can read
+  them.
 - **New: compose windows keep their size** (#828, requested by c-s-1). A
   compose window opens at the size the last one was given, maximized if
   that one was, instead of the same size every time.

@@ -1,7 +1,9 @@
-//! Every secret Hylki keeps, in the system keyring (Secret Service), and
-//! the one thread all keyring calls run on.
+//! Every secret Hylki keeps, in the system keyring (Secret Service) with a
+//! copy in Hylki's own keychain ([`super::keychain`]), and the one thread all
+//! keyring calls run on.
 
 use super::accounts::AccountConfig;
+use super::keychain;
 
 /// Service name used for keyring entries; password items are keyed by email.
 pub(super) const KEYRING_SERVICE: &str = "co.hyprlab.Hylki";
@@ -134,18 +136,45 @@ pub(super) fn on_keyring_thread<T: Send + 'static>(f: impl FnOnce() -> T + Send 
     }
 }
 
-fn keyring_entry(key: &str) -> keyring::Result<keyring::Entry> {
+pub(super) fn keyring_entry(key: &str) -> keyring::Result<keyring::Entry> {
     keyring::Entry::new(KEYRING_SERVICE, key)
 }
 
 fn set_secret(key: &str, secret: &str) -> keyring::Result<()> {
     let (key, secret) = (key.to_owned(), secret.to_owned());
-    on_keyring_thread(move || keyring_entry(&key)?.set_password(&secret))
+    on_keyring_thread(move || set_own(&key, &secret))
 }
 
 fn delete_secret(key: &str) -> keyring::Result<()> {
     let key = key.to_owned();
-    on_keyring_thread(move || keyring_entry(&key)?.delete_credential())
+    on_keyring_thread(move || {
+        let deleted = keyring_entry(&key)?.delete_credential();
+        if matches!(deleted, Ok(()) | Err(keyring::Error::NoEntry)) {
+            keychain::keep(&key, None);
+        }
+        deleted
+    })
+}
+
+/// Store a secret of Hylki's. On the keyring thread only, as [`read_own`].
+fn set_own(key: &str, secret: &str) -> keyring::Result<()> {
+    keyring_entry(key)?.set_password(secret)?;
+    keychain::keep(key, Some(secret));
+    Ok(())
+}
+
+/// Read a secret of Hylki's, `Ok(None)` when there is none. The system
+/// keyring's counts where the keychain has another: a Hylki from before the
+/// keychain wrote it since.
+fn read_own(key: &str) -> keyring::Result<Option<String>> {
+    match keyring_entry(key)?.get_password() {
+        Ok(secret) => {
+            keychain::keep(key, Some(&secret));
+            Ok(Some(secret))
+        }
+        Err(keyring::Error::NoEntry) => Ok(keychain::copy_of(key)),
+        Err(e) => Err(e),
+    }
 }
 
 /// Keyring key for an account's separate SMTP password.
@@ -193,13 +222,7 @@ fn on_keyring_thread_within<T: Send + 'static>(
 /// keyring is locked or did not answer within `limit`. Not looked for under
 /// Vireo's or Veem's service: neither encrypted its cache.
 pub(crate) fn read_cache_key(limit: std::time::Duration) -> Result<Option<String>, String> {
-    on_keyring_thread_within(limit, || {
-        match keyring_entry(CACHE_KEY).and_then(|e| e.get_password()) {
-            Ok(key) => Ok(Some(key)),
-            Err(keyring::Error::NoEntry) => Ok(None),
-            Err(e) => Err(e.to_string()),
-        }
-    })
+    on_keyring_thread_within(limit, || read_own(CACHE_KEY).map_err(|e| e.to_string()))
 }
 
 pub(crate) fn store_cache_key(key: &str, limit: std::time::Duration) -> Result<(), String> {
@@ -340,13 +363,10 @@ fn load_key(key: &str) -> Option<String> {
 /// account in with an empty one until Hylki restarted (#375).
 fn read_key(key: &str) -> Result<Option<String>, String> {
     let key = key.to_owned();
-    on_keyring_thread(
-        move || match keyring_entry(&key).and_then(|e| e.get_password()) {
-            Ok(password) => Ok(Some(password)),
-            Err(keyring::Error::NoEntry) => Ok(load_legacy_key(&key)),
-            Err(e) => Err(e.to_string()),
-        },
-    )
+    on_keyring_thread(move || match read_own(&key) {
+        Ok(None) => Ok(load_legacy_key(&key)),
+        read => read.map_err(|e| e.to_string()),
+    })
 }
 
 /// [`load_password`], with a keyring that could not be read as an error.
@@ -374,7 +394,7 @@ fn load_legacy_key(key: &str) -> Option<String> {
         if password.is_empty() {
             continue;
         }
-        match keyring_entry(key).and_then(|new| new.set_password(&password)) {
+        match set_own(key, &password) {
             Ok(()) => tracing::info!("keyring entry for {key} carried over from {}", pred.name),
             Err(e) => tracing::warn!("could not carry the keyring entry for {key} over: {e}"),
         }
