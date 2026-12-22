@@ -248,7 +248,8 @@
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2811 of 3186 strings translated; German (PR #851 by Samuel
   Edlmeier), 3122 of 3186; Portuguese and Brazilian Portuguese (PR #852 by
-  Paulo Fino), 3186 of 3226 each.
+  Paulo Fino), 3186 of 3226 each; French (PR #853 by frenchy82), 3186 of
+  3226.
 
 ## 2.2.0 — 2026-12-17
 
