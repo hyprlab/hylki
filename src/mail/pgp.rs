@@ -1,6 +1,7 @@
 //! OpenPGP (#133), first slice: decrypt and verify what arrives, through the
 //! user's own GnuPG — `gpg` on the path, the keyring in `~/.gnupg`, the agent
-//! (and its pinentry) for passphrases. Hylki never sees a secret key and never
+//! (and its pinentry) for passphrases, or a window of Hylki's where that has
+//! none that works. Hylki never sees a secret key and never
 //! writes anything decrypted to disk: the worker renders a decrypted message
 //! straight to the reader and leaves the cache alone.
 //!
@@ -18,6 +19,9 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
+use super::passphrase::{Locked, Mode, Purpose, SecretKey};
+
+mod agent;
 pub(crate) mod autocrypt;
 mod blocked;
 mod details;
@@ -33,6 +37,8 @@ mod status;
 mod tests;
 mod v6;
 
+pub(crate) use agent::stop as stop_own_agent;
+pub(in crate::mail) use agent::takes_passphrase;
 pub(crate) use blocked::{agent_blocked, import_blocked, AgentBlocked};
 pub(crate) use details::{key_details, KeyDetails, KeyPart, PartState};
 #[cfg(test)]
@@ -255,7 +261,48 @@ struct Run {
 /// signature in a temporary file (gpg takes the signature as a path and the
 /// data on stdin; the other way round is not offered).
 fn run(gpg: &Gpg, args: &[&str], input: &[u8], detached_sig: Option<&[u8]>) -> Run {
+    run_as(gpg, Mode::Agent, args, input, detached_sig)
+}
+
+/// Run gpg for something that needs a secret key of the user's, whose
+/// passphrase is asked for if it has one. `key` finds the key to name when
+/// Hylki does the asking. Returned with why the key stayed locked, if it did.
+fn run_with_key(
+    gpg: &Gpg,
+    purpose: Purpose,
+    args: &[&str],
+    input: &[u8],
+    key: impl Fn(&Run) -> Option<SecretKey>,
+) -> (Run, Option<Locked>) {
+    let unlocked = super::passphrase::unlock(
+        &gpg.home,
+        purpose,
+        |mode| run_as(gpg, mode, args, input, None),
+        |out| prompt::outcome(&out.status_lines),
+        key,
+    );
+    (unlocked.run, unlocked.locked)
+}
+
+/// [`run`], with the passphrase from where `mode` says.
+fn run_as(
+    gpg: &Gpg,
+    mode: Mode,
+    args: &[&str],
+    input: &[u8],
+    detached_sig: Option<&[u8]>,
+) -> Run {
     let mut cmd = gpg.command();
+    // Kept open until gpg has it.
+    let _passphrase = match mode.apply(&mut cmd) {
+        Ok(pipe) => pipe,
+        Err(e) => {
+            return Run {
+                detail: Some(format!("gpg: {e}")),
+                ..Default::default()
+            }
+        }
+    };
     cmd.args(args);
     let sig_path = detached_sig.map(|sig| {
         let path = std::env::temp_dir().join(format!(

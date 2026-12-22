@@ -14,6 +14,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
+use crate::mail::passphrase::Outcome;
+
 /// Counts the user's opens: a cancel holds only within the open it came in.
 static OPENS: AtomicU64 = AtomicU64::new(0);
 
@@ -26,11 +28,15 @@ static HELD: Mutex<Option<Holds>> = Mutex::new(None);
 /// for this long lets the prompt come back.
 const IDLE: Duration = Duration::from_secs(10);
 
-/// gpg's error code for a pinentry the user cancelled (`GPG_ERR_CANCELED`)
-/// and for one `--pinentry-mode error` refused to start
-/// (`GPG_ERR_NO_PIN_ENTRY`), whatever the source in the high bits.
-const CANCELED: u32 = 99;
+// GnuPG's error codes (`GPG_ERR_…`), whatever the source in the high bits.
+const BAD_PASSPHRASE: u32 = 11;
+const NO_SECKEY: u32 = 17;
+const TIMEOUT: u32 = 62;
+/// Also what `--pinentry-mode error` gives when it would have asked.
 const NO_PIN_ENTRY: u32 = 85;
+const BAD_PIN: u32 = 87;
+const CANCELED: u32 = 99;
+const FULLY_CANCELED: u32 = 198;
 
 /// The user opened something: a passphrase prompt may be asked for again.
 pub(crate) fn new_open() {
@@ -66,17 +72,46 @@ pub(in crate::mail) fn cancelled(home: &Option<PathBuf>) {
         .insert(home.clone(), (open, Instant::now()));
 }
 
-/// Whether gpg's status lines say the passphrase was not given: cancelled
-/// at the prompt, or, when `held` ran gpg with `--pinentry-mode error`, not
-/// asked for. Without a hold, no pinentry at all is another matter.
-pub(super) fn not_given(status: &[String], held: bool) -> bool {
-    status.iter().any(|l| {
-        let mut it = l.split_whitespace();
-        it.next() == Some("ERROR")
-            && it.next() == Some("pkdecrypt_failed")
-            && it
-                .next()
-                .and_then(|c| c.parse::<u32>().ok())
-                .is_some_and(|c| c & 0xffff == CANCELED || held && c & 0xffff == NO_PIN_ENTRY)
-    })
+/// How a gpg run that needed a secret key ended, from its status lines: the
+/// error codes on `ERROR pkdecrypt_failed` and `FAILURE sign`. gpg prints
+/// NO_SECKEY whatever kept it from using a key, so that says nothing.
+pub(super) fn outcome(status: &[String]) -> Outcome {
+    let mut outcome = Outcome::Failed;
+    for line in status {
+        let mut words = line.split_whitespace();
+        let found = match (words.next(), words.next(), words.next()) {
+            (Some("DECRYPTION_OKAY" | "SIG_CREATED"), ..) => Outcome::Done,
+            (Some("ERROR"), Some("set_pinentry_mode"), _) => Outcome::NotTaken,
+            (Some("ERROR"), Some("pkdecrypt_failed"), Some(code))
+            | (Some("FAILURE"), Some("sign" | "sign-encrypt"), Some(code)) => {
+                match code.parse::<u32>().map(|c| c & 0xffff) {
+                    Ok(CANCELED | FULLY_CANCELED | TIMEOUT) => Outcome::Cancelled,
+                    Ok(NO_PIN_ENTRY) => Outcome::NoPinentry,
+                    Ok(BAD_PASSPHRASE | BAD_PIN) => Outcome::WrongPassphrase,
+                    Ok(NO_SECKEY) => Outcome::Failed,
+                    _ => Outcome::Stuck,
+                }
+            }
+            _ => continue,
+        };
+        outcome = outcome.max(found);
+    }
+    outcome
+}
+
+/// The key a run could not decrypt with for want of a passphrase: gpg names
+/// it on the NO_SECKEY line before the error. `None` for a hidden recipient,
+/// whose key id is all zeros.
+pub(super) fn wanted(status: &[String]) -> Option<&str> {
+    let mut named = None;
+    for line in status {
+        if let Some(id) = line.strip_prefix("NO_SECKEY ") {
+            named = Some(id.trim());
+        } else if line.starts_with("ERROR pkdecrypt_failed ")
+            && outcome(std::slice::from_ref(line)) == Outcome::NoPinentry
+        {
+            return named.filter(|id| id.chars().any(|c| c != '0'));
+        }
+    }
+    None
 }

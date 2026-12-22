@@ -2351,6 +2351,17 @@ msgid "The file has no rows below its first."
 msgstr "Le fichier ne contient aucune ligne après la première."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+"La saisie de la phrase de passe a été annulée. Rouvrez le message pour le "
+"déchiffrer."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2420,6 +2431,11 @@ msgid ""
 msgstr ""
 "La saisie de la phrase de passe a été annulée. Rouvrez le message pour le "
 "déchiffrer."
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
@@ -2608,16 +2624,26 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
+
+#, fuzzy
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr "Le certificat S/MIME de {address} a expiré."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Le certificat S/MIME de {address} a été révoqué."
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Chiffré ; signé avec une clé dont vous ne disposez pas ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Message chiffré"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) n’est pas installé ; ce message ne peut donc pas être lu."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -7600,6 +7626,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barre d’état ({n})"
 
+#, fuzzy
+msgid "Wrong passphrase. Try again."
+msgstr "Mot de passe incorrect. Réessayez."
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Indiquez le mot de passe pour vous connecter."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Phrase de passe"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Horloge"
+
+msgid "Passphrase"
+msgstr "Phrase de passe"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Confirmer la phrase de passe"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr "émis par {issuer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "Collez l’empreinte que cette personne vous a communiquée"
 
@@ -7661,8 +7719,9 @@ msgstr "Clés"
 msgid "Key Details"
 msgstr "Détails de la clé"
 
-msgid "issued by {issuer}"
-msgstr "émis par {issuer}"
+#, fuzzy
+msgid "Forget Passphrase"
+msgstr "Phrase de passe"
 
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} détecté."
@@ -7711,9 +7770,6 @@ msgstr "Générer"
 
 msgid "Expires"
 msgstr "Date d’expiration"
-
-msgid "Passphrase"
-msgstr "Phrase de passe"
 
 msgid "Confirm passphrase"
 msgstr "Confirmer la phrase de passe"

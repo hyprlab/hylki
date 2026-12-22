@@ -2378,6 +2378,17 @@ msgid "The file has no rows below its first."
 msgstr "Soubor neobsahuje žádné řádky pod prvním řádkem."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+"Výzva k zadání heslové fráze byla zrušena. Pro dešifrování zprávu znovu "
+"otevřete."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2446,6 +2457,11 @@ msgid ""
 msgstr ""
 "Výzva k zadání heslové fráze byla zrušena. Pro dešifrování zprávu znovu "
 "otevřete."
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Zašifrováno pro klíč {id}, který není ve vaší klíčence."
@@ -2621,16 +2637,26 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+
+#, fuzzy
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Šifrováno; podepsáno klíčem, který nemáte ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Šifrovaná zpráva"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -7587,6 +7613,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Stavový řádek ({n})"
 
+#, fuzzy
+msgid "Wrong passphrase. Try again."
+msgstr "Chybné heslo. Zkuste to znovu."
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Pro přihlášení zadejte heslo."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Heslová fráze"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Hodiny"
+
+msgid "Passphrase"
+msgstr "Heslová fráze"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Potvrdit heslovou frázi"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr "vydavatel: {issuer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "Vložte otisk, který jste obdrželi"
 
@@ -7647,8 +7705,9 @@ msgstr "Klíče"
 msgid "Key Details"
 msgstr "Podrobnosti klíče"
 
-msgid "issued by {issuer}"
-msgstr "vydavatel: {issuer}"
+#, fuzzy
+msgid "Forget Passphrase"
+msgstr "Heslová fráze"
 
 msgid "gpgsm {version} found."
 msgstr "Nalezen nástroj gpgsm {version}."
@@ -7699,9 +7758,6 @@ msgstr "Vygenerovat"
 
 msgid "Expires"
 msgstr "Platnost"
-
-msgid "Passphrase"
-msgstr "Heslová fráze"
 
 msgid "Confirm passphrase"
 msgstr "Potvrdit heslovou frázi"

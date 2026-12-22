@@ -2403,6 +2403,15 @@ msgid "The file has no rows below its first."
 msgstr "Dosyada ilk satırın altında başka satır yok."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "İleti gönderilmeden önce Hylki kapandı"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2458,6 +2467,11 @@ msgstr "Anahtarınızla şifresi çözüldü."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
@@ -2644,16 +2658,25 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Sunucunun sertifikası doğrulanamadı: {error}"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Şifrelenmiş; sahip olmadığınız bir anahtarla imzalanmış ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Şifrelenmiş ileti"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -7799,6 +7822,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Durum çubuğu ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Oturum açmak için parolayı girin."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Parola"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Saat"
+
+msgid "Passphrase"
+msgstr "Parola"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Parolayı doğrula"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "{signer} tarafından imzalanmış"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7865,8 +7920,8 @@ msgid "Key Details"
 msgstr "Ayrıntılar"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "{signer} tarafından imzalanmış"
+msgid "Forget Passphrase"
+msgstr "Parola"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -7918,9 +7973,6 @@ msgstr "Oluştur"
 
 msgid "Expires"
 msgstr "Son Kullanma Tarihi"
-
-msgid "Passphrase"
-msgstr "Parola"
 
 msgid "Confirm passphrase"
 msgstr "Parolayı doğrula"

@@ -2172,6 +2172,14 @@ msgid "The file has no rows below its first."
 msgstr ""
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2222,6 +2230,10 @@ msgstr ""
 
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
 msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
@@ -2380,13 +2392,21 @@ msgstr ""
 msgid "gpgsm is not installed, so this message cannot be read."
 msgstr ""
 
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr ""
+
 msgid "Encrypted to a certificate you do not have."
 msgstr ""
 
 msgid "The encrypted message is damaged."
-msgstr ""
-
-msgid "gpg-agent is not running, so the message cannot be decrypted."
 msgstr ""
 
 msgid "gpgsm could not check the signature."
@@ -6948,6 +6968,33 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr ""
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Passphrase"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7008,7 +7055,7 @@ msgstr ""
 msgid "Key Details"
 msgstr ""
 
-msgid "issued by {issuer}"
+msgid "Forget Passphrase"
 msgstr ""
 
 msgid "gpgsm {version} found."
@@ -7052,9 +7099,6 @@ msgid "Generate"
 msgstr ""
 
 msgid "Expires"
-msgstr ""
-
-msgid "Passphrase"
 msgstr ""
 
 msgid "Confirm passphrase"

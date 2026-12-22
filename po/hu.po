@@ -2527,6 +2527,15 @@ msgid "The file has no rows below its first."
 msgstr "A mappa nincs a kiszolgálón"
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Cégikonok keresése az üzenetlistához"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2580,6 +2589,11 @@ msgstr "A saját kulcsával dekódolva."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "A(z) {id} kulccsal titkosítva, amely nincs a kulcstartóján."
@@ -2762,16 +2776,25 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Titkosítva; az aláíráshoz használt kulcs nincs meg ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Titkosított üzenet"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -8056,6 +8079,37 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Állapotsáv ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Jelmondat"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Óra"
+
+msgid "Passphrase"
+msgstr "Jelmondat"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Jelmondat megerősítése"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Aláírta: {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -8122,8 +8176,8 @@ msgid "Key Details"
 msgstr "Kiszolgáló adatai"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Aláírta: {signer}"
+msgid "Forget Passphrase"
+msgstr "Jelmondat"
 
 msgid "gpgsm {version} found."
 msgstr ""
@@ -8176,9 +8230,6 @@ msgstr "Létrehozás"
 
 msgid "Expires"
 msgstr "Lejárat"
-
-msgid "Passphrase"
-msgstr "Jelmondat"
 
 msgid "Confirm passphrase"
 msgstr "Jelmondat megerősítése"

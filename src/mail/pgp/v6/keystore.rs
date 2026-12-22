@@ -259,42 +259,11 @@ fn unlock(
 /// Asking for a password through gpg-agent (`GET_PASSPHRASE`), which shows
 /// pinentry and caches the answer under an id of Hylki's choosing.
 mod agent {
-    use std::io::Write;
-    use std::process::{Command, Stdio};
-
     use sequoia_openpgp::crypto::Password;
 
     use crate::i18n::i18n;
+    use crate::mail::pgp::agent::send;
     use crate::mail::pgp::Gpg;
-
-    fn connect(gpg: &Gpg) -> Command {
-        let mut c = Command::new("gpg-connect-agent");
-        if let Some(h) = &gpg.home {
-            c.env("GNUPGHOME", h);
-        }
-        crate::mail::pgp::sandbox_free_env(&mut c);
-        c.stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null());
-        c
-    }
-
-    /// The agent's lines for one command.
-    fn send(gpg: &Gpg, command: &str) -> Result<Vec<String>, String> {
-        let mut child = connect(gpg)
-            .spawn()
-            .map_err(|e| format!("gpg-connect-agent: {e}"))?;
-        if let Some(mut stdin) = child.stdin.take() {
-            stdin
-                .write_all(format!("{command}\n/bye\n").as_bytes())
-                .map_err(|e| e.to_string())?;
-        }
-        let out = child.wait_with_output().map_err(|e| e.to_string())?;
-        Ok(String::from_utf8_lossy(&out.stdout)
-            .lines()
-            .map(str::to_string)
-            .collect())
-    }
 
     /// The password cached under `cache_id`, or the one the user types.
     pub(super) fn ask(

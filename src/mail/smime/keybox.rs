@@ -52,9 +52,13 @@ pub(super) fn checking_with(user: &Gpgsm, authorities: &[u8]) -> Option<Gpgsm> {
 }
 
 /// Stop the agent and dirmngr that gpgsm started for these keyboxes. They
-/// serve nobody else, and would otherwise outlive the app.
+/// serve nobody else, and would otherwise outlive the app. A keybox being
+/// filled right now is left, rather than keeping the user waiting to quit.
 pub(crate) fn stop() {
-    for home in USED.lock().unwrap_or_else(|e| e.into_inner()).drain(..) {
+    let Ok(mut used) = USED.try_lock() else {
+        return;
+    };
+    for home in used.drain(..) {
         gpgconf(&home, &["--kill", "all"]);
     }
 }

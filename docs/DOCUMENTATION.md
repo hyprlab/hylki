@@ -2285,10 +2285,15 @@ here needs a terminal.
 - The Flatpak build carries GnuPG and is set up already. A source or RPM
   install needs the `gnupg2` package (on Fedora it is installed by default).
 - The Flatpak uses the computer's gpg-agent when one is running. When none
-  is, it starts its own, which asks for passphrases through GNOME Shell's
-  prompt; on another desktop, run
-  `systemctl --user enable --now gpg-agent.socket` once so the computer's
-  agent is always there.
+  is, it starts its own, which is stopped again when Hylki quits. While it
+  runs, gpg in a terminal uses it too. To have the computer's own agent there
+  at all times, run `systemctl --user enable --now gpg-agent.socket` once.
+- gpg-agent asks for a key's passphrase with its own prompt. Where it has none
+  that works, as in the Flatpak on a desktop other than GNOME, Hylki asks in a
+  window of its own, for OpenPGP keys and S/MIME certificates alike, and hands
+  the passphrase to gpg-agent. That window names the key and can remember the
+  passphrase in the keyring; whoever can unlock the keyring can then use the
+  key. *Settings → Encryption* has **Forget Passphrase** beside such a key.
 - A Flatpak that mounts `~/.gnupg` read-only, such as FlatPark's repackage
   of Hylki, cannot start that agent or import a key. Settings → Encryption,
   the message's OpenPGP details and a failed import then give the command
@@ -2517,7 +2522,8 @@ that `sq key import` and `sq key generate` keep in
   store to do it and keeps no copy of the secret key.
 - A key with a password asks for it through gpg-agent, in the same pinentry
   dialog as your GnuPG keys, and the agent remembers it for as long as it
-  remembers theirs.
+  remembers theirs. Where that dialog does not work, these keys need the
+  computer's own agent, as above.
 - Importing a v6 secret key in Hylki puts its secret half in the key store,
   where `sq` finds it too. Deleting the key under *Settings → Encryption* takes
   it out of the key store.
@@ -2560,6 +2566,10 @@ signature** or **Signed, unknown key**.
 - *No passphrase prompt appears when you expect one*: gpg-agent remembers a
   passphrase for a while after you type it. `gpg-connect-agent reloadagent /bye`
   clears it, or shorten `default-cache-ttl` in `~/.gnupg/gpg-agent.conf`.
+- *gpg-agent could not ask for the passphrase*: its own prompt does not work
+  and `no-allow-loopback-pinentry` in `~/.gnupg/gpg-agent.conf` keeps Hylki
+  from asking instead. Remove that line, then run
+  `gpg-connect-agent reloadagent /bye`.
 - *The passphrase prompt was cancelled*: cancelling the prompt answers for
   the whole conversation, so the other messages in it are not asked for
   again. Open the conversation again to be asked once more.

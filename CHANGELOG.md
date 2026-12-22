@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- **Fix: no passphrase prompt on KDE and other desktops** (#847, reported by
+  c-s-1). In the Flatpak, with no gpg-agent running on the computer, the
+  agent's own prompt needs GNOME Shell and failed without it, so mail
+  encrypted to a key or certificate with a passphrase stayed shut and nothing
+  could be signed. Hylki now asks in a window of its own when gpg-agent
+  cannot, for S/MIME and OpenPGP. The window can remember the passphrase in
+  the keyring, and **Settings → Encryption** has **Forget Passphrase** beside
+  such a key.
+- **Fix: the wrong reason for encrypted mail that would not open** (#847,
+  reported by c-s-1). A message encrypted to several people was called
+  "Encrypted to a certificate you do not have" when your certificate had
+  failed for another reason, such as a wrong passphrase. OpenPGP mail said
+  the key was not in your keyring after a wrong passphrase too.
+- **Fix: gpg in a terminal failing after Hylki was used** (#847, reported by
+  c-s-1). A gpg-agent the Flatpak started for itself went on running after
+  Hylki quit and answered the computer's gpg without a way to ask for
+  passphrases. It is stopped when Hylki quits, and so is the one Hylki
+  checks S/MIME signatures with, outside the Flatpak too.
 - **New: read encrypted and signed S/MIME mail** (#847, requested by
   c-s-1). A message encrypted to your certificate is decrypted when you
   open it, and gpg-agent asks for the passphrase then. The signature on a

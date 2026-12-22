@@ -2596,6 +2596,15 @@ msgid "The file has no rows below its first."
 msgstr "Tego katalogu nie ma na serwerze"
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Wyszukuje ikony firm dla listy wiadomości"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2651,6 +2660,13 @@ msgstr "Odszyfrowano za pomocą własnego klucza."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+"Program GnuPG (gpg) nie jest zainstalowany, dlatego nie można odczytać tej "
+"wiadomości."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Zaszyfrowano dla klucza {id}, którego nie ma w bazie kluczy."
@@ -2832,18 +2848,27 @@ msgstr ""
 "wiadomości."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"Program GnuPG (gpg) nie jest zainstalowany, dlatego nie można odczytać tej "
+"wiadomości."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Nie udało się otworzyć pliku"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Zaszyfrowana; podpisana nieznanym kluczem ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Wiadomość zaszyfrowana"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"Program GnuPG (gpg) nie jest zainstalowany, dlatego nie można odczytać tej "
-"wiadomości."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -8192,6 +8217,37 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Pasek stanu ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Hasło"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Zegar"
+
+msgid "Passphrase"
+msgstr "Hasło"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Potwierdzenie hasła"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Podpisana przez {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -8258,8 +8314,8 @@ msgid "Key Details"
 msgstr "Dane serwera"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Podpisana przez {signer}"
+msgid "Forget Passphrase"
+msgstr "Hasło"
 
 msgid "gpgsm {version} found."
 msgstr ""
@@ -8313,9 +8369,6 @@ msgstr "Wygeneruj"
 
 msgid "Expires"
 msgstr "Ważność"
-
-msgid "Passphrase"
-msgstr "Hasło"
 
 msgid "Confirm passphrase"
 msgstr "Potwierdzenie hasła"

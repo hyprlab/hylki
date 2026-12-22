@@ -2348,6 +2348,15 @@ msgid "The file has no rows below its first."
 msgstr "Filen indeholder kun den første række."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Programmet lukkede, før meddelelsen blev sendt."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2403,6 +2412,11 @@ msgstr "Dekrypteret med din nøgle."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Krypteret med nøglen {id}, som ikke findes i din nøglering."
@@ -2584,16 +2598,26 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Krypteret meddelelse"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -7516,6 +7540,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statuslinje ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Indtast adgangskoden for at logge ind."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Adgangssætning"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Ur"
+
+msgid "Passphrase"
+msgstr "Adgangssætning"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Bekræft adgangssætning"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Signeret af {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7582,8 +7638,8 @@ msgid "Key Details"
 msgstr "Detaljer"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Signeret af {signer}"
+msgid "Forget Passphrase"
+msgstr "Adgangssætning"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -7635,9 +7691,6 @@ msgstr "Generér"
 
 msgid "Expires"
 msgstr "Udløber"
-
-msgid "Passphrase"
-msgstr "Adgangssætning"
 
 msgid "Confirm passphrase"
 msgstr "Bekræft adgangssætning"

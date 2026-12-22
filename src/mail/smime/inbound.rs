@@ -7,8 +7,9 @@
 //! and fetches nothing, and can be done to mail as it arrives.
 
 use super::standing::{self, Signer, Standing};
-use super::{keybox, run, Gpgsm, Run};
+use super::{keybox, outcome_of, run, run_with_key, Certificate, Gpgsm, Run};
 use crate::i18n::{i18n, i18n_f};
+use crate::mail::passphrase::{self, Locked, Outcome, Purpose};
 use crate::mail::pgp;
 use crate::models::{PgpSignature, PgpStatus, PgpTrust, SmimeDetails, SmimeSigned, SmimeVerdict};
 
@@ -257,24 +258,25 @@ fn decrypt(der: &[u8], user: &Gpgsm) -> Result<Vec<u8>, Undecrypted> {
             "gpgsm is not installed, so this message cannot be read.",
         )));
     }
-    // A prompt cancelled earlier in this open is not raised again.
-    let hold = pgp::held(&user.home);
-    let args: &[&str] = if hold {
-        &["--pinentry-mode", "error", "--decrypt"]
-    } else {
-        &["--decrypt"]
-    };
-    let out = run(user, args, der);
+    let (out, locked) = run_with_key(user, Purpose::Decrypt, &["--decrypt"], der, |out| {
+        let wanted = |reason: &str| outcome_of(reason) == Outcome::NoPinentry;
+        encrypted_to(&out.log)
+            .into_iter()
+            .find(|(_, reason)| reason.is_some_and(wanted))
+            .map(|(fingerprint, _)| fingerprint.to_string())
+    });
     if out.status().any(|l| l == "DECRYPTION_OKAY") && !out.stdout.is_empty() {
         return Ok(out.stdout);
     }
     let said = out.last_line().unwrap_or("no message").to_string();
-    tracing::warn!(target: "hylki::smime", "gpgsm did not decrypt: {said}");
-    let cancelled = out.log.contains("Operation cancelled");
-    if cancelled && !hold {
-        pgp::cancelled(&user.home);
-    }
-    if cancelled || hold && out.log.contains("No pinentry") {
+    // The last line is about the last recipient, who is often the sender.
+    let keys: Vec<&str> = out.log.lines().filter_map(super::key_error).collect();
+    tracing::warn!(
+        target: "hylki::smime",
+        "gpgsm did not decrypt: {said} (session key: {})",
+        if keys.is_empty() { "no certificate for it".into() } else { keys.join(", ") }
+    );
+    if locked == Some(Locked::NotGiven) {
         return Err(Undecrypted {
             cancelled: true,
             ..Undecrypted::because(i18n(
@@ -288,14 +290,58 @@ fn decrypt(der: &[u8], user: &Gpgsm) -> Result<Vec<u8>, Undecrypted> {
             ..Undecrypted::because(b.message)
         });
     }
-    Err(Undecrypted::because(why_not_decrypted(&out, &said)))
+    if locked == Some(Locked::CannotAsk) {
+        return Err(Undecrypted::because(passphrase::cannot_ask()));
+    }
+    let own = || super::own_certificates(user);
+    Err(Undecrypted::because(why_not_decrypted(&out.log, &said, own)))
 }
 
-/// What gpgsm's log says kept a message shut. It has no status line for a
-/// missing key: with no certificate for the message it finds none, with a
-/// certificate but no key the agent goes on to look for a smart card.
-fn why_not_decrypted(out: &Run, said: &str) -> String {
-    let log = &out.log;
+/// The certificates in the keybox a message is encrypted to, by fingerprint,
+/// with the error gpgsm got using each. It tries them in turn and says
+/// nothing of a recipient whose certificate it does not have.
+fn encrypted_to(log: &str) -> Vec<(&str, Option<&str>)> {
+    let mut found: Vec<(&str, Option<&str>)> = Vec::new();
+    for line in log.lines() {
+        if let Some(rest) = line.strip_prefix("gpgsm: encrypted to ") {
+            // "rsa4096 key <fingerprint>"
+            found.extend(rest.rsplit(' ').next().map(|fpr| (fpr, None)));
+        } else if let (Some(reason), Some(last)) = (super::key_error(line), found.last_mut()) {
+            last.1 = Some(reason);
+        }
+    }
+    found
+}
+
+/// What gpgsm's log says kept a message shut, with `own` the certificates
+/// the user has the key of. gpgsm has no status line for a missing key: with
+/// no certificate for the message it finds none, with a certificate but no
+/// key the agent goes on to look for a smart card. It says the same of the
+/// other recipients, so what happened to the user's own comes first (#847).
+pub(super) fn why_not_decrypted(log: &str, said: &str, own: impl Fn() -> Vec<Certificate>) -> String {
+    let tried = encrypted_to(log);
+    let failed = || {
+        let own = own();
+        tried.iter().find_map(|(fpr, reason)| {
+            let certificate = own.iter().find(|c| c.fingerprint == *fpr)?;
+            Some((certificate.address().to_string(), (*reason)?))
+        })
+    };
+    if log.contains("can't connect to the agent") || log.contains("No agent running") {
+        return i18n("gpg-agent is not running, so the message cannot be decrypted.");
+    }
+    if let Some((address, reason)) = (!tried.is_empty()).then(failed).flatten() {
+        return match outcome_of(reason) {
+            Outcome::WrongPassphrase => i18n_f(
+                "Wrong passphrase for the S/MIME certificate for {address}.",
+                &[("address", &address)],
+            ),
+            _ => i18n_f(
+                "The S/MIME certificate for {address} could not decrypt this message: {reason}.",
+                &[("address", &address), ("reason", reason)],
+            ),
+        };
+    }
     if log.contains("failed to find the certificate")
         || log.contains("No secret key")
         || log.contains("No SmartCard daemon")
@@ -304,9 +350,6 @@ fn why_not_decrypted(out: &Run, said: &str) -> String {
     }
     if log.contains("ksba_cms_parse failed") {
         return i18n("The encrypted message is damaged.");
-    }
-    if log.contains("can't connect to the agent") || log.contains("No agent running") {
-        return i18n("gpg-agent is not running, so the message cannot be decrypted.");
     }
     said.trim_start_matches("gpgsm: ").to_string()
 }

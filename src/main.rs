@@ -175,13 +175,14 @@ fn main() {
     if std::env::var("HYLKI_DEMO").is_err() {
         config::settle_privacy(first_run);
     }
+    mail::passphrase::install(ui::passphrase::Prompt);
     install_startup_handlers(&adw_app);
     let app = RelmApp::from_app(adw_app)
         .with_args(args)
         .visible_on_activate(!hidden && !first_run);
     app.run::<AppModel>(());
     app::finish_keyring_writes();
-    mail::smime::stop();
+    mail::stop_agents();
 }
 
 /// Two log sinks: stderr honours RUST_LOG as before, and the console-mode

@@ -85,6 +85,8 @@ pub(super) enum PgpKeysInput {
     TrustConfirmed(String),
     /// Take back a Send Anyway, so Send asks about the key again.
     AskAgain(crate::config::AcceptedKey),
+    /// Take a key's passphrase out of the keyring, by its fingerprint.
+    ForgetPassphrase(String),
     /// Show everything in a key, by its fingerprint.
     Details(String),
     /// Open an account's encryption settings, by its address.
@@ -460,6 +462,13 @@ impl Component for PgpKeys {
                 crate::config::retain_accepted_keys(|k| *k != key);
                 self.reload(&sender);
             }
+            PgpKeysInput::ForgetPassphrase(fpr) => {
+                let s = sender.clone();
+                crate::config::keyring_then(
+                    move || crate::config::delete_passphrase(&fpr),
+                    move |()| s.input(PgpKeysInput::Refresh),
+                );
+            }
             PgpKeysInput::Details(fpr) => {
                 sender.oneshot_command(async move {
                     let details =
@@ -806,6 +815,9 @@ impl PgpKeys {
                 // Bringing the key back later is a new decision about it.
                 if r.is_ok() {
                     crate::config::retain_accepted_keys(|k| k.fingerprint != fingerprint);
+                    if secret {
+                        crate::config::delete_passphrase(&fingerprint);
+                    }
                 }
                 r
             })

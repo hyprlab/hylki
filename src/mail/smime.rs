@@ -2,13 +2,14 @@
 //! already goes through: outgoing mail signed with the user's X.509
 //! certificate (#478) and encrypted to its recipients' (#847, in `outbound`),
 //! and mail that arrives decrypted and its signature checked (`inbound`). The certificate sits in gpgsm's keybox and
-//! its key in gpg-agent, which asks for a passphrase through pinentry;
-//! Hylki never sees the key.
+//! its key in gpg-agent, which asks for a passphrase through pinentry, or
+//! has Hylki ask where that does not work; Hylki never sees the key.
 
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
+use super::passphrase::{unlock, Locked, Mode, Outcome, Purpose, SecretKey};
 use crate::i18n::i18n;
 
 mod directory;
@@ -102,8 +103,97 @@ fn last_line(log: &str) -> Option<&str> {
 
 /// Run gpgsm with `input` on stdin.
 fn run(gpgsm: &Gpgsm, args: &[&str], input: &[u8]) -> Run {
-    let spawned = gpgsm
-        .command()
+    run_as(gpgsm, Mode::Agent, args, input)
+}
+
+/// Run gpgsm for something that needs a private key of the user's, whose
+/// passphrase is asked for if it has one. `fingerprint` finds in a run the
+/// certificate it could not use. Returned with why the key stayed locked,
+/// if it did.
+fn run_with_key(
+    gpgsm: &Gpgsm,
+    purpose: Purpose,
+    args: &[&str],
+    input: &[u8],
+    fingerprint: impl Fn(&Run) -> Option<String>,
+) -> (Run, Option<Locked>) {
+    let unlocked = unlock(
+        &gpgsm.home,
+        purpose,
+        |mode| run_as(gpgsm, mode, args, input),
+        |out| outcome(&out.log),
+        |out| {
+            let fingerprint = fingerprint(out)?;
+            let c = own_certificates(gpgsm)
+                .into_iter()
+                .find(|c| c.fingerprint == fingerprint)?;
+            Some(SecretKey {
+                name: c.who(),
+                issuer: Some(c.issuer),
+                fingerprint: c.fingerprint,
+                on_card: false,
+            })
+        },
+    );
+    (unlocked.run, unlocked.locked)
+}
+
+/// How a run that needed a private key ended. gpgsm has no status line for
+/// it, only GnuPG's name for the error in its log.
+fn outcome(log: &str) -> Outcome {
+    let mut outcome = Outcome::Failed;
+    for line in log.lines() {
+        let found = if line == "[GNUPG:] DECRYPTION_OKAY"
+            || line.starts_with("[GNUPG:] SIG_CREATED ")
+        {
+            Outcome::Done
+        } else if line.starts_with("gpgsm: setting pinentry mode 'loopback' failed") {
+            Outcome::NotTaken
+        } else if let Some(reason) = key_error(line) {
+            outcome_of(reason)
+        } else {
+            continue;
+        };
+        outcome = outcome.max(found);
+    }
+    outcome
+}
+
+/// GnuPG's name for what kept a key from being used, on the line that says
+/// so.
+fn key_error(line: &str) -> Option<&str> {
+    let reason = line
+        .strip_prefix("gpgsm: error decrypting session key: ")
+        .or_else(|| line.strip_prefix("gpgsm: error creating signature: "))?;
+    // Where it came from may follow: "Permission denied <Pinentry>".
+    Some(reason.split(" <").next().unwrap_or(reason).trim())
+}
+
+fn outcome_of(reason: &str) -> Outcome {
+    match reason {
+        "Operation cancelled" | "Operation fully cancelled" | "Timeout" => Outcome::Cancelled,
+        "No pinentry" => Outcome::NoPinentry,
+        "Bad passphrase" | "Bad PIN" => Outcome::WrongPassphrase,
+        // A certificate without its key: the agent goes on to look for a
+        // smart card.
+        "No secret key" | "No SmartCard daemon" => Outcome::Failed,
+        _ => Outcome::Stuck,
+    }
+}
+
+/// [`run`], with the passphrase from where `mode` says.
+fn run_as(gpgsm: &Gpgsm, mode: Mode, args: &[&str], input: &[u8]) -> Run {
+    let failed = |e: std::io::Error| Run {
+        log: format!("gpgsm: {e}"),
+        ..Default::default()
+    };
+    let mut command = gpgsm.command();
+    // Kept open until gpgsm has it.
+    let _passphrase = match mode.apply(&mut command) {
+        Ok(pipe) => pipe,
+        Err(e) => return failed(e),
+    };
+    let spawned = command
         .args(args)
         // The log lines are read, so they have to be in English. No "en"
         // translation exists, so this gives the untranslated text and leaves
@@ -113,10 +203,6 @@ fn run(gpgsm: &Gpgsm, args: &[&str], input: &[u8]) -> Run {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn();
-    let failed = |e: std::io::Error| Run {
-        log: format!("gpgsm: {e}"),
-        ..Default::default()
-    };
     let mut child = match spawned {
         Ok(c) => c,
         Err(e) => return failed(e),
@@ -240,7 +326,15 @@ fn run_sign(
     if skip_crl {
         args.insert(0, "--disable-crl-checks");
     }
-    let out = run(gpgsm, &args, data);
+    let (out, locked) = run_with_key(gpgsm, Purpose::Sign, &args, data, |_| {
+        signer.strip_prefix("0x").map(str::to_string)
+    });
+    if let Some(locked) = locked {
+        return Err(Refused {
+            error: SignError::Other(locked.not_signed()),
+            crl_failed: false,
+        });
+    }
     let created = out.status().find_map(|l| l.strip_prefix("SIG_CREATED "));
     match created {
         Some(rest) if out.success && !out.stdout.is_empty() => {
@@ -328,6 +422,21 @@ pub(crate) struct Certificate {
     /// The letter in gpgsm's validity field (doc/DETAILS). Its chain has
     /// been checked only where the listing asked for that.
     pub(crate) validity: Option<char>,
+}
+
+impl Certificate {
+    /// Who it is for: "Ann Example <ann@example.org>".
+    pub(crate) fn who(&self) -> String {
+        match self.emails.first() {
+            Some(addr) if *addr != self.subject => format!("{} <{addr}>", self.subject),
+            _ => self.subject.clone(),
+        }
+    }
+
+    /// Its first address, or the subject of one without.
+    fn address(&self) -> &str {
+        self.emails.first().unwrap_or(&self.subject)
+    }
 }
 
 /// gpgsm's version ("2.4.9"), or `None` when there is no gpgsm.
