@@ -12,6 +12,7 @@ use crate::ui::notifications::NotifyInput;
 use crate::ui::sidebar::SidebarInput;
 use crate::worker::MailRequest;
 
+use super::events_folders::renumber;
 use super::hierarchy::follow_rename;
 use super::model::AppModel;
 use super::sidebar::folder_key;
@@ -407,8 +408,8 @@ impl AppModel {
 
     /// Bring an account's local folder list back to exactly the shape the
     /// worker reports: pin the freshest unread counts onto the folders, apply
-    /// the worker's sort, reassign index-based ids, and re-key the unread map
-    /// and the selection. Run after any optimistic mutation (move, rename,
+    /// the worker's sort, reassign index-based ids, and re-key the unread map,
+    /// the cached lists and the selection. Run after any optimistic mutation (move, rename,
     /// create) so the confirming server refresh is a recognised no-op.
     fn normalize_folders(&mut self, account_id: u32) {
         let Some(folders) = self.folders.get_mut(&account_id) else {
@@ -424,9 +425,7 @@ impl AppModel {
                 .cmp(&crate::worker::folder_order(b.kind))
                 .then_with(|| a.path.to_lowercase().cmp(&b.path.to_lowercase()))
         });
-        for (i, f) in folders.iter_mut().enumerate() {
-            f.id = i as u32 + 1;
-        }
+        let ids = renumber(folders);
         self.folder_unread.retain(|(a, _), _| *a != account_id);
         for f in folders.iter() {
             self.folder_unread.insert((account_id, f.id), f.unread);
@@ -438,6 +437,7 @@ impl AppModel {
                 }
             }
         }
+        self.renumber_lists(account_id, &ids);
     }
 
     /// The shared optimistic machinery behind both folder moves and renames:
@@ -466,9 +466,10 @@ impl AppModel {
         let h = self.drawn_hierarchy(account_id);
         // If the affected folder (or one of its children) is open, clear the
         // view — its path is about to stop existing.
-        if self.selected.as_ref().is_some_and(|s| {
+        let blanked = self.selected.as_ref().is_some_and(|s| {
             s.account_id == account_id && follow_rename(&h, &s.path, &path, &new_path).is_some()
-        }) {
+        });
+        if blanked {
             self.blank_for_folder_change();
         }
 
@@ -492,6 +493,11 @@ impl AppModel {
         // The worker runs requests in order: the reload queues behind the
         // RENAME and refills the cleared view from the folder's new name.
         if let Some(sel) = self.selected.clone().filter(|s| s.account_id == account_id) {
+            if blanked {
+                // The same mail under the new name would pass for a list
+                // already on screen.
+                self.message_cache.remove(&(account_id, sel.folder_id));
+            }
             self.send_to(
                 account_id,
                 MailRequest::LoadMessages {
