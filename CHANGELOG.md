@@ -27,6 +27,9 @@
   message list again is about 30 times faster: 60,000 messages took almost 6
   seconds in a test and now take 0.2. While that ran nothing else could be
   saved, so another folder's unread count could be lost.
+- **Fix: five GTK warnings in the log at every start** (PR #856 by inryoku).
+  Hylki asked for pages before they were there. Nothing looked wrong on
+  screen.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
   takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
   files, and asks which account and folder they go to, or keeps the folders

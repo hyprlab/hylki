@@ -219,7 +219,7 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**inryoku**](https://github.com/yukionr) ([#799](https://github.com/hyprlab/hylki/pull/799),
   [#796](https://github.com/hyprlab/hylki/pull/796), [#795](https://github.com/hyprlab/hylki/pull/795),
   [#833](https://github.com/hyprlab/hylki/pull/833), [#854](https://github.com/hyprlab/hylki/pull/854),
-  [#855](https://github.com/hyprlab/hylki/pull/855)):
+  [#855](https://github.com/hyprlab/hylki/pull/855), [#856](https://github.com/hyprlab/hylki/pull/856)):
   previews that open with dashes kept at startup, task dates kept on the
   day picked in the panel's time zone, month view clicks kept to the date
   and the count, every cached inbox shown at once at launch, old downloads

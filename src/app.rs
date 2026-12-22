@@ -373,9 +373,9 @@ impl SimpleComponent for AppModel {
                         // gallery's columns would hold the window wide
                         // while the mail is showing (#624).
                         set_hhomogeneous: false,
-                        // Swap the mail panes for the attachments gallery or
-                        // the contacts view, at once: no transition.
-                        #[watch]
+                        // Mail is the first page. The other pages are added
+                        // by init_gallery_page after the view is built.
+                        #[watch(skip_init)]
                         set_visible_child_name: if model.showing_gallery {
                             "gallery"
                         } else if model.showing_contacts {
