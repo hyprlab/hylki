@@ -2,6 +2,7 @@
 //! list rows, and the id-only listings the background index works from.
 
 use crate::models::Message;
+use crate::worker::compose::recipients::{header_recipients, reply_to_beside};
 use crate::worker::graph::http::{graph_get_json, graph_paged, graph_paged_more};
 use crate::worker::headers::label_from_timestamp;
 use crate::worker::ids::{hash_uid, normalize_msgid};
@@ -15,16 +16,14 @@ pub(super) const GRAPH_FIRST_PAGE: usize = 300;
 /// fewer, and its next-page link carries on from there.
 const GRAPH_ID_PAGE: usize = 1000;
 
-/// The comma-separated addresses of a Graph recipient array.
+/// The people of a Graph recipient array as one recipient field.
 fn graph_addrs(v: &serde_json::Value) -> String {
-    v.as_array()
-        .map(|list| {
-            list.iter()
-                .filter_map(|r| r["emailAddress"]["address"].as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .unwrap_or_default()
+    header_recipients(v.as_array().into_iter().flatten().map(|r| {
+        (
+            r["emailAddress"]["name"].as_str().unwrap_or_default(),
+            r["emailAddress"]["address"].as_str().unwrap_or_default(),
+        )
+    }))
 }
 
 /// Map one Graph message summary to a [`Message`]. Returns the Graph id too so
@@ -52,12 +51,7 @@ pub(super) fn graph_message(
         .as_str()
         .unwrap_or("")
         .to_string();
-    let reply_to = graph_addrs(&v["replyTo"]);
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
-    };
+    let reply_to = reply_to_beside(graph_addrs(&v["replyTo"]), &from_addr);
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
         v["replyTo"][0]["emailAddress"]["name"].as_str(),

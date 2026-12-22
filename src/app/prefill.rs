@@ -34,7 +34,7 @@ pub(super) fn reply_prefill(m: &Message, own: &[String], header: &str) -> Compos
         // wins over the From address whenever it is present. A note to self
         // lands here too, and goes back to self.
         _ if !m.reply_to.is_empty() => m.reply_to.clone(),
-        _ => m.from_addr.clone(),
+        _ => crate::worker::header_recipient(&m.from_name, &m.from_addr),
     };
     ComposePrefill {
         to,
@@ -111,7 +111,8 @@ fn own_message_recipients(m: &Message, own: &[String]) -> Option<(Vec<String>, V
 }
 
 fn split_recipients(list: &str) -> Vec<String> {
-    list.split(',')
+    crate::worker::split_recipient_list(list)
+        .into_iter()
         .map(str::trim)
         .filter(|a| !a.is_empty())
         .map(str::to_string)
@@ -412,7 +413,7 @@ mod tests {
         let ra = reply_all_prefill(&m, &own, "");
         assert_eq!(
             (ra.to.as_str(), ra.cc.as_str()),
-            ("team@lists.example", "ada@example.com")
+            ("Ada via team <team@lists.example>", "ada@example.com")
         );
     }
 
@@ -618,5 +619,26 @@ mod tests {
         assert!(p.resumed && p.encrypt && p.smime_encrypt && !p.template);
         assert_eq!(p.importance, crate::models::Importance::High);
         assert_eq!((p.outbox_origin, p.send_at), (Some(7), Some(5)));
+    }
+
+    /// "Last, First" names stay whole in Reply All, the account's own among
+    /// them is left out, and people who share a last name are all kept (#857).
+    #[test]
+    fn reply_all_keeps_names_with_a_comma() {
+        let raw = b"From: Ann Lee <ann@x.example>\r\n\
+To: \"Martin, Jason\" <me@x.example>, \"Doe, Jane\" <jane@x.example>\r\n\
+Cc: \"Doe, Bob\" <bob@x.example>, \"Doe, Jane\" <JANE@x.example>\r\n\
+Subject: s\r\n\r\nb\r\n";
+        let mut m = crate::worker::summary_from_raw(1, 1, 1, raw);
+        let r = reply_all_prefill(&m, &["me@x.example".into()], "");
+        assert_eq!(r.to, "Ann Lee <ann@x.example>");
+        assert_eq!(
+            r.cc,
+            "\"Doe, Jane\" <jane@x.example>, \"Doe, Bob\" <bob@x.example>"
+        );
+        // No sender address: nobody to answer, not a name with no address.
+        m.from_addr.clear();
+        m.from_name = "Unknown".into();
+        assert_eq!(reply_prefill(&m, &[], "").to, "");
     }
 }

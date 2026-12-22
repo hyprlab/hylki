@@ -183,7 +183,7 @@ impl QuickFilterContext {
                 QuickFilter::Attachment => m.has_attachment,
                 QuickFilter::ToMe => [m.to.as_str(), m.cc.as_str()]
                     .iter()
-                    .flat_map(|list| list.split(','))
+                    .flat_map(|list| crate::worker::split_recipient_list(list))
                     .any(|part| self.own.contains(&bare_address(part))),
                 QuickFilter::Contacts => self
                     .contacts

@@ -354,3 +354,13 @@ fn a_duck_relay_shows_the_address_behind_it() {
     );
     crate::contacts::set_duck_addresses(false);
 }
+
+/// A comma in a quoted name does not make two recipients of one (#857).
+#[test]
+fn a_name_with_a_comma_counts_once() {
+    let mut m = msg_for_print();
+    m.to = "\"Doe, Jane\" <j@x.example>, b@x.example".into();
+    m.cc = String::new();
+    m.bcc = String::new();
+    assert_eq!(recipient_count(&m), 2);
+}

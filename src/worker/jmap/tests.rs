@@ -948,3 +948,19 @@ fn errors_name_the_call() {
     let tag = resp[0][2].as_str().unwrap();
     assert_eq!(names[tag.parse::<usize>().unwrap()], "Email/query");
 }
+
+/// Recipients keep their names, and a Reply-To that repeats From under a
+/// name is still dropped (#857).
+#[test]
+fn recipients_keep_their_names() {
+    let mut v = jmap_email("M1", "2026-09-01T09:00:00Z");
+    v["from"] = serde_json::json!([{ "name": "Ada", "email": "ada@example.org" }]);
+    v["replyTo"] = serde_json::json!([{ "name": "Ada", "email": "Ada@example.org" }]);
+    v["to"] = serde_json::json!([
+        { "name": "Doe, Jane", "email": "jane@example.org" },
+        { "name": null, "email": "you@example.org" }
+    ]);
+    let (m, _, _) = jmap_message(&v, 1, 1).unwrap();
+    assert_eq!(m.to, "\"Doe, Jane\" <jane@example.org>, you@example.org");
+    assert_eq!(m.reply_to, "");
+}

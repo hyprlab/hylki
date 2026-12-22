@@ -560,6 +560,10 @@ fn the_reply_to_sender_names_the_mail_when_asked() {
     m.reply_to_name.clear();
     assert_eq!(m.sender(), ("jane@x.example", "jane@x.example"));
 
+    // The header's own name for it is no part of the address (#857).
+    m.reply_to = "\"Doe, Jane\" <jane@x.example>, desk@site.example".into();
+    assert_eq!(m.shown_from_addr(), "jane@x.example");
+
     // One that only repeats From changes nothing.
     m.reply_to = "No-Reply@site.example".into();
     assert_eq!(m.sender(), ("Example Site", "no-reply@site.example"));

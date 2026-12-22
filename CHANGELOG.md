@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Fix: replies and the reader lost people's names** (PR #857 by glemco). A
+  message's To, Cc and Bcc showed addresses alone, and **Reply** and **Reply
+  All** addressed people without their names. Both now say
+  `Name <address>`, "Doe, Jane" included. Mail already in the list gets its
+  names when its folder syncs again. A filter rule whose **Recipients
+  contains** some text now finds it in the names too.
 - **Changed: messages open in one window by default.** Opening a second
   message adds it to the window of the first, with a sidebar that lists them.
   This is now on for everyone; **Settings → Reading → Open messages in one

@@ -974,3 +974,27 @@ fn forward_start_resets_when_the_destinations_change() {
     assert_eq!(forward_start(Some((0, &old)), &old, 500), 500);
     assert_eq!(forward_start(Some((100, &old)), &[], 500), 0);
 }
+
+/// Reply-To is kept with its name (#857): "is" and "ends with" still hold
+/// the address alone up, each of them when there are several.
+#[test]
+fn filter_reply_to_matchers_look_at_each_address() {
+    let hit = |matcher, value: &str| {
+        FilterCondition {
+            field: FilterField::ReplyTo,
+            matcher,
+            value: value.into(),
+        }
+        .matches(&FilterInput {
+            from_addr: "ann@x.example",
+            reply_to: "\"Desk, Help\" <Desk@x.example>, b@y.example",
+            ..Default::default()
+        })
+    };
+    assert!(hit(FilterMatch::Equals, "desk@x.example"));
+    assert!(hit(FilterMatch::EndsWith, "@x.example"));
+    assert!(hit(FilterMatch::StartsWith, "desk@"));
+    assert!(hit(FilterMatch::Equals, "b@y.example"));
+    assert!(hit(FilterMatch::Contains, "help"));
+    assert!(!hit(FilterMatch::Equals, "ann@x.example"));
+}

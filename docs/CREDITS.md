@@ -226,9 +226,10 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   removed when a limit is set, big folders synced much faster, and the
   Japanese translation.
 - [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834), [#837](https://github.com/hyprlab/hylki/pull/837),
-  [#850](https://github.com/hyprlab/hylki/pull/850)):
+  [#850](https://github.com/hyprlab/hylki/pull/850), [#857](https://github.com/hyprlab/hylki/pull/857)):
   Ctrl+T for conversation grouping, with the open message kept in view, mail
-  marked read as it goes to Trash, and a review of the Italian translation.
+  marked read as it goes to Trash, people's names kept in replies and in the
+  reader, and a review of the Italian translation.
 - [**Guillaume Fourrier**](https://github.com/EkilDeew) ([#839](https://github.com/hyprlab/hylki/pull/839)):
   a keychain of Hylki's own for its passwords and sign-in tokens.
 

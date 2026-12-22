@@ -34,7 +34,7 @@ pub(crate) fn search_text_of(m: &Message) -> Box<str> {
         addr = format!("{} {}", m.from_addr, m.reply_to);
         (name.as_str(), &mut addr)
     };
-    for relay in [m.from_addr.as_str(), m.reply_to.split(',').next().unwrap_or("")] {
+    for relay in [m.from_addr.as_str(), m.reply_to_addr().unwrap_or("")] {
         if let Some(original) = crate::contacts::duck_original(relay) {
             from_addr.push(' ');
             from_addr.push_str(&original);
@@ -63,9 +63,9 @@ pub(crate) fn search_text_parts(
         .into_boxed_str()
 }
 
-/// The names people go by, by address (lower case): a message keeps only
-/// its recipients' addresses, and a search for mail sent to someone is
-/// typed as their name (#509). Filled once the cache has been read
+/// The names people go by, by address (lower case): a message often names
+/// its recipients by address alone, and a search for mail sent to someone
+/// is typed as their name (#509). Filled once the cache has been read
 /// ([`load_address_names`]).
 static ADDRESS_NAMES: std::sync::RwLock<Option<std::sync::Arc<HashMap<String, String>>>> =
     std::sync::RwLock::new(None);
@@ -98,17 +98,15 @@ fn recipients_of(m: &Message) -> String {
     let names = ADDRESS_NAMES.read().ok().and_then(|n| n.clone());
     [m.to.as_str(), &m.cc, &m.bcc]
         .iter()
-        .flat_map(|list| list.split(','))
+        .flat_map(|list| crate::worker::split_recipient_list(list))
         .map(str::trim)
         .filter(|a| !a.is_empty())
         .map(|a| {
-            let mut entry = match names.as_ref().and_then(|n| n.get(&a.to_lowercase())) {
+            let bare = crate::worker::bare_recipient(a);
+            let mut entry = match names.as_ref().and_then(|n| n.get(&bare.to_lowercase())) {
                 Some(name) => format!("{name} {a}"),
                 None => a.to_string(),
             };
-            let bare = a
-                .rsplit_once('<')
-                .map_or(a, |(_, rest)| rest.trim_end_matches('>'));
             if let Some(original) = crate::contacts::duck_original(bare) {
                 entry.push(' ');
                 entry.push_str(&original);

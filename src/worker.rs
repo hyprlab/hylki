@@ -61,7 +61,8 @@ pub(crate) use auth::{forget_access_token, oauth_token_blocking};
 pub(crate) use compose::build::sent_body_preview;
 pub(crate) use compose::editable::{addr_list, decrypt_draft, editable_from_raw, EditableMessage};
 pub(crate) use compose::recipients::{
-    clean_recipient_field, format_recipient, invalid_recipient, parse_recipients, split_addresses,
+    bare_recipient, clean_recipient_field, format_recipient, header_recipient, invalid_recipient,
+    parse_recipients, split_addresses, split_recipient_list,
 };
 pub(crate) use conn_test::{test_alias_smtp_blocking, test_connection_blocking, ConnTest};
 pub(crate) use folders::folder_order;

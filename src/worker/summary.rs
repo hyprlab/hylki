@@ -2,6 +2,8 @@
 //! for mail the app already holds, which have no ENVELOPE to read.
 
 use crate::models::Message;
+use crate::worker::addr_list;
+use crate::worker::compose::recipients::reply_to_beside;
 use crate::worker::headers::label_from_timestamp;
 
 /// Extract (message_id, references) from a parsed message for threading. References
@@ -80,24 +82,13 @@ pub(crate) fn summary_from_raw(account_id: u32, folder_id: u32, uid: u32, raw: &
         .map(|d| d.to_timestamp())
         .unwrap_or(0);
     let date = label_from_timestamp(timestamp);
-    let addr_list = |list: Option<&mail_parser::Address>| -> String {
-        list.map(|a| {
-            a.iter()
-                .filter_map(|x| x.address())
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .unwrap_or_default()
-    };
     let to = addr_list(parsed.as_ref().and_then(|p| p.to()));
     let cc = addr_list(parsed.as_ref().and_then(|p| p.cc()));
     let bcc = addr_list(parsed.as_ref().and_then(|p| p.bcc()));
-    let reply_to = addr_list(parsed.as_ref().and_then(|p| p.reply_to()));
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
-    };
+    let reply_to = reply_to_beside(
+        addr_list(parsed.as_ref().and_then(|p| p.reply_to())),
+        &from_addr,
+    );
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
         parsed
@@ -206,7 +197,10 @@ mod tests {
     Reply-To: \"Doe, Jane\" <jane@x.example>, desk@site.example\r\n\
     Subject: Contact form\r\n\r\nbody\r\n";
         let m = summary_from_raw(1, 1, 1, raw);
-        assert_eq!(m.reply_to, "jane@x.example, desk@site.example");
+        assert_eq!(
+            m.reply_to,
+            "\"Doe, Jane\" <jane@x.example>, desk@site.example"
+        );
         assert_eq!(m.reply_to_name, "Doe, Jane");
 
         let bare = summary_from_raw(

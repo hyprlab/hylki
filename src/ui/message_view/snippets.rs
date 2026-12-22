@@ -168,7 +168,7 @@ pub(super) fn paints_own_background(body: &str) -> bool {
 pub(super) fn recipient_count(m: &Message) -> usize {
     [m.to.as_str(), m.cc.as_str(), m.bcc.as_str()]
         .iter()
-        .flat_map(|s| s.split(','))
+        .flat_map(|s| crate::worker::split_recipient_list(s))
         .filter(|a| !a.trim().is_empty())
         .count()
 }
@@ -198,7 +198,7 @@ pub(super) fn recipients_html(m: &Message, always_shown: bool) -> String {
 /// message) keyed by its bare address. Empty for an empty header.
 fn addr_line(label: &str, list: &str) -> String {
     let mut parts = String::new();
-    for entry in split_addr_list(list) {
+    for entry in crate::worker::split_recipient_list(list) {
         let entry = entry.trim();
         if entry.is_empty() {
             continue;
@@ -355,24 +355,4 @@ pub(super) fn duck_mark_html(relay: &str, shown: bool) -> String {
         " <span class=\"hylki-duck\" title=\"{}\">duck.com</span>",
         escape_html(relay.trim()).replace('"', "&quot;")
     )
-}
-
-/// Split an address-list header on commas, honouring double-quoted display
-/// names (`"Doe, Jane" <j@x>` stays one entry).
-pub(super) fn split_addr_list(list: &str) -> Vec<&str> {
-    let mut out = Vec::new();
-    let mut start = 0;
-    let mut in_quotes = false;
-    for (i, c) in list.char_indices() {
-        match c {
-            '"' => in_quotes = !in_quotes,
-            ',' if !in_quotes => {
-                out.push(&list[start..i]);
-                start = i + 1;
-            }
-            _ => {}
-        }
-    }
-    out.push(&list[start..]);
-    out
 }

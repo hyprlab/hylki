@@ -575,3 +575,20 @@ fn a_shared_mailbox_is_reached_under_its_address() {
         ["/users/team@example.com/mailFolders/G1"]
     );
 }
+
+/// Recipients keep their names, one that only repeats the address is left
+/// out, and a Reply-To that repeats From is dropped (#857).
+#[test]
+fn recipients_keep_their_names() {
+    let person = |name: &str, address: &str| serde_json::json!({ "emailAddress": { "name": name, "address": address } });
+    let mut v = graph_msg("M1", "2026-09-10T00:00:00Z");
+    v["from"] = person("Ada", "ada@example.org");
+    v["replyTo"] = serde_json::json!([person("Ada", "Ada@example.org")]);
+    v["toRecipients"] = serde_json::json!([
+        person("Doe, Jane", "jane@example.org"),
+        person("You@example.org", "you@example.org")
+    ]);
+    let (m, _) = graph_message(&v, 1, 1).unwrap();
+    assert_eq!(m.to, "\"Doe, Jane\" <jane@example.org>, you@example.org");
+    assert_eq!(m.reply_to, "");
+}
