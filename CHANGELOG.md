@@ -30,6 +30,10 @@
   Settings → Encryption lists them, and a contact's page shows theirs.
 - **Fix: an encrypted message in the Outbox opened empty.** Editing one now
   decrypts it first, with OpenPGP as well.
+- **Fix: a password now and then not read or not saved on Fedora 45.** The
+  keyring service Fedora 45 came with fails about one request in 200.
+  Hylki tries such a request a second time. Updating Fedora fixes the
+  service itself.
 - **Passwords are also kept in a keychain of Hylki's own** (#829, PR #839 by
   Guillaume Fourrier). Each password, sign-in token and key Hylki has in the
   system keyring is copied into an encrypted file, whose own key is in the

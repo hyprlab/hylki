@@ -20,7 +20,7 @@ use futures::executor::block_on;
 use oo7::file::{Error, UnlockedKeyring};
 use oo7::Secret;
 
-use super::secrets::{keyring_entry, keyring_later};
+use super::secrets::{get_from, keyring_entry, keyring_later, set_in};
 
 /// Keyring key for the keychain's own key. No address can be this.
 pub(super) const KEYCHAIN_KEY: &str = "keychain-key";
@@ -91,7 +91,7 @@ struct SystemKey;
 
 impl KeyStore for SystemKey {
     fn read(&self) -> Result<Option<String>, Problem> {
-        match keyring_entry(KEYCHAIN_KEY)?.get_password() {
+        match get_from(&keyring_entry(KEYCHAIN_KEY)?) {
             Ok(key) => Ok(Some(key)),
             Err(keyring::Error::NoEntry) => Ok(None),
             Err(e) => Err(e.into()),
@@ -99,7 +99,7 @@ impl KeyStore for SystemKey {
     }
 
     fn store(&self, key: &str) -> Result<(), Problem> {
-        Ok(keyring_entry(KEYCHAIN_KEY)?.set_password(key)?)
+        Ok(set_in(&keyring_entry(KEYCHAIN_KEY)?, key)?)
     }
 }
 
