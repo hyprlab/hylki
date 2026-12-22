@@ -23,6 +23,10 @@
   server drops it, so the download may be the only copy. **Keep downloaded
   mail** and **Remove…** in **Settings → System → Storage** now leave those
   folders alone and clear only the account's inbox.
+- **Faster: syncing big folders** (PR #855 by inryoku). Saving a folder's
+  message list again is about 30 times faster: 60,000 messages took almost 6
+  seconds in a test and now take 0.2. While that ran nothing else could be
+  saved, so another folder's unread count could be lost.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
   takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
   files, and asks which account and folder they go to, or keeps the folders
