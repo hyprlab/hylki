@@ -403,7 +403,8 @@ impl Component for MessageView {
                     // pane's still or as the reveal after it, never dissolved
                     // over the message before.
                     set_vexpand: true,
-                    #[watch]
+                    // init adds the WebView and source pages and selects the body.
+                    #[watch(skip_init)]
                     set_visible_child_name: model.body_page(),
 
                     #[name = "loading_page"]
