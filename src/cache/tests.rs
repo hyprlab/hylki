@@ -594,6 +594,26 @@ fn a_folder_saved_whole_keeps_its_previews() {
     assert_eq!(c.load_messages(1, "Inbox", 2), [m]);
 }
 
+#[test]
+fn a_failed_message_batch_leaves_the_previous_folder_intact() {
+    use crate::models::test_util::msg;
+
+    let c = Cache::in_memory().unwrap();
+    let original = [msg(1, 1, 1)];
+    c.save_messages(1, "INBOX", &original);
+    c.conn
+        .execute_batch(
+            "CREATE TEMP TRIGGER reject_last BEFORE INSERT ON messages
+             WHEN NEW.uid = 3 BEGIN SELECT RAISE(ABORT, 'last row'); END;",
+        )
+        .unwrap();
+    let batch = [msg(1, 1, 2), msg(1, 1, 3)];
+    c.save_messages(1, "INBOX", &batch);
+    assert_eq!(c.load_messages(1, "INBOX", 1), original);
+    c.upsert_messages(1, "INBOX", &batch);
+    assert_eq!(c.load_messages(1, "INBOX", 1), original);
+}
+
 /// Every sync re-saves headers the cache already holds. Rewriting a row
 /// that had not changed still deleted and re-added its index entries, and
 /// the Message-ID index, in random order, went back to disk whole each time.
