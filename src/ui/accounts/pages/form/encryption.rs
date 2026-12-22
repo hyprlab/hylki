@@ -3,7 +3,7 @@
 
 use adw::prelude::*;
 
-use crate::i18n::i18n;
+use crate::i18n::{i18n, i18n_f};
 
 pub(super) struct Encryption {
     pub(super) openpgp_group: adw::PreferencesGroup,
@@ -15,6 +15,9 @@ pub(super) struct Encryption {
     pub(super) autocrypt_mutual_row: adw::SwitchRow,
     pub(super) smime_group: adw::PreferencesGroup,
     pub(super) smime_sign_row: adw::SwitchRow,
+    pub(super) smime_encrypt_row: adw::SwitchRow,
+    pub(super) smime_directory_group: adw::PreferencesGroup,
+    pub(super) smime_directory_row: adw::EntryRow,
 }
 
 impl Encryption {
@@ -67,7 +70,7 @@ impl Encryption {
                 },
             },
 
-            // S/MIME (#478): signing only, through gpgsm. On, the Send
+            // S/MIME (#478): whether to sign, through gpgsm. On, the Send
             // menu's Sign with S/MIME starts ticked, as OpenPGP's Sign
             // does for an account that signs by default.
             smime_group = adw::PreferencesGroup {
@@ -80,6 +83,27 @@ impl Encryption {
                     set_title: &i18n("Sign messages by default"),
                     set_subtitle: &i18n("The Send menu turns it off for one message."),
                 },
+                // #847: Encrypt comes on, and goes off again, as the
+                // recipients' certificates allow; the Send menu overrides it.
+                #[name = "smime_encrypt_row"]
+                adw::SwitchRow {
+                    set_title: &i18n("Encrypt when possible"),
+                    set_subtitle: &i18n("When every recipient has a certificate."),
+                },
+            },
+
+            // Where recipients' certificates are looked for (#847), beside
+            // those that came with signed mail.
+            smime_directory_group = adw::PreferencesGroup {
+                set_description: Some(&i18n_f(
+                    "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to.",
+                    &[("address", "ldaps://ldap.example.edu/dc=example,dc=edu")],
+                )),
+                #[name = "smime_directory_row"]
+                adw::EntryRow {
+                    set_title: &i18n("Certificate directory"),
+                    set_input_purpose: gtk::InputPurpose::Url,
+                },
             },
         }
         // A preference for encryption means nothing without the key going
@@ -88,6 +112,7 @@ impl Encryption {
             .bind_property("active", &autocrypt_mutual_row, "sensitive")
             .sync_create()
             .build();
+        smime_directory_row.connect_changed(|row| row.remove_css_class("error"));
         Self {
             openpgp_group,
             pgp_key_row,
@@ -98,6 +123,9 @@ impl Encryption {
             autocrypt_mutual_row,
             smime_group,
             smime_sign_row,
+            smime_encrypt_row,
+            smime_directory_group,
+            smime_directory_row,
         }
     }
 }

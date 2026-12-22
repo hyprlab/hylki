@@ -39,6 +39,9 @@ impl AttachmentsGallery {
         self.total = total;
         self.loading = false;
         self.loading_more = false;
+        if offset == 0 {
+            self.renew_versions(sender);
+        }
         self.rebuild_view(sender);
     }
 
@@ -53,7 +56,8 @@ impl AttachmentsGallery {
         sender: &ComponentSender<Self>,
     ) {
         let mut touched = false;
-        for row in self.all_items.iter_mut().filter(|i| {
+        let versions = self.versions.lists.values_mut().flatten();
+        for row in self.all_items.iter_mut().chain(versions).filter(|i| {
             i.account_id == account_id && i.folder_path == path && i.uid == uid && i.data.is_none()
         }) {
             // Match on the name rather than the index: the scan numbers
@@ -115,6 +119,14 @@ impl AttachmentsGallery {
             self.rebuild_view(sender);
             return false;
         };
+        if self.all_items[at].versions > 1 {
+            // The version before it takes its place, once the cache says
+            // which that is.
+            self.preview = None;
+            let of = self.all_items[at].version_key.clone();
+            self.request_versions(&of, sender);
+            return true;
+        }
         self.all_items.remove(at);
         self.total = self.total.saturating_sub(1);
         self.preview = match self.preview {

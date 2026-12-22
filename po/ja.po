@@ -1228,6 +1228,16 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"このメッセージは署名または暗号化されているため、ファイルを削除すると署名や暗"
+"号化が壊れます"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "メッセージを保存できませんでした: {e}"
+
 msgid "Sending message…"
 msgstr "メッセージを送信中…"
 
@@ -2473,6 +2483,136 @@ msgstr ""
 "差出人の組織がこのメッセージに「{label}」というラベルを付けました。ここではラ"
 "ベルのルールは適用されません。"
 
+#, fuzzy
+msgid "The server did not answer."
+msgstr "サーバーの応答がタイムアウトしました。"
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "サーバーからの応答を読み取れませんでした。"
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "自分の鍵で復号しました。"
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "暗号化されています。署名の確認に必要な鍵（{id}）がありません"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "暗号化されたメッセージ"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpgで鍵を削除できませんでした。"
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "{name} が開始"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"署名に使われた鍵は、このメッセージの差出人アドレス {addr} に対応していませ"
+"ん。この署名から差出人を確認することはできません。"
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "このコンピューターのフォルダー"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "失効済み"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "サーバーの証明書を検証できませんでした: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpgでメッセージを暗号化できませんでした。"
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "サーバーの証明書を検証できませんでした。"
+
 msgid "gpgsm did not sign the message."
 msgstr "gpgsmでメッセージに署名できませんでした。"
 
@@ -2605,27 +2745,14 @@ msgstr "{who}（{when}）"
 msgid "Read by {count} of {total}"
 msgstr "{total}人中{count}人が開封"
 
-msgid "Verified sender"
-msgstr "確認済みの差出人"
-
-msgid "Sender not verified"
-msgstr "未確認の差出人"
-
-msgid "Check this sender"
-msgstr "差出人を確認してください"
-
-msgid "Possible forgery"
-msgstr "なりすましの疑い"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
 
-msgid "Encrypted with OpenPGP"
-msgstr "OpenPGPで暗号化されています"
-
+#, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr ""
 "暗号化されています。{signer}の署名鍵は差出人のアドレス {addr} と一致しません"
 
@@ -2638,6 +2765,84 @@ msgid ""
 msgstr ""
 "暗号化されていますが、署名が一致しません。メッセージが改ざんされた可能性があ"
 "ります"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "暗号化されています。{signer}の署名鍵は有効期限切れです"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "暗号化されています。{signer}の署名鍵は失効しています"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "{signer}の署名鍵は差出人のアドレス {addr} と一致しません"
+
+msgid "Signed by {signer}"
+msgstr "署名者は{signer}です"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP署名が一致しません。メッセージが改ざんされた可能性があります"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "{signer}の署名鍵は有効期限切れです"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "{signer}の署名鍵は失効しています"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGPで署名されていますが、署名を検証できませんでした"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "署名あり・鍵の信頼性は未確認"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "署名あり・鍵の有効期限切れ"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "署名あり・鍵は失効済み"
+
+msgid "Verified sender"
+msgstr "確認済みの差出人"
+
+msgid "Sender not verified"
+msgstr "未確認の差出人"
+
+msgid "Check this sender"
+msgstr "差出人を確認してください"
+
+msgid "Possible forgery"
+msgstr "なりすましの疑い"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+
+msgid "Encrypted with OpenPGP"
+msgstr "OpenPGPで暗号化されています"
+
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr ""
+"暗号化されています。{signer}の署名鍵は差出人のアドレス {addr} と一致しません"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "暗号化されています。署名の確認に必要な鍵（{id}）がありません"
@@ -2656,9 +2861,6 @@ msgstr "OpenPGPで署名されていますが、署名を検証できません�
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "{signer}の署名鍵は差出人のアドレス {addr} と一致しません"
-
-msgid "Signed by {signer}"
-msgstr "署名者は{signer}です"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP署名が一致しません。メッセージが改ざんされた可能性があります"
@@ -3714,11 +3916,36 @@ msgstr "追加で読み込み中…"
 msgid "{shown} of {total}"
 msgstr "{total}件中{shown}件"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} 人"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "バージョン"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "No preview available"
+msgstr "プレビューできません"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} / {total}"
+
 msgid "Type"
 msgstr "種類"
 
 msgid "Folders to pull from"
 msgstr "取得元のフォルダー"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "メッセージをスレッドごとにまとめる"
 
 msgid "File"
 msgstr "ファイル"
@@ -3810,15 +4037,6 @@ msgstr "種類（昇順）"
 
 msgid "Type (Z–A)"
 msgstr "種類（降順）"
-
-msgid "Previous"
-msgstr "前へ"
-
-msgid "No preview available"
-msgstr "プレビューできません"
-
-msgid "Next"
-msgstr "次へ"
 
 msgid "Open in the default app"
 msgstr "既定のアプリで開く"
@@ -4724,6 +4942,31 @@ msgstr ""
 "「自動」では、デスクトップにリマインダーを表示する機能がある場合、そちらを使"
 "います。"
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "カレンダーファイル"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "表示／非表示"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "表示"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Hylki（旧称 {old}）へようこそ"
 
@@ -5268,7 +5511,9 @@ msgstr "鍵サーバー keys.openpgp.org から取得した OpenPGP 鍵です。
 msgid "Cannot Merge an Encrypted Message"
 msgstr "暗号化したメッセージは差し込み送信できません"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "メッセージごとに受信者の鍵が必要です。差し込み送信するには暗号化をオフにして"
 "ください。"
@@ -5394,9 +5639,6 @@ msgstr "標準"
 msgid "Low"
 msgstr "低"
 
-msgid "Sign with S/MIME"
-msgstr "S/MIME で署名"
-
 msgid "Show the message as it will be sent"
 msgstr "送信時のメッセージをプレビュー"
 
@@ -5415,8 +5657,47 @@ msgstr "本文の前に挿入"
 msgid "Insert After the Text"
 msgstr "本文の後に挿入"
 
+msgid "Sign with S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "OpenPGP で送信するメールには S/MIME で署名しません。"
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "OpenPGPで暗号化されています"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "暗号化したメールの件名を隠す"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "S/MIME で署名"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "宛先"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "暗号化せずに保存"
 
 msgid "Send Without a Subject?"
 msgstr "件名なしで送信しますか？"
@@ -5682,9 +5963,6 @@ msgstr "Hylki で設定"
 msgid "From GNOME Online Accounts"
 msgstr "GNOME オンラインアカウントから"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Evolution Data Server で管理します。設定は Evolution または GNOME の連絡先で"
@@ -5869,6 +6147,10 @@ msgstr "連絡先に追加"
 
 msgid "Directory"
 msgstr "ディレクトリ"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "証明"
 
 msgid "Members"
 msgstr "メンバー"
@@ -6439,9 +6721,6 @@ msgstr ""
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} / {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
 "宛先には {{Email}} など、メールアドレスが入るフィールドを指定してください。"
@@ -6959,8 +7238,10 @@ msgstr "差出人の鍵を取得してインポートしました。"
 msgid "The sender’s key was already in your keyring."
 msgstr "差出人の鍵はすでにキーリングにあります。"
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 msgid "Fetch Sender’s Key"
 msgstr "差出人の鍵を取得"
@@ -7138,7 +7419,8 @@ msgstr "発行者：{issuer}"
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} が見つかりました。"
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
 "gpgsm が見つかりません。S/MIME でメールに署名するには、gpgsm をインストールし"
 "てください。"
@@ -7148,6 +7430,14 @@ msgstr "自分の証明書がありません"
 
 msgid "Import one with gpgsm --import."
 msgstr "gpgsm --import で証明書をインポートしてください。"
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "ほかの人の鍵"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
 
 msgid "2 years"
 msgstr "2年"
@@ -7276,9 +7566,6 @@ msgstr "暗号化に使用する未確認の鍵"
 msgid "Send Anyway stopped the warning for these keys."
 msgstr ""
 "「そのまま送信」を選択したため、これらの鍵については警告を表示しません。"
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9292,7 +9579,20 @@ msgstr ""
 "キーリングから {email} のパスワードを読み取れませんでした（{e}）。次回接続時"
 "に再試行します。"
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "この下書きは OpenPGP メッセージではありません。"
 
 msgid "The draft could not be decrypted."
@@ -9311,11 +9611,14 @@ msgstr ""
 "{address} の S/MIME 証明書がありません。gpgsm でインポートするか、「送信」メ"
 "ニューで「S/MIME で署名」をオフにしてください。"
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "{address} の S/MIME 証明書は失効しています。"
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"{address} の S/MIME 証明書がありません。gpgsm でインポートするか、「送信」メ"
+"ニューで「S/MIME で署名」をオフにしてください。"
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -9429,9 +9732,6 @@ msgid ""
 msgstr ""
 "このアカウントには {address} を差出人として送信する権限がありません。この権限"
 "は組織が Exchange で付与します。"
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
 
 msgid "Could not load source: {e}"
 msgstr "ソースを読み込めませんでした：{e}"
@@ -9582,15 +9882,6 @@ msgid "Reading {n} message…"
 msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} 通のメッセージを読み込み中…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"ネットワークに接続していません。メッセージは送信トレイにあり、再接続時に送信"
-"されます。"
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9605,6 +9896,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "送信できませんでした：{e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"ネットワークに接続していません。メッセージは送信トレイにあり、再接続時に送信"
+"されます。"
 
 msgid "“{subject}” will be sent {when}"
 msgstr "「{subject}」は {when} に送信されます"
@@ -9781,6 +10079,23 @@ msgstr "証明書の一覧はサイドバーの「暗号化」で確認できま
 
 msgid "The Send menu turns it off for one message."
 msgstr "個別のメッセージでは「送信」メニューでオフにできます。"
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "暗号化・署名済み"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "受信者全員の鍵がある場合は暗号化する"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "証明"
 
 msgid "GNOME Online Account"
 msgstr "GNOME オンラインアカウント"
@@ -10080,6 +10395,18 @@ msgstr "タグを追加…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "すべてのメールボックスで、他のメールアプリが設定したタグを探す"
 
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "スレッドを削除"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} / {total}"
+
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "サインインと「カレンダー」の切り替えは GNOME 設定で行います。"
 
@@ -10107,6 +10434,10 @@ msgstr "このコンピューターに保存"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "オフにしたカレンダーは、カレンダーの一覧にも表示されなくなります。"
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "使用箇所：{places}"
 
 msgid "Add Account"
 msgstr "アカウントを追加"
@@ -10372,6 +10703,10 @@ msgstr "アプリの再起動後に反映されます。"
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "スレッド内では、画面に表示されたメッセージから順に既読にします。"
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "既読・未読を切り替え"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 で既定の倍率に戻ります。"

@@ -62,6 +62,7 @@ impl AppModel {
             | AppMsg::SnoozedCount { .. }) => self.on_snooze(msg, sender),
             msg @ (AppMsg::ShowOutbox
             | AppMsg::OutboxItems { .. }
+            | AppMsg::OutboxDecrypted { .. }
             | AppMsg::EditCurrentOutbox
             | AppMsg::SendCurrentOutbox
             | AppMsg::SendDueScheduled
@@ -623,7 +624,8 @@ impl AppModel {
             | PrefOutput::SetSwipeEnabled(..)
             | PrefOutput::SetRowActions(..)
             | PrefOutput::SetSwipeReversed(..)
-            | PrefOutput::SetSwipeSensitivity(..)) => self.on_prefs_list_pref(pref, sender),
+            | PrefOutput::SetSwipeSensitivity(..)
+            | PrefOutput::SetTrashMarkRead(..)) => self.on_prefs_list_pref(pref, sender),
             pref @ (PrefOutput::SetComposeInline(..)
             | PrefOutput::SetComposeWindowAbove(..)
             | PrefOutput::SetReplyInline(..)

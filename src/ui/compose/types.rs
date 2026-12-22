@@ -58,6 +58,10 @@ pub(crate) struct ComposeAccount {
     /// The account signs its mail with S/MIME (#478): the Send menu offers
     /// it, ticked.
     pub(crate) smime_sign: bool,
+    /// Encrypt with S/MIME comes on by itself when every recipient has a
+    /// certificate, and where the account looks for missing ones (#847).
+    pub(crate) smime_encrypt_when_possible: bool,
+    pub(crate) smime_directory: String,
     /// The account's Autocrypt preference is `mutual` (and Autocrypt is
     /// on): encryption turns on by itself when every recipient agrees.
     pub(crate) autocrypt_mutual: bool,
@@ -96,9 +100,14 @@ pub(crate) struct ComposePrefill {
     pub(crate) draft_origin: Option<DraftOrigin>,
     /// Start with Encrypt (and so Sign) on: a reply to an encrypted message (#133).
     pub(crate) encrypt: bool,
+    /// The same with S/MIME (#847).
+    pub(crate) smime_encrypt: bool,
     /// It quotes or copies a message that arrived encrypted: an assistant
     /// never sees into the composer, whatever becomes of Encrypt.
     pub(crate) from_encrypted: bool,
+    /// And it was S/MIME that encrypted it (#847): the composer says so
+    /// while the message is to go out readable.
+    pub(crate) from_smime: bool,
     /// Ask for a read receipt (#520): as the message being edited did, or
     /// `None` for the setting's default.
     pub(crate) receipt: Option<bool>,

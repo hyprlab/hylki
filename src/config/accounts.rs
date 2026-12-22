@@ -379,6 +379,14 @@ pub(crate) struct AccountConfig {
     /// signed or encrypted with OpenPGP goes out that way instead.
     #[serde(default, skip_serializing_if = "is_false")]
     pub(crate) smime_sign: bool,
+    /// New mail from this account is encrypted with S/MIME whenever every
+    /// recipient has a certificate (#847).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) smime_encrypt_when_possible: bool,
+    /// The LDAP directory to look for recipients' certificates in (#847),
+    /// as an `ldap://` or `ldaps://` address with its base. Empty: none.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub(crate) smime_directory: String,
     /// Encrypted mail from this account keeps its subject outside, where
     /// anyone who handles the message can read it, rather than inside with
     /// "..." outside (#493). Off by default, as in Thunderbird. Kept the
@@ -763,6 +771,8 @@ pub(crate) fn blank_account() -> AccountConfig {
         folder_sort: None,
         sign_by_default: false,
         smime_sign: false,
+        smime_encrypt_when_possible: false,
+        smime_directory: String::new(),
         plain_subject: false,
         autocrypt: false,
         autocrypt_mutual: false,

@@ -21,6 +21,7 @@ pub(super) struct SideSlots {
     account: gtk::Box,
     kind: gtk::Box,
     sort: gtk::Box,
+    versions: gtk::Box,
     folders: gtk::Box,
     /// The sidebar's foot: what the network is doing above the count, a
     /// line of its own so its changing number never widens the sidebar
@@ -42,6 +43,9 @@ impl SideSlots {
         let account = slot();
         let kind = slot();
         let sort = slot();
+        let versions = slot();
+        // As far from the drop-down as from the caption below it.
+        versions.set_margin_top(17);
         let folders = slot();
         for (title, b) in [
             (i18n("View"), &view),
@@ -57,6 +61,9 @@ impl SideSlots {
             caption.add_css_class("gallery-sidebar-caption");
             root.append(&caption);
             root.append(b);
+            if std::ptr::eq(b, &sort) {
+                root.append(&versions);
+            }
             if std::ptr::eq(b, &account) {
                 // No choice with one account, as the footer has it.
                 b.bind_property("visible", &caption, "visible")
@@ -80,6 +87,7 @@ impl SideSlots {
             account,
             kind,
             sort,
+            versions,
             folders,
             foot,
             foot_status,
@@ -103,6 +111,7 @@ impl SideSlots {
             w.account_dropdown.upcast_ref(),
             w.type_dropdown.upcast_ref(),
             w.sort_dropdown.upcast_ref(),
+            w.versions_toggle.upcast_ref(),
             w.folders_button.upcast_ref(),
             w.status_box.upcast_ref(),
             w.count_label.upcast_ref(),
@@ -132,12 +141,12 @@ impl SideSlots {
             }
             self.kind.append(&w.type_dropdown);
             self.sort.append(&w.sort_dropdown);
-            let line = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-            line.append(&gtk::Image::from_icon_name("folder-symbolic"));
-            let label = gtk::Label::new(Some(&i18n("Folders to pull from")));
-            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-            line.append(&label);
-            w.folders_button.set_child(Some(&line));
+            // The footer's button, a switch where there is room for one.
+            if self.versions.first_child().is_none() {
+                self.versions.append(&versions_switch(&w.versions_toggle));
+            }
+            w.folders_button
+                .set_child(Some(&line("folder-symbolic", &i18n("Folders to pull from"))));
             w.folders_button.set_hexpand(true);
             self.folders.append(&w.folders_button);
             self.foot_status.append(&w.status_box);
@@ -152,6 +161,7 @@ impl SideSlots {
                 w.folders_button.upcast_ref(),
                 w.type_dropdown.upcast_ref(),
                 w.sort_dropdown.upcast_ref(),
+                w.versions_toggle.upcast_ref(),
             ] {
                 w.wrap.append(c);
             }
@@ -212,6 +222,48 @@ pub(super) fn wire(w: &AttachmentsGalleryWidgets) {
             });
         });
     }
+}
+
+/// "Group file versions" and its switch, as one with the footer's button.
+pub(super) fn versions_switch(button: &gtk::ToggleButton) -> gtk::Box {
+    let text = i18n("Group file versions");
+    let label = gtk::Label::new(Some(&text));
+    label.set_xalign(0.0);
+    label.set_hexpand(true);
+    label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    let switch = gtk::Switch::new();
+    switch.set_valign(gtk::Align::Center);
+    switch.update_property(&[gtk::accessible::Property::Label(&text)]);
+    button
+        .bind_property("active", &switch, "active")
+        .bidirectional()
+        .sync_create()
+        .build();
+    // The words work the switch too.
+    let click = gtk::GestureClick::new();
+    let s = switch.downgrade();
+    click.connect_released(move |_, _, _, _| {
+        if let Some(s) = s.upgrade() {
+            s.set_active(!s.is_active());
+        }
+    });
+    label.add_controller(click);
+    let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    row.set_hexpand(true);
+    row.add_css_class("gallery-versions-switch");
+    row.append(&label);
+    row.append(&switch);
+    row
+}
+
+/// An icon and its text, for a button with the sidebar's width to fill.
+fn line(icon: &str, text: &str) -> gtk::Box {
+    let line = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    line.append(&gtk::Image::from_icon_name(icon));
+    let label = gtk::Label::new(Some(text));
+    label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    line.append(&label);
+    line
 }
 
 /// Take a widget out of whatever box holds it.

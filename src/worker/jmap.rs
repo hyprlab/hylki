@@ -346,8 +346,9 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 dest,
                 dest_folder_id,
                 message_ids,
+                marks,
             } => {
-                self.on_undo_move(path, dest, dest_folder_id, message_ids)
+                self.on_undo_move(path, dest, dest_folder_id, message_ids, marks)
                     .await
             }
             MailRequest::Unsnooze {

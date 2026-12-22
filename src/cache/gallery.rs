@@ -27,14 +27,45 @@ pub(crate) struct GalleryQuery<'a> {
     pub(crate) offset: u32,
     /// Largest cached file whose bytes ride along with the page.
     pub(crate) data_cap: i64,
+    /// One row per file, the newest of its versions in a conversation
+    /// (#841); see `gallery_versions`.
+    pub(crate) group_versions: bool,
+}
+
+/// A query's conditions: which folders it draws on, and what the search and
+/// the type filter keep of them. Kept apart because a file's versions are
+/// counted over the whole scope, whichever of them the search finds.
+pub(super) struct Conditions {
+    pub(super) scope: Vec<String>,
+    pub(super) narrow: Vec<String>,
+    /// The scope's values, then the `narrow_values` ones `narrow` takes.
+    pub(super) params: Vec<rusqlite::types::Value>,
+    pub(super) narrow_values: usize,
 }
 
 impl GalleryQuery<'_> {
     /// The WHERE clause and its bound values, numbering placeholders from
     /// `first` so the caller's own leading parameters are not trodden on.
     fn where_clause(&self, first: usize) -> (String, Vec<rusqlite::types::Value>) {
+        let Conditions {
+            mut scope,
+            narrow,
+            params,
+            ..
+        } = self.conditions(first);
+        scope.extend(narrow);
+        let sql = if scope.is_empty() {
+            String::new()
+        } else {
+            format!("WHERE {}", scope.join(" AND "))
+        };
+        (sql, params)
+    }
+
+    pub(super) fn conditions(&self, first: usize) -> Conditions {
         use rusqlite::types::Value;
-        let mut clauses: Vec<String> = Vec::new();
+        let mut scope: Vec<String> = Vec::new();
+        let mut narrow: Vec<String> = Vec::new();
         let mut params: Vec<Value> = Vec::new();
         let mut n = first;
         let mut next = |params: &mut Vec<Value>, v: Value| {
@@ -46,7 +77,7 @@ impl GalleryQuery<'_> {
 
         if let Some(id) = self.account_id {
             let p = next(&mut params, Value::Integer(id as i64));
-            clauses.push(format!("am.account_id = {p}"));
+            scope.push(format!("am.account_id = {p}"));
         }
         if !self.folders.is_empty() {
             let ors: Vec<String> = self
@@ -58,11 +89,12 @@ impl GalleryQuery<'_> {
                     format!("(am.account_id = {a} AND am.folder_path = {f})")
                 })
                 .collect();
-            clauses.push(format!("({})", ors.join(" OR ")));
+            scope.push(format!("({})", ors.join(" OR ")));
         }
+        let scope_values = params.len();
         if self.bucket != 0 {
             let p = next(&mut params, Value::Integer(self.bucket as i64));
-            clauses.push(format!("am.bucket = {p}"));
+            narrow.push(format!("am.bucket = {p}"));
         }
         // The same columns the old in-memory haystack joined: filename, the
         // type words stored beside it, sender, subject and folder. The folder
@@ -84,15 +116,14 @@ impl GalleryQuery<'_> {
                     format!("{f} LIKE {p} ESCAPE '\\'")
                 })
                 .collect();
-            clauses.push(format!("({})", ors.join(" OR ")));
+            narrow.push(format!("({})", ors.join(" OR ")));
         }
-
-        let sql = if clauses.is_empty() {
-            String::new()
-        } else {
-            format!("WHERE {}", clauses.join(" AND "))
-        };
-        (sql, params)
+        Conditions {
+            scope,
+            narrow,
+            narrow_values: params.len() - scope_values,
+            params,
+        }
     }
 }
 
@@ -113,7 +144,7 @@ fn like_escape(s: &str) -> String {
 /// a row can never drift between pages: without it two files of equal size (or
 /// date, or name) could swap places between one page and the next and be shown
 /// twice, or not at all.
-fn order_by(sort: GallerySort) -> String {
+pub(super) fn order_by(sort: GallerySort) -> String {
     let head = match sort {
         GallerySort::Newest => "COALESCE(m.ts, 0) DESC",
         GallerySort::Oldest => "COALESCE(m.ts, 0) ASC",
@@ -129,6 +160,42 @@ fn order_by(sort: GallerySort) -> String {
     format!("{head}, am.account_id ASC, am.uid DESC, am.idx ASC")
 }
 
+/// What a gallery row reads from the attachment (`am`), its message (`m`),
+/// its folder (`f`) and its cached bytes (`a`), as [`gallery_item`] takes
+/// them. The first bound value is the query's `data_cap`.
+pub(super) const ITEM_COLUMNS: &str =
+    "am.account_id, am.folder_path, am.uid, am.idx, am.name, am.size, \
+     COALESCE(m.from_name, ''), COALESCE(m.subject, ''), COALESCE(m.ts, 0), \
+     CASE WHEN a.data IS NOT NULL AND LENGTH(a.data) <= ?1 THEN a.data ELSE NULL END, \
+     a.uid IS NOT NULL, COALESCE(f.name, '')";
+
+/// The joins [`ITEM_COLUMNS`] reads through.
+pub(super) const ITEM_JOINS: &str = "LEFT JOIN folders f \
+       ON f.account_id = am.account_id AND f.path = am.folder_path \
+     LEFT JOIN messages m \
+       ON m.account_id = am.account_id AND m.folder_path = am.folder_path AND m.uid = am.uid \
+     LEFT JOIN attachments a \
+       ON a.account_id = am.account_id AND a.folder_path = am.folder_path \
+      AND a.uid = am.uid AND a.idx = am.idx";
+
+pub(super) fn gallery_item(row: &rusqlite::Row) -> rusqlite::Result<crate::models::GalleryItem> {
+    Ok(crate::models::GalleryItem {
+        account_id: row.get(0)?,
+        folder_path: row.get(1)?,
+        uid: row.get(2)?,
+        name: row.get(4)?,
+        size: row.get::<_, i64>(5)?.max(0) as u64,
+        from_name: row.get(6)?,
+        subject: row.get(7)?,
+        timestamp: row.get(8)?,
+        data: row.get::<_, Option<Vec<u8>>>(9)?.map(Into::into),
+        downloaded: row.get(10)?,
+        folder_name: row.get(11)?,
+        versions: 1,
+        version_key: String::new(),
+    })
+}
+
 impl Cache {
     /// One page of the attachments gallery, filtered and ordered by the
     /// database rather than in the UI: with two decades of archive indexed
@@ -141,21 +208,13 @@ impl Cache {
     /// downloaded. Bytes ride along only for a cached file under `data_cap`, so
     /// a page stays small however far back it reaches.
     pub(crate) fn gallery_page(&self, q: &GalleryQuery) -> Vec<crate::models::GalleryItem> {
+        if q.group_versions {
+            return self.gallery_grouped(q).0;
+        }
         // Three leading parameters of our own, so the scope starts at ?4.
         let (where_sql, params) = q.where_clause(4);
         let sql = format!(
-            "SELECT am.account_id, am.folder_path, am.uid, am.idx, am.name, am.size, \
-                    COALESCE(m.from_name, ''), COALESCE(m.subject, ''), COALESCE(m.ts, 0), \
-                    CASE WHEN a.data IS NOT NULL AND LENGTH(a.data) <= ?1 THEN a.data ELSE NULL END, \
-                    a.uid IS NOT NULL, COALESCE(f.name, '') \
-             FROM attachment_meta am \
-             LEFT JOIN folders f \
-               ON f.account_id = am.account_id AND f.path = am.folder_path \
-             LEFT JOIN messages m \
-               ON m.account_id = am.account_id AND m.folder_path = am.folder_path AND m.uid = am.uid \
-             LEFT JOIN attachments a \
-               ON a.account_id = am.account_id AND a.folder_path = am.folder_path \
-              AND a.uid = am.uid AND a.idx = am.idx \
+            "SELECT {ITEM_COLUMNS} FROM attachment_meta am {ITEM_JOINS} \
              {where_sql} ORDER BY {} LIMIT ?2 OFFSET ?3",
             order_by(q.sort),
         );
@@ -163,21 +222,7 @@ impl Cache {
             let mut stmt = self.conn.prepare(&sql)?;
             let mut bound: Vec<&dyn rusqlite::ToSql> = vec![&q.data_cap, &q.limit, &q.offset];
             bound.extend(params.iter().map(|p| p as &dyn rusqlite::ToSql));
-            let rows = stmt.query_map(bound.as_slice(), |row| {
-                Ok(crate::models::GalleryItem {
-                    account_id: row.get(0)?,
-                    folder_path: row.get(1)?,
-                    uid: row.get(2)?,
-                    name: row.get(4)?,
-                    size: row.get::<_, i64>(5)?.max(0) as u64,
-                    from_name: row.get(6)?,
-                    subject: row.get(7)?,
-                    timestamp: row.get(8)?,
-                    data: row.get::<_, Option<Vec<u8>>>(9)?.map(Into::into),
-                    downloaded: row.get(10)?,
-                    folder_name: row.get(11)?,
-                })
-            })?;
+            let rows = stmt.query_map(bound.as_slice(), gallery_item)?;
             rows.collect()
         };
         run().unwrap_or_else(|e| {
@@ -186,9 +231,21 @@ impl Cache {
         })
     }
 
+    /// The page and how many rows the query matches in total: grouping finds
+    /// both in one pass.
+    pub(crate) fn gallery_page_and_total(
+        &self,
+        q: &GalleryQuery,
+    ) -> (Vec<crate::models::GalleryItem>, u32) {
+        if q.group_versions {
+            return self.gallery_grouped(q);
+        }
+        (self.gallery_page(q), self.gallery_total(q))
+    }
+
     /// How many attachments the same query matches in total — what the footer
     /// counts up to, and how the UI knows whether another page exists.
-    pub(crate) fn gallery_total(&self, q: &GalleryQuery) -> u32 {
+    pub(super) fn gallery_total(&self, q: &GalleryQuery) -> u32 {
         let (where_sql, params) = q.where_clause(1);
         let sql = format!(
             "SELECT COUNT(*) FROM attachment_meta am \

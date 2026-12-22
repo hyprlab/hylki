@@ -1,7 +1,9 @@
-//! Every secret Hylki keeps, in the system keyring (Secret Service), and
-//! the one thread all keyring calls run on.
+//! Every secret Hylki keeps, in the system keyring (Secret Service) with a
+//! copy in Hylki's own keychain ([`super::keychain`]), and the one thread all
+//! keyring calls run on.
 
 use super::accounts::AccountConfig;
+use super::keychain;
 
 /// Service name used for keyring entries; password items are keyed by email.
 pub(super) const KEYRING_SERVICE: &str = "co.hyprlab.Hylki";
@@ -134,18 +136,82 @@ pub(super) fn on_keyring_thread<T: Send + 'static>(f: impl FnOnce() -> T + Send 
     }
 }
 
-fn keyring_entry(key: &str) -> keyring::Result<keyring::Entry> {
+pub(super) fn keyring_entry(key: &str) -> keyring::Result<keyring::Entry> {
     keyring::Entry::new(KEYRING_SERVICE, key)
+}
+
+/// Read `entry`, trying a second time when the answer did not decrypt. Each
+/// call agrees on a key with the keyring to pass the secret under, and the
+/// oo7-daemon Fedora 45 came with (fixed by 0.7.3) gets about one in 256
+/// wrong: a password then read as an error, or was not saved.
+pub(super) fn get_from(entry: &keyring::Entry) -> keyring::Result<String> {
+    once_more(|| entry.get_password())
+}
+
+/// Store in `entry`, trying a second time as [`get_from`] does.
+pub(super) fn set_in(entry: &keyring::Entry, secret: &str) -> keyring::Result<()> {
+    once_more(|| entry.set_password(secret))
+}
+
+fn once_more<T>(call: impl Fn() -> keyring::Result<T>) -> keyring::Result<T> {
+    match call() {
+        Err(e) if is_bad_session(&e) => {
+            tracing::debug!("the keyring's session went wrong, trying once more: {e}");
+            call()
+        }
+        answer => answer,
+    }
+}
+
+/// Whether the key agreed on for the call was the trouble: the first text is
+/// the keyring crate's when it cannot decrypt what it read, the second
+/// oo7-daemon's when it cannot decrypt what it was to store. Nothing else is
+/// tried again, as the keyring may ask its user each time (#466).
+fn is_bad_session(e: &keyring::Error) -> bool {
+    let keyring::Error::PlatformFailure(e) = e else {
+        return false;
+    };
+    let text = e.to_string();
+    ["message decryption failed", "Failed to decrypt secret"]
+        .iter()
+        .any(|fault| text.contains(fault))
 }
 
 fn set_secret(key: &str, secret: &str) -> keyring::Result<()> {
     let (key, secret) = (key.to_owned(), secret.to_owned());
-    on_keyring_thread(move || keyring_entry(&key)?.set_password(&secret))
+    on_keyring_thread(move || set_own(&key, &secret))
 }
 
 fn delete_secret(key: &str) -> keyring::Result<()> {
     let key = key.to_owned();
-    on_keyring_thread(move || keyring_entry(&key)?.delete_credential())
+    on_keyring_thread(move || {
+        let deleted = keyring_entry(&key)?.delete_credential();
+        if matches!(deleted, Ok(()) | Err(keyring::Error::NoEntry)) {
+            keychain::keep(&key, None);
+        }
+        deleted
+    })
+}
+
+/// Store a secret of Hylki's. On the keyring thread only, as [`read_own`].
+fn set_own(key: &str, secret: &str) -> keyring::Result<()> {
+    set_in(&keyring_entry(key)?, secret)?;
+    keychain::keep(key, Some(secret));
+    Ok(())
+}
+
+/// Read a secret of Hylki's, `Ok(None)` when there is none. The system
+/// keyring's counts where the keychain has another: a Hylki from before the
+/// keychain wrote it since.
+fn read_own(key: &str) -> keyring::Result<Option<String>> {
+    match get_from(&keyring_entry(key)?) {
+        Ok(secret) => {
+            keychain::keep(key, Some(&secret));
+            Ok(Some(secret))
+        }
+        Err(keyring::Error::NoEntry) => Ok(keychain::copy_of(key)),
+        Err(e) => Err(e),
+    }
 }
 
 /// Keyring key for an account's separate SMTP password.
@@ -193,13 +259,7 @@ fn on_keyring_thread_within<T: Send + 'static>(
 /// keyring is locked or did not answer within `limit`. Not looked for under
 /// Vireo's or Veem's service: neither encrypted its cache.
 pub(crate) fn read_cache_key(limit: std::time::Duration) -> Result<Option<String>, String> {
-    on_keyring_thread_within(limit, || {
-        match keyring_entry(CACHE_KEY).and_then(|e| e.get_password()) {
-            Ok(key) => Ok(Some(key)),
-            Err(keyring::Error::NoEntry) => Ok(None),
-            Err(e) => Err(e.to_string()),
-        }
-    })
+    on_keyring_thread_within(limit, || read_own(CACHE_KEY).map_err(|e| e.to_string()))
 }
 
 pub(crate) fn store_cache_key(key: &str, limit: std::time::Duration) -> Result<(), String> {
@@ -274,13 +334,13 @@ fn eds_entry(uid: &str, label: &str) -> keyring::Result<keyring::Entry> {
 /// the source in the keyring's own app.
 pub(crate) fn store_eds_password(uid: &str, label: &str, password: &str) -> keyring::Result<()> {
     let (uid, label, password) = (uid.to_owned(), label.to_owned(), password.to_owned());
-    on_keyring_thread(move || eds_entry(&uid, &label)?.set_password(&password))
+    on_keyring_thread(move || set_in(&eds_entry(&uid, &label)?, &password))
 }
 
 /// Whether the keyring holds EDS's password for the source `uid`.
 pub(crate) fn has_eds_password(uid: &str) -> bool {
     let uid = uid.to_owned();
-    on_keyring_thread(move || eds_entry(&uid, "").and_then(|e| e.get_password()).is_ok())
+    on_keyring_thread(move || eds_entry(&uid, "").and_then(|e| get_from(&e)).is_ok())
 }
 
 pub(crate) fn delete_eds_password(uid: &str) {
@@ -340,13 +400,10 @@ fn load_key(key: &str) -> Option<String> {
 /// account in with an empty one until Hylki restarted (#375).
 fn read_key(key: &str) -> Result<Option<String>, String> {
     let key = key.to_owned();
-    on_keyring_thread(
-        move || match keyring_entry(&key).and_then(|e| e.get_password()) {
-            Ok(password) => Ok(Some(password)),
-            Err(keyring::Error::NoEntry) => Ok(load_legacy_key(&key)),
-            Err(e) => Err(e.to_string()),
-        },
-    )
+    on_keyring_thread(move || match read_own(&key) {
+        Ok(None) => Ok(load_legacy_key(&key)),
+        read => read.map_err(|e| e.to_string()),
+    })
 }
 
 /// [`load_password`], with a keyring that could not be read as an error.
@@ -368,13 +425,13 @@ fn load_legacy_key(key: &str) -> Option<String> {
         let Ok(old) = keyring::Entry::new(pred.keyring_service, key) else {
             continue;
         };
-        let Ok(password) = old.get_password() else {
+        let Ok(password) = get_from(&old) else {
             continue;
         };
         if password.is_empty() {
             continue;
         }
-        match keyring_entry(key).and_then(|new| new.set_password(&password)) {
+        match set_own(key, &password) {
             Ok(()) => tracing::info!("keyring entry for {key} carried over from {}", pred.name),
             Err(e) => tracing::warn!("could not carry the keyring entry for {key} over: {e}"),
         }
@@ -394,5 +451,51 @@ fn delete_key(key: &str) {
     match delete_secret(key) {
         Ok(()) | Err(keyring::Error::NoEntry) => {}
         Err(e) => tracing::warn!("could not delete keyring entry for {key}: {e}"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// What `once_more` answers when every call fails with `text`, and how
+    /// many calls it made.
+    fn failing(text: &str) -> (keyring::Result<()>, u32) {
+        let calls = std::cell::Cell::new(0);
+        let answer = once_more(|| {
+            calls.set(calls.get() + 1);
+            Err(keyring::Error::PlatformFailure(text.into()))
+        });
+        (answer, calls.get())
+    }
+
+    #[test]
+    fn a_bad_session_is_tried_once_more() {
+        for text in [
+            "Crypto error: message decryption failed",
+            "zbus error: org.freedesktop.DBus.Error.Failed: Failed to decrypt secret Openssl error",
+        ] {
+            let (answer, calls) = failing(text);
+            assert!(answer.is_err());
+            assert_eq!(calls, 2);
+        }
+        let first = std::cell::Cell::new(true);
+        let answer = once_more(|| match first.replace(false) {
+            true => Err(keyring::Error::PlatformFailure(
+                "Crypto error: message decryption failed".into(),
+            )),
+            false => Ok("secret"),
+        });
+        assert_eq!(answer.unwrap(), "secret");
+    }
+
+    /// The keyring may ask its user for every call.
+    #[test]
+    fn no_other_failure_is_tried_again() {
+        assert_eq!(failing("SS error: prompt dismissed").1, 1);
+        assert!(!is_bad_session(&keyring::Error::NoEntry));
+        assert!(!is_bad_session(&keyring::Error::NoStorageAccess(
+            "message decryption failed".into()
+        )));
     }
 }

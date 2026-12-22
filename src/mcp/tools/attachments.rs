@@ -123,7 +123,7 @@ impl Mail {
                 return Err(format!("Hylki could not download this message: {why}"))
             }
         };
-        tokio::task::spawn_blocking(move || crate::worker::extract_attachments_of(&raw))
+        tokio::task::spawn_blocking(move || crate::worker::attachments_of(&raw).0)
             .await
             .map_err(|e| e.to_string())
     }

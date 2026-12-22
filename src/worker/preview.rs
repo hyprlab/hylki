@@ -8,6 +8,15 @@ pub(super) fn text_like(ctype: &str) -> bool {
     ctype.starts_with("text/") || ctype.starts_with("multipart/") || ctype.starts_with("message/")
 }
 
+/// What the list says for a message whose (lowercased) Content-Type is
+/// S/MIME encryption (#847), as [`pgp_preview`] does for OpenPGP.
+pub(super) fn smime_preview(ctype: &str) -> Option<String> {
+    let pkcs7 = ctype.starts_with("application/pkcs7-mime")
+        || ctype.starts_with("application/x-pkcs7-mime");
+    (pkcs7 && ctype.contains("enveloped-data"))
+        .then(|| crate::models::ENCRYPTED_PREVIEW.to_string())
+}
+
 /// Whether decoded body bytes are a file rather than text: control
 /// characters that no text carries (a zip opens `PK\x03\x04`, a PDF's
 /// streams are full of them). A row showing such bytes as letters is worse
@@ -600,6 +609,23 @@ mod tests {
         assert_eq!(crate::models::preview_display("Hello"), "Hello");
         assert_eq!(pgp_preview("Version 1 of the plan is attached"), None);
         assert_eq!(preview_from_part(b"Hello there", None, None), "Hello there");
+    }
+
+    #[test]
+    fn preview_names_an_smime_encrypted_message() {
+        let marker = Some(crate::models::ENCRYPTED_PREVIEW.to_string());
+        for ctype in [
+            "application/pkcs7-mime; smime-type=enveloped-data; name=\"smime.p7m\"",
+            "application/x-pkcs7-mime; name=smime.p7m; smime-type=\"authenveloped-data\"",
+        ] {
+            assert_eq!(smime_preview(&ctype.to_ascii_lowercase()), marker);
+        }
+        // Signed only: readable, once it is opened out of its signature.
+        assert_eq!(
+            smime_preview("application/pkcs7-mime; smime-type=signed-data"),
+            None
+        );
+        assert_eq!(smime_preview("application/pdf; name=enveloped-data"), None);
     }
 
     #[test]

@@ -14,8 +14,6 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-use super::Gpg;
-
 /// Counts the user's opens: a cancel holds only within the open it came in.
 static OPENS: AtomicU64 = AtomicU64::new(0);
 
@@ -39,31 +37,33 @@ pub(crate) fn new_open() {
     OPENS.fetch_add(1, Ordering::Relaxed);
 }
 
-/// Whether a prompt cancelled in this open still holds for `gpg`.
-pub(super) fn held(gpg: &Gpg) -> bool {
+/// Whether a prompt cancelled in this open still holds for the GnuPG in
+/// `home` (`None` = the user's own). gpgsm asks through the same agent, so
+/// S/MIME mail (#847) shares the hold.
+pub(in crate::mail) fn held(home: &Option<PathBuf>) -> bool {
     let open = OPENS.load(Ordering::Relaxed);
     let mut guard = HELD.lock().unwrap_or_else(|e| e.into_inner());
     let map = guard.get_or_insert_with(HashMap::new);
-    match map.get_mut(&gpg.home) {
+    match map.get_mut(home) {
         Some((at_open, last)) if *at_open == open && last.elapsed() < IDLE => {
             *last = Instant::now();
             true
         }
         Some(_) => {
-            map.remove(&gpg.home);
+            map.remove(home);
             false
         }
         None => false,
     }
 }
 
-/// The user cancelled the prompt for `gpg`'s key.
-pub(super) fn cancelled(gpg: &Gpg) {
+/// The user cancelled the prompt for a key of the GnuPG in `home`.
+pub(in crate::mail) fn cancelled(home: &Option<PathBuf>) {
     let open = OPENS.load(Ordering::Relaxed);
     let mut guard = HELD.lock().unwrap_or_else(|e| e.into_inner());
     guard
         .get_or_insert_with(HashMap::new)
-        .insert(gpg.home.clone(), (open, Instant::now()));
+        .insert(home.clone(), (open, Instant::now()));
 }
 
 /// Whether gpg's status lines say the passphrase was not given: cancelled

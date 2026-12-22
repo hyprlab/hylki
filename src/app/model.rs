@@ -446,6 +446,8 @@ pub(crate) struct AppModel {
     pub(super) message_totals: bool,
     /// Preference: Trash and Junk wear unread chips like other folders.
     pub(super) trash_junk_unread: bool,
+    /// Preference: mark as read when moved to Trash.
+    pub(super) trash_mark_read: bool,
     /// Preference: the sidebar's New Message button (#750); off, the list
     /// header's + is always there instead.
     pub(super) compose_button: bool,

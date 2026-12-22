@@ -209,7 +209,7 @@ impl Compose {
         }
         // A message going out encrypted must not have its text
         // handed to a third party on the way.
-        if self.encrypt {
+        if self.encrypts() {
             let parent = root.root().and_downcast::<gtk::Window>();
             alert(
                 parent.as_ref(),

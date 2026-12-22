@@ -38,11 +38,22 @@ pub(in crate::worker) fn structure_has_attachment(
         // message carries files before it will ask for them.
         Bs::Text { common, .. } => is_attachment(common) || is_calendar(common),
         Bs::Basic { common, other, .. } | Bs::Message { common, other, .. } => {
-            is_attachment(common)
-                || (!is_receipt_report(common)
-                    && (other.id.is_none() || decoded_size(other) >= INLINE_ATTACHMENT_MIN))
+            !is_smime_signature(common)
+                && (is_attachment(common)
+                    || (!is_receipt_report(common)
+                        && (other.id.is_none() || decoded_size(other) >= INLINE_ATTACHMENT_MIN)))
         }
     }
+}
+
+/// Whether a BODYSTRUCTURE part is an S/MIME signature (#847), which the
+/// reader checks rather than lists. Programs mark it as an attachment, and
+/// every signed message would wear a paperclip for it.
+fn is_smime_signature(common: &async_imap::imap_proto::types::BodyContentCommon) -> bool {
+    let sub = &common.ty.subtype;
+    common.ty.ty.eq_ignore_ascii_case("application")
+        && (sub.eq_ignore_ascii_case("pkcs7-signature")
+            || sub.eq_ignore_ascii_case("x-pkcs7-signature"))
 }
 
 /// Whether a BODYSTRUCTURE part is a read receipt's report (#520), which

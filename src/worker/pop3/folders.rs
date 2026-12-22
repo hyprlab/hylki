@@ -7,7 +7,7 @@ use crate::cache::Cache;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::Folder;
 use crate::worker::folders::{classify_with_source, number_folders};
-use crate::worker::WorkerEvent;
+use crate::worker::{SeenMarks, WorkerEvent};
 
 use super::{pop3_delete_all, Pop3Worker, INBOX};
 
@@ -128,30 +128,31 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
     }
 
     /// Put messages a move took to `path` back in `dest`, found by
-    /// Message-ID, and show `dest` again. Answers the app's undo.
+    /// Message-ID and marked as `marks` says, and show `dest` again. Answers
+    /// the app's undo.
     pub(super) fn move_back(
         &mut self,
         path: &str,
         dest: &str,
         dest_folder_id: u32,
         message_ids: &[String],
+        marks: &SeenMarks,
     ) {
         let account_id = self.account_id;
         let Some(cache) = self.cache.as_ref() else {
             return;
         };
-        let uids: Vec<u32> = cache
-            .load_messages(account_id, path, self.folder_id(path))
-            .into_iter()
-            .filter(|m| message_ids.contains(&m.message_id))
-            .map(|m| m.uid)
-            .collect();
-        if uids.is_empty() {
+        let mut found = cache.load_messages(account_id, path, self.folder_id(path));
+        found.retain(|m| message_ids.contains(&m.message_id));
+        if found.is_empty() {
             tracing::info!("undo: the messages are no longer where that move put them");
             return;
         }
-        for &uid in &uids {
-            cache.relocate_message(account_id, path, uid, dest, uid);
+        for m in &found {
+            if marks.covers(&m.message_id) {
+                cache.set_unread(account_id, path, m.uid, !marks.seen);
+            }
+            cache.relocate_message(account_id, path, m.uid, dest, m.uid);
         }
         self.show_folder(dest_folder_id, dest);
     }
@@ -392,5 +393,38 @@ mod tests {
         assert!(cache.uids_outside(1, INBOX).contains(&42));
         assert_eq!(cache.folder_counts(1, "Archive").0, 1);
         assert_eq!(cache.folder_counts(1, INBOX).0, 0);
+    }
+
+    /// Mail marked read on its way to Trash is unread again after an undo,
+    /// and the read message that went with it stays read (#850).
+    #[test]
+    fn an_undo_puts_back_only_the_unread_marks_the_move_took() {
+        let cache = Cache::in_memory().unwrap();
+        let mut rows = [
+            crate::models::test_util::msg(1, 4, 1),
+            crate::models::test_util::msg(1, 4, 2),
+        ];
+        for (m, id) in rows.iter_mut().zip(["a@x", "b@x"]) {
+            m.message_id = id.into();
+            m.unread = false;
+        }
+        cache.save_messages(1, "Trash", &rows);
+        let mut worker = Pop3Worker {
+            account_id: 1,
+            account: crate::worker::test_support::sample_account(),
+            cache: Some(cache),
+            emit: |_| {},
+            offline: crate::worker::offline::Offline::default(),
+            folders: seed_folders(1, None, &[]),
+        };
+        let ids = ["a@x".to_string(), "b@x".to_string()];
+        worker.move_back("Trash", INBOX, 1, &ids, &SeenMarks::unread(["a@x".into()]));
+        let back = worker.cache.as_ref().unwrap().load_messages(1, INBOX, 1);
+        let unread: Vec<(&str, bool)> = back
+            .iter()
+            .map(|m| (m.message_id.as_str(), m.unread))
+            .collect();
+        assert_eq!(unread.len(), 2);
+        assert!(unread.contains(&("a@x", true)) && unread.contains(&("b@x", false)));
     }
 }

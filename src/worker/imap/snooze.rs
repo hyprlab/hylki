@@ -7,12 +7,12 @@ use async_imap::types::Fetch;
 use futures::TryStreamExt;
 
 use super::{ensured, After, Emit, ImapWorker};
-use crate::worker::imap::mutate::move_messages;
+use crate::worker::imap::mutate::{move_messages, store_flags};
 use crate::worker::imap::retry::load_messages_retry;
 use crate::worker::imap::summary::message_id_of;
 use crate::worker::imap::wire::{search_uids, sel, store_uids, uid_set};
 use crate::worker::imap::ImapSession;
-use crate::worker::WorkerEvent;
+use crate::worker::{SeenMarks, WorkerEvent};
 
 /// The UIDs `message_ids` have in `path`, where a move put them: their UIDs
 /// changed in transit, their Message-IDs did not. Leaves `path` selected.
@@ -52,6 +52,25 @@ pub(super) async fn find_by_message_ids(
         );
     }
     Ok(uids)
+}
+
+/// Mark the messages of `message_ids` in `path` that `marks` covers.
+pub(super) async fn set_marks(
+    sess: &mut ImapSession,
+    path: &str,
+    message_ids: &[String],
+    marks: &SeenMarks,
+) -> Result<(), async_imap::error::Error> {
+    let marked: Vec<String> = message_ids
+        .iter()
+        .filter(|id| marks.covers(id))
+        .cloned()
+        .collect();
+    if marked.is_empty() {
+        return Ok(());
+    }
+    let uids = find_by_message_ids(sess, path, &marked).await?;
+    store_flags(sess, path, &uids, "\\Seen", marks.seen).await
 }
 
 /// How many Message-IDs one search asks for. A search per id cost a round

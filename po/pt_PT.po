@@ -1275,6 +1275,16 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "A copiar uma mensagem para Neste computador…"
 msgstr[1] "A copiar {n} mensagens para Neste computador…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"A mensagem está assinada ou encriptada, e remover um ficheiro comprometeria "
+"a sua integridade"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Não foi possível guardar a mensagem: {e}"
+
 msgid "Sending message…"
 msgstr "A enviar mensagem…"
 
@@ -2632,6 +2642,136 @@ msgstr ""
 "A organização do remetente classificou esta mensagem como “{label}”. O Hylki "
 "mostra a classificação, mas não aplica as suas regras."
 
+#, fuzzy
+msgid "The server did not answer."
+msgstr "O servidor demorou demasiado tempo a responder."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Não foi possível ler a resposta do servidor."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Desencriptada com a sua chave."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"O GnuPG (gpg) não está instalado, pelo que não é possível ler esta mensagem."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Encriptada; assinada com uma chave que não possui ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Mensagem encriptada"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"O GnuPG (gpg) não está instalado, pelo que não é possível ler esta mensagem."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "O gpg não conseguiu eliminar a chave."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"O GnuPG (gpg) não está instalado, pelo que não é possível ler esta mensagem."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "{name} guardado"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"A chave de assinatura não corresponde a {addr}, o endereço do remetente da "
+"mensagem, pelo que a assinatura não confirma quem a enviou."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "O certificado S/MIME de {address} expirou."
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Pastas neste computador"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Revogada"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "O certificado S/MIME de {address} foi revogado."
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "O certificado S/MIME de {address} foi revogado."
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "O certificado S/MIME de {address} expirou."
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "O certificado S/MIME de {address} foi revogado."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "O certificado S/MIME de {address} foi revogado."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "O certificado S/MIME de {address} expirou."
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "O certificado S/MIME de {address} expirou."
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Não foi possível verificar o certificado do servidor: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "O gpg não encriptou a mensagem."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Não foi possível verificar o certificado do servidor."
+
 msgid "gpgsm did not sign the message."
 msgstr "O gpgsm não assinou a mensagem."
 
@@ -2775,27 +2915,14 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Lida por {count} de {total}"
 
-msgid "Verified sender"
-msgstr "Remetente verificado"
-
-msgid "Sender not verified"
-msgstr "Remetente não verificado"
-
-msgid "Check this sender"
-msgstr "Verificar este remetente"
-
-msgid "Possible forgery"
-msgstr "Possível falsificação"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Encriptada com OpenPGP; não foi possível desencriptá-la"
 
-msgid "Encrypted with OpenPGP"
-msgstr "Encriptada com OpenPGP"
-
+#, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr ""
 "Encriptada e assinada por {signer}, cuja chave não corresponde ao endereço "
 "do remetente, {addr}"
@@ -2809,6 +2936,88 @@ msgid ""
 "altered"
 msgstr ""
 "Encriptada; a assinatura não corresponde, a mensagem pode ter sido alterada"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Encriptada e assinada por {signer} com uma chave expirada"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Encriptada e assinada por {signer} com uma chave revogada"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Assinar com S/MIME"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+"Assinada por {signer}, cuja chave não corresponde ao endereço do remetente, "
+"{addr}"
+
+msgid "Signed by {signer}"
+msgstr "Assinada por {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"A assinatura OpenPGP não corresponde; a mensagem pode ter sido alterada"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Assinada por {signer} com uma chave expirada"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Assinada por {signer} com uma chave revogada"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Assinada com OpenPGP; não foi possível verificar a assinatura"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Assinada, chave não confiável"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Assinada, chave expirada"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Assinada, chave revogada"
+
+msgid "Verified sender"
+msgstr "Remetente verificado"
+
+msgid "Sender not verified"
+msgstr "Remetente não verificado"
+
+msgid "Check this sender"
+msgstr "Verificar este remetente"
+
+msgid "Possible forgery"
+msgstr "Possível falsificação"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Encriptada com OpenPGP; não foi possível desencriptá-la"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Encriptada com OpenPGP"
+
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr ""
+"Encriptada e assinada por {signer}, cuja chave não corresponde ao endereço "
+"do remetente, {addr}"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Encriptada; assinada com uma chave que não possui ({id})"
@@ -2829,9 +3038,6 @@ msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
 "Assinada por {signer}, cuja chave não corresponde ao endereço do remetente, "
 "{addr}"
-
-msgid "Signed by {signer}"
-msgstr "Assinada por {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -3919,11 +4125,36 @@ msgstr "A carregar mais…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} pessoa"
+msgstr[1] "{n} pessoas"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "No preview available"
+msgstr "Pré-visualização indisponível"
+
+msgid "Next"
+msgstr "Seguinte"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} de {total}"
+
 msgid "Type"
 msgstr "Tipo"
 
 msgid "Folders to pull from"
 msgstr "Pastas de origem"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Agrupar mensagens por conversa"
 
 msgid "File"
 msgstr "Ficheiro"
@@ -4015,15 +4246,6 @@ msgstr "Tipo (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tipo (Z–A)"
-
-msgid "Previous"
-msgstr "Anterior"
-
-msgid "No preview available"
-msgstr "Pré-visualização indisponível"
-
-msgid "Next"
-msgstr "Seguinte"
 
 msgid "Open in the default app"
 msgstr "Abrir na aplicação predefinida"
@@ -5066,6 +5288,31 @@ msgstr "Sempre"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "A opção Automático utiliza a chave cujo endereço corresponde."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Calendário"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Mostrar ou ocultar"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Visíveis"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Bem-vindo ao Hylki, anteriormente {old}"
 
@@ -5630,7 +5877,9 @@ msgstr "Chave OpenPGP do servidor de chaves keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Não é possível fazer uma impressão em série de uma mensagem encriptada"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Cada mensagem precisa da chave do respetivo destinatário. Desative Encriptar "
 "para usar a impressão em série."
@@ -5765,9 +6014,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr "Baixa"
 
-msgid "Sign with S/MIME"
-msgstr "Assinar com S/MIME"
-
 msgid "Show the message as it will be sent"
 msgstr "Mostrar a mensagem tal como será enviada"
 
@@ -5787,8 +6033,48 @@ msgstr "Inserir antes do texto"
 msgid "Insert After the Text"
 msgstr "Inserir depois do texto"
 
+msgid "Sign with S/MIME"
+msgstr "Assinar com S/MIME"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Assinar com S/MIME"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Encriptada com OpenPGP; não foi possível desencriptá-la"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Encriptada com OpenPGP; não foi possível desencriptá-la"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "O correio enviado com OpenPGP não é assinado com S/MIME."
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Encriptada com OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Ocultar o assunto das mensagens encriptadas"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Assinar com S/MIME"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Destinatários"
+msgstr[1] "Destinatários"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Guardar sem encriptação"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6066,9 +6352,6 @@ msgstr "Configurado no Hylki"
 msgid "From GNOME Online Accounts"
 msgstr "Das Contas online do GNOME"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Mantido pelo Evolution Data Server, configurado no Evolution ou nos "
@@ -6266,6 +6549,10 @@ msgstr "Adicionar aos contactos"
 
 msgid "Directory"
 msgstr "Diretório"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Notificações"
 
 msgid "Members"
 msgstr "Membros"
@@ -6889,9 +7176,6 @@ msgstr ""
 "• Atualizar o “xdg-desktop-portal” e terminar e voltar a iniciar a sessão "
 "poderá corrigir a abertura direta das ligações"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} de {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Em Para, indique o campo que contém o endereço, como {{Email}}."
 
@@ -7438,8 +7722,10 @@ msgstr "A chave do remetente foi obtida e importada."
 msgid "The sender’s key was already in your keyring."
 msgstr "A chave do remetente já se encontrava no seu porta-chaves."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7630,8 +7916,11 @@ msgstr "Assinada por {signer}"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} encontrado."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"O GnuPG não foi encontrado. Instale o pacote gnupg para ler mensagens "
+"encriptadas e verificar assinaturas."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7639,6 +7928,15 @@ msgstr "Botões das notificações"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Chaves de outras pessoas"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 anos"
@@ -7764,9 +8062,6 @@ msgstr "Chaves não verificadas que utiliza para encriptar"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "A opção Enviar mesmo assim desativou o aviso para estas chaves."
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9862,7 +10157,20 @@ msgstr ""
 "Não foi possível ler a palavra-passe de {email} no porta-chaves ({e}). O "
 "Hylki tenta novamente na próxima ligação."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Continuou a não ser possível enviar «{subject}»: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Continuou a não ser possível enviar «{subject}»: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "O rascunho não é uma mensagem OpenPGP."
 
 msgid "The draft could not be decrypted."
@@ -9881,11 +10189,14 @@ msgstr ""
 "Não existe um certificado S/MIME para {address}. Importe um com o gpgsm ou "
 "desative Assinar com S/MIME no menu Enviar."
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "O certificado S/MIME de {address} foi revogado."
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "O certificado S/MIME de {address} expirou."
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"Não existe um certificado S/MIME para {address}. Importe um com o gpgsm ou "
+"desative Assinar com S/MIME no menu Enviar."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -10005,9 +10316,6 @@ msgid ""
 msgstr ""
 "Esta conta não tem permissão para enviar de {address}. A sua organização "
 "concede essa permissão no Exchange."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Continuou a não ser possível enviar «{subject}»: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Não foi possível carregar o código fonte: {e}"
@@ -10173,15 +10481,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "A ler {n} mensagens…"
 msgstr[1] "A ler {n} mensagens…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Sem ligação à rede. A mensagem está na Caixa de saída e será enviada quando "
-"a ligação for restabelecida."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10196,6 +10495,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Falha ao enviar: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Sem ligação à rede. A mensagem está na Caixa de saída e será enviada quando "
+"a ligação for restabelecida."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "«{subject}» será enviada {when}"
@@ -10388,6 +10694,23 @@ msgstr "As chaves são geridas em OpenPGP, na barra lateral."
 
 msgid "The Send menu turns it off for one message."
 msgstr "O menu Enviar permite desativar esta opção para uma mensagem."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Encriptada e assinada"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Encriptar com a chave OpenPGP de cada destinatário"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Notificações"
 
 msgid "GNOME Online Account"
 msgstr "Conta online do GNOME"
@@ -10707,6 +11030,18 @@ msgstr ""
 "clientes"
 
 #, fuzzy
+msgid "Older version"
+msgstr "Chaves OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Eliminar conversa"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} de {total}"
+
+#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 "O início de sessão e a opção Contactos encontram-se nas Definições do GNOME."
@@ -10737,6 +11072,10 @@ msgstr "Pastas neste computador"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Em {places}"
 
 #, fuzzy
 msgid "Add Account"
@@ -11037,6 +11376,10 @@ msgstr "Aplicado após reiniciar."
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "As conversas marcam cada mensagem à medida que esta entra no campo de visão."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Marcar como lida ou não lida"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 repõe a predefinição."

@@ -19,7 +19,7 @@ keyboard.
 - [Grammar checking](#grammar-checking)
 - [Writing in Markdown or HTML](#writing-in-markdown-or-html)
 - [OpenPGP (encrypted and signed mail)](#openpgp-encrypted-and-signed-mail)
-- [S/MIME (signed mail)](#smime-signed-mail)
+- [S/MIME](#smime)
 - [Send with Hylki from GNOME Files](#send-with-hylki-from-gnome-files)
 - [Privacy](#privacy)
 
@@ -261,14 +261,14 @@ and while it is open the sidebar lists its address books instead of the
 mail.
 
 With the account rail, **Attachments** has the sidebar to itself in the same
-way: under its search come the gallery's controls, which
-otherwise sit in its footer (thumbnails or a list and their size, the
-account, the type, the order, and the folders it pulls from), with the
-count at the sidebar's foot. The size slider sets how many thumbnails go
-in a row: six in the middle, up to eleven toward its start and one at its
-end, fewer when the window is too narrow for them. With the rail, each
-module's sidebar starts with its search, always shown: <kbd>Ctrl+F</kbd>
-puts the cursor in it, and **Esc** empties it.
+way: under its search come the gallery's controls, which otherwise sit in
+its footer (thumbnails or a list and their size, the account, the type, the
+order, whether file versions are grouped, and the folders it pulls from),
+with the count at the sidebar's foot. The size slider sets how many
+thumbnails go in a row: six in the middle, up to eleven toward its start and
+one at its end, fewer when the window is too narrow for them. With the rail,
+each module's sidebar starts with its search, always shown:
+<kbd>Ctrl+F</kbd> puts the cursor in it, and **Esc** empties it.
 
 Each tag under Tags, in the unified section and in each account, shows how
 many unread messages carry it. The count covers what the tag's view lists:
@@ -592,6 +592,26 @@ Hylki's preview prints the file it shows from its printer button or
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as
 `org.gnome.NautilusPreviewer`.
+
+### File versions in Attachments
+
+**Group file versions**, the switch under the sort order, or without the
+account rail the button beside it, shows a file that was sent back and forth
+in a conversation once, as its newest version. The
+number of versions is on its thumbnail; in the list view it is a button that
+folds the versions out, oldest first. In the preview, **Version 2 of 3** and
+the arrows beside it go from one to the next, and a click on it lists who
+sent each one, when, and its size. The buttons and the right-click menu act
+on the newest version, and in the preview on the one shown. Off, as it
+starts, every attachment has a place of its own.
+
+Versions are files of one conversation with the same type and the same name,
+apart from endings such as `(2)`, `_v3`, `final` or a date. A bare number is
+part of the name: `invoice 1` and `invoice 2` are two files. A file passed on
+unchanged is not a new version, nor is the copy of a message in another
+folder. Two such files in one message stay apart, and so do names a camera
+or a mail program makes up, such as `image001.png`. Only the folders
+Attachments pulls from count, so turn on Sent to see your own versions.
 
 ### Deleting an attachment from the server
 
@@ -1345,6 +1365,15 @@ Calendars menu does; other apps go on showing them. Its page has a switch
 for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
+
+An account set up in two places, in GNOME Online Accounts and in Evolution
+say, brings each of its calendars and task lists twice. Hylki asks whether to
+show them once or twice, in the calendar or when this list is opened.
+**Show Once** keeps the ones from GNOME Online Accounts where it is one of
+the two, and those only the other has. In this list the other account then
+says **Shown from** and the place: its switch shows all of its calendars
+again, and the switches on its page one at a time. Two people's accounts that
+share a calendar are left alone. Stored as `duplicates` in `calendar.toml`.
 
 **On This Computer**, first in the list, holds the calendars and task lists
 kept on this computer: the **Personal** calendar and task list Evolution
@@ -2539,13 +2568,58 @@ signature** or **Signed, unknown key**.
 - *Nothing to encrypt with for an address*: that person's key is missing;
   see step 3.
 
-### S/MIME (signed mail)
+### S/MIME
 
-Hylki can sign the mail an account sends with an S/MIME certificate, the
-kind a certificate authority issues for an email address. It signs through
-**gpgsm**, GnuPG's S/MIME program, so the certificate lives beside your
-OpenPGP keys and gpg-agent asks for its passphrase. Reading S/MIME mail and
-encrypting with it are not supported yet.
+Hylki reads encrypted and signed S/MIME mail, and signs and encrypts the mail
+you send with an S/MIME certificate, the kind a certificate authority
+issues for an email address. It works through **gpgsm**, GnuPG's S/MIME
+program, so the certificate lives beside your OpenPGP keys and gpg-agent asks
+for its passphrase.
+
+The Flatpak brings gpgsm along. Elsewhere it is a package of its own:
+`gnupg2-smime` on Fedora, `gpgsm` on Debian and Ubuntu.
+
+#### Reading
+
+**Encrypted mail** is decrypted when you open it, with the certificate you
+imported (step 1 below). Nothing decrypted is written to disk, and the list
+shows a lock in place of a preview. Remote content in it is never loaded
+unless the message was also signed: most S/MIME encryption does not notice
+when a message is altered on its way, and a picture added to it could carry
+its text to somebody else.
+
+An answer to an encrypted message starts out encrypted too. A forward does not,
+and the composer says so above the message.
+
+**Signed mail** needs no certificate of your own. The label beside the sender
+says what became of the signature, and clicking it gives the details:
+
+- *Signed*: the message is as it was sent, and the certificate is the
+  sender's and trusted.
+- *Signed, certificate not trusted*: nobody on this computer vouches for the
+  authority that issued the certificate.
+- *Signed, certificate expired* or *revoked*. Mail kept for longer than its
+  certificate was valid shows as expired; the details give the date it was
+  signed.
+- *Signed by another address*: the certificate is not for the address the
+  message is from.
+- *Bad signature*: the message is not what was signed.
+
+Hylki trusts the certificate authorities your system trusts for email, and
+those in gpgsm's `~/.gnupg/trustlist.txt`. A line there that starts with `!`
+marks an authority as not trusted, also when the system trusts it. Debian and
+Ubuntu keep one list of authorities for websites and email alike, so there it
+is that one.
+
+Whether a certificate has been revoked is looked up when a message signed by
+it is on screen, from the address its authority gives, and only for a
+certificate that is trusted. When that cannot be done, the signature stays
+valid and the details say so.
+
+The certificates in signed mail are kept in a keybox of Hylki's own, not in
+yours.
+
+#### Signing
 
 **1. Put your certificate in gpgsm**
 
@@ -2597,15 +2671,88 @@ address:
   filter's forward, a read receipt, an answer to an invitation.
 
 Before it signs, gpgsm checks the certificate authority's revocation list.
-When the list cannot be fetched (offline, or the authority's server is down),
-the message is signed without that check, as Thunderbird does. A certificate
+When the list cannot be fetched or checked (offline, the authority's server is
+down, or the certificate that signed the list is missing), the message is signed without that check, as Thunderbird does. A certificate
 the list says is revoked is refused.
+
+#### Encrypting
+
+Tick *Encrypt with S/MIME* in the menu beside *Send*. It is there when gpgsm has
+a certificate of your own for the address you write from (step 1 above), as
+your copy in Sent is encrypted to it. A blue lock in the header then shows that
+the message goes out encrypted. It is signed as well, unless you untick *Sign
+with S/MIME*.
+
+You need a certificate for everyone the message goes to. **It comes with any
+signed message from them**, once you have opened it, or you can import one with
+`gpgsm --import`. The lock on each recipient says whether there is one, who
+issued it and until when it is valid. Hylki uses only certificates that allow
+encryption, have not expired and come from an authority you trust, as for
+[reading](#reading), and of several the one that is valid longest.
+
+To have mail encrypted without ticking it each time, open the account in
+*Settings → Accounts* and turn on *S/MIME → Encrypt when possible*, or set
+`smime_encrypt_when_possible = true` on the account in `accounts.toml`.
+*Encrypt with S/MIME* then comes on as soon as every recipient has a usable
+certificate, and goes off again when you add someone who has none. Once you
+tick or untick it yourself, it stays as you set it for that message.
+
+**A certificate directory.** Many universities and companies publish their
+people's certificates in an LDAP directory. Enter its address under
+*Certificate directory* in the account's settings, with the base to search,
+or set `smime_directory` on the account in `accounts.toml`:
+
+```toml
+smime_directory = "ldaps://ldap.example.edu/dc=example,dc=edu"
+```
+
+While a message is to be encrypted, or the account encrypts when possible,
+the directory is asked for whoever has no usable certificate yet. The server
+is then told those addresses; `ldaps://` keeps them from everybody else. What
+it answers has to come from an authority you trust like any other certificate.
+Hylki asks without signing in, so a directory that wants a password is not
+supported.
+
+*Settings → Encryption → S/MIME → Other People's Certificates* lists all that
+Hylki has, with the issuer, the fingerprint and until when each is valid. A
+contact's page shows theirs.
+
+Before the message leaves, Hylki asks the authorities whether a certificate was
+revoked, and goes ahead when one does not answer. If someone has no usable
+certificate, nothing is sent: you are told who and why, and can go back, leave
+that recipient out, or send the message unencrypted.
+
+- **The subject is not encrypted**, as in Outlook and Thunderbird. Neither is
+  who the message is from and to.
+- **Bcc** recipients each get a message of their own. S/MIME writes into a
+  message whom it is encrypted to, so in a shared one the others could tell.
+  They are sent one after the other from the Outbox, and one that fails waits
+  there by itself. The copy in Sent is encrypted to you alone and has the Bcc
+  inside, where only you can read it.
+- **With Microsoft 365** the server files what it sends, so Sent has a copy for
+  each Bcc recipient, with their address readable on it.
+- **Drafts** are encrypted to you alone, with their Bcc inside. Without a
+  certificate of your own a draft is kept readable.
+- A message goes out with OpenPGP or with S/MIME, not both. Mail merge, and
+  mail Hylki sends by itself, is not encrypted.
 
 **Troubleshooting**
 
-- *No S/MIME certificate for an address*: gpgsm has no certificate with a
-  private key for it. `gpgsm --list-secret-keys` shows the ones it has; see
-  step 1.
+- *No S/MIME certificate for an address*: for your own, gpgsm has no
+  certificate that names it. `gpgsm --list-keys` shows the ones it has; see
+  step 1. For somebody else's, ask them for a signed message.
+- *The certificate directory could not be asked*: the server did not answer or
+  refused. Check the address in the account's settings; some directories
+  answer only inside the organization's network or VPN.
+- *Is only for signing*: some authorities issue two certificates, and only the
+  one for signing is known. The other one usually comes with signed mail too.
+- *Has no private key*: the certificate was imported without its key. Import
+  the `.p12` file as in step 1.
+- *Encrypted to a certificate you do not have*: gpgsm has no private key the
+  message was encrypted to. Import the certificate it was sent to, also when
+  that is an old one, as in step 1.
+- *The certificate that issued it is missing*: import your certificate
+  authority's intermediate and root certificates with `gpgsm --import`.
 - *Has expired* or *has been revoked*: the certificate authority issues a
   new certificate, which you import as in step 1.
 
@@ -2814,6 +2961,14 @@ and PDFs open in the same full-window preview. A conversation's window
 gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
+
+**Settings → Reading → Mark as read when moved to Trash** marks unread mail
+read on its way to Trash, so deleted mail does not stay unread there or in
+your other mail apps. It covers mail you delete or drag to Trash, the original
+of a message moved to another account, and mail that a filter, a blocked sender
+or an AI assistant moves to Trash. Undo brings the mail back unread, and Redo
+marks it read again. Drafts are left as they are. It is off by default, and
+stored as `trash_mark_read` in `privacy.toml`.
 
 **Settings → Reading → Open messages in one window** puts every message
 opened this way in the same window. Once it holds two, a sidebar lists them by
@@ -3364,8 +3519,8 @@ The other pages fit a phone too:
   edit and a new message to a contact open there too.
 - **Attachments**: thumbnails go two to a row, and the list view keeps the
   name and the size. The footer gives way to a sort and filter button beside
-  the search, whose sheet holds the view, the account, the type, the order
-  and the folders to pull from.
+  the search, whose sheet holds the view, the account, the type, the order,
+  **Group file versions** and the folders to pull from.
 
 ### Text size
 
@@ -3794,7 +3949,8 @@ Hylki collects no telemetry and sends no analytics. Remote content in messages i
 blocked by default to defeat tracking pixels. The only request Hylki makes
 of its own server is the daily update check (see [Updates](#updates)), which
 sends nothing but the request itself and can be turned off. Passwords and OAuth refresh tokens
-live in the system keyring (secret-service), never in plain files.
+live in the system keyring (secret-service), with an encrypted copy in Hylki's
+own keychain, never in plain files.
 
 **Where things live.** Settings are TOML files in `~/.config/hylki/`
 (`accounts.toml`, `privacy.toml`, `filters.toml`, `tags.toml` and friends), the
@@ -3806,6 +3962,21 @@ views' caches in `~/.cache/hylki/`, and account pictures in
 
 Passwords and tokens are never in those files: they go to the system keyring
 through the Secret Service. Decrypted OpenPGP messages are never cached at all.
+
+**Hylki's keychain.** Every password, token and key Hylki puts in the system
+keyring is also copied into an encrypted file,
+`~/.local/share/hylki/keyrings/hylki.keyring`. Its own key is the entry
+`keychain-key` in the system keyring, so the file, or a backup of it, is
+unreadable without that keyring. The calendar and contact passwords Evolution
+Data Server reads are not in it. The system keyring is still what Hylki goes
+by, and the file is brought in step whenever a secret is read or saved, so
+this version, an earlier one and the beta can be used on the same accounts.
+The copy is there for a later version to take the passwords out of the system
+keyring, where every app with access to it can read them; this version does
+not protect them any further yet. When the file's key is lost, for example
+because the login keyring was reset, Hylki puts the file aside as
+`hylki.keyring.unreadable-…` and starts a new one at the next password it
+reads or saves. The file can be deleted at any time.
 
 **Settings → Privacy → Encrypt stored mail** encrypts the mail cache. It is
 off by default. `cache.db` holds the message list, every message and

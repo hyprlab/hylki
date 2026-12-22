@@ -272,7 +272,9 @@ pub(super) fn unsent_prefill(
         forwards: m.forwards,
         draft_origin: m.draft_origin,
         encrypt: m.encrypt,
+        smime_encrypt: m.smime_encrypt,
         from_encrypted: false,
+        from_smime: false,
         receipt: Some(m.request_receipt),
         importance: m.importance,
         outbox_origin: m.outbox_origin,
@@ -583,6 +585,7 @@ mod tests {
             sign: false,
             encrypt: true,
             smime_sign: false,
+            smime_encrypt: true,
             send_at: Some(5),
             calendar: None,
             request_receipt: true,
@@ -612,7 +615,7 @@ mod tests {
         assert!(p.attachments.is_empty(), "unreadable files are left out");
         assert_eq!(p.from_address, "me@x.org");
         assert_eq!(p.custom_from, "Me <me@x.org>");
-        assert!(p.resumed && p.encrypt && !p.template);
+        assert!(p.resumed && p.encrypt && p.smime_encrypt && !p.template);
         assert_eq!(p.importance, crate::models::Importance::High);
         assert_eq!((p.outbox_origin, p.send_at), (Some(7), Some(5)));
     }

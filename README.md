@@ -96,8 +96,8 @@ yourself, see [docs/BUILDING.md](docs/BUILDING.md).
 
 Remote content in messages is blocked by default, so tracking pixels cannot
 report that you opened a message. Passwords and OAuth tokens are kept in the
-system keyring rather than in files, and decrypted mail is never written to the
-cache. There is more in [Documentation](docs/DOCUMENTATION.md#privacy).
+system keyring rather than in plain files, and decrypted mail is never written
+to the cache. There is more in [Documentation](docs/DOCUMENTATION.md#privacy).
 
 ## AI notice
 

@@ -141,11 +141,7 @@ impl AppModel {
                     .emit(crate::ui::calendar_page::CalendarInput::Hidden(list));
                 self.task_panel.emit(crate::ui::task_panel::TaskInput::HiddenChanged);
             }
-            PrefOutput::CalendarAccountsChanged => {
-                self.calendar_page
-                    .emit(crate::ui::calendar_page::CalendarInput::Reload);
-                self.task_panel.emit(crate::ui::task_panel::TaskInput::Reload);
-            }
+            PrefOutput::CalendarAccountsChanged => self.calendar_accounts_changed(),
             PrefOutput::ResetColumnWidths => {
                 if pref!(self.list_column_widths = Default::default()) {
                     self.message_list
@@ -181,6 +177,10 @@ impl AppModel {
                     self.message_list
                         .emit(MessageListInput::SetSwipeSensitivity(factor));
                 }
+            }
+
+            PrefOutput::SetTrashMarkRead(on) => {
+                pref!(self.trash_mark_read = on);
             }
             _ => unreachable!("not routed to on_prefs_list_pref"),
         }

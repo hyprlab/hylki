@@ -27,6 +27,25 @@ impl MessageView {
             .unwrap_or_else(|| m.subject.clone())
     }
 
+    /// Put the Bcc a sent copy keeps inside its encryption (#847) on its
+    /// card. Whether any was added.
+    pub(super) fn show_inner_bcc(&mut self) -> bool {
+        let checks = &self.member_checks;
+        let mut added = false;
+        for m in self.thread.iter_mut().filter(|m| m.bcc.is_empty()) {
+            let inner = checks
+                .get(&(m.account_id, m.id))
+                .and_then(|c| c.pgp.as_ref())
+                .map(|p| p.bcc.as_str())
+                .filter(|b| !b.is_empty());
+            if let Some(bcc) = inner {
+                m.bcc = bcc.to_string();
+                added = true;
+            }
+        }
+        added
+    }
+
     /// What a card's translation banner holds right now (#327): where a
     /// translation stands, or, with the offer switched on, a Translate
     /// button on a message in another language. Nothing otherwise.

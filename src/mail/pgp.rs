@@ -37,7 +37,10 @@ pub(crate) use blocked::{agent_blocked, import_blocked, AgentBlocked};
 pub(crate) use details::{key_details, KeyDetails, KeyPart, PartState};
 #[cfg(test)]
 pub(crate) use inbound::Shape;
-pub(crate) use inbound::{detect, is_encrypted, legacy_display_part, unwrap_message};
+pub(crate) use inbound::{detect, is_encrypted, legacy_display_part, unwrap_message, Unwrapped};
+pub(in crate::mail) use inbound::{
+    from_address, key_carries, looks_like_mime, protected_subject, signed_bytes, text_entity,
+};
 pub(crate) use keys::{
     delete_key, export_public, fetch_key, generate_key, import_keys, key_by_fingerprint,
     fingerprint_markup, key_display, list_keys, public_key_for, same_fingerprint,
@@ -46,6 +49,7 @@ pub(crate) use keys::{
 };
 pub(crate) use outbound::{encrypt, sign_detached, Recipient};
 pub(crate) use prompt::new_open;
+pub(in crate::mail) use prompt::{cancelled, held};
 
 /// A GnuPG to talk to: the system one by default, or one with its own home
 /// directory (tests build a throwaway keyring).
@@ -100,25 +104,9 @@ impl Gpg {
         Some(Gpg { home: Some(home) })
     }
 
-    /// A keyring in `home`, made 0700 first when it is new. gpg refuses
-    /// a home others can read, and making the directory here rather than
-    /// letting gpg do it keeps a new gpg from setting it up for keyboxd,
-    /// a daemon per keyring that would outlive every lookup.
+    /// A keyring in `home`, made first when it is new.
     fn private_home(home: PathBuf) -> Option<Gpg> {
-        if !home.is_dir() {
-            let mut builder = std::fs::DirBuilder::new();
-            builder.recursive(true);
-            #[cfg(unix)]
-            {
-                use std::os::unix::fs::DirBuilderExt;
-                builder.mode(0o700);
-            }
-            if let Err(e) = builder.create(&home) {
-                tracing::warn!(target: "hylki::pgp", "cannot make {}: {e}", home.display());
-                return None;
-            }
-        }
-        Some(Gpg { home: Some(home) })
+        private_home(&home).then_some(Gpg { home: Some(home) })
     }
 
     fn command(&self) -> Command {
@@ -141,6 +129,28 @@ impl Gpg {
             .stderr(Stdio::piped());
         c
     }
+}
+
+/// Make a GnuPG home of Hylki's own, 0700, when it is new. gpg refuses a
+/// home others can read, and making the directory here rather than letting
+/// gpg do it keeps a new gpg from setting it up for keyboxd, a daemon per
+/// keyring that would outlive every lookup.
+pub(in crate::mail) fn private_home(home: &std::path::Path) -> bool {
+    if home.is_dir() {
+        return true;
+    }
+    let mut builder = std::fs::DirBuilder::new();
+    builder.recursive(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    if let Err(e) = builder.create(home) {
+        tracing::warn!(target: "hylki::pgp", "cannot make {}: {e}", home.display());
+        return false;
+    }
+    true
 }
 
 /// Keep out of a GnuPG tool's environment the variables that name a place

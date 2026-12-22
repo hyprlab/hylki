@@ -1,12 +1,15 @@
 //! Sending from an IMAP account: the Outbox flush, the Sent copy, marking
 //! what a message answered, and the Drafts folder.
 
+use std::collections::VecDeque;
+
 use async_imap::types::Fetch;
 use futures::TryStreamExt;
 
 use crate::cache::Cache;
 use crate::config::AccountConfig;
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::i18n;
+use crate::worker::bcc_copies::flush_failed;
 use crate::worker::compose::editable::queued_with_bcc;
 use crate::worker::imap::keywords::FORWARDED_KEYWORD;
 use crate::worker::imap::mutate::{store_flag, store_keyword};
@@ -91,7 +94,7 @@ pub(in crate::worker) async fn flush_outbox(
 ) {
     let Some(cache) = cache else { return };
     file_pending_sent_copies(cache, account_id, account, session, use_envelope, emit).await;
-    let items = due_outbox_items(cache, account_id, id);
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
     if items.is_empty() {
         return;
     }
@@ -101,7 +104,8 @@ pub(in crate::worker) async fn flush_outbox(
     }
     let mut sent_any = false;
     let mut sent = 0usize;
-    for item in items {
+    let mut gone = Vec::new();
+    while let Some(item) = items.pop_front() {
         let envelope = match outbox_envelope(&item) {
             Some(envelope) => envelope,
             None => {
@@ -117,8 +121,11 @@ pub(in crate::worker) async fn flush_outbox(
         match send_raw_smtp(account, &envelope, &item.raw).await {
             Ok(()) => {
                 sent_any = true;
-                sent += 1;
-                cache.delete_outbox(item.id);
+                // The copies for Bcc go right after their message.
+                let copies = cache.outbox_sent(item.id, account_id);
+                sent += usize::from(!item.bcc_of.is_some_and(|of| gone.contains(&of)));
+                gone.push(item.id);
+                items.extend(copies);
                 let log = |event: &str| {
                     crate::desktop::send_log::note(
                         &account.email,
@@ -128,6 +135,9 @@ pub(in crate::worker) async fn flush_outbox(
                     )
                 };
                 log("sent from the Outbox");
+                if item.bcc_of.is_some() {
+                    continue;
+                }
                 mark_answered(
                     session,
                     Some(cache),
@@ -153,7 +163,9 @@ pub(in crate::worker) async fn flush_outbox(
                     &raw_in_reply_to(&item.raw),
                     from.as_deref(),
                 );
-                let copy = queued_with_bcc(&item.raw, &item.rcpts);
+                let copy = item
+                    .sent_raw
+                    .unwrap_or_else(|| queued_with_bcc(&item.raw, &item.rcpts));
                 let filed = match session.as_mut() {
                     Some(sess) => {
                         file_sent_copy(sess, reply.as_deref(), dest.as_deref(), &copy).await
@@ -202,13 +214,7 @@ pub(in crate::worker) async fn flush_outbox(
                     &format!("still not sent: {e}; held in the Outbox"),
                 );
                 if loud {
-                    emit(WorkerEvent::error(i18n_f(
-                        "Still could not send “{subject}”: {e}",
-                        &[
-                            ("subject", &item.subject.to_string()),
-                            ("e", &e.to_string()),
-                        ],
-                    )));
+                    emit(flush_failed(&item, &e.to_string()));
                 }
                 // A failure now will almost certainly repeat for the rest of the
                 // queue (the connection is down), so stop rather than hammering.

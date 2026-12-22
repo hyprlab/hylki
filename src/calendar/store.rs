@@ -9,6 +9,7 @@ use super::edit::Change;
 use super::model::{Book, Comp};
 use super::time::Zones;
 use super::tree::Node;
+use super::twins::{Answer, Choice, Twins};
 use super::AccountNames;
 
 /// What a calendar is.
@@ -90,10 +91,27 @@ pub(crate) fn has_home() -> bool {
 }
 
 /// Every calendar and task list in use, local ones first: those left out
-/// in Settings → Accounts → Calendars aside (#800).
+/// in Settings → Accounts → Calendars aside (#800), and the second copies
+/// of an account set up twice (#845).
 pub(crate) fn calendars(backend: Backend, names: AccountNames) -> Result<Vec<CalInfo>, String> {
-    let left_out = super::prefs::CalendarPrefs::load().left_out;
-    Ok(in_use(every_calendar(backend, names)?, &left_out))
+    let prefs = super::prefs::CalendarPrefs::load();
+    Ok(in_use(listed(backend, names, &prefs.duplicates)?, &prefs.left_out))
+}
+
+/// The accounts set up in more than one place whose calendars show twice,
+/// and the user has not said whether they should (#845).
+pub(crate) fn shown_twice(backend: Backend) -> Vec<Twins> {
+    if backend != Backend::Eds {
+        return Vec::new();
+    }
+    let registry = crate::contacts::registry_sources().unwrap_or_default();
+    let registry = registry.into_iter().map(|(_, uid, data)| (uid, data)).collect();
+    let mut found = super::twins::find(&registry);
+    if !found.is_empty() {
+        let choices = super::prefs::CalendarPrefs::load().duplicates;
+        found.retain(|t| t.answer(&choices) == Answer::Unasked);
+    }
+    found
 }
 
 /// Whether `cal` can be left out: one kept on this computer. A server's
@@ -123,8 +141,12 @@ fn in_use(mut cals: Vec<CalInfo>, left_out: &[String]) -> Vec<CalInfo> {
 
 /// Every calendar and task list, those left out too, for Settings.
 pub(crate) fn every_calendar(backend: Backend, names: AccountNames) -> Result<Vec<CalInfo>, String> {
+    listed(backend, names, &[])
+}
+
+fn listed(backend: Backend, names: AccountNames, duplicates: &[Choice]) -> Result<Vec<CalInfo>, String> {
     match backend {
-        Backend::Eds => super::eds::calendars(names).ok_or_else(crate::contacts::directory::eds_source::not_available),
+        Backend::Eds => super::eds::calendars(names, duplicates).ok_or_else(crate::contacts::directory::eds_source::not_available),
         Backend::Files => Ok(super::files::calendars()),
         Backend::Demo => Ok(super::demo::calendars()),
     }

@@ -40,6 +40,37 @@ impl MessageView {
         self.read_attached(sender);
     }
 
+    pub(super) fn on_set_has_files(&mut self, key: (u32, u32, u32), has: bool) {
+        let is = |m: &crate::models::Message| (m.account_id, m.folder_id, m.uid) == key;
+        if let Some(m) = self.current.as_mut().filter(|m| is(m)) {
+            m.has_attachment = has;
+        }
+        let member = self.thread.iter_mut().find(|m| is(m));
+        let Some(m) = member.filter(|m| m.has_attachment != has) else {
+            return;
+        };
+        m.has_attachment = has;
+        let id = (m.account_id, m.id);
+        if self.webview_ready {
+            self.patch_clip(id);
+        }
+    }
+
+    /// Have a card's paperclip say what the message has by now.
+    pub(super) fn patch_clip(&self, (account_id, id): (u32, u32)) {
+        let mut thread = self.thread.iter();
+        let Some(m) = thread.find(|m| (m.account_id, m.id) == (account_id, id)) else {
+            return;
+        };
+        let clip = super::folds::clip_html(m.has_attachment);
+        self.run_js(&format!(
+            "(function(){{var h=document.querySelector('.hylki-msg-hdr[data-key=\"{account_id}:{id}\"]'),\
+             c=h&&h.querySelector('.hylki-mark-clip,.hylki-mark-none');\
+             if(c)c.outerHTML={};}})()",
+            serde_json::to_string(&clip).unwrap_or_else(|_| "''".into()),
+        ));
+    }
+
     pub(super) fn on_scroll_to_attachments(&mut self, account_id: u32, id: u32) {
         // The row when it has chips, else the card itself; centred,
         // with the row flashed so the eye lands on it.

@@ -17,7 +17,7 @@ use crate::worker::jmap::push::{jmap_deliver_body, serve_cached};
 use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_session, jmap_storage_quota, CAP_CORE, CAP_MAIL, CAP_QUOTA,
 };
-use crate::worker::render::attachments::extract_attachments;
+use crate::worker::render::attachments::attachments_of;
 use crate::worker::{blocking, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
@@ -388,8 +388,8 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         };
         match jmap_fetch_raw(&s, state, &path, uid).await {
             Ok(raw) => {
-                let items = extract_attachments(&raw);
-                if let Some(c) = cache.as_ref() {
+                let (items, cacheable) = attachments_of(&raw);
+                if let Some(c) = cache.as_ref().filter(|_| cacheable) {
                     c.save_attachments(account_id, &path, uid, &items);
                 }
                 emit(WorkerEvent::Attachments {

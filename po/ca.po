@@ -1330,6 +1330,14 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "S'està movent un missatge a {account}…"
 msgstr[1] "S'estan movent {n} missatges a {account}…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "El missatge està signat o xifrat, i eliminar un fitxer el trencaria"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "No s'ha pogut desar el missatge: {e}"
+
 msgid "Sending message…"
 msgstr "S'està enviant el missatge…"
 
@@ -2687,6 +2695,127 @@ msgstr ""
 "L'Hylki mostra l'etiqueta però no n'aplica les regles."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "El servidor ha trigat massa a respondre."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "No s'ha pogut llegir la resposta del servei."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Desxifrat amb la teva clau."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Xifrat; signat amb una clau que no tens ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Missatge xifrat"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "El gpg no ha pogut suprimir la clau."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "S'ha desat {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Hylki, en aquest ordinador"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Revocada"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "No s'ha pogut verificar el certificat del servidor: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "El gpg no ha xifrat el missatge."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "No s'ha pogut verificar el certificat del servidor."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "El gpg no ha signat el missatge."
 
@@ -2829,28 +2958,14 @@ msgstr ""
 msgid "Read by {count} of {total}"
 msgstr "{name} · {current} de {total}"
 
-msgid "Verified sender"
-msgstr "Remitent verificat"
-
-msgid "Sender not verified"
-msgstr "Remitent no verificat"
-
-msgid "Check this sender"
-msgstr "Comprova aquest remitent"
-
-msgid "Possible forgery"
-msgstr "Possible falsificació"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
-
-msgid "Encrypted with OpenPGP"
-msgstr "Xifrat amb OpenPGP"
 
 #, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr "Xifrat i signat per {signer}; la signatura ha caducat"
 
 msgid "Encrypted, and signed by {signer}"
@@ -2863,6 +2978,86 @@ msgid ""
 msgstr ""
 "Xifrat; la signatura no coincideix, és possible que el missatge s'hagi "
 "alterat"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Xifrat i signat per {signer} amb una clau caducada"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Xifrat i signat per {signer} amb una clau revocada"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Xifrat i signat per {signer}; la signatura ha caducat"
+
+msgid "Signed by {signer}"
+msgstr "Signat per {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"La signatura OpenPGP no coincideix; és possible que el missatge s'hagi "
+"alterat"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Signat per {signer} amb una clau caducada"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Signat per {signer} amb una clau revocada"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Signat amb OpenPGP; no s'ha pogut comprovar la signatura"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Signat, clau no confiable"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Signat, clau caducada"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Signat, clau revocada"
+
+msgid "Verified sender"
+msgstr "Remitent verificat"
+
+msgid "Sender not verified"
+msgstr "Remitent no verificat"
+
+msgid "Check this sender"
+msgstr "Comprova aquest remitent"
+
+msgid "Possible forgery"
+msgstr "Possible falsificació"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr "Xifrat i signat per {signer}; la signatura ha caducat"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Xifrat; signat amb una clau que no tens ({id})"
@@ -2881,9 +3076,6 @@ msgstr "Signat amb OpenPGP; no s'ha pogut comprovar la signatura"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Signat per {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -3973,11 +4165,37 @@ msgstr "S'està carregant més…"
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} persona"
+msgstr[1] "{n} persones"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Anterior"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "No hi ha cap carpeta {v1} disponible"
+
+msgid "Next"
+msgstr "Següent"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} de {total}"
+
 msgid "Type"
 msgstr "Tipus"
 
 msgid "Folders to pull from"
 msgstr "Carpetes d'on extreure"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Agrupa els missatges per conversa"
 
 msgid "File"
 msgstr "Fitxer"
@@ -4070,16 +4288,6 @@ msgstr "Tipus (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tipus (Z–A)"
-
-msgid "Previous"
-msgstr "Anterior"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "No hi ha cap carpeta {v1} disponible"
-
-msgid "Next"
-msgstr "Següent"
 
 msgid "Open in the default app"
 msgstr "Obre amb l'aplicació per defecte"
@@ -5113,6 +5321,31 @@ msgstr "Sempre"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Automàtic utilitza la clau l'adreça de la qual coincideix."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Afegeix al calendari"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Mostra o amaga"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Mostrat"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Benvingut a l'Hylki, abans {old}"
 
@@ -5674,7 +5907,8 @@ msgstr ""
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Missatge xifrat"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 
 msgid "Check the From Address"
@@ -5800,9 +6034,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr ""
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Mostra el missatge tal com s'enviarà"
 
@@ -5822,8 +6053,48 @@ msgstr "Insereix abans del text"
 msgid "Insert After the Text"
 msgstr "Insereix després del text"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Xifrat amb OpenPGP; no s'ha pogut desxifrar"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Amaga l'assumpte del correu xifrat"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Xifrat amb OpenPGP"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Destinataris"
+msgstr[1] "Destinataris"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "No desxifrat"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6117,9 +6388,6 @@ msgstr "Configurada a l'Hylki"
 msgid "From GNOME Online Accounts"
 msgstr "Des dels comptes en línia del GNOME"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Mantinguda per l'Evolution Data Server, configurada a l'Evolution o als "
@@ -6317,6 +6585,10 @@ msgstr "Afegeix a contactes"
 
 msgid "Directory"
 msgstr "Directori"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Notificacions"
 
 msgid "Members"
 msgstr "Membres"
@@ -6946,9 +7218,6 @@ msgstr ""
 "• Actualitzar «xdg-desktop-portal» i tornar a iniciar sessió pot arreglar "
 "l'obertura directa d'enllaços"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} de {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
 
@@ -7518,8 +7787,10 @@ msgstr "La clau del remitent s'ha obtingut i importat."
 msgid "The sender’s key was already in your keyring."
 msgstr "La clau del remitent ja era al teu anell de claus."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7711,8 +7982,11 @@ msgstr "Signat per {signer}"
 msgid "gpgsm {version} found."
 msgstr "S'ha trobat el GnuPG {version}."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"No s'ha trobat el GnuPG. Instal·la el paquet gnupg per llegir correu xifrat "
+"i comprovar signatures."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7720,6 +7994,15 @@ msgstr "Botons de notificació"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Les claus d'altres persones"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 anys"
@@ -7849,9 +8132,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""
@@ -9962,7 +10242,19 @@ msgstr ""
 "L'Hylki ho tornarà a provar a la propera connexió."
 
 #, fuzzy
-msgid "The draft is not an OpenPGP message."
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Encara no s'ha pogut enviar «{subject}»: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Encara no s'ha pogut enviar «{subject}»: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "no és un missatge de l'Outlook"
 
 #, fuzzy
@@ -9981,10 +10273,10 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
 msgstr ""
 
 msgid ""
@@ -10096,9 +10388,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Encara no s'ha pogut enviar «{subject}»: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "No s'ha pogut carregar el codi font: {e}"
@@ -10259,15 +10548,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "S'estan indexant {n} missatges…"
 msgstr[1] "S'estan indexant {n} missatges…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"No hi ha connexió de xarxa. El missatge és a la bústia de sortida i "
-"s'enviarà quan torni la connexió."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 #, fuzzy
@@ -10285,6 +10565,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "L'enviament ha fallat: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"No hi ha connexió de xarxa. El missatge és a la bústia de sortida i "
+"s'enviarà quan torni la connexió."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "«{subject}» s'enviarà {when}"
@@ -10479,6 +10766,23 @@ msgstr "Les claus es gestionen a OpenPGP, a la barra lateral."
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "La clau del remitent s'ha importat del missatge."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Xifrat i signat"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Xifra amb OpenPGP amb la clau de cada destinatari"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Notificacions"
 
 msgid "GNOME Online Account"
 msgstr "Compte en línia del GNOME"
@@ -10791,6 +11095,18 @@ msgstr ""
 "Repassa totes les bústies per trobar etiquetes que altres clients hagin posat"
 
 #, fuzzy
+msgid "Older version"
+msgstr "Claus OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Suprimeix la conversa"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{shown} de {total}"
+
+#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 "El seu inici de sessió i el seu commutador de contactes són als paràmetres "
@@ -10823,6 +11139,10 @@ msgstr "Hylki, en aquest ordinador"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "A {folder}"
 
 #, fuzzy
 msgid "Add Account"
@@ -11116,6 +11436,10 @@ msgstr "S'aplica després d'un reinici."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Marca com a llegit o no llegit"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 torna al valor per defecte."

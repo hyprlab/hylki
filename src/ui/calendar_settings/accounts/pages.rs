@@ -8,7 +8,7 @@ use adw::prelude::*;
 use gtk::glib;
 
 use super::{
-    detail, hidden, left_out, mark, with, Accounts, AddWhat, Row, SaveAction, ADD_KINDS, LOOK_LIMIT,
+    hidden, left_out, mark, with, Accounts, AddWhat, Row, SaveAction, ADD_KINDS, LOOK_LIMIT,
 };
 use crate::calendar::accounts::Origin;
 use crate::contacts::carddav::{self, Account, Status};
@@ -26,7 +26,7 @@ impl Accounts {
         let head = gtk::Box::new(gtk::Orientation::Vertical, 6);
         head.set_halign(gtk::Align::Center);
         head.append(&mark(row.mark(), 56));
-        let line = gtk::Label::new(Some(&detail(&row).0));
+        let line = gtk::Label::new(Some(&self.line(&row, &self.dropped()).0));
         line.add_css_class("dim-label");
         line.set_wrap(true);
         line.set_justify(gtk::Justification::Center);
@@ -108,9 +108,18 @@ impl Accounts {
             return group;
         }
         let local = matches!(row, Row::Local { .. });
-        let hidden = if local { left_out() } else { hidden };
+        let mut off = if local { left_out() } else { hidden };
+        let dropped = self.dropped();
         for (uid, name) in row.calendars() {
-            group.add(&self.switch_row(uid, name, &hidden, local, false));
+            let copy = dropped.contains(&(uid.clone(), false));
+            if copy {
+                off.insert(uid.clone());
+            }
+            let r = self.switch_row(row.uid(), uid, name, &off, local, false);
+            if copy {
+                self.shown_elsewhere(&r, row);
+            }
+            group.add(&r);
         }
         group
     }
@@ -119,6 +128,7 @@ impl Accounts {
     /// left out (#800), any other shown or hidden.
     fn switch_row(
         &self,
+        account: &str,
         uid: &str,
         name: &str,
         off: &std::collections::HashSet<String>,
@@ -128,13 +138,14 @@ impl Accounts {
         let r = adw::SwitchRow::new();
         r.set_title(&glib::markup_escape_text(name));
         r.set_active(!off.contains(uid));
-        let (w, uid) = (self.weak(), uid.to_string());
+        let (w, account, uid) = (self.weak(), account.to_string(), uid.to_string());
         r.connect_active_notify(move |r| {
             let on = r.is_active();
             with(&w, |a| {
                 let one = std::slice::from_ref(&uid);
                 match (local, tasks) {
                     (true, _) => a.keep(one, on),
+                    _ if on && a.bring_back(&account, &uid, tasks) => {}
                     (false, false) => a.show(one, &[], on),
                     (false, true) => a.show(&[], one, on),
                 }
@@ -142,6 +153,17 @@ impl Accounts {
             });
         });
         r
+    }
+
+    /// `r`, of the account `row`, is left out for a copy (#845): it says
+    /// where that shows from.
+    fn shown_elsewhere(&self, r: &adw::SwitchRow, row: &Row) {
+        if let Some(place) = self.shown_from(row.uid()) {
+            r.set_subtitle(&glib::markup_escape_text(&i18n_f(
+                "Shown from {place}",
+                &[("place", &place)],
+            )));
+        }
     }
 
     /// Its task lists, each shown in the task panel or not (#783).
@@ -152,9 +174,18 @@ impl Accounts {
         let off = matches!(row, Row::CalDav { account, .. } if !account.enabled);
         group.set_visible(!row.task_lists().is_empty() && !off);
         let local = matches!(row, Row::Local { .. });
-        let hidden = if local { left_out() } else { hidden };
+        let mut off = if local { left_out() } else { hidden };
+        let dropped = self.dropped();
         for (uid, name) in row.task_lists() {
-            group.add(&self.switch_row(uid, name, &hidden, local, true));
+            let copy = dropped.contains(&(uid.clone(), true));
+            if copy {
+                off.insert(uid.clone());
+            }
+            let r = self.switch_row(row.uid(), uid, name, &off, local, true);
+            if copy {
+                self.shown_elsewhere(&r, row);
+            }
+            group.add(&r);
         }
         group
     }

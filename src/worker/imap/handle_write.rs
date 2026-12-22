@@ -18,11 +18,11 @@ use crate::worker::imap::mutate::{
 };
 use crate::worker::imap::namespace::inside_inbox;
 use crate::worker::imap::retry::load_messages_retry;
-use crate::worker::imap::snooze::find_by_message_ids;
+use crate::worker::imap::snooze::{find_by_message_ids, set_marks};
 use crate::worker::imap::strip_attachment::strip_imap_attachment;
 use crate::worker::imap::wire::{append_msg, search_uids, sel, uid_set};
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{has_gmail_labels, MailFlag, WorkerEvent};
+use crate::worker::{has_gmail_labels, MailFlag, SeenMarks, WorkerEvent};
 
 /// Whether a refused move is a draft on its way to Trash. Deleting a
 /// draft means it should be gone, and some servers take it out of Drafts
@@ -547,6 +547,7 @@ impl<E: Emit> ImapWorker<E> {
         dest: String,
         dest_folder_id: u32,
         message_ids: Vec<String>,
+        marks: SeenMarks,
     ) -> After {
         let account_id = self.account_id;
         let account = &self.account;
@@ -563,6 +564,9 @@ impl<E: Emit> ImapWorker<E> {
                 Err(e) => failed = Some(e.to_string()),
             }
             if failed.is_none() && !uids.is_empty() {
+                if let Err(e) = set_marks(sess, &path, &message_ids, &marks).await {
+                    tracing::warn!("undo: could not set the read marks in {path:?}: {e}");
+                }
                 if let Err(e) = move_messages(sess, &path, &uids, &dest).await {
                     failed = Some(e.to_string());
                 } else if let Some(c) = cache.as_ref() {

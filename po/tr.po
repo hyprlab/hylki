@@ -1268,6 +1268,14 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Bir ileti Bu Bilgisayarda konumuna kopyalanıyor…"
 msgstr[1] "{n} ileti Bu Bilgisayarda konumuna kopyalanıyor…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "İleti imzalı veya şifreli ve bir dosyayı kaldırmak bunu bozar"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "İleti kaydedilemedi: {e}"
+
 msgid "Sending message…"
 msgstr "İleti gönderiliyor…"
 
@@ -2619,6 +2627,127 @@ msgstr ""
 "Gönderenin kuruluşu bu iletiyi “{label}” olarak etiketledi. Hylki etiketi "
 "gösterir ancak etiketin kurallarını uygulamaz."
 
+#, fuzzy
+msgid "The server did not answer."
+msgstr "Sunucunun yanıt vermesi çok uzun sürdü."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Sunucunun yanıtı okunamadı."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Anahtarınızla şifresi çözüldü."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Şifrelenmiş; sahip olmadığınız bir anahtarla imzalanmış ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Şifrelenmiş ileti"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg anahtarı silemedi."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "GnuPG (gpg) yüklü olmadığından bu ileti okunamıyor."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "{name} kaydedildi"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"İmzalama anahtarı, bu iletinin gönderildiği adres olan {addr} adresine ait "
+"değil. Bu nedenle imza, iletiyi kimin gönderdiğini doğrulamıyor."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Bu bilgisayardaki klasörler"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "İptal Edilmiş"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Sunucunun sertifikası doğrulanamadı: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg iletiyi şifreleyemedi."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Sunucunun sertifikası doğrulanamadı."
+
 msgid "gpgsm did not sign the message."
 msgstr ""
 
@@ -2762,6 +2891,79 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "{total} kişiden {count} kişi tarafından okundu"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+"Şifrelenmiş ve anahtarı gönderenin {addr} adresine ait olmayan {signer} "
+"tarafından imzalanmış"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Şifrelenmiş ve {signer} tarafından imzalanmış"
+
+#, fuzzy
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Şifrelenmiş; imza eşleşmiyor, ileti değiştirilmiş olabilir"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+"Şifrelenmiş ve {signer} tarafından süresi dolmuş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+"Şifrelenmiş ve {signer} tarafından iptal edilmiş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+"{signer} tarafından imzalanmış ancak anahtarı gönderenin {addr} adresine ait "
+"değil"
+
+msgid "Signed by {signer}"
+msgstr "{signer} tarafından imzalanmış"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP imzası eşleşmiyor; ileti değiştirilmiş olabilir"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "{signer} tarafından süresi dolmuş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "{signer} tarafından iptal edilmiş bir anahtarla imzalanmış"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGP ile imzalanmış; imza doğrulanamadı"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "İmzalanmış, anahtar güvenilir değil"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "İmzalanmış, anahtarın süresi dolmuş"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "İmzalanmış, anahtar iptal edilmiş"
+
 msgid "Verified sender"
 msgstr "Doğrulanmış Gönderen"
 
@@ -2773,6 +2975,12 @@ msgstr "Bu Göndereni Kontrol Edin"
 
 msgid "Possible forgery"
 msgstr "Olası Sahte İleti"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
 
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
@@ -2786,15 +2994,6 @@ msgid ""
 msgstr ""
 "Şifrelenmiş ve anahtarı gönderenin {addr} adresine ait olmayan {signer} "
 "tarafından imzalanmış"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Şifrelenmiş ve {signer} tarafından imzalanmış"
-
-#, fuzzy
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Şifrelenmiş; imza eşleşmiyor, ileti değiştirilmiş olabilir"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Şifrelenmiş; sahip olmadığınız bir anahtarla imzalanmış ({id})"
@@ -2817,9 +3016,6 @@ msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
 "{signer} tarafından imzalanmış ancak anahtarı gönderenin {addr} adresine ait "
 "değil"
-
-msgid "Signed by {signer}"
-msgstr "{signer} tarafından imzalanmış"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP imzası eşleşmiyor; ileti değiştirilmiş olabilir"
@@ -3887,11 +4083,36 @@ msgstr "Daha fazlası yükleniyor…"
 msgid "{shown} of {total}"
 msgstr "{total} öğeden {shown} tanesi"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} kişi"
+msgstr[1] "{n} kişi"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "No preview available"
+msgstr "Önizleme kullanılamıyor"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} / {total}"
+
 msgid "Type"
 msgstr "Tür"
 
 msgid "Folders to pull from"
 msgstr "Taranacak klasörler"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "İletileri konuşmaya göre grupla"
 
 msgid "File"
 msgstr "Dosya"
@@ -3984,15 +4205,6 @@ msgstr "Tür (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Tür (Z–A)"
-
-msgid "Previous"
-msgstr "Önceki"
-
-msgid "No preview available"
-msgstr "Önizleme kullanılamıyor"
-
-msgid "Next"
-msgstr "Sonraki"
 
 msgid "Open in the default app"
 msgstr "Varsayılan uygulamada aç"
@@ -5036,6 +5248,31 @@ msgstr "Her zaman"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Otomatik, adresi eşleşen anahtarı kullanır."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Takvim"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Göster veya gizle"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Gösterilen"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Hylki'ye hoş geldiniz, eski adıyla {old}"
 
@@ -5597,7 +5834,9 @@ msgstr "keys.openpgp.org anahtar sunucusundan alınan OpenPGP anahtarı."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Şifrelenmiş bir ileti birleştirilemez"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Her ileti için alıcının anahtarı gerekir. Birleştirmek için Şifrele "
 "seçeneğini devre dışı bırakın."
@@ -5734,9 +5973,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr "Düşük"
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "İletiyi gönderileceği biçimde göster"
 
@@ -5756,8 +5992,48 @@ msgstr "Metinden Önce Ekle"
 msgid "Insert After the Text"
 msgstr "Metinden Sonra Ekle"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "OpenPGP ile şifrelenmiş; şifresi çözülemedi"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Şifreli postaların konusunu gizle"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "OpenPGP ile şifrelenmiş"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Alıcılar"
+msgstr[1] "Alıcılar"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Şifrelemeden Sakla"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6036,9 +6312,6 @@ msgstr "Hylki'de Yapılandır"
 msgid "From GNOME Online Accounts"
 msgstr "GNOME Çevrimiçi Hesaplar'dan"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Evolution Data Server tarafından yönetilir; Evolution veya GNOME Kişiler "
@@ -6234,6 +6507,10 @@ msgstr "Kişilere Ekle"
 
 msgid "Directory"
 msgstr "Dizin"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Bildirimler"
 
 msgid "Members"
 msgstr "Üyeler"
@@ -6853,9 +7130,6 @@ msgstr ""
 "• “xdg-desktop-portal” paketini güncellemek ve yeniden oturum açmak, "
 "bağlantıların doğrudan açılması sorununu çözebilir"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} / {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Kime alanında, {{Email}} gibi adresi içeren bir alan belirtilmelidir."
 
@@ -7404,8 +7678,10 @@ msgstr "Gönderenin anahtarı alındı ve içe aktarıldı."
 msgid "The sender’s key was already in your keyring."
 msgstr "Gönderenin anahtarı zaten anahtarlığınızda bulunuyordu."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7596,8 +7872,11 @@ msgstr "{signer} tarafından imzalanmış"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} bulundu."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG bulunamadı. Şifrelenmiş e-postaları okumak ve imzaları doğrulamak için "
+"gnupg paketini yükleyin."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7605,6 +7884,15 @@ msgstr "Bildirim Düğmeleri"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Başkalarının anahtarları"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 yıl"
@@ -7729,9 +8017,6 @@ msgstr "Şifreleme için kullandığınız doğrulanmamış anahtarlar"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Yine de Gönder seçeneği bu anahtarlar için uyarıyı devre dışı bıraktı."
-
-msgid "S/MIME"
-msgstr ""
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9811,7 +10096,20 @@ msgstr ""
 "{email} için parola anahtarlıktan okunamadı ({e}). Hylki sonraki bağlantıda "
 "yeniden dener."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "“{subject}” yine de gönderilemedi: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "“{subject}” yine de gönderilemedi: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Taslak bir OpenPGP iletisi değil."
 
 msgid "The draft could not be decrypted."
@@ -9829,10 +10127,10 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
 msgstr ""
 
 msgid ""
@@ -9948,9 +10246,6 @@ msgid ""
 msgstr ""
 "Bu hesap {address} adresinden e-posta gönderemeyebilir. Kuruluşunuz bu "
 "yetkiyi Exchange üzerinden verir."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "“{subject}” yine de gönderilemedi: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Kaynak yüklenemedi: {e}"
@@ -10109,15 +10404,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} ileti okunuyor…"
 msgstr[1] "{n} ileti okunuyor…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Ağ bağlantısı yok. İleti Giden Kutusu'nda ve bağlantı geri geldiğinde "
-"gönderilecek."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10132,6 +10418,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Gönderim başarısız: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Ağ bağlantısı yok. İleti Giden Kutusu'nda ve bağlantı geri geldiğinde "
+"gönderilecek."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "“{subject}” şu zaman gönderilecek: {when}"
@@ -10316,6 +10609,23 @@ msgstr "Anahtarlar kenar çubuğundaki OpenPGP altından yönetilir."
 
 msgid "The Send menu turns it off for one message."
 msgstr ""
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Şifrelenmiş ve imzalanmış"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Her alıcının anahtarını kullanarak OpenPGP ile şifrele"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Bildirimler"
 
 msgid "GNOME Online Account"
 msgstr "GNOME Çevrimiçi Hesabı"
@@ -10621,6 +10931,18 @@ msgstr ""
 "Diğer istemcilerin ayarladığı etiketler için tüm posta kutularına göz at"
 
 #, fuzzy
+msgid "Older version"
+msgstr "OpenPGP anahtarları"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "İleti Dizisini Sil"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} / {total}"
+
+#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Oturum açma ve Kişiler ayarları GNOME Ayarları bölümünde bulunur."
 
@@ -10649,6 +10971,10 @@ msgstr "Bu bilgisayardaki klasörler"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "{places} içinde"
 
 #, fuzzy
 msgid "Add Account"
@@ -10939,6 +11265,10 @@ msgstr "Yeniden başlatmadan sonra uygulanır."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Okundu veya okunmadı olarak işaretle"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 varsayılana döndürür."

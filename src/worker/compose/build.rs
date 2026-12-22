@@ -6,8 +6,10 @@ use lettre::Message as LettreMessage;
 
 use crate::cache::Cache;
 use crate::config::AccountConfig;
+use crate::i18n::i18n;
 use crate::worker::compose::pgp_mime::{pgp_wrap, protect_headers, PgpEntity, PROTECTED_SUBJECT};
 use crate::worker::compose::recipients::mailbox;
+use crate::worker::compose::smime_mime::Built;
 use crate::worker::render::attachments::guess_mime;
 use crate::worker::smtp::SmtpError;
 use crate::worker::{extract_body, parse_recipients, OutgoingMessage};
@@ -38,11 +40,27 @@ pub(in crate::worker) fn restore_msgid_case(cache: Option<&Cache>, msg: &mut Out
 /// Build the RFC 822 email (headers + MIME body) from a composed message, for
 /// sending: the SMTP envelope is derived from To/Cc/Bcc, so a message with no
 /// recipient is refused here as well as in the composer.
+pub(in crate::worker) fn build_outgoing(
+    account: &AccountConfig,
+    msg: &OutgoingMessage,
+) -> Result<Built, SmtpError> {
+    build_message(account, msg, false)
+}
+
+/// [`build_outgoing`] for what goes out as it is. A message that takes
+/// several ([`Copies`](super::smime_mime::Copies)) is sent from the Outbox,
+/// which keeps each until it has gone, and gets here only without one.
 pub(in crate::worker) fn build_email(
     account: &AccountConfig,
     msg: &OutgoingMessage,
 ) -> Result<LettreMessage, SmtpError> {
-    build_message(account, msg, false)
+    match build_outgoing(account, msg)? {
+        Built::One(email) => Ok(email),
+        Built::Copies(_) => Err(i18n(
+            "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened.",
+        )
+        .into()),
+    }
 }
 
 /// The body the reader will show for `msg` once its copy is read back from
@@ -55,6 +73,7 @@ pub(crate) fn sent_body_preview(account: &AccountConfig, msg: &OutgoingMessage) 
     msg.sign = false;
     msg.encrypt = false;
     msg.smime_sign = false;
+    msg.smime_encrypt = false;
     let email = build_email(account, &msg).ok()?;
     Some(extract_body(&email.formatted()))
 }
@@ -70,14 +89,17 @@ pub(in crate::worker) fn build_draft(
     account: &AccountConfig,
     msg: &OutgoingMessage,
 ) -> Result<LettreMessage, SmtpError> {
-    build_message(account, msg, true)
+    match build_message(account, msg, true)? {
+        Built::One(email) => Ok(email),
+        Built::Copies(_) => unreachable!("a draft is for its writer alone"),
+    }
 }
 
 fn build_message(
     account: &AccountConfig,
     msg: &OutgoingMessage,
     draft: bool,
-) -> Result<LettreMessage, SmtpError> {
+) -> Result<Built, SmtpError> {
     // A send-as alias replaces the From header (and, if the alias has its own
     // SMTP, the transport — see `send_raw_smtp`); the Sent copy and everything
     // else about the send stays the account's (#34).
@@ -109,6 +131,9 @@ fn build_message(
     } else {
         msg
     };
+    // S/MIME (#847), unless this one goes out with OpenPGP: a draft like an
+    // OpenPGP one, to the user alone, and kept readable without a certificate.
+    let smime = super::smime_mime::Smime::of(msg, &from_addr, draft);
     let sender_address = from.email.clone();
     let from_mailbox = from.clone();
     let mut builder = LettreMessage::builder().from(from);
@@ -133,7 +158,7 @@ fn build_message(
     }
     // An encrypted draft keeps its Bcc inside, with the rest of what only
     // the user is to read (see `protect_headers`).
-    let sealed_draft = draft && msg.encrypt;
+    let sealed_draft = draft && (msg.encrypt || smime.encrypt);
     if !sealed_draft {
         for (name, addr) in parse_recipients(&msg.bcc) {
             builder = builder.bcc(recipient(&name, &addr)?);
@@ -219,6 +244,9 @@ fn build_message(
             crate::mail::pgp::autocrypt::draft_state(true),
         ));
     }
+    if draft && msg.smime_encrypt && !draft_encrypts {
+        builder = builder.raw_header(super::smime_mime::draft_header());
+    }
 
     use lettre::message::{header::ContentType, Attachment, MultiPart, SinglePart};
     // An answer to an invitation (#223): plain text for the person,
@@ -232,11 +260,12 @@ fn build_message(
         let alt = MultiPart::alternative()
             .singlepart(plain_part(&msg.body))
             .singlepart(part);
-        return Ok(builder.multipart(alt)?);
+        return Ok(Built::One(builder.multipart(alt)?));
     }
     // A read receipt (#520): its words and its report, nothing else.
     if let Some(fields) = &msg.receipt_report {
-        return Ok(builder.multipart(super::report::report_multipart(&msg.body, fields)?)?);
+        let report = super::report::report_multipart(&msg.body, fields)?;
+        return Ok(Built::One(builder.multipart(report)?));
     }
     let has_html = !msg.html.trim().is_empty();
     // The message's readable half: alternative(plain, html) — wrapped in
@@ -269,10 +298,8 @@ fn build_message(
     // OpenPGP (#133): the body as one MIME entity, signed and/or encrypted
     // into the PGP/MIME shape the reader recognises. A draft is never
     // signed (Level 1: its signature would mean nothing), only encrypted.
-    // S/MIME (#478): signed into the same layout, unless this one goes out
-    // with OpenPGP.
-    let smime = msg.smime_sign && !draft && !msg.sign && !msg.encrypt;
-    if (msg.sign && !draft) || msg.encrypt || smime {
+    let smime_wraps = smime.sign || smime.encrypt;
+    if (msg.sign && !draft) || msg.encrypt || smime_wraps {
         let entity = if msg.attachments.is_empty() {
             match content {
                 Some(content) => PgpEntity::Multi(content),
@@ -281,20 +308,19 @@ fn build_message(
         } else {
             PgpEntity::Multi(attachments_multipart(content, msg)?)
         };
-        if smime {
-            let gpgsm = crate::mail::smime::Gpgsm::system();
-            let signed = super::smime_mime::smime_sign(&gpgsm, &from_addr, entity)?;
-            return Ok(builder.singlepart(signed)?);
-        }
         let entity = if protect || sealed_draft {
             protect_headers(entity, msg, &from_mailbox, sealed_draft)?
         } else {
             entity
         };
-        return Ok(match pgp_wrap(account, msg, &from_addr, entity, draft)? {
+        if smime_wraps {
+            return smime.finish(builder, msg, &from_addr, entity);
+        }
+        let wrapped = pgp_wrap(account, msg, &from_addr, entity, draft)?;
+        return Ok(Built::One(match wrapped {
             PgpEntity::Multi(m) => builder.multipart(m)?,
             PgpEntity::Single(s) => builder.singlepart(s)?,
-        });
+        }));
     }
     let email = if msg.attachments.is_empty() {
         match content {
@@ -306,7 +332,7 @@ fn build_message(
     } else {
         builder.multipart(attachments_multipart(content, msg)?)?
     };
-    Ok(email)
+    Ok(Built::One(email))
 }
 
 /// The plain-text part of a message: `format=flowed`, so a reader that
@@ -365,7 +391,7 @@ fn attachments_multipart(
 /// 7bit without touching their line endings, so a text file with Unix ones
 /// went out with bare LFs that strict servers refuse (#414); rewriting them
 /// would change the file.
-fn file_body(bytes: Vec<u8>) -> lettre::message::Body {
+pub(super) fn file_body(bytes: Vec<u8>) -> lettre::message::Body {
     use lettre::message::{header::ContentTransferEncoding, Body};
     Body::new_with_encoding(bytes, ContentTransferEncoding::Base64).expect("base64 takes any bytes")
 }

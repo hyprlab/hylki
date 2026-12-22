@@ -796,9 +796,7 @@ fn an_invitation_answer_carries_its_calendar_part() {
         }),
         ..sample_outgoing()
     };
-    let raw = build_message(&account, &msg, false)
-        .expect("builds")
-        .formatted();
+    let raw = build_email(&account, &msg).expect("builds").formatted();
     let text = String::from_utf8_lossy(&raw);
     assert!(text.contains("multipart/alternative"), "{text}");
     assert!(

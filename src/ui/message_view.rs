@@ -57,7 +57,7 @@ pub(crate) use frame::theme_grounds_for;
 pub(crate) use links::{is_launchable_uri, link_to_open, set_clean_links};
 pub(crate) use menu::{hit_menu_entries, strip_navigation_items};
 pub(crate) use menu::{MenuHit, PlainTextEntry};
-pub(crate) use remote::remote_urls;
+pub(crate) use remote::{remote_urls, strip_remote};
 pub(crate) use types::{
     CardAttachment, ChipAction, InviteAction, MessageViewInput, MessageViewOutput, SelectMode,
     TrState, UnsubState,

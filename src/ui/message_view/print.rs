@@ -360,7 +360,17 @@ impl MessageView {
                 (head, doc)
             })
             .collect();
-        print_document(&self.print_header_html(), &messages, self.remote_allowed)
+        // One policy for the whole page: a message that may load nothing
+        // (#847) closes it for all of them.
+        let sealed = self
+            .thread
+            .iter()
+            .any(|m| m.body.contains(crate::worker::NO_REMOTE_MARK));
+        print_document(
+            &self.print_header_html(),
+            &messages,
+            self.remote_allowed && !sealed,
+        )
     }
 
     /// The header block that only appears on paper (see [`print_header_html`]).

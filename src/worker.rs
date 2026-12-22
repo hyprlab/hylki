@@ -21,6 +21,7 @@ use crate::i18n::{i18n, i18n_f};
 
 mod api;
 mod auth;
+mod bcc_copies;
 mod chores;
 mod compose;
 mod conn_test;
@@ -52,14 +53,14 @@ mod tls;
 
 pub(crate) use api::{
     begin_text_search, text_search_is_current, CalendarPart, KeyringRead, MailFlag, MailRequest,
-    OutgoingMessage, WorkerEvent, TEXT_SEARCH_LIMIT,
+    OutgoingMessage, SeenMarks, WorkerEvent, TEXT_SEARCH_LIMIT,
 };
 pub(crate) use api::{ServerFound, ServerSearch};
 pub(crate) use auth::{forget_access_token, oauth_token_blocking};
 pub(crate) use compose::build::sent_body_preview;
-pub(crate) use compose::editable::{decrypt_draft, editable_from_raw, EditableMessage};
+pub(crate) use compose::editable::{addr_list, decrypt_draft, editable_from_raw, EditableMessage};
 pub(crate) use compose::recipients::{
-    clean_recipient_field, format_recipient, invalid_recipient, parse_recipients,
+    clean_recipient_field, format_recipient, invalid_recipient, parse_recipients, split_addresses,
 };
 pub(crate) use conn_test::{test_alias_smtp_blocking, test_connection_blocking, ConnTest};
 pub(crate) use folders::folder_order;
@@ -74,10 +75,10 @@ use lane::cache_lane;
 use mock::run_mock;
 pub(crate) use outbox::{answered_copies, keep_after_stop, park_for_next_launch, reply_copy_path};
 use pop3::run_pop3;
-pub(crate) use render::attachments::{extract_attachments_of, guess_mime};
+pub(crate) use render::attachments::{attachments_of, extract_attachments_of, guess_mime};
 pub(crate) use render::body::{extract_body, extract_plain, plain_document, wrap_plain};
 pub(crate) use render::body::{is_plain_version, PLAIN_VERSION_MARK};
-pub(crate) use render::{render_attached, render_raw, set_prefer_plain};
+pub(crate) use render::{render_attached, render_raw, set_prefer_plain, NO_REMOTE_MARK};
 pub(crate) use summary::summary_from_raw;
 pub(crate) use tls::is_hostname_mismatch;
 

@@ -369,6 +369,7 @@ impl AppModel {
             seen_counts: prefs.seen_counts,
             message_totals: prefs.message_totals,
             trash_junk_unread: prefs.trash_junk_unread,
+            trash_mark_read: prefs.trash_mark_read,
             compose_button: prefs.compose_button,
             refresh_bottom: prefs.refresh_bottom,
             rail_hold_lists: prefs.rail_hold_lists,

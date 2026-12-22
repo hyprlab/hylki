@@ -17,6 +17,11 @@ pub(crate) struct GalleryRequest {
     pub(crate) sort: GallerySort,
     pub(crate) offset: u32,
     pub(crate) limit: u32,
+    /// One row per file, as its newest version (#841).
+    pub(crate) group_versions: bool,
+    /// Instead of a page, every version of the file with this
+    /// [`GalleryItem::version_key`], answered with [`GalleryInput::Versions`].
+    pub(crate) versions_of: Option<String>,
 }
 
 /// One attachment in the gallery: account, folder, message UID, file name.
@@ -47,6 +52,24 @@ pub(crate) enum GalleryInput {
         total: u32,
         offset: u32,
     },
+    /// The versions of the file `key` names, oldest first (#841).
+    Versions {
+        key: String,
+        items: Vec<GalleryItem>,
+    },
+    /// Show each file once, as its newest version in a conversation.
+    SetGroupVersions(bool),
+    /// Fold the versions of row `index` of the table out, or away.
+    ToggleVersions(usize),
+    /// Open the lightbox on version `version` of item `index`.
+    ShowVersion {
+        index: usize,
+        version: usize,
+    },
+    /// The lightbox: step to an older (-1) or newer (1) version.
+    StepVersion(i32),
+    /// The lightbox: show this version, picked from the list.
+    PickVersion(usize),
     SetLoading(bool),
     /// The scroll came near the end — ask for the next page if there is one.
     LoadMore,

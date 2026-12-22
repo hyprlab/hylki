@@ -2,6 +2,7 @@
 
 use relm4::prelude::*;
 
+use crate::i18n::{i18n, i18n_f};
 use crate::ui::compose::{ComposePrefill, Original};
 use crate::ui::message_list::{MessageListInput, SearchScope};
 use crate::ui::sidebar::SidebarInput;
@@ -57,10 +58,24 @@ impl AppModel {
     /// this is a local render — the same one the worker would produce.
     pub(super) fn show_outbox_message(&mut self, item: &crate::models::OutboxItem) {
         let mut message = item.as_message();
-        message.body =
-            crate::desktop::legacy::current_markup(crate::worker::extract_body(&item.raw));
+        // Encrypted, only Edit opens it: it may take a passphrase.
+        let sealed = crate::mail::protected::is_encrypted(&item.raw);
+        message.body = if sealed {
+            format!(
+                "<p>{}</p>",
+                gtk::glib::markup_escape_text(&i18n(
+                    "This message is encrypted. Edit it to read it."
+                ))
+            )
+        } else {
+            crate::desktop::legacy::current_markup(crate::worker::extract_body(&item.raw))
+        };
         message.date = crate::models::OutboxItem::waiting_label(item.queued_at);
-        self.attachments = crate::worker::extract_attachments_of(&item.raw);
+        self.attachments = if sealed {
+            Vec::new()
+        } else {
+            crate::worker::extract_attachments_of(&item.raw)
+        };
         self.attachments_loading = false;
         self.sync_attachment_drawer();
         self.current = Some(message.clone());
@@ -80,17 +95,48 @@ impl AppModel {
     /// worker: an editor that is closed again must not have destroyed the only
     /// copy of the message. Attachments are written to a private temp directory,
     /// because the composer attaches files by path and the originals are long
-    /// gone (under Flatpak the portal's paths expire).
+    /// gone (under Flatpak the portal's paths expire). An encrypted one is
+    /// decrypted first, off the main thread, as gpg or gpgsm may ask for the
+    /// passphrase.
     fn compose_from_outbox(&mut self, account_id: u32, id: u32, sender: &ComponentSender<Self>) {
-        let Some(item) = self
-            .outbox_by_account
-            .get(&account_id)
-            .and_then(|items| items.iter().find(|i| i.id == id))
-            .cloned()
-        else {
+        let Some(item) = self.queued_item(account_id, id) else {
             return;
         };
+        if crate::mail::protected::is_encrypted(&item.raw) {
+            // The copy to keep says who is in Bcc, which the message does not.
+            let raw = item.sent_raw.unwrap_or(item.raw);
+            let s = sender.input_sender().clone();
+            std::thread::spawn(move || {
+                let _ = s.send(AppMsg::OutboxDecrypted {
+                    account_id,
+                    id,
+                    smime: crate::mail::smime::is_encrypted(&raw),
+                    raw: crate::worker::decrypt_draft(&raw),
+                });
+            });
+            return;
+        }
         let editable = crate::worker::editable_from_raw(&item.raw, &item.rcpts);
+        self.edit_queued(item, editable, sender);
+    }
+
+    fn queued_item(&self, account_id: u32, id: u32) -> Option<crate::models::OutboxItem> {
+        self.outbox_by_account
+            .get(&account_id)?
+            .iter()
+            .find(|i| i.id == id)
+            .cloned()
+    }
+
+    /// The composer on a queued message taken apart (and decrypted, if it
+    /// was encrypted).
+    fn edit_queued(
+        &mut self,
+        item: crate::models::OutboxItem,
+        editable: crate::worker::EditableMessage,
+        sender: &ComponentSender<Self>,
+    ) {
+        let (account_id, id) = (item.account_id, item.id);
 
         let attachments = stage_attachments(
             &format!("hylki-outbox-{account_id}-{id}"),
@@ -111,8 +157,10 @@ impl AppModel {
             references: editable.references,
             forwards: item.forwards.clone(),
             draft_origin: None,
-            encrypt: false,
+            encrypt: editable.encrypt,
+            smime_encrypt: editable.smime_encrypt,
             from_encrypted: false,
+            from_smime: false,
             receipt: Some(editable.receipt),
             importance: editable.importance,
             outbox_origin: Some(id),
@@ -194,6 +242,38 @@ impl AppModel {
             AppMsg::EditCurrentOutbox => {
                 if let Some(m) = self.current.clone() {
                     self.compose_from_outbox(m.account_id, m.id, &sender);
+                }
+            }
+
+            AppMsg::OutboxDecrypted {
+                account_id,
+                id,
+                smime,
+                raw,
+            } => {
+                // Sent or deleted while gpg asked for the passphrase.
+                let Some(item) = self.queued_item(account_id, id) else {
+                    return;
+                };
+                match raw {
+                    Ok(plain) => {
+                        let mut e = crate::worker::editable_from_raw(&plain, &item.rcpts);
+                        (e.encrypt, e.smime_encrypt) = (!smime, smime);
+                        if item.bcc_of.is_some() {
+                            // The others have theirs: this is only for the
+                            // one it was made for.
+                            e.to = item.recipients.clone();
+                            (e.cc, e.bcc) = (String::new(), String::new());
+                        }
+                        self.edit_queued(item, e, &sender);
+                    }
+                    Err(e) => {
+                        tracing::warn!("queued message {id} could not be decrypted: {e}");
+                        self.notice_error(i18n_f(
+                            "Could not decrypt the message: {e}",
+                            &[("e", &e)],
+                        ));
+                    }
                 }
             }
 

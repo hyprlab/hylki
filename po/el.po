@@ -1323,6 +1323,16 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Αντιγραφή ενός μηνύματος στο «Σε αυτόν τον υπολογιστή»…"
 msgstr[1] "Αντιγραφή {n} μηνυμάτων στο «Σε αυτόν τον υπολογιστή»…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Το μήνυμα είναι υπογεγραμμένο ή κρυπτογραφημένο και η αφαίρεση ενός αρχείου "
+"θα το κατέστρεφε"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του μηνύματος: {e}"
+
 msgid "Sending message…"
 msgstr "Αποστολή μηνύματος…"
 
@@ -2677,6 +2687,131 @@ msgstr ""
 "εμφανίζει την ετικέτα, αλλά δεν εφαρμόζει τους κανόνες της."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Ο διακομιστής άργησε υπερβολικά να απαντήσει."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Δεν ήταν δυνατή η ανάγνωση της απάντησης του διακομιστή."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Αποκρυπτογραφήθηκε με το κλειδί σας."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Κρυπτογραφημένο· υπογεγραμμένο με κλειδί που δεν διαθέτετε ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Κρυπτογραφημένο μήνυμα"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "Το gpg δεν μπόρεσε να διαγράψει το κλειδί."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Αποθηκεύτηκε το {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Ανακλήθηκε"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+"Δεν ήταν δυνατή η επαλήθευση του πιστοποιητικού του διακομιστή: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "Το gpg δεν κρυπτογράφησε το μήνυμα."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Δεν ήταν δυνατή η επαλήθευση του πιστοποιητικού του διακομιστή."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "Το gpg δεν υπέγραψε το μήνυμα."
 
@@ -2823,28 +2958,14 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Αναγνώστηκε από {count} από {total}"
 
-msgid "Verified sender"
-msgstr "Αποστολέας επαληθευμένος"
-
-msgid "Sender not verified"
-msgstr "Ο αποστολέας δεν είναι επαληθευμένος"
-
-msgid "Check this sender"
-msgstr "Έλεγχος αυτού του αποστολέα"
-
-msgid "Possible forgery"
-msgstr "Πιθανή πλαστογράφηση"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Κρυπτογραφημένο με OpenPGP· δεν ήταν δυνατή η αποκρυπτογράφηση"
-
-msgid "Encrypted with OpenPGP"
-msgstr "Κρυπτογραφημένο με OpenPGP"
 
 #, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer}· η υπογραφή έχει λήξει"
 
 msgid "Encrypted, and signed by {signer}"
@@ -2857,6 +2978,85 @@ msgid ""
 msgstr ""
 "Κρυπτογραφημένο· η υπογραφή δεν ταιριάζει, το μήνυμα ενδέχεται να έχει "
 "αλλοιωθεί"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer} με ληγμένο κλειδί"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer} με ανακληθέν κλειδί"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer}· η υπογραφή έχει λήξει"
+
+msgid "Signed by {signer}"
+msgstr "Υπογεγραμμένο από {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"Η υπογραφή OpenPGP δεν ταιριάζει· το μήνυμα ενδέχεται να έχει τροποποιηθεί"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Υπογεγραμμένο από {signer} με ληγμένο κλειδί"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Υπογεγραμμένο από {signer} με ανακληθέν κλειδί"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Υπογεγραμμένο με OpenPGP· δεν ήταν δυνατός ο έλεγχος της υπογραφής"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Υπογεγραμμένο, το κλειδί δεν είναι έμπιστο"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Υπογεγραμμένο, το κλειδί έχει λήξει"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Υπογεγραμμένο, το κλειδί έχει ανακληθεί"
+
+msgid "Verified sender"
+msgstr "Αποστολέας επαληθευμένος"
+
+msgid "Sender not verified"
+msgstr "Ο αποστολέας δεν είναι επαληθευμένος"
+
+msgid "Check this sender"
+msgstr "Έλεγχος αυτού του αποστολέα"
+
+msgid "Possible forgery"
+msgstr "Πιθανή πλαστογράφηση"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Κρυπτογραφημένο με OpenPGP· δεν ήταν δυνατή η αποκρυπτογράφηση"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο από {signer}· η υπογραφή έχει λήξει"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Κρυπτογραφημένο· υπογεγραμμένο με κλειδί που δεν διαθέτετε ({id})"
@@ -2875,9 +3075,6 @@ msgstr "Υπογεγραμμένο με OpenPGP· δεν ήταν δυνατός
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Υπογεγραμμένο από {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -3964,11 +4161,37 @@ msgstr "Φόρτωση περισσότερων…"
 msgid "{shown} of {total}"
 msgstr "{shown} από {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} άτομο"
+msgstr[1] "{n} άτομα"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} από {total}"
+
 msgid "Type"
 msgstr "Τύπος"
 
 msgid "Folders to pull from"
 msgstr "Φάκελοι άντλησης"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Ομαδοποίηση μηνυμάτων κατά συζήτηση"
 
 msgid "File"
 msgstr "Αρχείο"
@@ -4061,16 +4284,6 @@ msgstr "Τύπος (Α–Ω)"
 
 msgid "Type (Z–A)"
 msgstr "Τύπος (Ω–Α)"
-
-msgid "Previous"
-msgstr "Προηγούμενο"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
-
-msgid "Next"
-msgstr "Επόμενο"
 
 msgid "Open in the default app"
 msgstr "Άνοιγμα στην προεπιλεγμένη εφαρμογή"
@@ -5087,6 +5300,31 @@ msgid "Automatic leaves them to the desktop where it shows them."
 msgstr ""
 "Η Αυτόματη επιλογή χρησιμοποιεί το κλειδί του οποίου η διεύθυνση ταιριάζει."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Ημερολόγιο"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Εμφάνιση ή απόκρυψη"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Εμφανίζεται"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Καλώς ορίσατε στο Hylki, πρώην {old}"
 
@@ -5673,7 +5911,9 @@ msgstr ""
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Δεν είναι δυνατή η συγχώνευση κρυπτογραφημένου μηνύματος"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Κάθε μήνυμα θα χρειαζόταν το κλειδί του παραλήπτη του. Απενεργοποιήστε την "
 "κρυπτογράφηση για να γίνει η συγχώνευση."
@@ -5802,9 +6042,6 @@ msgstr "Κανονική"
 msgid "Low"
 msgstr "Χαμηλή"
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Εμφάνιση του μηνύματος όπως θα σταλεί"
 
@@ -5824,8 +6061,48 @@ msgstr "Εισαγωγή πριν από το κείμενο"
 msgid "Insert After the Text"
 msgstr "Εισαγωγή μετά το κείμενο"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Κρυπτογραφημένο με OpenPGP· δεν ήταν δυνατή η αποκρυπτογράφηση"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Κρυπτογραφημένο με OpenPGP· δεν ήταν δυνατή η αποκρυπτογράφηση"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Απόκρυψη του θέματος κρυπτογραφημένων μηνυμάτων"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Κρυπτογραφημένο με OpenPGP"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Παραλήπτες"
+msgstr[1] "Παραλήπτες"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Δεν έχει αποκρυπτογραφηθεί"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6119,9 +6396,6 @@ msgstr "Ρύθμιση στο Hylki"
 msgid "From GNOME Online Accounts"
 msgstr "Από τους Διαδικτυακούς λογαριασμούς GNOME"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Διατηρείται από το Evolution Data Server και ρυθμίζεται στο Evolution ή στις "
@@ -6322,6 +6596,10 @@ msgstr "Προσθήκη στις επαφές"
 
 msgid "Directory"
 msgstr "Κατάλογος"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Ειδοποιήσεις"
 
 msgid "Members"
 msgstr "Μέλη"
@@ -6952,9 +7230,6 @@ msgstr ""
 "• Η ενημέρωση του «xdg-desktop-portal» και η εκ νέου σύνδεση ενδέχεται να "
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} από {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
 "Το πεδίο «Προς» χρειάζεται το πεδίο που περιέχει τη διεύθυνση, όπως "
@@ -7512,8 +7787,10 @@ msgstr "Το κλειδί του αποστολέα ανακτήθηκε και 
 msgid "The sender’s key was already in your keyring."
 msgstr "Το κλειδί του αποστολέα υπήρχε ήδη στην κλειδοθήκη σας."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7706,8 +7983,11 @@ msgstr "Υπογεγραμμένο από {signer}"
 msgid "gpgsm {version} found."
 msgstr "Βρέθηκε το GnuPG {version}."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"Δεν βρέθηκε το GnuPG. Εγκαταστήστε το πακέτο gnupg για ανάγνωση "
+"κρυπτογραφημένης αλληλογραφίας και έλεγχο υπογραφών."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7715,6 +7995,15 @@ msgstr "Κουμπιά ειδοποιήσεων"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Κλειδιά άλλων ατόμων"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 έτη"
@@ -7841,9 +8130,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""
@@ -9960,7 +10246,19 @@ msgstr ""
 "κλειδοθήκη ({e}). Το Hylki θα προσπαθήσει ξανά στην επόμενη σύνδεση."
 
 #, fuzzy
-msgid "The draft is not an OpenPGP message."
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Εξακολουθεί να μην είναι δυνατή η αποστολή του «{subject}»: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Εξακολουθεί να μην είναι δυνατή η αποστολή του «{subject}»: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "δεν είναι μήνυμα Outlook"
 
 #, fuzzy
@@ -9979,10 +10277,10 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
 msgstr ""
 
 msgid ""
@@ -10093,9 +10391,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Εξακολουθεί να μην είναι δυνατή η αποστολή του «{subject}»: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Δεν ήταν δυνατή η φόρτωση του πηγαίου κώδικα: {e}"
@@ -10259,15 +10554,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "Ανάγνωση {n} μηνυμάτων…"
 msgstr[1] "Ανάγνωση {n} μηνυμάτων…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Δεν υπάρχει σύνδεση δικτύου. Το μήνυμα βρίσκεται στα Εξερχόμενα και θα "
-"αποσταλεί όταν επανέλθει η σύνδεση."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10282,6 +10568,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Η αποστολή απέτυχε: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Δεν υπάρχει σύνδεση δικτύου. Το μήνυμα βρίσκεται στα Εξερχόμενα και θα "
+"αποσταλεί όταν επανέλθει η σύνδεση."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "Το «{subject}» θα σταλεί {when}"
@@ -10484,6 +10777,23 @@ msgstr ""
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "Το κλειδί του αποστολέα εισήχθη από το μήνυμα."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Κρυπτογραφημένο και υπογεγραμμένο"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Κρυπτογράφηση με OpenPGP για το κλειδί κάθε παραλήπτη"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Ειδοποιήσεις"
 
 msgid "GNOME Online Account"
 msgstr "Διαδικτυακός λογαριασμός GNOME"
@@ -10803,6 +11113,18 @@ msgstr ""
 "πελάτες"
 
 #, fuzzy
+msgid "Older version"
+msgstr "Κλειδιά OpenPGP"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Διαγραφή συνομιλίας"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} από {total}"
+
+#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Η σύνδεσή του και η επιλογή Επαφές βρίσκονται στις Ρυθμίσεις GNOME."
 
@@ -10834,6 +11156,10 @@ msgstr "Φάκελοι σε αυτόν τον υπολογιστή"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Σε {places}"
 
 #, fuzzy
 msgid "Add Account"
@@ -11137,6 +11463,10 @@ msgstr "Εφαρμόζεται μετά από επανεκκίνηση."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Οι συζητήσεις σημειώνουν κάθε μήνυμα ως αναγνωσμένο καθώς εμφανίζεται."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Σήμανση ως αναγνωσμένο ή μη αναγνωσμένο"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Το Ctrl+0 επαναφέρει την προεπιλογή."

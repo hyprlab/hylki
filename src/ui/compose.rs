@@ -162,6 +162,8 @@ impl Component for Compose {
                                 #[watch]
                                 set_label: &if model.send_at.is_some() { i18n("Schedule") } else { i18n("Send") },
                                 add_css_class: "suggested-action",
+                                #[watch]
+                                set_sensitive: !model.smime.checking,
                                 connect_clicked => ComposeInput::Send,
                             },
                             // A floating divider, not a seam: the box paints the
@@ -188,6 +190,16 @@ impl Component for Compose {
                             set_visible: model.narrow,
                             connect_clicked => ComposeInput::OverflowMenu,
                         },
+                        // In place of OpenPGP's while S/MIME encrypts (#847).
+                        pack_end = &gtk::Button {
+                            set_icon_name: "channel-secure-symbolic",
+                            add_css_class: "smime-on",
+                            #[watch]
+                            set_tooltip_text: Some(&model.smime.tooltip()),
+                            #[watch]
+                            set_visible: model.smime.encrypt && !model.narrow,
+                            connect_clicked[send_menu] => move |_| send_menu.popup(),
+                        },
                         // OpenPGP (#133): only offered where a gpg exists.
                         #[name = "encrypt_btn"]
                         pack_end = &gtk::ToggleButton {
@@ -196,7 +208,7 @@ impl Component for Compose {
                             #[watch]
                             set_tooltip_text: Some(&model.pgp_button_tooltip(&i18n("Encrypt with OpenPGP to every recipient’s key"), model.encrypt)),
                             #[watch]
-                            set_visible: crate::mail::pgp::available() && !model.narrow,
+                            set_visible: model.pgp_buttons_shown(),
                             connect_toggled[sender] => move |b| {
                                 sender.input_sender().emit(ComposeInput::ToggleEncrypt(b.is_active()));
                             },
@@ -208,7 +220,7 @@ impl Component for Compose {
                             #[watch]
                             set_tooltip_text: Some(&model.pgp_button_tooltip(&i18n("Sign with your OpenPGP key"), model.sign)),
                             #[watch]
-                            set_visible: crate::mail::pgp::available() && !model.narrow,
+                            set_visible: model.pgp_buttons_shown(),
                             connect_toggled[sender] => move |b| {
                                 sender.input_sender().emit(ComposeInput::ToggleSign(b.is_active()));
                             },
@@ -614,9 +626,7 @@ impl Component for Compose {
             preview_content,
             encrypt: false,
             request_receipt,
-            smime: false,
-            smime_touched: false,
-            smime_check: send_menu::smime_check(&sender),
+            smime: smime::SmimeState::new(prefill.smime_encrypt && !prefill_encrypt, &sender),
             pgp_key_choice: None,
             own_keys: Vec::new(),
             pgp_keys_generation: 0,
@@ -653,13 +663,12 @@ impl Component for Compose {
             // Through the buttons, so the toggles and the model agree.
             model.encrypt_expected = Some(true);
             widgets.encrypt_btn.set_active(true);
-        } else if sign_default && crate::mail::pgp::available() {
+        } else if sign_default && !model.smime.encrypt && crate::mail::pgp::available() {
             // A draft does not record whether it was signed, so a reopened
             // one starts as its account says, like any new message.
             model.sign_expected = Some(true);
             widgets.sign_btn.set_active(true);
         }
-        model.follow_account_smime(&widgets);
         model.load_own_keys(&widgets, &sender);
         pgp_key_choice::key_menu_on_right_click(&widgets, &sender);
         widgets.editor_holder.append(&model.editor.widget);
@@ -668,6 +677,7 @@ impl Component for Compose {
             widgets.toolbar_root.add_top_bar(&banner);
             model.assistant_banner = Some(banner);
         }
+        model.start_smime(prefill.from_smime, &widgets, &sender);
         widgets.toolbar_root.add_top_bar(&model.edit_bar);
 
         // The inline/window toggle: only reply/forward panes can toggle. Its icon
@@ -873,7 +883,7 @@ impl Component for Compose {
                 ComposeInput::CustomFrom(on) => self.on_custom_from(on, widgets),
 
                 ComposeInput::AccountChanged => {
-                    self.on_account_changed(widgets);
+                    self.on_account_changed(widgets, &sender);
                     self.load_own_keys(widgets, &sender);
                     // Another From may have another key and preference.
                     sender.input(ComposeInput::RecipientsChanged);
@@ -995,9 +1005,9 @@ impl Component for Compose {
                     generation,
                     badges,
                     statuses,
-                } => self.on_keys_found(generation, badges, statuses, widgets),
+                } => self.on_keys_found(generation, badges, statuses, widgets, &sender),
                 ComposeInput::ToggleReceipt(on) => self.on_toggle_receipt(on),
-                ComposeInput::ToggleSmime(on) => self.on_toggle_smime(on, widgets),
+                ComposeInput::Smime(input) => self.on_smime(input, widgets, &sender),
                 ComposeInput::SetImportance(importance) => self.on_set_importance(importance),
                 ComposeInput::PgpChecked { checked, result } => {
                     self.on_pgp_checked(checked, result, widgets, &sender)

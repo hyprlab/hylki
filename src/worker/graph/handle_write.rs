@@ -18,7 +18,7 @@ use crate::worker::graph::ops::{
 use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{blocking, MailFlag, WorkerEvent};
+use crate::worker::{blocking, MailFlag, SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     /// Mark a message read or unread.
@@ -430,6 +430,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         dest: String,
         dest_folder_id: u32,
         message_ids: Vec<String>,
+        marks: SeenMarks,
     ) {
         let account_id = self.account_id;
         let account = &self.account;
@@ -443,7 +444,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             &path,
             &dest,
             &message_ids,
-            None,
+            &marks,
             cache.as_ref(),
         )
         .await

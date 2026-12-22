@@ -1,4 +1,4 @@
-user_version 25
+user_version 26
 
 table account_owner
 CREATE TABLE account_owner (
@@ -199,7 +199,7 @@ CREATE TABLE outbox (
     queued_at   INTEGER NOT NULL,
     attempts    INTEGER NOT NULL DEFAULT 0,
     last_error  TEXT    NOT NULL DEFAULT ''
-, send_at INTEGER, forwards TEXT NOT NULL DEFAULT '')
+, send_at INTEGER, forwards TEXT NOT NULL DEFAULT '', sent_raw BLOB, bcc_of INTEGER)
 
 table pgp_peers
 CREATE TABLE pgp_peers (
@@ -241,6 +241,7 @@ CREATE TABLE sender_checks (
     receipt     TEXT NOT NULL DEFAULT '',
     authority   TEXT,
     from_domain TEXT NOT NULL DEFAULT '',
+    smime       TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (account_id, folder_path, uid)
 )
 

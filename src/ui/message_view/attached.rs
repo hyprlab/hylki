@@ -115,14 +115,15 @@ fn read(account_id: u32, sources: &Sources) -> Vec<AttachedMessage> {
     sources
         .iter()
         .filter(|(_, a)| crate::mail::message_file::starts_with_headers(&a.data))
-        .filter(|(_, a)| !crate::mail::pgp::is_encrypted(&a.data))
+        .filter(|(_, a)| !crate::mail::protected::is_encrypted(&a.data))
         .map(|(index, a)| {
             let mut message = crate::worker::summary_from_raw(account_id, 0, 0, &a.data);
             message.body = crate::worker::render_attached(&a.data);
             AttachedMessage {
                 index: *index,
                 remote: has_remote_resources(&message.body),
-                files: crate::worker::extract_attachments_of(&a.data)
+                files: crate::worker::attachments_of(&a.data)
+                    .0
                     .iter()
                     .map(CardAttachment::of)
                     .collect(),

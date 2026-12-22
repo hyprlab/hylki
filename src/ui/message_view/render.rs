@@ -17,6 +17,7 @@ impl MessageView {
     /// Build the document for what is to be shown and load it; `false`
     /// when what is on screen already is that.
     pub(super) fn render(&mut self) -> bool {
+        self.show_inner_bcc();
         let dark = self.effective_dark();
         self.apply_webview_bg(dark);
         // Before the shortcut below: a sender whose face could not be found

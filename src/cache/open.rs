@@ -314,6 +314,9 @@ impl Cache {
         if (LAYOUT_VERSION..23).contains(&version) {
             Self::drop_unvouched_one_click(conn);
         }
+        if (LAYOUT_VERSION..26).contains(&version) {
+            drop_unread_smime(conn);
+        }
         if (LAYOUT_VERSION..24).contains(&version) {
             Self::drop_soft_broken_plain_bodies(conn);
         }
@@ -535,6 +538,30 @@ impl Cache {
     }
 }
 
+/// Drops what an earlier build made of S/MIME mail (#847): a blank body
+/// with a `smime.p7m` file for text wrapped up in the signature or
+/// encrypted, and no verdict for the rest. Told by the files' names, which
+/// every mail program gives them.
+fn drop_unread_smime(conn: &Connection) {
+    let _ = conn.execute_batch(
+        "CREATE TEMP TABLE smime_mail AS \
+           SELECT account_id, folder_path, uid FROM attachments \
+             WHERE name LIKE 'smime.p7m' OR name LIKE 'smime.p7s' \
+           UNION SELECT account_id, folder_path, uid FROM attachment_meta \
+             WHERE name LIKE 'smime.p7m' OR name LIKE 'smime.p7s';",
+    );
+    for table in DOWNLOADED_TABLES {
+        let _ = conn.execute(
+            &format!(
+                "DELETE FROM {table} WHERE (account_id, folder_path, uid) IN \
+                 (SELECT account_id, folder_path, uid FROM smime_mail)"
+            ),
+            [],
+        );
+    }
+    let _ = conn.execute_batch("DROP TABLE IF EXISTS smime_mail;");
+}
+
 /// Deletes what was downloaded for every message whose sender check
 /// matches `condition` (SQL over the check, aliased `s`). Errors are
 /// ignored, as for the rest of the upgrade.
@@ -591,13 +618,17 @@ fn drop_stale_tables(conn: &Connection, version: i64) {
 /// each is added in place rather than dropping the message index, which
 /// would cost every user a full re-sync; the error when a column is already
 /// there is the expected outcome, not a problem.
-const ADDED_COLUMNS: [&str; 21] = [
+const ADDED_COLUMNS: [&str; 24] = [
     // The list preview.
     "ALTER TABLE messages ADD COLUMN preview TEXT NOT NULL DEFAULT ''",
     // Send Later (#145): when a queued message is due; NULL sends at once.
     "ALTER TABLE outbox ADD COLUMN send_at INTEGER",
     // And the message a queued forward forwards (#454).
     "ALTER TABLE outbox ADD COLUMN forwards TEXT NOT NULL DEFAULT ''",
+    // What is filed in Sent when it is not what goes out, and the message
+    // that this one is a Bcc recipient's own copy of (#847).
+    "ALTER TABLE outbox ADD COLUMN sent_raw BLOB",
+    "ALTER TABLE outbox ADD COLUMN bcc_of INTEGER",
     // Same in-place treatment for `reply_to` (added later still): existing
     // rows carry an empty value until their folder's recent window
     // re-syncs, and Reply falls back to the sender until then.
@@ -650,11 +681,25 @@ const ADDED_COLUMNS: [&str; 21] = [
     // And how many messages a folder holds (#720): a listing saved before
     // reads as uncounted until the server counts it again.
     "ALTER TABLE folders ADD COLUMN total INTEGER NOT NULL DEFAULT 0",
+    // And what is known of an S/MIME signature (#847), as JSON. Not in
+    // `pgp`, whose rows are cleared at every start.
+    "ALTER TABLE sender_checks ADD COLUMN smime TEXT NOT NULL DEFAULT ''",
 ];
 
 /// The cleanups run at every startup, whatever the version.
 fn clean_on_startup(conn: &Connection) {
     delete_downloaded_where_check(conn, "s.pgp != ''");
+    // S/MIME mail cached with no gpgsm to check it, which is there now: it
+    // is read again, and its signature checked.
+    const WAITING: &str = "s.smime LIKE '%\"NoGpgsm\"%'";
+    let waiting = conn.query_row(
+        &format!("SELECT EXISTS (SELECT 1 FROM sender_checks s WHERE {WAITING})"),
+        [],
+        |r| r.get::<_, bool>(0),
+    );
+    if waiting.unwrap_or(false) && crate::mail::smime::available() {
+        delete_downloaded_where_check(conn, WAITING);
+    }
     // Previews cached by a build that showed MIME machinery or a tracking
     // link instead of the message: a multipart's boundary ("--b2=_cipk…") or
     // the rendered link a marketing mail opens with ("( https://…"). Clearing

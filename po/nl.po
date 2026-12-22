@@ -1269,6 +1269,16 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Eén bericht kopiëren naar Op deze computer…"
 msgstr[1] "{n} berichten kopiëren naar op deze computer…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Het bericht is ondertekend of gecodeerd en het verwijderen van een bestand "
+"zou het bericht kapot maken"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Kon het bericht niet opslaan: {e}"
+
 msgid "Sending message…"
 msgstr "Bericht versturen…"
 
@@ -2626,6 +2636,131 @@ msgstr ""
 "toont het label, maar past de regels niet toe."
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "Het duurde te lang voordat de server antwoordde."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Het antwoord van de server kon niet worden gelezen."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Gedecodeerd met je sleutel."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Gecodeerd; ondertekend met een sleutel die je niet hebt ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Gecodeerd bericht"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg kon de sleutel niet verwijderen."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "{name} opgeslagen"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"De ondertekeningssleutel is niet voor {addr}, het adres waar dit bericht "
+"vandaan komt, dus uit de handtekening blijkt niet wie het bericht heeft "
+"verzonden."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Mappen op deze computer"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Ingetrokken"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Het certificaat van de server kan niet worden geverifieerd: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg heeft het bericht niet gecodeerd."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Het certificaat van de server kon niet worden geverifieerd."
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "gpg heeft het bericht niet ondertekend."
 
@@ -2768,27 +2903,14 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Gelezen door {count} of {total}"
 
-msgid "Verified sender"
-msgstr "Geverifieerde afzender"
-
-msgid "Sender not verified"
-msgstr "Afzender niet geverifieerd"
-
-msgid "Check this sender"
-msgstr "Controleer deze afzender"
-
-msgid "Possible forgery"
-msgstr "Mogelijke vervalsing"
-
-msgid "Encrypted with OpenPGP; could not be decrypted"
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
 
-msgid "Encrypted with OpenPGP"
-msgstr "Versleuteld met OpenPGP"
-
+#, fuzzy
 msgid ""
-"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
-"{addr}"
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
 msgstr ""
 "Gecodeerd en ondertekend door {signer}, waarvan de sleutel niet voor het "
 "adres van de afzender {addr} is"
@@ -2803,6 +2925,88 @@ msgid ""
 msgstr ""
 "Gecodeerd; de handtekening komt niet overeen, het bericht is mogelijk "
 "gewijzigd"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Gecodeerd en ondertekend door {signer} met een verlopen sleutel"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Gecodeerd en ondertekend door {signer} met een ingetrokken sleutel"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+"Ondertekend door {signer}, wiens sleutel niet het adres van de afzender is "
+"{addr}"
+
+msgid "Signed by {signer}"
+msgstr "Gesigneerd door {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+"De OpenPGP-handtekening komt niet overeen; Het bericht is mogelijk gewijzigd"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Gesigneerd door {signer} met een verlopen sleutel"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Gesigneerd door {signer} met een ingetrokken sleutel"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGP-ondertekend; de handtekening kon niet worden gecontroleerd"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Gesigneerd, sleutel niet vertrouwd"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Ondertekend, sleutel verlopen"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Ondertekend, sleutel ingetrokken"
+
+msgid "Verified sender"
+msgstr "Geverifieerde afzender"
+
+msgid "Sender not verified"
+msgstr "Afzender niet geverifieerd"
+
+msgid "Check this sender"
+msgstr "Controleer deze afzender"
+
+msgid "Possible forgery"
+msgstr "Mogelijke vervalsing"
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
+msgid "Encrypted with OpenPGP; could not be decrypted"
+msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+
+msgid "Encrypted with OpenPGP"
+msgstr "Versleuteld met OpenPGP"
+
+msgid ""
+"Encrypted, and signed by {signer}, whose key is not for the sender’s address "
+"{addr}"
+msgstr ""
+"Gecodeerd en ondertekend door {signer}, waarvan de sleutel niet voor het "
+"adres van de afzender {addr} is"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Gecodeerd; ondertekend met een sleutel die je niet hebt ({id})"
@@ -2823,9 +3027,6 @@ msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
 "Ondertekend door {signer}, wiens sleutel niet het adres van de afzender is "
 "{addr}"
-
-msgid "Signed by {signer}"
-msgstr "Gesigneerd door {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr ""
@@ -3888,11 +4089,36 @@ msgstr "Meer laden…"
 msgid "{shown} of {total}"
 msgstr "{shown} van {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} persoon"
+msgstr[1] "{n} personen"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "No preview available"
+msgstr "Geen voorbeeld beschikbaar"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} van {total}"
+
 msgid "Type"
 msgstr "Typ"
 
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Groepeer berichten op gesprek"
 
 msgid "File"
 msgstr "Bestand"
@@ -3985,15 +4211,6 @@ msgstr "Type (A-Z)"
 
 msgid "Type (Z–A)"
 msgstr "Type (Z-A)"
-
-msgid "Previous"
-msgstr "Vorige"
-
-msgid "No preview available"
-msgstr "Geen voorbeeld beschikbaar"
-
-msgid "Next"
-msgstr "Volgende"
 
 msgid "Open in the default app"
 msgstr "Openen in de standaardapp"
@@ -5038,6 +5255,31 @@ msgstr "Altijd"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Automatisch gebruikt de sleutel waarvan het adres overeenkomt."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Kalender"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Tonen of verbergen"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Getoond"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Welkom bij Hylki, voorheen {old}"
 
@@ -5596,7 +5838,9 @@ msgstr "OpenPGP-sleutel van de sleutelserver keyservers.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Kan een gecodeerd bericht niet samenvoegen"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Voor elk bericht is de sleutel van de ontvanger nodig. Schakel Versleutelen "
 "uit om samen te voegen."
@@ -5729,9 +5973,6 @@ msgstr "Normaal"
 msgid "Low"
 msgstr "Laag"
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Toon het bericht zoals het wordt verzonden"
 
@@ -5751,8 +5992,48 @@ msgstr "Invoegen vóór de tekst"
 msgid "Insert After the Text"
 msgstr "Invoegen na de tekst"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Verberg het onderwerp van gecodeerde e-mail"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Versleuteld met OpenPGP"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Ontvangers"
+msgstr[1] "Ontvangers"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Onversleuteld opslaan"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6028,9 +6309,6 @@ msgstr "Instellen in Hylki"
 msgid "From GNOME Online Accounts"
 msgstr "Van GNOME Online-accounts"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Bijgehouden door Evolution Data Server, ingesteld in Evolution of GNOME "
@@ -6227,6 +6505,10 @@ msgstr "Toevoegen aan Contacten"
 
 msgid "Directory"
 msgstr "Directory"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Meldingen"
 
 msgid "Members"
 msgstr "Leden"
@@ -6851,9 +7133,6 @@ msgstr ""
 " • Het updaten van \"xdg-desktop-portal\" en opnieuw inloggen kan het openen "
 "van links direct verhelpen"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} van {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Hiervoor heb je het veld nodig dat het adres bevat, zoals {{Email}}."
 
@@ -7404,8 +7683,10 @@ msgstr "De sleutel van de afzender is opgehaald en geïmporteerd."
 msgid "The sender’s key was already in your keyring."
 msgstr "De sleutel van de afzender zat al in je sleutelhanger."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7596,8 +7877,11 @@ msgstr "Gesigneerd door {signer}"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} gevonden."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG is niet gevonden. Installeer het gnupg-pakket om gecodeerde e-mail te "
+"lezen en handtekeningen te controleren."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7605,6 +7889,15 @@ msgstr "Meldingsknoppen"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Sleutels van anderen"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 jaar"
@@ -7729,9 +8022,6 @@ msgstr "Niet-aangevinkte sleutels waarnaar je codeert"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Send Anyway stopte de waarschuwing voor deze sleutels."
-
-msgid "S/MIME"
-msgstr ""
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9828,7 +10118,20 @@ msgstr ""
 "Kan het wachtwoord voor {email} niet lezen van de sleutelhanger ({e}). Hylki "
 "probeert het bij de volgende verbinding opnieuw."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Kan “{subject}” nog steeds niet verzenden: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Kan “{subject}” nog steeds niet verzenden: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Het concept is geen OpenPGP-bericht."
 
 msgid "The draft could not be decrypted."
@@ -9846,10 +10149,10 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
 msgstr ""
 
 msgid ""
@@ -9963,9 +10266,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Kan “{subject}” nog steeds niet verzenden: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Kan bron niet laden: {e}"
@@ -10125,15 +10425,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} berichten lezen…"
 msgstr[1] "{n} berichten lezen…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Geen netwerkverbinding. Het bericht staat in de Outbox en wordt verzonden "
-"zodra er weer verbinding is."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -10148,6 +10439,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Verzenden mislukt: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Geen netwerkverbinding. Het bericht staat in de Outbox en wordt verzonden "
+"zodra er weer verbinding is."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "“{subject}” wordt {when} verzonden"
@@ -10343,6 +10641,23 @@ msgstr "Sleutels worden beheerd onder OpenPGP in de zijbalk."
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "De sleutel van de afzender is uit het bericht gehaald."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Gecodeerd en ondertekend"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Versleutel met OpenPGP naar de sleutel van elke ontvanger"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Meldingen"
 
 msgid "GNOME Online Account"
 msgstr "GNOME Online-account"
@@ -10652,6 +10967,18 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr "Kijk in elke mailbox naar tags die andere klanten hebben ingesteld"
 
 #, fuzzy
+msgid "Older version"
+msgstr "OpenPGP-sleutels"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Gesprek verwijderen"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} van {total}"
+
+#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 "De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
@@ -10682,6 +11009,10 @@ msgstr "Mappen op deze computer"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "In {places}"
 
 #, fuzzy
 msgid "Add Account"
@@ -10978,6 +11309,10 @@ msgstr "Geldt na een herstart."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Markeer als gelezen of ongelezen"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 keert terug naar de standaardwaarde."

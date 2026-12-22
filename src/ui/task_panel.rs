@@ -302,7 +302,9 @@ impl Component for TaskPanel {
                 self.save_hidden(&sender);
             }
             TaskInput::HiddenChanged => {
-                self.hidden = CalendarPrefs::load().hidden_tasks.into_iter().collect();
+                let prefs = CalendarPrefs::load();
+                self.hidden = prefs.hidden_tasks.into_iter().collect();
+                self.picked = Some(prefs.task_list).filter(|l| !l.is_empty());
                 self.on_hidden(&sender);
             }
             TaskInput::Add(text) => {

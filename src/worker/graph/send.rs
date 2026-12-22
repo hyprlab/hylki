@@ -1,12 +1,15 @@
 //! Sending from a Microsoft account: sendMail, the answered mark Outlook
 //! shows, and the Outbox.
 
+use std::collections::VecDeque;
+
 use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::i18n::{i18n, i18n_f};
 use crate::services::graph_api::mailbox_root;
+use crate::worker::bcc_copies::flush_failed;
 use crate::worker::compose::build::build_email;
-use crate::worker::compose::editable::{queued_with_bcc, with_bcc};
+use crate::worker::compose::editable::{queued_with_bcc, with_bcc, without_recipients};
 use crate::worker::graph::http::{graph_post_mime, graph_token};
 use crate::worker::graph::index::GraphState;
 use crate::worker::graph::messages::{ICON_INDEX, LAST_VERB};
@@ -89,7 +92,7 @@ pub(super) async fn graph_flush_outbox(
     emit: &impl Fn(WorkerEvent),
 ) {
     let Some(cache) = cache else { return };
-    let items = due_outbox_items(cache, account_id, id);
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
     if items.is_empty() {
         return;
     }
@@ -99,9 +102,14 @@ pub(super) async fn graph_flush_outbox(
         return;
     };
     let mut sent_any = false;
-    for item in items {
+    while let Some(item) = items.pop_front() {
         let t = token.clone();
-        let raw = queued_with_bcc(&item.raw, &item.rcpts);
+        // A Bcc recipient's own copy (#847) names nobody else: they would be
+        // sent it too.
+        let raw = match item.bcc_of {
+            Some(_) => queued_with_bcc(&without_recipients(&item.raw), &item.rcpts),
+            None => queued_with_bcc(&item.raw, &item.rcpts),
+        };
         let url = format!("{}/sendMail", state.mailbox);
         let r = blocking(move || graph_post_mime(&t, &url, &raw))
             .await
@@ -109,7 +117,10 @@ pub(super) async fn graph_flush_outbox(
         match r {
             Ok(_) => {
                 sent_any = true;
-                cache.delete_outbox(item.id);
+                items.extend(cache.outbox_sent(item.id, account_id));
+                if item.bcc_of.is_some() {
+                    continue;
+                }
                 graph_mark_answered(
                     account,
                     state,
@@ -123,13 +134,7 @@ pub(super) async fn graph_flush_outbox(
             }
             Err(e) => {
                 cache.record_outbox_failure(item.id, &e);
-                emit(WorkerEvent::error(i18n_f(
-                    "Still could not send “{subject}”: {e}",
-                    &[
-                        ("subject", &item.subject.to_string()),
-                        ("e", &e.to_string()),
-                    ],
-                )));
+                emit(flush_failed(&item, &e));
                 break;
             }
         }

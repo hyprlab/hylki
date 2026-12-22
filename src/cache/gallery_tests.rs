@@ -15,6 +15,7 @@ fn all(sort: GallerySort, limit: u32, offset: u32) -> GalleryQuery<'static> {
         limit,
         offset,
         data_cap: 10,
+        group_versions: false,
     }
 }
 

@@ -1,8 +1,11 @@
 //! The handlers for sending: Send Later, sending now (with the Sent copy
 //! and the draft it replaces), the Outbox, and saving drafts.
 
-use super::{ensured, After, Emit, ImapWorker};
+use super::{ensured, After, Emit, ImapSession, ImapWorker};
+use crate::cache::Cache;
+use crate::config::AccountConfig;
 use crate::i18n::{i18n, i18n_f};
+use crate::worker::bcc_copies::{has_gone, queued_in_copies};
 use crate::worker::compose::build::{build_draft, draft_message_id, restore_msgid_case};
 use crate::worker::drafts::{draft_not_saved, saving_text};
 use crate::worker::imap::folders::refresh_folders;
@@ -14,6 +17,55 @@ use crate::worker::local::sent::keep_sent_here;
 use crate::worker::outbox::{drop_superseded_outbox, schedule_send, send_failed};
 use crate::worker::smtp::{send_smtp, smtp_refused};
 use crate::worker::{reply_copy_path, OutgoingMessage, WorkerEvent};
+
+/// Remove the draft a sent message was written in, if it is this account's,
+/// and list Drafts again.
+async fn drop_sent_draft(
+    account_id: u32,
+    account: &AccountConfig,
+    cache: Option<&Cache>,
+    session: &mut Option<ImapSession>,
+    use_envelope: &mut bool,
+    message: &OutgoingMessage,
+    emit: &impl Fn(WorkerEvent),
+) {
+    let Some(o) = message
+        .draft_origin
+        .as_ref()
+        .filter(|o| o.account_id == account_id)
+    else {
+        return;
+    };
+    // Listing the copy in Sent can leave the session `None` when it fails.
+    // The draft then stays in Drafts, where unwrapping used to panic the
+    // worker after the message had gone.
+    let deleted = match session.as_mut() {
+        Some(sess) => delete_draft(sess, &o.path, o.uid).await.is_ok(),
+        None => false,
+    };
+    if let (true, Some(c)) = (deleted, cache) {
+        c.delete_message(account_id, &o.path, o.uid);
+    }
+    if let Ok(messages) = load_messages_retry(
+        account_id,
+        session,
+        account,
+        o.folder_id,
+        &o.path,
+        use_envelope,
+        cache,
+    )
+    .await
+    {
+        if let Some(c) = cache {
+            c.upsert_messages(account_id, &o.path, &messages);
+        }
+        emit(WorkerEvent::Messages {
+            folder_id: o.folder_id,
+            messages,
+        });
+    }
+}
 
 impl<E: Emit> ImapWorker<E> {
     /// Send Later (#145): into the Outbox until its time.
@@ -89,6 +141,40 @@ impl<E: Emit> ImapWorker<E> {
         let use_envelope = &mut self.use_envelope;
         emit(WorkerEvent::Status(i18n("Sending…")));
         restore_msgid_case(cache.as_ref(), &mut message);
+        if let Some(id) = queued_in_copies(
+            cache.as_ref(),
+            account_id,
+            account,
+            &message,
+            sent_path.as_deref(),
+        ) {
+            flush_outbox(
+                cache.as_ref(),
+                account_id,
+                account,
+                Some(id),
+                session,
+                use_envelope,
+                emit,
+                true,
+            )
+            .await;
+            let sent = has_gone(cache.as_ref(), account_id, id);
+            if sent {
+                drop_sent_draft(
+                    account_id,
+                    account,
+                    cache.as_ref(),
+                    session,
+                    use_envelope,
+                    &message,
+                    emit,
+                )
+                .await;
+            }
+            emit(WorkerEvent::SendDone { ticket, sent });
+            return After::Done;
+        }
         match send_smtp(account, &message).await {
             Ok(raw) => {
                 // Gone: out of the Outbox it was journaled in (#678) at once, not
@@ -175,39 +261,17 @@ impl<E: Emit> ImapWorker<E> {
                 // If sending an edited draft (from this account), remove the
                 // now-obsolete draft and refresh the Drafts folder. With no
                 // copy kept anywhere, the draft is the only one left.
-                if let Some(o) = message.draft_origin.clone().filter(|_| kept) {
-                    if o.account_id == account_id {
-                        // index_sent_copy above can leave the session `None`
-                        // when its listing fails. The draft then stays in
-                        // Drafts, where unwrapping used to panic the worker
-                        // after the message had gone.
-                        let deleted = match session.as_mut() {
-                            Some(sess) => delete_draft(sess, &o.path, o.uid).await.is_ok(),
-                            None => false,
-                        };
-                        if let (true, Some(c)) = (deleted, cache.as_ref()) {
-                            c.delete_message(account_id, &o.path, o.uid);
-                        }
-                        if let Ok(messages) = load_messages_retry(
-                            account_id,
-                            session,
-                            account,
-                            o.folder_id,
-                            &o.path,
-                            use_envelope,
-                            cache.as_ref(),
-                        )
-                        .await
-                        {
-                            if let Some(c) = cache.as_ref() {
-                                c.upsert_messages(account_id, &o.path, &messages);
-                            }
-                            emit(WorkerEvent::Messages {
-                                folder_id: o.folder_id,
-                                messages,
-                            });
-                        }
-                    }
+                if kept {
+                    drop_sent_draft(
+                        account_id,
+                        account,
+                        cache.as_ref(),
+                        session,
+                        use_envelope,
+                        &message,
+                        emit,
+                    )
+                    .await;
                 }
                 // This version replaces the queued one it was edited from.
                 emit(WorkerEvent::Sent);

@@ -92,6 +92,7 @@ impl AttachmentsGallery {
     /// after the first letter.
     pub(super) fn reload(&mut self, sender: &ComponentSender<Self>) {
         self.preview = None;
+        self.versions.shown = None;
         self.preview_texture = None;
         self.loading = true;
         self.request_page(0, sender);
@@ -114,6 +115,10 @@ impl AttachmentsGallery {
     /// The query as it stands, for the app to run against the cache.
     fn request_page(&mut self, offset: u32, sender: &ComponentSender<Self>) {
         self.loading_more = true;
+        let _ = sender.output(GalleryOutput::Load(self.request(offset)));
+    }
+
+    pub(super) fn request(&self, offset: u32) -> GalleryRequest {
         let folders: Vec<(u32, String)> = self
             .accounts
             .iter()
@@ -125,7 +130,7 @@ impl AttachmentsGallery {
                     .collect::<Vec<_>>()
             })
             .collect();
-        let _ = sender.output(GalleryOutput::Load(GalleryRequest {
+        GalleryRequest {
             folders,
             account_id: self.account_filter,
             tokens: self
@@ -137,7 +142,9 @@ impl AttachmentsGallery {
             sort: self.sort,
             offset,
             limit: PAGE_SIZE,
-        }));
+            group_versions: self.versions.grouped,
+            versions_of: None,
+        }
     }
 
     /// The `GalleryItem` at display position `display`. The database returns
@@ -146,18 +153,13 @@ impl AttachmentsGallery {
         self.all_items.get(display)
     }
 
-    pub(super) fn current(&self) -> Option<&GalleryItem> {
-        self.preview.and_then(|i| self.item_at(i))
-    }
-
     pub(super) fn step(&mut self, delta: i32, sender: &ComponentSender<Self>) {
         if self.all_items.is_empty() {
             return;
         }
         if let Some(i) = self.preview {
             let n = self.all_items.len() as i32;
-            self.preview = Some((((i as i32 + delta) % n + n) % n) as usize);
-            self.refresh_preview(sender);
+            self.show_preview((((i as i32 + delta) % n + n) % n) as usize, None, sender);
         }
     }
 
@@ -242,8 +244,15 @@ impl AttachmentsGallery {
         for display in 0..self.all_items.len() {
             if let Some(item) = self.item_at(display) {
                 let deleting = self.deleting.contains(&key_of(item));
-                self.table
-                    .append(&build_row(display, item, deleting, self.phone, sender));
+                let row = build_row(
+                    display,
+                    item,
+                    deleting,
+                    self.phone,
+                    self.unfolded(item),
+                    sender,
+                );
+                self.table.append(&row);
             }
         }
     }
@@ -252,9 +261,12 @@ impl AttachmentsGallery {
     /// never downloaded — most of an archive — is fetched first, and opens when
     /// [`GalleryInput::Fetched`] brings it back.
     pub(super) fn open_item(&self, index: usize, sender: &ComponentSender<Self>) {
-        let Some(item) = self.item_at(index) else {
-            return;
-        };
+        if let Some(item) = self.item_at(index) {
+            self.open(item, sender);
+        }
+    }
+
+    pub(super) fn open(&self, item: &GalleryItem, sender: &ComponentSender<Self>) {
         match &item.data {
             Some(data) => {
                 let parent = self.flow.root().and_downcast::<gtk::Window>();
@@ -317,13 +329,17 @@ impl AttachmentsGallery {
 
     pub(super) fn goto_item(&mut self, index: usize, sender: &ComponentSender<Self>) {
         if let Some(item) = self.item_at(index) {
-            let _ = sender.output(GalleryOutput::OpenMessage {
-                account_id: item.account_id,
-                folder_path: item.folder_path.clone(),
-                uid: item.uid,
-            });
+            self.goto(item, sender);
             self.preview = None;
         }
+    }
+
+    pub(super) fn goto(&self, item: &GalleryItem, sender: &ComponentSender<Self>) {
+        let _ = sender.output(GalleryOutput::OpenMessage {
+            account_id: item.account_id,
+            folder_path: item.folder_path.clone(),
+            uid: item.uid,
+        });
     }
 
     /// Pop up the right-click menu (Download / Open / Go to Message) at the click

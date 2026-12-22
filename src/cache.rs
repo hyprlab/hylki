@@ -18,6 +18,7 @@ mod bodies;
 mod draft_copies;
 mod flags;
 mod gallery;
+mod gallery_versions;
 mod local_copies;
 mod messages;
 mod offline;
@@ -48,6 +49,8 @@ use schema::*;
 mod at_rest_tests;
 #[cfg(test)]
 mod gallery_tests;
+#[cfg(test)]
+mod gallery_versions_tests;
 #[cfg(test)]
 mod owners_tests;
 #[cfg(test)]

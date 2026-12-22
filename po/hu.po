@@ -1357,6 +1357,16 @@ msgstr[0] "Egy üzenet áthelyezése a {account} fiókba…"
 msgstr[1] "{n} üzenet áthelyezése a {account} fiókba…"
 
 #, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Az üzenet vagy alá van írva, vagy titkosítva van, és egy fájl eltávolítása "
+"megsértené azt"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Az üzenet nem frissíthető: {e}"
+
+#, fuzzy
 msgid "Sending message…"
 msgstr "{n} üzenet indexelése…"
 
@@ -2736,6 +2746,123 @@ msgid ""
 msgstr ""
 
 #, fuzzy
+msgid "The server did not answer."
+msgstr "A könyvtár nem fogadta el a jelszót."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "a lista e-mail-címét nem sikerült beolvasni"
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "A saját kulcsával dekódolva."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Titkosítva; az aláíráshoz használt kulcs nincs meg ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Titkosított üzenet"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "A gpg nem tudta törölni a kulcsot."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Eltávolítva: {name}"
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Ezen a számítógépen"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "A gpg nem titkosította az üzenetet."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "a lista e-mail-címét nem sikerült beolvasni"
+
+#, fuzzy
 msgid "gpgsm did not sign the message."
 msgstr "A gpg nem írta alá az üzenetet."
 
@@ -2883,6 +3010,73 @@ msgid "Read by {count} of {total}"
 msgstr "{name} · {current} / {total}"
 
 #, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "OpenPGP-vel titkosítva; nem sikerült visszafejteni"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr "Titkosítva és aláírva: {signer}; az aláírás lejárt"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Titkosítva és aláírva: {signer}"
+
+#, fuzzy
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Titkosítva; az aláírás nem egyezik, az üzenetet módosíthatták"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Titkosítva és aláírva: {signer}, lejárt kulccsal"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Titkosítva és aláírva: {signer}, visszavont kulccsal"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "OpenPGP-vel titkosítva"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Titkosítva és aláírva: {signer}; az aláírás lejárt"
+
+msgid "Signed by {signer}"
+msgstr "Aláírta: {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "Az OpenPGP-aláírás nem egyezik; az üzenetet módosíthatták"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Aláírta: {signer}, lejárt kulccsal"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Aláírta: {signer}, visszavont kulccsal"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "OpenPGP-vel aláírva; az aláírás nem ellenőrizhető"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Aláírva, a kulcs nem megbízható"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Aláírva, lejárt kulcs "
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Aláírva, visszavont kulcs"
+
+#, fuzzy
 msgid "Verified sender"
 msgstr "Feladók keresése"
 
@@ -2897,6 +3091,12 @@ msgstr "Feladó blokkolása"
 msgid "Possible forgery"
 msgstr ""
 
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "OpenPGP-vel titkosítva; nem sikerült visszafejteni"
 
@@ -2908,15 +3108,6 @@ msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
 msgstr "Titkosítva és aláírva: {signer}; az aláírás lejárt"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Titkosítva és aláírva: {signer}"
-
-#, fuzzy
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Titkosítva; az aláírás nem egyezik, az üzenetet módosíthatták"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Titkosítva; az aláíráshoz használt kulcs nincs meg ({id})"
@@ -2935,9 +3126,6 @@ msgstr "OpenPGP-vel aláírva; az aláírás nem ellenőrizhető"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""
-
-msgid "Signed by {signer}"
-msgstr "Aláírta: {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "Az OpenPGP-aláírás nem egyezik; az üzenetet módosíthatták"
@@ -4054,11 +4242,37 @@ msgstr "Továbbiak betöltése…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} címzett"
+msgstr[1] "{n} címzett"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Előző"
+
+#, fuzzy
+msgid "No preview available"
+msgstr "Nem érhető el a(z) {v1} mappa"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} / {total}"
+
 msgid "Type"
 msgstr ""
 
 msgid "Folders to pull from"
 msgstr "Mappák melyekből lekérhető"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Üzenetek csoportosítása beszélgetés szerint"
 
 msgid "File"
 msgstr ""
@@ -4151,16 +4365,6 @@ msgstr "Típus (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Típus (Z–A)"
-
-msgid "Previous"
-msgstr "Előző"
-
-#, fuzzy
-msgid "No preview available"
-msgstr "Nem érhető el a(z) {v1} mappa"
-
-msgid "Next"
-msgstr "Következő"
 
 msgid "Open in the default app"
 msgstr "Megnyitás az alapértelmezett alkalmazásban"
@@ -5196,6 +5400,31 @@ msgstr "Mindig látható"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Az automatikus beállítás a megfelelő címhez tartozó kulcsot használja."
 
+msgid "Evolution"
+msgstr ""
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Címkék megjelenítése vagy elrejtése"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Megjelenítés"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Üdvözöljük a Hylki-n, korábban {old}"
 
@@ -5784,7 +6013,8 @@ msgstr ""
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Titkosított üzenet"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 
 #, fuzzy
@@ -5909,9 +6139,6 @@ msgstr ""
 msgid "Low"
 msgstr ""
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr "Az üzenet megjelenítése úgy, ahogyan elküldésre kerül"
 
@@ -5935,8 +6162,48 @@ msgstr "Beillesztés a szövegbe"
 msgid "Insert After the Text"
 msgstr "Beillesztés a szövegbe"
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "OpenPGP-vel titkosítva"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "OpenPGP-vel titkosítva; nem sikerült visszafejteni"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "OpenPGP-vel titkosítva; nem sikerült visszafejteni"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "OpenPGP-vel titkosítva"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "A tárgy elrejtése"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "OpenPGP-vel titkosítva"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Címzettek elrejtése"
+msgstr[1] "Címzettek elrejtése"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Nincs dekódolva"
 
 #, fuzzy
 msgid "Send Without a Subject?"
@@ -6244,9 +6511,6 @@ msgstr "Megjelenítés a Hylkiben"
 msgid "From GNOME Online Accounts"
 msgstr "GNOME Internetes Fiókok"
 
-msgid "Evolution"
-msgstr ""
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 
@@ -6442,6 +6706,10 @@ msgstr "Hozzáadás a névjegyekhez"
 #, fuzzy
 msgid "Directory"
 msgstr "Könyvtár hozzáadása"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Értesítések"
 
 msgid "Members"
 msgstr ""
@@ -7075,9 +7343,6 @@ msgstr ""
 "• Az „xdg-desktop-portal” frissítése és az újbóli bejelentkezés megoldhatja "
 "a hivatkozások közvetlen megnyitásának problémáját"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} / {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
 
@@ -7665,8 +7930,10 @@ msgstr "A feladó kulcsa lekérve és importálva."
 msgid "The sender’s key was already in your keyring."
 msgstr "A feladó kulcsa már a kulcstartóján volt."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 #, fuzzy
 msgid "Fetch Sender’s Key"
@@ -7861,8 +8128,11 @@ msgstr "Aláírta: {signer}"
 msgid "gpgsm {version} found."
 msgstr ""
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"A GnuPG nem található. A titkosított e-mailek olvasásához és az aláírások "
+"ellenőrzéséhez telepítse a gnupg csomagot; a Flatpak-verzió már tartalmazza."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7870,6 +8140,15 @@ msgstr "Értesítési gombok"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Mások kulcsai"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 év"
@@ -8001,9 +8280,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""
@@ -10147,7 +10423,19 @@ msgid ""
 msgstr ""
 
 #, fuzzy
-msgid "The draft is not an OpenPGP message."
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "A(z) „{subject}” továbbra sem küldhető el: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "A(z) „{subject}” továbbra sem küldhető el: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "A gpg nem írta alá az üzenetet."
 
 #, fuzzy
@@ -10166,10 +10454,10 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
 msgstr ""
 
 msgid ""
@@ -10280,9 +10568,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "A(z) „{subject}” továbbra sem küldhető el: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "A forrás nem tölthető be: {e}"
@@ -10440,16 +10725,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "{n} üzenet indexelése…"
 msgstr[1] "{n} üzenet indexelése…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-#, fuzzy
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"A küldés sikertelen volt: {e}. Az üzenet a Kimenő mappában található, és a "
-"kapcsolat helyreállása után elküldésre kerül."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 #, fuzzy
@@ -10467,6 +10742,14 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "A küldés sikertelen: {e}"
+
+#, fuzzy
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"A küldés sikertelen volt: {e}. Az üzenet a Kimenő mappában található, és a "
+"kapcsolat helyreállása után elküldésre kerül."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "A(z) „{subject}” küldése ekkor történik: {when}"
@@ -10662,6 +10945,23 @@ msgstr ""
 #, fuzzy
 msgid "The Send menu turns it off for one message."
 msgstr "A feladó kulcsa importálva az üzenetből."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Titkosítva és aláírva"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Titkosítás OpenPGP-vel minden címzett kulcsára"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Értesítések"
 
 msgid "GNOME Online Account"
 msgstr "GNOME Internetes Fiók"
@@ -10997,6 +11297,18 @@ msgstr ""
 "Keressen címkéket minden olyan postafiókban, amelyeket más kliensek "
 "állítottak be"
 
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP-kulcsok"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Beszélgetés törlése"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{shown} / {total}"
+
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 
@@ -11027,6 +11339,10 @@ msgstr "Ezen a számítógépen"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "Minden mappa megjelenítése"
 
 #, fuzzy
 msgid "Add Account"
@@ -11334,6 +11650,10 @@ msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "Amikor a megnyitott üzenet olvasottnak számít. A beszélgetésekben minden "
 "üzenet megjelölésre kerül, amint az láthatóvá válik."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Megjelölés olvasottként vagy olvasatlanként"
 
 msgid "Ctrl+0 returns to the default."
 msgstr ""

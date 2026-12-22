@@ -300,6 +300,8 @@ fn item() -> OutboxItem {
         send_at: None,
         last_error: String::new(),
         forwards: String::new(),
+        sent_raw: None,
+        bcc_of: None,
         status: String::new(),
     }
 }

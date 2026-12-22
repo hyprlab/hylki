@@ -213,6 +213,12 @@ pub(crate) struct GalleryItem {
     /// Source message timestamp (for sorting, newest first).
     pub(crate) timestamp: i64,
     pub(crate) data: Option<Arc<[u8]>>,
+    /// How many versions of the file its conversation holds, this one the
+    /// newest (#841). 1 unless the gallery groups them.
+    pub(crate) versions: u32,
+    /// What the versions share, to ask the cache for them; empty for a file
+    /// with only one.
+    pub(crate) version_key: String,
 }
 
 /// Which file it is, and how many bytes it holds rather than the bytes, as

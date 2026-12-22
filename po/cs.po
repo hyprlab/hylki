@@ -1284,6 +1284,14 @@ msgstr[0] "Kopírování jedné zprávy do složky Na tomto počítači…"
 msgstr[1] "Kopírování {n} zpráv do složky Na tomto počítači…"
 msgstr[2] "Kopírování {n} zpráv do složky Na tomto počítači…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "Zpráva je podepsaná nebo šifrovaná a odebrání souboru by ji porušilo"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Nepodařilo se uložit zprávu: {e}"
+
 msgid "Sending message…"
 msgstr "Odesílání zprávy…"
 
@@ -2596,6 +2604,133 @@ msgstr ""
 "Organizace odesílatele označila tuto zprávu štítkem „{label}“. Pravidla "
 "štítku se zde neuplatňují."
 
+#, fuzzy
+msgid "The server did not answer."
+msgstr "Odpověď serveru trvala příliš dlouho."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Odpověď serveru se nepodařilo přečíst."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Dešifrováno vaším klíčem."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Šifrováno; podepsáno klíčem, který nemáte ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Šifrovaná zpráva"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "Program gpg nemohl klíč smazat."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Zahájil(a) {name}"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"Podpisový klíč nepatří adrese {addr}, ze které byla tato zpráva odeslána, "
+"takže podpis neprokazuje, kdo ji poslal."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Složky v tomto počítači"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Odvolaný"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Nepodařilo se ověřit certifikát serveru: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "Program gpg zprávu nezašifroval."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Nepodařilo se ověřit certifikát serveru."
+
 msgid "gpgsm did not sign the message."
 msgstr "Program gpgsm zprávu nepodepsal."
 
@@ -2734,6 +2869,74 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Přečteno: {count} z {total}"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+"Šifrováno a podepsáno ({signer}), klíč však neodpovídá adrese odesílatele "
+"{addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Šifrováno a podepsáno ({signer})"
+
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "Šifrováno, ale podpis nesouhlasí: zpráva mohla být pozměněna"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Šifrováno a podepsáno ({signer}) prošlým klíčem"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Šifrováno a podepsáno ({signer}) odvolaným klíčem"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Podepsáno ({signer}), klíč však neodpovídá adrese odesílatele {addr}"
+
+msgid "Signed by {signer}"
+msgstr "Podepsáno ({signer})"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "Podpis OpenPGP nesouhlasí; zpráva mohla být pozměněna"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Podepsáno ({signer}) prošlým klíčem"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Podepsáno ({signer}) odvolaným klíčem"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Podepsáno pomocí OpenPGP; podpis se nepodařilo ověřit"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Podepsáno, nedůvěryhodný klíč"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Podepsáno, prošlý klíč"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Podepsáno, odvolaný klíč"
+
 msgid "Verified sender"
 msgstr "Ověřený odesílatel"
 
@@ -2745,6 +2948,12 @@ msgstr "Prověřte odesílatele"
 
 msgid "Possible forgery"
 msgstr "Možný podvrh"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
 
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
@@ -2758,14 +2967,6 @@ msgid ""
 msgstr ""
 "Šifrováno a podepsáno ({signer}), klíč však neodpovídá adrese odesílatele "
 "{addr}"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Šifrováno a podepsáno ({signer})"
-
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "Šifrováno, ale podpis nesouhlasí: zpráva mohla být pozměněna"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Šifrováno; podepsáno klíčem, který nemáte ({id})"
@@ -2784,9 +2985,6 @@ msgstr "Podepsáno pomocí OpenPGP; podpis se nepodařilo ověřit"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "Podepsáno ({signer}), klíč však neodpovídá adrese odesílatele {addr}"
-
-msgid "Signed by {signer}"
-msgstr "Podepsáno ({signer})"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "Podpis OpenPGP nesouhlasí; zpráva mohla být pozměněna"
@@ -3828,11 +4026,38 @@ msgstr "Načítání dalších…"
 msgid "{shown} of {total}"
 msgstr "{shown} z {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} osoba"
+msgstr[1] "{n} osoby"
+msgstr[2] "{n} osob"
+
+#, fuzzy
+msgid "Version {n}"
+msgstr "Verze"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "No preview available"
+msgstr "Náhled není k dispozici"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} z {total}"
+
 msgid "Type"
 msgstr "Typ"
 
 msgid "Folders to pull from"
 msgstr "Složky pro načítání"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Seskupovat zprávy podle konverzací"
 
 msgid "File"
 msgstr "Soubor"
@@ -3924,15 +4149,6 @@ msgstr "Typ (A–Z)"
 
 msgid "Type (Z–A)"
 msgstr "Typ (Z–A)"
-
-msgid "Previous"
-msgstr "Předchozí"
-
-msgid "No preview available"
-msgstr "Náhled není k dispozici"
-
-msgid "Next"
-msgstr "Další"
 
 msgid "Open in the default app"
 msgstr "Otevřít ve výchozí aplikaci"
@@ -4875,6 +5091,31 @@ msgstr "Vždy"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Automaticky je přenechá pracovnímu prostředí, pokud je zobrazuje."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Soubory kalendáře"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Zobrazit nebo skrýt"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Zobrazeno"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Vítejte v aplikaci Hylki, dříve {old}"
 
@@ -5418,7 +5659,9 @@ msgstr "Klíč OpenPGP ze serveru klíčů keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Nelze použít hromadnou korespondenci pro šifrovanou zprávu"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Každá zpráva by vyžadovala klíč svého příjemce. Pro použití hromadné "
 "korespondence vypněte šifrování."
@@ -5545,9 +5788,6 @@ msgstr "Normální"
 msgid "Low"
 msgstr "Nízká"
 
-msgid "Sign with S/MIME"
-msgstr "Podepsat pomocí S/MIME"
-
 msgid "Show the message as it will be sent"
 msgstr "Zobrazit zprávu tak, jak bude odeslána"
 
@@ -5566,8 +5806,49 @@ msgstr "Vložit před text"
 msgid "Insert After the Text"
 msgstr "Vložit za text"
 
+msgid "Sign with S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Pošta odesílaná přes OpenPGP se nepodepisuje pomocí S/MIME."
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Šifrováno pomocí OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Skrýt předmět šifrovaných zpráv"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Podepsat pomocí S/MIME"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Příjemci"
+msgstr[1] "Příjemci"
+msgstr[2] "Příjemci"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Ukládat nezašifrovaně"
 
 msgid "Send Without a Subject?"
 msgstr "Odeslat bez předmětu?"
@@ -5837,9 +6118,6 @@ msgstr "Nastaveno v Hylki"
 msgid "From GNOME Online Accounts"
 msgstr "Z Účtů on-line GNOME"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Uchováváno službou Evolution Data Server, nastaveno v Evolution nebo "
@@ -6029,6 +6307,10 @@ msgstr "Přidat do kontaktů"
 
 msgid "Directory"
 msgstr "Katalog"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "certifikuje"
 
 msgid "Members"
 msgstr "Členové"
@@ -6648,9 +6930,6 @@ msgstr ""
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} z {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Pole „Komu“ vyžaduje sloupec obsahující adresu, například {{Email}}."
 
@@ -7191,8 +7470,10 @@ msgstr "Klíč odesílatele byl stažen a importován."
 msgid "The sender’s key was already in your keyring."
 msgstr "Klíč odesílatele již byl ve vaší klíčence."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 msgid "Fetch Sender’s Key"
 msgstr "Stáhnout klíč odesílatele"
@@ -7372,7 +7653,8 @@ msgstr "vydavatel: {issuer}"
 msgid "gpgsm {version} found."
 msgstr "Nalezen nástroj gpgsm {version}."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
 "Nástroj gpgsm nebyl nalezen. Chcete-li podepisovat poštu pomocí S/MIME, "
 "nainstalujte jej."
@@ -7382,6 +7664,16 @@ msgstr "Žádný vlastní certifikát"
 
 msgid "Import one with gpgsm --import."
 msgstr "Importujte jej pomocí příkazu gpgsm --import."
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Klíče ostatních"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "2 years"
 msgstr "2 roky"
@@ -7509,9 +7801,6 @@ msgstr "Neověřené klíče, pro které šifrujete"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Volba „Přesto odeslat“ vypnula varování pro tyto klíče."
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9525,7 +9814,20 @@ msgstr ""
 "Nepodařilo se načíst heslo pro {email} z klíčenky ({e}). Při dalším "
 "připojení proběhne nový pokus."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Koncept není zprávou OpenPGP."
 
 msgid "The draft could not be decrypted."
@@ -9544,11 +9846,14 @@ msgstr ""
 "Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
 "nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "Certifikát S/MIME pro {address} byl odvolán."
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
+"nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -9663,9 +9968,6 @@ msgid ""
 msgstr ""
 "Tento účet nemůže odesílat z adresy {address}. Toto oprávnění uděluje vaše "
 "organizace v Exchange."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Nepodařilo se načíst zdroj: {e}"
@@ -9819,15 +10121,6 @@ msgstr[0] "Čtení {n} zprávy…"
 msgstr[1] "Čtení {n} zpráv…"
 msgstr[2] "Čtení {n} zpráv…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Chybí připojení k síti. Zpráva je ve složce Pošta k odeslání a bude odeslána "
-"po obnovení připojení."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9842,6 +10135,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Odeslání selhalo: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Chybí připojení k síti. Zpráva je ve složce Pošta k odeslání a bude odeslána "
+"po obnovení připojení."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "Zpráva „{subject}“ bude odeslána {when}"
@@ -10021,6 +10321,23 @@ msgstr "Certifikáty jsou uvedeny v části Šifrování v postranním panelu."
 
 msgid "The Send menu turns it off for one message."
 msgstr "V nabídce Odeslat lze toto nastavení pro jednu zprávu vypnout."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Šifrováno a podepsáno"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Šifrovat, když mají klíč všichni příjemci"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "certifikuje"
 
 msgid "GNOME Online Account"
 msgstr "Účet on-line GNOME"
@@ -10316,6 +10633,18 @@ msgstr "Přidat štítek…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Prohledat všechny schránky na štítky nastavené jinými klienty"
 
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP v{version}"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Smazat konverzaci"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} z {total}"
+
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Přihlášení a přepínač Kalendáře jsou v Nastavení GNOME."
 
@@ -10339,6 +10668,10 @@ msgstr "Uloženo na tomto počítači"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "Po vypnutí zmizí kalendář i ze seznamu kalendářů."
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "V: {places}"
 
 msgid "Add Account"
 msgstr "Přidat účet"
@@ -10604,6 +10937,10 @@ msgstr "Projeví se po restartování aplikace."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Označit jako přečtené nebo nepřečtené"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 obnoví výchozí nastavení."

@@ -23,7 +23,9 @@ use crate::worker::imap::wire::{
 use crate::worker::render::attachments::extract_attachments;
 use crate::worker::smtp::send_smtp;
 use crate::worker::test_support::{sample_account, sample_outgoing};
-use crate::worker::{editable_from_raw, extract_body, reply_copy_path, strip, OutgoingMessage};
+use crate::worker::{
+    editable_from_raw, extract_body, reply_copy_path, strip, MailFlag, OutgoingMessage, SeenMarks,
+};
 
 /// A keyring that cannot be read at sign-in (#375), with
 /// `IMAP_LIVE=host,port,user,password` and `KEYRING_LIVE=1`. Run it in a
@@ -735,6 +737,21 @@ fn open_timing() {
     }
 }
 
+/// Whether a message of the selected folder is read.
+async fn seen_in(sess: &mut ImapSession, uid: u32) -> bool {
+    let fetches: Vec<Fetch> = fetch_uids(sess, uid.to_string(), "(UID FLAGS)")
+        .await
+        .expect("fetch")
+        .try_collect()
+        .await
+        .expect("fetch");
+    let seen = fetches
+        .iter()
+        .flat_map(|f| f.flags())
+        .any(|f| matches!(f, async_imap::types::Flag::Seen));
+    seen
+}
+
 /// #527 against a real server, with `IMAP_LIVE=host,port,user,password`:
 /// read mail snoozed into a folder of its own comes back to the Inbox
 /// unread, found by its Message-ID, and a second wake finds nothing to do.
@@ -856,19 +873,37 @@ fn live_snoozed_mail_comes_back_unread() {
             .await
             .expect("find");
         assert_eq!(back.len(), 1, "back in the Inbox");
-        let fetches: Vec<Fetch> = fetch_uids(sess, back[0].to_string(), "(UID FLAGS)")
-            .await
-            .expect("fetch")
-            .try_collect()
-            .await
-            .expect("fetch");
-        let seen = fetches
-            .iter()
-            .flat_map(|f| f.flags())
-            .any(|f| matches!(f, async_imap::types::Flag::Seen));
-        assert!(!seen, "and unread");
+        assert!(!seen_in(sess, back[0]).await, "and unread");
         assert_eq!(sel(sess, &snoozed).await.expect("select").exists, 0);
 
+        // Marked read on its way out, as by a move to Trash (#850): unread
+        // again after an undo, read after the redo.
+        worker
+            .on_set_flags("INBOX".into(), back.clone(), MailFlag::Seen, true)
+            .await;
+        worker
+            .on_move_messages("INBOX".into(), back, snoozed.clone())
+            .await;
+        let undo = SeenMarks::unread([mid.clone()]);
+        let steps = [
+            (snoozed.as_str(), "INBOX", undo.clone(), false),
+            ("INBOX", snoozed.as_str(), undo.inverse(), true),
+            (snoozed.as_str(), "INBOX", undo, false),
+        ];
+        let mut back = Vec::new();
+        for (from, to, marks, read) in steps {
+            worker
+                .on_undo_move(from.into(), to.into(), 1, vec![mid.clone()], marks)
+                .await;
+            let sess = worker.session.as_mut().expect("session");
+            back = find_by_message_ids(sess, to, std::slice::from_ref(&mid))
+                .await
+                .expect("find");
+            assert_eq!(back.len(), 1, "in {to}");
+            assert_eq!(seen_in(sess, back[0]).await, read, "in {to}");
+        }
+
+        let sess = worker.session.as_mut().expect("session");
         let _ = purge_messages(sess, "INBOX", &back).await;
         let _ = sess.close().await;
         delete_box(sess, &snoozed).await.expect("clean up");

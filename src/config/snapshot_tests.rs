@@ -375,6 +375,7 @@ drawer_sort_desc = true
 gallery_table_view = true
 gallery_columns = 3
 gallery_sort = 3
+gallery_group_versions = true
 gallery_archive = false
 gallery_other = false
 gallery_folders = ["1	INBOX/Sub	1", "2	Work	0"]
@@ -491,6 +492,7 @@ fn keyring_keys() {
     );
     assert_eq!(oauth_key("Ada@Example.org"), "oauth:Ada@Example.org");
     assert_eq!(KEYRING_SERVICE, "co.hyprlab.Hylki");
+    assert_eq!(super::keychain::KEYCHAIN_KEY, "keychain-key");
 }
 
 /// state.toml's fetch modes: every combination, and its name, read back.

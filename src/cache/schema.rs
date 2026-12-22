@@ -106,6 +106,7 @@ CREATE TABLE IF NOT EXISTS sender_checks (
     receipt     TEXT NOT NULL DEFAULT '',
     authority   TEXT,
     from_domain TEXT NOT NULL DEFAULT '',
+    smime       TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (account_id, folder_path, uid)
 );
 CREATE TABLE IF NOT EXISTS attachments (
@@ -136,7 +137,9 @@ CREATE TABLE IF NOT EXISTS outbox (
     attempts    INTEGER NOT NULL DEFAULT 0,
     last_error  TEXT    NOT NULL DEFAULT '',
     send_at     INTEGER,
-    forwards    TEXT    NOT NULL DEFAULT ''
+    forwards    TEXT    NOT NULL DEFAULT '',
+    sent_raw    BLOB,
+    bcc_of      INTEGER
 );
 -- A message that went out but whose copy the server would not take into
 -- Sent (#678). Kept until an APPEND succeeds: by then it is the only copy
@@ -331,7 +334,10 @@ pub(super) const DOWNLOADED_TABLES: [&str; 3] = ["bodies", "attachments", "attac
 /// render again; the rest of the cache stays.
 /// v25: plain text links email addresses, Matrix IDs and fediverse handles
 /// (#653). Plain bodies holding an `@` are dropped once to render again.
-pub(super) const SCHEMA_VERSION: i64 = 25;
+/// v26: S/MIME mail is decrypted and its signature checked (#847). Messages
+/// known to carry a `smime.p7m` or `smime.p7s` are dropped once: their
+/// cached bodies are blank, or have no verdict.
+pub(super) const SCHEMA_VERSION: i64 = 26;
 
 /// The newest version whose change altered how bodies are *rendered* or how
 /// senders are checked. Opening a database older than this drops `bodies` and

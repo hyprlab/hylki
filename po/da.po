@@ -1252,6 +1252,16 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopierer én meddelelse til På denne computer…"
 msgstr[1] "Kopierer {n} meddelelser til På denne computer…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+"Meddelelsen er signeret eller krypteret, og fjernelse af en fil ville "
+"beskadige den"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "Kunne ikke gemme meddelelsen: {e}"
+
 msgid "Sending message…"
 msgstr "Sender meddelelse…"
 
@@ -2557,6 +2567,133 @@ msgstr ""
 "Afsenderens organisation har mærket meddelelsen »{label}«. Mærkatets regler "
 "anvendes ikke her."
 
+#, fuzzy
+msgid "The server did not answer."
+msgstr "Serveren var for længe om at svare."
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "Serverens svar kunne ikke læses."
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "Dekrypteret med din nøgle."
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "Krypteret meddelelse"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg kunne ikke slette nøglen."
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "Startet af {name}"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"Signeringsnøglen tilhører ikke {addr}, som er meddelelsens afsenderadresse. "
+"Signaturen viser derfor ikke, hvem der sendte den."
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "Mapper på denne computer"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "Tilbagekaldt"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "Serverens certifikat kunne ikke verificeres: {error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg krypterede ikke meddelelsen."
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "Serverens certifikat kunne ikke verificeres."
+
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm signerede ikke meddelelsen."
 
@@ -2687,6 +2824,75 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Læst af {count} af {total}"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+"Krypteret og signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen "
+"{addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "Krypteret og signeret af {signer}"
+
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr ""
+"Krypteret, men signaturen stemmer ikke overens: meddelelsen kan være ændret"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "Krypteret og signeret af {signer} med en udløbet nøgle"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "Krypteret og signeret af {signer} med en tilbagekaldt nøgle"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "Signér med S/MIME"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "Signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen {addr}"
+
+msgid "Signed by {signer}"
+msgstr "Signeret af {signer}"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP-signaturen stemmer ikke overens; meddelelsen kan være ændret"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "Signeret af {signer} med en udløbet nøgle"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "Signeret af {signer} med en tilbagekaldt nøgle"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "Signeret med OpenPGP; signaturen kunne ikke kontrolleres"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "Signeret, nøglen er ikke betroet"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "Signeret, nøglen er udløbet"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "Signeret, nøglen er tilbagekaldt"
+
 msgid "Verified sender"
 msgstr "Bekræftet afsender"
 
@@ -2698,6 +2904,12 @@ msgstr "Kontrollér denne afsender"
 
 msgid "Possible forgery"
 msgstr "Mulig forfalskning"
+
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
 
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
@@ -2711,15 +2923,6 @@ msgid ""
 msgstr ""
 "Krypteret og signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen "
 "{addr}"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "Krypteret og signeret af {signer}"
-
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr ""
-"Krypteret, men signaturen stemmer ikke overens: meddelelsen kan være ændret"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
@@ -2738,9 +2941,6 @@ msgstr "Signeret med OpenPGP; signaturen kunne ikke kontrolleres"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "Signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen {addr}"
-
-msgid "Signed by {signer}"
-msgstr "Signeret af {signer}"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP-signaturen stemmer ikke overens; meddelelsen kan være ændret"
@@ -3784,11 +3984,36 @@ msgstr "Indlæser flere…"
 msgid "{shown} of {total}"
 msgstr "{shown} af {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} person"
+msgstr[1] "{n} personer"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "No preview available"
+msgstr "Ingen forhåndsvisning tilgængelig"
+
+msgid "Next"
+msgstr "Næste"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · {current} af {total}"
+
 msgid "Type"
 msgstr "Type"
 
 msgid "Folders to pull from"
 msgstr "Mapper, der hentes fra"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "Gruppér meddelelser efter samtale"
 
 msgid "File"
 msgstr "Fil"
@@ -3880,15 +4105,6 @@ msgstr "Type (A–Å)"
 
 msgid "Type (Z–A)"
 msgstr "Type (Å–A)"
-
-msgid "Previous"
-msgstr "Forrige"
-
-msgid "No preview available"
-msgstr "Ingen forhåndsvisning tilgængelig"
-
-msgid "Next"
-msgstr "Næste"
 
 msgid "Open in the default app"
 msgstr "Åbn i standardprogrammet"
@@ -4832,6 +5048,31 @@ msgstr "Altid"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "Automatisk overlader dem til skrivebordsmiljøet, hvis det viser dem."
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "Kalenderfiler"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "Vis eller skjul"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "Vises"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Velkommen til Hylki, tidligere {old}"
 
@@ -5374,7 +5615,9 @@ msgstr "OpenPGP-nøgle fra nøgleserveren keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Kan ikke brevflette en krypteret meddelelse"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 "Hver meddelelse kræver sin modtagers nøgle. Slå kryptering fra for at bruge "
 "brevfletning."
@@ -5505,9 +5748,6 @@ msgstr "Normal"
 msgid "Low"
 msgstr "Lav"
 
-msgid "Sign with S/MIME"
-msgstr "Signér med S/MIME"
-
 msgid "Show the message as it will be sent"
 msgstr "Vis meddelelsen, som den sendes"
 
@@ -5526,8 +5766,48 @@ msgstr "Indsæt før teksten"
 msgid "Insert After the Text"
 msgstr "Indsæt efter teksten"
 
+msgid "Sign with S/MIME"
+msgstr "Signér med S/MIME"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "Signér med S/MIME"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Mail sendt med OpenPGP signeres ikke med S/MIME."
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "Krypteret med OpenPGP"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "Skjul emnet i krypteret mail"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "Signér med S/MIME"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "Modtagere"
+msgstr[1] "Modtagere"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "Gem ukrypteret"
 
 msgid "Send Without a Subject?"
 msgstr "Send uden emne?"
@@ -5795,9 +6075,6 @@ msgstr "Konfigureret i Hylki"
 msgid "From GNOME Online Accounts"
 msgstr "Fra GNOME Onlinekonti"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Opbevares af Evolution Data Server og konfigureres i Evolution eller GNOME "
@@ -5985,6 +6262,10 @@ msgstr "Føj til kontakter"
 
 msgid "Directory"
 msgstr "Katalog"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "Bekræftelseskode"
 
 msgid "Members"
 msgstr "Medlemmer"
@@ -6590,9 +6871,6 @@ msgstr ""
 "• Opdatering af “xdg-desktop-portal” efterfulgt af nyt login kan løse "
 "problemet med at åbne links direkte"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · {current} af {total}"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Til-feltet skal indeholde feltet med adressen, f.eks. {{Email}}."
 
@@ -7123,8 +7401,10 @@ msgstr "Afsenderens nøgle blev hentet og importeret."
 msgid "The sender’s key was already in your keyring."
 msgstr "Afsenderens nøgle fandtes allerede i din nøglering."
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 msgid "Fetch Sender’s Key"
 msgstr "Hent afsenderens nøgle"
@@ -7309,8 +7589,11 @@ msgstr "Signeret af {signer}"
 msgid "gpgsm {version} found."
 msgstr "GnuPG {version} fundet."
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
+"GnuPG blev ikke fundet. Installér pakken gnupg for at læse krypteret mail og "
+"kontrollere signaturer."
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -7318,6 +7601,15 @@ msgstr "Notifikationsknapper"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "Andres nøgler"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr "2 år"
@@ -7443,9 +7735,6 @@ msgstr "Ikke-kontrollerede nøgler, du krypterer med"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "Send alligevel har deaktiveret advarslen for disse nøgler."
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9483,7 +9772,20 @@ msgstr ""
 "Kunne ikke læse adgangskoden til {email} fra nøgleringen ({e}). Der prøves "
 "igen ved næste forbindelse."
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "Kunne stadig ikke sende »{subject}«: {e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Kunne stadig ikke sende »{subject}«: {e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "Kladden er ikke en OpenPGP-meddelelse."
 
 msgid "The draft could not be decrypted."
@@ -9502,11 +9804,14 @@ msgstr ""
 "Intet S/MIME-certifikat til {address}. Importér et med gpgsm, eller slå "
 "Signér med S/MIME fra i menuen Send."
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "S/MIME-certifikatet til {address} er udløbet."
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"Intet S/MIME-certifikat til {address}. Importér et med gpgsm, eller slå "
+"Signér med S/MIME fra i menuen Send."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -9622,9 +9927,6 @@ msgid ""
 msgstr ""
 "Denne konto har ikke tilladelse til at sende fra {address}. Din organisation "
 "tildeler denne rettighed i Exchange."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Kunne stadig ikke sende »{subject}«: {e}"
 
 msgid "Could not load source: {e}"
 msgstr "Kunne ikke indlæse kildekoden: {e}"
@@ -9773,15 +10075,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] "Læser {n} meddelelse…"
 msgstr[1] "Læser {n} meddelelser…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-"Ingen netværksforbindelse. Meddelelsen ligger i Udbakke og sendes, når "
-"forbindelsen er tilbage."
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9796,6 +10089,13 @@ msgstr ""
 
 msgid "Send failed: {e}"
 msgstr "Afsendelse mislykkedes: {e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr ""
+"Ingen netværksforbindelse. Meddelelsen ligger i Udbakke og sendes, når "
+"forbindelsen er tilbage."
 
 msgid "“{subject}” will be sent {when}"
 msgstr "»{subject}« sendes {when}"
@@ -9977,6 +10277,23 @@ msgstr "Nøgler administreres under OpenPGP i sidepanelet."
 
 msgid "The Send menu turns it off for one message."
 msgstr "Brug menuen Send til at slå det fra for én meddelelse."
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "Krypteret og signeret"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "Krypter med alle modtageres OpenPGP-nøgler"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "Bekræftelseskode"
 
 msgid "GNOME Online Account"
 msgstr "GNOME Onlinekonto"
@@ -10272,6 +10589,18 @@ msgstr "Tilføj mærkat…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Søg i alle postkasser efter mærkater tilføjet af andre mailklienter"
 
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP-nøgler"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "Slet samtale"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "{n} af {total}"
+
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Login og aktivering af Kalender findes i GNOME-indstillingerne."
 
@@ -10296,6 +10625,10 @@ msgstr "Gemt på denne computer."
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "I {places}"
 
 msgid "Add Account"
 msgstr "Tilføj konto"
@@ -10563,6 +10896,10 @@ msgstr "Træder i kraft efter genstart."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "I samtaler markeres hver meddelelse som læst, når den vises."
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Markér som læst eller ulæst"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 gendanner standarden."

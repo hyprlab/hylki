@@ -261,7 +261,7 @@ fn find_ci(hay: &[u8], needle: &[u8], from: usize) -> Option<usize> {
 
 /// Neutralize remote resource references so nothing is fetched while blocked.
 /// Targets resource-loading attributes only; `<a href>` links are left intact.
-pub(super) fn strip_remote(html: &str) -> String {
+pub(crate) fn strip_remote(html: &str) -> String {
     let spans = remote_url_spans(html);
     if spans.is_empty() {
         return html.to_string();

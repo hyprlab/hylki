@@ -200,6 +200,35 @@ fn field_groups(
     }
 }
 
+/// The S/MIME certificates mail to `c` can be encrypted to (#847); nothing
+/// without any. gpgsm lists them each time the card comes into view: it is
+/// drawn long before, and mail read meanwhile brings more.
+fn certificate_group(detail: &gtk::Box, c: &ContactDetails) {
+    if c.emails.is_empty() {
+        return;
+    }
+    let place = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    detail.append(&place);
+    let addrs: Vec<String> = c.emails.iter().map(|e| e.value.clone()).collect();
+    place.connect_map(move |place| {
+        let (place, addrs) = (place.clone(), addrs.clone());
+        gtk::glib::spawn_future_local(async move {
+            let listed = move || crate::mail::smime::certificates_for(&addrs);
+            let found = gtk::gio::spawn_blocking(listed).await.unwrap_or_default();
+            while let Some(child) = place.first_child() {
+                place.remove(&child);
+            }
+            if found.is_empty() {
+                return;
+            }
+            let list = group(&place, &i18n("S/MIME Certificates"));
+            for known in &found {
+                list.append(&crate::ui::pgp_keys::encryption::known_row(known));
+            }
+        });
+    });
+}
+
 /// A group's card: who is in it, and a message to them all.
 fn render_group_card(
     detail: &gtk::Box,
@@ -425,6 +454,7 @@ impl ContactsPage {
         // Someone already kept as a contact is not offered again.
         identity_header(detail, sender, c, hit.filter(|_| !self.in_contacts(c)));
         field_groups(detail, sender, c, hit);
+        certificate_group(detail, c);
     }
 
     /// Open the form for the entry at `idx`: a group's, or a contact's. A

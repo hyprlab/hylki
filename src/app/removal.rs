@@ -145,7 +145,7 @@ impl AppModel {
         let removed_ids: Vec<u32> = taken.iter().map(|m| m.id).collect();
         self.discard_local_many(&taken);
         for ((account_id, path), uids) in groups {
-            self.start_move_sweep(account_id, path, uids, None, false);
+            self.start_move_sweep(account_id, path, uids, None, false, Vec::new());
         }
         self.update_busy_indicator();
         self.message_list.emit(match leaving {
@@ -180,7 +180,9 @@ impl AppModel {
         if src == dest {
             return; // already in that folder
         }
-        self.push_undo_move(m.account_id, &dest, &src, vec![m.clone()]);
+        let row = self.as_listed(vec![m.clone()]);
+        self.mark_trashed(m.account_id, &src, &dest, &row);
+        self.push_undo_move(m.account_id, &dest, &src, row);
         self.send_to(
             m.account_id,
             MailRequest::MoveMessage {
@@ -309,6 +311,7 @@ impl AppModel {
             | BulkAction::Snooze
             | BulkAction::Unsnooze => return,
         };
+        let messages = self.as_listed(messages);
         // (account, source path) → (dest path, uids, the rows for undo).
         // dest is per-account.
         let mut groups: MoveGroups = HashMap::new();
@@ -346,12 +349,13 @@ impl AppModel {
         }
         let ham = action == BulkAction::NotSpam;
         for ((account_id, src), (dest, uids, rows)) in groups {
+            let read = self.read_on_move(account_id, &dest, &rows);
             if ham {
                 self.push_undo_move_as(account_id, i18n("Not Spam"), &dest, &src, rows);
             } else {
                 self.push_undo_move(account_id, &dest, &src, rows);
             }
-            self.start_move_sweep(account_id, src, uids, Some(dest), ham);
+            self.start_move_sweep(account_id, src, uids, Some(dest), ham, read);
         }
         self.update_busy_indicator();
         self.message_list

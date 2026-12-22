@@ -137,6 +137,12 @@ impl AccountsWindow {
                 return;
             }
         }
+        let directory = &account.smime_directory;
+        if !directory.is_empty() && crate::mail::smime::Directory::parse(directory).is_none() {
+            form.smime_directory_row.add_css_class("error");
+            form.smime_directory_row.grab_focus();
+            return;
+        }
         self.pending_oauth_refresh = None;
 
         let original_email = self

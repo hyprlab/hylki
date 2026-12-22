@@ -189,7 +189,11 @@ impl Compose {
     ) {
         self.key_generation += 1;
         self.show_key_badges(widgets);
-        if !crate::mail::pgp::available() && std::env::var_os("HYLKI_DEMO").is_none() {
+        if !crate::mail::pgp::available()
+            && !self.smime.encrypt
+            && !self.encrypts_when_possible(widgets)
+            && std::env::var_os("HYLKI_DEMO").is_none()
+        {
             return;
         }
         let generation = self.key_generation;
@@ -200,7 +204,7 @@ impl Compose {
     }
 
     /// The recipients of every field, lowercased, To first.
-    fn recipient_addresses(widgets: &ComposeWidgets) -> Vec<String> {
+    pub(super) fn recipient_addresses(widgets: &ComposeWidgets) -> Vec<String> {
         let mut addrs: Vec<String> = Vec::new();
         for row in [&widgets.to_row, &widgets.cc_row, &widgets.bcc_row] {
             for a in row.addresses() {
@@ -225,6 +229,14 @@ impl Compose {
         let addrs = Self::recipient_addresses(widgets);
         if addrs.is_empty() {
             return;
+        }
+        let follows = self.encrypts_when_possible(widgets);
+        if self.smime.encrypt || follows {
+            self.look_up_certificates(generation, addrs.clone(), widgets, sender);
+            // OpenPGP goes first when both would do.
+            if !follows || !crate::mail::pgp::available() {
+                return;
+            }
         }
         let idx = widgets.from_row.selected() as usize;
         let Some(account) = self.accounts.get(idx) else {
@@ -256,6 +268,7 @@ impl Compose {
         badges: bool,
         statuses: Vec<KeyStatus>,
         widgets: &ComposeWidgets,
+        sender: &ComponentSender<Self>,
     ) {
         self.key_badges = badges;
         for s in statuses {
@@ -266,6 +279,9 @@ impl Compose {
             return;
         }
         if self.encrypt && self.auto_encrypt.is_none() {
+            return;
+        }
+        if self.smime.encrypt && !self.smime.follows {
             return;
         }
         let current: Option<Vec<KeyStatus>> = Self::recipient_addresses(widgets)
@@ -284,6 +300,9 @@ impl Compose {
             && (crate::mail::pgp::discovery::overall(&current) == Recommendation::Encrypt
                 || (with_keys && current.iter().all(has_key)));
         if wanted && !self.encrypt {
+            if self.smime.encrypt {
+                self.set_smime_encrypt(false, widgets, sender);
+            }
             self.auto_encrypt = Some(self.sign);
             self.encrypt_expected = Some(true);
             widgets.encrypt_btn.set_active(true);
@@ -300,6 +319,10 @@ impl Compose {
 
     /// Put each recipient's badge on their pill, from what is known.
     pub(super) fn show_key_badges(&self, widgets: &ComposeWidgets) {
+        if self.smime.encrypt {
+            self.show_certificate_badges(widgets);
+            return;
+        }
         let badge = |addr: &str| -> Option<KeyBadge> {
             if !self.key_badges {
                 return None;

@@ -736,7 +736,8 @@ flowbox.attach-flow > flowboxchild {
    the header, so a message about to go out signed or encrypted is plain to
    see. */
 .context-menu-item:checked image,
-.pgp-toggle:checked image {
+.pgp-toggle:checked image,
+.smime-on image {
   color: @accent_color;
 }
 
@@ -2251,6 +2252,26 @@ headerbar box.list-tools.compact button {
   opacity: 1;
 }
 
+/* A file's versions in one conversation (#841): how many, on its thumbnail,
+   and the lines its table row folds out. */
+.gallery-versions {
+  margin: 6px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.gallery-versions-fold {
+  min-height: 0;
+  padding: 2px 8px;
+}
+.gallery-version-line {
+  padding: 4px 6px;
+  font-weight: normal;
+}
+.gallery-version-detail {
+  opacity: 0.7;
+}
+
 /* Lightbox preview overlay. */
 .gallery-lightbox {
   background: alpha(black, 0.82);
@@ -3248,6 +3269,9 @@ scrolledwindow.merge-dialog-scroll {
 }
 .gallery-sidebar-caption {
   margin: 14px 2px 6px;
+}
+.gallery-versions-switch {
+  margin: 0 2px;
 }
 .gallery-sidebar-footer {
   padding: 8px 14px;

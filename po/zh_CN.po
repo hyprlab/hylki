@@ -1192,6 +1192,14 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "正在将 {n} 封邮件复制到本机…"
 
+#, fuzzy
+msgid "This message is encrypted. Edit it to read it."
+msgstr "该邮件已签名或加密，移除文件会使其损坏"
+
+#, fuzzy
+msgid "Could not decrypt the message: {e}"
+msgstr "无法保存邮件：{e}"
+
 msgid "Sending message…"
 msgstr "正在发送邮件…"
 
@@ -2394,6 +2402,132 @@ msgid ""
 "are not applied here."
 msgstr "发件人所在组织将此邮件标记为“{label}”。此处不会应用该标签的规则。"
 
+#, fuzzy
+msgid "The server did not answer."
+msgstr "服务器响应超时。"
+
+#, fuzzy
+msgid "The server’s answer is not LDAP."
+msgstr "无法读取服务器的响应。"
+
+#, fuzzy
+msgid "Decrypted with your certificate."
+msgstr "已使用你的密钥解密。"
+
+#, fuzzy
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+
+#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "已加密；使用你没有的密钥（{id}）签名"
+
+#, fuzzy
+msgid "The encrypted message is damaged."
+msgstr "加密邮件"
+
+#, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+
+#, fuzzy
+msgid "gpgsm could not check the signature."
+msgstr "gpg 无法删除该密钥。"
+
+#, fuzzy
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+
+#, fuzzy
+msgid "Issued by {name}."
+msgstr "由 {name} 发起"
+
+#, fuzzy
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+"签名密钥并不属于 {addr}（此邮件的发件地址），因此该签名无法表明是谁发送的。"
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+#, fuzzy
+msgid "The certificate expired on {expired}."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+#, fuzzy
+msgid "not trusted on this computer"
+msgstr "本机上的文件夹"
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+#, fuzzy
+msgid "revoked"
+msgstr "已撤销"
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+#, fuzzy
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr "{address} 的 S/MIME 证书已被吊销。"
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+#, fuzzy
+msgid "S/MIME certificate from {issuer}."
+msgstr "{address} 的 S/MIME 证书已过期。"
+
+#, fuzzy
+msgid "The certificate directory could not be asked: {error}"
+msgstr "无法验证服务器的证书：{error}"
+
+#, fuzzy
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr "gpg 未能加密该邮件。"
+
+#, fuzzy
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr "无法验证服务器的证书。"
+
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm 未对邮件进行签名。"
 
@@ -2516,6 +2650,72 @@ msgstr "{who}，{when}"
 msgid "Read by {count} of {total}"
 msgstr "{total} 人中有 {count} 人已读"
 
+#, fuzzy
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr "已使用 OpenPGP 加密；无法解密"
+
+#, fuzzy
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr "已加密，并由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
+
+msgid "Encrypted, and signed by {signer}"
+msgstr "已加密，并由 {signer} 签名"
+
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr "已加密；签名不匹配，邮件可能已被篡改"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr "已加密，并由 {signer} 使用已过期的密钥签名"
+
+#, fuzzy
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr "已加密，并由 {signer} 使用已撤销的密钥签名"
+
+#, fuzzy
+msgid "Encrypted with S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr "由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
+
+msgid "Signed by {signer}"
+msgstr "由 {signer} 签名"
+
+#, fuzzy
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr "OpenPGP 签名不匹配；邮件可能已被篡改"
+
+#, fuzzy
+msgid "Signed by {signer} with an expired certificate"
+msgstr "由 {signer} 使用已过期的密钥签名"
+
+#, fuzzy
+msgid "Signed by {signer} with a revoked certificate"
+msgstr "由 {signer} 使用已撤销的密钥签名"
+
+#, fuzzy
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr "已使用 OpenPGP 签名；无法检查该签名"
+
+#, fuzzy
+msgid "Signed, certificate not trusted"
+msgstr "已签名，密钥不受信任"
+
+#, fuzzy
+msgid "Signed, certificate expired"
+msgstr "已签名，密钥已过期"
+
+#, fuzzy
+msgid "Signed, certificate revoked"
+msgstr "已签名，密钥已撤销"
+
 msgid "Verified sender"
 msgstr "发件人已验证"
 
@@ -2528,6 +2728,12 @@ msgstr "检查此发件人"
 msgid "Possible forgery"
 msgstr "可能是伪造邮件"
 
+msgid "S/MIME"
+msgstr "S/MIME"
+
+msgid "OpenPGP"
+msgstr "OpenPGP"
+
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr "已使用 OpenPGP 加密；无法解密"
 
@@ -2538,14 +2744,6 @@ msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
 msgstr "已加密，并由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
-
-msgid "Encrypted, and signed by {signer}"
-msgstr "已加密，并由 {signer} 签名"
-
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
-msgstr "已加密；签名不匹配，邮件可能已被篡改"
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "已加密；使用你没有的密钥（{id}）签名"
@@ -2564,9 +2762,6 @@ msgstr "已使用 OpenPGP 签名；无法检查该签名"
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr "由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
-
-msgid "Signed by {signer}"
-msgstr "由 {signer} 签名"
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
 msgstr "OpenPGP 签名不匹配；邮件可能已被篡改"
@@ -3569,11 +3764,35 @@ msgstr "正在加载更多…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
+#, fuzzy
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] "{n} 人"
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr "上一个"
+
+msgid "No preview available"
+msgstr "无可用预览"
+
+msgid "Next"
+msgstr "下一个"
+
+msgid "{name} · {current} of {total}"
+msgstr "{name} · 第 {current} 个，共 {total} 个"
+
 msgid "Type"
 msgstr "类型"
 
 msgid "Folders to pull from"
 msgstr "要获取的文件夹"
+
+#, fuzzy
+msgid "Group file versions"
+msgstr "按会话为邮件分组"
 
 msgid "File"
 msgstr "文件"
@@ -3663,15 +3882,6 @@ msgstr "类型（A–Z）"
 
 msgid "Type (Z–A)"
 msgstr "类型（Z–A）"
-
-msgid "Previous"
-msgstr "上一个"
-
-msgid "No preview available"
-msgstr "无可用预览"
-
-msgid "Next"
-msgstr "下一个"
 
 msgid "Open in the default app"
 msgstr "用默认应用打开"
@@ -4564,6 +4774,31 @@ msgstr "总是"
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr "“自动”会交由桌面显示（在其能够显示的地方）。"
 
+msgid "Evolution"
+msgstr "Evolution"
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+#, fuzzy
+msgid "Calendars Show Twice"
+msgstr "日历文件"
+
+#, fuzzy
+msgid "Show Twice"
+msgstr "显示或隐藏"
+
+#, fuzzy
+msgid "Show Once"
+msgstr "已显示"
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "欢迎使用 Hylki（原 {old}）"
 
@@ -5074,7 +5309,9 @@ msgstr "来自密钥服务器 keys.openpgp.org 的 OpenPGP 密钥。"
 msgid "Cannot Merge an Encrypted Message"
 msgstr "无法合并加密邮件"
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+#, fuzzy
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr "每封邮件都需要其收件人的密钥。请关闭“加密”以合并。"
 
 msgid "Check the From Address"
@@ -5197,9 +5434,6 @@ msgstr "普通"
 msgid "Low"
 msgstr "低"
 
-msgid "Sign with S/MIME"
-msgstr "使用 S/MIME 签名"
-
 msgid "Show the message as it will be sent"
 msgstr "按将要发送的样子显示邮件"
 
@@ -5218,8 +5452,47 @@ msgstr "插入到正文之前"
 msgid "Insert After the Text"
 msgstr "插入到正文之后"
 
+msgid "Sign with S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid "Encrypt with S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr "已使用 OpenPGP 加密；无法解密"
+
+#, fuzzy
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr "已使用 OpenPGP 加密；无法解密"
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "使用 OpenPGP 发送的邮件不会再用 S/MIME 签名。"
+
+#, fuzzy
+msgid "This message is encrypted with OpenPGP."
+msgstr "已使用 OpenPGP 加密"
+
+#, fuzzy
+msgid "The subject is not encrypted."
+msgstr "隐藏加密邮件的主题"
+
+#, fuzzy
+msgid "Cannot Encrypt With S/MIME"
+msgstr "使用 S/MIME 签名"
+
+#, fuzzy
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] "收件人"
+
+#, fuzzy
+msgid "Send Unencrypted"
+msgstr "以未加密方式存储"
 
 msgid "Send Without a Subject?"
 msgstr "不带主题发送？"
@@ -5480,9 +5753,6 @@ msgstr "在 Hylki 中设置"
 msgid "From GNOME Online Accounts"
 msgstr "来自 GNOME 在线账户"
 
-msgid "Evolution"
-msgstr "Evolution"
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr "由 Evolution Data Server 保存，在 Evolution 或 GNOME 联系人中设置"
 
@@ -5655,6 +5925,10 @@ msgstr "添加到联系人"
 
 msgid "Directory"
 msgstr "目录"
+
+#, fuzzy
+msgid "S/MIME Certificates"
+msgstr "验证码"
 
 msgid "Members"
 msgstr "成员"
@@ -6227,9 +6501,6 @@ msgstr ""
 "• 右键单击链接，复制后在浏览器中打开\n"
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
 
-msgid "{name} · {current} of {total}"
-msgstr "{name} · 第 {current} 个，共 {total} 个"
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "“收件人”需要存放地址的字段，例如 {{Email}}。"
 
@@ -6741,8 +7012,10 @@ msgstr "发件人的密钥已获取并导入。"
 msgid "The sender’s key was already in your keyring."
 msgstr "发件人的密钥已在你的密钥环中。"
 
-msgid "OpenPGP"
-msgstr "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
+msgstr ""
 
 msgid "Fetch Sender’s Key"
 msgstr "获取发件人的密钥"
@@ -6925,8 +7198,9 @@ msgstr "由 {signer} 签名"
 msgid "gpgsm {version} found."
 msgstr "已找到 GnuPG {version}。"
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
-msgstr ""
+#, fuzzy
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr "未找到 GnuPG。请安装 gnupg 软件包以阅读加密邮件并验证签名。"
 
 #, fuzzy
 msgid "No certificate of your own"
@@ -6934,6 +7208,14 @@ msgstr "通知按钮"
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+#, fuzzy
+msgid "Other People’s Certificates"
+msgstr "其他人的密钥"
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
 
 msgid "2 years"
 msgstr "2 年"
@@ -7055,9 +7337,6 @@ msgstr "你向其加密但未核实的密钥"
 
 msgid "Send Anyway stopped the warning for these keys."
 msgstr "“仍然发送”已停止对这些密钥发出警告。"
-
-msgid "S/MIME"
-msgstr "S/MIME"
 
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
@@ -9041,7 +9320,20 @@ msgid ""
 "again at the next connection."
 msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会重试。"
 
-msgid "The draft is not an OpenPGP message."
+#, fuzzy
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr "仍无法发送“{subject}”：{e}"
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr "仍无法发送“{subject}”：{e}"
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+#, fuzzy
+msgid "The draft is not an encrypted message."
 msgstr "该草稿不是 OpenPGP 邮件。"
 
 msgid "The draft could not be decrypted."
@@ -9059,11 +9351,14 @@ msgstr ""
 "没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
 "用 S/MIME 签名”。"
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr "{address} 的 S/MIME 证书已被吊销。"
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr "{address} 的 S/MIME 证书已过期。"
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
+msgstr ""
+"没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
+"用 S/MIME 签名”。"
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -9173,9 +9468,6 @@ msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
 msgstr "此账户可能无法以 {address} 发送。该权限由你的组织在 Exchange 中授予。"
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "仍无法发送“{subject}”：{e}"
 
 msgid "Could not load source: {e}"
 msgstr "无法加载源：{e}"
@@ -9314,13 +9606,6 @@ msgid "Reading {n} message…"
 msgid_plural "Reading {n} messages…"
 msgstr[0] "正在读取 {n} 封邮件…"
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr "无网络连接。邮件已放入发件箱，连接恢复后将发送。"
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9333,6 +9618,11 @@ msgstr "发送失败：{e}。邮件已放入发件箱，连接恢复后将发送
 
 msgid "Send failed: {e}"
 msgstr "发送失败：{e}"
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
+msgstr "无网络连接。邮件已放入发件箱，连接恢复后将发送。"
 
 msgid "“{subject}” will be sent {when}"
 msgstr "“{subject}”将于 {when} 发送"
@@ -9503,6 +9793,23 @@ msgstr "密钥在侧边栏的 OpenPGP 下管理。"
 
 msgid "The Send menu turns it off for one message."
 msgstr "“发送”菜单可以针对单封邮件关闭它。"
+
+#, fuzzy
+msgid "Encrypt when possible"
+msgstr "已加密并签名"
+
+#, fuzzy
+msgid "When every recipient has a certificate."
+msgstr "用 OpenPGP 加密到每个收件人的密钥"
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+#, fuzzy
+msgid "Certificate directory"
+msgstr "验证码"
 
 msgid "GNOME Online Account"
 msgstr "GNOME 在线账户"
@@ -9784,6 +10091,18 @@ msgstr "添加标签…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "检查所有邮箱以查找其他客户端设置的标签"
 
+#, fuzzy
+msgid "Older version"
+msgstr "OpenPGP 密钥"
+
+#, fuzzy
+msgid "Newer version"
+msgstr "删除会话"
+
+#, fuzzy
+msgid "Version {n} of {total}"
+msgstr "第 {n} 个，共 {total} 个"
+
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "它的登录信息和“日历”开关位于 GNOME 设置中。"
 
@@ -9808,6 +10127,10 @@ msgstr "保存在本机。"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
+
+#, fuzzy
+msgid "Shown from {place}"
+msgstr "在 {places} 中"
 
 msgid "Add Account"
 msgstr "添加账户"
@@ -10063,6 +10386,10 @@ msgstr "重新启动后生效。"
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"
+
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "标记为已读或未读"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 恢复默认值。"

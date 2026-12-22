@@ -137,7 +137,7 @@ pub(super) fn armored_block(text: &str, kind: &str) -> String {
 /// its first header up to, but not including, the CRLF that precedes the
 /// boundary delimiter. Found on the raw bytes, not through the parser, so
 /// nothing is re-encoded on the way.
-pub(super) fn signed_bytes(raw: &[u8], start: usize, boundary: &str) -> Option<Vec<u8>> {
+pub(in crate::mail) fn signed_bytes(raw: &[u8], start: usize, boundary: &str) -> Option<Vec<u8>> {
     if start >= raw.len() {
         return None;
     }
@@ -223,13 +223,13 @@ fn check_signer(status: &mut PgpStatus, gpg: &Gpg) {
 }
 
 /// Whether `from` is one of a key's user id addresses, ignoring case.
-pub(super) fn key_carries(addresses: &[String], from: &str) -> bool {
+pub(in crate::mail) fn key_carries(addresses: &[String], from: &str) -> bool {
     let from = from.trim();
     addresses.iter().any(|a| a.eq_ignore_ascii_case(from))
 }
 
 /// The From address of a raw message, lowercased ("" when it has none).
-fn from_address(raw: &[u8]) -> String {
+pub(in crate::mail) fn from_address(raw: &[u8]) -> String {
     use mail_parser::MessageParser;
     MessageParser::default()
         .parse(raw)
@@ -263,7 +263,7 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
     match shape {
         Shape::Encrypted { armored } | Shape::InlineEncrypted { armored } => {
             // A prompt cancelled earlier in this open is not raised again.
-            let hold = super::prompt::held(gpg);
+            let hold = super::prompt::held(&gpg.home);
             let out = if hold {
                 run(
                     gpg,
@@ -278,7 +278,7 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
             let not_given =
                 !outcome.decryption_ok && super::prompt::not_given(&out.status_lines, hold);
             if not_given && !hold {
-                super::prompt::cancelled(gpg);
+                super::prompt::cancelled(&gpg.home);
             }
             let mut plaintext = out.stdout.clone();
             let mut by_found = false;
@@ -525,7 +525,7 @@ fn found_key_note(signature: &PgpSignature, o: &Outcome, notes: &mut Vec<String>
 /// outside, so this is what the reader shows. A plain entity has no Subject
 /// of its own, so its presence is the signal; the `protected-headers` or
 /// `hp` flag is not required, as not every sender sets it.
-pub(super) fn protected_subject(entity: &[u8]) -> Option<String> {
+pub(in crate::mail) fn protected_subject(entity: &[u8]) -> Option<String> {
     use mail_parser::MessageParser;
     let parsed = MessageParser::default().parse(entity)?;
     let subject = parsed.subject()?.trim();
@@ -559,7 +559,7 @@ pub(crate) fn legacy_display_part(parsed: &mail_parser::Message) -> Option<usize
 
 /// Whether decrypted bytes are a MIME entity (headers first) rather than
 /// bare text.
-pub(super) fn looks_like_mime(bytes: &[u8]) -> bool {
+pub(in crate::mail) fn looks_like_mime(bytes: &[u8]) -> bool {
     let head = String::from_utf8_lossy(&bytes[..bytes.len().min(512)]);
     let first = head.lines().next().unwrap_or("");
     let lower = first.to_ascii_lowercase();
@@ -595,7 +595,7 @@ pub(super) fn protected_header_block(head: &str) -> bool {
 }
 
 /// Bare text as a `text/plain` entity the renderer understands.
-pub(super) fn text_entity(text: &[u8]) -> Vec<u8> {
+pub(in crate::mail) fn text_entity(text: &[u8]) -> Vec<u8> {
     let mut out =
         b"Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n"
             .to_vec();

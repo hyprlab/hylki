@@ -10,7 +10,7 @@ use crate::worker::jmap::messages::jmap_list_messages;
 use crate::worker::jmap::ops::{jmap_destroy_all, jmap_import_template};
 use crate::worker::jmap::wire::{args, call, jmap_call, jmap_session, CAP_CORE, CAP_MAIL};
 use crate::worker::test_support::sample_account;
-use crate::worker::WorkerEvent;
+use crate::worker::{MailFlag, SeenMarks, WorkerEvent};
 
 /// Read mail snoozed into a Snoozed folder the move makes comes back to
 /// the Inbox unread, and a second wake finds nothing to do.
@@ -112,24 +112,59 @@ fn live_snoozed_mail_comes_back_unread() {
             ]
         );
 
-        let got = jmap_call(
-            &s,
-            &[CAP_CORE, CAP_MAIL],
-            vec![call(
-                0,
-                "Email/get",
-                serde_json::json!({
-                    "accountId": s.account,
-                    "ids": [email],
-                    "properties": ["keywords", "mailboxIds"],
-                }),
-            )],
-        )
-        .expect("get");
-        let found = args(&got, 0)["list"][0].clone();
+        let get = || {
+            let got = jmap_call(
+                &s,
+                &[CAP_CORE, CAP_MAIL],
+                vec![call(
+                    0,
+                    "Email/get",
+                    serde_json::json!({
+                        "accountId": s.account,
+                        "ids": [email],
+                        "properties": ["keywords", "mailboxIds"],
+                    }),
+                )],
+            )
+            .expect("get");
+            args(&got, 0)["list"][0].clone()
+        };
+        let found = get();
         println!("back {found}");
         assert_eq!(found["mailboxIds"][&inbox_mailbox], serde_json::json!(true));
         assert!(found["keywords"].get("$seen").is_none(), "unread");
+
+        // Marked read on its way out, as by a move to Trash (#850): unread
+        // again after an undo, read after the redo.
+        let uid = jmap_list_messages(&s, &inbox_mailbox, 1, inbox_id)
+            .expect("list")
+            .into_iter()
+            .find(|(m, _, _)| m.message_id == mid)
+            .map(|(m, _, _)| m.uid)
+            .expect("listed");
+        w.on_set_flags(inbox.clone(), vec![uid], MailFlag::Seen, true)
+            .await;
+        w.on_move_messages(inbox.clone(), vec![uid], snoozed.clone())
+            .await;
+        let snoozed_id = w.state.folders[&snoozed].0;
+        let undo = SeenMarks::unread([mid.clone()]);
+        let steps = [
+            (&snoozed, &inbox, inbox_id, undo.clone(), false),
+            (&inbox, &snoozed, snoozed_id, undo.inverse(), true),
+            (&snoozed, &inbox, inbox_id, undo, false),
+        ];
+        for (from, to, id, marks, read) in steps {
+            w.on_undo_move(from.clone(), to.clone(), id, vec![mid.clone()], marks)
+                .await;
+            let found = get();
+            let mailbox = &w.state.folders[to].1;
+            assert_eq!(
+                found["mailboxIds"][mailbox],
+                serde_json::json!(true),
+                "{to}"
+            );
+            assert_eq!(found["keywords"].get("$seen").is_some(), read, "{to}");
+        }
 
         jmap_destroy_all(&s, &[email]).expect("drop message");
         let (_, made) = w.state.folders.get(&snoozed).cloned().expect("listed");

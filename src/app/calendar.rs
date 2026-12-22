@@ -123,6 +123,18 @@ impl AppModel {
         (first, None)
     }
 
+    /// The accounts calendars come from changed, or which of them show:
+    /// the settings that name calendars may have too (#845).
+    pub(super) fn calendar_accounts_changed(&self) {
+        use crate::ui::task_panel::TaskInput;
+        let prefs = crate::calendar::prefs::CalendarPrefs::load();
+        self.calendar_page.emit(CalendarInput::Hidden(prefs.hidden.clone()));
+        self.calendar_page.emit(CalendarInput::Prefs(prefs));
+        self.calendar_page.emit(CalendarInput::Reload);
+        self.task_panel.emit(TaskInput::HiddenChanged);
+        self.task_panel.emit(TaskInput::Reload);
+    }
+
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_calendar(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         let out = match msg {
@@ -237,6 +249,7 @@ impl AppModel {
             CalendarOutput::Open => self.show_calendar_view(),
             CalendarOutput::ToggleTasks => sender.input(AppMsg::ToggleTaskPanel),
             CalendarOutput::Task(act) => self.on_calendar_task(act),
+            CalendarOutput::AccountsChanged => self.calendar_accounts_changed(),
             CalendarOutput::AddAccount => {
                 sender.input(AppMsg::OpenSettings);
                 sender.input(AppMsg::AddCalendarAccount);

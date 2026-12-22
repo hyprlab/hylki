@@ -8,9 +8,9 @@ use crate::i18n::{i18n, i18n_f};
 use crate::models::KeywordFinding;
 use crate::worker::lane::{related_from_cache, thread_summaries_with_members};
 use crate::worker::outbox::{delete_queued, emit_outbox, send_failed};
-use crate::worker::render::attachments::extract_attachments;
-use crate::worker::render::body_cacheable;
-use crate::worker::{render_raw, MailRequest, OutgoingMessage, WorkerEvent};
+use crate::worker::render::attachments::attachments_of;
+use crate::worker::render::{body_cacheable, files_found};
+use crate::worker::{render_raw, MailRequest, OutgoingMessage, SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     pub(super) async fn handle(&mut self, req: MailRequest) {
@@ -177,8 +177,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 dest,
                 dest_folder_id,
                 message_ids,
+                marks,
             } => {
-                if let Err(e) = self.move_back(&path, &dest, dest_folder_id, &message_ids, "") {
+                if let Err(e) = self.move_back(&path, &dest, dest_folder_id, &message_ids, &marks) {
                     (self.emit)(WorkerEvent::error(i18n_f("Undo failed: {e}", &[("e", &e)])));
                 }
                 (self.emit)(WorkerEvent::BulkComplete);
@@ -190,7 +191,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 dest_folder_id,
                 message_ids,
             } => {
-                let done = match self.move_back(&path, &dest, dest_folder_id, &message_ids, "S") {
+                let marks = SeenMarks::unread(message_ids.iter().cloned());
+                let back = self.move_back(&path, &dest, dest_folder_id, &message_ids, &marks);
+                let done = match back {
                     Ok(()) => true,
                     Err(e) => {
                         tracing::warn!("snooze: could not bring {message_ids:?} back: {e}");
@@ -258,7 +261,14 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 return;
             }
         };
-        let (body, check, _) = render_raw(&raw);
+        let (body, check, has) = render_raw(&raw);
+        let files = files_found(
+            self.cache.as_ref(),
+            (account_id, path, uid),
+            message_id,
+            &check,
+            has,
+        );
         if let Some(c) = self.cache.as_ref() {
             if body_cacheable(&check) {
                 c.save_body(account_id, path, uid, &body);
@@ -275,6 +285,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             message_id,
             check,
         });
+        if let Some(files) = files {
+            (self.emit)(files);
+        }
     }
 
     /// A message's attachments, from the cache or the file.
@@ -295,8 +308,8 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
         }
         match self.store.read(&path, uid) {
             Ok(raw) => {
-                let items = extract_attachments(&raw);
-                if let Some(c) = self.cache.as_ref() {
+                let (items, cacheable) = attachments_of(&raw);
+                if let Some(c) = self.cache.as_ref().filter(|_| cacheable) {
                     c.save_attachments(account_id, &path, uid, &items);
                 }
                 (self.emit)(WorkerEvent::Attachments {

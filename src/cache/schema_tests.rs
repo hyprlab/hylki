@@ -465,3 +465,56 @@ fn v23_drops_the_one_click_handles_the_rules_no_longer_offer() {
     );
     assert!(stored(5).is_none());
 }
+
+/// An S/MIME signature is kept with its message and judged when served
+/// (#847); the messages an earlier build made nothing of are dropped once.
+#[test]
+fn smime_mail_is_cached_and_v26_reads_the_old_again() {
+    use crate::models::{
+        Attachment, PgpStatus, SenderCheck, SmimeDetails, SmimeSigned, SmimeVerdict,
+    };
+    let status = |encrypted| PgpStatus {
+        encrypted,
+        smime: Some(SmimeDetails {
+            signed: Some(SmimeSigned {
+                verdict: SmimeVerdict::Altered,
+                from: "bob@hylki.invalid".into(),
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let check = |encrypted| SenderCheck {
+        pgp: Some(status(encrypted)),
+        ..Default::default()
+    };
+    let cache = Cache::in_memory().unwrap();
+    cache.save_sender_check(1, "INBOX", 1, &check(false));
+    cache.save_sender_check(1, "INBOX", 2, &check(true));
+    let back = cache.load_sender_check(1, "INBOX", 1).unwrap().pgp.unwrap();
+    assert_eq!(back.css_class(), "pgp-bad");
+    assert_eq!(back.sender_addr, "bob@hylki.invalid");
+    // Nothing of a decrypted message is served from the disk.
+    assert_eq!(cache.load_sender_check(1, "INBOX", 2).unwrap().pgp, None);
+
+    let db = TempDb::new("smime-v26");
+    {
+        let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
+        let file = |name: &str| Attachment {
+            name: name.into(),
+            data: vec![1u8].into(),
+        };
+        for (uid, name) in [(1, "smime.p7m"), (2, "report.pdf"), (3, "SMIME.p7s")] {
+            cache.save_body(1, "INBOX", uid, "<p>x</p>");
+            cache.save_attachments(1, "INBOX", uid, &[file(name)]);
+        }
+        cache
+            .conn
+            .execute_batch("PRAGMA user_version = 25;")
+            .unwrap();
+    }
+    let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
+    let kept = |uid| cache.load_body(1, "INBOX", uid).is_some();
+    assert_eq!([kept(1), kept(2), kept(3)], [false, true, false]);
+}

@@ -3,6 +3,7 @@ use std::rc::Rc;
 
 use super::maildir::tests::Scratch;
 use super::*;
+use crate::worker::{MailFlag, SeenMarks};
 
 const RAW: &[u8] = b"From: Ann <ann@example.org>\r\n\
 To: me@example.com\r\n\
@@ -277,6 +278,7 @@ fn a_move_takes_the_rendered_body_along_and_undo_brings_it_back() {
             dest: INBOX.into(),
             dest_folder_id: inbox,
             message_ids: vec!["kept-1@example.org".into()],
+            marks: SeenMarks::default(),
         },
     );
     let list = last_list(&events, inbox);
@@ -284,6 +286,54 @@ fn a_move_takes_the_rendered_body_along_and_undo_brings_it_back() {
     // Numbers are not given again: it comes back as the Inbox's second.
     assert_eq!(list[0].uid, 2);
     assert!(w.cache.as_ref().unwrap().load_body(1, INBOX, 2).is_some());
+}
+
+/// Mail marked read on its way to Trash is unread again after an undo and
+/// read after a redo; what was read before the move stays read (#850).
+#[test]
+fn an_undo_puts_back_the_unread_mark_a_move_to_trash_took() {
+    let dir = Scratch::new();
+    let (mut w, events) = worker(&dir);
+    import(&mut w, INBOX, false);
+    let (inbox, trash) = (w.folder_id(INBOX), w.folder_id("Trash"));
+    let id = "kept-1@example.org".to_string();
+    run(
+        &mut w,
+        MailRequest::SetFlags {
+            path: INBOX.into(),
+            uids: vec![1],
+            flag: MailFlag::Seen,
+            on: true,
+        },
+    );
+    run(
+        &mut w,
+        MailRequest::MoveMessages {
+            path: INBOX.into(),
+            uids: vec![1],
+            dest: "Trash".into(),
+        },
+    );
+    let mut back = |from: &str, to: &str, folder: u32, marks: SeenMarks| {
+        run(
+            &mut w,
+            MailRequest::UndoMove {
+                path: from.into(),
+                dest: to.into(),
+                dest_folder_id: folder,
+                message_ids: vec![id.clone()],
+                marks,
+            },
+        );
+        last_list(&events, folder)[0].unread
+    };
+    let undo = SeenMarks::unread([id.clone()]);
+    assert!(back("Trash", INBOX, inbox, undo.clone()), "undone");
+    assert!(!back(INBOX, "Trash", trash, undo.inverse()), "redone");
+    assert!(
+        !back("Trash", INBOX, inbox, SeenMarks::default()),
+        "was read"
+    );
 }
 
 #[test]

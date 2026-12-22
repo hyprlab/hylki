@@ -7,19 +7,22 @@ use crate::i18n::i18n;
 use crate::models::{ext_of, GalleryItem};
 
 use super::cell::{add_item_gestures, add_quick_actions, deleting_over};
-use super::labels::date_text;
+use super::labels::{date_text, version_name, versions_text};
 use super::{
-    icon_color_class, icon_for, thumbnail_texture, AttachmentsGallery, Thumbnail,
+    icon_color_class, icon_for, thumbnail_texture, AttachmentsGallery, GalleryInput, Thumbnail,
     TABLE_ACTIONS_WIDTH,
 };
 
 /// One table row: mini thumbnail/type icon, name, sender, type, date, size —
-/// the same widths as the header buttons, so the columns line up.
+/// the same widths as the header buttons, so the columns line up. A file
+/// with several versions has a button that folds them out beneath it:
+/// `versions`, when they are.
 pub(super) fn build_row(
     index: usize,
     item: &GalleryItem,
     deleting: bool,
     phone: bool,
+    versions: Option<&[GalleryItem]>,
     sender: &ComponentSender<AttachmentsGallery>,
 ) -> gtk::ListBoxRow {
     let line = gtk::Box::new(gtk::Orientation::Horizontal, 10);
@@ -51,8 +54,136 @@ pub(super) fn build_row(
     name.set_hexpand(true);
     name.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
     name.set_tooltip_text(Some(&format!("{} — {}", item.subject, item.human_size())));
-    line.append(&name);
+    if item.versions > 1 {
+        let cell = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        cell.set_hexpand(true);
+        name.set_hexpand(false);
+        cell.append(&name);
+        cell.append(&fold_button(index, item.versions, versions.is_some(), phone, sender));
+        line.append(&cell);
+    } else {
+        line.append(&name);
+    }
 
+    append_columns(&line, item, phone);
+
+    // The same quick actions the grid cells carry, as a trailing column.
+    let actions = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+    actions.set_width_request(TABLE_ACTIONS_WIDTH);
+    actions.set_halign(gtk::Align::End);
+    add_quick_actions(&actions, item, index, sender, |icon, tip| {
+        let b = gtk::Button::from_icon_name(icon);
+        b.add_css_class("flat");
+        b.set_valign(gtk::Align::Center);
+        b.set_tooltip_text(Some(tip));
+        b
+    });
+    if deleting {
+        line.append(&deleting_over(&actions));
+    } else {
+        line.append(&actions);
+    }
+
+    let row = gtk::ListBoxRow::new();
+    if deleting {
+        row.set_child(Some(&line));
+        // The ground on the row itself, where the hover and selection
+        // highlights are drawn, so it has their shape.
+        row.add_css_class("attachment-deleting");
+        row.set_can_target(false);
+        return row;
+    }
+
+    // The same gestures the grid cells carry: right-click for the context
+    // menu, double-click to open externally (single click previews).
+    let Some(versions) = versions else {
+        row.set_child(Some(&line));
+        add_item_gestures(&row, index, sender);
+        return row;
+    };
+    // They are the newest version's, so not for the lines of the others.
+    add_item_gestures(&line, index, sender);
+    let whole = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    whole.append(&line);
+    for (n, version) in versions.iter().enumerate() {
+        whole.append(&version_line(index, n, version, phone, sender));
+    }
+    row.set_child(Some(&whole));
+    row
+}
+
+/// "3 versions", folding them out beneath the row or away again; "3" alone
+/// on a phone, where the name needs the room.
+fn fold_button(
+    index: usize,
+    versions: u32,
+    open: bool,
+    phone: bool,
+    sender: &ComponentSender<AttachmentsGallery>,
+) -> gtk::Button {
+    let line = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+    let text = versions_text(versions);
+    line.append(&gtk::Label::new(Some(&if phone {
+        versions.to_string()
+    } else {
+        text.clone()
+    })));
+    line.append(&gtk::Image::from_icon_name(if open {
+        "pan-up-symbolic"
+    } else {
+        "pan-down-symbolic"
+    }));
+    let b = gtk::Button::new();
+    b.set_child(Some(&line));
+    b.set_valign(gtk::Align::Center);
+    b.add_css_class("flat");
+    b.add_css_class("caption");
+    b.add_css_class("gallery-versions-fold");
+    if phone {
+        b.set_tooltip_text(Some(&text));
+        b.update_property(&[gtk::accessible::Property::Label(&text)]);
+    }
+    b.update_state(&[gtk::accessible::State::Expanded(Some(open))]);
+    let s = sender.clone();
+    b.connect_clicked(move |_| s.input(GalleryInput::ToggleVersions(index)));
+    b
+}
+
+/// One version beneath its file's row, in the same columns; a click opens
+/// the preview on it.
+fn version_line(
+    index: usize,
+    n: usize,
+    item: &GalleryItem,
+    phone: bool,
+    sender: &ComponentSender<AttachmentsGallery>,
+) -> gtk::Button {
+    let line = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    let number = gtk::Label::new(Some(&(n + 1).to_string()));
+    number.set_width_request(28);
+    number.add_css_class("dim-label");
+    number.add_css_class("numeric");
+    line.append(&number);
+    let name = gtk::Label::new(Some(&item.name));
+    name.set_xalign(0.0);
+    name.set_hexpand(true);
+    name.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+    line.append(&name);
+    append_columns(&line, item, phone);
+    line.append(&gtk::Box::builder().width_request(TABLE_ACTIONS_WIDTH).build());
+
+    let b = gtk::Button::new();
+    b.set_child(Some(&line));
+    b.set_tooltip_text(Some(&version_name(n)));
+    b.add_css_class("flat");
+    b.add_css_class("gallery-version-line");
+    let s = sender.clone();
+    b.connect_clicked(move |_| s.input(GalleryInput::ShowVersion { index, version: n }));
+    b
+}
+
+/// The columns after the name: sender, type, date and size.
+fn append_columns(line: &gtk::Box, item: &GalleryItem, phone: bool) {
     let sender_label = gtk::Label::new(Some(&item.from_name));
     sender_label.set_xalign(0.0);
     sender_label.set_width_request(170);
@@ -94,36 +225,4 @@ pub(super) fn build_row(
     let size = fixed(&item.human_size(), 90, 1.0);
     size.add_css_class("numeric");
     line.append(&size);
-
-    // The same quick actions the grid cells carry, as a trailing column.
-    let actions = gtk::Box::new(gtk::Orientation::Horizontal, 2);
-    actions.set_width_request(TABLE_ACTIONS_WIDTH);
-    actions.set_halign(gtk::Align::End);
-    add_quick_actions(&actions, item, index, sender, |icon, tip| {
-        let b = gtk::Button::from_icon_name(icon);
-        b.add_css_class("flat");
-        b.set_valign(gtk::Align::Center);
-        b.set_tooltip_text(Some(tip));
-        b
-    });
-    if deleting {
-        line.append(&deleting_over(&actions));
-    } else {
-        line.append(&actions);
-    }
-
-    let row = gtk::ListBoxRow::new();
-    row.set_child(Some(&line));
-    if deleting {
-        // The ground on the row itself, where the hover and selection
-        // highlights are drawn, so it has their shape.
-        row.add_css_class("attachment-deleting");
-        row.set_can_target(false);
-        return row;
-    }
-
-    // The same gestures the grid cells carry: right-click for the context
-    // menu, double-click to open externally (single click previews).
-    add_item_gestures(&row, index, sender);
-    row
 }

@@ -8,6 +8,7 @@ mod hierarchy;
 mod message;
 mod outbox;
 mod receipt_marks;
+mod smime;
 mod verdicts;
 
 pub(crate) use attachments::*;
@@ -16,6 +17,7 @@ pub(crate) use hierarchy::*;
 pub(crate) use message::*;
 pub(crate) use outbox::*;
 pub(crate) use receipt_marks::*;
+pub(crate) use smime::*;
 pub(crate) use verdicts::*;
 
 #[cfg(test)]

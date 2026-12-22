@@ -7,4 +7,6 @@ mod importance;
 mod pgp_mime;
 pub(super) mod recipients;
 mod report;
-mod smime_mime;
+pub(super) mod smime_mime;
+#[cfg(test)]
+mod smime_tests;

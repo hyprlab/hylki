@@ -11,7 +11,7 @@ use crate::worker::jmap::messages::{jmap_get_messages, jmap_list_messages, jmap_
 use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_download, jmap_upload, JmapSession, CAP_CORE, CAP_MAIL,
 };
-use crate::worker::{blocking, strip};
+use crate::worker::{blocking, strip, SeenMarks};
 
 /// How [`jmap_submit`] says the copy was refused before anything was sent,
 /// so a reply filed beside its original (#468) can go to Sent instead.
@@ -223,7 +223,7 @@ pub(super) async fn jmap_move_uids(
 }
 
 /// Undo a move: the messages are in `path` (where the move put them); find
-/// them by Message-ID and move them back to `dest`, patched with `extra`
+/// them by Message-ID and move them back to `dest`, marked as `marks` says
 /// on the way (snoozed mail comes back unread, #527).
 pub(super) async fn jmap_undo_move(
     s: &JmapSession,
@@ -232,7 +232,7 @@ pub(super) async fn jmap_undo_move(
     path: &str,
     dest: &str,
     message_ids: &[String],
-    extra: serde_json::Value,
+    marks: &SeenMarks,
     cache: Option<&Cache>,
 ) -> Result<usize, String> {
     let (folder_id, mailbox_id) = state
@@ -245,11 +245,15 @@ pub(super) async fn jmap_undo_move(
     let listed =
         blocking(move || jmap_list_messages(&sess, &mailbox_id, account_id, folder_id)).await?;
     let mut uids = Vec::new();
+    let mut marked = Vec::new();
     let mut found: HashSet<String> = HashSet::new();
     for (m, id, blob) in listed {
         if wanted.contains(m.message_id.as_str()) {
             state.uids.insert(m.uid, (id, blob));
             uids.push(m.uid);
+            if marks.covers(&m.message_id) {
+                marked.push(m.uid);
+            }
             found.insert(m.message_id);
         }
     }
@@ -290,6 +294,9 @@ pub(super) async fn jmap_undo_move(
                     if wanted.contains(m.message_id.as_str()) && !uids.contains(&m.uid) {
                         state.uids.insert(m.uid, (id, blob));
                         uids.push(m.uid);
+                        if marks.covers(&m.message_id) {
+                            marked.push(m.uid);
+                        }
                     }
                 }
             }
@@ -300,7 +307,17 @@ pub(super) async fn jmap_undo_move(
         return Ok(0);
     }
     let n = uids.len();
-    jmap_move_uids(s, account_id, state, path, &uids, dest, extra, cache).await?;
+    let marking_uids: HashSet<u32> = marked.iter().copied().collect();
+    uids.retain(|uid| !marking_uids.contains(uid));
+    let seen = if marks.seen {
+        serde_json::Value::Bool(true)
+    } else {
+        serde_json::Value::Null
+    };
+    let marking = serde_json::json!({ "keywords/$seen": seen });
+    for (uids, extra) in [(uids, serde_json::json!({})), (marked, marking)] {
+        jmap_move_uids(s, account_id, state, path, &uids, dest, extra, cache).await?;
+    }
     Ok(n)
 }
 

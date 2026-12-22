@@ -87,6 +87,8 @@ fn account_identities(
     let pgp_key = cfg.and_then(|c| c.pgp_key.clone());
     let sign_default = cfg.is_some_and(|c| c.sign_by_default);
     let smime_sign = cfg.is_some_and(|c| c.smime_sign);
+    let smime_encrypt_when_possible = cfg.is_some_and(|c| c.smime_encrypt_when_possible);
+    let smime_directory = cfg.map(|c| c.smime_directory.clone()).unwrap_or_default();
     let autocrypt_mutual = cfg.is_some_and(|c| c.autocrypt && c.autocrypt_mutual);
     let encrypt_with_keys = cfg.is_some_and(|c| c.encrypt_with_keys);
     let mut identities = vec![ComposeAccount {
@@ -98,6 +100,8 @@ fn account_identities(
         pgp_key: pgp_key.clone(),
         sign_default,
         smime_sign,
+        smime_encrypt_when_possible,
+        smime_directory: smime_directory.clone(),
         autocrypt_mutual,
         encrypt_with_keys,
         alias_from: None,
@@ -123,6 +127,8 @@ fn account_identities(
             pgp_key: pgp_key.clone(),
             sign_default,
             smime_sign,
+            smime_encrypt_when_possible,
+            smime_directory: smime_directory.clone(),
             autocrypt_mutual,
             encrypt_with_keys,
             alias_from: Some(display),
@@ -159,6 +165,8 @@ fn account_identities(
             pgp_key: pgp_key.clone(),
             sign_default,
             smime_sign,
+            smime_encrypt_when_possible,
+            smime_directory: smime_directory.clone(),
             autocrypt_mutual,
             encrypt_with_keys,
             alias_from: Some(display),

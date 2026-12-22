@@ -235,7 +235,7 @@ fn skipped_folders(cache: &Cache, account_id: u32) -> Vec<String> {
 
 /// Write one downloaded message to the cache, as opening it would: body,
 /// sender verdict, the paperclip as fact, and with `attachments` the files.
-/// False for OpenPGP mail, which is left for an explicit open (#133).
+/// False for encrypted and OpenPGP mail, which is left for an explicit open (#133).
 pub(super) fn keep(
     cache: &Cache,
     account_id: u32,
@@ -246,7 +246,7 @@ pub(super) fn keep(
 ) -> bool {
     // Encrypted mail is copied as it is; it is only never rendered here.
     crate::worker::local::copy::copy(cache, account_id, path, uid, raw);
-    if crate::mail::pgp::detect(raw).is_some() {
+    if crate::mail::protected::waits_for_open(raw) {
         return false;
     }
     let (body, check, has_attachments) = render_raw(raw);

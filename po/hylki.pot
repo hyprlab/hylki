@@ -1179,6 +1179,12 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+
+msgid "Could not decrypt the message: {e}"
+msgstr ""
+
 msgid "Sending message…"
 msgstr ""
 
@@ -2362,6 +2368,109 @@ msgid ""
 "are not applied here."
 msgstr ""
 
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid ""
+"The certificate is not for {addr}, the address this message is from, so the "
+"signature does not show who sent it."
+msgstr ""
+
+msgid ""
+"The certificate expired on {expired}. The signature gives its date as "
+"{signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid ""
+"The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate of your own for {address}, so you could not "
+"read the message in Sent."
+msgstr ""
+
+msgid ""
+"There is no S/MIME certificate for {address}. It comes with any signed "
+"message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} was issued by {issuer}, which is not "
+"trusted on this computer."
+msgstr ""
+
+msgid ""
+"The certificate that issued the S/MIME certificate for {address} is missing. "
+"Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
 msgid "gpgsm did not sign the message."
 msgstr ""
 
@@ -2487,6 +2596,59 @@ msgstr ""
 msgid "Read by {count} of {total}"
 msgstr ""
 
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
+msgid ""
+"Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
+"address {addr}"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}"
+msgstr ""
+
+msgid ""
+"Encrypted, but the signature does not match: the message may have been "
+"altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid ""
+"Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}"
+msgstr ""
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
 msgid "Verified sender"
 msgstr ""
 
@@ -2499,6 +2661,12 @@ msgstr ""
 msgid "Possible forgery"
 msgstr ""
 
+msgid "S/MIME"
+msgstr ""
+
+msgid "OpenPGP"
+msgstr ""
+
 msgid "Encrypted with OpenPGP; could not be decrypted"
 msgstr ""
 
@@ -2508,14 +2676,6 @@ msgstr ""
 msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}"
-msgstr ""
-
-msgid ""
-"Encrypted, but the signature does not match: the message may have been "
-"altered"
 msgstr ""
 
 msgid "Encrypted; signed with a key you do not have ({id})"
@@ -2534,9 +2694,6 @@ msgid "OpenPGP-signed; the signature could not be checked"
 msgstr ""
 
 msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Signed by {signer}"
 msgstr ""
 
 msgid "The OpenPGP signature does not match; the message may have been altered"
@@ -3521,10 +3678,33 @@ msgstr ""
 msgid "{shown} of {total}"
 msgstr ""
 
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "No preview available"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "{name} · {current} of {total}"
+msgstr ""
+
 msgid "Type"
 msgstr ""
 
 msgid "Folders to pull from"
+msgstr ""
+
+msgid "Group file versions"
 msgstr ""
 
 msgid "File"
@@ -3614,15 +3794,6 @@ msgid "Type (A–Z)"
 msgstr ""
 
 msgid "Type (Z–A)"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Next"
 msgstr ""
 
 msgid "Open in the default app"
@@ -4504,6 +4675,28 @@ msgstr ""
 msgid "Automatic leaves them to the desktop where it shows them."
 msgstr ""
 
+msgid "Evolution"
+msgstr ""
+
+msgid ""
+"{account} is set up in {place} and in {other}. Settings → Accounts can "
+"change this later."
+msgstr ""
+
+msgid ""
+"{account} is set up more than once. Settings → Accounts can change this "
+"later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
 msgid "Welcome to Hylki, formerly {old}"
 msgstr ""
 
@@ -4987,7 +5180,8 @@ msgstr ""
 msgid "Cannot Merge an Encrypted Message"
 msgstr ""
 
-msgid "Each message would need its recipient’s key. Turn off Encrypt to merge."
+msgid ""
+"Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 
 msgid "Check the From Address"
@@ -5098,9 +5292,6 @@ msgstr ""
 msgid "Low"
 msgstr ""
 
-msgid "Sign with S/MIME"
-msgstr ""
-
 msgid "Show the message as it will be sent"
 msgstr ""
 
@@ -5119,7 +5310,39 @@ msgstr ""
 msgid "Insert After the Text"
 msgstr ""
 
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
 msgstr ""
 
 msgid "Send Without a Subject?"
@@ -5379,9 +5602,6 @@ msgstr ""
 msgid "From GNOME Online Accounts"
 msgstr ""
 
-msgid "Evolution"
-msgstr ""
-
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 
@@ -5545,6 +5765,9 @@ msgid "Add to Contacts"
 msgstr ""
 
 msgid "Directory"
+msgstr ""
+
+msgid "S/MIME Certificates"
 msgstr ""
 
 msgid "Members"
@@ -6105,9 +6328,6 @@ msgid ""
 "directly"
 msgstr ""
 
-msgid "{name} · {current} of {total}"
-msgstr ""
-
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
 
@@ -6619,7 +6839,9 @@ msgstr ""
 msgid "The sender’s key was already in your keyring."
 msgstr ""
 
-msgid "OpenPGP"
+msgid ""
+"Remote content is not loaded: nothing shows that the message was not altered "
+"on its way."
 msgstr ""
 
 msgid "Fetch Sender’s Key"
@@ -6792,7 +7014,7 @@ msgstr ""
 msgid "gpgsm {version} found."
 msgstr ""
 
-msgid "gpgsm was not found. Install it to sign mail with S/MIME."
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
 
 msgid "No certificate of your own"
@@ -6800,6 +7022,14 @@ msgstr ""
 
 msgid "Import one with gpgsm --import."
 msgstr ""
+
+msgid "Other People’s Certificates"
+msgstr ""
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "2 years"
 msgstr ""
@@ -6921,9 +7151,6 @@ msgid "Unchecked keys you encrypt to"
 msgstr ""
 
 msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "S/MIME"
 msgstr ""
 
 msgid ""
@@ -8821,7 +9048,18 @@ msgid ""
 "again at the next connection."
 msgstr ""
 
-msgid "The draft is not an OpenPGP message."
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "Still could not send “{subject}”: {e}"
+msgstr ""
+
+msgid ""
+"An encrypted message with Bcc recipients is sent from the Outbox, which "
+"could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
 msgstr ""
 
 msgid "The draft could not be decrypted."
@@ -8836,10 +9074,10 @@ msgid ""
 "with S/MIME in the Send menu."
 msgstr ""
 
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
+msgid ""
+"The S/MIME certificate for {address} has no private key. Import the "
+"certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
+"off Sign with S/MIME in the Send menu."
 msgstr ""
 
 msgid ""
@@ -8945,9 +9183,6 @@ msgstr ""
 msgid ""
 "This account may not send from {address}. Your organization gives that right "
 "in Exchange."
-msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
 msgstr ""
 
 msgid "Could not load source: {e}"
@@ -9087,13 +9322,6 @@ msgid_plural "Reading {n} messages…"
 msgstr[0] ""
 msgstr[1] ""
 
-#. Nothing failed: the message waits for the network, which the
-#. Refresh button already shows is down (#442).
-msgid ""
-"No network connection. The message is in the Outbox and will be sent when "
-"the connection is back."
-msgstr ""
-
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
 msgid "Send failed: {e}. The message is in the Outbox."
@@ -9105,6 +9333,11 @@ msgid ""
 msgstr ""
 
 msgid "Send failed: {e}"
+msgstr ""
+
+msgid ""
+"No network connection. The message is in the Outbox and will be sent when "
+"the connection is back."
 msgstr ""
 
 msgid "“{subject}” will be sent {when}"
@@ -9272,6 +9505,20 @@ msgid "Certificates are listed under Encryption in the sidebar."
 msgstr ""
 
 msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid ""
+"Certificates come with signed mail. An organization’s LDAP directory can "
+"have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
 msgstr ""
 
 msgid "GNOME Online Account"
@@ -9545,6 +9792,15 @@ msgstr ""
 msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
+msgstr ""
+
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
 
@@ -9567,6 +9823,9 @@ msgid "Kept on this computer"
 msgstr ""
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
 msgstr ""
 
 msgid "Add Account"
@@ -9821,6 +10080,9 @@ msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
 msgstr ""
 
 msgid "Ctrl+0 returns to the default."

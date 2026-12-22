@@ -83,6 +83,7 @@ impl AppModel {
         for m in messages {
             if self.is_blacklisted(&m.from_addr) {
                 if let (Some(trash), Some(src)) = (&trash, &src) {
+                    self.mark_trashed(account_id, src, trash, std::slice::from_ref(&m));
                     self.send_to(
                         account_id,
                         MailRequest::MoveMessage {
@@ -430,6 +431,7 @@ impl AppModel {
             .map(|r| r.label())
             .unwrap_or_default();
         tracing::info!("filter: {} → {dest} [{label}]", m.from_addr);
+        self.mark_trashed(account_id, src, dest, std::slice::from_ref(m));
         self.send_to(
             account_id,
             MailRequest::MoveMessage {

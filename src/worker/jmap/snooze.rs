@@ -5,7 +5,7 @@ use crate::worker::index_queue::IndexQueue;
 use crate::worker::jmap::index::jmap_load_folder;
 use crate::worker::jmap::ops::jmap_undo_move;
 use crate::worker::jmap::wire::jmap_session;
-use crate::worker::WorkerEvent;
+use crate::worker::{SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     /// Snoozed mail's time has come: unread again, back where it was, and
@@ -29,7 +29,6 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             });
             return;
         };
-        let unread = serde_json::json!({ "keywords/$seen": serde_json::Value::Null });
         let moved = jmap_undo_move(
             &s,
             account_id,
@@ -37,7 +36,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             &path,
             &dest,
             &message_ids,
-            unread,
+            &SeenMarks::unread(message_ids.iter().cloned()),
             cache.as_ref(),
         )
         .await;

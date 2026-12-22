@@ -17,7 +17,7 @@ use crate::worker::jmap::ops::{
 };
 use crate::worker::jmap::wire::{args, call, jmap_call, jmap_session, CAP_CORE, CAP_MAIL};
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{blocking, MailFlag, WorkerEvent};
+use crate::worker::{blocking, MailFlag, SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     /// Mark a message read or unread.
@@ -421,6 +421,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         dest: String,
         dest_folder_id: u32,
         message_ids: Vec<String>,
+        marks: SeenMarks,
     ) {
         let account_id = self.account_id;
         let account = &self.account;
@@ -438,7 +439,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             &path,
             &dest,
             &message_ids,
-            serde_json::json!({}),
+            &marks,
             cache.as_ref(),
         )
         .await

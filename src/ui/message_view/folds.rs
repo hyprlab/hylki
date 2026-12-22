@@ -7,6 +7,30 @@ use crate::encoding::escape_html;
 use crate::i18n::i18n;
 use crate::models::{Importance, Message};
 
+/// One icon among a card's marks.
+fn mark_html(class: &str, name: &str, title: &str) -> String {
+    format!(
+        "<span class=\"hylki-mark{class}\" title=\"{}\">{}</span>",
+        attr_escape(title),
+        inline_icon_svg(name)
+    )
+}
+
+/// The paperclip among a card's marks. An empty slot when there are no
+/// files, so the marks of every card stand in the same columns; the CSS
+/// draws it only while another message on the page has files (#616).
+pub(super) fn clip_html(has: bool) -> String {
+    if has {
+        mark_html(
+            " hylki-mark-clip",
+            "mail-attachment-symbolic",
+            &i18n("Has attachments"),
+        )
+    } else {
+        "<span class=\"hylki-mark hylki-mark-none\"></span>".to_string()
+    }
+}
+
 impl MessageView {
     /// The cards of the conversation on screen that show folded (#326):
     /// those folded by hand, and the ones Settings folds: the read
@@ -49,25 +73,8 @@ impl MessageView {
     /// so in a chip instead (see `card_labels`). High or low importance
     /// (#563) leads, and only where the sender set one.
     pub(super) fn card_marks_html(&self, m: &Message) -> String {
-        let icon = |class: &str, name: &str, title: &str| {
-            format!(
-                "<span class=\"hylki-mark{class}\" title=\"{}\">{}</span>",
-                attr_escape(title),
-                inline_icon_svg(name)
-            )
-        };
-        // An empty slot when there are no files, so the marks of every card
-        // stand in the same columns; the CSS draws it only while another
-        // message on the page has files (#616).
-        let clip = if m.has_attachment {
-            icon(
-                " hylki-mark-clip",
-                "mail-attachment-symbolic",
-                &i18n("Has attachments"),
-            )
-        } else {
-            "<span class=\"hylki-mark hylki-mark-none\"></span>".to_string()
-        };
+        let icon = mark_html;
+        let clip = clip_html(m.has_attachment);
         let importance = match m.importance {
             Importance::High => icon(
                 " hylki-mark-high",

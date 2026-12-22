@@ -2,6 +2,8 @@
 //! UI sends ([`MailRequest`]), the events the worker answers with
 //! ([`WorkerEvent`]), and the outgoing message a send carries.
 
+use std::collections::HashSet;
+
 use crate::config::AccountConfig;
 use crate::models::{Account, Folder, KeywordFinding, MailboxQuota, Message, ThreadSummary};
 use crate::worker::accent_for;
@@ -21,6 +23,37 @@ impl MailFlag {
         match self {
             Self::Seen => "\\Seen",
             Self::Flagged => "\\Flagged",
+        }
+    }
+}
+
+/// Messages put back to read or unread as an undo moves them, by
+/// Message-ID: mail marked read on its way to Trash comes back unread
+/// (#850), and a redo marks it read again.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct SeenMarks {
+    pub(crate) message_ids: HashSet<String>,
+    pub(crate) seen: bool,
+}
+
+impl SeenMarks {
+    /// These messages, unread.
+    pub(crate) fn unread(message_ids: impl IntoIterator<Item = String>) -> Self {
+        Self {
+            message_ids: message_ids.into_iter().collect(),
+            seen: false,
+        }
+    }
+
+    pub(crate) fn covers(&self, message_id: &str) -> bool {
+        self.message_ids.contains(message_id)
+    }
+
+    /// The marks that put these back.
+    pub(crate) fn inverse(&self) -> Self {
+        Self {
+            message_ids: self.message_ids.clone(),
+            seen: !self.seen,
         }
     }
 }
@@ -171,12 +204,14 @@ pub(crate) enum MailRequest {
     CreateFolder { path: String },
     /// Undo a move: find the messages (by Message-ID header — their UIDs
     /// changed in transit) in `path`, where a move just put them, and move
-    /// them back to `dest`, then reload that folder so they reappear.
+    /// them back to `dest`, read or unread as `marks` says, then reload that
+    /// folder so they reappear.
     UndoMove {
         path: String,
         dest: String,
         dest_folder_id: u32,
         message_ids: Vec<String>,
+        marks: SeenMarks,
     },
     /// Bring snoozed mail back (#527): find `message_ids` in the Snoozed
     /// folder `path`, mark them unread, move them to `dest` and reload it.
@@ -420,11 +455,14 @@ pub(crate) struct OutgoingMessage {
     /// Encrypt to every recipient's key (and the sender's): multipart/encrypted,
     /// signed inside when `sign` is set too.
     pub(crate) encrypt: bool,
-    /// Sign with the S/MIME certificate for the From address (#478), when
-    /// neither `sign` nor `encrypt` is set. Only a composer sets it, from
+    /// Sign with the S/MIME certificate for the From address (#478), unless
+    /// the message goes out with OpenPGP. Only a composer sets it, from
     /// the account's choice: mail sent with nobody at the keyboard (a
     /// filter's forward, a receipt) would wait on a passphrase prompt.
     pub(crate) smime_sign: bool,
+    /// Encrypt to every recipient's S/MIME certificate and the sender's own
+    /// (#847), signed inside when `smime_sign` is set too. `encrypt` wins.
+    pub(crate) smime_encrypt: bool,
     /// Send Later (#145): unix seconds to send at. `None` sends now. A time
     /// already past sends now too.
     pub(crate) send_at: Option<i64>,
