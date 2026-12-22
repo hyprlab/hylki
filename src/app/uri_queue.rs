@@ -279,13 +279,13 @@ fn view_msg(view: StartView) -> AppMsg {
 }
 
 /// The sidebar row of the view a fresh launch asked for, which the sidebar
-/// starts on (#767). Contacts is left out: its sidebar swaps to the address
-/// books on the way in, which the sidebar does only when it moves there.
-pub(super) fn opening_view() -> Option<crate::ui::sidebar::Sel> {
+/// starts on (#767). Left on nothing, its first fill picks All Inboxes and
+/// takes the app there, as it should with Contacts switched off.
+pub(super) fn opening_view(contacts_enabled: bool) -> Option<crate::ui::sidebar::Sel> {
     match parked(&VIEW_PENDING).last()? {
         StartView::Calendar => Some(crate::ui::sidebar::Sel::Calendar),
         StartView::Attachments => Some(crate::ui::sidebar::Sel::Attachments),
-        StartView::Contacts => None,
+        StartView::Contacts => contacts_enabled.then_some(crate::ui::sidebar::Sel::Contacts),
     }
 }
 
@@ -424,7 +424,10 @@ impl AppModel {
             sender.input(AppMsg::OpenWithFiles(paths));
         }
         for view in parked(&VIEW_PENDING).drain(..) {
-            sender.input(view_msg(view));
+            // Contacts switched off: a usual start, as in `opening_view`.
+            if view != StartView::Contacts || self.contacts_enabled {
+                sender.input(view_msg(view));
+            }
         }
     }
 }

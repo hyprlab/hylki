@@ -30,6 +30,9 @@
 - **Fix: five GTK warnings in the log at every start** (PR #856 by inryoku).
   Hylki asked for pages before they were there. Nothing looked wrong on
   screen.
+- **Fix: Contacts in the launcher's menu opened the mail.** With Hylki closed,
+  **Contacts** in the app icon's right-click menu, or `hylki --contacts`,
+  started on All Inboxes. It now starts on Contacts.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
   takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
   files, and asks which account and folder they go to, or keeps the folders
