@@ -277,6 +277,10 @@ msgstr "Rozložení"
 msgid "Open Message File…"
 msgstr "Otevřít soubor zprávy…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importovat soubor…"
+
 msgid "Print Preview…"
 msgstr "Náhled tisku…"
 
@@ -396,6 +400,9 @@ msgstr "Uložit jako soubor…"
 
 msgid "More"
 msgstr "Další"
+
+msgid "Import…"
+msgstr "Importovat…"
 
 msgid "Copy To…"
 msgstr "Kopírovat do…"
@@ -1221,6 +1228,64 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Připravil zprávu"
+msgstr[1] "Připravil zprávu"
+msgstr[2] "Připravil zprávu"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Doručená pošta"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Nastavení importováno"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Pokračovat v úpravách"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importovat"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Přesouvání jedné zprávy do účtu {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importování {done} z {total} zpráv…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Jednu zprávu se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[1] "{n} zprávy se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[2] "{n} zpráv se nepodařilo přesunout do účtu {account}: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "připojení k serveru bylo restartováno"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Odesílání {n} zprávy…"
@@ -1926,9 +1991,6 @@ msgstr "Nepodařilo se přidat událost: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Nepodařilo se přidat úkol: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "připojení k serveru bylo restartováno"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3845,9 +3907,6 @@ msgstr "Vše kromě Koše a Nevyžádané pošty"
 
 msgid "Remove smart folder"
 msgstr "Odebrat chytrou složku"
-
-msgid "Inbox"
-msgstr "Doručená pošta"
 
 msgid "Sent"
 msgstr "Odeslaná pošta"
@@ -6732,8 +6791,9 @@ msgstr[0] "Jedna zpráva"
 msgstr[1] "{n} zprávy"
 msgstr[2] "{n} zpráv"
 
-msgid "Copy All To…"
-msgstr "Zkopírovat vše do…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importovat vše"
 
 msgid "Search senders and subjects"
 msgstr "Hledat odesílatele a předměty"
@@ -6955,6 +7015,64 @@ msgstr ""
 "prohlížeči\n"
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Složky"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Složky v tomto účtu nemohou obsahovat další složky."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Odesílání zprávy…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Soubor se nepodařilo otevřít"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Přidat filtr"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Přidat složku"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Žádné zprávy"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Ve složce {folder}"
+msgstr[1] "Ve složce {folder}"
+msgstr[2] "Ve složce {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importovat z pošty"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Přidat filtr…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Otevřít zprávu nebo soubor mbox"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Přidat složku"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Účty Microsoft 365 kontrolují poštu v intervalu nastaveném výše."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Pole „Komu“ vyžaduje sloupec obsahující adresu, například {{Email}}."
@@ -7836,9 +7954,6 @@ msgstr "Server keys.openpgp.org se dozví, komu píšete."
 
 msgid "Your keys"
 msgstr "Vaše klíče"
-
-msgid "Import…"
-msgstr "Importovat…"
 
 msgid "Generate…"
 msgstr "Vygenerovat…"
@@ -10149,9 +10264,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "Nepodařilo se importovat {path}: {e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "Importování {done} z {total} zpráv…"
-
 msgid "A folder by that name already exists"
 msgstr "Složka s tímto názvem již existuje"
 
@@ -11423,6 +11535,9 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "Zkopírovat vše do…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Akce po najetí myší"

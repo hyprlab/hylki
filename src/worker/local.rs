@@ -29,7 +29,7 @@ use crate::worker::{summary_from_raw, MailRequest, WorkerEvent};
 pub(super) mod copy;
 mod handle;
 mod import;
-mod maildir;
+pub(super) mod maildir;
 mod ops;
 pub(super) mod sent;
 

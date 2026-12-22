@@ -282,6 +282,10 @@ msgstr ""
 msgid "Open Message File…"
 msgstr "Nyomtatás…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Fájl importálása…"
+
 msgid "Print Preview…"
 msgstr "Nyomtatási előnézet…"
 
@@ -417,6 +421,9 @@ msgstr "Mentés PDF-ként…"
 
 msgid "More"
 msgstr "Továbbiak"
+
+msgid "Import…"
+msgstr "Importálás…"
 
 #, fuzzy
 msgid "Copy To…"
@@ -1283,6 +1290,63 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Üzenet továbbítása"
+msgstr[1] "Üzenet továbbítása"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Beérkezett üzenetek"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Beállítások importálva"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Szerkesztés folytatása"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importálás…"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Egy üzenet áthelyezése a {account} fiókba…"
+
+#, fuzzy
+msgid "Importing {done} of {total} messages…"
+msgstr "{done} mappa a {total} közül"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nem sikerült elérni a kiszolgálót"
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -2045,10 +2109,6 @@ msgstr "Az üzenet nem frissíthető: {e}"
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Nem sikerült elérni a kiszolgálót"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -4043,9 +4103,6 @@ msgstr ""
 #, fuzzy
 msgid "Remove smart folder"
 msgstr "Szűrő eltávolítása"
-
-msgid "Inbox"
-msgstr "Beérkezett üzenetek"
 
 msgid "Sent"
 msgstr "Elküldött"
@@ -7116,8 +7173,8 @@ msgstr[0] "Új üzenet"
 msgstr[1] "Új üzenet"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Áthelyezés ide…"
+msgid "Import All…"
+msgstr "Összes importálása"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7365,6 +7422,62 @@ msgstr ""
 "böngésződben\n"
 "• Az „xdg-desktop-portal” frissítése és az újbóli bejelentkezés megoldhatja "
 "a hivatkozások közvetlen megnyitásának problémáját"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mappák"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Ajánld fel ezt a fiókot a programnak "
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "{n} üzenet indexelése…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Szűrő hozzáadása"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Mappa hozzáadása"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nincsenek üzenetek"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Minden mappa megjelenítése"
+msgstr[1] "Minden mappa megjelenítése"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Fájl importálása…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Szűrő hozzáadása…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Mappa hozzáadása"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -8311,9 +8424,6 @@ msgstr ""
 
 msgid "Your keys"
 msgstr "Saját kulcsok"
-
-msgid "Import…"
-msgstr "Importálás…"
 
 msgid "Generate…"
 msgstr "Létrehozás…"
@@ -10744,10 +10854,6 @@ msgid "Could not import {path}: {e}"
 msgstr "Nem importálható: {e}"
 
 #, fuzzy
-msgid "Importing {done} of {total} messages…"
-msgstr "{done} mappa a {total} közül"
-
-#, fuzzy
 msgid "A folder by that name already exists"
 msgstr "Már létezik {new_name} nevű mappa."
 
@@ -12150,6 +12256,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Áthelyezés ide…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

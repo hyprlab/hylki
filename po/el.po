@@ -281,6 +281,10 @@ msgstr "Διάταξη"
 msgid "Open Message File…"
 msgstr "Άνοιγμα αρχείου μηνύματος…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Εισαγωγή αρχείου…"
+
 msgid "Print Preview…"
 msgstr "Προεπισκόπηση εκτύπωσης…"
 
@@ -409,6 +413,9 @@ msgstr "Αποθήκευση ως αρχείο…"
 
 msgid "More"
 msgstr "Περισσότερα"
+
+msgid "Import…"
+msgstr "Εισαγωγή…"
 
 msgid "Copy To…"
 msgstr "Αντιγραφή σε…"
@@ -1261,6 +1268,62 @@ msgstr "Ταξινόμηση"
 msgid "New Message from Template…"
 msgstr "Νέο μήνυμα από πρότυπο…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Προωθημένο μήνυμα"
+msgstr[1] "Προωθημένο μήνυμα"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Εισερχόμενα"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Οι ρυθμίσεις εισήχθησαν"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Συνέχεια επεξεργασίας"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Εισαγωγή"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Μετακίνηση ενός μηνύματος στο {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Εισαγωγή {done} από {total} μηνύματα…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Δεν ήταν δυνατή η μετακίνηση ενός μηνύματος στο {account}: {error}"
+msgstr[1] "Δεν ήταν δυνατή η μετακίνηση {n} μηνυμάτων στο {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Αποστολή {n} μηνύματος…"
@@ -1998,10 +2061,6 @@ msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντο
 
 msgid "Could not add the task: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη της εργασίας: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3972,9 +4031,6 @@ msgstr "Όλοι εκτός από τον Κάδο και τα Ανεπιθύμ�
 
 msgid "Remove smart folder"
 msgstr "Αφαίρεση έξυπνου φακέλου"
-
-msgid "Inbox"
-msgstr "Εισερχόμενα"
 
 msgid "Sent"
 msgstr "Απεσταλμένα"
@@ -7023,8 +7079,8 @@ msgstr[0] "Νέο μήνυμα"
 msgstr[1] "Νέο μήνυμα"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Αντιγραφή σε…"
+msgid "Import All…"
+msgstr "Εισαγωγή όλων"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7255,6 +7311,64 @@ msgstr ""
 "πρόγραμμα περιήγησής σας\n"
 "• Η ενημέρωση του «xdg-desktop-portal» και η εκ νέου σύνδεση ενδέχεται να "
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Φάκελοι"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr ""
+"Οι φάκελοι αυτού του λογαριασμού δεν μπορούν να περιέχουν άλλους φακέλους."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Αποστολή μηνύματος…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Προσθήκη φίλτρου"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Προσθήκη φακέλου"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Δεν υπάρχουν μηνύματα"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Στον φάκελο {folder}"
+msgstr[1] "Στον φάκελο {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Εισαγωγή αρχείων Mbox"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Προσθήκη φίλτρου…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Προσθήκη φακέλου"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Οι λογαριασμοί Microsoft 365 ελέγχονται στο παραπάνω διάστημα."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -8165,9 +8279,6 @@ msgstr ""
 
 msgid "Your keys"
 msgstr "Τα κλειδιά σας"
-
-msgid "Import…"
-msgstr "Εισαγωγή…"
 
 msgid "Generate…"
 msgstr "Δημιουργία…"
@@ -10581,9 +10692,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "Δεν ήταν δυνατή η εισαγωγή του {path}: {e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "Εισαγωγή {done} από {total} μηνύματα…"
-
 msgid "A folder by that name already exists"
 msgstr "Υπάρχει ήδη φάκελος με αυτό το όνομα"
 
@@ -11967,6 +12075,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Αντιγραφή σε…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

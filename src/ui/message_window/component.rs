@@ -95,11 +95,11 @@ impl Component for MessageWindow {
         swap.set_pane(drawer.widget());
         let lightbox = Lightbox::builder().launch(()).detach();
 
-        let copy_label = init.from_file.then(|| {
+        let import_label = init.from_file.then(|| {
             if init.thread.len() > 1 {
-                crate::i18n::i18n("Copy All To…")
+                crate::i18n::i18n("Import All…")
             } else {
-                crate::i18n::i18n("Copy To…")
+                crate::i18n::i18n("Import…")
             }
         });
         let thread = if init.thread.is_empty() {
@@ -125,7 +125,7 @@ impl Component for MessageWindow {
             toolbar: init.toolbar,
             in_junk: init.in_junk,
             restorable: init.restorable,
-            copy_label,
+            import_label,
             snooze: init.snooze,
             collapsed: false,
             fold_right: init.toolbar_fold_right,
@@ -149,8 +149,9 @@ impl Component for MessageWindow {
         let widgets = view_output!();
         model.bar = build_toolbar(&widgets.header, &model.place, &sender);
         let move_to = model.button(crate::config::ToolbarItem::MoveTo);
-        if let (Some(label), Some(b)) = (&model.copy_label, move_to) {
-            b.set_tooltip_text(Some(label));
+        if let (Some(label), Some(b)) = (&model.import_label, move_to) {
+            b.set_label(label);
+            b.set_tooltip_text(None);
         }
         model.content = widgets.content.clone();
         {

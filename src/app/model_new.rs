@@ -298,6 +298,8 @@ impl AppModel {
             next_transfer: 0,
             next_local_id: u32::MAX - 1,
             file_raws: HashMap::new(),
+            mail_import: None,
+            imported_ids: Default::default(),
             file_lists: HashMap::new(),
             pending_saves: HashMap::new(),
             save_tokens: HashMap::new(),

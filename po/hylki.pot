@@ -239,6 +239,9 @@ msgstr ""
 msgid "Open Message File…"
 msgstr ""
 
+msgid "Import Mail…"
+msgstr ""
+
 msgid "Print Preview…"
 msgstr ""
 
@@ -357,6 +360,9 @@ msgid "Save as File…"
 msgstr ""
 
 msgid "More"
+msgstr ""
+
+msgid "Import…"
 msgstr ""
 
 msgid "Copy To…"
@@ -1120,6 +1126,55 @@ msgstr ""
 msgid "New Message from Template…"
 msgstr ""
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr ""
+
+msgid "Mail Is Being Imported"
+msgstr ""
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+msgid "Keep Importing"
+msgstr ""
+
+msgid "Stop Import"
+msgstr ""
+
+msgid "Importing {n} messages to {account}…"
+msgstr ""
+
+msgid "Importing {done} of {total} messages…"
+msgstr ""
+
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] ""
@@ -1757,9 +1812,6 @@ msgid "Could not add the event: {e}"
 msgstr ""
 
 msgid "Could not add the task: {e}"
-msgstr ""
-
-msgid "the connection to the server was restarted"
 msgstr ""
 
 msgid "One message could not be copied to {account}: {error}"
@@ -3502,9 +3554,6 @@ msgid "All but Trash and Junk"
 msgstr ""
 
 msgid "Remove smart folder"
-msgstr ""
-
-msgid "Inbox"
 msgstr ""
 
 msgid "Sent"
@@ -6137,7 +6186,7 @@ msgid_plural "{n} messages"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Copy All To…"
+msgid "Import All…"
 msgstr ""
 
 msgid "Search senders and subjects"
@@ -6346,6 +6395,50 @@ msgid ""
 "• Right-click the link, copy it, and open it in your browser\n"
 "• Updating “xdg-desktop-portal” and logging back in may fix opening links "
 "directly"
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "Counting messages…"
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import Mail"
+msgstr ""
+
+msgid "Add Files…"
+msgstr ""
+
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
+msgid "Add Folders…"
+msgstr ""
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
@@ -7174,9 +7267,6 @@ msgid "keys.openpgp.org learns who you write to."
 msgstr ""
 
 msgid "Your keys"
-msgstr ""
-
-msgid "Import…"
 msgstr ""
 
 msgid "Generate…"
@@ -9338,9 +9428,6 @@ msgid "Mail is not sent from On This Computer: choose another From address"
 msgstr ""
 
 msgid "Could not import {path}: {e}"
-msgstr ""
-
-msgid "Importing {done} of {total} messages…"
 msgstr ""
 
 msgid "A folder by that name already exists"

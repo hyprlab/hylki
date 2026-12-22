@@ -360,8 +360,13 @@ impl AppModel {
             | AppMsg::MessageFileRead { .. }
             | AppMsg::OpenFileListMessage { .. }
             | AppMsg::FileListClosed(..)
-            | AppMsg::FileListCopyAll { .. }
-            | AppMsg::CopyFilesTo { .. }) => self.on_message_files(msg, sender),
+            | AppMsg::FileListImportAll { .. }) => self.on_message_files(msg, sender),
+            msg @ (AppMsg::ImportMail
+            | AppMsg::MailImportChosen(..)
+            | AppMsg::ImportFilesTo { .. }
+            | AppMsg::ImportRead { .. }
+            | AppMsg::StopMailImport
+            | AppMsg::MailImported { .. }) => self.on_mail_import(msg, sender),
             msg @ (AppMsg::SaveAsFileCurrent
             | AppMsg::SaveSlow(..)
             | AppMsg::StopSave(..)
@@ -413,7 +418,7 @@ impl AppModel {
             | AppMsg::ApplyWelcomePrefs(..)
             | AppMsg::ImportGoaAccount(..)
             | AppMsg::AccountRemoved { .. }
-            | AppMsg::ImportLocalMail { .. }
+            | AppMsg::ImportLocalMail(..)
             | AppMsg::GoaChanged(..)
             | AppMsg::SetAccount(..)) => self.on_accounts(msg, sender),
             msg @ (AppMsg::OpenConsole | AppMsg::ExportLogTo(..)) => self.on_diagnostics(msg),

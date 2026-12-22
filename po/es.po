@@ -277,6 +277,10 @@ msgstr "Diseño"
 msgid "Open Message File…"
 msgstr "Abrir archivo de mensaje…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importar archivo…"
+
 msgid "Print Preview…"
 msgstr "Vista previa de impresión…"
 
@@ -397,6 +401,9 @@ msgstr "Guardar como archivo…"
 
 msgid "More"
 msgstr "Más"
+
+msgid "Import…"
+msgstr "Importar…"
 
 msgid "Copy To…"
 msgstr "Copiar a…"
@@ -1212,6 +1219,61 @@ msgstr "Ordenar"
 msgid "New Message from Template…"
 msgstr "Mensaje nuevo a partir de una plantilla…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Se preparó un mensaje"
+msgstr[1] "Se preparó un mensaje"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Bandeja de entrada"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Ajustes importados"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Seguir editando"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importar"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Moviendo un mensaje a {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importando {done} de {total} mensajes…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "No se pudo mover un mensaje a {account}: {error}"
+msgstr[1] "No se pudieron mover {n} mensajes a {account}: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "se reinició la conexión con el servidor"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Enviando {n} mensaje…"
@@ -1907,9 +1969,6 @@ msgstr "No se pudo añadir el evento: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "No se pudo añadir la tarea: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "se reinició la conexión con el servidor"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3854,9 +3913,6 @@ msgstr "Todas excepto Papelera y Correo no deseado"
 
 msgid "Remove smart folder"
 msgstr "Eliminar carpeta inteligente"
-
-msgid "Inbox"
-msgstr "Bandeja de entrada"
 
 msgid "Sent"
 msgstr "Enviados"
@@ -6751,8 +6807,9 @@ msgid_plural "{n} messages"
 msgstr[0] "Un mensaje"
 msgstr[1] "{n} mensajes"
 
-msgid "Copy All To…"
-msgstr "Copiar todo a…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importar todas"
 
 msgid "Search senders and subjects"
 msgstr "Buscar remitentes y asuntos"
@@ -6985,6 +7042,64 @@ msgstr ""
 "• Haga clic derecho en el enlace, cópielo y ábralo en el navegador\n"
 "• Actualizar «xdg-desktop-portal» y volver a iniciar sesión puede solucionar "
 "la apertura directa de enlaces"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Carpetas"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Las carpetas de esta cuenta no pueden contener otras carpetas."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Enviando mensaje…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "No se pudo abrir el archivo"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Añadir filtro"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Añadir carpeta"
+
+#, fuzzy
+msgid "No messages"
+msgstr "No hay mensajes"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "En {folder}"
+msgstr[1] "En {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importar desde Mail"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Añadir filtro…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Abrir un archivo de mensaje o mbox"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Añadir carpeta"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+"Las cuentas de Microsoft 365 se comprueban con el intervalo indicado arriba."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7868,9 +7983,6 @@ msgstr "keys.openpgp.org se entera de a quién escribe."
 
 msgid "Your keys"
 msgstr "Sus claves"
-
-msgid "Import…"
-msgstr "Importar…"
 
 msgid "Generate…"
 msgstr "Generar…"
@@ -10212,9 +10324,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "No se pudo importar {path}: {e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "Importando {done} de {total} mensajes…"
-
 msgid "A folder by that name already exists"
 msgstr "Ya existe una carpeta con ese nombre"
 
@@ -11522,6 +11631,9 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "Copiar todo a…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Acciones al pasar el cursor"

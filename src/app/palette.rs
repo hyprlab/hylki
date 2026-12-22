@@ -327,6 +327,7 @@ impl AppModel {
         add(i18n("Open Message File…"), &action, "Ctrl+O", || {
             AppMsg::PickMessageFile
         });
+        add(i18n("Import Mail…"), &action, "", || AppMsg::ImportMail);
         add(i18n("Undo"), &action, "Ctrl+Z", || AppMsg::Undo);
         add(i18n("Redo"), &action, "Ctrl+Shift+Z", || AppMsg::Redo);
         add(i18n("Check for New Mail"), &action, "F5", || {

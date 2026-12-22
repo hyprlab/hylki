@@ -536,7 +536,8 @@ there the next time the account connects.
 #### Importing from another program
 
 **Settings → Accounts → On This Computer → Import** takes mail from
-another program's folders:
+another program's folders. **Main Menu → Import Mail…** does the same for any
+account (see [Importing mail files](#importing-mail-files)).
 
 - **Maildir folders**: a Maildir tree, such as Evolution's own On This
   Computer folders in `~/.local/share/evolution/mail/local/` (where the
@@ -3013,16 +3014,17 @@ double-click it in GNOME Files (Hylki is offered for email files), pass it to
 (**Ctrl+O**, also in the command palette). It is drawn as mail from a server
 is, with its attachments in the drawer, and **Reply**, **Reply All** and
 **Forward** write from the account in view. It belongs to no folder, so
-there is nothing to star, move or delete. **Copy To…**, in the window's
-toolbar and in its right-click menu, stores it in a folder of any account
-that takes mail, On This Computer included, marked read; the window stays
-open.
+there is nothing to star, move or delete. **Import…**, in the window's
+toolbar and in its right-click menu, stores it in a folder of your choice, in
+any account that takes mail, On This Computer included, marked read; the
+window stays open. To import files without opening them, see
+[Importing mail files](#importing-mail-files).
 
 An mbox file, such as a conversation saved by Hylki or a Thunderbird folder,
 opens the same way. Up to 50 messages show as one conversation, oldest
 first. A bigger file opens as a list of its messages, newest first, with a
 search over senders and subjects, and a message opens in a window of its
-own when it is clicked. **Copy All To…**, in the toolbar of either window,
+own when it is clicked. **Import All…**, in the toolbar of either window,
 stores every message of the file in a folder, read and starred as the file
 marks them. Messages the file marks as deleted are left out.
 
@@ -3030,15 +3032,42 @@ marks them. Messages the file marks as deleted are left out.
 or on its card, saves the message whole, as the server keeps it, under its subject with
 `.eml` on the end. On a conversation's row it saves every message of the
 conversation, oldest first, as one `.mbox` file, which On This Computer
-imports again (see [Importing from another program](#importing-from-another-program)). The command palette's **Save as
-File…** saves the message or conversation open in the reader. In a message
-window, the same menu also has **Copy To…**.
+imports again (see [Importing mail files](#importing-mail-files)). The command
+palette's **Save as File…** saves the message or conversation open in the
+reader. In a message window, the same menu also has **Copy To…**, or
+**Import…** when the window shows a file.
 
 A `.msg` keeps the headers the mail server sent when Outlook has them, and
 otherwise its sender, recipients, subject and date are read from the file.
 Its HTML or plain text, its attachments and the pictures in its text all
 come through. A message whose text Outlook kept only as RTF shows no text,
 and a message attached to it is left out.
+
+### Importing mail files
+
+**Main Menu → Import Mail…**, also in the command palette, takes mail saved as
+files into an account. **Add Files…** picks `.eml`, `.msg` and mbox files, and
+**Add Folders…** a Maildir tree or a folder of message files. Each one is
+listed with the number of messages found in it.
+
+- **Account** offers every account that takes mail: IMAP and JMAP accounts and
+  On This Computer. A Microsoft 365 account can only file a message as a
+  draft, and a POP3 account has no folders on its server, so neither is
+  offered.
+- **Folder** is the folder the mail lands in. When everything chosen comes
+  from folders, such as a Maildir tree or mbox files, **Keep Folders** puts
+  each message in the folder of the same name instead, and creates the ones
+  the account does not have.
+
+Messages keep their dates and are read, starred and replied to as they were.
+Tags are kept on On This Computer only. A message its folder already holds,
+by its Message-ID, is left out, so an import run twice adds nothing. Mail
+imported into an Inbox goes through your filters as any other mail there
+does, but shows no notification.
+
+The status bar counts the import as it goes. While mail is still on its way
+to an IMAP or JMAP account, choosing **Import Mail…** again offers to stop
+it. What has been stored by then stays.
 
 ### Attached messages
 

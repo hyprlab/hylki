@@ -277,6 +277,10 @@ msgstr "Layout"
 msgid "Open Message File…"
 msgstr "Åbn meddelelsesfil…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importér fil…"
+
 msgid "Print Preview…"
 msgstr "Vis udskrift…"
 
@@ -397,6 +401,9 @@ msgstr "Gem som fil…"
 
 msgid "More"
 msgstr "Mere"
+
+msgid "Import…"
+msgstr "Importér…"
 
 msgid "Copy To…"
 msgstr "Kopiér til…"
@@ -1193,6 +1200,63 @@ msgstr "Sortér"
 msgid "New Message from Template…"
 msgstr "Ny meddelelse fra skabelon…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Klargjorde en meddelelse"
+msgstr[1] "Klargjorde en meddelelse"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Indbakke"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Indstillinger importeret"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Fortsæt redigering"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importér"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Flytter én meddelelse til {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importerer {done} af {total} meddelelser…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Én meddelelse kunne ikke flyttes til {account}: {error}"
+msgstr[1] "{n} meddelelser kunne ikke flyttes til {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"Forbindelsen til {account} stoppede efter en intern fejl og blev genstartet."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Sender {n} meddelelse…"
@@ -1891,11 +1955,6 @@ msgstr "Kunne ikke tilføje begivenheden: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kunne ikke tilføje opgaven: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr ""
-"Forbindelsen til {account} stoppede efter en intern fejl og blev genstartet."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3802,9 +3861,6 @@ msgstr "Alle undtagen papirkurv og spam"
 
 msgid "Remove smart folder"
 msgstr "Fjern smartmappe"
-
-msgid "Inbox"
-msgstr "Indbakke"
 
 msgid "Sent"
 msgstr "Sendt"
@@ -6663,8 +6719,9 @@ msgid_plural "{n} messages"
 msgstr[0] "Én meddelelse"
 msgstr[1] "{n} meddelelser"
 
-msgid "Copy All To…"
-msgstr "Kopiér alle til…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importér alle"
 
 msgid "Search senders and subjects"
 msgstr "Søg efter afsendere og emner"
@@ -6894,6 +6951,63 @@ msgstr ""
 "• Højreklik på linket, kopiér det, og åbn det i browseren\n"
 "• Opdatering af “xdg-desktop-portal” efterfulgt af nyt login kan løse "
 "problemet med at åbne links direkte"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mapper"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Mapper på denne konto kan ikke indeholde andre mapper."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Sender meddelelse…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Filen kunne ikke åbnes"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Tilføj filter"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Tilføj mappe"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Ingen meddelelser"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "I {folder}"
+msgstr[1] "I {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importér fra mail"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Tilføj filter…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Åbn en meddelelses- eller mbox-fil"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Tilføj mappe"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365-konti søger efter ny mail med intervallet ovenfor."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Til-feltet skal indeholde feltet med adressen, f.eks. {{Email}}."
@@ -7767,9 +7881,6 @@ msgstr "keys.openpgp.org får oplysninger om, hvem du skriver til."
 
 msgid "Your keys"
 msgstr "Dine nøgler"
-
-msgid "Import…"
-msgstr "Importér…"
 
 msgid "Generate…"
 msgstr "Generér…"
@@ -10101,9 +10212,6 @@ msgstr "Mail sendes ikke fra På denne computer. Vælg en anden afsenderadresse"
 msgid "Could not import {path}: {e}"
 msgstr "Kunne ikke importere {path}: {e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "Importerer {done} af {total} meddelelser…"
-
 msgid "A folder by that name already exists"
 msgstr "Der findes allerede en mappe med det navn"
 
@@ -11373,6 +11481,9 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "Kopiér alle til…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Handlinger ved markør"

@@ -281,6 +281,10 @@ msgstr ""
 msgid "Open Message File…"
 msgstr "Drukuj wiadomość…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importuj plik…"
+
 msgid "Print Preview…"
 msgstr "Podgląd wydruku…"
 
@@ -416,6 +420,9 @@ msgstr "Zapisz jako PDF…"
 
 msgid "More"
 msgstr "Więcej"
+
+msgid "Import…"
+msgstr "Importuj…"
 
 #, fuzzy
 msgid "Copy To…"
@@ -1312,6 +1319,67 @@ msgstr "Sortuj"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Przekaż dalej tę wiadomość"
+msgstr[1] "Przekaż dalej tę wiadomość"
+msgstr[2] "Przekaż dalej tę wiadomość"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Skrzynka odbiorcza"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Zaimportowano ustawienia"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Wróć do pisania"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importuj…"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Przenoszenie jednej wiadomości na konto {account}…"
+
+#, fuzzy
+msgid "Importing {done} of {total} messages…"
+msgstr "Katalog {done} z {total}"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] ""
+"Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+msgstr[1] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+msgstr[2] "Nie udało się przenieść {n} wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nie udało się połączyć z serwerem"
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -2103,10 +2171,6 @@ msgstr "Nie udało się zaktualizować wiadomości: {e}"
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Nie udało się połączyć z serwerem"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -4137,9 +4201,6 @@ msgstr ""
 #, fuzzy
 msgid "Remove smart folder"
 msgstr "Usuń filtr"
-
-msgid "Inbox"
-msgstr "Skrzynka odbiorcza"
 
 msgid "Sent"
 msgstr "Wysłane"
@@ -7239,8 +7300,8 @@ msgstr[1] "Nowa wiadomość"
 msgstr[2] "Nowa wiadomość"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Przenieś do…"
+msgid "Import All…"
+msgstr "Importuj wszystkie"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7487,6 +7548,63 @@ msgstr ""
 "przeglądarce\n"
 "• Zaktualizowanie pakietu „xdg-desktop-portal” i ponowne zalogowanie się "
 "może rozwiązać problem z bezpośrednim otwieraniem odnośników"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Katalogi"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Proponuj to konto w oknie tworzenia wiadomości"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Indeksowanie wiadomości ({n})…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Nie udało się otworzyć pliku"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Dodaj filtr"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Dodaj katalog"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Brak wiadomości"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Wyświetl poszczególne katalogi"
+msgstr[1] "Wyświetl poszczególne katalogi"
+msgstr[2] "Wyświetl poszczególne katalogi"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importuj plik…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Dodaj filtr…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Nowa wiadomość"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Dodaj katalog"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -8451,9 +8569,6 @@ msgstr ""
 
 msgid "Your keys"
 msgstr "Własne klucze"
-
-msgid "Import…"
-msgstr "Importuj…"
 
 msgid "Generate…"
 msgstr "Wygeneruj…"
@@ -10881,10 +10996,6 @@ msgid "Could not import {path}: {e}"
 msgstr "Nie udało się zaimportować: {e}"
 
 #, fuzzy
-msgid "Importing {done} of {total} messages…"
-msgstr "Katalog {done} z {total}"
-
-#, fuzzy
 msgid "A folder by that name already exists"
 msgstr "Katalog o nazwie {new_name} już istnieje."
 
@@ -12289,6 +12400,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Przenieś do…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

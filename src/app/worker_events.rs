@@ -17,6 +17,7 @@ pub(super) fn outlives_worker(msg: &AppMsg) -> bool {
             | AppMsg::CopyProgress { .. }
             | AppMsg::RawExported { .. }
             | AppMsg::RawImported { .. }
+            | AppMsg::MailImported { .. }
             | AppMsg::Notice(_)
     )
 }
@@ -212,6 +213,18 @@ pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
         },
         WorkerEvent::RawExported { token, raw } => AppMsg::RawExported { token, raw },
         WorkerEvent::RawImported { token, result } => AppMsg::RawImported { token, result },
+        WorkerEvent::MailImported {
+            stored,
+            held,
+            failed,
+            error,
+        } => AppMsg::MailImported {
+            account_id,
+            stored,
+            held,
+            failed,
+            error,
+        },
         WorkerEvent::AttachmentDeleted {
             message_id,
             path,

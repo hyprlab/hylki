@@ -368,19 +368,18 @@ impl AppModel {
             card_attachments: self.card_attachments,
             attached_messages: self.attached_messages,
             // A message from a file is in no folder: there is nothing to
-            // star or delete on a server, and Move To copies it into one.
+            // star or delete on a server, and Move To imports it into one.
             toolbar: if init_from_file {
                 config::ReaderToolbar {
                     left: vec![
                         config::ToolbarItem::Reply,
                         config::ToolbarItem::ReplyAll,
                         config::ToolbarItem::Forward,
-                    ],
-                    right: vec![
+                        // Here and not on the right, which can be folded
+                        // away behind the ⋯ button.
                         config::ToolbarItem::MoveTo,
-                        config::ToolbarItem::Find,
-                        config::ToolbarItem::Print,
                     ],
+                    right: vec![config::ToolbarItem::Find, config::ToolbarItem::Print],
                 }
             } else {
                 self.reader_toolbar.clone()
@@ -458,14 +457,14 @@ impl AppModel {
                 };
                 let window = place.window().clone();
                 // A message from a file has nowhere to move from: the
-                // button copies every message of the window (#398).
+                // button imports every message of the window (#398).
                 if message.folder_id == FILE_FOLDER {
                     let keys = self
                         .popouts
                         .get(&key)
                         .map(|p| p.members.iter().map(|(_, k)| *k).collect())
                         .unwrap_or_default();
-                    self.pick_file_copy(&window, x, y, keys, &sender);
+                    self.pick_file_import(&window, x, y, keys, &sender);
                     return;
                 }
                 let accounts =
@@ -497,8 +496,11 @@ impl AppModel {
                 let Some(window) = self.popouts.get(&key).map(|p| p.place.window().clone()) else {
                     return;
                 };
-                // A message from a file is in no folder: every folder of
-                // every account that takes mail is somewhere to put it.
+                if message.folder_id == FILE_FOLDER {
+                    let keys = vec![(message.account_id, message.id)];
+                    self.pick_file_import(&window, x, y, keys, &sender);
+                    return;
+                }
                 let exclude = self.resolve_folder_path(&message);
                 let accounts = self.copy_picker_accounts(message.account_id, exclude);
                 if accounts.is_empty() {

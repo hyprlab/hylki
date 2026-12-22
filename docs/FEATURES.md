@@ -46,6 +46,10 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Moving mail between accounts:** Move To lists every account's folders,
   and mail dragged onto another account's folder goes there too. Copy To
   stores a copy anywhere and leaves the original.
+- **Import Mail:** `.eml`, `.msg` and mbox files, Maildir trees and folders of
+  message files go into any IMAP or JMAP account or On This Computer, in one
+  folder or in the folders they came in, with their dates and read and
+  starred marks.
 - **Full folder management:** create, rename, move, reorder and delete
   folders, assign the special roles (Drafts, Sent, Junk, Trash, Archive),
   and hide the ones you never open. An Exchange server's calendar, contacts

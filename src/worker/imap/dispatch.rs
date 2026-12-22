@@ -203,6 +203,18 @@ impl<E: Emit> ImapWorker<E> {
         // is indistinguishable from one that is still streaming — and
         // in a unified view one such account pins the spinner for
         // every account's mail.
+        // An import has to hear that a message was not stored, or it would
+        // wait on it for ever.
+        if let MailRequest::ImportRaw { token, .. } = &req {
+            emit(WorkerEvent::RawImported {
+                token: *token,
+                result: Err(if crate::desktop::power::reaches(&account.imap_host) {
+                    i18n("could not reach the server")
+                } else {
+                    offline_text()
+                }),
+            });
+        }
         // Snoozed mail waits for the next try (#527).
         if let MailRequest::Unsnooze { message_ids, .. } = &req {
             emit(WorkerEvent::Unsnoozed {
@@ -394,7 +406,11 @@ impl<E: Emit> ImapWorker<E> {
                 raw,
                 seen,
                 flagged,
-            } => self.on_import_raw(token, path, raw, seen, flagged).await,
+                from_file,
+            } => {
+                self.on_import_raw(token, path, raw, seen, flagged, from_file)
+                    .await
+            }
             MailRequest::DeleteAttachment {
                 message_id,
                 path,

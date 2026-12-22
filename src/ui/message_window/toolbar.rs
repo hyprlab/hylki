@@ -397,13 +397,13 @@ impl MessageWindow {
                         );
                     }
                 }
-                ToolbarItem::MoveTo if self.copy_label.is_some() => {
+                ToolbarItem::MoveTo if self.import_label.is_some() => {
                     let s = sender.input_sender().clone();
                     section.push(
-                        MenuEntry::new(self.copy_label.clone().unwrap_or_default(), move || {
+                        MenuEntry::new(self.import_label.clone().unwrap_or_default(), move || {
                             let _ = s.send(MessageWindowInput::MoveTo);
                         })
-                        .icon("edit-copy-symbolic"),
+                        .icon("document-open-symbolic"),
                     );
                 }
                 ToolbarItem::MoveTo => {

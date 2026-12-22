@@ -252,6 +252,10 @@ msgstr "Indeling"
 msgid "Open Message File…"
 msgstr "Berichtenbestand openen…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Bestand importeren…"
+
 msgid "Print Preview…"
 msgstr "Afdrukvoorbeeld…"
 
@@ -376,6 +380,9 @@ msgstr "Opslaan als bestand…"
 
 msgid "More"
 msgstr "Meer"
+
+msgid "Import…"
+msgstr "Importeren…"
 
 msgid "Copy To…"
 msgstr "Kopiëren naar…"
@@ -1207,6 +1214,64 @@ msgstr "Sorteren"
 msgid "New Message from Template…"
 msgstr "Nieuw bericht van sjabloon…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Een bericht voorbereid"
+msgstr[1] "Een bericht voorbereid"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Postvak IN"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Instellingen geïmporteerd"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Blijf bewerken"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importeren"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Eén bericht verplaatsen naar {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "{done} van {total} berichten importeren…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Eén bericht kon niet worden verplaatst naar {account}: {error}"
+msgstr[1] "{n} berichten kunnen niet worden verplaatst naar {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"De verbinding met {account} stopte na een interne fout en werd opnieuw "
+"opgestart."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} bericht aan het versturen…"
@@ -1938,12 +2003,6 @@ msgstr "Kon de gebeurtenis niet toevoegen: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr ""
-"De verbinding met {account} stopte na een interne fout en werd opnieuw "
-"opgestart."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3906,9 +3965,6 @@ msgstr "Alles behalve Prullenbak en Spam"
 
 msgid "Remove smart folder"
 msgstr "Slimme map verwijderen"
-
-msgid "Inbox"
-msgstr "Postvak IN"
 
 msgid "Sent"
 msgstr "Verzonden"
@@ -6922,8 +6978,8 @@ msgstr[0] "Een nieuw bericht"
 msgstr[1] "Een nieuw bericht"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Kopiëren naar…"
+msgid "Import All…"
+msgstr "Alles importeren"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7156,6 +7212,63 @@ msgstr ""
 "browser \n"
 " • Het updaten van \"xdg-desktop-portal\" en opnieuw inloggen kan het openen "
 "van links direct verhelpen"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mappen"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Mappen in dit account kunnen geen andere mappen bevatten."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Bericht versturen…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Filter toevoegen"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Map toevoegen"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Geen berichten"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "In {folder}"
+msgstr[1] "In {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importeren uit e-mail"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Filter toevoegen…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Berichtenbestand openen"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Map toevoegen"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365-accounts controleren met het bovenstaande interval."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Hiervoor heb je het veld nodig dat het adres bevat, zoals {{Email}}."
@@ -8054,9 +8167,6 @@ msgstr "keys.openpgp.org leert naar wie je schrijft."
 
 msgid "Your keys"
 msgstr "Jouw sleutels"
-
-msgid "Import…"
-msgstr "Importeren…"
 
 msgid "Generate…"
 msgstr "Genereer…"
@@ -10451,9 +10561,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "Kan {path}: {e} niet importeren"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "{done} van {total} berichten importeren…"
-
 msgid "A folder by that name already exists"
 msgstr "Er bestaat al een map met die naam"
 
@@ -11802,6 +11909,10 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Kopiëren naar…"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

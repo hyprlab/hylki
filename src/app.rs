@@ -24,6 +24,7 @@ relm4::new_stateless_action!(ShortcutsAction, WindowActionGroup, "shortcuts");
 relm4::new_stateless_action!(PrintAction, WindowActionGroup, "print");
 relm4::new_stateless_action!(PrintPreviewAction, WindowActionGroup, "print-preview");
 relm4::new_stateless_action!(OpenFileAction, WindowActionGroup, "open-message-file");
+relm4::new_stateless_action!(ImportMailAction, WindowActionGroup, "import-mail");
 /// Store a setting the user changed and save the settings, if it really
 /// changed; says whether it did, so the caller can apply it.
 macro_rules! pref {
@@ -84,6 +85,7 @@ mod list_folds;
 mod list_header;
 mod list_names;
 mod list_sort;
+mod mail_import;
 mod mail_split;
 mod merge_send;
 mod message_files;

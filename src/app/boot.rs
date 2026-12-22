@@ -255,12 +255,14 @@ pub(super) fn build_main_menu(
         settings.append_submenu(Some(i18n("Layout").as_str()), &layout_menu(&sidebar_section));
         menu.append_section(None, &settings);
 
-        // Files: a message file opened (#398), the message printed.
+        // Files: a message file opened (#398), mail imported, the message
+        // printed.
         let printing = gtk::gio::Menu::new();
         printing.append(
             Some(i18n("Open Message File…").as_str()),
             Some("win.open-message-file"),
         );
+        printing.append(Some(i18n("Import Mail…").as_str()), Some("win.import-mail"));
         printing.append(
             Some(i18n("Print Preview…").as_str()),
             Some("win.print-preview"),

@@ -28,7 +28,10 @@ impl AppModel {
                 account_id,
                 asked,
                 made,
-            } => self.folder_made_at(account_id, &asked, &made),
+            } => {
+                self.folder_made_at(account_id, &asked, &made);
+                self.import_folder_made_at(account_id, &asked, &made);
+            }
 
             AppMsg::SetHierarchy {
                 account_id,

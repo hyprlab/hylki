@@ -15,7 +15,6 @@ use super::demo::demo_mode;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::undo::{UndoEntry, UndoStep};
-use super::uri_queue::FILE_FOLDER;
 
 /// One message being moved to another account (#265): copied out of its
 /// folder, into the destination, and only then taken out of the source.
@@ -88,7 +87,7 @@ impl AppModel {
     /// IMAP and JMAP accounts take a message whole, and so does On This
     /// Computer (#552), which is what it is for. A Microsoft account files
     /// one posted to a folder as a draft, and POP3 has only an inbox.
-    fn can_receive(&self, account_id: u32) -> bool {
+    pub(super) fn can_receive(&self, account_id: u32) -> bool {
         if demo_mode() {
             return true;
         }
@@ -234,10 +233,6 @@ impl AppModel {
         dest: String,
     ) {
         for m in messages {
-            if self.file_message(&m).is_some() {
-                self.import_file_message((m.account_id, m.id), dest_account, &dest);
-                continue;
-            }
             let Some(src) = self.resolve_folder_path(&m) else {
                 continue;
             };
@@ -272,57 +267,8 @@ impl AppModel {
         self.transfer_step();
     }
 
-    /// Copy messages open from a file into `dest` on `dest_account` (#398):
-    /// Copy To on one, or every message of a file at once.
-    pub(super) fn copy_file_messages(
-        &mut self,
-        keys: Vec<(u32, u32)>,
-        dest_account: u32,
-        dest: String,
-    ) {
-        for key in keys {
-            self.import_file_message(key, dest_account, &dest);
-        }
-        self.transfer_tally.dest_accounts.insert(dest_account);
-        self.transfer_tally
-            .dest_folders
-            .insert((dest_account, dest));
-        self.transfer_step();
-    }
-
-    /// Copy To for a message open from a file (#398): the bytes are here
-    /// already, so they go straight to the receiving account, read and
-    /// starred as the file had them.
-    fn import_file_message(&mut self, key: (u32, u32), dest_account: u32, dest: &str) {
-        let Some(file) = self.file_raws.get(&key) else {
-            return;
-        };
-        let (seen, flagged) = (file.seen, file.flagged);
-        let token = self.next_transfer;
-        self.next_transfer += 1;
-        self.transfers.insert(
-            token,
-            Transfer {
-                src_account: key.0,
-                src_folder: FILE_FOLDER,
-                src_path: String::new(),
-                uid: key.1,
-                dest_account,
-                dest_path: dest.to_string(),
-                seen,
-                flagged,
-                row: None,
-                copy: true,
-            },
-        );
-        self.transfer_tally.total += 1;
-        self.transfer_tally.copying = true;
-        self.transfer_tally.queue.push_back(token);
-    }
-
     /// Hand the workers the next transfers, up to [`TRANSFERS_IN_FLIGHT`]:
-    /// a message of a file straight to the receiving account, any other
-    /// read out of its own first.
+    /// each message is read out of its account first.
     fn pump_transfers(&mut self) {
         self.hold_queued_moves();
         while self.transfer_tally.out.len() < TRANSFERS_IN_FLIGHT {
@@ -332,36 +278,17 @@ impl AppModel {
             let Some(t) = self.transfers.get(&token) else {
                 continue;
             };
-            let req = if t.src_folder == FILE_FOLDER {
-                let Some(file) = self.file_raws.get(&(t.src_account, t.uid)) else {
-                    // The file was closed meanwhile.
-                    self.transfers.remove(&token);
-                    self.transfer_tally.failed += 1;
-                    continue;
-                };
-                (
-                    t.dest_account,
-                    MailRequest::ImportRaw {
-                        token,
-                        path: t.dest_path.clone(),
-                        raw: file.raw.clone(),
-                        seen: t.seen,
-                        flagged: t.flagged,
-                    },
-                )
-            } else {
-                (
-                    t.src_account,
-                    MailRequest::ExportRaw {
-                        token,
-                        path: t.src_path.clone(),
-                        uid: t.uid,
-                        for_reader: false,
-                    },
-                )
-            };
+            let (account, req) = (
+                t.src_account,
+                MailRequest::ExportRaw {
+                    token,
+                    path: t.src_path.clone(),
+                    uid: t.uid,
+                    for_reader: false,
+                },
+            );
             self.transfer_tally.out.insert(token);
-            self.send_to(req.0, req.1);
+            self.send_to(account, req);
         }
     }
 
@@ -829,16 +756,22 @@ impl AppModel {
                             raw,
                             seen: t.seen,
                             flagged: t.flagged,
+                            from_file: None,
                         },
                     ),
                     Err(e) => self.transfer_failed(token, e),
                 }
             }
 
-            AppMsg::RawImported { token, result } => match result {
-                Ok(()) => self.transfer_landed(token),
-                Err(e) => self.transfer_failed(token, e),
-            },
+            AppMsg::RawImported { token, result } => {
+                if self.import_answered(token, &result, &sender) {
+                    return;
+                }
+                match result {
+                    Ok(_) => self.transfer_landed(token),
+                    Err(e) => self.transfer_failed(token, e),
+                }
+            }
             AppMsg::DraftDecrypted { token, smime, raw } => {
                 let Some((t, m, inline, extra)) = self.pending_sealed_draft.take() else {
                     return;

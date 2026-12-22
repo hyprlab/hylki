@@ -253,6 +253,10 @@ msgstr "Yerleşim"
 msgid "Open Message File…"
 msgstr "İleti Dosyasını Aç…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Dosya İçe Aktar…"
+
 msgid "Print Preview…"
 msgstr "Yazdırma Önizlemesi…"
 
@@ -377,6 +381,9 @@ msgstr "Dosya Olarak Kaydet…"
 
 msgid "More"
 msgstr "Daha Fazla"
+
+msgid "Import…"
+msgstr "İçe Aktar…"
 
 msgid "Copy To…"
 msgstr "Şuraya Kopyala…"
@@ -1206,6 +1213,64 @@ msgstr "Sırala"
 msgid "New Message from Template…"
 msgstr "Şablondan Yeni İleti…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Bir ileti hazırladı"
+msgstr[1] "Bir ileti hazırladı"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Ayarlar İçe Aktarıldı"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Düzenlemeye Devam Et"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "İçe Aktar"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "{account} hesabına bir ileti taşınıyor…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "{total} iletiden {done} tanesi içe aktarılıyor…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "{account} hesabına bir ileti taşınamadı: {error}"
+msgstr[1] "{account} hesabına {n} ileti taşınamadı: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"{account} hesabıyla bağlantı, dahili bir hata nedeniyle kesildi ve yeniden "
+"başlatıldı."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} ileti gönderiliyor…"
@@ -1933,12 +1998,6 @@ msgstr "Etkinlik eklenemedi: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Görev eklenemedi: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr ""
-"{account} hesabıyla bağlantı, dahili bir hata nedeniyle kesildi ve yeniden "
-"başlatıldı."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3899,9 +3958,6 @@ msgstr "Çöp Kutusu ve Gereksiz dışındaki tümü"
 
 msgid "Remove smart folder"
 msgstr "Akıllı klasörü kaldır"
-
-msgid "Inbox"
-msgstr "Gelen Kutusu"
 
 msgid "Sent"
 msgstr "Gönderilmiş"
@@ -6919,8 +6975,8 @@ msgstr[0] "Yeni bir ileti"
 msgstr[1] "Yeni bir ileti"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Şuraya Kopyala…"
+msgid "Import All…"
+msgstr "Tümünü İçe Aktar"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7152,6 +7208,63 @@ msgstr ""
 "• Bağlantıya sağ tıklayın, kopyalayın ve tarayıcınızda açın\n"
 "• “xdg-desktop-portal” paketini güncellemek ve yeniden oturum açmak, "
 "bağlantıların doğrudan açılması sorununu çözebilir"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Klasörler"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Bu hesaptaki klasörlerin içinde başka klasörler bulunamaz."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "İleti gönderiliyor…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Dosya açılamadı"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Süzgeç Ekle"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Klasör Ekle"
+
+#, fuzzy
+msgid "No messages"
+msgstr "İleti Yok"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{folder} içinde"
+msgstr[1] "{folder} içinde"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Posta Uygulamasından İçe Aktar"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Süzgeç Ekle…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "İleti Dosyasını Aç"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Klasör Ekle"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365 hesapları yukarıdaki aralıkta denetlenir."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Kime alanında, {{Email}} gibi adresi içeren bir alan belirtilmelidir."
@@ -8048,9 +8161,6 @@ msgstr "keys.openpgp.org, kime e-posta yazdığınızı öğrenir."
 
 msgid "Your keys"
 msgstr "Anahtarlarınız"
-
-msgid "Import…"
-msgstr "İçe Aktar…"
 
 msgid "Generate…"
 msgstr "Oluştur…"
@@ -10429,9 +10539,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "{path} içe aktarılamadı: {e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "{total} iletiden {done} tanesi içe aktarılıyor…"
-
 msgid "A folder by that name already exists"
 msgstr "Bu adda bir klasör zaten var"
 
@@ -11752,6 +11859,10 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Şuraya Kopyala…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Üzerine Gelme İşlemleri"

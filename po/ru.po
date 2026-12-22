@@ -252,6 +252,10 @@ msgstr "Разметка"
 msgid "Open Message File…"
 msgstr "Открыть файл сообщения…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Импортировать файл…"
+
 msgid "Print Preview…"
 msgstr "Предпросмотр печати…"
 
@@ -376,6 +380,9 @@ msgstr "Сохранить как файл…"
 
 msgid "More"
 msgstr "Ещё"
+
+msgid "Import…"
+msgstr "Импортировать…"
 
 msgid "Copy To…"
 msgstr "Копировать в…"
@@ -1232,6 +1239,65 @@ msgstr "Сортировать"
 msgid "New Message from Template…"
 msgstr "Новое сообщение из шаблона…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Подготовил сообщение"
+msgstr[1] "Подготовил сообщение"
+msgstr[2] "Подготовил сообщение"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Входящие"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Настройки импортированы"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Продолжить редактирование"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Импорт"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Перемещение {n} сообщения в «{account}»…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Импорт сообщений: {done} из {total}…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Не удалось переместить {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось переместить {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось переместить {n} сообщений в «{account}»: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Не удалось подключиться к серверу."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Отправка {n} сообщения…"
@@ -1991,10 +2057,6 @@ msgstr "Не удалось добавить событие: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Не удалось добавить задачу: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Не удалось подключиться к серверу."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3951,9 +4013,6 @@ msgstr "Все, кроме мусора и барахла"
 
 msgid "Remove smart folder"
 msgstr "Удалить смарт-папку"
-
-msgid "Inbox"
-msgstr "Входящие"
 
 msgid "Sent"
 msgstr "Отправленные"
@@ -7023,8 +7082,8 @@ msgstr[1] "Новое сообщение"
 msgstr[2] "Новое сообщение"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Копировать в…"
+msgid "Import All…"
+msgstr "Импортировать все"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7256,6 +7315,64 @@ msgstr ""
 "браузере\n"
 "• Обновление пакета «xdg-desktop-portal» и повторный вход в систему могут "
 "исправить прямое открытие ссылок"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Папки"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Папки этой учётной записи не могут содержать другие папки."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Отправка сообщения…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Добавить фильтр"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Добавить папку"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Нет сообщений"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "В {folder}"
+msgstr[1] "В {folder}"
+msgstr[2] "В {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Импорт файлов Mbox"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Добавить фильтр…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Открыть файл сообщения"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Добавить папку"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Учётные записи Microsoft 365 проверяются с интервалом, указанным выше."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "To необходимо поле, содержащее адрес, например {{Email}}."
@@ -8166,9 +8283,6 @@ msgstr "Сервер keys.openpgp.org узнает, кому вы пишете."
 
 msgid "Your keys"
 msgstr "Ваши ключи"
-
-msgid "Import…"
-msgstr "Импортировать…"
 
 msgid "Generate…"
 msgstr "Сгенерировать…"
@@ -10570,9 +10684,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "Не удалось импортировать {path}: {e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "Импорт сообщений: {done} из {total}…"
-
 msgid "A folder by that name already exists"
 msgstr "Папка с таким названием уже существует"
 
@@ -11923,6 +12034,10 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Копировать в…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

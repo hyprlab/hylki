@@ -8,7 +8,7 @@ use tokio::sync::mpsc;
 
 use crate::backend::{MailBackend, MockBackend};
 use crate::models::{KeywordFinding, MailboxQuota};
-use crate::worker::{MailRequest, WorkerEvent};
+use crate::worker::{MailRequest, Stored, WorkerEvent};
 
 /// The files a demo message "carries": a 1x1 PNG and a short text note. The
 /// Q3 roadmap thread carries a drawn PDF instead of the PNG, whose first page
@@ -383,7 +383,7 @@ pub(super) async fn run_mock(
             }),
             MailRequest::ImportRaw { token, .. } => emit(WorkerEvent::RawImported {
                 token,
-                result: Ok(()),
+                result: Ok(Stored::New),
             }),
             MailRequest::DeleteAttachment {
                 message_id,

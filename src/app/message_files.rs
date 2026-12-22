@@ -3,12 +3,13 @@
 //! the main loop. An mbox of a few messages, such as a conversation saved
 //! with Save as File, opens as one conversation; a bigger one, such as a
 //! Thunderbird folder, opens as a list whose messages are rendered as they
-//! are opened. Every message can be copied into a mailbox, one at a time or
+//! are opened. Every message can be imported into a folder, one at a time or
 //! all of them.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -28,13 +29,13 @@ use super::AppMsg;
 const CONVERSATION_MAX: usize = 50;
 
 /// A message open from a file, kept while a window shows it: Save as File,
-/// View Source and Copy To have no server to ask.
+/// View Source and Import have no server to ask.
 pub(super) struct FileMessage {
-    pub(super) raw: Vec<u8>,
-    /// Read and starred as the mbox file marks it; a `.eml` or `.msg` is
-    /// copied read.
-    pub(super) seen: bool,
-    pub(super) flagged: bool,
+    /// Shared with an import under way, which outlives the window.
+    pub(super) raw: Arc<Vec<u8>>,
+    /// Maildir's letters, as the mbox file marks it; a `.eml` or `.msg` is
+    /// imported read.
+    pub(super) flags: String,
 }
 
 /// An mbox file open as a list, by its path.
@@ -48,8 +49,8 @@ pub(super) struct FileList {
 pub(crate) struct ReadMessage {
     summary: Message,
     raw: Vec<u8>,
-    seen: bool,
-    flagged: bool,
+    /// Maildir's letters: `S` read, `F` starred, `R` answered.
+    flags: String,
     rendered: Option<Rendered>,
 }
 
@@ -111,8 +112,7 @@ fn read_message_file(path: &Path, account_id: u32) -> Result<Vec<ReadMessage>, S
         .map(|(raw, flags)| ReadMessage {
             summary: crate::worker::summary_from_raw(account_id, FILE_FOLDER, 0, &raw),
             rendered: render.then(|| Rendered::of(&raw)),
-            seen: flags.as_ref().is_none_or(|f| f.contains('S')),
-            flagged: flags.as_ref().is_some_and(|f| f.contains('F')),
+            flags: flags.unwrap_or_else(|| "S".to_string()),
             raw,
         })
         .collect())
@@ -242,20 +242,20 @@ impl AppModel {
         let ReadMessage {
             summary: mut m,
             raw,
-            seen,
-            flagged,
+            flags,
             rendered,
         } = read;
         m.id = self.next_local_id;
         m.uid = m.id;
         self.next_local_id -= 1;
         m.unread = false;
-        m.starred = flagged;
+        m.starred = flags.contains('F');
         if let Some(rendered) = rendered {
             self.cache_rendered(&mut m, rendered);
         }
+        let raw = Arc::new(raw);
         self.file_raws
-            .insert((m.account_id, m.id), FileMessage { raw, seen, flagged });
+            .insert((m.account_id, m.id), FileMessage { raw, flags });
         m
     }
 
@@ -287,7 +287,7 @@ impl AppModel {
         let messages: Vec<Message> = read
             .into_iter()
             .map(|r| {
-                let unread = !r.seen;
+                let unread = !r.flags.contains('S');
                 let mut m = self.take_in(r);
                 // Shown in bold in the list; a window opens it read.
                 m.unread = unread;
@@ -296,7 +296,7 @@ impl AppModel {
             .collect();
         let messages = Rc::new(messages);
         let hooks = {
-            let (open, copy, closed) = (sender.clone(), sender.clone(), sender.clone());
+            let (open, import, closed) = (sender.clone(), sender.clone(), sender.clone());
             let (p1, p2, p3) = (path.clone(), path.clone(), path.clone());
             crate::ui::file_list::FileListHooks {
                 open: Box::new(move |index| {
@@ -305,7 +305,7 @@ impl AppModel {
                         index,
                     })
                 }),
-                copy_all: Box::new(move |button| {
+                import_all: Box::new(move |button| {
                     let Some(root) = button.root() else { return };
                     let Some(point) = button.compute_point(
                         &root,
@@ -313,7 +313,7 @@ impl AppModel {
                     ) else {
                         return;
                     };
-                    copy.input(AppMsg::FileListCopyAll {
+                    import.input(AppMsg::FileListImportAll {
                         path: p2.clone(),
                         x: point.x().into(),
                         y: point.y().into(),
@@ -382,9 +382,10 @@ impl AppModel {
             .any(|l| l.messages.iter().any(|m| (m.account_id, m.id) == key))
     }
 
-    /// Copy every message of a file somewhere, picked over `parent` at
-    /// (`x`, `y`).
-    pub(super) fn pick_file_copy(
+    /// Import messages open from a file into a folder of any account that
+    /// takes mail, picked over `parent` at (`x`, `y`). They are in no
+    /// account yet, so each one's folders are under its name.
+    pub(super) fn pick_file_import(
         &self,
         parent: &impl IsA<gtk::Widget>,
         x: f64,
@@ -395,8 +396,13 @@ impl AppModel {
         let Some(own) = keys.first().map(|k| k.0) else {
             return;
         };
-        let accounts = self.copy_picker_accounts(own, None);
+        let mut accounts = self.copy_picker_accounts(own, None);
+        for a in &mut accounts {
+            a.heading = Some(self.account_name(a.account_id));
+            a.folders = self.import_folders(a.account_id);
+        }
         if accounts.is_empty() {
+            self.notice_error(super::mail_import::nowhere_to_import());
             return;
         }
         let s = sender.input_sender().clone();
@@ -407,7 +413,7 @@ impl AppModel {
             accounts,
             None,
             move |account_id, dest, _| {
-                let _ = s.send(AppMsg::CopyFilesTo {
+                let _ = s.send(AppMsg::ImportFilesTo {
                     keys: keys.clone(),
                     account_id,
                     dest,
@@ -419,14 +425,12 @@ impl AppModel {
     /// The bytes of a message open from a file (#398); `None` for mail on
     /// a server.
     pub(super) fn file_raw(&self, m: &Message) -> Option<&Vec<u8>> {
-        self.file_message(m).map(|f| &f.raw)
-    }
-
-    pub(super) fn file_message(&self, m: &Message) -> Option<&FileMessage> {
         if m.folder_id != FILE_FOLDER {
             return None;
         }
-        self.file_raws.get(&(m.account_id, m.id))
+        self.file_raws
+            .get(&(m.account_id, m.id))
+            .map(|f| f.raw.as_ref())
     }
 
     /// The messages the router sends here (see `AppModel::route`).
@@ -439,18 +443,13 @@ impl AppModel {
                 self.open_file_list_message(&path, index, &sender)
             }
             AppMsg::FileListClosed(path) => self.file_list_closed(&path),
-            AppMsg::FileListCopyAll { path, x, y } => {
+            AppMsg::FileListImportAll { path, x, y } => {
                 let Some(list) = self.file_lists.get(&path) else {
                     return;
                 };
                 let keys = list.messages.iter().map(|m| (m.account_id, m.id)).collect();
-                self.pick_file_copy(&list.window.clone(), x, y, keys, &sender);
+                self.pick_file_import(&list.window.clone(), x, y, keys, &sender);
             }
-            AppMsg::CopyFilesTo {
-                keys,
-                account_id,
-                dest,
-            } => self.copy_file_messages(keys, account_id, dest),
             _ => unreachable!("not routed to on_message_files"),
         }
     }
@@ -519,7 +518,9 @@ mod tests {
         assert_eq!(read[1].summary.account_id, 7);
         assert_eq!(read[1].summary.folder_id, FILE_FOLDER);
         assert_eq!(
-            read.iter().map(|r| (r.seen, r.flagged)).collect::<Vec<_>>(),
+            read.iter()
+                .map(|r| (r.flags.contains('S'), r.flags.contains('F')))
+                .collect::<Vec<_>>(),
             [(true, false), (false, true), (true, false)]
         );
     }
@@ -541,7 +542,7 @@ mod tests {
         std::fs::write(&path, "From: a@b\nSubject: hi\n\nbody\n").unwrap();
         let read = read_message_file(&path, 1).unwrap();
         assert_eq!(read.len(), 1);
-        assert!(read[0].seen && !read[0].flagged && read[0].rendered.is_some());
+        assert!(read[0].flags == "S" && read[0].rendered.is_some());
         std::fs::write(&path, "From nobody\n").unwrap();
         assert!(read_message_file(&path, 1).is_ok(), "not an mbox: read as it is");
     }

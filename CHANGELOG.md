@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **New: import mail files into any account.** **Main Menu → Import Mail…**
+  takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
+  files, and asks which account and folder they go to, or keeps the folders
+  they came in. Dates and read, starred and replied marks are kept, and a
+  message the folder already holds is left out. A message file opens in its
+  own window as before, and its **Copy To…** button is now **Import…**, with
+  every account that takes mail in the list.
 - **Fix: no passphrase prompt on KDE and other desktops** (#847, reported by
   c-s-1). In the Flatpak, with no gpg-agent running on the computer, the
   agent's own prompt needs GNOME Shell and failed without it, so mail

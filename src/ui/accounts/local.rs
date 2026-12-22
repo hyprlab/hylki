@@ -137,10 +137,7 @@ pub(super) fn pick_import(mbox: bool, sender: &ComponentSender<AccountsWindow>, 
                 .filter_map(|f| f.path())
                 .collect();
             if !sources.is_empty() {
-                let _ = s.output(AccountsOutput::ImportMail {
-                    sources,
-                    mbox: true,
-                });
+                let _ = s.output(AccountsOutput::ImportMail(sources));
             }
         });
         return;
@@ -154,10 +151,7 @@ pub(super) fn pick_import(mbox: bool, sender: &ComponentSender<AccountsWindow>, 
     }
     dialog.select_folder(parent.as_ref(), gtk::gio::Cancellable::NONE, move |res| {
         if let Some(path) = res.ok().and_then(|f| f.path()) {
-            let _ = s.output(AccountsOutput::ImportMail {
-                sources: vec![path],
-                mbox: false,
-            });
+            let _ = s.output(AccountsOutput::ImportMail(vec![path]));
         }
     });
 }

@@ -325,9 +325,14 @@ pub(crate) struct AppModel {
     /// top so they never meet a server's UIDs.
     pub(super) next_local_id: u32,
     /// The bytes of each message open from a file, by (account, id), kept
-    /// while its window is open: Save as File, View Source and Copy To
+    /// while its window is open: Save as File, View Source and Import
     /// have no server to ask (#398).
     pub(super) file_raws: HashMap<(u32, u32), super::message_files::FileMessage>,
+    /// Mail being imported from files (#398).
+    pub(super) mail_import: Option<super::mail_import::MailImport>,
+    /// The Message-IDs imported this session: unread ones among them are
+    /// not announced as new mail.
+    pub(super) imported_ids: std::collections::HashSet<String>,
     /// Mbox files open as a list of their messages, by path (#398).
     pub(super) file_lists: super::message_files::FileLists,
     /// Saves as File waiting on their messages, by their first `ExportRaw`

@@ -31,6 +31,7 @@ mod graph;
 mod headers;
 mod ids;
 mod imap;
+pub(crate) mod import_plan;
 mod index_queue;
 mod jmap;
 mod lane;
@@ -52,8 +53,8 @@ mod test_support;
 mod tls;
 
 pub(crate) use api::{
-    begin_text_search, text_search_is_current, CalendarPart, KeyringRead, MailFlag, MailRequest,
-    OutgoingMessage, SeenMarks, WorkerEvent, TEXT_SEARCH_LIMIT,
+    begin_text_search, text_search_is_current, CalendarPart, FromFile, KeyringRead, MailFlag,
+    MailRequest, OutgoingMessage, SeenMarks, Stored, WorkerEvent, TEXT_SEARCH_LIMIT,
 };
 pub(crate) use api::{ServerFound, ServerSearch};
 pub(crate) use auth::{forget_access_token, oauth_token_blocking};
@@ -86,6 +87,25 @@ pub(crate) use tls::is_hostname_mismatch;
 /// reports (#442).
 fn offline_text() -> String {
     i18n("no network connection")
+}
+
+/// The message `raw` as the cache lists it in this folder already, for an
+/// import to leave it out.
+fn cached_in(
+    cache: Option<&crate::cache::Cache>,
+    account_id: u32,
+    path: &str,
+    raw: &[u8],
+) -> Vec<u32> {
+    let (Some(cache), Some(id)) = (cache, import_plan::message_id_of(raw)) else {
+        return Vec::new();
+    };
+    cache
+        .locate_by_message_id(&id)
+        .into_iter()
+        .filter(|(a, p, _)| *a == account_id && p == path)
+        .map(|(_, _, uid)| uid)
+        .collect()
 }
 
 /// Run blocking work (an HTTP request, a cache query) off the async

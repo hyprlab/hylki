@@ -54,6 +54,7 @@ mod text_search;
 mod wire;
 
 use crate::worker::outbox::{delete_queued, emit_outbox};
+pub(super) use ops::crlf_line_endings;
 pub(super) use wire::test_jmap;
 
 /// A JMAP account's worker: the session and index state, the push channel,
@@ -416,7 +417,11 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 raw,
                 seen,
                 flagged,
-            } => self.on_import_raw(token, path, raw, seen, flagged).await,
+                from_file,
+            } => {
+                self.on_import_raw(token, path, raw, seen, flagged, from_file)
+                    .await
+            }
         }
     }
 }

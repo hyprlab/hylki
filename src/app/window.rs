@@ -11,8 +11,8 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::{
     AboutAction, AccountsAction, AppModelWidgets, ConsoleAction, FindAction, FullscreenAction,
-    OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction, RedoAction,
-    ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
+    ImportMailAction, OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction,
+    RedoAction, ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
 };
 
 /// Which saved size a window keeps: the main window's, or the one every
@@ -538,6 +538,10 @@ pub(super) fn install_window_actions(
     let open_sender = sender.clone();
     group.add_action(RelmAction::<OpenFileAction>::new_stateless(move |_| {
         open_sender.input(AppMsg::PickMessageFile);
+    }));
+    let import_sender = sender.clone();
+    group.add_action(RelmAction::<ImportMailAction>::new_stateless(move |_| {
+        import_sender.input(AppMsg::ImportMail);
     }));
     // The status bar reveals itself for errors; this is the manual path
     // (the dedicated button is gone from the sidebar).

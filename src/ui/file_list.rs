@@ -13,8 +13,8 @@ use crate::models::Message;
 pub(crate) struct FileListHooks {
     /// Open the message at this index of the list handed in.
     pub(crate) open: Box<dyn Fn(usize)>,
-    /// Copy every message somewhere: the button, to place the picker under.
-    pub(crate) copy_all: Box<dyn Fn(&gtk::Button)>,
+    /// Import every message: the button, to place the picker under.
+    pub(crate) import_all: Box<dyn Fn(&gtk::Button)>,
     pub(crate) closed: Box<dyn Fn()>,
 }
 
@@ -44,12 +44,12 @@ pub(crate) fn show(
     );
     let header = adw::HeaderBar::new();
     header.set_title_widget(Some(&title));
-    let copy = gtk::Button::with_label(&i18n("Copy All To…"));
+    let import = gtk::Button::with_label(&i18n("Import All…"));
     {
         let hooks = hooks.clone();
-        copy.connect_clicked(move |b| (hooks.copy_all)(b));
+        import.connect_clicked(move |b| (hooks.import_all)(b));
     }
-    header.pack_start(&copy);
+    header.pack_start(&import);
 
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(&i18n("Search senders and subjects")));

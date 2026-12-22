@@ -3,7 +3,7 @@ use std::rc::Rc;
 
 use super::maildir::tests::Scratch;
 use super::*;
-use crate::worker::{MailFlag, SeenMarks};
+use crate::worker::{MailFlag, SeenMarks, Stored};
 
 const RAW: &[u8] = b"From: Ann <ann@example.org>\r\n\
 To: me@example.com\r\n\
@@ -45,6 +45,7 @@ fn import(w: &mut LocalWorker<impl Fn(WorkerEvent)>, path: &str, seen: bool) {
             raw: RAW.to_vec(),
             seen,
             flagged: false,
+            from_file: None,
         },
     );
 }
@@ -114,6 +115,7 @@ References: <kept-1@example.org>\r\n\r\nThe reply\r\n";
             raw: REPLY.to_vec(),
             seen: true,
             flagged: false,
+            from_file: None,
         },
     );
     assert!(w.folder(INBOX).is_none());
@@ -178,7 +180,7 @@ fn mail_moved_in_is_stored_listed_and_answered() {
         e,
         WorkerEvent::RawImported {
             token: 7,
-            result: Ok(())
+            result: Ok(Stored::New)
         }
     )));
     // The folder it asked for was made, and listed.

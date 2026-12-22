@@ -274,6 +274,10 @@ msgstr "レイアウト"
 msgid "Open Message File…"
 msgstr "メッセージファイルを開く…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "ファイルをインポート…"
+
 msgid "Print Preview…"
 msgstr "印刷プレビュー…"
 
@@ -393,6 +397,9 @@ msgstr "ファイルに保存…"
 
 msgid "More"
 msgstr "その他"
+
+msgid "Import…"
+msgstr "インポート…"
 
 msgid "Copy To…"
 msgstr "コピー先…"
@@ -1173,6 +1180,58 @@ msgstr "並べ替え"
 msgid "New Message from Template…"
 msgstr "テンプレートから新規メッセージを作成…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "メッセージを作成しました"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+
+msgid "Inbox"
+msgstr "受信トレイ"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "設定をインポートしました"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "編集を続ける"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "インポート"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "{n} 件のメッセージを {account} に移動中…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "メッセージをインポート中… {done} / {total} 通"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "{n} 件のメッセージを {account} に移動できませんでした: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "サーバーに再接続しました"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} 件のメッセージを送信中…"
@@ -1823,9 +1882,6 @@ msgstr "予定を追加できませんでした: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "タスクを追加できませんでした: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "サーバーに再接続しました"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3738,9 +3794,6 @@ msgstr "ごみ箱と迷惑メールを除くすべて"
 
 msgid "Remove smart folder"
 msgstr "スマートフォルダーを削除"
-
-msgid "Inbox"
-msgstr "受信トレイ"
 
 msgid "Sent"
 msgstr "送信済み"
@@ -6524,8 +6577,9 @@ msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n}件のメッセージ"
 
-msgid "Copy All To…"
-msgstr "すべて別の場所にコピー…"
+#, fuzzy
+msgid "Import All…"
+msgstr "すべてインポート"
 
 msgid "Search senders and subjects"
 msgstr "差出人と件名を検索"
@@ -6747,6 +6801,63 @@ msgstr ""
 "• リンクを右クリックしてコピーし、ブラウザーで開いてください。\n"
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "フォルダー"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "このアカウントではフォルダー内に別のフォルダーを作成できません。"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "メッセージを送信中…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "ファイルを開けませんでした"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "フィルターを追加"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "フォルダーを追加"
+
+#, fuzzy
+msgid "No messages"
+msgstr "メッセージがありません"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{folder} 内"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "メールからインポート"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "フィルターを追加…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "メッセージファイルまたはmboxファイルを開く"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "フォルダーを追加"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+"Microsoft 365 アカウントでは、上で指定した間隔で新着メールを確認します。"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7601,9 +7712,6 @@ msgstr "送信先のアドレスが keys.openpgp.org に伝わります。"
 
 msgid "Your keys"
 msgstr "自分の鍵"
-
-msgid "Import…"
-msgstr "インポート…"
 
 msgid "Generate…"
 msgstr "生成…"
@@ -9913,9 +10021,6 @@ msgstr ""
 msgid "Could not import {path}: {e}"
 msgstr "{path} をインポートできませんでした：{e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "メッセージをインポート中… {done} / {total} 通"
-
 msgid "A folder by that name already exists"
 msgstr "同じ名前のフォルダーがすでにあります"
 
@@ -11184,6 +11289,9 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "すべて別の場所にコピー…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "ポインターを重ねたときの操作"

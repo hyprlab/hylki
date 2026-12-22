@@ -266,6 +266,10 @@ msgstr "布局"
 msgid "Open Message File…"
 msgstr "打开邮件文件…"
 
+#, fuzzy
+msgid "Import Mail…"
+msgstr "导入文件…"
+
 msgid "Print Preview…"
 msgstr "打印预览…"
 
@@ -386,6 +390,9 @@ msgstr "另存为文件…"
 
 msgid "More"
 msgstr "更多"
+
+msgid "Import…"
+msgstr "导入…"
 
 msgid "Copy To…"
 msgstr "复制到…"
@@ -1137,6 +1144,58 @@ msgstr "排序"
 msgid "New Message from Template…"
 msgstr "从模板新建邮件…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "准备了一封邮件"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+
+msgid "Inbox"
+msgstr "收件箱"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "设置已导入"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "继续编辑"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "导入"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "正在将 {n} 封邮件移动到 {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "正在导入 {done}/{total} 封邮件…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "{n} 封邮件无法移动到 {account}：{error}"
+
+msgid "the connection to the server was restarted"
+msgstr "与服务器的连接已重启"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "正在发送 {n} 封邮件…"
@@ -1772,9 +1831,6 @@ msgstr "无法添加事件：{e}"
 
 msgid "Could not add the task: {e}"
 msgstr "无法添加任务：{e}"
-
-msgid "the connection to the server was restarted"
-msgstr "与服务器的连接已重启"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -3587,9 +3643,6 @@ msgstr "除垃圾箱和垃圾邮件之外的全部"
 
 msgid "Remove smart folder"
 msgstr "移除智能文件夹"
-
-msgid "Inbox"
-msgstr "收件箱"
 
 msgid "Sent"
 msgstr "已发送"
@@ -6294,8 +6347,9 @@ msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n} 封邮件"
 
-msgid "Copy All To…"
-msgstr "全部复制到…"
+#, fuzzy
+msgid "Import All…"
+msgstr "全部导入"
 
 msgid "Search senders and subjects"
 msgstr "搜索发件人和主题"
@@ -6524,6 +6578,62 @@ msgstr ""
 "\n"
 "• 右键单击链接，复制后在浏览器中打开\n"
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "文件夹"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "此账户的文件夹不能包含其他文件夹。"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "正在发送邮件…"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "无法打开该文件"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "添加过滤规则"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "添加文件夹"
+
+#, fuzzy
+msgid "No messages"
+msgstr "没有邮件"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "在 {folder} 中"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "从邮件导入"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "添加过滤规则…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "打开邮件或 mbox 文件"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "添加文件夹"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365 账户按上述间隔检查。"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "“收件人”需要存放地址的字段，例如 {{Email}}。"
@@ -7370,9 +7480,6 @@ msgstr "keys.openpgp.org 会得知你在给谁写信。"
 
 msgid "Your keys"
 msgstr "你的密钥"
-
-msgid "Import…"
-msgstr "导入…"
 
 msgid "Generate…"
 msgstr "生成…"
@@ -9635,9 +9742,6 @@ msgstr "无法从“本机”发送邮件：请选择其他发件人地址"
 msgid "Could not import {path}: {e}"
 msgstr "无法导入 {path}：{e}"
 
-msgid "Importing {done} of {total} messages…"
-msgstr "正在导入 {done}/{total} 封邮件…"
-
 msgid "A folder by that name already exists"
 msgstr "同名文件夹已存在"
 
@@ -10839,6 +10943,9 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "全部复制到…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "悬停操作"

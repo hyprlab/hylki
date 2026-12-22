@@ -218,8 +218,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 raw,
                 seen,
                 flagged,
-            } => self.on_import_raw(token, path, raw, seen, flagged),
-            MailRequest::ImportMail { sources, mbox } => self.on_import(sources, mbox),
+                from_file,
+            } => self.on_import_raw(token, path, raw, seen, flagged, from_file),
+            MailRequest::ImportMail { sources, into } => self.on_import(sources, into),
             MailRequest::DeleteAttachment {
                 message_id,
                 path,

@@ -251,12 +251,9 @@ pub(crate) enum AccountsOutput {
     Removed {
         email: String,
     },
-    /// Import mail into On This Computer (#552): Maildir trees, or with
-    /// `mbox`, mbox files.
-    ImportMail {
-        sources: Vec<std::path::PathBuf>,
-        mbox: bool,
-    },
+    /// Import mail into On This Computer (#552): Maildir trees or mbox
+    /// files.
+    ImportMail(Vec<std::path::PathBuf>),
     /// New display order, as account emails.
     Reordered(Vec<String>),
     /// An account was enabled/disabled from the list.

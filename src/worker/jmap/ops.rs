@@ -424,7 +424,7 @@ pub(super) fn jmap_import_template(
 }
 
 /// `raw` with every lone LF made CRLF, borrowed untouched when it has none.
-pub(super) fn crlf_line_endings(raw: &[u8]) -> std::borrow::Cow<'_, [u8]> {
+pub(in crate::worker) fn crlf_line_endings(raw: &[u8]) -> std::borrow::Cow<'_, [u8]> {
     let bare = |i: usize| raw[i] == b'\n' && (i == 0 || raw[i - 1] != b'\r');
     if !(0..raw.len()).any(bare) {
         return std::borrow::Cow::Borrowed(raw);
