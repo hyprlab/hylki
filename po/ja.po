@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
-"PO-Revision-Date: 2026-12-16 13:27+0000\n"
+"PO-Revision-Date: 2026-12-22 16:27+0000\n"
 "Last-Translator: inryoku <317369492+yukionr@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -1228,15 +1228,11 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
-msgstr ""
-"このメッセージは署名または暗号化されているため、ファイルを削除すると署名や暗"
-"号化が壊れます"
+msgstr "このメッセージは暗号化されています。読むには編集画面を開いてください。"
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "メッセージを保存できませんでした: {e}"
+msgstr "メッセージを復号できませんでした：{e}"
 
 msgid "Sending message…"
 msgstr "メッセージを送信中…"
@@ -1248,14 +1244,13 @@ msgid "Open or fold a conversation in the list"
 msgstr "一覧でスレッドを展開・折りたたみ"
 
 msgid "Back to the message read before, or forward again"
-msgstr ""
+msgstr "閲覧履歴を前後に移動"
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "メッセージヘッダーと作成画面に表示します。"
+msgstr "直前に読んだメッセージと現在のメッセージを切り替え"
 
 msgid "Recently Read"
-msgstr ""
+msgstr "最近読んだメッセージ"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "タグを付ける・外す（「設定」での並び順で先頭の9個）"
@@ -1320,9 +1315,8 @@ msgstr "集中モードを切り替え"
 msgid "Turn fullscreen on or off"
 msgstr "全画面表示を切り替え"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "集中モードを切り替え"
+msgstr "スレッド表示を切り替え"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
@@ -1417,13 +1411,11 @@ msgstr "既読・未読を切り替え"
 msgid "Move to Folder"
 msgstr "フォルダーに移動"
 
-#, fuzzy
 msgid "Go Back"
 msgstr "戻る"
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "転送"
+msgstr "進む"
 
 msgid "Redo"
 msgstr "やり直す"
@@ -1447,11 +1439,10 @@ msgid "Hide Reading Pane"
 msgstr "閲覧ペインを非表示"
 
 msgid "Turn Conversation Grouping Off"
-msgstr ""
+msgstr "スレッド表示をオフにする"
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "スレッドにスターを付ける"
+msgstr "スレッド表示をオンにする"
 
 msgid "Mail Accounts"
 msgstr "メールアカウント"
@@ -2071,6 +2062,8 @@ msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
+"キャッシュ内のメールがどのアカウントのものか確認できなかったため、表示してい"
+"ません"
 
 msgid "Main Menu"
 msgstr "メインメニュー"
@@ -2260,12 +2253,12 @@ msgid ""
 "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
+"gpg-agent でパスフレーズの入力画面を開けませんでした。gpg-agent.conf で no-"
+"allow-loopback-pinentry が指定されているため、ここでも入力できません。"
 
-#, fuzzy
 msgid "The passphrase prompt was canceled, so the message was not signed."
 msgstr ""
-"パスフレーズの入力をキャンセルしました。復号するには、メッセージをもう一度開"
-"いてください。"
+"パスフレーズの入力がキャンセルされたため、メッセージに署名しませんでした。"
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2338,10 +2331,8 @@ msgstr ""
 "いてください。"
 
 #. gpg counts it as a missing key too.
-#, fuzzy
 msgid "Wrong passphrase, so the message was not decrypted."
-msgstr ""
-"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+msgstr "パスフレーズが違うため、メッセージを復号できませんでした。"
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "鍵 {id} 宛てに暗号化されています。この鍵はキーリングにありません。"
@@ -2500,91 +2491,77 @@ msgstr ""
 "差出人の組織がこのメッセージに「{label}」というラベルを付けました。ここではラ"
 "ベルのルールは適用されません。"
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "サーバーの応答がタイムアウトしました。"
+msgstr "サーバーから応答がありませんでした。"
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "サーバーからの応答を読み取れませんでした。"
+msgstr "サーバーの応答が LDAP 形式ではありません。"
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "自分の鍵で復号しました。"
+msgstr "自分の証明書で復号しました。"
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
-msgstr ""
-"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+msgstr "gpgsm がインストールされていないため、このメッセージを読めません。"
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+msgstr "gpg-agent が起動していないため、メッセージを復号できません。"
 
-#, fuzzy
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+msgstr "{address} の S/MIME 証明書のパスフレーズが違います。"
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
-msgstr "{address} の S/MIME 証明書は失効しています。"
-
-#, fuzzy
-msgid "Encrypted to a certificate you do not have."
-msgstr "暗号化されています。署名の確認に必要な鍵（{id}）がありません"
-
-#, fuzzy
-msgid "The encrypted message is damaged."
-msgstr "暗号化されたメッセージ"
-
-#, fuzzy
-msgid "gpgsm could not check the signature."
-msgstr "gpgで鍵を削除できませんでした。"
-
-#, fuzzy
-msgid "gpgsm is not installed, so the signature cannot be checked."
 msgstr ""
-"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+"{address} の S/MIME 証明書では、このメッセージを復号できませんでした"
+"（{reason}）。"
 
-#, fuzzy
+msgid "Encrypted to a certificate you do not have."
+msgstr "このメッセージの暗号化に使われた証明書がありません。"
+
+msgid "The encrypted message is damaged."
+msgstr "暗号化されたメッセージが破損しています。"
+
+msgid "gpgsm could not check the signature."
+msgstr "gpgsm で署名を検証できませんでした。"
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr "gpgsm がインストールされていないため、署名を検証できません。"
+
 msgid "Issued by {name}."
-msgstr "{name} が開始"
+msgstr "発行者は {name} です。"
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"署名に使われた鍵は、このメッセージの差出人アドレス {addr} に対応していませ"
-"ん。この署名から差出人を確認することはできません。"
+"証明書が差出人のアドレス {addr} と一致しないため、この署名では差出人を確認で"
+"きません。"
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
 "{signed}, before that."
 msgstr ""
+"証明書の有効期限は {expired} に切れました。署名に記録された日付は、期限前の "
+"{signed} です。"
 
-#, fuzzy
 msgid "The certificate expired on {expired}."
-msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+msgstr "証明書の有効期限は {expired} に切れました。"
 
 msgid ""
 "The authority that issued the certificate is not trusted on this computer."
 msgstr ""
+"この証明書を発行した認証局は、このコンピューターでは信頼されていません。"
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
-msgstr ""
+msgstr "差出人の証明書と信頼された認証局をつなぐ中間証明書がありません。"
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "このコンピューターのフォルダー"
+msgstr "このコンピューターでは信頼されていません"
 
 msgid "its issuer’s certificate is missing"
-msgstr ""
+msgstr "発行者の証明書がありません"
 
-#, fuzzy
 msgid "revoked"
 msgstr "失効済み"
 
@@ -2592,16 +2569,18 @@ msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
 msgstr ""
+"{address} 用の自分の S/MIME 証明書がありません。このまま暗号化すると、「送信"
+"済み」でこのメッセージを読めません。"
 
-#, fuzzy
 msgid ""
 "There is no S/MIME certificate for {address}. It comes with any signed "
 "message from them."
-msgstr "{address} の S/MIME 証明書は失効しています。"
+msgstr ""
+"{address} の S/MIME 証明書がありません。このアドレスから署名付きメールを受け"
+"取ると、証明書も届きます。"
 
-#, fuzzy
 msgid "The S/MIME certificate for {address} is only for signing."
-msgstr "{address} の S/MIME 証明書は失効しています。"
+msgstr "{address} の S/MIME 証明書は署名専用です。"
 
 msgid "The S/MIME certificate for {address} has expired."
 msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
@@ -2609,36 +2588,34 @@ msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "{address} の S/MIME 証明書は失効しています。"
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} was issued by {issuer}, which is not "
 "trusted on this computer."
-msgstr "{address} の S/MIME 証明書は失効しています。"
+msgstr ""
+"{address} の S/MIME 証明書を発行した {issuer} は、このコンピューターでは信頼"
+"されていません。"
 
 msgid ""
 "The certificate that issued the S/MIME certificate for {address} is missing. "
 "Import your certificate authority’s certificates with gpgsm."
 msgstr ""
+"{address} の S/MIME 証明書を発行した認証局の証明書がありません。gpgsm で認証"
+"局の証明書をインポートしてください。"
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+msgstr "{issuer} 発行の S/MIME 証明書です。有効期限は {date} です。"
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}."
-msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+msgstr "{issuer} 発行の S/MIME 証明書です。"
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "サーバーの証明書を検証できませんでした: {error}"
+msgstr "証明書ディレクトリへの問い合わせに失敗しました：{error}"
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "gpgでメッセージを暗号化できませんでした。"
+msgstr "gpgsm でメッセージを暗号化できませんでした：{error}"
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "サーバーの証明書を検証できませんでした。"
+msgstr "証明書が失効しているかどうかを確認できませんでした。"
 
 msgid "gpgsm did not sign the message."
 msgstr "gpgsmでメッセージに署名できませんでした。"
@@ -2772,16 +2749,15 @@ msgstr "{who}（{when}）"
 msgid "Read by {count} of {total}"
 msgstr "{total}人中{count}人が開封"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+msgstr "S/MIME で暗号化されていますが、復号できませんでした"
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
 msgstr ""
-"暗号化されています。{signer}の署名鍵は差出人のアドレス {addr} と一致しません"
+"暗号化されています。{signer}の署名に使われた証明書は差出人のアドレス {addr} "
+"と一致しません"
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "暗号化されています。署名者は{signer}です"
@@ -2793,53 +2769,42 @@ msgstr ""
 "暗号化されていますが、署名が一致しません。メッセージが改ざんされた可能性があ"
 "ります"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "暗号化されています。{signer}の署名鍵は有効期限切れです"
+msgstr "暗号化されています。{signer}の署名に使われた証明書は有効期限切れです"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "暗号化されています。{signer}の署名鍵は失効しています"
+msgstr "暗号化されています。{signer}の署名に使われた証明書は失効しています"
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "S/MIME で署名"
+msgstr "S/MIME で暗号化されています"
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr "{signer}の署名鍵は差出人のアドレス {addr} と一致しません"
+msgstr "{signer}の署名に使われた証明書は差出人のアドレス {addr} と一致しません"
 
 msgid "Signed by {signer}"
 msgstr "署名者は{signer}です"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr "OpenPGP署名が一致しません。メッセージが改ざんされた可能性があります"
+msgstr "S/MIME 署名が一致しません。メッセージが改ざんされた可能性があります"
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "{signer}の署名鍵は有効期限切れです"
+msgstr "{signer}の署名に使われた証明書は有効期限切れです"
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "{signer}の署名鍵は失効しています"
+msgstr "{signer}の署名に使われた証明書は失効しています"
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "OpenPGPで署名されていますが、署名を検証できませんでした"
+msgstr "S/MIME で署名されていますが、署名を検証できませんでした"
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "署名あり・鍵の信頼性は未確認"
+msgstr "署名あり・証明書は信頼されていません"
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "署名あり・鍵の有効期限切れ"
+msgstr "署名あり・証明書の有効期限切れ"
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "署名あり・鍵は失効済み"
+msgstr "署名あり・証明書は失効済み"
 
 msgid "Verified sender"
 msgstr "確認済みの差出人"
@@ -3943,14 +3908,12 @@ msgstr "追加で読み込み中…"
 msgid "{shown} of {total}"
 msgstr "{total}件中{shown}件"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} 人"
+msgstr[0] "全{n}バージョン"
 
-#, fuzzy
 msgid "Version {n}"
-msgstr "バージョン"
+msgstr "バージョン {n}"
 
 msgid "Previous"
 msgstr "前へ"
@@ -3970,9 +3933,8 @@ msgstr "種類"
 msgid "Folders to pull from"
 msgstr "取得元のフォルダー"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "メッセージをスレッドごとにまとめる"
+msgstr "同じファイルのバージョンをまとめる"
 
 msgid "File"
 msgstr "ファイル"
@@ -4382,9 +4344,8 @@ msgstr[0] "カレンダーを読み込み中：{names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "{calendar}への変更を保存できませんでした（{e}）"
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "カレンダーに追加できませんでした：{e}"
+msgstr "「{title}」を削除できませんでした。{calendar} に残っています。"
 
 msgid "{n} minutes after"
 msgstr "{n}分後"
@@ -4976,23 +4937,24 @@ msgid ""
 "{account} is set up in {place} and in {other}. Settings → Accounts can "
 "change this later."
 msgstr ""
+"{account} は {place} と {other} の両方に設定されています。後から「設定」→「ア"
+"カウント」で変更できます。"
 
 msgid ""
 "{account} is set up more than once. Settings → Accounts can change this "
 "later."
 msgstr ""
+"{account} が重複して設定されています。後から「設定」→「アカウント」で変更でき"
+"ます。"
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "カレンダーファイル"
+msgstr "カレンダーが重複して表示されます"
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "表示／非表示"
+msgstr "すべて表示"
 
-#, fuzzy
 msgid "Show Once"
-msgstr "表示"
+msgstr "1つだけ表示"
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Hylki（旧称 {old}）へようこそ"
@@ -5538,12 +5500,11 @@ msgstr "鍵サーバー keys.openpgp.org から取得した OpenPGP 鍵です。
 msgid "Cannot Merge an Encrypted Message"
 msgstr "暗号化したメッセージは差し込み送信できません"
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
-"メッセージごとに受信者の鍵が必要です。差し込み送信するには暗号化をオフにして"
-"ください。"
+"メッセージごとに宛先の鍵が必要です。差し込み送信するには暗号化をオフにしてく"
+"ださい。"
 
 msgid "Check the From Address"
 msgstr "差出人アドレスを確認してください"
@@ -5687,44 +5648,38 @@ msgstr "本文の後に挿入"
 msgid "Sign with S/MIME"
 msgstr "S/MIME で署名"
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "S/MIME で署名"
+msgstr "S/MIME で暗号化"
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+msgstr "S/MIME で暗号化・署名します。件名は暗号化されません。"
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "OpenPGPで暗号化されていますが、復号できませんでした"
+msgstr "S/MIME で暗号化します。件名は暗号化されません。"
 
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
+"元のメッセージは暗号化されています。今回のメッセージは暗号化せずに送信されま"
+"す。"
 
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "OpenPGP で送信するメールには S/MIME で署名しません。"
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "OpenPGPで暗号化されています"
+msgstr "このメッセージは OpenPGP で暗号化されています。"
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "暗号化したメールの件名を隠す"
+msgstr "件名は暗号化されません。"
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "S/MIME で署名"
+msgstr "S/MIME で暗号化できません"
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "宛先"
+msgstr[0] "宛先を削除"
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "暗号化せずに保存"
+msgstr "暗号化せずに送信"
 
 msgid "Send Without a Subject?"
 msgstr "件名なしで送信しますか？"
@@ -6175,9 +6130,8 @@ msgstr "連絡先に追加"
 msgid "Directory"
 msgstr "ディレクトリ"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "証明"
+msgstr "S/MIME 証明書"
 
 msgid "Members"
 msgstr "メンバー"
@@ -6516,9 +6470,8 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "ダウンロードリンクを含むメッセージを作成"
 
-#, fuzzy
 msgid "One Color"
-msgstr "色"
+msgstr "単色"
 
 msgid "One message"
 msgid_plural "{n} messages"
@@ -6548,21 +6501,17 @@ msgstr "次の一致"
 msgid "Close find"
 msgstr "検索を閉じる"
 
-#, fuzzy
 msgid "Icon"
-msgstr "アイコンバー"
+msgstr "アイコン"
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "その他のフォルダーを含める"
+msgstr "フォルダーのアイコンを置き換えます。"
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "絵文字"
+msgstr "絵文字…"
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "シンボリック"
+msgstr "記号…"
 
 msgid "Search folders"
 msgstr "フォルダーを検索"
@@ -6618,13 +6567,11 @@ msgstr "スレッド内のすべてのメッセージを展開"
 msgid "Collapse every message of the conversation"
 msgstr "スレッド内のすべてのメッセージを折りたたむ"
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "一覧でスレッドを展開・折りたたみ"
+msgstr "一覧のすべてのスレッドを展開"
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "一覧でスレッドを展開・折りたたみ"
+msgstr "一覧のすべてのスレッドを折りたたむ"
 
 msgid "Reply to all"
 msgstr "全員に返信"
@@ -6951,13 +6898,11 @@ msgstr "転送済み"
 msgid "Snoozed until {when}"
 msgstr "{when} までスヌーズ中"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "フォルダー"
+msgstr "返信を折りたたむ"
 
-#, fuzzy
 msgid "Show replies"
-msgstr "宛先を表示"
+msgstr "返信を表示"
 
 msgid "In {folder}"
 msgstr "{folder} 内"
@@ -7269,6 +7214,8 @@ msgid ""
 "Remote content is not loaded: nothing shows that the message was not altered "
 "on its way."
 msgstr ""
+"メッセージが配送中に改ざんされたかどうかを確認できないため、外部コンテンツを"
+"読み込みません。"
 
 msgid "Fetch Sender’s Key"
 msgstr "差出人の鍵を取得"
@@ -7353,12 +7300,11 @@ msgstr "購読を解除…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "ブラウザーでリストの購読解除ページを開きます"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "メッセージファイルを開く"
+msgstr "開いているメッセージ"
 
 msgid "Close Others"
-msgstr ""
+msgstr "ほかを閉じる"
 
 msgid "Clear All"
 msgstr "すべて消去"
@@ -7380,34 +7326,33 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "ステータスバー（{n}）"
 
-#, fuzzy
 msgid "Wrong passphrase. Try again."
-msgstr "パスワードが違います。もう一度入力してください。"
+msgstr "パスフレーズが違います。もう一度入力してください。"
 
 msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
+"このメッセージを復号するには、自分の鍵のパスフレーズを入力してください。"
 
-#, fuzzy
 msgid "Enter the passphrase of your key to sign this message."
-msgstr "ログインするにはパスワードを入力してください。"
+msgstr ""
+"このメッセージに署名するには、自分の鍵のパスフレーズを入力してください。"
 
-#, fuzzy
 msgid "Passphrase Needed"
-msgstr "パスフレーズ"
+msgstr "パスフレーズが必要です"
 
-#, fuzzy
 msgid "Unlock"
-msgstr "時刻の表示"
+msgstr "ロックを解除"
 
 msgid "Passphrase"
 msgstr "パスフレーズ"
 
-#, fuzzy
 msgid "Remember passphrase"
-msgstr "パスフレーズの確認"
+msgstr "パスフレーズを保存する"
 
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
+"キーリングに保存します。キーリングのロックを解除できる人は誰でもこの鍵を使え"
+"ます。"
 
 msgid "issued by {issuer}"
 msgstr "発行者：{issuer}"
@@ -7472,18 +7417,16 @@ msgstr "鍵"
 msgid "Key Details"
 msgstr "鍵の詳細"
 
-#, fuzzy
 msgid "Forget Passphrase"
-msgstr "パスフレーズ"
+msgstr "保存したパスフレーズを削除"
 
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} が見つかりました。"
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
-"gpgsm が見つかりません。S/MIME でメールに署名するには、gpgsm をインストールし"
-"てください。"
+"gpgsm が見つかりません。S/MIME でメールの署名と暗号化を行うには、gpgsm をイン"
+"ストールしてください。"
 
 msgid "No certificate of your own"
 msgstr "自分の証明書がありません"
@@ -7491,13 +7434,12 @@ msgstr "自分の証明書がありません"
 msgid "Import one with gpgsm --import."
 msgstr "gpgsm --import で証明書をインポートしてください。"
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "ほかの人の鍵"
+msgstr "ほかの人の証明書"
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
+msgstr[0] "署名付きメールまたはディレクトリから取得した証明書 {n} 件"
 
 msgid "2 years"
 msgstr "2年"
@@ -8040,9 +7982,8 @@ msgstr "一覧の上部"
 msgid "Bottom of the list"
 msgstr "一覧の下部"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "引用文を隠す"
+msgstr "テキストの下"
 
 msgid "Theme"
 msgstr "テーマ"
@@ -8342,12 +8283,11 @@ msgstr "オフにすると、スレッド内のメッセージは閲覧ペイン
 msgid "Expand conversations by default"
 msgstr "既定でスレッドを展開する"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "リスト表示"
+msgstr "返信をツリー形式で表示する"
 
 msgid "In the one-line list, under the message each one answers."
-msgstr ""
+msgstr "1行表示で、各返信を返信元のメッセージの下に表示します。"
 
 msgid "Show your own replies in the message list"
 msgstr "メッセージ一覧に自分の返信を表示する"
@@ -8613,16 +8553,14 @@ msgstr ""
 "スワイプが途中で止まるときは感度を上げてください。マウスでのドラッグには影響"
 "しません。"
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "メッセージ一覧に自分の返信を表示する"
+msgstr "メッセージ一覧に操作ボタンを表示する"
 
 msgid "Only on hover"
-msgstr ""
+msgstr "ポインターを重ねたときのみ"
 
-#, fuzzy
 msgid "Position"
-msgstr "移動先"
+msgstr "表示位置"
 
 msgid "Columns"
 msgstr "列"
@@ -8952,9 +8890,8 @@ msgstr "文法チェックに失敗しました：{error}"
 msgid "No suggestions"
 msgstr "候補なし"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "操作を削除"
+msgstr "リンクを解除"
 
 msgid "Spelling Language"
 msgstr "スペルチェックの言語"
@@ -9225,189 +9162,167 @@ msgstr "スマートフォルダーを編集…"
 msgid "Delete Smart Folder…"
 msgstr "スマートフォルダーを削除…"
 
-#, fuzzy
 msgid "Downloads"
 msgstr "ダウンロード"
 
 msgid "Music"
-msgstr ""
+msgstr "音楽"
 
 msgid "Videos"
-msgstr ""
+msgstr "動画"
 
-#, fuzzy
 msgid "Projects"
 msgstr "プロジェクト"
 
 msgid "Envelope"
-msgstr ""
+msgstr "封筒"
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "プレーンテキストとして貼り付ける"
+msgstr "紙飛行機"
 
 msgid "Paperclip"
-msgstr ""
+msgstr "クリップ"
 
-#, fuzzy
 msgid "Important"
-msgstr "重要度"
+msgstr "重要"
 
 msgid "Bookmark"
-msgstr ""
+msgstr "ブックマーク"
 
-#, fuzzy
 msgid "Conversation"
-msgstr "スレッド"
+msgstr "会話"
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "個人用"
+msgstr "人物"
 
 msgid "People"
-msgstr ""
+msgstr "人々"
 
 msgid "Heart"
-msgstr ""
+msgstr "ハート"
 
 msgid "Smile"
-msgstr ""
+msgstr "笑顔"
 
 msgid "Network"
-msgstr ""
+msgstr "ネットワーク"
 
 msgid "Globe"
-msgstr ""
+msgstr "地球"
 
 msgid "Airplane"
-msgstr ""
+msgstr "飛行機"
 
 msgid "Travel"
-msgstr ""
+msgstr "旅行"
 
 msgid "Food"
-msgstr ""
+msgstr "食べ物"
 
-#, fuzzy
 msgid "Nature"
-msgstr "署名"
+msgstr "自然"
 
 msgid "Activities"
-msgstr ""
+msgstr "アクティビティ"
 
 msgid "Games"
-msgstr ""
+msgstr "ゲーム"
 
 msgid "Bell"
-msgstr ""
+msgstr "ベル"
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
 msgstr "文書"
 
 msgid "Spreadsheet"
-msgstr ""
+msgstr "表計算シート"
 
-#, fuzzy
 msgid "Presentation"
-msgstr "移動先"
+msgstr "プレゼンテーション"
 
 msgid "Pencil"
-msgstr ""
+msgstr "鉛筆"
 
 msgid "Book"
-msgstr ""
+msgstr "本"
 
-#, fuzzy
 msgid "Certificate"
-msgstr "証明"
+msgstr "証明書"
 
 msgid "Package"
-msgstr ""
+msgstr "パッケージ"
 
-#, fuzzy
 msgid "Printer"
-msgstr "印刷…"
+msgstr "プリンター"
 
-#, fuzzy
 msgid "Code"
-msgstr "コードをコピー"
+msgstr "コード"
 
 msgid "Terminal"
-msgstr ""
+msgstr "端末"
 
 msgid "Engineering"
-msgstr ""
+msgstr "工学"
 
 msgid "Science"
-msgstr ""
+msgstr "科学"
 
 msgid "Puzzle"
-msgstr ""
+msgstr "パズル"
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "ライト"
+msgstr "電球"
 
-#, fuzzy
 msgid "Computer"
-msgstr "メッセージ作成"
+msgstr "コンピューター"
 
 msgid "Camera"
-msgstr ""
+msgstr "カメラ"
 
 msgid "Picture"
 msgstr "画像"
 
-#, fuzzy
 msgid "Music note"
-msgstr "次と一致しない"
+msgstr "音符"
 
 msgid "Cloud"
-msgstr ""
+msgstr "雲"
 
-#, fuzzy
 msgid "Sun"
-msgstr "サウンド"
+msgstr "太陽"
 
 msgid "Moon"
-msgstr ""
+msgstr "月"
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "フィールド"
+msgstr "盾"
 
 msgid "Lock"
-msgstr ""
+msgstr "南京錠"
 
 msgid "Key"
 msgstr "キー"
 
-#, fuzzy
 msgid "Verified"
-msgstr "証明"
+msgstr "確認済み"
 
-#, fuzzy
 msgid "Check mark"
-msgstr "校正ツール"
+msgstr "チェックマーク"
 
-#, fuzzy
 msgid "Information"
-msgstr "招待"
+msgstr "情報"
 
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
-#, fuzzy
 msgid "Question"
-msgstr "候補なし"
+msgstr "疑問符"
 
-#, fuzzy
 msgid "Symbols"
-msgstr "シンボリック"
+msgstr "記号"
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -9636,9 +9551,10 @@ msgstr ""
 "キーリングから {email} のパスワードを読み取れませんでした（{e}）。次回接続時"
 "に再試行します。"
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
+msgstr ""
+"「{subject}」を送信できませんでした（{e}）。メッセージは送信トレイにありま"
+"す。"
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
@@ -9646,11 +9562,10 @@ msgstr "再試行しても「{subject}」を送信できませんでした：{e}
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."
-msgstr ""
+msgstr "Bcc を含む暗号化メールの送信に必要な送信トレイを開けませんでした。"
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "この下書きは OpenPGP メッセージではありません。"
+msgstr "この下書きは暗号化されていません。"
 
 msgid "The draft could not be decrypted."
 msgstr "下書きを復号できませんでした。"
@@ -9668,14 +9583,14 @@ msgstr ""
 "{address} の S/MIME 証明書がありません。gpgsm でインポートするか、「送信」メ"
 "ニューで「S/MIME で署名」をオフにしてください。"
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} has no private key. Import the "
 "certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
 "off Sign with S/MIME in the Send menu."
 msgstr ""
-"{address} の S/MIME 証明書がありません。gpgsm でインポートするか、「送信」メ"
-"ニューで「S/MIME で署名」をオフにしてください。"
+"{address} の S/MIME 証明書に対応する秘密鍵がありません。gpgsm で証明書と秘密"
+"鍵を含む .p12 または .pfx ファイルをインポートするか、「送信」メニューで「S/"
+"MIME で署名」をオフにしてください。"
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -10137,22 +10052,22 @@ msgstr "証明書の一覧はサイドバーの「暗号化」で確認できま
 msgid "The Send menu turns it off for one message."
 msgstr "個別のメッセージでは「送信」メニューでオフにできます。"
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "暗号化・署名済み"
+msgstr "可能な場合は暗号化する"
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "受信者全員の鍵がある場合は暗号化する"
+msgstr "すべての宛先に証明書がある場合に暗号化します。"
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
+"証明書は署名付きメールに含まれます。組織の LDAP ディレクトリ（例：{address}）"
+"からも取得できる場合があります。検索時に宛先のメールアドレスをディレクトリに"
+"送信します。"
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "証明"
+msgstr "証明書ディレクトリ"
 
 msgid "GNOME Online Account"
 msgstr "GNOME オンラインアカウント"
@@ -10452,17 +10367,14 @@ msgstr "タグを追加…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "すべてのメールボックスで、他のメールアプリが設定したタグを探す"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP v{version}"
+msgstr "1つ前のバージョン"
 
-#, fuzzy
 msgid "Newer version"
-msgstr "スレッドを削除"
+msgstr "1つ後のバージョン"
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} / {total}"
+msgstr "バージョン {n} / {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "サインインと「カレンダー」の切り替えは GNOME 設定で行います。"
@@ -10492,9 +10404,8 @@ msgstr "このコンピューターに保存"
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "オフにしたカレンダーは、カレンダーの一覧にも表示されなくなります。"
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "使用箇所：{places}"
+msgstr "表示元：{place}"
 
 msgid "Add Account"
 msgstr "アカウントを追加"
@@ -10761,9 +10672,8 @@ msgstr "アプリの再起動後に反映されます。"
 msgid "Conversations mark each message as it comes into view."
 msgstr "スレッド内では、画面に表示されたメッセージから順に既読にします。"
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "既読・未読を切り替え"
+msgstr "ごみ箱に移動したときに既読にする"
 
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 で既定の倍率に戻ります。"
@@ -10777,12 +10687,12 @@ msgstr "個別のメッセージをカード形式で表示する"
 msgid "Off fills the pane edge to edge."
 msgstr "オフにすると、閲覧ペインの幅いっぱいに表示します。"
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "メッセージをリーダービューで開きます。"
+msgstr "複数のメッセージを1つのウィンドウで開く"
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
+"サイドバーで切り替えます。オフにすると1通ずつ別のウィンドウで開きます。"
 
 msgid "Find bar position"
 msgstr "検索バーの位置"
