@@ -42,7 +42,7 @@ const POP3_LIMIT: usize = 200;
 
 /// The inbox's path: the one folder POP3 itself has. Everything else a POP3
 /// account shows is kept on this computer (see [`folders`]).
-const INBOX: &str = "INBOX";
+pub(crate) const INBOX: &str = "INBOX";
 
 /// The inbox's folder id. Numbering puts the inbox first (its kind leads the
 /// order), so it is always 1.

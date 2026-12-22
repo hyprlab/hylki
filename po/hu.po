@@ -9758,9 +9758,6 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "A bővítmény telepítése nem sikerült"
 
-msgid "Remove Downloaded Mail?"
-msgstr ""
-
 #, fuzzy
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
@@ -9769,6 +9766,14 @@ msgstr ""
 "A könyvtár eltávolításra kerül az Evolution Data Server-ről, így az "
 "Evolution és az azt használó egyéb alkalmazások sem látják többé. A "
 "kiszolgálón semmi sem változik."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr ""
 
 msgid "Could Not Remove the Extension"
 msgstr "A bővítményt nem sikerült eltávolítani"

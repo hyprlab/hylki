@@ -7,6 +7,30 @@ use rusqlite::types::Value;
 use super::local_copies::COPIED;
 use super::schema::DOWNLOADED_TABLES;
 use super::Cache;
+use crate::config::{AccountConfig, Protocol};
+use crate::worker::POP3_INBOX;
+
+/// The ids of the POP3 accounts among `accounts`, for the removals of
+/// downloaded mail: see [`filed_here`].
+pub(crate) fn pop3_accounts(accounts: &[AccountConfig]) -> Vec<u32> {
+    accounts
+        .iter()
+        .zip(1u32..)
+        .filter(|(a, _)| a.protocol == Protocol::Pop3)
+        .map(|(_, id)| id)
+        .collect()
+}
+
+/// The rows of `table` that hold mail filed out of the inbox of one of the
+/// `pop3` accounts. Such a folder exists only here and keeps its mail when
+/// the server drops it, so a download there may be the only copy left.
+pub(super) fn filed_here(table: &str, pop3: &[u32]) -> String {
+    let ids: Vec<String> = pop3.iter().map(u32::to_string).collect();
+    format!(
+        "({table}.account_id IN ({}) AND {table}.folder_path <> '{POP3_INBOX}')",
+        ids.join(", ")
+    )
+}
 
 /// Whether `table` holds a row for message `m` or another copy of it: Gmail
 /// files one message under every label, and one download serves them all.
@@ -141,14 +165,16 @@ impl Cache {
     /// [`Cache::remove_downloaded`] before `before` (a Unix time), but an
     /// account in `keep` keeps its downloads back to its own date: a period
     /// kept offline is not removed for being old, only to be downloaded
-    /// again. Returns how many bodies went.
+    /// again. `pop3` is as in [`Cache::remove_downloaded`]. Returns how many
+    /// bodies went.
     pub(crate) fn remove_downloaded_sparing(
         &self,
         before: i64,
         keep: &[(u32, i64)],
+        pop3: &[u32],
     ) -> rusqlite::Result<usize> {
         if keep.is_empty() {
-            return self.remove_downloaded(Some(before));
+            return self.remove_downloaded(Some(before), pop3);
         }
         // Each account's own cut-off, the older of the two dates.
         let mut cutoff = String::from("CASE m.account_id");
@@ -167,7 +193,8 @@ impl Cache {
                 &format!(
                     "DELETE FROM {table} WHERE EXISTS (SELECT 1 FROM messages m \
                      WHERE m.account_id = {table}.account_id AND m.folder_path = {table}.folder_path \
-                     AND m.uid = {table}.uid AND m.ts < {cutoff})"
+                     AND m.uid = {table}.uid AND m.ts < {cutoff}) AND NOT {}",
+                    filed_here(table, pop3)
                 ),
                 params_from_iter(args.iter()),
             )?;
@@ -358,14 +385,63 @@ mod tests {
             c.mark_attachments_checked(1, "INBOX", uid);
         }
 
-        assert_eq!(c.remove_downloaded_sparing(100, &[]).unwrap(), 1);
+        assert_eq!(c.remove_downloaded_sparing(100, &[], &[]).unwrap(), 1);
         assert_eq!(c.load_messages(1, "INBOX", 1).len(), 2);
         for (uid, kept) in [(1, false), (2, true)] {
             assert_eq!(c.load_body(1, "INBOX", uid).is_some(), kept);
             assert_eq!(!c.load_attachments(1, "INBOX", uid).is_empty(), kept);
             assert_eq!(c.attachments_checked(1, "INBOX", uid), kept);
         }
-        assert_eq!(c.remove_downloaded_sparing(100, &[]).unwrap(), 0);
+        assert_eq!(c.remove_downloaded_sparing(100, &[], &[]).unwrap(), 0);
+    }
+
+    /// A POP3 account's folders exist only here: whichever way downloads are
+    /// removed, those of the mail filed there stay.
+    #[test]
+    fn removal_spares_mail_filed_on_a_pop3_account() {
+        let filled = || {
+            let c = Cache::in_memory().unwrap();
+            for (folder, uid) in [(POP3_INBOX, 1), ("Archive", 2)] {
+                add_msg(&c, folder, uid, "a", "subject", 50);
+                c.save_body(1, folder, uid, "body");
+                add_att(&c, folder, uid, 0, "a.txt", b"file");
+                c.mark_attachments_checked(1, folder, uid);
+            }
+            c
+        };
+        let kept = |c: &Cache, folder: &str, uid| {
+            let body = c.load_body(1, folder, uid).is_some();
+            assert_eq!(!c.load_attachments(1, folder, uid).is_empty(), body);
+            assert_eq!(c.attachments_checked(1, folder, uid), body);
+            body
+        };
+        type Removal = fn(&Cache, &[u32]) -> rusqlite::Result<usize>;
+        let removals: [Removal; 3] = [
+            |c, pop3| c.remove_downloaded(None, pop3),
+            |c, pop3| c.remove_downloaded_sparing(100, &[], pop3),
+            |c, pop3| c.remove_downloaded_sparing(100, &[(2, 0)], pop3),
+        ];
+        for remove in removals {
+            let c = filled();
+            assert_eq!(remove(&c, &[1, 3]).unwrap(), 1);
+            assert!(!kept(&c, POP3_INBOX, 1));
+            assert!(kept(&c, "Archive", 2));
+            // Not a POP3 account: its server has the message.
+            let c = filled();
+            assert_eq!(remove(&c, &[3]).unwrap(), 2);
+            assert!(!kept(&c, "Archive", 2));
+        }
+    }
+
+    #[test]
+    fn pop3_accounts_go_by_their_place() {
+        let accounts = ["pop3", "imap", "pop3"].map(|protocol| -> AccountConfig {
+            toml::from_str(&format!(
+                "name = ''\nemail = ''\nimap_host = ''\nusername = ''\nprotocol = '{protocol}'"
+            ))
+            .unwrap()
+        });
+        assert_eq!(pop3_accounts(&accounts), [1, 3]);
     }
 
     #[test]
@@ -376,16 +452,21 @@ mod tests {
         c.save_body(1, "INBOX", 1, "<p>old</p>");
         c.save_body(1, "INBOX", 2, "<p>older</p>");
         // Account 1 keeps everything since 80: only the message from 50 goes.
-        assert_eq!(c.remove_downloaded_sparing(200, &[(1, 80)]).unwrap(), 1);
+        assert_eq!(
+            c.remove_downloaded_sparing(200, &[(1, 80)], &[]).unwrap(),
+            1
+        );
         assert!(c.load_body(1, "INBOX", 1).is_some());
         // Kept all along: nothing goes.
         assert_eq!(
-            c.remove_downloaded_sparing(200, &[(1, i64::MIN)]).unwrap(),
+            c.remove_downloaded_sparing(200, &[(1, i64::MIN)], &[])
+                .unwrap(),
             0
         );
         // Another account's period spares nothing here.
         assert_eq!(
-            c.remove_downloaded_sparing(200, &[(2, i64::MIN)]).unwrap(),
+            c.remove_downloaded_sparing(200, &[(2, i64::MIN)], &[])
+                .unwrap(),
             1
         );
     }

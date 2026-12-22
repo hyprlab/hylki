@@ -108,9 +108,9 @@ fn downloaded_mail_goes_and_the_index_stays() {
         c.conn.execute("INSERT INTO attachments (account_id, folder_path, uid, idx, name, data) VALUES (1, 'INBOX', ?1, 0, 'a', x'0102')", [uid]).unwrap();
     }
     assert_eq!(c.downloaded_size(), (10, 4));
-    assert_eq!(c.remove_downloaded(Some(300)).unwrap(), 1);
+    assert_eq!(c.remove_downloaded(Some(300), &[]).unwrap(), 1);
     assert_eq!(c.downloaded_size(), (5, 2));
-    assert_eq!(c.remove_downloaded(None).unwrap(), 1);
+    assert_eq!(c.remove_downloaded(None, &[]).unwrap(), 1);
     assert_eq!(c.downloaded_size(), (0, 0));
     let left: i64 = c
         .conn

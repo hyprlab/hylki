@@ -3790,7 +3790,9 @@ offline. **Settings → System → Storage** shows what they take up.
 or 30 days) removes older ones a couple of minutes after Hylki starts and
 every six hours after. Either way the list of every message stays, so the
 message list and search are unchanged, and a removed message is fetched again
-when it is opened. Nothing on the server changes.
+when it is opened. Nothing on the server changes. On a POP3 account both clear
+only the inbox: mail in its other folders is kept, as it may no longer be on
+the server (see [POP3 folders](#pop3-folders)).
 
 **Keep mail cached**, in an account's Syncing settings, downloads every
 message of a period ahead of being opened: the last week, month or year, or all

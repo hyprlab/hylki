@@ -266,7 +266,7 @@ mod tests {
             let kept = first.is_some_and(|m| c.load_body(1, INBOX, m.uid).is_some());
 
             // A body removed (Keep downloaded mail, say) comes back.
-            c.remove_downloaded(None).expect("remove");
+            c.remove_downloaded(None, &[]).expect("remove");
             worker.offline = Offline::default();
             for _ in 0..20 {
                 if worker.offline.wait().is_some() {

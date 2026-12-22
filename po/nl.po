@@ -9473,15 +9473,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Kan de extensie niet installeren"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Gedownloade e-mail verwijderen?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "E-mail en bijlagen op deze computer worden verwijderd en opnieuw opgehaald "
 "wanneer ze worden geopend. Er verandert niets op de server."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Gedownloade e-mail verwijderen?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Kan de extensie niet verwijderen"

@@ -8706,14 +8706,19 @@ msgstr "邮件 {bodies}，附件 {files}。合计 {total}，包含邮件列表�
 msgid "Could Not Install the Extension"
 msgstr "无法安装扩展"
 
-msgid "Remove Downloaded Mail?"
-msgstr "移除已下载的邮件？"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "此计算机上的邮件和附件将被移除，并在打开时重新获取。服务器上的内容不会改变。"
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "移除已下载的邮件？"
 
 msgid "Could Not Remove the Extension"
 msgstr "无法移除扩展"

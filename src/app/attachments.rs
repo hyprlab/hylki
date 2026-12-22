@@ -24,7 +24,8 @@ use crate::ui::dialog::confirm_destructive;
 /// Remove downloaded mail older than `days` (#394), off the main thread;
 /// 0 keeps it all. An account keeping a period offline (#536) keeps that
 /// period, or the prune would remove what its download brings back, and
-/// On This Computer (#552) keeps it all, for the same reason.
+/// On This Computer (#552) keeps it all, for the same reason. Mail filed on
+/// a POP3 account stays, as it may be on no server.
 pub(super) fn prune_downloads(days: u32) {
     if days == 0 {
         return;
@@ -47,8 +48,11 @@ pub(super) fn prune_downloads(days: u32) {
             Some((i as u32 + 1, since?))
         })
         .collect();
+    let pop3 = crate::cache::pop3_accounts(&accounts);
     std::thread::spawn(move || {
-        match crate::cache::Cache::open().and_then(|c| c.remove_downloaded_sparing(before, &keep)) {
+        match crate::cache::Cache::open()
+            .and_then(|c| c.remove_downloaded_sparing(before, &keep, &pop3))
+        {
             Ok(0) => {}
             Ok(n) => {
                 tracing::info!("storage: removed {n} downloaded message(s) older than {days} days")

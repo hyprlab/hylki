@@ -9233,15 +9233,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Impossible d’installer l’extension"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Supprimer le courrier téléchargé ?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Le courrier et les pièces jointes présents sur cet ordinateur sont supprimés "
 "puis téléchargés de nouveau à l’ouverture. Rien ne change sur le serveur."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Supprimer le courrier téléchargé ?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Impossible de supprimer l’extension"

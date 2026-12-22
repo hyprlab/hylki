@@ -18,6 +18,11 @@
   couple of minutes after Hylki starts, may remove a lot of old downloads at
   once; they are fetched again when opened. When the account list cannot be
   read, nothing is removed.
+- **Fix: removing downloads could lose POP3 mail for good.** Mail filed into
+  Archive, Trash or another folder of a POP3 account stays there after the
+  server drops it, so the download may be the only copy. **Keep downloaded
+  mail** and **Remove…** in **Settings → System → Storage** now leave those
+  folders alone and clear only the account's inbox.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
   takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
   files, and asks which account and folder they go to, or keeps the folders

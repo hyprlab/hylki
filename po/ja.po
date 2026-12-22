@@ -8972,15 +8972,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "拡張機能をインストールできませんでした"
 
-msgid "Remove Downloaded Mail?"
-msgstr "ダウンロードしたメールを削除しますか？"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "このコンピューターに保存したメールと添付ファイルを削除し、次に開くときに再取"
 "得します。サーバー上のデータは保持されます。"
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "ダウンロードしたメールを削除しますか？"
 
 msgid "Could Not Remove the Extension"
 msgstr "拡張機能を削除できませんでした"

@@ -76,6 +76,7 @@ use lane::cache_lane;
 use mock::run_mock;
 pub(crate) use outbox::{answered_copies, keep_after_stop, park_for_next_launch, reply_copy_path};
 use pop3::run_pop3;
+pub(crate) use pop3::INBOX as POP3_INBOX;
 pub(crate) use render::attachments::{attachments_of, extract_attachments_of, guess_mime};
 pub(crate) use render::body::{extract_body, extract_plain, plain_document, wrap_plain};
 pub(crate) use render::body::{is_plain_version, PLAIN_VERSION_MARK};

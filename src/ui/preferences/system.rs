@@ -130,10 +130,13 @@ impl Preferences {
         sender: ComponentSender<Self>,
         root: &adw::Window,
     ) {
-        let dialog = adw::AlertDialog::new(
-            Some(&i18n("Remove Downloaded Mail?")),
-            Some(&i18n("Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes.")),
-        );
+        let mut body = i18n("Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes.");
+        let accounts = crate::config::load().unwrap_or_default();
+        if !crate::cache::pop3_accounts(&accounts).is_empty() {
+            body.push_str("\n\n");
+            body.push_str(&i18n("Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."));
+        }
+        let dialog = adw::AlertDialog::new(Some(&i18n("Remove Downloaded Mail?")), Some(&body));
         dialog.add_response("cancel", &i18n("Cancel"));
         dialog.add_response("remove", &i18n("Remove"));
         dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
@@ -153,8 +156,14 @@ impl Preferences {
         let s = sender.input_sender().clone();
         gtk::glib::spawn_future_local(async move {
             let _ = gtk::gio::spawn_blocking(|| {
+                // Without the account list nothing says what must stay.
+                let Some(accounts) = crate::config::load() else {
+                    tracing::warn!("storage: no account list, downloaded mail kept");
+                    return;
+                };
+                let pop3 = crate::cache::pop3_accounts(&accounts);
                 match crate::cache::Cache::open().and_then(|c| {
-                    let n = c.remove_downloaded(None)?;
+                    let n = c.remove_downloaded(None, &pop3)?;
                     let _ = c.compact();
                     Ok(n)
                 }) {

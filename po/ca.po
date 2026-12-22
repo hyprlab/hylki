@@ -9597,15 +9597,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "No s'ha pogut instal·lar l'extensió"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Vols eliminar el correu baixat?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "El correu i els adjunts d'aquest ordinador s'eliminen i es tornen a obtenir "
 "quan s'obren. Res canvia al servidor."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Vols eliminar el correu baixat?"
 
 msgid "Could Not Remove the Extension"
 msgstr "No s'ha pogut eliminar l'extensió"

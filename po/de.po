@@ -9292,9 +9292,6 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Konnte die Erweiterung nicht installieren"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Heruntergeladene Nachrichten löschen?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
@@ -9302,6 +9299,14 @@ msgstr ""
 "Alle auf diesem Computer gespeicherten Nachrichten und Anhänge werden "
 "entfernt und beim Öffnen erneut vom Server geladen. Auf dem Server wird "
 "nichts verändert."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Heruntergeladene Nachrichten löschen?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Erweiterung konnte nicht entfernt werden"
