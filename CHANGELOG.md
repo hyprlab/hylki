@@ -12,6 +12,12 @@
   main window. They are now independent windows.
 - **Fix: the first account had no name in Move To and Copy To.** With several
   accounts, the folders at the top of the list had no heading.
+- **Fix: Keep downloaded mail removed nothing** (PR #854 by inryoku). With a
+  limit chosen in **Settings → System → Storage** and every account on Newest
+  messages, the cleanup failed each time. It now works, so the first one, a
+  couple of minutes after Hylki starts, may remove a lot of old downloads at
+  once; they are fetched again when opened. When the account list cannot be
+  read, nothing is removed.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
   takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
   files, and asks which account and folder they go to, or keeps the folders

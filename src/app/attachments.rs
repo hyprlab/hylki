@@ -29,10 +29,13 @@ pub(super) fn prune_downloads(days: u32) {
     if days == 0 {
         return;
     }
+    // Without the account list we cannot tell which downloads must stay.
+    let Some(accounts) = config::load() else {
+        return;
+    };
     let now = crate::datefmt::now();
     let before = now - i64::from(days) * 86_400;
-    let keep: Vec<(u32, i64)> = config::load()
-        .unwrap_or_default()
+    let keep: Vec<(u32, i64)> = accounts
         .iter()
         .enumerate()
         .filter_map(|(i, a)| {
