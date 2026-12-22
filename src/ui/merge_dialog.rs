@@ -144,6 +144,81 @@ fn duration_label(n: usize, interval: std::time::Duration) -> String {
     }
 }
 
+/// Kept free between the dialog and the edges of the window it is over.
+const EDGE: i32 = 12;
+
+/// Keeps the dialog, buttons and all, inside the window it is over: what is
+/// above the buttons scrolls once there is no more room.
+///
+/// It opens centred, but one that grows while open keeps its top edge, and a
+/// Wayland client cannot move it. A small dialog that a file filled ran off
+/// the bottom of the screen with its Send button, though no taller than the
+/// window.
+///
+/// The references are weak: rows inside the scroller hold on to this, and
+/// strong ones would keep the closed dialog and its composer in memory.
+#[allow(deprecated)] // adw::MessageDialog, see ui::dialog
+#[derive(Clone)]
+struct Fit {
+    dialog: gtk::glib::WeakRef<adw::MessageDialog>,
+    scroller: gtk::glib::WeakRef<gtk::ScrolledWindow>,
+    parent: gtk::glib::WeakRef<gtk::Window>,
+}
+
+#[allow(deprecated)] // adw::MessageDialog, see ui::dialog
+impl Fit {
+    /// How tall a widget wants to be at the width it wants, where its text
+    /// wraps.
+    fn natural(widget: &impl IsA<gtk::Widget>) -> i32 {
+        let width = widget.measure(gtk::Orientation::Horizontal, -1).1;
+        widget.measure(gtk::Orientation::Vertical, width).1
+    }
+
+    /// Show it centred, as tall as it needs, up to the window's height.
+    fn open(&self) {
+        let (Some(dialog), Some(scroller)) = (self.dialog.upgrade(), self.scroller.upgrade())
+        else {
+            return;
+        };
+        let window = self.parent.upgrade().map_or(0, |w| w.height());
+        if window <= 0 {
+            dialog.present();
+            return;
+        }
+        let hold_to = |height: i32| {
+            let buttons = Self::natural(&dialog) - Self::natural(&scroller);
+            scroller.set_max_content_height((height - buttons).max(1));
+        };
+        hold_to(window - 2 * EDGE);
+        let opened = Self::natural(&dialog);
+        dialog.present();
+        // From here on there is only the room below its top edge.
+        hold_to(room_below(window, opened) - EDGE);
+    }
+
+    /// Open it again, centred, if what it now shows no longer fits below
+    /// its top edge.
+    fn reopen_if_cut(&self) {
+        let (Some(dialog), Some(scroller)) = (self.dialog.upgrade(), self.scroller.upgrade())
+        else {
+            return;
+        };
+        let cut = scroller
+            .child()
+            .is_some_and(|c| Self::natural(&c) > scroller.max_content_height());
+        if cut && dialog.is_visible() {
+            dialog.set_visible(false);
+            self.open();
+        }
+    }
+}
+
+/// From the top edge of a dialog `dialog` tall, centred over a window
+/// `window` tall, to the window's bottom edge.
+fn room_below(window: i32, dialog: i32) -> i32 {
+    window - (window - dialog).max(0) / 2
+}
+
 /// Show the dialog over `parent`. `done` gets the messages to send, one per
 /// row with an address, and the wait from one to the next if the rate is
 /// limited.
@@ -311,8 +386,8 @@ pub(crate) fn show(
     bx.append(&note);
     bx.append(&preview);
     bx.append(&rate_list);
-    // The dialog is held to its window's height: in a short composer
-    // window everything below the text scrolls rather than run off it.
+    // The dialog is held to its window (see `Fit`): what does not fit
+    // above the buttons scrolls.
     // A scrolled window clips at its edges, which would cut the lists'
     // outlines, shadows and focus rings: the content keeps a margin for
     // them, which the stylesheet takes back outside, so the lists still
@@ -334,6 +409,11 @@ pub(crate) fn show(
     outer.set_propagate_natural_width(true);
     outer.set_child(Some(&bx));
     dialog.set_extra_child(Some(&outer));
+    let fit = Fit {
+        dialog: dialog.downgrade(),
+        scroller: outer.downgrade(),
+        parent: parent.downgrade(),
+    };
 
     let start = Rc::new(start);
     let merged = Rc::new(RefCell::new(Merged::default()));
@@ -497,7 +577,11 @@ pub(crate) fn show(
     };
     {
         let refresh = refresh.clone();
-        blank_row.connect_active_notify(move |_| refresh());
+        let fit = fit.clone();
+        blank_row.connect_active_notify(move |_| {
+            refresh();
+            fit.reopen_if_cut();
+        });
     }
     // The file last read, kept for going back to it from a group.
     let file_table: Rc<RefCell<Source>> = Rc::new(RefCell::new((Ok(None), String::new())));
@@ -520,9 +604,10 @@ pub(crate) fn show(
     {
         let (use_table, file_table, file_row) =
             (use_table.clone(), file_table.clone(), file_row.clone());
-        let dialog_ref = dialog.clone();
+        let (dialog_ref, fit) = (dialog.clone(), fit.clone());
         choose.connect_clicked(move |_| {
             let picker = csv_file_dialog();
+            let fit = fit.clone();
             let (use_table, file_table, file_row) =
                 (use_table.clone(), file_table.clone(), file_row.clone());
             picker.open(Some(&dialog_ref), gtk::gio::Cancellable::NONE, move |res| {
@@ -534,6 +619,7 @@ pub(crate) fn show(
                 let source = (read_table(&path), name);
                 *file_table.borrow_mut() = source.clone();
                 use_table(source);
+                fit.reopen_if_cut();
             });
         });
     }
@@ -545,6 +631,7 @@ pub(crate) fn show(
             file_row.clone(),
             start.clone(),
         );
+        let fit = fit.clone();
         row.connect_selected_notify(move |row| {
             let picked = row.selected() as usize;
             file_row.set_visible(picked == 0);
@@ -552,6 +639,7 @@ pub(crate) fn show(
                 Some((name, members)) => use_table((Ok(Some(group_table(members))), name.clone())),
                 None => use_table(file_table.borrow().clone()),
             }
+            fit.reopen_if_cut();
         });
     }
 
@@ -573,8 +661,11 @@ pub(crate) fn show(
         *file_table.borrow_mut() = source.clone();
         use_table(source);
     }
-    dialog.present();
-    showcase(&dialog, &file_row, &blank_row, &*use_table);
+    fit.open();
+    showcase(&dialog, &file_row, &blank_row, &|source| {
+        use_table(source);
+        fit.reopen_if_cut();
+    });
 }
 
 /// HYLKI_SHOWCASE_MERGE=<csv>:<png> (demo only) reads the file as if it
@@ -652,9 +743,18 @@ fn read_table(path: &Path) -> Result<Option<Table>, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::duration_label;
+    use super::{duration_label, room_below};
     use crate::config::MergeRate;
     use std::time::Duration;
+
+    /// The measures of a 1280x800 KDE screen, where Send was out of sight.
+    #[test]
+    fn a_dialog_that_grows_has_the_room_below_its_top() {
+        assert_eq!(room_below(754, 226), 754 - 264);
+        assert_eq!(room_below(754, 754), 754);
+        // Taller than its window, it starts at the top.
+        assert_eq!(room_below(400, 500), 400);
+    }
 
     #[test]
     fn a_rate_is_a_wait_between_messages() {

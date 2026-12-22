@@ -14,6 +14,11 @@
   (#847). Cancelling the prompt for the key to sign a message with brought it
   back twice. The message now goes back to its composer at once, and a mail
   merge stops.
+- **Fix: the Mail Merge dialog ran off the bottom of the screen** (#447). On a
+  small screen, choosing a file made the dialog grow past the bottom edge and
+  took its Send button along. It now stays inside its window: it opens
+  centred again when it needs more room, and what still does not fit scrolls
+  above the buttons.
 - **Fix: the wrong reason for encrypted mail that would not open** (#847,
   reported by c-s-1). A message encrypted to several people was called
   "Encrypted to a certificate you do not have" when your certificate had
