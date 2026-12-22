@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fix: the first account had no name in Move To and Copy To.** With several
+  accounts, the folders at the top of the list had no heading.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
   takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
   files, and asks which account and folder they go to, or keeps the folders

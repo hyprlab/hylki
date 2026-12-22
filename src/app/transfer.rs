@@ -101,8 +101,9 @@ impl AppModel {
     }
 
     /// What the Move To picker lists: `own` account's folders less
-    /// `exclude`, then, each under its name and in sidebar order, the
-    /// folders of the other accounts that can take the mail (#265).
+    /// `exclude`, then, in sidebar order, the folders of the other accounts
+    /// that can take the mail (#265). Each account's are under its name,
+    /// unless there is only the one.
     pub(super) fn picker_accounts(
         &self,
         own: u32,
@@ -140,6 +141,9 @@ impl AppModel {
                 exclude: None,
                 hierarchy: self.drawn_hierarchy(a.id),
             });
+        }
+        if out.len() > 1 {
+            out[0].heading = Some(self.account_name(out[0].account_id));
         }
         out
     }
