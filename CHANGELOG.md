@@ -162,7 +162,8 @@
   looked inside; the others listed the encrypted file itself.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
-  throughout, 2814 of 3105 strings translated.
+  throughout, 2811 of 3186 strings translated; German (PR #851 by Samuel
+  Edlmeier), 3122 of 3186.
 
 ## 2.2.0 — 2026-12-17
 

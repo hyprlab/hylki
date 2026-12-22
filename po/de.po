@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-17 18:17+0100\n"
+"PO-Revision-Date: 2026-12-21 22:10+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -1296,14 +1296,13 @@ msgid "Open or fold a conversation in the list"
 msgstr "Unterhaltung in der Liste öffnen oder einklappen"
 
 msgid "Back to the message read before, or forward again"
-msgstr ""
+msgstr "Zurück zur zuvor gelesenen Nachricht oder wieder vorwärts"
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "Anzeige im Nachrichtenkopf und beim Verfassen."
+msgstr "Zur zuvor gelesenen Nachricht wechseln und zurück"
 
 msgid "Recently Read"
-msgstr ""
+msgstr "Zuletzt gelesen"
 
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
@@ -1372,9 +1371,8 @@ msgstr "Fokusmodus ein- oder ausschalten"
 msgid "Turn fullscreen on or off"
 msgstr "Vollbildmodus ein- oder ausschalten"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "Fokusmodus ein- oder ausschalten"
+msgstr "Gruppierung von Unterhaltungen ein- oder ausschalten"
 
 msgid "Reading pane right of the list, below it, or off"
 msgstr "Lesebereich rechts neben der Liste, unterhalb oder aus"
@@ -1470,13 +1468,11 @@ msgstr "Als gelesen oder ungelesen markieren"
 msgid "Move to Folder"
 msgstr "In Ordner verschieben"
 
-#, fuzzy
 msgid "Go Back"
 msgstr "Zurück"
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "Weiterleiten"
+msgstr "Weiter"
 
 msgid "Redo"
 msgstr "Wiederholen"
@@ -1500,11 +1496,10 @@ msgid "Hide Reading Pane"
 msgstr "Lesebereich ausblenden"
 
 msgid "Turn Conversation Grouping Off"
-msgstr ""
+msgstr "Gruppierung von Unterhaltungen ausschalten"
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "Unterhaltung mit Stern markieren"
+msgstr "Gruppierung von Unterhaltungen einschalten"
 
 msgid "Mail Accounts"
 msgstr "E-Mail-Konten"
@@ -2714,6 +2709,9 @@ msgid ""
 "The certificate that issued the S/MIME certificate for {address} is missing. "
 "Import your certificate authority’s certificates with gpgsm."
 msgstr ""
+"Das Zertifikat der ausstellenden Zertifizierungsstelle für das S/MIME-"
+"Zertifikat von {address} fehlt. Die Zertifikate der Zertifizierungsstelle "
+"mit »gpgsm« importieren."
 
 #, fuzzy
 msgid "S/MIME certificate from {issuer}, valid until {date}."
@@ -4068,15 +4066,13 @@ msgstr "Weitere werden geladen…"
 msgid "{shown} of {total}"
 msgstr "{shown} von {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} Person"
-msgstr[1] "{n} Personen"
+msgstr[0] "{n} Version"
+msgstr[1] "{n} Versionen"
 
-#, fuzzy
 msgid "Version {n}"
-msgstr "Version"
+msgstr "Version {n}"
 
 msgid "Previous"
 msgstr "Vorherige"
@@ -4096,9 +4092,8 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Ordner für Anhänge"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "Nachrichten nach Unterhaltungen gruppieren"
+msgstr "Dateiversionen gruppieren"
 
 msgid "File"
 msgstr "Datei"
@@ -5137,23 +5132,24 @@ msgid ""
 "{account} is set up in {place} and in {other}. Settings → Accounts can "
 "change this later."
 msgstr ""
+"{account} ist in {place} und in {other} eingerichtet. Unter »Einstellungen → "
+"Konten« kann dies später geändert werden."
 
 msgid ""
 "{account} is set up more than once. Settings → Accounts can change this "
 "later."
 msgstr ""
+"{account} ist mehrfach eingerichtet. Unter »Einstellungen → Konten« kann "
+"dies später geändert werden."
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "Kalenderdateien"
+msgstr "Kalender werden doppelt angezeigt"
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "Ein- oder ausblenden"
+msgstr "Doppelt anzeigen"
 
-#, fuzzy
 msgid "Show Once"
-msgstr "Sichtbar"
+msgstr "Nur einmal anzeigen"
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Willkommen in Hylki, früher {old}"
@@ -6771,7 +6767,7 @@ msgstr[0] "Neue Nachricht mit einem Download-Link beginnen"
 msgstr[1] "Neue Nachricht mit Download-Links beginnen"
 
 msgid "One Color"
-msgstr ""
+msgstr "Einfarbig"
 
 msgid "One message"
 msgid_plural "{n} messages"
@@ -6868,13 +6864,11 @@ msgstr "Alle Nachrichten der Unterhaltung ausklappen"
 msgid "Collapse every message of the conversation"
 msgstr "Alle Nachrichten der Unterhaltung einklappen"
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "Unterhaltung in der Liste öffnen oder einklappen"
+msgstr "Alle Unterhaltungen in der Liste ausklappen"
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "Unterhaltung in der Liste öffnen oder einklappen"
+msgstr "Alle Unterhaltungen in der Liste einklappen"
 
 msgid "Reply to all"
 msgstr "Allen antworten"
@@ -7205,13 +7199,11 @@ msgstr "Weitergeleitet"
 msgid "Snoozed until {when}"
 msgstr "Zurückgestellt bis {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "Ordner"
+msgstr "Antworten einklappen"
 
-#, fuzzy
 msgid "Show replies"
-msgstr "Empfänger anzeigen"
+msgstr "Antworten anzeigen"
 
 msgid "In {folder}"
 msgstr "In {folder}"
@@ -7615,12 +7607,11 @@ msgstr "Abmelden…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Öffnet die Abmeldeseite der Liste im Browser"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "Nachrichtdatei öffnen"
+msgstr "Geöffnete Nachrichten"
 
 msgid "Close Others"
-msgstr ""
+msgstr "Andere schließen"
 
 msgid "Clear All"
 msgstr "Alles löschen"
@@ -8285,9 +8276,8 @@ msgstr "Oberstes Element der Liste"
 msgid "Bottom of the list"
 msgstr "Unterstes Element der Liste"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "Zitierten Text nicht anzeigen"
+msgstr "Unter dem Text"
 
 msgid "Theme"
 msgstr "Erscheinungsbild"
@@ -8591,12 +8581,11 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Unterhaltungen standardmäßig ausklappen"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "Als Liste anzeigen"
+msgstr "Antworten als Baum anzeigen"
 
 msgid "In the one-line list, under the message each one answers."
-msgstr ""
+msgstr "In der einzeiligen Liste, unter der jeweils beantworteten Nachricht."
 
 msgid "Show your own replies in the message list"
 msgstr "Eigene Antworten in der Nachrichtenliste anzeigen"
@@ -8878,16 +8867,14 @@ msgstr ""
 "Den Wert erhöhen, falls Wischgesten vorzeitig abbrechen. Mauszug-Aktionen "
 "bleiben unbeeinflusst."
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "Aktionspalette in der Nachrichtenliste"
+msgstr "Aktionen in der Nachrichtenliste einblenden"
 
 msgid "Only on hover"
-msgstr ""
+msgstr "Nur beim Darüberfahren"
 
-#, fuzzy
 msgid "Position"
-msgstr "Ziel"
+msgstr "Position"
 
 msgid "Columns"
 msgstr "Spalten"
@@ -9225,9 +9212,8 @@ msgstr "Grammatikprüfung fehlgeschlagen: {error}"
 msgid "No suggestions"
 msgstr "Keine Vorschläge"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "Aktion entfernen"
+msgstr "Link entfernen"
 
 msgid "Spelling Language"
 msgstr "Sprache für Rechtschreibprüfung"
@@ -9931,14 +9917,15 @@ msgstr ""
 "Kein S/MIME-Zertifikat für {address} vorhanden. Ein Zertifikat mit »gpgsm« "
 "importieren oder »Mit S/MIME signieren« im Menü »Senden« deaktivieren."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} has no private key. Import the "
 "certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
 "off Sign with S/MIME in the Send menu."
 msgstr ""
-"Kein S/MIME-Zertifikat für {address} vorhanden. Ein Zertifikat mit »gpgsm« "
-"importieren oder »Mit S/MIME signieren« im Menü »Senden« deaktivieren."
+"Das S/MIME-Zertifikat für {address} enthält keinen privaten Schlüssel. Das "
+"Zertifikat zusammen mit dem Schlüssel (einer .p12- oder .pfx-Datei) mit "
+"»gpgsm« importieren oder im Menü »Senden« die Option »Mit S/MIME signieren« "
+"deaktivieren."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -10738,17 +10725,14 @@ msgid "Look through every mailbox for tags other clients have set"
 msgstr ""
 "Alle Postfächer nach Tags durchsuchen, die andere Programme gesetzt haben"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP v{version}"
+msgstr "Frühere Version"
 
-#, fuzzy
 msgid "Newer version"
-msgstr "Unterhaltung löschen"
+msgstr "Aktuellere Version"
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} von {total}"
+msgstr "Version {n} von {total}"
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
@@ -10780,9 +10764,8 @@ msgstr ""
 "Bei deaktiviertem »Kalender« werden Kalender auch nicht mehr in der "
 "Kalenderliste angezeigt."
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "In {places}"
+msgstr "Angezeigt aus {place}"
 
 msgid "Add Account"
 msgstr "Konto hinzufügen"
@@ -11081,12 +11064,13 @@ msgid "Off fills the pane edge to edge."
 msgstr ""
 "Bei Deaktivierung erfolgt die Darstellung randlos über die gesamte Fläche."
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "Nachrichten in der Leseansicht öffnen."
+msgstr "Nachrichten im selben Fenster öffnen"
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
+"Eine Seitenleiste wechselt zwischen ihnen. Ist die Option deaktiviert, wird "
+"für jede ein eigenes Fenster geöffnet."
 
 msgid "Find bar position"
 msgstr "Position der Suchleiste"
