@@ -36,7 +36,7 @@ Everyone whose work is in the app is named in
   `tools/update-pot.sh`.
 - There's no CLA. By opening a pull request you agree your contribution ships
   under the [AGPL-3.0-or-later](../LICENSE), and that it may be adapted before
-  it lands, with the change explained on the pull request.
+  it lands. A translation's pull request lists what was changed in it.
 - Contributions are credited by name and handle, so say if you would rather be
   credited differently, or not at all.
 
