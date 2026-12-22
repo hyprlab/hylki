@@ -406,6 +406,9 @@ impl AppModel {
             } => {
                 self.confirm_empty_folder(account_id, folder_id, name, path, &sender);
             }
+            CtxAction::DeleteOldMail { account_id, path } => {
+                self.show_mail_age(account_id, path, &sender);
+            }
             CtxAction::HideFolder { account_id, path } => {
                 self.hide_folders(account_id, vec![path]);
             }

@@ -1329,6 +1329,59 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copiando un mensaje al almacenamiento de este equipo…"
 msgstr[1] "Copiando {n} mensajes al almacenamiento de este equipo…"
 
+msgid "Days"
+msgstr "Días"
+
+msgid "Weeks"
+msgstr "Semanas"
+
+msgid "Months"
+msgstr "Meses"
+
+msgid "Years"
+msgstr "Años"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Todavía no hay mensajes a los que responder."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} mensaje"
+msgstr[1] "{count} mensajes"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "No se pudo copiar el código"
+
+msgid "Counting messages…"
+msgstr "Contando los mensajes…"
+
+msgid "No {v1} folder available"
+msgstr "No hay ninguna carpeta {v1} disponible"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Eliminar {n} mensajes"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Guardar"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "No se pudo mover un mensaje en el servidor."
+
 msgid "This message is encrypted. Edit it to read it."
 msgstr "Este mensaje está cifrado. Edítelo para leerlo."
 
@@ -1824,9 +1877,6 @@ msgid ""
 msgstr ""
 "Se eliminarán del servidor en lugar de enviarse a la Papelera. Esta acción "
 "no se puede deshacer."
-
-msgid "No {v1} folder available"
-msgstr "No hay ninguna carpeta {v1} disponible"
 
 msgid "No Junk folder available for this account"
 msgstr ""
@@ -3317,9 +3367,6 @@ msgstr "Editar alias"
 msgid "Add Alias"
 msgstr "Añadir alias"
 
-msgid "Save"
-msgstr "Guardar"
-
 msgid "Display name (optional)"
 msgstr "Nombre para mostrar (opcional)"
 
@@ -4612,18 +4659,6 @@ msgstr "Cada"
 
 msgid "Unit"
 msgstr "Unidad"
-
-msgid "Days"
-msgstr "Días"
-
-msgid "Weeks"
-msgstr "Semanas"
-
-msgid "Months"
-msgstr "Meses"
-
-msgid "Years"
-msgstr "Años"
 
 msgid "Day {n}"
 msgstr "Día {n}"
@@ -6962,9 +6997,6 @@ msgstr "Conservar las carpetas"
 
 msgid "Folders the account does not have are created."
 msgstr "Se crean las carpetas que no existen en la cuenta."
-
-msgid "Counting messages…"
-msgstr "Contando los mensajes…"
 
 msgid "it could not be read"
 msgstr "no se pudo leer"
@@ -9455,6 +9487,10 @@ msgstr "Aplicar filtros"
 
 msgid "Edit Filter…"
 msgstr "Editar filtro…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Eliminar {n} mensajes"
 
 msgid "Rename Folder…"
 msgstr "Renombrar carpeta…"

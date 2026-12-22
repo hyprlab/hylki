@@ -8,7 +8,8 @@ use crate::worker::graph::index::{
     graph_backfill_with, graph_index_plan, graph_sync_folder, GraphRun, GRAPH_BACKFILL_CHUNK,
 };
 use crate::worker::graph::messages::{
-    graph_due, graph_find_by_msgid, graph_id_page, graph_ids_url, graph_message, GRAPH_FIRST_PAGE,
+    graph_due, graph_find_by_msgid, graph_id_page, graph_ids_url, graph_message, graph_old_ids,
+    GRAPH_FIRST_PAGE,
 };
 use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
@@ -440,6 +441,33 @@ fn a_due_date_is_read_only_from_an_open_flag() {
         graph_due(&serde_json::json!({ "flagStatus": "flagged" })),
         0
     );
+}
+
+/// #842: every page of the old mail is read, and only what is known not to
+/// be starred is named.
+#[test]
+fn old_mail_is_listed_whole_without_the_starred() {
+    let item =
+        |id: &str, status: &str| serde_json::json!({ "id": id, "flag": { "flagStatus": status } });
+    let (origin, server) = serve(vec![
+        answer(
+            "receivedDateTime%20lt%202026-08-01T00:00:00Z",
+            200,
+            serde_json::json!({
+                "value": [item("M1", "notFlagged"), item("M2", "flagged")],
+                "@odata.nextLink": "{origin}/next",
+            }),
+        ),
+        answer(
+            "/next",
+            200,
+            serde_json::json!({ "value": [item("M3", "complete"), { "id": "M4" }] }),
+        ),
+    ]);
+    let base = format!("{origin}/me");
+    let ids = graph_old_ids("t", &base, "F1", "2026-08-01T00:00:00Z").expect("ids");
+    assert_eq!(ids, ["M1", "M3"]);
+    assert!(server.join().expect("server")[0].contains("/mailFolders/F1/"));
 }
 
 /// #536: kept offline, a message's MIME comes down from `$value` and is

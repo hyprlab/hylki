@@ -245,6 +245,9 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             }
             MailRequest::Quota => self.on_quota().await,
             MailRequest::CountFolder { path } => self.on_count_folder(path).await,
+            MailRequest::FindOld { path, before, gen } => {
+                self.on_find_old(path, before, gen).await
+            }
             MailRequest::FindKeywords => self.on_find_keywords().await,
             MailRequest::RefreshKeywords { .. } => self.on_refresh_keywords().await,
             // Not checked past the listing's newest page yet (#532).

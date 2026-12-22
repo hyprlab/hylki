@@ -104,6 +104,15 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 let count = Some(self.store.counts(&path).0);
                 emit(WorkerEvent::FolderCounted { path, count });
             }
+            // By the date the list shows (#842), not by the file's change
+            // time, which reading or starring a message moves.
+            MailRequest::FindOld { path, before, gen } => {
+                let uids = self
+                    .cache
+                    .as_ref()
+                    .and_then(|c| c.older_than(account_id, &path, before));
+                emit(WorkerEvent::OldFound { gen, uids });
+            }
             MailRequest::LoadRelated { message_id, ids } => {
                 let messages = self
                     .cache

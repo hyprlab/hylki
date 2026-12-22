@@ -352,6 +352,11 @@ pub(crate) enum MailRequest {
     /// Empty Trash / Empty Junk question (#676). Always answered with
     /// [`WorkerEvent::FolderCounted`], `None` when the server gives no number.
     CountFolder { path: String },
+    /// Which messages of the folder `path` were received before `before` (a
+    /// Unix time), the starred left out (#842). Changes nothing: the app
+    /// counts them, or moves them to Trash itself. Always answered with
+    /// [`WorkerEvent::OldFound`] carrying `gen`.
+    FindOld { path: String, before: i64, gen: u32 },
     /// Bring every folder's cached keywords in line with the server (#166):
     /// a tag set or cleared on another device reaches the tag views here
     /// without the folder it sits in being opened. `keywords` are the
@@ -638,6 +643,9 @@ pub(crate) enum WorkerEvent {
     Quota(Option<MailboxQuota>),
     /// The answer to [`MailRequest::CountFolder`].
     FolderCounted { path: String, count: Option<u32> },
+    /// The answer to [`MailRequest::FindOld`]; `None` when the server could
+    /// not be asked.
+    OldFound { gen: u32, uids: Option<Vec<u32>> },
     /// The answer to [`MailRequest::RefreshKeywords`]: the folders whose
     /// cached keywords changed (empty when nothing did).
     KeywordsSynced {

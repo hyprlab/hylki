@@ -1457,6 +1457,62 @@ msgstr[0] "Przenoszenie jednej wiadomości na konto {account}…"
 msgstr[1] "Przenoszenie {n} wiadomości na konto {account}…"
 msgstr[2] "Przenoszenie {n} wiadomości na konto {account}…"
 
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "2 lata"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Nie ma jeszcze wiadomości, na które można odpowiedzieć."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} wiadomość"
+msgstr[1] "{n} wiadomości"
+msgstr[2] "{n} wiadomości"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Nie udało się otworzyć pliku"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Indeksowanie wiadomości ({n})…"
+
+msgid "No {v1} folder available"
+msgstr "Brak katalogu {v1}"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Usuń wiadomości ({n})"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Zapisz"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -2011,9 +2067,6 @@ msgid ""
 msgstr ""
 "Wszystkie wiadomości z tego katalogu zostaną trwale usunięte z serwera. Tej "
 "czynności nie można cofnąć."
-
-msgid "No {v1} folder available"
-msgstr "Brak katalogu {v1}"
 
 msgid "No Junk folder available for this account"
 msgstr "To konto nie ma katalogu spamu"
@@ -3608,9 +3661,6 @@ msgstr "Modyfikuj etykietę"
 msgid "Add Alias"
 msgstr "Dodaj alias…"
 
-msgid "Save"
-msgstr "Zapisz"
-
 msgid "Display name (optional)"
 msgstr "Wyświetlana nazwa (opcjonalnie)"
 
@@ -4984,19 +5034,6 @@ msgstr "Lub jeśli"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "2 lata"
 
 msgid "Day {n}"
 msgstr ""
@@ -7556,10 +7593,6 @@ msgstr "Katalogi"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Proponuj to konto w oknie tworzenia wiadomości"
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Indeksowanie wiadomości ({n})…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -10253,6 +10286,10 @@ msgstr "Zastosuj filtry"
 
 msgid "Edit Filter…"
 msgstr "Modyfikuj filtr…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Usuń wiadomości ({n})"
 
 msgid "Rename Folder…"
 msgstr "Zmień nazwę katalogu…"

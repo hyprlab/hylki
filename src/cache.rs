@@ -22,6 +22,7 @@ mod gallery_versions;
 mod local_copies;
 mod messages;
 mod offline;
+mod old_mail;
 mod open;
 mod owners;
 mod outbox;

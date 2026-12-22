@@ -419,6 +419,7 @@ impl AppModel {
                 self.config.retain(|c| c.email != email);
                 self.account_order.retain(|e| *e != email);
                 self.collapsed.retain(|e| *e != email);
+                self.forget_account_mail_ages(&email);
                 if let Err(e) = config::save(&self.config) {
                     tracing::error!("could not save config: {e}");
                 }
@@ -450,6 +451,7 @@ impl AppModel {
                         self.folders_expanded.retain(|e| e != email);
                         self.filtered_expanded_accounts.retain(|e| e != email);
                         self.tags_expanded_accounts.retain(|e| e != email);
+                        self.forget_account_mail_ages(email);
                     }
                     self.save_sidebar_state();
                 }

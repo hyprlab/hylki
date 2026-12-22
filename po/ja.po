@@ -1287,6 +1287,59 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
 
+msgid "Days"
+msgstr "日"
+
+msgid "Weeks"
+msgstr "週"
+
+msgid "Months"
+msgstr "か月"
+
+msgid "Years"
+msgstr "年"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "返信できるメッセージはまだありません。"
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "メッセージ {count} 件"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "コードをコピーできませんでした"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "メッセージを送信中…"
+
+msgid "No {v1} folder available"
+msgstr "{v1}フォルダーが見つかりません"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "{n} 件のメッセージを削除"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "保存"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "サーバー上で {n} 件のメッセージを移動できませんでした。"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1769,9 +1822,6 @@ msgid ""
 msgstr ""
 "ごみ箱を経由せず、これらのメッセージをサーバーから削除します。この操作は取り"
 "消せません。"
-
-msgid "No {v1} folder available"
-msgstr "{v1}フォルダーが見つかりません"
 
 msgid "No Junk folder available for this account"
 msgstr "このアカウントでは迷惑メールフォルダーを利用できません"
@@ -3240,9 +3290,6 @@ msgstr "別名を編集"
 msgid "Add Alias"
 msgstr "別名を追加"
 
-msgid "Save"
-msgstr "保存"
-
 msgid "Display name (optional)"
 msgstr "表示名（任意）"
 
@@ -4528,18 +4575,6 @@ msgstr "繰り返す間隔"
 
 msgid "Unit"
 msgstr "単位"
-
-msgid "Days"
-msgstr "日"
-
-msgid "Weeks"
-msgstr "週"
-
-msgid "Months"
-msgstr "か月"
-
-msgid "Years"
-msgstr "年"
 
 msgid "Day {n}"
 msgstr "{n}日"
@@ -6809,10 +6844,6 @@ msgstr "フォルダー"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "このアカウントではフォルダー内に別のフォルダーを作成できません。"
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "メッセージを送信中…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9283,6 +9314,10 @@ msgstr "フィルターを適用"
 
 msgid "Edit Filter…"
 msgstr "フィルターを編集…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "{n} 件のメッセージを削除"
 
 msgid "Rename Folder…"
 msgstr "フォルダー名を変更…"

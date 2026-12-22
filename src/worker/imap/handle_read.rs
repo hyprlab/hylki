@@ -8,6 +8,7 @@ use super::{ensured, After, Emit, ImapWorker};
 use crate::cache::Cache;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::{KeywordFinding, Message, SenderCheck};
+use crate::worker::chores::imap_old_query;
 use crate::worker::imap::backfill::Backfill;
 use crate::worker::imap::bodies::settle_missing_bodies;
 use crate::worker::imap::connect::connect;
@@ -692,6 +693,25 @@ impl<E: Emit> ImapWorker<E> {
             }
         };
         (self.emit)(WorkerEvent::FolderCounted { path, count });
+        After::Done
+    }
+
+    /// A folder's old mail (#842), searched for on the server, so mail the
+    /// index does not hold yet counts too.
+    pub(super) async fn on_find_old(&mut self, path: String, before: i64, gen: u32) -> After {
+        let sess = ensured(&mut self.session);
+        let mut uids = None;
+        if let Some(query) = imap_old_query(before) {
+            let found = match exam(sess, &path).await {
+                Ok(_) => search_uids(sess, query).await,
+                Err(e) => Err(e),
+            };
+            match found {
+                Ok(set) => uids = Some(set.into_iter().collect()),
+                Err(e) => tracing::warn!("old mail: could not search {path}: {e}"),
+            }
+        }
+        (self.emit)(WorkerEvent::OldFound { gen, uids });
         After::Done
     }
 

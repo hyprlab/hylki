@@ -164,6 +164,13 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                     .map(|c| c.count_messages(account_id, &path) as u32);
                 emit(WorkerEvent::FolderCounted { path, count });
             }
+            // The folders and the stars are this computer's (#842).
+            MailRequest::FindOld { path, before, gen } => {
+                let uids = cache
+                    .as_ref()
+                    .and_then(|c| c.older_than(account_id, &path, before));
+                emit(WorkerEvent::OldFound { gen, uids });
+            }
             MailRequest::RefreshKeywords { .. } => {
                 emit(WorkerEvent::KeywordsSynced { paths: Vec::new() })
             }

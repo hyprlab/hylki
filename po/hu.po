@@ -1420,6 +1420,61 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Egy üzenet áthelyezése a {account} fiókba…"
 msgstr[1] "{n} üzenet áthelyezése a {account} fiókba…"
 
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "2 év"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Még nincs olyan üzenet, amelyre válaszolnod kellene."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} üzenet"
+msgstr[1] "{n} üzenet"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "{n} üzenet indexelése…"
+
+msgid "No {v1} folder available"
+msgstr "Nem érhető el a(z) {v1} mappa"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "{n} üzenet törlése"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Mentés"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1965,9 +2020,6 @@ msgid ""
 "be undone."
 msgstr ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
-
-msgid "No {v1} folder available"
-msgstr "Nem érhető el a(z) {v1} mappa"
 
 msgid "No Junk folder available for this account"
 msgstr "Ehhez a fiókhoz nem érhető el Levélszemét mappa"
@@ -3517,9 +3569,6 @@ msgstr "Címke szerkesztése"
 msgid "Add Alias"
 msgstr "Álnév (alias) hozzáadása…"
 
-msgid "Save"
-msgstr "Mentés"
-
 msgid "Display name (optional)"
 msgstr "Megjelenítendő név (opcionális)"
 
@@ -4888,19 +4937,6 @@ msgstr "Vagy ahol"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "2 év"
 
 msgid "Day {n}"
 msgstr ""
@@ -7430,10 +7466,6 @@ msgstr "Mappák"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Ajánld fel ezt a fiókot a programnak "
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "{n} üzenet indexelése…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -10111,6 +10143,10 @@ msgstr "Szűrők alkalmazása"
 
 msgid "Edit Filter…"
 msgstr "Szűrő szerkesztése…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "{n} üzenet törlése"
 
 msgid "Rename Folder…"
 msgstr "Mappa átnevezése…"

@@ -293,7 +293,8 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::models::FolderKind;
+    use crate::models::{FolderKind, Message};
+    use crate::worker::MailRequest;
 
     fn kind_of(folders: &[Folder], path: &str) -> Option<FolderKind> {
         folders.iter().find(|f| f.path == path).map(|f| f.kind)
@@ -379,6 +380,59 @@ mod tests {
         let c = worker.cache.as_ref().unwrap();
         assert!(c.uids_outside(1, INBOX).contains(&42));
         assert!(worker.folders.iter().any(|f| f.path == "Trash"));
+    }
+
+    /// Old mail (#842) is found in the inbox kept here and goes to the local
+    /// Trash without the server, which a sync then leaves there.
+    #[test]
+    fn old_mail_goes_to_the_local_trash() {
+        let cache = Cache::in_memory().unwrap();
+        let row = |uid, timestamp, starred| Message {
+            timestamp,
+            starred,
+            ..crate::models::test_util::msg(1, 1, uid)
+        };
+        cache.save_messages(
+            1,
+            INBOX,
+            &[row(1, 100, false), row(2, 100, true), row(3, 900, false)],
+        );
+        let found = std::cell::RefCell::new(None);
+        let mut worker = Pop3Worker {
+            account_id: 1,
+            account: crate::worker::test_support::sample_account(),
+            cache: Some(cache),
+            emit: |e| {
+                if let WorkerEvent::OldFound { gen: 5, uids } = e {
+                    *found.borrow_mut() = uids;
+                }
+            },
+            offline: crate::worker::offline::Offline::default(),
+            folders: seed_folders(1, None, &[]),
+        };
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        rt.block_on(async {
+            let path = INBOX.to_string();
+            let find = MailRequest::FindOld {
+                path: path.clone(),
+                before: 500,
+                gen: 5,
+            };
+            worker.handle(find).await;
+            let uids = found.borrow_mut().take().expect("an answer");
+            assert_eq!(uids, [1]);
+            let dest = "Trash".to_string();
+            worker
+                .handle(MailRequest::MoveMessages { path, uids, dest })
+                .await;
+        });
+        let c = worker.cache.as_ref().unwrap();
+        assert_eq!(c.folder_counts(1, INBOX).0, 2);
+        assert_eq!(c.folder_counts(1, "Trash").0, 1);
+        assert!(c.uids_outside(1, INBOX).contains(&1));
     }
 
     #[test]

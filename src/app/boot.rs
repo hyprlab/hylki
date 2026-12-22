@@ -12,6 +12,7 @@ use crate::ui::preferences::PrefOutput;
 use crate::ui::sidebar::{SidebarInit, StartTarget};
 
 use super::accounts::{forget_account_secrets, reconcile_goa, GoaReconcile};
+use super::old_mail::in_account;
 use super::demo::demo_mode;
 use super::palette::keyed_item;
 use super::theme::install_scheme_css;
@@ -39,9 +40,9 @@ pub(super) struct Boot {
 impl Boot {
     /// Runs the steps in the order they depend on each other.
     pub(super) fn read(root: &adw::ApplicationWindow) -> Self {
-        let prefs = install_globals(root);
+        let mut prefs = install_globals(root);
         let (mut sidebar_state, focus, icon_only, rail_now) = load_sidebar_layout(&prefs);
-        let config = load_accounts(&mut sidebar_state);
+        let config = load_accounts(&mut sidebar_state, &mut prefs);
         // Decided after the GOA reconcile, which can add accounts.
         let demo_data = demo_mode() && config.is_empty();
         Boot {
@@ -124,7 +125,10 @@ const GOA_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
 /// switched off there. Reconciliation is skipped when GOA is unreachable,
 /// so a momentary outage never wipes imported accounts. Live changes are
 /// handled by the GOA watcher.
-fn load_accounts(sidebar_state: &mut config::SidebarState) -> Vec<AccountConfig> {
+fn load_accounts(
+    sidebar_state: &mut config::SidebarState,
+    prefs: &mut config::PrivacyFile,
+) -> Vec<AccountConfig> {
     let mut config = config::load().unwrap_or_default();
     // Snapshot before reconciling: a removed account's alias-password
     // keyring entries are keyed by addresses only its config knows.
@@ -148,6 +152,15 @@ fn load_accounts(sidebar_state: &mut config::SidebarState) -> Vec<AccountConfig>
             .tags_expanded_accounts
             .retain(|e| !goa_removed.contains(e));
         config::save_sidebar_state(sidebar_state);
+        // Added again, the account starts with no folder's old mail going to
+        // Trash (#842).
+        let stays = |key: &str| !goa_removed.iter().any(|e| in_account(key, e));
+        if prefs.mail_ages.keys().any(|k| !stays(k)) {
+            prefs.mail_ages.retain(|k, _| stays(k));
+            let mut on_disk = config::load_privacy();
+            on_disk.mail_ages.retain(|k, _| stays(k));
+            config::save_privacy(on_disk);
+        }
     }
     if !goa_removed.is_empty() || goa_outcome.paused_changed || goa_outcome.servers_changed {
         let _ = config::save(&config);

@@ -570,6 +570,22 @@ fn a_view_keeps_its_sort_through_the_file() {
     assert_eq!(old.list_sort, "unread");
 }
 
+/// #842: a folder's age comes back from the file, and a file from a version
+/// that knows other units still loads, with an age that reaches no mail.
+#[test]
+fn a_folder_keeps_its_mail_age_through_the_file() {
+    let mut file = super::PrivacyFile::default();
+    let age = super::MailAge::new(3, super::AgeUnit::Months);
+    file.mail_ages.insert("a@x\tLists/GTK".to_string(), age);
+    let text = toml::to_string_pretty(&file).unwrap();
+    let back: super::PrivacyFile = toml::from_str(&text).unwrap();
+    assert_eq!(back.mail_ages, file.mail_ages);
+    let later: super::PrivacyFile =
+        toml::from_str("[mail_ages.\"a@x\\tLists\"]\ncount = 2\nunit = \"decades\"").unwrap();
+    let age = &later.mail_ages["a@x\tLists"];
+    assert_eq!(age.cutoff(chrono::Utc::now()), None);
+}
+
 /// An exported log or settings bundle replaces whatever file the user picked,
 /// and is left readable by its owner only, even where the file was not.
 #[cfg(unix)]

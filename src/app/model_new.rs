@@ -112,6 +112,8 @@ impl AppModel {
             tag_scan_gen: 0,
             empty_ask: None,
             empty_ask_gen: 0,
+            old_mail: Default::default(),
+            mail_ages: prefs.mail_ages.clone(),
             demo_config: if demo_mode() && config.is_empty() {
                 demo_account_configs_saved()
             } else {

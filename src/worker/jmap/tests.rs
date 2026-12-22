@@ -19,7 +19,7 @@ use crate::worker::jmap::messages::{
 };
 use crate::worker::jmap::ops::{
     crlf_line_endings, jmap_destroy_all, jmap_import_draft, jmap_import_email,
-    jmap_import_template, jmap_set_emails, jmap_strip_attachment,
+    jmap_import_template, jmap_old_ids, jmap_set_emails, jmap_strip_attachment,
 };
 use crate::worker::jmap::send::{jmap_identities, jmap_identity_for, jmap_submit, pick_identity};
 use crate::worker::jmap::wire::{
@@ -156,6 +156,28 @@ fn state_with(path: &str, folder_id: u32, mailbox: &str) -> JmapState {
         .folders
         .insert(path.to_string(), (folder_id, mailbox.to_string()));
     state
+}
+
+/// #842: old mail is asked for without the starred, and comes with the blob
+/// ids the move and a later read go by.
+#[test]
+fn old_mail_is_found_with_its_blobs() {
+    let (s, server) = serve_api(vec![
+        query_page(&["M1", "M2"], "q1", 2, 0),
+        serde_json::json!([["Email/get", { "list": [
+            { "id": "M1", "blobId": "B1" }, { "id": "M2", "blobId": "B2" },
+        ] }, "0"]]),
+    ]);
+    let ids = jmap_old_ids(&s, "MB", "2026-08-01T00:00:00Z").expect("ids");
+    let pair = |id: &str, blob: &str| (id.to_string(), blob.to_string());
+    assert_eq!(ids, [pair("M1", "B1"), pair("M2", "B2")]);
+    let asked = server.join().expect("server");
+    assert_eq!(
+        asked[0]["methodCalls"][0][1]["filter"],
+        serde_json::json!({
+            "inMailbox": "MB", "before": "2026-08-01T00:00:00Z", "notKeyword": "$flagged",
+        })
+    );
 }
 
 /// #429: what a complete id listing asks of the cache.

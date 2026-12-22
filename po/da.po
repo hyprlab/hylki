@@ -1316,6 +1316,60 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopierer én meddelelse til På denne computer…"
 msgstr[1] "Kopierer {n} meddelelser til På denne computer…"
 
+msgid "Days"
+msgstr "Dage"
+
+msgid "Weeks"
+msgstr "Uger"
+
+msgid "Months"
+msgstr "Måneder"
+
+msgid "Years"
+msgstr "År"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Ingen meddelelser at svare på endnu."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} meddelelse"
+msgstr[1] "{count} meddelelser"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Koden kunne ikke kopieres"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Sender meddelelse…"
+
+msgid "No {v1} folder available"
+msgstr "Ingen {v1}-mappe tilgængelig"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Slet {n} meddelelser"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Gem"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Én meddelelse kunne ikke kopieres til {account}: {error}"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1816,9 +1870,6 @@ msgid ""
 msgstr ""
 "De slettes fra serveren i stedet for at blive flyttet til papirkurven. Dette "
 "kan ikke fortrydes."
-
-msgid "No {v1} folder available"
-msgstr "Ingen {v1}-mappe tilgængelig"
 
 msgid "No Junk folder available for this account"
 msgstr "Ingen spammappe er tilgængelig for denne konto"
@@ -3317,9 +3368,6 @@ msgstr "Rediger alias"
 msgid "Add Alias"
 msgstr "Tilføj alias"
 
-msgid "Save"
-msgstr "Gem"
-
 msgid "Display name (optional)"
 msgstr "Visningsnavn (valgfrit)"
 
@@ -4601,18 +4649,6 @@ msgstr "Hver"
 
 msgid "Unit"
 msgstr "Enhed"
-
-msgid "Days"
-msgstr "Dage"
-
-msgid "Weeks"
-msgstr "Uger"
-
-msgid "Months"
-msgstr "Måneder"
-
-msgid "Years"
-msgstr "År"
 
 msgid "Day {n}"
 msgstr "Dag {n}"
@@ -6959,10 +6995,6 @@ msgstr "Mapper"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Mapper på denne konto kan ikke indeholde andre mapper."
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Sender meddelelse…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9474,6 +9506,10 @@ msgstr "Anvend filtre"
 
 msgid "Edit Filter…"
 msgstr "Rediger filter…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Slet {n} meddelelser"
 
 msgid "Rename Folder…"
 msgstr "Omdøb mappe…"

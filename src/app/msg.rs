@@ -974,6 +974,10 @@ pub(crate) enum AppMsg {
     // ---- on_updates (updates.rs) ----
     /// Updates of Hylki itself.
     Updates(super::updates::UpdateMsg),
+
+    // ---- on_old_mail (old_mail.rs) ----
+    /// A folder's old mail going to Trash (#842).
+    OldMail(super::old_mail::OldMailMsg),
     /// "View all unread" was chosen from the tray icon's menu: go to All
     /// Inboxes, or without it to the first inbox holding unread mail.
     TrayViewUnread,

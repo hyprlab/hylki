@@ -263,6 +263,7 @@ impl AppModel {
             | AppMsg::ContactsImported(..)) => self.on_contacts(msg, sender),
             msg @ AppMsg::OpenAbout => self.on_about(msg, sender),
             AppMsg::Updates(msg) => self.on_updates(msg, sender),
+            AppMsg::OldMail(msg) => self.on_old_mail(msg, &sender),
             msg @ (AppMsg::AllowSender(..)
             | AppMsg::AddSender(..)
             | AppMsg::RemoveSender(..)

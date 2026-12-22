@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New: delete a folder's old messages** (#842, requested by c-s-1).
+  Right-click the Inbox or a folder of your own and choose **Delete Old
+  Messages…** to have mail past a number of days, weeks, months or years move
+  to Trash. The dialog says how many messages would go now, starred messages
+  stay, and it is off until you set it. It works on every kind of account,
+  POP3 and On This Computer included.
 - **Fix: replies and the reader lost people's names** (PR #857 by glemco). A
   message's To, Cc and Bcc showed addresses alone, and **Reply** and **Reply
   All** addressed people without their names. Both now say

@@ -213,6 +213,8 @@ tags = true
 
 [privacy.list_folded_days]
 
+[privacy.mail_ages]
+
 [privacy.list_column_widths]
 
 [privacy.unified_chips]

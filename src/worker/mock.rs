@@ -172,6 +172,19 @@ pub(super) async fn run_mock(
                     .map(|f| backend.messages(f.id).len() as u32);
                 emit(WorkerEvent::FolderCounted { path, count });
             }
+            MailRequest::FindOld { path, before, gen } => {
+                let uids = backend
+                    .folders(account_id)
+                    .into_iter()
+                    .find(|f| f.path == path)
+                    .map(|f| {
+                        let old = backend.messages(f.id).into_iter();
+                        old.filter(|m| !m.starred && m.timestamp < before)
+                            .map(|m| m.uid)
+                            .collect()
+                    });
+                emit(WorkerEvent::OldFound { gen, uids });
+            }
             MailRequest::LoadMessages { folder_id, .. }
             | MailRequest::SyncFolder { folder_id, .. } => {
                 let messages = backend.messages(folder_id);

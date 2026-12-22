@@ -1364,6 +1364,62 @@ msgstr[0] "Копирование {n} сообщения на этот комп�
 msgstr[1] "Копирование {n} сообщений на этот компьютер…"
 msgstr[2] "Копирование {n} сообщений на этот компьютер…"
 
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Год"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Пока нет писем для ответа."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} письмо"
+msgstr[1] "{n} письма"
+msgstr[2] "{n} писем"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Отправка сообщения…"
+
+msgid "No {v1} folder available"
+msgstr "Нет доступной папки {v1}"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Удалить {n} сообщений"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Сохранить"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1901,9 +1957,6 @@ msgid ""
 msgstr ""
 "Они будут удалены с сервера, а не отправлены в корзину. Это невозможно "
 "отменить."
-
-msgid "No {v1} folder available"
-msgstr "Нет доступной папки {v1}"
 
 msgid "No Junk folder available for this account"
 msgstr "Для этой учётной записи недоступна папка «Спам»"
@@ -3443,9 +3496,6 @@ msgstr "Изменить псевдоним"
 msgid "Add Alias"
 msgstr "Добавить псевдоним"
 
-msgid "Save"
-msgstr "Сохранить"
-
 msgid "Display name (optional)"
 msgstr "Необязательно. Отображается вместо инициалов."
 
@@ -4799,19 +4849,6 @@ msgstr "Везде"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Год"
 
 msgid "Day {n}"
 msgstr ""
@@ -7323,10 +7360,6 @@ msgstr "Папки"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Папки этой учётной записи не могут содержать другие папки."
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Отправка сообщения…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9926,6 +9959,10 @@ msgstr "Применить фильтры"
 
 msgid "Edit Filter…"
 msgstr "Редактировать фильтр…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Удалить {n} сообщений"
 
 msgid "Rename Folder…"
 msgstr "Переименовать папку…"

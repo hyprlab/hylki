@@ -437,6 +437,35 @@ level), so a "Notes" folder on any other server is left alone. The look is
 taken once per account; a folder brought back from the Hidden Folders list
 stays back.
 
+### Deleting old messages
+
+Right-click the Inbox or a folder of your own in the sidebar and choose
+**Delete Old Messages…** to have its mail move to Trash once it reaches an
+age: a number of days, weeks, months or years. The dialog says how many
+messages would go now, and **Save** moves them. No folder has an age until you
+give it one, and **Turn Off** in the same dialog takes it away again. It works
+on every kind of account and in [On This Computer](#on-this-computer).
+
+Starred messages stay, however old. Read and unread messages go alike, and
+only from that folder, not from its sub-folders. The messages can be taken
+back out of Trash until it is emptied; how long that is depends on the
+mail service and on **Empty Trash automatically**. On Gmail, a message moved
+to Trash also loses its other labels.
+
+While Hylki runs, each folder is checked about a minute after it starts and
+then about every six hours. A message open in the reader is left for a later
+check, and so is a folder whose account is offline. A hidden folder is not
+checked.
+
+The age counts from when the server received the message. For a POP3 account
+and On This Computer it counts from the date shown in the list, and a message
+without a date stays. A snoozed message that comes back still has its old
+date: star it to keep it.
+
+A folder renamed in Hylki keeps its age, and a deleted folder's age goes with
+it. A folder renamed elsewhere counts as a new one, with no age. The ages are
+stored in `privacy.toml` under `mail_ages`.
+
 ### Keeping an account out of All Inboxes
 
 **Settings → Accounts → the account → Show in All Inboxes** decides whether

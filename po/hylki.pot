@@ -1234,6 +1234,54 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+msgid "Years"
+msgstr ""
+
+msgid "No messages are that old yet."
+msgstr ""
+
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The messages could not be counted."
+msgstr ""
+
+msgid "Counting messages…"
+msgstr ""
+
+msgid "No {v1} folder available"
+msgstr ""
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+msgid "Delete Old Messages"
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr ""
+
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
 
@@ -1688,9 +1736,6 @@ msgstr ""
 msgid ""
 "They will be erased from the server instead of going to Trash. This cannot "
 "be undone."
-msgstr ""
-
-msgid "No {v1} folder available"
 msgstr ""
 
 msgid "No Junk folder available for this account"
@@ -3045,9 +3090,6 @@ msgstr ""
 msgid "Add Alias"
 msgstr ""
 
-msgid "Save"
-msgstr ""
-
 msgid "Display name (optional)"
 msgstr ""
 
@@ -4244,18 +4286,6 @@ msgid "Every"
 msgstr ""
 
 msgid "Unit"
-msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-msgid "Years"
 msgstr ""
 
 msgid "Day {n}"
@@ -6401,9 +6431,6 @@ msgid "Keep Folders"
 msgstr ""
 
 msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "Counting messages…"
 msgstr ""
 
 msgid "it could not be read"
@@ -8762,6 +8789,9 @@ msgid "Apply Filters"
 msgstr ""
 
 msgid "Edit Filter…"
+msgstr ""
+
+msgid "Delete Old Messages…"
 msgstr ""
 
 msgid "Rename Folder…"

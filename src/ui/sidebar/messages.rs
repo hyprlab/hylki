@@ -435,6 +435,11 @@ pub(crate) enum CtxAction {
         name: String,
         path: String,
     },
+    /// Choose the age at which the folder's mail goes to Trash (#842).
+    DeleteOldMail {
+        account_id: u32,
+        path: String,
+    },
     /// Take a folder out of the sidebar and out of syncing (#239). The
     /// account editor's Hidden Folders list brings it back.
     HideFolder {

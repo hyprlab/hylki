@@ -11,6 +11,7 @@ use super::look::{
     default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListLayout,
     MessageTheme, ReadingPane, TrayIcon,
 };
+use super::mail_age::MailAge;
 use super::prefs::{
     default_files_limit_mb, default_reader_zoom, default_swipe_sensitivity, default_undo_send_secs,
     ComposeFormat, FilesAction, FilesLarge, FoldMessages, LauncherBadge, NotificationButtons,
@@ -550,6 +551,10 @@ pub(crate) struct PrivacyFile {
     /// as in `list_sorts`. A view not named here has none folded.
     #[serde(default)]
     pub(crate) list_folded_days: std::collections::BTreeMap<String, Vec<String>>,
+    /// The age mail may reach in a folder before it goes to Trash (#842), by
+    /// "email\tpath". A folder not named here keeps its mail.
+    #[serde(default)]
+    pub(crate) mail_ages: std::collections::BTreeMap<String, MailAge>,
     /// Grouping by date was turned on once for an install from before it
     /// became the default: every save writes every key, so those files
     /// carry the old `false` without anyone having chosen it. A new
@@ -990,6 +995,7 @@ impl Default for PrivacyFile {
             list_sorts: Default::default(),
             list_recipients: Default::default(),
             list_folded_days: Default::default(),
+            mail_ages: Default::default(),
             date_groups_default_applied: true,
             list_search_open: false,
             contacts_search_open: false,

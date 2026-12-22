@@ -1386,6 +1386,61 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Αντιγραφή ενός μηνύματος στο «Σε αυτόν τον υπολογιστή»…"
 msgstr[1] "Αντιγραφή {n} μηνυμάτων στο «Σε αυτόν τον υπολογιστή»…"
 
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Έτος"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Δεν υπάρχουν ακόμη μηνύματα για απάντηση."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} μήνυμα"
+msgstr[1] "{n} μηνύματα"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Αποστολή μηνύματος…"
+
+msgid "No {v1} folder available"
+msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Διαγραφή {n} μηνυμάτων"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1918,9 +1973,6 @@ msgid ""
 msgstr ""
 "Θα διαγραφούν από τον διακομιστή αντί να μεταφερθούν στον Κάδο. Αυτή η "
 "ενέργεια δεν αναιρείται."
-
-msgid "No {v1} folder available"
-msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
 
 msgid "No Junk folder available for this account"
 msgstr "Δεν υπάρχει φάκελος Ανεπιθύμητων για αυτόν τον λογαριασμό"
@@ -3459,9 +3511,6 @@ msgstr "Επεξεργασία ψευδωνύμου"
 msgid "Add Alias"
 msgstr "Προσθήκη ψευδωνύμου"
 
-msgid "Save"
-msgstr "Αποθήκευση"
-
 msgid "Display name (optional)"
 msgstr "Εμφανιζόμενο όνομα (προαιρετικό)"
 
@@ -4792,19 +4841,6 @@ msgstr "Παντού"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Έτος"
 
 msgid "Day {n}"
 msgstr ""
@@ -7320,10 +7356,6 @@ msgstr "Φάκελοι"
 msgid "Folders the account does not have are created."
 msgstr ""
 "Οι φάκελοι αυτού του λογαριασμού δεν μπορούν να περιέχουν άλλους φακέλους."
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Αποστολή μηνύματος…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9928,6 +9960,10 @@ msgstr "Εφαρμογή φίλτρων"
 
 msgid "Edit Filter…"
 msgstr "Επεξεργασία φίλτρου…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Διαγραφή {n} μηνυμάτων"
 
 msgid "Rename Folder…"
 msgstr "Μετονομασία φακέλου…"

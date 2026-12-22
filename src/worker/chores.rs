@@ -60,14 +60,34 @@ pub(super) fn auto_empty_due(
 /// The cut-off, `days` ago, in the form IMAP SEARCH wants ("1-Aug-2026").
 /// SEARCH BEFORE compares internal dates by day, in the server's clock.
 pub(super) fn imap_before_date(days: u32) -> String {
-    let cutoff = chrono::Utc::now() - chrono::Duration::days(i64::from(days));
-    cutoff.format("%-d-%b-%Y").to_string()
+    imap_date(chrono::Utc::now() - chrono::Duration::days(i64::from(days)))
+}
+
+/// A moment as the date IMAP SEARCH wants.
+fn imap_date(at: chrono::DateTime<chrono::Utc>) -> String {
+    at.format("%-d-%b-%Y").to_string()
 }
 
 /// The same cut-off as an RFC 3339 instant for Graph's `$filter`.
 pub(super) fn graph_before_date(days: u32) -> String {
-    let cutoff = chrono::Utc::now() - chrono::Duration::days(i64::from(days));
-    cutoff.format("%Y-%m-%dT%H:%M:%SZ").to_string()
+    rfc3339_date(chrono::Utc::now() - chrono::Duration::days(i64::from(days)))
+}
+
+fn rfc3339_date(at: chrono::DateTime<chrono::Utc>) -> String {
+    at.format("%Y-%m-%dT%H:%M:%SZ").to_string()
+}
+
+/// The search for a folder's old mail (#842) over IMAP: received before the
+/// day of `before` (a Unix time) and not starred. `None` for a time no date
+/// can be made of, which must not become a search that matches everything.
+pub(super) fn imap_old_query(before: i64) -> Option<String> {
+    let at = chrono::DateTime::from_timestamp(before, 0)?;
+    Some(format!("UNFLAGGED BEFORE {}", imap_date(at)))
+}
+
+/// The same moment for Graph and JMAP.
+pub(super) fn old_mail_instant(before: i64) -> Option<String> {
+    chrono::DateTime::from_timestamp(before, 0).map(rfc3339_date)
 }
 
 /// Whether moving old list mail (#407) is due, on the same terms as
@@ -159,6 +179,22 @@ mod tests {
 
     /// Moving list mail (#407) runs on the same terms: set, and not twice
     /// within the interval. Its search leaves starred mail out.
+    #[test]
+    fn old_mail_is_searched_for_by_its_date_and_spares_starred_mail() {
+        // 2026-08-01 13:00 UTC.
+        assert_eq!(
+            imap_old_query(1_785_589_200).as_deref(),
+            Some("UNFLAGGED BEFORE 1-Aug-2026")
+        );
+        assert_eq!(
+            old_mail_instant(1_785_589_200).as_deref(),
+            Some("2026-08-01T13:00:00Z")
+        );
+        // No date, no search: never one that finds everything.
+        assert_eq!(imap_old_query(i64::MAX), None);
+        assert_eq!(old_mail_instant(i64::MAX), None);
+    }
+
     #[test]
     fn list_clean_up_is_throttled_and_spares_starred_mail() {
         let mut acc = sample_account();

@@ -1332,6 +1332,60 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copia di un messaggio su questo dispositivo…"
 msgstr[1] "Copia di {n} messaggi su questo dispositivo…"
 
+msgid "Days"
+msgstr "Giorni"
+
+msgid "Weeks"
+msgstr "Settimane"
+
+msgid "Months"
+msgstr "Mesi"
+
+msgid "Years"
+msgstr "Anni"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Ancora nessun messaggio a cui rispondere."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} messaggio"
+msgstr[1] "{count} messaggi"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Impossibile trovare il nome del server."
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Invio messaggio…"
+
+msgid "No {v1} folder available"
+msgstr "Nessuna cartella {v1} disponibile"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Elimina {n} messaggi"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Salva"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Impossibile spostare un messaggio sul server."
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1826,9 +1880,6 @@ msgid ""
 msgstr ""
 "Saranno cancellati dal server invece che andare nel Cestino. Questa azione "
 "non può essere annullata."
-
-msgid "No {v1} folder available"
-msgstr "Nessuna cartella {v1} disponibile"
 
 msgid "No Junk folder available for this account"
 msgstr "Nessuna cartella Indesiderata disponibile per questo account"
@@ -3310,9 +3361,6 @@ msgstr "Modifica alias"
 msgid "Add Alias"
 msgstr "Aggiungi alias"
 
-msgid "Save"
-msgstr "Salva"
-
 msgid "Display name (optional)"
 msgstr "Nome visualizzato (opzionale)"
 
@@ -4627,18 +4675,6 @@ msgstr "Ogni"
 
 msgid "Unit"
 msgstr "Unità"
-
-msgid "Days"
-msgstr "Giorni"
-
-msgid "Weeks"
-msgstr "Settimane"
-
-msgid "Months"
-msgstr "Mesi"
-
-msgid "Years"
-msgstr "Anni"
 
 msgid "Day {n}"
 msgstr "Giorno {n}"
@@ -6997,10 +7033,6 @@ msgstr "Cartelle"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Le cartelle in questo account non possono contenere altre cartelle."
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Invio messaggio…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9506,6 +9538,10 @@ msgstr "Applica filtri"
 
 msgid "Edit Filter…"
 msgstr "Modifica filtro…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Elimina {n} messaggi"
 
 msgid "Rename Folder…"
 msgstr "Rinomina cartella…"
@@ -12183,9 +12219,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The server's answer could not be read."
 #~ msgstr "Impossibile leggere la risposta del server."
-
-#~ msgid "The server's name could not be found."
-#~ msgstr "Impossibile trovare il nome del server."
 
 #~ msgid "The server's address is not valid."
 #~ msgstr "L'indirizzo del server non è valido."

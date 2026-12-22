@@ -134,7 +134,7 @@ pub(super) fn same_folder_list(old: &[Folder], new: &[Folder]) -> bool {
 /// A sidebar key ("email\tpath", `key_prefix` being "email\t") after the
 /// folder `path` became `new_path`: the folder's own key and its children's
 /// follow it, any other key is left alone.
-fn rekey_folder_key(
+pub(super) fn rekey_folder_key(
     key: &mut String,
     key_prefix: &str,
     h: &FolderHierarchy,
@@ -333,6 +333,7 @@ impl AppModel {
                 self.save_sidebar_state();
                 self.rebuild_sidebar();
             }
+            self.forget_mail_ages(&email, &h, &path);
         }
         self.send_to(account_id, MailRequest::DeleteFolder { path, trash });
     }
@@ -595,6 +596,7 @@ impl AppModel {
             {
                 self.save_settings();
             }
+            self.rekey_mail_ages(&key_prefix, h, path, new_path);
         }
     }
 

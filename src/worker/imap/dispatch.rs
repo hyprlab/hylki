@@ -215,6 +215,13 @@ impl<E: Emit> ImapWorker<E> {
                 }),
             });
         }
+        // The next look finds the old mail (#842).
+        if let MailRequest::FindOld { gen, .. } = &req {
+            emit(WorkerEvent::OldFound {
+                gen: *gen,
+                uids: None,
+            });
+        }
         // Snoozed mail waits for the next try (#527).
         if let MailRequest::Unsnooze { message_ids, .. } = &req {
             emit(WorkerEvent::Unsnoozed {
@@ -434,6 +441,9 @@ impl<E: Emit> ImapWorker<E> {
             MailRequest::FindKeywords => self.on_find_keywords().await,
             MailRequest::Quota => self.on_quota().await,
             MailRequest::CountFolder { path } => self.on_count_folder(path).await,
+            MailRequest::FindOld { path, before, gen } => {
+                self.on_find_old(path, before, gen).await
+            }
             // Only On This Computer imports mail (#552).
             MailRequest::ImportMail { .. } => After::Done,
             MailRequest::RefreshKeywords { keywords } => self.on_refresh_keywords(keywords).await,

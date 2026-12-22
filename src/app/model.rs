@@ -67,6 +67,11 @@ pub(crate) struct AppModel {
     pub(super) empty_ask: Option<super::empty_count::EmptyAsk>,
     /// Counts those, so a stale wait cannot ask a later one.
     pub(super) empty_ask_gen: u32,
+    /// Folders whose old mail is being counted or moved (#842).
+    pub(super) old_mail: super::old_mail::OldMail,
+    /// The age mail may reach in a folder before it goes to Trash, by the
+    /// folder's sidebar key.
+    pub(super) mail_ages: std::collections::BTreeMap<String, config::MailAge>,
     pub(super) config: Vec<AccountConfig>,
     /// Demo mode's stand-in account configs (the sample accounts live only
     /// at the backend): what the Accounts panel edits, kept in memory so a

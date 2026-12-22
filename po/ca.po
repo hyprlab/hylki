@@ -1394,6 +1394,61 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "S'està movent un missatge a {account}…"
 msgstr[1] "S'estan movent {n} missatges a {account}…"
 
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Any"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Encara no hi ha missatges per respondre."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} missatge"
+msgstr[1] "{n} missatges"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "S'està enviant el missatge…"
+
+msgid "No {v1} folder available"
+msgstr "No hi ha cap carpeta {v1} disponible"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Suprimeix {n} missatges"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Desa"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "No s'ha pogut moure un missatge a {account}: {error}"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr "El missatge està signat o xifrat, i eliminar un fitxer el trencaria"
@@ -1914,9 +1969,6 @@ msgid ""
 msgstr ""
 "S'esborraran del servidor en lloc d'anar a la paperera. Això no es pot "
 "desfer."
-
-msgid "No {v1} folder available"
-msgstr "No hi ha cap carpeta {v1} disponible"
 
 msgid "No Junk folder available for this account"
 msgstr "No hi ha cap carpeta de brossa disponible per a aquest compte"
@@ -3477,9 +3529,6 @@ msgstr "Edita l'àlies"
 msgid "Add Alias"
 msgstr "Afegeix un àlies"
 
-msgid "Save"
-msgstr "Desa"
-
 msgid "Display name (optional)"
 msgstr "Nom visible (opcional)"
 
@@ -4812,19 +4861,6 @@ msgstr "A tot arreu"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Any"
 
 msgid "Day {n}"
 msgstr ""
@@ -7306,10 +7342,6 @@ msgstr "Carpetes"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Ofereix aquest compte al redactor"
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "S'està enviant el missatge…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9929,6 +9961,10 @@ msgstr "Aplica els filtres"
 
 msgid "Edit Filter…"
 msgstr "Edita el filtre…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Suprimeix {n} missatges"
 
 msgid "Rename Folder…"
 msgstr "Canvia el nom de la carpeta…"

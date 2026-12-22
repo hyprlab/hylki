@@ -480,3 +480,23 @@ fn what_is_left_to_copy_is_reported() {
     w.report_copies();
     assert_eq!(progress(&events).len(), 2);
 }
+
+/// Old mail (#842) goes by the date the list shows: the message is from
+/// 2025, though its file was made just now.
+#[test]
+fn old_mail_goes_by_the_messages_date() {
+    let dir = Scratch::new();
+    let (mut w, events) = worker(&dir);
+    import(&mut w, "Lists", true);
+    let sent = 1_751_359_957;
+    let mut find = |before| {
+        let path = "Lists".to_string();
+        run(&mut w, MailRequest::FindOld { path, before, gen: 3 });
+        match events.borrow().last() {
+            Some(WorkerEvent::OldFound { gen: 3, uids }) => uids.clone().map(|u| u.len()),
+            other => panic!("{other:?}"),
+        }
+    };
+    assert_eq!(find(sent), Some(0));
+    assert_eq!(find(sent + 1), Some(1));
+}

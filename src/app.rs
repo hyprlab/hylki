@@ -95,6 +95,7 @@ mod move_tag;
 mod msg;
 mod navigation;
 mod notifications;
+mod old_mail;
 mod outbox;
 mod outgoing;
 mod palette;
@@ -168,6 +169,7 @@ pub(crate) use accounts::finish_keyring_writes;
 pub(crate) use attachments::carried_files;
 pub(crate) use model::AppModel;
 pub(crate) use msg::AppMsg;
+pub(crate) use old_mail::takes_an_age;
 pub(crate) use uri_queue::{
     is_calendar_file, is_message_file, queue_attach_files, queue_calendar_file, queue_calendar_text,
     queue_mailto, queue_message_file, queue_mid, queue_start_view,
@@ -1104,6 +1106,7 @@ impl SimpleComponent for AppModel {
 
         model.start_outbox_clocks(&sender);
         model.start_update_checks(&sender);
+        model.start_old_mail(&sender);
         ComponentParts { model, widgets }
     }
 

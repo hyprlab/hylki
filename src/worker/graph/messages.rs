@@ -218,6 +218,37 @@ pub(super) fn graph_list_ids(
     }
 }
 
+/// The ids of a folder's messages received before `before` that are not
+/// starred (#842), every page of them. The star is read from each message
+/// rather than asked for in the filter, so one the filter language would
+/// miss is still kept.
+pub(super) fn graph_old_ids(
+    token: &str,
+    base: &str,
+    folder_graph_id: &str,
+    before: &str,
+) -> Result<Vec<String>, String> {
+    let url = format!(
+        "{base}/mailFolders/{folder_graph_id}/messages\
+         ?$filter=receivedDateTime%20lt%20{before}&$select=id,flag&$top=500"
+    );
+    let items = graph_paged(token, &url, usize::MAX)?;
+    Ok(unstarred_ids(&items))
+}
+
+/// The ids of the listed messages known not to be starred.
+pub(super) fn unstarred_ids(items: &[serde_json::Value]) -> Vec<String> {
+    items
+        .iter()
+        .filter(|v| {
+            v["flag"]["flagStatus"]
+                .as_str()
+                .is_some_and(|s| s != "flagged")
+        })
+        .filter_map(|v| v["id"].as_str().map(str::to_string))
+        .collect()
+}
+
 /// The messages in a folder with a Message-ID, wherever they are in it: a
 /// filter, not a listing, so mail older than the first page is found too.
 /// `exact` is the id as it was spelt, without its angle brackets.

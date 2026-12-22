@@ -113,6 +113,9 @@ pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             path,
             count,
         },
+        WorkerEvent::OldFound { gen, uids } => {
+            AppMsg::OldMail(super::old_mail::OldMailMsg::Found { gen, uids })
+        }
         WorkerEvent::KeywordsSynced { paths } => AppMsg::KeywordsSynced { account_id, paths },
         WorkerEvent::FlagsSynced { paths } => AppMsg::FlagsSynced { account_id, paths },
         WorkerEvent::Restored {

@@ -1349,6 +1349,61 @@ msgstr[0] "Kopírování jedné zprávy do složky Na tomto počítači…"
 msgstr[1] "Kopírování {n} zpráv do složky Na tomto počítači…"
 msgstr[2] "Kopírování {n} zpráv do složky Na tomto počítači…"
 
+msgid "Days"
+msgstr "Dny"
+
+msgid "Weeks"
+msgstr "Týdny"
+
+msgid "Months"
+msgstr "Měsíce"
+
+msgid "Years"
+msgstr "Roky"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Zatím nejsou žádné zprávy, na které by šlo odpovědět."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} zpráva"
+msgstr[1] "{count} zprávy"
+msgstr[2] "{count} zpráv"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Kód se nepodařilo zkopírovat"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Odesílání zprávy…"
+
+msgid "No {v1} folder available"
+msgstr "Složka {v1} není k dispozici"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Smazat zprávy ({n})"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Uložit"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Jednu zprávu se na serveru nepodařilo přesunout."
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr "Zpráva je podepsaná nebo šifrovaná a odebrání souboru by ji porušilo"
@@ -1852,9 +1907,6 @@ msgid ""
 msgstr ""
 "Zprávy budou místo přesunu do koše vymazány ze serveru. Tuto akci nelze "
 "vrátit zpět."
-
-msgid "No {v1} folder available"
-msgstr "Složka {v1} není k dispozici"
 
 msgid "No Junk folder available for this account"
 msgstr "Pro tento účet není k dispozici složka Nevyžádaná pošta"
@@ -3360,9 +3412,6 @@ msgstr "Upravit alias"
 msgid "Add Alias"
 msgstr "Přidat alias"
 
-msgid "Save"
-msgstr "Uložit"
-
 msgid "Display name (optional)"
 msgstr "Zobrazované jméno (volitelné)"
 
@@ -4652,18 +4701,6 @@ msgstr "Každých"
 
 msgid "Unit"
 msgstr "Jednotka"
-
-msgid "Days"
-msgstr "Dny"
-
-msgid "Weeks"
-msgstr "Týdny"
-
-msgid "Months"
-msgstr "Měsíce"
-
-msgid "Years"
-msgstr "Roky"
 
 msgid "Day {n}"
 msgstr "{n}. den"
@@ -7023,10 +7060,6 @@ msgstr "Složky"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Složky v tomto účtu nemohou obsahovat další složky."
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Odesílání zprávy…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9521,6 +9554,10 @@ msgstr "Použít filtry"
 
 msgid "Edit Filter…"
 msgstr "Upravit filtr…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Smazat zprávy ({n})"
 
 msgid "Rename Folder…"
 msgstr "Přejmenovat složku…"

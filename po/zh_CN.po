@@ -1251,6 +1251,59 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "正在将 {n} 封邮件复制到本机…"
 
+msgid "Days"
+msgstr "天"
+
+msgid "Weeks"
+msgstr "周"
+
+msgid "Months"
+msgstr "月"
+
+msgid "Years"
+msgstr "年"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "还没有可回复的邮件。"
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} 封邮件"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "无法复制验证码"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "正在发送邮件…"
+
+msgid "No {v1} folder available"
+msgstr "没有可用的 {v1} 文件夹"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "删除 {n} 封邮件"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "保存"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "{n} 封邮件无法在服务器上移动。"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr "该邮件已签名或加密，移除文件会使其损坏"
@@ -1717,9 +1770,6 @@ msgid ""
 "They will be erased from the server instead of going to Trash. This cannot "
 "be undone."
 msgstr "它们将从服务器上清除，而不会放入垃圾箱。此操作无法撤销。"
-
-msgid "No {v1} folder available"
-msgstr "没有可用的 {v1} 文件夹"
 
 msgid "No Junk folder available for this account"
 msgstr "此账户没有可用的垃圾邮件文件夹"
@@ -3124,9 +3174,6 @@ msgstr "编辑别名"
 msgid "Add Alias"
 msgstr "添加别名"
 
-msgid "Save"
-msgstr "保存"
-
 msgid "Display name (optional)"
 msgstr "显示名称（可选）"
 
@@ -4351,18 +4398,6 @@ msgstr "每"
 
 msgid "Unit"
 msgstr "单位"
-
-msgid "Days"
-msgstr "天"
-
-msgid "Weeks"
-msgstr "周"
-
-msgid "Months"
-msgstr "月"
-
-msgid "Years"
-msgstr "年"
 
 msgid "Day {n}"
 msgstr "第 {n} 天"
@@ -6586,10 +6621,6 @@ msgstr "文件夹"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "此账户的文件夹不能包含其他文件夹。"
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "正在发送邮件…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9031,6 +9062,10 @@ msgstr "应用过滤规则"
 
 msgid "Edit Filter…"
 msgstr "编辑过滤规则…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "删除 {n} 封邮件"
 
 msgid "Rename Folder…"
 msgstr "重命名文件夹…"

@@ -1339,6 +1339,60 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopiere {n} Nachricht nach »Auf diesem Rechner« …"
 msgstr[1] "Kopiere {n} Nachrichten nach »Auf diesem Rechner« …"
 
+msgid "Days"
+msgstr "Tage"
+
+msgid "Weeks"
+msgstr "Wochen"
+
+msgid "Months"
+msgstr "Monate"
+
+msgid "Years"
+msgstr "Jahre"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Es gibt noch keine Nachrichten, auf die man antworten kann."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} Nachricht"
+msgstr[1] "{count} Nachrichten"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Der Code konnte nicht kopiert werden"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Nachricht wird gesendet…"
+
+msgid "No {v1} folder available"
+msgstr "Kein Ordner für {v1} verfügbar"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "{n} Nachrichten löschen"
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Speichern"
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Nachricht konnte auf dem Server nicht verschoben werden."
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1838,9 +1892,6 @@ msgid ""
 msgstr ""
 "Diese werden vom Server gelöscht, anstatt in den Papierkorb verschoben zu "
 "werden. Das kann nicht rückgängig gemacht werden."
-
-msgid "No {v1} folder available"
-msgstr "Kein Ordner für {v1} verfügbar"
 
 msgid "No Junk folder available for this account"
 msgstr "Für dieses Konto ist kein Spam-Ordner verfügbar"
@@ -3386,9 +3437,6 @@ msgstr "Alias bearbeiten"
 msgid "Add Alias"
 msgstr "Alias hinzufügen"
 
-msgid "Save"
-msgstr "Speichern"
-
 msgid "Display name (optional)"
 msgstr "Anzeigename (optional)"
 
@@ -4694,18 +4742,6 @@ msgstr "Alle"
 # Kontext Prüfen
 msgid "Unit"
 msgstr "Zeiteinheit"
-
-msgid "Days"
-msgstr "Tage"
-
-msgid "Weeks"
-msgstr "Wochen"
-
-msgid "Months"
-msgstr "Monate"
-
-msgid "Years"
-msgstr "Jahre"
 
 msgid "Day {n}"
 msgstr "Tag {n}"
@@ -7086,10 +7122,6 @@ msgstr "Ordner"
 #, fuzzy
 msgid "Folders the account does not have are created."
 msgstr "Ordner in diesem Konto können keine Unterordner enthalten."
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Nachricht wird gesendet…"
 
 #, fuzzy
 msgid "it could not be read"
@@ -9609,6 +9641,10 @@ msgstr "Filter anwenden"
 
 msgid "Edit Filter…"
 msgstr "Filter bearbeiten…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "{n} Nachrichten löschen"
 
 msgid "Rename Folder…"
 msgstr "Ordner umbenennen…"

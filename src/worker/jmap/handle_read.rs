@@ -6,13 +6,14 @@ use std::collections::BTreeMap;
 use super::JmapWorker;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::KeywordFinding;
+use crate::worker::chores::old_mail_instant;
 use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
 use crate::worker::jmap::chores::{auto_empty_jmap, clean_lists_jmap, emit_jmap_body_hits};
 use crate::worker::jmap::folders::{jmap_refresh_unread, refresh_jmap_folders};
 use crate::worker::jmap::index::{jmap_load_folder, jmap_sync_folder};
 use crate::worker::jmap::messages::{jmap_get_messages, jmap_query_ids};
-use crate::worker::jmap::ops::jmap_fetch_raw;
+use crate::worker::jmap::ops::{jmap_fetch_raw, jmap_old_ids};
 use crate::worker::jmap::push::{jmap_deliver_body, serve_cached};
 use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_session, jmap_storage_quota, CAP_CORE, CAP_MAIL, CAP_QUOTA,
@@ -157,6 +158,31 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             }
         }
         emit(WorkerEvent::FolderCounted { path, count });
+    }
+
+    /// A folder's old mail (#842), and its ids kept for the move after it.
+    pub(super) async fn on_find_old(&mut self, path: String, before: i64, gen: u32) {
+        let state = &mut self.state;
+        let session = jmap_session(&self.account, state, &|_| {}).await;
+        let mut uids = None;
+        if let (Some(s), Some((_, mailbox_id)), Some(before)) = (
+            session,
+            state.folders.get(&path).cloned(),
+            old_mail_instant(before),
+        ) {
+            match blocking(move || jmap_old_ids(&s, &mailbox_id, &before)).await {
+                Ok(ids) => {
+                    let found = ids.into_iter().map(|(id, blob)| {
+                        let uid = hash_uid(&id);
+                        state.uids.insert(uid, (id, blob));
+                        uid
+                    });
+                    uids = Some(found.collect());
+                }
+                Err(e) => tracing::warn!("old mail: could not search {path}: {e}"),
+            }
+        }
+        (self.emit)(WorkerEvent::OldFound { gen, uids });
     }
 
     /// The keywords in use across the account, for the tag finder.
