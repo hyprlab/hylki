@@ -375,7 +375,7 @@ impl AppModel {
         let s = sender.input_sender().clone();
         let message = m.clone();
         let (label, icon) = if m.folder_id == FILE_FOLDER {
-            (i18n("Import…"), "document-open-symbolic")
+            (i18n("Import…"), crate::ui::file_list::IMPORT_ICON)
         } else {
             (i18n("Copy To…"), "edit-copy-symbolic")
         };

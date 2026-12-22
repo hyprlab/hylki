@@ -68,6 +68,7 @@ pub(crate) struct MessageWindow {
     page: adw::BreakpointBin,
     content: gtk::Overlay,
     bar: Toolbar,
+    single_key: std::rc::Rc<std::cell::Cell<bool>>,
     gmail_keys: std::rc::Rc<std::cell::Cell<bool>>,
 }
 

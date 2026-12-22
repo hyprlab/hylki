@@ -62,6 +62,19 @@ fn a_section_placed_off_becomes_its_switch() {
     assert!(file.favorites_enabled && file.filters_enabled);
 }
 
+/// Messages open in one window for everyone once, a beta that saved the old
+/// default included; switched off after that, it stays off.
+#[test]
+fn messages_share_one_window_once() {
+    let mut old: PrivacyFile = toml::from_str("message_tabs = false\n").unwrap();
+    assert!(super::apply_new_defaults(&mut old));
+    assert!(old.message_tabs);
+    old.message_tabs = false;
+    assert!(!super::apply_new_defaults(&mut old));
+    assert!(!old.message_tabs);
+    assert!(PrivacyFile::default().message_tabs);
+}
+
 /// The account rail comes on once for a file from before it; afterwards
 /// it stays as it is set, and a new install starts with it.
 #[test]

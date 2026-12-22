@@ -601,7 +601,7 @@ impl AppModel {
             | PrefOutput::SetReaderFont(..)
             | PrefOutput::SetPlainMonospace(..)
             | PrefOutput::SetPlainFont(..)
-            | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref),
+            | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref, &sender),
             PrefOutput::SetPreferPlain(on) => self.set_prefer_plain(on, &sender),
             PrefOutput::SetThreadSortReplies(on) => self.set_thread_sort_replies(on, &sender),
             pref @ (PrefOutput::SetListLayout(..)

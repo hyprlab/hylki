@@ -2965,12 +2965,12 @@ held on it, opens Recently Read.
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a
-conversation, opens it in a window of its own. Its toolbar is the reader's:
+conversation, opens it outside the main window. Its toolbar is the reader's:
 the same buttons, Go Back aside, in the order **Settings → Appearance →
 Toolbar** gives them, and the right-hand group folds into a ⋯ menu as it does in the main
 window. Its files are in the attachment drawer under the
 message, and on each message's card when those are switched on, and images
-and PDFs open in the same full-window preview. A conversation's window
+and PDFs open in the same full-window preview. A conversation opened this way
 gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
@@ -2983,12 +2983,12 @@ or an AI assistant moves to Trash. Undo brings the mail back unread, and Redo
 marks it read again. Drafts are left as they are. It is off by default, and
 stored as `trash_mark_read` in `privacy.toml`.
 
-**Settings → Reading → Open messages in one window** puts every message
-opened this way in the same window. Once it holds two, a sidebar lists them by
-sender and subject, in the order they were opened, and a click shows one.
-Opening a message that is there already goes to it. Unlike a
-message's own window, which stays above the main one, this window can go
-behind it.
+Every message opened this way goes to the same window, on its own beside the
+main one. Once it holds two, a sidebar lists them by sender and subject, in
+the order they were opened, and a click shows one. Opening a message that is
+there already goes to it. With **Settings → Reading → Open messages in one
+window** off, each message has a window of its own. None of these windows is
+kept above the main one.
 
 - **Ctrl+Tab** and **Ctrl+Shift+Tab**, or **Ctrl+Page Down** and
   **Ctrl+Page Up**, go to the next message and the one before. **Alt+1** to
@@ -3002,8 +3002,9 @@ behind it.
   over the message instead of sitting beside it.
 
 A message left behind another for five minutes gives its memory back, and is
-drawn again where it was when you return to it. Changing the setting leaves
-the windows already open as they are.
+drawn again where it was when you return to it. Switching the setting on
+brings the messages already open into one window. Switching it off leaves them
+there, and the next message opens in a window of its own.
 
 ### Message files (.eml, .msg and .mbox)
 

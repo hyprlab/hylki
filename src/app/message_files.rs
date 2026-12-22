@@ -322,12 +322,7 @@ impl AppModel {
                 closed: Box::new(move || closed.input(AppMsg::FileListClosed(p3.clone()))),
             }
         };
-        let window = crate::ui::file_list::show(
-            self.window.upcast_ref(),
-            &file_name(&path),
-            messages.clone(),
-            hooks,
-        );
+        let window = crate::ui::file_list::show(&file_name(&path), messages.clone(), hooks);
         self.file_lists.insert(path, FileList { window, messages });
     }
 

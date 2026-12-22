@@ -403,7 +403,7 @@ impl MessageWindow {
                         MenuEntry::new(self.import_label.clone().unwrap_or_default(), move || {
                             let _ = s.send(MessageWindowInput::MoveTo);
                         })
-                        .icon("document-open-symbolic"),
+                        .icon(crate::ui::file_list::IMPORT_ICON),
                     );
                 }
                 ToolbarItem::MoveTo => {

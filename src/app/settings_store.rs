@@ -57,6 +57,7 @@ impl AppModel {
             card_attachments: self.card_attachments,
             attached_messages: self.attached_messages,
             message_tabs: self.message_tabs_on,
+            message_tabs_default_applied: true,
             attachment_drawer: self.drawer_enabled,
             previewer_pictures: self.previewer_pictures,
             confirm_thread_delete: self.confirm_thread_delete,

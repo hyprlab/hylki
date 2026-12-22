@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Changed: messages open in one window by default.** Opening a second
+  message adds it to the window of the first, with a sidebar that lists them.
+  This is now on for everyone; **Settings → Reading → Open messages in one
+  window** switches it off. Switching it on brings the message windows already
+  open into one.
+- **Fix: message windows stayed above the main window.** A message in a
+  window of its own, or the list of a big mbox file, could not go behind the
+  main window. They are now independent windows.
 - **Fix: the first account had no name in Move To and Copy To.** With several
   accounts, the folders at the top of the list had no heading.
 - **New: import mail files into any account.** **Main Menu → Import Mail…**
@@ -127,7 +135,7 @@
   <kbd>Ctrl+Shift+Tab</kbd> go to the next and the one before,
   <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
   <kbd>Ctrl+W</kbd> closes the message on show and <kbd>F9</kbd> hides the
-  sidebar. The window can go behind the main one. It is off by default.
+  sidebar. The window can go behind the main one.
 - **New: the message list's actions can stay on show, and sit beside the
   text** (#838, requested by c-s-1). **Settings → Message List → Hover
   Actions** is now **Actions**. With **Only on hover** off, every row shows

@@ -208,9 +208,14 @@ pub(crate) struct PrivacyFile {
     #[serde(default = "default_on")]
     pub(crate) attached_messages: bool,
     /// Messages opened out of the list share one window, with a sidebar that
-    /// lists them (#835); off, each has a window of its own.
+    /// lists them (#835); off, each has a window of its own. On for everyone
+    /// once since 2.3 (see `apply_new_defaults`).
     #[serde(default)]
     pub(crate) message_tabs: bool,
+    /// Whether that has been turned on once for a file from before it was
+    /// the default. A new install starts with this set.
+    #[serde(default)]
+    pub(crate) message_tabs_default_applied: bool,
     /// The attachment drawer beneath the reader, gathering every attachment
     /// in the open conversation (#213).
     #[serde(default = "default_on")]
@@ -903,7 +908,8 @@ impl Default for PrivacyFile {
             reader_zoom: default_reader_zoom(),
             card_attachments: true,
             attached_messages: true,
-            message_tabs: false,
+            message_tabs: true,
+            message_tabs_default_applied: true,
             attachment_drawer: true,
             previewer_pictures: false,
             confirm_thread_delete: true,

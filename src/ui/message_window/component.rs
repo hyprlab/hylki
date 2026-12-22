@@ -2,7 +2,6 @@
 //! `update`.
 
 use super::content::title_text;
-use super::keys::key_controller;
 use super::toolbar::{build_toolbar, Toolbar};
 use super::types::{MessageWindowInit, MessageWindowInput, MessageWindowOutput};
 use super::MessageWindow;
@@ -143,14 +142,15 @@ impl Component for MessageWindow {
                     adw::LengthUnit::Px,
                 )),
             },
-            gmail_keys: init.gmail_keys.clone(),
+            single_key: init.single_key,
+            gmail_keys: init.gmail_keys,
         };
 
         let widgets = view_output!();
         model.bar = build_toolbar(&widgets.header, &model.place, &sender);
         let move_to = model.button(crate::config::ToolbarItem::MoveTo);
         if let (Some(label), Some(b)) = (&model.import_label, move_to) {
-            b.set_label(label);
+            b.set_child(Some(&crate::ui::file_list::import_content(label)));
             b.set_tooltip_text(None);
         }
         model.content = widgets.content.clone();
@@ -166,22 +166,7 @@ impl Component for MessageWindow {
             root.add_breakpoint(model.bar.breakpoint.clone());
         }
         model.place.set_title(&title_text(&model.msg));
-        model.place.set_page(&root);
-        model.relayout_toolbar();
-        model.sync_toolbar();
-
-        model.place.add_keys(key_controller(
-            &sender,
-            &model.place,
-            init.single_key,
-            init.gmail_keys,
-        ));
-        {
-            let view = model.view.sender().clone();
-            model.place.on_focus(move || {
-                let _ = view.send(MessageViewInput::FocusBody);
-            });
-        }
+        model.settle(&sender);
         // Behind another message of its window the page is unmapped, and
         // its reader holds still until it is back.
         for (aside, when) in [(false, "map"), (true, "unmap")] {
@@ -189,12 +174,6 @@ impl Component for MessageWindow {
             root.connect_local(when, false, move |_| {
                 let _ = view.send(MessageViewInput::SetAside(aside));
                 None
-            });
-        }
-        {
-            let s = sender.input_sender().clone();
-            model.place.on_sidebar(move || {
-                let _ = s.send(MessageWindowInput::FitFold);
             });
         }
 
@@ -332,6 +311,14 @@ impl Component for MessageWindow {
                     self.relayout_toolbar();
                     self.sync_toolbar();
                 }
+            }
+            MessageWindowInput::SetPlace(place) => {
+                std::mem::replace(&mut self.place, place).leave();
+                if let Some(b) = self.place.sidebar_button() {
+                    // Ahead of the others, which are packed again after it.
+                    self.bar.header.pack_start(&b);
+                }
+                self.settle(&sender);
             }
             MessageWindowInput::SetToolbarFold(on) => {
                 self.fold_right = on;

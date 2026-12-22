@@ -80,7 +80,11 @@ impl AppModel {
     }
 
     /// The settings changes the router sends here (see `AppModel::route`).
-    pub(super) fn on_prefs_reader_pref(&mut self, pref: PrefOutput) {
+    pub(super) fn on_prefs_reader_pref(
+        &mut self,
+        pref: PrefOutput,
+        sender: &ComponentSender<Self>,
+    ) {
         match pref {
             PrefOutput::SetReaderToolbar(layout) => {
                 if self.reader_toolbar != layout {
@@ -257,9 +261,11 @@ impl AppModel {
                     self.popouts_emit(|| MessageWindowInput::SetAttachedShown(on));
                 }
             }
-            // Messages open already stay where they are.
+            // Switched off, messages open already stay where they are.
             PrefOutput::SetMessageTabs(on) => {
-                let _ = pref!(self.message_tabs_on = on);
+                if pref!(self.message_tabs_on = on) && on {
+                    self.gather_popouts(sender);
+                }
             }
             PrefOutput::SetPreviewerPictures(on) => {
                 if pref!(self.previewer_pictures = on) {
