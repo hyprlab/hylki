@@ -248,6 +248,7 @@ mod tests {
                 emit: |e| events.borrow_mut().push(e),
                 offline: Offline::default(),
                 folders: Vec::new(),
+                last_auto_empty: None,
             };
             for _ in 0..20 {
                 if worker.offline.wait().is_some() {

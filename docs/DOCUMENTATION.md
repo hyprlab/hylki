@@ -148,6 +148,10 @@ When the server cannot be reached, nothing is erased and the mail stays where
 it was. These folders live in Hylki's cache, so clearing the cache puts the
 mail still on the server back in the inbox and loses the folders.
 
+**Empty Junk automatically** and **Empty Trash automatically** erase mail from
+the server too. They count the days from when a message came into the folder,
+not from its own date.
+
 ### Folder order
 
 An account's main folders (Inbox, Drafts, Sent, Archive, Junk, Trash) come
@@ -448,9 +452,11 @@ on every kind of account and in [On This Computer](#on-this-computer).
 
 Starred messages stay, however old. Read and unread messages go alike, and
 only from that folder, not from its sub-folders. The messages can be taken
-back out of Trash until it is emptied; how long that is depends on the
-mail service and on **Empty Trash automatically**. On Gmail, a message moved
-to Trash also loses its other labels.
+back out of Trash until it is emptied, by the mail service or by **Empty Trash
+automatically**. On IMAP, JMAP and Microsoft accounts that setting counts from
+when a message was received, so with a shorter time there than here, old mail
+is erased soon after it reaches Trash. On Gmail, a message moved to Trash also
+loses its other labels.
 
 While Hylki runs, each folder is checked about a minute after it starts and
 then about every six hours. A message open in the reader is left for a later

@@ -102,6 +102,15 @@ CREATE TABLE draft_copies (
     PRIMARY KEY (account_id, folder_path, uid)
 )
 
+table filed_mail
+CREATE TABLE filed_mail (
+    account_id  INTEGER NOT NULL,
+    folder_path TEXT    NOT NULL,
+    uid         INTEGER NOT NULL,
+    seen_at     INTEGER NOT NULL,
+    PRIMARY KEY (account_id, folder_path, uid)
+)
+
 table folders
 CREATE TABLE folders (
     account_id INTEGER NOT NULL,
@@ -290,6 +299,9 @@ index sqlite_autoindex_bodies_1
 
 
 index sqlite_autoindex_draft_copies_1
+
+
+index sqlite_autoindex_filed_mail_1
 
 
 index sqlite_autoindex_folders_1

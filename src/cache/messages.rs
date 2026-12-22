@@ -711,6 +711,11 @@ impl Cache {
                 params![account_id, folder_path, uid, dest, new_uid],
             );
         }
+        // Filed here again later, it counts from then.
+        let _ = self.conn.execute(
+            "DELETE FROM filed_mail WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
+            params![account_id, folder_path, uid],
+        );
     }
 
     /// Move the rows of folder `old` and of the folders below it to `new`,

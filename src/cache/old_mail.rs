@@ -1,5 +1,5 @@
-//! A folder's old mail (#842): which messages have passed an age, and their
-//! rows.
+//! A folder's old mail: which messages have passed an age (#842) and their
+//! rows, and which have been in a folder kept only here for so long.
 
 use std::collections::HashSet;
 
@@ -29,6 +29,37 @@ impl Cache {
         run()
             .map_err(|e| tracing::warn!("cache older_than failed: {e}"))
             .ok()
+    }
+
+    /// The messages that have been in a folder since before `cutoff`, as far
+    /// as was noticed: one not seen there at an earlier call counts from
+    /// `now`, so a message may go late but never early.
+    pub(crate) fn filed_before(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+        cutoff: i64,
+        now: i64,
+    ) -> rusqlite::Result<Vec<u32>> {
+        let folder = params![account_id, folder_path];
+        self.conn.execute(
+            "DELETE FROM filed_mail WHERE account_id = ?1 AND folder_path = ?2 \
+             AND uid NOT IN (SELECT uid FROM messages \
+                             WHERE account_id = ?1 AND folder_path = ?2)",
+            folder,
+        )?;
+        self.conn.execute(
+            "INSERT OR IGNORE INTO filed_mail (account_id, folder_path, uid, seen_at) \
+             SELECT account_id, folder_path, uid, ?3 FROM messages \
+             WHERE account_id = ?1 AND folder_path = ?2",
+            params![account_id, folder_path, now],
+        )?;
+        let mut stmt = self.conn.prepare(
+            "SELECT uid FROM filed_mail \
+             WHERE account_id = ?1 AND folder_path = ?2 AND seen_at < ?3",
+        )?;
+        let rows = stmt.query_map(params![account_id, folder_path, cutoff], |r| r.get(0))?;
+        rows.collect()
     }
 
     /// The rows of `uids` in a folder, as far as the cache holds them.
@@ -81,5 +112,28 @@ mod tests {
         let wanted = HashSet::from([5, 6, 9]);
         let rows = cache.messages_by_uid(1, "Lists", 1, &wanted);
         assert_eq!(rows.iter().map(|m| m.uid).collect::<Vec<_>>(), [5]);
+    }
+
+    #[test]
+    fn mail_filed_counts_from_when_it_was_first_seen_in_the_folder() {
+        let cache = Cache::in_memory().unwrap();
+        // Long past by their own date, which does not matter here.
+        cache.save_messages(1, "Trash", &[msg(1, 4, 1), msg(1, 4, 2)]);
+        let before = |cutoff, now| {
+            let mut uids = cache.filed_before(1, "Trash", cutoff, now).unwrap();
+            uids.sort_unstable();
+            uids
+        };
+        assert_eq!(before(900, 1000), [0u32; 0], "seen for the first time");
+        cache.save_messages(1, "Junk", &[msg(1, 3, 3)]);
+        cache.relocate_message(1, "Junk", 3, "Trash", 3);
+        assert_eq!(before(1500, 2000), [1, 2]);
+        assert_eq!(before(2500, 3000), [1, 2, 3]);
+        // Taken out and put back: a fresh count.
+        cache.relocate_message(1, "Trash", 1, "INBOX", 1);
+        cache.relocate_message(1, "INBOX", 1, "Trash", 1);
+        assert_eq!(before(3500, 4000), [2, 3]);
+        cache.delete_message(1, "Trash", 2);
+        assert_eq!(before(3500, 4000), [3]);
     }
 }
