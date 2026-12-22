@@ -147,6 +147,9 @@ impl Cache {
         before: i64,
         keep: &[(u32, i64)],
     ) -> rusqlite::Result<usize> {
+        if keep.is_empty() {
+            return self.remove_downloaded(Some(before));
+        }
         // Each account's own cut-off, the older of the two dates.
         let mut cutoff = String::from("CASE m.account_id");
         let mut args: Vec<Value> = Vec::new();
@@ -179,7 +182,7 @@ impl Cache {
 
 #[cfg(test)]
 mod tests {
-    use super::super::test_util::add_msg;
+    use super::super::test_util::{add_att, add_msg};
     use super::*;
 
     /// List these folders for account 1, as its last folder listing did.
@@ -343,6 +346,26 @@ mod tests {
             c.offline_missing(1, Some(0), false, true, &[], 10),
             vec![("INBOX".to_string(), 1)]
         );
+    }
+
+    #[test]
+    fn removal_without_offline_periods_keeps_the_cutoff_and_index() {
+        let c = Cache::in_memory().unwrap();
+        for (uid, ts) in [(1, 99), (2, 100)] {
+            add_msg(&c, "INBOX", uid, "a", "subject", ts);
+            c.save_body(1, "INBOX", uid, "body");
+            add_att(&c, "INBOX", uid, 0, "a.txt", b"file");
+            c.mark_attachments_checked(1, "INBOX", uid);
+        }
+
+        assert_eq!(c.remove_downloaded_sparing(100, &[]).unwrap(), 1);
+        assert_eq!(c.load_messages(1, "INBOX", 1).len(), 2);
+        for (uid, kept) in [(1, false), (2, true)] {
+            assert_eq!(c.load_body(1, "INBOX", uid).is_some(), kept);
+            assert_eq!(!c.load_attachments(1, "INBOX", uid).is_empty(), kept);
+            assert_eq!(c.attachments_checked(1, "INBOX", uid), kept);
+        }
+        assert_eq!(c.remove_downloaded_sparing(100, &[]).unwrap(), 0);
     }
 
     #[test]
