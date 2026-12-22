@@ -51,12 +51,19 @@ const SYSTEM_KEYWORDS: &[&str] = &[
     "$deleted",
 ];
 
-/// The comma-separated addresses of a JMAP address list.
+/// The comma-separated addresses of a JMAP address list (with display names when present).
 fn jmap_addrs(v: &serde_json::Value) -> String {
     v.as_array()
         .map(|list| {
             list.iter()
-                .filter_map(|r| r["email"].as_str())
+                .filter_map(|r| {
+                    let email = r["email"].as_str()?.trim();
+                    if email.is_empty() {
+                        return None;
+                    }
+                    let name = r["name"].as_str().unwrap_or_default();
+                    Some(crate::worker::format_recipient(name, email))
+                })
                 .collect::<Vec<_>>()
                 .join(", ")
         })
@@ -106,11 +113,20 @@ pub(super) fn jmap_message(
         .cloned()
         .unwrap_or_default();
     let from_addr = from["email"].as_str().unwrap_or("").to_string();
-    let reply_to = jmap_addrs(&v["replyTo"]);
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
+    let reply_to_raw = &v["replyTo"];
+    let reply_to = jmap_addrs(reply_to_raw);
+    let reply_to = {
+        let first = reply_to_raw
+            .as_array()
+            .and_then(|a| a.first())
+            .and_then(|r| r["email"].as_str())
+            .unwrap_or("");
+        let count = reply_to_raw.as_array().map(|a| a.len()).unwrap_or(0);
+        if count == 1 && first.eq_ignore_ascii_case(&from_addr) {
+            String::new()
+        } else {
+            reply_to
+        }
     };
     let reply_to_name =
         crate::worker::headers::reply_to_display_name(&reply_to, v["replyTo"][0]["name"].as_str());

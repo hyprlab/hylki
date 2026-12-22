@@ -36,8 +36,16 @@ pub(super) fn summary_from_headers(account_id: u32, fetch: &Fetch, folder_id: u3
     let mp_list = |a: Option<&mail_parser::Address>| -> String {
         a.map(|a| {
             a.iter()
-                .filter_map(|addr| addr.address().map(|s| s.to_string()))
-                .filter(|e| !e.is_empty())
+                .filter_map(|addr| {
+                    let email = addr.address()?.trim();
+                    if email.is_empty() {
+                        return None;
+                    }
+                    Some(crate::worker::format_recipient(
+                        addr.name().unwrap_or_default(),
+                        email,
+                    ))
+                })
                 .collect::<Vec<_>>()
                 .join(", ")
         })
@@ -69,14 +77,19 @@ pub(super) fn summary_from_headers(account_id: u32, fetch: &Fetch, folder_id: u3
         .as_ref()
         .map(|p| mp_list(p.bcc()))
         .unwrap_or_default();
-    let reply_to = parsed
-        .as_ref()
-        .map(|p| mp_list(p.reply_to()))
-        .unwrap_or_default();
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
+    let reply_to_raw = parsed.as_ref().and_then(|p| p.reply_to());
+    let reply_to = mp_list(reply_to_raw);
+    let reply_to = {
+        let first = reply_to_raw
+            .and_then(|a| a.first())
+            .and_then(|x| x.address())
+            .unwrap_or_default();
+        let count = reply_to_raw.map(|a| a.iter().count()).unwrap_or(0);
+        if count == 1 && first.eq_ignore_ascii_case(&from_addr) {
+            String::new()
+        } else {
+            reply_to
+        }
     };
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
@@ -177,11 +190,19 @@ pub(super) fn build_summary(account_id: u32, fetch: &Fetch, folder_id: u32) -> M
     // Where the sender asked replies to go. Servers echo From here when the
     // header is absent; storing that echo would be noise, so keep it only
     // when it actually differs.
-    let reply_to = address_list(env.and_then(|e| e.reply_to.as_ref()));
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
+    let reply_addrs = env.and_then(|e| e.reply_to.as_ref());
+    let reply_to = address_list(reply_addrs);
+    let reply_to = {
+        let first = reply_addrs
+            .and_then(|v| v.first())
+            .map(|a| address_parts(a).1)
+            .unwrap_or_default();
+        let count = reply_addrs.map(|v| v.len()).unwrap_or(0);
+        if count == 1 && first.eq_ignore_ascii_case(&from_addr) {
+            String::new()
+        } else {
+            reply_to
+        }
     };
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
@@ -317,13 +338,20 @@ pub(super) fn message_id_of(fetch: &Fetch) -> String {
     normalize_msgid(value.as_bytes())
 }
 
-/// Join an envelope address list into "a@x.com, b@y.com" (emails only).
+/// Join an envelope address list into "Name <a@x.com>, b@y.com" (with names when present).
 fn address_list(addrs: Option<&Vec<async_imap::imap_proto::types::Address>>) -> String {
     addrs
         .map(|v| {
             v.iter()
-                .map(|a| address_parts(a).1)
-                .filter(|e| !e.is_empty())
+                .filter_map(|a| {
+                    let (name, email) = address_parts(a);
+                    if email.is_empty() {
+                        return None;
+                    }
+                    // address_parts uses email as fallback name; only keep real names.
+                    let display = if name == email { "" } else { name.as_str() };
+                    Some(crate::worker::format_recipient(display, &email))
+                })
                 .collect::<Vec<_>>()
                 .join(", ")
         })

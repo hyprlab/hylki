@@ -15,12 +15,19 @@ pub(super) const GRAPH_FIRST_PAGE: usize = 300;
 /// fewer, and its next-page link carries on from there.
 const GRAPH_ID_PAGE: usize = 1000;
 
-/// The comma-separated addresses of a Graph recipient array.
+/// The comma-separated addresses of a Graph recipient array (with display names when present).
 fn graph_addrs(v: &serde_json::Value) -> String {
     v.as_array()
         .map(|list| {
             list.iter()
-                .filter_map(|r| r["emailAddress"]["address"].as_str())
+                .filter_map(|r| {
+                    let email = r["emailAddress"]["address"].as_str()?.trim();
+                    if email.is_empty() {
+                        return None;
+                    }
+                    let name = r["emailAddress"]["name"].as_str().unwrap_or_default();
+                    Some(crate::worker::format_recipient(name, email))
+                })
                 .collect::<Vec<_>>()
                 .join(", ")
         })
@@ -52,11 +59,20 @@ pub(super) fn graph_message(
         .as_str()
         .unwrap_or("")
         .to_string();
-    let reply_to = graph_addrs(&v["replyTo"]);
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
+    let reply_to_raw = &v["replyTo"];
+    let reply_to = graph_addrs(reply_to_raw);
+    let reply_to = {
+        let first = reply_to_raw
+            .as_array()
+            .and_then(|a| a.first())
+            .and_then(|r| r["emailAddress"]["address"].as_str())
+            .unwrap_or("");
+        let count = reply_to_raw.as_array().map(|a| a.len()).unwrap_or(0);
+        if count == 1 && first.eq_ignore_ascii_case(&from_addr) {
+            String::new()
+        } else {
+            reply_to
+        }
     };
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,

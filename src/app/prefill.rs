@@ -34,7 +34,7 @@ pub(super) fn reply_prefill(m: &Message, own: &[String], header: &str) -> Compos
         // wins over the From address whenever it is present. A note to self
         // lands here too, and goes back to self.
         _ if !m.reply_to.is_empty() => m.reply_to.clone(),
-        _ => m.from_addr.clone(),
+        _ => crate::worker::format_recipient(&m.from_name, &m.from_addr),
     };
     ComposePrefill {
         to,
@@ -412,7 +412,7 @@ mod tests {
         let ra = reply_all_prefill(&m, &own, "");
         assert_eq!(
             (ra.to.as_str(), ra.cc.as_str()),
-            ("team@lists.example", "ada@example.com")
+            ("Ada via team <team@lists.example>", "ada@example.com")
         );
     }
 

@@ -83,7 +83,16 @@ pub(crate) fn summary_from_raw(account_id: u32, folder_id: u32, uid: u32, raw: &
     let addr_list = |list: Option<&mail_parser::Address>| -> String {
         list.map(|a| {
             a.iter()
-                .filter_map(|x| x.address())
+                .filter_map(|x| {
+                    let email = x.address()?.trim();
+                    if email.is_empty() {
+                        return None;
+                    }
+                    Some(crate::worker::format_recipient(
+                        x.name().unwrap_or_default(),
+                        email,
+                    ))
+                })
                 .collect::<Vec<_>>()
                 .join(", ")
         })
@@ -92,11 +101,20 @@ pub(crate) fn summary_from_raw(account_id: u32, folder_id: u32, uid: u32, raw: &
     let to = addr_list(parsed.as_ref().and_then(|p| p.to()));
     let cc = addr_list(parsed.as_ref().and_then(|p| p.cc()));
     let bcc = addr_list(parsed.as_ref().and_then(|p| p.bcc()));
-    let reply_to = addr_list(parsed.as_ref().and_then(|p| p.reply_to()));
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
+    let reply_to_raw = parsed.as_ref().and_then(|p| p.reply_to());
+    let reply_to = addr_list(reply_to_raw);
+    // Drop Reply-To when it merely repeats From (compare bare addresses).
+    let reply_to = {
+        let first = reply_to_raw
+            .and_then(|a| a.first())
+            .and_then(|x| x.address())
+            .unwrap_or_default();
+        let count = reply_to_raw.map(|a| a.iter().count()).unwrap_or(0);
+        if count == 1 && first.eq_ignore_ascii_case(&from_addr) {
+            String::new()
+        } else {
+            reply_to
+        }
     };
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
@@ -206,7 +224,10 @@ mod tests {
     Reply-To: \"Doe, Jane\" <jane@x.example>, desk@site.example\r\n\
     Subject: Contact form\r\n\r\nbody\r\n";
         let m = summary_from_raw(1, 1, 1, raw);
-        assert_eq!(m.reply_to, "jane@x.example, desk@site.example");
+        assert_eq!(
+            m.reply_to,
+            "\"Doe, Jane\" <jane@x.example>, desk@site.example"
+        );
         assert_eq!(m.reply_to_name, "Doe, Jane");
 
         let bare = summary_from_raw(

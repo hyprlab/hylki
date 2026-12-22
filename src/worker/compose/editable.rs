@@ -485,7 +485,10 @@ mod tests {
 
         let bcc_of = |bytes: &[u8]| summary_from_raw(1, 1, 1, bytes).bcc;
         let copy = with_bcc(&raw, &msg.bcc);
-        assert_eq!(bcc_of(&copy), "hidden@example.com, other@example.com");
+        assert_eq!(
+            bcc_of(&copy),
+            "Hidden Person <hidden@example.com>, other@example.com"
+        );
         // Nothing else about the message changes: the bytes that went out
         // follow the one header put in front of them.
         assert!(copy.ends_with(&raw));
