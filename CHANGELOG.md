@@ -1,5 +1,92 @@
 # Changelog
 
+## 2.3.0-beta.3 — 2026-12-21
+
+S/MIME mail read and encrypted, a file's versions grouped in Attachments,
+mail marked as read on its way to Trash, and passwords copied into a keychain
+of Hylki's own. Fixes for S/MIME signing, calendars listed twice, and
+passwords on Fedora 45.
+
+- **New: read encrypted and signed S/MIME mail** (#847, requested by
+  c-s-1). A message encrypted to your certificate is decrypted when you
+  open it, and gpg-agent asks for the passphrase then. The signature on a
+  signed message is checked and shown beside the sender, as OpenPGP's is:
+  valid, altered, by a certificate that has expired, was revoked or is not
+  trusted, or by somebody other than the sender. Text that was wrapped up
+  with its signature, which used to arrive as a `smime.p7m` file, is shown.
+  The certificate authorities your system trusts for email are trusted,
+  beside those in gpgsm's `trustlist.txt`.
+- **New: encrypt mail with S/MIME** (#847, requested by c-s-1). The menu
+  beside Send has Encrypt with S/MIME when you have a certificate for the
+  address you write from, and an answer to an encrypted message starts with
+  it on. Recipients' certificates come from the signed mail they sent you,
+  and the lock on each recipient says whether there is one. A message that
+  cannot be encrypted to everyone is not sent until you say what to do. The
+  copy in Sent and drafts are encrypted too; the subject is not. Bcc
+  recipients each get a message of their own, as S/MIME would show the others
+  who they are.
+- **New: encrypt with S/MIME when possible** (#847, requested by c-s-1). With
+  this on in the account's settings, a message is encrypted whenever
+  everyone it goes to has a certificate.
+- **New: find S/MIME certificates in a directory** (#847, requested by
+  c-s-1). An account can have the address of its organization's LDAP
+  directory, which is asked for recipients whose certificate is missing.
+- **New: see other people's S/MIME certificates** (#847, requested by c-s-1).
+  Settings → Encryption lists them, and a contact's page shows theirs.
+- **New: mark mail as read when it goes to Trash** (PR #850 by Gabriele
+  Monaco). With **Settings → Reading → Mark as read when moved to Trash** on,
+  unread mail is marked read on its way to Trash, whether you delete it, drag
+  it there or move it to another account, or a filter, a blocked sender or an
+  AI assistant puts it there. Undo brings it back unread. Drafts are left as
+  they are. It is off by default.
+- **New: file versions in Attachments** (#841, requested by johanneskoester).
+  A file sent back and forth in a conversation, changed each time, can show
+  once, as its newest version, with the number of versions on it. The list
+  folds them out under it, and the preview steps from one to the next, with
+  who sent each and when. Turn it on with **Group file versions**
+  by the sort order; it is off by default.
+
+- **Passwords are also kept in a keychain of Hylki's own** (#829, PR #839 by
+  Guillaume Fourrier). Each password, sign-in token and key Hylki has in the
+  system keyring is copied into an encrypted file, whose own key is in the
+  keyring. The keyring still holds them all and is what Hylki goes by, so
+  nothing changes in use, and an earlier version or the beta can be run on
+  the same accounts. It prepares for a later version that takes the
+  passwords out of the keyring, where every app with access to it can read
+  them.
+
+- **Fix: an encrypted message in the Outbox opened empty.** Editing one now
+  decrypts it first, with OpenPGP as well.
+- **Fix: a password now and then not read or not saved on Fedora 45.** The
+  keyring service Fedora 45 came with fails about one request in 200.
+  Hylki tries such a request a second time. Updating Fedora fixes the
+  service itself.
+- **Fix: signing with S/MIME said there was no certificate when there was
+  one** (#843, reported by c-s-1). With GnuPG's newer key storage, a
+  certificate that has the address only in its subject was not found. Hylki
+  now picks the certificate for the From address itself: one meant for
+  signing, still valid and the last to expire, so a renewed certificate
+  beside the old one no longer stops the message. An address that is only
+  part of the certificate's address no longer counts as a match.
+- **Fix: S/MIME errors name the problem** (#844, requested by c-s-1). A
+  certificate without its private key and a missing issuer certificate have
+  messages of their own. A revocation check that fails for lack of a
+  certificate no longer stops the message, as one that fails for lack of a
+  connection already did not; a revoked certificate is still refused.
+  gpgsm's last line is in the exported log.
+- **Fix: Google calendars listed twice** (#845, reported by
+  johanneskoester). An account set up both in GNOME Online Accounts and in
+  Evolution, or added here as a CalDAV account as well, showed every
+  calendar and task list twice. Hylki now asks once whether to show them
+  once or twice. Shown once, a calendar only one of the two has stays.
+  The switches in **Settings → Accounts → Calendars** change it later.
+- **Fix: files inside an OpenPGP-encrypted message** are listed on
+  Microsoft 365, JMAP, POP3 and On This Computer too. Only IMAP accounts
+  looked inside; the others listed the encrypted file itself.
+
+- **Translations:** German (PR #851 by Samuel Edlmeier), 3122 of 3186 strings
+  translated.
+
 ## 2.3.0-beta.2 — 2026-12-20
 
 Messages opened in one window with a sidebar, list actions that can stay on

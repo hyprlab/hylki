@@ -2,6 +2,32 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.3.0-beta.3
+
+### New features:
+
+- Encrypted and signed S/MIME mail is read - (#847)
+- Mail encrypted with S/MIME - (#847)
+- S/MIME encryption when every recipient has a certificate - (#847)
+- S/MIME certificates found in an LDAP directory - (#847)
+- Other people's S/MIME certificates in Settings → Encryption - (#847)
+- A file's versions in a conversation grouped in Attachments - (#841)
+- Mark as read when moved to Trash by @glemco - (#850)
+- Passwords also kept in a keychain of Hylki's own by @EkilDeew - (#829)
+
+### Fixes:
+
+- S/MIME signing not finding a certificate that was there - (#843)
+- S/MIME errors not naming the problem - (#844)
+- Google calendars listed twice - (#845)
+- a password now and then not read or not saved on Fedora 45
+- an encrypted message in the Outbox opening empty
+- files inside an OpenPGP-encrypted message not listed on some accounts
+
+### Translations:
+
+- German by @samuel-edlmeier - (#851)
+
 ## What's new in 2.3.0-beta.2
 
 ### New features:

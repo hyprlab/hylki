@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.0-beta.3" date="2026-12-21" type="development">
+      <description>
+        <p>Read, check and encrypt S/MIME mail, with certificates taken from signed mail or your organization's directory. Attachments can group the versions of a file sent back and forth, and mail can be marked as read when it goes to Trash. Passwords are also kept in a keychain of Hylki's own. S/MIME signing finds certificates it missed and says what went wrong, and calendars listed by two sources can show once.</p>
+      </description>
+    </release>
     <release version="2.3.0-beta.2" date="2026-12-20" type="development">
       <description>
         <p>Open messages in one window with a sidebar, keep the message list's actions on show or beside the text, and have typed web addresses become links in the composer. The list no longer shakes while its scrollbar is held, the message body no longer flashes dark as the composer opens, Reply All keeps mailing lists that rewrite From, and Reader View leaves out text a message hides.</p>
