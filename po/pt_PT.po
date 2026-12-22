@@ -11377,6 +11377,10 @@ msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "As conversas marcam cada mensagem à medida que esta entra no campo de visão."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Marcar como lida ou não lida"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 repõe a predefinição."
 

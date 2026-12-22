@@ -10,7 +10,7 @@ use crate::worker::lane::{related_from_cache, thread_summaries_with_members};
 use crate::worker::outbox::{delete_queued, emit_outbox, send_failed};
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
-use crate::worker::{render_raw, MailRequest, OutgoingMessage, WorkerEvent};
+use crate::worker::{render_raw, MailRequest, OutgoingMessage, SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     pub(super) async fn handle(&mut self, req: MailRequest) {
@@ -177,8 +177,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 dest,
                 dest_folder_id,
                 message_ids,
+                marks,
             } => {
-                if let Err(e) = self.move_back(&path, &dest, dest_folder_id, &message_ids, "") {
+                if let Err(e) = self.move_back(&path, &dest, dest_folder_id, &message_ids, &marks) {
                     (self.emit)(WorkerEvent::error(i18n_f("Undo failed: {e}", &[("e", &e)])));
                 }
                 (self.emit)(WorkerEvent::BulkComplete);
@@ -190,7 +191,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 dest_folder_id,
                 message_ids,
             } => {
-                let done = match self.move_back(&path, &dest, dest_folder_id, &message_ids, "S") {
+                let marks = SeenMarks::unread(message_ids.iter().cloned());
+                let back = self.move_back(&path, &dest, dest_folder_id, &message_ids, &marks);
+                let done = match back {
                     Ok(()) => true,
                     Err(e) => {
                         tracing::warn!("snooze: could not bring {message_ids:?} back: {e}");

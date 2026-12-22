@@ -426,6 +426,19 @@ impl AppModel {
         let trash = self
             .folder_path_for(t.src_account, FolderKind::Trash)
             .filter(|trash| *trash != t.src_path);
+        // The original goes to Trash behind the copy, read like any other
+        // mail put there when the setting says so (#850).
+        if let Some(dest) = &trash {
+            match &t.row {
+                Some(m) => {
+                    self.mark_trashed(t.src_account, &t.src_path, dest, std::slice::from_ref(m))
+                }
+                None if self.reads_unlisted(t.src_account, t.src_folder, dest) => {
+                    self.mark_read_in(t.src_account, &t.src_path, vec![t.uid])
+                }
+                None => {}
+            }
+        }
         if let Some(row) = t.row.filter(|m| !m.message_id.is_empty()) {
             self.transfer_tally.landed.push(Landed {
                 src_account: t.src_account,
@@ -589,11 +602,13 @@ impl AppModel {
                 .collect::<Vec<_>>()
         };
         // The first source folder is the entry's own step, so a quick undo
-        // puts its rows straight back; everything else rides along.
+        // puts its rows straight back; everything else rides along. The
+        // copies an undo puts in Trash are marked as the originals were.
         let mut also = vec![(
             dest_account,
             UndoStep::Move {
                 from: dest_path.clone(),
+                marks: self.undo_marks(dest_account, &dest_trash, &rows).inverse(),
                 to: dest_trash,
                 message_ids: ids(&rows),
             },
@@ -605,6 +620,7 @@ impl AppModel {
                     from: st.clone(),
                     to: sp.clone(),
                     message_ids: ids(rows),
+                    marks: self.undo_marks(*sa, st, rows),
                 },
             ));
             also.push((
@@ -613,6 +629,7 @@ impl AppModel {
                     from: dp.clone(),
                     to: dt.clone(),
                     message_ids: ids(rows),
+                    marks: self.undo_marks(*da, dt, rows).inverse(),
                 },
             ));
         }
@@ -622,6 +639,7 @@ impl AppModel {
             account_id: src_account,
             what,
             step: UndoStep::Move {
+                marks: self.undo_marks(src_account, &src_trash, &rows),
                 from: src_trash,
                 to: src_path,
                 message_ids: ids(&rows),
@@ -678,7 +696,9 @@ impl AppModel {
         dest: String,
         items: Vec<(u32, u32, u32, u32)>,
     ) {
-        let mut groups: HashMap<String, (Vec<u32>, Vec<Message>)> = HashMap::new();
+        // Source folder → (UIDs, the rows for Undo, the UIDs to mark read).
+        type Group = (Vec<u32>, Vec<Message>, Vec<u32>);
+        let mut groups: HashMap<String, Group> = HashMap::new();
         let mut removed_ids: Vec<u32> = Vec::new();
         let (foreign, items): (Vec<_>, Vec<_>) = items
             .into_iter()
@@ -716,7 +736,12 @@ impl AppModel {
                     slot.1.push(m.clone());
                     taken.push(m);
                 }
-                None => removed_ids.push(id),
+                None => {
+                    removed_ids.push(id);
+                    if self.reads_unlisted(aid, fid, &dest) {
+                        slot.2.push(uid);
+                    }
+                }
             }
         }
         // A card dragged out of the open conversation leaves it, and the
@@ -736,9 +761,10 @@ impl AppModel {
         if groups.is_empty() {
             return;
         }
-        for (src, (uids, rows)) in groups {
+        for (src, (uids, rows, mut read)) in groups {
+            read.extend(self.read_on_move(dest_account, &dest, &rows));
             self.push_undo_move(dest_account, &dest, &src, rows);
-            self.start_move_sweep(dest_account, src, uids, Some(dest.clone()), false);
+            self.start_move_sweep(dest_account, src, uids, Some(dest.clone()), false, read);
         }
         self.update_busy_indicator();
         self.message_list

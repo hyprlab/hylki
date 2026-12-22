@@ -10897,6 +10897,10 @@ msgstr "Træder i kraft efter genstart."
 msgid "Conversations mark each message as it comes into view."
 msgstr "I samtaler markeres hver meddelelse som læst, når den vises."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Markér som læst eller ulæst"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 gendanner standarden."
 

@@ -10938,6 +10938,10 @@ msgstr "Projeví se po restartování aplikace."
 msgid "Conversations mark each message as it comes into view."
 msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Označit jako přečtené nebo nepřečtené"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 obnoví výchozí nastavení."
 

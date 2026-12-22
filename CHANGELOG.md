@@ -98,6 +98,12 @@
   or at the left or right of the row, where they slide open beside the text
   instead of making the row taller. A new install has them at the right; an
   update keeps them under the text until the setting is changed.
+- **New: mark mail as read when it goes to Trash** (PR #850 by Gabriele
+  Monaco). With **Settings → Reading → Mark as read when moved to Trash** on,
+  unread mail is marked read on its way to Trash, whether you delete it, drag
+  it there or move it to another account, or a filter, a blocked sender or an
+  AI assistant puts it there. Undo brings it back unread. Drafts are left as
+  they are. It is off by default.
 - **New: file versions in Attachments** (#841, requested by johanneskoester).
   A file sent back and forth in a conversation, changed each time, can show
   once, as its newest version, with the number of versions on it. The list

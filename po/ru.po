@@ -11435,6 +11435,10 @@ msgstr ""
 "В переписке каждое сообщение отмечается прочитанным, когда появляется на "
 "экране."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Отметить как прочитанное или непрочитанное"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 возвращает значение по умолчанию."
 

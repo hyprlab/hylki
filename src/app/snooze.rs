@@ -512,7 +512,7 @@ impl AppModel {
         self.record_snoozes(records);
         for ((account_id, src), (dest, uids, rows)) in groups {
             self.push_undo_move_as(account_id, i18n("Snooze"), &dest, &src, rows);
-            self.start_move_sweep(account_id, src, uids, Some(dest), false);
+            self.start_move_sweep(account_id, src, uids, Some(dest), false, Vec::new());
         }
         self.update_busy_indicator();
         self.take_off_list(leaving);

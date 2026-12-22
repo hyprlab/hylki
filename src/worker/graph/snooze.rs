@@ -5,7 +5,7 @@ use crate::worker::graph::http::graph_token;
 use crate::worker::graph::index::graph_load_folder;
 use crate::worker::graph::ops::graph_undo_move;
 use crate::worker::index_queue::IndexQueue;
-use crate::worker::WorkerEvent;
+use crate::worker::{SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     /// Snoozed mail's time has come: unread again, back where it was, and
@@ -29,7 +29,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             &path,
             &dest,
             &message_ids,
-            Some(serde_json::json!({ "isRead": false })),
+            &SeenMarks::unread(message_ids.iter().cloned()),
             cache.as_ref(),
         )
         .await;

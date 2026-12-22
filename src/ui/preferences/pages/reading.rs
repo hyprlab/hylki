@@ -11,6 +11,7 @@ use crate::i18n::i18n;
 pub(in crate::ui::preferences) struct ReadingPage {
     pub(in crate::ui::preferences) page: adw::PreferencesPage,
     pub(in crate::ui::preferences) read_mark_row: adw::ComboRow,
+    pub(in crate::ui::preferences) trash_mark_read_row: adw::SwitchRow,
     pub(in crate::ui::preferences) message_theme_row: adw::ComboRow,
     pub(in crate::ui::preferences) theme_switch_row: adw::SwitchRow,
     pub(in crate::ui::preferences) account_chip_row: adw::SwitchRow,
@@ -50,6 +51,14 @@ impl ReadingPage {
                         set_subtitle: &i18n("Conversations mark each message as it comes into view."),
                         connect_selected_notify[sender] => move |row| {
                             sender.input(PrefInput::ChangeReadMark(row.selected()));
+                        },
+                    },
+
+                    #[name = "trash_mark_read_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Mark as read when moved to Trash"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetTrashMarkRead(row.is_active()));
                         },
                     },
 
@@ -293,6 +302,7 @@ impl ReadingPage {
         Self {
             page,
             read_mark_row,
+            trash_mark_read_row,
             message_theme_row,
             theme_switch_row,
             account_chip_row,

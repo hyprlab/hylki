@@ -53,7 +53,7 @@ mod tls;
 
 pub(crate) use api::{
     begin_text_search, text_search_is_current, CalendarPart, KeyringRead, MailFlag, MailRequest,
-    OutgoingMessage, WorkerEvent, TEXT_SEARCH_LIMIT,
+    OutgoingMessage, SeenMarks, WorkerEvent, TEXT_SEARCH_LIMIT,
 };
 pub(crate) use api::{ServerFound, ServerSearch};
 pub(crate) use auth::{forget_access_token, oauth_token_blocking};

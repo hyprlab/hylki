@@ -11437,6 +11437,10 @@ msgstr "S'aplica després d'un reinici."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Marca com a llegit o no llegit"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 torna al valor per defecte."
 

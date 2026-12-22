@@ -358,8 +358,9 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                 dest,
                 dest_folder_id,
                 message_ids,
+                marks,
             } => {
-                self.move_back(&path, &dest, dest_folder_id, &message_ids);
+                self.move_back(&path, &dest, dest_folder_id, &message_ids, &marks);
                 (self.emit)(WorkerEvent::BulkComplete);
             }
 

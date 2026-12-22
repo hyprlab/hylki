@@ -11464,6 +11464,10 @@ msgstr "Εφαρμόζεται μετά από επανεκκίνηση."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Οι συζητήσεις σημειώνουν κάθε μήνυμα ως αναγνωσμένο καθώς εμφανίζεται."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Σήμανση ως αναγνωσμένο ή μη αναγνωσμένο"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Το Ctrl+0 επαναφέρει την προεπιλογή."
 

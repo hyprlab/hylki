@@ -10,7 +10,7 @@ use crate::worker::graph::http::{
 use crate::worker::graph::index::{graph_load_folder, GraphState, GRAPH_RELIST_AFTER};
 use crate::worker::graph::messages::{graph_find_by_msgid, graph_list_ids, graph_list_messages};
 use crate::worker::ids::hash_uid;
-use crate::worker::{blocking, WorkerEvent};
+use crate::worker::{blocking, SeenMarks, WorkerEvent};
 
 /// Delete messages for good, one Graph request each; the cache and the uid
 /// map forget every one that went.
@@ -209,8 +209,7 @@ pub(super) async fn graph_move_uids(
 
 /// Undo a move: the messages are in `path` (where the move put them) with new
 /// Graph ids — find them by Internet Message-ID and move them back to `dest`,
-/// patched with `patch` first when there is one (snoozed mail comes back
-/// unread, #527).
+/// marked first as `marks` says (snoozed mail comes back unread, #527).
 pub(super) async fn graph_undo_move(
     account: &AccountConfig,
     account_id: u32,
@@ -218,7 +217,7 @@ pub(super) async fn graph_undo_move(
     path: &str,
     dest: &str,
     message_ids: &[String],
-    patch: Option<serde_json::Value>,
+    marks: &SeenMarks,
     cache: Option<&Cache>,
 ) -> Result<usize, String> {
     let quiet = |_e: WorkerEvent| {};
@@ -238,11 +237,15 @@ pub(super) async fn graph_undo_move(
             .await?;
 
     let mut uids = Vec::new();
+    let mut marked = Vec::new();
     let mut found: std::collections::HashSet<String> = Default::default();
     for (m, mgid) in listed {
         if wanted.contains(m.message_id.as_str()) {
             state.uids.insert(m.uid, mgid);
             uids.push(m.uid);
+            if marks.covers(&m.message_id) {
+                marked.push(m.uid);
+            }
             found.insert(m.message_id);
         }
     }
@@ -259,6 +262,9 @@ pub(super) async fn graph_undo_move(
                     if !uids.contains(&m.uid) {
                         state.uids.insert(m.uid, mgid);
                         uids.push(m.uid);
+                        if marks.covers(mid) {
+                            marked.push(m.uid);
+                        }
                     }
                 }
             }
@@ -268,10 +274,9 @@ pub(super) async fn graph_undo_move(
     if uids.is_empty() {
         return Ok(0);
     }
-    if let Some(body) = patch {
-        for &uid in &uids {
-            graph_patch_message(account, state, path, uid, body.clone(), &quiet).await;
-        }
+    for uid in marked {
+        let body = serde_json::json!({ "isRead": marks.seen });
+        graph_patch_message(account, state, path, uid, body, &quiet).await;
     }
     let n = uids.len();
     graph_move_uids(account, account_id, state, path, &uids, dest, cache).await?;

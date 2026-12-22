@@ -2,6 +2,8 @@
 //! UI sends ([`MailRequest`]), the events the worker answers with
 //! ([`WorkerEvent`]), and the outgoing message a send carries.
 
+use std::collections::HashSet;
+
 use crate::config::AccountConfig;
 use crate::models::{Account, Folder, KeywordFinding, MailboxQuota, Message, ThreadSummary};
 use crate::worker::accent_for;
@@ -21,6 +23,37 @@ impl MailFlag {
         match self {
             Self::Seen => "\\Seen",
             Self::Flagged => "\\Flagged",
+        }
+    }
+}
+
+/// Messages put back to read or unread as an undo moves them, by
+/// Message-ID: mail marked read on its way to Trash comes back unread
+/// (#850), and a redo marks it read again.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct SeenMarks {
+    pub(crate) message_ids: HashSet<String>,
+    pub(crate) seen: bool,
+}
+
+impl SeenMarks {
+    /// These messages, unread.
+    pub(crate) fn unread(message_ids: impl IntoIterator<Item = String>) -> Self {
+        Self {
+            message_ids: message_ids.into_iter().collect(),
+            seen: false,
+        }
+    }
+
+    pub(crate) fn covers(&self, message_id: &str) -> bool {
+        self.message_ids.contains(message_id)
+    }
+
+    /// The marks that put these back.
+    pub(crate) fn inverse(&self) -> Self {
+        Self {
+            message_ids: self.message_ids.clone(),
+            seen: !self.seen,
         }
     }
 }
@@ -171,12 +204,14 @@ pub(crate) enum MailRequest {
     CreateFolder { path: String },
     /// Undo a move: find the messages (by Message-ID header — their UIDs
     /// changed in transit) in `path`, where a move just put them, and move
-    /// them back to `dest`, then reload that folder so they reappear.
+    /// them back to `dest`, read or unread as `marks` says, then reload that
+    /// folder so they reappear.
     UndoMove {
         path: String,
         dest: String,
         dest_folder_id: u32,
         message_ids: Vec<String>,
+        marks: SeenMarks,
     },
     /// Bring snoozed mail back (#527): find `message_ids` in the Snoozed
     /// folder `path`, mark them unread, move them to `dest` and reload it.

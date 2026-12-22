@@ -11266,6 +11266,10 @@ msgstr "Yeniden başlatmadan sonra uygulanır."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Okundu veya okunmadı olarak işaretle"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 varsayılana döndürür."
 

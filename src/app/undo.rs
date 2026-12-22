@@ -10,7 +10,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::models::{FolderKind, Message};
 use crate::ui::compose::ComposeInput;
 use crate::ui::message_list::MessageListInput;
-use crate::worker::MailRequest;
+use crate::worker::{MailRequest, SeenMarks};
 
 use super::compose_host::ReaderCompose;
 use super::conversation::{body_key, CARRIED_BODY_LIMIT};
@@ -53,11 +53,13 @@ pub(super) struct FlagChange {
 #[derive(Clone, Debug, PartialEq)]
 pub(super) enum UndoStep {
     /// Take `message_ids` out of `from` and put them in `to`. Symmetric, so
-    /// redoing a move is the same request with the two folders swapped.
+    /// redoing a move is the same request with the two folders swapped and
+    /// the read marks the other way round.
     Move {
         from: String,
         to: String,
         message_ids: Vec<String>,
+        marks: SeenMarks,
     },
     /// Set flags back to what they were.
     Flags(Vec<FlagChange>),
@@ -90,10 +92,12 @@ impl UndoStep {
                 from,
                 to,
                 message_ids,
+                marks,
             } => UndoStep::Move {
                 from: to.clone(),
                 to: from.clone(),
                 message_ids: message_ids.clone(),
+                marks: marks.inverse(),
             },
             UndoStep::Flags(changes) => UndoStep::Flags(
                 changes
@@ -207,6 +211,7 @@ impl AppModel {
             return;
         }
         let ids: Vec<String> = rows.iter().map(|m| m.message_id.clone()).collect();
+        let marks = self.undo_marks(account_id, moved_to, &rows);
         // Keep each row's body with it. The reader renders from the message's
         // own body before it looks anywhere else, so a restored row opens
         // instantly instead of asking the server for a UID the move has
@@ -237,6 +242,7 @@ impl AppModel {
                 from: moved_to.to_string(),
                 to: restore_to.to_string(),
                 message_ids: ids,
+                marks,
             },
             at: std::time::Instant::now(),
             rows,
@@ -530,6 +536,7 @@ impl AppModel {
                 from,
                 to,
                 message_ids,
+                marks,
             } => {
                 let Some(dest_folder_id) = self.folder_by_path(account_id, to).map(|f| f.id) else {
                     tracing::info!("undo: {to:?} is no longer there, dropping the step");
@@ -542,6 +549,7 @@ impl AppModel {
                         dest: to.clone(),
                         dest_folder_id,
                         message_ids: message_ids.clone(),
+                        marks: marks.clone(),
                     },
                 );
                 self.follow_undo_move(account_id, from, to, message_ids);
@@ -775,12 +783,13 @@ impl AppModel {
 mod tests {
     #[test]
     fn every_undo_step_is_its_own_inverse_twice_over() {
-        use super::{FlagChange, FlagKind, FlagRef, UndoStep};
+        use super::{FlagChange, FlagKind, FlagRef, SeenMarks, UndoStep};
         let steps = vec![
             UndoStep::Move {
                 from: "Archive".into(),
                 to: "INBOX".into(),
                 message_ids: vec!["a@b.c".into()],
+                marks: SeenMarks::unread(["a@b.c".into()]),
             },
             UndoStep::Flags(vec![
                 FlagChange {
@@ -818,13 +827,18 @@ mod tests {
             assert_ne!(&step.inverse(), step, "{step:?} actually reverses");
         }
         // A move undoes by swapping the two folders, which is what makes
-        // redo the very same request back the other way.
+        // redo the very same request back the other way. Mail an undo puts
+        // back unread is read again after the redo (#850).
         assert_eq!(
             steps[0].inverse(),
             UndoStep::Move {
                 from: "INBOX".into(),
                 to: "Archive".into(),
                 message_ids: vec!["a@b.c".into()],
+                marks: SeenMarks {
+                    message_ids: ["a@b.c".to_string()].into(),
+                    seen: true,
+                },
             }
         );
         // Undoing a folder someone made deletes it again; there is no step

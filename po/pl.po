@@ -11790,6 +11790,10 @@ msgstr ""
 "Kiedy otwarta wiadomość jest uznawana za przeczytaną. Rozmowy oznaczają "
 "każdą wiadomość, gdy pojawi się na ekranie."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Oznacz jako przeczytane lub nieprzeczytane"
+
 msgid "Ctrl+0 returns to the default."
 msgstr ""
 

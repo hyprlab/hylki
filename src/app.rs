@@ -146,6 +146,7 @@ mod text_search;
 mod theme;
 mod to_calendar;
 mod transfer;
+mod trash_read;
 mod tray;
 mod types;
 mod undo;

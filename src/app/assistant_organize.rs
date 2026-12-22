@@ -242,6 +242,7 @@ impl AppModel {
         self.bulk_pending += groups.len();
         let mut arriving: HashSet<(u32, String)> = HashSet::new();
         for ((account_id, src), (dest, uids, rows)) in groups {
+            self.mark_trashed(account_id, &src, &dest, &rows);
             self.push_undo_move(account_id, &dest, &src, rows);
             arriving.insert((account_id, dest.clone()));
             self.send_to(

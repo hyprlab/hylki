@@ -11310,6 +11310,10 @@ msgstr "Geldt na een herstart."
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Markeer als gelezen of ongelezen"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 keert terug naar de standaardwaarde."
 

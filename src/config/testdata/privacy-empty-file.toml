@@ -101,6 +101,7 @@ rail_dots = true
 seen_counts = false
 message_totals = false
 trash_junk_unread = false
+trash_mark_read = false
 compose_button = true
 refresh_bottom = false
 rail_hold_lists = false

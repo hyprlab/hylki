@@ -16,6 +16,7 @@
 //! took over all of it, with nothing to say how far it had got.
 
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::rc::Rc;
 use std::time::Instant;
 
 use relm4::prelude::*;
@@ -53,8 +54,13 @@ pub(super) enum SweepOp {
     /// Read or starred, set or cleared.
     Flag { flag: MailFlag, on: bool },
     /// Out of the folder into `dest`; with `ham`, reported as not spam on
-    /// the way (#168).
-    Move { dest: String, ham: bool },
+    /// the way (#168). The UIDs in `read` are marked read just ahead of
+    /// their own chunk (#850), so mail that stays put stays unread.
+    Move {
+        dest: String,
+        ham: bool,
+        read: Rc<HashSet<u32>>,
+    },
     /// Erased for good.
     Purge,
     /// A tag put on (`add`) or taken off.
@@ -108,6 +114,20 @@ impl Sweep {
         }
     }
 
+    /// The read marks to store before a chunk moves, if it has any.
+    fn marks(&self, uids: &[u32]) -> Option<MailRequest> {
+        let SweepOp::Move { read, .. } = &self.op else {
+            return None;
+        };
+        let uids: Vec<u32> = uids.iter().copied().filter(|u| read.contains(u)).collect();
+        (!uids.is_empty()).then(|| MailRequest::SetFlags {
+            path: self.path.clone(),
+            uids,
+            flag: MailFlag::Seen,
+            on: true,
+        })
+    }
+
     fn request(&self, uids: Vec<u32>) -> MailRequest {
         let path = self.path.clone();
         match &self.op {
@@ -117,12 +137,16 @@ impl Sweep {
                 flag: *flag,
                 on: *on,
             },
-            SweepOp::Move { dest, ham: false } => MailRequest::MoveMessages {
+            SweepOp::Move {
+                dest, ham: false, ..
+            } => MailRequest::MoveMessages {
                 path,
                 uids,
                 dest: dest.clone(),
             },
-            SweepOp::Move { dest, ham: true } => MailRequest::MarkHamMany {
+            SweepOp::Move {
+                dest, ham: true, ..
+            } => MailRequest::MarkHamMany {
                 path,
                 uids,
                 dest: dest.clone(),
@@ -212,7 +236,8 @@ impl AppModel {
     /// Queue a folder's part of a move or erase, whose rows have left the
     /// screen already: into `dest`, or erased when there is none. Every
     /// message is kept off the folder's list from now on, not from when its
-    /// chunk goes, or a sync before then would show it again.
+    /// chunk goes, or a sync before then would show it again. The ones in
+    /// `read` are marked read on the way.
     pub(super) fn start_move_sweep(
         &mut self,
         account_id: u32,
@@ -220,6 +245,7 @@ impl AppModel {
         mut uids: Vec<u32>,
         dest: Option<String>,
         ham: bool,
+        read: Vec<u32>,
     ) {
         uids.sort_unstable_by(|a, b| b.cmp(a));
         uids.dedup();
@@ -238,7 +264,11 @@ impl AppModel {
             }
         }
         let op = match dest {
-            Some(dest) => SweepOp::Move { dest, ham },
+            Some(dest) => SweepOp::Move {
+                dest,
+                ham,
+                read: Rc::new(read.into_iter().collect()),
+            },
             None => SweepOp::Purge,
         };
         self.queue_sweep(account_id, path, uids, op, None, HashMap::new());
@@ -339,6 +369,7 @@ impl AppModel {
                 };
                 *n += 1;
                 s.flying.push(uids.clone());
+                out.extend(s.marks(&uids).map(|req| (s.account_id, req)));
                 out.push((s.account_id, s.request(uids)));
             }
         }
@@ -686,5 +717,42 @@ fn not_done_text(op: &SweepOp, n: usize) -> String {
             count,
             &args,
         ),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Each chunk of a move marks its own messages read and no others, so
+    /// what a failed chunk leaves behind is as it was (#850).
+    #[test]
+    fn a_chunk_marks_only_its_own_messages() {
+        let sweep = |read: &[u32]| Sweep {
+            account_id: 1,
+            path: "INBOX".into(),
+            op: SweepOp::Move {
+                dest: "Trash".into(),
+                ham: false,
+                read: Rc::new(read.iter().copied().collect()),
+            },
+            to: "Trash".into(),
+            message_ids: HashMap::new(),
+            left: VecDeque::new(),
+            flying: Vec::new(),
+            done: 0,
+            total: 4,
+            failed: false,
+            unchanged: 0,
+            then_all_read: None,
+        };
+        let Some(MailRequest::SetFlags { uids, flag, on, .. }) =
+            sweep(&[9, 7, 3]).marks(&[9, 8, 7])
+        else {
+            panic!("a chunk with unread mail is marked");
+        };
+        assert_eq!((uids, flag, on), (vec![9, 7], MailFlag::Seen, true));
+        assert!(sweep(&[3]).marks(&[9, 8, 7]).is_none());
+        assert!(sweep(&[]).marks(&[9]).is_none());
     }
 }

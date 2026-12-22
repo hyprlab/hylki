@@ -2962,6 +2962,14 @@ gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
 
+**Settings → Reading → Mark as read when moved to Trash** marks unread mail
+read on its way to Trash, so deleted mail does not stay unread there or in
+your other mail apps. It covers mail you delete or drag to Trash, the original
+of a message moved to another account, and mail that a filter, a blocked sender
+or an AI assistant moves to Trash. Undo brings the mail back unread, and Redo
+marks it read again. Drafts are left as they are. It is off by default, and
+stored as `trash_mark_read` in `privacy.toml`.
+
 **Settings → Reading → Open messages in one window** puts every message
 opened this way in the same window. Once it holds two, a sidebar lists them by
 sender and subject, in the order they were opened, and a click shows one.

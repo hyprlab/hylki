@@ -10387,6 +10387,10 @@ msgstr "重新启动后生效。"
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "标记为已读或未读"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 恢复默认值。"
 

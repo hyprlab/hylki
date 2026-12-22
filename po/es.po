@@ -11030,6 +11030,10 @@ msgstr "Se aplica al reiniciar la aplicación."
 msgid "Conversations mark each message as it comes into view."
 msgstr "En las conversaciones, cada mensaje se marca al aparecer en pantalla."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Marcar como leído o no leído"
+
 msgid "Ctrl+0 returns to the default."
 msgstr "Ctrl+0 restablece el valor predeterminado."
 

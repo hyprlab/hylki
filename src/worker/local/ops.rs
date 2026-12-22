@@ -5,7 +5,7 @@
 use super::LocalWorker;
 use crate::i18n::i18n_f;
 use crate::worker::strip::{cache_rewritten, note_date, strip_refused, without_attachment};
-use crate::worker::{summary_from_raw, MailFlag, WorkerEvent};
+use crate::worker::{summary_from_raw, MailFlag, SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     /// Change a message's flags on disk, saying so when the file is gone.
@@ -229,28 +229,33 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     }
 
     /// Put moved messages back: the ones in `path` with these Message-IDs
-    /// go to `dest`, flags changed by `remove` on the way, and `dest` is
-    /// shown again.
+    /// go to `dest`, marked as `marks` says on the way, and `dest` is shown
+    /// again.
     pub(super) fn move_back(
         &mut self,
         path: &str,
         dest: &str,
         dest_folder_id: u32,
         message_ids: &[String],
-        remove: &str,
+        marks: &SeenMarks,
     ) -> Result<(), String> {
         let folder_id = self.folder_id(path);
-        let uids: Vec<u32> = self
+        let (marked, rest): (Vec<_>, Vec<_>) = self
             .read_folder(folder_id, path)?
             .into_iter()
             .filter(|m| message_ids.contains(&m.message_id))
-            .map(|m| m.uid)
-            .collect();
-        if uids.is_empty() {
+            .partition(|m| marks.covers(&m.message_id));
+        if marked.is_empty() && rest.is_empty() {
             tracing::info!("undo: the messages are no longer where that move put them");
             return Ok(());
         }
-        self.move_uids(path, &uids, dest, "", remove)?;
+        let (add, remove) = if marks.seen { ("S", "") } else { ("", "S") };
+        for (found, add, remove) in [(marked, add, remove), (rest, "", "")] {
+            if !found.is_empty() {
+                let uids: Vec<u32> = found.iter().map(|m| m.uid).collect();
+                self.move_uids(path, &uids, dest, add, remove)?;
+            }
+        }
         let messages = self.read_folder(dest_folder_id, dest)?;
         let kind = self
             .folder(dest)

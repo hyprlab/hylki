@@ -178,6 +178,10 @@ impl AppModel {
                         .emit(MessageListInput::SetSwipeSensitivity(factor));
                 }
             }
+
+            PrefOutput::SetTrashMarkRead(on) => {
+                pref!(self.trash_mark_read = on);
+            }
             _ => unreachable!("not routed to on_prefs_list_pref"),
         }
     }

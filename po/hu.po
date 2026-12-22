@@ -11651,6 +11651,10 @@ msgstr ""
 "Amikor a megnyitott üzenet olvasottnak számít. A beszélgetésekben minden "
 "üzenet megjelölésre kerül, amint az láthatóvá válik."
 
+#, fuzzy
+msgid "Mark as read when moved to Trash"
+msgstr "Megjelölés olvasottként vagy olvasatlanként"
+
 msgid "Ctrl+0 returns to the default."
 msgstr ""
 

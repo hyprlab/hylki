@@ -52,6 +52,7 @@ impl Preferences {
             i18n("Manually").as_str(),
         ])));
         no_truncate(&p.read_mark_row);
+        p.trash_mark_read_row.set_active(init.trash_mark_read);
         p.read_mark_row
             .set_selected(read_mark_index(init.read_mark));
         p.always_show_recipients_row

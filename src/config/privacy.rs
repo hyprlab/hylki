@@ -457,6 +457,10 @@ pub(crate) struct PrivacyFile {
     /// thrown away, and its count is noise.
     #[serde(default)]
     pub(crate) trash_junk_unread: bool,
+    /// Mark messages as read when they are moved to Trash (#850).
+    /// Off by default.
+    #[serde(default)]
+    pub(crate) trash_mark_read: bool,
     /// The sidebar's New Message button (#750). Off, the + in the message
     /// list header stands in for it all the time. Off for a new install
     /// since 2.3; a file without the key is an older one's and keeps it on.
@@ -959,6 +963,7 @@ impl Default for PrivacyFile {
             seen_counts: false,
             message_totals: false,
             trash_junk_unread: false,
+            trash_mark_read: false,
             compose_button: false,
             refresh_bottom: false,
             rail_hold_lists: false,
