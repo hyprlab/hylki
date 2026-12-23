@@ -431,6 +431,50 @@ mod tests {
         );
     }
 
+    /// A folder of over 500 messages and a large message, as DavMail answers
+    /// with its keepalive on (#846).
+    #[tokio::test]
+    async fn davmail_keepalive_spaces_do_not_fail_the_session() {
+        let (mut client, mut server) = session().await;
+        let read = tokio::spawn(async move {
+            let mailbox = client.select("Archive").await.unwrap();
+            let fetched: Vec<_> = client
+                .uid_fetch("9", "(BODY.PEEK[])")
+                .await
+                .unwrap()
+                .try_collect()
+                .await
+                .unwrap();
+            (mailbox, fetched)
+        });
+        let tag = command(&mut server, "SELECT").await;
+        for part in [
+            "*",
+            " ",
+            " 3979 EXISTS\r\n* 0 RECENT\r\n",
+            &format!("{tag} OK [READ-WRITE] SELECT completed\r\n"),
+        ] {
+            server.get_mut().write_all(part.as_bytes()).await.unwrap();
+            tokio::task::yield_now().await;
+        }
+        let tag = command(&mut server, "UID FETCH").await;
+        for part in [
+            "* 5 FETCH (UID 9",
+            " ",
+            " ",
+            " BODY[] {6}\r\na  b\r\n)\r\n",
+            &format!("{tag} OK UID FETCH completed\r\n"),
+        ] {
+            server.get_mut().write_all(part.as_bytes()).await.unwrap();
+            tokio::task::yield_now().await;
+        }
+        let (mailbox, fetched) = read.await.unwrap();
+        assert_eq!(mailbox.exists, 3979);
+        assert_eq!(fetched.len(), 1);
+        assert_eq!(fetched[0].uid, Some(9));
+        assert_eq!(fetched[0].body(), Some(b"a  b\r\n".as_slice()));
+    }
+
     #[tokio::test(start_paused = true)]
     async fn unanswered_search_times_out_with_the_connection_still_open() {
         let (mut client, mut server) = session().await;

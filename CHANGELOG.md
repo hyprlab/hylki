@@ -24,6 +24,10 @@
   nothing. They now erase that mail, from the server too, once it has been in
   the folder for the days you chose. Mail already there counts from the first
   check after this update.
+- **Fix: folders and messages did not open through DavMail** (#846, reported by
+  johanneskoester). With DavMail's keepalive on, a folder of more than 500
+  messages, or a large message that was slow to load, gave "the server's reply
+  could not be read".
 - **Fix: messages ignored your font settings in the Flatpak** (#859, reported
   by macthecadillac). The reader and the composer now use the fonts chosen in
   `~/.config/fontconfig`, as the rest of the window can. The system-wide
