@@ -1,5 +1,121 @@
 # Changelog
 
+## 2.3.0-beta.4 — 2026-12-23
+
+Mail files imported into any account, old messages moved to Trash by age, and
+messages opened in one window by default. AI agents can save attachments and
+move mail between accounts. Fixes for passphrases on KDE, names in replies,
+downloads that were never removed, and fonts in the Flatpak.
+
+- **New: agents can save attachments as files** (#848, requested by
+  remiceres). An AI agent connected over MCP could only read a PDF's text. One
+  allowed to read attachments can now also save the file as it was sent. It goes
+  to a folder of Hylki's own, where the agent moves it from, and is deleted after
+  a day.
+- **New: agents can move mail between accounts** (#849, requested by
+  remiceres). An AI agent connected over MCP can file a message from one
+  account into a folder of another when **Move and archive** is on for both in
+  **Settings → MCP**. The original goes to its own account's Trash, and Undo
+  brings it back. Microsoft 365 and POP3 accounts can be moved from but not
+  into.
+- **New: delete a folder's old messages** (#842, requested by c-s-1).
+  Right-click the Inbox or a folder of your own and choose **Delete Old
+  Messages…** to have mail past a number of days, weeks, months or years move
+  to Trash, just once or, with **Delete automatically** on, from then on. The
+  dialog says how many messages would go now, and starred messages stay. It
+  works on every kind of account, POP3 and On This Computer included.
+- **New: import mail files into any account.** **Main Menu → Import Mail…**
+  takes `.eml`, `.msg` and mbox files, Maildir trees and folders of message
+  files, and asks which account and folder they go to, or keeps the folders
+  they came in. Dates and read, starred and replied marks are kept, and a
+  message the folder already holds is left out. A message file opens in its
+  own window as before, and its **Copy To…** button is now **Import…**, with
+  every account that takes mail in the list.
+
+- **Changed: messages open in one window by default.** Opening a second
+  message adds it to the window of the first, with a sidebar that lists them.
+  This is now on for everyone; **Settings → Reading → Open messages in one
+  window** switches it off. Switching it on brings the message windows already
+  open into one.
+- **Faster: syncing big folders** (PR #855 by inryoku). Saving a folder's
+  message list again is about 30 times faster: 60,000 messages took almost 6
+  seconds in a test and now take 0.2. While that ran nothing else could be
+  saved, so another folder's unread count could be lost.
+
+- **Fix: Junk and Trash never emptied themselves on POP3 accounts.** **Empty
+  Junk automatically** and **Empty Trash automatically** could be set but did
+  nothing. They now erase that mail, from the server too, once it has been in
+  the folder for the days you chose. Mail already there counts from the first
+  check after this update.
+- **Fix: messages ignored your font settings in the Flatpak** (#859, reported
+  by macthecadillac). The reader and the composer now use the fonts chosen in
+  `~/.config/fontconfig`, as the rest of the window can. The system-wide
+  `/etc/fonts/local.conf` is still out of a Flatpak's reach.
+- **Fix: a renamed folder showed an empty list.** Renaming the open folder
+  could leave its message list blank until another folder was opened,
+  most often in On This Computer. The mail was still there.
+- **Fix: replies and the reader lost people's names** (PR #857 by glemco). A
+  message's To, Cc and Bcc showed addresses alone, and **Reply** and **Reply
+  All** addressed people without their names. Both now say
+  `Name <address>`, "Doe, Jane" included. Mail already in the list gets its
+  names when its folder syncs again. A filter rule whose **Recipients
+  contains** some text now finds it in the names too.
+- **Fix: message windows stayed above the main window.** A message in a
+  window of its own, or the list of a big mbox file, could not go behind the
+  main window. They are now independent windows.
+- **Fix: the first account had no name in Move To and Copy To.** With several
+  accounts, the folders at the top of the list had no heading.
+- **Fix: Keep downloaded mail removed nothing** (PR #854 by inryoku). With a
+  limit chosen in **Settings → System → Storage** and every account on Newest
+  messages, the cleanup failed each time. It now works, so the first one, a
+  couple of minutes after Hylki starts, may remove a lot of old downloads at
+  once; they are fetched again when opened. When the account list cannot be
+  read, nothing is removed.
+- **Fix: removing downloads could lose POP3 mail for good.** Mail filed into
+  Archive, Trash or another folder of a POP3 account stays there after the
+  server drops it, so the download may be the only copy. **Keep downloaded
+  mail** and **Remove…** in **Settings → System → Storage** now leave those
+  folders alone and clear only the account's inbox.
+- **Fix: five GTK warnings in the log at every start** (PR #856 by inryoku).
+  Hylki asked for pages before they were there. Nothing looked wrong on
+  screen.
+- **Fix: Contacts in the launcher's menu opened the mail.** With Hylki closed,
+  **Contacts** in the app icon's right-click menu, or `hylki --contacts`,
+  started on All Inboxes. It now starts on Contacts.
+- **Fix: no passphrase prompt on KDE and other desktops** (#847, reported by
+  c-s-1). In the Flatpak, with no gpg-agent running on the computer, the
+  agent's own prompt needs GNOME Shell and failed without it, so mail
+  encrypted to a key or certificate with a passphrase stayed shut and nothing
+  could be signed. Hylki now asks in a window of its own when gpg-agent
+  cannot, for S/MIME and OpenPGP. The window can remember the passphrase in
+  the keyring, and **Settings → Encryption** has **Forget Passphrase** beside
+  such a key.
+- **Fix: a cancelled passphrase asked for again and again when sending**
+  (#847). Cancelling the prompt for the key to sign a message with brought it
+  back twice. The message now goes back to its composer at once, and a mail
+  merge stops.
+- **Fix: the Mail Merge dialog ran off the bottom of the screen** (#447). On a
+  small screen, choosing a file made the dialog grow past the bottom edge and
+  took its Send button along. It now stays inside its window: it opens
+  centred again when it needs more room, and what still does not fit scrolls
+  above the buttons.
+- **Fix: the wrong reason for encrypted mail that would not open** (#847,
+  reported by c-s-1). A message encrypted to several people was called
+  "Encrypted to a certificate you do not have" when your certificate had
+  failed for another reason, such as a wrong passphrase. OpenPGP mail said
+  the key was not in your keyring after a wrong passphrase too.
+- **Fix: gpg in a terminal failing after Hylki was used** (#847, reported by
+  c-s-1). A gpg-agent the Flatpak started for itself went on running after
+  Hylki quit and answered the computer's gpg without a way to ask for
+  passphrases. It is stopped when Hylki quits, with the other GnuPG services
+  that kept the Flatpak running, and so is the one Hylki checks S/MIME
+  signatures with, outside the Flatpak too.
+
+- **Translations:** Portuguese and Brazilian Portuguese (PR #852 by Paulo
+  Fino), 3186 of 3241 strings translated each; French (PR #853 by
+  frenchy82), 3186 of 3241; Spanish (PR #858 by Miguel Angel Nieto), 3225 of
+  3241.
+
 ## 2.3.0-beta.3 — 2026-12-21
 
 S/MIME mail read and encrypted, a file's versions grouped in Attachments,

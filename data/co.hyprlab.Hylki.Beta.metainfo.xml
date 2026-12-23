@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.0-beta.4" date="2026-12-23" type="development">
+      <description>
+        <p>Import mail files and folders into any account, have a folder's old messages move to Trash by age, and open messages in one window by default. AI agents can save attachments and move mail between accounts. Hylki asks for a passphrase itself when gpg-agent cannot, replies keep people's names, Keep downloaded mail removes old downloads again, and the Flatpak follows your font settings. Portuguese, French and Spanish are brought up to date.</p>
+      </description>
+    </release>
     <release version="2.3.0-beta.3" date="2026-12-21" type="development">
       <description>
         <p>Read, check and encrypt S/MIME mail, with certificates taken from signed mail or your organization's directory. Attachments can group the versions of a file sent back and forth, and mail can be marked as read when it goes to Trash. Passwords are also kept in a keychain of Hylki's own. S/MIME signing finds certificates it missed and says what went wrong, and calendars listed by two sources can show once.</p>

@@ -2,6 +2,41 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.3.0-beta.4
+
+### New features:
+
+- Mail files and folders imported into any account
+- Old messages in a folder moved to Trash by age - (#842)
+- AI agents can save attachments as files - (#848)
+- AI agents can move mail between accounts - (#849)
+- Messages open in one window by default - (#835)
+- Faster syncing of big folders by @yukionr - (#855)
+
+### Fixes:
+
+- no passphrase prompt on KDE and other desktops - (#847)
+- a cancelled passphrase asked for again when sending - (#847)
+- the wrong reason for encrypted mail that would not open - (#847)
+- gpg in a terminal failing after Hylki was used - (#847)
+- names missing in replies and the reader by @glemco - (#857)
+- your font settings ignored in the Flatpak - (#859)
+- Keep downloaded mail removing nothing by @yukionr - (#854)
+- removing downloads losing filed POP3 mail for good
+- Junk and Trash never emptying themselves on POP3 accounts
+- the Mail Merge dialog running off the bottom of the screen - (#447)
+- a renamed folder showing an empty list
+- message windows staying above the main window
+- the first account without a name in Move To and Copy To
+- Contacts in the launcher's menu opening the mail
+- GTK warnings in the log at every start by @yukionr - (#856)
+
+### Translations:
+
+- Portuguese and Brazilian Portuguese by @somepaulo - (#852)
+- French by @frenchy82 - (#853)
+- Spanish by @miguelangelnieto - (#858)
+
 ## What's new in 2.3.0-beta.3
 
 ### New features:
