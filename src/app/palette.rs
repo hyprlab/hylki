@@ -74,7 +74,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
                 "Ctrl+Tab",
                 i18n_noop("Switch to the message read before, and back"),
             ),
-            ("Ctrl+Shift+Tab", i18n_noop("Recently Read")),
+            ("Ctrl+H", i18n_noop("Recently Read")),
         ],
     ),
     (
@@ -321,7 +321,7 @@ impl AppModel {
                 AppMsg::History(HistoryStep::Forward)
             });
         }
-        add(i18n("Recently Read"), &action, "Ctrl+Shift+Tab", || {
+        add(i18n("Recently Read"), &action, "Ctrl+H", || {
             AppMsg::History(HistoryStep::Menu)
         });
         add(i18n("Open Message File…"), &action, "Ctrl+O", || {
@@ -688,6 +688,7 @@ mod tests {
             "F5",
             "Alt+←  /  Alt+→",
             "Ctrl+Tab",
+            "Ctrl+H",
         ] {
             assert!(documented.iter().any(|d| d == key), "{key} is not in the reference");
         }

@@ -3009,9 +3009,9 @@ to the message read before, list and all, and <kbd>Alt+→</kbd> forward
 again, as in a browser; the mouse's back and forward buttons do the same.
 <kbd>Ctrl+Tab</kbd> switches to the message read before, and a second press
 comes back, so a message a notification opened doesn't lose the one you
-were reading. <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd> <kbd>h</kbd> with Gmail
-keys) opens **Recently Read**, the last twelve messages read, to pick one;
-the command palette has it too. A message moved since is found in the folder
+were reading. <kbd>Ctrl+H</kbd> or <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd>
+<kbd>h</kbd> with Gmail keys) opens **Recently Read**, the last twelve messages
+read, to pick one; the command palette has it too. A message moved since is found in the folder
 it went to, when that folder has been opened.
 
 **Go Back** can also sit in the toolbar: drag it in from **Settings →

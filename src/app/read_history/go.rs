@@ -174,11 +174,12 @@ impl AppModel {
         true
     }
 
-    /// Alt+Left and Alt+Right, Ctrl+Tab and Ctrl+Shift+Tab, and the
+    /// Alt+Left and Alt+Right, Ctrl+Tab, Ctrl+H or Ctrl+Shift+Tab, and the
     /// mouse's back and forward buttons. Alt+Left and the back button were
     /// the phone layout's way back to the list, and still are there.
     pub(in crate::app) fn install_history_keys(&self, root: &adw::ApplicationWindow) {
         let add = |keys: &gtk::ShortcutController, triggers: &[&str], step: HistoryStep| {
+            let tab = triggers.iter().any(|t| t.contains("Tab"));
             let s = self.self_sender.clone();
             let window = root.clone();
             let trigger = triggers
@@ -190,7 +191,6 @@ impl AppModel {
                 Some(gtk::CallbackAction::new(move |_, _| {
                     // A composer keeps its keys: Ctrl+Tab moves the focus
                     // out of the text, and a step would put the reply away.
-                    let tab = matches!(step, HistoryStep::Flip | HistoryStep::Menu);
                     if focus_in_compose(&window) || (tab && focus_is_text(&window)) {
                         return gtk::glib::Propagation::Proceed;
                     }
@@ -215,6 +215,8 @@ impl AppModel {
             &["<Control><Shift>Tab", "<Control><Shift>ISO_Left_Tab"],
             HistoryStep::Menu,
         );
+        // H for history, as in browsers (#824).
+        add(&tab, &["<Control>h"], HistoryStep::Menu);
         root.add_controller(tab);
         for (button, step) in [(8, HistoryStep::BackKey), (9, HistoryStep::Forward)] {
             let click = gtk::GestureClick::new();

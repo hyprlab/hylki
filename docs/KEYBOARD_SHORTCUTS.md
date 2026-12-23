@@ -238,7 +238,7 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
 | <kbd>Alt+←</kbd> <kbd>Alt+→</kbd> | Back to the message read before, in the list it was read in, or forward again; the mouse's back and forward buttons do the same. In the [phone layout](DOCUMENTATION.md#on-a-phone) <kbd>Alt+←</kbd> goes back from a message to the list first, as <kbd>Esc</kbd> does |
 | <kbd>Ctrl+Tab</kbd> | Switch to the message read before, and press again to come back: from a message a notification opened to the one you were reading |
-| <kbd>Ctrl+Shift+Tab</kbd> | Recently Read: the messages read lately, to pick one to go back to |
+| <kbd>Ctrl+H</kbd> <kbd>Ctrl+Shift+Tab</kbd> | Recently Read: the messages read lately, to pick one to go back to |
 | <kbd>Ctrl+O</kbd> | Open a message file: a `.eml`, an Outlook `.msg` or an mbox file |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |
