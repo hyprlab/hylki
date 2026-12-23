@@ -41,6 +41,13 @@
   by macthecadillac). The reader and the composer now use the fonts chosen in
   `~/.config/fontconfig`, as the rest of the window can. The system-wide
   `/etc/fonts/local.conf` is still out of a Flatpak's reach.
+- **Fix: "Sender not verified" on mail that was signed properly** (PR #867 by
+  inryoku). A message signed by both its sender and a mailing service could show
+  that badge, depending on which signature the mail server listed last. Any
+  signature by the sender's own domain now counts, and the badge's details list
+  each one with its result. A result written with spaces, like `dmarc = pass`,
+  is read too. Mail Hylki has already checked keeps its badge until it is
+  downloaded again.
 - **Fix: a renamed folder showed an empty list.** Renaming the open folder
   could leave its message list blank until another folder was opened,
   most often in On This Computer. The mail was still there.
