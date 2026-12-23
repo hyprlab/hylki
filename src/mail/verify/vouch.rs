@@ -162,6 +162,20 @@ mod tests {
     }
 
     #[test]
+    fn distinct_schools_count_separately_but_their_subdomains_do_not() {
+        let mut v = Vouchers::default();
+        let school = |site| pass(site, "mx.example.net");
+        assert!(!v.note(1, &school("first.ed.jp")));
+        assert!(!v.note(1, &school("mail.first.ed.jp")));
+        assert!(!v.note(1, &school("second.ed.jp")));
+        assert!(v.note(1, &school("third.ed.jp")));
+        assert_eq!(
+            shown(&v, Some(1), &school("first.ed.jp")),
+            SenderTrust::Pass
+        );
+    }
+
+    #[test]
     fn unnamed_authorities_and_unchecked_mail_pass_through() {
         let mut v = Vouchers::default();
         for site in ["a.example", "b.example", "c.example"] {

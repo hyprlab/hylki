@@ -52,6 +52,10 @@
   (PR #868 by inryoku). The mail server reports that as an error, not as a
   failed check. The other checks now decide which badge the message gets, and a
   check that really failed still shows the red warning.
+- **Fix: unrelated senders under one suffix counted as the same** (PR #869 by
+  inryoku). Schools under `ed.jp`, say, or sites under `github.io` were treated
+  as one sender, so a signature from one could verify mail from another. Hylki
+  now tells domains apart by the public suffix list, as browsers do.
 - **Fix: a renamed folder showed an empty list.** Renaming the open folder
   could leave its message list blank until another folder was opened,
   most often in On This Computer. The mail was still there.
