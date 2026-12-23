@@ -96,6 +96,9 @@ finish-args:
   # writes goes through portals or the narrower entries above (a more
   # specific entry wins over this one).
   - --filesystem=home:ro
+  # The user's font settings (#859). home:ro can read them already, but only
+  # this entry puts them where fontconfig looks inside the sandbox.
+  - --filesystem=xdg-config/fontconfig:ro
   - --filesystem=/run/media:ro
   - --filesystem=/media:ro
 

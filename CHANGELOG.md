@@ -13,6 +13,10 @@
   nothing. They now erase that mail, from the server too, once it has been in
   the folder for the days you chose. Mail already there counts from the first
   check after this update.
+- **Fix: messages ignored your font settings in the Flatpak** (#859, reported
+  by macthecadillac). The reader and the composer now use the fonts chosen in
+  `~/.config/fontconfig`, as the rest of the window can. The system-wide
+  `/etc/fonts/local.conf` is still out of a Flatpak's reach.
 - **Fix: a renamed folder showed an empty list.** Renaming the open folder
   could leave its message list blank until another folder was opened,
   most often in On This Computer. The mail was still there.
