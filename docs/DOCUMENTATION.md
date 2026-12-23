@@ -2244,7 +2244,7 @@ on, it has these, each on its own:
 | Mark as read or unread | | Off |
 | Add and remove stars | | Off |
 | Add and remove tags | Only tags you already have | Off |
-| Move and archive | Within the account | Off |
+| Move and archive | Within the account, and to another account that has this on too | Off |
 | Move to Trash | Mail already in Trash stays there | Off |
 | See open conversation | The conversation you have open, in the main window or a message window | Off |
 | Read and edit open drafts | Messages agents prepared that are still open | Off |
@@ -2257,6 +2257,14 @@ It can still move mail to Trash without seeing into it. It changes neither the
 last three switches in the table, which are about what you are doing right now, nor
 the contacts switches, nor what no setting allows, and your own choices come back
 when you turn it off.
+
+**Moving to another account.** An agent can move mail from one account to
+another when **Move and archive** is on in both. It works as
+[Move To](#moving-mail-to-another-account) does: the message is copied, then the
+original goes to its own account's Trash, and Undo brings it back. Hylki refuses
+where the original would be erased instead, because it is in Trash already or its
+account has no Trash folder. Microsoft 365 and POP3 accounts can be moved from but
+not into.
 
 **Suggested changes.** An agent allowed to edit a draft suggests a change, and
 nothing changes until you press **Accept**. New and removed words show over the

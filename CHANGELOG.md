@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New: agents can move mail between accounts** (#849, requested by
+  remiceres). An AI agent connected over MCP can file a message from one
+  account into a folder of another when **Move and archive** is on for both in
+  **Settings → MCP**. The original goes to its own account's Trash, and Undo
+  brings it back. Microsoft 365 and POP3 accounts can be moved from but not
+  into.
 - **New: delete a folder's old messages** (#842, requested by c-s-1).
   Right-click the Inbox or a folder of your own and choose **Delete Old
   Messages…** to have mail past a number of days, weeks, months or years move

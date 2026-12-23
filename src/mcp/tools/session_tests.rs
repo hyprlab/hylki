@@ -15,6 +15,7 @@ use crate::mcp::server::{KnownAccount, Shared};
 use crate::mcp::{AppCall, Organized};
 use crate::models::{Folder, FolderKind, Message};
 
+mod across;
 mod full_access;
 mod open;
 
@@ -119,6 +120,8 @@ struct AppSaw {
     fetched: usize,
     drafts: usize,
     organized: Vec<String>,
+    /// The account and folder mail was to move across to, each time.
+    across: Vec<(u32, String)>,
     activity: Vec<(String, bool)>,
     /// What each account's server answers: hits, or why not. An account not
     /// here has no worker, so its answer never comes.
@@ -226,7 +229,14 @@ impl Session {
                         AppCall::ReadOpen { done } => {
                             let _ = done.send(saw.on_screen.clone());
                         }
-                        AppCall::Organize { targets, done, .. } => {
+                        AppCall::Organize {
+                            change,
+                            targets,
+                            done,
+                        } => {
+                            if let crate::mcp::Change::MoveToAccount { account_id, path } = change {
+                                saw.across.push((account_id, path));
+                            }
                             let changed: Vec<String> =
                                 targets.iter().map(|t| t.id.clone()).collect();
                             saw.organized.extend(changed.clone());
