@@ -299,7 +299,11 @@ impl AppModel {
                     self.save_settings();
                 }
             }
-            PrefOutput::KeysChanged => self.save_settings(),
+            PrefOutput::KeysChanged => {
+                self.save_settings();
+                crate::ui::keymap::keys_changed();
+                super::palette::rekey_menu(&self.menu);
+            }
             PrefOutput::SetDesktopIcons(on) => {
                 if pref!(self.desktop_icons = on) {
                     apply_icon_theme(on);

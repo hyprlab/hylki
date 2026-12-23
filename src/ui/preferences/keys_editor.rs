@@ -1,6 +1,7 @@
 //! Settings → System → Customize Shortcuts (#803): a dialog over Settings
-//! that lists every action a single key can run, under the scheme the Gmail
-//! keys switch picks, and gives an action another key when it is clicked.
+//! that lists every action a key can run, under the scheme the Gmail keys
+//! switch picks, and gives an action another key when it is clicked. An
+//! action can have two: a single key, and one held with Ctrl or Alt.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -8,14 +9,102 @@ use std::rc::Rc;
 use adw::prelude::*;
 
 use crate::i18n::{i18n, i18n_f};
-use crate::ui::keymap::{self, Binding, Group, Scheme};
+use crate::ui::keymap::{self, Binding, Combo, Group, KeyMode, Scheme};
+
+/// Which of an action's two keys.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Slot {
+    Single,
+    Held,
+}
+
+/// A key that was pressed for an action.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum NewKey {
+    Single(gtk::gdk::Key),
+    Held(Combo),
+}
+
+impl NewKey {
+    fn label(self) -> String {
+        match self {
+            NewKey::Single(key) => keymap::label(key),
+            NewKey::Held(combo) => combo.label(),
+        }
+    }
+
+    fn refusal(self, scheme: Scheme, binding: &Binding) -> Option<String> {
+        match self {
+            NewKey::Single(key) => keymap::refusal(scheme, key),
+            NewKey::Held(combo) => keymap::held_refusal(binding, &combo),
+        }
+    }
+
+    fn holder(self, scheme: Scheme) -> Option<&'static Binding> {
+        match self {
+            NewKey::Single(key) => keymap::holder(scheme, key),
+            NewKey::Held(combo) => keymap::held_holder(&combo),
+        }
+    }
+
+    /// The action's other key stays as it is.
+    fn assign(self, scheme: Scheme, binding: &Binding) {
+        match self {
+            NewKey::Single(key) => keymap::assign(scheme, binding, key),
+            NewKey::Held(combo) => keymap::held_assign(binding, combo),
+        }
+    }
+}
+
+impl Slot {
+    /// Its key as the prompt names it, if it has one.
+    fn label(self, scheme: Scheme, binding: &Binding) -> Option<String> {
+        match self {
+            Slot::Single => binding.keys(scheme).first().map(|k| keymap::label(*k)),
+            Slot::Held => binding.held().first().map(Combo::label),
+        }
+    }
+
+    fn clear(self, scheme: Scheme, binding: &Binding) {
+        match self {
+            Slot::Single => keymap::clear(scheme, binding),
+            Slot::Held => keymap::held_clear(binding),
+        }
+    }
+}
 
 /// One action's row: what it shows changes after any change, since a key
 /// given to one action is taken from another.
 struct Row {
     binding: &'static Binding,
-    keys: gtk::ShortcutLabel,
+    single: KeyButton,
+    held: KeyButton,
+    none: gtk::Label,
     reset: gtk::Button,
+}
+
+/// A key of an action, a click on it changing that one.
+struct KeyButton {
+    button: gtk::Button,
+    keys: gtk::ShortcutLabel,
+}
+
+impl KeyButton {
+    fn new() -> Self {
+        let keys = gtk::ShortcutLabel::new("");
+        let button = gtk::Button::builder()
+            .child(&keys)
+            .valign(gtk::Align::Center)
+            .visible(false)
+            .build();
+        button.add_css_class("flat");
+        Self { button, keys }
+    }
+
+    fn show(&self, accel: &str) {
+        self.keys.set_accelerator(accel);
+        self.button.set_visible(!accel.is_empty());
+    }
 }
 
 /// Open the editor over `parent`. `changed` runs after every change, for
@@ -40,7 +129,10 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
                     .into_iter()
                     .map(keymap::accel)
                     .collect();
-                row.keys.set_accelerator(&keys.join(" "));
+                row.single.show(&keys.join(" "));
+                let held = row.binding.held().first().map(Combo::accel);
+                row.held.show(held.as_deref().unwrap_or_default());
+                row.none.set_visible(keys.is_empty() && held.is_none());
                 row.reset.set_visible(row.binding.is_changed(scheme));
             }
             restore.set_sensitive(keymap::any_changed(scheme));
@@ -56,9 +148,16 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
 
     let page = adw::PreferencesPage::new();
     // Above every group, as it is about them all.
-    page.set_description(&i18n(
-        "Click an action to give it another key. The arrow keys, the number keys for tags and the keys held with Ctrl are not editable.",
-    ));
+    let mut about = i18n(
+        "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable.",
+    );
+    if keymap::key_mode() == KeyMode::Off {
+        about = format!(
+            "{about}\n\n{}",
+            i18n("Single-key shortcuts are switched off. Turn them on in Settings → System.")
+        );
+    }
+    page.set_description(&about);
     for group in Group::ALL {
         let section = adw::PreferencesGroup::builder()
             .title(i18n(group.title()))
@@ -74,11 +173,20 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
                 .valign(gtk::Align::Center)
                 .build();
             reset.add_css_class("flat");
-            let keys = gtk::ShortcutLabel::new("");
-            keys.set_disabled_text(&i18n("Disabled"));
-            keys.set_valign(gtk::Align::Center);
+            let none = gtk::Label::new(Some(&i18n("Disabled")));
+            none.add_css_class("dim-label");
+            let single = KeyButton::new();
+            let held = KeyButton::new();
             row.add_suffix(&reset);
-            row.add_suffix(&keys);
+            row.add_suffix(&none);
+            row.add_suffix(&single.button);
+            row.add_suffix(&held.button);
+            for (slot, key) in [(Slot::Single, &single), (Slot::Held, &held)] {
+                let after = after.clone();
+                key.button.connect_clicked(move |button| {
+                    ask_key(button, scheme, binding, slot, after.clone())
+                });
+            }
             {
                 let after = after.clone();
                 reset.connect_clicked(move |_| {
@@ -88,12 +196,21 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
             }
             {
                 let after = after.clone();
-                row.connect_activated(move |row| ask_key(row, scheme, binding, after.clone()));
+                row.connect_activated(move |row| {
+                    let slot = if binding.keys(scheme).is_empty() {
+                        Slot::Held
+                    } else {
+                        Slot::Single
+                    };
+                    ask_key(row, scheme, binding, slot, after.clone())
+                });
             }
             section.add(&row);
             rows.borrow_mut().push(Row {
                 binding,
-                keys,
+                single,
+                held,
+                none,
                 reset,
             });
         }
@@ -123,13 +240,24 @@ pub(super) fn open(parent: &impl IsA<gtk::Widget>, scheme: Scheme, changed: impl
 
 /// Ask for `binding`'s new key, as GNOME Settings does: a key no other
 /// action has is taken at once; one another action has is named first,
-/// with Replace.
-fn ask_key(parent: &adw::ActionRow, scheme: Scheme, binding: &'static Binding, after: Rc<dyn Fn()>) {
+/// with Replace. The key goes where its kind belongs whichever `slot` was
+/// clicked; that one is what Backspace takes off.
+fn ask_key(
+    parent: &impl IsA<gtk::Widget>,
+    scheme: Scheme,
+    binding: &'static Binding,
+    slot: Slot,
+    after: Rc<dyn Fn()>,
+) {
     let title = i18n(binding.title(scheme));
-    let prompt = i18n_f(
-        "Press a key for “{action}”. Backspace removes its key.",
-        &[("action", &title)],
-    );
+    let has = slot.label(scheme, binding);
+    let prompt = match &has {
+        Some(key) => i18n_f(
+            "Press a key for “{action}”. Backspace removes {key}.",
+            &[("action", &title), ("key", key)],
+        ),
+        None => i18n_f("Press a key for “{action}”.", &[("action", &title)]),
+    };
     let dialog = adw::AlertDialog::new(Some(&i18n("Set Shortcut")), Some(&prompt));
     dialog.add_responses(&[
         ("cancel", &i18n("Cancel")),
@@ -138,11 +266,15 @@ fn ask_key(parent: &adw::ActionRow, scheme: Scheme, binding: &'static Binding, a
     ]);
     dialog.set_response_appearance("replace", adw::ResponseAppearance::Suggested);
     dialog.set_response_enabled("replace", false);
-    dialog.set_response_enabled("remove", !binding.keys(scheme).is_empty());
+    dialog.set_response_enabled("remove", has.is_some());
     dialog.set_close_response("cancel");
+    // Ctrl+Shift+F and the rest are pressed here to be given away, not to
+    // run what they do now.
+    keymap::set_asking(true);
+    dialog.connect_closed(|_| keymap::set_asking(false));
 
     // The key another action has, waiting for Replace.
-    let pending: Rc<Cell<Option<gtk::gdk::Key>>> = Rc::default();
+    let pending: Rc<Cell<Option<NewKey>>> = Rc::default();
     let keys = gtk::EventControllerKey::new();
     // Ahead of the buttons, which would take Space and the letters'
     // mnemonics.
@@ -153,52 +285,57 @@ fn ask_key(parent: &adw::ActionRow, scheme: Scheme, binding: &'static Binding, a
         let after = after.clone();
         keys.connect_key_pressed(move |_, keyval, _, state| {
             use gtk::gdk::{Key, ModifierType as M};
+            let held = Combo::pressed(keyval, state);
             // Return takes a key another action has, as the body offers;
             // focus is on Cancel, which would take it otherwise.
-            if matches!(keyval, Key::Return | Key::KP_Enter) {
+            if held.is_none() && matches!(keyval, Key::Return | Key::KP_Enter) {
                 if let Some(key) = pending.take() {
-                    keymap::assign(scheme, binding, key);
+                    key.assign(scheme, binding);
                     after();
                     dialog.close();
                     return gtk::glib::Propagation::Stop;
                 }
             }
             // Escape cancels, and Tab and Return reach the buttons.
-            if matches!(
-                keyval,
-                Key::Escape | Key::Return | Key::KP_Enter | Key::Tab | Key::ISO_Left_Tab
-            ) || is_modifier(keyval)
-            {
+            let buttons = held.is_none()
+                && matches!(
+                    keyval,
+                    Key::Return | Key::KP_Enter | Key::Tab | Key::ISO_Left_Tab
+                );
+            if buttons || keyval == Key::Escape || is_modifier(keyval) {
                 return gtk::glib::Propagation::Proceed;
             }
-            if state.intersects(M::CONTROL_MASK | M::ALT_MASK | M::SUPER_MASK) {
-                dialog.set_body(&i18n(
-                    "Keys held with Ctrl or Alt are not editable. Press a key on its own.",
-                ));
-                return gtk::glib::Propagation::Stop;
-            }
-            if keyval == Key::BackSpace {
-                keymap::clear(scheme, binding);
-                after();
+            if held.is_none() && keyval == Key::BackSpace {
+                if has.is_some() {
+                    slot.clear(scheme, binding);
+                    after();
+                }
                 dialog.close();
                 return gtk::glib::Propagation::Stop;
             }
-            let key = keymap::held(
-                keymap::without_caps_lock(keyval, state),
-                state.contains(M::SHIFT_MASK),
-            );
             pending.set(None);
             dialog.set_response_enabled("replace", false);
-            if let Some(why) = keymap::refusal(scheme, key) {
+            if state.contains(M::SUPER_MASK) {
+                dialog.set_body(&i18n("This key is not editable."));
+                return gtk::glib::Propagation::Stop;
+            }
+            let key = match held {
+                Some(combo) => NewKey::Held(combo),
+                None => NewKey::Single(keymap::held(
+                    keymap::without_caps_lock(keyval, state),
+                    state.contains(M::SHIFT_MASK),
+                )),
+            };
+            if let Some(why) = key.refusal(scheme, binding) {
                 dialog.set_body(&why);
                 return gtk::glib::Propagation::Stop;
             }
-            match keymap::holder(scheme, key) {
+            match key.holder(scheme) {
                 Some(other) if other.id != binding.id => {
                     dialog.set_body(&i18n_f(
                         "{key} is already the key for “{action}”. Press Return to replace it, or press another key.",
                         &[
-                            ("key", &keymap::label(key)),
+                            ("key", &key.label()),
                             ("action", &i18n(other.title(scheme))),
                         ],
                     ));
@@ -206,7 +343,7 @@ fn ask_key(parent: &adw::ActionRow, scheme: Scheme, binding: &'static Binding, a
                     dialog.set_response_enabled("replace", true);
                 }
                 _ => {
-                    keymap::assign(scheme, binding, key);
+                    key.assign(scheme, binding);
                     after();
                     dialog.close();
                 }
@@ -217,12 +354,12 @@ fn ask_key(parent: &adw::ActionRow, scheme: Scheme, binding: &'static Binding, a
     dialog.add_controller(keys);
     dialog.connect_response(None, move |_, response| match response {
         "remove" => {
-            keymap::clear(scheme, binding);
+            slot.clear(scheme, binding);
             after();
         }
         "replace" => {
             if let Some(key) = pending.take() {
-                keymap::assign(scheme, binding, key);
+                key.assign(scheme, binding);
                 after();
             }
         }

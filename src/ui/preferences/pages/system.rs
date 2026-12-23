@@ -84,7 +84,6 @@ impl SystemPage {
                     #[name = "fullscreen_row"]
                     adw::SwitchRow {
                         set_title: &i18n("Start fullscreen"),
-                        set_subtitle: &i18n("F11 switches fullscreen on and off."),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetStartFullscreen(row.is_active()));
                         },
@@ -147,7 +146,6 @@ impl SystemPage {
                     #[name = "keys_editor_row"]
                     adw::ActionRow {
                         set_title: &i18n("Customize Shortcuts"),
-                        set_subtitle: &i18n("Give an action another single key."),
                         set_activatable: true,
                         add_suffix = &gtk::Image {
                             set_icon_name: Some("go-next-symbolic"),

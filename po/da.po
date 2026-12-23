@@ -1096,6 +1096,30 @@ msgstr "Dit svar er sendt: måske."
 msgid "Your answer has been sent: declined."
 msgstr "Dit svar er sendt: afvist."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Søg i meddelelser (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Søg i meddelelser"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Find i meddelelse (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Find i meddelelse"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Vis udskrift (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Dagspanel (Ctrl+Shift+D)"
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Dagspanel (Ctrl+Shift+D)"
+
 msgid "Retry"
 msgstr "Prøv igen"
 
@@ -1410,38 +1434,12 @@ msgstr "Sender »{subject}«…"
 msgid "Open or fold a conversation in the list"
 msgstr "Åbn eller fold en samtale sammen i listen"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Vises i meddelelsesoverskriften og skrivevinduet."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Tilføj eller fjern et mærkat (de første ni i indstillingernes rækkefølge)"
 
 msgid "Remove every tag"
 msgstr "Fjern alle mærkater"
-
-msgid "Show the plain text or the formatted text"
-msgstr "Vis ren eller formateret tekst"
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Indlæs altid eksternt indhold"
-
-msgid "Print the message you are reading"
-msgstr "Udskriv den meddelelse, du læser"
-
-msgid "Preview before printing"
-msgstr "Vis udskrift før udskrivning"
-
-msgid "New message from a template"
-msgstr "Ny meddelelse fra en skabelon"
 
 msgid "Send the message you are writing"
 msgstr "Send den meddelelse, du skriver"
@@ -1472,54 +1470,14 @@ msgstr "Fortryd seneste handling eller seneste redigering, mens du skriver"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Gendan handlingen (Ctrl+Y gør det samme)"
 
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Vis statuslinjen (eller hold Opdatér nede)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Vis eller skjul konti i sidepanelet"
-
-msgid "Collapse or expand the sidebar"
-msgstr "Fold sidepanelet sammen eller ud"
-
-msgid "Turn Focus Mode on or off"
-msgstr "Slå fokustilstand til eller fra"
-
-msgid "Turn fullscreen on or off"
-msgstr "Slå fuld skærm til eller fra"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Slå fokustilstand til eller fra"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Læserude til højre for listen, under den eller skjult"
-
-msgid "Zoom the message in or out"
-msgstr "Zoom ind eller ud i meddelelsen"
-
-msgid "Reset the message zoom"
-msgstr "Nulstil meddelelsens zoom"
-
-msgid "Open a message or mbox file"
-msgstr "Åbn en meddelelses- eller mbox-fil"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Søg i indstillingsvinduet, når det er åbent"
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Vis konsollen (når konsoltilstand er slået til i Indstillinger)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Luk vinduet (synkronisering fortsætter i baggrunden)"
 
 msgid "Quit Hylki entirely"
 msgstr "Afslut Hylki helt"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Kommandopalet: søg i handlinger, mapper og mærkater"
-
-msgid "Command palette, actions only"
-msgstr "Kommandopalet, kun handlinger"
 
 msgid "Preview the highlighted attachment"
 msgstr "Vis den fremhævede vedhæftede fil"
@@ -1551,6 +1509,9 @@ msgstr "Gå til arkiv"
 msgid "Go to Contacts"
 msgstr "Gå til kontakter"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr "Markér alle eller ingen rækker"
 
@@ -1568,9 +1529,6 @@ msgstr "Handling"
 
 msgid "Reply to All"
 msgstr "Svar alle"
-
-msgid "Find in Message"
-msgstr "Find i meddelelse"
 
 msgid "Delete Permanently"
 msgstr "Slet permanent"
@@ -1597,9 +1555,6 @@ msgstr "Gendan"
 
 msgid "Check for New Mail"
 msgstr "Tjek for ny mail"
-
-msgid "Search Messages"
-msgstr "Søg i meddelelser"
 
 msgid "Expand or Collapse the Sidebar"
 msgstr "Fold sidepanelet ud eller sammen"
@@ -2297,26 +2252,8 @@ msgstr "Hovedmenu"
 msgid "Collapse sidebar"
 msgstr "Fold sidepanelet sammen"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Søg i meddelelser (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Søgning, filtre og sortering"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Dagspanel (Ctrl+Shift+D)"
-
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Dagspanel (Ctrl+Shift+D)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Vis udskrift (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Find i meddelelse (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Henter vedhæftede filer…"
@@ -6883,6 +6820,18 @@ msgstr "Åbn eller fold en samtale sammen i listen"
 msgid "Fold every conversation in the list"
 msgstr "Åbn eller fold en samtale sammen i listen"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Vises i meddelelsesoverskriften og skrivevinduet."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Videresend"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Vises i meddelelsesoverskriften og skrivevinduet."
+
 msgid "Reply to all"
 msgstr "Svar alle"
 
@@ -6950,11 +6899,27 @@ msgstr "Flyt til en mappe"
 msgid "Undo the last action"
 msgstr "Fortryd seneste handling"
 
+msgid "Show the plain text or the formatted text"
+msgstr "Vis ren eller formateret tekst"
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Indlæs altid eksternt indhold"
+
+msgid "Print the message you are reading"
+msgstr "Udskriv den meddelelse, du læser"
+
+msgid "Preview before printing"
+msgstr "Vis udskrift før udskrivning"
+
 msgid "Compose"
 msgstr "Skriv"
 
 msgid "Compose in a window"
 msgstr "Skriv i et vindue"
+
+msgid "New message from a template"
+msgstr "Ny meddelelse fra en skabelon"
 
 msgid "Check for new mail"
 msgstr "Tjek for ny mail"
@@ -6962,6 +6927,64 @@ msgstr "Tjek for ny mail"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Tastaturgenveje"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Kommandopalet: søg i handlinger, mapper og mærkater"
+
+msgid "Command palette, actions only"
+msgstr "Kommandopalet, kun handlinger"
+
+msgid "Open a message or mbox file"
+msgstr "Åbn en meddelelses- eller mbox-fil"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Slå fokustilstand til eller fra"
+
+msgid "Collapse or expand the sidebar"
+msgstr "Fold sidepanelet sammen eller ud"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Vis eller skjul konti i sidepanelet"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Vis knappen Ny meddelelse"
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Vis konsollen (når konsoltilstand er slået til i Indstillinger)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Slå fokustilstand til eller fra"
+
+msgid "Turn Focus Mode on or off"
+msgstr "Slå fokustilstand til eller fra"
+
+msgid "Turn fullscreen on or off"
+msgstr "Slå fuld skærm til eller fra"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Vis eller skjul mærkater"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Vis eller skjul mærkater"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Zoom ind eller ud i meddelelsen"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Zoom ind eller ud i meddelelsen"
+
+msgid "Reset the message zoom"
+msgstr "Nulstil meddelelsens zoom"
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Vis statuslinjen (eller hold Opdatér nede)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -6971,6 +6994,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Filen er ikke en tekstfil"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
@@ -7347,11 +7377,6 @@ msgstr "Ingen match"
 msgid "{cur} of {total}"
 msgstr "{cur} af {total}"
 
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-"Zoomniveau for meddelelsen. Klik eller tryk på Ctrl+0 for at vende tilbage "
-"til standardniveauet."
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7373,6 +7398,17 @@ msgstr "Læsevisning"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Indlæser…"
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+"Zoomniveau for meddelelsen. Klik eller tryk på Ctrl+0 for at vende tilbage "
+"til standardniveauet."
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+"Zoomniveau for meddelelsen. Klik eller tryk på Ctrl+0 for at vende tilbage "
+"til standardniveauet."
 
 msgid "Show quoted text"
 msgstr "Vis citeret tekst"
@@ -8297,6 +8333,9 @@ msgstr "Læsevisning til"
 msgid "Reader View off"
 msgstr "Læsevisning fra"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 gendanner standarden."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Kræver Sushi, GNOMEs filforhåndsviser."
 
@@ -8328,6 +8367,19 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Tilføj et ord"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Når funktionen er slået fra, vises kun den samlede sektion. Skift med "
+"Ctrl+Shift+A eller hovedmenuen."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr ""
+"Når funktionen er slået fra, vises kun den samlede sektion. Skift med "
+"Ctrl+Shift+A eller hovedmenuen."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8388,6 +8440,9 @@ msgstr "{percent} %"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 slår fuld skærm til og fra."
+
 msgid "A year"
 msgstr "Et år"
 
@@ -8429,14 +8484,18 @@ msgstr "Gendan standardindstillinger"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 msgid "Restore Default"
 msgstr "Gendan standard"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8450,9 +8509,6 @@ msgstr "Fjern denne nøgle?"
 #, fuzzy
 msgid "Replace"
 msgstr "Besvaret"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8747,6 +8803,15 @@ msgstr ""
 "indstillinger frem for deres egne. Aktivér den med Ctrl+Shift+F eller i "
 "hovedmenuen."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Når tilstanden er aktiv, følger meddelelseslisten og læseruden denne sides "
+"indstillinger frem for deres egne. Aktivér den med Ctrl+Shift+F eller i "
+"hovedmenuen."
+
 msgid "Start in Focus Mode"
 msgstr "Start i fokustilstand"
 
@@ -9031,13 +9096,6 @@ msgstr "Klassisk layout"
 
 msgid "Show accounts"
 msgstr "Vis konti"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Når funktionen er slået fra, vises kun den samlede sektion. Skift med "
-"Ctrl+Shift+A eller hovedmenuen."
 
 msgid "Show New Message button"
 msgstr "Vis knappen Ny meddelelse"
@@ -11124,9 +11182,6 @@ msgstr "I samtaler markeres hver meddelelse som læst, når den vises."
 msgid "Mark as read when moved to Trash"
 msgstr "Markér som læst eller ulæst"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 gendanner standarden."
-
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Skalér brede meddelelser, så de passer i læseruden"
 
@@ -11268,9 +11323,6 @@ msgstr "Starter skjult."
 msgid "Start fullscreen"
 msgstr "Start i fuld skærm"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 slår fuld skærm til og fra."
-
 msgid "Show a tray icon"
 msgstr "Vis ikon i statusområdet"
 
@@ -11301,9 +11353,6 @@ msgstr "Gmail-tastaturgenveje"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Erstatter enkelt-tast-genvejene med de tilsvarende Gmail-genveje."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Statuslinje"
@@ -11543,6 +11592,9 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Læserude til højre for listen, under den eller skjult"
 
 #~ msgid "Copy All To…"
 #~ msgstr "Kopiér alle til…"

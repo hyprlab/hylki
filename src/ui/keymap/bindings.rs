@@ -1,6 +1,6 @@
-//! The single keys as data (#803): every action a single key can run, its
-//! default keys under Hylki's scheme and under Gmail's, and the changes made
-//! in Settings on top. The windows' key handlers, the menus' hints, the
+//! The keys as data (#803): every action a key can run, its default single
+//! keys under Hylki's scheme and under Gmail's, its default keys held with
+//! Ctrl or Alt (`held`), and the changes made in Settings on top. The windows' key handlers, the menus' hints, the
 //! Ctrl+? list and the Settings editor all read this one table, so they
 //! cannot disagree about which key does what.
 
@@ -10,8 +10,8 @@ use std::collections::BTreeMap;
 use gtk::gdk::Key;
 use gtk::glib::translate::IntoGlib;
 
-use super::{Shortcut, WindowCompose};
-use crate::config::KeyChanges;
+use super::{Command, Shortcut, WindowCompose};
+use crate::config::{KeyChanges, ReadingPane};
 use crate::i18n::{i18n, i18n_noop};
 
 /// Which defaults the single keys start from.
@@ -44,7 +44,7 @@ impl Group {
     }
 }
 
-/// One action a single key can run.
+/// One action a key can run.
 pub(crate) struct Binding {
     /// The stable name `privacy.toml` keeps a change under.
     pub(crate) id: &'static str,
@@ -56,7 +56,15 @@ pub(crate) struct Binding {
     /// cursor, which the list draws only with Gmail's keys.
     hylki: Option<&'static [&'static str]>,
     gmail: &'static [&'static str],
-    /// The keys that do the same whatever the single keys are, for the
+    /// Its default keys held with Ctrl or Alt, and function keys, the one
+    /// to show first.
+    pub(super) held: &'static [&'static str],
+    /// The GTK action its held keys are accelerators of; without one the
+    /// window's own handlers run them.
+    pub(super) accel_action: Option<&'static str>,
+    /// The action its menu entry runs, where that is not `accel_action`.
+    pub(super) menu_action: Option<&'static str>,
+    /// The keys that do the same and that no setting changes, for the
     /// Ctrl+? list: under Hylki's scheme, then under Gmail's.
     also: (&'static str, &'static str),
 }
@@ -70,12 +78,29 @@ const fn b(id: &'static str, action: Shortcut, group: Group, title: &'static str
         gmail_title: None,
         hylki: Some(&[]),
         gmail: &[],
+        held: &[],
+        accel_action: None,
+        menu_action: None,
         also: ("", ""),
     }
 }
 
+/// An action whose held keys are GTK accelerators of `accel_action`.
+const fn acc(
+    id: &'static str,
+    command: Command,
+    group: Group,
+    title: &'static str,
+    accel_action: &'static str,
+) -> Binding {
+    Binding {
+        accel_action: Some(accel_action),
+        ..b(id, Shortcut::Run(command), group, title)
+    }
+}
+
 /// Every action, in the order the lists show them.
-static BINDINGS: [Binding; 40] = [
+static BINDINGS: &[Binding] = &[
     // Move around.
     Binding {
         hylki: Some(&["j"]),
@@ -145,20 +170,39 @@ static BINDINGS: [Binding; 40] = [
     Binding {
         hylki: Some(&["slash"]),
         gmail: &["slash"],
-        also: ("Ctrl+F", "Ctrl+F"),
+        held: &["<Control>f"],
+        accel_action: Some("win.find"),
         ..b("search", Shortcut::Search, Group::Move, i18n_noop("Search"))
+    },
+    // The messages read before (#824).
+    Binding {
+        held: &["<Alt>Left"],
+        ..b("go-back", Shortcut::Run(Command::GoBack), Group::Move, i18n_noop("Go back to the message read before"))
+    },
+    Binding {
+        held: &["<Alt>Right"],
+        ..b("go-forward", Shortcut::Run(Command::GoForward), Group::Move, i18n_noop("Go forward again"))
+    },
+    Binding {
+        held: &["<Control>Tab"],
+        ..b("switch-back", Shortcut::Run(Command::SwitchBack), Group::Move, i18n_noop("Switch to the message read before, and back"))
+    },
+    // H for history, as in browsers.
+    Binding {
+        held: &["<Control>h", "<Control><Shift>Tab"],
+        ..b("recently-read", Shortcut::RecentlyRead, Group::Move, i18n_noop("Recently Read"))
     },
     // Act on a message.
     Binding {
         hylki: Some(&["r"]),
         gmail: &["r"],
-        also: ("Ctrl+R", "Ctrl+R"),
+        held: &["<Control>r"],
         ..b("reply", Shortcut::Reply, Group::Act, i18n_noop("Reply"))
     },
     Binding {
         hylki: Some(&["R"]),
         gmail: &["a"],
-        also: ("Ctrl+Shift+R", "Ctrl+Shift+R"),
+        held: &["<Control><Shift>r"],
         ..b("reply-all", Shortcut::ReplyAll, Group::Act, i18n_noop("Reply to all"))
     },
     Binding {
@@ -255,21 +299,49 @@ static BINDINGS: [Binding; 40] = [
         gmail: &["z"],
         ..b("undo", Shortcut::Undo, Group::Act, i18n_noop("Undo the last action"))
     },
+    // Ctrl+U as in other mail apps (#328). No mail app has a key for the
+    // plain text; T for text. Ctrl+I is Evolution's (#785). The composer
+    // keeps all three for itself.
+    Binding {
+        held: &["<Control>u"],
+        ..b("view-source", Shortcut::Run(Command::ViewSource), Group::Act, i18n_noop("View Source"))
+    },
+    Binding {
+        held: &["<Control><Shift>t"],
+        ..b("plain-text", Shortcut::Run(Command::PlainText), Group::Act, i18n_noop("Show the plain text or the formatted text"))
+    },
+    Binding {
+        held: &["<Control>i"],
+        ..b("remote-content", Shortcut::Run(Command::RemoteContent), Group::Act, i18n_noop("Load remote content"))
+    },
+    Binding {
+        held: &["<Control>p"],
+        ..acc("print", Command::Print, Group::Act, i18n_noop("Print the message you are reading"), "win.print")
+    },
+    Binding {
+        held: &["<Control><Shift>p"],
+        ..acc("print-preview", Command::PrintPreview, Group::Act, i18n_noop("Preview before printing"), "win.print-preview")
+    },
     // Writing.
     Binding {
         hylki: Some(&["c"]),
         gmail: &["c"],
-        also: ("Ctrl+N", "Ctrl+N"),
+        held: &["<Control>n"],
         ..b("compose", Shortcut::Compose, Group::Write, i18n_noop("Compose"))
     },
     Binding {
         gmail: &["d"],
         ..b("compose-in-window", Shortcut::InWindow(WindowCompose::New), Group::Write, i18n_noop("Compose in a window"))
     },
+    Binding {
+        held: &["<Control><Shift>n"],
+        ..b("new-from-template", Shortcut::Run(Command::NewFromTemplate), Group::Write, i18n_noop("New message from a template"))
+    },
     // Everything else.
     Binding {
         gmail: &["N"],
-        also: ("F5", "F5"),
+        held: &["F5"],
+        accel_action: Some("app.refresh"),
         ..b("check-mail", Shortcut::Refresh, Group::Other, i18n_noop("Check for new mail"))
     },
     Binding {
@@ -277,6 +349,104 @@ static BINDINGS: [Binding; 40] = [
         gmail: &["question"],
         also: ("Ctrl+?  or  F1", "Ctrl+?  or  F1"),
         ..b("keyboard-shortcuts", Shortcut::Shortcuts, Group::Other, i18n_noop("Show the keyboard shortcuts"))
+    },
+    Binding {
+        held: &["<Control>k"],
+        ..b("command-palette", Shortcut::Run(Command::Palette(false)), Group::Other, i18n_noop("Command palette: search actions, folders and tags"))
+    },
+    Binding {
+        held: &["<Control><Shift>k"],
+        ..b("command-palette-actions", Shortcut::Run(Command::Palette(true)), Group::Other, i18n_noop("Command palette, actions only"))
+    },
+    Binding {
+        held: &["<Control>comma"],
+        ..acc("settings", Command::Settings, Group::Other, i18n_noop("Settings"), "win.accounts")
+    },
+    Binding {
+        held: &["<Control>o"],
+        ..acc("open-message-file", Command::OpenFile, Group::Other, i18n_noop("Open a message or mbox file"), "win.open-message-file")
+    },
+    // T for threads (PR #834).
+    Binding {
+        held: &["<Control>t"],
+        ..b("group-conversations", Shortcut::Run(Command::Grouping), Group::Other, i18n_noop("Turn conversation grouping on or off"))
+    },
+    // GNOME's key for a sidebar (Files, Text Editor, Builder).
+    Binding {
+        held: &["F9"],
+        ..acc("sidebar", Command::Sidebar, Group::Other, i18n_noop("Collapse or expand the sidebar"), "app.toggle-sidebar")
+    },
+    // Thunderbird's Attach, Bcc and Cc in a composer (#490, #491), so these
+    // three have an action of their own that asks where the focus is
+    // (AppMsg::ComposerKey). The menus keep the real one, so a click there
+    // never reaches a composer that had the focus before.
+    Binding {
+        held: &["<Control><Shift>a"],
+        menu_action: Some("app.show-accounts"),
+        ..acc("show-accounts", Command::Accounts, Group::Other, i18n_noop("Show or hide the accounts in the sidebar"), "app.accounts-key")
+    },
+    Binding {
+        held: &["<Control><Shift>b"],
+        menu_action: Some("app.compose-button"),
+        ..acc("compose-button", Command::ComposeButton, Group::Other, i18n_noop("Show or hide the New Message button"), "app.compose-button-key")
+    },
+    Binding {
+        held: &["<Control><Shift>c"],
+        menu_action: Some("win.console"),
+        ..acc("console", Command::Console, Group::Other, i18n_noop("Show the console (when Console mode is on in Settings)"), "app.console-key")
+    },
+    // L for Layout, the menu it is in.
+    Binding {
+        held: &["<Control><Shift>l"],
+        ..acc("classic-layout", Command::ClassicLayout, Group::Other, i18n_noop("Turn the classic layout on or off"), "app.classic-layout")
+    },
+    Binding {
+        held: &["<Control><Shift>f"],
+        ..acc("focus-mode", Command::FocusMode, Group::Other, i18n_noop("Turn Focus Mode on or off"), "app.focus-mode")
+    },
+    Binding {
+        held: &["F11"],
+        ..acc("fullscreen", Command::Fullscreen, Group::Other, i18n_noop("Turn fullscreen on or off"), "win.fullscreen")
+    },
+    // #475.
+    Binding {
+        held: &["<Control><Alt>1"],
+        ..acc("pane-right", Command::Pane(ReadingPane::Right), Group::Other, i18n_noop("Show Reading Pane on the Right"), "app.reading-pane::right")
+    },
+    Binding {
+        held: &["<Control><Alt>2"],
+        ..acc("pane-below", Command::Pane(ReadingPane::Below), Group::Other, i18n_noop("Show Reading Pane Below the List"), "app.reading-pane::below")
+    },
+    Binding {
+        held: &["<Control><Alt>3"],
+        ..acc("pane-off", Command::Pane(ReadingPane::Off), Group::Other, i18n_noop("Hide Reading Pane"), "app.reading-pane::off")
+    },
+    Binding {
+        held: &["<Control><Shift>d"],
+        ..acc("day-panel", Command::DayPanel, Group::Other, i18n_noop("Show or hide the day panel"), "app.day-panel")
+    },
+    // O for to-do, the letters of "task" being taken (#783).
+    Binding {
+        held: &["<Control><Shift>o"],
+        ..acc("task-panel", Command::TaskPanel, Group::Other, i18n_noop("Show or hide the task panel"), "app.task-panel")
+    },
+    // The = key stands in for + on layouts where + needs Shift, and the
+    // keypad's keys count too, as in every browser.
+    Binding {
+        held: &["<Control>plus", "<Control>equal", "<Control>KP_Add"],
+        ..acc("zoom-in", Command::Zoom(1), Group::Other, i18n_noop("Zoom the message in"), "app.zoom-in")
+    },
+    Binding {
+        held: &["<Control>minus", "<Control>KP_Subtract"],
+        ..acc("zoom-out", Command::Zoom(-1), Group::Other, i18n_noop("Zoom the message out"), "app.zoom-out")
+    },
+    Binding {
+        held: &["<Control>0", "<Control>KP_0"],
+        ..acc("zoom-reset", Command::Zoom(0), Group::Other, i18n_noop("Reset the message zoom"), "app.zoom-reset")
+    },
+    Binding {
+        held: &["<Control><Shift>s"],
+        ..acc("status-bar", Command::StatusBar, Group::Other, i18n_noop("Show the status bar (also: long-press Refresh)"), "win.status-bar")
     },
 ];
 
@@ -311,14 +481,14 @@ impl Binding {
 
     /// Whether Settings changed its keys.
     pub(crate) fn is_changed(&self, scheme: Scheme) -> bool {
-        CHANGES.with(|c| changed(&c.borrow(), scheme).contains_key(self.id))
+        self.held_changed() || CHANGES.with(|c| changed(&c.borrow(), scheme).contains_key(self.id))
     }
 }
 
 thread_local! {
     /// What Settings changed, kept by the app from start-up on and by
     /// the editor as it changes it.
-    static CHANGES: RefCell<KeyChanges> = RefCell::new(KeyChanges::default());
+    pub(super) static CHANGES: RefCell<KeyChanges> = RefCell::new(KeyChanges::default());
     /// Menu accelerators by keyval: menus want a `&'static str`, and there
     /// is one per key ever bound.
     static ACCELS: RefCell<std::collections::HashMap<u32, &'static str>> = Default::default();
@@ -344,6 +514,11 @@ pub(crate) fn set_key_changes(changes: KeyChanges) {
 
 pub(crate) fn key_changes() -> KeyChanges {
     CHANGES.with(|c| c.borrow().clone())
+}
+
+/// Every action there is, whichever the scheme.
+pub(super) fn all() -> impl Iterator<Item = &'static Binding> {
+    BINDINGS.iter()
 }
 
 /// The actions a key can be given under `scheme`, in the lists' order.
@@ -433,15 +608,24 @@ pub(crate) fn reset(scheme: Scheme, b: &Binding) {
     for key in b.defaults(scheme) {
         take_from_others(scheme, b, key);
     }
+    super::held::held_reset(b);
 }
 
-/// Every action of `scheme` back to its default keys.
+/// Every action of `scheme` back to its default keys, the held ones
+/// included.
 pub(crate) fn reset_all(scheme: Scheme) {
-    CHANGES.with(|c| changed_mut(&mut c.borrow_mut(), scheme).clear());
+    CHANGES.with(|c| {
+        let mut c = c.borrow_mut();
+        changed_mut(&mut c, scheme).clear();
+        c.held.clear();
+    });
 }
 
 pub(crate) fn any_changed(scheme: Scheme) -> bool {
-    CHANGES.with(|c| !changed(&c.borrow(), scheme).is_empty())
+    CHANGES.with(|c| {
+        let c = c.borrow();
+        !c.held.is_empty() || !changed(&c, scheme).is_empty()
+    })
 }
 
 fn take_from_others(scheme: Scheme, b: &Binding, key: Key) {
@@ -497,12 +681,13 @@ pub(crate) fn label(key: Key) -> String {
 }
 
 /// The Ctrl+? list's rows for `group`: each action with a key, its single
-/// keys first and then the ones no setting changes.
+/// keys first, then the held one and the ones no setting changes.
 pub(crate) fn help_rows(scheme: Scheme, group: Group) -> Vec<(String, String)> {
     bindings(scheme)
         .filter(|b| b.group == group)
         .filter_map(|b| {
             let mut keys: Vec<String> = b.keys(scheme).into_iter().map(label).collect();
+            keys.extend(b.held().first().map(|k| k.label()));
             let also = match scheme {
                 Scheme::Hylki => b.also.0,
                 Scheme::Gmail => b.also.1,
@@ -526,7 +711,7 @@ mod tests {
     #[test]
     fn every_default_key_is_a_key() {
         let mut ids = std::collections::HashSet::new();
-        for b in &BINDINGS {
+        for b in BINDINGS {
             assert!(ids.insert(b.id), "{} twice", b.id);
             for name in b.hylki.unwrap_or(&[]).iter().chain(b.gmail) {
                 let key = Key::from_name(*name).unwrap_or_else(|| panic!("{name}"));

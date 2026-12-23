@@ -38,28 +38,40 @@ that scroll it (the arrows, Page Up and Down, Space).
 ## Changing the keys
 
 **Settings → System → Customize Shortcuts**, or **Customize…** in the list
-that <kbd>Ctrl+?</kbd> opens, gives any single-key action another key. It
-lists every action a single key can run, with its key, under Hylki's keys or
-Gmail's, whichever **Gmail keys** has on. The two keep their changes apart,
-so switching between them loses neither.
+that <kbd>Ctrl+?</kbd> opens, gives any action another key. An action can have
+two, a single key and one held with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>, and
+changing one leaves the other as it is. A function key counts as a held one.
 
 Click an action and press its new key. A key no other action has is taken at
 once. A key another action has is named first: <kbd>Enter</kbd> or
-**Replace** moves it, and the other action is left without a key until it is
-given one. <kbd>Backspace</kbd> or **Remove Key** leaves the action without a
-key, <kbd>Esc</kbd> keeps it as it was. An action with a key other than its
-default has a button that gives it the default back, and **Restore Defaults**
-at the end puts every key back. For example, the action **Mark as read**,
-which has no key of its own, can be given <kbd>r</kbd> in place of Reply,
-which then keeps <kbd>Ctrl+R</kbd>.
+**Replace** moves it, and the other action is left without it. Click one of
+the keys of an action to change or remove that one: <kbd>Backspace</kbd> or
+**Remove Key** takes it off, and <kbd>Esc</kbd> keeps it as it was. An action
+with a key other than its default has a button that gives it the defaults
+back, and **Restore Defaults** at the end puts every key back. For example,
+**Mark as read**, which has no key of its own, can be given <kbd>r</kbd> in
+place of Reply, which then keeps <kbd>Ctrl+R</kbd>, and **Archive** can be
+given <kbd>Ctrl+E</kbd>, which works with single-key shortcuts off as well.
 
-The single keys are letters and symbols, with or without Shift. The digits
-stay with the tags, the arrow keys, <kbd>Esc</kbd> and <kbd>Delete</kbd> do
-as the tables above say, and keys held with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>
-do not change. Under Gmail keys, <kbd>g</kbd> and <kbd>*</kbd> stay the
-start of the two-key shortcuts. The menus and the list under
-<kbd>Ctrl+?</kbd> name the keys as they are set. The changes are stored as
-`key_changes` in `privacy.toml`.
+The single keys are letters and symbols, with or without Shift. The list has
+those of Hylki's keys or Gmail's, whichever **Gmail keys** has on, and the two
+keep their changes apart, so switching between them loses neither. The held
+keys are one set for both.
+
+Some keys stay as they are:
+
+- The digits, for the tags, the arrow keys, <kbd>Esc</kbd> and
+  <kbd>Delete</kbd>, and with Gmail keys <kbd>g</kbd> and <kbd>*</kbd>, which
+  start the two-key shortcuts.
+- Copy, paste, select all, undo and redo, <kbd>Ctrl+W</kbd>,
+  <kbd>Ctrl+Q</kbd>, <kbd>Ctrl+?</kbd> and <kbd>F1</kbd>.
+- The calendar's keys and the composer's. While you are writing, the composer
+  keeps its own keys whatever they are given to elsewhere, and the actions
+  that work from inside it, such as Focus Mode and the command palette, cannot
+  be given one of them.
+
+The menus, the tooltips and the list under <kbd>Ctrl+?</kbd> name the keys as
+they are set. The changes are stored as `key_changes` in `privacy.toml`.
 
 ## Gmail keys
 
@@ -168,7 +180,8 @@ when several wait.
 <kbd>Ctrl+N</kbd> starts a new message, <kbd>Ctrl+Shift+N</kbd> starts one
 from a [template](DOCUMENTATION.md#templates), <kbd>Ctrl+R</kbd> replies,
 <kbd>Ctrl+Shift+R</kbd> replies to all and <kbd>Ctrl+U</kbd> shows the
-message's source in the reader, with or without single-key shortcuts.
+message's source in the reader, with or without single-key shortcuts. The two
+for replying and <kbd>Ctrl+N</kbd> work in a message's own window as well.
 <kbd>Ctrl+U</kbd> again, <kbd>Esc</kbd> or **Show Message** goes back to the
 message. <kbd>Ctrl+Shift+T</kbd> switches the message between its
 [plain text](DOCUMENTATION.md#plain-text) and its formatted text, in the main
@@ -209,7 +222,8 @@ pick goes where the cursor was.
 <kbd>Ctrl+Shift+F</kbd> turns [Focus Mode](FEATURES.md#the-app) on and off,
 with or without single-key shortcuts.
 
-These work with or without single-key shortcuts too:
+These work with or without single-key shortcuts too, and most can be
+[changed](#changing-the-keys):
 
 | Key | What it does |
 | --- | --- |
@@ -233,12 +247,13 @@ These work with or without single-key shortcuts too:
 | <kbd>Ctrl+Shift+A</kbd> | Show or hide the accounts in the sidebar |
 | <kbd>Ctrl+Shift+B</kbd> | Show or hide the sidebar's New Message button; off, the **+** in the message list's header starts a new message |
 | <kbd>Ctrl+Shift+C</kbd> | Console mode, when it is enabled in Settings |
+| <kbd>Ctrl+Shift+D</kbd> <kbd>Ctrl+Shift+O</kbd> | Show or hide the day panel, or the task panel, beside the mail |
 | <kbd>F11</kbd> | Turn fullscreen on or off |
 | <kbd>Ctrl+T</kbd> | Group the message list by conversation, or list every message separately, as **Settings → Conversations → Group messages by conversation** does; the open message stays in view |
 | <kbd>Ctrl+Alt+1</kbd> <kbd>Ctrl+Alt+2</kbd> <kbd>Ctrl+Alt+3</kbd> | Reading pane right of the list, below it, or off |
 | <kbd>Alt+←</kbd> <kbd>Alt+→</kbd> | Back to the message read before, in the list it was read in, or forward again; the mouse's back and forward buttons do the same. In the [phone layout](DOCUMENTATION.md#on-a-phone) <kbd>Alt+←</kbd> goes back from a message to the list first, as <kbd>Esc</kbd> does |
 | <kbd>Ctrl+Tab</kbd> | Switch to the message read before, and press again to come back: from a message a notification opened to the one you were reading |
-| <kbd>Ctrl+Shift+Tab</kbd> | Recently Read: the messages read lately, to pick one to go back to |
+| <kbd>Ctrl+H</kbd> <kbd>Ctrl+Shift+Tab</kbd> | Recently Read: the messages read lately, to pick one to go back to |
 | <kbd>Ctrl+O</kbd> | Open a message file: a `.eml`, an Outlook `.msg` or an mbox file |
 | <kbd>Ctrl+,</kbd> | Open Settings |
 | <kbd>Ctrl+W</kbd> | Close the window; mail keeps syncing in the background. In Settings, a message window or a composer window, closes that window |

@@ -3,7 +3,7 @@
 
 use super::types::{MessageWindowInput, MessageWindowOutput};
 use super::{MessageWindow, Place};
-use crate::ui::keymap::Shortcut;
+use crate::ui::keymap::{held_shortcut_anywhere, Command, Shortcut};
 use crate::ui::message_view::MessageViewInput;
 use relm4::prelude::*;
 use std::cell::Cell;
@@ -76,12 +76,43 @@ impl MessageWindow {
                     self.place.close();
                 }
             }
+            Shortcut::Run(Command::Print) => input(MessageWindowInput::Print),
+            Shortcut::Run(Command::PrintPreview) => input(MessageWindowInput::PrintPreview),
+            Shortcut::Run(Command::PlainText) => input(MessageWindowInput::TogglePlainText),
+            Shortcut::Run(Command::RemoteContent) => input(MessageWindowInput::LoadRemoteContent),
             // The list's keys, and Gmail's g and * sequences, have nothing
             // to act on in a window of one conversation.
             _ => {}
         }
     }
 }
+/// The window's own actions that a message's window has too.
+fn runs_here(action: Shortcut) -> bool {
+    matches!(
+        action,
+        Shortcut::Run(
+            Command::Print | Command::PrintPreview | Command::PlainText | Command::RemoteContent
+        )
+    )
+}
+
+/// The actions with a single key that act on the message of the window. The
+/// rest is the list's, or an accelerator of the application's own.
+fn acts_here(action: Shortcut) -> bool {
+    !matches!(
+        action,
+        Shortcut::Run(_)
+            | Shortcut::RecentlyRead
+            | Shortcut::Refresh
+            | Shortcut::NextMessage
+            | Shortcut::PrevMessage
+            | Shortcut::MoveCursor(_)
+            | Shortcut::OpenCursor
+            | Shortcut::ToggleSelect
+            | Shortcut::OpenConversations(_)
+    )
+}
+
 /// Ctrl+P prints, Ctrl+F finds, Ctrl+Shift+T shows a message's other
 /// version (#747) and Ctrl+I loads remote content (#785), matching the main
 /// window. This
@@ -113,36 +144,22 @@ pub(super) fn key_controller(
             gtk::glib::Propagation::Stop
         };
         let shift = state.contains(gtk::gdk::ModifierType::SHIFT_MASK);
-        if state.contains(gtk::gdk::ModifierType::CONTROL_MASK) {
-            // Shift+P is the preview; the keyval arrives capitalised.
-            if keyval == Key::P {
-                s.input_sender().emit(MessageWindowInput::PrintPreview);
-                return gtk::glib::Propagation::Stop;
-            }
-            if keyval == Key::p {
-                s.input_sender().emit(MessageWindowInput::Print);
-                return gtk::glib::Propagation::Stop;
-            }
-            if keyval == Key::f {
+        let ctrl = state.contains(gtk::gdk::ModifierType::CONTROL_MASK);
+        let typing = crate::ui::keymap::focus_is_text(window);
+        if ctrl && keyval == Key::z && !shift && !typing {
+            return key(Shortcut::Undo);
+        }
+        match held_shortcut_anywhere(keyval, state) {
+            Some(Shortcut::Search) => {
                 s.input_sender().emit(MessageWindowInput::Find);
                 return gtk::glib::Propagation::Stop;
             }
-            if shift && matches!(keyval, Key::t | Key::T) {
-                s.input_sender().emit(MessageWindowInput::TogglePlainText);
-                return gtk::glib::Propagation::Stop;
+            Some(action) if runs_here(action) || (!typing && acts_here(action)) => {
+                return key(action);
             }
-            if !shift && keyval == Key::i {
-                s.input_sender().emit(MessageWindowInput::LoadRemoteContent);
-                return gtk::glib::Propagation::Stop;
-            }
-            if keyval == Key::z && !shift && !crate::ui::keymap::focus_is_text(window) {
-                return key(Shortcut::Undo);
-            }
-            return gtk::glib::Propagation::Proceed;
+            _ => {}
         }
-        if state.contains(gtk::gdk::ModifierType::ALT_MASK)
-            || crate::ui::keymap::focus_is_text(window)
-        {
+        if ctrl || state.contains(gtk::gdk::ModifierType::ALT_MASK) || typing {
             return gtk::glib::Propagation::Proceed;
         }
         // Escape closes the window, as it backs out of a message in

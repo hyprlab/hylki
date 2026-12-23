@@ -1123,6 +1123,29 @@ msgstr "Vaše odpověď byla odeslána: možná."
 msgid "Your answer has been sent: declined."
 msgstr "Vaše odpověď byla odeslána: odmítnuto."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Hledat ve zprávách (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Hledat ve zprávách"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Najít ve zprávě (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Najít ve zprávě"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Náhled tisku (Ctrl+Shift+P)"
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Panel úkolů (Ctrl+Shift+O)"
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Panel dne (Ctrl+Shift+D)"
+
 msgid "Retry"
 msgstr "Zkusit znovu"
 
@@ -1442,36 +1465,11 @@ msgstr "Odesílání „{subject}“…"
 msgid "Open or fold a conversation in the list"
 msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Přidat nebo odebrat štítek (prvních devět v pořadí podle Nastavení)"
 
 msgid "Remove every tag"
 msgstr "Odebrat všechny štítky"
-
-msgid "Show the plain text or the formatted text"
-msgstr "Zobrazit prostý nebo formátovaný text"
-
-msgid "Load remote content"
-msgstr "Načíst vzdálený obsah"
-
-msgid "Print the message you are reading"
-msgstr "Vytisknout právě čtenou zprávu"
-
-msgid "Preview before printing"
-msgstr "Náhled před tiskem"
-
-msgid "New message from a template"
-msgstr "Nová zpráva ze šablony"
 
 msgid "Send the message you are writing"
 msgstr "Odeslat rozepsanou zprávu"
@@ -1501,54 +1499,14 @@ msgstr "Vrátit zpět poslední akci nebo poslední úpravu při psaní"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Znovu provést (Ctrl+Y udělá totéž)"
 
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Zobrazit stavovou lištu (také dlouhým stiskem Obnovit)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Zobrazit nebo skrýt účty v postranním panelu"
-
-msgid "Collapse or expand the sidebar"
-msgstr "Sbalit nebo rozbalit postranní panel"
-
-msgid "Turn Focus Mode on or off"
-msgstr "Zapnout nebo vypnout režim soustředění"
-
-msgid "Turn fullscreen on or off"
-msgstr "Zapnout nebo vypnout celou obrazovku"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Zapnout nebo vypnout režim soustředění"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"
-
-msgid "Zoom the message in or out"
-msgstr "Přiblížit nebo oddálit zprávu"
-
-msgid "Reset the message zoom"
-msgstr "Obnovit výchozí přiblížení zprávy"
-
-msgid "Open a message or mbox file"
-msgstr "Otevřít zprávu nebo soubor mbox"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Hledat v okně Nastavení, pokud je otevřené"
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Zobrazit konzoli (je-li v Nastavení zapnutý režim konzole)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Zavřít okno (synchronizace na pozadí zůstane spuštěná)"
 
 msgid "Quit Hylki entirely"
 msgstr "Zcela ukončit Hylki"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Paleta příkazů: vyhledávání akcí, složek a štítků"
-
-msgid "Command palette, actions only"
-msgstr "Paleta příkazů, pouze akce"
 
 msgid "Preview the highlighted attachment"
 msgstr "Zobrazit náhled zvýrazněné přílohy"
@@ -1580,6 +1538,9 @@ msgstr "Přejít do Archivu"
 msgid "Go to Contacts"
 msgstr "Přejít do Kontaktů"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr "Vybrat všechny řádky, nebo žádný"
 
@@ -1597,9 +1558,6 @@ msgstr "Akce"
 
 msgid "Reply to All"
 msgstr "Odpovědět všem"
-
-msgid "Find in Message"
-msgstr "Najít ve zprávě"
 
 msgid "Delete Permanently"
 msgstr "Trvale smazat"
@@ -1626,9 +1584,6 @@ msgstr "Znovu provést"
 
 msgid "Check for New Mail"
 msgstr "Zkontrolovat novou poštu"
-
-msgid "Search Messages"
-msgstr "Hledat ve zprávách"
 
 msgid "Expand or Collapse the Sidebar"
 msgstr "Rozbalit nebo sbalit postranní panel"
@@ -2331,25 +2286,8 @@ msgstr "Hlavní nabídka"
 msgid "Collapse sidebar"
 msgstr "Sbalit postranní panel"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Hledat ve zprávách (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Hledání, filtry a řazení"
-
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Panel úkolů (Ctrl+Shift+O)"
-
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Panel dne (Ctrl+Shift+D)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Náhled tisku (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Najít ve zprávě (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Stahování příloh…"
@@ -6952,6 +6890,18 @@ msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 msgid "Fold every conversation in the list"
 msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Přeposlat"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+
 msgid "Reply to all"
 msgstr "Odpovědět všem"
 
@@ -7015,17 +6965,90 @@ msgstr "Přesunout do složky"
 msgid "Undo the last action"
 msgstr "Vrátit zpět poslední akci"
 
+msgid "Show the plain text or the formatted text"
+msgstr "Zobrazit prostý nebo formátovaný text"
+
+msgid "Load remote content"
+msgstr "Načíst vzdálený obsah"
+
+msgid "Print the message you are reading"
+msgstr "Vytisknout právě čtenou zprávu"
+
+msgid "Preview before printing"
+msgstr "Náhled před tiskem"
+
 msgid "Compose"
 msgstr "Napsat zprávu"
 
 msgid "Compose in a window"
 msgstr "Napsat zprávu v okně"
 
+msgid "New message from a template"
+msgstr "Nová zpráva ze šablony"
+
 msgid "Check for new mail"
 msgstr "Zkontrolovat novou poštu"
 
 msgid "Show the keyboard shortcuts"
 msgstr "Zobrazit klávesové zkratky"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Paleta příkazů: vyhledávání akcí, složek a štítků"
+
+msgid "Command palette, actions only"
+msgstr "Paleta příkazů, pouze akce"
+
+msgid "Open a message or mbox file"
+msgstr "Otevřít zprávu nebo soubor mbox"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
+msgid "Collapse or expand the sidebar"
+msgstr "Sbalit nebo rozbalit postranní panel"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Zobrazit nebo skrýt účty v postranním panelu"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Zobrazit tlačítko Nová zpráva"
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Zobrazit konzoli (je-li v Nastavení zapnutý režim konzole)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
+msgid "Turn Focus Mode on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
+msgid "Turn fullscreen on or off"
+msgstr "Zapnout nebo vypnout celou obrazovku"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Zobrazit nebo skrýt štítky"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Zobrazit nebo skrýt štítky"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Přiblížit nebo oddálit zprávu"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Přiblížit nebo oddálit zprávu"
+
+msgid "Reset the message zoom"
+msgstr "Obnovit výchozí přiblížení zprávy"
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Zobrazit stavovou lištu (také dlouhým stiskem Obnovit)"
 
 msgid "The number keys add and remove tags."
 msgstr "Číselné klávesy přidávají a odebírají štítky."
@@ -7036,6 +7059,13 @@ msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Jednoklávesovou zkratkou může být pouze písmeno nebo symbol."
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Soubor není textový soubor"
+
+msgid "Text fields and the composer need this key."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "Později dnes ({time})"
@@ -7418,11 +7448,6 @@ msgstr "Žádné shody"
 msgid "{cur} of {total}"
 msgstr "{cur} z {total}"
 
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
-"velikost."
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7444,6 +7469,17 @@ msgstr "Režim čtení"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Načítání…"
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
+"velikost."
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
+"velikost."
 
 msgid "Show quoted text"
 msgstr "Zobrazit citovaný text"
@@ -8374,6 +8410,9 @@ msgstr "Režim čtení zapnut"
 msgid "Reader View off"
 msgstr "Režim čtení vypnut"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 obnoví výchozí nastavení."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Vyžaduje Sushi, prohlížeč náhledů souborů pro GNOME."
 
@@ -8406,6 +8445,19 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Přidat slovo"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
+"nebo v hlavní nabídce."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr ""
+"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
+"nebo v hlavní nabídce."
 
 msgid "Top of the sidebar"
 msgstr "Nahoře v postranním panelu"
@@ -8463,6 +8515,9 @@ msgstr "{percent} %"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "Klávesa F11 zapíná a vypíná režim celé obrazovky."
+
 msgid "A year"
 msgstr "Rok"
 
@@ -8503,9 +8558,11 @@ msgid "Restore Defaults"
 msgstr "Obnovit výchozí"
 
 #. Above every group, as it is about them all.
+#, fuzzy
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 "Kliknutím na akci jí přiřadíte jinou klávesu. Šipky, číselné klávesy pro "
 "štítky a zkratky s klávesou Ctrl nelze upravovat."
@@ -8513,7 +8570,13 @@ msgstr ""
 msgid "Restore Default"
 msgstr "Obnovit výchozí"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+#, fuzzy
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+"Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
+
+#, fuzzy
+msgid "Press a key for “{action}”."
 msgstr ""
 "Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
 
@@ -8525,11 +8588,6 @@ msgstr "Odebrat klávesu"
 
 msgid "Replace"
 msgstr "Nahradit"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
-"Zkratky s klávesou Ctrl nebo Alt nelze upravovat. Stiskněte samostatnou "
-"klávesu."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8820,6 +8878,14 @@ msgstr ""
 "Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
 "vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
+"vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
+
 msgid "Start in Focus Mode"
 msgstr "Spouštět v režimu soustředění"
 
@@ -9100,13 +9166,6 @@ msgstr "Klasické rozvržení"
 
 msgid "Show accounts"
 msgstr "Zobrazit účty"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
-"nebo v hlavní nabídce."
 
 msgid "Show New Message button"
 msgstr "Zobrazit tlačítko Nová zpráva"
@@ -11173,9 +11232,6 @@ msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."
 msgid "Mark as read when moved to Trash"
 msgstr "Označit jako přečtené nebo nepřečtené"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 obnoví výchozí nastavení."
-
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Přizpůsobit široké zprávy panelu čtení"
 
@@ -11316,9 +11372,6 @@ msgstr "Spustí se skrytě."
 msgid "Start fullscreen"
 msgstr "Spustit na celou obrazovku"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "Klávesa F11 zapíná a vypíná režim celé obrazovky."
-
 msgid "Show a tray icon"
 msgstr "Zobrazovat ikonu v oznamovací oblasti"
 
@@ -11349,9 +11402,6 @@ msgstr "Klávesové zkratky Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Nahradí jednoklávesové zkratky jejich ekvivalenty z Gmailu."
-
-msgid "Give an action another single key."
-msgstr "Přiřadit akci jinou jednoklávesovou zkratku."
 
 msgid "Status bar"
 msgstr "Stavová lišta"
@@ -11598,6 +11648,17 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"
+
+#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+#~ msgstr ""
+#~ "Zkratky s klávesou Ctrl nebo Alt nelze upravovat. Stiskněte samostatnou "
+#~ "klávesu."
+
+#~ msgid "Give an action another single key."
+#~ msgstr "Přiřadit akci jinou jednoklávesovou zkratku."
 
 #~ msgid "Copy All To…"
 #~ msgstr "Zkopírovat vše do…"

@@ -316,17 +316,14 @@ fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
     sidebar.append_item(&keyed_item(
         &i18n("Classic Layout"),
         "app.classic-layout",
-        "<Ctrl><Shift>l",
     ));
     sidebar.append_item(&keyed_item(
         &i18n("Show Accounts"),
         "app.show-accounts",
-        "<Ctrl><Shift>a",
     ));
     sidebar.append_item(&keyed_item(
         &i18n("New Message Button"),
         "app.compose-button",
-        "<Ctrl><Shift>b",
     ));
     layout.append_section(None, sidebar);
 
@@ -348,12 +345,10 @@ fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
     panes.append_item(&keyed_item(
         &i18n("Day Panel"),
         "app.day-panel",
-        "<Ctrl><Shift>d",
     ));
     panes.append_item(&keyed_item(
         &i18n("Task Panel"),
         "app.task-panel",
-        "<Ctrl><Shift>o",
     ));
     layout.append_section(None, &panes);
 

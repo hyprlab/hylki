@@ -1102,6 +1102,31 @@ msgstr "Yanıtınız gönderildi: Belki."
 msgid "Your answer has been sent: declined."
 msgstr "Yanıtınız gönderildi: Reddedildi."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "İletilerde ara (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "İletilerde Ara"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "İletide bul (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "İletide Bul"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Yazdırma Önizlemesi (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Yazdırma Önizlemesi (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Yazdırma Önizlemesi (Ctrl+Shift+P)"
+
 msgid "Retry"
 msgstr "Yeniden Dene"
 
@@ -1426,38 +1451,12 @@ msgstr "“{subject}” gönderiliyor…"
 msgid "Open or fold a conversation in the list"
 msgstr "Listedeki bir ileti dizisini aç veya daralt"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "İleti başlığında ve ileti düzenleyicide gösterilir."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Etiket ekle veya kaldır (Ayarlar'daki sıralamaya göre ilk dokuz etiket)"
 
 msgid "Remove every tag"
 msgstr "Tüm etiketleri kaldır"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Uzak içeriği her zaman yükle"
-
-msgid "Print the message you are reading"
-msgstr "Okuduğun iletiyi yazdır"
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "New message from a template"
-msgstr "Şablondan yeni ileti oluştur"
 
 msgid "Send the message you are writing"
 msgstr "Yazdığın iletiyi gönder"
@@ -1488,62 +1487,14 @@ msgstr "Son işlemi veya yazarken yaptığınız son düzenlemeyi geri al"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Yinele (Ctrl+Y de aynı işlemi yapar)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Durum çubuğunu göster (Yenile düğmesine uzun basarak da açabilirsiniz)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Kenar çubuğundaki hesapları göster veya gizle"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Kenar çubuğunu daralt"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Odak Modu'nu aç veya kapat"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Tam ekranı aç veya kapat"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Odak Modu'nu aç veya kapat"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Okuma bölmesini listenin sağına veya altına yerleştir ya da kapat"
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "İleti görünümünü yakınlaştır veya uzaklaştır"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "İletilerin üstünde"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "İleti Dosyasını Aç"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Açıksa Ayarlar penceresinde ara"
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Konsol kipi (Ayarlar'da etkinleştirildiğinde)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Pencereyi kapat (arka plan eşitlemesi çalışmaya devam eder)"
 
 msgid "Quit Hylki entirely"
 msgstr "Hylki'den tamamen çık"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Komut paleti: İşlemleri, klasörleri ve etiketleri ara"
-
-msgid "Command palette, actions only"
-msgstr "Komut paleti, yalnızca işlemler"
 
 msgid "Preview the highlighted attachment"
 msgstr "Seçili eki önizle"
@@ -1575,6 +1526,9 @@ msgstr "Arşiv'e git"
 msgid "Go to Contacts"
 msgstr "Kişiler'e git"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr "Tüm satırları seç veya seçimi kaldır"
 
@@ -1592,9 +1546,6 @@ msgstr "İşlem"
 
 msgid "Reply to All"
 msgstr "Tümünü Yanıtla"
-
-msgid "Find in Message"
-msgstr "İletide Bul"
 
 msgid "Delete Permanently"
 msgstr "Kalıcı Olarak Sil"
@@ -1621,9 +1572,6 @@ msgstr "Yinele"
 
 msgid "Check for New Mail"
 msgstr "Yeni E-postaları Kontrol Et"
-
-msgid "Search Messages"
-msgstr "İletilerde Ara"
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -2350,27 +2298,8 @@ msgstr "Ana Menü"
 msgid "Collapse sidebar"
 msgstr "Kenar çubuğunu daralt"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "İletilerde ara (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Arama, filtreler ve sıralama"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Yazdırma Önizlemesi (Ctrl+Shift+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Yazdırma Önizlemesi (Ctrl+Shift+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Yazdırma Önizlemesi (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "İletide bul (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Ekler indiriliyor…"
@@ -7139,6 +7068,18 @@ msgstr "Listedeki bir ileti dizisini aç veya daralt"
 msgid "Fold every conversation in the list"
 msgstr "Listedeki bir ileti dizisini aç veya daralt"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "İleti başlığında ve ileti düzenleyicide gösterilir."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "İlet"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "İleti başlığında ve ileti düzenleyicide gösterilir."
+
 msgid "Reply to all"
 msgstr "Tümünü yanıtla"
 
@@ -7207,11 +7148,27 @@ msgstr "Bir klasöre taşı"
 msgid "Undo the last action"
 msgstr "Son işlemi geri al"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Uzak içeriği her zaman yükle"
+
+msgid "Print the message you are reading"
+msgstr "Okuduğun iletiyi yazdır"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Yeni İleti Oluştur"
 
 msgid "Compose in a window"
 msgstr "Yeni bir pencerede ileti oluştur"
+
+msgid "New message from a template"
+msgstr "Şablondan yeni ileti oluştur"
 
 msgid "Check for new mail"
 msgstr "Yeni e-postaları kontrol et"
@@ -7219,6 +7176,71 @@ msgstr "Yeni e-postaları kontrol et"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Klavye Kısayolları"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Komut paleti: İşlemleri, klasörleri ve etiketleri ara"
+
+msgid "Command palette, actions only"
+msgstr "Komut paleti, yalnızca işlemler"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "İleti Dosyasını Aç"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Odak Modu'nu aç veya kapat"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Kenar çubuğunu daralt"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Kenar çubuğundaki hesapları göster veya gizle"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "İletiyi Göster"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Konsol kipi (Ayarlar'da etkinleştirildiğinde)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Odak Modu'nu aç veya kapat"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Odak Modu'nu aç veya kapat"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Tam ekranı aç veya kapat"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Kenar Çubuğunu Göster veya Gizle"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Etiketleri göster veya gizle"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "İleti görünümünü yakınlaştır veya uzaklaştır"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "İleti görünümünü yakınlaştır veya uzaklaştır"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "İletilerin üstünde"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Durum çubuğunu göster (Yenile düğmesine uzun basarak da açabilirsiniz)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7228,6 +7250,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Dosya bir metin dosyası değil"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
@@ -7613,10 +7642,6 @@ msgstr "Eşleşme Yok"
 msgid "{cur} of {total}"
 msgstr "{cur} / {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "İleti yakınlaştırmasını varsayılan düzeye döndür"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7638,6 +7663,14 @@ msgstr "Okuyucu Görünümü"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Yükleniyor…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "İleti yakınlaştırmasını varsayılan düzeye döndür"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "İleti yakınlaştırmasını varsayılan düzeye döndür"
 
 msgid "Show quoted text"
 msgstr "Alıntılanan metni göster"
@@ -8582,6 +8615,9 @@ msgstr "Okuyucu Görünümü açık"
 msgid "Reader View off"
 msgstr "Okuyucu Görünümü kapalı"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 varsayılana döndürür."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "GNOME dosya önizleyicisi Sushi gereklidir."
 
@@ -8613,6 +8649,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Sözcük ekle"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Kapalıyken yalnızca birleşik bölüm kalır. Ctrl+Shift+A veya ana menüyle "
+"değiştirin."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Yalnızca birleşik bölüm kalır."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8673,6 +8720,9 @@ msgstr "%{percent}"
 msgid "Software"
 msgstr "Yazılım"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 tam ekranı açar ve kapatır."
+
 msgid "A year"
 msgstr "Bir yıl"
 
@@ -8714,14 +8764,18 @@ msgstr "Varsayılanları Geri Yükle"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 msgid "Restore Default"
 msgstr "Varsayılanı Geri Yükle"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8735,9 +8789,6 @@ msgstr "Bu anahtar kaldırılsın mı?"
 #, fuzzy
 msgid "Replace"
 msgstr "Yanıtlandı"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -9042,6 +9093,14 @@ msgstr ""
 "Açıkken diğer ayarların yerine yerleşimi bu sayfa belirler. Ctrl+Shift+F "
 "veya ana menü açar."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Açıkken diğer ayarların yerine yerleşimi bu sayfa belirler. Ctrl+Shift+F "
+"veya ana menü açar."
+
 msgid "Start in Focus Mode"
 msgstr "Odak Kipinde başlat"
 
@@ -9333,13 +9392,6 @@ msgstr "Klasik"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Hesapları Göster"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Kapalıyken yalnızca birleşik bölüm kalır. Ctrl+Shift+A veya ana menüyle "
-"değiştirin."
 
 #, fuzzy
 msgid "Show New Message button"
@@ -11491,9 +11543,6 @@ msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."
 msgid "Mark as read when moved to Trash"
 msgstr "Okundu veya okunmadı olarak işaretle"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 varsayılana döndürür."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "İletilere bu imzayla başla"
@@ -11642,9 +11691,6 @@ msgstr "Gizli olarak başlar."
 msgid "Start fullscreen"
 msgstr "Tam ekran başlat"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 tam ekranı açar ve kapatır."
-
 msgid "Show a tray icon"
 msgstr "Sistem çekmecesi simgesi göster"
 
@@ -11675,9 +11721,6 @@ msgstr "Gmail tuşları"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Tek tuşlu kısayolları Gmail karşılıklarıyla değiştirir."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Durum çubuğu"
@@ -11922,6 +11965,9 @@ msgstr "Açık kipte birleşik gelen kutusu"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Okuma bölmesini listenin sağına veya altına yerleştir ya da kapat"
+
 #, fuzzy
 #~ msgid "Copy All To…"
 #~ msgstr "Şuraya Kopyala…"
@@ -11999,9 +12045,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Kenar çubuğundaki hesapları gizle"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Yalnızca birleşik bölüm kalır."
 
 #~ msgid "Fold up the accounts"
 #~ msgstr "Hesapları yukarı katla"
@@ -12170,9 +12213,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Önce PDF olarak önizle"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Kenar Çubuğunu Göster veya Gizle"
 
 #~ msgid "Reading Pane Off"
 #~ msgstr "Okuma Bölmesi Kapalı"

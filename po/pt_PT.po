@@ -1118,6 +1118,29 @@ msgstr "A sua resposta foi enviada: talvez."
 msgid "Your answer has been sent: declined."
 msgstr "A sua resposta foi enviada: recusado."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Pesquisar mensagens (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Pesquisar mensagens"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Localizar na mensagem (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Localizar na mensagem"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Pré-visualizar impressão (Ctrl+Shift+P)"
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Painel de tarefas (Ctrl+Shift+O)"
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Painel do dia (Ctrl+Shift+D)"
+
 msgid "Retry"
 msgstr "Tentar novamente"
 
@@ -1422,15 +1445,6 @@ msgstr "A enviar “{subject}”…"
 msgid "Open or fold a conversation in the list"
 msgstr "Expandir ou recolher uma conversa na lista"
 
-msgid "Back to the message read before, or forward again"
-msgstr "Voltar à mensagem lida anteriormente, ou avançar novamente"
-
-msgid "Switch to the message read before, and back"
-msgstr "Alternar entre esta mensagem e a lida anteriormente"
-
-msgid "Recently Read"
-msgstr "Lidas recentemente"
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Adicionar ou remover uma etiqueta (uma das nove primeiras pela ordem "
@@ -1438,21 +1452,6 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Remover todas as etiquetas"
-
-msgid "Show the plain text or the formatted text"
-msgstr "Mostrar o texto simples ou o texto formatado"
-
-msgid "Load remote content"
-msgstr "Carregar conteúdo remoto"
-
-msgid "Print the message you are reading"
-msgstr "Imprimir a mensagem que está a ler"
-
-msgid "Preview before printing"
-msgstr "Pré-visualizar antes de imprimir"
-
-msgid "New message from a template"
-msgstr "Nova mensagem a partir de um modelo"
 
 msgid "Send the message you are writing"
 msgstr "Enviar a mensagem que está a escrever"
@@ -1483,53 +1482,14 @@ msgstr "Anular a última ação ou a última edição enquanto está a escrever"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Refazer (Ctrl+Y faz o mesmo)"
 
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Mostrar a barra de estado (também: manter Atualizar premido)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Mostrar ou ocultar as contas na barra lateral"
-
-msgid "Collapse or expand the sidebar"
-msgstr "Recolher ou expandir a barra lateral"
-
-msgid "Turn Focus Mode on or off"
-msgstr "Ativar ou desativar o modo de foco"
-
-msgid "Turn fullscreen on or off"
-msgstr "Ativar ou desativar o ecrã inteiro"
-
-msgid "Turn conversation grouping on or off"
-msgstr "Ativar ou desativar o agrupamento por conversas"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Painel de leitura à direita da lista, abaixo da lista ou oculto"
-
-msgid "Zoom the message in or out"
-msgstr "Ampliar ou reduzir a mensagem"
-
-msgid "Reset the message zoom"
-msgstr "Repor a ampliação da mensagem"
-
-msgid "Open a message or mbox file"
-msgstr "Abrir uma mensagem ou um ficheiro mbox"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Pesquisar na janela de Definições, quando estiver aberta"
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Mostrar a consola (quando o modo de consola está ativo nas Definições)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Fechar a janela (a sincronização em segundo plano continua)"
 
 msgid "Quit Hylki entirely"
 msgstr "Sair completamente do Hylki"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Paleta de comandos: pesquisar ações, pastas e etiquetas"
-
-msgid "Command palette, actions only"
-msgstr "Paleta de comandos, apenas ações"
 
 msgid "Preview the highlighted attachment"
 msgstr "Pré-visualizar o anexo selecionado"
@@ -1561,6 +1521,9 @@ msgstr "Ir para Arquivo"
 msgid "Go to Contacts"
 msgstr "Ir para Contactos"
 
+msgid "Recently Read"
+msgstr "Lidas recentemente"
+
 msgid "Select every row, or none"
 msgstr "Selecionar todas as linhas ou nenhuma"
 
@@ -1578,9 +1541,6 @@ msgstr "Ação"
 
 msgid "Reply to All"
 msgstr "Responder a todos"
-
-msgid "Find in Message"
-msgstr "Localizar na mensagem"
 
 msgid "Delete Permanently"
 msgstr "Eliminar permanentemente"
@@ -1605,9 +1565,6 @@ msgstr "Refazer"
 
 msgid "Check for New Mail"
 msgstr "Procurar novas mensagens"
-
-msgid "Search Messages"
-msgstr "Pesquisar mensagens"
 
 msgid "Expand or Collapse the Sidebar"
 msgstr "Expandir ou recolher a barra lateral"
@@ -2285,25 +2242,8 @@ msgstr "Menu principal"
 msgid "Collapse sidebar"
 msgstr "Recolher a barra lateral"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Pesquisar mensagens (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Pesquisar, filtrar e ordenar"
-
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Painel de tarefas (Ctrl+Shift+O)"
-
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Painel do dia (Ctrl+Shift+D)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Pré-visualizar impressão (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Localizar na mensagem (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "A transferir anexos…"
@@ -6891,6 +6831,17 @@ msgstr "Abrir todas as conversas da lista"
 msgid "Fold every conversation in the list"
 msgstr "Recolher todas as conversas da lista"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Alternar entre esta mensagem e a lida anteriormente"
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Avançar"
+
+msgid "Switch to the message read before, and back"
+msgstr "Alternar entre esta mensagem e a lida anteriormente"
+
 msgid "Reply to all"
 msgstr "Responder a todos"
 
@@ -6954,17 +6905,89 @@ msgstr "Mover para uma pasta"
 msgid "Undo the last action"
 msgstr "Anular a última ação"
 
+msgid "Show the plain text or the formatted text"
+msgstr "Mostrar o texto simples ou o texto formatado"
+
+msgid "Load remote content"
+msgstr "Carregar conteúdo remoto"
+
+msgid "Print the message you are reading"
+msgstr "Imprimir a mensagem que está a ler"
+
+msgid "Preview before printing"
+msgstr "Pré-visualizar antes de imprimir"
+
 msgid "Compose"
 msgstr "Compor"
 
 msgid "Compose in a window"
 msgstr "Compor numa janela"
 
+msgid "New message from a template"
+msgstr "Nova mensagem a partir de um modelo"
+
 msgid "Check for new mail"
 msgstr "Procurar novas mensagens"
 
 msgid "Show the keyboard shortcuts"
 msgstr "Mostrar os atalhos de teclado"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Paleta de comandos: pesquisar ações, pastas e etiquetas"
+
+msgid "Command palette, actions only"
+msgstr "Paleta de comandos, apenas ações"
+
+msgid "Open a message or mbox file"
+msgstr "Abrir uma mensagem ou um ficheiro mbox"
+
+msgid "Turn conversation grouping on or off"
+msgstr "Ativar ou desativar o agrupamento por conversas"
+
+msgid "Collapse or expand the sidebar"
+msgstr "Recolher ou expandir a barra lateral"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Mostrar ou ocultar as contas na barra lateral"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Mostrar o botão Nova mensagem"
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Mostrar a consola (quando o modo de consola está ativo nas Definições)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Ativar ou desativar o modo de foco"
+
+msgid "Turn Focus Mode on or off"
+msgstr "Ativar ou desativar o modo de foco"
+
+msgid "Turn fullscreen on or off"
+msgstr "Ativar ou desativar o ecrã inteiro"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Mostrar ou ocultar classificações"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Mostrar ou ocultar etiquetas"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Ampliar ou reduzir a mensagem"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Ampliar ou reduzir a mensagem"
+
+msgid "Reset the message zoom"
+msgstr "Repor a ampliação da mensagem"
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Mostrar a barra de estado (também: manter Atualizar premido)"
 
 msgid "The number keys add and remove tags."
 msgstr "As teclas numéricas adicionam e removem etiquetas."
@@ -6974,6 +6997,13 @@ msgstr "Com as teclas do Gmail, g e * iniciam um atalho de duas teclas."
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Um atalho de uma só tecla tem de ser uma letra ou um símbolo."
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "O ficheiro não é um ficheiro de texto"
+
+msgid "Text fields and the composer need this key."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "Mais tarde, hoje ({time})"
@@ -7335,11 +7365,6 @@ msgstr "Sem correspondências"
 msgid "{cur} of {total}"
 msgstr "{cur} de {total}"
 
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-"Ampliação da mensagem. Clique ou prima Ctrl+0 para voltar ao valor "
-"predefinido."
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7361,6 +7386,17 @@ msgstr "Vista de leitura"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "A carregar…"
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+"Ampliação da mensagem. Clique ou prima Ctrl+0 para voltar ao valor "
+"predefinido."
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+"Ampliação da mensagem. Clique ou prima Ctrl+0 para voltar ao valor "
+"predefinido."
 
 msgid "Show quoted text"
 msgstr "Mostrar texto citado"
@@ -8277,6 +8313,9 @@ msgstr "Vista de leitura ativada"
 msgid "Reader View off"
 msgstr "Vista de leitura desativada"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 repõe a predefinição."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Requer o Sushi, o pré-visualizador de ficheiros do GNOME."
 
@@ -8308,6 +8347,19 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Adicionar uma palavra"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Desativado, mantém apenas a secção unificada. Alterne com Ctrl+Shift+A ou "
+"pelo menu principal."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr ""
+"Desativado, mantém apenas a secção unificada. Alterne com Ctrl+Shift+A ou "
+"pelo menu principal."
 
 msgid "Top of the sidebar"
 msgstr "Topo da barra lateral"
@@ -8365,6 +8417,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 ativa ou desativa o ecrã inteiro."
+
 msgid "A year"
 msgstr "Um ano"
 
@@ -8405,9 +8460,11 @@ msgid "Restore Defaults"
 msgstr "Restaurar predefinições"
 
 #. Above every group, as it is about them all.
+#, fuzzy
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 "Clique numa ação para lhe atribuir outra tecla. As teclas de direção, as "
 "teclas numéricas para etiquetas e as combinações com Ctrl não são editáveis."
@@ -8415,7 +8472,12 @@ msgstr ""
 msgid "Restore Default"
 msgstr "Repor predefinição"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+#, fuzzy
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr "Prima uma tecla para “{action}”. Backspace remove a tecla atribuída."
+
+#, fuzzy
+msgid "Press a key for “{action}”."
 msgstr "Prima uma tecla para “{action}”. Backspace remove a tecla atribuída."
 
 msgid "Set Shortcut"
@@ -8426,10 +8488,6 @@ msgstr "Remover tecla"
 
 msgid "Replace"
 msgstr "Substituir"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
-"As combinações com Ctrl ou Alt não são editáveis. Prima uma tecla isolada."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8724,6 +8782,15 @@ msgstr ""
 "página em vez das suas próprias definições. Ctrl+Shift+F ou o menu principal "
 "permitem ativá-lo."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Quando está ativo, a lista de mensagens e o painel de leitura seguem esta "
+"página em vez das suas próprias definições. Ctrl+Shift+F ou o menu principal "
+"permitem ativá-lo."
+
 msgid "Start in Focus Mode"
 msgstr "Iniciar no Modo de foco"
 
@@ -9009,13 +9076,6 @@ msgstr "Disposição clássica"
 
 msgid "Show accounts"
 msgstr "Mostrar contas"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Desativado, mantém apenas a secção unificada. Alterne com Ctrl+Shift+A ou "
-"pelo menu principal."
 
 msgid "Show New Message button"
 msgstr "Mostrar o botão Nova mensagem"
@@ -11086,9 +11146,6 @@ msgstr ""
 msgid "Mark as read when moved to Trash"
 msgstr "Marcar como lida ao mover para o Lixo"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 repõe a predefinição."
-
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Redimensionar mensagens largas para caberem no painel de leitura"
 
@@ -11233,9 +11290,6 @@ msgstr "Inicia oculto."
 msgid "Start fullscreen"
 msgstr "Iniciar em ecrã inteiro"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 ativa ou desativa o ecrã inteiro."
-
 msgid "Show a tray icon"
 msgstr "Mostrar um ícone na área de notificação"
 
@@ -11266,9 +11320,6 @@ msgstr "Teclas do Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Substitui os atalhos de uma só tecla pelos equivalentes do Gmail."
-
-msgid "Give an action another single key."
-msgstr "Atribuir outra tecla isolada a uma ação."
 
 msgid "Status bar"
 msgstr "Barra de estado"
@@ -11514,6 +11565,19 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Back to the message read before, or forward again"
+#~ msgstr "Voltar à mensagem lida anteriormente, ou avançar novamente"
+
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Painel de leitura à direita da lista, abaixo da lista ou oculto"
+
+#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+#~ msgstr ""
+#~ "As combinações com Ctrl ou Alt não são editáveis. Prima uma tecla isolada."
+
+#~ msgid "Give an action another single key."
+#~ msgstr "Atribuir outra tecla isolada a uma ação."
 
 #~ msgid "Copy All To…"
 #~ msgstr "Copiar tudo para…"

@@ -6,8 +6,8 @@
 use crate::i18n::i18n;
 use crate::ui::message_row::RowAction;
 
-/// Whose keys a menu's hints name: a message's own window has no Ctrl+R,
-/// Ctrl+Shift+R or Ctrl+U.
+/// Whose keys a menu's hints name: a message's own window has no View
+/// Source.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum KeysOf {
     Main,
@@ -94,9 +94,10 @@ impl MessageAction {
         unread: bool,
         window: KeysOf,
     ) -> Option<&'static str> {
+        use crate::ui::keymap::{Command, Shortcut as S};
         match (action, window) {
-            (RowAction::ViewSource, KeysOf::Main) => Some("<Control>u"),
-            _ => Self::of_row(action, unread)?.keys(window),
+            (RowAction::ViewSource, KeysOf::Main) => held(S::Run(Command::ViewSource)),
+            _ => Self::of_row(action, unread)?.keys(),
         }
     }
 
@@ -117,16 +118,16 @@ impl MessageAction {
         })
     }
 
-    /// The keys that do the same in `window`, with the keys Settings has
+    /// The keys that do the same, with the keys Settings has
     /// on and the changes made there (#803), as a GTK accelerator for a
     /// menu to show beside the entry. While single keys are on, the single
     /// key is named over its Ctrl twin.
-    pub(crate) fn keys(self, window: KeysOf) -> Option<&'static str> {
-        use crate::ui::keymap::Shortcut as S;
+    pub(crate) fn keys(self) -> Option<&'static str> {
+        use crate::ui::keymap::{Command, Shortcut as S};
         match self {
             Self::Delete => return Some("Delete"),
-            Self::Find => return Some("<Control>f"),
-            Self::PrintPreview => return Some("<Control><Shift>p"),
+            Self::Find => return held(S::Search),
+            Self::PrintPreview => return held(S::Run(Command::PrintPreview)),
             _ => {}
         }
         // The actions that do it, the closest first: a key that only
@@ -151,12 +152,13 @@ impl MessageAction {
                 .find_map(|a| crate::ui::keymap::first_key(scheme, *a))
                 .map(crate::ui::keymap::accel)
         });
-        single.or(match (self, window) {
-            (Self::Reply, KeysOf::Main) => Some("<Control>r"),
-            (Self::ReplyAll, KeysOf::Main) => Some("<Control><Shift>r"),
-            _ => None,
-        })
+        single.or_else(|| actions.iter().find_map(|a| held(*a)))
     }
+}
+
+/// The key of `action` held with Ctrl or Alt, as a GTK accelerator.
+fn held(action: crate::ui::keymap::Shortcut) -> Option<&'static str> {
+    crate::ui::keymap::held_key(action).map(crate::ui::keymap::held_accel)
 }
 
 #[cfg(test)]
@@ -218,7 +220,7 @@ mod tests {
             for (action, single, in_gmail) in cases {
                 let want = if gmail { in_gmail } else { single };
                 let got = action
-                    .keys(KeysOf::Popout)
+                    .keys()
                     .map(pressed)
                     .and_then(|(key, shift)| map(key, shift));
                 assert_eq!(got, want, "{action:?}, Gmail keys {gmail}");
@@ -226,26 +228,32 @@ mod tests {
         }
         // Without single keys: only what works without them.
         set_key_mode(false, true);
-        assert_eq!(A::Reply.keys(KeysOf::Main), Some("<Control>r"));
-        assert_eq!(A::Reply.keys(KeysOf::Popout), None);
-        assert_eq!(A::Archive.keys(KeysOf::Main), None);
-        assert_eq!(A::Delete.keys(KeysOf::Main), Some("Delete"));
+        assert_eq!(A::Reply.keys(), Some("<Control>r"));
+        assert_eq!(A::Archive.keys(), None);
+        assert_eq!(A::Delete.keys(), Some("Delete"));
     }
 
     /// A key changed in Settings is the one the menus name (#803).
     #[test]
     fn hints_follow_a_change() {
-        use crate::ui::keymap::{assign, bindings, Scheme};
+        use crate::ui::keymap::{assign, bindings, held_assign, Combo, Scheme};
         set_key_mode(true, false);
         let mark_read = bindings(Scheme::Hylki)
             .find(|b| b.id == "mark-read")
             .unwrap();
         assign(Scheme::Hylki, mark_read, gtk::gdk::Key::r);
-        assert_eq!(MessageAction::MarkRead.keys(KeysOf::Main), Some("r"));
+        assert_eq!(MessageAction::MarkRead.keys(), Some("r"));
         // Unread still toggles with m, and Reply is left its Ctrl key.
-        assert_eq!(MessageAction::MarkUnread.keys(KeysOf::Main), Some("m"));
-        assert_eq!(MessageAction::Reply.keys(KeysOf::Main), Some("<Control>r"));
-        assert_eq!(MessageAction::Reply.keys(KeysOf::Popout), None);
+        assert_eq!(MessageAction::MarkUnread.keys(), Some("m"));
+        assert_eq!(MessageAction::Reply.keys(), Some("<Control>r"));
+        // Given another held key, and an action that came with none.
+        for (id, key) in [("reply", "<Control>y"), ("forward", "<Alt>f")] {
+            let binding = bindings(Scheme::Hylki).find(|b| b.id == id).unwrap();
+            held_assign(binding, Combo::parse(key).unwrap());
+        }
+        assert_eq!(MessageAction::Reply.keys(), Some("<Control>y"));
+        set_key_mode(false, false);
+        assert_eq!(MessageAction::Forward.keys(), Some("<Alt>f"));
         crate::ui::keymap::set_key_changes(Default::default());
     }
 }

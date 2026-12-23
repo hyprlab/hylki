@@ -1103,6 +1103,31 @@ msgstr "Je antwoord is verzonden: misschien."
 msgid "Your answer has been sent: declined."
 msgstr "Je antwoord is verzonden: geweigerd."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Berichten zoeken (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Berichten zoeken"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Zoeken in bericht (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Zoeken in bericht"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+
 msgid "Retry"
 msgstr "Opnieuw proberen"
 
@@ -1429,16 +1454,6 @@ msgstr "“{subject}” verzenden…"
 msgid "Open or fold a conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Weergegeven in de berichtkop en de opsteller."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Een tag toevoegen of verwijderen (de eerste negen, in de volgorde "
@@ -1446,22 +1461,6 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Verwijder elke tag"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Laad altijd externe inhoud"
-
-msgid "Print the message you are reading"
-msgstr "Druk het bericht af dat je aan het lezen bent"
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "New message from a template"
-msgstr "Nieuw bericht vanuit een sjabloon"
 
 msgid "Send the message you are writing"
 msgstr "Verzend het bericht dat je schrijft"
@@ -1494,62 +1493,14 @@ msgstr ""
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Opnieuw uitvoeren (Ctrl+Y doet hetzelfde)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Geef de statusbalk weer (ook: houd Vernieuwen lang ingedrukt)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Toon of verberg de accounts in de zijbalk"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Zijbalk samenvouwen"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Focusmodus aan of uit"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Volledig scherm aan of uit"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Focusmodus aan of uit"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Bericht in- of uitzoomen"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Boven de berichten"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Berichtenbestand openen"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Zoek in het venster Instellingen wanneer dit geopend is"
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Consolemodus (indien ingeschakeld in Instellingen)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Sluit het venster (achtergrondsynchronisatie blijft actief)"
 
 msgid "Quit Hylki entirely"
 msgstr "Hylki helemaal afsluiten"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Commandopalet: zoekacties, mappen en tags"
-
-msgid "Command palette, actions only"
-msgstr "Commandopalet, alleen acties"
 
 msgid "Preview the highlighted attachment"
 msgstr "Bekijk een voorbeeld van de gemarkeerde bijlage"
@@ -1581,6 +1532,9 @@ msgstr "Ga naar Archief"
 msgid "Go to Contacts"
 msgstr "Ga naar Contacten"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr "Selecteer elke rij, of geen"
 
@@ -1598,9 +1552,6 @@ msgstr "Actie"
 
 msgid "Reply to All"
 msgstr "Allen beantwoorden"
-
-msgid "Find in Message"
-msgstr "Zoeken in bericht"
 
 msgid "Delete Permanently"
 msgstr "Definitief verwijderen"
@@ -1627,9 +1578,6 @@ msgstr "Opnieuw uitvoeren"
 
 msgid "Check for New Mail"
 msgstr "Controleren op nieuwe mail"
-
-msgid "Search Messages"
-msgstr "Berichten zoeken"
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -2357,27 +2305,8 @@ msgstr "Hoofdmenu"
 msgid "Collapse sidebar"
 msgstr "Zijbalk samenvouwen"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Berichten zoeken (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Zoeken, filteren en sorteren"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Zoeken in bericht (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Bijlagen downloaden…"
@@ -7142,6 +7071,18 @@ msgstr "Open of vouw een gesprek in de lijst"
 msgid "Fold every conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Weergegeven in de berichtkop en de opsteller."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Doorsturen"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Weergegeven in de berichtkop en de opsteller."
+
 msgid "Reply to all"
 msgstr "Allen beantwoorden"
 
@@ -7210,11 +7151,27 @@ msgstr "Verplaats naar een map"
 msgid "Undo the last action"
 msgstr "Maak de laatste actie ongedaan"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Laad altijd externe inhoud"
+
+msgid "Print the message you are reading"
+msgstr "Druk het bericht af dat je aan het lezen bent"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Opstellen"
 
 msgid "Compose in a window"
 msgstr "Opstellen in een venster"
+
+msgid "New message from a template"
+msgstr "Nieuw bericht vanuit een sjabloon"
 
 msgid "Check for new mail"
 msgstr "Controleren op nieuwe mail"
@@ -7222,6 +7179,71 @@ msgstr "Controleren op nieuwe mail"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Sneltoetsen"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Commandopalet: zoekacties, mappen en tags"
+
+msgid "Command palette, actions only"
+msgstr "Commandopalet, alleen acties"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Berichtenbestand openen"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Zijbalk samenvouwen"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Toon of verberg de accounts in de zijbalk"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Toon bericht"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Consolemodus (indien ingeschakeld in Instellingen)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Volledig scherm aan of uit"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Toon of verberg de zijbalk"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Toon of verberg tags"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Bericht in- of uitzoomen"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Bericht in- of uitzoomen"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Boven de berichten"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Geef de statusbalk weer (ook: houd Vernieuwen lang ingedrukt)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7231,6 +7253,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Het bestand is geen tekstbestand"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
@@ -7616,10 +7645,6 @@ msgstr "Niets gevonden"
 msgid "{cur} of {total}"
 msgstr "{cur} van {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Berichtzoom terug naar de standaardwaarde"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7642,6 +7667,14 @@ msgstr "Leesweergave"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Laden…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Berichtzoom terug naar de standaardwaarde"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Berichtzoom terug naar de standaardwaarde"
 
 msgid "Show quoted text"
 msgstr "Geciteerde tekst tonen"
@@ -8587,6 +8620,9 @@ msgstr "Leesweergave aan"
 msgid "Reader View off"
 msgstr "Leesweergave uit"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 keert terug naar de standaardwaarde."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Heeft Sushi nodig, de GNOME-bestandspreviewer."
 
@@ -8618,6 +8654,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Voeg een woord toe"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
+"het hoofdmenu."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Alleen het verenigde gedeelte blijft bestaan."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8678,6 +8725,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 schakelt volledig scherm in en uit."
+
 msgid "A year"
 msgstr "Een jaar"
 
@@ -8719,14 +8769,18 @@ msgstr "Standaardinstellingen herstellen"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 msgid "Restore Default"
 msgstr "Standaard herstellen"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8740,9 +8794,6 @@ msgstr "Deze sleutel verwijderen?"
 #, fuzzy
 msgid "Replace"
 msgstr "Beantwoord"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -9052,6 +9103,14 @@ msgstr ""
 "Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
 "andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
+"andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
+
 msgid "Start in Focus Mode"
 msgstr "Opstarten in focusmodus"
 
@@ -9352,13 +9411,6 @@ msgstr "Klassiek"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Accounts weergeven"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
-"het hoofdmenu."
 
 #, fuzzy
 msgid "Show New Message button"
@@ -11536,9 +11588,6 @@ msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 msgid "Mark as read when moved to Trash"
 msgstr "Markeer als gelezen of ongelezen"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 keert terug naar de standaardwaarde."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Begin berichten met deze handtekening"
@@ -11690,9 +11739,6 @@ msgstr "Begint verborgen."
 msgid "Start fullscreen"
 msgstr "Volledig scherm starten"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 schakelt volledig scherm in en uit."
-
 msgid "Show a tray icon"
 msgstr "Toon een systeemvakpictogram"
 
@@ -11723,9 +11769,6 @@ msgstr "Gmail-sleutels"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Wisselt de sneltoetsen met één toets om voor Gmail-equivalenten."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Statusbalk"
@@ -11972,6 +12015,9 @@ msgstr "De uniforme inbox in lichte modus"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
+
 #, fuzzy
 #~ msgid "Copy All To…"
 #~ msgstr "Kopiëren naar…"
@@ -12041,9 +12087,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Verberg de accounts in de zijbalk"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Alleen het verenigde gedeelte blijft bestaan."
 
 #~ msgid "Fold up the accounts"
 #~ msgstr "Vouw de accounts op"
@@ -12215,9 +12258,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Bekijk het eerst als pdf"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Toon of verberg de zijbalk"
 
 #~ msgid "Reading Pane Off"
 #~ msgstr "Leesvenster uitgeschakeld"

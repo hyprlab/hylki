@@ -297,6 +297,7 @@ Every language Hylki speaks was given to it by somebody:
 - **Polish:** [Tomasz Bojanowski](https://github.com/TomaszBojanowski)
 - **Portuguese (Portugal and Brazil):** [Paulo Fino](https://github.com/somepaulo),
   with Brazilian Portuguese strings from [Jeferson Araujo](https://github.com/jepharaujo)
+  and [Sobeitnow](https://github.com/sobeitnow0)
 - **Russian:** [Ilya Semenkovich](https://github.com/iliasen) and
   [FLASH911](https://github.com/FLASH911)
 - **Simplified Chinese:** [lancelee25](https://github.com/lancelee25) and
