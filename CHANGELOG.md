@@ -166,8 +166,9 @@
   before and back again, so a message opened from a notification is one key
   away from the one it interrupted. <kbd>Ctrl+H</kbd> or
   <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd> <kbd>h</kbd> with Gmail keys) and
-  the command palette open **Recently Read**, the last twelve. A **Go Back** button, its right-click opening the
-  same list, can be added in **Settings → Appearance → Toolbar**.
+  the command palette open **Recently Read**, the last twelve. A **Go Back**
+  button, its right-click opening the same list, can be added in
+  **Settings → Appearance → Toolbar**.
 - **New: replies as a tree in the one-line list** (#820, requested by
   glemco). An opened-out conversation puts each reply under the message it
   answers, set in a step per level, so the replies to each patch of a
@@ -294,11 +295,11 @@
   looked inside; the others listed the encrypted file itself.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
-  throughout, 2810 of 3241 strings translated; German (PRs #851 and #860
-  by Samuel Edlmeier), complete, 3241 of 3241; Brazilian Portuguese (PR #852
-  by Paulo Fino and PR #861 by Sobeitnow), complete, 3241 of 3241; Portuguese
-  (PR #852 by Paulo Fino), 3186 of 3241; French (PR #853 by frenchy82), 3186
-  of 3241; Spanish (PR #858 by Miguel Angel Nieto), 3225 of 3241.
+  throughout, 2805 of 3250 strings translated; German (PRs #851 and #860
+  by Samuel Edlmeier), 3234 of 3250; Brazilian Portuguese (PR #852 by Paulo
+  Fino and PR #861 by Sobeitnow), 3234 of 3250; Portuguese (PR #852 by Paulo
+  Fino), 3179 of 3250; French (PR #853 by frenchy82), 3179 of 3250; Spanish
+  (PR #858 by Miguel Angel Nieto), 3218 of 3250.
 
 ## 2.2.0 — 2026-12-17
 
