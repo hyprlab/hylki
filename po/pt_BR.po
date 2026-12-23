@@ -209,9 +209,8 @@ msgstr "Listou os anexos"
 msgid "Read an attachment"
 msgstr "Leu um anexo"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "Leu um anexo"
+msgstr "Salvou um anexo"
 
 msgid "Looked up contacts"
 msgstr "Procurou contatos"
@@ -284,7 +283,7 @@ msgid "Open Message File…"
 msgstr "Abrir arquivo de mensagem…"
 
 msgid "Import Mail…"
-msgstr ""
+msgstr "Importar emails…"
 
 msgid "Print Preview…"
 msgstr "Visualizar impressão…"
@@ -1225,47 +1224,51 @@ msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
 msgstr ""
+"Nenhuma conta aqui aceita emails importados. Adicione Neste computador em "
+"Configurações → Contas."
 
 msgid "That mail is already there"
-msgstr ""
+msgstr "Esses emails já estão aqui"
 
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Uma mensagem importada"
+msgstr[1] "Importadas {n} mensagens"
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Uma mensagem importada, com {held} já no destino"
+msgstr[1] "Importadas {n} mensagens, com {held} já no destino"
 
 msgid "Inbox"
 msgstr "Caixa de entrada"
 
 msgid "Mail Is Being Imported"
-msgstr ""
+msgstr "Importando emails"
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
+"{done} de {total} mensagens concluídas. O que já foi importado permanece se "
+"você parar."
 
 msgid "Keep Importing"
-msgstr ""
+msgstr "Continuar importando"
 
 msgid "Stop Import"
-msgstr ""
+msgstr "Parar importação"
 
 msgid "Importing {n} messages to {account}…"
-msgstr ""
+msgstr "Importando {n} mensagens para {account}…"
 
 msgid "Importing {done} of {total} messages…"
 msgstr "Importando {done} de {total} mensagens…"
 
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Não foi possível importar uma mensagem para {account}: {error}"
+msgstr[1] "Não foi possível importar {n} mensagens para {account}: {error}"
 
 msgid "the connection to the server was restarted"
 msgstr "a conexão com o servidor foi reiniciada"
@@ -1330,10 +1333,10 @@ msgstr[0] "Copiando uma mensagem para Neste computador…"
 msgstr[1] "Copiando {n} mensagens para Neste computador…"
 
 msgid "Old messages will stay in this folder."
-msgstr ""
+msgstr "As mensagens antigas permanecerão nesta pasta."
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Desativar"
 
 msgid "Save"
 msgstr "Salvar"
@@ -1354,21 +1357,18 @@ msgid "Years"
 msgstr "Anos"
 
 msgid "Counting messages…"
-msgstr ""
+msgstr "Contando mensagens…"
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "Ainda não há mensagens para responder."
+msgstr "Ainda não há mensagens tão antigas."
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "{count} mensagem"
-msgstr[1] "{count} mensagens"
+msgstr[0] "{count} mensagem será movida agora."
+msgstr[1] "{count} mensagens serão movidas agora."
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "Não foi possível copiar o código"
+msgstr "Não foi possível contar as mensagens."
 
 msgid "No {v1} folder available"
 msgstr "Não está disponível nenhuma pasta {v1}"
@@ -1376,28 +1376,28 @@ msgstr "Não está disponível nenhuma pasta {v1}"
 msgid ""
 "Messages in “{name}” older than this move to Trash. Starred messages stay."
 msgstr ""
+"As mensagens em “{name}” mais antigas que este período são movidas para a "
+"Lixeira. As mensagens com estrela permanecem."
 
 msgid "On Gmail they lose their other labels too."
-msgstr ""
+msgstr "No Gmail, elas também perdem seus outros rótulos."
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "Excluir {n} mensagens"
+msgstr "Excluir mensagens antigas"
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "Esvaziar automaticamente o Spam"
+msgstr "Excluir automaticamente"
 
 msgid "Keeps checking this folder for old messages"
-msgstr ""
+msgstr "Continua verificando esta pasta em busca de mensagens antigas"
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "Não foi possível mover uma mensagem no servidor."
+msgstr ""
+"Não foi possível mover as mensagens antigas agora. Elas serão movidas em uma "
+"verificação posterior."
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "Não foi possível copiar o código"
+msgstr "Não foi possível mover as mensagens antigas."
 
 msgid "This message is encrypted. Edit it to read it."
 msgstr "Esta mensagem está criptografada. Edite-a para lê-la."
@@ -2464,9 +2464,11 @@ msgid ""
 "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
+"O gpg-agent não conseguiu solicitar a senha, e no-allow-loopback-pinentry em "
+"gpg-agent.conf impede que ela seja solicitada aqui."
 
 msgid "The passphrase prompt was canceled, so the message was not signed."
-msgstr ""
+msgstr "O pedido de senha foi cancelado, por isso a mensagem não foi assinada."
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2536,12 +2538,12 @@ msgstr "Descriptografada com sua chave."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
-"O pedido da frase secreta foi cancelado. Abra a mensagem novamente para "
+"O pedido de senha foi cancelado. Abra a mensagem novamente para "
 "descriptografá-la."
 
 #. gpg counts it as a missing key too.
 msgid "Wrong passphrase, so the message was not decrypted."
-msgstr ""
+msgstr "Senha incorreta, por isso a mensagem não foi descriptografada."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Criptografada para a chave {id}, que não se encontra no seu chaveiro."
@@ -2724,12 +2726,14 @@ msgstr ""
 "descriptografada."
 
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr ""
+msgstr "Senha incorreta para o certificado S/MIME de {address}."
 
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
 msgstr ""
+"O certificado S/MIME de {address} não conseguiu descriptografar esta "
+"mensagem: {reason}."
 
 msgid "Encrypted to a certificate you do not have."
 msgstr "Criptografada para um certificado que não possui."
@@ -6771,7 +6775,7 @@ msgstr[0] "Uma mensagem"
 msgstr[1] "{n} mensagens"
 
 msgid "Import All…"
-msgstr ""
+msgstr "Importar tudo…"
 
 msgid "Search senders and subjects"
 msgstr "Pesquisar remetentes e assuntos"
@@ -6987,45 +6991,45 @@ msgstr ""
 "corrigir a abertura direta de links"
 
 msgid "Keep Folders"
-msgstr ""
+msgstr "Manter pastas"
 
 msgid "Folders the account does not have are created."
-msgstr ""
+msgstr "As pastas que a conta não tem são criadas."
 
 msgid "it could not be read"
-msgstr ""
+msgstr "não foi possível ler"
 
 msgid "Add Mail Files"
-msgstr ""
+msgstr "Adicionar arquivos de email"
 
 msgid "Add Mail Folders"
-msgstr ""
+msgstr "Adicionar pastas de email"
 
 msgid "No messages"
-msgstr ""
+msgstr "Nenhuma mensagem"
 
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} pasta"
+msgstr[1] "{n} pastas"
 
 msgid "Import Mail"
-msgstr ""
+msgstr "Importar emails"
 
 msgid "Add Files…"
-msgstr ""
+msgstr "Adicionar arquivos…"
 
 msgid ".eml, .msg and mbox files"
-msgstr ""
+msgstr "Arquivos .eml, .msg e mbox"
 
 msgid "Add Folders…"
-msgstr ""
+msgstr "Adicionar pastas…"
 
 msgid "Maildir folders, or folders of mail files"
-msgstr ""
+msgstr "Pastas Maildir ou pastas com arquivos de email"
 
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
+msgstr "As contas Microsoft 365 e POP3 não podem receber emails importados."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "No campo Para, use o campo que contém o endereço, como {{Email}}."
@@ -7673,28 +7677,28 @@ msgid "Status bar ({n})"
 msgstr "Barra de status ({n})"
 
 msgid "Wrong passphrase. Try again."
-msgstr ""
+msgstr "Senha incorreta. Tente novamente."
 
 msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
+msgstr "Digite a senha da sua chave para descriptografar esta mensagem."
 
 msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
+msgstr "Digite a senha da sua chave para assinar esta mensagem."
 
 msgid "Passphrase Needed"
-msgstr ""
+msgstr "Senha necessária"
 
 msgid "Unlock"
-msgstr ""
+msgstr "Desbloquear"
 
 msgid "Passphrase"
 msgstr "Senha"
 
 msgid "Remember passphrase"
-msgstr ""
+msgstr "Lembrar senha"
 
 msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
+msgstr "No chaveiro. Quem conseguir desbloqueá-lo pode usar a chave."
 
 msgid "issued by {issuer}"
 msgstr "emitido por {issuer}"
@@ -7760,7 +7764,7 @@ msgid "Key Details"
 msgstr "Detalhes da chave"
 
 msgid "Forget Passphrase"
-msgstr ""
+msgstr "Esquecer senha"
 
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} encontrado."
@@ -7800,8 +7804,8 @@ msgid ""
 "This will be kept in the GnuPG keyring. The passphrase is asked for when the "
 "key is used."
 msgstr ""
-"Esta chave será mantida no chaveiro do GnuPG. A frase secreta é solicitada "
-"quando a chave é usada."
+"Esta chave será mantida no chaveiro do GnuPG. A senha é solicitada quando a "
+"chave é usada."
 
 msgid "Generate"
 msgstr "Gerar"
@@ -8504,7 +8508,7 @@ msgid "Read attachments"
 msgstr "Ler anexos"
 
 msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
+msgstr "Os agentes também podem salvar cópias, que são mantidas por um dia."
 
 msgid "Prepare messages"
 msgstr "Preparar mensagens"
@@ -9158,6 +9162,8 @@ msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
 "no longer be on the server."
 msgstr ""
+"Os emails nas pastas de uma conta POP3, exceto os da caixa de entrada, são "
+"mantidos: podem não estar mais no servidor."
 
 msgid "Remove Downloaded Mail?"
 msgstr "Remover emails baixados?"
@@ -9463,9 +9469,8 @@ msgstr "Aplicar filtros"
 msgid "Edit Filter…"
 msgstr "Editar filtro…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "Excluir {n} mensagens"
+msgstr "Excluir mensagens antigas…"
 
 msgid "Rename Folder…"
 msgstr "Renomear pasta…"

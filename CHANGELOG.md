@@ -282,9 +282,10 @@
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
   throughout, 2810 of 3241 strings translated; German (PRs #851 and #860
-  by Samuel Edlmeier), complete, 3241 of 3241; Portuguese and
-  Brazilian Portuguese (PR #852 by Paulo Fino), 3186 of 3241 each; French
-  (PR #853 by frenchy82), 3186 of 3241; Spanish (PR #858 by Miguel Angel Nieto), 3225 of 3241.
+  by Samuel Edlmeier), complete, 3241 of 3241; Brazilian Portuguese (PR #852
+  by Paulo Fino and PR #861 by Sobeitnow), complete, 3241 of 3241; Portuguese
+  (PR #852 by Paulo Fino), 3186 of 3241; French (PR #853 by frenchy82), 3186
+  of 3241; Spanish (PR #858 by Miguel Angel Nieto), 3225 of 3241.
 
 ## 2.2.0 — 2026-12-17
 
