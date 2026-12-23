@@ -21,6 +21,7 @@ keyboard.
 - [OpenPGP (encrypted and signed mail)](#openpgp-encrypted-and-signed-mail)
 - [S/MIME](#smime)
 - [Send with Hylki from GNOME Files](#send-with-hylki-from-gnome-files)
+- [Sender authentication](#sender-authentication)
 - [Privacy](#privacy)
 
 ## Configuration
@@ -2497,8 +2498,8 @@ and every message from it carries your public key in an `Autocrypt:` header
 (Autocrypt Level 1). Hylki then also keeps the keys other people send that
 way, and the keys passed on inside encrypted mail to several people
 (Autocrypt gossip). A key is taken only from mail whose From address the
-receiving server authenticated (a green sender check), and only for that
-address. **Encrypt by default** under it says you prefer encrypted mail:
+receiving server authenticated, and only for that address.
+**Encrypt by default** under it says you prefer encrypted mail:
 when everyone you write to says the same, the composer turns Encrypt on by
 itself. Stored as `autocrypt = true` and `autocrypt_mutual = true`.
 
@@ -3182,6 +3183,78 @@ Above the subject, the message header names the account the message is in,
 in the account's color. **Settings → Reading → Show account in message
 header** hides it, in the main window and in a message's own window. It is
 stored as `account_chip` in `privacy.toml`.
+
+### Sender authentication
+
+Once the sender check is ready, a badge appears beside the sender's name.
+Hover over it to read the verdict or click it to see the individual
+results. When available, **Signed by** gives the DKIM signing domain and
+**Checked by** names the server that reported a result.
+
+SPF checks whether the sending server was allowed to send mail for a
+domain. DKIM checks a digital signature. DMARC checks whether a domain
+authenticated by either method matches the domain in the From address.
+A blue badge confirms the From domain. It cannot tell you who wrote the
+message or whether a link is safe.
+
+Hylki reads the results from the message's `Authentication-Results`
+headers. If they omit SPF, it looks for `Received-SPF`. For results Hylki
+trusts, the first matching row gives the verdict before Hylki checks the
+sender's name and reply address.
+
+| DMARC | DKIM and SPF | Badge |
+| --- | --- | --- |
+| Passed | Any result | Blue, **Verified sender** |
+| Failed | Any result | Red, **Possible forgery** |
+| Missing or inconclusive | DKIM passed for the From domain | Blue, **Verified sender** |
+| Missing or inconclusive | At least one failed and neither passed | Amber, **Check this sender** |
+| Missing or inconclusive | Any other combination | Dimmed, **Sender not verified** |
+
+For a message from `billing@example.org`, a DKIM signing domain of
+`mail.example.org` counts as a match. If DMARC gave no answer and only
+SPF passed, the badge stays dimmed, even if DKIM failed. It is also
+dimmed when the server reported no checks.
+
+Hylki counts `fail` and `softfail` as failures, and `permerror` too for
+DKIM and SPF. For DMARC, `permerror` is inconclusive: it means the domain's
+DMARC record could not be read, not that the message failed the check.
+Results such as `none`, `neutral` and `temperror` are inconclusive for all
+three.
+
+**Possible forgery** and **Check this sender** also put a red banner above
+the message. **Settings → Privacy → Warn when the addressing does not match**
+hides it for **Check this sender**. It is stored as `show_spoof_banner` in
+`privacy.toml`. A possible forgery always shows the banner.
+
+**Why is the badge dimmed when all three checks passed?**
+
+A sender can add an `Authentication-Results` header too. Hylki learns
+which servers check mail for each account. Until it recognizes the
+source, you can see the results but the badge says **Sender not verified**.
+
+Hylki groups servers by domain, so `mx1.example.net` and `mx2.example.net`
+count together. It trusts their results once both conditions hold.
+
+- The servers have checked mail from at least three distinct sender domains.
+- Those domains make up at least half of all the sender domains Hylki has
+  seen for that account.
+
+For example, with eight sender domains, the servers must have checked
+mail from at least four. Each domain counts once. After a restart, Hylki
+counts again as it loads mail, including cached messages. The badge can
+turn blue while you read a message even though the results recorded on
+it stay the same.
+
+A message opened from a file belongs to no account, so Hylki cannot tell
+who added its results. It never shows as verified.
+
+**Why is the badge amber when DMARC passed?**
+
+A message from `billing@example.org` can pass DMARC and still show
+**Check this sender** if the display name claims another domain such as
+`example.net`. Hylki also warns when a message from an organization's
+own domain directs replies to a public mail service such as Gmail.
+A different Return-Path alone does not change the badge.
 
 ### Mail wider than the reader
 

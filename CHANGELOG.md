@@ -47,7 +47,9 @@
   signature by the sender's own domain now counts, and the badge's details list
   each one with its result. A result written with spaces, like `dmarc = pass`,
   is read too. Mail Hylki has already checked keeps its badge until it is
-  downloaded again.
+  downloaded again. What each badge means is in
+  [Sender authentication](docs/DOCUMENTATION.md#sender-authentication)
+  (PR #866 by inryoku).
 - **Fix: "Possible forgery" on mail from a domain with a broken DMARC record**
   (PR #868 by inryoku). The mail server reports that as an error, not as a
   failed check. The other checks now decide which badge the message gets, and a
