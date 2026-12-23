@@ -1251,6 +1251,18 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "正在将 {n} 封邮件复制到本机…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Move to Trash"
+msgstr "移动到垃圾箱"
+
 msgid "Days"
 msgstr "天"
 
@@ -1264,6 +1276,10 @@ msgid "Years"
 msgstr "年"
 
 #, fuzzy
+msgid "Counting messages…"
+msgstr "正在发送邮件…"
+
+#, fuzzy
 msgid "No messages are that old yet."
 msgstr "还没有可回复的邮件。"
 
@@ -1275,10 +1291,6 @@ msgstr[0] "{count} 封邮件"
 #, fuzzy
 msgid "The messages could not be counted."
 msgstr "无法复制验证码"
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "正在发送邮件…"
 
 msgid "No {v1} folder available"
 msgstr "没有可用的 {v1} 文件夹"
@@ -1294,15 +1306,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "删除 {n} 封邮件"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "自动清空垃圾邮件"
 
-msgid "Save"
-msgstr "保存"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "{n} 封邮件无法在服务器上移动。"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "无法复制验证码"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8128,9 +8145,6 @@ msgstr "添加和移除标签"
 
 msgid "Move and archive"
 msgstr "移动和归档"
-
-msgid "Move to Trash"
-msgstr "移动到垃圾箱"
 
 msgid "See open conversation"
 msgstr "查看已打开的会话"

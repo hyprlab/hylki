@@ -5,9 +5,9 @@
 - **New: delete a folder's old messages** (#842, requested by c-s-1).
   Right-click the Inbox or a folder of your own and choose **Delete Old
   Messages…** to have mail past a number of days, weeks, months or years move
-  to Trash. The dialog says how many messages would go now, starred messages
-  stay, and it is off until you set it. It works on every kind of account,
-  POP3 and On This Computer included.
+  to Trash, just once or, with **Delete automatically** on, from then on. The
+  dialog says how many messages would go now, and starred messages stay. It
+  works on every kind of account, POP3 and On This Computer included.
 - **Fix: Junk and Trash never emptied themselves on POP3 accounts.** **Empty
   Junk automatically** and **Empty Trash automatically** could be set but did
   nothing. They now erase that mail, from the server too, once it has been in

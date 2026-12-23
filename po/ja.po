@@ -1287,6 +1287,18 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Move to Trash"
+msgstr "ごみ箱に移動"
+
 msgid "Days"
 msgstr "日"
 
@@ -1300,6 +1312,10 @@ msgid "Years"
 msgstr "年"
 
 #, fuzzy
+msgid "Counting messages…"
+msgstr "メッセージを送信中…"
+
+#, fuzzy
 msgid "No messages are that old yet."
 msgstr "返信できるメッセージはまだありません。"
 
@@ -1311,10 +1327,6 @@ msgstr[0] "メッセージ {count} 件"
 #, fuzzy
 msgid "The messages could not be counted."
 msgstr "コードをコピーできませんでした"
-
-#, fuzzy
-msgid "Counting messages…"
-msgstr "メッセージを送信中…"
 
 msgid "No {v1} folder available"
 msgstr "{v1}フォルダーが見つかりません"
@@ -1330,15 +1342,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "{n} 件のメッセージを削除"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "迷惑メールフォルダーを自動で空にする"
 
-msgid "Save"
-msgstr "保存"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "サーバー上で {n} 件のメッセージを移動できませんでした。"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "コードをコピーできませんでした"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8376,9 +8393,6 @@ msgstr "タグの追加と削除"
 
 msgid "Move and archive"
 msgstr "移動とアーカイブ"
-
-msgid "Move to Trash"
-msgstr "ごみ箱に移動"
 
 msgid "See open conversation"
 msgstr "開いているスレッドの閲覧"

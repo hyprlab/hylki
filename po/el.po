@@ -1386,6 +1386,18 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Αντιγραφή ενός μηνύματος στο «Σε αυτόν τον υπολογιστή»…"
 msgstr[1] "Αντιγραφή {n} μηνυμάτων στο «Σε αυτόν τον υπολογιστή»…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Move to Trash"
+msgstr "Μετακίνηση στον Κάδο"
+
 msgid "Days"
 msgstr ""
 
@@ -1398,6 +1410,10 @@ msgstr ""
 #, fuzzy
 msgid "Years"
 msgstr "Έτος"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Αποστολή μηνύματος…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1413,10 +1429,6 @@ msgstr[1] "{n} μηνύματα"
 msgid "The messages could not be counted."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Αποστολή μηνύματος…"
-
 msgid "No {v1} folder available"
 msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
 
@@ -1431,15 +1443,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "Διαγραφή {n} μηνυμάτων"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Αυτόματο άδειασμα ανεπιθύμητων"
 
-msgid "Save"
-msgstr "Αποθήκευση"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8960,9 +8977,6 @@ msgstr "Αφαίρεση ετικέτας"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Μετάβαση στο Αρχείο"
-
-msgid "Move to Trash"
-msgstr "Μετακίνηση στον Κάδο"
 
 #, fuzzy
 msgid "See open conversation"

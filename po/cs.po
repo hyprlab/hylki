@@ -1349,6 +1349,18 @@ msgstr[0] "Kopírování jedné zprávy do složky Na tomto počítači…"
 msgstr[1] "Kopírování {n} zpráv do složky Na tomto počítači…"
 msgstr[2] "Kopírování {n} zpráv do složky Na tomto počítači…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Move to Trash"
+msgstr "Přesouvat do koše"
+
 msgid "Days"
 msgstr "Dny"
 
@@ -1360,6 +1372,10 @@ msgstr "Měsíce"
 
 msgid "Years"
 msgstr "Roky"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Odesílání zprávy…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1376,10 +1392,6 @@ msgstr[2] "{count} zpráv"
 msgid "The messages could not be counted."
 msgstr "Kód se nepodařilo zkopírovat"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Odesílání zprávy…"
-
 msgid "No {v1} folder available"
 msgstr "Složka {v1} není k dispozici"
 
@@ -1394,15 +1406,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "Smazat zprávy ({n})"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Automaticky vysypávat Nevyžádanou poštu"
 
-msgid "Save"
-msgstr "Uložit"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Jednu zprávu se na serveru nepodařilo přesunout."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Kód se nepodařilo zkopírovat"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8620,9 +8637,6 @@ msgstr "Přidávat a odebírat štítky"
 
 msgid "Move and archive"
 msgstr "Přesouvat a archivovat"
-
-msgid "Move to Trash"
-msgstr "Přesouvat do koše"
 
 msgid "See open conversation"
 msgstr "Zobrazovat otevřenou konverzaci"

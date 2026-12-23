@@ -1234,6 +1234,18 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
 msgid "Days"
 msgstr ""
 
@@ -1246,6 +1258,9 @@ msgstr ""
 msgid "Years"
 msgstr ""
 
+msgid "Counting messages…"
+msgstr ""
+
 msgid "No messages are that old yet."
 msgstr ""
 
@@ -1255,9 +1270,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "The messages could not be counted."
-msgstr ""
-
-msgid "Counting messages…"
 msgstr ""
 
 msgid "No {v1} folder available"
@@ -1273,13 +1285,16 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr ""
 
-msgid "Turn Off"
+msgid "Delete automatically"
 msgstr ""
 
-msgid "Save"
+msgid "Keeps checking this folder for old messages"
 msgstr ""
 
 msgid "The old messages could not be moved now. They will be at a later check."
+msgstr ""
+
+msgid "The old messages could not be moved."
 msgstr ""
 
 msgid "This message is encrypted. Edit it to read it."
@@ -7896,9 +7911,6 @@ msgid "Add and remove tags"
 msgstr ""
 
 msgid "Move and archive"
-msgstr ""
-
-msgid "Move to Trash"
 msgstr ""
 
 msgid "See open conversation"

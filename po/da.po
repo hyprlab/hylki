@@ -1316,6 +1316,18 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopierer én meddelelse til På denne computer…"
 msgstr[1] "Kopierer {n} meddelelser til På denne computer…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Gem"
+
+msgid "Move to Trash"
+msgstr "Flyt til papirkurv"
+
 msgid "Days"
 msgstr "Dage"
 
@@ -1327,6 +1339,10 @@ msgstr "Måneder"
 
 msgid "Years"
 msgstr "År"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Sender meddelelse…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1342,10 +1358,6 @@ msgstr[1] "{count} meddelelser"
 msgid "The messages could not be counted."
 msgstr "Koden kunne ikke kopieres"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Sender meddelelse…"
-
 msgid "No {v1} folder available"
 msgstr "Ingen {v1}-mappe tilgængelig"
 
@@ -1360,15 +1372,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "Slet {n} meddelelser"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Tøm spammappen automatisk"
 
-msgid "Save"
-msgstr "Gem"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Én meddelelse kunne ikke kopieres til {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Koden kunne ikke kopieres"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8543,9 +8560,6 @@ msgstr "Tilføj og fjern mærkater"
 
 msgid "Move and archive"
 msgstr "Flyt og arkivér"
-
-msgid "Move to Trash"
-msgstr "Flyt til papirkurv"
 
 msgid "See open conversation"
 msgstr "Se åben samtale"

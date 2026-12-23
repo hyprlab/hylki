@@ -1457,6 +1457,19 @@ msgstr[0] "Przenoszenie jednej wiadomości na konto {account}…"
 msgstr[1] "Przenoszenie {n} wiadomości na konto {account}…"
 msgstr[2] "Przenoszenie {n} wiadomości na konto {account}…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Zapisz"
+
+#, fuzzy
+msgid "Move to Trash"
+msgstr "Przenieś ten szkic do kosza"
+
 msgid "Days"
 msgstr ""
 
@@ -1469,6 +1482,10 @@ msgstr ""
 #, fuzzy
 msgid "Years"
 msgstr "2 lata"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Indeksowanie wiadomości ({n})…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1485,10 +1502,6 @@ msgstr[2] "{n} wiadomości"
 msgid "The messages could not be counted."
 msgstr "Nie udało się otworzyć pliku"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Indeksowanie wiadomości ({n})…"
-
 msgid "No {v1} folder available"
 msgstr "Brak katalogu {v1}"
 
@@ -1503,15 +1516,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "Usuń wiadomości ({n})"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Automatyczne opróżnianie katalogu spamu"
 
-msgid "Save"
-msgstr "Zapisz"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Nie udało się przenieść jednej wiadomości na konto {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Nie udało się otworzyć pliku"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -9280,10 +9298,6 @@ msgstr "Usuń etykietę"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Archiwizuj"
-
-#, fuzzy
-msgid "Move to Trash"
-msgstr "Przenieś ten szkic do kosza"
 
 #, fuzzy
 msgid "See open conversation"

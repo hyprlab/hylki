@@ -75,8 +75,8 @@ The full list. The [README](../README.md) carries a shorter one.
   you keep in Favorites.
 - **Empty Trash and Junk**, by hand or automatically after a number of days,
   and move old newsletter and mailing-list mail out of the Inbox the same way.
-- **Delete old messages:** give a folder an age in days, weeks, months or
-  years, and its older mail moves to Trash. Starred messages stay.
+- **Delete old messages:** move a folder's mail past an age in days, weeks,
+  months or years to Trash, once or automatically. Starred messages stay.
 - **Attachment gallery:** every attachment in an account or folder in one
   place, with PDF first-page thumbnails, scoped by account and folder, and a
   deep archive scan that finds old attachments without downloading them. A

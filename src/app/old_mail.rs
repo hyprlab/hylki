@@ -50,14 +50,33 @@ pub(crate) enum OldMailMsg {
     },
     /// The age numbered by this generation has stood still.
     CountNow(u32),
-    /// The dialog's answer; no age turns it off.
+    /// The dialog's switch between once and automatically was flipped.
+    Switched,
+    /// The dialog's answer: do it now and from now on; no age turns it off.
     Save {
         account_id: u32,
         path: String,
         age: Option<MailAge>,
     },
+    /// The dialog's other answer: do it now, this once.
+    Once {
+        account_id: u32,
+        path: String,
+        age: MailAge,
+    },
     /// A worker's answer to [`MailRequest::FindOld`].
     Found { gen: u32, uids: Option<Vec<u32>> },
+}
+
+/// What has a folder's old mail looked for.
+#[derive(Clone, Copy, PartialEq)]
+enum Why {
+    /// The folder has an age, and was due.
+    Due,
+    /// It was given that age in the dialog just now.
+    Saved,
+    /// Asked for in the dialog this once, with no age kept.
+    Once,
 }
 
 /// What a request sent to a worker was for.
@@ -65,8 +84,7 @@ struct Ask {
     account_id: u32,
     path: String,
     age: MailAge,
-    /// Asked for just now in the dialog, rather than in passing.
-    asked: bool,
+    why: Why,
 }
 
 /// The dialog's number, which its worker is still to give.
@@ -77,6 +95,58 @@ struct Count {
     age: MailAge,
 }
 
+/// What the open dialog knows of the mail old enough right now.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Counted {
+    Counting,
+    Known(usize),
+    Failed,
+}
+
+/// The parts of the open dialog that follow its switch and the count.
+#[allow(deprecated)] // adw::MessageDialog, see ui::dialog
+struct Shown {
+    dialog: gtk::glib::WeakRef<adw::MessageDialog>,
+    switch: adw::SwitchRow,
+    /// The number and its unit.
+    age_row: gtk::Box,
+    label: gtk::Label,
+    /// The folder had an age when the dialog opened.
+    was_on: bool,
+    counted: Counted,
+}
+
+impl Shown {
+    #[allow(deprecated)]
+    fn refresh(&self) {
+        let Some(dialog) = self.dialog.upgrade() else {
+            return;
+        };
+        let auto = self.switch.is_active();
+        let turning_off = self.was_on && !auto;
+        self.age_row.set_sensitive(!turning_off);
+        self.label.set_text(&if turning_off {
+            i18n("Old messages will stay in this folder.")
+        } else {
+            count_text(self.counted)
+        });
+        dialog.set_response_label(
+            "go",
+            &if turning_off {
+                i18n("Turn Off")
+            } else if auto {
+                i18n("Save")
+            } else {
+                i18n("Move to Trash")
+            },
+        );
+        dialog.set_response_enabled(
+            "go",
+            auto || turning_off || self.counted != Counted::Known(0),
+        );
+    }
+}
+
 #[derive(Default)]
 pub(super) struct OldMail {
     gen: u32,
@@ -84,8 +154,8 @@ pub(super) struct OldMail {
     /// When each folder, by its sidebar key, was last looked at.
     last: HashMap<String, i64>,
     count: Option<Count>,
-    /// Where the open dialog says how many messages would go.
-    label: gtk::glib::WeakRef<gtk::Label>,
+    /// The dialog last opened.
+    shown: Option<Shown>,
 }
 
 /// The folders this is offered for. Junk and Trash have settings of their
@@ -113,17 +183,25 @@ fn unit_label(unit: AgeUnit) -> String {
 }
 
 /// What the dialog says about the mail old enough right now.
-fn count_text(uids: Option<&[u32]>) -> String {
-    match uids {
-        Some([]) => i18n("No messages are that old yet."),
-        Some(uids) => ni18n_f(
+fn count_text(counted: Counted) -> String {
+    match counted {
+        Counted::Counting => i18n("Counting messages…"),
+        Counted::Known(0) => i18n("No messages are that old yet."),
+        Counted::Known(n) => ni18n_f(
             "{count} message will be moved now.",
             "{count} messages will be moved now.",
-            uids.len() as u32,
-            &[("count", &uids.len().to_string())],
+            n as u32,
+            &[("count", &n.to_string())],
         ),
-        None => i18n("The messages could not be counted."),
+        Counted::Failed => i18n("The messages could not be counted."),
     }
+}
+
+/// The number typed, whether or not the field was left; `None` while it is
+/// not one the field takes.
+fn typed_count(text: &str) -> Option<u32> {
+    let n: u32 = text.trim().parse().ok()?;
+    (1..=MOST as u32).contains(&n).then_some(n)
 }
 
 /// Which of the messages found go. The server's answer is a moment old:
@@ -171,9 +249,7 @@ impl AppModel {
                     path,
                     age,
                 });
-                if let Some(label) = self.old_mail.label.upgrade() {
-                    label.set_text(&i18n("Counting messages…"));
-                }
+                self.show_counted(Counted::Counting);
                 let s = sender.clone();
                 gtk::glib::timeout_add_local_once(COUNT_AFTER, move || {
                     send(&s, OldMailMsg::CountNow(gen));
@@ -197,6 +273,16 @@ impl AppModel {
                 path,
                 age,
             } => self.save_mail_age(account_id, path, age),
+            OldMailMsg::Switched => {
+                if let Some(shown) = &self.old_mail.shown {
+                    shown.refresh();
+                }
+            }
+            OldMailMsg::Once {
+                account_id,
+                path,
+                age,
+            } => self.ask_for_trash(account_id, path, age, Why::Once),
             OldMailMsg::Found { gen, uids } => {
                 if self.old_mail.count.as_ref().is_some_and(|c| c.gen == gen) {
                     self.show_old_count(gen, uids.as_deref());
@@ -222,13 +308,19 @@ impl AppModel {
     fn show_old_count(&mut self, gen: u32, uids: Option<&[u32]>) {
         if self.old_mail.count.as_ref().is_some_and(|c| c.gen == gen) {
             self.old_mail.count = None;
-            if let Some(label) = self.old_mail.label.upgrade() {
-                label.set_text(&count_text(uids));
-            }
+            self.show_counted(uids.map_or(Counted::Failed, |u| Counted::Known(u.len())));
         }
     }
 
-    /// Ask for a folder's age, with how many messages it would take now.
+    fn show_counted(&mut self, counted: Counted) {
+        if let Some(shown) = &mut self.old_mail.shown {
+            shown.counted = counted;
+            shown.refresh();
+        }
+    }
+
+    /// Ask for an age, whether it is for this once or from now on, saying how
+    /// many messages it would take now.
     #[allow(deprecated)] // adw::MessageDialog, see ui::dialog
     pub(super) fn show_mail_age(
         &mut self,
@@ -287,24 +379,45 @@ impl AppModel {
         row.set_halign(gtk::Align::Center);
         row.append(&spin);
         row.append(&units);
+        let switch = adw::SwitchRow::new();
+        switch.set_title(&i18n("Delete automatically"));
+        switch.set_subtitle(&i18n("Keeps checking this folder for old messages"));
+        switch.set_active(set.is_some());
+        let list = gtk::ListBox::new();
+        list.set_selection_mode(gtk::SelectionMode::None);
+        list.add_css_class("boxed-list");
+        list.append(&switch);
         let label = gtk::Label::new(None);
         label.set_wrap(true);
         label.set_justify(gtk::Justification::Center);
         label.add_css_class("dim-label");
         let extra = gtk::Box::new(gtk::Orientation::Vertical, 12);
         extra.append(&row);
+        extra.append(&list);
         extra.append(&label);
+        // Wide enough for its buttons to stay side by side whatever the switch
+        // names them.
+        extra.set_size_request(340, -1);
         dialog.set_extra_child(Some(&extra));
-        self.old_mail.label.set(Some(&label));
 
         dialog.add_response("cancel", &i18n("Cancel"));
-        if set.is_some() {
-            dialog.add_response("off", &i18n("Turn Off"));
-        }
-        dialog.add_response("save", &i18n("Save"));
-        dialog.set_response_appearance("save", adw::ResponseAppearance::Suggested);
-        dialog.set_default_response(Some("save"));
+        // Named by `Shown::refresh` for what it will do.
+        dialog.add_response("go", &i18n("Save"));
+        dialog.set_response_appearance("go", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("go"));
         dialog.set_close_response("cancel");
+        let shown = Shown {
+            dialog: dialog.downgrade(),
+            switch: switch.clone(),
+            age_row: row,
+            label,
+            was_on: set.is_some(),
+            counted: Counted::Counting,
+        };
+        shown.refresh();
+        self.old_mail.shown = Some(shown);
+        let s = sender.clone();
+        switch.connect_active_notify(move |_| send(&s, OldMailMsg::Switched));
 
         let chosen = {
             let (spin, units) = (spin.clone(), units.clone());
@@ -313,7 +426,9 @@ impl AppModel {
                     .get(units.selected() as usize)
                     .copied()
                     .unwrap_or(FIRST_AGE.1);
-                MailAge::new(spin.value_as_int().max(1) as u32, unit)
+                let count =
+                    typed_count(&spin.text()).unwrap_or_else(|| spin.value_as_int().max(1) as u32);
+                MailAge::new(count, unit)
             }
         };
         let recount = {
@@ -331,28 +446,29 @@ impl AppModel {
         };
         recount();
         let again = recount.clone();
-        spin.connect_value_changed(move |_| again());
+        // As it is typed, not only once the field is left.
+        spin.connect_changed(move |_| again());
         units.connect_selected_notify(move |_| recount());
 
         let s = sender.clone();
         dialog.connect_response(None, move |_, response| {
-            let age = match response {
-                "save" => {
-                    // A number typed and not yet left counts as typed.
-                    spin.update();
-                    Some(chosen())
-                }
-                "off" => None,
-                _ => return,
-            };
-            send(
-                &s,
-                OldMailMsg::Save {
+            if response != "go" {
+                return;
+            }
+            let path = path.clone();
+            let answer = match (switch.is_active(), set.is_some()) {
+                (false, false) => OldMailMsg::Once {
                     account_id,
-                    path: path.clone(),
-                    age,
+                    path,
+                    age: chosen(),
                 },
-            );
+                (auto, _) => OldMailMsg::Save {
+                    account_id,
+                    path,
+                    age: auto.then(&chosen),
+                },
+            };
+            send(&s, answer);
         });
         dialog.present();
     }
@@ -370,7 +486,7 @@ impl AppModel {
             self.save_settings();
         }
         if let Some(age) = age {
-            self.ask_for_trash(account_id, path, age, true);
+            self.ask_for_trash(account_id, path, age, Why::Saved);
         }
     }
 
@@ -396,11 +512,11 @@ impl AppModel {
             })
             .collect();
         for (account_id, path, age) in due {
-            self.ask_for_trash(account_id, path, age, false);
+            self.ask_for_trash(account_id, path, age, Why::Due);
         }
     }
 
-    fn ask_for_trash(&mut self, account_id: u32, path: String, age: MailAge, asked: bool) {
+    fn ask_for_trash(&mut self, account_id: u32, path: String, age: MailAge, why: Why) {
         let Some(before) = age.cutoff(chrono::Utc::now()) else {
             return;
         };
@@ -416,7 +532,7 @@ impl AppModel {
                     account_id,
                     path,
                     age,
-                    asked,
+                    why,
                 },
             );
         }
@@ -429,13 +545,15 @@ impl AppModel {
             account_id,
             path,
             age,
-            asked,
+            why,
         } = ask;
         let Some(found) = found else {
-            if asked {
-                self.notice_error(i18n(
+            match why {
+                Why::Due => {}
+                Why::Saved => self.notice_error(i18n(
                     "The old messages could not be moved now. They will be at a later check.",
-                ));
+                )),
+                Why::Once => self.notice_error(i18n("The old messages could not be moved.")),
             }
             return;
         };
@@ -451,14 +569,19 @@ impl AppModel {
         let (Some(folder), Some(trash)) = (folder, trash) else {
             return;
         };
-        if self.mail_ages.get(&key) != Some(&age) || trash == path {
+        if trash == path {
             return;
         }
-        self.old_mail.last.insert(key, crate::datefmt::now());
+        if why != Why::Once {
+            if self.mail_ages.get(&key) != Some(&age) {
+                return;
+            }
+            self.old_mail.last.insert(key, crate::datefmt::now());
+        }
         if found.is_empty() {
             return;
         }
-        let n = self.move_old(account_id, &folder, found, trash, asked);
+        let n = self.move_old(account_id, &folder, found, trash, why != Why::Due);
         tracing::info!(
             "old mail: {n} message(s) past {} {} go to Trash from {path} on account {account_id}",
             age.count,
@@ -639,9 +762,22 @@ mod tests {
 
     #[test]
     fn the_dialog_tells_none_from_no_answer() {
-        assert_eq!(count_text(Some(&[])), "No messages are that old yet.");
-        assert_eq!(count_text(Some(&[7])), "1 message will be moved now.");
-        assert_eq!(count_text(Some(&[7, 8])), "2 messages will be moved now.");
-        assert_eq!(count_text(None), "The messages could not be counted.");
+        let text = |n| count_text(Counted::Known(n));
+        assert_eq!(text(0), "No messages are that old yet.");
+        assert_eq!(text(1), "1 message will be moved now.");
+        assert_eq!(text(2), "2 messages will be moved now.");
+        assert_eq!(
+            count_text(Counted::Failed),
+            "The messages could not be counted."
+        );
+    }
+
+    #[test]
+    fn a_number_being_typed_counts_once_it_is_one_the_field_takes() {
+        assert_eq!(typed_count("90"), Some(90));
+        assert_eq!(typed_count(" 7 "), Some(7));
+        for text in ["", "0", "-3", "1000", "3x"] {
+            assert_eq!(typed_count(text), None, "{text:?}");
+        }
     }
 }

@@ -444,11 +444,16 @@ stays back.
 ### Deleting old messages
 
 Right-click the Inbox or a folder of your own in the sidebar and choose
-**Delete Old Messages…** to have its mail move to Trash once it reaches an
-age: a number of days, weeks, months or years. The dialog says how many
-messages would go now, and **Save** moves them. No folder has an age until you
-give it one, and **Turn Off** in the same dialog takes it away again. It works
-on every kind of account and in [On This Computer](#on-this-computer).
+**Delete Old Messages…** to move the mail past an age to Trash: a number of
+days, weeks, months or years. The dialog says how many messages would go now.
+
+- With **Delete automatically** off, **Move to Trash** moves them this once.
+- With it on, **Save** moves them and keeps doing so as more mail reaches that
+  age. Open the dialog again to change the age, or switch **Delete
+  automatically** off and choose **Turn Off** to stop; that moves nothing.
+
+It is off for every folder until you switch it on, and works on every kind of
+account and in [On This Computer](#on-this-computer).
 
 Starred messages stay, however old. Read and unread messages go alike, and
 only from that folder, not from its sub-folders. The messages can be taken
@@ -458,10 +463,10 @@ when a message was received, so with a shorter time there than here, old mail
 is erased soon after it reaches Trash. On Gmail, a message moved to Trash also
 loses its other labels.
 
-While Hylki runs, each folder is checked about a minute after it starts and
-then about every six hours. A message open in the reader is left for a later
-check, and so is a folder whose account is offline. A hidden folder is not
-checked.
+While Hylki runs, each folder with it on is checked about a minute after it
+starts and then about every six hours. A message open in the reader is left
+for a later check, and so is a folder whose account is offline. A hidden
+folder is not checked.
 
 The age counts from when the server received the message. For a POP3 account
 and On This Computer it counts from the date shown in the list, and a message

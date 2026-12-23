@@ -1339,6 +1339,18 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopiere {n} Nachricht nach »Auf diesem Rechner« …"
 msgstr[1] "Kopiere {n} Nachrichten nach »Auf diesem Rechner« …"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Move to Trash"
+msgstr "In Papierkorb verschieben"
+
 msgid "Days"
 msgstr "Tage"
 
@@ -1350,6 +1362,10 @@ msgstr "Monate"
 
 msgid "Years"
 msgstr "Jahre"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Nachricht wird gesendet…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1365,10 +1381,6 @@ msgstr[1] "{count} Nachrichten"
 msgid "The messages could not be counted."
 msgstr "Der Code konnte nicht kopiert werden"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Nachricht wird gesendet…"
-
 msgid "No {v1} folder available"
 msgstr "Kein Ordner für {v1} verfügbar"
 
@@ -1383,15 +1395,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "{n} Nachrichten löschen"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Spam automatisch leeren"
 
-msgid "Save"
-msgstr "Speichern"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Nachricht konnte auf dem Server nicht verschoben werden."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Der Code konnte nicht kopiert werden"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8676,9 +8693,6 @@ msgstr "Tags hinzufügen und entfernen"
 
 msgid "Move and archive"
 msgstr "Verschieben und archivieren"
-
-msgid "Move to Trash"
-msgstr "In Papierkorb verschieben"
 
 msgid "See open conversation"
 msgstr "Geöffnete Unterhaltung einsehen"

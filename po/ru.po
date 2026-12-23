@@ -1364,6 +1364,18 @@ msgstr[0] "Копирование {n} сообщения на этот комп�
 msgstr[1] "Копирование {n} сообщений на этот компьютер…"
 msgstr[2] "Копирование {n} сообщений на этот компьютер…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Move to Trash"
+msgstr "Отправить в корзину"
+
 msgid "Days"
 msgstr ""
 
@@ -1376,6 +1388,10 @@ msgstr ""
 #, fuzzy
 msgid "Years"
 msgstr "Год"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Отправка сообщения…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1392,10 +1408,6 @@ msgstr[2] "{n} писем"
 msgid "The messages could not be counted."
 msgstr "Не удалось открыть файл"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Отправка сообщения…"
-
 msgid "No {v1} folder available"
 msgstr "Нет доступной папки {v1}"
 
@@ -1410,15 +1422,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "Удалить {n} сообщений"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Автоматически очищать «Спам»"
 
-msgid "Save"
-msgstr "Сохранить"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Не удалось открыть файл"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8954,9 +8971,6 @@ msgstr "Добавляйте и удаляйте теги"
 
 msgid "Move and archive"
 msgstr "Переместить и заархивировать"
-
-msgid "Move to Trash"
-msgstr "Отправить в корзину"
 
 msgid "See open conversation"
 msgstr "Посмотреть открытую переписку"

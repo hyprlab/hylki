@@ -1332,6 +1332,18 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copia di un messaggio su questo dispositivo…"
 msgstr[1] "Copia di {n} messaggi su questo dispositivo…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Move to Trash"
+msgstr "Spostare nel cestino"
+
 msgid "Days"
 msgstr "Giorni"
 
@@ -1343,6 +1355,10 @@ msgstr "Mesi"
 
 msgid "Years"
 msgstr "Anni"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Invio messaggio…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1358,10 +1374,6 @@ msgstr[1] "{count} messaggi"
 msgid "The messages could not be counted."
 msgstr "Impossibile trovare il nome del server."
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "Invio messaggio…"
-
 msgid "No {v1} folder available"
 msgstr "Nessuna cartella {v1} disponibile"
 
@@ -1376,15 +1388,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "Elimina {n} messaggi"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Svuota Indesiderata automaticamente"
 
-msgid "Save"
-msgstr "Salva"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Impossibile spostare un messaggio sul server."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Impossibile trovare il nome del server."
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -8597,9 +8614,6 @@ msgstr "Aggiungere e rimuovere tag"
 
 msgid "Move and archive"
 msgstr "Spostare e archiviare"
-
-msgid "Move to Trash"
-msgstr "Spostare nel cestino"
 
 msgid "See open conversation"
 msgstr "Vedere la conversazione aperta"

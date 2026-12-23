@@ -1420,6 +1420,19 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Egy üzenet áthelyezése a {account} fiókba…"
 msgstr[1] "{n} üzenet áthelyezése a {account} fiókba…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Mentés"
+
+#, fuzzy
+msgid "Move to Trash"
+msgstr "Piszkozat áthelyezése a Kukába"
+
 msgid "Days"
 msgstr ""
 
@@ -1432,6 +1445,10 @@ msgstr ""
 #, fuzzy
 msgid "Years"
 msgstr "2 év"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "{n} üzenet indexelése…"
 
 #, fuzzy
 msgid "No messages are that old yet."
@@ -1447,10 +1464,6 @@ msgstr[1] "{n} üzenet"
 msgid "The messages could not be counted."
 msgstr "A fájl nem megnyitható"
 
-#, fuzzy
-msgid "Counting messages…"
-msgstr "{n} üzenet indexelése…"
-
 msgid "No {v1} folder available"
 msgstr "Nem érhető el a(z) {v1} mappa"
 
@@ -1465,15 +1478,20 @@ msgstr ""
 msgid "Delete Old Messages"
 msgstr "{n} üzenet törlése"
 
-msgid "Turn Off"
-msgstr ""
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Levélszemét automatikus kiürítése"
 
-msgid "Save"
-msgstr "Mentés"
+msgid "Keeps checking this folder for old messages"
+msgstr ""
 
 #, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "A fájl nem megnyitható"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -9132,10 +9150,6 @@ msgstr "Címke eltávolítása"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Archiválás"
-
-#, fuzzy
-msgid "Move to Trash"
-msgstr "Piszkozat áthelyezése a Kukába"
 
 #, fuzzy
 msgid "See open conversation"
