@@ -507,32 +507,24 @@ fn domain_of(addr: &str) -> Option<String> {
 
 /// Whether two domains belong to the same site — `mail.amazon.in` and
 /// `amazon.in` do, `amazon.in` and `amazon-security.com` don't.
-///
-/// This compares the registrable domain, approximated without the Public Suffix
-/// List: the last two labels, or three when the second-to-last is one of the
-/// common two-part suffixes. An approximation can only mis-group siblings under
-/// an unusual suffix, and every use here is advisory — it adds a note, it never
-/// turns a pass into a failure.
 fn same_site(a: &str, b: &str) -> bool {
     !a.is_empty() && !b.is_empty() && registrable(a) == registrable(b)
 }
 
+/// Keep one label above the longest public suffix. For an unlisted suffix
+/// (including private mail systems), keep the last two labels as before.
 pub(crate) fn registrable(domain: &str) -> String {
-    const TWO_PART: &[&str] = &[
-        "co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "gouv",
-    ];
-    let labels: Vec<&str> = domain.split('.').filter(|l| !l.is_empty()).collect();
-    let n = labels.len();
-    if n < 3 {
-        return labels.join(".");
+    let mut site = domain.trim_end_matches('.');
+    if site.len() > 253 || site.contains('\0') || site.parse::<std::net::IpAddr>().is_ok() {
+        return site.to_owned();
     }
-    // `foo.co.uk` keeps three labels; `mail.amazon.in` keeps two.
-    let take = if labels[n - 1].len() <= 3 && TWO_PART.contains(&labels[n - 2]) {
-        3
-    } else {
-        2
-    };
-    labels[n - take..].join(".")
+    while let Some((_, suffix)) = site.split_once('.') {
+        if !suffix.contains('.') || webkit6::soup::tld_domain_is_public_suffix(suffix) {
+            break;
+        }
+        site = suffix;
+    }
+    site.to_owned()
 }
 
 /// A domain a display name claims to be, if it states one — either an embedded
@@ -571,10 +563,8 @@ fn domain_in_display_name(name: &str) -> Option<String> {
 mod tests {
     use super::*;
 
-    /// The two registrable-domain rules in the crate, side by side: this
-    /// one (a fixed list of second-level labels) and the logo cache's (any
-    /// short label under a two-letter TLD). They disagree on some domains,
-    /// a known quirk.
+    /// Sender checks use the Public Suffix List. The logo cache still uses
+    /// its own approximation for short labels under a two-letter TLD.
     #[test]
     fn registrable_domain_rules_agree_and_differ_as_recorded() {
         let logo = |d: &str| crate::services::logo::domain_of(&format!("someone@{d}"));
@@ -592,6 +582,10 @@ mod tests {
             assert_eq!(logo(domain).as_deref(), Some(there), "logo: {domain}");
         }
         assert_eq!(registrable("localhost"), "localhost");
+        assert_eq!(registrable(""), "");
+        assert_eq!(registrable("127.0.0.1"), "127.0.0.1");
+        assert_eq!(registrable("mail.example.org."), "example.org");
+        assert_eq!(registrable("mail\0.example.org"), "mail\0.example.org");
         assert_eq!(logo("localhost"), None);
         assert_eq!(logo("127.0.0.1"), None);
         assert_eq!(
@@ -834,6 +828,28 @@ mod tests {
         assert!(same_site("amazon.co.uk", "help.amazon.co.uk"));
         assert!(!same_site("amazon.in", "amazon-security.in"));
         assert!(!same_site("amazon.co.uk", "amazon.co"));
+    }
+
+    #[test]
+    fn sender_sites_stop_at_the_registered_domain() {
+        for suffix in ["co.jp", "go.jp", "ed.jp", "lg.jp", "gr.jp", "github.io"] {
+            let sender = format!("first.{suffix}");
+            let other = format!("second.{suffix}");
+            assert!(same_site(&format!("mail.{sender}"), &sender), "{suffix}");
+            assert!(!same_site(&other, &sender), "{suffix}");
+        }
+        assert_eq!(registrable("mail.city.kawasaki.jp"), "city.kawasaki.jp");
+        assert_eq!(registrable("mail.a.b.kawasaki.jp"), "a.b.kawasaki.jp");
+        assert_eq!(registrable("mail.sender.example"), "sender.example");
+    }
+
+    #[test]
+    fn a_dkim_pass_for_another_school_does_not_confirm_the_sender() {
+        let check = check_sender(&msg(concat!(
+            "Authentication-Results: mx.example.net; dkim=pass header.d=first.ed.jp\r\n",
+            "From: School <news@second.ed.jp>\r\n",
+        )));
+        assert_eq!(check.trust, SenderTrust::Unverified);
     }
 
     #[test]
