@@ -5,6 +5,7 @@ use relm4::prelude::*;
 
 use crate::config::ToolbarItem;
 use crate::i18n::i18n;
+use crate::ui::keymap::{held_key, Command, Shortcut};
 use crate::ui::context_menu::{hold_for_menu, show_context_menu_with_header, MenuEntry};
 
 use super::super::model::AppModel;
@@ -59,27 +60,27 @@ impl AppModel {
         &self,
         sender: &ComponentSender<Self>,
     ) -> Vec<Vec<MenuEntry>> {
-        let step = |label: String, icon: &str, keys: &str, step: HistoryStep, on: bool| {
+        let step = |label: String, icon: &str, key: Command, step: HistoryStep, on: bool| {
             let s = sender.input_sender().clone();
             MenuEntry::new(label, move || {
                 let _ = s.send(AppMsg::History(step));
             })
             .icon(icon)
-            .accel(keys)
+            .keys(held_key(Shortcut::Run(key)).map(|k| k.accel()).as_deref())
             .enabled(on)
         };
         let steps = vec![
             step(
                 i18n("Go Back"),
                 "go-previous-symbolic",
-                "<Alt>Left",
+                Command::GoBack,
                 HistoryStep::Back,
                 self.read_history.can_go_back(),
             ),
             step(
                 i18n("Go Forward"),
                 "go-next-symbolic",
-                "<Alt>Right",
+                Command::GoForward,
                 HistoryStep::Forward,
                 self.read_history.can_go_forward(),
             ),

@@ -22,6 +22,7 @@ use crate::calendar::store::{Backend, CalInfo, Loaded};
 use crate::calendar::AccountNames;
 use crate::i18n::i18n;
 use crate::models::InvitePerson;
+use crate::ui::keymap::{keys_tooltip, Command, Shortcut};
 
 mod actions;
 mod agenda;
@@ -525,7 +526,12 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     // Rightmost, beside the panel it opens, as in the reader's toolbar.
     let tasks_btn = gtk::ToggleButton::new();
     tasks_btn.set_icon_name("hylki-tasks-symbolic");
-    tasks_btn.set_tooltip_text(Some(&i18n("Task Panel (Ctrl+Shift+O)")));
+    keys_tooltip(
+        &tasks_btn,
+        Shortcut::Run(Command::TaskPanel),
+        i18n("Task Panel (Ctrl+Shift+O)"),
+        i18n("Task Panel"),
+    );
     let s = sender.output_sender().clone();
     tasks_btn.connect_clicked(move |_| {
         let _ = s.send(CalendarOutput::ToggleTasks);

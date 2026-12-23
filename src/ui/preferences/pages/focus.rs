@@ -10,6 +10,7 @@ use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
 use crate::config::{FocusPart, ListLayout};
 use crate::i18n::i18n;
+use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// The page, and the rows on it that the window reaches later.
 #[derive(Debug)]
@@ -57,10 +58,15 @@ impl FocusPage {
 
         let group = new_group(
             i18n("Focus Mode"),
-            Some(i18n(
-                "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on.",
-            )),
+            None,
         );
+        follow(&group, |group| {
+            group.set_description(Some(&if held_is_default(Shortcut::Run(Command::FocusMode)) {
+                i18n("While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on.")
+            } else {
+                i18n("While it is on, the message list and the reader follow this page in place of their own settings.")
+            }));
+        });
         let mut add =
             |group: &adw::PreferencesGroup, part, title: String, subtitle: Option<String>| {
                 switch(

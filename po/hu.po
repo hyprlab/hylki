@@ -1170,6 +1170,32 @@ msgstr "Válasza elküldve: talán."
 msgid "Your answer has been sent: declined."
 msgstr "Válasza elküldve: elutasítva."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Üzenetek keresése (Ctrl+F)"
+
+#, fuzzy
+msgid "Search Messages"
+msgstr "Üzenetek keresése..."
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Keresés az üzenetben (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Keresés az üzenetben"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
 msgid "Retry"
 msgstr ""
 
@@ -1518,16 +1544,6 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr "A teljes beszélgetés"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Címke hozzáadása vagy eltávolítása (az első kilenc, a Beállítások "
@@ -1535,23 +1551,6 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Minden címke eltávolítása"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Távoli tartalom megjelenítése"
-
-msgid "Print the message you are reading"
-msgstr "Olvasott üzenet nyomtatása"
-
-msgid "Preview before printing"
-msgstr ""
-
-#, fuzzy
-msgid "New message from a template"
-msgstr "Legújabb üzenet elöl"
 
 msgid "Send the message you are writing"
 msgstr "Küldd el az éppen írt üzenetet"
@@ -1582,62 +1581,14 @@ msgstr ""
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Újra (a Ctrl+Y ugyanezt teszi)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Állapotsáv megjelenítése (vagy a Frissítés hosszan lenyomva tartása)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Oldalsáv összecsukása"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Fókuszmód be- vagy kikapcsolása"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Fókuszmód be- vagy kikapcsolása"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Fókuszmód be- vagy kikapcsolása"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Üzenet nagyítása vagy kicsinyítése"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Üzenet törlése"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Új üzenet"
-
 msgid "Search the Settings window, when it is open"
 msgstr ""
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Konzol mód (ha engedélyezve van a Beállításokban)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Ablak bezárása (a háttérben futó szinkronizálás folytatódik)"
 
 msgid "Quit Hylki entirely"
 msgstr "Kilépés teljesen a Hylkiből"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr ""
-
-msgid "Command palette, actions only"
-msgstr ""
 
 #, fuzzy
 msgid "Preview the highlighted attachment"
@@ -1677,6 +1628,9 @@ msgstr "Archiválás"
 msgid "Go to Contacts"
 msgstr "Hozzáadás a névjegyekhez"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr ""
 
@@ -1698,9 +1652,6 @@ msgstr "Műveletek"
 #, fuzzy
 msgid "Reply to All"
 msgstr "Válasz mindenkinek"
-
-msgid "Find in Message"
-msgstr "Keresés az üzenetben"
 
 #, fuzzy
 msgid "Delete Permanently"
@@ -1732,10 +1683,6 @@ msgstr "Újra"
 #, fuzzy
 msgid "Check for New Mail"
 msgstr "Új levelek keresése"
-
-#, fuzzy
-msgid "Search Messages"
-msgstr "Üzenetek keresése..."
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -2461,27 +2408,8 @@ msgstr "Főmenü"
 msgid "Collapse sidebar"
 msgstr "Oldalsáv összecsukása"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Üzenetek keresése (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Keresés, szűrők és rendezés"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Keresés az üzenetben (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Mellékletek letöltése…"
@@ -7341,6 +7269,18 @@ msgstr "A teljes beszélgetés"
 msgid "Fold every conversation in the list"
 msgstr "A teljes beszélgetés"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Továbbítás"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
+
 msgid "Reply to all"
 msgstr "Válasz mindenkinek"
 
@@ -7418,6 +7358,19 @@ msgstr "Mappa áthelyezése"
 msgid "Undo the last action"
 msgstr "Legutóbbi áthelyezés vagy törlés visszavonása"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Távoli tartalom megjelenítése"
+
+msgid "Print the message you are reading"
+msgstr "Olvasott üzenet nyomtatása"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Levélírás"
 
@@ -7425,12 +7378,81 @@ msgstr "Levélírás"
 msgid "Compose in a window"
 msgstr "Levélírás a főablakban"
 
+#, fuzzy
+msgid "New message from a template"
+msgstr "Legújabb üzenet elöl"
+
 msgid "Check for new mail"
 msgstr "Új levelek keresése"
 
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Billentyűparancsok"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr ""
+
+msgid "Command palette, actions only"
+msgstr ""
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Oldalsáv összecsukása"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Megjelenítés az üzenetben"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Konzol mód (ha engedélyezve van a Beállításokban)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Címkék megjelenítése vagy elrejtése"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Üzenet nagyítása vagy kicsinyítése"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Üzenet nagyítása vagy kicsinyítése"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Üzenet törlése"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Állapotsáv megjelenítése (vagy a Frissítés hosszan lenyomva tartása)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7440,6 +7462,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "A mappa nincs a kiszolgálón"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 #, fuzzy
@@ -7857,10 +7886,6 @@ msgstr "Nincs találat"
 msgid "{cur} of {total}"
 msgstr "{cur} / {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Az üzenet nagyítását visszaállítani az alapértelmezett értékre"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7882,6 +7907,14 @@ msgstr "Olvasó nézet"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Betöltés…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Az üzenet nagyítását visszaállítani az alapértelmezett értékre"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Az üzenet nagyítását visszaállítani az alapértelmezett értékre"
 
 #, fuzzy
 msgid "Show quoted text"
@@ -8865,6 +8898,9 @@ msgstr "Olvasói nézet Be"
 msgid "Reader View off"
 msgstr "Olvasói nézet Ki"
 
+msgid "Ctrl+0 returns to the default."
+msgstr ""
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
@@ -8897,6 +8933,15 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Szó hozzáadása"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Csak az összevont szakasz marad meg."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8961,6 +9006,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr ""
 
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
 #, fuzzy
 msgid "A year"
 msgstr "1 év"
@@ -9005,15 +9053,19 @@ msgstr "Alapértelmezett beállítások visszaállítása"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 #, fuzzy
 msgid "Restore Default"
 msgstr "Alapértelmezett beállítások visszaállítása"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -9027,9 +9079,6 @@ msgstr "Eltávolítja ezt a kulcsot?"
 #, fuzzy
 msgid "Replace"
 msgstr "Válasz"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -9340,6 +9389,11 @@ msgid ""
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+
 msgid "Start in Focus Mode"
 msgstr "Indítás fókusz módban"
 
@@ -9646,11 +9700,6 @@ msgstr "Klasszikus"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Fiókok megjelenítése"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
 
 #, fuzzy
 msgid "Show New Message button"
@@ -11874,9 +11923,6 @@ msgstr ""
 msgid "Mark as read when moved to Trash"
 msgstr "Megjelölés olvasottként vagy olvasatlanként"
 
-msgid "Ctrl+0 returns to the default."
-msgstr ""
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Üzenet indítása a melléklet csatolásával"
@@ -12033,9 +12079,6 @@ msgstr ""
 msgid "Start fullscreen"
 msgstr ""
 
-msgid "F11 switches fullscreen on and off."
-msgstr ""
-
 msgid "Show a tray icon"
 msgstr "Tálcaikon megjelenítése"
 
@@ -12065,9 +12108,6 @@ msgid "Gmail keys"
 msgstr "E-mail-cím"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
-msgstr ""
-
-msgid "Give an action another single key."
 msgstr ""
 
 #, fuzzy
@@ -12396,9 +12436,6 @@ msgstr "Hyprlab"
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "A fiókok elrejtése az oldalsávban"
 
-#~ msgid "Only the unified section stays."
-#~ msgstr "Csak az összevont szakasz marad meg."
-
 #, fuzzy
 #~ msgid "Fold up the accounts"
 #~ msgstr "A fiókok felett"
@@ -12555,10 +12592,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Először PDF-ként való megtekintés"
-
-#, fuzzy
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
 
 #, fuzzy
 #~ msgid "Reading Pane Off"

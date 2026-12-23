@@ -1073,6 +1073,29 @@ msgstr "招待を仮承諾すると返信しました。"
 msgid "Your answer has been sent: declined."
 msgstr "招待を辞退すると返信しました。"
 
+msgid "Search messages (Ctrl+F)"
+msgstr "メッセージを検索（Ctrl+F）"
+
+msgid "Search Messages"
+msgstr "メッセージを検索"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "メッセージ内を検索（Ctrl+F）"
+
+msgid "Find in Message"
+msgstr "メッセージ内を検索"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "印刷プレビュー（Ctrl+Shift+P）"
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "タスクパネル（Ctrl+Shift+O）"
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "日別パネル（Ctrl+Shift+D）"
+
 msgid "Retry"
 msgstr "再試行"
 
@@ -1380,36 +1403,11 @@ msgstr "「{subject}」を送信中…"
 msgid "Open or fold a conversation in the list"
 msgstr "一覧でスレッドを展開・折りたたみ"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "メッセージヘッダーと作成画面に表示します。"
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "タグを付ける・外す（「設定」での並び順で先頭の9個）"
 
 msgid "Remove every tag"
 msgstr "すべてのタグを外す"
-
-msgid "Show the plain text or the formatted text"
-msgstr "プレーンテキスト表示と書式付き表示を切り替え"
-
-msgid "Load remote content"
-msgstr "リモートコンテンツを読み込む"
-
-msgid "Print the message you are reading"
-msgstr "表示中のメッセージを印刷"
-
-msgid "Preview before printing"
-msgstr "印刷プレビューを表示"
-
-msgid "New message from a template"
-msgstr "テンプレートから新規メッセージを作成"
 
 msgid "Send the message you are writing"
 msgstr "作成中のメッセージを送信"
@@ -1438,54 +1436,14 @@ msgstr "直前の操作を元に戻す（メッセージ作成中は直前の編
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "やり直す（Ctrl+Yでも可）"
 
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "ステータスバーを表示（「更新」の長押しでも可）"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "サイドバーのアカウントの表示を切り替え"
-
-msgid "Collapse or expand the sidebar"
-msgstr "サイドバーを折りたたむ・展開する"
-
-msgid "Turn Focus Mode on or off"
-msgstr "集中モードを切り替え"
-
-msgid "Turn fullscreen on or off"
-msgstr "全画面表示を切り替え"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "集中モードを切り替え"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
-
-msgid "Zoom the message in or out"
-msgstr "メッセージを拡大・縮小"
-
-msgid "Reset the message zoom"
-msgstr "メッセージのズームをリセット"
-
-msgid "Open a message or mbox file"
-msgstr "メッセージファイルまたはmboxファイルを開く"
-
 msgid "Search the Settings window, when it is open"
 msgstr "開いている設定ウィンドウ内を検索"
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "コンソールを表示（設定でコンソールモードがオンの場合）"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "ウィンドウを閉じる（バックグラウンド同期は継続）"
 
 msgid "Quit Hylki entirely"
 msgstr "Hylkiを完全に終了"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "コマンドパレットで操作・フォルダー・タグを検索"
-
-msgid "Command palette, actions only"
-msgstr "コマンドパレットで操作のみを検索"
 
 msgid "Preview the highlighted attachment"
 msgstr "選択中の添付ファイルをプレビュー"
@@ -1517,6 +1475,9 @@ msgstr "アーカイブを開く"
 msgid "Go to Contacts"
 msgstr "連絡先を開く"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr "すべての行を選択・選択解除"
 
@@ -1534,9 +1495,6 @@ msgstr "操作"
 
 msgid "Reply to All"
 msgstr "全員に返信"
-
-msgid "Find in Message"
-msgstr "メッセージ内を検索"
 
 msgid "Delete Permanently"
 msgstr "完全に削除"
@@ -1563,9 +1521,6 @@ msgstr "やり直す"
 
 msgid "Check for New Mail"
 msgstr "新着メールを確認"
-
-msgid "Search Messages"
-msgstr "メッセージを検索"
 
 msgid "Expand or Collapse the Sidebar"
 msgstr "サイドバーを展開・折りたたみ"
@@ -2205,25 +2160,8 @@ msgstr "メインメニュー"
 msgid "Collapse sidebar"
 msgstr "サイドバーを折りたたむ"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "メッセージを検索（Ctrl+F）"
-
 msgid "Search, filters and sort"
 msgstr "検索・絞り込み・並べ替え"
-
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "タスクパネル（Ctrl+Shift+O）"
-
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "日別パネル（Ctrl+Shift+D）"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "印刷プレビュー（Ctrl+Shift+P）"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "メッセージ内を検索（Ctrl+F）"
 
 msgid "Downloading attachments…"
 msgstr "添付ファイルをダウンロード中…"
@@ -6736,6 +6674,18 @@ msgstr "一覧でスレッドを展開・折りたたみ"
 msgid "Fold every conversation in the list"
 msgstr "一覧でスレッドを展開・折りたたみ"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "メッセージヘッダーと作成画面に表示します。"
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "転送"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "メッセージヘッダーと作成画面に表示します。"
+
 msgid "Reply to all"
 msgstr "全員に返信"
 
@@ -6799,17 +6749,90 @@ msgstr "フォルダーに移動"
 msgid "Undo the last action"
 msgstr "直前の操作を元に戻す"
 
+msgid "Show the plain text or the formatted text"
+msgstr "プレーンテキスト表示と書式付き表示を切り替え"
+
+msgid "Load remote content"
+msgstr "リモートコンテンツを読み込む"
+
+msgid "Print the message you are reading"
+msgstr "表示中のメッセージを印刷"
+
+msgid "Preview before printing"
+msgstr "印刷プレビューを表示"
+
 msgid "Compose"
 msgstr "作成"
 
 msgid "Compose in a window"
 msgstr "別ウィンドウでメッセージを作成"
 
+msgid "New message from a template"
+msgstr "テンプレートから新規メッセージを作成"
+
 msgid "Check for new mail"
 msgstr "新着メールを確認"
 
 msgid "Show the keyboard shortcuts"
 msgstr "キーボードショートカットを表示"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "コマンドパレットで操作・フォルダー・タグを検索"
+
+msgid "Command palette, actions only"
+msgstr "コマンドパレットで操作のみを検索"
+
+msgid "Open a message or mbox file"
+msgstr "メッセージファイルまたはmboxファイルを開く"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "集中モードを切り替え"
+
+msgid "Collapse or expand the sidebar"
+msgstr "サイドバーを折りたたむ・展開する"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "サイドバーのアカウントの表示を切り替え"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "「新規メッセージ」ボタンを表示する"
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "コンソールを表示（設定でコンソールモードがオンの場合）"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "集中モードを切り替え"
+
+msgid "Turn Focus Mode on or off"
+msgstr "集中モードを切り替え"
+
+msgid "Turn fullscreen on or off"
+msgstr "全画面表示を切り替え"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "ラベルの表示を切り替え"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "タグの表示を切り替え"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "メッセージを拡大・縮小"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "メッセージを拡大・縮小"
+
+msgid "Reset the message zoom"
+msgstr "メッセージのズームをリセット"
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "ステータスバーを表示（「更新」の長押しでも可）"
 
 msgid "The number keys add and remove tags."
 msgstr "数字キーはタグの追加と削除に使います。"
@@ -6821,6 +6844,13 @@ msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "単一キーのショートカットには、文字か記号だけを割り当てられます。"
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "テキストファイルではありません"
+
+msgid "Text fields and the composer need this key."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "今日中（{time}）"
@@ -7190,11 +7220,6 @@ msgstr "一致なし"
 msgid "{cur} of {total}"
 msgstr "{cur} / {total}"
 
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-"メッセージの表示倍率です。クリックするか Ctrl+0 を押すと、既定の倍率に戻りま"
-"す。"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7216,6 +7241,17 @@ msgstr "リーダービュー"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "読み込み中…"
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+"メッセージの表示倍率です。クリックするか Ctrl+0 を押すと、既定の倍率に戻りま"
+"す。"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+"メッセージの表示倍率です。クリックするか Ctrl+0 を押すと、既定の倍率に戻りま"
+"す。"
 
 msgid "Show quoted text"
 msgstr "引用文を表示"
@@ -8130,6 +8166,9 @@ msgstr "リーダービューをオン"
 msgid "Reader View off"
 msgstr "リーダービューをオフ"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 で既定の倍率に戻ります。"
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "GNOME のファイルプレビューアー Sushi が必要です。"
 
@@ -8160,6 +8199,19 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "単語を追加"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"オフにすると統合セクションだけを表示します。Ctrl+Shift+A またはメインメニュー"
+"で切り替えられます。"
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr ""
+"オフにすると統合セクションだけを表示します。Ctrl+Shift+A またはメインメニュー"
+"で切り替えられます。"
 
 msgid "Top of the sidebar"
 msgstr "サイドバーの上部"
@@ -8218,6 +8270,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "ソフトウェア"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 で全画面表示を切り替えられます。"
+
 msgid "A year"
 msgstr "1年"
 
@@ -8258,9 +8313,11 @@ msgid "Restore Defaults"
 msgstr "既定値に戻す"
 
 #. Above every group, as it is about them all.
+#, fuzzy
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 "操作をクリックすると、別のキーを割り当てられます。矢印キー、タグ用の数字"
 "キー、Ctrl キーと組み合わせて使うキーは変更できません。"
@@ -8268,7 +8325,14 @@ msgstr ""
 msgid "Restore Default"
 msgstr "既定値に戻す"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+#, fuzzy
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+"「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除"
+"できます。"
+
+#, fuzzy
+msgid "Press a key for “{action}”."
 msgstr ""
 "「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除"
 "できます。"
@@ -8281,11 +8345,6 @@ msgstr "割り当てを解除"
 
 msgid "Replace"
 msgstr "置き換える"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
-"Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単独"
-"で押してください。"
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8576,6 +8635,14 @@ msgstr ""
 "集中モードでは、メッセージ一覧と閲覧ペインにこのページの設定が適用されます。"
 "Ctrl+Shift+F またはメインメニューで有効にできます。"
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"集中モードでは、メッセージ一覧と閲覧ペインにこのページの設定が適用されます。"
+"Ctrl+Shift+F またはメインメニューで有効にできます。"
+
 msgid "Start in Focus Mode"
 msgstr "集中モードで起動する"
 
@@ -8862,13 +8929,6 @@ msgstr "クラシックレイアウト"
 
 msgid "Show accounts"
 msgstr "アカウントを表示する"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"オフにすると統合セクションだけを表示します。Ctrl+Shift+A またはメインメニュー"
-"で切り替えられます。"
 
 msgid "Show New Message button"
 msgstr "「新規メッセージ」ボタンを表示する"
@@ -10931,9 +10991,6 @@ msgstr "スレッド内では、画面に表示されたメッセージから順
 msgid "Mark as read when moved to Trash"
 msgstr "既読・未読を切り替え"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 で既定の倍率に戻ります。"
-
 msgid "Scale wide messages to fit the reading pane"
 msgstr "幅の広いメッセージを閲覧ペインに収める"
 
@@ -11078,9 +11135,6 @@ msgstr "ウィンドウを表示せずに起動します。"
 msgid "Start fullscreen"
 msgstr "全画面で起動する"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 で全画面表示を切り替えられます。"
-
 msgid "Show a tray icon"
 msgstr "トレイアイコンを表示する"
 
@@ -11112,9 +11166,6 @@ msgstr "Gmail のキー操作"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "単一キーのショートカットを Gmail と同じ割り当てに切り替えます。"
-
-msgid "Give an action another single key."
-msgstr "単一キーのショートカットを変更します。"
 
 msgid "Status bar"
 msgstr "ステータスバー"
@@ -11350,6 +11401,17 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
+
+#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+#~ msgstr ""
+#~ "Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単"
+#~ "独で押してください。"
+
+#~ msgid "Give an action another single key."
+#~ msgstr "単一キーのショートカットを変更します。"
 
 #~ msgid "Copy All To…"
 #~ msgstr "すべて別の場所にコピー…"

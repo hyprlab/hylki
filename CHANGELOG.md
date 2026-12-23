@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **New: change the shortcuts held with Ctrl or Alt too.** **Settings → System
+  → Customize Shortcuts** covered the single keys only. An action can now also
+  have a key held with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>, or a function key,
+  and actions like Focus Mode, Print and the command palette are in the list.
+  Give **Archive** <kbd>Ctrl+E</kbd>, say. These work with single-key shortcuts
+  off as well. Copy, paste, undo, Quit and the composer's own keys stay as they
+  are.
+- **New: the reply keys work in a message's own window.** <kbd>Ctrl+R</kbd>,
+  <kbd>Ctrl+Shift+R</kbd> and <kbd>Ctrl+N</kbd> did nothing there.
 - **New: agents can save attachments as files** (#848, requested by
   remiceres). An AI agent connected over MCP could only read a PDF's text. One
   allowed to read attachments can now also save the file as it was sent. It goes

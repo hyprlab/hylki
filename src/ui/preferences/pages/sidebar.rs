@@ -92,7 +92,6 @@ impl SidebarPage {
                         set_active: model.show_accounts,
                         set_sensitive: model.show_accounts_allowed,
                         set_title: &i18n("Show accounts"),
-                        set_subtitle: &i18n("Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main menu."),
                         connect_active_notify[sender] => move |row| {
                             sender.input(PrefInput::ToggleShowAccounts(row.is_active()));
                         },

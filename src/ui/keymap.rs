@@ -1,6 +1,6 @@
 //! Keyboard shortcuts: what a single key runs in the main window, under
 //! Hylki's keys or Gmail's with the changes made in Settings (`bindings`),
-//! and the focus checks that decide whether a key is the window's or the
+//! what one held with Ctrl or Alt runs (`held`), and the focus checks that decide whether a key is the window's or the
 //! focused editor's.
 
 use adw::prelude::*;
@@ -9,10 +9,19 @@ use crate::models::FolderKind;
 use crate::ui::message_list::CheckFilter;
 
 mod bindings;
+mod combo;
+mod follow;
+mod held;
 
 pub(crate) use bindings::{
     accel, assign, bindings, clear, first_key, held, help_rows, holder, key_changes, label, refusal,
     reset, reset_all, any_changed, set_key_changes, Binding, Group, Scheme,
+};
+pub(crate) use combo::Combo;
+pub(crate) use follow::{follow, keys_changed, keys_tooltip};
+pub(crate) use held::{
+    action_named, held_accel, held_accels, held_assign, held_clear, held_holder, held_is_default, held_key,
+    held_refusal, held_shortcut, held_shortcut_anywhere, install, set_asking,
 };
 
 /// One single-key shortcut. Gmail-compatible where Gmail and the request agree
@@ -84,6 +93,42 @@ pub(crate) enum Shortcut {
     Refresh,
     /// g then h under Gmail's keys: the messages read lately (#824).
     RecentlyRead,
+    /// What came with a Ctrl key and can be given a single one too.
+    Run(Command),
+}
+
+/// The window's own actions, which have no single key until given one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Command {
+    /// Back and forward through the messages read (#824), and to the one
+    /// before and back again.
+    GoBack,
+    GoForward,
+    SwitchBack,
+    ViewSource,
+    PlainText,
+    RemoteContent,
+    Print,
+    PrintPreview,
+    NewFromTemplate,
+    /// The command palette, on its actions only (`true`).
+    Palette(bool),
+    Settings,
+    OpenFile,
+    Grouping,
+    Sidebar,
+    Accounts,
+    ComposeButton,
+    Console,
+    ClassicLayout,
+    FocusMode,
+    Fullscreen,
+    Pane(crate::config::ReadingPane),
+    DayPanel,
+    TaskPanel,
+    /// A step up or down, or back to the default (0).
+    Zoom(i8),
+    StatusBar,
 }
 
 impl Shortcut {

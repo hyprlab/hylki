@@ -6,6 +6,7 @@ use super::types::{MessageViewInput, MessageViewOutput};
 use super::webview::new_webview;
 use super::MessageView;
 use crate::i18n::{i18n, i18n_f};
+use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 use adw::prelude::*;
 use relm4::prelude::*;
 
@@ -282,6 +283,7 @@ impl Component for MessageView {
                         // only while it is away from the default Settings
                         // starts at, so a chosen size says nothing about
                         // itself. A click goes back to that default.
+                        #[name = "zoom_chip"]
                         gtk::Label {
                             #[watch]
                             set_label: &format!("{}%", model.zoom),
@@ -291,7 +293,6 @@ impl Component for MessageView {
                             add_css_class: "caption",
                             add_css_class: "hylki-zoom-chip",
                             set_cursor_from_name: Some("pointer"),
-                            set_tooltip_text: Some(i18n("Message zoom. Click or press Ctrl+0 to go back to the default.").as_str()),
                             add_controller = gtk::GestureClick {
                                 connect_released[sender] => move |_, _, _, _| {
                                     let _ = sender.output(MessageViewOutput::Zoom(0));
@@ -452,6 +453,14 @@ impl Component for MessageView {
 
         let header_tags = gtk::Box::new(gtk::Orientation::Horizontal, 4);
         let widgets = view_output!();
+        follow(&widgets.zoom_chip, |chip| {
+            let text = if held_is_default(Shortcut::Run(Command::Zoom(0))) {
+                i18n("Message zoom. Click or press Ctrl+0 to go back to the default.")
+            } else {
+                i18n("Message zoom. Click to go back to the default.")
+            };
+            chip.set_tooltip_text(Some(&text));
+        });
         model.find_entry = Some(widgets.find_entry.clone());
         model.find_bar = Some((
             widgets.find_bar.clone(),

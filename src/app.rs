@@ -463,7 +463,6 @@ impl SimpleComponent for AppModel {
                                     add_css_class: "focus-fade",
                                     gtk::Button {
                                         set_icon_name: "system-search-symbolic",
-                                        set_tooltip_text: Some(i18n("Search messages (Ctrl+F)").as_str()),
                                         add_css_class: "flat",
                                         connect_clicked[sender] => move |_| {
                                             sender.input(AppMsg::OpenListSearch);
@@ -598,9 +597,9 @@ impl SimpleComponent for AppModel {
                                     && model.side_panel_shown().is_none(),
                                 // Rightmost, beside the panel they open and
                                 // close (#715, #783), while the calendar is on.
+                                #[name = "tasks_btn"]
                                 pack_end = &gtk::ToggleButton {
                                     set_icon_name: "hylki-tasks-symbolic",
-                                    set_tooltip_text: Some(i18n("Task Panel (Ctrl+Shift+O)").as_str()),
                                     add_css_class: "flat",
                                     #[watch]
                                     set_visible: model.show_calendar && !model.phone.on,
@@ -608,9 +607,9 @@ impl SimpleComponent for AppModel {
                                     set_active: model.side_panel_shown() == Some(SidePanel::Tasks),
                                     connect_clicked[sender] => move |_| sender.input(AppMsg::ToggleTaskPanel),
                                 },
+                                #[name = "day_btn"]
                                 pack_end = &gtk::ToggleButton {
                                     set_icon_name: "x-office-calendar-symbolic",
-                                    set_tooltip_text: Some(i18n("Day Panel (Ctrl+Shift+D)").as_str()),
                                     add_css_class: "flat",
                                     #[watch]
                                     set_visible: model.show_calendar && !model.phone.on,
@@ -817,7 +816,6 @@ impl SimpleComponent for AppModel {
                                     add_css_class: "focus-fade",
                                     gtk::Button {
                                         set_icon_name: "printer-symbolic",
-                                        set_tooltip_text: Some(i18n("Print Preview (Ctrl+Shift+P)").as_str()),
                                         add_css_class: "flat",
                                         #[watch]
                                         set_visible: model.toolbar_visible(config::ToolbarItem::Print),
@@ -837,7 +835,6 @@ impl SimpleComponent for AppModel {
                                     add_css_class: "focus-fade",
                                     gtk::Button {
                                         set_icon_name: "loupe-with-arrow-symbolic",
-                                        set_tooltip_text: Some(i18n("Find in message (Ctrl+F)").as_str()),
                                         add_css_class: "flat",
                                         // Greyed out, not hidden, with no message
                                         // open: the toolbar must not shift.
@@ -998,6 +995,9 @@ impl SimpleComponent for AppModel {
         sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
         let boot = Boot::read(&root);
+        // Before the menus and tooltips that name the keys.
+        crate::ui::keymap::set_key_mode(boot.prefs.single_key_shortcuts, boot.prefs.gmail_keys);
+        crate::ui::keymap::set_key_changes(boot.prefs.key_changes.clone());
         let children = Children::launch(&boot, &sender);
         let main_menu = build_main_menu(
             boot.prefs.show_accounts,
@@ -1040,6 +1040,7 @@ impl SimpleComponent for AppModel {
         );
         let _ = model.side_panel_stack.set(panels);
         let widgets = view_output!();
+        keymap::name_keys(&widgets);
         let _ = model.reader_header.set(widgets.reader_header.clone());
         model.mail_split.wire(widgets.mail_split.clone(), &sender);
         let _ = model.toasts.set(widgets.toasts.clone());

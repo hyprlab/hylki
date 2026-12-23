@@ -16,11 +16,10 @@ use crate::ui::preferences::PrefOutput;
 
 use super::flags::read_label;
 use crate::ui::keymap::{
-    focus_in_compose, focus_is_text, focus_takes_keys, gmail_sequence, gmail_shortcut_for,
+    self, focus_in_compose, focus_is_text, focus_takes_keys, gmail_sequence, gmail_shortcut_for,
     reader_keeps, shortcut_for, without_caps_lock, GoTarget, Shortcut, WindowCompose,
 };
 
-use super::keymap::ctrl_shortcut_for;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::types::UnifiedView;
@@ -111,6 +110,7 @@ impl AppModel {
             Shortcut::RecentlyRead => {
                 sender.input(AppMsg::History(super::read_history::HistoryStep::Menu))
             }
+            Shortcut::Run(command) => self.run_command(command, sender),
             Shortcut::GoTo(GoTarget::Contacts) => sender.input(AppMsg::OpenContacts),
             Shortcut::GoTo(GoTarget::Kind(kind)) => {
                 // The merged view when the sidebar lists one, else the
@@ -379,6 +379,7 @@ impl AppModel {
             | Shortcut::Compose
             | Shortcut::InWindow(WindowCompose::New)
             | Shortcut::Shortcuts
+            | Shortcut::Run(_)
             | Shortcut::Refresh => self.run_shortcut(action, sender),
             _ => {}
         }
@@ -536,23 +537,16 @@ impl AppModel {
                     None => sender.input(AppMsg::ZoomMessage(step)),
                 }
             }
-            AppMsg::ComposerKey(keyval) => {
+            AppMsg::ComposerKey(command) => {
                 let compose = self
                     .reader_compose
                     .as_ref()
                     .filter(|r| r.window.is_none() && focus_in_compose(&self.window));
-                let shift_ctrl =
-                    gtk::gdk::ModifierType::CONTROL_MASK | gtk::gdk::ModifierType::SHIFT_MASK;
-                match compose.zip(crate::ui::compose::composer_key(keyval, shift_ctrl)) {
+                let input = keymap::held_key(Shortcut::Run(command))
+                    .and_then(|k| crate::ui::compose::composer_key(k.key, k.mods));
+                match compose.zip(input) {
                     Some((r, input)) => r.controller.emit(input),
-                    // Activated without a value, the stateful action toggles.
-                    None if keyval == gtk::gdk::Key::a => {
-                        relm4::main_application().activate_action("show-accounts", None)
-                    }
-                    None if keyval == gtk::gdk::Key::b => {
-                        relm4::main_application().activate_action("compose-button", None)
-                    }
-                    None => sender.input(AppMsg::OpenConsole),
+                    None => self.run_command(command, &sender),
                 }
             }
             AppMsg::ZoomMessage(step) => {
@@ -607,10 +601,8 @@ impl AppModel {
             Default::default();
         keys.connect_key_pressed(move |_, keyval, _, state| {
             let keyval = without_caps_lock(keyval, state);
-            let ctrl = state.contains(gtk::gdk::ModifierType::CONTROL_MASK);
             let shift = state.contains(gtk::gdk::ModifierType::SHIFT_MASK);
-            let alt = state.contains(gtk::gdk::ModifierType::ALT_MASK);
-            if let Some(done) = modifier_key(&s, &window, keyval, ctrl, shift, alt) {
+            if let Some(done) = modifier_key(&s, &window, keyval, state) {
                 return done;
             }
             if let Some(done) = always_on_key(&s, &window, keyval, shift, &shortcut) {
@@ -631,17 +623,18 @@ impl AppModel {
     }
 }
 
-/// The keys held with Ctrl or Alt, which work whether or not single-key
-/// shortcuts are on. `None` when the key is not one of them and goes on to
+/// The keys held with Ctrl or Alt and the function keys, which work whether
+/// or not single-key shortcuts are on. `None` when the key is not one of them and goes on to
 /// the next checks.
 fn modifier_key(
     s: &ComponentSender<AppModel>,
     window: &adw::ApplicationWindow,
     keyval: gtk::gdk::Key,
-    ctrl: bool,
-    shift: bool,
-    alt: bool,
+    state: gtk::gdk::ModifierType,
 ) -> Option<gtk::glib::Propagation> {
+    let ctrl = state.contains(gtk::gdk::ModifierType::CONTROL_MASK);
+    let shift = state.contains(gtk::gdk::ModifierType::SHIFT_MASK);
+    let alt = state.contains(gtk::gdk::ModifierType::ALT_MASK);
     // Ctrl+? opens the reference whether or not the shortcuts
     // themselves are switched on.
     if ctrl && matches!(keyval, gtk::gdk::Key::question | gtk::gdk::Key::slash) {
@@ -676,15 +669,16 @@ fn modifier_key(
         s.input(AppMsg::CopyReaderSelection);
         return Some(gtk::glib::Propagation::Proceed);
     }
-    // The keys other mail apps use (#328), with or without
-    // single-key shortcuts. A composer keeps them: Ctrl+U
-    // underlines there, and a reply should not start from the
-    // middle of another.
-    if ctrl && !alt && !focus_in_compose(window) {
-        if let Some(msg) = ctrl_shortcut_for(keyval, shift) {
-            s.input(msg);
-            return Some(gtk::glib::Propagation::Stop);
+    // The keys other mail apps use (#328), and any given in Settings. A
+    // composer keeps them: Ctrl+U underlines there, and a reply should not
+    // start from the middle of another.
+    if let Some((combo, action)) = keymap::held_shortcut(keyval, state) {
+        if focus_in_compose(window) {
+            return Some(gtk::glib::Propagation::Proceed);
         }
+        tracing::debug!("keys: {} runs {action:?}", combo.label());
+        s.input(AppMsg::Shortcut(action));
+        return Some(gtk::glib::Propagation::Stop);
     }
     if ctrl || alt {
         return Some(gtk::glib::Propagation::Proceed);

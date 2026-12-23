@@ -7,7 +7,6 @@
 
 use std::collections::HashMap;
 
-use relm4::prelude::*;
 
 use crate::config::{self, AccountConfig};
 use crate::models::{
@@ -1001,10 +1000,10 @@ pub(crate) enum AppMsg {
     /// The zoom keys in the main window: the inline composer's while it has
     /// the focus and its format zooms, else the message's.
     ZoomKey(i8),
-    /// Ctrl+Shift+A or Ctrl+Shift+C in the main window: the inline
-    /// composer's while it has the focus, else the accounts switch or the
-    /// console.
-    ComposerKey(gtk::gdk::Key),
+    /// The key of the accounts switch, the New Message button or the console
+    /// in the main window: the inline composer's while it has the focus and
+    /// the key is one of its own.
+    ComposerKey(crate::ui::keymap::Command),
     /// Message zoom (Ctrl+ / Ctrl- / Ctrl+0): a step up, a step down, or
     /// back to the default, for this session.
     ZoomMessage(i8),

@@ -65,7 +65,6 @@ impl ReadingPage {
                     #[name = "reader_zoom_row"]
                     adw::ComboRow {
                         set_title: &i18n("Default zoom"),
-                        set_subtitle: &i18n("Ctrl+0 returns to the default."),
                         connect_selected_notify[sender] => move |row| {
                             sender.input(PrefInput::ChangeReaderZoom(row.selected()));
                         },

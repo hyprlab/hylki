@@ -5,7 +5,7 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::models::Message;
-use crate::ui::keymap::{focus_in_compose, focus_is_text};
+use crate::ui::keymap::{focus_in_compose, focus_is_text, held_shortcut, Command, Shortcut};
 use crate::ui::message_list::MessageListInput;
 
 use super::super::model::AppModel;
@@ -174,50 +174,39 @@ impl AppModel {
         true
     }
 
-    /// Alt+Left and Alt+Right, Ctrl+Tab, Ctrl+H or Ctrl+Shift+Tab, and the
-    /// mouse's back and forward buttons. Alt+Left and the back button were
-    /// the phone layout's way back to the list, and still are there.
+    /// The keys of the reading history, and the mouse's back and forward
+    /// buttons. Alt+Left and the back button were the phone layout's way
+    /// back to the list, and still are there.
     pub(in crate::app) fn install_history_keys(&self, root: &adw::ApplicationWindow) {
-        let add = |keys: &gtk::ShortcutController, triggers: &[&str], step: HistoryStep| {
-            let tab = triggers.iter().any(|t| t.contains("Tab"));
-            let s = self.self_sender.clone();
-            let window = root.clone();
-            let trigger = triggers
-                .iter()
-                .filter_map(|t| gtk::ShortcutTrigger::parse_string(t))
-                .reduce(|a, b| gtk::AlternativeTrigger::new(a, b).upcast());
-            keys.add_shortcut(gtk::Shortcut::new(
-                trigger,
-                Some(gtk::CallbackAction::new(move |_, _| {
-                    // A composer keeps its keys: Ctrl+Tab moves the focus
-                    // out of the text, and a step would put the reply away.
-                    if focus_in_compose(&window) || (tab && focus_is_text(&window)) {
-                        return gtk::glib::Propagation::Proceed;
-                    }
-                    let _ = s.send(AppMsg::History(step));
-                    gtk::glib::Propagation::Stop
-                })),
-            ));
-        };
-        let alt = gtk::ShortcutController::new();
-        alt.set_scope(gtk::ShortcutScope::Global);
-        add(&alt, &["<Alt>Left"], HistoryStep::BackKey);
-        add(&alt, &["<Alt>Right"], HistoryStep::Forward);
-        root.add_controller(alt);
         // Ctrl+Tab is the window's own key for moving the focus, which
         // takes it before a bubbling controller sees it: caught on the way
-        // down instead, and let through to a composer or a text field.
-        let tab = gtk::ShortcutController::new();
-        tab.set_propagation_phase(gtk::PropagationPhase::Capture);
-        add(&tab, &["<Control>Tab"], HistoryStep::Flip);
-        add(
-            &tab,
-            &["<Control><Shift>Tab", "<Control><Shift>ISO_Left_Tab"],
-            HistoryStep::Menu,
-        );
-        // H for history, as in browsers (#824).
-        add(&tab, &["<Control>h"], HistoryStep::Menu);
-        root.add_controller(tab);
+        // down instead, whatever it runs.
+        let keys = gtk::EventControllerKey::new();
+        keys.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let s = self.self_sender.clone();
+        let window = root.clone();
+        keys.connect_key_pressed(move |_, keyval, _, state| {
+            let Some((combo, action)) = held_shortcut(keyval, state) else {
+                return gtk::glib::Propagation::Proceed;
+            };
+            let history = matches!(
+                action,
+                Shortcut::RecentlyRead
+                    | Shortcut::Run(Command::GoBack | Command::GoForward | Command::SwitchBack)
+            );
+            // A composer keeps its keys: Ctrl+Tab moves the focus out of
+            // the text, and a step would put the reply away.
+            if !(history || combo.is_tab())
+                || focus_in_compose(&window)
+                || (combo.edits_text() && focus_is_text(&window))
+            {
+                return gtk::glib::Propagation::Proceed;
+            }
+            tracing::debug!("keys: {} runs {action:?}", combo.label());
+            let _ = s.send(AppMsg::Shortcut(action));
+            gtk::glib::Propagation::Stop
+        });
+        root.add_controller(keys);
         for (button, step) in [(8, HistoryStep::BackKey), (9, HistoryStep::Forward)] {
             let click = gtk::GestureClick::new();
             click.set_button(button);

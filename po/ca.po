@@ -1155,6 +1155,31 @@ msgstr "La teva resposta s'ha enviat: potser."
 msgid "Your answer has been sent: declined."
 msgstr "La teva resposta s'ha enviat: rebutjat."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Cerca missatges (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Cerca missatges"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Cerca al missatge (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Cerca al missatge"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
+
 msgid "Retry"
 msgstr ""
 
@@ -1489,38 +1514,12 @@ msgstr "S'està enviant «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Tanca la conversa i torna a la llista"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Es mostra a l'encapçalament de cada missatge."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Afegeix o treu una etiqueta (les nou primeres, en l'ordre dels paràmetres)"
 
 msgid "Remove every tag"
 msgstr "Treu totes les etiquetes"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Mostra el contingut remot"
-
-msgid "Print the message you are reading"
-msgstr "Imprimeix el missatge que estàs llegint"
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "New message from a template"
-msgstr "Missatge nou a partir d'una plantilla"
 
 msgid "Send the message you are writing"
 msgstr "Envia el missatge que estàs escrivint"
@@ -1552,62 +1551,14 @@ msgstr "Desfés l'última acció, o l'última edició mentre escrius"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Refés-ho (Ctrl+Y fa el mateix)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Mostra la barra d'estat (també: mantén premut Actualitza)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Mostra o amaga els comptes a la barra lateral"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Replega la barra lateral"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Activa o desactiva el mode d'enfocament"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Activa o desactiva el mode d'enfocament"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Activa o desactiva el mode d'enfocament"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Amplia o redueix el missatge"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Suprimeix aquest missatge"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Obre un fitxer de missatge"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca a la finestra de paràmetres, quan és oberta"
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Mode de consola (quan està activat als paràmetres)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Tanca la finestra (la sincronització en segon pla continua)"
 
 msgid "Quit Hylki entirely"
 msgstr "Surt de l'Hylki completament"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Paleta d'ordres: cerca accions, carpetes i etiquetes"
-
-msgid "Command palette, actions only"
-msgstr "Paleta d'ordres, només accions"
 
 msgid "Preview the highlighted attachment"
 msgstr "Previsualitza l'adjunt ressaltat"
@@ -1640,6 +1591,9 @@ msgstr "Ves a l'arxiu"
 msgid "Go to Contacts"
 msgstr "Ves a contactes"
 
+msgid "Recently Read"
+msgstr ""
+
 msgid "Select every row, or none"
 msgstr "Selecciona totes les files, o cap"
 
@@ -1657,9 +1611,6 @@ msgstr "Acció"
 
 msgid "Reply to All"
 msgstr "Respon a tots"
-
-msgid "Find in Message"
-msgstr "Cerca al missatge"
 
 msgid "Delete Permanently"
 msgstr "Suprimeix permanentment"
@@ -1686,9 +1637,6 @@ msgstr "Refés"
 
 msgid "Check for New Mail"
 msgstr "Comprova si hi ha correu nou"
-
-msgid "Search Messages"
-msgstr "Cerca missatges"
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -2409,27 +2357,8 @@ msgstr "Menú principal"
 msgid "Collapse sidebar"
 msgstr "Replega la barra lateral"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Cerca missatges (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Cerca, filtres i ordenació"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Cerca al missatge (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "S'estan baixant els adjunts…"
@@ -7229,6 +7158,18 @@ msgstr "Tanca la conversa i torna a la llista"
 msgid "Fold every conversation in the list"
 msgstr "Tanca la conversa i torna a la llista"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Es mostra a l'encapçalament de cada missatge."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Reenvia"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Es mostra a l'encapçalament de cada missatge."
+
 msgid "Reply to all"
 msgstr "Respon a tots"
 
@@ -7296,11 +7237,27 @@ msgstr "Mou a una carpeta"
 msgid "Undo the last action"
 msgstr "Desfés l'última acció"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Mostra el contingut remot"
+
+msgid "Print the message you are reading"
+msgstr "Imprimeix el missatge que estàs llegint"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Redacta"
 
 msgid "Compose in a window"
 msgstr "Redacta en una finestra"
+
+msgid "New message from a template"
+msgstr "Missatge nou a partir d'una plantilla"
 
 msgid "Check for new mail"
 msgstr "Comprova si hi ha correu nou"
@@ -7308,6 +7265,71 @@ msgstr "Comprova si hi ha correu nou"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Dreceres de teclat"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Paleta d'ordres: cerca accions, carpetes i etiquetes"
+
+msgid "Command palette, actions only"
+msgstr "Paleta d'ordres, només accions"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Obre un fitxer de missatge"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Replega la barra lateral"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Mostra o amaga els comptes a la barra lateral"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Mode de consola (quan està activat als paràmetres)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Mostra o amaga la barra lateral"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Mostra o amaga les etiquetes"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Amplia o redueix el missatge"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Amplia o redueix el missatge"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Suprimeix aquest missatge"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Mostra la barra d'estat (també: mantén premut Actualitza)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7317,6 +7339,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "El fitxer no és un fitxer de text"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 #, fuzzy
@@ -7722,10 +7751,6 @@ msgstr "No hi ha coincidències"
 msgid "{cur} of {total}"
 msgstr "{cur} de {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Torna a la mida de missatge per defecte"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7748,6 +7773,14 @@ msgstr "Vista de lector"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "S'està carregant…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Torna a la mida de missatge per defecte"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Torna a la mida de missatge per defecte"
 
 msgid "Show quoted text"
 msgstr "Mostra el text citat"
@@ -8714,6 +8747,9 @@ msgstr "Vista de lector activada"
 msgid "Reader View off"
 msgstr "Vista de lector desactivada"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 torna al valor per defecte."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
@@ -8746,6 +8782,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Afegeix una paraula"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el menú "
+"principal."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Només queda la secció unificada."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8806,6 +8853,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "Programari"
 
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
 msgid "A year"
 msgstr "Un any"
 
@@ -8847,15 +8897,19 @@ msgstr "Restaura els valors per defecte"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 #, fuzzy
 msgid "Restore Default"
 msgstr "Restaura els valors per defecte"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8869,9 +8923,6 @@ msgstr "Vols eliminar aquesta clau?"
 #, fuzzy
 msgid "Replace"
 msgstr "Respost"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -9175,6 +9226,11 @@ msgid ""
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+
 msgid "Start in Focus Mode"
 msgstr "Comença en mode d'enfocament"
 
@@ -9475,13 +9531,6 @@ msgstr "Clàssic"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Mostra els comptes"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el menú "
-"principal."
 
 #, fuzzy
 msgid "Show New Message button"
@@ -11663,9 +11712,6 @@ msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
 msgid "Mark as read when moved to Trash"
 msgstr "Marca com a llegit o no llegit"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 torna al valor per defecte."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Comença els missatges amb aquesta signatura"
@@ -11818,9 +11864,6 @@ msgstr "S'inicia amagat."
 msgid "Start fullscreen"
 msgstr ""
 
-msgid "F11 switches fullscreen on and off."
-msgstr ""
-
 msgid "Show a tray icon"
 msgstr "Mostra una icona a la safata"
 
@@ -11852,9 +11895,6 @@ msgstr "Tecles del Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Canvia les dreceres d'una sola tecla per les equivalents del Gmail."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Barra d'estat"
@@ -12180,9 +12220,6 @@ msgstr "Hyprlab"
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Amaga els comptes a la barra lateral"
 
-#~ msgid "Only the unified section stays."
-#~ msgstr "Només queda la secció unificada."
-
 #, fuzzy
 #~ msgid "Fold up the accounts"
 #~ msgstr "A sobre dels comptes"
@@ -12347,9 +12384,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Previsualitza'l primer com a PDF"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Mostra o amaga la barra lateral"
 
 #, fuzzy
 #~ msgid "Reading Pane Off"

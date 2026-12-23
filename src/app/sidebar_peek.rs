@@ -493,7 +493,7 @@ impl AppModel {
         } else {
             i18n("Collapse Sidebar")
         };
-        let item = super::palette::keyed_item(&label, "app.toggle-sidebar", "F9");
+        let item = super::palette::keyed_item(&label, "app.toggle-sidebar");
         self.sidebar_section.insert_item(0, &item);
     }
 

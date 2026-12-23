@@ -4,6 +4,20 @@
 use super::choices::{list_layout_index, start_view_index};
 use super::rows::no_truncate;
 use super::*;
+use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
+
+/// A subtitle that names `command`'s key, shown while it has the key it came
+/// with.
+pub(super) fn default_key_subtitle(
+    row: &(impl IsA<adw::ActionRow> + IsA<gtk::Widget>),
+    command: Command,
+    text: fn() -> String,
+) {
+    follow(row, move |row| {
+        let named = held_is_default(Shortcut::Run(command));
+        row.set_subtitle(&if named { text() } else { String::new() });
+    });
+}
 
 impl Preferences {
     /// Settings → General: mail checks, alerts, verification codes and the new-mail sound.
@@ -87,6 +101,13 @@ impl Preferences {
         ] {
             no_truncate(row);
         }
+        follow(&p.show_accounts_row, |row| {
+            row.set_subtitle(&if held_is_default(Shortcut::Run(Command::Accounts)) {
+                i18n("Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main menu.")
+            } else {
+                i18n("Off leaves only the unified section.")
+            });
+        });
         p.show_attachments_row.set_active(init.show_attachments);
         p.show_unified_row.set_active(init.show_unified);
         p.unified_chip_all_inboxes_row
@@ -476,6 +497,9 @@ impl Preferences {
         p.background_row.set_active(init.run_in_background);
         p.autostart_row.set_active(init.autostart);
         p.fullscreen_row.set_active(init.start_fullscreen);
+        default_key_subtitle(&p.fullscreen_row, Command::Fullscreen, || {
+            i18n("F11 switches fullscreen on and off.")
+        });
         // Starting at login only means anything if Hylki stays running.
         p.autostart_row.set_sensitive(init.run_in_background);
         {
@@ -524,10 +548,6 @@ impl Preferences {
         // greys out, as the tray's own options do.
         p.single_key_row
             .bind_property("active", &p.gmail_keys_row, "sensitive")
-            .sync_create()
-            .build();
-        p.single_key_row
-            .bind_property("active", &p.keys_editor_row, "sensitive")
             .sync_create()
             .build();
         {
