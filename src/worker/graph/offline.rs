@@ -64,7 +64,7 @@ pub(super) async fn keep_next(
             offline.succeeded();
             if !keep(
                 cache,
-                account_id,
+                (account_id, &account.email),
                 &path,
                 uid,
                 &raw,

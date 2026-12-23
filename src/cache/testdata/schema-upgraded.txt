@@ -1,4 +1,4 @@
-user_version 26
+user_version 27
 
 table account_owner
 CREATE TABLE account_owner (
@@ -124,6 +124,9 @@ CREATE TABLE folders (
     total      INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (account_id, path)
 )
+
+table found_keys_to_clear
+CREATE TABLE found_keys_to_clear (due INTEGER PRIMARY KEY)
 
 table imap_hierarchy
 CREATE TABLE imap_hierarchy (

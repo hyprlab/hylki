@@ -24,10 +24,12 @@ use super::passphrase::{Locked, Mode, Purpose, SecretKey};
 mod agent;
 pub(crate) mod autocrypt;
 mod blocked;
+pub(crate) mod clearing;
 mod details;
 pub(crate) mod discovery;
 mod inbound;
 mod keys;
+pub(crate) mod learn;
 mod outbound;
 mod prompt;
 #[cfg(test)]
@@ -101,11 +103,13 @@ impl Gpg {
 
     /// [`Gpg::found_home`]'s keyring, made if it is not there yet.
     pub(crate) fn found_keyring(&self) -> Option<Gpg> {
+        clearing::wait();
         Gpg::private_home(self.found_home()?)
     }
 
     /// [`Gpg::found_home`]'s keyring, if anything was ever found.
     pub(crate) fn found_keyring_if_any(&self) -> Option<Gpg> {
+        clearing::wait();
         let home = self.found_home().filter(|h| h.is_dir())?;
         Some(Gpg { home: Some(home) })
     }

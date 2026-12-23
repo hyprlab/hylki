@@ -31,7 +31,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::models::{SenderCheck, SenderTrust};
 
 mod vouch;
-pub(crate) use vouch::Vouchers;
+pub(crate) use vouch::{Tally, Vouchers};
 
 /// One authentication method's outcome, as reported by the receiving server.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

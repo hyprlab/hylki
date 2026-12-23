@@ -110,7 +110,10 @@ pub(super) async fn load_body_retry(
     path: &str,
     uid: u32,
 ) -> Result<Option<(String, crate::models::SenderCheck, bool)>, async_imap::error::Error> {
-    with_one_retry(session, account, async |s| load_body(s, path, uid).await).await
+    with_one_retry(session, account, async |s| {
+        load_body(s, &account.email, path, uid).await
+    })
+    .await
 }
 
 /// [`load_raws`] with [`load_body_retry`]'s one reconnect-and-retry.
@@ -133,7 +136,10 @@ pub(super) async fn load_bodies_retry(
     std::collections::HashMap<u32, (String, crate::models::SenderCheck, bool)>,
     async_imap::error::Error,
 > {
-    with_one_retry(session, account, async |s| load_bodies(s, path, uids).await).await
+    with_one_retry(session, account, async |s| {
+        load_bodies(s, &account.email, path, uids).await
+    })
+    .await
 }
 
 /// [`load_source`] with [`load_body_retry`]'s one reconnect-and-retry.

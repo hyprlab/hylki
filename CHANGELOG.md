@@ -41,6 +41,17 @@
   by macthecadillac). The reader and the composer now use the fonts chosen in
   `~/.config/fontconfig`, as the rest of the window can. The system-wide
   `/etc/fonts/local.conf` is still out of a Flatpak's reach.
+- **Fix: a forged message could replace a contact's encryption key.** With
+  **Send your key with your mail** on, Hylki learns other people's OpenPGP keys
+  from their mail when the mail server says the sender is genuine. If your
+  provider adds no such report, a forger could write one, and your mail to that
+  contact could then be encrypted to the forger's key. A key is now learned
+  only on the word of a server Hylki knows to check your mail. **Keys
+  learned from mail so far are removed once**, because a planted one cannot be
+  told from a real one. Each comes back when that person next writes to you.
+  Your own keyring and keys found by looking up an address stay. Versions
+  1.49.0 to 2.2.0 are affected. See
+  [Keys cleared in Hylki 2.3.0](docs/DOCUMENTATION.md#keys-cleared-in-hylki-230).
 - **Fix: "Sender not verified" on mail that was signed properly** (PR #867 by
   inryoku). A message signed by both its sender and a mailing service could show
   that badge, depending on which signature the mail server listed last. Any

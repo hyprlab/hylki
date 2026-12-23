@@ -2393,8 +2393,9 @@ signature. There are four ways to get one, none of which need a terminal:
   gpg is set up with. When none of them has the key, Hylki asks the provider
   again itself and then keys.openpgp.org, whichever keyserver gpg uses.
   A key from the message's Autocrypt header is taken only when the header
-  names the sender's own address, and it goes into Hylki's own keyring of
-  found keys, never yours (see below).
+  names the sender's own address and the message shows as from a
+  [verified sender](#sender-authentication). It goes into Hylki's own keyring
+  of found keys, never yours (see below).
 - A message with a key file attached shows an **Import OpenPGP key** button on
   that attachment.
 - Under *Settings → Encryption → Other people's keys*, **Fetch by address…**
@@ -2497,8 +2498,13 @@ Turn on **Send your key with your mail** under an account's *OpenPGP* group
 and every message from it carries your public key in an `Autocrypt:` header
 (Autocrypt Level 1). Hylki then also keeps the keys other people send that
 way, and the keys passed on inside encrypted mail to several people
-(Autocrypt gossip). A key is taken only from mail whose From address the
-receiving server authenticated, and only for that address.
+(Autocrypt gossip). A key in the header is taken only for the address the mail
+is from. Both kinds are taken only from mail that passed the
+[sender checks](#sender-authentication), as reported by a server Hylki knows
+to check that account's mail. In an account you have just added, that server
+is not known yet, so keys wait until it is. If your provider does not report
+its checks, no keys are learned from that account's mail, and none ever are
+from a message opened from a file.
 **Encrypt by default** under it says you prefer encrypted mail:
 when everyone you write to says the same, the composer turns Encrypt on by
 itself. Stored as `autocrypt = true` and `autocrypt_mutual = true`.
@@ -2507,6 +2513,9 @@ Keys found this way, and keys found by looking a recipient up, go into a
 keyring of Hylki's own (`discovered-keys` in Hylki's data folder), never
 your GnuPG keyring: nobody vouched for them, and gpg would otherwise use them
 for everything else too. Which key belongs to whom is kept in the cache.
+
+Hylki 2.3.0 removed the keys it had learned from mail until then;
+[here is why](#keys-cleared-in-hylki-230).
 
 Sending encrypted to a key the recipient sent with their mail, or one their
 domain or keys.openpgp.org publishes, does not ask first. A key passed on by
@@ -2637,6 +2646,40 @@ signature** or **Signed, unknown key**.
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;
   see step 3.
+
+#### Keys cleared in Hylki 2.3.0
+
+Hylki 1.49.0 to 2.2.0 could learn a key from forged mail. A mail server
+reports its sender checks in a header, and Hylki took a key when that header
+said the sender passed. A forger can write the same header. Most providers put
+their own above it, but some add none, and Hylki then believed the forger's.
+Mail pretending to be from someone you know could put the forger's key in
+place of theirs. If you encrypted to that person afterwards, the forger's key
+could open the message and theirs could not.
+
+Hylki did not record which server had vouched for each key, so it cannot tell
+a planted one from a real one. The first start of 2.3.0 therefore removes
+every key learned from mail, once. From then on keys are learned as described
+above.
+
+- **Removed:** keys taken from Autocrypt headers and gossip, including any
+  taken with **Fetch Sender's Key** from the message itself.
+- **Kept:** your own GnuPG keyring, with your keys and every key you imported,
+  and the keys Hylki looked up with the recipient's domain or
+  keys.openpgp.org.
+
+You don't have to do anything. A contact whose key was removed shows no lock
+until they write to you again, and Encrypt no longer comes on by itself for
+them until then. Mail you already have is not searched for keys again. To
+write encrypted sooner, use **Fetch by address…** under *Settings → Encryption
+→ Other people's keys*, or ask them for their key file.
+
+If someone told you they could not open an encrypted message from you, and
+your provider does not report sender checks, a planted key is one possible
+reason. Compare fingerprints with them by phone or in person before sending
+anything sensitive again. To see whether your provider reports checks, click
+the badge beside the sender's name on a few messages and look for **Checked
+by** with your provider's server.
 
 ### S/MIME
 

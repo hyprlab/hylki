@@ -235,10 +235,11 @@ fn skipped_folders(cache: &Cache, account_id: u32) -> Vec<String> {
 
 /// Write one downloaded message to the cache, as opening it would: body,
 /// sender verdict, the paperclip as fact, and with `attachments` the files.
+/// The account is its number and its address.
 /// False for encrypted and OpenPGP mail, which is left for an explicit open (#133).
 pub(super) fn keep(
     cache: &Cache,
-    account_id: u32,
+    (account_id, mailbox): (u32, &str),
     path: &str,
     uid: u32,
     raw: &[u8],
@@ -249,7 +250,7 @@ pub(super) fn keep(
     if crate::mail::protected::waits_for_open(raw) {
         return false;
     }
-    let (body, check, has_attachments) = render_raw(raw);
+    let (body, check, has_attachments) = render_raw(raw, Some(mailbox));
     if !body_cacheable(&check) {
         return false;
     }

@@ -487,10 +487,10 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             return;
         };
         for uid in uids {
-            let kept = self
-                .store
-                .read(&path, uid)
-                .is_ok_and(|raw| keep(c, self.account_id, &path, uid, &raw, false));
+            let kept = self.store.read(&path, uid).is_ok_and(|raw| {
+                let account = (self.account_id, self.account.email.as_str());
+                keep(c, account, &path, uid, &raw, false)
+            });
             if !kept {
                 self.offline.not_kept(&path, uid);
             }

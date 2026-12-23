@@ -548,7 +548,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
         }
         match pop3_fetch_raw(account, uid).await {
             Ok(raw) => {
-                let (body, check, has) = render_raw(&raw);
+                let (body, check, has) = render_raw(&raw, Some(&account.email));
                 let files = files_found(
                     cache.as_ref(),
                     (account_id, &path, uid),
@@ -763,7 +763,7 @@ async fn pop3_sync(
         // Encrypted and OpenPGP mail (#133) is neither rendered nor cached here: it is
         // decrypted or verified, in the reader only, when opened.
         if let Some(c) = cache.filter(|_| !crate::mail::protected::waits_for_open(&raw)) {
-            let (body, check, has) = render_raw(&raw);
+            let (body, check, has) = render_raw(&raw, Some(&account.email));
             if check.pgp.is_some() {
                 msg.has_attachment = has;
             }

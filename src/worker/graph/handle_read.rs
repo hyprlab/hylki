@@ -227,7 +227,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         }
         match graph_fetch_raw(account, state, &path, uid, emit).await {
             Ok(raw) => {
-                let (body, check, has) = render_raw(&raw);
+                let (body, check, has) = render_raw(&raw, Some(&account.email));
                 let files = files_found(
                     cache.as_ref(),
                     (account_id, &path, uid),
@@ -293,7 +293,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             }
             match graph_fetch_raw(account, state, &path, uid, emit).await {
                 Ok(raw) => {
-                    let (body, check, has) = render_raw(&raw);
+                    let (body, check, has) = render_raw(&raw, Some(&account.email));
                     let files = files_found(
                         cache.as_ref(),
                         (account_id, &path, uid),

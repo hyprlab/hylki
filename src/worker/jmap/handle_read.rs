@@ -309,7 +309,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         };
         jmap_deliver_body(
             &s,
-            account_id,
+            (account_id, &account.email),
             message_id,
             &path,
             uid,
@@ -336,7 +336,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             };
             jmap_deliver_body(
                 &s,
-                account_id,
+                (account_id, &account.email),
                 message_id,
                 &path,
                 uid,

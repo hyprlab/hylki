@@ -466,6 +466,85 @@ fn v23_drops_the_one_click_handles_the_rules_no_longer_offer() {
     assert!(stored(5).is_none());
 }
 
+/// v27: what was learned from mail about anyone's key is forgotten, what a
+/// lookup found is kept, and the keyring is marked to be cleared, once.
+#[test]
+fn v27_forgets_the_keys_learned_from_mail() {
+    let db = TempDb::new("v27");
+    {
+        let conn = Connection::open(&db.0).unwrap();
+        conn.execute_batch(SCHEMA).unwrap();
+        conn.execute_batch(
+            "INSERT INTO pgp_peers VALUES
+                ('ada@x', 9, 9, 'A', 'a', 1, 8, 'G', 'g', '', '', 0),
+                ('bob@x', 9, 9, 'B', 'b', 1, 8, 'H', 'h', 'W', 'wkd', 5),
+                ('cy@x', 9, 9, 'C', 'c', 1, 0, '', '', '', '', 5);
+             PRAGMA user_version = 26;",
+        )
+        .unwrap();
+    }
+    let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
+    assert!(cache.pgp_peer("ada@x").is_none());
+    let bob = cache.pgp_peer("bob@x").expect("found by a lookup");
+    let mut looked_up = crate::mail::pgp::autocrypt::PeerState::new("bob@x");
+    looked_up.found_key = "W".into();
+    looked_up.found_by = "wkd".into();
+    looked_up.found_checked = 5;
+    assert_eq!(bob, looked_up);
+    let cy = cache.pgp_peer("cy@x").expect("looked up, not found");
+    assert_eq!((cy.autocrypt_key.as_str(), cy.found_checked), ("", 5));
+    assert_eq!(cache.pgp_peer_keys().unwrap(), ["W"]);
+
+    assert!(cache.found_keys_to_clear());
+    cache.found_keys_cleared();
+    // A key learned since is not touched by the next start.
+    looked_up.take_autocrypt(
+        10,
+        "N",
+        "n",
+        crate::mail::pgp::autocrypt::PreferEncrypt::Mutual,
+    );
+    cache.save_pgp_peer(&looked_up);
+    drop(cache);
+    let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
+    assert!(!cache.found_keys_to_clear());
+    assert_eq!(cache.pgp_peer("bob@x"), Some(looked_up));
+}
+
+/// The servers that checked an account's cached mail, by its address.
+#[test]
+fn checked_sites_are_the_accounts_own() {
+    let cache = Cache::in_memory().unwrap();
+    cache
+        .claim_accounts(&[(1, "Me@x".into()), (2, "other@x".into())])
+        .unwrap();
+    for (account, uid, authority, from) in [
+        (1, 1, Some("mx.x"), "a.example"),
+        (1, 2, Some("mx.x"), "a.example"),
+        (1, 3, None, "b.example"),
+        (1, 4, None, ""),
+        (2, 5, Some("mx.y"), "c.example"),
+    ] {
+        let check = crate::models::SenderCheck {
+            authority: authority.map(str::to_string),
+            from_domain: from.into(),
+            ..Default::default()
+        };
+        cache.save_sender_check(account, "INBOX", uid, &check);
+    }
+    let mut mine = cache.checked_sites("me@x").unwrap();
+    mine.sort();
+    assert_eq!(
+        mine,
+        [
+            (None, "b.example".to_string()),
+            (Some("mx.x".to_string()), "a.example".to_string()),
+        ]
+    );
+    assert_eq!(cache.checked_sites("OTHER@x").unwrap().len(), 1);
+    assert!(cache.checked_sites("gone@x").unwrap().is_empty());
+}
+
 /// An S/MIME signature is kept with its message and judged when served
 /// (#847); the messages an earlier build made nothing of are dropped once.
 #[test]

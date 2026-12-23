@@ -323,6 +323,11 @@ impl Cache {
         if (LAYOUT_VERSION..25).contains(&version) {
             Self::drop_plain_bodies_with_addresses(conn);
         }
+        // A cache made anew says nothing of the keyring beside it, which can
+        // be older: that is cleared too.
+        if version < 27 {
+            forget_learned_keys(conn);
+        }
         // `attachment_meta` is the gallery's record of every attachment that
         // *exists*; `attachments` holds the few whose bytes were downloaded.
         // Seed the first from the second so files already in hand keep showing
@@ -560,6 +565,18 @@ fn drop_unread_smime(conn: &Connection) {
         );
     }
     let _ = conn.execute_batch("DROP TABLE IF EXISTS smime_mail;");
+}
+
+/// Forgets the OpenPGP keys learned from mail and marks them to be removed
+/// from the keyring of found keys (v27). What a lookup found is kept.
+fn forget_learned_keys(conn: &Connection) {
+    let _ = conn.execute_batch(
+        "DELETE FROM pgp_peers WHERE found_key = '' AND found_checked = 0;
+         UPDATE pgp_peers SET last_seen = 0, autocrypt_timestamp = 0, autocrypt_key = '',
+             autocrypt_digest = '', prefer_encrypt = 0, gossip_timestamp = 0,
+             gossip_key = '', gossip_digest = '';
+         INSERT OR IGNORE INTO found_keys_to_clear (due) VALUES (1);",
+    );
 }
 
 /// Deletes what was downloaded for every message whose sender check

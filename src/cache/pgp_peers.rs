@@ -65,6 +65,52 @@ impl Cache {
             tracing::warn!("cache save_pgp_peer for {} failed: {e}", peer.addr);
         }
     }
+
+    /// The fingerprint of every key kept for anyone.
+    pub(crate) fn pgp_peer_keys(&self) -> rusqlite::Result<Vec<String>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT found_key FROM pgp_peers WHERE found_key != '' \
+             UNION SELECT autocrypt_key FROM pgp_peers WHERE autocrypt_key != '' \
+             UNION SELECT gossip_key FROM pgp_peers WHERE gossip_key != ''",
+        )?;
+        let rows = stmt.query_map([], |r| r.get(0))?;
+        rows.collect()
+    }
+
+    /// Whether the keyring of found keys still holds what an earlier build
+    /// learned from mail (see `mail::pgp::clearing`).
+    pub(crate) fn found_keys_to_clear(&self) -> bool {
+        self.conn
+            .query_row(
+                "SELECT EXISTS (SELECT 1 FROM found_keys_to_clear)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap_or(false)
+    }
+
+    pub(crate) fn found_keys_cleared(&self) {
+        if let Err(e) = self.conn.execute("DELETE FROM found_keys_to_clear", []) {
+            tracing::warn!("cache found_keys_cleared failed: {e}");
+        }
+    }
+
+    /// For the account at `email`, each server that reported on cached mail
+    /// (`None` where none did) with the domain that mail was from.
+    pub(crate) fn checked_sites(
+        &self,
+        email: &str,
+    ) -> rusqlite::Result<Vec<(Option<String>, String)>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT DISTINCT s.authority, s.from_domain FROM sender_checks s \
+             JOIN account_owner o ON o.account_id = s.account_id \
+             WHERE o.email = ?1 AND s.from_domain != ''",
+        )?;
+        let rows = stmt.query_map([email.trim().to_lowercase()], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })?;
+        rows.collect()
+    }
 }
 
 #[cfg(test)]
