@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.3.0-beta.5 — 2026-12-23
+
+The shortcuts held with Ctrl or Alt can be changed too, Recently Read opens
+with Ctrl+H, and folders open again through DavMail.
+
+- **New: change the shortcuts held with Ctrl or Alt too.** **Settings → System
+  → Customize Shortcuts** covered the single keys only. An action can now also
+  have a key held with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>, or a function key,
+  and actions like Focus Mode, Print and the command palette are in the list.
+  Give **Archive** <kbd>Ctrl+E</kbd>, say. These work with single-key shortcuts
+  off as well. Copy, paste, undo, Quit and the composer's own keys stay as they
+  are.
+- **New: Recently Read opens with <kbd>Ctrl+H</kbd>** (#824, requested by
+  3v1n0), as history does in a browser. <kbd>Ctrl+Shift+Tab</kbd> still works.
+- **New: the reply keys work in a message's own window.** <kbd>Ctrl+R</kbd>,
+  <kbd>Ctrl+Shift+R</kbd> and <kbd>Ctrl+N</kbd> did nothing there.
+- **Fix: folders and messages did not open through DavMail** (#846, reported by
+  johanneskoester). With DavMail's keepalive on, a folder of more than 500
+  messages, or a large message that was slow to load, gave "the server's reply
+  could not be read".
+
+- **Translations:** German (PR #860 by Samuel Edlmeier) and Brazilian
+  Portuguese (PR #861 by Sobeitnow), 3234 of 3250 strings translated each.
+
 ## 2.3.0-beta.4 — 2026-12-23
 
 Mail files imported into any account, old messages moved to Trash by age, and
