@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **New: agents can save attachments as files** (#848, requested by
+  remiceres). An AI agent connected over MCP could only read a PDF's text. One
+  allowed to read attachments can now also save the file as it was sent. It goes
+  to a folder of Hylki's own, where the agent moves it from, and is deleted after
+  a day.
 - **New: agents can move mail between accounts** (#849, requested by
   remiceres). An AI agent connected over MCP can file a message from one
   account into a folder of another when **Move and archive** is on for both in

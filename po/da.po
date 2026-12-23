@@ -207,6 +207,10 @@ msgstr "Viste vedhæftede filer"
 msgid "Read an attachment"
 msgstr "Læste en vedhæftet fil"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Læste en vedhæftet fil"
+
 msgid "Looked up contacts"
 msgstr "Slog kontakter op"
 
@@ -8545,6 +8549,9 @@ msgstr "Finder mail, der endnu ikke er hentet."
 
 msgid "Read attachments"
 msgstr "Læs vedhæftede filer"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Klargør meddelelser"

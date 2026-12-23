@@ -200,6 +200,10 @@ msgid "Read an attachment"
 msgstr "{n} συνημμένο"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} συνημμένο"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Προστέθηκε στις επαφές"
 
@@ -8958,6 +8962,9 @@ msgstr "Το μήνυμα δεν έχει φορτωθεί ακόμη."
 #, fuzzy
 msgid "Read attachments"
 msgstr "Έχει συνημμένα"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 #, fuzzy
 msgid "Prepare messages"

@@ -18,6 +18,7 @@ use crate::models::{Folder, FolderKind, Message};
 mod across;
 mod full_access;
 mod open;
+mod save;
 
 const ADA: &str = "ada@example.org";
 const BO: &str = "bo@example.org";
@@ -158,6 +159,7 @@ impl Session {
             policy: policy.clone(),
             memo: Default::default(),
             accounts: known_accounts,
+            saves: save::folder,
         });
         let saw = Arc::new(Mutex::new(AppSaw::default()));
         {
@@ -369,6 +371,7 @@ async fn the_tools_offered_cannot_send_or_erase() {
             "read_open_thread",
             "read_thread",
             "reply_to_message",
+            "save_attachment",
             "search",
             "search_server",
             "set_read",
@@ -664,6 +667,7 @@ async fn encrypted_mail_never_reaches_an_assistant() {
         ("forward_message", json!({"id":id})),
         ("list_attachments", json!({"id":id})),
         ("read_attachment", json!({"id":id,"index":0})),
+        ("save_attachment", json!({"id":id,"index":0})),
     ] {
         let result = s.call(tool, args).await;
         assert!(

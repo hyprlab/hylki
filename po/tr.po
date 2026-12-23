@@ -183,6 +183,10 @@ msgstr "Ekleri listeledi"
 msgid "Read an attachment"
 msgstr "Bir eki okudu"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Bir eki okudu"
+
 msgid "Looked up contacts"
 msgstr "Kişileri aradı"
 
@@ -8831,6 +8835,9 @@ msgstr "Henüz indirilmemiş postaları bulur."
 
 msgid "Read attachments"
 msgstr "Ekleri oku"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "İletileri hazırla"

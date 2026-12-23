@@ -171,6 +171,9 @@ msgstr ""
 msgid "Read an attachment"
 msgstr ""
 
+msgid "Saved an attachment"
+msgstr ""
+
 msgid "Looked up contacts"
 msgstr ""
 
@@ -7896,6 +7899,9 @@ msgid "Finds mail not downloaded yet."
 msgstr ""
 
 msgid "Read attachments"
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
 msgstr ""
 
 msgid "Prepare messages"

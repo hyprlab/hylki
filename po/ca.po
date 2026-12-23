@@ -198,6 +198,10 @@ msgid "Read an attachment"
 msgstr "{n} adjunt"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} adjunt"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Afegit a contactes"
 
@@ -8970,6 +8974,9 @@ msgstr "El missatge encara no s'ha carregat."
 #, fuzzy
 msgid "Read attachments"
 msgstr "Té adjunts"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 #, fuzzy
 msgid "Prepare messages"

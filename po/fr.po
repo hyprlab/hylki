@@ -211,6 +211,10 @@ msgstr "Pièces jointes listées"
 msgid "Read an attachment"
 msgstr "Pièce jointe lue"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Pièce jointe lue"
+
 msgid "Looked up contacts"
 msgstr "Contacts consultés"
 
@@ -8551,6 +8555,9 @@ msgstr "Trouve les messages pas encore téléchargés."
 
 msgid "Read attachments"
 msgstr "Lire les pièces jointes"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Préparer des messages"

@@ -199,6 +199,10 @@ msgid "Read an attachment"
 msgstr "{n} załącznik"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} załącznik"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Sortuj kontakty"
 
@@ -9279,6 +9283,9 @@ msgstr "Ta wiadomość nie została sprawdzona."
 #, fuzzy
 msgid "Read attachments"
 msgstr "Brak załączników"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 #, fuzzy
 msgid "Prepare messages"

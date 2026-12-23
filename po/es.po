@@ -207,6 +207,10 @@ msgstr "Se consultaron los archivos adjuntos"
 msgid "Read an attachment"
 msgstr "Se leyó un archivo adjunto"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Se leyó un archivo adjunto"
+
 msgid "Looked up contacts"
 msgstr "Se buscaron contactos"
 
@@ -8541,6 +8545,9 @@ msgstr "Encuentra mensajes que aún no se han descargado."
 
 msgid "Read attachments"
 msgstr "Leer archivos adjuntos"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Preparar mensajes"

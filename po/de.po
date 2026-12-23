@@ -213,6 +213,10 @@ msgstr "Aufgelistete Anhänge"
 msgid "Read an attachment"
 msgstr "Anhang gelesen"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Anhang gelesen"
+
 msgid "Looked up contacts"
 msgstr "Kontakte nachgeschlagen"
 
@@ -8678,6 +8682,9 @@ msgstr "Nicht heruntergeladene Nachrichten suchen"
 
 msgid "Read attachments"
 msgstr "Anhänge lesen"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Nachrichten vorbereiten"

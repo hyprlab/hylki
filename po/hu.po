@@ -200,6 +200,10 @@ msgid "Read an attachment"
 msgstr "{n} melléklet"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} melléklet"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Névjegyek rendezése"
 
@@ -9131,6 +9135,9 @@ msgstr "Ezt az üzenetet még nem ellenőrizték."
 #, fuzzy
 msgid "Read attachments"
 msgstr "Nincsenek mellékletek"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 #, fuzzy
 msgid "Prepare messages"

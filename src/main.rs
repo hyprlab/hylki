@@ -163,6 +163,7 @@ fn main() {
     // directory and left there. Only the primary clears it: a second launch must
     // not pull files from under what the running instance opened.
     ui::attachment_io::purge_attachment_dir();
+    mcp::keep_saved_files_tidy();
 
     // The cache's key comes from the keyring before anything can open the
     // cache: the window, the workers and the assistant server all read it

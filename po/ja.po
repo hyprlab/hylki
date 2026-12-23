@@ -204,6 +204,10 @@ msgstr "添付ファイルの一覧を取得しました"
 msgid "Read an attachment"
 msgstr "添付ファイルを読み取りました"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "添付ファイルを読み取りました"
+
 msgid "Looked up contacts"
 msgstr "連絡先を検索しました"
 
@@ -8378,6 +8382,9 @@ msgstr "まだダウンロードしていないメールも見つけられます
 
 msgid "Read attachments"
 msgstr "添付ファイルの閲覧"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "メッセージの作成"

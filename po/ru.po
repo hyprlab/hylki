@@ -182,6 +182,10 @@ msgstr "Просмотренные вложения"
 msgid "Read an attachment"
 msgstr "Прочитать вложение"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Прочитать вложение"
+
 msgid "Looked up contacts"
 msgstr "Выполнил поиск контактов"
 
@@ -8956,6 +8960,9 @@ msgstr "Находит почту, которая еще не загружена
 
 msgid "Read attachments"
 msgstr "Читать вложения"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Подготовьте сообщения"

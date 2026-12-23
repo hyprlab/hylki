@@ -182,6 +182,10 @@ msgstr "Vermelde bijlagen"
 msgid "Read an attachment"
 msgstr "Lees een bijlage"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Lees een bijlage"
+
 msgid "Looked up contacts"
 msgstr "Contacten opgezocht"
 
@@ -8836,6 +8840,9 @@ msgstr "Vindt e-mail die nog niet is gedownload."
 
 msgid "Read attachments"
 msgstr "Lees bijlagen"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Berichten voorbereiden"

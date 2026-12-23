@@ -197,6 +197,10 @@ msgstr "列出了附件"
 msgid "Read an attachment"
 msgstr "读取了一个附件"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "读取了一个附件"
+
 msgid "Looked up contacts"
 msgstr "查找了联系人"
 
@@ -8130,6 +8134,9 @@ msgstr "查找尚未下载的邮件。"
 
 msgid "Read attachments"
 msgstr "读取附件"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "准备邮件"

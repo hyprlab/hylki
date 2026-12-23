@@ -207,6 +207,10 @@ msgstr "Vypsal přílohy"
 msgid "Read an attachment"
 msgstr "Přečetl přílohu"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Přečetl přílohu"
+
 msgid "Looked up contacts"
 msgstr "Vyhledal kontakty"
 
@@ -8622,6 +8626,9 @@ msgstr "Najde i poštu, která ještě není stažená."
 
 msgid "Read attachments"
 msgstr "Číst přílohy"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Připravovat zprávy"

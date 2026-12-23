@@ -2239,7 +2239,7 @@ on, it has these, each on its own:
 | See message lists | Senders, subjects, dates, previews and folders | On |
 | Read message text | The text of a message, and searching it | On |
 | Search on the mail server | Finds mail not downloaded yet, and needs **Read message text** | On |
-| Read attachments | The files on a message; a PDF as its text, and pages without text as pictures | Off |
+| Read attachments | The files on a message; a PDF as its text, and pages without text as pictures. Also saving copies of them | Off |
 | Prepare messages | New messages, replies and forwards, opened for you to check | On |
 | Mark as read or unread | | Off |
 | Add and remove stars | | Off |
@@ -2257,6 +2257,14 @@ It can still move mail to Trash without seeing into it. It changes neither the
 last three switches in the table, which are about what you are doing right now, nor
 the contacts switches, nor what no setting allows, and your own choices come back
 when you turn it off.
+
+**Saving attachments.** An agent with **Read attachments** can have a file saved
+as it was sent, to file an invoice say. Hylki writes it to a folder of its own,
+`~/.cache/hylki/agent-files` (in the Flatpak,
+`~/.var/app/co.hyprlab.Hylki/cache/hylki/agent-files`), and the agent moves it on
+from there with whatever access to your files it has itself. Hylki never writes
+where an agent says to. Copies left there are deleted a day later, or when Hylki next
+runs.
 
 **Moving to another account.** An agent can move mail from one account to
 another when **Move and archive** is on in both. It works as

@@ -210,6 +210,10 @@ msgstr "Allegati elencati"
 msgid "Read an attachment"
 msgstr "Leggere un allegato"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Leggere un allegato"
+
 msgid "Looked up contacts"
 msgstr "Contatti cercati"
 
@@ -8598,6 +8602,9 @@ msgstr "Trova posta non ancora scaricata."
 
 msgid "Read attachments"
 msgstr "Leggere gli allegati"
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
 
 msgid "Prepare messages"
 msgstr "Preparare i messaggi"
