@@ -12,9 +12,9 @@
 //! prepended, so the ones nearest the top are the last hop's — our provider's.
 //! Providers don't agree on layout: Gmail packs every method into one header,
 //! iCloud emits one per method (`dmarc.icloud.com`, `dkim-verifier.icloud.com`,
-//! …) and leads with BIMI. So [`check_sender`] reads them all in order and keeps
-//! the *first* verdict for each method, which is the provider's; a forged copy
-//! further down loses. Only headers from the topmost one's site are read, so a
+//! …) and leads with BIMI. For each method [`check_sender`] takes the first
+//! header that reports it, including all the DKIM signatures it reports.
+//! Only headers from the topmost one's site are read, so a
 //! forged header in another name cannot fill a method the provider left out.
 //! That leaves a provider that stamps nothing at all, where the topmost header
 //! is the sender's: [`vouch`] keeps a verdict only when its authority is the
@@ -59,10 +59,9 @@ impl AuthResult {
 #[derive(Debug, Default)]
 struct Evidence {
     spf: Option<AuthResult>,
-    dkim: Option<AuthResult>,
+    /// Each result and its own header.d from the first DKIM report.
+    dkim: Vec<(AuthResult, Option<String>)>,
     dmarc: Option<AuthResult>,
-    /// Domain that signed the message (`header.d=`), if DKIM reported one.
-    dkim_domain: Option<String>,
     from_domain: String,
     from_name: String,
     reply_to_domain: Option<String>,
@@ -97,10 +96,24 @@ impl Evidence {
     fn get(&self, which: Method) -> AuthResult {
         let slot = match which {
             Method::Spf => self.spf,
-            Method::Dkim => self.dkim,
+            // A failure counts only when none of the signatures passed.
+            Method::Dkim => self
+                .dkim
+                .iter()
+                .map(|(r, _)| *r)
+                .max_by_key(|r| (*r == AuthResult::Pass, *r == AuthResult::Fail)),
             Method::Dmarc => self.dmarc,
         };
         slot.unwrap_or(AuthResult::Missing)
+    }
+
+    fn passing_signers(&self) -> impl Iterator<Item = &str> {
+        self.dkim
+            .iter()
+            .filter_map(|(result, domain)| match result {
+                AuthResult::Pass => domain.as_deref(),
+                _ => None,
+            })
     }
 }
 
@@ -160,7 +173,7 @@ fn gather(raw: &[u8]) -> Evidence {
     // own authserv-id (`dmarc.icloud.com`, `dkim-verifier.icloud.com`, …) — and
     // puts BIMI first. Reading only the topmost header therefore saw nothing but
     // BIMI and reported every iCloud message as unverified. Scan them all in
-    // order instead, keeping the first verdict found for each method: trace
+    // order instead, keeping the first header to report each method. Trace
     // headers are prepended, so the first is the most recent, and the provider's
     // own verdict still wins over anything the sender shipped further down.
     // A header from another site than the topmost one is not the provider's
@@ -189,14 +202,18 @@ fn gather(raw: &[u8]) -> Evidence {
             ev.checked = true;
         }
     }
-    ev.unsubscribe_signed = ev.dkim == Some(AuthResult::Pass)
-        && ev.dkim_domain.as_deref().is_some_and(|d| {
-            let mut needed = vec!["list-unsubscribe"];
-            if parsed.header("List-Unsubscribe-Post").is_some() {
-                needed.push("list-unsubscribe-post");
-            }
-            dkim_covers(&raw_dkim_signatures(&parsed), d, &needed)
-        });
+    if ev
+        .unsubscribe
+        .as_ref()
+        .is_some_and(|u| u.one_click.is_some())
+    {
+        let signatures = raw_dkim_signatures(&parsed);
+        let needed = ["list-unsubscribe", "list-unsubscribe-post"];
+        let covered = ev
+            .passing_signers()
+            .any(|d| dkim_covers(&signatures, d, &needed));
+        ev.unsubscribe_signed = covered;
+    }
     ev
 }
 
@@ -253,49 +270,87 @@ fn header_text(value: &mail_parser::HeaderValue) -> Option<String> {
     }
 }
 
-/// Read `spf=`, `dkim=` and `dmarc=` (plus DKIM's `header.d=`) out of one
-/// `Authentication-Results` header.
+/// Tokenize the small part of RFC 8601 we read. Whitespace and comments
+/// may surround an equals sign. A quoted reason is a single token even
+/// when it contains spaces or semicolons.
+fn auth_tokens(mut text: &str) -> Vec<&str> {
+    let mut tokens = Vec::new();
+    loop {
+        text = text.trim_start();
+        let Some(first) = text.chars().next() else {
+            break;
+        };
+        let len = match first {
+            ';' | '=' => 1,
+            '(' | '"' => {
+                let mut chars = text[1..].chars();
+                let mut depth = 1;
+                while let Some(c) = chars.next() {
+                    match c {
+                        '\\' => {
+                            chars.next();
+                        }
+                        '(' if first == '(' => depth += 1,
+                        ')' if first == '(' => depth -= 1,
+                        '"' if first == '"' => depth = 0,
+                        _ => {}
+                    }
+                    if depth == 0 {
+                        break;
+                    }
+                }
+                text.len() - chars.as_str().len()
+            }
+            _ => text
+                .find(|c: char| c.is_whitespace() || matches!(c, ';' | '=' | '(' | '"'))
+                .unwrap_or(text.len()),
+        };
+        let (token, rest) = text.split_at(len);
+        if first != '(' {
+            tokens.push(token);
+        }
+        text = rest;
+    }
+    tokens
+}
+
+/// Only the first header reporting each method counts. Within that
+/// header, each DKIM result has its own signing domain.
 fn parse_auth_results(line: &str, ev: &mut Evidence) {
     let lower = line.to_ascii_lowercase();
+    let tokens = auth_tokens(&lower);
     let authority = authserv_id(line);
 
     let mut this_spf = None;
-    let mut this_dkim = None;
+    let mut this_dkim = Vec::new();
     let mut this_dmarc = None;
-    let mut this_domain = None;
-    // Tokens are separated by `;` and whitespace; values may trail a comment,
-    // e.g. `dmarc=pass (policy=none)`.
-    for token in lower.split([';', ' ', '\t', '\r', '\n']) {
-        let Some((key, value)) = token.split_once('=') else {
+    for clause in tokens.split(|token| *token == ";") {
+        let &[key, "=", value, ref properties @ ..] = clause else {
             continue;
         };
-        let value =
-            value.trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '.' && c != '-');
         match key {
             "spf" => this_spf = Some(AuthResult::parse(value)),
-            "dkim" => this_dkim = Some(AuthResult::parse(value)),
+            "dkim" => {
+                let domain = properties.windows(3).find_map(|field| match field {
+                    ["header.d", "=", d] => Some(d.trim_matches('"').to_owned()),
+                    _ => None,
+                });
+                this_dkim.push((AuthResult::parse(value), domain));
+            }
             "dmarc" => this_dmarc = Some(AuthResult::parse(value)),
-            "header.d" if !value.is_empty() => this_domain = Some(value.to_string()),
             _ => {}
         }
     }
 
-    // First header to report a method wins it. `header.d` counts only when this
-    // same header reported DKIM — iCloud's BIMI header carries a `header.d` too,
-    // and crediting it as the signing domain would invent a signature that was
-    // never checked.
     if ev.spf.is_none() {
         if let Some(r) = this_spf {
             ev.spf = Some(r);
             ev.authorities.push(("SPF", authority.clone()));
         }
     }
-    if ev.dkim.is_none() {
-        if let Some(r) = this_dkim {
-            ev.dkim = Some(r);
-            ev.dkim_domain = this_domain;
-            ev.authorities.push(("DKIM", authority.clone()));
-        }
+    if ev.dkim.is_empty() && !this_dkim.is_empty() {
+        ev.dkim = this_dkim;
+        ev.authorities.push(("DKIM", authority.clone()));
     }
     if ev.dmarc.is_none() {
         if let Some(r) = this_dmarc {
@@ -380,11 +435,7 @@ fn authentication_verdict(ev: &Evidence, from: &str) -> (SenderTrust, String) {
     // DKIM only vouches for the From: domain when the signing domain lines up
     // with it — that alignment is exactly what DMARC checks, so we only fall
     // back to it when DMARC wasn't reported.
-    let dkim_aligned = dkim == AuthResult::Pass
-        && ev
-            .dkim_domain
-            .as_deref()
-            .is_some_and(|d| same_site(d, &ev.from_domain));
+    let dkim_aligned = ev.passing_signers().any(|d| same_site(d, &ev.from_domain));
 
     match (dmarc, dkim, spf) {
         (AuthResult::Pass, _, _) => (
@@ -421,8 +472,7 @@ fn authentication_verdict(ev: &Evidence, from: &str) -> (SenderTrust, String) {
     }
 }
 
-/// One line per authentication method reported, then who signed and who
-/// checked.
+/// Keep each signature's result next to its signing domain.
 fn authentication_findings(ev: &Evidence, from: &str) -> Vec<String> {
     let mut findings = Vec::new();
     let describe = |name: &str, r: AuthResult| match r {
@@ -435,11 +485,13 @@ fn authentication_findings(ev: &Evidence, from: &str) -> Vec<String> {
         &i18n("DMARC (is the From: address genuine)"),
         ev.get(Method::Dmarc),
     ));
-    findings.extend(describe(&i18n("DKIM (signature)"), ev.get(Method::Dkim)));
-    findings.extend(describe(&i18n("SPF (sending server)"), ev.get(Method::Spf)));
-    if let Some(d) = &ev.dkim_domain {
-        findings.push(i18n_f("Signed by: {d}", &[("d", d)]));
+    for (result, domain) in &ev.dkim {
+        findings.extend(describe(&i18n("DKIM (signature)"), *result));
+        if let Some(d) = domain {
+            findings.push(i18n_f("Signed by: {d}", &[("d", d)]));
+        }
     }
+    findings.extend(describe(&i18n("SPF (sending server)"), ev.get(Method::Spf)));
     if let Some((_, who)) = ev.authorities.first().filter(|(_, who)| !who.is_empty()) {
         findings.push(i18n_f("Checked by: {who}", &[("who", who)]));
     }
@@ -761,6 +813,84 @@ mod tests {
         assert_eq!(check.trust, SenderTrust::Unverified);
     }
 
+    fn sender_with_results(results: &str) -> SenderCheck {
+        check_sender(&msg(&format!(
+            "Authentication-Results: mx.example.net; {results}\r\n\
+             From: News <news@example.org>\r\n"
+        )))
+    }
+
+    #[test]
+    fn an_aligned_dkim_pass_counts_in_either_order() {
+        let aligned = "dkim=pass header.d=mail.example.org";
+        for other in [
+            "dkim=pass header.d=mailer.net",
+            "dkim=fail header.d=mailer.net",
+        ] {
+            for pair in [format!("{aligned}; {other}"), format!("{other}; {aligned}")] {
+                let check = sender_with_results(&pair);
+                assert_eq!(check.trust, SenderTrust::Pass, "{pair}");
+                assert!(check
+                    .findings
+                    .iter()
+                    .any(|s| s == "Signed by: mail.example.org"));
+            }
+        }
+    }
+
+    #[test]
+    fn a_signing_domain_belongs_only_to_its_own_result() {
+        for results in [
+            "dkim=pass header.d=mailer.net; dkim=fail header.d=example.org",
+            "dkim=fail header.d=example.org; dkim=pass header.d=mailer.net",
+            "dkim=pass header.d=mailer.net; bimi=pass header.d=example.org",
+            "dkim=fail header.d=example.org; dkim=pass",
+        ] {
+            let check = sender_with_results(results);
+            assert_eq!(check.trust, SenderTrust::Unverified, "{results}");
+        }
+    }
+
+    #[test]
+    fn method_and_property_assignments_allow_folding_and_comments() {
+        for result in [
+            "dmarc = pass",
+            "dmarc= \r\n\tpass",
+            "DKIM (signature) = pass header.d = example.org",
+            "dkim = pass (verified) header.d=\r\n example.org",
+            "dkim = pass (via relay; sender) header.d = \"example.org\"",
+        ] {
+            assert_eq!(
+                sender_with_results(result).trust,
+                SenderTrust::Pass,
+                "{result}"
+            );
+        }
+        assert_eq!(
+            sender_with_results("spf = fail").trust,
+            SenderTrust::Suspicious
+        );
+    }
+
+    #[test]
+    fn quoted_reasons_and_comments_do_not_supply_results() {
+        for results in [
+            "spf=pass (details (see note); dmarc=pass here)",
+            "dkim=none reason=\"no signature; dmarc=pass here\"",
+        ] {
+            assert_eq!(sender_with_results(results).trust, SenderTrust::Unverified);
+        }
+    }
+
+    #[test]
+    fn a_later_header_cannot_add_an_aligned_signature() {
+        let check = sender_with_results(
+            "dkim=pass header.d=mailer.net\r\n\
+             Authentication-Results: mx.example.net; dkim=pass header.d=example.org",
+        );
+        assert_eq!(check.trust, SenderTrust::Unverified);
+    }
+
     #[test]
     fn aligned_dkim_alone_verifies_when_dmarc_is_silent() {
         let check = check_sender(&msg(concat!(
@@ -885,8 +1015,22 @@ mod tests {
             ("", "", SenderTrust::Unverified, true),
             // Something off, but DKIM vouches for the header itself.
             (pass, signed_rogue.as_str(), SenderTrust::Suspicious, true),
+            (
+                "Authentication-Results: mx.example; dkim=pass header.d=list.example; \
+                 dkim=pass header.d=mailer.net; dmarc=pass\r\n",
+                signed_rogue.as_str(),
+                SenderTrust::Suspicious,
+                true,
+            ),
             // Something off, and nothing vouches for the header.
             (pass, unsigned_rogue.as_str(), SenderTrust::Suspicious, false),
+            (
+                "Authentication-Results: mx.example; dkim=pass header.d=mailer.net; \
+                 dkim=fail header.d=list.example; dmarc=pass\r\n",
+                signed_rogue.as_str(),
+                SenderTrust::Suspicious,
+                false,
+            ),
             (
                 "Authentication-Results: mx.example; dkim=fail header.d=list.example; dmarc=fail\r\n",
                 signed,
