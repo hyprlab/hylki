@@ -83,6 +83,52 @@ pub(super) fn hold_top(adj: &gtk::Adjustment, shared: &Rc<RowShared>) {
     });
 }
 
+pub(super) const BUFFER_ROWS: usize = 2;
+
+pub(crate) fn ensure_buffer_visible(
+    scroller: gtk::ScrolledWindow,
+    shared: Rc<RowShared>,
+    clock: gtk::gdk::FrameClock,
+    idx: usize,
+    direction: i32,
+) {
+    after_next_paint(&clock, move || {
+        let adj = scroller.vadjustment();
+        let page = adj.page_size();
+        if page <= 0.0 {
+            return;
+        }
+        let Some(sel) = shared.row_at(idx) else {
+            return;
+        };
+        let Some(widget) = sel.widget() else {
+            return;
+        };
+        let Some(bounds) = widget.compute_bounds(&scroller) else {
+            return;
+        };
+        let sel_top = f64::from(bounds.y());
+        let sel_bottom = sel_top + f64::from(bounds.height());
+        let row_h = f64::from(bounds.height()).max(1.0);
+        let buffer_px = row_h * BUFFER_ROWS as f64;
+
+        let mut delta = 0.0;
+        if direction < 0 {
+            if sel_top < buffer_px {
+                delta = sel_top - buffer_px;
+            }
+        } else if sel_bottom + buffer_px > page {
+            delta = sel_bottom + buffer_px - page;
+        }
+        if delta.abs() < 0.5 {
+            return;
+        }
+        let new_val =
+            (adj.value() + delta).clamp(adj.lower(), (adj.upper() - page).max(adj.lower()));
+        adj.set_value(new_val);
+    });
+}
+
 /// The search field's and the bulk bar's revealers, and the boxes above
 /// and below the rows that hold them (#496).
 pub(super) struct BarSlots {

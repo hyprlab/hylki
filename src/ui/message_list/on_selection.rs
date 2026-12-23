@@ -2,6 +2,7 @@
 //! reader.
 
 use super::filters::CheckFilter;
+use super::layout::ensure_buffer_visible;
 use super::threading::{reader_conversation, row_for_reader_key};
 use super::types::{MessageListInput, MessageListOutput};
 use super::MessageList;
@@ -105,6 +106,7 @@ impl MessageList {
             // Checked rows are not opened, one or many (#392).
             self.selected_id = None;
             let _ = sender.output(MessageListOutput::Checked(Some(keys.len())));
+            self.buffer_for_selection(&positions);
             self.selected_ids = keys;
             return;
         }
@@ -148,6 +150,7 @@ impl MessageList {
             // the one row already shown stays as it is.
             _ => {}
         }
+        self.buffer_for_selection(&positions);
         self.selected_ids = keys;
     }
 
@@ -201,6 +204,7 @@ impl MessageList {
             .or_else(|| self.selected_positions().first().copied());
         let next = self.conversation_step(from, delta);
         self.focus_row(next);
+        self.apply_buffer(next);
         // Drawn by the row itself: the list's focus ring is off, and
         // the window's focus-visible flag is not reliably set by a key
         // a shortcut handler consumed.
@@ -275,9 +279,7 @@ impl MessageList {
         // Selecting opens it; the keyboard stays where it is, in the
         // reader, so the next j or k goes on from there.
         self.shared.selection.select_item(next as u32, true);
-        self.list_view
-            .scroll_to(next as u32, gtk::ListScrollFlags::NONE, None);
-        self.reveal_first_heading(next);
+        self.scroll_to_buffered(next, gtk::ListScrollFlags::NONE);
     }
 
     pub(super) fn on_select_all_shown(&mut self, sender: &ComponentSender<Self>) {
@@ -494,10 +496,18 @@ impl MessageList {
             // queued just before this has run first.
             if let Some(idx) = self.shown.iter().position(|m| (m.account_id, m.id) == key) {
                 let list = self.list_view.clone();
+                let scroller = self.scroller.clone();
+                let shared = self.shared.clone();
+                let direction = self.nav_direction;
                 gtk::glib::idle_add_local_once(move || {
                     if idx < list.model().map_or(0, |m| m.n_items() as usize) {
                         list.scroll_to(idx as u32, gtk::ListScrollFlags::FOCUS, None);
                         list.grab_focus();
+                        if let (Some(scroller), Some(clock)) =
+                            (scroller, list.frame_clock())
+                        {
+                            ensure_buffer_visible(scroller, shared, clock, idx, direction);
+                        }
                     }
                     if let Some(win) = list.root().and_then(|r| r.downcast::<gtk::Window>().ok()) {
                         win.set_focus_visible(false);
