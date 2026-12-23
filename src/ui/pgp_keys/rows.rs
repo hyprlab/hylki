@@ -138,6 +138,9 @@ pub(super) fn key_row(
     };
     let fpr = key.fingerprint.clone();
     if own {
+        if crate::config::keeps_passphrase(&fpr) {
+            row.add_suffix(&super::encryption::forget_button(&fpr, sender));
+        }
         let export = action("document-save-symbolic", &i18n("Export public key…"));
         let s = sender.clone();
         let f = fpr.clone();

@@ -53,12 +53,16 @@ pub(super) async fn flag_deleted_and_expunge(
 }
 
 /// The IMAP flags a message moved in from another account (#265) keeps.
-pub(super) fn import_flags(seen: bool, flagged: bool) -> Option<String> {
-    let flags: Vec<&str> = [(seen, "\\Seen"), (flagged, "\\Flagged")]
-        .into_iter()
-        .filter(|(on, _)| *on)
-        .map(|(_, f)| f)
-        .collect();
+pub(super) fn import_flags(seen: bool, flagged: bool, answered: bool) -> Option<String> {
+    let flags: Vec<&str> = [
+        (seen, "\\Seen"),
+        (flagged, "\\Flagged"),
+        (answered, "\\Answered"),
+    ]
+    .into_iter()
+    .filter(|(on, _)| *on)
+    .map(|(_, f)| f)
+    .collect();
     (!flags.is_empty()).then(|| format!("({})", flags.join(" ")))
 }
 
@@ -432,12 +436,18 @@ mod tests {
     #[test]
     fn imported_mail_keeps_its_flags() {
         assert_eq!(
-            import_flags(true, true).as_deref(),
+            import_flags(true, true, false).as_deref(),
             Some("(\\Seen \\Flagged)")
         );
-        assert_eq!(import_flags(true, false).as_deref(), Some("(\\Seen)"));
-        assert_eq!(import_flags(false, true).as_deref(), Some("(\\Flagged)"));
-        assert_eq!(import_flags(false, false), None);
+        assert_eq!(
+            import_flags(true, false, false).as_deref(),
+            Some("(\\Seen)")
+        );
+        assert_eq!(
+            import_flags(false, true, true).as_deref(),
+            Some("(\\Flagged \\Answered)")
+        );
+        assert_eq!(import_flags(false, false, false), None);
     }
 
     /// Only a refusal that could be about a missing folder is worth a

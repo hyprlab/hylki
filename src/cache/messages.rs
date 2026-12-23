@@ -438,9 +438,7 @@ impl Cache {
                 "DELETE FROM messages WHERE account_id = ?1 AND folder_path = ?2",
                 params![account_id, folder_path],
             )?;
-            for m in messages {
-                insert_message(&tx, INSERT_MESSAGE, account_id, folder_path, m)?;
-            }
+            insert_messages(&tx, INSERT_MESSAGE, account_id, folder_path, messages)?;
             tx.commit()
         };
         if let Err(e) = run() {
@@ -462,11 +460,12 @@ impl Cache {
                     .unwrap_or_else(|p| p.into_inner());
                 pending.drain().collect()
             };
-            for (lower, exact) in &noted {
-                tx.execute(
-                    "INSERT OR REPLACE INTO msgid_case (lower, exact) VALUES (?1, ?2)",
-                    params![lower, exact],
-                )?;
+            if !noted.is_empty() {
+                let mut stmt =
+                    tx.prepare("INSERT OR REPLACE INTO msgid_case (lower, exact) VALUES (?1, ?2)")?;
+                for (lower, exact) in noted {
+                    stmt.execute(params![lower, exact])?;
+                }
             }
             let list = |each: fn(&str) -> String| REFRESHED.map(each).join(", ");
             // A row that has not changed is left alone: rewriting it still
@@ -480,13 +479,9 @@ impl Cache {
                 list(|c| format!("messages.{c}")),
                 list(|c| format!("excluded.{c}")),
             );
-            for m in messages {
-                // Upsert rather than REPLACE so an empty preview cannot erase one
-                // already stored: the background backfill re-fetches summaries
-                // without asking for a body slice, and every message it touched
-                // lost its preview.
-                insert_message(&tx, &upsert, account_id, folder_path, m)?;
-            }
+            // Backfill fetches summaries without a body slice. An empty preview
+            // must keep the one already stored.
+            insert_messages(&tx, &upsert, account_id, folder_path, messages)?;
             tx.commit()
         };
         if let Err(e) = run() {
@@ -716,6 +711,11 @@ impl Cache {
                 params![account_id, folder_path, uid, dest, new_uid],
             );
         }
+        // Filed here again later, it counts from then.
+        let _ = self.conn.execute(
+            "DELETE FROM filed_mail WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
+            params![account_id, folder_path, uid],
+        );
     }
 
     /// Move the rows of folder `old` and of the folders below it to `new`,
@@ -783,7 +783,7 @@ impl Cache {
 }
 
 /// Writes every summary column of a message, `?1` to `?25` in the order
-/// [`insert_message`] binds them.
+/// [`insert_messages`] binds them.
 const INSERT_MESSAGE: &str = "INSERT INTO messages \
      (account_id, folder_path, uid, from_name, from_addr, subject, date, ts, unread, starred, \
      has_attachment, recipients, cc, message_id, references_, preview, reply_to, keywords, \
@@ -821,18 +821,18 @@ const REFRESHED: [&str; 21] = [
 const KEPT_PREVIEW: &str =
     "CASE WHEN excluded.preview = '' THEN messages.preview ELSE excluded.preview END";
 
-/// Runs `sql`, an [`INSERT_MESSAGE`] (with or without a conflict clause),
-/// for one message.
-fn insert_message(
+/// Prepare the insert or upsert once per batch. Preparing it for every
+/// header can hold the writer lock past another account's busy timeout.
+fn insert_messages(
     conn: &Connection,
     sql: &str,
     account_id: u32,
     folder_path: &str,
-    m: &Message,
-) -> rusqlite::Result<usize> {
-    conn.execute(
-        sql,
-        params![
+    messages: &[Message],
+) -> rusqlite::Result<()> {
+    let mut stmt = conn.prepare(sql)?;
+    for m in messages {
+        stmt.execute(params![
             account_id,
             folder_path,
             m.uid,
@@ -858,6 +858,7 @@ fn insert_message(
             m.forwarded,
             m.bcc,
             m.reply_to_name
-        ],
-    )
+        ])?;
+    }
+    Ok(())
 }

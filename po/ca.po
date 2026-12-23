@@ -198,6 +198,10 @@ msgid "Read an attachment"
 msgstr "{n} adjunt"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} adjunt"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Afegit a contactes"
 
@@ -278,6 +282,10 @@ msgstr "Disposició"
 
 msgid "Open Message File…"
 msgstr "Obre un fitxer de missatge…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importa un fitxer…"
 
 msgid "Print Preview…"
 msgstr "Previsualització d'impressió…"
@@ -409,6 +417,9 @@ msgstr "Desa com a fitxer…"
 
 msgid "More"
 msgstr "Més"
+
+msgid "Import…"
+msgstr "Importa…"
 
 #, fuzzy
 msgid "Copy To…"
@@ -1263,6 +1274,63 @@ msgstr "Ordena"
 msgid "New Message from Template…"
 msgstr "Missatge nou a partir d'una plantilla…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Reenvia aquest missatge"
+msgstr[1] "Reenvia aquest missatge"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Bústia d'entrada"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Paràmetres importats"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Continua editant"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importa…"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "S'està movent un missatge a {account}…"
+
+#, fuzzy
+msgid "Importing {done} of {total} messages…"
+msgstr "Carpeta {done} de {total}"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
+msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "No s'ha pogut connectar al servidor."
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1329,6 +1397,79 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "S'està movent un missatge a {account}…"
 msgstr[1] "S'estan movent {n} missatges a {account}…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Desa"
+
+#, fuzzy
+msgid "Move to Trash"
+msgstr "Mou el correu de llistes a la paperera"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Any"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "S'està enviant el missatge…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Encara no hi ha missatges per respondre."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} missatge"
+msgstr[1] "{n} missatges"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "No s'ha pogut obrir el fitxer"
+
+msgid "No {v1} folder available"
+msgstr "No hi ha cap carpeta {v1} disponible"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Suprimeix {n} missatges"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Buida la brossa automàticament"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "No s'ha pogut moure un missatge a {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "No s'ha pogut obrir el fitxer"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1851,9 +1992,6 @@ msgstr ""
 "S'esborraran del servidor en lloc d'anar a la paperera. Això no es pot "
 "desfer."
 
-msgid "No {v1} folder available"
-msgstr "No hi ha cap carpeta {v1} disponible"
-
 msgid "No Junk folder available for this account"
 msgstr "No hi ha cap carpeta de brossa disponible per a aquest compte"
 
@@ -1995,10 +2133,6 @@ msgstr "No s'ha pogut desar el missatge: {e}"
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "No s'ha pogut canviar la destacat: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "No s'ha pogut connectar al servidor."
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2470,6 +2604,15 @@ msgid "The file has no rows below its first."
 msgstr "El fitxer no és un fitxer de text"
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Cerca icones d'empreses per a la llista de missatges"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2524,6 +2667,12 @@ msgstr "Desxifrat amb la teva clau."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Xifrat per a la clau {id}, que no és al teu anell de claus."
@@ -2712,17 +2861,26 @@ msgstr ""
 "El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "No s'ha pogut verificar el certificat del servidor: {error}"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Xifrat; signat amb una clau que no tens ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Missatge xifrat"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"El GnuPG (gpg) no està instal·lat, així que aquest missatge no es pot llegir."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3393,9 +3551,6 @@ msgstr "Edita l'àlies"
 msgid "Add Alias"
 msgstr "Afegeix un àlies"
 
-msgid "Save"
-msgstr "Desa"
-
 msgid "Display name (optional)"
 msgstr "Nom visible (opcional)"
 
@@ -3953,9 +4108,6 @@ msgstr "Totes menys la paperera i la brossa"
 
 msgid "Remove smart folder"
 msgstr "Elimina la carpeta intel·ligent"
-
-msgid "Inbox"
-msgstr "Bústia d'entrada"
 
 msgid "Sent"
 msgstr "Enviats"
@@ -4731,19 +4883,6 @@ msgstr "A tot arreu"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Any"
 
 msgid "Day {n}"
 msgstr ""
@@ -6983,8 +7122,8 @@ msgstr[0] "Un missatge nou"
 msgstr[1] "Un missatge nou"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Mou a…"
+msgid "Import All…"
+msgstr "Importa-ho tot"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7217,6 +7356,59 @@ msgstr ""
 "• Fes clic dret a l'enllaç, copia'l i obre'l al navegador\n"
 "• Actualitzar «xdg-desktop-portal» i tornar a iniciar sessió pot arreglar "
 "l'obertura directa d'enllaços"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Carpetes"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Ofereix aquest compte al redactor"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Afegeix un filtre"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Afegeix una carpeta"
+
+#, fuzzy
+msgid "No messages"
+msgstr "No hi ha missatges"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "A {folder}"
+msgstr[1] "A {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importa un fitxer…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Afegeix un filtre…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Obre un fitxer de missatge"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Afegeix una carpeta"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Els comptes de Microsoft 365 comproven a l'interval de dalt."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7909,6 +8101,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barra d'estat ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Introdueix la contrasenya per iniciar sessió."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Contrasenya"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Rellotge"
+
+msgid "Passphrase"
+msgstr "Contrasenya"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Confirma la contrasenya"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Signat per {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7975,8 +8199,8 @@ msgid "Key Details"
 msgstr "Detalls"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Signat per {signer}"
+msgid "Forget Passphrase"
+msgstr "Contrasenya"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -8028,9 +8252,6 @@ msgstr "Genera"
 
 msgid "Expires"
 msgstr "Caduca"
-
-msgid "Passphrase"
-msgstr "Contrasenya"
 
 msgid "Confirm passphrase"
 msgstr "Confirma la contrasenya"
@@ -8112,9 +8333,6 @@ msgstr ""
 
 msgid "Your keys"
 msgstr "Les teves claus"
-
-msgid "Import…"
-msgstr "Importa…"
 
 msgid "Generate…"
 msgstr "Genera…"
@@ -8757,6 +8975,9 @@ msgstr "El missatge encara no s'ha carregat."
 msgid "Read attachments"
 msgstr "Té adjunts"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 #, fuzzy
 msgid "Prepare messages"
 msgstr "Reenvia aquest missatge"
@@ -8775,10 +8996,6 @@ msgstr "Treu l'etiqueta"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Ves a l'arxiu"
-
-#, fuzzy
-msgid "Move to Trash"
-msgstr "Mou el correu de llistes a la paperera"
 
 #, fuzzy
 msgid "See open conversation"
@@ -9433,15 +9650,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "No s'ha pogut instal·lar l'extensió"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Vols eliminar el correu baixat?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "El correu i els adjunts d'aquest ordinador s'eliminen i es tornen a obtenir "
 "quan s'obren. Res canvia al servidor."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Vols eliminar el correu baixat?"
 
 msgid "Could Not Remove the Extension"
 msgstr "No s'ha pogut eliminar l'extensió"
@@ -9760,6 +9982,10 @@ msgstr "Aplica els filtres"
 
 msgid "Edit Filter…"
 msgstr "Edita el filtre…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Suprimeix {n} missatges"
 
 msgid "Rename Folder…"
 msgstr "Canvia el nom de la carpeta…"
@@ -10514,10 +10740,6 @@ msgstr ""
 #, fuzzy
 msgid "Could not import {path}: {e}"
 msgstr "No s'ha pogut importar: {e}"
-
-#, fuzzy
-msgid "Importing {done} of {total} messages…"
-msgstr "Carpeta {done} de {total}"
 
 #, fuzzy
 msgid "A folder by that name already exists"
@@ -11878,6 +12100,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Mou a…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

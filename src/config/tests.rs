@@ -62,6 +62,19 @@ fn a_section_placed_off_becomes_its_switch() {
     assert!(file.favorites_enabled && file.filters_enabled);
 }
 
+/// Messages open in one window for everyone once, a beta that saved the old
+/// default included; switched off after that, it stays off.
+#[test]
+fn messages_share_one_window_once() {
+    let mut old: PrivacyFile = toml::from_str("message_tabs = false\n").unwrap();
+    assert!(super::apply_new_defaults(&mut old));
+    assert!(old.message_tabs);
+    old.message_tabs = false;
+    assert!(!super::apply_new_defaults(&mut old));
+    assert!(!old.message_tabs);
+    assert!(PrivacyFile::default().message_tabs);
+}
+
 /// The account rail comes on once for a file from before it; afterwards
 /// it stays as it is set, and a new install starts with it.
 #[test]
@@ -555,6 +568,22 @@ fn a_view_keeps_its_sort_through_the_file() {
     let old: super::PrivacyFile = toml::from_str("list_sort = \"unread\"").unwrap();
     assert!(old.list_sorts.is_empty());
     assert_eq!(old.list_sort, "unread");
+}
+
+/// #842: a folder's age comes back from the file, and a file from a version
+/// that knows other units still loads, with an age that reaches no mail.
+#[test]
+fn a_folder_keeps_its_mail_age_through_the_file() {
+    let mut file = super::PrivacyFile::default();
+    let age = super::MailAge::new(3, super::AgeUnit::Months);
+    file.mail_ages.insert("a@x\tLists/GTK".to_string(), age);
+    let text = toml::to_string_pretty(&file).unwrap();
+    let back: super::PrivacyFile = toml::from_str(&text).unwrap();
+    assert_eq!(back.mail_ages, file.mail_ages);
+    let later: super::PrivacyFile =
+        toml::from_str("[mail_ages.\"a@x\\tLists\"]\ncount = 2\nunit = \"decades\"").unwrap();
+    let age = &later.mail_ages["a@x\tLists"];
+    assert_eq!(age.cutoff(chrono::Utc::now()), None);
 }
 
 /// An exported log or settings bundle replaces whatever file the user picked,

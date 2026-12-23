@@ -43,7 +43,8 @@ reader_default = "remember"
 reader_zoom = 100
 card_attachments = true
 attached_messages = true
-message_tabs = false
+message_tabs = true
+message_tabs_default_applied = true
 attachment_drawer = true
 previewer_pictures = false
 confirm_thread_delete = true
@@ -211,6 +212,8 @@ tags = true
 [privacy.list_recipients]
 
 [privacy.list_folded_days]
+
+[privacy.mail_ages]
 
 [privacy.list_column_widths]
 

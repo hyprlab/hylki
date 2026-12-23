@@ -42,7 +42,7 @@ const POP3_LIMIT: usize = 200;
 
 /// The inbox's path: the one folder POP3 itself has. Everything else a POP3
 /// account shows is kept on this computer (see [`folders`]).
-const INBOX: &str = "INBOX";
+pub(crate) const INBOX: &str = "INBOX";
 
 /// The inbox's folder id. Numbering puts the inbox first (its kind leads the
 /// order), so it is always 1.
@@ -71,6 +71,7 @@ pub(super) async fn run_pop3(
         emit,
         offline: Offline::default(),
         folders,
+        last_auto_empty: None,
     };
     // The account's folders on screen before the keyring, which may not answer
     // (#573).
@@ -109,6 +110,8 @@ struct Pop3Worker<E> {
     /// The folders as last published: the inbox, the standard local ones and
     /// any the user made, with their counts.
     folders: Vec<Folder>,
+    /// When Junk and Trash were last looked at for mail past its age (#140).
+    last_auto_empty: Option<std::time::Instant>,
 }
 
 impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
@@ -163,6 +166,13 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                     .as_ref()
                     .map(|c| c.count_messages(account_id, &path) as u32);
                 emit(WorkerEvent::FolderCounted { path, count });
+            }
+            // The folders and the stars are this computer's (#842).
+            MailRequest::FindOld { path, before, gen } => {
+                let uids = cache
+                    .as_ref()
+                    .and_then(|c| c.older_than(account_id, &path, before));
+                emit(WorkerEvent::OldFound { gen, uids });
             }
             MailRequest::RefreshKeywords { .. } => {
                 emit(WorkerEvent::KeywordsSynced { paths: Vec::new() })
@@ -397,8 +407,12 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
 
             MailRequest::FlushOutbox { id } => self.on_flush_outbox(id).await,
 
-            // Recompute every folder's chip from the cache.
-            MailRequest::RefreshUnread => self.publish_folders(),
+            // Recompute every folder's chip from the cache, once Junk and
+            // Trash are rid of what is past its age.
+            MailRequest::RefreshUnread => {
+                self.auto_empty().await;
+                self.publish_folders();
+            }
 
             MailRequest::Reconnect => self.publish_folders(),
 

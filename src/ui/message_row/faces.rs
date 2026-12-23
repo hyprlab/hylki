@@ -72,28 +72,21 @@ async fn find_logo(email: String) -> FaceCmd {
 }
 
 /// Display names from a raw To header: "Ann <a@x>, b@y" -> "Ann, b@y".
-/// A saved contact goes by its saved name when Settings asks (#541).
 pub(crate) fn recipient_names(to: &str) -> String {
-    let mut names: Vec<String> = Vec::new();
-    for part in to.split(',') {
-        let part = part.trim();
-        if part.is_empty() {
-            continue;
-        }
-        let addr = match part.split_once('<') {
-            Some((_, rest)) => rest.trim_end_matches('>').trim(),
-            None => part,
-        };
-        let name = match part.split_once('<') {
-            Some((n, _)) if !n.trim().trim_matches('"').is_empty() => n.trim().trim_matches('"'),
-            _ => addr,
-        };
-        let name = crate::contacts::shown_name(name, addr);
-        if !name.is_empty() {
-            names.push(name.into_owned());
-        }
-    }
-    names.join(", ")
+    names_of(to).join(", ")
+}
+
+/// Each recipient's name in a To header, or its address when it has none.
+/// A saved contact goes by its saved name when Settings asks (#541).
+fn names_of(to: &str) -> Vec<String> {
+    crate::worker::parse_recipients(to)
+        .iter()
+        .map(|(name, addr)| {
+            let name = if name.is_empty() { addr } else { name };
+            crate::contacts::shown_name(name, addr).into_owned()
+        })
+        .filter(|name| !name.is_empty())
+        .collect()
 }
 
 /// Most names a conversation's line holds whole; past that the middle
@@ -145,11 +138,10 @@ pub(crate) fn writers_tip(writers: &[Writer]) -> String {
 
 /// The first recipient's bare address from a raw To header, if any.
 pub(super) fn first_recipient_addr(to: &str) -> Option<String> {
-    let first = to.split(',').map(str::trim).find(|p| !p.is_empty())?;
-    let addr = match first.split_once('<') {
-        Some((_, rest)) => rest.trim_end_matches('>').trim(),
-        None => first,
-    };
+    let first = crate::worker::split_recipient_list(to)
+        .into_iter()
+        .find(|p| !p.trim().is_empty())?;
+    let addr = crate::worker::bare_recipient(first);
     (!addr.is_empty()).then(|| addr.to_string())
 }
 
@@ -176,11 +168,8 @@ impl Row {
     /// recipient in a Sent folder, the sender everywhere else.
     pub(super) fn face_name(&self, data: &RowData, look: &RowLook) -> String {
         if look.show_recipient {
-            let names = recipient_names(&data.msg.to);
-            if let Some(first) = names.split(',').next().map(str::trim) {
-                if !first.is_empty() {
-                    return first.to_string();
-                }
+            if let Some(first) = names_of(&data.msg.to).into_iter().next() {
+                return first;
             }
         }
         if let Some((name, addr)) = &data.meta.from {

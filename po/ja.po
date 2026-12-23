@@ -204,6 +204,10 @@ msgstr "添付ファイルの一覧を取得しました"
 msgid "Read an attachment"
 msgstr "添付ファイルを読み取りました"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "添付ファイルを読み取りました"
+
 msgid "Looked up contacts"
 msgstr "連絡先を検索しました"
 
@@ -273,6 +277,10 @@ msgstr "レイアウト"
 
 msgid "Open Message File…"
 msgstr "メッセージファイルを開く…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "ファイルをインポート…"
 
 msgid "Print Preview…"
 msgstr "印刷プレビュー…"
@@ -393,6 +401,9 @@ msgstr "ファイルに保存…"
 
 msgid "More"
 msgstr "その他"
+
+msgid "Import…"
+msgstr "インポート…"
 
 msgid "Copy To…"
 msgstr "コピー先…"
@@ -1173,6 +1184,58 @@ msgstr "並べ替え"
 msgid "New Message from Template…"
 msgstr "テンプレートから新規メッセージを作成…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "メッセージを作成しました"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+
+msgid "Inbox"
+msgstr "受信トレイ"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "設定をインポートしました"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "編集を続ける"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "インポート"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "{n} 件のメッセージを {account} に移動中…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "メッセージをインポート中… {done} / {total} 通"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "{n} 件のメッセージを {account} に移動できませんでした: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "サーバーに再接続しました"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} 件のメッセージを送信中…"
@@ -1227,6 +1290,76 @@ msgstr "更新（長押しでステータスバーを表示）"
 msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Move to Trash"
+msgstr "ごみ箱に移動"
+
+msgid "Days"
+msgstr "日"
+
+msgid "Weeks"
+msgstr "週"
+
+msgid "Months"
+msgstr "か月"
+
+msgid "Years"
+msgstr "年"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "メッセージを送信中…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "返信できるメッセージはまだありません。"
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "メッセージ {count} 件"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "コードをコピーできませんでした"
+
+msgid "No {v1} folder available"
+msgstr "{v1}フォルダーが見つかりません"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "{n} 件のメッセージを削除"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "迷惑メールフォルダーを自動で空にする"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "サーバー上で {n} 件のメッセージを移動できませんでした。"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "コードをコピーできませんでした"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1711,9 +1844,6 @@ msgstr ""
 "ごみ箱を経由せず、これらのメッセージをサーバーから削除します。この操作は取り"
 "消せません。"
 
-msgid "No {v1} folder available"
-msgstr "{v1}フォルダーが見つかりません"
-
 msgid "No Junk folder available for this account"
 msgstr "このアカウントでは迷惑メールフォルダーを利用できません"
 
@@ -1823,9 +1953,6 @@ msgstr "予定を追加できませんでした: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "タスクを追加できませんでした: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "サーバーに再接続しました"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2257,6 +2384,17 @@ msgid "The file has no rows below its first."
 msgstr "ファイルに先頭行しかありません。"
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+"パスフレーズの入力をキャンセルしました。復号するには、メッセージをもう一度開"
+"いてください。"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2325,6 +2463,12 @@ msgid ""
 msgstr ""
 "パスフレーズの入力をキャンセルしました。復号するには、メッセージをもう一度開"
 "いてください。"
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "鍵 {id} 宛てに暗号化されています。この鍵はキーリングにありません。"
@@ -2501,17 +2645,27 @@ msgstr ""
 "GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
+
+#, fuzzy
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr "{address} の S/MIME 証明書は有効期限が切れています。"
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "{address} の S/MIME 証明書は失効しています。"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "暗号化されています。署名の確認に必要な鍵（{id}）がありません"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "暗号化されたメッセージ"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"GnuPG（gpg）がインストールされていないため、このメッセージを読めません。"
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3157,9 +3311,6 @@ msgstr "別名を編集"
 msgid "Add Alias"
 msgstr "別名を追加"
 
-msgid "Save"
-msgstr "保存"
-
 msgid "Display name (optional)"
 msgstr "表示名（任意）"
 
@@ -3711,9 +3862,6 @@ msgstr "ごみ箱と迷惑メールを除くすべて"
 
 msgid "Remove smart folder"
 msgstr "スマートフォルダーを削除"
-
-msgid "Inbox"
-msgstr "受信トレイ"
 
 msgid "Sent"
 msgstr "送信済み"
@@ -4448,18 +4596,6 @@ msgstr "繰り返す間隔"
 
 msgid "Unit"
 msgstr "単位"
-
-msgid "Days"
-msgstr "日"
-
-msgid "Weeks"
-msgstr "週"
-
-msgid "Months"
-msgstr "か月"
-
-msgid "Years"
-msgstr "年"
 
 msgid "Day {n}"
 msgstr "{n}日"
@@ -6497,8 +6633,9 @@ msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n}件のメッセージ"
 
-msgid "Copy All To…"
-msgstr "すべて別の場所にコピー…"
+#, fuzzy
+msgid "Import All…"
+msgstr "すべてインポート"
 
 msgid "Search senders and subjects"
 msgstr "差出人と件名を検索"
@@ -6720,6 +6857,59 @@ msgstr ""
 "• リンクを右クリックしてコピーし、ブラウザーで開いてください。\n"
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "フォルダー"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "このアカウントではフォルダー内に別のフォルダーを作成できません。"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "ファイルを開けませんでした"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "フィルターを追加"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "フォルダーを追加"
+
+#, fuzzy
+msgid "No messages"
+msgstr "メッセージがありません"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "{folder} 内"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "メールからインポート"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "フィルターを追加…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "メッセージファイルまたはmboxファイルを開く"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "フォルダーを追加"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+"Microsoft 365 アカウントでは、上で指定した間隔で新着メールを確認します。"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7353,6 +7543,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "ステータスバー（{n}）"
 
+#, fuzzy
+msgid "Wrong passphrase. Try again."
+msgstr "パスワードが違います。もう一度入力してください。"
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "ログインするにはパスワードを入力してください。"
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "パスフレーズ"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "時刻の表示"
+
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "パスフレーズの確認"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr "発行者：{issuer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "相手から受け取ったフィンガープリントを貼り付けてください"
 
@@ -7413,8 +7635,9 @@ msgstr "鍵"
 msgid "Key Details"
 msgstr "鍵の詳細"
 
-msgid "issued by {issuer}"
-msgstr "発行者：{issuer}"
+#, fuzzy
+msgid "Forget Passphrase"
+msgstr "パスフレーズ"
 
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} が見つかりました。"
@@ -7463,9 +7686,6 @@ msgstr "生成"
 
 msgid "Expires"
 msgstr "有効期限"
-
-msgid "Passphrase"
-msgstr "パスフレーズ"
 
 msgid "Confirm passphrase"
 msgstr "パスフレーズの確認"
@@ -7544,9 +7764,6 @@ msgstr "送信先のアドレスが keys.openpgp.org に伝わります。"
 
 msgid "Your keys"
 msgstr "自分の鍵"
-
-msgid "Import…"
-msgstr "インポート…"
 
 msgid "Generate…"
 msgstr "生成…"
@@ -8166,6 +8383,9 @@ msgstr "まだダウンロードしていないメールも見つけられます
 msgid "Read attachments"
 msgstr "添付ファイルの閲覧"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "メッセージの作成"
 
@@ -8180,9 +8400,6 @@ msgstr "タグの追加と削除"
 
 msgid "Move and archive"
 msgstr "移動とアーカイブ"
-
-msgid "Move to Trash"
-msgstr "ごみ箱に移動"
 
 msgid "See open conversation"
 msgstr "開いているスレッドの閲覧"
@@ -8807,15 +9024,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "拡張機能をインストールできませんでした"
 
-msgid "Remove Downloaded Mail?"
-msgstr "ダウンロードしたメールを削除しますか？"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "このコンピューターに保存したメールと添付ファイルを削除し、次に開くときに再取"
 "得します。サーバー上のデータは保持されます。"
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "ダウンロードしたメールを削除しますか？"
 
 msgid "Could Not Remove the Extension"
 msgstr "拡張機能を削除できませんでした"
@@ -9113,6 +9335,10 @@ msgstr "フィルターを適用"
 
 msgid "Edit Filter…"
 msgstr "フィルターを編集…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "{n} 件のメッセージを削除"
 
 msgid "Rename Folder…"
 msgstr "フォルダー名を変更…"
@@ -9855,9 +10081,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "{path} をインポートできませんでした：{e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "メッセージをインポート中… {done} / {total} 通"
 
 msgid "A folder by that name already exists"
 msgstr "同じ名前のフォルダーがすでにあります"
@@ -11127,6 +11350,9 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "すべて別の場所にコピー…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "ポインターを重ねたときの操作"

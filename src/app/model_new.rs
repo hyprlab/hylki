@@ -112,6 +112,8 @@ impl AppModel {
             tag_scan_gen: 0,
             empty_ask: None,
             empty_ask_gen: 0,
+            old_mail: Default::default(),
+            mail_ages: prefs.mail_ages.clone(),
             demo_config: if demo_mode() && config.is_empty() {
                 demo_account_configs_saved()
             } else {
@@ -298,6 +300,8 @@ impl AppModel {
             next_transfer: 0,
             next_local_id: u32::MAX - 1,
             file_raws: HashMap::new(),
+            mail_import: None,
+            imported_ids: Default::default(),
             file_lists: HashMap::new(),
             pending_saves: HashMap::new(),
             save_tokens: HashMap::new(),

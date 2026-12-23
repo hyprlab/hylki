@@ -1,27 +1,53 @@
 //! A cancelled passphrase prompt is asked once per open, not once per
 //! message (#792), against a real gpg whose pinentry always cancels.
 
-use super::prompt::{new_open, not_given};
+use super::prompt::{new_open, outcome, wanted};
 use super::{available, run, unwrap_message, Gpg};
+use crate::mail::passphrase::Outcome;
 
 fn lines(v: &[&str]) -> Vec<String> {
     v.iter().map(|s| s.to_string()).collect()
 }
 
 #[test]
-fn reads_a_cancel_and_a_refused_prompt() {
-    let cancelled = lines(&[
-        "NO_SECKEY 640ADC01C6210F47",
-        "ERROR pkdecrypt_failed 83886179",
-    ]);
-    assert!(not_given(&cancelled, false));
-    // `--pinentry-mode error`: refused only means "not given" under a hold.
-    let refused = lines(&["ERROR pkdecrypt_failed 67108949"]);
-    assert!(not_given(&refused, true));
-    assert!(!not_given(&refused, false));
+fn tells_why_a_key_was_not_used() {
+    let told = |code: &str| {
+        let decrypting = lines(&[
+            "NO_SECKEY 640ADC01C6210F47",
+            &format!("ERROR pkdecrypt_failed {code}"),
+            "DECRYPTION_FAILED",
+            "FAILURE gpg-exit 33554433",
+        ]);
+        let signing = lines(&["BEGIN_SIGNING H10", &format!("FAILURE sign {code}")]);
+        assert_eq!(outcome(&decrypting), outcome(&signing), "{code}");
+        outcome(&signing)
+    };
+    assert_eq!(told("83886179"), Outcome::Cancelled);
+    assert_eq!(told("67108949"), Outcome::NoPinentry);
+    assert_eq!(told("67108875"), Outcome::WrongPassphrase);
+    // pinentry-gnome3 without GNOME Shell, and one with no terminal.
+    assert_eq!(told("83886166"), Outcome::Stuck);
+    assert_eq!(told("83918849"), Outcome::Stuck);
     // A key that really is missing.
     let missing = lines(&["NO_SECKEY 640ADC01C6210F47", "DECRYPTION_FAILED"]);
-    assert!(!not_given(&missing, true));
+    assert_eq!(outcome(&missing), Outcome::Failed);
+    // One recipient's key did not open it and the next one's did.
+    let second = lines(&["ERROR pkdecrypt_failed 67108875", "DECRYPTION_OKAY"]);
+    assert_eq!(outcome(&second), Outcome::Done);
+    let refused = lines(&["ERROR set_pinentry_mode 67108924", "FAILURE sign 67108924"]);
+    assert_eq!(outcome(&refused), Outcome::NotTaken);
+}
+
+#[test]
+fn names_the_key_that_wants_a_passphrase() {
+    let status = lines(&[
+        "NO_SECKEY 1111111111111111",
+        "NO_SECKEY 640ADC01C6210F47",
+        "ERROR pkdecrypt_failed 67108949",
+    ]);
+    assert_eq!(wanted(&status), Some("640ADC01C6210F47"));
+    let hidden = lines(&["NO_SECKEY 0000000000000000", "ERROR pkdecrypt_failed 67108949"]);
+    assert_eq!(wanted(&hidden), None);
 }
 
 #[test]

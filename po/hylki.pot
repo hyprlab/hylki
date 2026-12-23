@@ -171,6 +171,9 @@ msgstr ""
 msgid "Read an attachment"
 msgstr ""
 
+msgid "Saved an attachment"
+msgstr ""
+
 msgid "Looked up contacts"
 msgstr ""
 
@@ -237,6 +240,9 @@ msgid "Layout"
 msgstr ""
 
 msgid "Open Message File…"
+msgstr ""
+
+msgid "Import Mail…"
 msgstr ""
 
 msgid "Print Preview…"
@@ -357,6 +363,9 @@ msgid "Save as File…"
 msgstr ""
 
 msgid "More"
+msgstr ""
+
+msgid "Import…"
 msgstr ""
 
 msgid "Copy To…"
@@ -1120,6 +1129,55 @@ msgstr ""
 msgid "New Message from Template…"
 msgstr ""
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr ""
+
+msgid "Mail Is Being Imported"
+msgstr ""
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+msgid "Keep Importing"
+msgstr ""
+
+msgid "Stop Import"
+msgstr ""
+
+msgid "Importing {n} messages to {account}…"
+msgstr ""
+
+msgid "Importing {done} of {total} messages…"
+msgstr ""
+
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] ""
@@ -1178,6 +1236,69 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+msgid "Years"
+msgstr ""
+
+msgid "Counting messages…"
+msgstr ""
+
+msgid "No messages are that old yet."
+msgstr ""
+
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The messages could not be counted."
+msgstr ""
+
+msgid "No {v1} folder available"
+msgstr ""
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+msgid "Delete Old Messages"
+msgstr ""
+
+msgid "Delete automatically"
+msgstr ""
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr ""
+
+msgid "The old messages could not be moved."
+msgstr ""
 
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1635,9 +1756,6 @@ msgid ""
 "be undone."
 msgstr ""
 
-msgid "No {v1} folder available"
-msgstr ""
-
 msgid "No Junk folder available for this account"
 msgstr ""
 
@@ -1757,9 +1875,6 @@ msgid "Could not add the event: {e}"
 msgstr ""
 
 msgid "Could not add the task: {e}"
-msgstr ""
-
-msgid "the connection to the server was restarted"
 msgstr ""
 
 msgid "One message could not be copied to {account}: {error}"
@@ -2172,6 +2287,14 @@ msgid "The file has no rows below its first."
 msgstr ""
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2222,6 +2345,10 @@ msgstr ""
 
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
 msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
@@ -2380,13 +2507,21 @@ msgstr ""
 msgid "gpgsm is not installed, so this message cannot be read."
 msgstr ""
 
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr ""
+
 msgid "Encrypted to a certificate you do not have."
 msgstr ""
 
 msgid "The encrypted message is damaged."
-msgstr ""
-
-msgid "gpg-agent is not running, so the message cannot be decrypted."
 msgstr ""
 
 msgid "gpgsm could not check the signature."
@@ -2973,9 +3108,6 @@ msgstr ""
 msgid "Add Alias"
 msgstr ""
 
-msgid "Save"
-msgstr ""
-
 msgid "Display name (optional)"
 msgstr ""
 
@@ -3482,9 +3614,6 @@ msgid "All but Trash and Junk"
 msgstr ""
 
 msgid "Remove smart folder"
-msgstr ""
-
-msgid "Inbox"
 msgstr ""
 
 msgid "Sent"
@@ -4175,18 +4304,6 @@ msgid "Every"
 msgstr ""
 
 msgid "Unit"
-msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-msgid "Years"
 msgstr ""
 
 msgid "Day {n}"
@@ -6117,7 +6234,7 @@ msgid_plural "{n} messages"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Copy All To…"
+msgid "Import All…"
 msgstr ""
 
 msgid "Search senders and subjects"
@@ -6326,6 +6443,47 @@ msgid ""
 "• Right-click the link, copy it, and open it in your browser\n"
 "• Updating “xdg-desktop-portal” and logging back in may fix opening links "
 "directly"
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import Mail"
+msgstr ""
+
+msgid "Add Files…"
+msgstr ""
+
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
+msgid "Add Folders…"
+msgstr ""
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
@@ -6948,6 +7106,33 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr ""
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Passphrase"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7008,7 +7193,7 @@ msgstr ""
 msgid "Key Details"
 msgstr ""
 
-msgid "issued by {issuer}"
+msgid "Forget Passphrase"
 msgstr ""
 
 msgid "gpgsm {version} found."
@@ -7052,9 +7237,6 @@ msgid "Generate"
 msgstr ""
 
 msgid "Expires"
-msgstr ""
-
-msgid "Passphrase"
 msgstr ""
 
 msgid "Confirm passphrase"
@@ -7130,9 +7312,6 @@ msgid "keys.openpgp.org learns who you write to."
 msgstr ""
 
 msgid "Your keys"
-msgstr ""
-
-msgid "Import…"
 msgstr ""
 
 msgid "Generate…"
@@ -7722,6 +7901,9 @@ msgstr ""
 msgid "Read attachments"
 msgstr ""
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr ""
 
@@ -7735,9 +7917,6 @@ msgid "Add and remove tags"
 msgstr ""
 
 msgid "Move and archive"
-msgstr ""
-
-msgid "Move to Trash"
 msgstr ""
 
 msgid "See open conversation"
@@ -8323,12 +8502,17 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr ""
 
-msgid "Remove Downloaded Mail?"
-msgstr ""
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
+msgstr ""
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
 msgstr ""
 
 msgid "Could Not Remove the Extension"
@@ -8623,6 +8807,9 @@ msgid "Apply Filters"
 msgstr ""
 
 msgid "Edit Filter…"
+msgstr ""
+
+msgid "Delete Old Messages…"
 msgstr ""
 
 msgid "Rename Folder…"
@@ -9294,9 +9481,6 @@ msgid "Mail is not sent from On This Computer: choose another From address"
 msgstr ""
 
 msgid "Could not import {path}: {e}"
-msgstr ""
-
-msgid "Importing {done} of {total} messages…"
 msgstr ""
 
 msgid "A folder by that name already exists"

@@ -441,12 +441,13 @@ impl FilterCondition {
             }
         }
         .to_lowercase();
-        // The recipients are a list. "Contains" reads it whole, names
-        // included; the other matchers hold each recipient up on its own,
-        // so "is x@y" matches mail sent to x@y and someone else, and "ends
-        // with @y" finds any one recipient there, not only the last (#201).
-        let hays = if self.field == FilterField::Recipients && self.matcher != FilterMatch::Contains
-        {
+        // The recipients are a list, and so is Reply-To. "Contains" reads it
+        // whole, names included; the other matchers hold each recipient up on
+        // its own, so "is x@y" matches mail sent to x@y and someone else, and
+        // "ends with @y" finds any one recipient there, not only the last
+        // (#201).
+        let list = matches!(self.field, FilterField::Recipients | FilterField::ReplyTo);
+        let hays = if list && self.matcher != FilterMatch::Contains {
             mailboxes(&hay)
         } else {
             vec![hay]
@@ -461,20 +462,11 @@ impl FilterCondition {
 /// `Ann <ann@shop.example>, bob@shop.example` gives `ann`, `ann@shop.example`
 /// and `bob@shop.example`.
 fn mailboxes(list: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    for part in list.split(',').map(str::trim).filter(|p| !p.is_empty()) {
-        match (part.rfind('<'), part.rfind('>')) {
-            (Some(lt), Some(gt)) if lt < gt => {
-                let name = part[..lt].trim().trim_matches('"').trim();
-                if !name.is_empty() {
-                    out.push(name.to_string());
-                }
-                out.push(part[lt + 1..gt].trim().to_string());
-            }
-            _ => out.push(part.to_string()),
-        }
-    }
-    out
+    crate::worker::parse_recipients(list)
+        .into_iter()
+        .flat_map(|(name, addr)| [name, addr])
+        .filter(|piece| !piece.is_empty())
+        .collect()
 }
 
 impl FilterRule {

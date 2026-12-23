@@ -108,6 +108,13 @@ pub(in crate::config) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
         file.sidebar_hover_expand = true;
         changed = true;
     }
+    // One window for the messages opened out of the list, the default since
+    // 2.3. It was off by default in the betas before.
+    if !file.message_tabs_default_applied {
+        file.message_tabs_default_applied = true;
+        file.message_tabs = true;
+        changed = true;
+    }
     changed
 }
 

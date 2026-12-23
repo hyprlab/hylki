@@ -2,7 +2,8 @@
 //! unsubscribed from (unsubscribed.toml), the invitations answered
 //! (invites.toml) and the read receipts sent or declined (receipts.toml).
 //! Also the receipts that came back for mail sent (read_by.toml), and the
-//! unchecked OpenPGP keys the composer was told to use (accepted_keys.toml).
+//! unchecked OpenPGP keys the composer was told to use (accepted_keys.toml)
+//! and which keys' passphrases are in the keyring (passphrases.toml).
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -236,4 +237,42 @@ pub(crate) fn retain_accepted_keys(keep: impl Fn(&AcceptedKey) -> bool) {
     keys.retain(keep);
     let file = AcceptedKeysFile { keys };
     save_private_toml(accepted_keys_path(), &file, "accepted_keys.toml", true);
+}
+
+/// The keys whose passphrase the user had remembered, by fingerprint. The
+/// passphrases are in the keyring; this says which to ask it for, as some
+/// keyrings ask their user about every read (#466).
+#[derive(Debug, Default, Serialize, Deserialize)]
+pub(super) struct PassphrasesFile {
+    #[serde(default)]
+    kept: Vec<String>,
+}
+
+fn passphrases_path() -> Option<PathBuf> {
+    config_file("passphrases.toml")
+}
+
+fn kept_passphrases() -> Vec<String> {
+    read_toml::<PassphrasesFile>(passphrases_path())
+        .unwrap_or_default()
+        .kept
+}
+
+/// Whether the passphrase of the key with this fingerprint is in the keyring.
+pub(crate) fn keeps_passphrase(fingerprint: &str) -> bool {
+    kept_passphrases()
+        .iter()
+        .any(|f| f.eq_ignore_ascii_case(fingerprint))
+}
+
+/// Note that it is there, or no longer is.
+pub(super) fn note_passphrase(fingerprint: &str, kept: bool) {
+    let mut file = PassphrasesFile {
+        kept: kept_passphrases(),
+    };
+    file.kept.retain(|f| !f.eq_ignore_ascii_case(fingerprint));
+    if kept {
+        file.kept.push(fingerprint.to_string());
+    }
+    save_private_toml(passphrases_path(), &file, "passphrases.toml", true);
 }

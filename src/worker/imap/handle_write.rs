@@ -8,6 +8,7 @@ use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::{FolderHierarchy, FolderKind};
 use crate::worker::folders::restore_folders;
 use crate::worker::imap::folders::{cached_folder_kind, refresh_folders};
+use crate::worker::imap::from_file::append_from_file;
 use crate::worker::imap::gmail::{
     drop_gmail_label_copies, gmail_erase, gmail_labels_wanted, gmail_trash, store_gmail_labels,
     tag_labels,
@@ -22,7 +23,9 @@ use crate::worker::imap::snooze::{find_by_message_ids, set_marks};
 use crate::worker::imap::strip_attachment::strip_imap_attachment;
 use crate::worker::imap::wire::{append_msg, search_uids, sel, uid_set};
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{has_gmail_labels, MailFlag, SeenMarks, WorkerEvent};
+use crate::worker::{
+    cached_in, has_gmail_labels, FromFile, MailFlag, SeenMarks, Stored, WorkerEvent,
+};
 
 /// Whether a refused move is a draft on its way to Trash. Deleting a
 /// draft means it should be gone, and some servers take it out of Drafts
@@ -352,16 +355,32 @@ impl<E: Emit> ImapWorker<E> {
         raw: Vec<u8>,
         seen: bool,
         flagged: bool,
+        from_file: Option<FromFile>,
     ) -> After {
+        let cached = cached_in(self.cache.as_ref(), self.account_id, &path, &raw);
         let session = &mut self.session;
         let emit = &self.emit;
         let sess = ensured(session);
-        let flags = import_flags(seen, flagged);
-        let result = append_msg(sess, &path, flags.as_deref(), &raw)
-            .await
-            .map_err(|e| e.to_string());
-        emit(WorkerEvent::RawImported { token, result });
-        After::Done
+        let result = match from_file {
+            Some(f) => append_from_file(sess, &path, &raw, (seen, flagged), f, &cached).await,
+            None => {
+                let flags = import_flags(seen, flagged, false);
+                append_msg(sess, &path, flags.as_deref(), &raw)
+                    .await
+                    .map(|()| Stored::New)
+            }
+        };
+        // A refusal is about this message or its folder; anything else is
+        // the connection's, and the next message needs a new one.
+        let lost = matches!(&result, Err(e) if !matches!(
+            e,
+            async_imap::error::Error::No(_) | async_imap::error::Error::Bad(_)
+        ));
+        emit(WorkerEvent::RawImported {
+            token,
+            result: result.map_err(|e| e.to_string()),
+        });
+        After::lost_if(lost)
     }
 
     /// Take one attachment out of a message on the server (#289).

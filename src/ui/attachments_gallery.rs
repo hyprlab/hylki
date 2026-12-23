@@ -215,8 +215,6 @@ impl Component for AttachmentsGallery {
 
                 gtk::Stack {
                     set_vexpand: true,
-                    #[watch]
-                    set_visible_child_name: model.page(),
 
                     add_named[Some("loading")] = &gtk::Box {
                         set_halign: gtk::Align::Center,
@@ -382,6 +380,9 @@ impl Component for AttachmentsGallery {
                             },
                         },
                     },
+
+                    #[watch]
+                    set_visible_child_name: model.page(),
                 },
 
                 // Footer: view toggle, filtering/ordering, size, count — the
@@ -674,17 +675,6 @@ impl Component for AttachmentsGallery {
                     gtk::Stack {
                         set_hexpand: true,
                         set_vexpand: true,
-                        #[watch]
-                        set_visible_child_name: if model.preview_texture.is_some() {
-                            "image"
-                        } else if !model.preview_failed
-                            && model.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some())
-                        {
-                            // A PDF whose full-size render is still on its way.
-                            "rendering"
-                        } else {
-                            "file"
-                        },
 
                         #[name = "preview_picture"]
                         add_named[Some("image")] = &gtk::Picture {
@@ -732,6 +722,18 @@ impl Component for AttachmentsGallery {
                                 #[watch]
                                 set_visible: model.preview_failed,
                             },
+                        },
+
+                        #[watch]
+                        set_visible_child_name: if model.preview_texture.is_some() {
+                            "image"
+                        } else if !model.preview_failed
+                            && model.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some())
+                        {
+                            // A PDF whose full-size render is still on its way.
+                            "rendering"
+                        } else {
+                            "file"
                         },
                     },
 

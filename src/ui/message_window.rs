@@ -52,9 +52,9 @@ pub(crate) struct MessageWindow {
     toolbar: ReaderToolbar,
     in_junk: bool,
     restorable: bool,
-    /// What Move To reads for a window read from a file, which it copies
-    /// out of (#398); `None` for mail on a server.
-    copy_label: Option<String>,
+    /// What Move To reads for a window read from a file, which it imports
+    /// from (#398); `None` for mail on a server.
+    import_label: Option<String>,
     snooze: Option<bool>,
     /// The right group is folded into the ⋯ menu: the window is too narrow
     /// for the whole row.
@@ -68,6 +68,7 @@ pub(crate) struct MessageWindow {
     page: adw::BreakpointBin,
     content: gtk::Overlay,
     bar: Toolbar,
+    single_key: std::rc::Rc<std::cell::Cell<bool>>,
     gmail_keys: std::rc::Rc<std::cell::Cell<bool>>,
 }
 

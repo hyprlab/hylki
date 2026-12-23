@@ -163,6 +163,7 @@ fn main() {
     // directory and left there. Only the primary clears it: a second launch must
     // not pull files from under what the running instance opened.
     ui::attachment_io::purge_attachment_dir();
+    mcp::keep_saved_files_tidy();
 
     // The cache's key comes from the keyring before anything can open the
     // cache: the window, the workers and the assistant server all read it
@@ -175,13 +176,14 @@ fn main() {
     if std::env::var("HYLKI_DEMO").is_err() {
         config::settle_privacy(first_run);
     }
+    mail::passphrase::install(ui::passphrase::Prompt);
     install_startup_handlers(&adw_app);
     let app = RelmApp::from_app(adw_app)
         .with_args(args)
         .visible_on_activate(!hidden && !first_run);
     app.run::<AppModel>(());
     app::finish_keyring_writes();
-    mail::smime::stop();
+    mail::stop_agents();
 }
 
 /// Two log sinks: stderr honours RUST_LOG as before, and the console-mode

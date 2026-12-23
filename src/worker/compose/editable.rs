@@ -2,29 +2,22 @@
 //! back the Bcc a sent copy or a retry needs.
 
 use crate::encoding::text_lines_html;
-use crate::worker::compose::recipients::mailbox;
+use crate::worker::compose::recipients::{header_recipients, mailbox};
 use crate::worker::render::attachments::attachment_parts;
 use crate::worker::render::body::inline_cid_images;
 use crate::worker::{format_recipient, parse_recipients};
 
-/// Render an address header back into the form the composer's fields use —
-/// `Ada Lovelace <ada@example.com>, bob@example.com` — keeping display names so
-/// editing a queued message doesn't reduce everyone to a bare address.
+/// Render an address header back into the form the composer's fields and a
+/// message summary use, `Ada Lovelace <ada@example.com>, bob@example.com`:
+/// names are kept, so neither editing a queued message nor answering one
+/// reduces everyone to a bare address.
 pub(crate) fn addr_list(header: Option<&mail_parser::Address>) -> String {
-    header
-        .map(|a| {
-            a.iter()
-                .filter_map(|addr| {
-                    let email = addr.address()?.trim();
-                    if email.is_empty() {
-                        return None;
-                    }
-                    Some(format_recipient(addr.name().unwrap_or_default(), email))
-                })
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .unwrap_or_default()
+    header_recipients(header.into_iter().flat_map(|a| a.iter()).map(|p| {
+        (
+            p.name().unwrap_or_default(),
+            p.address().unwrap_or_default(),
+        )
+    }))
 }
 
 /// A queued message taken apart for editing: the fields a composer needs, plus
@@ -485,7 +478,10 @@ mod tests {
 
         let bcc_of = |bytes: &[u8]| summary_from_raw(1, 1, 1, bytes).bcc;
         let copy = with_bcc(&raw, &msg.bcc);
-        assert_eq!(bcc_of(&copy), "hidden@example.com, other@example.com");
+        assert_eq!(
+            bcc_of(&copy),
+            "Hidden Person <hidden@example.com>, other@example.com"
+        );
         // Nothing else about the message changes: the bytes that went out
         // follow the one header put in front of them.
         assert!(copy.ends_with(&raw));

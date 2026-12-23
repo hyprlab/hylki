@@ -200,6 +200,10 @@ msgid "Read an attachment"
 msgstr "{n} συνημμένο"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} συνημμένο"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Προστέθηκε στις επαφές"
 
@@ -280,6 +284,10 @@ msgstr "Διάταξη"
 
 msgid "Open Message File…"
 msgstr "Άνοιγμα αρχείου μηνύματος…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Εισαγωγή αρχείου…"
 
 msgid "Print Preview…"
 msgstr "Προεπισκόπηση εκτύπωσης…"
@@ -409,6 +417,9 @@ msgstr "Αποθήκευση ως αρχείο…"
 
 msgid "More"
 msgstr "Περισσότερα"
+
+msgid "Import…"
+msgstr "Εισαγωγή…"
 
 msgid "Copy To…"
 msgstr "Αντιγραφή σε…"
@@ -1261,6 +1272,62 @@ msgstr "Ταξινόμηση"
 msgid "New Message from Template…"
 msgstr "Νέο μήνυμα από πρότυπο…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Προωθημένο μήνυμα"
+msgstr[1] "Προωθημένο μήνυμα"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Εισερχόμενα"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Οι ρυθμίσεις εισήχθησαν"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Συνέχεια επεξεργασίας"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Εισαγωγή"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Μετακίνηση ενός μηνύματος στο {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Εισαγωγή {done} από {total} μηνύματα…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Δεν ήταν δυνατή η μετακίνηση ενός μηνύματος στο {account}: {error}"
+msgstr[1] "Δεν ήταν δυνατή η μετακίνηση {n} μηνυμάτων στο {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Αποστολή {n} μηνύματος…"
@@ -1322,6 +1389,78 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Αντιγραφή ενός μηνύματος στο «Σε αυτόν τον υπολογιστή»…"
 msgstr[1] "Αντιγραφή {n} μηνυμάτων στο «Σε αυτόν τον υπολογιστή»…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Move to Trash"
+msgstr "Μετακίνηση στον Κάδο"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Έτος"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Αποστολή μηνύματος…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Δεν υπάρχουν ακόμη μηνύματα για απάντηση."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} μήνυμα"
+msgstr[1] "{n} μηνύματα"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
+
+msgid "No {v1} folder available"
+msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Διαγραφή {n} μηνυμάτων"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Αυτόματο άδειασμα ανεπιθύμητων"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Δεν ήταν δυνατή η αντιγραφή ενός μηνύματος στο {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1856,9 +1995,6 @@ msgstr ""
 "Θα διαγραφούν από τον διακομιστή αντί να μεταφερθούν στον Κάδο. Αυτή η "
 "ενέργεια δεν αναιρείται."
 
-msgid "No {v1} folder available"
-msgstr "Δεν υπάρχει διαθέσιμος φάκελος {v1}"
-
 msgid "No Junk folder available for this account"
 msgstr "Δεν υπάρχει φάκελος Ανεπιθύμητων για αυτόν τον λογαριασμό"
 
@@ -1998,10 +2134,6 @@ msgstr "Δεν ήταν δυνατή η προσθήκη του συμβάντο
 
 msgid "Could not add the task: {e}"
 msgstr "Δεν ήταν δυνατή η προσθήκη της εργασίας: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2462,6 +2594,15 @@ msgid "The file has no rows below its first."
 msgstr "Το αρχείο δεν περιέχει γραμμές μετά την πρώτη."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Αναζητά εταιρικά εικονίδια για τη λίστα μηνυμάτων"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2517,6 +2658,13 @@ msgstr "Αποκρυπτογραφήθηκε με το κλειδί σας."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
@@ -2705,18 +2853,28 @@ msgstr ""
 "να αναγνωστεί."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
+"να αναγνωστεί."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr ""
+"Δεν ήταν δυνατή η επαλήθευση του πιστοποιητικού του διακομιστή: {error}"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Κρυπτογραφημένο· υπογεγραμμένο με κλειδί που δεν διαθέτετε ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Κρυπτογραφημένο μήνυμα"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"Το GnuPG (gpg) δεν είναι εγκατεστημένο, επομένως αυτό το μήνυμα δεν μπορεί "
-"να αναγνωστεί."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3374,9 +3532,6 @@ msgstr "Επεξεργασία ψευδωνύμου"
 msgid "Add Alias"
 msgstr "Προσθήκη ψευδωνύμου"
 
-msgid "Save"
-msgstr "Αποθήκευση"
-
 msgid "Display name (optional)"
 msgstr "Εμφανιζόμενο όνομα (προαιρετικό)"
 
@@ -3946,9 +4101,6 @@ msgstr "Όλοι εκτός από τον Κάδο και τα Ανεπιθύμ�
 
 msgid "Remove smart folder"
 msgstr "Αφαίρεση έξυπνου φακέλου"
-
-msgid "Inbox"
-msgstr "Εισερχόμενα"
 
 msgid "Sent"
 msgstr "Απεσταλμένα"
@@ -4710,19 +4862,6 @@ msgstr "Παντού"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Έτος"
 
 msgid "Day {n}"
 msgstr ""
@@ -6997,8 +7136,8 @@ msgstr[0] "Νέο μήνυμα"
 msgstr[1] "Νέο μήνυμα"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Αντιγραφή σε…"
+msgid "Import All…"
+msgstr "Εισαγωγή όλων"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7229,6 +7368,60 @@ msgstr ""
 "πρόγραμμα περιήγησής σας\n"
 "• Η ενημέρωση του «xdg-desktop-portal» και η εκ νέου σύνδεση ενδέχεται να "
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Φάκελοι"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr ""
+"Οι φάκελοι αυτού του λογαριασμού δεν μπορούν να περιέχουν άλλους φακέλους."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Προσθήκη φίλτρου"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Προσθήκη φακέλου"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Δεν υπάρχουν μηνύματα"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Στον φάκελο {folder}"
+msgstr[1] "Στον φάκελο {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Εισαγωγή αρχείων Mbox"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Προσθήκη φίλτρου…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Άνοιγμα αρχείου μηνύματος"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Προσθήκη φακέλου"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Οι λογαριασμοί Microsoft 365 ελέγχονται στο παραπάνω διάστημα."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7910,6 +8103,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Γραμμή κατάστασης ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Εισαγάγετε τον κωδικό πρόσβασης για σύνδεση."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Φράση πρόσβασης"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Ρολόι"
+
+msgid "Passphrase"
+msgstr "Φράση πρόσβασης"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Επιβεβαίωση φράσης πρόσβασης"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Υπογεγραμμένο από {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7976,8 +8201,8 @@ msgid "Key Details"
 msgstr "Λεπτομέρειες"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Υπογεγραμμένο από {signer}"
+msgid "Forget Passphrase"
+msgstr "Φράση πρόσβασης"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -8029,9 +8254,6 @@ msgstr "Δημιουργία"
 
 msgid "Expires"
 msgstr "Λήγει"
-
-msgid "Passphrase"
-msgstr "Φράση πρόσβασης"
 
 msgid "Confirm passphrase"
 msgstr "Επιβεβαίωση φράσης πρόσβασης"
@@ -8110,9 +8332,6 @@ msgstr ""
 
 msgid "Your keys"
 msgstr "Τα κλειδιά σας"
-
-msgid "Import…"
-msgstr "Εισαγωγή…"
 
 msgid "Generate…"
 msgstr "Δημιουργία…"
@@ -8744,6 +8963,9 @@ msgstr "Το μήνυμα δεν έχει φορτωθεί ακόμη."
 msgid "Read attachments"
 msgstr "Έχει συνημμένα"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 #, fuzzy
 msgid "Prepare messages"
 msgstr "Προωθημένο μήνυμα"
@@ -8762,9 +8984,6 @@ msgstr "Αφαίρεση ετικέτας"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Μετάβαση στο Αρχείο"
-
-msgid "Move to Trash"
-msgstr "Μετακίνηση στον Κάδο"
 
 #, fuzzy
 msgid "See open conversation"
@@ -9429,15 +9648,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Δεν ήταν δυνατή η εγκατάσταση της επέκτασης"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Αφαίρεση ληφθέντων μηνυμάτων;"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Τα μηνύματα και τα συνημμένα σε αυτόν τον υπολογιστή αφαιρούνται και "
 "λαμβάνονται ξανά όταν ανοιχτούν. Τίποτα δεν αλλάζει στον διακομιστή."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Αφαίρεση ληφθέντων μηνυμάτων;"
 
 msgid "Could Not Remove the Extension"
 msgstr "Δεν ήταν δυνατή η αφαίρεση της επέκτασης"
@@ -9757,6 +9981,10 @@ msgstr "Εφαρμογή φίλτρων"
 
 msgid "Edit Filter…"
 msgstr "Επεξεργασία φίλτρου…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Διαγραφή {n} μηνυμάτων"
 
 msgid "Rename Folder…"
 msgstr "Μετονομασία φακέλου…"
@@ -10525,9 +10753,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Δεν ήταν δυνατή η εισαγωγή του {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Εισαγωγή {done} από {total} μηνύματα…"
 
 msgid "A folder by that name already exists"
 msgstr "Υπάρχει ήδη φάκελος με αυτό το όνομα"
@@ -11912,6 +12137,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Αντιγραφή σε…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

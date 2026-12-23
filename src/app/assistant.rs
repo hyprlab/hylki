@@ -547,6 +547,7 @@ fn activity_line(a: &Activity) -> (String, String) {
         "read_thread" => i18n("Read a conversation"),
         "list_attachments" => i18n("Listed attachments"),
         "read_attachment" => i18n("Read an attachment"),
+        "save_attachment" => i18n("Saved an attachment"),
         "find_contacts" => i18n("Looked up contacts"),
         "compose_message" => i18n("Prepared a message"),
         "reply_to_message" => i18n("Prepared a reply"),

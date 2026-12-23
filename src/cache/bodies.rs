@@ -5,6 +5,7 @@ use rusqlite::params;
 
 use crate::models::Attachment;
 
+use super::offline::filed_here;
 use super::schema::DOWNLOADED_TABLES;
 use super::Cache;
 
@@ -27,19 +28,31 @@ impl Cache {
 
     /// Remove downloaded mail (#394): the bodies and attachment files of
     /// messages older than `before` (a Unix time), or of every message with
-    /// `None`. Opening one fetches it again. The message index stays, so the
-    /// list and search are as they were. Returns how many bodies went.
-    pub(crate) fn remove_downloaded(&self, before: Option<i64>) -> rusqlite::Result<usize> {
+    /// `None`. Opening one fetches it again. What the `pop3` accounts hold
+    /// outside their inbox stays, as it may be on no server. The message
+    /// index stays, so the list and search are as they were. Returns how
+    /// many bodies went.
+    pub(crate) fn remove_downloaded(
+        &self,
+        before: Option<i64>,
+        pop3: &[u32],
+    ) -> rusqlite::Result<usize> {
         let tx = self.conn.unchecked_transaction()?;
         let mut removed = 0;
         for table in DOWNLOADED_TABLES {
             let n = match before {
-                None => tx.execute(&format!("DELETE FROM {table}"), [])?,
+                // Without a WHERE SQLite empties the table at once.
+                None if pop3.is_empty() => tx.execute(&format!("DELETE FROM {table}"), [])?,
+                None => tx.execute(
+                    &format!("DELETE FROM {table} WHERE NOT {}", filed_here(table, pop3)),
+                    [],
+                )?,
                 Some(ts) => tx.execute(
                     &format!(
                         "DELETE FROM {table} WHERE EXISTS (SELECT 1 FROM messages m \
                          WHERE m.account_id = {table}.account_id AND m.folder_path = {table}.folder_path \
-                         AND m.uid = {table}.uid AND m.ts < ?1)"
+                         AND m.uid = {table}.uid AND m.ts < ?1) AND NOT {}",
+                        filed_here(table, pop3)
                     ),
                     [ts],
                 )?,

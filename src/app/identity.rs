@@ -221,7 +221,11 @@ impl AppModel {
     /// then live data.
     pub(super) fn account_label(&self, account_id: u32) -> String {
         self.account_config(account_id)
-            .map(|c| (c.display_label(), c.email.clone()))
+            .map(|c| {
+                // On This Computer has no address, only a made-up one.
+                let email = if c.is_local() { "" } else { c.email.as_str() };
+                (c.display_label(), email.to_string())
+            })
             .or_else(|| {
                 self.accounts
                     .iter()

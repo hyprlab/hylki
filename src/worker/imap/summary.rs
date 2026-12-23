@@ -4,6 +4,7 @@
 use async_imap::types::{Fetch, Flag};
 
 use crate::models::Message;
+use crate::worker::compose::recipients::{header_recipients, reply_to_beside};
 use crate::worker::headers::{
     bytes_to_string, date_in_future, format_date, format_timestamp, unescape_quoted,
 };
@@ -11,7 +12,7 @@ use crate::worker::ids::{merge_msgids, normalize_msgid, normalize_msgids};
 use crate::worker::imap::keywords::{custom_flags, FORWARDED_KEYWORD};
 use crate::worker::imap::structure::structure_has_attachment;
 use crate::worker::summary::{mp_importance, mp_thread_ids};
-use crate::worker::{clean_display_name, decode_header};
+use crate::worker::{addr_list, clean_display_name, decode_header};
 
 /// Build a message summary from a raw header block (mail-parser), for servers
 /// whose structured ENVELOPE our IMAP parser can't handle.
@@ -33,16 +34,6 @@ pub(super) fn summary_from_headers(account_id: u32, fetch: &Fetch, folder_id: u3
             })
             .unwrap_or_else(|| ("Unknown".to_string(), String::new()))
     };
-    let mp_list = |a: Option<&mail_parser::Address>| -> String {
-        a.map(|a| {
-            a.iter()
-                .filter_map(|addr| addr.address().map(|s| s.to_string()))
-                .filter(|e| !e.is_empty())
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .unwrap_or_default()
-    };
 
     let (from_name, from_addr) = parsed
         .as_ref()
@@ -63,21 +54,13 @@ pub(super) fn summary_from_headers(account_id: u32, fetch: &Fetch, folder_id: u3
         })
         .filter(|(_, ts)| *ts > 0 && !date_in_future(*ts))
         .unwrap_or_else(|| internal_date_summary(fetch));
-    let to = parsed.as_ref().map(|p| mp_list(p.to())).unwrap_or_default();
-    let cc = parsed.as_ref().map(|p| mp_list(p.cc())).unwrap_or_default();
-    let bcc = parsed
-        .as_ref()
-        .map(|p| mp_list(p.bcc()))
-        .unwrap_or_default();
-    let reply_to = parsed
-        .as_ref()
-        .map(|p| mp_list(p.reply_to()))
-        .unwrap_or_default();
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
-    };
+    let to = addr_list(parsed.as_ref().and_then(|p| p.to()));
+    let cc = addr_list(parsed.as_ref().and_then(|p| p.cc()));
+    let bcc = addr_list(parsed.as_ref().and_then(|p| p.bcc()));
+    let reply_to = reply_to_beside(
+        addr_list(parsed.as_ref().and_then(|p| p.reply_to())),
+        &from_addr,
+    );
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
         parsed
@@ -177,12 +160,10 @@ pub(super) fn build_summary(account_id: u32, fetch: &Fetch, folder_id: u32) -> M
     // Where the sender asked replies to go. Servers echo From here when the
     // header is absent; storing that echo would be noise, so keep it only
     // when it actually differs.
-    let reply_to = address_list(env.and_then(|e| e.reply_to.as_ref()));
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
-    };
+    let reply_to = reply_to_beside(
+        address_list(env.and_then(|e| e.reply_to.as_ref())),
+        &from_addr,
+    );
     let reply_to_name = crate::worker::headers::reply_to_display_name(
         &reply_to,
         env.and_then(|e| e.reply_to.as_ref())
@@ -317,17 +298,9 @@ pub(super) fn message_id_of(fetch: &Fetch) -> String {
     normalize_msgid(value.as_bytes())
 }
 
-/// Join an envelope address list into "a@x.com, b@y.com" (emails only).
+/// Join an envelope address list into "Name <a@x.com>, b@y.com".
 fn address_list(addrs: Option<&Vec<async_imap::imap_proto::types::Address>>) -> String {
-    addrs
-        .map(|v| {
-            v.iter()
-                .map(|a| address_parts(a).1)
-                .filter(|e| !e.is_empty())
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .unwrap_or_default()
+    header_recipients(addrs.into_iter().flatten().map(address_parts))
 }
 
 fn address_parts(addr: &async_imap::imap_proto::types::Address) -> (String, String) {
@@ -391,6 +364,11 @@ mod tests {
             address_parts(&from[0]),
             ("Sender Name".to_string(), "some@mail.tld".to_string())
         );
+        assert_eq!(
+            address_list(env.from.as_ref()),
+            "Sender Name <some@mail.tld>"
+        );
+        assert_eq!(address_list(None), "");
     }
 
     #[test]

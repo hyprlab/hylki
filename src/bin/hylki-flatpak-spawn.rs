@@ -10,15 +10,19 @@
 //! to the app's log (`desktop::spawn_log`), as `flatpak-spawn` only says it
 //! on stderr.
 //!
+//! It also gives WebKit's processes the user's font settings (#859), see
+//! [`with_font_settings`].
+//!
 //! WebKit's main branch calls the portal itself and survives a failure. Once
-//! the runtime has that release, WebKit no longer runs this and it can go.
+//! the runtime has that release, WebKit no longer runs this and it can go,
+//! but the font settings then need another way in.
 
 use std::ffi::OsString;
 use std::io::{Read, Write};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd, RawFd};
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::{CommandExt, ExitStatusExt};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 use std::time::{Duration, Instant};
 
@@ -46,7 +50,11 @@ fn main() {
         eprintln!("{REAL}: {err}");
         std::process::exit(127);
     };
-    let code = supervise(REAL, &args, &name, &WAITS, &report);
+    let with_fonts = match host_config_dir() {
+        Some(dir) => with_font_settings(&args, &dir),
+        None => args.clone(),
+    };
+    let code = supervise(REAL, &with_fonts, &args, &name, &WAITS, &report);
     std::process::exit(code);
 }
 
@@ -57,6 +65,64 @@ fn webkit_process(args: &[OsString]) -> Option<String> {
     let command = args.iter().find(|a| !a.as_bytes().starts_with(b"-"))?;
     let name = Path::new(command).file_name()?.to_str()?;
     (name.starts_with("WebKit") && name.ends_with("Process")).then(|| name.to_string())
+}
+
+/// The user's own config directory on the host. Flatpak names it only since
+/// 1.13, and leaves `HOME` as it is on the host.
+fn host_config_dir() -> Option<PathBuf> {
+    let var = |name: &str| std::env::var_os(name).filter(|v| !v.is_empty());
+    var("HOST_XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| var("HOME").map(|home| Path::new(&home).join(".config")))
+}
+
+/// `args` with the user's fontconfig folder in `config` readable by the
+/// process they start. Its sandbox has none of the app's file access, so
+/// without this WebKit's "sans-serif" is the runtime's, whatever font the
+/// user chose (#859). The portal mounts the folder where it is on the host,
+/// while WebKit hands on the app's own `XDG_CONFIG_HOME`, so that is pointed
+/// at the host's too: the process has no other config to read there.
+fn with_font_settings(args: &[OsString], config: &Path) -> Vec<OsString> {
+    // A folder linked from elsewhere (dotfiles) is only mounted there.
+    let fonts = match config.join("fontconfig").canonicalize() {
+        Ok(dir) if dir.is_dir() && dir.ends_with("fontconfig") => dir,
+        _ => return args.to_vec(),
+    };
+    let option = |name: &str, value: &Path| {
+        let mut option = OsString::from(name);
+        option.push(value);
+        option
+    };
+    let mut all = vec![option("--sandbox-expose-path-ro=", &fonts)];
+    all.extend(linked_files(&fonts).iter().map(|f| option("--sandbox-expose-path-ro=", f)));
+    if let Some(parent) = fonts.parent() {
+        all.push(option("--env=XDG_CONFIG_HOME=", parent));
+    }
+    all.extend(
+        args.iter()
+            .filter(|a| !a.as_bytes().starts_with(b"--env=XDG_CONFIG_HOME="))
+            .cloned(),
+    );
+    all
+}
+
+/// The files fontconfig reads in `fonts` that are links to elsewhere in the
+/// home directory. One into `/usr` is the runtime's own file in there.
+fn linked_files(fonts: &Path) -> Vec<PathBuf> {
+    let home = std::env::var_os("HOME").and_then(|h| Path::new(&h).canonicalize().ok());
+    let Some(home) = home else { return Vec::new() };
+    let mut found = vec![fonts.join("fonts.conf")];
+    if let Ok(entries) = std::fs::read_dir(fonts.join("conf.d")) {
+        found.extend(entries.flatten().map(|e| e.path()));
+    }
+    let mut targets: Vec<PathBuf> = found
+        .iter()
+        .filter_map(|f| f.canonicalize().ok())
+        .filter(|t| t.is_file() && t.starts_with(&home) && !t.starts_with(fonts))
+        .collect();
+    targets.sort();
+    targets.dedup();
+    targets
 }
 
 /// The descriptors `--forward-fd` names, owned from here on: holding them is
@@ -90,10 +156,12 @@ enum Run {
 }
 
 /// Run `real` until WebKit's process starts or the tries are used up, and
-/// return the exit code to leave with.
+/// return the exit code to leave with. The last try is made with `plain`,
+/// WebKit's own arguments, in case what we added is what is refused.
 fn supervise(
     real: &str,
     args: &[OsString],
+    plain: &[OsString],
     name: &str,
     waits: &[Duration],
     report: &dyn Fn(&str),
@@ -106,6 +174,7 @@ fn supervise(
                 report(&format!("{name} started on try {attempt}"));
             }
         };
+        let args = if attempt == tries { plain } else { args };
         match run(real, args, &mut sockets, &connected) {
             Ok(Run::Ended(code)) => return code,
             Ok(Run::NotStarted(code, why)) => {
@@ -308,7 +377,7 @@ mod tests {
             format!("--forward-fd={fd}").into(),
         ];
         let lines = RefCell::new(Vec::new());
-        let code = supervise("/bin/sh", &args, "WebKitWebProcess", &NO_WAIT, &|l| {
+        let code = supervise("/bin/sh", &args, &args, "WebKitWebProcess", &NO_WAIT, &|l| {
             lines.borrow_mut().push(l.to_string())
         });
         let _ = std::fs::remove_file(&marks);
@@ -329,6 +398,54 @@ mod tests {
         assert_eq!(name(&["--sandbox", "echo"]), None);
         assert_eq!(name(&["--sandbox", "/usr/libexec/glycin-loaders/2+/glycin-svg", web]), None);
         assert_eq!(name(&["--version"]), None);
+    }
+
+    #[test]
+    fn font_settings_reach_webkits_processes() {
+        let web = "/usr/libexec/webkitgtk-6.0/WebKitWebProcess";
+        let given = args(&["--sandbox", "--env=XDG_CONFIG_HOME=/app/config", "--env=A=b", web, "7"]);
+        let root = std::env::temp_dir().join(format!("hylki-fonts-{}", std::process::id()));
+        let (config, dots) = (root.join("config"), root.join("dots"));
+        std::fs::create_dir_all(&config).unwrap();
+        std::fs::create_dir_all(dots.join("fontconfig")).unwrap();
+        // No font settings: nothing to share, nothing changed.
+        assert_eq!(with_font_settings(&given, &config), given);
+
+        let shared = |dir: &Path| {
+            let dir = dir.canonicalize().unwrap();
+            args(&[
+                &format!("--sandbox-expose-path-ro={}/fontconfig", dir.display()),
+                &format!("--env=XDG_CONFIG_HOME={}", dir.display()),
+                "--sandbox",
+                "--env=A=b",
+                web,
+                "7",
+            ])
+        };
+        let fonts = config.join("fontconfig");
+        std::fs::create_dir(&fonts).unwrap();
+        assert_eq!(with_font_settings(&given, &config), shared(&config));
+
+        // Linked from elsewhere: shared from where it really is.
+        std::fs::remove_dir(&fonts).unwrap();
+        std::os::unix::fs::symlink(dots.join("fontconfig"), &fonts).unwrap();
+        assert_eq!(with_font_settings(&given, &config), shared(&dots));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn the_last_try_is_webkits_own() {
+        let tries = RefCell::new(0);
+        let refused = args(&["-c", "exit 1"]);
+        let plain = args(&["-c", "exit 0"]);
+        // A socket for it to hold, or a failure is not tried again.
+        let (_webkit, theirs) = UnixStream::pair().unwrap();
+        let hold: OsString = format!("--forward-fd={}", theirs.into_raw_fd()).into();
+        let with = |a: Vec<OsString>| [a, vec![hold.clone()]].concat();
+        let code = supervise("/bin/sh", &with(refused), &with(plain), "WebKitWebProcess", &NO_WAIT, &|_| {
+            *tries.borrow_mut() += 1
+        });
+        assert_eq!((code, tries.into_inner()), (0, 3));
     }
 
     #[test]

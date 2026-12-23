@@ -60,6 +60,17 @@ fn account_row(label: &str, email: &str, sender: &ComponentSender<PgpKeys>) -> a
     row
 }
 
+/// Takes a key's passphrase out of the keyring.
+pub(super) fn forget_button(fingerprint: &str, sender: &ComponentSender<PgpKeys>) -> gtk::Button {
+    let forget = gtk::Button::with_label(&i18n("Forget Passphrase"));
+    forget.set_valign(gtk::Align::Center);
+    forget.add_css_class("flat");
+    let s = sender.clone();
+    let fingerprint = fingerprint.to_string();
+    forget.connect_clicked(move |_| s.input(PgpKeysInput::ForgetPassphrase(fingerprint.clone())));
+    forget
+}
+
 /// A correspondent's certificate, saying so when it cannot be used.
 pub(crate) fn known_row(known: &Known) -> adw::ActionRow {
     certificate_row(&known.certificate, known.doubt())
@@ -70,11 +81,7 @@ pub(crate) fn known_row(known: &Known) -> adw::ActionRow {
 fn certificate_row(cert: &Certificate, doubt: Option<String>) -> adw::ActionRow {
     let row = adw::ActionRow::new();
     row.add_css_class(crate::ui::preferences::NOT_SEARCHED);
-    let who = match cert.emails.first() {
-        Some(addr) if *addr != cert.subject => format!("{} <{addr}>", cert.subject),
-        _ => cert.subject.clone(),
-    };
-    row.set_title(&gtk::glib::markup_escape_text(&who));
+    row.set_title(&gtk::glib::markup_escape_text(&cert.who()));
     let mut facts = vec![i18n_f("issued by {issuer}", &[("issuer", &cert.issuer)])];
     if let Some(exp) = cert.expires {
         let date = chrono::DateTime::from_timestamp(exp, 0)
@@ -137,7 +144,11 @@ impl PgpKeys {
             self.smime_list.append(&none);
         }
         for cert in &extra.certificates {
-            self.smime_list.append(&certificate_row(cert, None));
+            let row = certificate_row(cert, None);
+            if crate::config::keeps_passphrase(&cert.fingerprint) {
+                row.add_suffix(&forget_button(&cert.fingerprint, sender));
+            }
+            self.smime_list.append(&row);
         }
         if !extra.correspondents.is_empty() {
             let others = adw::ExpanderRow::new();

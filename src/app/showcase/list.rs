@@ -6,13 +6,14 @@ use relm4::prelude::*;
 
 use crate::app::model::AppModel;
 use crate::app::msg::AppMsg;
+use crate::app::showcase::input_after;
 use crate::app::AppModelWidgets;
 use crate::models::FolderKind;
 use crate::ui::attachments_gallery::GalleryInput;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::showcase::showcase_capture;
-use crate::ui::sidebar::SidebarInput;
+use crate::ui::sidebar::{CtxAction, SidebarInput};
 
 impl AppModel {
     /// HYLKI_SHOWCASE_HEIGHTS=1 logs the allocated height of the
@@ -308,6 +309,18 @@ pub(super) fn stage_apply_filters(sender: &ComponentSender<AppModel>) {
                 .unwrap_or_default();
             s.input(AppMsg::ApplyFilters(targets));
         });
+    }
+}
+
+/// HYLKI_SHOWCASE_OLD_MAIL=<account>:<folder path> opens Delete Old Messages…
+/// on that folder at 3s (#842); with HYLKI_SHOWCASE_TOP the dialog is what is
+/// captured.
+pub(super) fn stage_old_mail(sender: &ComponentSender<AppModel>) {
+    let spec = std::env::var("HYLKI_SHOWCASE_OLD_MAIL").ok();
+    let spec = spec.as_deref().and_then(|v| v.split_once(':'));
+    if let Some((Ok(account_id), path)) = spec.map(|(a, p)| (a.parse(), p.to_string())) {
+        let action = CtxAction::DeleteOldMail { account_id, path };
+        input_after(sender, 3, AppMsg::SidebarContext(action));
     }
 }
 

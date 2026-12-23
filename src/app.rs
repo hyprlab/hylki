@@ -24,6 +24,7 @@ relm4::new_stateless_action!(ShortcutsAction, WindowActionGroup, "shortcuts");
 relm4::new_stateless_action!(PrintAction, WindowActionGroup, "print");
 relm4::new_stateless_action!(PrintPreviewAction, WindowActionGroup, "print-preview");
 relm4::new_stateless_action!(OpenFileAction, WindowActionGroup, "open-message-file");
+relm4::new_stateless_action!(ImportMailAction, WindowActionGroup, "import-mail");
 /// Store a setting the user changed and save the settings, if it really
 /// changed; says whether it did, so the caller can apply it.
 macro_rules! pref {
@@ -84,6 +85,7 @@ mod list_folds;
 mod list_header;
 mod list_names;
 mod list_sort;
+mod mail_import;
 mod mail_split;
 mod merge_send;
 mod message_files;
@@ -93,6 +95,7 @@ mod move_tag;
 mod msg;
 mod navigation;
 mod notifications;
+mod old_mail;
 mod outbox;
 mod outgoing;
 mod palette;
@@ -166,6 +169,7 @@ pub(crate) use accounts::finish_keyring_writes;
 pub(crate) use attachments::carried_files;
 pub(crate) use model::AppModel;
 pub(crate) use msg::AppMsg;
+pub(crate) use old_mail::takes_an_age;
 pub(crate) use uri_queue::{
     is_calendar_file, is_message_file, queue_attach_files, queue_calendar_file, queue_calendar_text,
     queue_mailto, queue_message_file, queue_mid, queue_start_view,
@@ -371,9 +375,9 @@ impl SimpleComponent for AppModel {
                         // gallery's columns would hold the window wide
                         // while the mail is showing (#624).
                         set_hhomogeneous: false,
-                        // Swap the mail panes for the attachments gallery or
-                        // the contacts view, at once: no transition.
-                        #[watch]
+                        // Mail is the first page. The other pages are added
+                        // by init_gallery_page after the view is built.
+                        #[watch(skip_init)]
                         set_visible_child_name: if model.showing_gallery {
                             "gallery"
                         } else if model.showing_contacts {
@@ -1102,6 +1106,7 @@ impl SimpleComponent for AppModel {
 
         model.start_outbox_clocks(&sender);
         model.start_update_checks(&sender);
+        model.start_old_mail(&sender);
         ComponentParts { model, widgets }
     }
 

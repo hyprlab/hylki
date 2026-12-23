@@ -4,6 +4,7 @@
 use super::v6::{self, Store};
 use super::{run, Gpg, Run};
 use crate::i18n::i18n;
+use crate::mail::passphrase::SecretKey;
 
 /// A key id or fingerprint in readable groups: its key id, four hex digits
 /// at a time. A v4 key id is a fingerprint's last sixteen digits, a v6 one
@@ -827,6 +828,34 @@ pub(crate) fn secret_key_by_fingerprint(gpg: &Gpg, fpr: &str) -> Option<KeyInfo>
     list_keys(gpg, true)
         .into_iter()
         .find(|k| k.fingerprint.eq_ignore_ascii_case(fpr) && k.usable() && k.can_sign)
+}
+
+/// The user's own key that `id` (a key id or a fingerprint) is of, or is a
+/// subkey of, as the passphrase window names it.
+pub(super) fn secret_key(gpg: &Gpg, id: &str) -> Option<SecretKey> {
+    let args = [
+        "--with-colons",
+        "--with-fingerprint",
+        "--fixed-list-mode",
+        "--list-secret-keys",
+        id,
+    ];
+    let out = run(gpg, &args, b"", None);
+    let text = String::from_utf8_lossy(&out.stdout);
+    let key = parse_colons(&text, true).into_iter().next()?;
+    Some(SecretKey {
+        name: key.primary_uid().to_string(),
+        issuer: None,
+        on_card: text.lines().any(on_card),
+        fingerprint: key.fingerprint,
+    })
+}
+
+/// Whether a `sec` or `ssb` record has a card's serial number, where a key
+/// on this computer has "+" and a missing one "#" (doc/DETAILS, field 15).
+fn on_card(record: &str) -> bool {
+    let mut f = record.split(':');
+    matches!(f.next(), Some("sec" | "ssb")) && f.nth(13).is_some_and(|serial| serial.len() > 1)
 }
 
 #[cfg(test)]

@@ -1,7 +1,9 @@
 //! Signing and encrypting outgoing mail.
 
-use super::{run, Gpg};
+use super::keys::secret_key;
+use super::{run, run_with_key, Gpg};
 use crate::i18n::i18n;
+use crate::mail::passphrase::Purpose;
 
 /// A detached, armoured signature over `data` by `local_user`, with the
 /// `micalg` value RFC 3156 wants beside it ("pgp-sha256"), read from gpg's
@@ -15,13 +17,17 @@ pub(crate) fn sign_detached(
     if let Some(signed) = super::v6::sign_detached(gpg, data, local_user) {
         return signed;
     }
-    let out = run(
+    let (out, locked) = run_with_key(
         gpg,
+        Purpose::Sign,
         &["--armor", "--local-user", local_user, "--detach-sign"],
         data,
-        None,
+        |_| secret_key(gpg, local_user),
     );
     if out.stdout.is_empty() {
+        if let Some(locked) = locked {
+            return Err(locked.not_signed());
+        }
         if let Some(b) = super::agent_blocked(gpg) {
             return Err(b.one_line());
         }
@@ -101,8 +107,14 @@ pub(crate) fn encrypt(
         }
     }
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
-    let out = run(gpg, &args, data, None);
+    let (out, locked) = match local_user {
+        Some(user) => run_with_key(gpg, Purpose::Sign, &args, data, |_| secret_key(gpg, user)),
+        None => (run(gpg, &args, data, None), None),
+    };
     if out.stdout.is_empty() {
+        if let Some(locked) = locked {
+            return Err(locked.not_signed());
+        }
         if let Some(b) = super::agent_blocked(gpg) {
             return Err(b.one_line());
         }

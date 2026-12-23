@@ -218,15 +218,18 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   of your own on a POP3 account, and the Simplified Chinese translation.
 - [**inryoku**](https://github.com/yukionr) ([#799](https://github.com/hyprlab/hylki/pull/799),
   [#796](https://github.com/hyprlab/hylki/pull/796), [#795](https://github.com/hyprlab/hylki/pull/795),
-  [#833](https://github.com/hyprlab/hylki/pull/833)):
+  [#833](https://github.com/hyprlab/hylki/pull/833), [#854](https://github.com/hyprlab/hylki/pull/854),
+  [#855](https://github.com/hyprlab/hylki/pull/855), [#856](https://github.com/hyprlab/hylki/pull/856)):
   previews that open with dashes kept at startup, task dates kept on the
   day picked in the panel's time zone, month view clicks kept to the date
-  and the count, every cached inbox shown at once at launch, and the
+  and the count, every cached inbox shown at once at launch, old downloads
+  removed when a limit is set, big folders synced much faster, and the
   Japanese translation.
 - [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834), [#837](https://github.com/hyprlab/hylki/pull/837),
-  [#850](https://github.com/hyprlab/hylki/pull/850)):
+  [#850](https://github.com/hyprlab/hylki/pull/850), [#857](https://github.com/hyprlab/hylki/pull/857)):
   Ctrl+T for conversation grouping, with the open message kept in view, mail
-  marked read as it goes to Trash, and a review of the Italian translation.
+  marked read as it goes to Trash, people's names kept in replies and in the
+  reader, and a review of the Italian translation.
 - [**Guillaume Fourrier**](https://github.com/EkilDeew) ([#839](https://github.com/hyprlab/hylki/pull/839)):
   a keychain of Hylki's own for its passwords and sign-in tokens.
 

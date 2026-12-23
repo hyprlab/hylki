@@ -182,6 +182,10 @@ msgstr "Vermelde bijlagen"
 msgid "Read an attachment"
 msgstr "Lees een bijlage"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Lees een bijlage"
+
 msgid "Looked up contacts"
 msgstr "Contacten opgezocht"
 
@@ -251,6 +255,10 @@ msgstr "Indeling"
 
 msgid "Open Message File…"
 msgstr "Berichtenbestand openen…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Bestand importeren…"
 
 msgid "Print Preview…"
 msgstr "Afdrukvoorbeeld…"
@@ -376,6 +384,9 @@ msgstr "Opslaan als bestand…"
 
 msgid "More"
 msgstr "Meer"
+
+msgid "Import…"
+msgstr "Importeren…"
 
 msgid "Copy To…"
 msgstr "Kopiëren naar…"
@@ -1207,6 +1218,64 @@ msgstr "Sorteren"
 msgid "New Message from Template…"
 msgstr "Nieuw bericht van sjabloon…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Een bericht voorbereid"
+msgstr[1] "Een bericht voorbereid"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Postvak IN"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Instellingen geïmporteerd"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Blijf bewerken"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importeren"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Eén bericht verplaatsen naar {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "{done} van {total} berichten importeren…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Eén bericht kon niet worden verplaatst naar {account}: {error}"
+msgstr[1] "{n} berichten kunnen niet worden verplaatst naar {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"De verbinding met {account} stopte na een interne fout en werd opnieuw "
+"opgestart."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} bericht aan het versturen…"
@@ -1268,6 +1337,78 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Eén bericht kopiëren naar Op deze computer…"
 msgstr[1] "{n} berichten kopiëren naar op deze computer…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Move to Trash"
+msgstr "Naar de prullenbak"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Jaar"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Bericht versturen…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Nog geen berichten om op te reageren."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} bericht"
+msgstr[1] "{count} berichten"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Het bestand kon niet worden geopend"
+
+msgid "No {v1} folder available"
+msgstr "Geen {v1}-map beschikbaar"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Verwijder {n} berichten"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Spam automatisch legen"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Het bestand kon niet worden geopend"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1797,9 +1938,6 @@ msgstr ""
 "Ze worden van de server gewist in plaats van naar de prullenbak te gaan. Dit "
 "kan niet ongedaan worden gemaakt."
 
-msgid "No {v1} folder available"
-msgstr "Geen {v1}-map beschikbaar"
-
 msgid "No Junk folder available for this account"
 msgstr "Er is geen map met ongewenste e-mail beschikbaar voor dit account"
 
@@ -1938,12 +2076,6 @@ msgstr "Kon de gebeurtenis niet toevoegen: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr ""
-"De verbinding met {account} stopte na een interne fout en werd opnieuw "
-"opgestart."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2410,6 +2542,15 @@ msgid "The file has no rows below its first."
 msgstr "Het bestand heeft geen rijen onder de eerste."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Hylki sloot af voordat het bericht werd verzonden."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2467,6 +2608,12 @@ msgstr "Gedecodeerd met je sleutel."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Versleuteld met sleutel {id}, die niet in je sleutelhanger zit."
@@ -2653,17 +2800,26 @@ msgstr ""
 "GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Het certificaat van de server kan niet worden geverifieerd: {error}"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Gecodeerd; ondertekend met een sleutel die je niet hebt ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Gecodeerd bericht"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3321,9 +3477,6 @@ msgstr "Alias bewerken"
 msgid "Add Alias"
 msgstr "Alias toevoegen"
 
-msgid "Save"
-msgstr "Opslaan"
-
 msgid "Display name (optional)"
 msgstr "Weergavenaam (optioneel)"
 
@@ -3882,9 +4035,6 @@ msgstr "Alles behalve Prullenbak en Spam"
 
 msgid "Remove smart folder"
 msgstr "Slimme map verwijderen"
-
-msgid "Inbox"
-msgstr "Postvak IN"
 
 msgid "Sent"
 msgstr "Verzonden"
@@ -4661,19 +4811,6 @@ msgstr "Overal"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Jaar"
 
 msgid "Day {n}"
 msgstr ""
@@ -6898,8 +7035,8 @@ msgstr[0] "Een nieuw bericht"
 msgstr[1] "Een nieuw bericht"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Kopiëren naar…"
+msgid "Import All…"
+msgstr "Alles importeren"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7132,6 +7269,59 @@ msgstr ""
 "browser \n"
 " • Het updaten van \"xdg-desktop-portal\" en opnieuw inloggen kan het openen "
 "van links direct verhelpen"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mappen"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Mappen in dit account kunnen geen andere mappen bevatten."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Filter toevoegen"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Map toevoegen"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Geen berichten"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "In {folder}"
+msgstr[1] "In {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importeren uit e-mail"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Filter toevoegen…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Berichtenbestand openen"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Map toevoegen"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365-accounts controleren met het bovenstaande interval."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Hiervoor heb je het veld nodig dat het adres bevat, zoals {{Email}}."
@@ -7804,6 +7994,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statusbalk ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Voer het wachtwoord in om in te loggen."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Wachtwoordzin"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Klok"
+
+msgid "Passphrase"
+msgstr "Wachtwoordzin"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Bevestig de wachtwoordzin"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Gesigneerd door {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7870,8 +8092,8 @@ msgid "Key Details"
 msgstr "Details"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Gesigneerd door {signer}"
+msgid "Forget Passphrase"
+msgstr "Wachtwoordzin"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -7923,9 +8145,6 @@ msgstr "Genereer"
 
 msgid "Expires"
 msgstr "Verloopt"
-
-msgid "Passphrase"
-msgstr "Wachtwoordzin"
 
 msgid "Confirm passphrase"
 msgstr "Bevestig de wachtwoordzin"
@@ -8001,9 +8220,6 @@ msgstr "keys.openpgp.org leert naar wie je schrijft."
 
 msgid "Your keys"
 msgstr "Jouw sleutels"
-
-msgid "Import…"
-msgstr "Importeren…"
 
 msgid "Generate…"
 msgstr "Genereer…"
@@ -8625,6 +8841,9 @@ msgstr "Vindt e-mail die nog niet is gedownload."
 msgid "Read attachments"
 msgstr "Lees bijlagen"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Berichten voorbereiden"
 
@@ -8641,9 +8860,6 @@ msgstr "Tags toevoegen en verwijderen"
 
 msgid "Move and archive"
 msgstr "Verplaatsen en archiveren"
-
-msgid "Move to Trash"
-msgstr "Naar de prullenbak"
 
 msgid "See open conversation"
 msgstr "Zie open gesprek"
@@ -9310,15 +9526,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Kan de extensie niet installeren"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Gedownloade e-mail verwijderen?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "E-mail en bijlagen op deze computer worden verwijderd en opnieuw opgehaald "
 "wanneer ze worden geopend. Er verandert niets op de server."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Gedownloade e-mail verwijderen?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Kan de extensie niet verwijderen"
@@ -9637,6 +9858,10 @@ msgstr "Filters toepassen"
 
 msgid "Edit Filter…"
 msgstr "Filter bewerken…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Verwijder {n} berichten"
 
 msgid "Rename Folder…"
 msgstr "Map hernoemen…"
@@ -10397,9 +10622,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Kan {path}: {e} niet importeren"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "{done} van {total} berichten importeren…"
 
 msgid "A folder by that name already exists"
 msgstr "Er bestaat al een map met die naam"
@@ -11749,6 +11971,10 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Kopiëren naar…"
 
 #, fuzzy
 #~ msgid "Plain Emoji"

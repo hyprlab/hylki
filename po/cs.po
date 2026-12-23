@@ -207,6 +207,10 @@ msgstr "Vypsal přílohy"
 msgid "Read an attachment"
 msgstr "Přečetl přílohu"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Přečetl přílohu"
+
 msgid "Looked up contacts"
 msgstr "Vyhledal kontakty"
 
@@ -276,6 +280,10 @@ msgstr "Rozložení"
 
 msgid "Open Message File…"
 msgstr "Otevřít soubor zprávy…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importovat soubor…"
 
 msgid "Print Preview…"
 msgstr "Náhled tisku…"
@@ -396,6 +404,9 @@ msgstr "Uložit jako soubor…"
 
 msgid "More"
 msgstr "Další"
+
+msgid "Import…"
+msgstr "Importovat…"
 
 msgid "Copy To…"
 msgstr "Kopírovat do…"
@@ -1221,6 +1232,64 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Připravil zprávu"
+msgstr[1] "Připravil zprávu"
+msgstr[2] "Připravil zprávu"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Doručená pošta"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Nastavení importováno"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Pokračovat v úpravách"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importovat"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Přesouvání jedné zprávy do účtu {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importování {done} z {total} zpráv…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Jednu zprávu se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[1] "{n} zprávy se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[2] "{n} zpráv se nepodařilo přesunout do účtu {account}: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "připojení k serveru bylo restartováno"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Odesílání {n} zprávy…"
@@ -1283,6 +1352,78 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopírování jedné zprávy do složky Na tomto počítači…"
 msgstr[1] "Kopírování {n} zpráv do složky Na tomto počítači…"
 msgstr[2] "Kopírování {n} zpráv do složky Na tomto počítači…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Move to Trash"
+msgstr "Přesouvat do koše"
+
+msgid "Days"
+msgstr "Dny"
+
+msgid "Weeks"
+msgstr "Týdny"
+
+msgid "Months"
+msgstr "Měsíce"
+
+msgid "Years"
+msgstr "Roky"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Odesílání zprávy…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Zatím nejsou žádné zprávy, na které by šlo odpovědět."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} zpráva"
+msgstr[1] "{count} zprávy"
+msgstr[2] "{count} zpráv"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Kód se nepodařilo zkopírovat"
+
+msgid "No {v1} folder available"
+msgstr "Složka {v1} není k dispozici"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Smazat zprávy ({n})"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Automaticky vysypávat Nevyžádanou poštu"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Jednu zprávu se na serveru nepodařilo přesunout."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Kód se nepodařilo zkopírovat"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1788,9 +1929,6 @@ msgstr ""
 "Zprávy budou místo přesunu do koše vymazány ze serveru. Tuto akci nelze "
 "vrátit zpět."
 
-msgid "No {v1} folder available"
-msgstr "Složka {v1} není k dispozici"
-
 msgid "No Junk folder available for this account"
 msgstr "Pro tento účet není k dispozici složka Nevyžádaná pošta"
 
@@ -1926,9 +2064,6 @@ msgstr "Nepodařilo se přidat událost: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Nepodařilo se přidat úkol: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "připojení k serveru bylo restartováno"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2378,6 +2513,17 @@ msgid "The file has no rows below its first."
 msgstr "Soubor neobsahuje žádné řádky pod prvním řádkem."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+"Výzva k zadání heslové fráze byla zrušena. Pro dešifrování zprávu znovu "
+"otevřete."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2446,6 +2592,11 @@ msgid ""
 msgstr ""
 "Výzva k zadání heslové fráze byla zrušena. Pro dešifrování zprávu znovu "
 "otevřete."
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Zašifrováno pro klíč {id}, který není ve vaší klíčence."
@@ -2621,16 +2772,26 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+
+#, fuzzy
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Certifikát S/MIME pro {address} byl odvolán."
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Šifrováno; podepsáno klíčem, který nemáte ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Šifrovaná zpráva"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3272,9 +3433,6 @@ msgstr "Upravit alias"
 msgid "Add Alias"
 msgstr "Přidat alias"
 
-msgid "Save"
-msgstr "Uložit"
-
 msgid "Display name (optional)"
 msgstr "Zobrazované jméno (volitelné)"
 
@@ -3819,9 +3977,6 @@ msgstr "Vše kromě Koše a Nevyžádané pošty"
 
 msgid "Remove smart folder"
 msgstr "Odebrat chytrou složku"
-
-msgid "Inbox"
-msgstr "Doručená pošta"
 
 msgid "Sent"
 msgstr "Odeslaná pošta"
@@ -4567,18 +4722,6 @@ msgstr "Každých"
 
 msgid "Unit"
 msgstr "Jednotka"
-
-msgid "Days"
-msgstr "Dny"
-
-msgid "Weeks"
-msgstr "Týdny"
-
-msgid "Months"
-msgstr "Měsíce"
-
-msgid "Years"
-msgstr "Roky"
 
 msgid "Day {n}"
 msgstr "{n}. den"
@@ -6706,8 +6849,9 @@ msgstr[0] "Jedna zpráva"
 msgstr[1] "{n} zprávy"
 msgstr[2] "{n} zpráv"
 
-msgid "Copy All To…"
-msgstr "Zkopírovat vše do…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importovat vše"
 
 msgid "Search senders and subjects"
 msgstr "Hledat odesílatele a předměty"
@@ -6929,6 +7073,60 @@ msgstr ""
 "prohlížeči\n"
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Složky"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Složky v tomto účtu nemohou obsahovat další složky."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Soubor se nepodařilo otevřít"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Přidat filtr"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Přidat složku"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Žádné zprávy"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Ve složce {folder}"
+msgstr[1] "Ve složce {folder}"
+msgstr[2] "Ve složce {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importovat z pošty"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Přidat filtr…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Otevřít zprávu nebo soubor mbox"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Přidat složku"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Účty Microsoft 365 kontrolují poštu v intervalu nastaveném výše."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Pole „Komu“ vyžaduje sloupec obsahující adresu, například {{Email}}."
@@ -7587,6 +7785,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Stavový řádek ({n})"
 
+#, fuzzy
+msgid "Wrong passphrase. Try again."
+msgstr "Chybné heslo. Zkuste to znovu."
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Pro přihlášení zadejte heslo."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Heslová fráze"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Hodiny"
+
+msgid "Passphrase"
+msgstr "Heslová fráze"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Potvrdit heslovou frázi"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr "vydavatel: {issuer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "Vložte otisk, který jste obdrželi"
 
@@ -7647,8 +7877,9 @@ msgstr "Klíče"
 msgid "Key Details"
 msgstr "Podrobnosti klíče"
 
-msgid "issued by {issuer}"
-msgstr "vydavatel: {issuer}"
+#, fuzzy
+msgid "Forget Passphrase"
+msgstr "Heslová fráze"
 
 msgid "gpgsm {version} found."
 msgstr "Nalezen nástroj gpgsm {version}."
@@ -7699,9 +7930,6 @@ msgstr "Vygenerovat"
 
 msgid "Expires"
 msgstr "Platnost"
-
-msgid "Passphrase"
-msgstr "Heslová fráze"
 
 msgid "Confirm passphrase"
 msgstr "Potvrdit heslovou frázi"
@@ -7780,9 +8008,6 @@ msgstr "Server keys.openpgp.org se dozví, komu píšete."
 
 msgid "Your keys"
 msgstr "Vaše klíče"
-
-msgid "Import…"
-msgstr "Importovat…"
 
 msgid "Generate…"
 msgstr "Vygenerovat…"
@@ -8402,6 +8627,9 @@ msgstr "Najde i poštu, která ještě není stažená."
 msgid "Read attachments"
 msgstr "Číst přílohy"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Připravovat zprávy"
 
@@ -8416,9 +8644,6 @@ msgstr "Přidávat a odebírat štítky"
 
 msgid "Move and archive"
 msgstr "Přesouvat a archivovat"
-
-msgid "Move to Trash"
-msgstr "Přesouvat do koše"
 
 msgid "See open conversation"
 msgstr "Zobrazovat otevřenou konverzaci"
@@ -9033,15 +9258,20 @@ msgstr "Zprávy {bodies}, přílohy {files}. Celkem {total} včetně seznamu zpr
 msgid "Could Not Install the Extension"
 msgstr "Rozšíření se nepodařilo nainstalovat"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Odebrat staženou poštu?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Pošta a přílohy v tomto počítači budou odebrány a při otevření se znovu "
 "stáhnou. Na serveru se nic nezmění."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Odebrat staženou poštu?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Rozšíření se nepodařilo odebrat"
@@ -9345,6 +9575,10 @@ msgstr "Použít filtry"
 
 msgid "Edit Filter…"
 msgstr "Upravit filtr…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Smazat zprávy ({n})"
 
 msgid "Rename Folder…"
 msgstr "Přejmenovat složku…"
@@ -10092,9 +10326,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Nepodařilo se importovat {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Importování {done} z {total} zpráv…"
 
 msgid "A folder by that name already exists"
 msgstr "Složka s tímto názvem již existuje"
@@ -11367,6 +11598,9 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "Zkopírovat vše do…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Akce po najetí myší"

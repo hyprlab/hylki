@@ -8,7 +8,8 @@ use crate::worker::graph::index::{
     graph_backfill_with, graph_index_plan, graph_sync_folder, GraphRun, GRAPH_BACKFILL_CHUNK,
 };
 use crate::worker::graph::messages::{
-    graph_due, graph_find_by_msgid, graph_id_page, graph_ids_url, graph_message, GRAPH_FIRST_PAGE,
+    graph_due, graph_find_by_msgid, graph_id_page, graph_ids_url, graph_message, graph_old_ids,
+    GRAPH_FIRST_PAGE,
 };
 use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
@@ -442,6 +443,33 @@ fn a_due_date_is_read_only_from_an_open_flag() {
     );
 }
 
+/// #842: every page of the old mail is read, and only what is known not to
+/// be starred is named.
+#[test]
+fn old_mail_is_listed_whole_without_the_starred() {
+    let item =
+        |id: &str, status: &str| serde_json::json!({ "id": id, "flag": { "flagStatus": status } });
+    let (origin, server) = serve(vec![
+        answer(
+            "receivedDateTime%20lt%202026-08-01T00:00:00Z",
+            200,
+            serde_json::json!({
+                "value": [item("M1", "notFlagged"), item("M2", "flagged")],
+                "@odata.nextLink": "{origin}/next",
+            }),
+        ),
+        answer(
+            "/next",
+            200,
+            serde_json::json!({ "value": [item("M3", "complete"), { "id": "M4" }] }),
+        ),
+    ]);
+    let base = format!("{origin}/me");
+    let ids = graph_old_ids("t", &base, "F1", "2026-08-01T00:00:00Z").expect("ids");
+    assert_eq!(ids, ["M1", "M3"]);
+    assert!(server.join().expect("server")[0].contains("/mailFolders/F1/"));
+}
+
 /// #536: kept offline, a message's MIME comes down from `$value` and is
 /// written to the cache with its attachment; a cached message the index
 /// did not list is gone from the server and asked for at no URL, and the
@@ -574,4 +602,21 @@ fn a_shared_mailbox_is_reached_under_its_address() {
         server.join().unwrap(),
         ["/users/team@example.com/mailFolders/G1"]
     );
+}
+
+/// Recipients keep their names, one that only repeats the address is left
+/// out, and a Reply-To that repeats From is dropped (#857).
+#[test]
+fn recipients_keep_their_names() {
+    let person = |name: &str, address: &str| serde_json::json!({ "emailAddress": { "name": name, "address": address } });
+    let mut v = graph_msg("M1", "2026-09-10T00:00:00Z");
+    v["from"] = person("Ada", "ada@example.org");
+    v["replyTo"] = serde_json::json!([person("Ada", "Ada@example.org")]);
+    v["toRecipients"] = serde_json::json!([
+        person("Doe, Jane", "jane@example.org"),
+        person("You@example.org", "you@example.org")
+    ]);
+    let (m, _) = graph_message(&v, 1, 1).unwrap();
+    assert_eq!(m.to, "\"Doe, Jane\" <jane@example.org>, you@example.org");
+    assert_eq!(m.reply_to, "");
 }

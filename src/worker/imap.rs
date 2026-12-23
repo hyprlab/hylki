@@ -30,6 +30,7 @@ mod doubled_flags;
 pub(super) mod fetch_mode;
 mod flag_sync;
 mod folders;
+mod from_file;
 pub(super) mod gmail;
 mod handle_read;
 mod handle_send;

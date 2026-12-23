@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::inbound::{detect, is_encrypted, judged, unwrap_message, Shape};
+use super::inbound::{detect, is_encrypted, judged, unwrap_message, Shape, why_not_decrypted};
 use super::standing::{Signer, Standing};
 use super::test_keybox::{keybox, DropKeybox};
 use super::{keybox as checking, run, sign_detached, Certificate, Gpgsm};
@@ -369,4 +369,49 @@ fn each_state_of_the_certificate_has_its_own_words() {
         assert_eq!(s.short_label(), "Signed by another address");
         assert_eq!(s.css_class(), "pgp-warn");
     }
+}
+
+/// The log from #847: to the user, whose key could not be used, and then to
+/// the sender, whose certificate is not in the keybox.
+#[test]
+fn a_failed_key_of_ones_own_is_no_missing_certificate() {
+    let own = || {
+        vec![Certificate {
+            subject: "Ann".into(),
+            emails: vec!["ann@hylki.invalid".into()],
+            issuer: "GEANT S/MIME RSA 1".into(),
+            fingerprint: "ABCD".into(),
+            expires: None,
+            revoked: false,
+            unusable: false,
+            signs: true,
+            encrypts: true,
+            authority: false,
+            validity: None,
+        }]
+    };
+    let says = |fingerprint: &str, reason: &str| {
+        let log = format!(
+            "gpgsm: encrypted to rsa4096 key {fingerprint}\n\
+             gpgsm: error decrypting session key: {reason}\n\
+             gpgsm: decrypting session key failed: {reason}\n\
+             gpgsm: failed to find the certificate: Not found\n\
+             gpgsm: message decryption failed: Not found <Keybox>\n"
+        );
+        why_not_decrypted(&log, "", own)
+    };
+    assert_eq!(
+        says("ABCD", "No such file or directory"),
+        "The S/MIME certificate for ann@hylki.invalid could not decrypt this message: \
+         No such file or directory."
+    );
+    assert_eq!(
+        says("ABCD", "Bad passphrase"),
+        "Wrong passphrase for the S/MIME certificate for ann@hylki.invalid."
+    );
+    let missing = "Encrypted to a certificate you do not have.";
+    // Someone else's certificate that is in the keybox, without its key.
+    assert_eq!(says("EF01", "No SmartCard daemon"), missing);
+    let none = "gpgsm: failed to find the certificate: Not found\n";
+    assert_eq!(why_not_decrypted(none, "", own), missing);
 }

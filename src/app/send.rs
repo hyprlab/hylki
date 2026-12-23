@@ -11,6 +11,7 @@ use crate::models::Message;
 use crate::ui::compose::ComposeInput;
 use crate::ui::keymap::{focus_in_compose, focus_is_text};
 use crate::ui::message_list::MessageListInput;
+use crate::worker::send_journal::Written;
 use crate::worker::{MailRequest, OutgoingMessage};
 
 use super::model::AppModel;
@@ -177,7 +178,7 @@ impl AppModel {
         );
         let s = sender.clone();
         gtk::glib::spawn_future_local(async move {
-            let id = gtk::gio::spawn_blocking(move || {
+            let written = gtk::gio::spawn_blocking(move || {
                 crate::worker::send_journal::write(
                     account_id,
                     &account,
@@ -186,15 +187,19 @@ impl AppModel {
                 )
             })
             .await
-            .ok()
-            .flatten();
-            s.input(AppMsg::Journaled { ticket, id });
+            .unwrap_or(Written::NotKept);
+            s.input(AppMsg::Journaled { ticket, written });
         });
     }
 
     /// A message's copy is in the Outbox, or could not be written. If its
     /// delay is over meanwhile, it goes to its worker now.
-    fn journaled(&mut self, ticket: u64, id: Option<u32>) {
+    fn journaled(&mut self, ticket: u64, written: Written, sender: &ComponentSender<Self>) {
+        let id = match written {
+            Written::Kept(id) => Some(id),
+            Written::NotKept => None,
+            Written::NotSigned(why) => return self.not_signed(ticket, &why, sender),
+        };
         let due = {
             let mut list = self.outgoing.borrow_mut();
             match list.iter_mut().find(|o| o.ticket == ticket) {
@@ -223,6 +228,33 @@ impl AppModel {
                 }
             }
         }
+    }
+
+    /// The user cancelled the prompt for the key to sign a message with: it
+    /// comes back to its composer, as Undo Send brings it, and a merge stops.
+    fn not_signed(&mut self, ticket: u64, why: &str, sender: &ComponentSender<Self>) {
+        let taken = {
+            let mut list = self.outgoing.borrow_mut();
+            let at = list.iter().position(|o| o.ticket == ticket);
+            at.map(|i| list.remove(i))
+        };
+        match taken {
+            Some(mut o) => {
+                // No copy was written, and the version in the Outbox it was
+                // edited from is still there.
+                o.journal = super::outgoing::Journal::NotKept;
+                crate::desktop::send_log::note_message(
+                    &o.account.email,
+                    &o.message,
+                    "not signed: back in the composer",
+                );
+                self.take_back(o, sender);
+            }
+            None if self.merge_not_signed(ticket, sender) => {}
+            // Undone while the prompt was up.
+            None => return,
+        }
+        self.show_toast(&adw::Toast::new(why));
     }
 
     /// Take a message's copy out of the Outbox: Undo took it back.
@@ -397,12 +429,17 @@ impl AppModel {
                 .position(|o| o.ticket == ticket && o.held)
                 .map(|i| list.remove(i))
         };
-        let Some(mut o) = taken else { return };
+        let Some(o) = taken else { return };
         crate::desktop::send_log::note_message(
             &o.account.email,
             &o.message,
             "Undo Send: back in the composer",
         );
+        self.take_back(o, sender);
+    }
+
+    /// Reopen a message its worker never had.
+    fn take_back(&mut self, mut o: super::outgoing::Outgoing, sender: &ComponentSender<Self>) {
         o.toast.dismiss();
         // Its copy leaves the Outbox, now or once written (`journaled`
         // finds no message for it). The version it was edited from went
@@ -415,7 +452,7 @@ impl AppModel {
             super::outgoing::Journal::Writing => o.message.outbox_origin = None,
             super::outgoing::Journal::NotKept => {}
         }
-        self.unmark_answered(ticket);
+        self.unmark_answered(o.ticket);
         self.send_morph.finish();
         self.drop_provisional(&o.message.in_reply_to);
         let account_id = o.account_id;
@@ -493,7 +530,7 @@ impl AppModel {
 
             AppMsg::DispatchSend(ticket) => self.dispatch_send(ticket),
 
-            AppMsg::Journaled { ticket, id } => self.journaled(ticket, id),
+            AppMsg::Journaled { ticket, written } => self.journaled(ticket, written, &sender),
 
             AppMsg::UndoSend(ticket) => self.undo_send(ticket, &sender),
 

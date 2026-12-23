@@ -11,8 +11,8 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::{
     AboutAction, AccountsAction, AppModelWidgets, ConsoleAction, FindAction, FullscreenAction,
-    OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction, RedoAction,
-    ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
+    ImportMailAction, OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction,
+    RedoAction, ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
 };
 
 /// Which saved size a window keeps: the main window's, or the one every
@@ -116,6 +116,7 @@ pub(super) fn exit_now(
     super::outgoing::park_held(outgoing);
     super::merge_send::park_waiting(merges);
     finish_keyring_writes();
+    crate::mail::stop_agents();
     // No assistant can reach an app that has gone.
     crate::mcp::remove_socket();
     std::process::exit(0)
@@ -352,6 +353,9 @@ impl AppModel {
         let merges = self.merges.clone();
         let quit = gtk::gio::SimpleAction::new("quit", None);
         quit.connect_activate(move |_, _| {
+            if crate::ui::passphrase::holds_a_message() {
+                return;
+            }
             // Same teardown as closing the last window: save the geometry,
             // then exit rather than unwinding through GTK and WebKit.
             save_window_geometry(&window);
@@ -534,6 +538,10 @@ pub(super) fn install_window_actions(
     let open_sender = sender.clone();
     group.add_action(RelmAction::<OpenFileAction>::new_stateless(move |_| {
         open_sender.input(AppMsg::PickMessageFile);
+    }));
+    let import_sender = sender.clone();
+    group.add_action(RelmAction::<ImportMailAction>::new_stateless(move |_| {
+        import_sender.input(AppMsg::ImportMail);
     }));
     // The status bar reveals itself for errors; this is the manual path
     // (the dedicated button is gone from the sidebar).

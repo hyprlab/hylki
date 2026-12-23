@@ -63,7 +63,12 @@ fn cap_text(cap: AssistantCap) -> (String, Option<String>) {
             i18n("Search on the mail server"),
             Some(i18n("Finds mail not downloaded yet.")),
         ),
-        AssistantCap::Attachments => (i18n("Read attachments"), None),
+        AssistantCap::Attachments => (
+            i18n("Read attachments"),
+            Some(i18n(
+                "Agents can also save copies, which are kept for a day.",
+            )),
+        ),
         AssistantCap::Draft => (
             i18n("Prepare messages"),
             Some(i18n("Each opens in a window for you to check and send.")),

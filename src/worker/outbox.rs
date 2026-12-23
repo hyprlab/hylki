@@ -180,7 +180,8 @@ pub(super) fn queue_outbox_message(
         super::send_journal::release(id);
         return Some(id);
     }
-    let id = build_for_outbox(account, msg)?
+    let id = build_for_outbox(account, msg)
+        .ok()?
         .insert(cache, account_id, msg, sent_path, error, send_at)?;
     // Queue first, drop the version it was edited from second: a crash in
     // between leaves the message queued twice, which is recoverable, rather
@@ -211,7 +212,7 @@ type BuiltCopies = (Vec<u8>, Vec<(String, Vec<u8>)>);
 pub(super) fn build_for_outbox(
     account: &AccountConfig,
     msg: &OutgoingMessage,
-) -> Option<BuiltForOutbox> {
+) -> Result<BuiltForOutbox, String> {
     let (email, copies) = match build_outgoing(account, msg) {
         Ok(Built::One(email)) => (email, None),
         Ok(Built::Copies(c)) => {
@@ -223,7 +224,7 @@ pub(super) fn build_for_outbox(
         }
         Err(e) => {
             tracing::warn!("could not build the message for the outbox: {e}");
-            return None;
+            return Err(e.to_string());
         }
     };
     let envelope = email.envelope().clone();
@@ -239,7 +240,7 @@ pub(super) fn build_for_outbox(
     } else {
         msg.body.split_whitespace().collect::<Vec<_>>().join(" ")
     };
-    Some(BuiltForOutbox {
+    Ok(BuiltForOutbox {
         from: envelope.from().map(|f| f.to_string()).unwrap_or_default(),
         rcpts: envelope.to().iter().map(|a| a.to_string()).collect(),
         recipients,

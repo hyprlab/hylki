@@ -19,7 +19,7 @@ use crate::worker::jmap::messages::{
 };
 use crate::worker::jmap::ops::{
     crlf_line_endings, jmap_destroy_all, jmap_import_draft, jmap_import_email,
-    jmap_import_template, jmap_set_emails, jmap_strip_attachment,
+    jmap_import_template, jmap_old_ids, jmap_set_emails, jmap_strip_attachment,
 };
 use crate::worker::jmap::send::{jmap_identities, jmap_identity_for, jmap_submit, pick_identity};
 use crate::worker::jmap::wire::{
@@ -156,6 +156,28 @@ fn state_with(path: &str, folder_id: u32, mailbox: &str) -> JmapState {
         .folders
         .insert(path.to_string(), (folder_id, mailbox.to_string()));
     state
+}
+
+/// #842: old mail is asked for without the starred, and comes with the blob
+/// ids the move and a later read go by.
+#[test]
+fn old_mail_is_found_with_its_blobs() {
+    let (s, server) = serve_api(vec![
+        query_page(&["M1", "M2"], "q1", 2, 0),
+        serde_json::json!([["Email/get", { "list": [
+            { "id": "M1", "blobId": "B1" }, { "id": "M2", "blobId": "B2" },
+        ] }, "0"]]),
+    ]);
+    let ids = jmap_old_ids(&s, "MB", "2026-08-01T00:00:00Z").expect("ids");
+    let pair = |id: &str, blob: &str| (id.to_string(), blob.to_string());
+    assert_eq!(ids, [pair("M1", "B1"), pair("M2", "B2")]);
+    let asked = server.join().expect("server");
+    assert_eq!(
+        asked[0]["methodCalls"][0][1]["filter"],
+        serde_json::json!({
+            "inMailbox": "MB", "before": "2026-08-01T00:00:00Z", "notKeyword": "$flagged",
+        })
+    );
 }
 
 /// #429: what a complete id listing asks of the cache.
@@ -947,4 +969,20 @@ fn errors_name_the_call() {
     let resp = responses.as_array().unwrap();
     let tag = resp[0][2].as_str().unwrap();
     assert_eq!(names[tag.parse::<usize>().unwrap()], "Email/query");
+}
+
+/// Recipients keep their names, and a Reply-To that repeats From under a
+/// name is still dropped (#857).
+#[test]
+fn recipients_keep_their_names() {
+    let mut v = jmap_email("M1", "2026-09-01T09:00:00Z");
+    v["from"] = serde_json::json!([{ "name": "Ada", "email": "ada@example.org" }]);
+    v["replyTo"] = serde_json::json!([{ "name": "Ada", "email": "Ada@example.org" }]);
+    v["to"] = serde_json::json!([
+        { "name": "Doe, Jane", "email": "jane@example.org" },
+        { "name": null, "email": "you@example.org" }
+    ]);
+    let (m, _, _) = jmap_message(&v, 1, 1).unwrap();
+    assert_eq!(m.to, "\"Doe, Jane\" <jane@example.org>, you@example.org");
+    assert_eq!(m.reply_to, "");
 }

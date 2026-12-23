@@ -4,6 +4,7 @@ use super::keys::{key_display, signing_key};
 use super::status::{parse_status, signature_verdict, trust_note, Outcome};
 use super::{available, run, Gpg};
 use crate::i18n::{i18n, i18n_f};
+use crate::mail::passphrase::{Locked, Purpose};
 use crate::models::{PgpSignature, PgpStatus, PgpTrust};
 
 /// The OpenPGP structure a raw message carries, if any.
@@ -262,24 +263,12 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
     }
     match shape {
         Shape::Encrypted { armored } | Shape::InlineEncrypted { armored } => {
-            // A prompt cancelled earlier in this open is not raised again.
-            let hold = super::prompt::held(&gpg.home);
-            let out = if hold {
-                run(
-                    gpg,
-                    &["--pinentry-mode", "error", "--decrypt"],
-                    &armored,
-                    None,
-                )
-            } else {
-                run(gpg, &["--decrypt"], &armored, None)
-            };
+            let (out, locked) =
+                super::run_with_key(gpg, Purpose::Decrypt, &["--decrypt"], &armored, |out| {
+                    super::keys::secret_key(gpg, super::prompt::wanted(&out.status_lines)?)
+                });
             let mut outcome = parse_status(&out.status_lines);
-            let not_given =
-                !outcome.decryption_ok && super::prompt::not_given(&out.status_lines, hold);
-            if not_given && !hold {
-                super::prompt::cancelled(&gpg.home);
-            }
+            let not_given = locked == Some(Locked::NotGiven);
             let mut plaintext = out.stdout.clone();
             let mut by_found = false;
             // gpg decrypts mail signed with a key it cannot read (#759) and
@@ -362,6 +351,13 @@ fn unwrap_shape(shape: Shape, _raw: &[u8], gpg: &Gpg) -> Unwrapped {
                 );
             } else if let Some(e) = store_error {
                 notes.insert(0, e);
+            } else if locked == Some(Locked::CannotAsk) {
+                notes.insert(0, crate::mail::passphrase::cannot_ask());
+            } else if super::prompt::outcome(&out.status_lines)
+                == crate::mail::passphrase::Outcome::WrongPassphrase
+            {
+                // gpg counts it as a missing key too.
+                notes.insert(0, i18n("Wrong passphrase, so the message was not decrypted."));
             } else if let Some(k) = outcome.named_missing_key() {
                 notes.insert(
                     0,

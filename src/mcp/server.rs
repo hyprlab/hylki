@@ -34,6 +34,8 @@ pub(super) struct Shared {
     /// The enabled accounts, read at each call: one added or removed while
     /// an assistant is connected shows at once.
     pub(super) accounts: fn() -> Vec<KnownAccount>,
+    /// Where the files an assistant asks for are saved.
+    pub(super) saves: fn() -> Option<PathBuf>,
 }
 
 /// The accounts as the app has them in its accounts file.
@@ -176,6 +178,7 @@ impl Server {
             policy,
             memo: Default::default(),
             accounts: accounts_on_file,
+            saves: super::saved::folder,
         });
         let (stop, stopped) = tokio::sync::oneshot::channel();
         let thread = std::thread::Builder::new()

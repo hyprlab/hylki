@@ -399,6 +399,39 @@ pub(super) fn jmap_all_ids_in(
     }
 }
 
+/// The (JMAP id, blob id) of a mailbox's messages received before `before`
+/// that are not starred (#842).
+pub(super) fn jmap_old_ids(
+    s: &JmapSession,
+    mailbox_id: &str,
+    before: &str,
+) -> Result<Vec<(String, String)>, String> {
+    let filter = serde_json::json!({ "before": before, "notKeyword": "$flagged" });
+    let ids = jmap_all_ids_in(s, mailbox_id, filter)?;
+    let mut out = Vec::with_capacity(ids.len());
+    for chunk in ids.chunks(500) {
+        let responses = jmap_call(
+            s,
+            &[CAP_CORE, CAP_MAIL],
+            vec![call(
+                0,
+                "Email/get",
+                serde_json::json!({
+                    "accountId": s.account,
+                    "ids": chunk,
+                    "properties": ["id", "blobId"],
+                }),
+            )],
+        )?;
+        for email in args(&responses, 0)["list"].as_array().into_iter().flatten() {
+            if let (Some(id), Some(blob)) = (email["id"].as_str(), email["blobId"].as_str()) {
+                out.push((id.to_string(), blob.to_string()));
+            }
+        }
+    }
+    Ok(out)
+}
+
 /// Save a draft: upload the bytes, import them into Drafts.
 pub(super) fn jmap_import_draft(
     s: &JmapSession,
@@ -424,7 +457,7 @@ pub(super) fn jmap_import_template(
 }
 
 /// `raw` with every lone LF made CRLF, borrowed untouched when it has none.
-pub(super) fn crlf_line_endings(raw: &[u8]) -> std::borrow::Cow<'_, [u8]> {
+pub(in crate::worker) fn crlf_line_endings(raw: &[u8]) -> std::borrow::Cow<'_, [u8]> {
     let bare = |i: usize| raw[i] == b'\n' && (i == 0 || raw[i - 1] != b'\r');
     if !(0..raw.len()).any(bare) {
         return std::borrow::Cow::Borrowed(raw);

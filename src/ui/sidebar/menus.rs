@@ -125,6 +125,16 @@ pub(super) fn folder_menu_items(
             },
         ));
     }
+    // Mail past an age of the folder's own goes to Trash (#842).
+    if crate::app::takes_an_age(f.kind) {
+        items.push((
+            i18n_noop("Delete Old Messages…"),
+            CtxAction::DeleteOldMail {
+                account_id: id,
+                path: f.path.clone(),
+            },
+        ));
+    }
     // Only user-created folders can be renamed or deleted, or hold
     // folders of their own (as a drag onto one allows, #554), where the
     // server lets them.

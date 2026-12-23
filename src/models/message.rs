@@ -227,7 +227,8 @@ impl Message {
 
     /// The first Reply-To address, when it differs from From.
     pub(crate) fn reply_to_addr(&self) -> Option<&str> {
-        let first = self.reply_to.split(',').next()?.trim();
+        let first = crate::worker::split_recipient_list(&self.reply_to)[0];
+        let first = crate::worker::bare_recipient(first);
         (!first.is_empty() && !first.eq_ignore_ascii_case(self.from_addr.trim())).then_some(first)
     }
 

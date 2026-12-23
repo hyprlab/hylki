@@ -2,6 +2,7 @@
 //! rows, and the id listings the background index works from.
 
 use crate::models::Message;
+use crate::worker::compose::recipients::{header_recipients, reply_to_beside};
 use crate::worker::headers::label_from_timestamp;
 use crate::worker::ids::{hash_uid, normalize_msgid};
 use crate::worker::jmap::wire::{args, call, jmap_call, JmapSession, CAP_CORE, CAP_MAIL};
@@ -51,16 +52,14 @@ const SYSTEM_KEYWORDS: &[&str] = &[
     "$deleted",
 ];
 
-/// The comma-separated addresses of a JMAP address list.
+/// The people of a JMAP address list as one recipient field.
 fn jmap_addrs(v: &serde_json::Value) -> String {
-    v.as_array()
-        .map(|list| {
-            list.iter()
-                .filter_map(|r| r["email"].as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .unwrap_or_default()
+    header_recipients(v.as_array().into_iter().flatten().map(|r| {
+        (
+            r["name"].as_str().unwrap_or_default(),
+            r["email"].as_str().unwrap_or_default(),
+        )
+    }))
 }
 
 /// The normalized Message-IDs of a JMAP id list, space-separated.
@@ -106,12 +105,7 @@ pub(super) fn jmap_message(
         .cloned()
         .unwrap_or_default();
     let from_addr = from["email"].as_str().unwrap_or("").to_string();
-    let reply_to = jmap_addrs(&v["replyTo"]);
-    let reply_to = if reply_to.eq_ignore_ascii_case(&from_addr) {
-        String::new()
-    } else {
-        reply_to
-    };
+    let reply_to = reply_to_beside(jmap_addrs(&v["replyTo"]), &from_addr);
     let reply_to_name =
         crate::worker::headers::reply_to_display_name(&reply_to, v["replyTo"][0]["name"].as_str());
     let keywords = v["keywords"].as_object();

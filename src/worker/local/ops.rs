@@ -5,7 +5,9 @@
 use super::LocalWorker;
 use crate::i18n::i18n_f;
 use crate::worker::strip::{cache_rewritten, note_date, strip_refused, without_attachment};
-use crate::worker::{summary_from_raw, MailFlag, SeenMarks, WorkerEvent};
+use crate::worker::{
+    cached_in, summary_from_raw, FromFile, MailFlag, SeenMarks, Stored, WorkerEvent,
+};
 
 impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     /// Change a message's flags on disk, saying so when the file is gone.
@@ -348,12 +350,24 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
         raw: Vec<u8>,
         seen: bool,
         flagged: bool,
+        from_file: Option<FromFile>,
     ) {
         let account_id = self.account_id;
+        if from_file.is_some()
+            && !cached_in(self.cache.as_ref(), account_id, &path, &raw).is_empty()
+        {
+            (self.emit)(WorkerEvent::RawImported {
+                token,
+                result: Ok(Stored::AlreadyThere),
+            });
+            return;
+        }
         let made = self.folder(&path).is_none();
+        let answered = from_file.is_some_and(|f| f.answered);
         let flags = format!(
-            "{}{}",
+            "{}{}{}",
             if flagged { "F" } else { "" },
+            if answered { "R" } else { "" },
             if seen { "S" } else { "" }
         );
         let result = self
@@ -364,6 +378,7 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             let mut m = summary_from_raw(account_id, self.folder_id(&path), *uid, &raw);
             m.unread = !seen;
             m.starred = flagged;
+            m.answered = answered;
             c.upsert_messages(account_id, &path, &[m]);
         }
         if made {
@@ -371,7 +386,7 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
         }
         (self.emit)(WorkerEvent::RawImported {
             token,
-            result: result.map(|_| ()),
+            result: result.map(|_| Stored::New),
         });
     }
 

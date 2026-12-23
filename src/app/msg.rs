@@ -17,6 +17,7 @@ use crate::ui::attachments_gallery::GalleryRequest;
 use crate::ui::message_list::{BulkAction, DateBound, QuickFilter, RowAction};
 use crate::ui::preferences::PrefOutput;
 use crate::ui::sidebar::CtxAction;
+use crate::worker::send_journal::Written;
 use crate::worker::OutgoingMessage;
 
 use super::attachments::AttachmentTarget;
@@ -973,6 +974,10 @@ pub(crate) enum AppMsg {
     // ---- on_updates (updates.rs) ----
     /// Updates of Hylki itself.
     Updates(super::updates::UpdateMsg),
+
+    // ---- on_old_mail (old_mail.rs) ----
+    /// A folder's old mail going to Trash (#842).
+    OldMail(super::old_mail::OldMailMsg),
     /// "View all unread" was chosen from the tray icon's menu: go to All
     /// Inboxes, or without it to the first inbox holding unread mail.
     TrayViewUnread,
@@ -1190,18 +1195,40 @@ pub(crate) enum AppMsg {
     },
     /// An mbox file's list window closed.
     FileListClosed(std::path::PathBuf),
-    /// Copy All To… in an mbox file's list, its button at (`x`, `y`).
-    FileListCopyAll {
+    /// Import All… in an mbox file's list, its button at (`x`, `y`).
+    FileListImportAll {
         path: std::path::PathBuf,
         x: f64,
         y: f64,
     },
-    /// Copy messages open from a file into `dest`, with the read and
+
+    // ---- on_mail_import (mail_import.rs) ----
+    /// Import Mail… (#398): the window to choose files and folders in.
+    ImportMail,
+    /// The import window's answer.
+    MailImportChosen(Box<crate::ui::mail_import::ImportRequest>),
+    /// Import messages open from a file into `dest`, with the read and
     /// starred state their file gave them.
-    CopyFilesTo {
+    ImportFilesTo {
         keys: Vec<(u32, u32)>,
         account_id: u32,
         dest: String,
+    },
+    /// A message of the import is read, off the main loop; `None` for one
+    /// its mbox file marks as deleted.
+    ImportRead {
+        token: u64,
+        read: Result<Option<super::mail_import::ReadMail>, String>,
+    },
+    /// Stop Import: what is not imported yet is left alone.
+    StopMailImport,
+    /// An import into On This Computer is done.
+    MailImported {
+        account_id: u32,
+        stored: usize,
+        held: usize,
+        failed: usize,
+        error: Option<String>,
     },
 
     // ---- on_uri_queue (uri_queue.rs) ----
@@ -1286,9 +1313,8 @@ pub(crate) enum AppMsg {
     /// A message's Undo Send delay is over, or Send now was asked for it in
     /// the Outbox: it goes to its worker (#434).
     DispatchSend(u64),
-    /// A message's copy is in the Outbox under this id, or could not be
-    /// written there (#678).
-    Journaled { ticket: u64, id: Option<u32> },
+    /// What became of writing a message's copy to the Outbox (#678).
+    Journaled { ticket: u64, written: Written },
     /// Undo on a message still waiting out its delay (#434).
     UndoSend(u64),
     /// The worker is done with a message on its way out (#434).
@@ -1383,12 +1409,9 @@ pub(crate) enum AppMsg {
     ImportGoaAccount(Box<AccountConfig>),
     /// An account was removed in Settings: its secrets and its config go.
     AccountRemoved { email: String },
-    /// Import mail from another program into On This Computer (#552):
-    /// Maildir trees, or with `mbox`, mbox files.
-    ImportLocalMail {
-        sources: Vec<std::path::PathBuf>,
-        mbox: bool,
-    },
+    /// Import mail from another program into On This Computer (#552), each
+    /// message into the folder it was kept in.
+    ImportLocalMail(Vec<std::path::PathBuf>),
     /// GNOME Online Accounts changed on the session bus. Carries the fresh live
     /// state, already fetched (debounced) on the watcher thread so the GTK main
     /// thread never does D-Bus I/O — re-reconcile against it.
@@ -1639,7 +1662,7 @@ pub(crate) enum AppMsg {
     /// or why not.
     RawImported {
         token: u64,
-        result: Result<(), String>,
+        result: Result<crate::worker::Stored, String>,
     },
     /// An encrypted draft decrypted for its editor (the pending sealed
     /// draft's `token`): the message with its protected headers, or why

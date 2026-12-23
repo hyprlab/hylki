@@ -303,6 +303,23 @@ impl AppModel {
         true
     }
 
+    /// The user cancelled the prompt for the key to sign a merge's message
+    /// with. The next one would only ask again, so the merge stops, as its
+    /// toast's Stop does. False if no merge has it.
+    pub(super) fn merge_not_signed(&mut self, ticket: u64, sender: &ComponentSender<Self>) -> bool {
+        let id = {
+            let mut runs = self.merges.borrow_mut();
+            let Some(run) = runs.iter_mut().find(|r| r.in_flight == Some(ticket)) else {
+                return false;
+            };
+            run.in_flight = None;
+            run.writing = None;
+            run.id
+        };
+        self.stop_merge(id, sender);
+        true
+    }
+
     /// A merge's wait is over.
     pub(super) fn on_merge_tick(&mut self, id: u64, sender: &ComponentSender<Self>) {
         if let Some(run) = self.merges.borrow_mut().iter_mut().find(|r| r.id == id) {

@@ -4,6 +4,7 @@
 use rusqlite::params;
 
 use super::Cache;
+use crate::worker::{bare_recipient, split_recipient_list};
 
 /// One address in the mail history.
 #[derive(Debug, Default, Clone, PartialEq)]
@@ -150,8 +151,9 @@ impl Cache {
                     let sent = own.contains(&from_addr.trim().to_lowercase())
                         && (message_id.is_empty() || sent_ids.insert(message_id));
                     for list in [to, cc] {
-                        for addr in list.split(',') {
-                            if let Some(e) = entry(&mut counts, addr.trim(), addr.trim()) {
+                        for addr in split_recipient_list(&list) {
+                            let addr = bare_recipient(addr);
+                            if let Some(e) = entry(&mut counts, addr, addr) {
                                 e.seen += 1;
                                 if sent {
                                     *sent_folder.entry(e.email.clone()).or_default() += 1;
@@ -222,10 +224,10 @@ impl Cache {
         });
         for (from, to, cc) in rows.into_iter().flatten().flatten() {
             for addr in std::iter::once(from.as_str())
-                .chain(to.split(','))
-                .chain(cc.split(','))
+                .chain(split_recipient_list(&to))
+                .chain(split_recipient_list(&cc))
             {
-                let addr = addr.trim();
+                let addr = bare_recipient(addr);
                 if addr.contains('@') {
                     out.insert(addr.to_lowercase());
                 }
@@ -312,5 +314,36 @@ mod tests {
         let mut work = found(&scope);
         work.sort();
         assert_eq!(work, vec!["cy@example.org", "me@example.org"]);
+    }
+
+    /// Recipients are stored with their names (#857); the history and an
+    /// account's addresses still go by the address alone.
+    #[test]
+    fn recipients_with_names_count_by_their_address() {
+        let c = Cache::in_memory().unwrap();
+        let to = "\"Doe, Ann\" <ann@example.org>, Bob <Bob@example.org>";
+        add(&c, "Sent", 1, "me@example.org", to, "<a>");
+        add(&c, "Sent", 2, "me@example.org", "ann@example.org", "<b>");
+        let own = ["me@example.org".to_string()].into_iter().collect();
+        let mut got: Vec<_> = c
+            .address_history(&own)
+            .into_iter()
+            .map(|a| (a.email, a.sent))
+            .collect();
+        got.sort();
+        assert_eq!(
+            got,
+            [
+                ("ann@example.org".to_string(), 2),
+                ("bob@example.org".to_string(), 1),
+                ("me@example.org".to_string(), 0)
+            ]
+        );
+        let mut all: Vec<_> = c.account_addresses(1).into_iter().collect();
+        all.sort();
+        assert_eq!(
+            all,
+            ["ann@example.org", "bob@example.org", "me@example.org"]
+        );
     }
 }

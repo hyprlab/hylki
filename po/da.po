@@ -207,6 +207,10 @@ msgstr "Viste vedhæftede filer"
 msgid "Read an attachment"
 msgstr "Læste en vedhæftet fil"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Læste en vedhæftet fil"
+
 msgid "Looked up contacts"
 msgstr "Slog kontakter op"
 
@@ -276,6 +280,10 @@ msgstr "Layout"
 
 msgid "Open Message File…"
 msgstr "Åbn meddelelsesfil…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importér fil…"
 
 msgid "Print Preview…"
 msgstr "Vis udskrift…"
@@ -397,6 +405,9 @@ msgstr "Gem som fil…"
 
 msgid "More"
 msgstr "Mere"
+
+msgid "Import…"
+msgstr "Importér…"
 
 msgid "Copy To…"
 msgstr "Kopiér til…"
@@ -1193,6 +1204,63 @@ msgstr "Sortér"
 msgid "New Message from Template…"
 msgstr "Ny meddelelse fra skabelon…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Klargjorde en meddelelse"
+msgstr[1] "Klargjorde en meddelelse"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Indbakke"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Indstillinger importeret"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Fortsæt redigering"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importér"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Flytter én meddelelse til {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importerer {done} af {total} meddelelser…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Én meddelelse kunne ikke flyttes til {account}: {error}"
+msgstr[1] "{n} meddelelser kunne ikke flyttes til {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"Forbindelsen til {account} stoppede efter en intern fejl og blev genstartet."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Sender {n} meddelelse…"
@@ -1251,6 +1319,77 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Kopierer én meddelelse til På denne computer…"
 msgstr[1] "Kopierer {n} meddelelser til På denne computer…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Gem"
+
+msgid "Move to Trash"
+msgstr "Flyt til papirkurv"
+
+msgid "Days"
+msgstr "Dage"
+
+msgid "Weeks"
+msgstr "Uger"
+
+msgid "Months"
+msgstr "Måneder"
+
+msgid "Years"
+msgstr "År"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Sender meddelelse…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Ingen meddelelser at svare på endnu."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} meddelelse"
+msgstr[1] "{count} meddelelser"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Koden kunne ikke kopieres"
+
+msgid "No {v1} folder available"
+msgstr "Ingen {v1}-mappe tilgængelig"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Slet {n} meddelelser"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Tøm spammappen automatisk"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Én meddelelse kunne ikke kopieres til {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Koden kunne ikke kopieres"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1753,9 +1892,6 @@ msgstr ""
 "De slettes fra serveren i stedet for at blive flyttet til papirkurven. Dette "
 "kan ikke fortrydes."
 
-msgid "No {v1} folder available"
-msgstr "Ingen {v1}-mappe tilgængelig"
-
 msgid "No Junk folder available for this account"
 msgstr "Ingen spammappe er tilgængelig for denne konto"
 
@@ -1891,11 +2027,6 @@ msgstr "Kunne ikke tilføje begivenheden: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kunne ikke tilføje opgaven: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr ""
-"Forbindelsen til {account} stoppede efter en intern fejl og blev genstartet."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2348,6 +2479,15 @@ msgid "The file has no rows below its first."
 msgstr "Filen indeholder kun den første række."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Programmet lukkede, før meddelelsen blev sendt."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2403,6 +2543,11 @@ msgstr "Dekrypteret med din nøgle."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Krypteret med nøglen {id}, som ikke findes i din nøglering."
@@ -2584,16 +2729,26 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+
+#, fuzzy
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr "S/MIME-certifikatet til {address} er udløbet."
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Krypteret meddelelse"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3234,9 +3389,6 @@ msgstr "Rediger alias"
 msgid "Add Alias"
 msgstr "Tilføj alias"
 
-msgid "Save"
-msgstr "Gem"
-
 msgid "Display name (optional)"
 msgstr "Visningsnavn (valgfrit)"
 
@@ -3778,9 +3930,6 @@ msgstr "Alle undtagen papirkurv og spam"
 
 msgid "Remove smart folder"
 msgstr "Fjern smartmappe"
-
-msgid "Inbox"
-msgstr "Indbakke"
 
 msgid "Sent"
 msgstr "Sendt"
@@ -4521,18 +4670,6 @@ msgstr "Hver"
 
 msgid "Unit"
 msgstr "Enhed"
-
-msgid "Days"
-msgstr "Dage"
-
-msgid "Weeks"
-msgstr "Uger"
-
-msgid "Months"
-msgstr "Måneder"
-
-msgid "Years"
-msgstr "År"
 
 msgid "Day {n}"
 msgstr "Dag {n}"
@@ -6639,8 +6776,9 @@ msgid_plural "{n} messages"
 msgstr[0] "Én meddelelse"
 msgstr[1] "{n} meddelelser"
 
-msgid "Copy All To…"
-msgstr "Kopiér alle til…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importér alle"
 
 msgid "Search senders and subjects"
 msgstr "Søg efter afsendere og emner"
@@ -6870,6 +7008,59 @@ msgstr ""
 "• Højreklik på linket, kopiér det, og åbn det i browseren\n"
 "• Opdatering af “xdg-desktop-portal” efterfulgt af nyt login kan løse "
 "problemet med at åbne links direkte"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mapper"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Mapper på denne konto kan ikke indeholde andre mapper."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Filen kunne ikke åbnes"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Tilføj filter"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Tilføj mappe"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Ingen meddelelser"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "I {folder}"
+msgstr[1] "I {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importér fra mail"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Tilføj filter…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Åbn en meddelelses- eller mbox-fil"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Tilføj mappe"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365-konti søger efter ny mail med intervallet ovenfor."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Til-feltet skal indeholde feltet med adressen, f.eks. {{Email}}."
@@ -7516,6 +7707,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Statuslinje ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Indtast adgangskoden for at logge ind."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Adgangssætning"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Ur"
+
+msgid "Passphrase"
+msgstr "Adgangssætning"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Bekræft adgangssætning"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Signeret af {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7582,8 +7805,8 @@ msgid "Key Details"
 msgstr "Detaljer"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Signeret af {signer}"
+msgid "Forget Passphrase"
+msgstr "Adgangssætning"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -7635,9 +7858,6 @@ msgstr "Generér"
 
 msgid "Expires"
 msgstr "Udløber"
-
-msgid "Passphrase"
-msgstr "Adgangssætning"
 
 msgid "Confirm passphrase"
 msgstr "Bekræft adgangssætning"
@@ -7714,9 +7934,6 @@ msgstr "keys.openpgp.org får oplysninger om, hvem du skriver til."
 
 msgid "Your keys"
 msgstr "Dine nøgler"
-
-msgid "Import…"
-msgstr "Importér…"
 
 msgid "Generate…"
 msgstr "Generér…"
@@ -8333,6 +8550,9 @@ msgstr "Finder mail, der endnu ikke er hentet."
 msgid "Read attachments"
 msgstr "Læs vedhæftede filer"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Klargør meddelelser"
 
@@ -8347,9 +8567,6 @@ msgstr "Tilføj og fjern mærkater"
 
 msgid "Move and archive"
 msgstr "Flyt og arkivér"
-
-msgid "Move to Trash"
-msgstr "Flyt til papirkurv"
 
 msgid "See open conversation"
 msgstr "Se åben samtale"
@@ -8981,15 +9198,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Kunne ikke installere udvidelsen"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Fjern hentet mail?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Mail og vedhæftede filer på denne computer fjernes og hentes igen, når de "
 "åbnes. Intet ændres på serveren."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Fjern hentet mail?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Kunne ikke fjerne udvidelsen"
@@ -9305,6 +9527,10 @@ msgstr "Anvend filtre"
 
 msgid "Edit Filter…"
 msgstr "Rediger filter…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Slet {n} meddelelser"
 
 msgid "Rename Folder…"
 msgstr "Omdøb mappe…"
@@ -10047,9 +10273,6 @@ msgstr "Mail sendes ikke fra På denne computer. Vælg en anden afsenderadresse"
 
 msgid "Could not import {path}: {e}"
 msgstr "Kunne ikke importere {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Importerer {done} af {total} meddelelser…"
 
 msgid "A folder by that name already exists"
 msgstr "Der findes allerede en mappe med det navn"
@@ -11320,6 +11543,9 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Copy All To…"
+#~ msgstr "Kopiér alle til…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Handlinger ved markør"

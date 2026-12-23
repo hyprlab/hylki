@@ -297,7 +297,7 @@ impl AppModel {
         let from_file = m.folder_id == FILE_FOLDER;
         if from_file {
             // A message open from a file (#398) has no server to star,
-            // tag, file or delete it on: it can only be copied into one.
+            // tag, file or delete it on: it can only be imported into one.
             sections.push(vec![self.copy_to_entry(&m, popout, (x, y), sender)]);
         } else {
             let mut flags = flag_entries(&item, &m);
@@ -363,7 +363,8 @@ impl AppModel {
         sections
     }
 
-    /// Copy To…, its picker over the window the menu is in.
+    /// Copy To…, or Import… for a message open from a file, its picker over
+    /// the window the menu is in.
     fn copy_to_entry(
         &self,
         m: &Message,
@@ -373,7 +374,12 @@ impl AppModel {
     ) -> MenuEntry {
         let s = sender.input_sender().clone();
         let message = m.clone();
-        MenuEntry::new(i18n("Copy To…"), move || {
+        let (label, icon) = if m.folder_id == FILE_FOLDER {
+            (i18n("Import…"), crate::ui::file_list::IMPORT_ICON)
+        } else {
+            (i18n("Copy To…"), "edit-copy-symbolic")
+        };
+        MenuEntry::new(label, move || {
             let _ = s.send(match popout {
                 Some(key) => AppMsg::PopoutCopyTo {
                     key,
@@ -389,7 +395,7 @@ impl AppModel {
                 },
             });
         })
-        .icon("edit-copy-symbolic")
+        .icon(icon)
     }
 
     /// The Tags submenu, when there are tags.

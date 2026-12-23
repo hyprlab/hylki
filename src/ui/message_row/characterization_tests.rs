@@ -11,8 +11,11 @@ fn recipient_names_prefer_the_display_name() {
     assert_eq!(recipient_names("\"Ann\" <a@x>"), "Ann");
     assert_eq!(recipient_names("<a@x>"), "a@x");
     assert_eq!(recipient_names(" , ,"), "");
-    // Splits on every comma, quoted or not, a known quirk.
-    assert_eq!(recipient_names("\"Doe, Jane\" <j@x>"), "\"Doe, Jane");
+    // A comma inside a quoted name is part of the name (#857).
+    assert_eq!(
+        recipient_names("\"Doe, Jane\" <j@x>, b@y"),
+        "Doe, Jane, b@y"
+    );
 }
 
 #[test]
@@ -21,10 +24,9 @@ fn the_first_recipient_address_is_the_first_entry() {
     assert_eq!(first_recipient_addr(" , b@y"), Some("b@y".into()));
     assert_eq!(first_recipient_addr(""), None);
     assert_eq!(first_recipient_addr("Ann <>"), None);
-    // The quoted comma splits the name: the "address" is half of it.
     assert_eq!(
         first_recipient_addr("\"Doe, Jane\" <j@x>"),
-        Some("\"Doe".into())
+        Some("j@x".into())
     );
 }
 

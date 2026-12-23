@@ -15,7 +15,6 @@ use super::demo::demo_mode;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::undo::{UndoEntry, UndoStep};
-use super::uri_queue::FILE_FOLDER;
 
 /// One message being moved to another account (#265): copied out of its
 /// folder, into the destination, and only then taken out of the source.
@@ -32,6 +31,9 @@ pub(super) struct Transfer {
     row: Option<Message>,
     /// A copy (Copy To): the original stays where it is.
     copy: bool,
+    /// An agent asked for it: the original is never erased, even should its
+    /// account's Trash be gone by the time the copy has landed.
+    never_erase: bool,
 }
 
 /// A message that has landed in another account, and where its original
@@ -88,7 +90,7 @@ impl AppModel {
     /// IMAP and JMAP accounts take a message whole, and so does On This
     /// Computer (#552), which is what it is for. A Microsoft account files
     /// one posted to a folder as a draft, and POP3 has only an inbox.
-    fn can_receive(&self, account_id: u32) -> bool {
+    pub(super) fn can_receive(&self, account_id: u32) -> bool {
         if demo_mode() {
             return true;
         }
@@ -102,8 +104,9 @@ impl AppModel {
     }
 
     /// What the Move To picker lists: `own` account's folders less
-    /// `exclude`, then, each under its name and in sidebar order, the
-    /// folders of the other accounts that can take the mail (#265).
+    /// `exclude`, then, in sidebar order, the folders of the other accounts
+    /// that can take the mail (#265). Each account's are under its name,
+    /// unless there is only the one.
     pub(super) fn picker_accounts(
         &self,
         own: u32,
@@ -142,6 +145,9 @@ impl AppModel {
                 hierarchy: self.drawn_hierarchy(a.id),
             });
         }
+        if out.len() > 1 {
+            out[0].heading = Some(self.account_name(out[0].account_id));
+        }
         out
     }
 
@@ -167,45 +173,81 @@ impl AppModel {
                 None => self.folder_path(aid, fid),
             };
             let Some(src) = src else { continue };
-            let src_folder = cached.as_ref().map_or(fid, |m| m.folder_id);
-            let token = self.next_transfer;
-            self.next_transfer += 1;
-            self.transfers.insert(
-                token,
-                Transfer {
-                    src_account: aid,
-                    src_folder,
-                    src_path: src.clone(),
-                    uid,
-                    dest_account,
-                    dest_path: dest.clone(),
-                    seen: cached.as_ref().is_none_or(|m| !m.unread),
-                    flagged: cached.as_ref().is_some_and(|m| m.starred),
-                    row: cached.clone(),
-                    copy: false,
-                },
-            );
-            // Off the source's lists until the move has landed or failed.
-            self.pending_moves
-                .borrow_mut()
-                .insert((aid, src.clone(), uid), std::time::Instant::now());
+            self.queue_move(Transfer {
+                src_account: aid,
+                src_folder: cached.as_ref().map_or(fid, |m| m.folder_id),
+                src_path: src,
+                uid,
+                dest_account,
+                dest_path: dest.clone(),
+                seen: cached.as_ref().is_none_or(|m| !m.unread),
+                flagged: cached.as_ref().is_some_and(|m| m.starred),
+                row: cached.clone(),
+                copy: false,
+                never_erase: false,
+            });
             taken.extend(cached);
             removed_ids.push(id);
-            self.transfer_tally.total += 1;
-            self.transfer_tally.queue.push_back(token);
         }
         self.discard_local_many(&taken.iter().collect::<Vec<_>>());
-        self.transfer_tally.dest_accounts.insert(dest_account);
-        self.transfer_tally
-            .dest_folders
-            .insert((dest_account, dest));
         if !removed_ids.is_empty() {
             self.message_list
                 .emit(MessageListInput::RemoveMany(removed_ids));
             self.push_unread_counts();
         }
+        self.start_moves(dest_account, dest);
+    }
+
+    /// One message for the queue of moves, off its source's lists until the
+    /// move has landed or failed.
+    fn queue_move(&mut self, t: Transfer) {
+        let token = self.next_transfer;
+        self.next_transfer += 1;
+        self.pending_moves.borrow_mut().insert(
+            (t.src_account, t.src_path.clone(), t.uid),
+            std::time::Instant::now(),
+        );
+        self.transfers.insert(token, t);
+        self.transfer_tally.total += 1;
+        self.transfer_tally.queue.push_back(token);
+    }
+
+    /// Set off the moves queued into `dest` on `dest_account`.
+    fn start_moves(&mut self, dest_account: u32, dest: String) {
+        self.transfer_tally.dest_accounts.insert(dest_account);
+        self.transfer_tally
+            .dest_folders
+            .insert((dest_account, dest));
         self.pump_transfers();
         self.show_transfer_status();
+    }
+
+    /// Move messages an agent named into `dest` on `dest_account`, each
+    /// with the path of its folder: from any folder, listed or not, so the
+    /// caller takes them off the screen, and their originals are never
+    /// erased.
+    pub(super) fn transfer_named(
+        &mut self,
+        messages: Vec<(String, Message)>,
+        dest_account: u32,
+        dest: String,
+    ) {
+        for (src_path, m) in messages {
+            self.queue_move(Transfer {
+                src_account: m.account_id,
+                src_folder: m.folder_id,
+                src_path,
+                uid: m.uid,
+                dest_account,
+                dest_path: dest.clone(),
+                seen: !m.unread,
+                flagged: m.starred,
+                row: Some(m),
+                copy: false,
+                never_erase: true,
+            });
+        }
+        self.start_moves(dest_account, dest);
     }
 
     /// The Copy To picker's accounts: `own`'s folders less `exclude` when
@@ -234,10 +276,6 @@ impl AppModel {
         dest: String,
     ) {
         for m in messages {
-            if self.file_message(&m).is_some() {
-                self.import_file_message((m.account_id, m.id), dest_account, &dest);
-                continue;
-            }
             let Some(src) = self.resolve_folder_path(&m) else {
                 continue;
             };
@@ -259,6 +297,7 @@ impl AppModel {
                     flagged: m.starred,
                     row: None,
                     copy: true,
+                    never_erase: false,
                 },
             );
             self.transfer_tally.total += 1;
@@ -272,57 +311,20 @@ impl AppModel {
         self.transfer_step();
     }
 
-    /// Copy messages open from a file into `dest` on `dest_account` (#398):
-    /// Copy To on one, or every message of a file at once.
-    pub(super) fn copy_file_messages(
-        &mut self,
-        keys: Vec<(u32, u32)>,
-        dest_account: u32,
-        dest: String,
-    ) {
-        for key in keys {
-            self.import_file_message(key, dest_account, &dest);
-        }
-        self.transfer_tally.dest_accounts.insert(dest_account);
-        self.transfer_tally
-            .dest_folders
-            .insert((dest_account, dest));
-        self.transfer_step();
-    }
-
-    /// Copy To for a message open from a file (#398): the bytes are here
-    /// already, so they go straight to the receiving account, read and
-    /// starred as the file had them.
-    fn import_file_message(&mut self, key: (u32, u32), dest_account: u32, dest: &str) {
-        let Some(file) = self.file_raws.get(&key) else {
-            return;
-        };
-        let (seen, flagged) = (file.seen, file.flagged);
-        let token = self.next_transfer;
-        self.next_transfer += 1;
-        self.transfers.insert(
-            token,
-            Transfer {
-                src_account: key.0,
-                src_folder: FILE_FOLDER,
-                src_path: String::new(),
-                uid: key.1,
-                dest_account,
-                dest_path: dest.to_string(),
-                seen,
-                flagged,
-                row: None,
-                copy: true,
-            },
-        );
-        self.transfer_tally.total += 1;
-        self.transfer_tally.copying = true;
-        self.transfer_tally.queue.push_back(token);
+    /// Whether a message is on its way out of its folder already, to
+    /// another account or by any move its worker has not run yet.
+    pub(super) fn being_moved(&self, account_id: u32, path: &str, uid: u32) -> bool {
+        self.pending_moves
+            .borrow()
+            .get(&(account_id, path.to_string(), uid))
+            .is_some_and(|at| at.elapsed() < super::pending::PENDING_MOVE_MAX)
+            || self.transfers.values().any(|t| {
+                !t.copy && t.src_account == account_id && t.uid == uid && t.src_path == path
+            })
     }
 
     /// Hand the workers the next transfers, up to [`TRANSFERS_IN_FLIGHT`]:
-    /// a message of a file straight to the receiving account, any other
-    /// read out of its own first.
+    /// each message is read out of its account first.
     fn pump_transfers(&mut self) {
         self.hold_queued_moves();
         while self.transfer_tally.out.len() < TRANSFERS_IN_FLIGHT {
@@ -332,36 +334,17 @@ impl AppModel {
             let Some(t) = self.transfers.get(&token) else {
                 continue;
             };
-            let req = if t.src_folder == FILE_FOLDER {
-                let Some(file) = self.file_raws.get(&(t.src_account, t.uid)) else {
-                    // The file was closed meanwhile.
-                    self.transfers.remove(&token);
-                    self.transfer_tally.failed += 1;
-                    continue;
-                };
-                (
-                    t.dest_account,
-                    MailRequest::ImportRaw {
-                        token,
-                        path: t.dest_path.clone(),
-                        raw: file.raw.clone(),
-                        seen: t.seen,
-                        flagged: t.flagged,
-                    },
-                )
-            } else {
-                (
-                    t.src_account,
-                    MailRequest::ExportRaw {
-                        token,
-                        path: t.src_path.clone(),
-                        uid: t.uid,
-                        for_reader: false,
-                    },
-                )
-            };
+            let (account, req) = (
+                t.src_account,
+                MailRequest::ExportRaw {
+                    token,
+                    path: t.src_path.clone(),
+                    uid: t.uid,
+                    for_reader: false,
+                },
+            );
             self.transfer_tally.out.insert(token);
-            self.send_to(req.0, req.1);
+            self.send_to(account, req);
         }
     }
 
@@ -426,6 +409,13 @@ impl AppModel {
         let trash = self
             .folder_path_for(t.src_account, FolderKind::Trash)
             .filter(|trash| *trash != t.src_path);
+        if trash.is_none() && t.never_erase {
+            tracing::warn!("a moved message has no Trash to go to: its original stays");
+            self.put_back(t);
+            self.transfer_tally.done += 1;
+            self.transfer_step();
+            return;
+        }
         // The original goes to Trash behind the copy, read like any other
         // mail put there when the setting says so (#850).
         if let Some(dest) = &trash {
@@ -479,12 +469,17 @@ impl AppModel {
             self.transfer_step();
             return;
         }
-        self.pending_moves
-            .borrow_mut()
-            .remove(&(t.src_account, t.src_path.clone(), t.uid));
-        self.pending_into
-            .borrow_mut()
-            .remove(&(t.src_account, t.src_path.clone(), t.uid));
+        self.put_back(t);
+        self.transfer_tally.failed += 1;
+        self.transfer_tally.error.get_or_insert(error);
+        self.transfer_step();
+    }
+
+    /// A message that stays after all: back on its folder's list.
+    fn put_back(&mut self, t: Transfer) {
+        let key = (t.src_account, t.src_path.clone(), t.uid);
+        self.pending_moves.borrow_mut().remove(&key);
+        self.pending_into.borrow_mut().remove(&key);
         self.send_to(
             t.src_account,
             MailRequest::SyncFolder {
@@ -492,9 +487,6 @@ impl AppModel {
                 path: t.src_path,
             },
         );
-        self.transfer_tally.failed += 1;
-        self.transfer_tally.error.get_or_insert(error);
-        self.transfer_step();
     }
 
     /// After each message: the status line, and once all are through, a
@@ -829,16 +821,22 @@ impl AppModel {
                             raw,
                             seen: t.seen,
                             flagged: t.flagged,
+                            from_file: None,
                         },
                     ),
                     Err(e) => self.transfer_failed(token, e),
                 }
             }
 
-            AppMsg::RawImported { token, result } => match result {
-                Ok(()) => self.transfer_landed(token),
-                Err(e) => self.transfer_failed(token, e),
-            },
+            AppMsg::RawImported { token, result } => {
+                if self.import_answered(token, &result, &sender) {
+                    return;
+                }
+                match result {
+                    Ok(_) => self.transfer_landed(token),
+                    Err(e) => self.transfer_failed(token, e),
+                }
+            }
             AppMsg::DraftDecrypted { token, smime, raw } => {
                 let Some((t, m, inline, extra)) = self.pending_sealed_draft.take() else {
                     return;

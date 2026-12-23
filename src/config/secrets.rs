@@ -303,6 +303,40 @@ pub(crate) fn delete_cloud_password(key: &str) {
     let _ = delete_secret(key);
 }
 
+/// Keyring key for the passphrase of the OpenPGP key or S/MIME certificate
+/// with this fingerprint, kept where the user asked for it (#847).
+fn passphrase_key(fingerprint: &str) -> String {
+    format!("passphrase:{}", fingerprint.to_ascii_uppercase())
+}
+
+pub(crate) fn store_passphrase(fingerprint: &str, passphrase: &str) -> keyring::Result<()> {
+    set_secret(&passphrase_key(fingerprint), passphrase)?;
+    super::remembered::note_passphrase(fingerprint, true);
+    Ok(())
+}
+
+/// Not looked for under Vireo's or Veem's service, which kept none.
+pub(crate) fn load_passphrase(fingerprint: &str) -> Option<String> {
+    if !super::keeps_passphrase(fingerprint) {
+        return None;
+    }
+    let key = passphrase_key(fingerprint);
+    on_keyring_thread(move || {
+        read_own(&key).unwrap_or_else(|e| {
+            tracing::warn!("could not read keyring entry for {key}: {e}");
+            None
+        })
+    })
+}
+
+pub(crate) fn delete_passphrase(fingerprint: &str) {
+    if !super::keeps_passphrase(fingerprint) {
+        return;
+    }
+    super::remembered::note_passphrase(fingerprint, false);
+    delete_key(&passphrase_key(fingerprint));
+}
+
 /// A keyring item in the shape Evolution Data Server keeps its own
 /// passwords in, found by the source's UID, so EDS signs in to a source
 /// Hylki set up without asking anyone, also while Hylki is not running

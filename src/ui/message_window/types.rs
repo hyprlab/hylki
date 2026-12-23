@@ -129,6 +129,8 @@ pub(crate) enum MessageWindowInput {
     /// Settings changed the reader toolbar's layout.
     SetToolbar(ReaderToolbar),
     SetToolbarFold(bool),
+    /// The message goes on in another window (#835).
+    SetPlace(super::Place),
     SetAttachmentDrawer(bool),
     SetCardAttachmentsShown(bool),
     SetAttachedShown(bool),

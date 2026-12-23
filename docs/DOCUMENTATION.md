@@ -148,6 +148,10 @@ When the server cannot be reached, nothing is erased and the mail stays where
 it was. These folders live in Hylki's cache, so clearing the cache puts the
 mail still on the server back in the inbox and loses the folders.
 
+**Empty Junk automatically** and **Empty Trash automatically** erase mail from
+the server too. They count the days from when a message came into the folder,
+not from its own date.
+
 ### Folder order
 
 An account's main folders (Inbox, Drafts, Sent, Archive, Junk, Trash) come
@@ -437,6 +441,42 @@ level), so a "Notes" folder on any other server is left alone. The look is
 taken once per account; a folder brought back from the Hidden Folders list
 stays back.
 
+### Deleting old messages
+
+Right-click the Inbox or a folder of your own in the sidebar and choose
+**Delete Old Messages…** to move the mail past an age to Trash: a number of
+days, weeks, months or years. The dialog says how many messages would go now.
+
+- With **Delete automatically** off, **Move to Trash** moves them this once.
+- With it on, **Save** moves them and keeps doing so as more mail reaches that
+  age. Open the dialog again to change the age, or switch **Delete
+  automatically** off and choose **Turn Off** to stop; that moves nothing.
+
+It is off for every folder until you switch it on, and works on every kind of
+account and in [On This Computer](#on-this-computer).
+
+Starred messages stay, however old. Read and unread messages go alike, and
+only from that folder, not from its sub-folders. The messages can be taken
+back out of Trash until it is emptied, by the mail service or by **Empty Trash
+automatically**. On IMAP, JMAP and Microsoft accounts that setting counts from
+when a message was received, so with a shorter time there than here, old mail
+is erased soon after it reaches Trash. On Gmail, a message moved to Trash also
+loses its other labels.
+
+While Hylki runs, each folder with it on is checked about a minute after it
+starts and then about every six hours. A message open in the reader is left
+for a later check, and so is a folder whose account is offline. A hidden
+folder is not checked.
+
+The age counts from when the server received the message. For a POP3 account
+and On This Computer it counts from the date shown in the list, and a message
+without a date stays. A snoozed message that comes back still has its old
+date: star it to keep it.
+
+A folder renamed in Hylki keeps its age, and a deleted folder's age goes with
+it. A folder renamed elsewhere counts as a new one, with no age. The ages are
+stored in `privacy.toml` under `mail_ages`.
+
 ### Keeping an account out of All Inboxes
 
 **Settings → Accounts → the account → Show in All Inboxes** decides whether
@@ -536,7 +576,8 @@ there the next time the account connects.
 #### Importing from another program
 
 **Settings → Accounts → On This Computer → Import** takes mail from
-another program's folders:
+another program's folders. **Main Menu → Import Mail…** does the same for any
+account (see [Importing mail files](#importing-mail-files)).
 
 - **Maildir folders**: a Maildir tree, such as Evolution's own On This
   Computer folders in `~/.local/share/evolution/mail/local/` (where the
@@ -2198,12 +2239,12 @@ on, it has these, each on its own:
 | See message lists | Senders, subjects, dates, previews and folders | On |
 | Read message text | The text of a message, and searching it | On |
 | Search on the mail server | Finds mail not downloaded yet, and needs **Read message text** | On |
-| Read attachments | The files on a message; a PDF as its text, and pages without text as pictures | Off |
+| Read attachments | The files on a message; a PDF as its text, and pages without text as pictures. Also saving copies of them | Off |
 | Prepare messages | New messages, replies and forwards, opened for you to check | On |
 | Mark as read or unread | | Off |
 | Add and remove stars | | Off |
 | Add and remove tags | Only tags you already have | Off |
-| Move and archive | Within the account | Off |
+| Move and archive | Within the account, and to another account that has this on too | Off |
 | Move to Trash | Mail already in Trash stays there | Off |
 | See open conversation | The conversation you have open, in the main window or a message window | Off |
 | Read and edit open drafts | Messages agents prepared that are still open | Off |
@@ -2216,6 +2257,22 @@ It can still move mail to Trash without seeing into it. It changes neither the
 last three switches in the table, which are about what you are doing right now, nor
 the contacts switches, nor what no setting allows, and your own choices come back
 when you turn it off.
+
+**Saving attachments.** An agent with **Read attachments** can have a file saved
+as it was sent, to file an invoice say. Hylki writes it to a folder of its own,
+`~/.cache/hylki/agent-files` (in the Flatpak,
+`~/.var/app/co.hyprlab.Hylki/cache/hylki/agent-files`), and the agent moves it on
+from there with whatever access to your files it has itself. Hylki never writes
+where an agent says to. Copies left there are deleted a day later, or when Hylki next
+runs.
+
+**Moving to another account.** An agent can move mail from one account to
+another when **Move and archive** is on in both. It works as
+[Move To](#moving-mail-to-another-account) does: the message is copied, then the
+original goes to its own account's Trash, and Undo brings it back. Hylki refuses
+where the original would be erased instead, because it is in Trash already or its
+account has no Trash folder. Microsoft 365 and POP3 accounts can be moved from but
+not into.
 
 **Suggested changes.** An agent allowed to edit a draft suggests a change, and
 nothing changes until you press **Accept**. New and removed words show over the
@@ -2285,10 +2342,15 @@ here needs a terminal.
 - The Flatpak build carries GnuPG and is set up already. A source or RPM
   install needs the `gnupg2` package (on Fedora it is installed by default).
 - The Flatpak uses the computer's gpg-agent when one is running. When none
-  is, it starts its own, which asks for passphrases through GNOME Shell's
-  prompt; on another desktop, run
-  `systemctl --user enable --now gpg-agent.socket` once so the computer's
-  agent is always there.
+  is, it starts its own, which is stopped again when Hylki quits. While it
+  runs, gpg in a terminal uses it too. To have the computer's own agent there
+  at all times, run `systemctl --user enable --now gpg-agent.socket` once.
+- gpg-agent asks for a key's passphrase with its own prompt. Where it has none
+  that works, as in the Flatpak on a desktop other than GNOME, Hylki asks in a
+  window of its own, for OpenPGP keys and S/MIME certificates alike, and hands
+  the passphrase to gpg-agent. That window names the key and can remember the
+  passphrase in the keyring; whoever can unlock the keyring can then use the
+  key. *Settings → Encryption* has **Forget Passphrase** beside such a key.
 - A Flatpak that mounts `~/.gnupg` read-only, such as FlatPark's repackage
   of Hylki, cannot start that agent or import a key. Settings → Encryption,
   the message's OpenPGP details and a failed import then give the command
@@ -2517,7 +2579,8 @@ that `sq key import` and `sq key generate` keep in
   store to do it and keeps no copy of the secret key.
 - A key with a password asks for it through gpg-agent, in the same pinentry
   dialog as your GnuPG keys, and the agent remembers it for as long as it
-  remembers theirs.
+  remembers theirs. Where that dialog does not work, these keys need the
+  computer's own agent, as above.
 - Importing a v6 secret key in Hylki puts its secret half in the key store,
   where `sq` finds it too. Deleting the key under *Settings → Encryption* takes
   it out of the key store.
@@ -2560,9 +2623,15 @@ signature** or **Signed, unknown key**.
 - *No passphrase prompt appears when you expect one*: gpg-agent remembers a
   passphrase for a while after you type it. `gpg-connect-agent reloadagent /bye`
   clears it, or shorten `default-cache-ttl` in `~/.gnupg/gpg-agent.conf`.
+- *gpg-agent could not ask for the passphrase*: its own prompt does not work
+  and `no-allow-loopback-pinentry` in `~/.gnupg/gpg-agent.conf` keeps Hylki
+  from asking instead. Remove that line, then run
+  `gpg-connect-agent reloadagent /bye`.
 - *The passphrase prompt was cancelled*: cancelling the prompt answers for
   the whole conversation, so the other messages in it are not asked for
-  again. Open the conversation again to be asked once more.
+  again. Open the conversation again to be asked once more. Cancelled while
+  sending, the message is not sent and goes back to its composer, and a mail
+  merge stops. Hylki does not quit while a message waits for this passphrase.
 - *Could not be decrypted*: the message was encrypted to a key you do not
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;
@@ -2952,12 +3021,12 @@ held on it, opens Recently Read.
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a
-conversation, opens it in a window of its own. Its toolbar is the reader's:
+conversation, opens it outside the main window. Its toolbar is the reader's:
 the same buttons, Go Back aside, in the order **Settings → Appearance →
 Toolbar** gives them, and the right-hand group folds into a ⋯ menu as it does in the main
 window. Its files are in the attachment drawer under the
 message, and on each message's card when those are switched on, and images
-and PDFs open in the same full-window preview. A conversation's window
+and PDFs open in the same full-window preview. A conversation opened this way
 gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
@@ -2970,12 +3039,12 @@ or an AI assistant moves to Trash. Undo brings the mail back unread, and Redo
 marks it read again. Drafts are left as they are. It is off by default, and
 stored as `trash_mark_read` in `privacy.toml`.
 
-**Settings → Reading → Open messages in one window** puts every message
-opened this way in the same window. Once it holds two, a sidebar lists them by
-sender and subject, in the order they were opened, and a click shows one.
-Opening a message that is there already goes to it. Unlike a
-message's own window, which stays above the main one, this window can go
-behind it.
+Every message opened this way goes to the same window, on its own beside the
+main one. Once it holds two, a sidebar lists them by sender and subject, in
+the order they were opened, and a click shows one. Opening a message that is
+there already goes to it. With **Settings → Reading → Open messages in one
+window** off, each message has a window of its own. None of these windows is
+kept above the main one.
 
 - **Ctrl+Tab** and **Ctrl+Shift+Tab**, or **Ctrl+Page Down** and
   **Ctrl+Page Up**, go to the next message and the one before. **Alt+1** to
@@ -2989,8 +3058,9 @@ behind it.
   over the message instead of sitting beside it.
 
 A message left behind another for five minutes gives its memory back, and is
-drawn again where it was when you return to it. Changing the setting leaves
-the windows already open as they are.
+drawn again where it was when you return to it. Switching the setting on
+brings the messages already open into one window. Switching it off leaves them
+there, and the next message opens in a window of its own.
 
 ### Message files (.eml, .msg and .mbox)
 
@@ -3001,16 +3071,17 @@ double-click it in GNOME Files (Hylki is offered for email files), pass it to
 (**Ctrl+O**, also in the command palette). It is drawn as mail from a server
 is, with its attachments in the drawer, and **Reply**, **Reply All** and
 **Forward** write from the account in view. It belongs to no folder, so
-there is nothing to star, move or delete. **Copy To…**, in the window's
-toolbar and in its right-click menu, stores it in a folder of any account
-that takes mail, On This Computer included, marked read; the window stays
-open.
+there is nothing to star, move or delete. **Import…**, in the window's
+toolbar and in its right-click menu, stores it in a folder of your choice, in
+any account that takes mail, On This Computer included, marked read; the
+window stays open. To import files without opening them, see
+[Importing mail files](#importing-mail-files).
 
 An mbox file, such as a conversation saved by Hylki or a Thunderbird folder,
 opens the same way. Up to 50 messages show as one conversation, oldest
 first. A bigger file opens as a list of its messages, newest first, with a
 search over senders and subjects, and a message opens in a window of its
-own when it is clicked. **Copy All To…**, in the toolbar of either window,
+own when it is clicked. **Import All…**, in the toolbar of either window,
 stores every message of the file in a folder, read and starred as the file
 marks them. Messages the file marks as deleted are left out.
 
@@ -3018,15 +3089,42 @@ marks them. Messages the file marks as deleted are left out.
 or on its card, saves the message whole, as the server keeps it, under its subject with
 `.eml` on the end. On a conversation's row it saves every message of the
 conversation, oldest first, as one `.mbox` file, which On This Computer
-imports again (see [Importing from another program](#importing-from-another-program)). The command palette's **Save as
-File…** saves the message or conversation open in the reader. In a message
-window, the same menu also has **Copy To…**.
+imports again (see [Importing mail files](#importing-mail-files)). The command
+palette's **Save as File…** saves the message or conversation open in the
+reader. In a message window, the same menu also has **Copy To…**, or
+**Import…** when the window shows a file.
 
 A `.msg` keeps the headers the mail server sent when Outlook has them, and
 otherwise its sender, recipients, subject and date are read from the file.
 Its HTML or plain text, its attachments and the pictures in its text all
 come through. A message whose text Outlook kept only as RTF shows no text,
 and a message attached to it is left out.
+
+### Importing mail files
+
+**Main Menu → Import Mail…**, also in the command palette, takes mail saved as
+files into an account. **Add Files…** picks `.eml`, `.msg` and mbox files, and
+**Add Folders…** a Maildir tree or a folder of message files. Each one is
+listed with the number of messages found in it.
+
+- **Account** offers every account that takes mail: IMAP and JMAP accounts and
+  On This Computer. A Microsoft 365 account can only file a message as a
+  draft, and a POP3 account has no folders on its server, so neither is
+  offered.
+- **Folder** is the folder the mail lands in. When everything chosen comes
+  from folders, such as a Maildir tree or mbox files, **Keep Folders** puts
+  each message in the folder of the same name instead, and creates the ones
+  the account does not have.
+
+Messages keep their dates and are read, starred and replied to as they were.
+Tags are kept on On This Computer only. A message its folder already holds,
+by its Message-ID, is left out, so an import run twice adds nothing. Mail
+imported into an Inbox goes through your filters as any other mail there
+does, but shows no notification.
+
+The status bar counts the import as it goes. While mail is still on its way
+to an IMAP or JMAP account, choosing **Import Mail…** again offers to stop
+it. What has been stored by then stays.
 
 ### Attached messages
 
@@ -3748,7 +3846,9 @@ offline. **Settings → System → Storage** shows what they take up.
 or 30 days) removes older ones a couple of minutes after Hylki starts and
 every six hours after. Either way the list of every message stays, so the
 message list and search are unchanged, and a removed message is fetched again
-when it is opened. Nothing on the server changes.
+when it is opened. Nothing on the server changes. On a POP3 account both clear
+only the inbox: mail in its other folders is kept, as it may no longer be on
+the server (see [POP3 folders](#pop3-folders)).
 
 **Keep mail cached**, in an account's Syncing settings, downloads every
 message of a period ahead of being opened: the last week, month or year, or all

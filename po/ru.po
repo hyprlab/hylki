@@ -182,6 +182,10 @@ msgstr "Просмотренные вложения"
 msgid "Read an attachment"
 msgstr "Прочитать вложение"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Прочитать вложение"
+
 msgid "Looked up contacts"
 msgstr "Выполнил поиск контактов"
 
@@ -251,6 +255,10 @@ msgstr "Разметка"
 
 msgid "Open Message File…"
 msgstr "Открыть файл сообщения…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Импортировать файл…"
 
 msgid "Print Preview…"
 msgstr "Предпросмотр печати…"
@@ -376,6 +384,9 @@ msgstr "Сохранить как файл…"
 
 msgid "More"
 msgstr "Ещё"
+
+msgid "Import…"
+msgstr "Импортировать…"
 
 msgid "Copy To…"
 msgstr "Копировать в…"
@@ -1232,6 +1243,65 @@ msgstr "Сортировать"
 msgid "New Message from Template…"
 msgstr "Новое сообщение из шаблона…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Подготовил сообщение"
+msgstr[1] "Подготовил сообщение"
+msgstr[2] "Подготовил сообщение"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Входящие"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Настройки импортированы"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Продолжить редактирование"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Импорт"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Перемещение {n} сообщения в «{account}»…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Импорт сообщений: {done} из {total}…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Не удалось переместить {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось переместить {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось переместить {n} сообщений в «{account}»: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Не удалось подключиться к серверу."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Отправка {n} сообщения…"
@@ -1297,6 +1367,79 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Копирование {n} сообщения на этот компьютер…"
 msgstr[1] "Копирование {n} сообщений на этот компьютер…"
 msgstr[2] "Копирование {n} сообщений на этот компьютер…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Move to Trash"
+msgstr "Отправить в корзину"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Год"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Отправка сообщения…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Пока нет писем для ответа."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} письмо"
+msgstr[1] "{n} письма"
+msgstr[2] "{n} писем"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Не удалось открыть файл"
+
+msgid "No {v1} folder available"
+msgstr "Нет доступной папки {v1}"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Удалить {n} сообщений"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Автоматически очищать «Спам»"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Не удалось открыть файл"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1836,9 +1979,6 @@ msgstr ""
 "Они будут удалены с сервера, а не отправлены в корзину. Это невозможно "
 "отменить."
 
-msgid "No {v1} folder available"
-msgstr "Нет доступной папки {v1}"
-
 msgid "No Junk folder available for this account"
 msgstr "Для этой учётной записи недоступна папка «Спам»"
 
@@ -1991,10 +2131,6 @@ msgstr "Не удалось добавить событие: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Не удалось добавить задачу: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Не удалось подключиться к серверу."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2461,6 +2597,15 @@ msgid "The file has no rows below its first."
 msgstr "В файле нет строк ниже первой."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Ищет логотипы компаний для отображения в списке сообщений"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2516,6 +2661,11 @@ msgstr "Расшифровано с помощью вашего ключа."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Зашифровано для ключа {id}, которого нет в вашей связке ключей."
@@ -2699,16 +2849,25 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Сертификат сервера не удалось проверить: {error}"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Зашифровано; подписано ключом, которого у вас нет ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Зашифрованное сообщение"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) не установлен, поэтому это сообщение нельзя прочитать."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3358,9 +3517,6 @@ msgstr "Изменить псевдоним"
 msgid "Add Alias"
 msgstr "Добавить псевдоним"
 
-msgid "Save"
-msgstr "Сохранить"
-
 msgid "Display name (optional)"
 msgstr "Необязательно. Отображается вместо инициалов."
 
@@ -3928,9 +4084,6 @@ msgstr "Все, кроме мусора и барахла"
 
 msgid "Remove smart folder"
 msgstr "Удалить смарт-папку"
-
-msgid "Inbox"
-msgstr "Входящие"
 
 msgid "Sent"
 msgstr "Отправленные"
@@ -4717,19 +4870,6 @@ msgstr "Везде"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Год"
 
 msgid "Day {n}"
 msgstr ""
@@ -7000,8 +7140,8 @@ msgstr[1] "Новое сообщение"
 msgstr[2] "Новое сообщение"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Копировать в…"
+msgid "Import All…"
+msgstr "Импортировать все"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7233,6 +7373,60 @@ msgstr ""
 "браузере\n"
 "• Обновление пакета «xdg-desktop-portal» и повторный вход в систему могут "
 "исправить прямое открытие ссылок"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Папки"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Папки этой учётной записи не могут содержать другие папки."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Добавить фильтр"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Добавить папку"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Нет сообщений"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "В {folder}"
+msgstr[1] "В {folder}"
+msgstr[2] "В {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Импорт файлов Mbox"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Добавить фильтр…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Открыть файл сообщения"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Добавить папку"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Учётные записи Microsoft 365 проверяются с интервалом, указанным выше."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "To необходимо поле, содержащее адрес, например {{Email}}."
@@ -7915,6 +8109,38 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Строка состояния ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Введите пароль для входа."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Парольная фраза"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Часы"
+
+msgid "Passphrase"
+msgstr "Парольная фраза"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Подтвердите парольную фразу"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Подписано {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7981,8 +8207,8 @@ msgid "Key Details"
 msgstr "Подробности"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Подписано {signer}"
+msgid "Forget Passphrase"
+msgstr "Парольная фраза"
 
 #, fuzzy
 msgid "gpgsm {version} found."
@@ -8035,9 +8261,6 @@ msgstr "Сгенерировать"
 
 msgid "Expires"
 msgstr "Срок действия"
-
-msgid "Passphrase"
-msgstr "Парольная фраза"
 
 msgid "Confirm passphrase"
 msgstr "Подтвердите парольную фразу"
@@ -8114,9 +8337,6 @@ msgstr "Сервер keys.openpgp.org узнает, кому вы пишете."
 
 msgid "Your keys"
 msgstr "Ваши ключи"
-
-msgid "Import…"
-msgstr "Импортировать…"
 
 msgid "Generate…"
 msgstr "Сгенерировать…"
@@ -8741,6 +8961,9 @@ msgstr "Находит почту, которая еще не загружена
 msgid "Read attachments"
 msgstr "Читать вложения"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Подготовьте сообщения"
 
@@ -8755,9 +8978,6 @@ msgstr "Добавляйте и удаляйте теги"
 
 msgid "Move and archive"
 msgstr "Переместить и заархивировать"
-
-msgid "Move to Trash"
-msgstr "Отправить в корзину"
 
 msgid "See open conversation"
 msgstr "Посмотреть открытую переписку"
@@ -9425,15 +9645,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Не удалось установить расширение"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Удалить загруженную почту?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Почта и вложения на этом компьютере удаляются и загружаются снова при "
 "открытии. На сервере ничего не меняется."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Удалить загруженную почту?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Не удалось удалить расширение"
@@ -9755,6 +9980,10 @@ msgstr "Применить фильтры"
 
 msgid "Edit Filter…"
 msgstr "Редактировать фильтр…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Удалить {n} сообщений"
 
 msgid "Rename Folder…"
 msgstr "Переименовать папку…"
@@ -10517,9 +10746,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Не удалось импортировать {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Импорт сообщений: {done} из {total}…"
 
 msgid "A folder by that name already exists"
 msgstr "Папка с таким названием уже существует"
@@ -11871,6 +12097,10 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Копировать в…"
 
 #, fuzzy
 #~ msgid "Hover Actions"

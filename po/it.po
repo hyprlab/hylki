@@ -210,6 +210,10 @@ msgstr "Allegati elencati"
 msgid "Read an attachment"
 msgstr "Leggere un allegato"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Leggere un allegato"
+
 msgid "Looked up contacts"
 msgstr "Contatti cercati"
 
@@ -279,6 +283,10 @@ msgstr "Disposizione"
 
 msgid "Open Message File…"
 msgstr "Apri file messaggio…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importa file…"
 
 msgid "Print Preview…"
 msgstr "Anteprima di stampa…"
@@ -399,6 +407,9 @@ msgstr "Salva come file…"
 
 msgid "More"
 msgstr "Altro"
+
+msgid "Import…"
+msgstr "Importa…"
 
 msgid "Copy To…"
 msgstr "Copia in…"
@@ -1211,6 +1222,61 @@ msgstr "Ordina"
 msgid "New Message from Template…"
 msgstr "Nuovo messaggio da modello…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Ha preparato un messaggio"
+msgstr[1] "Ha preparato un messaggio"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Posta in arrivo"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Impostazioni importate"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Continua a modificare"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importa"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Spostamento di un messaggio in {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importazione {done} di {total} messaggi…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Un messaggio non è stato spostato in {account}: {error}"
+msgstr[1] "{n} messaggi non sono stati spostati in {account}: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "la connessione al server è stata riavviata"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Invio di {n} messaggio…"
@@ -1269,6 +1335,77 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copia di un messaggio su questo dispositivo…"
 msgstr[1] "Copia di {n} messaggi su questo dispositivo…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Move to Trash"
+msgstr "Spostare nel cestino"
+
+msgid "Days"
+msgstr "Giorni"
+
+msgid "Weeks"
+msgstr "Settimane"
+
+msgid "Months"
+msgstr "Mesi"
+
+msgid "Years"
+msgstr "Anni"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Invio messaggio…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Ancora nessun messaggio a cui rispondere."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} messaggio"
+msgstr[1] "{count} messaggi"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Impossibile trovare il nome del server."
+
+msgid "No {v1} folder available"
+msgstr "Nessuna cartella {v1} disponibile"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Elimina {n} messaggi"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Svuota Indesiderata automaticamente"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Impossibile spostare un messaggio sul server."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Impossibile trovare il nome del server."
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1765,9 +1902,6 @@ msgstr ""
 "Saranno cancellati dal server invece che andare nel Cestino. Questa azione "
 "non può essere annullata."
 
-msgid "No {v1} folder available"
-msgstr "Nessuna cartella {v1} disponibile"
-
 msgid "No Junk folder available for this account"
 msgstr "Nessuna cartella Indesiderata disponibile per questo account"
 
@@ -1890,9 +2024,6 @@ msgstr "Impossibile aggiungere l'evento: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Impossibile aggiungere l'attività: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "la connessione al server è stata riavviata"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2335,6 +2466,15 @@ msgid "The file has no rows below its first."
 msgstr "Il file non ha righe dopo la prima."
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "L'app si è chiusa prima che il messaggio fosse inviato."
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2389,6 +2529,12 @@ msgstr "Decrittografato con la chiave."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Crittografato per la chiave {id}, che non è nel portachiavi."
@@ -2568,17 +2714,26 @@ msgstr ""
 "GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "Il certificato del server non può essere verificato: {error}"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Crittografato; firmato con una chiave che non hai ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Messaggio crittografato"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3227,9 +3382,6 @@ msgstr "Modifica alias"
 msgid "Add Alias"
 msgstr "Aggiungi alias"
 
-msgid "Save"
-msgstr "Salva"
-
 msgid "Display name (optional)"
 msgstr "Nome visualizzato (opzionale)"
 
@@ -3788,9 +3940,6 @@ msgstr "Tutto tranne Cestino e Indesiderata"
 
 msgid "Remove smart folder"
 msgstr "Rimuovi cartella intelligente"
-
-msgid "Inbox"
-msgstr "Posta in arrivo"
 
 msgid "Sent"
 msgstr "Inviata"
@@ -4547,18 +4696,6 @@ msgstr "Ogni"
 
 msgid "Unit"
 msgstr "Unità"
-
-msgid "Days"
-msgstr "Giorni"
-
-msgid "Weeks"
-msgstr "Settimane"
-
-msgid "Months"
-msgstr "Mesi"
-
-msgid "Years"
-msgstr "Anni"
 
 msgid "Day {n}"
 msgstr "Giorno {n}"
@@ -6685,8 +6822,9 @@ msgid_plural "{n} messages"
 msgstr[0] "Un messaggio"
 msgstr[1] "{n} messaggi"
 
-msgid "Copy All To…"
-msgstr "Copia Tutto in…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importa tutti"
 
 msgid "Search senders and subjects"
 msgstr "Cerca mittenti e oggetti"
@@ -6908,6 +7046,59 @@ msgstr ""
 "• Fai clic destro sul link, copialo e aprilo nel browser\n"
 "• Aggiornare “xdg-desktop-portal” e rieseguire l'accesso potrebbe risolvere "
 "l'apertura diretta dei link"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Cartelle"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Le cartelle in questo account non possono contenere altre cartelle."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Impossibile aprire il file"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Aggiungi filtro"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Aggiungi cartella"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nessun messaggio"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "In {folder}"
+msgstr[1] "In {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importa file…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Nuovo filtro…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Apri un messaggio o file mbox"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Aggiungi cartella"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Gli account Microsoft 365 controllano seguendo l'intervallo sopra."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7569,6 +7760,39 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barra di stato ({n})"
 
+#, fuzzy
+msgid "Wrong passphrase. Try again."
+msgstr "Password sbagliata. Riprova."
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+#, fuzzy
+msgid "Enter the passphrase of your key to sign this message."
+msgstr "Inserire la password per accedere."
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Passphrase"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Orologio"
+
+msgid "Passphrase"
+msgstr "Passphrase"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Conferma passphrase"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Firmato da {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -7630,8 +7854,8 @@ msgid "Key Details"
 msgstr "Dettagli Chiavi"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Firmato da {signer}"
+msgid "Forget Passphrase"
+msgstr "Passphrase"
 
 msgid "gpgsm {version} found."
 msgstr "Trovato gpgsm {version}."
@@ -7681,9 +7905,6 @@ msgstr "Genera"
 
 msgid "Expires"
 msgstr "Scade"
-
-msgid "Passphrase"
-msgstr "Passphrase"
 
 msgid "Confirm passphrase"
 msgstr "Conferma passphrase"
@@ -7760,9 +7981,6 @@ msgstr "keys.openpgp.org memorizza a chi si scrive."
 
 msgid "Your keys"
 msgstr "Chiavi"
-
-msgid "Import…"
-msgstr "Importa…"
 
 msgid "Generate…"
 msgstr "Genera…"
@@ -8385,6 +8603,9 @@ msgstr "Trova posta non ancora scaricata."
 msgid "Read attachments"
 msgstr "Leggere gli allegati"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Preparare i messaggi"
 
@@ -8400,9 +8621,6 @@ msgstr "Aggiungere e rimuovere tag"
 
 msgid "Move and archive"
 msgstr "Spostare e archiviare"
-
-msgid "Move to Trash"
-msgstr "Spostare nel cestino"
 
 msgid "See open conversation"
 msgstr "Vedere la conversazione aperta"
@@ -9023,9 +9241,6 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Impossibile installare l'estensione"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Rimuovere la posta scaricata?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
@@ -9033,6 +9248,14 @@ msgstr ""
 "Le email e gli allegati presenti su questo dispositivo vengono rimossi e "
 "scaricati nuovamente al momento dell'apertura. Nulla viene modificato sul "
 "server."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Rimuovere la posta scaricata?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Impossibile rimuovere l'estensione"
@@ -9336,6 +9559,10 @@ msgstr "Applica filtri"
 
 msgid "Edit Filter…"
 msgstr "Modifica filtro…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Elimina {n} messaggi"
 
 msgid "Rename Folder…"
 msgstr "Rinomina cartella…"
@@ -10052,9 +10279,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Impossibile importare {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Importazione {done} di {total} messaggi…"
 
 msgid "A folder by that name already exists"
 msgstr "Esiste già una cartella con lo stesso nome"
@@ -11369,6 +11593,9 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Copy All To…"
+#~ msgstr "Copia Tutto in…"
+
 #~ msgid "Hover Actions"
 #~ msgstr "Azioni al passaggio del mouse"
 
@@ -11683,9 +11910,6 @@ msgstr "Hyprlab"
 
 #~ msgid "This account can't have folders at the top level."
 #~ msgstr "Questo account non può avere cartelle nel livello più alto."
-
-#~ msgid "Folders on this account can't hold other folders."
-#~ msgstr "Le cartelle in questo account non possono contenere altre cartelle."
 
 #~ msgid "{name} can't hold other folders."
 #~ msgstr "{name} non può contenere altre cartelle."
@@ -12016,9 +12240,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The server's answer could not be read."
 #~ msgstr "Impossibile leggere la risposta del server."
-
-#~ msgid "The server's name could not be found."
-#~ msgstr "Impossibile trovare il nome del server."
 
 #~ msgid "The server's address is not valid."
 #~ msgstr "L'indirizzo del server non è valido."

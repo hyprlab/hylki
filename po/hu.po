@@ -200,6 +200,10 @@ msgid "Read an attachment"
 msgstr "{n} melléklet"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} melléklet"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Névjegyek rendezése"
 
@@ -281,6 +285,10 @@ msgstr ""
 #, fuzzy
 msgid "Open Message File…"
 msgstr "Nyomtatás…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Fájl importálása…"
 
 msgid "Print Preview…"
 msgstr "Nyomtatási előnézet…"
@@ -417,6 +425,9 @@ msgstr "Mentés PDF-ként…"
 
 msgid "More"
 msgstr "Továbbiak"
+
+msgid "Import…"
+msgstr "Importálás…"
 
 #, fuzzy
 msgid "Copy To…"
@@ -1283,6 +1294,63 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Üzenet továbbítása"
+msgstr[1] "Üzenet továbbítása"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Beérkezett üzenetek"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Beállítások importálva"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Szerkesztés folytatása"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importálás…"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Egy üzenet áthelyezése a {account} fiókba…"
+
+#, fuzzy
+msgid "Importing {done} of {total} messages…"
+msgstr "{done} mappa a {total} közül"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nem sikerült elérni a kiszolgálót"
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1355,6 +1423,79 @@ msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Egy üzenet áthelyezése a {account} fiókba…"
 msgstr[1] "{n} üzenet áthelyezése a {account} fiókba…"
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Mentés"
+
+#, fuzzy
+msgid "Move to Trash"
+msgstr "Piszkozat áthelyezése a Kukába"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "2 év"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "{n} üzenet indexelése…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Még nincs olyan üzenet, amelyre válaszolnod kellene."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} üzenet"
+msgstr[1] "{n} üzenet"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "A fájl nem megnyitható"
+
+msgid "No {v1} folder available"
+msgstr "Nem érhető el a(z) {v1} mappa"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "{n} üzenet törlése"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Levélszemét automatikus kiürítése"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "A fájl nem megnyitható"
 
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
@@ -1902,9 +2043,6 @@ msgid ""
 msgstr ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
 
-msgid "No {v1} folder available"
-msgstr "Nem érhető el a(z) {v1} mappa"
-
 msgid "No Junk folder available for this account"
 msgstr "Ehhez a fiókhoz nem érhető el Levélszemét mappa"
 
@@ -2045,10 +2183,6 @@ msgstr "Az üzenet nem frissíthető: {e}"
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Nem sikerült elérni a kiszolgálót"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2527,6 +2661,15 @@ msgid "The file has no rows below its first."
 msgstr "A mappa nincs a kiszolgálón"
 
 msgid ""
+"gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
+"in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+#, fuzzy
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr "Cégikonok keresése az üzenetlistához"
+
+msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
@@ -2580,6 +2723,11 @@ msgstr "A saját kulcsával dekódolva."
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
 msgstr ""
+
+#. gpg counts it as a missing key too.
+#, fuzzy
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "A(z) {id} kulccsal titkosítva, amely nincs a kulcstartóján."
@@ -2762,16 +2910,25 @@ msgid "gpgsm is not installed, so this message cannot be read."
 msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 
 #, fuzzy
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The S/MIME certificate for {address} could not decrypt this message: "
+"{reason}."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
 msgid "Encrypted to a certificate you do not have."
 msgstr "Titkosítva; az aláíráshoz használt kulcs nincs meg ({id})"
 
 #, fuzzy
 msgid "The encrypted message is damaged."
 msgstr "Titkosított üzenet"
-
-#, fuzzy
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "A GnuPG (gpg) nincs telepítve, ezért ez az üzenet nem olvasható."
 
 #, fuzzy
 msgid "gpgsm could not check the signature."
@@ -3434,9 +3591,6 @@ msgstr "Címke szerkesztése"
 msgid "Add Alias"
 msgstr "Álnév (alias) hozzáadása…"
 
-msgid "Save"
-msgstr "Mentés"
-
 msgid "Display name (optional)"
 msgstr "Megjelenítendő név (opcionális)"
 
@@ -4020,9 +4174,6 @@ msgstr ""
 #, fuzzy
 msgid "Remove smart folder"
 msgstr "Szűrő eltávolítása"
-
-msgid "Inbox"
-msgstr "Beérkezett üzenetek"
 
 msgid "Sent"
 msgstr "Elküldött"
@@ -4808,19 +4959,6 @@ msgstr "Vagy ahol"
 
 msgid "Unit"
 msgstr ""
-
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "2 év"
 
 msgid "Day {n}"
 msgstr ""
@@ -7093,8 +7231,8 @@ msgstr[0] "Új üzenet"
 msgstr[1] "Új üzenet"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Áthelyezés ide…"
+msgid "Import All…"
+msgstr "Összes importálása"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7342,6 +7480,58 @@ msgstr ""
 "böngésződben\n"
 "• Az „xdg-desktop-portal” frissítése és az újbóli bejelentkezés megoldhatja "
 "a hivatkozások közvetlen megnyitásának problémáját"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mappák"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Ajánld fel ezt a fiókot a programnak "
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Szűrő hozzáadása"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Mappa hozzáadása"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nincsenek üzenetek"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Minden mappa megjelenítése"
+msgstr[1] "Minden mappa megjelenítése"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Fájl importálása…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Szűrő hozzáadása…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Mappa hozzáadása"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -8056,6 +8246,37 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Állapotsáv ({n})"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+#, fuzzy
+msgid "Passphrase Needed"
+msgstr "Jelmondat"
+
+#, fuzzy
+msgid "Unlock"
+msgstr "Óra"
+
+msgid "Passphrase"
+msgstr "Jelmondat"
+
+#, fuzzy
+msgid "Remember passphrase"
+msgstr "Jelmondat megerősítése"
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+#, fuzzy
+msgid "issued by {issuer}"
+msgstr "Aláírta: {signer}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
@@ -8122,8 +8343,8 @@ msgid "Key Details"
 msgstr "Kiszolgáló adatai"
 
 #, fuzzy
-msgid "issued by {issuer}"
-msgstr "Aláírta: {signer}"
+msgid "Forget Passphrase"
+msgstr "Jelmondat"
 
 msgid "gpgsm {version} found."
 msgstr ""
@@ -8176,9 +8397,6 @@ msgstr "Létrehozás"
 
 msgid "Expires"
 msgstr "Lejárat"
-
-msgid "Passphrase"
-msgstr "Jelmondat"
 
 msgid "Confirm passphrase"
 msgstr "Jelmondat megerősítése"
@@ -8260,9 +8478,6 @@ msgstr ""
 
 msgid "Your keys"
 msgstr "Saját kulcsok"
-
-msgid "Import…"
-msgstr "Importálás…"
 
 msgid "Generate…"
 msgstr "Létrehozás…"
@@ -8921,6 +9136,9 @@ msgstr "Ezt az üzenetet még nem ellenőrizték."
 msgid "Read attachments"
 msgstr "Nincsenek mellékletek"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 #, fuzzy
 msgid "Prepare messages"
 msgstr "Üzenet továbbítása"
@@ -8939,10 +9157,6 @@ msgstr "Címke eltávolítása"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Archiválás"
-
-#, fuzzy
-msgid "Move to Trash"
-msgstr "Piszkozat áthelyezése a Kukába"
 
 #, fuzzy
 msgid "See open conversation"
@@ -9597,9 +9811,6 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "A bővítmény telepítése nem sikerült"
 
-msgid "Remove Downloaded Mail?"
-msgstr ""
-
 #, fuzzy
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
@@ -9608,6 +9819,14 @@ msgstr ""
 "A könyvtár eltávolításra kerül az Evolution Data Server-ről, így az "
 "Evolution és az azt használó egyéb alkalmazások sem látják többé. A "
 "kiszolgálón semmi sem változik."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr ""
 
 msgid "Could Not Remove the Extension"
 msgstr "A bővítményt nem sikerült eltávolítani"
@@ -9945,6 +10164,10 @@ msgstr "Szűrők alkalmazása"
 
 msgid "Edit Filter…"
 msgstr "Szűrő szerkesztése…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "{n} üzenet törlése"
 
 msgid "Rename Folder…"
 msgstr "Mappa átnevezése…"
@@ -10691,10 +10914,6 @@ msgstr ""
 #, fuzzy
 msgid "Could not import {path}: {e}"
 msgstr "Nem importálható: {e}"
-
-#, fuzzy
-msgid "Importing {done} of {total} messages…"
-msgstr "{done} mappa a {total} közül"
 
 #, fuzzy
 msgid "A folder by that name already exists"
@@ -12099,6 +12318,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Áthelyezés ide…"
 
 #, fuzzy
 #~ msgid "Hover Actions"
