@@ -48,6 +48,10 @@
   each one with its result. A result written with spaces, like `dmarc = pass`,
   is read too. Mail Hylki has already checked keeps its badge until it is
   downloaded again.
+- **Fix: "Possible forgery" on mail from a domain with a broken DMARC record**
+  (PR #868 by inryoku). The mail server reports that as an error, not as a
+  failed check. The other checks now decide which badge the message gets, and a
+  check that really failed still shows the red warning.
 - **Fix: a renamed folder showed an empty list.** Renaming the open folder
   could leave its message list blank until another folder was opened,
   most often in On This Computer. The mail was still there.

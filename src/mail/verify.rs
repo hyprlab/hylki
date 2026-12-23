@@ -348,7 +348,14 @@ fn parse_auth_results(line: &str, ev: &mut Evidence) {
                 });
                 this_dkim.push((AuthResult::parse(value), domain));
             }
-            "dmarc" => this_dmarc = Some(AuthResult::parse(value)),
+            "dmarc" => {
+                this_dmarc = Some(match value {
+                    // A permanent DMARC error (for example a malformed policy)
+                    // leaves alignment undecided, just as a temporary error does.
+                    "permerror" => AuthResult::Other,
+                    _ => AuthResult::parse(value),
+                });
+            }
             _ => {}
         }
     }
@@ -810,6 +817,36 @@ mod tests {
             "From: AT&T <attorderstatus@oceff.att-mail.com>\r\n",
         )));
         assert_eq!(check.trust, SenderTrust::Fail);
+    }
+
+    #[test]
+    fn a_dmarc_policy_error_leaves_the_other_checks_to_decide() {
+        for (other, expected) in [
+            ("spf=pass", SenderTrust::Unverified),
+            ("dkim=pass header.d=example.org", SenderTrust::Pass),
+            ("spf=fail", SenderTrust::Suspicious),
+        ] {
+            let check = check_sender(&msg(&format!(
+                "Authentication-Results: mx.example.net; dmarc=permerror; {other}\r\n\
+                 From: News <news@example.org>\r\n"
+            )));
+            assert_eq!(check.trust, expected, "{other}");
+            assert!(check
+                .findings
+                .iter()
+                .any(|line| line.starts_with("DMARC") && line.contains("inconclusive")));
+        }
+    }
+
+    #[test]
+    fn permanent_errors_in_spf_and_dkim_still_count_as_failures() {
+        for method in ["spf", "dkim"] {
+            let check = check_sender(&msg(&format!(
+                "Authentication-Results: mx.example.net; {method}=permerror\r\n\
+                 From: News <news@example.org>\r\n"
+            )));
+            assert_eq!(check.trust, SenderTrust::Suspicious, "{method}");
+        }
     }
 
     #[test]
