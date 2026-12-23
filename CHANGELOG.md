@@ -281,10 +281,10 @@
   looked inside; the others listed the encrypted file itself.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
-  throughout, 2811 of 3186 strings translated; German (PR #851 by Samuel
-  Edlmeier), 3122 of 3186; Portuguese and Brazilian Portuguese (PR #852 by
-  Paulo Fino), 3186 of 3226 each; French (PR #853 by frenchy82), 3186 of
-  3226; Spanish (PR #858 by Miguel Angel Nieto), 3225 of 3226.
+  throughout, 2810 of 3241 strings translated; German (PR #851 by Samuel
+  Edlmeier), 3121 of 3241; Portuguese and Brazilian Portuguese (PR #852 by
+  Paulo Fino), 3186 of 3241 each; French (PR #853 by frenchy82), 3186 of
+  3241; Spanish (PR #858 by Miguel Angel Nieto), 3225 of 3241.
 
 ## 2.2.0 — 2026-12-17
 
