@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 2.3.0 — 2026-12-24
+
+Everything from 2.3.0-beta.1 to 2.3.0-beta.6. Encrypted and signed S/MIME
+mail can be read and written, mail files can be imported into any account, a
+folder's old messages can move to Trash by age, and messages open in one
+window with a sidebar. Alt+← and Alt+→ go back and forward through the
+messages read, replies show as a tree in the one-line list, the composer has
+a find bar, and the shortcuts held with Ctrl or Alt can be changed. Calendars
+can have an alias and an .ics file shows its events before they are imported.
+AI agents can save attachments and move mail between accounts. Security fix:
+a forged message can no longer replace a contact's encryption key.
+
 - **New: change the shortcuts held with Ctrl or Alt too.** **Settings → System
   → Customize Shortcuts** covered the single keys only. An action can now also
   have a key held with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>, or a function key,

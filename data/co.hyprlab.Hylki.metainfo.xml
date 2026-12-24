@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.0" date="2026-12-24">
+      <description>
+        <p>Read and write encrypted and signed S/MIME mail, import mail files into any account, have a folder's old messages move to Trash by age, and open messages in one window with a sidebar. Go back and forward through the messages you have read, see replies as a tree in the one-line list, find text in the composer, and change the shortcuts held with Ctrl or Alt. Calendars can have an alias and an .ics file shows its events before they are imported. AI agents can save attachments and move mail between accounts. A security fix: a forged message can no longer replace a contact's encryption key.</p>
+      </description>
+    </release>
     <release version="2.2.0" date="2026-12-17">
       <description>
         <p>A task panel and tasks in the calendar, single-key shortcuts that can be changed, replies that move their conversation up the list, an emoji or a symbol for a smart folder, Color or One Color in every emoji chooser, and Settings → Encryption with key details. Declined meetings are struck through, a meeting is organized by its calendar's account and new mail reaches the list with the tray number. Security fixes for web connections, removed accounts, long one-line messages and the libraries Hylki uses. Czech is a new language.</p>

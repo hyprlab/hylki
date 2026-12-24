@@ -2,6 +2,96 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.3.0
+
+### New features:
+
+- Encrypted and signed S/MIME mail is read - (#847)
+- Mail encrypted with S/MIME - (#847)
+- S/MIME encryption when every recipient has a certificate - (#847)
+- S/MIME certificates found in an LDAP directory - (#847)
+- Other people's S/MIME certificates in Settings → Encryption - (#847)
+- Mail files and folders imported into any account
+- Old messages in a folder moved to Trash by age - (#842)
+- Messages opened in one window with a sidebar - (#835)
+- Alt+Left and Alt+Right through the messages you have read - (#824)
+- Ctrl+Tab back to the message read before - (#824)
+- Recently Read list with Ctrl+H and optional buttons - (#824)
+- Replies as a tree in the one-line list - (#820)
+- Ctrl+T switches conversation grouping by @glemco - (#834)
+- Message list actions always on show or beside the text - (#838)
+- Find in the message you are writing with Ctrl+F - (#825)
+- Typed web addresses become links in the composer
+- Open Link and Remove Link in the composer's right-click menu
+- Compose windows open at the size last given - (#828)
+- Shortcuts held with Ctrl or Alt can be changed - (#803)
+- Reply keys in a message's own window
+- A file's versions in a conversation grouped in Attachments - (#841)
+- Mark as read when moved to Trash by @glemco - (#850)
+- An .ics file's events shown before importing - (#862)
+- An alias for a calendar or task list - (#878)
+- AI agents can save attachments as files - (#848)
+- AI agents can move mail between accounts - (#849)
+- Faster syncing of big folders by @yukionr - (#855)
+- Passwords also kept in a keychain of Hylki's own by @EkilDeew - (#829)
+- No New Message button in the sidebar of a new install
+
+### Fixes:
+
+- a forged message able to replace a contact's encryption key
+- Hylki quitting when every display went away by @edwinkrisnha - (#872)
+- "Sender not verified" on properly signed mail by @yukionr - (#867)
+- "Possible forgery" over a broken DMARC record by @yukionr - (#868)
+- unrelated senders under one suffix counted as the same by @yukionr - (#869)
+- folders and messages not opening through DavMail - (#846)
+- All Inboxes opening with some accounts missing by @yukionr - (#833)
+- the open folder lost when the accounts reconnected - (#833)
+- the cache checked and cleaned each time it was opened by @yukionr - (#833)
+- removing downloads losing filed POP3 mail for good
+- Keep downloaded mail removing nothing by @yukionr - (#854)
+- Junk and Trash never emptying themselves on POP3 accounts
+- names missing in replies and the reader by @glemco - (#857)
+- Reply All leaving out some mailing lists - (#836)
+- a tag on a reply just sent getting lost - (#873)
+- no passphrase prompt on KDE and other desktops - (#847)
+- a cancelled passphrase asked for again when sending - (#847)
+- the wrong reason for encrypted mail that would not open - (#847)
+- gpg in a terminal failing after Hylki was used - (#847)
+- S/MIME signing not finding a certificate that was there - (#843)
+- S/MIME errors not naming the problem - (#844)
+- an encrypted message in the Outbox opening empty
+- files inside an OpenPGP-encrypted message not listed on some accounts
+- a password now and then not read or not saved on Fedora 45
+- your font settings ignored in the Flatpak - (#859)
+- text the message hides showing in Reader View - (#826)
+- printing that failed saying nothing - (#875)
+- a click beside a previewed attachment zooming it - (#874)
+- the list shaking while its scrollbar was held - (#832)
+- your own picture on a conversation you answered
+- the message body flashing dark as the composer opened - (#831)
+- the sidebar changing width while Attachments loaded - (#840)
+- a renamed folder showing an empty list
+- message windows staying above the main window
+- the first account without a name in Move To and Copy To
+- the Mail Merge dialog running off the bottom of the screen - (#447)
+- Contacts in the launcher's menu opening the mail
+- GTK warnings in the log at every start by @yukionr - (#856)
+- Google calendars listed twice - (#845)
+- calendars of different accounts under one heading - (#878)
+- New Event closing when a calendar was chosen - (#863)
+- .ics files with empty properties not importing into Google - (#865)
+- Add CalDAV Account… opening Settings without a close button - (#830)
+
+### Translations:
+
+- German by @samuel-edlmeier - (#851, #860, #871)
+- Brazilian Portuguese by @somepaulo and @sobeitnow0 - (#852, #861, #870)
+- Portuguese by @somepaulo - (#852)
+- French by @frenchy82 - (#853)
+- Spanish by @miguelangelnieto - (#858)
+- Italian by @glemco - (#837)
+- Simplified Chinese by @lancelee25 - (#876)
+
 ## What's new in 2.2.0
 
 ### New features:
