@@ -1,7 +1,8 @@
 //! The mouse wheel in Holo Mode. Beside the paper it walks the stack,
 //! a notch a message. Over the paper it scrolls a message that is longer
 //! than its sheet, and from the end of that it walks on, as it does at once
-//! over one that shows whole.
+//! over one that shows whole. Pushed away it goes deeper, to the next
+//! message, and pulled back to the one before.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -37,6 +38,8 @@ pub(super) struct Wheel {
     arrived: Cell<Option<Instant>>,
     /// Bumped with every turn, so of two questions the later one counts.
     turn: Cell<u64>,
+    /// The last turn was a touchpad's.
+    pad: Cell<bool>,
     /// Where the pointer is on the paper.
     at: Cell<(f64, f64)>,
 }
@@ -45,8 +48,19 @@ fn at_end(ends: i32, dy: f64) -> bool {
     ends & (if dy > 0.0 { 2 } else { 1 }) != 0
 }
 
-fn notches(scroll: &gtk::EventControllerScroll, dy: f64) -> f64 {
-    if scroll.unit() == gdk::ScrollUnit::Surface { dy / NOTCH_PX } else { dy }
+/// The way through the stack `turned` leads: into it where the wheel is
+/// pushed away. A touchpad's fingers are read as they scroll a page, which
+/// by the desktop's own setting is already so.
+fn way(turned: f64, pad: bool) -> i32 {
+    let down = turned.signum() as i32;
+    if pad { down } else { -down }
+}
+
+impl Wheel {
+    fn notches(&self, scroll: &gtk::EventControllerScroll, dy: f64) -> f64 {
+        self.pad.set(scroll.unit() == gdk::ScrollUnit::Surface);
+        if self.pad.get() { dy / NOTCH_PX } else { dy }
+    }
 }
 
 impl HoloStage {
@@ -57,7 +71,8 @@ impl HoloStage {
             let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) else {
                 return glib::Propagation::Proceed;
             };
-            HoloStage(inner).walk(notches(scroll, dy));
+            let turned = inner.wheel.notches(scroll, dy);
+            HoloStage(inner).walk(turned);
             glib::Propagation::Stop
         });
         area.add_controller(scroll);
@@ -85,7 +100,8 @@ impl HoloStage {
             if elsewhere || dy == 0.0 || !scroll.current_event_state().difference(gdk::ModifierType::LOCK_MASK).is_empty() {
                 return glib::Propagation::Proceed;
             }
-            HoloStage(inner).over_paper(notches(scroll, dy))
+            let turned = inner.wheel.notches(scroll, dy);
+            HoloStage(inner).over_paper(turned)
         });
         face.add_controller(scroll);
     }
@@ -102,7 +118,7 @@ impl HoloStage {
         let rested = last.is_none_or(|at| at.elapsed().as_millis() > STEP_MS);
         if sum.abs() >= 1.0 && rested {
             wheel.turned.set((0.0, Some(Instant::now())));
-            self.emit(HoloEvent::Step(sum.signum() as i32));
+            self.emit(HoloEvent::Step(way(sum, wheel.pad.get())));
         } else {
             wheel.turned.set((sum.clamp(-1.5, 1.5), last));
         }
@@ -210,7 +226,13 @@ impl HoloStage {
 
 #[cfg(test)]
 mod tests {
-    use super::at_end;
+    use super::{at_end, way};
+
+    #[test]
+    fn the_wheel_pushed_away_goes_deeper() {
+        assert_eq!((way(-1.0, false), way(1.0, false)), (1, -1));
+        assert_eq!((way(-1.0, true), way(1.0, true)), (-1, 1));
+    }
 
     #[test]
     fn a_page_that_shows_whole_is_at_both_ends() {
