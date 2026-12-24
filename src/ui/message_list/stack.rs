@@ -1,0 +1,107 @@
+//! The list as Magic Focus Mode stacks it: the open conversation, those
+//! after it going back into the depth, and a few it has already passed.
+
+use std::rc::Rc;
+
+use gtk::prelude::*;
+
+use super::MessageList;
+use crate::models::Message;
+use crate::ui::message_row::RowShared;
+
+/// A conversation of the stack and what its row says about it.
+pub(crate) struct Stacked {
+    /// How far past the open one it is in the list, in conversations.
+    pub(crate) place: i32,
+    pub(crate) message: Rc<Message>,
+    /// The conversation's newest message, where the row speaks for that.
+    pub(crate) from: Option<(String, String)>,
+    pub(crate) preview: Option<String>,
+    pub(crate) date: Option<String>,
+}
+
+/// Where the rows are in the window, for as long as the list lives.
+#[derive(Clone)]
+pub(crate) struct RowProbe {
+    shared: Rc<RowShared>,
+    scroller: Option<gtk::ScrolledWindow>,
+}
+
+impl RowProbe {
+    /// The rows on screen and the part of each that shows, across `within`.
+    pub(crate) fn rows(&self, within: &gtk::Widget) -> Vec<((u32, u32), gtk::graphene::Rect)> {
+        let Some(view) = self.scroller.as_ref().filter(|s| s.is_mapped()) else {
+            return Vec::new();
+        };
+        let Some(view) = view.compute_bounds(within) else {
+            return Vec::new();
+        };
+        self.shared
+            .bound_rows()
+            .iter()
+            .filter_map(|row| {
+                let data = row.data()?;
+                // A row the list keeps ready off screen has a stale place.
+                let widget = row.widget().filter(|w| w.is_mapped())?;
+                let shows = widget.compute_bounds(within)?.intersection(&view)?;
+                Some(((data.msg.account_id, data.msg.id), shows))
+            })
+            .collect()
+    }
+}
+
+impl MessageList {
+    pub(crate) fn row_probe(&self) -> RowProbe {
+        RowProbe {
+            shared: self.shared.clone(),
+            scroller: self.scroller.clone(),
+        }
+    }
+
+    /// Whether the rows are those of the folder on show, with no rebuild
+    /// still to come.
+    pub(crate) fn settled(&self) -> bool {
+        self.rebuild_queued.is_none()
+    }
+
+    /// Whether the list has a message to open.
+    pub(crate) fn has_rows(&self) -> bool {
+        (0..self.shown.len()).any(|p| !self.is_stub_at(p))
+    }
+
+    /// The open conversation and those around it: up to `before` nearer the
+    /// top of the list and `after` further down. Nothing with none open.
+    pub(crate) fn stack(&self, before: i32, after: i32) -> Vec<Stacked> {
+        let Some(open) = self.selected_positions().first().copied().filter(|p| !self.is_stub_at(*p)) else {
+            return Vec::new();
+        };
+        let mut found = vec![(0, open)];
+        for (step, most) in [(-1, before), (1, after)] {
+            let mut at = open;
+            for place in 1..=most {
+                let next = self.conversation_step(Some(at), step);
+                // Past the end it stays, or turns back to the last one.
+                if (next as i64 - at as i64) * i64::from(step) <= 0 {
+                    break;
+                }
+                at = next;
+                found.push((place * step, at));
+            }
+        }
+        found
+            .into_iter()
+            .filter_map(|(place, at)| {
+                let message = self.shown.get(at)?.clone();
+                let row = self.shared.model.row(at);
+                let meta = row.as_ref().map(|r| &r.meta);
+                Some(Stacked {
+                    place,
+                    message,
+                    from: meta.and_then(|m| m.from.clone()),
+                    preview: meta.and_then(|m| m.preview.clone()),
+                    date: meta.and_then(|m| m.latest.clone()),
+                })
+            })
+            .collect()
+    }
+}

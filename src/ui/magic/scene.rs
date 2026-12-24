@@ -1,0 +1,607 @@
+//! What moves in Magic Focus Mode, and when: the window coming apart and
+//! together again, and the sheets walking through the stack. No drawing
+//! here, only where everything stands at a moment.
+
+use super::camera::{pose_at, smooth, Layout, Pose, Rect, DEEPEST};
+
+/// A message by its account and id, as the list and the reader key it.
+pub(crate) type Key = (u32, u32);
+
+/// How long the window takes to come apart into the room, in milliseconds.
+/// Coming back is the same film run backward, `BACK` times as fast.
+pub(super) const TURN_MS: f32 = 1980.0;
+const BACK: f32 = 1.9;
+
+/// A sheet that comes later, on its own: how long it takes, and how long
+/// each waits for the one before it.
+const ARRIVE_MS: f32 = 620.0;
+const ARRIVE_GAP_MS: f32 = 45.0;
+const LEAVE_MS: f32 = 480.0;
+
+/// How stiff the walk through the stack is.
+const PULL: f32 = 12.5;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum Phase {
+    /// The room is up and the clock stands.
+    Rest,
+    In,
+    Out,
+    /// The window is whole again.
+    Gone,
+}
+
+#[derive(Clone, Debug)]
+pub(super) struct Sheet {
+    pub(super) key: Key,
+    pub(super) slot: f32,
+    speed: f32,
+    target: f32,
+    /// Its row in the list (the reader, for the open message), where it
+    /// comes from and goes back to.
+    pub(super) origin: Option<Rect>,
+    /// 0 where it came from, 1 in the stack.
+    arrived: f32,
+    wait: f32,
+    /// Off the list: how far it has fallen away.
+    leaving: Option<f32>,
+}
+
+/// A piece of the window that is neither the message nor a row: it drops
+/// away behind them.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Piece {
+    pub(super) rect: Rect,
+}
+
+/// A thing to draw, where it stands.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Placed {
+    pub(super) rect: Rect,
+    pub(super) pose: Pose,
+    /// 0 still a piece of the window, 1 all page.
+    pub(super) paper: f32,
+}
+
+pub(super) struct Scene {
+    pub(super) phase: Phase,
+    /// The window's clock: 0 whole, `TURN_MS` the room.
+    pub(super) at: f32,
+    pub(super) sheets: Vec<Sheet>,
+    pub(super) pieces: Vec<Piece>,
+    /// The way walked through the stack so far, in sheets, for the room's
+    /// dust and rays.
+    pub(super) travel: f32,
+    travel_speed: f32,
+    travel_target: f32,
+}
+
+/// How far along something is that starts at `from` and takes `over`.
+fn along(at: f32, from: f32, over: f32) -> f32 {
+    ((at - from) / over).clamp(0.0, 1.0)
+}
+
+fn ease(t: f32) -> f32 {
+    if t < 0.5 {
+        4.0 * t * t * t
+    } else {
+        1.0 - (-2.0 * t + 2.0).powi(3) / 2.0
+    }
+}
+
+fn hump(t: f32) -> f32 {
+    (t.clamp(0.0, 1.0) * std::f32::consts::PI).sin().max(0.0)
+}
+
+/// One step of a spring that goes to its target without overshooting.
+fn spring(at: &mut f32, speed: &mut f32, target: f32, secs: f32) {
+    // In closed form, so a slow frame lands where many quick ones would.
+    let off = *at - target;
+    let c = *speed + PULL * off;
+    let fade = (-PULL * secs).exp();
+    *at = target + (off + c * secs) * fade;
+    *speed = (*speed - PULL * c * secs) * fade;
+    if (*at - target).abs() < 0.0008 && speed.abs() < 0.01 {
+        *at = target;
+        *speed = 0.0;
+    }
+}
+
+impl Sheet {
+    /// How far the sheet has come, by the window's clock while it runs.
+    fn progress(&self, at: f32) -> f32 {
+        let rank = self.target.abs();
+        if rank < 0.5 {
+            along(at, 70.0, 900.0)
+        } else {
+            along(at, 240.0 + 68.0 * (rank - 1.0).min(11.0), 940.0)
+        }
+    }
+
+    pub(super) fn is_front(&self) -> bool {
+        self.target == 0.0 && self.leaving.is_none()
+    }
+
+    pub(super) fn is_leaving(&self) -> bool {
+        self.leaving.is_some()
+    }
+
+    fn place(&self, layout: &Layout) -> Placed {
+        let mut pose = pose_at(self.slot);
+        let mut rect = layout.paper;
+        let t = self.arrived;
+        let e = ease(t);
+        let mut paper = 1.0;
+        if t < 1.0 {
+            match self.origin {
+                Some(origin) => {
+                    let front = self.target == 0.0;
+                    // A row swings out past the front sheet's near side and
+                    // goes round behind it, where it can be seen to go.
+                    let up = if front { 190.0 } else { -260.0 };
+                    rect = origin.lerp(&layout.paper, e);
+                    if !front {
+                        let side = if origin.x + origin.w / 2.0 > layout.width * 0.62 { 1.0 } else { -1.0 };
+                        rect.x += side * 0.36 * layout.width * hump(t);
+                        rect.y -= 0.10 * layout.height * hump(t);
+                        pose.turn += side * 0.42 * hump(t);
+                    }
+                    pose.z = pose.z * e + up * hump(t);
+                    pose.dy *= e;
+                    pose.tilt = pose.tilt * e + if front { -0.20 } else { 0.34 } * hump(t);
+                    pose.turn += if front { 0.10 } else { 0.0 } * hump(t);
+                    pose.bend = pose.bend * e + if front { 58.0 } else { 34.0 } * hump(t);
+                    pose.alpha = 1.0 + (pose.alpha - 1.0) * smooth(0.5, 1.0, t);
+                    pose.fog *= e;
+                    pose.blur *= e;
+                    paper = if front { smooth(0.35, 0.72, t) } else { smooth(0.16, 0.46, t) };
+                }
+                // Not on screen in the list: up out of the depth.
+                None => {
+                    pose.z -= 1500.0 * (1.0 - e);
+                    pose.dy += 260.0 * (1.0 - e);
+                    pose.tilt += 0.5 * (1.0 - e);
+                    pose.alpha *= smooth(0.05, 0.6, t);
+                }
+            }
+        }
+        if let Some(l) = self.leaving {
+            let side = if self.key.1.is_multiple_of(2) { 1.0 } else { -1.0 };
+            pose.z -= 380.0 * l * l;
+            pose.dy += 620.0 * l * l;
+            pose.roll += 0.30 * side * l;
+            pose.tilt += 0.5 * l;
+            pose.alpha *= 1.0 - smooth(0.35, 1.0, l);
+        }
+        rect.y += pose.dy;
+        Placed { rect, pose, paper }
+    }
+}
+
+impl Scene {
+    pub(super) fn new() -> Self {
+        Self {
+            phase: Phase::Gone,
+            at: 0.0,
+            sheets: Vec::new(),
+            pieces: Vec::new(),
+            travel: 0.0,
+            travel_speed: 0.0,
+            travel_target: 0.0,
+        }
+    }
+
+    /// Start taking the window apart. `stack` is the open message's (place
+    /// 0) and its neighbours', each with its row's rectangle.
+    pub(super) fn turn_in(&mut self, pieces: Vec<Rect>, stack: &[(Key, i32, Option<Rect>)]) {
+        self.phase = Phase::In;
+        self.at = 0.0;
+        self.pieces = pieces.into_iter().map(|rect| Piece { rect }).collect();
+        self.sheets = stack
+            .iter()
+            .map(|&(key, place, origin)| Sheet {
+                key,
+                slot: resting(place),
+                speed: 0.0,
+                target: resting(place),
+                origin,
+                arrived: 0.0,
+                wait: 0.0,
+                leaving: None,
+            })
+            .collect();
+    }
+
+    /// Put the window together again, from wherever the clock is. The
+    /// window has changed meanwhile, so the pieces and the rows are new.
+    pub(super) fn turn_out(&mut self, pieces: Vec<Rect>, rows: &[(Key, Option<Rect>)]) {
+        self.phase = Phase::Out;
+        self.pieces = pieces.into_iter().map(|rect| Piece { rect }).collect();
+        self.sheets.retain(|s| s.leaving.is_none());
+        for sheet in &mut self.sheets {
+            sheet.origin = rows.iter().find(|(k, _)| *k == sheet.key).and_then(|(_, r)| *r);
+        }
+    }
+
+    /// The stack as the list has it now: sheets walk to their new places,
+    /// those gone from it fall away, new ones come in.
+    pub(super) fn set_stack(&mut self, stack: &[(Key, i32)]) {
+        let place_of = |key: Key| stack.iter().find(|(k, _)| *k == key).map(|(_, p)| *p);
+        let steps = self
+            .sheets
+            .iter()
+            .filter(|s| s.leaving.is_none())
+            .find_map(|s| Some(s.target - resting(place_of(s.key)?)).filter(|d| *d != 0.0));
+        if let Some(steps) = steps {
+            self.travel_target += steps.clamp(-4.0, 4.0);
+        }
+        for sheet in &mut self.sheets {
+            match place_of(sheet.key) {
+                Some(place) => {
+                    sheet.target = resting(place);
+                    sheet.leaving = None;
+                }
+                None if sheet.leaving.is_none() => {
+                    // Walked out of reach at either end, or off the list.
+                    let past = sheet.slot <= -0.95 || sheet.slot >= DEEPEST as f32 - 0.5;
+                    sheet.leaving = Some(if past { 1.0 } else { 0.0 });
+                }
+                None => {}
+            }
+        }
+        let walking = self.sheets.iter().any(|s| s.leaving.is_none());
+        let mut late = 0.0;
+        for &(key, place) in stack {
+            if self.sheets.iter().any(|s| s.key == key) {
+                continue;
+            }
+            let target = resting(place);
+            // The next one at the back comes in from behind with the walk;
+            // one already past waits there unseen.
+            let at_end = walking && !(0..DEEPEST - 1).contains(&place);
+            self.sheets.push(Sheet {
+                key,
+                slot: if at_end && place > 0 { DEEPEST as f32 } else { target },
+                speed: 0.0,
+                target,
+                origin: None,
+                arrived: if at_end { 1.0 } else { 0.0 },
+                wait: late,
+                leaving: None,
+            });
+            if !at_end {
+                late += ARRIVE_GAP_MS;
+            }
+        }
+    }
+
+    /// Everything where it is going, at once: the desktop asks for no
+    /// motion.
+    pub(super) fn finish(&mut self) {
+        match self.phase {
+            Phase::In => (self.at, self.phase) = (TURN_MS, Phase::Rest),
+            Phase::Out => (self.at, self.phase) = (0.0, Phase::Gone),
+            _ => {}
+        }
+        self.sheets.retain(|s| s.leaving.is_none());
+        for s in &mut self.sheets {
+            (s.slot, s.speed, s.arrived, s.wait) = (s.target, 0.0, 1.0, 0.0);
+        }
+        (self.travel, self.travel_speed) = (self.travel_target, 0.0);
+    }
+
+    pub(super) fn step(&mut self, ms: f32) {
+        match self.phase {
+            Phase::In => {
+                self.at = (self.at + ms).min(TURN_MS);
+                if self.at >= TURN_MS {
+                    self.phase = Phase::Rest;
+                }
+            }
+            Phase::Out => {
+                self.at = (self.at - ms * BACK).max(0.0);
+                if self.at <= 0.0 {
+                    self.phase = Phase::Gone;
+                }
+            }
+            _ => {}
+        }
+        let turning = self.phase != Phase::Rest;
+        let at = self.at;
+        let secs = ms / 1000.0;
+        for s in &mut self.sheets {
+            spring(&mut s.slot, &mut s.speed, s.target, secs);
+            if turning {
+                s.arrived = s.progress(at);
+            } else if s.wait > 0.0 {
+                s.wait -= ms;
+            } else if s.arrived < 1.0 {
+                s.arrived = (s.arrived + ms / ARRIVE_MS).min(1.0);
+            }
+            if let Some(l) = &mut s.leaving {
+                *l += ms / LEAVE_MS;
+            }
+        }
+        self.sheets.retain(|s| s.leaving.is_none_or(|l| l < 1.0));
+        spring(&mut self.travel, &mut self.travel_speed, self.travel_target, secs);
+    }
+
+    pub(super) fn moving(&self) -> bool {
+        matches!(self.phase, Phase::In | Phase::Out)
+            || self.travel != self.travel_target
+            || self
+                .sheets
+                .iter()
+                .any(|s| s.slot != s.target || s.arrived < 1.0 || s.leaving.is_some())
+    }
+
+    /// The sheet in front, or on its way there.
+    pub(super) fn front(&self) -> Option<Key> {
+        self.sheets.iter().find(|s| s.is_front()).map(|s| s.key)
+    }
+
+    /// Whether the stack has a sheet to walk to there: 1 behind the front
+    /// one, -1 before it.
+    pub(super) fn has_place(&self, place: i32) -> bool {
+        self.sheets
+            .iter()
+            .any(|s| s.leaving.is_none() && s.target == resting(place))
+    }
+
+    /// Whether this sheet stands still with another in front of it.
+    pub(super) fn rests_behind(&self, key: Key) -> bool {
+        self.phase == Phase::Rest
+            && self.sheets.iter().any(|s| s.key == key && s.target >= 1.0 && s.slot == s.target)
+    }
+
+    /// The stack's messages, the front one first.
+    pub(super) fn by_distance(&self) -> Vec<Key> {
+        let mut all: Vec<&Sheet> = self.sheets.iter().filter(|s| s.leaving.is_none()).collect();
+        // One already past is seen last, but as soon as the way turns back.
+        let rank = |s: &Sheet| if s.target < 0.0 { 1.5 } else { s.target };
+        all.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        all.iter().map(|s| s.key).collect()
+    }
+
+    /// The front sheet stands still, flat to the window.
+    pub(super) fn front_settled(&self) -> bool {
+        self.phase == Phase::Rest
+            && self
+                .sheets
+                .iter()
+                .any(|s| s.is_front() && (s.slot - s.target).abs() < 0.004 && s.arrived >= 1.0)
+    }
+
+    /// The sheets to draw, the deepest first.
+    pub(super) fn placed(&self, layout: &Layout) -> Vec<(&Sheet, Placed)> {
+        let mut all: Vec<(&Sheet, Placed)> = self
+            .sheets
+            .iter()
+            .map(|s| (s, s.place(layout)))
+            .filter(|(_, p)| p.pose.alpha > 0.002)
+            .collect();
+        all.sort_by(|a, b| b.0.slot.total_cmp(&a.0.slot));
+        all
+    }
+
+    /// The window's own pieces, dropping away one after the other, each
+    /// with the rectangle it is cut from.
+    pub(super) fn placed_pieces(&self, layout: &Layout) -> Vec<(Rect, Placed)> {
+        if matches!(self.phase, Phase::Rest | Phase::Gone) {
+            return Vec::new();
+        }
+        self.pieces
+            .iter()
+            .enumerate()
+            .filter_map(|(i, piece)| {
+                let t = along(self.at, 28.0 * i.min(10) as f32, 700.0);
+                let e = t * t * (0.4 + 0.6 * t);
+                let middle = piece.rect.x + piece.rect.w / 2.0 - layout.width / 2.0;
+                let mut rect = piece.rect;
+                rect.y += 300.0 * e;
+                let pose = Pose {
+                    z: -1250.0 * e,
+                    tilt: 0.95 * e,
+                    turn: -0.55 * e * (middle / layout.width * 2.0).clamp(-1.0, 1.0),
+                    bend: 26.0 * hump(t),
+                    alpha: 1.0 - smooth(0.30, 0.95, t),
+                    fog: 0.75 * e,
+                    blur: 2.6 * e,
+                    ..Pose::default()
+                };
+                (pose.alpha > 0.002).then_some((piece.rect, Placed { rect, pose, paper: 0.0 }))
+            })
+            .collect()
+    }
+
+    /// How much of the window's ground has given way to the room.
+    pub(super) fn dim(&self) -> f32 {
+        smooth(0.0, 820.0, self.at)
+    }
+
+    /// How fast the stack is being walked, 0 to 1.
+    pub(super) fn rush(&self) -> f32 {
+        (self.travel_speed.abs() / 7.0).min(1.0)
+    }
+
+    /// How far the lens splits the colors at the window's corners, in
+    /// pixels.
+    pub(super) fn split(&self) -> f32 {
+        20.0 * hump(self.at / 1300.0) + 7.0 * self.rush()
+    }
+
+    /// The ring that sweeps out from the paper: its radius, width and
+    /// strength. `reach` is from its middle to the farthest corner.
+    pub(super) fn ring(&self, reach: f32) -> [f32; 3] {
+        let t = (self.at / 1150.0).clamp(0.0, 1.0);
+        [
+            reach * 1.12 * (1.0 - (1.0 - t).powf(1.7)),
+            60.0 + 0.16 * reach * t,
+            if t >= 1.0 { 0.0 } else { hump(t).powf(0.8) },
+        ]
+    }
+
+    /// The sheet at a point of the window, the nearest first.
+    pub(super) fn pick(&self, layout: &Layout, x: f32, y: f32) -> Option<Key> {
+        if self.phase != Phase::Rest {
+            return None;
+        }
+        self.placed(layout)
+            .iter()
+            .rev()
+            .filter(|(s, p)| p.pose.alpha > 0.4 && !s.is_leaving())
+            .find(|(_, p)| layout.project_rect(&p.rect, p.pose.z).contains(x, y))
+            .map(|(s, _)| s.key)
+    }
+}
+
+/// The slot a place in the stack rests at: everything already read past
+/// waits just out of sight in front.
+fn resting(place: i32) -> f32 {
+    if place < 0 {
+        -1.0
+    } else {
+        place.min(DEEPEST) as f32
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn layout() -> Layout {
+        Layout::new(1400.0, 900.0)
+    }
+
+    fn stack(from: i32) -> Vec<(Key, i32)> {
+        (0..16).map(|i| ((1, i as u32), i - from)).collect()
+    }
+
+    fn entered() -> Scene {
+        let mut s = Scene::new();
+        let rows: Vec<_> = stack(2)
+            .into_iter()
+            .map(|(k, p)| {
+                let r = if p == 0 {
+                    Rect::new(640.0, 47.0, 760.0, 853.0)
+                } else {
+                    Rect::new(260.0, 47.0 + 80.0 * k.1 as f32, 380.0, 80.0)
+                };
+                (k, p, Some(r))
+            })
+            .collect();
+        s.turn_in(vec![Rect::new(0.0, 0.0, 260.0, 900.0)], &rows);
+        s
+    }
+
+    fn run(s: &mut Scene, ms: f32) {
+        for _ in 0..(ms / 16.0) as usize {
+            s.step(16.0);
+        }
+    }
+
+    /// The first frame is the window as it was, to the pixel, so putting
+    /// the room up changes nothing on screen.
+    #[test]
+    fn it_starts_as_the_window_itself() {
+        let mut s = entered();
+        s.step(0.0);
+        let l = layout();
+        for (sheet, p) in s.placed(&l) {
+            assert_eq!(p.rect, sheet.origin.unwrap());
+            assert_eq!((p.paper, p.pose.alpha, p.pose.z), (0.0, 1.0, 0.0));
+        }
+        let (from, piece) = s.placed_pieces(&l)[0];
+        assert_eq!((piece.rect, piece.pose.z), (from, 0.0));
+        assert_eq!((s.dim(), s.split()), (0.0, 0.0));
+        assert_eq!(s.ring(900.0)[2], 0.0);
+    }
+
+    #[test]
+    fn it_comes_to_rest_with_the_open_message_in_front() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        assert_eq!(s.phase, Phase::Rest);
+        assert!(!s.moving() && s.front_settled());
+        assert_eq!((s.split(), s.ring(900.0)[2], s.dim()), (0.0, 0.0, 1.0));
+        let l = layout();
+        let placed = s.placed(&l);
+        let (front, p) = placed.last().unwrap();
+        assert_eq!((front.key, p.rect, p.paper), ((1, 2), l.paper, 1.0));
+        assert!(s.placed_pieces(&l).is_empty());
+    }
+
+    #[test]
+    fn the_rows_set_off_one_after_the_other() {
+        let mut s = entered();
+        run(&mut s, 600.0);
+        let come = |id: u32| s.sheets.iter().find(|x| x.key.1 == id).unwrap().arrived;
+        assert!(come(3) > come(4) && come(4) > come(5) && come(5) > come(8));
+    }
+
+    #[test]
+    fn a_step_deeper_brings_the_next_one_forward() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        s.set_stack(&stack(3));
+        assert!(s.moving() && !s.front_settled());
+        run(&mut s, 100.0);
+        assert!(s.rush() > 0.1);
+        run(&mut s, 1200.0);
+        assert!(s.front_settled() && !s.moving());
+        assert_eq!(s.travel, 1.0);
+        assert_eq!(s.placed(&layout()).last().unwrap().0.key, (1, 3));
+    }
+
+    /// Another folder: the old stack falls away, the new one cascades in.
+    #[test]
+    fn another_list_replaces_the_stack() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        let other: Vec<(Key, i32)> = (0..6).map(|i| ((2, i as u32), i)).collect();
+        s.set_stack(&other);
+        run(&mut s, 200.0);
+        let come = |id: u32| s.sheets.iter().find(|x| x.key == (2, id)).unwrap().arrived;
+        assert!(come(0) > come(1) && come(1) > come(2));
+        run(&mut s, 2000.0);
+        assert_eq!(s.sheets.len(), 6);
+        assert!(s.front_settled() && !s.moving());
+    }
+
+    #[test]
+    fn it_goes_back_to_where_the_rows_are_now() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        let to = Rect::new(640.0, 47.0, 700.0, 800.0);
+        s.turn_out(vec![], &[((1, 2), Some(to))]);
+        run(&mut s, 990.0);
+        assert_eq!(s.phase, Phase::Out);
+        run(&mut s, 200.0);
+        assert_eq!(s.phase, Phase::Gone);
+        let l = layout();
+        let front = s.sheets.iter().find(|x| x.key == (1, 2)).unwrap().place(&l);
+        assert_eq!((front.rect, front.paper), (to, 0.0));
+    }
+
+    #[test]
+    fn a_click_finds_the_sheet_it_is_on() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        let l = layout();
+        let c = l.paper;
+        assert_eq!(s.pick(&l, c.x + 50.0, c.y + 50.0), Some((1, 2)));
+        // Just above the front sheet shows the top of the next.
+        assert_eq!(s.pick(&l, 700.0, c.y - 4.0), Some((1, 3)));
+        assert_eq!(s.pick(&l, 3.0, 890.0), None);
+    }
+
+    #[test]
+    fn without_motion_it_is_all_there_at_once() {
+        let mut s = entered();
+        s.finish();
+        assert!(s.front_settled() && !s.moving());
+        s.set_stack(&stack(5));
+        s.finish();
+        assert_eq!(s.placed(&layout()).last().unwrap().0.key, (1, 5));
+    }
+}

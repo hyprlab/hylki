@@ -222,6 +222,11 @@ pick goes where the cursor was.
 <kbd>Ctrl+Shift+F</kbd> turns [Focus Mode](FEATURES.md#the-app) on and off,
 with or without single-key shortcuts.
 
+<kbd>Ctrl+Shift+M</kbd> turns
+[Magic Focus Mode](DOCUMENTATION.md#magic-focus-mode) on and off. While it is
+on, <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into the stack,
+<kbd>↓</kbd> or <kbd>←</kbd> comes back out, and <kbd>Esc</kbd> ends the mode.
+
 These work with or without single-key shortcuts too, and most can be
 [changed](#changing-the-keys):
 

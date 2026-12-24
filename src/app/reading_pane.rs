@@ -91,6 +91,16 @@ impl AppModel {
         }
     }
 
+    /// Open what is selected in the reader, which was not on screen until
+    /// now and must not look as if it already showed it.
+    pub(super) fn open_selected(&mut self) {
+        let open = self.current.as_ref().map(|c| (c.account_id, c.id));
+        self.blank_reader();
+        if let Some(key) = open {
+            self.message_list.emit(MessageListInput::SelectAndLoad(key));
+        }
+    }
+
     fn set_reading_pane(&mut self, pane: config::ReadingPane) {
         let key = pane.key();
         if self
@@ -123,11 +133,7 @@ impl AppModel {
         if was == config::ReadingPane::Off {
             // The reader shows what is selected now. It was never drawn
             // while the pane was off, so it must not look already shown.
-            let open = self.current.as_ref().map(|c| (c.account_id, c.id));
-            self.blank_reader();
-            if let Some(key) = open {
-                self.message_list.emit(MessageListInput::SelectAndLoad(key));
-            }
+            self.open_selected();
         } else if !self.reader_shown() {
             // The hidden reader lets go of what it was showing. The
             // selection stays, for the keys and menus that act on it.
@@ -148,7 +154,7 @@ impl AppModel {
 
     /// Whether the reader is there at all.
     pub(super) fn reader_shown(&self) -> bool {
-        self.pane() != config::ReadingPane::Off
+        self.pane() != config::ReadingPane::Off || self.magic.reading
     }
 
     /// Whether the toolbar is in the list's header, at the top of the

@@ -354,9 +354,13 @@ fn layout_menu(sidebar: &gtk::gio::Menu) -> gtk::gio::Menu {
 
     // The whole window: Focus Mode's distraction-free layout (also
     // Ctrl+Shift+F and Settings → Appearance, where its parts are chosen),
-    // and fullscreen.
+    // Magic Focus Mode's stack of paper, and fullscreen.
     let window = gtk::gio::Menu::new();
     window.append(Some(i18n("Focus Mode").as_str()), Some("app.focus-mode"));
+    window.append(
+        Some(i18n("Magic Focus Mode").as_str()),
+        Some("app.magic-focus"),
+    );
     window.append(Some(i18n("Fullscreen").as_str()), Some("win.fullscreen"));
     layout.append_section(None, &window);
     layout

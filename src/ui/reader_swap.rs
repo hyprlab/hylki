@@ -91,6 +91,16 @@ impl ReaderSwap {
         inner.frozen.get() && inner.still.is_visible()
     }
 
+    /// What the pane shows, as a picture: the still while one is up.
+    pub(crate) fn picture(&self) -> Option<gtk::gdk::Texture> {
+        let inner = &self.0;
+        if self.covered() {
+            return inner.still.paintable().and_downcast();
+        }
+        let pane = inner.host.child().filter(|p| p.is_mapped())?;
+        still_of(&inner.host, &pane).ok()
+    }
+
     /// Hold what the pane shows now until `reveal`. A freeze already under
     /// way carries on: the still up is what the reader last saw.
     pub(crate) fn freeze(&self) {

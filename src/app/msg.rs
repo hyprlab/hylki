@@ -1752,6 +1752,10 @@ pub(crate) enum AppMsg {
     /// The connection for AI assistants asks for, or tells of, something.
     Assistant(crate::mcp::AppCall),
 
+    // ---- on_magic (magic.rs) ----
+    /// Magic Focus Mode: on or off, or what its stage asks for.
+    Magic(super::magic::MagicMsg),
+
     // ---- Settings: route_pref (router.rs) ----
     /// A setting changed in Preferences (or its equivalent elsewhere).
     Pref(PrefOutput),

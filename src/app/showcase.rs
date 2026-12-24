@@ -88,6 +88,7 @@ impl AppModel {
                 self.stage_toggle();
                 self.stage_fold_filtered();
                 compose::stage_focus(sender);
+                compose::stage_magic(sender);
                 compose::stage_folder(sender);
                 compose::stage_send(sender);
                 compose::stage_undo(sender);

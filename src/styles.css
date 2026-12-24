@@ -3339,3 +3339,52 @@ window.code-toast-window {
 .code-toast > button {
   color: white;
 }
+
+/* Magic Focus Mode (ui/magic.rs). The room, the paper and the two arrows are
+   drawn with OpenGL; these are the widgets that lie over them, on a room that
+   is dark whatever the theme. */
+.magic-face {
+  background-color: @window_bg_color;
+  border-radius: 0 0 10px 10px;
+}
+.magic-arrow,
+.magic-arrow:hover,
+.magic-arrow:active,
+.magic-arrow:disabled {
+  background: none;
+  box-shadow: none;
+  border-radius: 24px;
+}
+.magic-handle,
+.magic-handle:hover,
+.magic-handle:active {
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.40));
+  background-size: 4px 56px;
+  background-position: 9px center;
+  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  border-radius: 0 15px 15px 0;
+  min-width: 0;
+  padding: 0;
+  transition: background-color 180ms ease;
+}
+.magic-handle:hover {
+  background-color: rgba(255, 255, 255, 0.20);
+}
+.magic-close {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: white;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+}
+.magic-close:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+.magic-caption {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+  font-feature-settings: "tnum";
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}

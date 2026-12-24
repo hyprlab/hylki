@@ -3039,6 +3039,28 @@ the toolbar is as arranged in **Settings → Appearance → Toolbar**. Colors, f
 dates and the columns of the single-line layout are the same in and out of Focus
 Mode.
 
+### Magic Focus Mode
+
+<kbd>Ctrl+Shift+M</kbd> or **Main Menu → Layout → Magic Focus Mode** takes the
+window apart and turns the open message into a sheet of paper in a dark room,
+drawn in 3D and lit in the colors of your accounts. The conversations after it
+in the list stand behind it, one behind the other. The message in front is the
+reader itself: scroll it, click its links and use its keys as usual.
+
+- <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into the stack, which is
+  one further down the list. <kbd>↓</kbd> or <kbd>←</kbd> comes back out.
+- The two arrows beside the paper do the same, and so does the mouse wheel
+  outside the paper. A click on a message further back brings it to the front.
+- The handle on the left edge slides the sidebar out when the pointer is on it.
+  Another folder picked there becomes the stack.
+- <kbd>Esc</kbd> or the button at the top right puts the window together again.
+
+The paper has the light or dark look of the theme. Replying, opening a
+draft, or going to the calendar, Contacts or Attachments ends the mode. It is never saved: Hylki
+always starts with the ordinary window. With animations turned off in the
+desktop's settings nothing flies, and each view simply takes the place of the
+one before. The mode needs OpenGL 3.2 or OpenGL ES 3.0.
+
 ### The reader's toolbar
 
 The ⋯ at the end of a message's header opens the same menu as a right click on

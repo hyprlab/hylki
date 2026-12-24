@@ -69,7 +69,7 @@ impl AppModel {
         // The phone layout shows the list of what was picked.
         self.phone.reading = false;
         if self.sidebar_peek {
-            self.rail_active = true;
+            self.rail_active = self.docked_rail();
             self.set_sidebar_peek(false, true);
         }
     }
@@ -141,7 +141,7 @@ impl AppModel {
     /// overlay mode. The docked rail is not involved: it keeps its rows,
     /// header and width throughout and stays clickable beside the panel.
     /// `animate` is advisory — libadwaita animates the overlay itself.
-    fn set_sidebar_peek(&mut self, open: bool, animate: bool) {
+    pub(super) fn set_sidebar_peek(&mut self, open: bool, animate: bool) {
         let Some(peek) = self.peek_split.clone() else {
             return;
         };
@@ -232,9 +232,10 @@ impl AppModel {
     /// Whether the docked sidebar is folded to its rail. `rail_active` says
     /// no while the floating peek is out, since the expanded sidebar is then
     /// on screen, but the docked one under the panel is still the rail, and
-    /// what sizes or lays out the docked one must not open it.
+    /// what sizes or lays out the docked one must not open it. In Magic
+    /// Focus Mode the panel can be out with the docked sidebar open too.
     pub(super) fn docked_rail(&self) -> bool {
-        self.rail_active || (self.sidebar_peek && !self.phone.on)
+        self.rail_active || (self.sidebar_peek && !self.phone.on && self.rail_wanted())
     }
 
     /// Whether the sidebar is folded on screen, to the account rail's strip
@@ -348,7 +349,7 @@ impl AppModel {
             AppMsg::SidebarPeekDismissed => {
                 tracing::info!("peek: dismissed (peek={})", self.sidebar_peek);
                 if self.sidebar_peek {
-                    self.rail_active = true;
+                    self.rail_active = self.docked_rail();
                     self.set_sidebar_peek(false, true);
                 }
             }
@@ -378,7 +379,7 @@ impl AppModel {
                 // opened with a click waits for a click outside it.
                 if self.sidebar_peek && self.peek_by_hover {
                     tracing::info!("peek: pointer left");
-                    self.rail_active = true;
+                    self.rail_active = self.docked_rail();
                     self.set_sidebar_peek(false, true);
                 }
             }
@@ -397,6 +398,9 @@ impl AppModel {
             self.auto_rail,
             self.rail_active
         );
+        if self.toggle_magic_sidebar() {
+            return;
+        }
         // The phone layout has no docked sidebar: the button opens and
         // closes the drawer.
         if self.phone.on {

@@ -405,6 +405,10 @@ static BINDINGS: &[Binding] = &[
         ..acc("focus-mode", Command::FocusMode, Group::Other, i18n_noop("Turn Focus Mode on or off"), "app.focus-mode")
     },
     Binding {
+        held: &["<Control><Shift>m"],
+        ..acc("magic-focus", Command::MagicFocus, Group::Other, i18n_noop("Turn Magic Focus Mode on or off"), "app.magic-focus")
+    },
+    Binding {
         held: &["F11"],
         ..acc("fullscreen", Command::Fullscreen, Group::Other, i18n_noop("Turn fullscreen on or off"), "win.fullscreen")
     },

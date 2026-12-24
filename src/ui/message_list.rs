@@ -38,6 +38,7 @@ mod rows;
 mod scrub;
 mod search;
 mod sort;
+mod stack;
 mod threading;
 mod types;
 mod views;
@@ -51,6 +52,7 @@ pub(crate) use query::Query;
 pub(crate) use search::search_text_of;
 pub(crate) use search::{load_address_names, HitSet, PoolFolder, SearchScope, ServerScope};
 pub(crate) use sort::SortOrder;
+pub(crate) use stack::Stacked;
 pub(crate) use types::{BulkAction, MessageListInput, MessageListOutput};
 pub(crate) use views::{KEEP_AT_MOST, KEPT_VIEWS};
 

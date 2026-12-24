@@ -1,0 +1,442 @@
+//! One frame of Magic Focus Mode, on the card: the room, the window's
+//! pieces and the sheets in it, the two arrows, and the lens it is all
+//! seen through.
+
+use std::collections::HashMap;
+
+use glow::HasContext;
+use gtk::gdk;
+
+use super::arrows;
+use super::camera::{Layout, Pose, Rect, EYE};
+use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
+use super::scene::{Key, Placed, Scene};
+
+type Rgb = [f32; 3];
+
+/// The most colors the shaders take.
+const MOST: usize = 8;
+
+/// The colors of the room and the paper.
+#[derive(Clone, Debug)]
+pub(super) struct Look {
+    /// The window's own ground, which the room grows out of.
+    pub(super) ground: Rgb,
+    pub(super) paper: Rgb,
+    /// The accounts' colors in their order, at least one.
+    colors: Vec<Rgb>,
+    weights: Vec<Rgb>,
+    of_account: HashMap<u32, Rgb>,
+}
+
+const DARK: Rgb = [0.030, 0.034, 0.052];
+/// Without accounts there is still a light on.
+const NO_ACCOUNT: Rgb = [0.36, 0.52, 0.86];
+
+pub(super) fn rgb(c: &gdk::RGBA) -> Rgb {
+    [c.red(), c.green(), c.blue()]
+}
+
+impl Look {
+    pub(super) fn new(ground: &gdk::RGBA, paper: &gdk::RGBA, accounts: &[(u32, gdk::RGBA)]) -> Self {
+        let mut colors: Vec<Rgb> = Vec::new();
+        for (_, c) in accounts {
+            let c = rgb(c);
+            if colors.len() < MOST && !colors.contains(&c) {
+                colors.push(c);
+            }
+        }
+        if colors.is_empty() {
+            colors.push(NO_ACCOUNT);
+        }
+        Self {
+            ground: rgb(ground),
+            paper: rgb(paper),
+            weights: weights(&colors),
+            colors,
+            of_account: accounts.iter().map(|(id, c)| (*id, rgb(c))).collect(),
+        }
+    }
+
+    fn account(&self, id: u32) -> Rgb {
+        self.of_account.get(&id).copied().unwrap_or(self.colors[0])
+    }
+}
+
+/// What the lens splits light into: the accounts' colors, weighed so that
+/// they add up to white again.
+fn weights(colors: &[Rgb]) -> Vec<Rgb> {
+    let mut taps = colors.to_vec();
+    if let [only] = colors {
+        taps.push(only.map(|c| 1.0 - c));
+    }
+    // A little of everything in each, or a channel no account has would
+    // come out black.
+    let sum: Rgb = std::array::from_fn(|c| taps.iter().map(|t| t[c] + 0.06).sum());
+    taps.iter()
+        .map(|t| std::array::from_fn(|c| (t[c] + 0.06) / sum[c]))
+        .collect()
+}
+
+/// An arrow as it stands: 0 to 1 raised under the pointer, pushed in, and
+/// whether there is anywhere to go.
+#[derive(Clone, Copy, Debug, Default)]
+pub(super) struct Arrow {
+    pub(super) level: f32,
+    pub(super) pressed: f32,
+    pub(super) usable: f32,
+}
+
+pub(super) struct View<'a> {
+    pub(super) layout: &'a Layout,
+    pub(super) scene: &'a Scene,
+    /// The buffer, in its own pixels.
+    pub(super) size: (i32, i32),
+    pub(super) look: &'a Look,
+    /// The sheet under the pointer, and how lit it is.
+    pub(super) lit: Option<(Key, f32)>,
+    pub(super) deeper: Arrow,
+    pub(super) nearer: Arrow,
+    pub(super) controls: f32,
+}
+
+pub(super) struct Painter {
+    gl: Gl,
+    sheet: Program,
+    shadow: Program,
+    room: Program,
+    lens: Program,
+    arrow: Program,
+    control: Program,
+    grid: Mesh,
+    solid: Mesh,
+    canvas: Option<Canvas>,
+    arrows: Option<Canvas>,
+    /// The window as it stood, which its pieces are cut from, and its size
+    /// in window pixels.
+    still: Option<(Picture, (f32, f32))>,
+    pages: HashMap<Key, Picture>,
+}
+
+impl Painter {
+    /// Needs the area's context current.
+    pub(super) fn new() -> Result<Self, String> {
+        let gl = Gl::load()?;
+        let full = include_str!("full.vert");
+        let sheet = include_str!("sheet.vert");
+        let (points, order) = arrows::solid();
+        Ok(Self {
+            sheet: gl.program(sheet, include_str!("sheet.frag"))?,
+            shadow: gl.program(sheet, include_str!("shadow.frag"))?,
+            room: gl.program(full, include_str!("room.frag"))?,
+            lens: gl.program(full, include_str!("lens.frag"))?,
+            arrow: gl.program(include_str!("arrow.vert"), include_str!("arrow.frag"))?,
+            control: gl.program(full, include_str!("control.frag"))?,
+            grid: gl.grid(28)?,
+            solid: gl.mesh(&points, &order, &[3, 3])?,
+            gl,
+            canvas: None,
+            arrows: None,
+            still: None,
+            pages: HashMap::new(),
+        })
+    }
+
+    pub(super) fn set_still(&mut self, texture: &gdk::Texture, size: (f32, f32)) -> Result<(), String> {
+        let picture = self.gl.upload(texture)?;
+        if let Some((old, _)) = self.still.replace((picture, size)) {
+            self.gl.drop_picture(old);
+        }
+        Ok(())
+    }
+
+    pub(super) fn drop_still(&mut self) {
+        if let Some((old, _)) = self.still.take() {
+            self.gl.drop_picture(old);
+        }
+    }
+
+    pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
+        let picture = self.gl.upload(texture)?;
+        if let Some(old) = self.pages.insert(key, picture) {
+            self.gl.drop_picture(old);
+        }
+        Ok(())
+    }
+
+    pub(super) fn has_page(&self, key: Key) -> bool {
+        self.pages.contains_key(&key)
+    }
+
+    pub(super) fn keep_pages(&mut self, keep: impl Fn(Key) -> bool) {
+        let gone: Vec<Key> = self.pages.keys().copied().filter(|k| !keep(*k)).collect();
+        for key in gone {
+            if let Some(picture) = self.pages.remove(&key) {
+                self.gl.drop_picture(picture);
+            }
+        }
+    }
+
+    /// Give everything on the card back.
+    pub(super) fn close(mut self) {
+        self.drop_still();
+        self.keep_pages(|_| false);
+        for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
+            self.gl.drop_canvas(canvas);
+        }
+        for program in [self.sheet, self.shadow, self.room, self.lens, self.arrow, self.control] {
+            self.gl.drop_program(program);
+        }
+        self.gl.drop_mesh(self.grid);
+        self.gl.drop_mesh(self.solid);
+    }
+
+    /// Draw a frame. `onto_window` binds the area's own buffer for the last
+    /// pass.
+    pub(super) fn draw(&mut self, view: &View, onto_window: impl Fn()) -> Result<(), String> {
+        let (w, h) = view.size;
+        if w < 1 || h < 1 {
+            return Ok(());
+        }
+        fit(&self.gl, &mut self.canvas, w, h, 0)?;
+        let scale = w as f32 / view.layout.width;
+        if view.controls > 0.0 {
+            self.draw_arrows(view, scale)?;
+        }
+        let Some(canvas) = &self.canvas else { return Ok(()) };
+        self.gl.onto(canvas);
+        // SAFETY: plain state on the current context.
+        unsafe {
+            let raw = &self.gl.raw;
+            raw.disable(glow::DEPTH_TEST);
+            raw.disable(glow::CULL_FACE);
+            raw.disable(glow::SCISSOR_TEST);
+            raw.disable(glow::BLEND);
+        }
+        self.draw_room(view);
+        // SAFETY: as above.
+        unsafe {
+            self.gl.raw.enable(glow::BLEND);
+            self.gl.raw.blend_func(glow::ONE, glow::ONE_MINUS_SRC_ALPHA);
+        }
+        for (from, piece) in view.scene.placed_pieces(view.layout) {
+            self.draw_sheet(view, &piece, self.cut(&from), None);
+        }
+        for (sheet, mut placed) in view.scene.placed(view.layout) {
+            // Under the pointer it comes up a little, as a card is pulled
+            // from a box.
+            if let Some((_, glow)) = view.lit.filter(|(k, _)| *k == sheet.key) {
+                placed.rect.y -= 13.0 * glow * (2.0 - glow);
+            }
+            let from = sheet.origin.and_then(|r| self.cut(&r));
+            self.draw_shadow(view, &placed);
+            self.draw_sheet(view, &placed, from, Some(sheet.key));
+        }
+        if view.controls > 0.0 {
+            self.lay_arrows(view);
+        }
+        // SAFETY: as above.
+        unsafe { self.gl.raw.disable(glow::BLEND) };
+        onto_window();
+        // SAFETY: as above.
+        unsafe { self.gl.raw.viewport(0, 0, w, h) };
+        self.draw_lens(view);
+        Ok(())
+    }
+
+    /// Where `rect` is in the window's still, as the shader reads it: the
+    /// corner and size in 0..1, and the size in window pixels.
+    fn cut(&self, rect: &Rect) -> Option<([f32; 4], (f32, f32))> {
+        let (_, (w, h)) = self.still.as_ref()?;
+        Some(([rect.x / w, rect.y / h, rect.w / w, rect.h / h], (rect.w, rect.h)))
+    }
+
+    fn room_of<'a>(&'a self, view: &View, program: &'a Program) -> Uniforms<'a> {
+        let u = self.gl.use_program(program);
+        u.v4("uRoom", [view.layout.width, view.layout.height, EYE, 0.0])
+            .v2("uVanish", view.layout.vanish.0, view.layout.vanish.1);
+        u
+    }
+
+    fn draw_room(&self, view: &View) {
+        let u = self.room_of(view, &self.room);
+        u.v4("uPart", [0.0, 0.0, 1.0, 1.0])
+            .v3("uGround", view.look.ground)
+            .v3("uDark", DARK)
+            .f("uDim", view.scene.dim())
+            .f("uTravel", view.scene.travel)
+            .f("uRush", view.scene.rush());
+        palette(&u, view.look);
+        self.gl.draw(&self.grid);
+    }
+
+    fn stand(u: &Uniforms, rect: &Rect, pose: &Pose, z: f32, pad: f32) {
+        u.v4("uRect", [rect.x, rect.y, rect.w, rect.h])
+            .f("uZ", z)
+            .v3("uRot", [pose.tilt, pose.turn, pose.roll])
+            .v3("uBend", [pose.bend, 0.0, 0.0])
+            .f("uPad", pad)
+            .f("uAlpha", pose.alpha);
+    }
+
+    fn draw_shadow(&self, view: &View, placed: &Placed) {
+        let pose = &placed.pose;
+        // Lying in the window it throws none; it has to come off it first.
+        let lifted = placed.paper.max((pose.z.abs() / 60.0).min(1.0));
+        if lifted <= 0.0 {
+            return;
+        }
+        let soft = 34.0;
+        let mut under = placed.rect;
+        under.y += 16.0;
+        let u = self.room_of(view, &self.shadow);
+        Self::stand(&u, &under, pose, pose.z - 6.0, soft * 1.5);
+        u.f("uSoft", soft).f("uLifted", lifted).f("uAlpha", 0.46 * pose.alpha * lifted);
+        self.gl.draw(&self.grid);
+    }
+
+    fn draw_sheet(&self, view: &View, placed: &Placed, from: Option<([f32; 4], (f32, f32))>, key: Option<Key>) {
+        let pose = &placed.pose;
+        let page = key.and_then(|k| self.pages.get(&k));
+        let still = self.still.as_ref().map(|(p, _)| p).filter(|_| from.is_some());
+        let lying = pose.z == 0.0 && pose.tilt == 0.0 && placed.paper == 0.0;
+        let radius = if lying { 0.0 } else { (10.0 * placed.paper).max(0.5) };
+        let u = self.room_of(view, &self.sheet);
+        Self::stand(&u, &placed.rect, pose, pose.z, if lying { 0.0 } else { 2.0 });
+        let (uv, size) = from.unwrap_or(([0.0; 4], (1.0, 1.0)));
+        let (pw, ph) = page.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
+        let glow = view.lit.filter(|(k, _)| Some(*k) == key).map_or(0.0, |(_, g)| g);
+        let edge = key.map_or([0.0; 3], |k| view.look.account(k.0));
+        u.picture("uFrom", 0, still)
+            .picture("uPage", 1, page)
+            .v4("uFromUv", uv)
+            .v2("uFromSize", size.0, size.1)
+            .v2("uPageSize", pw, ph)
+            .v2("uHas", f32::from(u8::from(still.is_some())), f32::from(u8::from(page.is_some())))
+            .f("uMix", placed.paper)
+            .v3("uPaper", if key.is_some() { view.look.paper } else { view.look.ground })
+            .f("uRadius", radius)
+            .f("uBlur", pose.blur)
+            .v4("uFog", [DARK[0], DARK[1], DARK[2], pose.fog])
+            .v4("uEdge", [edge[0], edge[1], edge[2], placed.paper])
+            // None on the front sheet, or it would show beside the live
+            // message laid over it.
+            .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))
+            .f("uGlow", glow);
+        self.gl.draw(&self.grid);
+    }
+
+    /// The arrows on a canvas of their own, one above the other, where
+    /// their edges can be smoothed.
+    fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
+        let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
+        fit(&self.gl, &mut self.arrows, side, side * 2, 4)?;
+        let Some(canvas) = &self.arrows else { return Ok(()) };
+        self.gl.onto(canvas);
+        // SAFETY: plain state on the current context.
+        unsafe {
+            self.gl.raw.enable(glow::DEPTH_TEST);
+            self.gl.raw.disable(glow::BLEND);
+        }
+        for (nearer, arrow, y) in [(false, view.deeper, side), (true, view.nearer, 0)] {
+            let (turn, matrix) = arrows::stance(nearer, arrow.level, arrow.pressed);
+            // SAFETY: as above.
+            unsafe { self.gl.raw.viewport(0, y, side, side) };
+            let u = self.gl.use_program(&self.arrow);
+            u.matrix("uMatrix", &matrix)
+                .matrix("uTurn", &turn)
+                .f("uLevel", arrow.level)
+                .f("uPressed", arrow.pressed)
+                .f("uUsable", arrow.usable);
+            palette(&u, view.look);
+            self.gl.draw(&self.solid);
+        }
+        self.gl.settle(canvas);
+        Ok(())
+    }
+
+    fn lay_arrows(&self, view: &View) {
+        let Some(canvas) = &self.arrows else { return };
+        let (w, h) = (view.layout.width, view.layout.height);
+        for (rect, arrow, y) in [
+            (view.layout.deeper, view.deeper, 0.5),
+            (view.layout.nearer, view.nearer, 0.0),
+        ] {
+            let u = self.room_of(view, &self.control);
+            u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
+                .picture("uArrows", 0, Some(&canvas.picture))
+                .v4("uCrop", [0.0, y, 1.0, 0.5])
+                .f("uAlpha", view.controls)
+                .v3("uHue", view.look.colors[0])
+                .f("uLevel", arrow.level);
+            self.gl.draw(&self.grid);
+        }
+    }
+
+    fn draw_lens(&self, view: &View) {
+        let Some(canvas) = &self.canvas else { return };
+        let paper = view.layout.paper;
+        let center = (paper.x + paper.w / 2.0, paper.y + paper.h * 0.42);
+        let reach = [0.0, view.layout.width]
+            .iter()
+            .flat_map(|x| [0.0, view.layout.height].map(|y| (x - center.0).hypot(y - center.1)))
+            .fold(0.0, f32::max);
+        let u = self.room_of(view, &self.lens);
+        u.v4("uPart", [0.0, 0.0, 1.0, 1.0])
+            .picture("uScene", 0, Some(&canvas.picture))
+            .v2("uCenter", center.0, center.1)
+            .f("uSplit", view.scene.split())
+            .v3("uRing", view.scene.ring(reach))
+            .i("uTaps", view.look.weights.len() as i32)
+            .v3s("uWeights", &view.look.weights);
+        palette(&u, view.look);
+        self.gl.draw(&self.grid);
+    }
+}
+
+fn palette(u: &Uniforms, look: &Look) {
+    u.i("uCount", look.colors.len() as i32).v3s("uColors", &look.colors);
+}
+
+/// `canvas` at this size, made anew when it is another.
+fn fit(gl: &Gl, canvas: &mut Option<Canvas>, w: i32, h: i32, samples: i32) -> Result<(), String> {
+    if canvas.as_ref().is_some_and(|c| (c.picture.width, c.picture.height) == (w, h)) {
+        return Ok(());
+    }
+    if let Some(old) = canvas.take() {
+        gl.drop_canvas(old);
+    }
+    *canvas = Some(gl.canvas(w, h, samples)?);
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// With no split the lens gives the picture back as it was.
+    #[test]
+    fn the_lens_colors_add_up_to_white() {
+        let one = vec![[0.9, 0.1, 0.1]];
+        let many = vec![[0.9, 0.1, 0.1], [0.2, 0.5, 0.9], [0.1, 0.1, 0.1]];
+        for colors in [one, many] {
+            let taps = weights(&colors);
+            assert!(taps.len() >= 2);
+            for c in 0..3 {
+                let sum: f32 = taps.iter().map(|t| t[c]).sum();
+                assert!((sum - 1.0).abs() < 1e-5);
+            }
+        }
+    }
+
+    #[test]
+    fn no_more_colors_than_the_shaders_take() {
+        let accounts: Vec<(u32, gdk::RGBA)> =
+            (0..12).map(|i| (i, gdk::RGBA::new(i as f32 / 12.0, 0.5, 0.5, 1.0))).collect();
+        let look = Look::new(&gdk::RGBA::WHITE, &gdk::RGBA::WHITE, &accounts);
+        assert_eq!((look.colors.len(), look.weights.len()), (MOST, MOST));
+        assert_eq!(look.account(11)[0], 11.0 / 12.0);
+        let none = Look::new(&gdk::RGBA::WHITE, &gdk::RGBA::WHITE, &[]);
+        assert_eq!(none.colors, vec![NO_ACCOUNT]);
+    }
+}

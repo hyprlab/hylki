@@ -122,6 +122,7 @@ pub(crate) enum Command {
     Console,
     ClassicLayout,
     FocusMode,
+    MagicFocus,
     Fullscreen,
     Pane(crate::config::ReadingPane),
     DayPanel,

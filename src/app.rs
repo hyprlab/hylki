@@ -85,6 +85,7 @@ mod list_folds;
 mod list_header;
 mod list_names;
 mod list_sort;
+mod magic;
 mod mail_import;
 mod mail_split;
 mod merge_send;
@@ -1075,6 +1076,7 @@ impl SimpleComponent for AppModel {
         crate::ui::context_menu::sheet_choices(&root);
         model.init_hover_peek(&widgets, &sender);
         model.init_sidebar_resize(&widgets);
+        model.init_magic(&root, &widgets, &sender);
         model.sidebar_split = Some(widgets.sidebar_split.clone());
         model.peek_split = Some(widgets.peek_split.clone());
         model.sidebar_header = Some(widgets.sidebar_header.clone());
@@ -1134,5 +1136,6 @@ impl SimpleComponent for AppModel {
         self.sync_side_panel();
         self.sync_phone_chrome();
         self.sync_history_buttons();
+        self.sync_magic();
     }
 }

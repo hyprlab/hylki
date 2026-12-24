@@ -44,6 +44,7 @@ pub(crate) mod keymap;
 pub(crate) mod later;
 pub(crate) mod launch;
 pub(crate) mod lightbox;
+pub(crate) mod magic;
 pub(crate) mod mail_import;
 pub(crate) mod merge_dialog;
 pub(crate) mod message_actions;

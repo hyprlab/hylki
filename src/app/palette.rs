@@ -377,6 +377,22 @@ impl AppModel {
                 }),
             });
         }
+        {
+            let s = sender.input_sender().clone();
+            out.push(Entry {
+                title: if self.magic.on {
+                    i18n("Turn Magic Focus Mode Off")
+                } else {
+                    i18n("Turn Magic Focus Mode On")
+                },
+                detail: action.clone(),
+                key: key_of(Shortcut::Run(Command::MagicFocus)),
+                action: true,
+                run: Box::new(move || {
+                    let _ = s.send(AppMsg::Magic(super::magic::MagicMsg::Toggle));
+                }),
+            });
+        }
 
         let view = i18n("View");
         let mut go = |title: String, detail: String, msg: Box<dyn Fn() -> AppMsg>| {
