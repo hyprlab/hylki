@@ -1260,6 +1260,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Nessun messaggio"
 
+msgid "Edit"
+msgstr "Modifica"
+
 msgid "(no subject)"
 msgstr "(nessun oggetto)"
 
@@ -4737,9 +4740,6 @@ msgstr "e altri {n}"
 msgid "Join Meeting"
 msgstr "Partecipa alla Riunione"
 
-msgid "Edit"
-msgstr "Modifica"
-
 msgid "Details"
 msgstr "Dettagli"
 
@@ -7128,6 +7128,10 @@ msgid "Show sidebar"
 msgstr "Barra Laterale"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Mostra totale messaggi"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Avvia in Modalità focus"
 
@@ -8953,6 +8957,12 @@ msgstr "Ogni pulsante va nel suo menu ⋯."
 
 msgid "Open messages in Reader View."
 msgstr "Messaggi aperti in visualizzazione Lettura."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Nuova posta istantanea (push)"

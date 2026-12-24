@@ -1,10 +1,17 @@
-//! The two arrows beside the stack: solid, bevelled, lying on the room's
+//! The two arrows beside the stack: solid, with rounded edges, lying on the room's
 //! floor, one pointing into the depth and one back out of it.
 
-/// Half the arrow's thickness, and the width of its bevel, where the arrow
-/// is two units long.
-const THICK: f32 = 0.17;
-const BEVEL: f32 = 0.09;
+/// Half the arrow's thickness, and how round its edge is, where the arrow is
+/// two units long.
+const THICK: f32 = 0.18;
+const BEVEL: f32 = 0.12;
+/// How round its corners are: those pointing out, which the edge must fit
+/// in, and the two that point in.
+const OUTER: f32 = 0.15;
+const INNER: f32 = 0.09;
+/// Steps round a corner and over the edge.
+const CORNER: usize = 7;
+const EDGE: usize = 6;
 /// How far the arrows lie back, at rest and under the pointer, in radians.
 const LYING: f32 = -0.98;
 const RAISED: f32 = -0.60;
@@ -21,64 +28,73 @@ const OUTLINE: [(f32, f32); 7] = [
     (-0.96, 0.02),
 ];
 
-/// The outline drawn in by `by` on every side.
-fn drawn_in(by: f32) -> Vec<(f32, f32)> {
+/// A point of the rounded outline and the way out from it.
+struct Rim {
+    at: (f32, f32),
+    out: (f32, f32),
+}
+
+/// The outline with its corners rounded.
+fn rounded() -> Vec<Rim> {
     let n = OUTLINE.len();
-    // Each side's inward normal; the outline runs clockwise.
-    let inward = |i: usize| {
-        let (a, b) = (OUTLINE[i], OUTLINE[(i + 1) % n]);
+    let way = |i: usize| {
+        let (a, b) = (OUTLINE[i % n], OUTLINE[(i + 1) % n]);
         let (dx, dy) = (b.0 - a.0, b.1 - a.1);
         let len = dx.hypot(dy);
-        (dy / len, -dx / len)
+        (dx / len, dy / len)
     };
-    (0..n)
-        .map(|i| {
-            let (p, q) = (inward((i + n - 1) % n), inward(i));
-            let scale = by / (1.0 + p.0 * q.0 + p.1 * q.1);
-            // `inward` points right of the direction of travel, which is
-            // inside for a clockwise outline.
-            (
-                OUTLINE[i].0 + (p.0 + q.0) * scale,
-                OUTLINE[i].1 + (p.1 + q.1) * scale,
-            )
-        })
-        .collect()
+    let mut rim = Vec::new();
+    for (i, corner) in OUTLINE.iter().enumerate() {
+        let (from, to) = (way(i + n - 1), way(i));
+        // The outline runs clockwise: out is to the left of the way, and a
+        // corner that points out turns right.
+        let turn = (from.0 * to.1 - from.1 * to.0).atan2(from.0 * to.0 + from.1 * to.1);
+        let out = (-from.1, from.0);
+        let (radius, side) = if turn < 0.0 { (OUTER, 1.0) } else { (INNER, -1.0) };
+        let back = radius * (turn.abs() / 2.0).tan();
+        let start = (corner.0 - from.0 * back, corner.1 - from.1 * back);
+        let middle = (start.0 - out.0 * radius * side, start.1 - out.1 * radius * side);
+        for step in 0..=CORNER {
+            let (s, c) = (turn * step as f32 / CORNER as f32).sin_cos();
+            let out = (out.0 * c - out.1 * s, out.0 * s + out.1 * c);
+            rim.push(Rim {
+                at: (middle.0 + out.0 * radius * side, middle.1 + out.1 * radius * side),
+                out,
+            });
+        }
+    }
+    rim
 }
 
 /// The arrow's vertices (position, normal) and the order to draw them in.
 pub(super) fn solid() -> (Vec<f32>, Vec<u16>) {
-    let inner = drawn_in(BEVEL);
-    let mut points: Vec<f32> = Vec::new();
+    let rim = rounded();
+    let n = rim.len();
+    // Each ring round the arrow: how far in from the outline, how high, and
+    // how far its normal leans out. Over the edge, then down the side.
+    let mut rings: Vec<(f32, f32, f32)> = (0..=EDGE)
+        .map(|i| {
+            let lean = std::f32::consts::FRAC_PI_2 * i as f32 / EDGE as f32;
+            (BEVEL * (1.0 - lean.sin()), THICK - BEVEL * (1.0 - lean.cos()), lean)
+        })
+        .collect();
+    rings.push((0.0, -THICK, std::f32::consts::FRAC_PI_2));
+    // The face, from a point inside that sees all of its outline.
+    let mut points: Vec<f32> = vec![0.0, 0.25, THICK, 0.0, 0.0, 1.0];
     let mut order: Vec<u16> = Vec::new();
-    // The face: a head, and a shaft under it.
-    for (x, y) in &inner {
-        points.extend([*x, *y, THICK, 0.0, 0.0, 1.0]);
+    for (inset, z, lean) in &rings {
+        let (s, c) = lean.sin_cos();
+        for r in &rim {
+            points.extend([r.at.0 - r.out.0 * inset, r.at.1 - r.out.1 * inset, *z, r.out.0 * s, r.out.1 * s, c]);
+        }
     }
-    order.extend([0, 6, 5, 0, 5, 2, 0, 2, 1, 5, 4, 3, 5, 3, 2]);
-    let n = OUTLINE.len();
+    let at = |ring: usize, i: usize| (1 + ring * n + i % n) as u16;
     for i in 0..n {
-        let j = (i + 1) % n;
-        let (a, b) = (OUTLINE[i], OUTLINE[j]);
-        let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-        let len = dx.hypot(dy);
-        let out = (-dy / len, dx / len);
-        let shoulder = THICK - BEVEL;
-        let slope = std::f32::consts::FRAC_1_SQRT_2;
-        // The bevel, then the side below it.
-        for (top, z_top, bottom, z_bottom, normal) in [
-            ([inner[i], inner[j]], THICK, [a, b], shoulder, [out.0 * slope, out.1 * slope, slope]),
-            ([a, b], shoulder, [a, b], -THICK, [out.0, out.1, 0.0]),
-        ] {
-            let first = (points.len() / 6) as u16;
-            for ((x, y), z) in [
-                (top[0], z_top),
-                (top[1], z_top),
-                (bottom[0], z_bottom),
-                (bottom[1], z_bottom),
-            ] {
-                points.extend([x, y, z, normal[0], normal[1], normal[2]]);
-            }
-            order.extend([first, first + 1, first + 2, first + 2, first + 1, first + 3]);
+        order.extend([0, at(0, i), at(0, i + 1)]);
+        for ring in 1..rings.len() {
+            let (a, b) = (at(ring - 1, i), at(ring - 1, i + 1));
+            let (c, d) = (at(ring, i), at(ring, i + 1));
+            order.extend([a, b, c, c, b, d]);
         }
     }
     (points, order)
@@ -131,14 +147,38 @@ pub(super) fn stance(nearer: bool, level: f32, pressed: f32) -> (Matrix, Matrix)
 mod tests {
     use super::*;
 
+    /// Rounding only takes from the arrow at its points, and its edge, drawn
+    /// in from there, never folds over itself.
     #[test]
-    fn the_bevel_draws_in_and_never_out() {
-        let inner = drawn_in(BEVEL);
-        assert!(inner[0].1 < 1.0 && inner[0].0.abs() < 1e-5);
-        assert!(inner[3].0 < 0.42 && inner[3].1 > -0.92);
-        assert!(inner[4].0 > -0.42);
-        // The notches under the head move in with the shaft.
-        assert!(inner[2].0 < 0.42 && inner[5].0 > -0.42);
+    fn the_rounded_outline_stays_an_arrow() {
+        let rim = rounded();
+        assert_eq!(rim.len(), OUTLINE.len() * (CORNER + 1));
+        for (i, r) in rim.iter().enumerate() {
+            assert!(r.at.0.abs() < 0.96 && r.at.1 < 1.0 && r.at.1 > -0.93);
+            assert!((r.out.0.hypot(r.out.1) - 1.0).abs() < 1e-4);
+            let next = &rim[(i + 1) % rim.len()];
+            let (dx, dy) = (next.at.0 - r.at.0, next.at.1 - r.at.1);
+            let drawn = |r: &Rim| (r.at.0 - r.out.0 * BEVEL, r.at.1 - r.out.1 * BEVEL);
+            let (a, b) = (drawn(r), drawn(next));
+            assert!(dx * (b.0 - a.0) + dy * (b.1 - a.1) > -1e-6, "at {i}");
+        }
+        // The point still points up, and the two sides match.
+        let top = rim.iter().map(|r| r.at.1).fold(0.0, f32::max);
+        assert!(top > 0.85);
+        let sum: f32 = rim.iter().map(|r| r.at.0).sum();
+        assert!(sum.abs() < 1e-3);
+    }
+
+    /// The face is drawn from one point, which must see the whole outline.
+    #[test]
+    fn the_face_does_not_cross_itself() {
+        let (points, _) = solid();
+        let n = rounded().len();
+        let at = |i: usize| (points[6 * (1 + i % n)], points[6 * (1 + i % n) + 1] - 0.25);
+        for i in 0..n {
+            let (a, b) = (at(i), at(i + 1));
+            assert!(a.0 * b.1 - a.1 * b.0 <= 1e-5, "at {i}");
+        }
     }
 
     #[test]

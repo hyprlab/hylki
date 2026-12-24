@@ -1,5 +1,6 @@
 enabled = false
 start_focused = false
+magic_backdrop = true
 reader_toolbar = true
 list_header = true
 hide_avatars = true

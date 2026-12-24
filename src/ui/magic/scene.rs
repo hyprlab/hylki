@@ -45,7 +45,41 @@ pub(super) struct Sheet {
     wait: f32,
     /// Off the list: how far it has fallen away.
     leaving: Option<f32>,
+    /// How brightly its line glows, 0 to 1.
+    pub(super) glow: f32,
 }
+
+/// The sheet a message is being written on.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Desk {
+    /// Rising from below, so far of the way.
+    Coming(f32),
+    Here,
+    /// Sent: off into the depth.
+    Sent(f32),
+    /// Put away: down where it came from.
+    Dropped(f32),
+}
+
+/// What becomes of a message that was being written.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum DeskEnd {
+    Sent,
+    Dropped,
+}
+
+const DESK_IN_MS: f32 = 680.0;
+const DESK_SENT_MS: f32 = 900.0;
+const DESK_DROP_MS: f32 = 460.0;
+/// How long a line takes to light up, and to go out again.
+const LIGHT_MS: f32 = 160.0;
+const FADE_MS: f32 = 420.0;
+/// The room's own time runs round in this many seconds: whatever moves by it
+/// comes back to where it began then.
+pub(super) const LOOP_SECS: f64 = 600.0;
+/// How long the room takes to start moving, to stop, and to come or go.
+const DRIFT_MS: f32 = 1600.0;
+const BACKDROP_MS: f32 = 500.0;
 
 /// A piece of the window that is neither the message nor a row: it drops
 /// away behind them.
@@ -74,6 +108,25 @@ pub(super) struct Scene {
     pub(super) travel: f32,
     travel_speed: f32,
     travel_target: f32,
+    /// How far the window has made room for a message being written.
+    aside: f32,
+    aside_speed: f32,
+    pub(super) writing: bool,
+    desk: Option<Desk>,
+    pub(super) desk_glow: f32,
+    /// The room's own time, and how fast it runs, 0 to 1.
+    time: f64,
+    pace: f32,
+    /// How much there is to see behind the sheets: 1 the stars and the
+    /// lights, 0 a plain dark room.
+    pub(super) backdrop: f32,
+}
+
+/// `at` moved toward `to` by `by`; whether that moved it.
+fn toward(at: &mut f32, to: f32, by: f32) -> bool {
+    let was = *at;
+    *at = if was < to { (was + by).min(to) } else { (was - by).max(to) };
+    *at != was
 }
 
 /// How far along something is that starts at `from` and takes `over`.
@@ -127,7 +180,8 @@ impl Sheet {
     }
 
     fn place(&self, layout: &Layout) -> Placed {
-        let mut pose = pose_at(self.slot);
+        // Standing back for a sheet in front; one already past stays past.
+        let mut pose = pose_at(self.slot + layout.back * smooth(-1.0, 0.0, self.slot));
         let mut rect = layout.paper;
         let t = self.arrived;
         let e = ease(t);
@@ -188,7 +242,115 @@ impl Scene {
             travel: 0.0,
             travel_speed: 0.0,
             travel_target: 0.0,
+            aside: 0.0,
+            aside_speed: 0.0,
+            writing: false,
+            desk: None,
+            desk_glow: 0.0,
+            time: 0.0,
+            pace: 0.0,
+            backdrop: 1.0,
         }
+    }
+
+    /// The window as it is laid out at this moment.
+    pub(super) fn layout(&self, width: f32, height: f32) -> Layout {
+        Layout::between(width, height, self.aside)
+    }
+
+    /// How far the way is cleared for writing, 0 to 1.
+    pub(super) fn aside(&self) -> f32 {
+        self.aside
+    }
+
+    /// Bring up the sheet to write on.
+    pub(super) fn open_desk(&mut self) {
+        self.writing = true;
+        self.desk = Some(Desk::Coming(0.0));
+        self.desk_glow = 0.0;
+    }
+
+    pub(super) fn end_desk(&mut self, end: DeskEnd) {
+        self.writing = false;
+        if self.desk.is_some() {
+            self.desk = Some(match end {
+                DeskEnd::Sent => Desk::Sent(0.0),
+                DeskEnd::Dropped => Desk::Dropped(0.0),
+            });
+        }
+    }
+
+    /// Whether the sheet to write on lies ready.
+    pub(super) fn desk_ready(&self) -> bool {
+        self.desk == Some(Desk::Here) && self.phase == Phase::Rest && self.aside == 1.0
+    }
+
+    /// The sheet being written on, where it is now.
+    pub(super) fn placed_desk(&self, layout: &Layout) -> Option<Placed> {
+        let mut rect = layout.desk;
+        let mut pose = Pose { alpha: 1.0, ..Pose::default() };
+        match self.desk? {
+            Desk::Here => {}
+            Desk::Coming(t) => {
+                let left = (1.0 - t).powi(3);
+                pose.dy = 0.95 * layout.height * left;
+                pose.z = 170.0 * hump(t.powf(0.7));
+                pose.tilt = -0.80 * left;
+                pose.bend = 70.0 * left;
+                pose.alpha = smooth(0.0, 0.25, t);
+            }
+            Desk::Sent(t) => {
+                // Lifted a little first, then away to where the lines of
+                // depth meet.
+                let e = t * t * (3.0 - 2.0 * t);
+                pose.z = 120.0 * hump((t * 3.0).min(1.0)) - 5200.0 * t.powi(3);
+                rect.x += (layout.width / 2.0 - rect.x - rect.w / 2.0) * e * e;
+                pose.dy = -0.10 * layout.height * e;
+                pose.tilt = 0.95 * e;
+                pose.turn = -0.55 * hump(t);
+                pose.roll = 0.22 * e;
+                pose.bend = 46.0 * hump(t);
+                pose.alpha = 1.0 - smooth(0.80, 1.0, t);
+            }
+            Desk::Dropped(t) => {
+                pose.dy = 1.05 * layout.height * t * t;
+                pose.tilt = -0.55 * t;
+                pose.roll = 0.05 * t;
+                pose.alpha = 1.0 - smooth(0.65, 1.0, t);
+            }
+        }
+        rect.y += pose.dy;
+        Some(Placed { rect, pose, paper: 1.0 })
+    }
+
+    /// Light the line of one sheet and let the others go out: the stack's
+    /// `lit`, or the one being written on. Whether anything changed.
+    pub(super) fn light(&mut self, lit: Option<Key>, desk: bool, ms: f32) -> bool {
+        let step = |glow: &mut f32, on: bool| {
+            toward(glow, f32::from(u8::from(on)), ms / if on { LIGHT_MS } else { FADE_MS })
+        };
+        let mut changed = step(&mut self.desk_glow, desk);
+        for s in &mut self.sheets {
+            changed |= step(&mut s.glow, lit == Some(s.key));
+        }
+        changed
+    }
+
+    /// Let the room's time run on, or come to a stop with `on` off, and
+    /// bring what is behind the sheets up or down to `backdrop`. Whether
+    /// there is anything new to see.
+    pub(super) fn drift(&mut self, on: bool, backdrop: bool, ms: f32) -> bool {
+        toward(&mut self.pace, f32::from(u8::from(on && backdrop)), ms / DRIFT_MS);
+        let faded = toward(&mut self.backdrop, f32::from(u8::from(backdrop)), ms / BACKDROP_MS);
+        // Slow in and slow out.
+        let pace = f64::from(self.pace * self.pace * (3.0 - 2.0 * self.pace));
+        self.time = (self.time + f64::from(ms) / 1000.0 * pace) % LOOP_SECS;
+        faded || self.pace > 0.0
+    }
+
+    /// The room's time as a part of its round, 0 to 1.
+    pub(super) fn time(&self) -> f32 {
+        (self.time / LOOP_SECS) as f32
     }
 
     /// Start taking the window apart. `stack` is the open message's (place
@@ -208,6 +370,7 @@ impl Scene {
                 arrived: 0.0,
                 wait: 0.0,
                 leaving: None,
+                glow: 0.0,
             })
             .collect();
     }
@@ -268,6 +431,7 @@ impl Scene {
                 arrived: if at_end { 1.0 } else { 0.0 },
                 wait: late,
                 leaving: None,
+                glow: 0.0,
             });
             if !at_end {
                 late += ARRIVE_GAP_MS;
@@ -288,6 +452,12 @@ impl Scene {
             (s.slot, s.speed, s.arrived, s.wait) = (s.target, 0.0, 1.0, 0.0);
         }
         (self.travel, self.travel_speed) = (self.travel_target, 0.0);
+        (self.aside, self.aside_speed) = (self.aside_target(), 0.0);
+        self.desk = self.desk.filter(|_| self.writing).map(|_| Desk::Here);
+    }
+
+    fn aside_target(&self) -> f32 {
+        f32::from(u8::from(self.writing))
     }
 
     pub(super) fn step(&mut self, ms: f32) {
@@ -324,15 +494,33 @@ impl Scene {
         }
         self.sheets.retain(|s| s.leaving.is_none_or(|l| l < 1.0));
         spring(&mut self.travel, &mut self.travel_speed, self.travel_target, secs);
+        let target = self.aside_target();
+        spring(&mut self.aside, &mut self.aside_speed, target, secs);
+        self.desk = self.desk.and_then(|desk| {
+            let on = |t: f32, over: f32| Some(t + ms / over).filter(|t| *t < 1.0);
+            match desk {
+                Desk::Here => Some(Desk::Here),
+                Desk::Coming(t) => Some(on(t, DESK_IN_MS).map_or(Desk::Here, Desk::Coming)),
+                Desk::Sent(t) => on(t, DESK_SENT_MS).map(Desk::Sent),
+                Desk::Dropped(t) => on(t, DESK_DROP_MS).map(Desk::Dropped),
+            }
+        });
     }
 
     pub(super) fn moving(&self) -> bool {
         matches!(self.phase, Phase::In | Phase::Out)
             || self.travel != self.travel_target
+            || self.aside != self.aside_target()
+            || self.desk.is_some_and(|d| d != Desk::Here)
             || self
                 .sheets
                 .iter()
                 .any(|s| s.slot != s.target || s.arrived < 1.0 || s.leaving.is_some())
+    }
+
+    /// Whether `key` has a sheet, even one on its way out.
+    pub(super) fn has(&self, key: Key) -> bool {
+        self.sheets.iter().any(|s| s.key == key)
     }
 
     /// The sheet in front, or on its way there.
@@ -366,6 +554,7 @@ impl Scene {
     /// The front sheet stands still, flat to the window.
     pub(super) fn front_settled(&self) -> bool {
         self.phase == Phase::Rest
+            && self.aside == self.aside_target()
             && self
                 .sheets
                 .iter()
@@ -603,5 +792,52 @@ mod tests {
         s.set_stack(&stack(5));
         s.finish();
         assert_eq!(s.placed(&layout()).last().unwrap().0.key, (1, 5));
+    }
+
+    #[test]
+    fn a_message_is_written_beside_and_sent_off() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        s.open_desk();
+        assert!(!s.desk_ready());
+        run(&mut s, 2000.0);
+        assert!(s.desk_ready() && !s.moving());
+        let l = s.layout(1400.0, 900.0);
+        assert_eq!(s.placed_desk(&l).unwrap().rect, l.desk);
+        s.end_desk(DeskEnd::Sent);
+        run(&mut s, 3000.0);
+        assert!(s.placed_desk(&l).is_none() && !s.moving());
+        assert_eq!(s.aside(), 0.0);
+        assert_eq!(s.layout(1400.0, 900.0).paper, layout().paper);
+    }
+
+    #[test]
+    fn one_line_glows_at_a_time() {
+        let mut s = entered();
+        for _ in 0..100 {
+            s.light(Some((1, 2)), false, 16.0);
+        }
+        assert!(!s.light(Some((1, 2)), false, 16.0));
+        for _ in 0..100 {
+            s.light(None, true, 16.0);
+        }
+        assert!(s.sheets.iter().all(|x| x.glow == 0.0));
+        assert_eq!(s.desk_glow, 1.0);
+    }
+
+    /// Off, the room comes to a stop, so that nothing is drawn at rest.
+    #[test]
+    fn the_room_moves_only_when_it_may() {
+        let mut s = entered();
+        for _ in 0..200 {
+            assert!(s.drift(true, true, 16.0));
+        }
+        let at = s.time();
+        assert!(at > 0.0 && at < 1.0);
+        for _ in 0..200 {
+            s.drift(true, false, 16.0);
+        }
+        assert!(!s.drift(true, false, 16.0));
+        assert_eq!(s.backdrop, 0.0);
     }
 }

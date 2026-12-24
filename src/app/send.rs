@@ -621,6 +621,7 @@ impl AppModel {
         // its card is built now, for the composer's close to carry
         // the editor to.
         self.arriving = None;
+        self.magic.sent = Some(from);
         if self.reply_joins(from, &out) {
             match self.provisional_message(&out) {
                 Some(m) => self.arriving = Some((from, m, motion_wanted())),

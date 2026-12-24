@@ -415,9 +415,13 @@ impl Sidebar {
             edge_marked(row);
             list.append(row);
         }
+        let magic = magic_row();
+        edge_marked(&magic);
+        list.append(&magic);
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
         edge_marked(&row);
         list.append(&row);
+        let magic = magic.downgrade();
         let update = update.map(|row| row.downgrade());
         let refresh = refresh.map(|row| row.downgrade());
         let s = sender.clone();
@@ -428,6 +432,8 @@ impl Sidebar {
             }
             let action = if update.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "win.updates"
+            } else if magic.upgrade().as_ref() == Some(row) {
+                "app.magic-focus"
             } else {
                 "win.accounts"
             };
@@ -501,6 +507,29 @@ impl Sidebar {
     pub(super) fn unified_listed(&self) -> bool {
         !self.account_rail || self.rail_scope == RailScope::Unified
     }
+}
+
+/// Magic Focus Mode's item, the strip's one icon in color. Under it lies a
+/// blurred copy of itself, which the pointer lights (see `.rail-magic`).
+fn magic_row() -> gtk::ListBoxRow {
+    let icon = |class: &str| {
+        let img = gtk::Image::from_icon_name("hylki-magic-focus");
+        img.add_css_class(class);
+        pin_icon_size(&img);
+        img
+    };
+    let faces = gtk::Overlay::new();
+    faces.set_child(Some(&icon("rail-magic-glow")));
+    faces.add_overlay(&icon("rail-magic-icon"));
+    let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    hbox.add_css_class("folder-row");
+    hbox.set_halign(gtk::Align::Center);
+    hbox.append(&faces);
+    let row = gtk::ListBoxRow::new();
+    row.add_css_class("rail-magic");
+    row.set_child(Some(&hbox));
+    row.set_tooltip_text(Some(&i18n("Magic Focus Mode")));
+    row
 }
 
 /// The unified views' button: the Inboxes icon on a disc the size of the

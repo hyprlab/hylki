@@ -23,18 +23,23 @@ use crate::ui::reader_swap::ReaderSwap;
 
 mod arrows;
 mod camera;
+mod desk;
 mod draw;
 mod film;
 mod gl;
 mod page;
+mod panel;
 mod pieces;
 mod scene;
+mod wheel;
 
 use camera::Layout;
 use draw::{Look, Painter};
 use page::Inks;
 pub(crate) use page::Page;
-pub(crate) use scene::Key;
+pub(crate) use panel::ActionGroup;
+use panel::Panel;
+pub(crate) use scene::{DeskEnd, Key};
 use scene::Scene;
 
 /// What is asked of the app.
@@ -46,8 +51,14 @@ pub(crate) enum MagicEvent {
     Open(Key),
     /// Back to the window.
     Leave,
+    /// Escape: out of whatever is innermost.
+    Back,
     /// The pointer is on the handle: show the sidebar.
     Sidebar,
+    /// The panel of actions wants to know what they are now.
+    Actions,
+    /// What is being written can be written on.
+    DeskReady,
     /// The room is up and the reader on its sheet.
     TakenOver,
     /// The message in front has come to rest and can be used.
@@ -94,6 +105,16 @@ struct Inner {
     deeper: gtk::Button,
     nearer: gtk::Button,
     caption: gtk::Label,
+    /// What can be done with the message in front, and its handle.
+    panel: Panel,
+    actions: gtk::Button,
+    /// The face of the sheet being written on: a composer, while there is
+    /// one. How far that has come up over its sheet, and since when it is
+    /// there.
+    desk: gtk::Box,
+    desk_account: Cell<u32>,
+    desk_shown: Cell<f32>,
+    desk_since: Cell<Instant>,
     painter: RefCell<Option<Painter>>,
     scene: RefCell<Scene>,
     /// The list as last told, for a scene not begun yet.
@@ -103,6 +124,10 @@ struct Inner {
     pages: RefCell<HashMap<Key, Page>>,
     /// The sheets that wear the reader's picture.
     read: RefCell<HashSet<Key>>,
+    /// The sheets to be set again for another width, once they lie still,
+    /// and since when the reader has had that width.
+    stale: RefCell<HashSet<Key>>,
+    reface: Cell<Option<Instant>>,
     state: Cell<State>,
     /// The window's picture on its way to the card, and its size.
     still: RefCell<Option<(gdk::Texture, (f32, f32))>>,
@@ -119,18 +144,30 @@ struct Inner {
     paused: Cell<bool>,
     controls: Cell<f32>,
     levels: [Cell<f32>; 4],
-    lit: Cell<Option<Key>>,
-    glow: Cell<f32>,
-    wheel: Cell<(f64, Option<Instant>)>,
+    /// The sheet the pointer is on.
+    over: Cell<Option<Key>>,
+    over_desk: Cell<bool>,
+    wheel: wheel::Wheel,
+    /// Whether there are stars and lights behind the sheets, and when they
+    /// were last drawn.
+    backdrop: Cell<bool>,
+    drawn: Cell<i64>,
     ticking: Cell<bool>,
     last: Cell<i64>,
     measure: Box<dyn Fn(&gtk::Widget) -> Measured>,
-    emit: Box<dyn Fn(MagicEvent)>,
+    emit: Rc<dyn Fn(MagicEvent)>,
 }
 
 /// The stage. Cheap to clone.
 #[derive(Clone)]
 pub(crate) struct MagicStage(Rc<Inner>);
+
+impl Inner {
+    fn layout_to(&self, w: i32, h: i32) -> Layout {
+        let (w, h) = (w.max(1) as f32, h.max(1) as f32);
+        if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) }
+    }
+}
 
 impl MagicStage {
     /// A stage over `panes`, which `root` then holds in their place.
@@ -157,6 +194,18 @@ impl MagicStage {
         handle.add_css_class("magic-handle");
         handle.set_tooltip_text(Some(&i18n("Show sidebar")));
         handle.set_focus_on_click(false);
+        let actions = gtk::Button::new();
+        actions.add_css_class("magic-handle");
+        actions.add_css_class("end");
+        actions.set_tooltip_text(Some(&i18n("Show message actions")));
+        actions.set_focus_on_click(false);
+        let desk = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        desk.add_css_class("magic-desk");
+        desk.set_overflow(gtk::Overflow::Hidden);
+        desk.set_visible(false);
+        let emit: Rc<dyn Fn(MagicEvent)> = Rc::new(emit);
+        let ask = emit.clone();
+        let panel = Panel::new(move || ask(MagicEvent::Actions));
         let close = gtk::Button::from_icon_name("window-close-symbolic");
         close.add_css_class("magic-close");
         close.add_css_class("circular");
@@ -173,8 +222,11 @@ impl MagicStage {
             deeper.upcast_ref(),
             nearer.upcast_ref(),
             handle.upcast_ref(),
+            actions.upcast_ref(),
             close.upcast_ref(),
             caption.upcast_ref(),
+            desk.upcast_ref(),
+            panel.widget().upcast_ref(),
         ] {
             stage.add_overlay(w);
         }
@@ -192,7 +244,6 @@ impl MagicStage {
                 strip.clone().upcast(),
                 handle.clone().upcast(),
                 close.clone().upcast(),
-                caption.clone().upcast(),
             ],
             painter: RefCell::default(),
             scene: RefCell::new(Scene::new()),
@@ -201,6 +252,8 @@ impl MagicStage {
             accounts: RefCell::default(),
             pages: RefCell::default(),
             read: RefCell::default(),
+            stale: RefCell::default(),
+            reface: Cell::new(None),
             state: Cell::new(State::Off),
             still: RefCell::default(),
             buffer: Cell::new((0, 0)),
@@ -211,18 +264,26 @@ impl MagicStage {
             paused: Cell::new(false),
             controls: Cell::new(0.0),
             levels: Default::default(),
-            lit: Cell::new(None),
-            glow: Cell::new(0.0),
-            wheel: Cell::new((0.0, None)),
+            over: Cell::new(None),
+            over_desk: Cell::new(false),
+            wheel: Default::default(),
+            backdrop: Cell::new(true),
+            drawn: Cell::new(0),
             ticking: Cell::new(false),
             last: Cell::new(0),
             measure: Box::new(measure),
-            emit: Box::new(emit),
+            emit,
             stage,
             face,
             deeper,
             nearer,
             caption,
+            panel,
+            actions,
+            desk,
+            desk_account: Cell::new(0),
+            desk_shown: Cell::new(0.0),
+            desk_since: Cell::new(Instant::now()),
         });
         let this = Self(inner);
         this.place_children(&strip, &handle, &close);
@@ -245,9 +306,38 @@ impl MagicStage {
         self.0.pages.borrow().contains_key(&key)
     }
 
+    /// The window as it is laid out at this moment.
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
-        Layout::new(stage.width().max(1) as f32, stage.height().max(1) as f32)
+        self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32)
+    }
+
+    /// And as it will be once all is at rest, which the widgets over it are
+    /// laid out for.
+    fn layout_to(&self) -> Layout {
+        let stage = &self.0.stage;
+        self.0.layout_to(stage.width(), stage.height())
+    }
+
+    /// What can be done with the message in front, if the panel is out.
+    pub(crate) fn set_actions(&self, groups: Vec<ActionGroup>) {
+        self.0.panel.set(groups);
+    }
+
+    pub(crate) fn actions_shown(&self) -> bool {
+        self.0.panel.open()
+    }
+
+    /// Where a menu of the message's opens: at the action that asked for it,
+    /// or at the panel's handle.
+    pub(crate) fn anchor(&self) -> gtk::Button {
+        self.0.panel.anchor().unwrap_or_else(|| self.0.actions.clone())
+    }
+
+    /// Whether there are stars and moving lights behind the sheets.
+    pub(crate) fn set_backdrop(&self, on: bool) {
+        self.0.backdrop.set(on);
+        self.wake();
     }
 
     fn emit(&self, event: MagicEvent) {
@@ -262,11 +352,18 @@ impl MagicStage {
         self.0.stage.connect_get_child_position(move |stage, child| {
             let inner = weak.upgrade()?;
             let (w, h) = (stage.width(), stage.height());
-            let layout = Layout::new(w.max(1) as f32, h.max(1) as f32);
+            let layout = inner.layout_to(w, h);
             let at = |r: camera::Rect| gdk::Rectangle::new(r.x as i32, r.y as i32, r.w.max(1.0) as i32, r.h.max(1.0) as i32);
             let is = |w: Option<gtk::Widget>| w.as_ref() == Some(child);
             if child == inner.face.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.face()))
+            } else if child == inner.desk.upcast_ref::<gtk::Widget>() {
+                Some(at(camera::within_line(&layout.desk)))
+            } else if child == inner.actions.upcast_ref::<gtk::Widget>() {
+                Some(gdk::Rectangle::new(w - 30, (h - 160) / 2, 30, 160))
+            } else if child == inner.panel.widget().upcast_ref::<gtk::Widget>() {
+                // By its own width, along the whole edge.
+                None
             } else if child == inner.deeper.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.deeper))
             } else if child == inner.nearer.upcast_ref::<gtk::Widget>() {
@@ -309,6 +406,40 @@ impl MagicStage {
             }
         });
         handle.add_controller(motion);
+        let motion = gtk::EventControllerMotion::new();
+        let weak = Rc::downgrade(&self.0);
+        motion.connect_enter(move |_, _, _| {
+            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.panel.show(false);
+            }
+        });
+        self.0.actions.add_controller(motion);
+        let weak = Rc::downgrade(&self.0);
+        self.0.actions.connect_clicked(move |button| {
+            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.panel.show(button.has_focus());
+            }
+        });
+        // The two sheets with a widget on them light up under the pointer as
+        // the others do.
+        for (sheet, desk) in [(&self.0.face, false), (&self.0.desk, true)] {
+            let motion = gtk::EventControllerMotion::new();
+            let weak = Rc::downgrade(&self.0);
+            let over = move |on: bool| {
+                let Some(inner) = weak.upgrade() else { return };
+                if desk {
+                    inner.over_desk.set(on);
+                } else {
+                    inner.over.set(inner.scene.borrow().front().filter(|_| on));
+                }
+                MagicStage(inner).wake();
+            };
+            let enter = over.clone();
+            motion.connect_enter(move |_, _, _| enter(true));
+            motion.connect_leave(move |_| over(false));
+            sheet.add_controller(motion);
+        }
+        self.wire_wheel_over(&self.0.face);
         // The arrows are drawn in the room; the buttons only say how they
         // are held.
         for button in [&self.0.deeper, &self.0.nearer] {
@@ -341,15 +472,27 @@ impl MagicStage {
             };
             // A dialog, a menu and a text field keep their keys, and the
             // sidebar slid out over the room keeps its arrows.
-            let place = place_of(gtk::prelude::GtkWindowExt::focus(&window), &inner.root);
-            let ours = place == Place::Stage || (place == Place::Sidebar && key == gdk::Key::Escape);
-            if !ours || crate::ui::keymap::focus_is_text(&window) {
+            let focus = gtk::prelude::GtkWindowExt::focus(&window);
+            if focus.as_ref().is_some_and(|f| f.is_ancestor(&inner.desk)) {
                 return glib::Propagation::Proceed;
             }
+            if key == gdk::Key::Escape && inner.panel.open() {
+                inner.panel.close();
+                return glib::Propagation::Stop;
+            }
+            let in_panel = focus.as_ref().is_some_and(|f| f.is_ancestor(inner.panel.widget()));
+            let place = place_of(focus, &inner.root);
+            let ours = place == Place::Stage || (place == Place::Sidebar && key == gdk::Key::Escape);
+            if !ours || in_panel || crate::ui::keymap::focus_is_text(&window) {
+                return glib::Propagation::Proceed;
+            }
+            // With a reply beside it the message keeps the arrows.
+            let writing = inner.desk.first_child().is_some();
             let event = match key {
+                gdk::Key::Escape => MagicEvent::Back,
+                _ if writing => return glib::Propagation::Proceed,
                 gdk::Key::Up | gdk::Key::Right | gdk::Key::KP_Up | gdk::Key::KP_Right => MagicEvent::Step(1),
                 gdk::Key::Down | gdk::Key::Left | gdk::Key::KP_Down | gdk::Key::KP_Left => MagicEvent::Step(-1),
-                gdk::Key::Escape => MagicEvent::Leave,
                 _ => return glib::Propagation::Proceed,
             };
             (inner.emit)(event);
@@ -385,13 +528,10 @@ impl MagicStage {
             let still = this.0.scene.borrow().front_settled();
             let key = at
                 .filter(|_| still)
-                .and_then(|(x, y)| this.0.scene.borrow().pick(&layout, x as f32, y as f32))
-                .filter(|k| Some(*k) != front);
-            if key != this.0.lit.get() {
-                if key.is_some() {
-                    this.0.glow.set(0.0);
-                }
-                this.0.lit.set(key);
+                .and_then(|(x, y)| this.0.scene.borrow().pick(&layout, x as f32, y as f32));
+            if key != this.0.over.get() {
+                this.0.over.set(key);
+                let key = key.filter(|k| Some(*k) != front && !this.writing());
                 if let Some(area) = this.0.area.borrow().as_ref() {
                     area.set_cursor_from_name(key.map(|_| "pointer"));
                 }
@@ -408,6 +548,13 @@ impl MagicStage {
         click.connect_released(move |_, _, x, y| {
             let Some(inner) = weak.upgrade() else { return };
             let this = MagicStage(inner);
+            if this.0.panel.open() {
+                this.0.panel.close();
+                return;
+            }
+            if this.writing() {
+                return;
+            }
             let key = this.0.scene.borrow().pick(&this.layout(), x as f32, y as f32);
             let front = this.0.scene.borrow().front();
             if let Some(key) = key.filter(|k| Some(*k) != front) {
@@ -415,26 +562,7 @@ impl MagicStage {
             }
         });
         area.add_controller(click);
-
-        // Beside the sheet the wheel walks the stack, a notch a message.
-        let scroll = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
-        let weak = Rc::downgrade(&self.0);
-        scroll.connect_scroll(move |_, _, dy| {
-            let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) else {
-                return glib::Propagation::Proceed;
-            };
-            let (sum, last) = inner.wheel.get();
-            let sum = if sum * dy < 0.0 { dy } else { sum + dy };
-            let rested = last.is_none_or(|at| at.elapsed().as_millis() > 90);
-            if sum.abs() >= 1.0 && rested {
-                inner.wheel.set((0.0, Some(Instant::now())));
-                (inner.emit)(MagicEvent::Step(sum.signum() as i32));
-            } else {
-                inner.wheel.set((sum.clamp(-1.5, 1.5), last));
-            }
-            glib::Propagation::Stop
-        });
-        area.add_controller(scroll);
+        self.wire_wheel_beside(area);
     }
 }
 

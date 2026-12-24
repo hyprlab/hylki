@@ -1266,6 +1266,9 @@ msgstr ""
 msgid "No messages"
 msgstr ""
 
+msgid "Edit"
+msgstr "Editar"
+
 msgid "(no subject)"
 msgstr "(sem assunto)"
 
@@ -4727,9 +4730,6 @@ msgstr "e mais {n}"
 msgid "Join Meeting"
 msgstr "Participar na reunião"
 
-msgid "Edit"
-msgstr "Editar"
-
 msgid "Details"
 msgstr "Detalhes"
 
@@ -7091,6 +7091,10 @@ msgid "Show sidebar"
 msgstr "Barra lateral"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Mostrar totais de mensagens"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Iniciar no Modo de foco"
 
@@ -8888,6 +8892,12 @@ msgstr "Todos os botões passam para o respetivo menu ⋯."
 
 msgid "Open messages in Reader View."
 msgstr "Abrir mensagens na Vista de leitura."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Receção imediata de novas mensagens (push)"

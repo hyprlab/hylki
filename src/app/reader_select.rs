@@ -487,8 +487,9 @@ impl AppModel {
             return;
         }
         // Selecting a draft opens it in the compose editor, in the
-        // reading pane where the message would otherwise show.
-        if self.is_drafts_folder(m.account_id, m.folder_id) {
+        // reading pane where the message would otherwise show. In Magic Focus
+        // Mode it is a page of the stack like the others.
+        if !self.magic.on && self.is_drafts_folder(m.account_id, m.folder_id) {
             self.draft_keeps_list =
                 (!std::mem::take(&mut self.reader_focus_pending)).then_some((m.account_id, m.id));
             self.open_draft(m, true, HandOffFiles::default(), &sender);

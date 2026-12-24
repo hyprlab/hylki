@@ -141,11 +141,7 @@ impl AppModel {
         if !self.snooze_offered() {
             return;
         }
-        let btn = if self.reader_snooze_btn.is_mapped() {
-            self.reader_snooze_btn.clone()
-        } else {
-            self.reader_overflow_btn.clone()
-        };
+        let btn = self.action_anchor(&self.reader_snooze_btn);
         let sections = self.snooze_sections(sender);
         crate::ui::context_menu::show_context_menu(
             &btn,

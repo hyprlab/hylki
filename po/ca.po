@@ -1313,6 +1313,9 @@ msgstr ""
 msgid "No messages"
 msgstr "No hi ha missatges"
 
+msgid "Edit"
+msgstr "Edita"
+
 msgid "(no subject)"
 msgstr "(sense assumpte)"
 
@@ -4923,9 +4926,6 @@ msgstr "S'ha etiquetat {n} missatge"
 msgid "Join Meeting"
 msgstr "Reunió"
 
-msgid "Edit"
-msgstr "Edita"
-
 msgid "Details"
 msgstr "Detalls"
 
@@ -7436,6 +7436,10 @@ msgid "Show sidebar"
 msgstr "Barra lateral"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Mostra al missatge"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Comença en mode d'enfocament"
 
@@ -9330,6 +9334,12 @@ msgstr "Tots els botons van al seu menú ⋯."
 
 msgid "Open messages in Reader View."
 msgstr "Obre els missatges a la vista de lector."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Correu nou instantani (push)"

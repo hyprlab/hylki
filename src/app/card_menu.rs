@@ -567,9 +567,9 @@ impl AppModel {
         match msg {
             AppMsg::ReaderTagMenu => {
                 if let Some(entries) = self.reader_tag_entries(&sender) {
-                    let btn = &self.reader_tag_btn;
+                    let btn = self.action_anchor(&self.reader_tag_btn);
                     crate::ui::context_menu::show_context_menu(
-                        btn,
+                        &btn,
                         (btn.width() / 2) as f64,
                         btn.height() as f64,
                         vec![entries],

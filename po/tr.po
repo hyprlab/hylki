@@ -1256,6 +1256,9 @@ msgstr ""
 msgid "No messages"
 msgstr "İleti Yok"
 
+msgid "Edit"
+msgstr "Düzenle"
+
 msgid "(no subject)"
 msgstr "(konu yok)"
 
@@ -4841,9 +4844,6 @@ msgstr "{n} ileti etiketlendi"
 msgid "Join Meeting"
 msgstr "Toplantı"
 
-msgid "Edit"
-msgstr "Düzenle"
-
 msgid "Details"
 msgstr "Ayrıntılar"
 
@@ -7346,6 +7346,10 @@ msgid "Show sidebar"
 msgstr "Kenar Çubuğu"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "İletiyi Göster"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Odak Kipinde başlat"
 
@@ -9199,6 +9203,12 @@ msgstr "Her düğme kendi ⋯ menüsüne gider."
 
 msgid "Open messages in Reader View."
 msgstr "İletileri Okuyucu Görünümünde aç."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Anında yeni posta (anlık bildirim)"

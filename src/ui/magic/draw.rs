@@ -8,7 +8,7 @@ use glow::HasContext;
 use gtk::gdk;
 
 use super::arrows;
-use super::camera::{Layout, Pose, Rect, EYE};
+use super::camera::{Layout, Pose, Rect, BORDER, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::scene::{Key, Placed, Scene};
 
@@ -28,6 +28,9 @@ pub(super) struct Look {
     weights: Vec<Rgb>,
     of_account: HashMap<u32, Rgb>,
 }
+
+/// The page of the sheet being written on, which is no message's.
+pub(super) const DESK: Key = (u32::MAX, u32::MAX);
 
 const DARK: Rgb = [0.030, 0.034, 0.052];
 /// Without accounts there is still a light on.
@@ -93,17 +96,29 @@ pub(super) struct View<'a> {
     /// The buffer, in its own pixels.
     pub(super) size: (i32, i32),
     pub(super) look: &'a Look,
-    /// The sheet under the pointer, and how lit it is.
-    pub(super) lit: Option<(Key, f32)>,
+    /// The account the message being written goes out from.
+    pub(super) desk_account: u32,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
-    pub(super) controls: f32,
+    /// How far the arrows have come up.
+    pub(super) arrows: f32,
+}
+
+/// What a sheet has on it.
+struct Dress<'a> {
+    page: Option<&'a Picture>,
+    /// Its account's color, or none for a piece of the window.
+    edge: Option<Rgb>,
+    glow: f32,
+    /// The part of the window it was.
+    from: Option<([f32; 4], (f32, f32))>,
 }
 
 pub(super) struct Painter {
     gl: Gl,
     sheet: Program,
     shadow: Program,
+    halo: Program,
     room: Program,
     lens: Program,
     arrow: Program,
@@ -128,6 +143,7 @@ impl Painter {
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
+            halo: gl.program(sheet, include_str!("halo.frag"))?,
             room: gl.program(full, include_str!("room.frag"))?,
             lens: gl.program(full, include_str!("lens.frag"))?,
             arrow: gl.program(include_str!("arrow.vert"), include_str!("arrow.frag"))?,
@@ -184,7 +200,7 @@ impl Painter {
         for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
         }
-        for program in [self.sheet, self.shadow, self.room, self.lens, self.arrow, self.control] {
+        for program in [self.sheet, self.shadow, self.halo, self.room, self.lens, self.arrow, self.control] {
             self.gl.drop_program(program);
         }
         self.gl.drop_mesh(self.grid);
@@ -200,7 +216,7 @@ impl Painter {
         }
         fit(&self.gl, &mut self.canvas, w, h, 0)?;
         let scale = w as f32 / view.layout.width;
-        if view.controls > 0.0 {
+        if view.arrows > 0.0 {
             self.draw_arrows(view, scale)?;
         }
         let Some(canvas) = &self.canvas else { return Ok(()) };
@@ -220,19 +236,34 @@ impl Painter {
             self.gl.raw.blend_func(glow::ONE, glow::ONE_MINUS_SRC_ALPHA);
         }
         for (from, piece) in view.scene.placed_pieces(view.layout) {
-            self.draw_sheet(view, &piece, self.cut(&from), None);
+            let from = self.cut(&from);
+            self.draw_sheet(view, &piece, &Dress { page: None, edge: None, glow: 0.0, from });
         }
         for (sheet, mut placed) in view.scene.placed(view.layout) {
             // Under the pointer it comes up a little, as a card is pulled
             // from a box.
-            if let Some((_, glow)) = view.lit.filter(|(k, _)| *k == sheet.key) {
-                placed.rect.y -= 13.0 * glow * (2.0 - glow);
+            // The front one stays: the live message lies on it.
+            if !sheet.is_front() {
+                placed.rect.y -= 13.0 * sheet.glow * (2.0 - sheet.glow);
             }
-            let from = sheet.origin.and_then(|r| self.cut(&r));
-            self.draw_shadow(view, &placed);
-            self.draw_sheet(view, &placed, from, Some(sheet.key));
+            let dress = Dress {
+                page: self.pages.get(&sheet.key),
+                edge: Some(view.look.account(sheet.key.0)),
+                glow: sheet.glow,
+                from: sheet.origin.and_then(|r| self.cut(&r)),
+            };
+            self.draw_whole(view, &placed, &dress);
         }
-        if view.controls > 0.0 {
+        if let Some(placed) = view.scene.placed_desk(view.layout) {
+            let dress = Dress {
+                page: self.pages.get(&DESK),
+                edge: Some(view.look.account(view.desk_account)),
+                glow: view.scene.desk_glow,
+                from: None,
+            };
+            self.draw_whole(view, &placed, &dress);
+        }
+        if view.arrows > 0.0 {
             self.lay_arrows(view);
         }
         // SAFETY: as above.
@@ -264,6 +295,8 @@ impl Painter {
             .v3("uGround", view.look.ground)
             .v3("uDark", DARK)
             .f("uDim", view.scene.dim())
+            .f("uTime", view.scene.time())
+            .f("uBackdrop", view.scene.backdrop)
             .f("uTravel", view.scene.travel)
             .f("uRush", view.scene.rush());
         palette(&u, view.look);
@@ -295,18 +328,33 @@ impl Painter {
         self.gl.draw(&self.grid);
     }
 
-    fn draw_sheet(&self, view: &View, placed: &Placed, from: Option<([f32; 4], (f32, f32))>, key: Option<Key>) {
+    /// A sheet with its shadow and its light.
+    fn draw_whole(&self, view: &View, placed: &Placed, dress: &Dress) {
+        self.draw_shadow(view, placed);
+        if let Some(hue) = dress.edge.filter(|_| placed.paper > 0.0) {
+            let pose = &placed.pose;
+            let u = self.room_of(view, &self.halo);
+            Self::stand(&u, &placed.rect, pose, pose.z, 92.0);
+            u.v3("uHue", hue)
+                .f("uRadius", RADIUS)
+                .f("uGlow", dress.glow)
+                .f("uAlpha", pose.alpha * placed.paper * (1.0 - 0.75 * pose.fog * (1.0 - dress.glow)));
+            self.gl.draw(&self.grid);
+        }
+        self.draw_sheet(view, placed, dress);
+    }
+
+    fn draw_sheet(&self, view: &View, placed: &Placed, dress: &Dress) {
         let pose = &placed.pose;
-        let page = key.and_then(|k| self.pages.get(&k));
-        let still = self.still.as_ref().map(|(p, _)| p).filter(|_| from.is_some());
+        let page = dress.page;
+        let still = self.still.as_ref().map(|(p, _)| p).filter(|_| dress.from.is_some());
         let lying = pose.z == 0.0 && pose.tilt == 0.0 && placed.paper == 0.0;
-        let radius = if lying { 0.0 } else { (10.0 * placed.paper).max(0.5) };
+        let radius = if lying { 0.0 } else { (RADIUS * placed.paper).max(0.5) };
         let u = self.room_of(view, &self.sheet);
         Self::stand(&u, &placed.rect, pose, pose.z, if lying { 0.0 } else { 2.0 });
-        let (uv, size) = from.unwrap_or(([0.0; 4], (1.0, 1.0)));
+        let (uv, size) = dress.from.unwrap_or(([0.0; 4], (1.0, 1.0)));
         let (pw, ph) = page.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
-        let glow = view.lit.filter(|(k, _)| Some(*k) == key).map_or(0.0, |(_, g)| g);
-        let edge = key.map_or([0.0; 3], |k| view.look.account(k.0));
+        let edge = dress.edge.unwrap_or_default();
         u.picture("uFrom", 0, still)
             .picture("uPage", 1, page)
             .v4("uFromUv", uv)
@@ -314,15 +362,16 @@ impl Painter {
             .v2("uPageSize", pw, ph)
             .v2("uHas", f32::from(u8::from(still.is_some())), f32::from(u8::from(page.is_some())))
             .f("uMix", placed.paper)
-            .v3("uPaper", if key.is_some() { view.look.paper } else { view.look.ground })
+            .v3("uPaper", if dress.edge.is_some() { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)
             .f("uBlur", pose.blur)
             .v4("uFog", [DARK[0], DARK[1], DARK[2], pose.fog])
             .v4("uEdge", [edge[0], edge[1], edge[2], placed.paper])
+            .f("uLine", BORDER)
             // None on the front sheet, or it would show beside the live
             // message laid over it.
             .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))
-            .f("uGlow", glow);
+            .f("uGlow", dress.glow);
         self.gl.draw(&self.grid);
     }
 
@@ -345,6 +394,8 @@ impl Painter {
             let u = self.gl.use_program(&self.arrow);
             u.matrix("uMatrix", &matrix)
                 .matrix("uTurn", &turn)
+                .f("uTime", view.scene.time())
+                .f("uShift", if nearer { 3.0 } else { 0.0 })
                 .f("uLevel", arrow.level)
                 .f("uPressed", arrow.pressed)
                 .f("uUsable", arrow.usable);
@@ -366,7 +417,7 @@ impl Painter {
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
                 .v4("uCrop", [0.0, y, 1.0, 0.5])
-                .f("uAlpha", view.controls)
+                .f("uAlpha", view.arrows)
                 .v3("uHue", view.look.colors[0])
                 .f("uLevel", arrow.level);
             self.gl.draw(&self.grid);

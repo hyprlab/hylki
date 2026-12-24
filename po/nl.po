@@ -1257,6 +1257,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Geen berichten"
 
+msgid "Edit"
+msgstr "Bewerken"
+
 msgid "(no subject)"
 msgstr "(geen onderwerp)"
 
@@ -4850,9 +4853,6 @@ msgstr "{n} bericht getagd"
 msgid "Join Meeting"
 msgstr "Vergadering"
 
-msgid "Edit"
-msgstr "Bewerken"
-
 msgid "Details"
 msgstr "Details"
 
@@ -7350,6 +7350,10 @@ msgid "Show sidebar"
 msgstr "Zijbalk"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Toon bericht"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Opstarten in focusmodus"
 
@@ -9209,6 +9213,12 @@ msgstr "Elke knop gaat naar zijn ⋯ menu."
 
 msgid "Open messages in Reader View."
 msgstr "Open berichten in leesweergave."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Direct nieuwe mail (push)"

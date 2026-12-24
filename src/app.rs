@@ -1131,11 +1131,15 @@ impl SimpleComponent for AppModel {
     }
 
     fn update(&mut self, msg: Self::Input, sender: ComponentSender<Self>) {
+        let to_self = sender.clone();
         self.route(msg, sender);
         self.sync_sidebar_menu_item();
         self.sync_side_panel();
         self.sync_phone_chrome();
         self.sync_history_buttons();
         self.sync_magic();
+        if self.magic_actions_shown() {
+            self.sync_magic_actions(&to_self);
+        }
     }
 }

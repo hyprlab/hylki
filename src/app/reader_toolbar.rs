@@ -141,7 +141,7 @@ impl AppModel {
     /// Delete) sit in the always-visible left group; only View Source is
     /// left to fold here (queued rows have no context menu to carry it),
     /// unless Focus Mode folded that group too.
-    fn outbox_overflow_sections(
+    pub(super) fn outbox_overflow_sections(
         &self,
         has_current: bool,
         focus: bool,
@@ -202,6 +202,24 @@ impl AppModel {
         focus: bool,
         sender: &ComponentSender<Self>,
     ) -> Vec<Vec<MenuEntry>> {
+        // Focus Mode folds the left group in as well, as a section of
+        // its own ahead of the right group.
+        let groups: Vec<&[config::ToolbarItem]> = if focus {
+            vec![&self.reader_toolbar.left, &self.reader_toolbar.right]
+        } else {
+            vec![&self.reader_toolbar.right]
+        };
+        self.toolbar_sections(&groups, has_current, sender)
+    }
+
+    /// These actions of the toolbar as menu entries, group by group, as they
+    /// stand for what the reader shows.
+    pub(super) fn toolbar_sections(
+        &self,
+        groups: &[&[config::ToolbarItem]],
+        has_current: bool,
+        sender: &ComponentSender<Self>,
+    ) -> Vec<Vec<MenuEntry>> {
         use config::ToolbarItem as T;
         use MessageAction as A;
         let target = self.reply_target();
@@ -214,13 +232,6 @@ impl AppModel {
             self.folder_kind(m.account_id, m.folder_id)
                 .is_some_and(|k| matches!(k, FolderKind::Trash | FolderKind::Junk))
         });
-        // Focus Mode folds the left group in as well, as a section of
-        // its own ahead of the right group.
-        let groups: Vec<&[T]> = if focus {
-            vec![&self.reader_toolbar.left, &self.reader_toolbar.right]
-        } else {
-            vec![&self.reader_toolbar.right]
-        };
         let item = |action: MessageAction, msg: fn() -> AppMsg, enabled: bool| {
             action_entry(sender, action.label(), action.icon(), msg, enabled)
                 .keys(action.keys())
@@ -228,7 +239,7 @@ impl AppModel {
         let mut sections = Vec::new();
         for group in groups {
             let mut section = Vec::new();
-            for item_kind in group {
+            for item_kind in *group {
                 if !self.reader_shown() && reader_only(*item_kind) {
                     continue;
                 }

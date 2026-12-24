@@ -7,6 +7,7 @@ use crate::config;
 use crate::models::Message;
 use crate::ui::compose::{Compose, ComposeInput, ComposePrefill};
 use crate::ui::cover_slot;
+use crate::ui::magic::DeskEnd;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 
@@ -132,6 +133,7 @@ impl AppModel {
             r.set_can_target(false);
             cover_slot::set_child(r, None);
         }
+        self.clear_desk(DeskEnd::Dropped);
         // In-flow (not overlay) slot: no click-swallowing to disarm. Settle
         // any running slide, then remember the height the user dragged the
         // panel to before it goes.
@@ -268,7 +270,8 @@ impl AppModel {
             None => {
                 // Either kind of inline composer slides out the way it
                 // slid in.
-                if self.live_split().is_some() {
+                if self.clear_desk(DeskEnd::Dropped) {
+                } else if self.live_split().is_some() {
                     self.animate_split_close();
                 } else {
                     self.animate_cover_close();
@@ -325,23 +328,34 @@ impl AppModel {
                 // window → inline: unparent from the window, drop it back in place.
                 window.set_content(None::<&gtk::Widget>);
                 window.destroy();
-                widget.set_vexpand(true);
-                widget.set_hexpand(true);
-                widget.add_css_class("inline-compose-surface");
-                self.reader_overflow_btn.set_visible(false);
-                let slot = self.compose_slot();
-                cover_slot::set_child(slot, Some(widget.upcast_ref()));
-                slot.set_can_target(true);
-                let s = slot.clone();
-                gtk::glib::idle_add_local_once(move || s.set_reveal_child(true));
+                let desk = self.magic_desk();
+                if desk {
+                    widget.add_css_class("inline-compose-surface");
+                    self.put_on_desk(&widget, self.active_account());
+                } else {
+                    self.cover_with_composer(&widget);
+                }
                 // Back inline it covers the reader, header and all, so it
                 // carries the decorations whatever slot it left from.
-                r.controller.emit(ComposeInput::SetDecorations(true));
+                r.controller.emit(ComposeInput::SetDecorations(!desk));
                 r.controller.emit(ComposeInput::SetWindowed(false));
             }
         }
         r.controller.emit(ComposeInput::FocusInitial);
         self.reader_compose = Some(r);
+    }
+
+    /// Slide `composer` down over the whole reading pane.
+    pub(super) fn cover_with_composer(&self, composer: &impl IsA<gtk::Widget>) {
+        composer.set_vexpand(true);
+        composer.set_hexpand(true);
+        composer.add_css_class("inline-compose-surface");
+        self.reader_overflow_btn.set_visible(false);
+        let slot = self.compose_slot();
+        cover_slot::set_child(slot, Some(composer.upcast_ref()));
+        slot.set_can_target(true);
+        let s = slot.clone();
+        gtk::glib::idle_add_local_once(move || s.set_reveal_child(true));
     }
 
     /// Tear down a composer by id (from a Close output or a window's close-request).
@@ -370,7 +384,17 @@ impl AppModel {
                     }
                     // A sent split reply turns into its card; cancel, and
                     // a send that cannot, slide it out rather than blink it.
+                    let sent = self.magic.sent.take() == Some(id);
+                    let on_desk = self.clear_desk(if sent { DeskEnd::Sent } else { DeskEnd::Dropped });
                     match self.arriving.take().filter(|(cid, _, _)| *cid == id) {
+                        // Its sheet flies off, and the card is there already.
+                        Some((_, m, _)) if on_desk => {
+                            let conversation = self.current.as_ref().map(|c| (c.account_id, c.id));
+                            if let Some(conversation) = conversation {
+                                self.join_conversation(m, conversation, true);
+                            }
+                        }
+                        None if on_desk => {}
                         Some((_, m, animated)) => {
                             if !animated {
                                 tracing::info!(target: "hylki::morph", "no send morph: animations are off");

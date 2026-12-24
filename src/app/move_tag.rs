@@ -98,11 +98,7 @@ impl AppModel {
                     .then_some(self.current_thread.len());
                 // Anchored to the toolbar button, or to the overflow button
                 // when the toolbar has folded into it.
-                let btn = if self.reader_move_btn.is_mapped() {
-                    self.reader_move_btn.clone()
-                } else {
-                    self.reader_overflow_btn.clone()
-                };
+                let btn = self.action_anchor(&self.reader_move_btn);
                 let s = sender.input_sender().clone();
                 crate::ui::folder_picker::show_folder_picker(
                     &btn,

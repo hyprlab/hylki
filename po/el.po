@@ -1311,6 +1311,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Δεν υπάρχουν μηνύματα"
 
+msgid "Edit"
+msgstr "Επεξεργασία"
+
 msgid "(no subject)"
 msgstr "(χωρίς θέμα)"
 
@@ -4897,9 +4900,6 @@ msgstr "Προστέθηκε ετικέτα σε {n} μήνυμα"
 msgid "Join Meeting"
 msgstr "Συνάντηση"
 
-msgid "Edit"
-msgstr "Επεξεργασία"
-
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
@@ -7449,6 +7449,10 @@ msgid "Show sidebar"
 msgstr "Πλευρική στήλη"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Έναρξη σε Λειτουργία συγκέντρωσης"
 
@@ -9323,6 +9327,12 @@ msgstr "Κάθε κουμπί μεταφέρεται στο μενού ⋯ το�
 
 msgid "Open messages in Reader View."
 msgstr "Άνοιγμα μηνυμάτων στην Προβολή ανάγνωσης."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Άμεσα νέα μηνύματα (push)"

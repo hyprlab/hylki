@@ -1363,6 +1363,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Brak wiadomości"
 
+msgid "Edit"
+msgstr "Modyfikuj"
+
 msgid "(no subject)"
 msgstr "(bez tematu)"
 
@@ -5098,9 +5101,6 @@ msgstr "Oznaczono etykietą {n} wiadomość"
 msgid "Join Meeting"
 msgstr "Spotkanie"
 
-msgid "Edit"
-msgstr "Modyfikuj"
-
 msgid "Details"
 msgstr ""
 
@@ -7688,6 +7688,10 @@ msgid "Show sidebar"
 msgstr "Panel boczny"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Uruchamianie w trybie skupienia"
 
@@ -9642,6 +9646,12 @@ msgstr "Wszystkie przyciski trafiają do menu ⋯."
 #, fuzzy
 msgid "Open messages in Reader View."
 msgstr "Ta wiadomość nie została sprawdzona."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 #, fuzzy
 msgid "Instant new mail (push)"

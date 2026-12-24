@@ -1164,6 +1164,9 @@ msgstr ""
 msgid "No messages"
 msgstr ""
 
+msgid "Edit"
+msgstr ""
+
 msgid "(no subject)"
 msgstr ""
 
@@ -4339,9 +4342,6 @@ msgstr ""
 msgid "Join Meeting"
 msgstr ""
 
-msgid "Edit"
-msgstr ""
-
 msgid "Details"
 msgstr ""
 
@@ -6505,6 +6505,9 @@ msgstr ""
 msgid "Show sidebar"
 msgstr ""
 
+msgid "Show message actions"
+msgstr ""
+
 msgid "Leave Magic Focus Mode"
 msgstr ""
 
@@ -8210,6 +8213,12 @@ msgid "Every button goes into its ⋯ menu."
 msgstr ""
 
 msgid "Open messages in Reader View."
+msgstr ""
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
 msgstr ""
 
 msgid "Instant new mail (push)"

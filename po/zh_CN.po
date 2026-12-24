@@ -1182,6 +1182,9 @@ msgstr ""
 msgid "No messages"
 msgstr "没有邮件"
 
+msgid "Edit"
+msgstr "编辑"
+
 msgid "(no subject)"
 msgstr "（无主题）"
 
@@ -4374,9 +4377,6 @@ msgstr "另有 {n} 个"
 msgid "Join Meeting"
 msgstr "加入会议"
 
-msgid "Edit"
-msgstr "编辑"
-
 msgid "Details"
 msgstr "详情"
 
@@ -6570,6 +6570,10 @@ msgid "Show sidebar"
 msgstr "侧边栏"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "显示邮件总数"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "启动时进入专注模式"
 
@@ -8286,6 +8290,12 @@ msgstr "所有按钮都会收进 ⋯ 菜单。"
 
 msgid "Open messages in Reader View."
 msgstr "在阅读器视图中打开邮件。"
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "即时收取新邮件（推送）"

@@ -1243,6 +1243,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Ingen meddelelser"
 
+msgid "Edit"
+msgstr "Rediger"
+
 msgid "(no subject)"
 msgstr "(intet emne)"
 
@@ -4709,9 +4712,6 @@ msgstr "og {n} flere"
 msgid "Join Meeting"
 msgstr "Deltag i møde"
 
-msgid "Edit"
-msgstr "Rediger"
-
 msgid "Details"
 msgstr "Detaljer"
 
@@ -7090,6 +7090,10 @@ msgid "Show sidebar"
 msgstr "Sidepanel"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Vis samlet antal meddelelser"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Start i fokustilstand"
 
@@ -8909,6 +8913,12 @@ msgstr "Alle knapper flyttes til menuen ⋯."
 
 msgid "Open messages in Reader View."
 msgstr "Åbn meddelelser i læsevisning."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Modtag ny mail straks (push)"

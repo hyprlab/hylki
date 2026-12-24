@@ -1222,6 +1222,9 @@ msgstr ""
 msgid "No messages"
 msgstr "メッセージがありません"
 
+msgid "Edit"
+msgstr "編集"
+
 msgid "(no subject)"
 msgstr "（件名なし）"
 
@@ -4632,9 +4635,6 @@ msgstr "ほか{n}人"
 msgid "Join Meeting"
 msgstr "会議に参加"
 
-msgid "Edit"
-msgstr "編集"
-
 msgid "Details"
 msgstr "詳細"
 
@@ -6938,6 +6938,10 @@ msgid "Show sidebar"
 msgstr "サイドバー"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "メッセージの総数を表示する"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "集中モードで起動する"
 
@@ -8739,6 +8743,12 @@ msgstr "すべてのボタンが「⋯」メニューに移動します。"
 
 msgid "Open messages in Reader View."
 msgstr "メッセージをリーダービューで開きます。"
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "新着メールを即時受信する（プッシュ）"

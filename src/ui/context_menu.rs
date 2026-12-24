@@ -82,6 +82,16 @@ pub(crate) struct MenuEntry {
     submenu: Option<Vec<Vec<MenuEntry>>>,
 }
 
+/// The words and looks of a [`MenuEntry`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Shown {
+    pub(crate) label: String,
+    pub(crate) icon: Option<String>,
+    pub(crate) keys: Option<String>,
+    pub(crate) enabled: bool,
+    pub(crate) more: bool,
+}
+
 impl MenuEntry {
     pub(crate) fn new(label: impl Into<String>, activate: impl Fn() + 'static) -> Self {
         Self {
@@ -169,6 +179,26 @@ impl MenuEntry {
     pub(crate) fn subtitle_markup(mut self, markup: impl Into<String>) -> Self {
         self.subtitle = Some(markup.into());
         self
+    }
+
+    /// What this entry says, for a list that shows entries in another way.
+    pub(crate) fn shown(&self) -> Shown {
+        Shown {
+            label: self.label.clone(),
+            icon: self.icon.clone(),
+            keys: self.accel.clone(),
+            enabled: self.enabled,
+            more: self.submenu.is_some(),
+        }
+    }
+
+    pub(crate) fn run(&self) {
+        (self.activate)();
+    }
+
+    /// The menu behind this entry, if it is one: it can be shown once.
+    pub(crate) fn take_submenu(&mut self) -> Option<Vec<Vec<MenuEntry>>> {
+        self.submenu.take()
     }
 
     /// Mark this entry as the one the menu is set to.

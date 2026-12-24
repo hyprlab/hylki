@@ -1282,6 +1282,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Нет сообщений"
 
+msgid "Edit"
+msgstr "Редактировать"
+
 msgid "(no subject)"
 msgstr "(без темы)"
 
@@ -4911,9 +4914,6 @@ msgstr "Метка добавлена к {n} письму"
 msgid "Join Meeting"
 msgstr "Встреча"
 
-msgid "Edit"
-msgstr "Редактировать"
-
 msgid "Details"
 msgstr "Подробности"
 
@@ -7456,6 +7456,10 @@ msgid "Show sidebar"
 msgstr "Боковая панель"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Показать сообщение"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Запускать в режиме концентрации"
 
@@ -9328,6 +9332,12 @@ msgstr "Все кнопки убираются в меню «⋯»."
 
 msgid "Open messages in Reader View."
 msgstr "Откройте сообщения в режиме чтения."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Мгновенное получение почты (push)"

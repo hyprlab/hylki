@@ -1270,6 +1270,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Žádné zprávy"
 
+msgid "Edit"
+msgstr "Upravit"
+
 msgid "(no subject)"
 msgstr "(bez předmětu)"
 
@@ -4764,9 +4767,6 @@ msgstr "a ještě {n}"
 msgid "Join Meeting"
 msgstr "Připojit se ke schůzce"
 
-msgid "Edit"
-msgstr "Upravit"
-
 msgid "Details"
 msgstr "Podrobnosti"
 
@@ -7156,6 +7156,10 @@ msgid "Show sidebar"
 msgstr "Postranní panel"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Zobrazit celkové počty zpráv"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Spouštět v režimu soustředění"
 
@@ -8984,6 +8988,12 @@ msgstr "Všechna tlačítka se přesunou do nabídky ⋯."
 
 msgid "Open messages in Reader View."
 msgstr "Otevírat zprávy v režimu čtení."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 msgid "Instant new mail (push)"
 msgstr "Okamžité doručování pošty (push)"

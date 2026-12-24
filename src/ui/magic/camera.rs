@@ -40,12 +40,25 @@ impl Rect {
 }
 
 /// The blank strip along the top of the paper, over the live message.
-pub(super) const PAPER_EDGE: f32 = 14.0;
+pub(super) const PAPER_EDGE: f32 = 18.0;
+/// The line in the account's color round a sheet, and how round its corners
+/// are. The strip is tall enough to clear them.
+pub(super) const BORDER: f32 = 3.0;
+pub(super) const RADIUS: f32 = 24.0;
 
-/// A sheet without its strip.
+/// A sheet without its strip and its line.
 pub(super) fn under_edge(paper: &Rect) -> Rect {
-    Rect::new(paper.x, paper.y + PAPER_EDGE, paper.w, paper.h - PAPER_EDGE)
+    Rect::new(paper.x + BORDER, paper.y + PAPER_EDGE, paper.w - 2.0 * BORDER, paper.h - PAPER_EDGE - BORDER)
 }
+
+/// A sheet without its line, for one that has no strip.
+pub(super) fn within_line(paper: &Rect) -> Rect {
+    Rect::new(paper.x + BORDER, paper.y + BORDER, paper.w - 2.0 * BORDER, paper.h - 2.0 * BORDER)
+}
+
+/// From this width on, what is being written lies beside the message it
+/// answers; in a narrower window it lies in front of it.
+const SIDE_BY_SIDE: f32 = 1120.0;
 
 /// The window laid out for the mode.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -56,6 +69,10 @@ pub(super) struct Layout {
     pub(super) vanish: (f32, f32),
     /// The front sheet.
     pub(super) paper: Rect,
+    /// The sheet being written on, when there is one.
+    pub(super) desk: Rect,
+    /// How far the whole stack stands back for that sheet, in sheets.
+    pub(super) back: f32,
     /// The two arrows: deeper into the stack, and back out of it.
     pub(super) deeper: Rect,
     pub(super) nearer: Rect,
@@ -92,9 +109,42 @@ impl Layout {
             height,
             vanish: (width / 2.0, (top * 0.12).round()),
             paper,
+            desk: Rect::new(paper.x, paper.y, paper.w, (height - paper.y - 24.0).max(1.0)),
+            back: 0.0,
             deeper,
             nearer,
         }
+    }
+
+    /// The window with a message being written in it.
+    pub(super) fn writing(width: f32, height: f32) -> Self {
+        let mut layout = Self::new(width, height);
+        if width < SIDE_BY_SIDE {
+            layout.back = 1.0;
+            return layout;
+        }
+        let gap = 30.0;
+        let wide = ((width - 2.0 * 46.0 - gap) / 2.0).min(820.0).floor();
+        let left = ((width - 2.0 * wide - gap) / 2.0).round();
+        layout.paper = Rect::new(left, layout.paper.y, wide, layout.paper.h);
+        // The stack stays behind its front sheet rather than leaning over
+        // to the middle of the window.
+        layout.vanish.0 = left + wide / 2.0;
+        layout.desk = Rect::new(left + wide + gap, layout.paper.y, wide, layout.paper.h);
+        layout
+    }
+
+    /// On the way from the one to the other, `t` from 0 to 1.
+    pub(super) fn between(width: f32, height: f32, t: f32) -> Self {
+        let mut layout = Self::new(width, height);
+        if t > 0.0 {
+            let to = Self::writing(width, height);
+            layout.paper = layout.paper.lerp(&to.paper, t);
+            layout.back = to.back * t;
+            layout.vanish.0 += (to.vanish.0 - layout.vanish.0) * t;
+            layout.desk = to.desk;
+        }
+        layout
     }
 
     /// The part of the front sheet the live message lies on.
@@ -206,6 +256,26 @@ mod tests {
                 assert!(l.paper.clip(&l.deeper).is_none(), "{w}x{h}");
             }
         }
+    }
+
+    #[test]
+    fn a_message_being_written_has_room_beside_the_other_or_in_front() {
+        for w in [420.0, 900.0, 1119.0, 1120.0, 1400.0, 3000.0] {
+            let l = Layout::writing(w, 900.0);
+            assert!(l.desk.x >= 0.0 && l.desk.x + l.desk.w <= w, "{w}");
+            assert_eq!(l.paper.clip(&l.desk).is_none(), l.back == 0.0, "{w}");
+            assert_eq!(l.paper.x.fract() + l.paper.w.fract() + l.desk.x.fract(), 0.0);
+        }
+        assert_eq!(Layout::between(1400.0, 900.0, 0.0), Layout::new(1400.0, 900.0));
+        assert_eq!(Layout::between(1400.0, 900.0, 1.0).paper, Layout::writing(1400.0, 900.0).paper);
+    }
+
+    /// Or the square corners of the live message would stand out.
+    #[test]
+    fn the_strip_clears_the_round_corners() {
+        let down = RADIUS - PAPER_EDGE;
+        let inset = RADIUS - (RADIUS * RADIUS - down * down).sqrt();
+        assert!(inset < BORDER);
     }
 
     #[test]

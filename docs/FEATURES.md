@@ -218,7 +218,8 @@ The full list. The [README](../README.md) carries a shorter one.
   own page in Settings.
 - **Magic Focus Mode:** Ctrl+Shift+M turns the open message into a sheet of
   paper in a 3D room, with the rest of the list stacked behind it to walk
-  through with the arrow keys. See
+  through with the arrow keys or the mouse wheel. Reply, archive and the rest
+  slide out from the right. See
   [Magic Focus Mode](DOCUMENTATION.md#magic-focus-mode).
 - **A customizable reader toolbar:** reorder its buttons, or drag them in and
   out, in Settings → Appearance.

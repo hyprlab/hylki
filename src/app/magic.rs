@@ -5,10 +5,12 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
-use crate::config;
+use crate::config::{self, ToolbarItem};
 use crate::i18n::i18n;
 use crate::mail::verification_code::html_to_text;
-use crate::ui::magic::{Accounts, Key, MagicEvent, MagicStage, Measured, Page};
+use crate::ui::compose::ComposeInput;
+use crate::ui::context_menu::MenuEntry;
+use crate::ui::magic::{Accounts, ActionGroup, DeskEnd, Key, MagicEvent, MagicStage, Measured, Page};
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::MessageViewInput;
 
@@ -16,11 +18,14 @@ use super::conversation::body_key;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::AppModelWidgets;
+use crate::models::FolderKind;
 
 #[derive(Debug)]
 pub(crate) enum MagicMsg {
     Toggle,
     Stage(MagicEvent),
+    /// Write on in the draft or template in front.
+    EditDraft,
 }
 
 /// How much of a body is looked through for the page's first lines.
@@ -40,6 +45,8 @@ pub(crate) struct Magic {
     told: (Vec<(Key, i32)>, Accounts),
     /// The list was asked to open its first message, since none was.
     stepped: bool,
+    /// The composer that just sent its message, for the way its sheet goes.
+    pub(super) sent: Option<u32>,
 }
 
 impl AppModel {
@@ -88,6 +95,7 @@ impl AppModel {
         );
         widgets.peek_split.set_content(Some(stage.root()));
         root.add_controller(stage.key_controller());
+        stage.set_backdrop(self.focus.magic_backdrop);
         let action = gtk::gio::SimpleAction::new_stateful("magic-focus", None, &false.to_variant());
         let s = sender.clone();
         // The state follows the mode, which may not be able to start.
@@ -97,15 +105,20 @@ impl AppModel {
         self.magic.stage = Some(stage);
     }
 
-    pub(super) fn on_magic(&mut self, msg: MagicMsg) {
+    pub(super) fn on_magic(&mut self, msg: MagicMsg, sender: &ComponentSender<Self>) {
         match msg {
             MagicMsg::Toggle if self.magic.on => self.leave_magic(),
-            MagicMsg::Toggle => self.enter_magic(),
-            MagicMsg::Stage(event) => self.on_magic_stage(event),
+            MagicMsg::Toggle => self.enter_magic(sender),
+            MagicMsg::Stage(event) => self.on_magic_stage(event, sender),
+            MagicMsg::EditDraft => {
+                if let Some(m) = self.reply_target_owned() {
+                    self.open_draft(m, true, Default::default(), sender);
+                }
+            }
         }
     }
 
-    fn on_magic_stage(&mut self, event: MagicEvent) {
+    fn on_magic_stage(&mut self, event: MagicEvent, sender: &ComponentSender<Self>) {
         match event {
             MagicEvent::Failed(why) => {
                 self.magic_is(false);
@@ -121,6 +134,7 @@ impl AppModel {
                 if self.pane() == config::ReadingPane::Off {
                     self.open_selected();
                 }
+                self.compose_onto_desk();
             }
             MagicEvent::Gone => {
                 // Asked for again while it was on its way out.
@@ -131,6 +145,12 @@ impl AppModel {
                         self.message_list.emit(MessageListInput::FocusList);
                     } else {
                         self.message_view.emit(MessageViewInput::FocusBody);
+                        // A draft was read as a message. In the window it
+                        // is open for writing.
+                        let draft = self.current.as_ref().filter(|m| self.is_drafts_folder(m.account_id, m.folder_id));
+                        if let Some(key) = draft.map(|m| (m.account_id, m.id)) {
+                            self.message_list.emit(MessageListInput::SelectAndLoad(key));
+                        }
                     }
                 }
             }
@@ -141,13 +161,17 @@ impl AppModel {
             MagicEvent::Open(key) => {
                 self.message_list.emit(MessageListInput::SelectAndLoad(key));
             }
-            // An open sidebar goes first.
-            MagicEvent::Leave if self.sidebar_peek => self.close_sidebar_peek(),
-            MagicEvent::Leave => self.leave_magic(),
+            // An open sidebar goes first, then what is being written, which
+            // asks whether to keep it.
+            MagicEvent::Back if self.sidebar_peek => self.close_sidebar_peek(),
+            MagicEvent::Back if self.magic_writes() => self.to_desk_composer(ComposeInput::Cancel),
+            MagicEvent::Back | MagicEvent::Leave => self.leave_magic(),
             MagicEvent::Sidebar => self.show_magic_sidebar(),
+            MagicEvent::Actions => self.sync_magic_actions(sender),
+            MagicEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
             MagicEvent::Settled => {
                 // So that Space and Page Down scroll it.
-                if !self.sidebar_peek && !crate::ui::keymap::focus_is_text(&self.window) {
+                if !self.sidebar_peek && !self.magic_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
                     self.message_view.emit(MessageViewInput::FocusBody);
                 }
             }
@@ -185,14 +209,29 @@ impl AppModel {
         }
     }
 
-    fn enter_magic(&mut self) {
+    fn enter_magic(&mut self, sender: &ComponentSender<Self>) {
         // Told again, or the menu's check mark would stay on.
-        if self.magic.stage.as_ref().is_none_or(|s| s.up()) || !self.mail_on_screen() {
+        if self.magic.stage.as_ref().is_none_or(|s| s.up()) {
             self.magic_is(false);
             return;
         }
-        // A reply begun in the reader goes on in its own window.
-        self.release_reader_compose();
+        if !self.mail_on_screen() {
+            self.return_to_mail(sender);
+        }
+        // A sent reply still on its way into the conversation lands at once.
+        self.send_morph.finish();
+        // What is being written in the reader goes along, onto a sheet of its
+        // own. With no message open there would be none to come out of, and a
+        // draft is read as a message first.
+        if let Some(r) = self.reader_compose.as_ref().filter(|r| r.window.is_none()) {
+            let (id, draft) = (r.id, r.list_draft);
+            if let Some(key) = draft {
+                self.release_reader_compose();
+                self.message_list.emit(MessageListInput::SelectAndLoad(key));
+            } else if self.current.is_none() {
+                self.self_sender.emit(AppMsg::ComposeToggleWindow(id));
+            }
+        }
         if self.sidebar_peek {
             self.close_sidebar_peek();
         }
@@ -207,6 +246,7 @@ impl AppModel {
         if self.sidebar_peek {
             self.close_sidebar_peek();
         }
+        self.compose_off_desk();
         // It takes its picture of the message before that is cleared.
         if let Some(stage) = &self.magic.stage {
             stage.leave();
@@ -227,7 +267,7 @@ impl AppModel {
             return;
         }
         let Some(stage) = self.magic.stage.clone() else { return };
-        if self.reader_compose.is_some() || !self.mail_on_screen() {
+        if !self.mail_on_screen() {
             self.leave_magic();
             return;
         }
@@ -287,6 +327,131 @@ impl AppModel {
             stage.enter(told.0.clone(), told.1.clone());
         }
         self.magic.told = told;
+    }
+
+    /// What the panel at the right offers for the message in front, while it
+    /// is out: every action of the toolbar, whichever of them the toolbar
+    /// itself shows.
+    pub(super) fn sync_magic_actions(&self, sender: &ComponentSender<Self>) {
+        use ToolbarItem as T;
+        let Some(stage) = &self.magic.stage else { return };
+        let has_current = self.current.is_some();
+        let group = |closes: bool, entries: Vec<MenuEntry>| ActionGroup { closes, entries };
+        if self.showing_outbox {
+            let sections = self.outbox_overflow_sections(has_current, true, sender);
+            stage.set_actions(sections.into_iter().map(|s| group(false, s)).collect());
+            return;
+        }
+        let of = |items: &[T]| {
+            self.toolbar_sections(&[items], has_current, sender).into_iter().flatten().collect::<Vec<_>>()
+        };
+        let editable = self.reply_target().is_some_and(|m| {
+            matches!(
+                self.folder_kind(m.account_id, m.folder_id),
+                Some(FolderKind::Drafts | FolderKind::Templates)
+            )
+        });
+        let write = if editable {
+            let s = sender.input_sender().clone();
+            vec![MenuEntry::new(i18n("Edit"), move || {
+                let _ = s.send(AppMsg::Magic(MagicMsg::EditDraft));
+            })
+            .icon("document-edit-symbolic")]
+        } else {
+            of(&[T::Reply, T::ReplyAll, T::Forward])
+        };
+        stage.set_actions(vec![
+            group(true, write),
+            group(false, of(&[T::Star, T::ReadUnread, T::Tags])),
+            group(false, of(&[T::Archive, T::Snooze, T::MoveTo, T::Spam, T::Delete])),
+            group(true, of(&[T::Find, T::Print])),
+        ]);
+    }
+
+    pub(super) fn magic_actions_shown(&self) -> bool {
+        self.magic.stage.as_ref().is_some_and(MagicStage::actions_shown)
+    }
+
+    /// The widget a menu of the toolbar's opens at: its button, or the ⋯ the
+    /// button has folded into, or in Magic Focus Mode the panel's entry.
+    pub(super) fn action_anchor(&self, button: &gtk::Button) -> gtk::Button {
+        match &self.magic.stage {
+            Some(stage) if self.magic.on && stage.up() => stage.anchor(),
+            _ if button.is_mapped() => button.clone(),
+            _ => self.reader_overflow_btn.clone(),
+        }
+    }
+
+    pub(super) fn set_magic_backdrop(&self, on: bool) {
+        if let Some(stage) = &self.magic.stage {
+            stage.set_backdrop(on);
+        }
+    }
+
+    // ---- Writing ----
+
+    /// Whether a composer opened now goes on a sheet of its own.
+    pub(super) fn magic_desk(&self) -> bool {
+        self.magic.on && self.magic.stage.as_ref().is_some_and(MagicStage::up) && self.mail_on_screen()
+    }
+
+    /// Whether there is a composer on such a sheet.
+    pub(super) fn magic_writes(&self) -> bool {
+        self.magic.stage.as_ref().is_some_and(MagicStage::writing)
+    }
+
+    pub(super) fn put_on_desk(&self, composer: &impl IsA<gtk::Widget>, account_id: u32) {
+        if let Some(stage) = &self.magic.stage {
+            stage.open_desk(composer.upcast_ref(), account_id);
+        }
+    }
+
+    /// Take the composer off its sheet, if it is on one.
+    pub(super) fn clear_desk(&self, end: DeskEnd) -> bool {
+        self.magic.stage.as_ref().is_some_and(|s| s.end_desk(end).is_some())
+    }
+
+    fn to_desk_composer(&self, input: ComposeInput) {
+        if let Some(r) = self.reader_compose.as_ref().filter(|r| r.window.is_none()) {
+            r.controller.emit(input);
+        }
+    }
+
+    /// What was being written in the reader when the mode came on.
+    fn compose_onto_desk(&mut self) {
+        let Some(r) = self.reader_compose.take_if(|r| r.window.is_none()) else {
+            return;
+        };
+        self.clear_compose_slots();
+        r.controller.emit(ComposeInput::SetDecorations(false));
+        let account_id = r.answering.map_or_else(|| self.active_account(), |(account, _)| account);
+        self.put_on_desk(r.controller.widget(), account_id);
+        self.reader_compose = Some(r);
+    }
+
+    /// What is being written stays open when the mode ends: over the reader,
+    /// or with no reader beside the list, in a window of its own.
+    fn compose_off_desk(&mut self) {
+        if !self.magic_writes() {
+            return;
+        }
+        self.clear_desk(DeskEnd::Dropped);
+        let Some(r) = self.reader_compose.take_if(|r| r.window.is_none()) else {
+            return;
+        };
+        r.controller.emit(ComposeInput::SetDecorations(true));
+        // At once: the window is photographed next.
+        let slot = self.compose_slot().clone();
+        let slow = slot.transition_duration();
+        slot.set_transition_duration(0);
+        self.cover_with_composer(r.controller.widget());
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(100), move || {
+            slot.set_transition_duration(slow);
+        });
+        if self.pane() != config::ReadingPane::Right {
+            self.self_sender.emit(AppMsg::ComposeToggleWindow(r.id));
+        }
+        self.reader_compose = Some(r);
     }
 
     fn magic_page(&self, s: &Stacked) -> Page {

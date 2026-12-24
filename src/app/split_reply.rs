@@ -211,9 +211,11 @@ impl AppModel {
         take_keys: bool,
         sender: &ComponentSender<Self>,
     ) {
+        // In Magic Focus Mode it gets a sheet of paper.
+        let desk = self.magic_desk();
         // No reading pane to open in, or one too short below the list to
         // write in (#475): a window of its own.
-        if self.pane() != config::ReadingPane::Right {
+        if !desk && self.pane() != config::ReadingPane::Right {
             self.open_compose(account_id, prefill, sender);
             return;
         }
@@ -225,16 +227,18 @@ impl AppModel {
         self.release_reader_compose();
         let (id, mut init) = self.build_compose_init(account_id, prefill, false, true);
         // The split reply is compact: just the editor, fields behind pop-out.
-        init.compact = contextual;
+        init.compact = contextual && !desk;
         // Beneath the reader (#212) the reader's header stays, so the
         // composer's must not carry a second set of window controls.
-        let bottom = contextual && !self.showing_contacts && self.split_reply_at_bottom();
-        init.decorations = !bottom;
+        let bottom = contextual && !desk && !self.showing_contacts && self.split_reply_at_bottom();
+        init.decorations = !bottom && !desk;
         let controller = self.spawn_compose(init, sender);
         let widget = controller.widget();
         widget.set_hexpand(true);
         widget.add_css_class("inline-compose-surface");
-        if contextual && !self.showing_contacts {
+        if desk {
+            self.put_on_desk(widget, account_id);
+        } else if contextual && !self.showing_contacts {
             self.open_split_panel(&controller, bottom, focus);
         } else {
             self.open_covering_composer(&controller, take_keys);

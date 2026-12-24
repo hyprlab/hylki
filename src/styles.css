@@ -345,6 +345,32 @@ headerbar.account-rail-header .account-rail-head {
   margin-top: 0;
   margin-bottom: 3px;
 }
+/* Magic Focus Mode's rainbow icon. The pointer lights the blurred copy
+   under it, whose colors then drift. */
+.rail-magic-icon {
+  transition: transform 260ms ease-out, filter 260ms ease-out;
+}
+.rail-magic-glow {
+  opacity: 0;
+  filter: blur(4px) saturate(1.8);
+  transform: scale(1.1);
+  transition: opacity 320ms ease-out, transform 320ms ease-out;
+}
+.rail-magic:hover .rail-magic-icon,
+.rail-magic:focus-visible .rail-magic-icon {
+  filter: brightness(1.12);
+  transform: scale(1.08);
+}
+.rail-magic:hover .rail-magic-glow,
+.rail-magic:focus-visible .rail-magic-glow {
+  opacity: 1;
+  transform: scale(1.8);
+  animation: rail-magic-drift 6s linear infinite;
+}
+@keyframes rail-magic-drift {
+  from { filter: blur(4px) saturate(1.8) hue-rotate(0deg); }
+  to { filter: blur(4px) saturate(1.8) hue-rotate(360deg); }
+}
 /* The unified views' button: a disc the accounts' size in the desktop's
    accent color, ringed in its accounts' colors (drawn, see `ringed`); the
    ring's room is given back so it sits where the accounts' circles do. */
@@ -3345,7 +3371,11 @@ window.code-toast-window {
    is dark whatever the theme. */
 .magic-face {
   background-color: @window_bg_color;
-  border-radius: 0 0 10px 10px;
+  border-radius: 6px 6px 21px 21px;
+}
+.magic-desk {
+  background-color: @window_bg_color;
+  border-radius: 21px;
 }
 .magic-arrow,
 .magic-arrow:hover,
@@ -3369,8 +3399,33 @@ window.code-toast-window {
   padding: 0;
   transition: background-color 180ms ease;
 }
-.magic-handle:hover {
+.magic-handle.end,
+.magic-handle.end:hover,
+.magic-handle.end:active {
+  background-position: 17px center;
+  border-radius: 15px 0 0 15px;
+}
+.magic-handle:hover,
+.magic-handle.end:hover {
   background-color: rgba(255, 255, 255, 0.20);
+}
+/* The actions at the right edge, in the look of the sidebar at the left. */
+.magic-panel {
+  background-color: @sidebar_bg_color;
+  color: @sidebar_fg_color;
+  min-width: 268px;
+  border-left: 1px solid alpha(@borders, 0.6);
+}
+.magic-panel > viewport > box {
+  padding: 12px 10px;
+}
+.magic-panel button {
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-weight: normal;
+}
+.magic-panel separator {
+  margin: 7px 10px;
 }
 .magic-close {
   background-color: rgba(255, 255, 255, 0.12);

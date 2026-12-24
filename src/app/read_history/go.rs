@@ -4,7 +4,7 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
-use crate::models::Message;
+use crate::models::{FolderKind, Message};
 use crate::ui::keymap::{focus_in_compose, focus_is_text, held_shortcut, Command, Shortcut};
 use crate::ui::message_list::MessageListInput;
 
@@ -24,6 +24,12 @@ impl AppModel {
         {
             return None;
         }
+        self.mail_place()
+    }
+
+    /// The mail list the panes hold, on screen or behind the calendar, the
+    /// contacts or the attachments.
+    fn mail_place(&self) -> Option<Place> {
         if let Some(id) = &self.smart_view {
             return Some(Place::Smart(id.clone()));
         }
@@ -128,6 +134,14 @@ impl AppModel {
         self.message_list
             .emit(MessageListInput::SelectAndLoad(target.key()));
         self.set_phone_page(true);
+    }
+
+    /// Back from the calendar, the contacts or the attachments to the list
+    /// that was there before them.
+    pub(in crate::app) fn return_to_mail(&mut self, sender: &ComponentSender<Self>) {
+        if !self.mail_place().is_some_and(|p| self.open_place(&p, sender)) {
+            self.open_unified(super::super::types::UnifiedView::Kind(FolderKind::Inbox), sender);
+        }
     }
 
     /// Put `place`'s list on screen, the way the sidebar opens it, unless

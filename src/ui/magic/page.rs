@@ -5,7 +5,7 @@
 use gtk::prelude::*;
 use gtk::{gdk, graphene, gsk, pango};
 
-use super::camera::{under_edge, Rect, PAPER_EDGE};
+use super::camera::{Rect, PAPER_EDGE};
 use crate::ui::initials::InitialsPaintable;
 
 /// What a page says.
@@ -99,12 +99,12 @@ pub(super) fn draw(
     // it is.
     let when = set(&page.date, 0.72, pango::Weight::Normal, 1, wide * 0.35);
     let taken = when.pixel_size().0 as f32;
-    put(&when, left + wide - taken, 3.0, &faint(0.62));
+    put(&when, left + wide - taken, 5.0, &faint(0.62));
     let who = set(&page.sender, 0.78, pango::Weight::Bold, 1, wide * 0.32);
-    put(&who, left, 2.0, &inks.ink);
+    put(&who, left, 4.0, &inks.ink);
     let at = who.pixel_size().0 as f32 + 10.0;
     let what = set(&page.subject, 0.78, pango::Weight::Normal, 1, (wide - at - taken - 16.0).max(20.0));
-    put(&what, left + at, 2.0, &faint(0.78));
+    put(&what, left + at, 4.0, &faint(0.78));
 
     let mut y = PAPER_EDGE + 14.0;
 
@@ -162,19 +162,18 @@ pub(super) fn draw(
     render(renderer, snap, size, scale)
 }
 
-/// The live reader's still on its paper, as the window lays one over the
-/// other.
+/// A live widget's still on its paper, at `live`, as the window lays one
+/// over the other.
 pub(super) fn frame(
     renderer: &gsk::Renderer,
     still: &gdk::Texture,
+    live: &Rect,
     paper: &gdk::RGBA,
     size: (f32, f32),
     scale: f32,
 ) -> gdk::Texture {
     let snap = gtk::Snapshot::new();
     snap.scale(scale, scale);
-    let whole = Rect::new(0.0, 0.0, size.0, size.1);
-    let live = under_edge(&whole);
     snap.append_color(paper, &graphene::Rect::new(0.0, 0.0, size.0, size.1));
     snap.append_texture(still, &graphene::Rect::new(live.x, live.y, live.w, live.h));
     render(renderer, snap, size, scale)

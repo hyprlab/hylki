@@ -288,7 +288,8 @@ The sidebar's layout is a strip down its left, the account rail. At its top are 
 button, a circle in the desktop's accent color ringed in its accounts'
 colors, blending one into the next, which turns and glows in them under the
 pointer; then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
-while mail waits in it, and last, under a rule of its own, a gear that opens
+while mail waits in it, and last, under a rule of their own, a rainbow button
+that starts [Magic Focus Mode](#magic-focus-mode) and a gear that opens
 Settings. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
@@ -302,7 +303,7 @@ Inboxes. When Hylki opens a folder by itself, from a notification or **Go to
 Message**, the strip moves to that folder's account. Collapsed, the sidebar is
 the strip alone, with Refresh at its head. **Settings → Sidebar → Refresh
 button position** set to **Bottom of the sidebar** puts Refresh in the strip
-above the gear instead, folded or not, and the circles move up into its
+above these two instead, folded or not, and the circles move up into its
 place; the classic layout keeps it at the top, and the setting is greyed out there. Focus Mode keeps the strip and
 folds the sidebar down to it while it is on.
 **Settings → Sidebar → Show folders on long press in rail**, off by
@@ -3041,7 +3042,8 @@ Mode.
 
 ### Magic Focus Mode
 
-<kbd>Ctrl+Shift+M</kbd> or **Main Menu → Layout → Magic Focus Mode** takes the
+<kbd>Ctrl+Shift+M</kbd>, the rainbow button above Settings in the
+[account rail](#the-account-rail) or **Main Menu → Layout → Magic Focus Mode** takes the
 window apart and turns the open message into a sheet of paper in a dark room,
 drawn in 3D and lit in the colors of your accounts. The conversations after it
 in the list stand behind it, one behind the other. The message in front is the
@@ -3049,17 +3051,33 @@ reader itself: scroll it, click its links and use its keys as usual.
 
 - <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into the stack, which is
   one further down the list. <kbd>↓</kbd> or <kbd>←</kbd> comes back out.
-- The two arrows beside the paper do the same, and so does the mouse wheel
-  outside the paper. A click on a message further back brings it to the front.
+- The two arrows beside the paper do the same, and so does the mouse wheel. Over
+  a message longer than the paper the wheel scrolls it first, and goes on to the
+  next one from its end.
+- A click on a message further back brings it to the front.
 - The handle on the left edge slides the sidebar out when the pointer is on it.
   Another folder picked there becomes the stack.
+- The handle on the right edge slides out what can be done with the message in
+  front: reply, forward, star, tag, archive, move, delete and the rest of the
+  toolbar's actions. Their keys work too.
 - <kbd>Esc</kbd> or the button at the top right puts the window together again.
 
-The paper has the light or dark look of the theme. Replying, opening a
-draft, or going to the calendar, Contacts or Attachments ends the mode. It is never saved: Hylki
-always starts with the ordinary window. With animations turned off in the
-desktop's settings nothing flies, and each view simply takes the place of the
-one before. The mode needs OpenGL 3.2 or OpenGL ES 3.0.
+A reply, a forward or a new message is written on a sheet of its own beside the
+message, or in front of it in a narrow window. Sending it sends the sheet off
+into the distance. <kbd>Esc</kbd> closes it, after asking when something has been
+written, and leaving the mode takes it along into the window. A draft opens as a
+page to read, with **Edit** on the right.
+
+Each sheet is edged in its account's color, which glows under the pointer.
+**Settings → Focus Mode → Stars and moving lights** turns off what is behind the
+messages, for a plain dark background with nothing moving in it. The background
+also stands still with power saver on.
+
+The paper has the light or dark look of the theme. Going to the calendar,
+Contacts or Attachments ends the mode. It is never saved: Hylki always starts
+with the ordinary window. With animations turned off in the desktop's settings
+nothing flies, and each view simply takes the place of the one before. The mode
+needs OpenGL 3.2 or OpenGL ES 3.0.
 
 ### The reader's toolbar
 

@@ -156,7 +156,8 @@ impl ReaderSwap {
 /// What `pane` shows in `host` now, as a texture: drawn the way the host
 /// draws it and rendered at once, at the screen's scale. `Err` says why
 /// there is none, for the log.
-fn still_of(host: &gtk::Overlay, pane: &gtk::Widget) -> Result<gtk::gdk::Texture, String> {
+/// What `pane` shows, which fills `host`, as a picture.
+pub(crate) fn still_of(host: &impl IsA<gtk::Widget>, pane: &gtk::Widget) -> Result<gtk::gdk::Texture, String> {
     let native = host.native().ok_or("no native")?;
     let renderer = native.renderer().ok_or("no renderer")?;
     let scale = native.surface().map(|s| s.scale()).unwrap_or(1.0) as f32;

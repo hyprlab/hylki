@@ -1334,6 +1334,9 @@ msgstr ""
 msgid "No messages"
 msgstr "Nincsenek üzenetek"
 
+msgid "Edit"
+msgstr "Szerkesztés"
+
 msgid "(no subject)"
 msgstr "(nincs tárgy)"
 
@@ -4998,9 +5001,6 @@ msgstr "{n} db üzenet címkézve"
 msgid "Join Meeting"
 msgstr "Megbeszélés"
 
-msgid "Edit"
-msgstr "Szerkesztés"
-
 msgid "Details"
 msgstr ""
 
@@ -7560,6 +7560,10 @@ msgid "Show sidebar"
 msgstr "Oldalsáv"
 
 #, fuzzy
+msgid "Show message actions"
+msgstr "Megjelenítés az üzenetben"
+
+#, fuzzy
 msgid "Leave Magic Focus Mode"
 msgstr "Indítás fókusz módban"
 
@@ -9496,6 +9500,12 @@ msgstr "Minden gomb megnyitja a saját ⋯ menüjét."
 #, fuzzy
 msgid "Open messages in Reader View."
 msgstr "Ezt az üzenetet még nem ellenőrizték."
+
+msgid "Stars and moving lights"
+msgstr ""
+
+msgid "What is behind the messages. Off, it is plain and still."
+msgstr ""
 
 #, fuzzy
 msgid "Instant new mail (push)"
