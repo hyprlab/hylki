@@ -437,7 +437,7 @@ fn holo_toml() {
     assert_golden("config/testdata/holo-default.toml", &pretty(&HoloSettings::default()));
     assert_eq!(toml::from_str::<HoloSettings>("").unwrap(), HoloSettings::default());
     for theme in HoloTheme::ALL {
-        let set = HoloSettings { theme, background: false, dark: Some(theme == HoloTheme::Space) };
+        let set = HoloSettings { theme, background: false };
         assert_eq!(toml::from_str::<HoloSettings>(&pretty(&set)).unwrap(), set);
     }
 }

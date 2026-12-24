@@ -58,8 +58,6 @@ pub(crate) struct Holo {
     told: (Vec<(Key, i32)>, Accounts),
     /// The list was asked to open its first message, since none was.
     stepped: bool,
-    /// Whether the app itself is dark, whatever the mode has its sheets.
-    app_dark: bool,
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
     ahead: ahead::Ahead,
@@ -153,7 +151,6 @@ impl AppModel {
             }
             HoloEvent::TakenOver if self.holo.on => {
                 self.holo.reading = true;
-                hold_for_holo(self.holo.settings.dark, self.app_theme);
                 // With the reading pane off nothing was open, only selected.
                 if self.pane() == config::ReadingPane::Off {
                     self.open_selected();
@@ -202,10 +199,8 @@ impl AppModel {
                 self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
             }
             HoloEvent::Dark(dark) => {
-                // The same as the app again: go by that from now on.
-                let dark = Some(dark).filter(|d| *d != self.holo.app_dark);
-                self.set_holo_settings(config::HoloSettings { dark, ..self.holo.settings });
-                hold_for_holo(dark, self.app_theme);
+                // Only until the mode ends: it always comes on as the window is.
+                hold_for_holo(Some(dark), self.app_theme);
             }
             HoloEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
             HoloEvent::Settled => {
@@ -322,9 +317,8 @@ impl AppModel {
         if self.sidebar_peek {
             self.close_sidebar_peek();
         }
-        self.holo.app_dark = adw::StyleManager::default().is_dark();
         if let Some(stage) = &self.holo.stage {
-            stage.light_lamp(self.holo.settings.dark.unwrap_or(self.holo.app_dark));
+            stage.light_lamp(adw::StyleManager::default().is_dark());
         }
         self.holo_is(true);
     }

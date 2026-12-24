@@ -225,6 +225,8 @@ impl HoloStage {
             let weak = weak.clone();
             glib::idle_add_local_once(move || {
                 if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                    // The desktop can turn it as well as the switch.
+                    inner.lamp.set(adw::StyleManager::default().is_dark(), false);
                     HoloStage(inner).recolor();
                 }
             });

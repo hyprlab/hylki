@@ -191,7 +191,7 @@ impl HoloStage {
     /// colors are set again.
     fn dress(&self) {
         let inner = &self.0;
-        let inks = Inks::of(inner.panes.upcast_ref(), inner.dark.get());
+        let inks = Inks::of(inner.panes.upcast_ref());
         let mut look = Look::new(&inks.paper, &inks.paper, &inner.accounts.borrow());
         let was = inner.look.take();
         let up = inner.state.get() == State::On;

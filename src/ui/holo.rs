@@ -145,10 +145,8 @@ struct Inner {
     cubes_drawn: RefCell<cubes::Cubes>,
     wall: RefCell<wall::Wall>,
     browse: browse::Browse,
-    /// The switch between light and dark sheets, and which they are to be:
-    /// as the app is, or their own.
+    /// The switch between light and dark sheets.
     lamp: lamp::Lamp,
-    dark: Cell<Option<bool>>,
     caption: gtk::Label,
     /// What can be done with the message in front, and its handle.
     panel: Panel,
@@ -407,7 +405,6 @@ impl HoloStage {
             cubes,
             cubes_drawn: RefCell::default(),
             lamp,
-            dark: Cell::new(None),
             wall: RefCell::default(),
             browse,
             caption,

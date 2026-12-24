@@ -39,17 +39,7 @@ pub(super) struct Inks {
 
 impl Inks {
     #[allow(deprecated)] // lookup_color: named theme colors have no successor yet
-    /// The live theme's, or if the sheets are to be the other way, light or
-    /// `dark`, what libadwaita has for that: the theme only answers for the
-    /// one that is on.
-    pub(super) fn of(widget: &gtk::Widget, dark: Option<bool>) -> Self {
-        let live = adw::StyleManager::default().is_dark();
-        if let Some(dark) = dark.filter(|d| *d != live) {
-            let color = |hex: &str| gdk::RGBA::parse(hex).unwrap_or(gdk::RGBA::WHITE);
-            let [paper, ink, ground, card] =
-                if dark { ["#222226", "#ffffff", "#131315", "#1d1d20"] } else { ["#fafafb", "#323237", "#f1f1f1", "#ffffff"] };
-            return Self { paper: color(paper), ink: color(ink), ground: color(ground), card: color(card), dark };
-        }
+    pub(super) fn of(widget: &gtk::Widget) -> Self {
         let style = widget.style_context();
         let find = |name: &str, or: gdk::RGBA| style.lookup_color(name).unwrap_or(or);
         let mut paper = find("window_bg_color", gdk::RGBA::WHITE);
@@ -64,7 +54,7 @@ impl Inks {
             over(ink.blue(), paper.blue()),
             1.0,
         );
-        let dark = live;
+        let dark = adw::StyleManager::default().is_dark();
         let (card, ground, _) = theme_grounds_for(widget, dark);
         Self { paper, ink, ground: ground_rgba(&ground), card: ground_rgba(&card), dark }
     }

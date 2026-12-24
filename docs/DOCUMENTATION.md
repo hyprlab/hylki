@@ -3063,9 +3063,9 @@ keys as usual.
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on the
   cubes goes back to the message you were on.
-- The switch under the cubes makes the messages dark, or light again. It is
-  remembered for Holo Mode and leaves **Settings → Appearance** alone: the window
-  has its own look back when the mode ends. Other Hylki windows that are open
+- The switch under the cubes makes the messages dark, or light again. The
+  mode always comes on as the window is, and the switch leaves **Settings →
+  Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open
   meanwhile change along with it.
 - The handle on the left edge opens into a drawer when the pointer is on it, and
   <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
