@@ -298,43 +298,6 @@ pub(crate) fn delete_calendar(backend: Backend, cal: &CalInfo) -> Result<(), Str
     }
 }
 
-/// Add every event in an `.ics` document to `cal`: answers how many.
-/// Events already there (by UID) are replaced, so importing twice is safe.
-pub(crate) fn import(backend: Backend, cal: &CalInfo, text: &str) -> Result<usize, String> {
-    let mut changes = Vec::new();
-    let mut zones = Vec::new();
-    for node in Node::parse_all(text) {
-        let parts: Vec<Node> = if node.name == "VCALENDAR" {
-            node.children
-        } else {
-            vec![node]
-        };
-        for part in parts {
-            match part.name.as_str() {
-                // EDS keeps events and tasks apart, and refuses one in the
-                // other's list.
-                "VEVENT" if backend == Backend::Eds && cal.tasks => {}
-                "VTODO" if backend == Backend::Eds && !cal.tasks => {}
-                "VEVENT" | "VTODO" => changes.push(Change::Create(part.tidied())),
-                "VTIMEZONE" => zones.push(part),
-                _ => {}
-            }
-        }
-    }
-    if changes.is_empty() {
-        return Err(crate::i18n::i18n("The file holds no events."));
-    }
-    let count = changes
-        .iter()
-        .filter(|c| matches!(c, Change::Create(n) if n.prop("RECURRENCE-ID").is_none()))
-        .count();
-    if backend == Backend::Eds {
-        super::eds_cal::add_zones(cal, &zones);
-    }
-    apply(backend, cal, &changes)?;
-    Ok(count)
-}
-
 /// `changes` made to a calendar's loaded copy, as the store will make them.
 pub(crate) fn apply_local(book: &mut Book, changes: &[Change]) {
     for c in changes {
@@ -402,19 +365,5 @@ mod tests {
         assert!(can_delete(&cal("mine", CalKind::Local)));
         assert!(can_delete(&cal("feed", CalKind::Subscription)));
         assert!(!can_delete(&cal("work", CalKind::Remote)));
-    }
-
-    #[test]
-    fn an_import_leaves_out_what_a_server_refuses() {
-        let node = Node::parse(
-            "BEGIN:VEVENT\nUID:a@b\nSUMMARY:Termin\nRRULE:\nGEO:\nLOCATION;LANGUAGE=de: \n\
-             a stray line\nTel 069: 1234\nX-NOTE:kept\nBEGIN:VALARM\nACTION:DISPLAY\nTRIGGER:\nEND:VALARM\n\
-             BEGIN:VALARM\nACTION:DISPLAY\nTRIGGER:-PT15M\nEND:VALARM\nEND:VEVENT\n",
-        )
-        .unwrap()
-        .tidied();
-        assert_eq!(node.lines, ["UID:a@b", "SUMMARY:Termin", "X-NOTE:kept"]);
-        assert_eq!(node.children.len(), 1);
-        assert_eq!(node.children[0].text("TRIGGER"), "-PT15M");
     }
 }

@@ -431,9 +431,6 @@ msgstr ""
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 
-msgid "The file holds no events."
-msgstr ""
-
 msgid "A group needs a name."
 msgstr ""
 
@@ -2593,10 +2590,10 @@ msgstr ""
 msgid "DKIM (signature)"
 msgstr ""
 
-msgid "SPF (sending server)"
+msgid "Signed by: {d}"
 msgstr ""
 
-msgid "Signed by: {d}"
+msgid "SPF (sending server)"
 msgstr ""
 
 msgid "Checked by: {who}"
@@ -4284,6 +4281,37 @@ msgid_plural "{n} more"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Calendar files"
+msgstr ""
+
+msgid "Import Events"
+msgstr ""
+
+msgid "Could not read the file: {e}"
+msgstr ""
+
+msgid "The file holds no events."
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr ""
+
+msgid "and {n} more"
+msgstr ""
+
 msgid "Join Meeting"
 msgstr ""
 
@@ -4294,9 +4322,6 @@ msgid "Details"
 msgstr ""
 
 msgid "{n} invited, {yes} going"
-msgstr ""
-
-msgid "and {n} more"
 msgstr ""
 
 msgid "Going"
@@ -4337,14 +4362,6 @@ msgstr ""
 msgid "Could not subscribe: {e}"
 msgstr ""
 
-msgid "Calendar files"
-msgstr ""
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr ""
-
 msgid "Unsubscribe from {name}?"
 msgstr ""
 
@@ -4366,20 +4383,6 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
-msgstr ""
-
-msgid "Could not read the file: {e}"
-msgstr ""
-
-msgid "Import"
-msgstr ""
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
 msgstr ""
 
 msgid "Previous Day"
@@ -4406,6 +4409,15 @@ msgid "Nothing Coming Up"
 msgstr ""
 
 msgid "More Details…"
+msgstr ""
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+msgid "New Event…"
 msgstr ""
 
 msgid "In {n} hour"
@@ -4602,15 +4614,6 @@ msgid "List"
 msgstr ""
 
 msgid "Search events"
-msgstr ""
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-msgid "New Event…"
 msgstr ""
 
 msgid "No Calendars"

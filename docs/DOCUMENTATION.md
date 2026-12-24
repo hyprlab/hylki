@@ -1230,8 +1230,8 @@ day panel, the task panel and the reminders go. The launcher's **Calendar** acti
 To make Hylki the desktop's calendar, choose **Hylki** under **Calendar** in
 GNOME Settings → Apps → Default Apps. The calendar in the clock menu then
 opens Hylki on its calendar, and an `.ics` file opened from Files, a browser
-or another program asks which calendar its events go to, as **Add Calendar →
-Import Events…** does.
+or another program shows its events and asks which calendar they go to, as
+**Add Calendar → Import Events…** does.
 
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with **Coming Up** underneath:

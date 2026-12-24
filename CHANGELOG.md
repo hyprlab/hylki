@@ -28,6 +28,9 @@
   to Trash, just once or, with **Delete automatically** on, from then on. The
   dialog says how many messages would go now, and starred messages stay. It
   works on every kind of account, POP3 and On This Computer included.
+- **New: see what an .ics file holds before importing it** (#862, requested by
+  rsx-xp). The import dialog now shows each event's title, time and place, and
+  how often it repeats. A file with one event shows its description too.
 - **Fix: choosing a calendar closed the New Event popover** (#863, reported by
   rsx-xp). Picking a calendar with a long name made the popover grow, and it
   closed with no event made. It now keeps its size.

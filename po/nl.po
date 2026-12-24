@@ -455,10 +455,6 @@ msgstr "Er is geen map om in te installeren."
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Evolution Data Server is niet beschikbaar"
 
-#, fuzzy
-msgid "The file holds no events."
-msgstr "Het bestand kon niet worden geopend"
-
 msgid "A group needs a name."
 msgstr "Een groep heeft een naam nodig."
 
@@ -2905,11 +2901,11 @@ msgstr "DMARC (is het Van:-adres echt)"
 msgid "DKIM (signature)"
 msgstr "DKIM (handtekening)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (verzendende server)"
-
 msgid "Signed by: {d}"
 msgstr "Gesigneerd door: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (verzendende server)"
 
 msgid "Checked by: {who}"
 msgstr "Gecontroleerd door: {who}"
@@ -4784,6 +4780,43 @@ msgstr[0] "nog {n} adres"
 msgstr[1] "nog {n} adressen"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Kalender"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Importeren in"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Kan map niet maken: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importeren in"
+msgstr[1] "Importeren in"
+
+msgid "Import"
+msgstr "Importeren"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Kan niet importeren: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} bericht getagd"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Vergadering"
 
@@ -4795,10 +4828,6 @@ msgstr "Details"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "{n} bericht getagd"
 
 msgid "Going"
 msgstr ""
@@ -4849,16 +4878,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Kon niet vertalen: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Kalender"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Importeren in"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Afmelden voor {name}?"
 
@@ -4887,21 +4906,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Instellingen"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "Kan map niet maken: {e}"
-
-msgid "Import"
-msgstr "Importeren"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "Kan niet importeren: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -4933,6 +4937,16 @@ msgstr "Niets om te exporteren."
 #, fuzzy
 msgid "More Details…"
 msgstr "Details"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Nieuw evenement"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5170,16 +5184,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Zoek afzenders"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Nieuw evenement"
 
 #, fuzzy
 msgid "No Calendars"

@@ -15,6 +15,7 @@ pub(crate) mod edit;
 mod extract;
 mod files;
 mod ical;
+pub(crate) mod import;
 pub(crate) mod model;
 pub(crate) mod prefs;
 pub(crate) mod recur;

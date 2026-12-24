@@ -475,9 +475,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Le iscrizioni hanno bisogno di Evolution Data Server, che non è disponibile."
 
-msgid "The file holds no events."
-msgstr "Il file non ha nessun evento."
-
 msgid "A group needs a name."
 msgstr "Un gruppo ha bisogno di un nome."
 
@@ -2825,11 +2822,11 @@ msgstr "DMARC (l'indirizzo Da: è autentico)"
 msgid "DKIM (signature)"
 msgstr "DKIM (firma)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (server di invio)"
-
 msgid "Signed by: {d}"
 msgstr "Firmato da: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (server di invio)"
 
 msgid "Checked by: {who}"
 msgstr "Verificato da: {who}"
@@ -4675,6 +4672,38 @@ msgid_plural "{n} more"
 msgstr[0] "{n} altro"
 msgstr[1] "{n} altri"
 
+msgid "Calendar files"
+msgstr "File calendario"
+
+msgid "Import Events"
+msgstr "Importa eventi"
+
+msgid "Could not read the file: {e}"
+msgstr "Impossibile leggere il file: {e}"
+
+msgid "The file holds no events."
+msgstr "Il file non ha nessun evento."
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importa eventi"
+msgstr[1] "Importa eventi"
+
+msgid "Import"
+msgstr "Importa"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Importato {n} evento in {calendar}"
+msgstr[1] "Importati {n} eventi in {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "Impossibile importare: {e}"
+
+msgid "and {n} more"
+msgstr "e altri {n}"
+
 msgid "Join Meeting"
 msgstr "Partecipa alla Riunione"
 
@@ -4686,9 +4715,6 @@ msgstr "Dettagli"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} invitati, accettato da {yes}"
-
-msgid "and {n} more"
-msgstr "e altri {n}"
 
 msgid "Going"
 msgstr "Accettato"
@@ -4731,14 +4757,6 @@ msgstr "Iscriviti"
 msgid "Could not subscribe: {e}"
 msgstr "Iscrizione non riuscita: {e}"
 
-msgid "Calendar files"
-msgstr "File calendario"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importa eventi"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Disiscriversi da {name}?"
 
@@ -4765,20 +4783,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Apri Impostazioni"
 
-msgid "Could not read the file: {e}"
-msgstr "Impossibile leggere il file: {e}"
-
-msgid "Import"
-msgstr "Importa"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Importato {n} evento in {calendar}"
-msgstr[1] "Importati {n} eventi in {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "Impossibile importare: {e}"
-
 msgid "Previous Day"
 msgstr "Giorno Precedente"
 
@@ -4804,6 +4808,15 @@ msgstr "Niente in Programma"
 
 msgid "More Details…"
 msgstr "Più Dettagli…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Pranzo con Sam domani alle 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Scrivi cosa e quando, poi premi Invio."
+
+msgid "New Event…"
+msgstr "Nuovo Evento…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -5001,15 +5014,6 @@ msgstr "Elenco"
 
 msgid "Search events"
 msgstr "Cerca eventi"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Pranzo con Sam domani alle 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Scrivi cosa e quando, poi premi Invio."
-
-msgid "New Event…"
-msgstr "Nuovo Evento…"
 
 msgid "No Calendars"
 msgstr "Nessun Calendario"

@@ -497,10 +497,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Az Evolution Data Server nem érhető el"
 
 #, fuzzy
-msgid "The file holds no events."
-msgstr "A fájl nem megnyitható"
-
-#, fuzzy
 msgid "A group needs a name."
 msgstr "Mappanév"
 
@@ -3007,11 +3003,11 @@ msgstr "DMARC (hiteles-e a küldő címe)"
 msgid "DKIM (signature)"
 msgstr "DKIM (aláírás)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (küldő kiszolgáló)"
-
 msgid "Signed by: {d}"
 msgstr "Aláírta: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (küldő kiszolgáló)"
 
 msgid "Checked by: {who}"
 msgstr "Ellenőrizte: {who}"
@@ -4931,6 +4927,44 @@ msgstr[0] "még {n} cím"
 msgstr[1] "még {n} cím"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Aláírás importálása"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "A mappa nem hozható létre: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Aláírás importálása"
+msgstr[1] "Aláírás importálása"
+
+#, fuzzy
+msgid "Import"
+msgstr "Importálás…"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Nem importálható: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} db üzenet címkézve"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Megbeszélés"
 
@@ -4942,10 +4976,6 @@ msgstr ""
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "{n} db üzenet címkézve"
 
 msgid "Going"
 msgstr ""
@@ -4996,16 +5026,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Az üzenet nem címkézhető: {e}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Hozzáadás a naptárhoz"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Aláírás importálása"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Leiratkozás innen: {name}?"
 
@@ -5030,22 +5050,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Beállítások"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "A mappa nem hozható létre: {e}"
-
-#, fuzzy
-msgid "Import"
-msgstr "Importálás…"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "Nem importálható: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -5078,6 +5082,16 @@ msgstr "Nincs semmi exportálható."
 #, fuzzy
 msgid "More Details…"
 msgstr "Kiszolgáló adatai"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Új névjegy"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5314,16 +5328,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Feladók keresése"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Új névjegy"
 
 #, fuzzy
 msgid "No Calendars"

@@ -472,9 +472,6 @@ msgstr "Der er ingen datamappe til at gemme kalendere i."
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Abonnementer kræver Evolution Data Server, som ikke er tilgængelig."
 
-msgid "The file holds no events."
-msgstr "Filen indeholder ingen begivenheder."
-
 msgid "A group needs a name."
 msgstr "En gruppe skal have et navn."
 
@@ -2838,11 +2835,11 @@ msgstr "DMARC (er Fra-adressen ægte)"
 msgid "DKIM (signature)"
 msgstr "DKIM (signatur)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (afsendende server)"
-
 msgid "Signed by: {d}"
 msgstr "Signeret af: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (afsendende server)"
 
 msgid "Checked by: {who}"
 msgstr "Kontrolleret af: {who}"
@@ -4647,6 +4644,38 @@ msgid_plural "{n} more"
 msgstr[0] "{n} mere"
 msgstr[1] "{n} flere"
 
+msgid "Calendar files"
+msgstr "Kalenderfiler"
+
+msgid "Import Events"
+msgstr "Importér begivenheder"
+
+msgid "Could not read the file: {e}"
+msgstr "Kunne ikke læse filen: {e}"
+
+msgid "The file holds no events."
+msgstr "Filen indeholder ingen begivenheder."
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importér begivenheder"
+msgstr[1] "Importér begivenheder"
+
+msgid "Import"
+msgstr "Importér"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Importerede {n} begivenhed i {calendar}"
+msgstr[1] "Importerede {n} begivenheder i {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "Kunne ikke importere: {e}"
+
+msgid "and {n} more"
+msgstr "og {n} flere"
+
 msgid "Join Meeting"
 msgstr "Deltag i møde"
 
@@ -4658,9 +4687,6 @@ msgstr "Detaljer"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} inviterede, {yes} deltager"
-
-msgid "and {n} more"
-msgstr "og {n} flere"
 
 msgid "Going"
 msgstr "Deltager"
@@ -4702,14 +4728,6 @@ msgstr "Abonnér"
 msgid "Could not subscribe: {e}"
 msgstr "Kunne ikke abonnere: {e}"
 
-msgid "Calendar files"
-msgstr "Kalenderfiler"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importér begivenheder"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Afmeld {name}?"
 
@@ -4739,20 +4757,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Indstillinger"
 
-msgid "Could not read the file: {e}"
-msgstr "Kunne ikke læse filen: {e}"
-
-msgid "Import"
-msgstr "Importér"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Importerede {n} begivenhed i {calendar}"
-msgstr[1] "Importerede {n} begivenheder i {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "Kunne ikke importere: {e}"
-
 msgid "Previous Day"
 msgstr "Forrige dag"
 
@@ -4779,6 +4783,15 @@ msgstr "Intet planlagt"
 
 msgid "More Details…"
 msgstr "Flere detaljer…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Frokost med Sam i morgen kl. 12.30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Skriv hvad og hvornår, og tryk derefter på Enter."
+
+msgid "New Event…"
+msgstr "Ny begivenhed…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4981,15 +4994,6 @@ msgstr "Liste"
 
 msgid "Search events"
 msgstr "Søg i begivenheder"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Frokost med Sam i morgen kl. 12.30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Skriv hvad og hvornår, og tryk derefter på Enter."
-
-msgid "New Event…"
-msgstr "Ny begivenhed…"
 
 msgid "No Calendars"
 msgstr "Ingen kalendere"

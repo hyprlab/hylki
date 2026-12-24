@@ -495,10 +495,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 
 #, fuzzy
-msgid "The file holds no events."
-msgstr "Nie udało się otworzyć pliku"
-
-#, fuzzy
 msgid "A group needs a name."
 msgstr "Nazwa katalogu"
 
@@ -3087,11 +3083,11 @@ msgstr "DMARC (czy adres „Od” jest prawdziwy)"
 msgid "DKIM (signature)"
 msgstr "DKIM (podpis)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (serwer wysyłający)"
-
 msgid "Signed by: {d}"
 msgstr "Podpisane przez: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (serwer wysyłający)"
 
 msgid "Checked by: {who}"
 msgstr "Sprawdzone przez: {who}"
@@ -5029,6 +5025,46 @@ msgstr[1] "jeszcze {n} adresy"
 msgstr[2] "jeszcze {n} adresów"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Dodaj do kalendarza"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Importuj podpis"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Nie udało się utworzyć katalogu: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Nie udało się otworzyć pliku"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importuj podpis"
+msgstr[1] "Importuj podpis"
+msgstr[2] "Importuj podpis"
+
+#, fuzzy
+msgid "Import"
+msgstr "Importuj…"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Could not import: {e}"
+msgstr "Nie udało się zaimportować: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "Oznaczono etykietą {n} wiadomość"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Spotkanie"
 
@@ -5040,10 +5076,6 @@ msgstr ""
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "Oznaczono etykietą {n} wiadomość"
 
 msgid "Going"
 msgstr ""
@@ -5094,16 +5126,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Dodaj do kalendarza"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Importuj podpis"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Czy wypisać się z listy {name}?"
 
@@ -5128,23 +5150,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Ustawienia"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "Nie udało się utworzyć katalogu: {e}"
-
-#, fuzzy
-msgid "Import"
-msgstr "Importuj…"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Could not import: {e}"
-msgstr "Nie udało się zaimportować: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -5178,6 +5183,16 @@ msgstr "Nie ma nic do wyeksportowania."
 #, fuzzy
 msgid "More Details…"
 msgstr "Dane serwera"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Nowy kontakt"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5425,16 +5440,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Wyszukaj nadawców"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Nowy kontakt"
 
 #, fuzzy
 msgid "No Calendars"

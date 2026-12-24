@@ -471,9 +471,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Las suscripciones necesitan Evolution Data Server, que no está disponible."
 
-msgid "The file holds no events."
-msgstr "El archivo no contiene ningún evento."
-
 msgid "A group needs a name."
 msgstr "Un grupo necesita un nombre."
 
@@ -2843,11 +2840,11 @@ msgstr "DMARC (¿es auténtica la dirección De:?)"
 msgid "DKIM (signature)"
 msgstr "DKIM (firma)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (servidor de envío)"
-
 msgid "Signed by: {d}"
 msgstr "Firmado por: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (servidor de envío)"
 
 msgid "Checked by: {who}"
 msgstr "Comprobado por: {who}"
@@ -4658,6 +4655,38 @@ msgid_plural "{n} more"
 msgstr[0] "{n} más"
 msgstr[1] "{n} más"
 
+msgid "Calendar files"
+msgstr "Archivos de calendario"
+
+msgid "Import Events"
+msgstr "Importar eventos"
+
+msgid "Could not read the file: {e}"
+msgstr "No se pudo leer el archivo: {e}"
+
+msgid "The file holds no events."
+msgstr "El archivo no contiene ningún evento."
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importar eventos"
+msgstr[1] "Importar eventos"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Se importó {n} evento en {calendar}"
+msgstr[1] "Se importaron {n} eventos en {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "No se pudo importar: {e}"
+
+msgid "and {n} more"
+msgstr "y {n} más"
+
 msgid "Join Meeting"
 msgstr "Unirse a la reunión"
 
@@ -4669,9 +4698,6 @@ msgstr "Detalles"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} invitados, {yes} confirmados"
-
-msgid "and {n} more"
-msgstr "y {n} más"
 
 msgid "Going"
 msgstr "Asistiré"
@@ -4713,14 +4739,6 @@ msgstr "Suscribirse"
 msgid "Could not subscribe: {e}"
 msgstr "No se pudo suscribir: {e}"
 
-msgid "Calendar files"
-msgstr "Archivos de calendario"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importar eventos"
-
 msgid "Unsubscribe from {name}?"
 msgstr "¿Cancelar la suscripción a {name}?"
 
@@ -4747,20 +4765,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Abrir los ajustes"
 
-msgid "Could not read the file: {e}"
-msgstr "No se pudo leer el archivo: {e}"
-
-msgid "Import"
-msgstr "Importar"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Se importó {n} evento en {calendar}"
-msgstr[1] "Se importaron {n} eventos en {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "No se pudo importar: {e}"
-
 msgid "Previous Day"
 msgstr "Día anterior"
 
@@ -4786,6 +4790,15 @@ msgstr "No hay próximos eventos"
 
 msgid "More Details…"
 msgstr "Más detalles…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Comida con Sam mañana a las 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Escriba qué y cuándo, y pulse Intro."
+
+msgid "New Event…"
+msgstr "Evento nuevo…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4982,15 +4995,6 @@ msgstr "Lista"
 
 msgid "Search events"
 msgstr "Buscar eventos"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Comida con Sam mañana a las 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Escriba qué y cuándo, y pulse Intro."
-
-msgid "New Event…"
-msgstr "Evento nuevo…"
 
 msgid "No Calendars"
 msgstr "No hay calendarios"

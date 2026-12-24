@@ -461,9 +461,6 @@ msgstr "没有用于保存日历的数据文件夹。"
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "订阅功能需要 Evolution Data Server，但它不可用。"
 
-msgid "The file holds no events."
-msgstr "该文件中没有事件。"
-
 msgid "A group needs a name."
 msgstr "群组需要一个名称。"
 
@@ -2663,11 +2660,11 @@ msgstr "DMARC（发件人地址是否真实）"
 msgid "DKIM (signature)"
 msgstr "DKIM（签名）"
 
-msgid "SPF (sending server)"
-msgstr "SPF（发送服务器）"
-
 msgid "Signed by: {d}"
 msgstr "签名者：{d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF（发送服务器）"
 
 msgid "Checked by: {who}"
 msgstr "检查者：{who}"
@@ -4394,6 +4391,36 @@ msgid "{n} more"
 msgid_plural "{n} more"
 msgstr[0] "另有 {n} 个"
 
+msgid "Calendar files"
+msgstr "日历文件"
+
+msgid "Import Events"
+msgstr "导入事件"
+
+msgid "Could not read the file: {e}"
+msgstr "无法读取文件：{e}"
+
+msgid "The file holds no events."
+msgstr "该文件中没有事件。"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "导入事件"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "已将 {n} 个事件导入到 {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "无法导入：{e}"
+
+msgid "and {n} more"
+msgstr "另有 {n} 个"
+
 msgid "Join Meeting"
 msgstr "加入会议"
 
@@ -4405,9 +4432,6 @@ msgstr "详情"
 
 msgid "{n} invited, {yes} going"
 msgstr "已邀请 {n} 人，{yes} 人参加"
-
-msgid "and {n} more"
-msgstr "另有 {n} 个"
 
 msgid "Going"
 msgstr "参加"
@@ -4448,14 +4472,6 @@ msgstr "订阅"
 msgid "Could not subscribe: {e}"
 msgstr "无法订阅：{e}"
 
-msgid "Calendar files"
-msgstr "日历文件"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "导入事件"
-
 msgid "Unsubscribe from {name}?"
 msgstr "退订 {name}？"
 
@@ -4482,19 +4498,6 @@ msgstr "此会话中的全部 {n} 封邮件将被删除。你可以在设置中�
 msgid "Open Settings"
 msgstr "设置"
 
-msgid "Could not read the file: {e}"
-msgstr "无法读取文件：{e}"
-
-msgid "Import"
-msgstr "导入"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "已将 {n} 个事件导入到 {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "无法导入：{e}"
-
 msgid "Previous Day"
 msgstr "前一天"
 
@@ -4520,6 +4523,15 @@ msgstr "近期没有安排"
 
 msgid "More Details…"
 msgstr "更多详情…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "明天 12:30 与 Sam 共进午餐"
+
+msgid "Type what and when, then press Enter."
+msgstr "输入要做什么以及时间，然后按 Enter。"
+
+msgid "New Event…"
+msgstr "新建事件…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4711,15 +4723,6 @@ msgstr "列表"
 
 msgid "Search events"
 msgstr "搜索事件"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "明天 12:30 与 Sam 共进午餐"
-
-msgid "Type what and when, then press Enter."
-msgstr "输入要做什么以及时间，然后按 Enter。"
-
-msgid "New Event…"
-msgstr "新建事件…"
 
 msgid "No Calendars"
 msgstr "没有日历"

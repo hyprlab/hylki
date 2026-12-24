@@ -1,6 +1,6 @@
 //! The calendars' own dialogs: a new calendar on this computer, a
-//! subscription to a published calendar, importing a calendar file, a
-//! calendar's name and color, and removing one.
+//! subscription to a published calendar, a calendar's name and color, and
+//! removing one.
 
 use std::rc::Rc;
 
@@ -181,62 +181,7 @@ impl CalendarPage {
         d.present(Some(&self.parts.views));
     }
 
-    pub(super) fn import_dialog(&self, sender: &ComponentSender<Self>) {
-        let Some(importer) = self.importer(sender) else {
-            return;
-        };
-        let filter = gtk::FileFilter::new();
-        filter.set_name(Some(&i18n("Calendar files")));
-        filter.add_mime_type("text/calendar");
-        filter.add_suffix("ics");
-        let filters = gtk::gio::ListStore::new::<gtk::FileFilter>();
-        filters.append(&filter);
-        let chooser = gtk::FileDialog::new();
-        chooser.set_title(&i18n("Import Events"));
-        chooser.set_filters(Some(&filters));
-        let window = self.parts.views.root().and_downcast::<gtk::Window>();
-        chooser.open(window.as_ref(), gtk::gio::Cancellable::NONE, move |r| {
-            if let Some(path) = r.ok().and_then(|f| f.path()) {
-                importer.ask(Incoming::File(path));
-            }
-        });
-    }
-
-    /// A calendar file opened with Hylki from elsewhere (#767), or an
-    /// attachment opened here (#804): the same question as Import Events,
-    /// without the file chooser.
-    pub(super) fn import(&self, file: Incoming, sender: &ComponentSender<Self>) {
-        if let Some(importer) = self.importer(sender) {
-            importer.ask(file);
-        }
-    }
-
-    /// What an import needs, or `None` (and a toast saying so) with no
-    /// calendar to import into.
-    fn importer(&self, sender: &ComponentSender<Self>) -> Option<Importer> {
-        let targets: Vec<CalInfo> = {
-            let ctx = self.ctx.borrow();
-            self.calendars
-                .iter()
-                .filter(|c| ctx.writable.contains(&c.uid))
-                .cloned()
-                .collect()
-        };
-        if targets.is_empty() {
-            self.toast(&i18n("No calendar here takes new events."));
-            return None;
-        }
-        Some(Importer {
-            targets,
-            default: self.default_calendar_uid(),
-            backend: self.backend,
-            parent: self.parts.views.clone(),
-            cmd: sender.command_sender().clone(),
-            out: sender.output_sender().clone(),
-        })
-    }
-
-    fn default_calendar_uid(&self) -> Option<String> {
+    pub(super) fn default_calendar_uid(&self) -> Option<String> {
         let ctx = self.ctx.borrow();
         self.calendars
             .iter()
@@ -299,89 +244,5 @@ impl CalendarPage {
             let _ = out.send(CalendarOutput::LeaveOut);
         });
         d.present(Some(&self.parts.views));
-    }
-}
-
-/// A calendar file to import: one on disk, or an attachment's text.
-#[derive(Debug)]
-pub(crate) enum Incoming {
-    File(std::path::PathBuf),
-    /// Read here rather than handed to the desktop, whose calendar
-    /// application may be Hylki: the file then came back as a path that
-    /// was not always there by the time it was read (#804).
-    Text { name: String, text: String },
-}
-
-/// An import's question: which calendar takes the file's events.
-struct Importer {
-    targets: Vec<CalInfo>,
-    default: Option<String>,
-    backend: store::Backend,
-    parent: gtk::Stack,
-    cmd: relm4::Sender<Cmd>,
-    out: relm4::Sender<CalendarOutput>,
-}
-
-impl Importer {
-    /// Read `file`, ask which calendar it goes to, and import it there.
-    fn ask(self, file: Incoming) {
-        let Importer {
-            targets,
-            default,
-            backend,
-            parent,
-            cmd,
-            out,
-        } = self;
-        let (name, text) = match file {
-            Incoming::File(path) => match std::fs::read_to_string(&path) {
-                Ok(t) => (path.file_name().map(|n| n.to_string_lossy().into_owned()), t),
-                Err(e) => {
-                    let _ = out.send(CalendarOutput::Notice {
-                        text: i18n_f("Could not read the file: {e}", &[("e", &e.to_string())]),
-                        error: true,
-                    });
-                    return;
-                }
-            },
-            Incoming::Text { name, text } => (Some(name), text),
-        };
-        // The file's name says which one is being imported: a file opened
-        // from Files or a browser arrives with no chooser before it.
-        let d = adw::AlertDialog::new(Some(&i18n("Import Events")), name.as_deref());
-        d.add_response("cancel", &i18n("Cancel"));
-        d.add_response("import", &i18n("Import"));
-        d.set_response_appearance("import", adw::ResponseAppearance::Suggested);
-        d.set_close_response("cancel");
-        let names: Vec<String> = targets.iter().map(CalInfo::full_name).collect();
-        let names: Vec<&str> = names.iter().map(String::as_str).collect();
-        let pick = gtk::DropDown::from_strings(&names);
-        if let Some(i) = targets.iter().position(|c| Some(&c.uid) == default.as_ref()) {
-            pick.set_selected(i as u32);
-        }
-        d.set_extra_child(Some(&pick));
-        d.connect_response(Some("import"), move |_, _| {
-            let Some(cal) = targets.get(pick.selected() as usize).cloned() else {
-                return;
-            };
-            let (s, out, text) = (cmd.clone(), out.clone(), text.clone());
-            std::thread::spawn(move || {
-                let (msg, error) = match store::import(backend, &cal, &text) {
-                    Ok(n) => (
-                        crate::i18n::ni18n_f(
-                            "Imported {n} event into {calendar}",
-                            "Imported {n} events into {calendar}",
-                            n as u32,
-                            &[("n", &n.to_string()), ("calendar", &cal.full_name())],
-                        ),
-                        false,
-                    ),
-                    Err(e) => (i18n_f("Could not import: {e}", &[("e", &e)]), true),
-                };
-                let _ = out.send(CalendarOutput::Notice { text: msg, error });
-                let _ = s.send(Cmd::Changed(cal.uid.clone()));
-            });
-        });
-        d.present(Some(&parent));
     }
 }
