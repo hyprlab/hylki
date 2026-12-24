@@ -2203,6 +2203,34 @@ msgstr ""
 msgid "Vacation"
 msgstr "場所"
 
+msgid "Ski Lodge"
+msgstr ""
+
+msgid "Aurora"
+msgstr ""
+
+msgid "Winter Woods"
+msgstr ""
+
+msgid "Vaporwave"
+msgstr ""
+
+#, fuzzy
+msgid "Rainy Window"
+msgstr "別ウィンドウで返信"
+
+msgid "Rainforest"
+msgstr ""
+
+msgid "Hong Kong"
+msgstr ""
+
+msgid "Coral Reef"
+msgstr ""
+
+msgid "Starship Lounge"
+msgstr ""
+
 msgid "Read/Unread"
 msgstr "既読・未読"
 

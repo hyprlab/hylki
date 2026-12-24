@@ -2102,6 +2102,33 @@ msgstr ""
 msgid "Vacation"
 msgstr ""
 
+msgid "Ski Lodge"
+msgstr ""
+
+msgid "Aurora"
+msgstr ""
+
+msgid "Winter Woods"
+msgstr ""
+
+msgid "Vaporwave"
+msgstr ""
+
+msgid "Rainy Window"
+msgstr ""
+
+msgid "Rainforest"
+msgstr ""
+
+msgid "Hong Kong"
+msgstr ""
+
+msgid "Coral Reef"
+msgstr ""
+
+msgid "Starship Lounge"
+msgstr ""
+
 msgid "Read/Unread"
 msgstr ""
 

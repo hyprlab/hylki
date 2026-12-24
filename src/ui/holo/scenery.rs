@@ -20,7 +20,7 @@ pub(super) const PATIENCE: Duration = Duration::from_millis(350);
 
 /// How long the first frame waits for the place to be ready on the card.
 /// Past that it comes up behind the sheets too.
-const HOLD: Duration = Duration::from_millis(160);
+const HOLD: Duration = Duration::from_millis(280);
 
 /// Where a place comes up from that was not picked on the stage: out of the
 /// depth, over the stack.
@@ -32,6 +32,8 @@ pub(super) struct Scenery {
     wanted: std::cell::Cell<Place>,
     /// Being built, or refused by the card.
     asked: std::cell::Cell<Option<Place>>,
+    /// When it was, for the log.
+    since: std::cell::Cell<Option<Instant>>,
     built: std::cell::RefCell<Option<(Place, Option<Built>)>>,
     /// Where in the window it was asked for, as a part of its width and
     /// height.
@@ -75,6 +77,7 @@ impl HoloStage {
         if scenery.is_built() || scenery.asked.replace(Some(place)) == Some(place) {
             return;
         }
+        scenery.since.set(Some(Instant::now()));
         let weak = Rc::downgrade(&self.0);
         place.build(move |built| {
             let Some(inner) = weak.upgrade() else { return };
@@ -82,6 +85,7 @@ impl HoloStage {
             // Another may have been chosen meanwhile, or the mode left.
             if scenery.asked.get() == Some(place) && inner.state.get() != State::Off {
                 scenery.asked.set(None);
+                tracing::debug!(target: "hylki::holo", "{place:?} built in {:?}", scenery.since.get().map(|t| t.elapsed()).unwrap_or_default());
                 scenery.built.replace(Some((place, built)));
                 HoloStage(inner).wake();
             }
@@ -102,13 +106,13 @@ impl HoloStage {
         self.dress_for_place();
     }
 
-    /// The widgets over the room by how bright it is.
+    /// The widgets over the room by how much goes on in it.
     fn dress_for_place(&self) {
         let stage = &self.0.stage;
-        if self.0.scene.borrow().stands_in().bright() {
-            stage.add_css_class("bright");
+        if self.0.scene.borrow().stands_in().busy() {
+            stage.add_css_class("busy");
         } else {
-            stage.remove_css_class("bright");
+            stage.remove_css_class("busy");
         }
     }
 
@@ -168,6 +172,7 @@ impl HoloStage {
         match hung {
             None | Some(Ok(false)) => {}
             Some(Ok(true)) => {
+                tracing::debug!(target: "hylki::holo", "{wanted:?} ready after {:?}", scenery.since.take().map(|t| t.elapsed()).unwrap_or_default());
                 scenery.built.replace(None);
                 self.0.scene.borrow_mut().turn_to(wanted, scenery.from.take().unwrap_or(FROM), self.still_life());
                 self.dress_for_place();

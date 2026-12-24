@@ -2291,6 +2291,34 @@ msgstr ""
 msgid "Vacation"
 msgstr "Ort"
 
+msgid "Ski Lodge"
+msgstr ""
+
+msgid "Aurora"
+msgstr ""
+
+msgid "Winter Woods"
+msgstr ""
+
+msgid "Vaporwave"
+msgstr ""
+
+#, fuzzy
+msgid "Rainy Window"
+msgstr "In einem eigenen Fenster antworten"
+
+msgid "Rainforest"
+msgstr ""
+
+msgid "Hong Kong"
+msgstr ""
+
+msgid "Coral Reef"
+msgstr ""
+
+msgid "Starship Lounge"
+msgstr ""
+
 msgid "Read/Unread"
 msgstr "Gelesen/Ungelesen"
 

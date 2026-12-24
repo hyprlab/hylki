@@ -196,7 +196,7 @@ impl AppModel {
             HoloEvent::Tiles(range) => self.on_tiles(range),
             // Picking one brings back a background that was off.
             HoloEvent::Theme(theme) => {
-                self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
+                self.set_holo_settings(config::HoloSettings { theme, background: true });
             }
             HoloEvent::Dark(dark) => {
                 // Only until the mode ends: it always comes on as the window is.

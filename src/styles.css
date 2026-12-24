@@ -3468,6 +3468,8 @@ window.code-toast-window {
    one under the pointer comes up a little. */
 .holo-gallery-drawer {
   border-radius: 0 0 26px 26px;
+}
+.holo-gallery-drawer > viewport > box {
   padding: 10px;
 }
 .holo-gallery-drawer button {
@@ -3562,15 +3564,15 @@ scrollbar.holo-bar > range > trough:hover {
 scrollbar.holo-bar > range > trough > slider {
   background-color: rgba(255, 255, 255, 0.70);
 }
-/* Over a bright place (Bliss, Vacation) they are of darker glass. */
-.holo-stage.bright .holo-close,
-.holo-stage.bright .holo-caption {
+/* Over a scene they are of darker glass. */
+.holo-stage.busy .holo-close,
+.holo-stage.busy .holo-caption {
   background-color: rgba(18, 21, 32, 0.42);
 }
-.holo-stage.bright .holo-close:hover {
+.holo-stage.busy .holo-close:hover {
   background-color: rgba(18, 21, 32, 0.62);
 }
-.holo-stage.bright .holo-caption {
+.holo-stage.busy .holo-caption {
   color: white;
   padding: 3px 12px;
   border-radius: 13px;

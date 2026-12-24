@@ -10,8 +10,9 @@ use crate::i18n::i18n;
 use crate::ui::holo::theme_picture;
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
-/// The least a theme's picture is wide: three still fit a phone. It grows
-/// with the page.
+/// How many themes stand side by side, and the least a picture of one is
+/// wide, so that they still fit a phone. It grows with the page.
+const ACROSS: u32 = 3;
 const PICTURE_MIN_W: i32 = 72;
 
 /// The page, and the rows on it that the window reaches later.
@@ -30,9 +31,8 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
     grid.set_selection_mode(gtk::SelectionMode::Single);
     grid.set_homogeneous(true);
     grid.set_activate_on_single_click(true);
-    let across = HoloTheme::ALL.len() as u32;
-    grid.set_min_children_per_line(across);
-    grid.set_max_children_per_line(across);
+    grid.set_min_children_per_line(ACROSS);
+    grid.set_max_children_per_line(ACROSS);
     grid.set_column_spacing(2);
     grid.set_row_spacing(2);
     grid.set_hexpand(true);
@@ -46,6 +46,7 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
         picture.set_overflow(gtk::Overflow::Hidden);
         picture.add_css_class("holo-theme");
         let label = gtk::Label::new(Some(&name));
+        label.set_ellipsize(gtk::pango::EllipsizeMode::End);
         label.add_css_class("icon-gallery-label");
         let cell = gtk::Box::new(gtk::Orientation::Vertical, 6);
         cell.append(&picture);

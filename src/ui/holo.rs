@@ -624,7 +624,7 @@ impl HoloStage {
             } else if child == inner.scenes.upcast_ref::<gtk::Widget>() {
                 Some(morph::handle_place(gtk::PositionType::Top, w, h))
             } else if child == inner.gallery.drawer().widget().upcast_ref::<gtk::Widget>() {
-                Some(inner.gallery.place(w))
+                Some(inner.gallery.place(w, h))
             } else if is(close.upgrade().and_upcast()) {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide - 12, 12, wide, 36))

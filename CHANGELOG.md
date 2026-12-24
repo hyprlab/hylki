@@ -17,10 +17,15 @@
   written on a sheet of its own beside the message, with the rest of the stack
   out of sight. **Exit** at the top right or <kbd>Esc</kbd> puts the window
   together again.
-- **New: three themes for Holo Mode.** **Space** is a dark room with drifting
-  stars, **Bliss** a green meadow under moving clouds and sun beams, and
-  **Vacation** a tropical beach at sunset with a reef under clear water. The last
-  two are 3D scenes drawn live. Pick one in **Settings → Holo Mode** or from the
+- **New: twelve themes for Holo Mode.** **Space** is a dark room with drifting
+  stars. The others are 3D scenes drawn live: **Bliss**, a green meadow under
+  moving clouds; **Vacation**, a tropical beach at sunset; **Ski Lodge**, a log
+  cabin with a fire on the hearth; **Aurora**, northern lights over a fjord;
+  **Winter Woods**, firs in falling snow; **Vaporwave**; **Rainy Window**, drops
+  running down the glass in front of misty mountains; **Rainforest**; **Hong
+  Kong**, the towers across the water at night; **Coral Reef**, with fish that
+  come and go; and **Starship Lounge**, under a glass dome with the stars
+  streaking past. Pick one in **Settings → Holo Mode** or from the
   handle on the top edge of the mode itself: the new scene spreads out from there
   behind a wave of light. **Show the background** in Settings turns the scene
   off.
