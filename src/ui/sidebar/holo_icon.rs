@@ -1,7 +1,7 @@
 //! Holo Mode's icon in the account rail: a stack of sheets, gray like
-//! the icons beside it. Under the pointer it takes on a rainbow that turns
-//! slowly, with a little of its light around it, eased in and out as the
-//! unified button's ring is (see `unified_ring`).
+//! the icons beside it. Under the pointer it takes on a mesh of rainbow
+//! colors that wander slowly and blend, with a little of their light around
+//! it, eased in and out as the unified button's ring is (see `unified_ring`).
 
 use gtk::cairo;
 use gtk::prelude::*;
@@ -9,33 +9,45 @@ use gtk::prelude::*;
 use super::unified_ring::{follow_hover, Motion};
 
 const SIZE: i32 = 16;
-/// How far the light reaches past the sheets, and the faint layers it is
-/// made of.
-const GLOW: f64 = 3.5;
-const GLOW_LAYERS: usize = 7;
-const GLOW_STRENGTH: f64 = 0.13;
+/// How far the light reaches past the sheets, the faint layers it is made
+/// of, and the first one's strength; the rest fade from it, so that the
+/// light has no edge where it ends.
+const GLOW: f64 = 6.5;
+const GLOW_LAYERS: usize = 13;
+const GLOW_STRENGTH: f64 = 0.045;
 /// The room around the icon the light is drawn in.
-const MARGIN: i32 = 5;
-/// Slower than the ring: this one is a rainbow all the way round.
+const MARGIN: i32 = 7;
+/// Slower than the ring: these colors are over the whole icon.
 const TURN_SECS: f64 = 7.0;
+/// The time the colors take to come on or go.
+const EASE_SECS: f64 = 0.9;
 /// `.folder-icon`'s opacity, which the icons beside it have.
 const GRAY: f64 = 0.75;
 
-const RAINBOW: [(f64, f64, f64); 6] = [
-    (1.00, 0.31, 0.43),
-    (1.00, 0.60, 0.18),
-    (0.95, 0.78, 0.12),
-    (0.20, 0.79, 0.44),
-    (0.18, 0.62, 1.00),
-    (0.65, 0.36, 0.96),
+/// Red, green and blue, 0 to 1.
+type Color = (f64, f64, f64);
+
+/// The mesh: each point's color and where it is at home, with the icon's
+/// middle at 0 and its edges at 1. Neighbors are close in hue, since
+/// opposite colors blend to gray.
+const MESH: [(Color, (f64, f64)); 7] = [
+    ((1.00, 0.24, 0.42), (-0.85, -0.55)),
+    ((1.00, 0.56, 0.12), (0.10, -0.95)),
+    ((0.98, 0.82, 0.10), (0.90, -0.30)),
+    ((0.14, 0.82, 0.44), (0.70, 0.75)),
+    ((0.10, 0.60, 1.00), (-0.05, 0.60)),
+    ((0.62, 0.30, 0.98), (-0.90, 0.60)),
+    ((1.00, 0.36, 0.66), (-0.10, -0.15)),
 ];
+/// How far a point wanders from its home.
+const WANDER: f64 = 0.42;
 
 /// The sheets, back to front: x, y, width, height, corner radius.
 const SHEETS: [(f64, f64, f64, f64, f64); 3] =
     [(5.0, 1.0, 6.0, 1.5, 0.75), (3.125, 3.75, 9.75, 1.75, 0.875), (1.0, 7.0, 14.0, 8.0, 2.0)];
 
 thread_local! {
-    static MOTION: Motion = Motion::new(TURN_SECS);
+    static MOTION: Motion = Motion::new(TURN_SECS, EASE_SECS);
 }
 
 /// The icon, which lights up while the pointer is on `over`.
@@ -71,13 +83,16 @@ fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> R
     if level <= 0.0 {
         return Ok(());
     }
-    // The rainbow shows through the sheets, and faintly through the lines
+    // The mesh shows through the sheets, and faintly through the lines
     // drawn wider and wider around them.
     cr.push_group();
     cr.set_line_join(cairo::LineJoin::Round);
     for i in 1..=GLOW_LAYERS {
-        cr.set_source_rgba(0.0, 0.0, 0.0, GLOW_STRENGTH * level);
-        cr.set_line_width(2.0 * GLOW * i as f64 / GLOW_LAYERS as f64);
+        let out = i as f64 / GLOW_LAYERS as f64;
+        let strength = GLOW_STRENGTH * (1.0 - out + 1.0 / GLOW_LAYERS as f64).powf(1.5);
+        // The light comes on behind the colors, and goes before them.
+        cr.set_source_rgba(0.0, 0.0, 0.0, strength * level * level);
+        cr.set_line_width(2.0 * GLOW * out);
         trace(cr);
         cr.stroke()?;
     }
@@ -86,7 +101,7 @@ fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> R
     cr.fill()?;
     let shape = cr.pop_group()?;
     cr.push_group();
-    rainbow(cr, angle)?;
+    paint_mesh(cr, angle)?;
     cr.pop_group_to_source()?;
     cr.mask(&shape)
 }
@@ -103,32 +118,47 @@ fn trace(cr: &cairo::Context) {
     }
 }
 
-/// The colors around the icon's middle, each running into the next, turned
-/// by `angle`.
-fn rainbow(cr: &cairo::Context, angle: f64) -> Result<(), cairo::Error> {
-    use std::f64::consts::TAU;
-    const STEPS: usize = 96;
-    let middle = f64::from(SIZE) / 2.0;
-    // Wedges that meet without a seam.
-    cr.set_antialias(cairo::Antialias::None);
-    for i in 0..STEPS {
-        let (r, g, b) = color_at(i as f64 / STEPS as f64);
-        cr.set_source_rgb(r, g, b);
-        let from = angle + TAU * i as f64 / STEPS as f64;
-        cr.move_to(middle, middle);
-        cr.arc(middle, middle, f64::from(SIZE + MARGIN), from, from + 1.5 * TAU / STEPS as f64);
-        cr.close_path();
-        cr.fill()?;
+/// The mesh over the icon and the room around it, one color per point of
+/// the drawing: it is smooth enough to be stretched on a sharper screen.
+fn paint_mesh(cr: &cairo::Context, angle: f64) -> Result<(), cairo::Error> {
+    const SIDE: i32 = SIZE + 2 * MARGIN;
+    let half = f64::from(SIZE) / 2.0;
+    let points = mesh_at(angle);
+    let place = |i: i32| (f64::from(i - MARGIN) + 0.5 - half) / half;
+    let mut pixels = Vec::with_capacity((SIDE * SIDE * 4) as usize);
+    for y in 0..SIDE {
+        for x in 0..SIDE {
+            let (r, g, b) = color_at(&points, place(x), place(y));
+            let part = |c: f64| (c * 255.0).round() as u32;
+            pixels.extend_from_slice(&(part(r) << 16 | part(g) << 8 | part(b)).to_ne_bytes());
+        }
     }
-    Ok(())
+    let picture = cairo::ImageSurface::create_for_data(pixels, cairo::Format::Rgb24, SIDE, SIDE, SIDE * 4)?;
+    cr.set_source_surface(&picture, -f64::from(MARGIN), -f64::from(MARGIN))?;
+    cr.source().set_extend(cairo::Extend::Pad);
+    cr.paint()
 }
 
-/// The rainbow's color at `t`, 0 to 1 once around.
-fn color_at(t: f64) -> (f64, f64, f64) {
-    let at = t.rem_euclid(1.0) * RAINBOW.len() as f64;
-    let (a, b) = (RAINBOW[at as usize % RAINBOW.len()], RAINBOW[(at as usize + 1) % RAINBOW.len()]);
-    let mix = |x: f64, y: f64| x + (y - x) * at.fract();
-    (mix(a.0, b.0), mix(a.1, b.1), mix(a.2, b.2))
+/// Where the mesh's points are once the turn has come to `angle`. Each goes
+/// its own way, in whole rounds, so that the turn has no seam.
+fn mesh_at(angle: f64) -> [(f64, f64); MESH.len()] {
+    std::array::from_fn(|i| {
+        let (home, own) = (MESH[i].1, i as f64 * 2.4);
+        let way = if i % 2 == 0 { 1.0 } else { -1.0 };
+        (home.0 + WANDER * (way * angle + own).cos(), home.1 + WANDER * (way * angle + own * 1.7).sin())
+    })
+}
+
+/// The mesh's color at a place: that of every point, the nearer the more.
+fn color_at(points: &[(f64, f64); MESH.len()], x: f64, y: f64) -> Color {
+    let (mut sum, mut all) = ((0.0, 0.0, 0.0), 0.0);
+    for (&(px, py), ((r, g, b), _)) in points.iter().zip(MESH) {
+        let weight = ((x - px).powi(2) + (y - py).powi(2) + 0.08).powi(-2);
+        // Blended as light is, or the colors darken where they meet.
+        sum = (sum.0 + r * r * weight, sum.1 + g * g * weight, sum.2 + b * b * weight);
+        all += weight;
+    }
+    ((sum.0 / all).sqrt(), (sum.1 / all).sqrt(), (sum.2 / all).sqrt())
 }
 
 #[cfg(test)]
@@ -136,10 +166,18 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_rainbow_closes_on_itself() {
-        assert_eq!(color_at(0.0), RAINBOW[0]);
-        assert_eq!(color_at(1.0), RAINBOW[0]);
-        let (near, end) = (color_at(0.9999), RAINBOW[0]);
-        assert!((near.0 - end.0).abs() < 0.01 && (near.1 - end.1).abs() < 0.01 && (near.2 - end.2).abs() < 0.01);
+    fn a_turn_of_the_mesh_ends_where_it_began() {
+        for (a, b) in mesh_at(0.0).iter().zip(mesh_at(std::f64::consts::TAU)) {
+            assert!((a.0 - b.0).abs() < 1e-9 && (a.1 - b.1).abs() < 1e-9);
+        }
+    }
+
+    #[test]
+    fn a_point_of_the_mesh_shows_its_own_color() {
+        // Alone in its corner, far from the others.
+        let mut points = [(50.0, 50.0); MESH.len()];
+        points[0] = (0.0, 0.0);
+        let (got, own) = (color_at(&points, 0.0, 0.0), MESH[0].0);
+        assert!((got.0 - own.0).abs() < 0.01 && (got.1 - own.1).abs() < 0.01 && (got.2 - own.2).abs() < 0.01);
     }
 }

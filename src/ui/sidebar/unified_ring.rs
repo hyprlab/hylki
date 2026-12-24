@@ -36,6 +36,8 @@ const EASE_SECS: f64 = 0.45;
 pub(super) struct Motion {
     /// A full turn's time at full speed.
     turn_secs: f64,
+    /// The time hover takes to come on or go.
+    ease_secs: f64,
     level: Cell<f64>,
     hovered: Cell<bool>,
     angle: Cell<f64>,
@@ -43,9 +45,10 @@ pub(super) struct Motion {
 }
 
 impl Motion {
-    pub(super) fn new(turn_secs: f64) -> Self {
+    pub(super) fn new(turn_secs: f64, ease_secs: f64) -> Self {
         Self {
             turn_secs,
+            ease_secs,
             level: Cell::default(),
             hovered: Cell::default(),
             angle: Cell::default(),
@@ -77,7 +80,7 @@ impl Motion {
             return;
         }
         let target = if self.hovered.get() { 1.0 } else { 0.0 };
-        let step = dt / EASE_SECS;
+        let step = dt / self.ease_secs;
         let level = self.level.get();
         self.level.set(if target > level {
             (level + step).min(target)
@@ -95,7 +98,7 @@ impl Motion {
 }
 
 thread_local! {
-    static MOTION: Motion = Motion::new(TURN_SECS);
+    static MOTION: Motion = Motion::new(TURN_SECS, EASE_SECS);
 }
 
 /// The motion several drawings share, one after the other.
