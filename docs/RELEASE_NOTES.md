@@ -2,6 +2,35 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.3.0-beta.6
+
+### New features:
+
+- An .ics file's events shown before importing - (#862)
+- An alias for a calendar or task list - (#878)
+- Recently Read button above the message list - (#824)
+
+### Fixes:
+
+- a forged message able to replace a contact's encryption key
+- Hylki quitting when every display went away by @edwinkrisnha - (#872)
+- "Sender not verified" on properly signed mail by @yukionr - (#867)
+- "Possible forgery" over a broken DMARC record by @yukionr - (#868)
+- unrelated senders under one suffix counted as the same by @yukionr - (#869)
+- calendars of different accounts under one heading - (#878)
+- printing that failed saying nothing - (#875)
+- a click beside a previewed attachment zooming it - (#874)
+- a tag on a reply just sent getting lost - (#873)
+- your own picture on a conversation you answered
+- New Event closing when a calendar was chosen - (#863)
+- .ics files with empty properties not importing into Google - (#865)
+
+### Translations:
+
+- German by @samuel-edlmeier - (#871)
+- Brazilian Portuguese by @sobeitnow0 - (#870)
+- Simplified Chinese by @lancelee25 - (#876)
+
 ## What's new in 2.3.0-beta.5
 
 ### New features:

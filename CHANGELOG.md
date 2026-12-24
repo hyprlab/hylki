@@ -1,5 +1,89 @@
 # Changelog
 
+## 2.3.0-beta.6 — 2026-12-24
+
+An .ics file's events are shown before they are imported, calendars can have
+an alias, and Recently Read can have a button above the message list. A forged
+message can no longer replace a contact's encryption key, and the badge for
+the sender's authenticity judges signatures and DMARC records better.
+
+- **New: a Recently Read button above the messages** (#824, requested by
+  3v1n0). **Settings → Message List → Show Recently Read button** puts one
+  beside the search button, so the last messages read are at hand when none is
+  open too. It is off by default.
+- **New: see what an .ics file holds before importing it** (#862, requested by
+  rsx-xp). The import dialog now shows each event's title, time and place, and
+  how often it repeats. A file with one event shows its description too.
+- **New: give a calendar an alias** (#878, requested by c-s-1). Right-click a
+  calendar or a task list and choose **Set Alias…** to have Hylki show a name
+  of your own for it, in the lists and wherever a calendar is picked. The
+  server keeps its own name.
+- **Fix: calendars of different accounts under one heading** (#878, reported
+  by c-s-1). Accounts that sign in with the same user name were listed as one,
+  as with DavMail. Each now has a heading of its own: the name given to the
+  account, or the user name with the server or its address where several
+  accounts share it. Settings and the calendar pickers use the same names.
+- **Fix: printing that failed said nothing** (#875, reported by
+  johanneskoester). When a message or an attachment cannot be printed, a
+  dialog now says so with the reason, which is in the log too.
+- **Fix: a tag on a reply just sent was lost** (#873, reported by amadeusp).
+  A tag or a star given to a reply in its conversation before its copy was
+  back from Sent did not reach the server. It now goes to the copy once that
+  arrives.
+- **Fix: your own picture on a conversation you answered.** With **Show your
+  own replies in the message list** on, a reply put your account's picture on
+  the conversation's row. The row now keeps the picture of the other person
+  who wrote last. With **Show all senders** off, the row names only who wrote
+  last and still shows their picture.
+- **Fix: a click beside a previewed attachment zoomed it** (#874, reported by
+  johanneskoester). A click on the dimmed area now closes the preview. One on
+  the picture or page still zooms.
+- **Fix: choosing a calendar closed the New Event popover** (#863, reported by
+  rsx-xp). Picking a calendar with a long name made the popover grow, and it
+  closed with no event made. It now keeps its size.
+- **Fix: some .ics files could not be imported into a Google calendar** (#865,
+  reported by rsx-xp). A file whose event has properties with nothing in them
+  (`RRULE:`, `GEO:`) was refused with "HTTP error code 400 (Bad Request)".
+  Hylki now leaves empty and unreadable lines out. A file holding a task
+  beside its events also imports: the events go in, and the task is left out.
+- **Fix: a forged message could replace a contact's encryption key.** With
+  **Send your key with your mail** on, Hylki learns other people's OpenPGP keys
+  from their mail when the mail server says the sender is genuine. If your
+  provider adds no such report, a forger could write one, and your mail to that
+  contact could then be encrypted to the forger's key. A key is now learned
+  only on the word of a server Hylki knows to check your mail. **Keys learned
+  from mail so far are kept but marked as not confirmed**: they no longer turn
+  Encrypt on by themselves when you start a message, and Hylki asks once before
+  encrypting to one. A key is confirmed when that person's next checked mail
+  carries it. Your own keyring and keys found by looking up an address are not
+  affected. Versions 1.49.0 to 2.2.0 could learn a forged key. See
+  [Keys learned before Hylki 2.3.0](docs/DOCUMENTATION.md#keys-learned-before-hylki-230).
+- **Fix: Hylki could quit when every display went away** (PR #872 by Edwin
+  Krisnha). On Wayland, closing the lid or unplugging the only monitor could
+  crash WebKitGTK, which draws the messages, and Hylki with it. It depended on
+  timing, so it did not happen every time.
+- **Fix: "Sender not verified" on mail that was signed properly** (PR #867 by
+  inryoku). A message signed by both its sender and a mailing service could show
+  that badge, depending on which signature the mail server listed last. Any
+  signature by the sender's own domain now counts, and the badge's details list
+  each one with its result. A result written with spaces, like `dmarc = pass`,
+  is read too. Mail Hylki has already checked keeps its badge until it is
+  downloaded again. What each badge means is in
+  [Sender authentication](docs/DOCUMENTATION.md#sender-authentication)
+  (PR #866 by inryoku).
+- **Fix: "Possible forgery" on mail from a domain with a broken DMARC record**
+  (PR #868 by inryoku). The mail server reports that as an error, not as a
+  failed check. The other checks now decide which badge the message gets, and a
+  check that really failed still shows the red warning.
+- **Fix: unrelated senders under one suffix counted as the same** (PR #869 by
+  inryoku). Schools under `ed.jp`, say, or sites under `github.io` were treated
+  as one sender, so a signature from one could verify mail from another. Hylki
+  now tells domains apart by the public suffix list, as browsers do.
+
+- **Translations:** German (PR #871 by Samuel Edlmeier), Brazilian Portuguese
+  (PR #870 by Sobeitnow) and Simplified Chinese (PR #876 by lancelee25), 3250
+  of 3259 strings translated each.
+
 ## 2.3.0-beta.5 — 2026-12-23
 
 The shortcuts held with Ctrl or Alt can be changed too, Recently Read opens

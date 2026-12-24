@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.0-beta.6" date="2026-12-24" type="development">
+      <description>
+        <p>See an .ics file's events before importing it, give a calendar an alias, and have a Recently Read button above the message list. A forged message can no longer replace a contact's encryption key, properly signed mail is no longer called unverified, and Hylki no longer quits when every display goes away. Fixes for printing, tags on replies just sent, attachment previews and calendar imports. German, Brazilian Portuguese and Simplified Chinese are brought up to date.</p>
+      </description>
+    </release>
     <release version="2.3.0-beta.5" date="2026-12-23" type="development">
       <description>
         <p>Change the shortcuts held with Ctrl or Alt as well as the single keys, open Recently Read with Ctrl+H, and reply with the keyboard from a message's own window. Folders and messages open again through DavMail. German and Brazilian Portuguese are brought up to date.</p>
