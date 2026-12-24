@@ -98,7 +98,7 @@ impl AppModel {
         let Some(r) = self.reader_compose.as_ref().filter(|r| r.id == from) else {
             return false;
         };
-        let beside = self.live_split().is_some() || self.magic_writes();
+        let beside = self.live_split().is_some() || self.holo_writes();
         if r.window.is_some() || self.showing_contacts || !beside {
             return skip("not sent from the split beside the reader");
         }

@@ -488,9 +488,9 @@ impl AppModel {
             return;
         }
         // Selecting a draft opens it in the compose editor, in the
-        // reading pane where the message would otherwise show. In Magic Focus
+        // reading pane where the message would otherwise show. In Holo
         // Mode it is a page of the stack like the others.
-        if !self.magic.on && self.is_drafts_folder(m.account_id, m.folder_id) {
+        if !self.holo.on && self.is_drafts_folder(m.account_id, m.folder_id) {
             self.draft_keeps_list =
                 (!std::mem::take(&mut self.reader_focus_pending)).then_some((m.account_id, m.id));
             self.open_draft(m, true, HandOffFiles::default(), &sender);
@@ -547,7 +547,7 @@ impl AppModel {
         // together. What this update emits (the emptied drawer above
         // included) is only handled once it returns, under the freeze.
         // One of its folder, but with the rest of it found already.
-        let known = !solo && self.magic.on && self.thread_cache.contains_key(&body_key(&m));
+        let known = !solo && self.holo.on && self.thread_cache.contains_key(&body_key(&m));
         if thread.len() > 1 || known {
             self.reader_swap.freeze();
             // A reply picked out of a reply tree, with the replies under it

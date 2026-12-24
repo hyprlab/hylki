@@ -496,7 +496,7 @@ impl AppModel {
             account_rail: prefs.account_rail,
             account_rail_action,
             focus,
-            magic: Default::default(),
+            holo: Default::default(),
             focus_action,
             reading_pane_action,
             sidebar_section,

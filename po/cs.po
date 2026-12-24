@@ -322,7 +322,7 @@ msgid "Focus Mode"
 msgstr "Režim soustředění"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "Režim soustředění"
 
 msgid "Fullscreen"
@@ -1263,8 +1263,9 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "Harper se nepodařilo spustit: {e}"
 
 #, fuzzy
 msgid "No messages"
@@ -1272,6 +1273,9 @@ msgstr "Žádné zprávy"
 
 msgid "Edit"
 msgstr "Upravit"
+
+msgid "Theme"
+msgstr "Motiv"
 
 msgid "(no subject)"
 msgstr "(bez předmětu)"
@@ -1638,11 +1642,11 @@ msgid "Turn Focus Mode On"
 msgstr "Zapnout režim soustředění"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "Vypnout režim soustředění"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "Zapnout režim soustředění"
 
 msgid "All accounts"
@@ -2317,6 +2321,16 @@ msgstr "Stahování příloh…"
 
 msgid "Signature"
 msgstr "Podpis"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "Místo"
 
 msgid "Read/Unread"
 msgstr "Přečtené/nepřečtené"
@@ -7069,7 +7083,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "Zapnout nebo vypnout režim soustředění"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "Zapnout nebo vypnout režim soustředění"
 
 msgid "Turn fullscreen on or off"
@@ -7163,7 +7177,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "Režim soustředění"
 
 #, fuzzy
@@ -8560,9 +8574,6 @@ msgstr "Dole v seznamu"
 msgid "Under the text"
 msgstr "Skrýt citovaný text"
 
-msgid "Theme"
-msgstr "Motiv"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 "Spouštěč zobrazuje ikonu nastavenou jinde. Výběrem ikony zde ji nahradíte."
@@ -8992,12 +9003,6 @@ msgstr "Všechna tlačítka se přesunou do nabídky ⋯."
 msgid "Open messages in Reader View."
 msgstr "Otevírat zprávy v režimu čtení."
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "Okamžité doručování pošty (push)"
 
@@ -9072,6 +9077,28 @@ msgstr "Ponechat beze změny"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignorovat odesílatele (adresy nebo domény)"
+
+#, fuzzy
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+"Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
+"vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "Zobrazit každý účet"
+
+#, fuzzy
+msgid "Off, it is dark and still behind the messages."
+msgstr ""
+"Při vypnutí si seznam zachová svou šířku a mění se velikost podokna čtení."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automaticky používá v širokých oknech jednořádkové zobrazení."
@@ -11724,6 +11751,22 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "Režim soustředění"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "Vypnout režim soustředění"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "Zapnout režim soustředění"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "Zapnout nebo vypnout režim soustředění"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

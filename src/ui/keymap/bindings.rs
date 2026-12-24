@@ -406,7 +406,7 @@ static BINDINGS: &[Binding] = &[
     },
     Binding {
         held: &["<Control><Shift>m"],
-        ..acc("magic-focus", Command::MagicFocus, Group::Other, i18n_noop("Turn Magic Focus Mode on or off"), "app.magic-focus")
+        ..acc("holo-mode", Command::HoloMode, Group::Other, i18n_noop("Turn Holo Mode on or off"), "app.holo-mode")
     },
     Binding {
         held: &["F11"],

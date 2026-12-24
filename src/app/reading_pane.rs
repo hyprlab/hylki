@@ -154,7 +154,7 @@ impl AppModel {
 
     /// Whether the reader is there at all.
     pub(super) fn reader_shown(&self) -> bool {
-        self.pane() != config::ReadingPane::Off || self.magic.reading
+        self.pane() != config::ReadingPane::Off || self.holo.reading
     }
 
     /// Whether the toolbar is in the list's header, at the top of the

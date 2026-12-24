@@ -109,7 +109,7 @@ impl AppModel {
         tracing::debug!(target: "hylki::drafts", "draft {} not kept yet: fetching it", m.uid);
         // Not kept yet: the reader says it is loading while the bytes come,
         // rather than leave what it showed before.
-        if inline && !self.magic_desk() && self.pane() == config::ReadingPane::Right {
+        if inline && !self.holo_desk() && self.pane() == config::ReadingPane::Right {
             self.show_message(Some(m.clone()), true);
         }
         let token = self.next_transfer;
@@ -276,7 +276,7 @@ impl AppModel {
         prefill.template =
             self.folder_kind(m.account_id, m.folder_id) == Some(FolderKind::Templates);
         let keeps_list = self.draft_keeps_list.take() == Some((m.account_id, m.id));
-        if inline && self.magic_desk() {
+        if inline && self.holo_desk() {
             self.open_inline_compose(m.account_id, prefill, None, true, sender);
         } else if inline && self.pane() == config::ReadingPane::Right {
             self.attachments.clear();

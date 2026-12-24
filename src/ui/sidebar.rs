@@ -27,7 +27,7 @@ mod contacts_view;
 mod contents;
 mod dnd;
 mod fold_counts;
-mod magic_icon;
+mod holo_icon;
 mod menus;
 mod messages;
 mod open_state;

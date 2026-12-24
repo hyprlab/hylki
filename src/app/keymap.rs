@@ -96,7 +96,7 @@ impl AppModel {
             Command::ComposeButton => return action("app.compose-button"),
             Command::ClassicLayout => return action("app.classic-layout"),
             Command::FocusMode => return action("app.focus-mode"),
-            Command::MagicFocus => return action("app.magic-focus"),
+            Command::HoloMode => return action("app.holo-mode"),
             Command::Fullscreen => return action("win.fullscreen"),
             Command::Pane(pane) => return action(&format!("app.reading-pane::{}", pane.key())),
         };

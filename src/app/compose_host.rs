@@ -7,7 +7,7 @@ use crate::config;
 use crate::models::Message;
 use crate::ui::compose::{Compose, ComposeInput, ComposePrefill};
 use crate::ui::cover_slot;
-use crate::ui::magic::DeskEnd;
+use crate::ui::holo::DeskEnd;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 
@@ -328,7 +328,7 @@ impl AppModel {
                 // window → inline: unparent from the window, drop it back in place.
                 window.set_content(None::<&gtk::Widget>);
                 window.destroy();
-                let desk = self.magic_desk();
+                let desk = self.holo_desk();
                 if desk {
                     widget.add_css_class("inline-compose-surface");
                     self.put_on_desk(&widget, self.active_account());
@@ -384,7 +384,7 @@ impl AppModel {
                     }
                     // A sent split reply turns into its card; cancel, and
                     // a send that cannot, slide it out rather than blink it.
-                    let sent = self.magic.sent.take() == Some(id);
+                    let sent = self.holo.sent.take() == Some(id);
                     let on_desk = self.clear_desk(if sent { DeskEnd::Sent } else { DeskEnd::Dropped });
                     match self.arriving.take().filter(|(cid, _, _)| *cid == id) {
                         // Its sheet flies off, and the card is there already.

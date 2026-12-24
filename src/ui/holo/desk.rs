@@ -1,4 +1,4 @@
-//! Writing in Magic Focus Mode: the composer on a sheet of its own, beside
+//! Writing in Holo Mode: the composer on a sheet of its own, beside
 //! the message it answers, or in front of it in a narrow window. It rises
 //! from below; sent, it flies off into the depth, and put away, it drops
 //! back down.
@@ -11,7 +11,7 @@ use super::camera::{within_line, Rect};
 use super::draw::DESK;
 use super::film::{to, COME_UP_MS, UNSEEN};
 use super::scene::{DeskEnd, Phase};
-use super::{page, MagicEvent, MagicStage, State};
+use super::{page, HoloEvent, HoloStage, State};
 
 /// When the composer, drawn by then, is photographed for its sheet, which is
 /// still on its way.
@@ -19,7 +19,7 @@ const FACE_AT_MS: u128 = 220;
 /// Before this it is not shown itself, however soon the sheet lies.
 const READY_AT_MS: u128 = 420;
 
-impl MagicStage {
+impl HoloStage {
     /// Whether a message is being written on the stage.
     pub(crate) fn writing(&self) -> bool {
         self.0.desk.first_child().is_some()
@@ -143,7 +143,7 @@ impl MagicStage {
             inner.desk.set_opacity(f64::from(shown).max(UNSEEN));
             inner.desk.set_can_target(shown > 0.5);
             if shown >= 1.0 {
-                self.emit(MagicEvent::DeskReady);
+                self.emit(HoloEvent::DeskReady);
             }
         }
         (draw, true)

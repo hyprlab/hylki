@@ -747,8 +747,8 @@ pub(crate) struct AppModel {
     /// master switch and the parts it strips. Applied on top of the ordinary
     /// settings, which it never changes — off, everything comes back.
     pub(super) focus: config::FocusMode,
-    /// Magic Focus Mode, for as long as it is on.
-    pub(super) magic: super::magic::Magic,
+    /// Holo Mode, for as long as it is on.
+    pub(super) holo: super::holo::Holo,
     /// The main menu's "Focus Mode" check item.
     pub(super) focus_action: gtk::gio::SimpleAction,
     /// The main menu's "Reading Pane" check item, the setting's only switch.

@@ -190,6 +190,7 @@ impl AppModel {
             rail_fold: self.rail_fold,
             reader_toolbar: self.reader_toolbar.clone(),
             focus: self.focus,
+            holo: self.holo.settings,
             swipe_enabled: self.swipe_enabled,
             row_actions: self.row_actions.clone(),
             swipe_reversed: self.swipe_reversed,

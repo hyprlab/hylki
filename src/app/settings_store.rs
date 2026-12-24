@@ -212,7 +212,7 @@ impl AppModel {
     }
 
     /// How the reader is set up, for the reading pane and for the one that
-    /// draws the pages of Magic Focus Mode ahead of it.
+    /// draws the pages of Holo Mode ahead of it.
     pub(super) fn reader_settings(&self) -> Vec<MessageViewInput> {
         use MessageViewInput as I;
         vec![

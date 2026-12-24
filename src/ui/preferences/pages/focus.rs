@@ -182,15 +182,6 @@ impl FocusPage {
             Some(i18n("Open messages in Reader View.")),
         );
 
-        // A mode of its own, with nothing of the above in it.
-        let group = new_group(i18n("Magic Focus Mode"), None);
-        add(
-            &group,
-            F::MagicBackdrop,
-            i18n("Stars and moving lights"),
-            Some(i18n("What is behind the messages. Off, it is plain and still.")),
-        );
-
         let page = Self { page, switches };
         page.update_view(model);
         page

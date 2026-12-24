@@ -319,7 +319,7 @@ msgid "Focus Mode"
 msgstr "集中モード"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "集中モード"
 
 msgid "Fullscreen"
@@ -1215,8 +1215,9 @@ msgstr "並べ替え"
 msgid "New Message from Template…"
 msgstr "テンプレートから新規メッセージを作成…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "Harperを起動できませんでした（{e}）。"
 
 #, fuzzy
 msgid "No messages"
@@ -1224,6 +1225,9 @@ msgstr "メッセージがありません"
 
 msgid "Edit"
 msgstr "編集"
+
+msgid "Theme"
+msgstr "テーマ"
 
 msgid "(no subject)"
 msgstr "（件名なし）"
@@ -1575,11 +1579,11 @@ msgid "Turn Focus Mode On"
 msgstr "集中モードをオンにする"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "集中モードをオフにする"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "集中モードをオンにする"
 
 msgid "All accounts"
@@ -2191,6 +2195,16 @@ msgstr "添付ファイルをダウンロード中…"
 
 msgid "Signature"
 msgstr "署名"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "場所"
 
 msgid "Read/Unread"
 msgstr "既読・未読"
@@ -6851,7 +6865,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "集中モードを切り替え"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "集中モードを切り替え"
 
 msgid "Turn fullscreen on or off"
@@ -6945,7 +6959,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "集中モード"
 
 #, fuzzy
@@ -8312,9 +8326,6 @@ msgstr "一覧の下部"
 msgid "Under the text"
 msgstr "引用文を隠す"
 
-msgid "Theme"
-msgstr "テーマ"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 "ランチャーには別の場所で指定したアイコンが表示されています。ここで選択する"
@@ -8747,12 +8758,6 @@ msgstr "すべてのボタンが「⋯」メニューに移動します。"
 msgid "Open messages in Reader View."
 msgstr "メッセージをリーダービューで開きます。"
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "新着メールを即時受信する（プッシュ）"
 
@@ -8830,6 +8835,27 @@ msgstr "何もしない"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "通知しない差出人（アドレスまたはドメイン）"
+
+#, fuzzy
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+"集中モードでは、メッセージ一覧と閲覧ペインにこのページの設定が適用されます。"
+"Ctrl+Shift+F またはメインメニューで有効にできます。"
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "各アカウントを表示"
+
+#, fuzzy
+msgid "Off, it is dark and still behind the messages."
+msgstr "オフにすると一覧の幅は固定され、閲覧ペインの幅が変わります。"
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "「自動」では、ウィンドウが広いときに1行で表示します。"
@@ -11475,6 +11501,22 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "集中モード"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "集中モードをオフにする"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "集中モードをオンにする"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "集中モードを切り替え"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

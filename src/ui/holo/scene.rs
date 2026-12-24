@@ -1,8 +1,9 @@
-//! What moves in Magic Focus Mode, and when: the window coming apart and
+//! What moves in Holo Mode, and when: the window coming apart and
 //! together again, and the sheets walking through the stack. No drawing
 //! here, only where everything stands at a moment.
 
 use super::camera::{pose_at, smooth, Layout, Pose, Rect, DEEPEST};
+use super::place::Place;
 
 /// A message by its account and id, as the list and the reader key it.
 pub(crate) type Key = (u32, u32);
@@ -79,7 +80,7 @@ const FADE_MS: f32 = 420.0;
 pub(super) const LOOP_SECS: f64 = 600.0;
 /// How long the room takes to start moving, to stop, and to come or go.
 const DRIFT_MS: f32 = 1600.0;
-const BACKDROP_MS: f32 = 500.0;
+const TURN_PLACE_MS: f32 = 900.0;
 
 /// A piece of the window that is neither the message nor a row: it drops
 /// away behind them.
@@ -117,9 +118,11 @@ pub(super) struct Scene {
     /// The room's own time, and how fast it runs, 0 to 1.
     time: f64,
     pace: f32,
-    /// How much there is to see behind the sheets: 1 the stars and the
-    /// lights, 0 a plain dark room.
-    pub(super) backdrop: f32,
+    /// Where the stack stands, where it stood before, and how far the one
+    /// has taken the other's place.
+    place: Place,
+    was_in: Place,
+    turned: f32,
 }
 
 /// `at` moved toward `to` by `by`; whether that moved it.
@@ -249,7 +252,9 @@ impl Scene {
             desk_glow: 0.0,
             time: 0.0,
             pace: 0.0,
-            backdrop: 1.0,
+            place: Place::Plain,
+            was_in: Place::Plain,
+            turned: 1.0,
         }
     }
 
@@ -336,12 +341,36 @@ impl Scene {
         changed
     }
 
-    /// Let the room's time run on, or come to a stop with `on` off, and
-    /// bring what is behind the sheets up or down to `backdrop`. Whether
-    /// there is anything new to see.
-    pub(super) fn drift(&mut self, on: bool, backdrop: bool, ms: f32) -> bool {
-        toward(&mut self.pace, f32::from(u8::from(on && backdrop)), ms / DRIFT_MS);
-        let faded = toward(&mut self.backdrop, f32::from(u8::from(backdrop)), ms / BACKDROP_MS);
+    /// Start out in `place`.
+    pub(super) fn stand_in(&mut self, place: Place) {
+        (self.was_in, self.place, self.turned) = (place, place, 1.0);
+    }
+
+    /// Go over to `place`, or be there `at_once`.
+    pub(super) fn turn_to(&mut self, place: Place, at_once: bool) {
+        self.was_in = self.place;
+        self.place = place;
+        self.turned = if at_once { 1.0 } else { 0.0 };
+    }
+
+    pub(super) fn stands_in(&self) -> Place {
+        self.place
+    }
+
+    pub(super) fn turning(&self) -> bool {
+        self.turned < 1.0
+    }
+
+    /// The place before, the place now, and how much of that shows.
+    pub(super) fn places(&self) -> (Place, Place, f32) {
+        (self.was_in, self.place, smooth(0.0, 1.0, self.turned))
+    }
+
+    /// Let the room's time run on, or come to a stop with `on` off, and one
+    /// place turn into another. Whether there is anything new to see.
+    pub(super) fn drift(&mut self, on: bool, ms: f32) -> bool {
+        toward(&mut self.pace, f32::from(u8::from(on && self.place.lives())), ms / DRIFT_MS);
+        let faded = toward(&mut self.turned, 1.0, ms / TURN_PLACE_MS);
         // Slow in and slow out.
         let pace = f64::from(self.pace * self.pace * (3.0 - 2.0 * self.pace));
         self.time = (self.time + f64::from(ms) / 1000.0 * pace) % LOOP_SECS;
@@ -852,15 +881,19 @@ mod tests {
     #[test]
     fn the_room_moves_only_when_it_may() {
         let mut s = entered();
+        s.stand_in(Place::Bliss);
         for _ in 0..200 {
-            assert!(s.drift(true, true, 16.0));
+            assert!(s.drift(true, 16.0));
         }
         let at = s.time();
         assert!(at > 0.0 && at < 1.0);
+        s.turn_to(Place::Plain, false);
+        assert_eq!(s.places(), (Place::Bliss, Place::Plain, 0.0));
+        assert!(s.turning());
         for _ in 0..200 {
-            s.drift(true, false, 16.0);
+            s.drift(true, 16.0);
         }
-        assert!(!s.drift(true, false, 16.0));
-        assert_eq!(s.backdrop, 0.0);
+        assert!(!s.drift(true, 16.0) && !s.turning());
+        assert_eq!(s.places().2, 1.0);
     }
 }

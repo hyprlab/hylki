@@ -328,7 +328,7 @@ msgid "Focus Mode"
 msgstr "Mode d'enfocament"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "Mode d'enfocament"
 
 msgid "Fullscreen"
@@ -1306,8 +1306,9 @@ msgstr "Ordena"
 msgid "New Message from Template…"
 msgstr "Missatge nou a partir d'una plantilla…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "No s'ha pogut contactar amb el servei: {e}"
 
 #, fuzzy
 msgid "No messages"
@@ -1315,6 +1316,9 @@ msgstr "No hi ha missatges"
 
 msgid "Edit"
 msgstr "Edita"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "(no subject)"
 msgstr "(sense assumpte)"
@@ -1694,11 +1698,11 @@ msgid "Turn Focus Mode On"
 msgstr "Activa el mode d'enfocament"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "Desactiva el mode d'enfocament"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "Activa el mode d'enfocament"
 
 msgid "All accounts"
@@ -2387,6 +2391,16 @@ msgstr "S'estan baixant els adjunts…"
 
 msgid "Signature"
 msgstr "Signatura"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "Acció"
 
 msgid "Read/Unread"
 msgstr "Llegit/No llegit"
@@ -7345,7 +7359,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
 #, fuzzy
@@ -7443,7 +7457,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "Mode d'enfocament"
 
 #, fuzzy
@@ -8895,9 +8909,6 @@ msgstr "A la part inferior de la llista"
 msgid "Under the text"
 msgstr "Amaga el text citat"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 "El llançador mostra un conjunt d'icones en un altre lloc. Triar-ne un aquí "
@@ -9338,12 +9349,6 @@ msgstr "Tots els botons van al seu menú ⋯."
 msgid "Open messages in Reader View."
 msgstr "Obre els missatges a la vista de lector."
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "Correu nou instantani (push)"
 
@@ -9424,6 +9429,23 @@ msgid "Leave as is"
 msgstr "Desa com a PDF"
 
 msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "Mostra cada compte"
+
+msgid "Off, it is dark and still behind the messages."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -12214,6 +12236,22 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "Mode d'enfocament"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "Desactiva el mode d'enfocament"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "Activa el mode d'enfocament"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "Activa o desactiva el mode d'enfocament"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

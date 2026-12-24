@@ -380,16 +380,16 @@ impl AppModel {
         {
             let s = sender.input_sender().clone();
             out.push(Entry {
-                title: if self.magic.on {
-                    i18n("Turn Magic Focus Mode Off")
+                title: if self.holo.on {
+                    i18n("Turn Holo Mode Off")
                 } else {
-                    i18n("Turn Magic Focus Mode On")
+                    i18n("Turn Holo Mode On")
                 },
                 detail: action.clone(),
-                key: key_of(Shortcut::Run(Command::MagicFocus)),
+                key: key_of(Shortcut::Run(Command::HoloMode)),
                 action: true,
                 run: Box::new(move || {
-                    let _ = s.send(AppMsg::Magic(super::magic::MagicMsg::Toggle));
+                    let _ = s.send(AppMsg::Holo(super::holo::HoloMsg::Toggle));
                 }),
             });
         }

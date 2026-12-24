@@ -28,7 +28,7 @@ pub(super) struct Drawer(Rc<Inner>);
 impl Drawer {
     /// `glass` slides out of the edge `at`.
     pub(super) fn new(glass: &impl IsA<gtk::Widget>, at: gtk::Align) -> Self {
-        glass.add_css_class("magic-glass");
+        glass.add_css_class("holo-glass");
         frost(&glass.display());
         let slot = gtk::Revealer::new();
         slot.set_transition_type(if at == gtk::Align::End {
@@ -147,6 +147,6 @@ fn frost(display: &gdk::Display) {
     }
     let css = gtk::CssProvider::new();
     css.connect_parsing_error(|_, _, _| {});
-    css.load_from_string(".magic-glass { backdrop-filter: blur(18px); }");
+    css.load_from_string(".holo-glass { backdrop-filter: blur(18px); }");
     gtk::style_context_add_provider_for_display(display, &css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
 }

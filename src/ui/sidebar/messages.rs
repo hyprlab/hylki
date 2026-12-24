@@ -200,7 +200,7 @@ pub(crate) enum SidebarInput {
     /// and so the one to show the widgets the modules lend both: the
     /// gallery's controls and the modules' searches.
     HoldModules(bool),
-    /// Whether this instance is Magic Focus Mode's, on its drawer of glass:
+    /// Whether this instance is Holo Mode's, on its drawer of glass:
     /// always with the account rail, whose accounts then open their Inbox.
     SetGlass(bool),
     /// Whether any account is syncing — spins the refresh button.

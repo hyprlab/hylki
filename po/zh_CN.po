@@ -309,7 +309,7 @@ msgid "Focus Mode"
 msgstr "专注模式"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "专注模式"
 
 msgid "Fullscreen"
@@ -1176,14 +1176,18 @@ msgstr "排序"
 msgid "New Message from Template…"
 msgstr "从模板新建邮件…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "无法启动 Harper：{e}"
 
 msgid "No messages"
 msgstr "没有邮件"
 
 msgid "Edit"
 msgstr "编辑"
+
+msgid "Theme"
+msgstr "主题"
 
 msgid "(no subject)"
 msgstr "（无主题）"
@@ -1514,11 +1518,11 @@ msgid "Turn Focus Mode On"
 msgstr "开启专注模式"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "关闭专注模式"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "开启专注模式"
 
 msgid "All accounts"
@@ -2088,6 +2092,16 @@ msgstr "正在下载附件…"
 
 msgid "Signature"
 msgstr "签名"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "地点"
 
 msgid "Read/Unread"
 msgstr "已读/未读"
@@ -6491,7 +6505,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "开启或关闭专注模式"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "开启或关闭专注模式"
 
 msgid "Turn fullscreen on or off"
@@ -6577,7 +6591,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "专注模式"
 
 msgid "Keep Folders"
@@ -7879,9 +7893,6 @@ msgstr "列表底部"
 msgid "Under the text"
 msgstr "文本下方"
 
-msgid "Theme"
-msgstr "主题"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr "启动器在其他位置显示了一套图标。在此处选择一套会替换它。"
 
@@ -8294,12 +8305,6 @@ msgstr "所有按钮都会收进 ⋯ 菜单。"
 msgid "Open messages in Reader View."
 msgstr "在阅读器视图中打开邮件。"
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "即时收取新邮件（推送）"
 
@@ -8374,6 +8379,27 @@ msgstr "保持原样"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "忽略的发件人（地址或域名）"
+
+#, fuzzy
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+"开启后，邮件列表和阅读窗格将改用此页面的设置，而非各自的设置。Ctrl+Shift+F 或"
+"主菜单可将其开启。"
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "分别显示每个账户"
+
+#, fuzzy
+msgid "Off, it is dark and still behind the messages."
+msgstr "关闭时，列表保持其宽度，阅读窗格随之调整。"
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "自动模式在宽窗口中采用单行显示。"
@@ -10864,6 +10890,22 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "专注模式"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "关闭专注模式"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "开启专注模式"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "开启或关闭专注模式"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

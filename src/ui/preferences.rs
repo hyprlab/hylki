@@ -48,7 +48,7 @@ pub(crate) use messages::{PrefInit, PrefInput, PrefOutput};
 use navigation::{side_page, SIDE_PAGES};
 use pages::{
     AppearancePage, AssistantsPage, BackupPage, ComposingPage, ConversationsPage, DateTimePage,
-    FocusPage,
+    FocusPage, HoloPage,
     GeneralPage, ListPage, PrivacyPage, ReadingPage, SidebarPage, SystemPage,
 };
 use rows::{compose_font_setup, middle_ellipsize, widen_combo_value, widen_page};
@@ -119,6 +119,9 @@ pub(crate) struct Preferences {
     /// Focus Mode's switches, kept whole so each toggle hands the app the
     /// full set (the main menu and Ctrl+Shift+F flip the master switch too).
     focus: crate::config::FocusMode,
+    /// Holo Mode's settings, kept whole likewise: the mode's own panel sets
+    /// the theme too.
+    holo: crate::config::HoloSettings,
     /// The three drop zones of the toolbar editor, filled from `toolbar`.
     toolbar_editor: Option<ToolbarEditor>,
     /// The single-line columns being edited (#334), and their editor.
@@ -170,6 +173,7 @@ pub(crate) struct Preferences {
     system: Option<SystemPage>,
     backup: Option<BackupPage>,
     focus_mode: Option<FocusPage>,
+    holo_page: Option<HoloPage>,
     /// Whether Translation's page is in its slot yet.
     translation_built: bool,
     /// Settings → Calendars' first switch, until it is bound to Settings →
@@ -440,6 +444,7 @@ impl Component for Preferences {
             custom_sound: crate::config::custom_sound(),
             toolbar: init.reader_toolbar.clone(),
             focus: init.focus,
+            holo: init.holo,
             toolbar_editor: None,
             list_columns: init.list_columns.clone(),
             column_editor: None,
@@ -477,6 +482,7 @@ impl Component for Preferences {
             system: None,
             backup: None,
             focus_mode: None,
+            holo_page: None,
             translation_built: false,
             calendar_switch: None,
             contacts_bound: false,
@@ -534,6 +540,9 @@ impl Component for Preferences {
     /// them; the view itself has none left.
     fn pre_view() {
         if let Some(p) = &model.general {
+            p.update_view(model);
+        }
+        if let Some(p) = &model.holo_page {
             p.update_view(model);
         }
         if let Some(p) = &model.focus_mode {
@@ -689,6 +698,15 @@ impl Component for Preferences {
             }
             PrefInput::ToggleAccountRail(on) => self.on_toggle_account_rail(on, sender),
             PrefInput::ToggleFocus(part, on) => self.on_toggle_focus(part, on, sender),
+            PrefInput::SetHoloTheme(theme) => {
+                self.set_holo(crate::config::HoloSettings { theme, ..self.holo }, &sender);
+            }
+            PrefInput::ToggleHoloBackground(background) => {
+                self.set_holo(crate::config::HoloSettings { background, ..self.holo }, &sender);
+            }
+            PrefInput::SetHolo(holo) => {
+                self.holo = holo;
+            }
             PrefInput::SetFocusLayout(index) => {
                 self.focus.layout = choices::list_layout_at(index);
                 let _ = sender.output(PrefOutput::SetFocusMode(self.focus));

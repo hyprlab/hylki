@@ -216,11 +216,12 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Focus Mode:** Ctrl+Shift+F folds the toolbars, sidebar and list down to
   what you are reading, and puts it back afterwards. All of it is set on its
   own page in Settings.
-- **Magic Focus Mode:** Ctrl+Shift+M turns the open message into a sheet of
-  paper in a 3D room, with the rest of the list stacked behind it to walk
-  through with the arrow keys or the mouse wheel. The accounts and folders slide
-  out from the left; reply, archive and the rest from the right. See
-  [Magic Focus Mode](DOCUMENTATION.md#magic-focus-mode).
+- **Holo Mode:** Ctrl+Shift+M turns the open message into a sheet of paper in a
+  3D scene, with the rest of the list stacked behind it to walk through with the
+  arrow keys or the mouse wheel. The accounts and folders slide out from the
+  left; reply, archive and the rest from the right. Three themes: a starry room,
+  a green meadow under a blue sky, and a tropical beach at sunset. See
+  [Holo Mode](DOCUMENTATION.md#holo-mode).
 - **A customizable reader toolbar:** reorder its buttons, or drag them in and
   out, in Settings → Appearance.
 - **A single-line message list:** sender, subject and the start of the

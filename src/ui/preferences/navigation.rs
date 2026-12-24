@@ -101,6 +101,12 @@ pub(super) const SIDE_PAGES: &[(&str, &[SidePage])] = &[
                 accounts: false,
             },
             SidePage {
+                id: "holo",
+                title: i18n_noop("Holo Mode"),
+                icon: "hylki-holo-symbolic",
+                accounts: false,
+            },
+            SidePage {
                 id: "sidebar",
                 title: i18n_noop("Sidebar"),
                 icon: "sidebar-show-symbolic",

@@ -70,6 +70,12 @@ impl Preferences {
                 self.focus_mode = Some(p);
                 page
             }
+            "holo" => {
+                let p = HoloPage::build(self, &view);
+                let page = p.page.clone();
+                self.holo_page = Some(p);
+                page
+            }
             "sidebar" => {
                 let p = SidebarPage::build(self, &view);
                 self.init_sidebar_page(&p, &init);

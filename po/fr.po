@@ -325,7 +325,7 @@ msgid "Focus Mode"
 msgstr "Mode Focus"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "Mode Focus"
 
 msgid "Fullscreen"
@@ -1254,14 +1254,18 @@ msgstr "Trier"
 msgid "New Message from Template…"
 msgstr "Nouveau message à partir d’un modèle…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "Harper n’a pas pu démarrer : {e}"
 
 msgid "No messages"
 msgstr ""
 
 msgid "Edit"
 msgstr "Modifier"
+
+msgid "Theme"
+msgstr "Thème"
 
 msgid "(no subject)"
 msgstr "(sans objet)"
@@ -1613,11 +1617,11 @@ msgid "Turn Focus Mode On"
 msgstr "Activer le mode Focus"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "Désactiver le mode Focus"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "Activer le mode Focus"
 
 msgid "All accounts"
@@ -2273,6 +2277,16 @@ msgstr "Téléchargement des pièces jointes…"
 
 msgid "Signature"
 msgstr "Signature"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "Lieu"
 
 msgid "Read/Unread"
 msgstr "Lu/Non lu"
@@ -7023,7 +7037,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "Activer ou désactiver le mode Focus"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "Activer ou désactiver le mode Focus"
 
 msgid "Turn fullscreen on or off"
@@ -7117,7 +7131,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "Mode Focus"
 
 msgid "Keep Folders"
@@ -8484,9 +8498,6 @@ msgstr "Bas de la liste"
 msgid "Under the text"
 msgstr "Sous le texte"
 
-msgid "Theme"
-msgstr "Thème"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 "Le lanceur affiche une icône définie ailleurs. En choisir une ici la "
@@ -8925,12 +8936,6 @@ msgstr "Chaque bouton passe dans son menu ⋯."
 msgid "Open messages in Reader View."
 msgstr "Ouvre les messages en mode Lecture."
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "Nouveaux messages instantanés (Push)"
 
@@ -9009,6 +9014,28 @@ msgstr "Laisser tel quel"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignorer des expéditeurs (adresses ou domaines)"
+
+#, fuzzy
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+"Tant que cette option est activée, cette page décide de la disposition à la "
+"place des autres paramètres. Ctrl+Maj+F ou le menu principal l’active."
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "Afficher chaque compte"
+
+#, fuzzy
+msgid "Off, it is dark and still behind the messages."
+msgstr ""
+"Désactivé, elle conserve sa largeur et c’est le lecteur qui se redimensionne."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatique utilise des lignes simples dans les fenêtres larges."
@@ -11683,6 +11710,22 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "Mode Focus"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "Désactiver le mode Focus"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "Activer le mode Focus"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "Activer ou désactiver le mode Focus"
+
+#, fuzzy
 #~ msgid "Leave Magic Focus Mode"
 #~ msgstr "Démarrer en mode Focus"
 
@@ -11779,13 +11822,6 @@ msgstr "Hyprlab"
 #~ msgid "The code could not be copied. Select it to copy it by hand."
 #~ msgstr ""
 #~ "Le code n’a pas pu être copié. Sélectionnez-le pour le copier à la main."
-
-#~ msgid ""
-#~ "While it is on, this page decides the layout in place of the other "
-#~ "settings. Ctrl+Shift+F or the main menu turns it on."
-#~ msgstr ""
-#~ "Tant que cette option est activée, cette page décide de la disposition à "
-#~ "la place des autres paramètres. Ctrl+Maj+F ou le menu principal l’active."
 
 #~ msgid "Fold the sidebar to the icon rail"
 #~ msgstr "Replier la barre latérale en bandeau d’icônes"

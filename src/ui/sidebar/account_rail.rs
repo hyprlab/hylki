@@ -186,7 +186,7 @@ impl Sidebar {
     /// A rail item was clicked: list what it holds, and open the view last
     /// open there (its default the first time, or when it is already the
     /// one listed). The floating sidebar only lists it: it is for looking
-    /// around, and opening a view would fold it away. Magic Focus Mode's
+    /// around, and opening a view would fold it away. Holo Mode's
     /// stays, and always opens the default.
     pub(super) fn on_rail_pick(
         &mut self,
@@ -417,15 +417,15 @@ impl Sidebar {
             list.append(row);
         }
         // On its own glass the mode has a button to end it.
-        let magic = (!self.glass).then(magic_row);
-        if let Some(row) = &magic {
+        let holo = (!self.glass).then(holo_row);
+        if let Some(row) = &holo {
             edge_marked(row);
             list.append(row);
         }
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
         edge_marked(&row);
         list.append(&row);
-        let magic = magic.map(|row| row.downgrade());
+        let holo = holo.map(|row| row.downgrade());
         let update = update.map(|row| row.downgrade());
         let refresh = refresh.map(|row| row.downgrade());
         let s = sender.clone();
@@ -436,8 +436,8 @@ impl Sidebar {
             }
             let action = if update.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "win.updates"
-            } else if magic.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
-                "app.magic-focus"
+            } else if holo.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
+                "app.holo-mode"
             } else {
                 "win.accounts"
             };
@@ -513,16 +513,16 @@ impl Sidebar {
     }
 }
 
-/// Magic Focus Mode's item: an icon as gray as the others, until the pointer
+/// Holo Mode's item: an icon as gray as the others, until the pointer
 /// is on it.
-fn magic_row() -> gtk::ListBoxRow {
+fn holo_row() -> gtk::ListBoxRow {
     let row = gtk::ListBoxRow::new();
     let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     hbox.add_css_class("folder-row");
     hbox.set_halign(gtk::Align::Center);
-    hbox.append(&super::magic_icon::magic_icon(&row));
+    hbox.append(&super::holo_icon::holo_icon(&row));
     row.set_child(Some(&hbox));
-    row.set_tooltip_text(Some(&i18n("Magic Focus Mode")));
+    row.set_tooltip_text(Some(&i18n("Holo Mode")));
     row
 }
 

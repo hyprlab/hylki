@@ -35,15 +35,15 @@ pub(super) fn stage_focus(sender: &ComponentSender<AppModel>) {
     }
 }
 
-/// HYLKI_SHOWCASE_MAGIC=<seconds>[,<seconds>…] turns Magic Focus Mode on,
-/// and off again at the next time. HYLKI_MAGIC_SLOW=<times> slows its film.
-pub(super) fn stage_magic(sender: &ComponentSender<AppModel>) {
-    let times = std::env::var("HYLKI_SHOWCASE_MAGIC").unwrap_or_default();
+/// HYLKI_SHOWCASE_HOLO=<seconds>[,<seconds>…] turns Holo Mode on,
+/// and off again at the next time. HYLKI_HOLO_SLOW=<times> slows its film.
+pub(super) fn stage_holo(sender: &ComponentSender<AppModel>) {
+    let times = std::env::var("HYLKI_SHOWCASE_HOLO").unwrap_or_default();
     for at in times.split(',').filter_map(|v| v.trim().parse::<f64>().ok()) {
         let s = sender.clone();
         gtk::glib::timeout_add_local_once(
             std::time::Duration::from_millis((at * 1000.0) as u64),
-            move || s.input(AppMsg::Magic(crate::app::magic::MagicMsg::Toggle)),
+            move || s.input(AppMsg::Holo(crate::app::holo::HoloMsg::Toggle)),
         );
     }
 }

@@ -1,5 +1,5 @@
-//! Drawing the messages next in line in Magic Focus Mode before they are
-//! opened (`ui::magic::ahead`): which ones, from what, and when.
+//! Drawing the messages next in line in Holo Mode before they are
+//! opened (`ui::holo::ahead`): which ones, from what, and when.
 //!
 //! Only the few sheets a step or two away are drawn, however long the list
 //! is, and one at a time. What a message needs for it is asked for the way
@@ -16,9 +16,9 @@ use relm4::prelude::*;
 use super::super::conversation::{body_key, BodyKey};
 use super::super::model::AppModel;
 use super::super::msg::AppMsg;
-use super::MagicMsg;
+use super::HoloMsg;
 use crate::models::{preview_is_encrypted, thread_ids, Message};
-use crate::ui::magic::{AheadReader, Key, Order};
+use crate::ui::holo::{AheadReader, Key, Order};
 use crate::ui::message_list::Stacked;
 use crate::ui::message_view::{CardAttachment, MessageViewInput};
 use crate::worker::MailRequest;
@@ -55,27 +55,27 @@ impl AppModel {
     }
 
     fn look_ahead_in(&mut self, ms: u64) {
-        if !self.magic.on || std::mem::replace(&mut self.magic.ahead.looks, true) {
+        if !self.holo.on || std::mem::replace(&mut self.holo.ahead.looks, true) {
             return;
         }
         let s = self.self_sender.clone();
         gtk::glib::timeout_add_local_once(Duration::from_millis(ms), move || {
-            let _ = s.send(AppMsg::Magic(MagicMsg::LookAhead));
+            let _ = s.send(AppMsg::Holo(HoloMsg::LookAhead));
         });
     }
 
     /// The settings of the reader changed, or the mode ended: begin anew.
     pub(in crate::app) fn end_ahead(&mut self) {
-        let heading = self.magic.ahead.heading;
-        self.magic.ahead = Ahead { heading, ..Ahead::default() };
-        if let Some(stage) = &self.magic.stage {
+        let heading = self.holo.ahead.heading;
+        self.holo.ahead = Ahead { heading, ..Ahead::default() };
+        if let Some(stage) = &self.holo.stage {
             stage.forget_ahead();
         }
     }
 
     /// The answer to a [`MailRequest::LoadRelated`] sent from here.
     pub(in crate::app) fn related_ahead(&mut self, key: Key, messages: &[Message]) {
-        if let Some(slot @ None) = self.magic.ahead.related.get_mut(&key) {
+        if let Some(slot @ None) = self.holo.ahead.related.get_mut(&key) {
             *slot = Some(messages.to_vec());
             self.look_ahead();
         }
@@ -83,17 +83,17 @@ impl AppModel {
 
     /// Conversations of the account have changed.
     pub(in crate::app) fn forget_related_ahead(&mut self, account_id: u32) {
-        self.magic.ahead.related.retain(|(a, _), _| *a != account_id);
+        self.holo.ahead.related.retain(|(a, _), _| *a != account_id);
         self.look_ahead();
     }
 
     /// Draw the first sheet in reach that does not wear its page yet.
     pub(super) fn on_look_ahead(&mut self) {
-        self.magic.ahead.looks = false;
-        let Some(stage) = self.magic.stage.clone().filter(|_| self.magic.on && self.magic.reading) else {
+        self.holo.ahead.looks = false;
+        let Some(stage) = self.holo.stage.clone().filter(|_| self.holo.on && self.holo.reading) else {
             return;
         };
-        if self.magic.ahead.drawing.is_some() || self.showing_outbox || self.magic_writes() {
+        if self.holo.ahead.drawing.is_some() || self.showing_outbox || self.holo_writes() {
             return;
         }
         // The message being opened goes first.
@@ -101,7 +101,7 @@ impl AppModel {
             self.look_ahead_in(80);
             return;
         }
-        let back = self.magic.ahead.heading < 0;
+        let back = self.holo.ahead.heading < 0;
         let reach = PLACES.map(|p| if back { -p } else { p });
         let most = |sign: i32| reach.iter().map(|p| p * sign).max().unwrap_or(0);
         let mut stack = self.message_list.model().stack(most(-1), most(1));
@@ -124,8 +124,8 @@ impl AppModel {
     }
 
     fn draw_ahead(&mut self, key: Key, mark: u64, order: Order) {
-        let Some(stage) = self.magic.stage.clone() else { return };
-        if self.magic.ahead.reader.is_none() {
+        let Some(stage) = self.holo.stage.clone() else { return };
+        if self.holo.ahead.reader.is_none() {
             let mut settings = self.reader_settings();
             settings.push(MessageViewInput::SetTags(self.tags.clone()));
             settings.push(MessageViewInput::SetTemplateFolders(self.template_folders()));
@@ -133,26 +133,26 @@ impl AppModel {
             settings.push(MessageViewInput::SetUnopened(!self.remote_ahead));
             let s = self.self_sender.clone();
             let reader = AheadReader::new(settings, move |whole| {
-                let _ = s.send(AppMsg::Magic(MagicMsg::DrawnAhead(whole)));
+                let _ = s.send(AppMsg::Holo(HoloMsg::DrawnAhead(whole)));
             });
             stage.seat_ahead(reader.widget());
-            self.magic.ahead.reader = Some(reader);
+            self.holo.ahead.reader = Some(reader);
         }
-        self.magic.ahead.drawing = Some((key, mark));
-        if let Some(reader) = &self.magic.ahead.reader {
+        self.holo.ahead.drawing = Some((key, mark));
+        if let Some(reader) = &self.holo.ahead.reader {
             reader.draw(order);
         }
     }
 
     pub(super) fn on_drawn_ahead(&mut self, whole: bool) {
-        let Some((key, mark)) = self.magic.ahead.drawing.take() else { return };
-        let (Some(stage), Some(reader)) = (&self.magic.stage, &self.magic.ahead.reader) else { return };
+        let Some((key, mark)) = self.holo.ahead.drawing.take() else { return };
+        let (Some(stage), Some(reader)) = (&self.holo.stage, &self.holo.ahead.reader) else { return };
         let since = Instant::now();
         if let Some(picture) = reader.picture() {
             stage.set_ahead(key, mark, &picture);
         }
         tracing::debug!(
-            target: "hylki::magic",
+            target: "hylki::holo",
             "{key:?} drawn ahead (whole: {whole}), on its sheet in {:?}", since.elapsed(),
         );
         self.look_ahead();
@@ -241,14 +241,14 @@ impl AppModel {
         if ids.is_empty() {
             return Some(conv);
         }
-        match self.magic.ahead.related.get(&(m.account_id, m.id)) {
+        match self.holo.ahead.related.get(&(m.account_id, m.id)) {
             Some(Some(messages)) => {
                 let messages = messages.clone();
                 Some(self.joined(m, conv.clone(), messages).unwrap_or(conv))
             }
             Some(None) => None,
             None => {
-                self.magic.ahead.related.insert((m.account_id, m.id), None);
+                self.holo.ahead.related.insert((m.account_id, m.id), None);
                 self.send_to(m.account_id, MailRequest::LoadRelated { message_id: m.id, ids });
                 None
             }
@@ -272,12 +272,12 @@ impl AppModel {
         if crate::desktop::power::fetches_ahead() && missing.iter().all(may_ask) {
             let load = missing
                 .iter()
-                .filter(|m| !self.magic.ahead.bodies.contains(&body_key(m)))
+                .filter(|m| !self.holo.ahead.bodies.contains(&body_key(m)))
                 .filter_map(|m| Some((m.account_id, m.id, m.uid, self.resolve_folder_path(m)?)))
                 .collect();
             let asked: Vec<BodyKey> = missing.iter().map(|m| body_key(m)).collect();
             self.request_bodies(load);
-            self.magic.ahead.bodies.extend(asked);
+            self.holo.ahead.bodies.extend(asked);
         }
         None
     }
@@ -292,11 +292,11 @@ impl AppModel {
                 continue;
             }
             let Some(path) = self.resolve_folder_path(m) else { continue };
-            let known = self.magic.ahead.files.get(&key).copied();
+            let known = self.holo.ahead.files.get(&key).copied();
             let asked = known.unwrap_or_else(Instant::now);
             if known.is_none() {
                 let download = near && crate::desktop::power::fetches_ahead();
-                self.magic.ahead.files.insert(key, asked);
+                self.holo.ahead.files.insert(key, asked);
                 self.send_to(
                     m.account_id,
                     MailRequest::LoadAttachments { message_id: m.id, path, uid: m.uid, download },

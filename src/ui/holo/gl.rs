@@ -1,4 +1,4 @@
-//! The little of OpenGL that Magic Focus Mode draws with: programs, meshes,
+//! The little of OpenGL that Holo Mode draws with: programs, meshes,
 //! pictures and offscreen canvases, over GTK's own context. Everything here
 //! needs that context current.
 
@@ -28,6 +28,14 @@ pub(super) struct Picture {
     pub(super) id: glow::Texture,
     pub(super) width: i32,
     pub(super) height: i32,
+}
+
+/// How a picture goes on past its edges.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Wrap {
+    Edge,
+    Mirror,
+    Tile,
 }
 
 /// An offscreen canvas, smoothed by `samples` when there are any.
@@ -69,7 +77,7 @@ impl Gl {
             } else {
                 "#version 150\n"
             };
-            tracing::info!(target: "hylki::magic", "OpenGL {major}.{minor}{}: {}", if es { " ES" } else { "" }, raw.get_parameter_string(glow::RENDERER));
+            tracing::info!(target: "hylki::holo", "OpenGL {major}.{minor}{}: {}", if es { " ES" } else { "" }, raw.get_parameter_string(glow::RENDERER));
             Ok(Self { raw, header, _egl: egl })
         }
     }
@@ -151,7 +159,7 @@ impl Gl {
 
     /// Put a GTK texture on the card, with the smaller copies distance and
     /// blur read from.
-    pub(super) fn upload(&self, texture: &gdk::Texture) -> Result<Picture, String> {
+    pub(super) fn upload(&self, texture: &gdk::Texture, wrap: Wrap) -> Result<Picture, String> {
         let (width, height) = (texture.width(), texture.height());
         // SAFETY: a query on the current context.
         let largest = unsafe { self.raw.get_parameter_i32(glow::MAX_TEXTURE_SIZE) };
@@ -183,6 +191,13 @@ impl Gl {
             gl.pixel_store_i32(glow::UNPACK_ROW_LENGTH, 0);
             gl.generate_mipmap(glow::TEXTURE_2D);
             self.smooth(true);
+            let past = match wrap {
+                Wrap::Edge => glow::CLAMP_TO_EDGE,
+                Wrap::Mirror => glow::MIRRORED_REPEAT,
+                Wrap::Tile => glow::REPEAT,
+            };
+            gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, past as i32);
+            gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_T, past as i32);
             Ok(Picture { id, width, height })
         }
     }

@@ -1,6 +1,6 @@
-//! Magic Focus Mode: the window falls away, the open message becomes a
-//! sheet of paper in a dark room, and the rest of the list stands behind it
-//! as a stack to walk through.
+//! Holo Mode: the window falls away, the open message becomes a sheet of
+//! paper in the place the theme names, and the rest of the list stands
+//! behind it as a stack to walk through.
 //!
 //! The room is drawn with OpenGL on one area over the panes. The message in
 //! front is the reader itself, moved onto the front sheet for as long as
@@ -32,7 +32,9 @@ mod gl;
 mod page;
 mod panel;
 mod pieces;
+mod place;
 mod scene;
+mod scenery;
 mod wheel;
 
 pub(crate) use ahead::{AheadReader, Order};
@@ -45,10 +47,11 @@ use drawer::Drawer;
 use panel::Panel;
 pub(crate) use scene::{DeskEnd, Key};
 use scene::Scene;
+use scenery::Scenery;
 
 /// What is asked of the app.
 #[derive(Clone, Debug)]
-pub(crate) enum MagicEvent {
+pub(crate) enum HoloEvent {
     /// Walk so many conversations deeper into the stack, or back out of it.
     Step(i32),
     /// A sheet further back was clicked.
@@ -171,19 +174,18 @@ struct Inner {
     over: Cell<Option<Key>>,
     over_desk: Cell<bool>,
     wheel: wheel::Wheel,
-    /// Whether there are stars and lights behind the sheets, and when they
-    /// were last drawn.
-    backdrop: Cell<bool>,
+    /// What is behind the sheets, and when it was last drawn.
+    scenery: Scenery,
     drawn: Cell<i64>,
     ticking: Cell<bool>,
     last: Cell<i64>,
     measure: Box<dyn Fn(&gtk::Widget) -> Measured>,
-    emit: Rc<dyn Fn(MagicEvent)>,
+    emit: Rc<dyn Fn(HoloEvent)>,
 }
 
 /// The stage. Cheap to clone.
 #[derive(Clone)]
-pub(crate) struct MagicStage(Rc<Inner>);
+pub(crate) struct HoloStage(Rc<Inner>);
 
 impl Inner {
     fn layout_to(&self, w: i32, h: i32) -> Layout {
@@ -192,7 +194,7 @@ impl Inner {
     }
 }
 
-impl MagicStage {
+impl HoloStage {
     /// A stage over `panes`, which `root` then holds in their place.
     /// `home` is the box the reader is in.
     pub(crate) fn new(
@@ -200,13 +202,13 @@ impl MagicStage {
         home: &gtk::Box,
         swap: &ReaderSwap,
         measure: impl Fn(&gtk::Widget) -> Measured + 'static,
-        emit: impl Fn(MagicEvent) + 'static,
+        emit: impl Fn(HoloEvent) + 'static,
     ) -> Self {
         let stage = gtk::Overlay::new();
-        stage.add_css_class("magic-stage");
+        stage.add_css_class("holo-stage");
         stage.set_visible(false);
         let face = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        face.add_css_class("magic-face");
+        face.add_css_class("holo-face");
         face.set_overflow(gtk::Overflow::Hidden);
 
         let ahead = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -221,23 +223,23 @@ impl MagicStage {
         let deeper = arrow_button(&i18n("Next message"));
         let nearer = arrow_button(&i18n("Previous message"));
         let handle = gtk::Button::new();
-        handle.add_css_class("magic-handle");
+        handle.add_css_class("holo-handle");
         handle.set_tooltip_text(Some(&i18n("Show sidebar")));
         handle.set_focus_on_click(false);
         let actions = gtk::Button::new();
-        actions.add_css_class("magic-handle");
+        actions.add_css_class("holo-handle");
         actions.add_css_class("end");
         actions.set_tooltip_text(Some(&i18n("Show message actions")));
         actions.set_focus_on_click(false);
         let desk = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        desk.add_css_class("magic-desk");
+        desk.add_css_class("holo-desk");
         desk.set_overflow(gtk::Overflow::Hidden);
         desk.set_visible(false);
-        let emit: Rc<dyn Fn(MagicEvent)> = Rc::new(emit);
+        let emit: Rc<dyn Fn(HoloEvent)> = Rc::new(emit);
         let ask = emit.clone();
-        let panel = Panel::new(move || ask(MagicEvent::Actions));
+        let panel = Panel::new(move || ask(HoloEvent::Actions));
         let glass = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        glass.add_css_class("magic-side");
+        glass.add_css_class("holo-side");
         glass.set_overflow(gtk::Overflow::Hidden);
         let side = Drawer::new(&glass, gtk::Align::Start);
         // Its place is worked out in full (see `place_children`).
@@ -249,11 +251,11 @@ impl MagicStage {
         content.set_label(&i18n("Exit"));
         let close = gtk::Button::new();
         close.set_child(Some(&content));
-        close.add_css_class("magic-close");
-        close.set_tooltip_text(Some(&i18n("Exit Magic Focus Mode")));
+        close.add_css_class("holo-close");
+        close.set_tooltip_text(Some(&i18n("Exit Holo Mode")));
         close.set_focus_on_click(false);
         let caption = gtk::Label::new(None);
-        caption.add_css_class("magic-caption");
+        caption.add_css_class("holo-caption");
         caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
         caption.set_can_target(false);
 
@@ -313,7 +315,7 @@ impl MagicStage {
             over: Cell::new(None),
             over_desk: Cell::new(false),
             wheel: Default::default(),
-            backdrop: Cell::new(true),
+            scenery: Scenery::default(),
             drawn: Cell::new(0),
             ticking: Cell::new(false),
             last: Cell::new(0),
@@ -340,7 +342,7 @@ impl MagicStage {
         let weak = Rc::downgrade(&this.0);
         swap.connect_revealed(move |ready| {
             if let Some(inner) = weak.upgrade().filter(|i| ready && i.state.get() == State::On) {
-                MagicStage(inner).reader_ready();
+                HoloStage(inner).reader_ready();
             }
         });
         this
@@ -450,7 +452,7 @@ impl MagicStage {
         self.0.side.close();
         if had {
             self.free_keys();
-            self.emit(MagicEvent::Settled);
+            self.emit(HoloEvent::Settled);
         }
     }
 
@@ -482,13 +484,7 @@ impl MagicStage {
         }
     }
 
-    /// Whether there are stars and moving lights behind the sheets.
-    pub(crate) fn set_backdrop(&self, on: bool) {
-        self.0.backdrop.set(on);
-        self.wake();
-    }
-
-    fn emit(&self, event: MagicEvent) {
+    fn emit(&self, event: HoloEvent) {
         (self.0.emit)(event);
     }
 
@@ -541,7 +537,7 @@ impl MagicStage {
     }
 
     fn wire(&self, close: &gtk::Button) {
-        let on = |button: &gtk::Button, event: MagicEvent| {
+        let on = |button: &gtk::Button, event: HoloEvent| {
             let weak = Rc::downgrade(&self.0);
             button.connect_clicked(move |_| {
                 if let Some(inner) = weak.upgrade() {
@@ -549,21 +545,21 @@ impl MagicStage {
                 }
             });
         };
-        on(&self.0.deeper, MagicEvent::Step(1));
-        on(&self.0.nearer, MagicEvent::Step(-1));
-        on(close, MagicEvent::Leave);
+        on(&self.0.deeper, HoloEvent::Step(1));
+        on(&self.0.nearer, HoloEvent::Step(-1));
+        on(close, HoloEvent::Leave);
         let motion = gtk::EventControllerMotion::new();
         let weak = Rc::downgrade(&self.0);
         motion.connect_enter(move |_, _, _| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
-                (inner.emit)(MagicEvent::Sidebar { by_keys: false });
+                (inner.emit)(HoloEvent::Sidebar { by_keys: false });
             }
         });
         self.0.handle.add_controller(motion);
         let weak = Rc::downgrade(&self.0);
         self.0.handle.connect_clicked(move |button| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
-                (inner.emit)(MagicEvent::Sidebar { by_keys: button.has_focus() });
+                (inner.emit)(HoloEvent::Sidebar { by_keys: button.has_focus() });
             }
         });
         let motion = gtk::EventControllerMotion::new();
@@ -586,7 +582,7 @@ impl MagicStage {
             let weak = Rc::downgrade(&self.0);
             drawer.widget().connect_reveal_child_notify(move |_| {
                 if let Some(inner) = weak.upgrade() {
-                    MagicStage(inner).wake();
+                    HoloStage(inner).wake();
                 }
             });
         }
@@ -602,7 +598,7 @@ impl MagicStage {
                 } else {
                     inner.over.set(inner.scene.borrow().front().filter(|_| on));
                 }
-                MagicStage(inner).wake();
+                HoloStage(inner).wake();
             };
             let enter = over.clone();
             motion.connect_enter(move |_, _, _| enter(true));
@@ -616,7 +612,7 @@ impl MagicStage {
             let weak = Rc::downgrade(&self.0);
             button.connect_state_flags_changed(move |_, _| {
                 if let Some(inner) = weak.upgrade() {
-                    MagicStage(inner).wake();
+                    HoloStage(inner).wake();
                 }
             });
         }
@@ -649,7 +645,7 @@ impl MagicStage {
             let on_stage = on_stage(focus.as_ref(), &inner.root);
             // Not from a menu of the drawer's, which goes first.
             if on_stage && key == gdk::Key::Escape && (inner.panel.open() || inner.side.is_open()) {
-                MagicStage(inner).close_drawers();
+                HoloStage(inner).close_drawers();
                 return glib::Propagation::Stop;
             }
             let in_drawer = [inner.panel.drawer(), &inner.side].into_iter().any(|d| d.has(focus.as_ref()));
@@ -659,10 +655,10 @@ impl MagicStage {
             // With a reply beside it the message keeps the arrows.
             let writing = inner.desk.first_child().is_some();
             let event = match key {
-                gdk::Key::Escape => MagicEvent::Back,
+                gdk::Key::Escape => HoloEvent::Back,
                 _ if writing => return glib::Propagation::Proceed,
-                gdk::Key::Up | gdk::Key::Right | gdk::Key::KP_Up | gdk::Key::KP_Right => MagicEvent::Step(1),
-                gdk::Key::Down | gdk::Key::Left | gdk::Key::KP_Down | gdk::Key::KP_Left => MagicEvent::Step(-1),
+                gdk::Key::Up | gdk::Key::Right | gdk::Key::KP_Up | gdk::Key::KP_Right => HoloEvent::Step(1),
+                gdk::Key::Down | gdk::Key::Left | gdk::Key::KP_Down | gdk::Key::KP_Left => HoloEvent::Step(-1),
                 _ => return glib::Propagation::Proceed,
             };
             (inner.emit)(event);
@@ -691,7 +687,7 @@ impl MagicStage {
         let weak = Rc::downgrade(&self.0);
         let hover = move |at: Option<(f64, f64)>| {
             let Some(inner) = weak.upgrade() else { return };
-            let this = MagicStage(inner);
+            let this = HoloStage(inner);
             let layout = this.layout();
             let front = this.0.scene.borrow().front();
             // Not while sheets pass under a pointer that stands still.
@@ -717,7 +713,7 @@ impl MagicStage {
         let weak = Rc::downgrade(&self.0);
         click.connect_released(move |_, _, x, y| {
             let Some(inner) = weak.upgrade() else { return };
-            let this = MagicStage(inner);
+            let this = HoloStage(inner);
             if this.0.panel.open() || this.0.side.is_open() {
                 this.close_drawers();
                 return;
@@ -728,7 +724,7 @@ impl MagicStage {
             let key = this.0.scene.borrow().pick(&this.layout(), x as f32, y as f32);
             let front = this.0.scene.borrow().front();
             if let Some(key) = key.filter(|k| Some(*k) != front) {
-                this.emit(MagicEvent::Open(key));
+                this.emit(HoloEvent::Open(key));
             }
         });
         area.add_controller(click);
@@ -770,7 +766,7 @@ fn picked_row(widget: &gtk::Widget) -> Option<gtk::ListBoxRow> {
 
 fn arrow_button(name: &str) -> gtk::Button {
     let button = gtk::Button::new();
-    button.add_css_class("magic-arrow");
+    button.add_css_class("holo-arrow");
     button.set_has_tooltip(true);
     let text = name.to_string();
     // Clear of the whole button: by the pointer it would lie on the arrow.

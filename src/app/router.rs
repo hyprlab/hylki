@@ -117,7 +117,7 @@ impl AppModel {
             | AppMsg::SidebarPeekDismissed
             | AppMsg::SidebarButtonRest(_)
             | AppMsg::SidebarPeekLeft) => self.on_sidebar_peek(msg),
-            AppMsg::Magic(msg) => self.on_magic(msg, &sender),
+            AppMsg::Holo(msg) => self.on_holo(msg, &sender),
             AppMsg::WindowShape => self.on_window_shape(),
             AppMsg::PhonePage { reading } => self.set_phone_page(reading),
             msg @ (AppMsg::SidebarContext(..)
@@ -493,7 +493,7 @@ impl AppModel {
 
     /// Hand a settings change to the module that applies it.
     fn route_pref(&mut self, pref: PrefOutput, sender: ComponentSender<Self>) {
-        if self.magic.on {
+        if self.holo.on {
             // The pages drawn ahead are drawn as the reader was set up.
             self.end_ahead();
             self.look_ahead();
@@ -529,6 +529,7 @@ impl AppModel {
             | PrefOutput::SetTheme(..)
             | PrefOutput::SetAvatars(..)
             | PrefOutput::SetFocusMode(..)
+            | PrefOutput::SetHolo(..)
             | PrefOutput::SetTagRowTint(..)
             | PrefOutput::SetOwnMailboxFace(..)
             | PrefOutput::SetSenderLogos(..)

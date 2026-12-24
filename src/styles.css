@@ -2619,6 +2619,12 @@ window.welcome-window,
 .icon-gallery flowboxchild:focus-visible {
   outline: none;
 }
+.holo-theme {
+  border-radius: 9px;
+}
+.holo-gallery:disabled {
+  opacity: 0.5;
+}
 .icon-gallery-label {
   font-size: 0.78em;
   opacity: 0.7;
@@ -3340,28 +3346,28 @@ window.code-toast-window {
   color: white;
 }
 
-/* Magic Focus Mode (ui/magic.rs). The room, the paper and the two arrows are
+/* Holo Mode (ui/holo.rs). The room, the paper and the two arrows are
    drawn with OpenGL; these are the widgets that lie over them, on a room that
    is dark whatever the theme. */
-.magic-face {
+.holo-face {
   background-color: @window_bg_color;
   border-radius: 6px 6px 21px 21px;
 }
-.magic-desk {
+.holo-desk {
   background-color: @window_bg_color;
   border-radius: 21px;
 }
-.magic-arrow,
-.magic-arrow:hover,
-.magic-arrow:active,
-.magic-arrow:disabled {
+.holo-arrow,
+.holo-arrow:hover,
+.holo-arrow:active,
+.holo-arrow:disabled {
   background: none;
   box-shadow: none;
   border-radius: 24px;
 }
-.magic-handle,
-.magic-handle:hover,
-.magic-handle:active {
+.holo-handle,
+.holo-handle:hover,
+.holo-handle:active {
   background: linear-gradient(to right, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.40));
   background-size: 4px 56px;
   background-position: 9px center;
@@ -3373,20 +3379,20 @@ window.code-toast-window {
   padding: 0;
   transition: background-color 180ms ease;
 }
-.magic-handle.end,
-.magic-handle.end:hover,
-.magic-handle.end:active {
+.holo-handle.end,
+.holo-handle.end:hover,
+.holo-handle.end:active {
   background-position: 17px center;
   border-radius: 15px 0 0 15px;
 }
-.magic-handle:hover,
-.magic-handle.end:hover {
+.holo-handle:hover,
+.holo-handle.end:hover {
   background-color: rgba(255, 255, 255, 0.20);
 }
 /* The drawers at the two edges, the accounts and folders at the left and the
    actions at the right: the handles' dark glass, not a piece of the window,
    and dark whatever the theme. */
-.magic-glass {
+.holo-glass {
   --accent-color: oklab(from var(--accent-bg-color) max(l, 0.80) a b);
   --popover-bg-color: rgb(34, 38, 52);
   --popover-fg-color: white;
@@ -3394,49 +3400,53 @@ window.code-toast-window {
   color: white;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
-.magic-glass separator {
+.holo-glass separator {
   background-color: rgba(255, 255, 255, 0.14);
 }
 /* What opens from them. */
-.magic-glass popover > contents {
+.holo-glass popover > contents {
   color: white;
 }
-.magic-glass popover:not(.rail-hover-label) > contents {
+.holo-glass popover:not(.rail-hover-label) > contents {
   background-color: rgb(34, 38, 52);
   border-color: rgba(255, 255, 255, 0.12);
 }
-.magic-glass .rail-hover-shape {
+.holo-glass .rail-hover-shape {
   color: rgb(34, 38, 52);
 }
-.magic-panel {
+.holo-glass .context-menu-selected,
+.holo-glass .context-menu-selected label {
+  color: var(--accent-color);
+}
+.holo-panel {
   min-width: 268px;
   border-radius: 22px 0 0 22px;
 }
-.magic-panel > viewport > box {
+.holo-panel > viewport > box {
   padding: 14px 10px;
 }
-.magic-panel button {
+.holo-panel button {
   color: white;
   padding: 9px 12px;
   border-radius: 9px;
   font-weight: normal;
 }
-.magic-panel separator {
+.holo-panel separator {
   margin: 7px 10px;
 }
-.magic-side {
+.holo-side {
   border-radius: 0 22px 22px 0;
   padding: 6px 0;
 }
 /* The rings and halos that set a mark off from the icon under it. */
-.magic-side .unread-badge-mini {
+.holo-side .unread-badge-mini {
   box-shadow: 0 0 0 2px rgb(27, 30, 42);
 }
-.magic-side .filter-mark {
+.holo-side .filter-mark {
   background: rgb(27, 30, 42);
 }
-.magic-close,
-.magic-close:active {
+.holo-close,
+.holo-close:active {
   background-color: rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   color: white;
@@ -3444,12 +3454,28 @@ window.code-toast-window {
   padding: 0 14px;
   border-radius: 18px;
 }
-.magic-close:hover {
+.holo-close:hover {
   background-color: rgba(255, 255, 255, 0.28);
 }
-.magic-caption {
+.holo-caption {
   color: rgba(255, 255, 255, 0.78);
   font-weight: 600;
   font-feature-settings: "tnum";
+  transition: background-color 400ms ease;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+/* Over a bright place (Bliss, Vacation) they are of darker glass. */
+.holo-stage.bright .holo-handle,
+.holo-stage.bright .holo-close,
+.holo-stage.bright .holo-caption {
+  background-color: rgba(18, 21, 32, 0.42);
+}
+.holo-stage.bright .holo-handle:hover,
+.holo-stage.bright .holo-close:hover {
+  background-color: rgba(18, 21, 32, 0.62);
+}
+.holo-stage.bright .holo-caption {
+  color: white;
+  padding: 3px 12px;
+  border-radius: 13px;
 }

@@ -1,4 +1,4 @@
-//! The mouse wheel in Magic Focus Mode. Beside the paper it walks the stack,
+//! The mouse wheel in Holo Mode. Beside the paper it walks the stack,
 //! a notch a message. Over the paper it scrolls a message that is longer
 //! than its sheet, and from the end of that it walks on, as it does at once
 //! over one that shows whole.
@@ -11,7 +11,7 @@ use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
 use webkit6::prelude::*;
 
-use super::{MagicEvent, MagicStage, State};
+use super::{HoloEvent, HoloStage, State};
 
 /// The least time between two steps.
 const STEP_MS: u128 = 90;
@@ -49,7 +49,7 @@ fn notches(scroll: &gtk::EventControllerScroll, dy: f64) -> f64 {
     if scroll.unit() == gdk::ScrollUnit::Surface { dy / NOTCH_PX } else { dy }
 }
 
-impl MagicStage {
+impl HoloStage {
     pub(super) fn wire_wheel_beside(&self, area: &gtk::GLArea) {
         let scroll = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
         let weak = Rc::downgrade(&self.0);
@@ -57,7 +57,7 @@ impl MagicStage {
             let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) else {
                 return glib::Propagation::Proceed;
             };
-            MagicStage(inner).walk(notches(scroll, dy));
+            HoloStage(inner).walk(notches(scroll, dy));
             glib::Propagation::Stop
         });
         area.add_controller(scroll);
@@ -85,7 +85,7 @@ impl MagicStage {
             if elsewhere || dy == 0.0 || !scroll.current_event_state().difference(gdk::ModifierType::LOCK_MASK).is_empty() {
                 return glib::Propagation::Proceed;
             }
-            MagicStage(inner).over_paper(notches(scroll, dy))
+            HoloStage(inner).over_paper(notches(scroll, dy))
         });
         face.add_controller(scroll);
     }
@@ -102,7 +102,7 @@ impl MagicStage {
         let rested = last.is_none_or(|at| at.elapsed().as_millis() > STEP_MS);
         if sum.abs() >= 1.0 && rested {
             wheel.turned.set((0.0, Some(Instant::now())));
-            self.emit(MagicEvent::Step(sum.signum() as i32));
+            self.emit(HoloEvent::Step(sum.signum() as i32));
         } else {
             wheel.turned.set((sum.clamp(-1.5, 1.5), last));
         }
@@ -143,7 +143,7 @@ impl MagicStage {
                 let (this, page) = (Rc::downgrade(&self.0), page.clone());
                 glib::timeout_add_local_once(Duration::from_millis(ms), move || {
                     if let Some(inner) = this.upgrade().filter(|i| i.wheel.turn.get() == turn) {
-                        MagicStage(inner).ask_ends(&page, |_, _| ());
+                        HoloStage(inner).ask_ends(&page, |_, _| ());
                     }
                 });
             }

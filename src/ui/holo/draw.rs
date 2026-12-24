@@ -1,4 +1,4 @@
-//! One frame of Magic Focus Mode, on the card: the room, the window's
+//! One frame of Holo Mode, on the card: the room, the window's
 //! pieces and the sheets in it, the two arrows, and the lens it is all
 //! seen through.
 
@@ -9,7 +9,8 @@ use gtk::gdk;
 
 use super::arrows;
 use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
-use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
+use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms, Wrap};
+use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene};
 
 type Rgb = [f32; 3];
@@ -32,7 +33,6 @@ pub(super) struct Look {
 /// The page of the sheet being written on, which is no message's.
 pub(super) const DESK: Key = (u32::MAX, u32::MAX);
 
-const DARK: Rgb = [0.030, 0.034, 0.052];
 /// Without accounts there is still a light on.
 const NO_ACCOUNT: Rgb = [0.36, 0.52, 0.86];
 
@@ -133,7 +133,8 @@ pub(super) struct Painter {
     sheet: Program,
     shadow: Program,
     halo: Program,
-    room: Program,
+    /// Where the stack stands, and while that changes where it stood.
+    rooms: Vec<Room>,
     lens: Program,
     arrow: Program,
     control: Program,
@@ -159,7 +160,7 @@ impl Painter {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
             halo: gl.program(sheet, include_str!("halo.frag"))?,
-            room: gl.program(full, include_str!("room.frag"))?,
+            rooms: Vec::new(),
             lens: gl.program(full, include_str!("lens.frag"))?,
             arrow: gl.program(include_str!("arrow.vert"), include_str!("arrow.frag"))?,
             control: gl.program(full, include_str!("control.frag"))?,
@@ -175,7 +176,7 @@ impl Painter {
     }
 
     pub(super) fn set_still(&mut self, texture: &gdk::Texture, size: (f32, f32)) -> Result<(), String> {
-        let picture = self.gl.upload(texture)?;
+        let picture = self.gl.upload(texture, Wrap::Edge)?;
         if let Some((old, _)) = self.still.replace((picture, size)) {
             self.gl.drop_picture(old);
         }
@@ -191,7 +192,7 @@ impl Painter {
     /// Put `texture` on `key`'s sheet: at once, or with `fade` over what is
     /// on it now.
     pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
-        let page = self.gl.upload(texture)?;
+        let page = self.gl.upload(texture, Wrap::Edge)?;
         let mut was = None;
         if let Some(old) = self.pages.remove(&key) {
             let mut gone = vec![old.was];
@@ -206,11 +207,37 @@ impl Painter {
     }
 
     pub(super) fn set_name(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
-        let picture = self.gl.upload(texture)?;
+        let picture = self.gl.upload(texture, Wrap::Edge)?;
         if let Some(old) = self.names.insert(key, picture) {
             self.gl.drop_picture(old);
         }
         Ok(())
+    }
+
+    /// Get `place` ready, one of its plates at a time. Whether it is.
+    pub(super) fn furnish(&mut self, place: Place, plates: &[gdk::Texture]) -> Result<bool, String> {
+        let at = match self.rooms.iter().position(|r| r.place == place) {
+            Some(at) => at,
+            None => {
+                self.rooms.push(Room::build(&self.gl, place)?);
+                self.rooms.len() - 1
+            }
+        };
+        let room = &mut self.rooms[at];
+        if !room.ready() {
+            if plates.is_empty() {
+                return Err("its plates are missing".into());
+            }
+            room.hang(&self.gl, plates)?;
+        }
+        Ok(room.ready())
+    }
+
+    /// Clear every place off the card but this one.
+    pub(super) fn keep_room(&mut self, place: Place) {
+        while let Some(at) = self.rooms.iter().position(|r| r.place != place) {
+            self.rooms.swap_remove(at).close(&self.gl);
+        }
     }
 
     /// Let the pages that change go on changing. Whether any still does.
@@ -264,8 +291,11 @@ impl Painter {
         for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
         }
-        for program in [self.sheet, self.shadow, self.halo, self.room, self.lens, self.arrow, self.control] {
+        for program in [self.sheet, self.shadow, self.halo, self.lens, self.arrow, self.control] {
             self.gl.drop_program(program);
+        }
+        for room in self.rooms {
+            room.close(&self.gl);
         }
         self.gl.drop_mesh(self.grid);
         self.gl.drop_mesh(self.solid);
@@ -293,7 +323,17 @@ impl Painter {
             raw.disable(glow::SCISSOR_TEST);
             raw.disable(glow::BLEND);
         }
-        self.draw_room(view);
+        let (was, place, turned) = view.scene.places();
+        if turned < 1.0 {
+            self.draw_room(view, was);
+            // SAFETY: as above.
+            unsafe {
+                self.gl.raw.enable(glow::BLEND);
+                self.gl.raw.blend_color(0.0, 0.0, 0.0, turned);
+                self.gl.raw.blend_func(glow::CONSTANT_ALPHA, glow::ONE_MINUS_CONSTANT_ALPHA);
+            }
+        }
+        self.draw_room(view, place);
         // SAFETY: as above.
         unsafe {
             self.gl.raw.enable(glow::BLEND);
@@ -356,17 +396,19 @@ impl Painter {
         u
     }
 
-    fn draw_room(&self, view: &View) {
-        let u = self.room_of(view, &self.room);
+    fn draw_room(&self, view: &View, place: Place) {
+        let Some(room) = self.rooms.iter().find(|r| r.place == place) else { return };
+        let u = self.room_of(view, &room.program);
         u.v4("uPart", [0.0, 0.0, 1.0, 1.0])
             .v3("uGround", view.look.ground)
-            .v3("uDark", DARK)
+            .v3("uDark", place.air())
             .f("uDim", view.scene.dim())
             .f("uTime", view.scene.time())
-            .f("uBackdrop", view.scene.backdrop)
+            .f("uBackdrop", f32::from(u8::from(place.lives())))
             .f("uTravel", view.scene.travel)
             .f("uRush", view.scene.rush());
         palette(&u, view.look);
+        room.show(&u);
         self.gl.draw(&self.grid);
     }
 
@@ -426,6 +468,8 @@ impl Painter {
         let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
         let has = |p: Option<&Picture>| f32::from(u8::from(p.is_some()));
         let edge = dress.edge.unwrap_or_default();
+        let (was_in, place, turned_to) = view.scene.places();
+        let air: Rgb = std::array::from_fn(|c| was_in.air()[c] + (place.air()[c] - was_in.air()[c]) * turned_to);
         u.picture("uFrom", 0, still)
             .picture("uPage", 1, page)
             .picture("uWas", 2, was)
@@ -442,7 +486,7 @@ impl Painter {
             .v3("uPaper", if dress.edge.is_some() { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)
             .f("uBlur", pose.blur)
-            .v4("uFog", [DARK[0], DARK[1], DARK[2], pose.fog])
+            .v4("uFog", [air[0], air[1], air[2], pose.fog])
             .v4("uEdge", [edge[0], edge[1], edge[2], placed.paper])
             .f("uLine", BORDER)
             // None on the front sheet, or it would show beside the live

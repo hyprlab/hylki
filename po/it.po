@@ -325,7 +325,7 @@ msgid "Focus Mode"
 msgstr "Modalità focus"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "Modalità focus"
 
 msgid "Fullscreen"
@@ -1253,8 +1253,9 @@ msgstr "Ordina"
 msgid "New Message from Template…"
 msgstr "Nuovo messaggio da modello…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "Impossibile avviare Harper: {e}"
 
 #, fuzzy
 msgid "No messages"
@@ -1262,6 +1263,9 @@ msgstr "Nessun messaggio"
 
 msgid "Edit"
 msgstr "Modifica"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "(no subject)"
 msgstr "(nessun oggetto)"
@@ -1620,11 +1624,11 @@ msgid "Turn Focus Mode On"
 msgstr "Attiva modalità focus"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "Disattiva modalità focus"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "Attiva modalità focus"
 
 msgid "All accounts"
@@ -2273,6 +2277,16 @@ msgstr "Download allegati in corso…"
 
 msgid "Signature"
 msgstr "Firma"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "Posizione"
 
 msgid "Read/Unread"
 msgstr "Letto/Non letto"
@@ -7042,7 +7056,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "Modalità focus attiva o disattiva"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "Modalità focus attiva o disattiva"
 
 msgid "Turn fullscreen on or off"
@@ -7135,7 +7149,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "Modalità focus"
 
 #, fuzzy
@@ -8534,9 +8548,6 @@ msgstr "Fine dell'elenco"
 msgid "Under the text"
 msgstr "Nascondi testo citato"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 "Il lanciatore usa un'icona preimpostata. Si può sostituire con una di quelle "
@@ -8961,12 +8972,6 @@ msgstr "Ogni pulsante va nel suo menu ⋯."
 msgid "Open messages in Reader View."
 msgstr "Messaggi aperti in visualizzazione Lettura."
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "Nuova posta istantanea (push)"
 
@@ -9045,6 +9050,28 @@ msgstr "Lascia com'è"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignora mittenti (indirizzi o domini)"
+
+#, fuzzy
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+"Quando attiva, la disposizione usata è quella impostata qui. La modalità si "
+"attiva con Maiusc+Ctrl+F o dal menu principale."
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "Mostra ogni account"
+
+#, fuzzy
+msgid "Off, it is dark and still behind the messages."
+msgstr ""
+"Se disattivato, mantiene la larghezza e viene ridimensionato il lettore."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatico mostra righe singole in finestre larghe."
@@ -11710,6 +11737,22 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "Modalità focus"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "Disattiva modalità focus"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "Attiva modalità focus"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "Modalità focus attiva o disattiva"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

@@ -107,7 +107,7 @@ impl Sidebar {
     }
 
     /// Whether there is a rail, and Refresh at its foot: as the app asked,
-    /// or always on Magic Focus Mode's glass, which has no header.
+    /// or always on Holo Mode's glass, which has no header.
     fn settle_rail(&mut self) {
         let (rail, bottom) = self.rail_asked;
         self.refresh_bottom = bottom || self.glass;

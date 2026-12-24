@@ -232,7 +232,7 @@ impl AppModel {
     /// Whether the docked sidebar is folded to its rail. `rail_active` says
     /// no while the floating peek is out, since the expanded sidebar is then
     /// on screen, but the docked one under the panel is still the rail, and
-    /// what sizes or lays out the docked one must not open it. In Magic
+    /// what sizes or lays out the docked one must not open it. In Holo
     /// Focus Mode the panel can be out with the docked sidebar open too.
     pub(super) fn docked_rail(&self) -> bool {
         self.rail_active || (self.sidebar_peek && !self.phone.on && self.rail_wanted())
@@ -398,7 +398,7 @@ impl AppModel {
             self.auto_rail,
             self.rail_active
         );
-        if self.toggle_magic_sidebar() {
+        if self.toggle_holo_sidebar() {
             return;
         }
         // The phone layout has no docked sidebar: the button opens and

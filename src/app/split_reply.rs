@@ -211,8 +211,8 @@ impl AppModel {
         take_keys: bool,
         sender: &ComponentSender<Self>,
     ) {
-        // In Magic Focus Mode it gets a sheet of paper.
-        let desk = self.magic_desk();
+        // In Holo Mode it gets a sheet of paper.
+        let desk = self.holo_desk();
         // No reading pane to open in, or one too short below the list to
         // write in (#475): a window of its own.
         if !desk && self.pane() != config::ReadingPane::Right {

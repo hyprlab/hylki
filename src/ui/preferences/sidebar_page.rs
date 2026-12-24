@@ -1,5 +1,5 @@
 //! Settings → Sidebar: the unified section, the placed sections, the icon
-//! rail's fold-ups and Focus Mode.
+//! rail's fold-ups, Focus Mode and Holo Mode.
 
 use super::choices::start_view_at;
 use super::*;
@@ -33,6 +33,13 @@ impl Preferences {
         if self.focus.get(part) != on {
             self.focus.set(part, on);
             let _ = sender.output(PrefOutput::SetFocusMode(self.focus));
+        }
+    }
+
+    pub(super) fn set_holo(&mut self, holo: crate::config::HoloSettings, sender: &ComponentSender<Self>) {
+        if self.holo != holo {
+            self.holo = holo;
+            let _ = sender.output(PrefOutput::SetHolo(holo));
         }
     }
 

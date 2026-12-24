@@ -49,7 +49,7 @@ impl Panel {
         scroller.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
         scroller.set_propagate_natural_height(true);
         scroller.set_child(Some(&list));
-        scroller.add_css_class("magic-panel");
+        scroller.add_css_class("holo-panel");
         Self(Rc::new(Inner {
             drawer: Drawer::new(&scroller, gtk::Align::End),
             list,

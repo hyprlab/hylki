@@ -138,7 +138,7 @@ cfb = "0.15.0"
 # picks a renderer (#547): libxcb is opened at run time, and the segment made
 # with shmget. Both crates are already in the graph.
 libloading = "0.8"
-# The OpenGL calls of Magic Focus Mode, made on the context GTK sets up for its
+# The OpenGL calls of Holo Mode, made on the context GTK sets up for its
 # GLArea: only the bindings, no window or context code of its own.
 glow = "0.17"
 libc = "0.2"

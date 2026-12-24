@@ -207,6 +207,7 @@ pub(crate) struct PrefInit {
     pub(crate) toolbar_fold_right: bool,
     /// Focus Mode: the master switch and the parts it strips.
     pub(crate) focus: crate::config::FocusMode,
+    pub(crate) holo: crate::config::HoloSettings,
     pub(crate) preview_lines: u32,
     pub(crate) list_layout: crate::config::ListLayout,
     pub(crate) list_columns: Vec<crate::config::ListColumn>,
@@ -371,6 +372,10 @@ pub(crate) enum PrefInput {
     SetFocusPreviewLines(u32),
     /// The app's Focus Mode changed elsewhere (menu, shortcut): follow.
     SetFocusMode(crate::config::FocusMode),
+    SetHoloTheme(crate::config::HoloTheme),
+    ToggleHoloBackground(bool),
+    /// Holo Mode's settings changed elsewhere: follow.
+    SetHolo(crate::config::HoloSettings),
     /// The main menu flipped "Show Accounts": the switch follows.
     SetShowAccounts(bool),
     /// The main menu or Ctrl+Shift+B flipped "New Message Button": the
@@ -649,6 +654,7 @@ pub(crate) enum PrefOutput {
     SetReaderToolbar(ReaderToolbar),
     SetToolbarFoldRight(bool),
     SetFocusMode(crate::config::FocusMode),
+    SetHolo(crate::config::HoloSettings),
     SetRailFold(crate::config::RailFold),
     SetAppTheme(AppTheme),
     SetTextScale(u32),

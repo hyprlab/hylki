@@ -497,7 +497,7 @@ impl AppModel {
             }
 
             AppMsg::ReclaimListFocus => {
-                if !self.free_magic_keys() {
+                if !self.free_holo_keys() {
                     self.message_list.emit(MessageListInput::ReclaimFocus);
                 }
             }

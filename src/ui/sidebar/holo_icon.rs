@@ -1,4 +1,4 @@
-//! Magic Focus Mode's icon in the account rail: a stack of sheets, gray like
+//! Holo Mode's icon in the account rail: a stack of sheets, gray like
 //! the icons beside it. Under the pointer it takes on a rainbow that turns
 //! slowly, with a little of its light around it, eased in and out as the
 //! unified button's ring is (see `unified_ring`).
@@ -39,7 +39,7 @@ thread_local! {
 }
 
 /// The icon, which lights up while the pointer is on `over`.
-pub(super) fn magic_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
+pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
     let place = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     place.set_size_request(SIZE, SIZE);
     let drawing = gtk::DrawingArea::new();

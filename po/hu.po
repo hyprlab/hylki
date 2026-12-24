@@ -331,7 +331,7 @@ msgid "Focus Mode"
 msgstr "Fókusz mód"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "Fókusz mód"
 
 msgid "Fullscreen"
@@ -1327,8 +1327,9 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "A fájl nem megnyitható"
 
 #, fuzzy
 msgid "No messages"
@@ -1336,6 +1337,9 @@ msgstr "Nincsenek üzenetek"
 
 msgid "Edit"
 msgstr "Szerkesztés"
+
+msgid "Theme"
+msgstr "Téma"
 
 msgid "(no subject)"
 msgstr "(nincs tárgy)"
@@ -1743,11 +1747,11 @@ msgid "Turn Focus Mode On"
 msgstr "Fókusz mód"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "Fókusz mód"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "Fókusz mód"
 
 msgid "All accounts"
@@ -2438,6 +2442,16 @@ msgstr "Mellékletek letöltése…"
 
 msgid "Signature"
 msgstr "Aláírás"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "Műveletek"
 
 msgid "Read/Unread"
 msgstr "Olvasott/olvasatlan"
@@ -7468,7 +7482,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
 #, fuzzy
@@ -7567,7 +7581,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "Fókusz mód"
 
 #, fuzzy
@@ -9047,9 +9061,6 @@ msgstr "Levélírás a főablakban"
 msgid "Under the text"
 msgstr "Elrejtés a preview text"
 
-msgid "Theme"
-msgstr "Téma"
-
 #, fuzzy
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
@@ -9504,12 +9515,6 @@ msgstr "Minden gomb megnyitja a saját ⋯ menüjét."
 msgid "Open messages in Reader View."
 msgstr "Ezt az üzenetet még nem ellenőrizték."
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 #, fuzzy
 msgid "Instant new mail (push)"
 msgstr "Az új levelek azonnali megjelenítése (IMAP push)"
@@ -9591,6 +9596,23 @@ msgid "Leave as is"
 msgstr "Mentés PDF-ként"
 
 msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "Minden fiók megjelenítése"
+
+msgid "Off, it is dark and still behind the messages."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -12432,6 +12454,22 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "Fókusz mód"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "Fókusz mód"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "Fókusz mód"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "Fókuszmód be- vagy kikapcsolása"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

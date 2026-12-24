@@ -170,7 +170,7 @@ impl AppModel {
         if !self.reader_shown() && message.is_some() {
             return;
         }
-        self.magic_reader_holds(message.is_some());
+        self.holo_reader_holds(message.is_some());
         let allow_remote = message.as_ref().is_some_and(|m| self.remote_allowed(m));
         let (account_name, account_color) = match message.as_ref() {
             Some(m) => (
@@ -250,7 +250,7 @@ impl AppModel {
             return;
         };
         let primary = self.current.clone().unwrap_or_else(|| head.clone());
-        self.magic_reader_holds(true);
+        self.holo_reader_holds(true);
         // Spin while any of the conversation is still on its way: a partial
         // render would be replaced moments later, and each replacement is a full
         // page load in the WebView — which is what the flashing was.

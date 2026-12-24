@@ -25,10 +25,6 @@ pub(crate) struct FocusMode {
     /// session happened to leave behind.
     #[serde(default)]
     pub(crate) start_focused: bool,
-    /// Magic Focus Mode has stars and moving lights behind its sheets, or a
-    /// plain dark room. Kept here with the rest of its page in Settings.
-    #[serde(default = "default_on")]
-    pub(crate) magic_backdrop: bool,
     /// Every button of the reading pane's toolbar folds into its ⋯ menu.
     #[serde(default = "default_on")]
     pub(crate) reader_toolbar: bool,
@@ -89,7 +85,6 @@ impl Default for FocusMode {
         FocusMode {
             enabled: false,
             start_focused: false,
-            magic_backdrop: true,
             reader_toolbar: true,
             list_header: true,
             hide_avatars: true,
@@ -116,9 +111,6 @@ pub(crate) enum FocusPart {
     /// It rides here so Settings can set it the same way as the rest;
     /// [`FocusMode::active`] is meaningless for it and nothing asks.
     StartFocused,
-    /// Not a part either: what Magic Focus Mode has behind its sheets
-    /// (see [`FocusMode::magic_backdrop`]).
-    MagicBackdrop,
     ReaderToolbar,
     ListHeader,
     HideAvatars,
@@ -136,7 +128,6 @@ impl FocusMode {
         match part {
             FocusPart::Enabled => self.enabled,
             FocusPart::StartFocused => self.start_focused,
-            FocusPart::MagicBackdrop => self.magic_backdrop,
             FocusPart::ReaderToolbar => self.reader_toolbar,
             FocusPart::ListHeader => self.list_header,
             FocusPart::HideAvatars => self.hide_avatars,
@@ -154,7 +145,6 @@ impl FocusMode {
         match part {
             FocusPart::Enabled => self.enabled = on,
             FocusPart::StartFocused => self.start_focused = on,
-            FocusPart::MagicBackdrop => self.magic_backdrop = on,
             FocusPart::ReaderToolbar => self.reader_toolbar = on,
             FocusPart::ListHeader => self.list_header = on,
             FocusPart::HideAvatars => self.hide_avatars = on,

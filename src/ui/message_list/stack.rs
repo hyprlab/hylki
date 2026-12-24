@@ -1,4 +1,4 @@
-//! The list as Magic Focus Mode stacks it: the open conversation, those
+//! The list as Holo Mode stacks it: the open conversation, those
 //! after it going back into the depth, and a few it has already passed.
 
 use std::rc::Rc;

@@ -1,18 +1,19 @@
-//! Magic Focus Mode's place in the app: when it goes on and off, and
+//! Holo Mode's place in the app: when it goes on and off, and
 //! keeping its stack the message list as that changes. The stage itself is
-//! `ui::magic`.
+//! `ui::holo`.
 
 use adw::prelude::*;
 use relm4::prelude::*;
 
-use crate::config::{self, ToolbarItem};
+use crate::config::{self, HoloTheme, ToolbarItem};
 use crate::i18n::i18n;
 use crate::mail::verification_code::html_to_text;
 use crate::ui::compose::ComposeInput;
 use crate::ui::context_menu::MenuEntry;
-use crate::ui::magic::{Accounts, ActionGroup, DeskEnd, Key, MagicEvent, MagicStage, Measured, Page};
+use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage, Measured, Page};
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::MessageViewInput;
+use crate::ui::preferences::{PrefInput, PrefOutput};
 use crate::ui::sidebar::SidebarInput;
 
 use super::conversation::body_key;
@@ -24,9 +25,9 @@ use crate::models::FolderKind;
 mod ahead;
 
 #[derive(Debug)]
-pub(crate) enum MagicMsg {
+pub(crate) enum HoloMsg {
     Toggle,
-    Stage(MagicEvent),
+    Stage(HoloEvent),
     /// Write on in the draft or template in front.
     EditDraft,
     /// See whether a message next in line is to be drawn.
@@ -39,10 +40,11 @@ pub(crate) enum MagicMsg {
 const BODY_LIMIT: usize = 60_000;
 
 #[derive(Default)]
-pub(crate) struct Magic {
+pub(crate) struct Holo {
     /// Set in init.
-    stage: Option<MagicStage>,
+    stage: Option<HoloStage>,
     pub(super) on: bool,
+    pub(super) settings: config::HoloSettings,
     /// The menu's check item.
     action: Option<gtk::gio::SimpleAction>,
     /// The reader is on its sheet, so it is shown whatever the reading pane
@@ -59,7 +61,7 @@ pub(crate) struct Magic {
 
 impl AppModel {
     /// Put the stage between the peek panel and the panes.
-    pub(super) fn init_magic(
+    pub(super) fn init_holo(
         &mut self,
         root: &adw::ApplicationWindow,
         widgets: &AppModelWidgets,
@@ -91,35 +93,36 @@ impl AppModel {
                 .collect(),
         };
         let s = sender.input_sender().clone();
-        let stage = MagicStage::new(
+        let stage = HoloStage::new(
             &panes,
             &widgets.reader_content_box,
             &self.reader_swap,
             measure,
             move |event| {
-                let _ = s.send(AppMsg::Magic(MagicMsg::Stage(event)));
+                let _ = s.send(AppMsg::Holo(HoloMsg::Stage(event)));
             },
         );
         widgets.peek_split.set_content(Some(stage.root()));
         root.add_controller(stage.key_controller());
-        stage.set_backdrop(self.focus.magic_backdrop);
-        let action = gtk::gio::SimpleAction::new_stateful("magic-focus", None, &false.to_variant());
+        self.holo.settings = config::load_holo();
+        stage.set_settings(&self.holo.settings);
+        let action = gtk::gio::SimpleAction::new_stateful("holo-mode", None, &false.to_variant());
         let s = sender.clone();
         // The state follows the mode, which may not be able to start.
-        action.connect_change_state(move |_, _| s.input(AppMsg::Magic(MagicMsg::Toggle)));
+        action.connect_change_state(move |_, _| s.input(AppMsg::Holo(HoloMsg::Toggle)));
         relm4::main_application().add_action(&action);
-        self.magic.action = Some(action);
-        self.magic.stage = Some(stage);
+        self.holo.action = Some(action);
+        self.holo.stage = Some(stage);
     }
 
-    pub(super) fn on_magic(&mut self, msg: MagicMsg, sender: &ComponentSender<Self>) {
+    pub(super) fn on_holo(&mut self, msg: HoloMsg, sender: &ComponentSender<Self>) {
         match msg {
-            MagicMsg::Toggle if self.magic.on => self.leave_magic(),
-            MagicMsg::Toggle => self.enter_magic(sender),
-            MagicMsg::Stage(event) => self.on_magic_stage(event, sender),
-            MagicMsg::LookAhead => self.on_look_ahead(),
-            MagicMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
-            MagicMsg::EditDraft => {
+            HoloMsg::Toggle if self.holo.on => self.leave_holo(),
+            HoloMsg::Toggle => self.enter_holo(sender),
+            HoloMsg::Stage(event) => self.on_holo_stage(event, sender),
+            HoloMsg::LookAhead => self.on_look_ahead(),
+            HoloMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
+            HoloMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
                     self.open_draft(m, true, Default::default(), sender);
                 }
@@ -127,19 +130,19 @@ impl AppModel {
         }
     }
 
-    fn on_magic_stage(&mut self, event: MagicEvent, sender: &ComponentSender<Self>) {
+    fn on_holo_stage(&mut self, event: HoloEvent, sender: &ComponentSender<Self>) {
         match event {
-            MagicEvent::Failed(why) => {
-                self.magic_is(false);
-                self.magic.reading = false;
+            HoloEvent::Failed(why) => {
+                self.holo_is(false);
+                self.holo.reading = false;
                 self.take_back_sidebar();
                 self.notice_error(
-                    i18n("Magic Focus Mode needs OpenGL, which could not be started: {error}")
+                    i18n("Holo Mode needs OpenGL, which could not be started: {error}")
                         .replace("{error}", &why),
                 );
             }
-            MagicEvent::TakenOver if self.magic.on => {
-                self.magic.reading = true;
+            HoloEvent::TakenOver if self.holo.on => {
+                self.holo.reading = true;
                 // With the reading pane off nothing was open, only selected.
                 if self.pane() == config::ReadingPane::Off {
                     self.open_selected();
@@ -147,11 +150,11 @@ impl AppModel {
                 self.compose_onto_desk();
                 self.look_ahead();
             }
-            MagicEvent::Gone => {
+            HoloEvent::Gone => {
                 self.end_ahead();
                 self.take_back_sidebar();
                 // Asked for again while it was on its way out.
-                self.magic.told = Default::default();
+                self.holo.told = Default::default();
                 // The reader lost the keyboard on its way back.
                 if self.reader_compose.is_none() && self.mail_on_screen() {
                     if self.pane() == config::ReadingPane::Off {
@@ -167,58 +170,58 @@ impl AppModel {
                     }
                 }
             }
-            _ if !self.magic.on => {}
-            MagicEvent::Step(delta) => {
-                self.magic.ahead.heading = delta.signum();
+            _ if !self.holo.on => {}
+            HoloEvent::Step(delta) => {
+                self.holo.ahead.heading = delta.signum();
                 self.message_list.emit(MessageListInput::StepConversation(delta));
             }
-            MagicEvent::Open(key) => {
+            HoloEvent::Open(key) => {
                 self.message_list.emit(MessageListInput::SelectAndLoad(key));
             }
             // What is being written goes first, which asks whether to keep it.
-            MagicEvent::Back if self.magic_writes() => self.to_desk_composer(ComposeInput::Cancel),
-            MagicEvent::Back | MagicEvent::Leave => self.leave_magic(),
-            MagicEvent::Sidebar { by_keys } => self.show_magic_sidebar(by_keys),
-            MagicEvent::Actions => self.sync_magic_actions(sender),
-            MagicEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
-            MagicEvent::Settled => {
+            HoloEvent::Back if self.holo_writes() => self.to_desk_composer(ComposeInput::Cancel),
+            HoloEvent::Back | HoloEvent::Leave => self.leave_holo(),
+            HoloEvent::Sidebar { by_keys } => self.show_holo_sidebar(by_keys),
+            HoloEvent::Actions => self.sync_holo_actions(sender),
+            HoloEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
+            HoloEvent::Settled => {
                 self.lend_sidebar();
                 self.look_ahead();
                 // So that Space and Page Down scroll it.
-                let in_drawer = self.magic.stage.as_ref().is_some_and(MagicStage::drawer_has_keys);
-                if !in_drawer && !self.magic_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
+                let in_drawer = self.holo.stage.as_ref().is_some_and(HoloStage::drawer_has_keys);
+                if !in_drawer && !self.holo_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
                     self.message_view.emit(MessageViewInput::FocusBody);
                 }
             }
-            MagicEvent::TakenOver => {}
+            HoloEvent::TakenOver => {}
         }
     }
 
-    fn show_magic_sidebar(&mut self, by_keys: bool) {
+    fn show_holo_sidebar(&mut self, by_keys: bool) {
         self.lend_sidebar();
-        if let Some(stage) = &self.magic.stage {
+        if let Some(stage) = &self.holo.stage {
             stage.show_side(by_keys);
         }
     }
 
     /// The sidebar button's key while the mode is on. `false` when it is
     /// not, and the key means what it always does.
-    pub(super) fn toggle_magic_sidebar(&mut self) -> bool {
-        if !self.magic.on {
+    pub(super) fn toggle_holo_sidebar(&mut self) -> bool {
+        if !self.holo.on {
             return false;
         }
-        match &self.magic.stage {
+        match &self.holo.stage {
             Some(stage) if stage.side_shown() => stage.close_drawers(),
-            _ => self.show_magic_sidebar(true),
+            _ => self.show_holo_sidebar(true),
         }
         true
     }
 
     /// A click in the drawer left the keyboard on the row it picked: give the
     /// arrows back to the stack. `false` when the mode is off.
-    pub(super) fn free_magic_keys(&self) -> bool {
-        match &self.magic.stage {
-            Some(stage) if self.magic.on => stage.free_keys(),
+    pub(super) fn free_holo_keys(&self) -> bool {
+        match &self.holo.stage {
+            Some(stage) if self.holo.on => stage.free_keys(),
             _ => return false,
         }
         true
@@ -229,19 +232,19 @@ impl AppModel {
     /// is up: they take a moment to be made, and the panel they come from
     /// may still be sliding away.
     fn lend_sidebar(&self) {
-        let (Some(stage), Some(panel)) = (&self.magic.stage, self.peek_panel()) else {
+        let (Some(stage), Some(panel)) = (&self.holo.stage, self.peek_panel()) else {
             return;
         };
         if stage.has_side() {
             return;
         }
         panel.set_content(None::<&gtk::Widget>);
-        stage.set_side(self.peek_sidebar.widget(), self.magic_sidebar_width());
+        stage.set_side(self.peek_sidebar.widget(), self.holo_sidebar_width());
         self.peek_sidebar.emit(SidebarInput::SetGlass(true));
     }
 
     fn take_back_sidebar(&self) {
-        let (Some(stage), Some(panel)) = (&self.magic.stage, self.peek_panel()) else {
+        let (Some(stage), Some(panel)) = (&self.holo.stage, self.peek_panel()) else {
             return;
         };
         if let Some(sidebar) = stage.take_side() {
@@ -255,24 +258,24 @@ impl AppModel {
     }
 
     /// Keep the drawer as wide as the text needs it.
-    pub(super) fn size_magic_sidebar(&self) {
-        if let Some(stage) = &self.magic.stage {
-            stage.size_side(self.magic_sidebar_width());
+    pub(super) fn size_holo_sidebar(&self) {
+        if let Some(stage) = &self.holo.stage {
+            stage.size_side(self.holo_sidebar_width());
         }
     }
 
-    fn magic_is(&mut self, on: bool) {
-        self.magic.on = on;
-        self.magic.stepped = false;
-        if let Some(action) = &self.magic.action {
+    fn holo_is(&mut self, on: bool) {
+        self.holo.on = on;
+        self.holo.stepped = false;
+        if let Some(action) = &self.holo.action {
             action.set_state(&on.to_variant());
         }
     }
 
-    fn enter_magic(&mut self, sender: &ComponentSender<Self>) {
+    fn enter_holo(&mut self, sender: &ComponentSender<Self>) {
         // Told again, or the menu's check mark would stay on.
-        if self.magic.stage.as_ref().is_none_or(|s| s.up()) {
-            self.magic_is(false);
+        if self.holo.stage.as_ref().is_none_or(|s| s.up()) {
+            self.holo_is(false);
             return;
         }
         if !self.mail_on_screen() {
@@ -295,20 +298,20 @@ impl AppModel {
         if self.sidebar_peek {
             self.close_sidebar_peek();
         }
-        self.magic_is(true);
+        self.holo_is(true);
     }
 
-    pub(super) fn leave_magic(&mut self) {
-        if !self.magic.on {
+    pub(super) fn leave_holo(&mut self) {
+        if !self.holo.on {
             return;
         }
-        self.magic_is(false);
+        self.holo_is(false);
         self.compose_off_desk();
         // It takes its picture of the message before that is cleared.
-        if let Some(stage) = &self.magic.stage {
+        if let Some(stage) = &self.holo.stage {
             stage.leave();
         }
-        if std::mem::take(&mut self.magic.reading) && self.pane() == config::ReadingPane::Off {
+        if std::mem::take(&mut self.holo.reading) && self.pane() == config::ReadingPane::Off {
             self.blank_reader();
         }
     }
@@ -319,32 +322,32 @@ impl AppModel {
 
     /// Bring the stage in line with the app: the stack with the list, and
     /// the mode off once something else needs the window.
-    pub(super) fn sync_magic(&mut self) {
-        if !self.magic.on {
+    pub(super) fn sync_holo(&mut self) {
+        if !self.holo.on {
             return;
         }
-        let Some(stage) = self.magic.stage.clone() else { return };
+        let Some(stage) = self.holo.stage.clone() else { return };
         if !self.mail_on_screen() {
-            self.leave_magic();
+            self.leave_holo();
             return;
         }
-        let (before, after) = MagicStage::REACH;
+        let (before, after) = HoloStage::REACH;
         let (stack, waiting) = {
             let list = self.message_list.model();
             (list.stack(before, after), list.has_rows() && list.settled())
         };
         if stack.is_empty() {
-            if waiting && !self.magic.stepped {
-                self.magic.stepped = true;
+            if waiting && !self.holo.stepped {
+                self.holo.stepped = true;
                 self.message_list.emit(MessageListInput::StepConversation(1));
             }
         } else {
-            self.magic.stepped = false;
+            self.holo.stepped = false;
         }
         if stack.is_empty() && !stage.up() {
             // Nothing to put on paper yet, or at all.
             if !waiting {
-                self.magic_is(false);
+                self.holo_is(false);
             }
             return;
         }
@@ -363,14 +366,14 @@ impl AppModel {
             .filter_map(|a| Some((a.id, gtk::gdk::RGBA::parse(self.account_color(a.id)).ok()?)))
             .collect();
         let told = (keys, accounts);
-        if told == self.magic.told {
+        if told == self.holo.told {
             return;
         }
         let pages = stack
             .iter()
             .map(|s| ((s.message.account_id, s.message.id), s))
             .filter(|(key, _)| !stage.knows(*key))
-            .map(|(key, s)| (key, self.magic_page(s)))
+            .map(|(key, s)| (key, self.holo_page(s)))
             .collect();
         stage.add_pages(pages);
         let front = stack.iter().find(|s| s.place == 0);
@@ -383,21 +386,23 @@ impl AppModel {
         } else {
             stage.enter(told.0.clone(), told.1.clone());
         }
-        self.magic.told = told;
+        self.holo.told = told;
         self.look_ahead();
     }
 
     /// What the panel at the right offers for the message in front, while it
     /// is out: every action of the toolbar, whichever of them the toolbar
     /// itself shows.
-    pub(super) fn sync_magic_actions(&self, sender: &ComponentSender<Self>) {
+    pub(super) fn sync_holo_actions(&self, sender: &ComponentSender<Self>) {
         use ToolbarItem as T;
-        let Some(stage) = &self.magic.stage else { return };
+        let Some(stage) = &self.holo.stage else { return };
         let has_current = self.current.is_some();
         let group = |closes: bool, entries: Vec<MenuEntry>| ActionGroup { closes, entries };
         if self.showing_outbox {
             let sections = self.outbox_overflow_sections(has_current, true, sender);
-            stage.set_actions(sections.into_iter().map(|s| group(false, s)).collect());
+            let mut groups: Vec<_> = sections.into_iter().map(|s| group(false, s)).collect();
+            groups.push(group(false, vec![self.holo_themes(sender)]));
+            stage.set_actions(groups);
             return;
         }
         let of = |items: &[T]| {
@@ -412,7 +417,7 @@ impl AppModel {
         let write = if editable {
             let s = sender.input_sender().clone();
             vec![MenuEntry::new(i18n("Edit"), move || {
-                let _ = s.send(AppMsg::Magic(MagicMsg::EditDraft));
+                let _ = s.send(AppMsg::Holo(HoloMsg::EditDraft));
             })
             .icon("document-edit-symbolic")]
         } else {
@@ -423,18 +428,19 @@ impl AppModel {
             group(false, of(&[T::Star, T::ReadUnread, T::Tags])),
             group(false, of(&[T::Archive, T::Snooze, T::MoveTo, T::Spam, T::Delete])),
             group(true, of(&[T::Find, T::Print])),
+            group(false, vec![self.holo_themes(sender)]),
         ]);
     }
 
-    pub(super) fn magic_actions_shown(&self) -> bool {
-        self.magic.stage.as_ref().is_some_and(MagicStage::actions_shown)
+    pub(super) fn holo_actions_shown(&self) -> bool {
+        self.holo.stage.as_ref().is_some_and(HoloStage::actions_shown)
     }
 
     /// The widget a menu of the toolbar's opens at: its button, or the ⋯ the
-    /// button has folded into, or in Magic Focus Mode the panel's entry.
+    /// button has folded into, or in Holo Mode the panel's entry.
     pub(super) fn action_anchor(&self, button: &gtk::Button) -> gtk::Button {
-        match &self.magic.stage {
-            Some(stage) if self.magic.on && stage.up() => stage.anchor(),
+        match &self.holo.stage {
+            Some(stage) if self.holo.on && stage.up() => stage.anchor(),
             _ if button.is_mapped() => button.clone(),
             _ => self.reader_overflow_btn.clone(),
         }
@@ -442,39 +448,64 @@ impl AppModel {
 
     /// The reader is about to show a message, or none: said before it does,
     /// while it still has the last one.
-    pub(super) fn magic_reader_holds(&self, message: bool) {
-        if let Some(stage) = self.magic.stage.as_ref().filter(|_| self.magic.on) {
+    pub(super) fn holo_reader_holds(&self, message: bool) {
+        if let Some(stage) = self.holo.stage.as_ref().filter(|_| self.holo.on) {
             stage.set_empty(!message);
         }
     }
 
-    pub(super) fn set_magic_backdrop(&self, on: bool) {
-        if let Some(stage) = &self.magic.stage {
-            stage.set_backdrop(on);
+    pub(super) fn set_holo_settings(&mut self, settings: config::HoloSettings) {
+        if self.holo.settings == settings {
+            return;
         }
+        self.holo.settings = settings;
+        config::save_holo(&settings);
+        if let Some(stage) = &self.holo.stage {
+            stage.set_settings(&settings);
+        }
+        if let Some(prefs) = &self.prefs {
+            prefs.emit(PrefInput::SetHolo(settings));
+        }
+    }
+
+    /// The themes, for the mode's own panel. Picking one brings back a
+    /// background that was off.
+    fn holo_themes(&self, sender: &ComponentSender<Self>) -> MenuEntry {
+        let now = self.holo.settings;
+        let entries = HoloTheme::ALL
+            .iter()
+            .map(|&theme| {
+                let s = sender.input_sender().clone();
+                MenuEntry::new(i18n(theme.label()), move || {
+                    let _ = s.send(AppMsg::Pref(PrefOutput::SetHolo(config::HoloSettings { theme, background: true })));
+                })
+                .selected(now.background && now.theme == theme)
+            })
+            .collect();
+        MenuEntry::submenu(i18n("Theme"), vec![entries]).icon("preferences-desktop-appearance-symbolic")
     }
 
     // ---- Writing ----
 
     /// Whether a composer opened now goes on a sheet of its own.
-    pub(super) fn magic_desk(&self) -> bool {
-        self.magic.on && self.magic.stage.as_ref().is_some_and(MagicStage::up) && self.mail_on_screen()
+    pub(super) fn holo_desk(&self) -> bool {
+        self.holo.on && self.holo.stage.as_ref().is_some_and(HoloStage::up) && self.mail_on_screen()
     }
 
     /// Whether there is a composer on such a sheet.
-    pub(super) fn magic_writes(&self) -> bool {
-        self.magic.stage.as_ref().is_some_and(MagicStage::writing)
+    pub(super) fn holo_writes(&self) -> bool {
+        self.holo.stage.as_ref().is_some_and(HoloStage::writing)
     }
 
     pub(super) fn put_on_desk(&self, composer: &impl IsA<gtk::Widget>, account_id: u32) {
-        if let Some(stage) = &self.magic.stage {
+        if let Some(stage) = &self.holo.stage {
             stage.open_desk(composer.upcast_ref(), account_id);
         }
     }
 
     /// Take the composer off its sheet, if it is on one.
     pub(super) fn clear_desk(&self, end: DeskEnd) -> bool {
-        self.magic.stage.as_ref().is_some_and(|s| s.end_desk(end).is_some())
+        self.holo.stage.as_ref().is_some_and(|s| s.end_desk(end).is_some())
     }
 
     fn to_desk_composer(&self, input: ComposeInput) {
@@ -498,7 +529,7 @@ impl AppModel {
     /// What is being written stays open when the mode ends: over the reader,
     /// or with no reader beside the list, in a window of its own.
     fn compose_off_desk(&mut self) {
-        if !self.magic_writes() {
+        if !self.holo_writes() {
             return;
         }
         self.clear_desk(DeskEnd::Dropped);
@@ -520,7 +551,7 @@ impl AppModel {
         self.reader_compose = Some(r);
     }
 
-    fn magic_page(&self, s: &Stacked) -> Page {
+    fn holo_page(&self, s: &Stacked) -> Page {
         let m = &s.message;
         let (name, address) = s
             .from

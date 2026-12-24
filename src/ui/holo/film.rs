@@ -16,7 +16,8 @@ use super::camera::{under_edge, Rect, DEEPEST};
 use super::draw::{Arrow, Look, Painter, View, DESK};
 use super::page::{self, Inks};
 use super::scene::{Key, Phase, Scene};
-use super::{pieces, Accounts, MagicEvent, MagicStage, Page, State};
+use super::scenery::PATIENCE;
+use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State};
 
 /// Hidden, the reader still has to be drawn, or WebKit waits for a frame
 /// that never comes and a message never reports in. This is under one step
@@ -45,7 +46,7 @@ fn rect_of(r: &graphene::Rect) -> Rect {
 /// How much slower than life the film runs, for looking at it.
 fn slowness() -> f32 {
     thread_local! {
-        static SLOW: f32 = std::env::var("HYLKI_MAGIC_SLOW")
+        static SLOW: f32 = std::env::var("HYLKI_HOLO_SLOW")
             .ok()
             .and_then(|v| v.parse().ok())
             .filter(|v| *v > 0.0)
@@ -61,7 +62,7 @@ pub(super) fn to(cell: &std::cell::Cell<f32>, target: f32, by: f32) -> bool {
     next != now
 }
 
-impl MagicStage {
+impl HoloStage {
     pub(super) fn still_life(&self) -> bool {
         !self.0.stage.settings().is_gtk_enable_animations()
     }
@@ -78,14 +79,16 @@ impl MagicStage {
         self.0.shown.set(0.0);
         self.0.controls.set(0.0);
         self.0.paused.set(false);
+        self.unpack_place();
         self.photograph(Instant::now());
     }
 
     /// Take the window's picture, once a message just opened shows in it.
     fn photograph(&self, since: Instant) {
         let this = self.clone();
-        if self.0.swap.held() && since.elapsed() < Duration::from_millis(1500) {
-            glib::timeout_add_local_once(Duration::from_millis(30), move || this.photograph(since));
+        let unpacking = !self.0.scenery.unpacked() && since.elapsed() < PATIENCE;
+        if unpacking || (self.0.swap.held() && since.elapsed() < Duration::from_millis(1500)) {
+            glib::timeout_add_local_once(Duration::from_millis(if unpacking { 8 } else { 30 }), move || this.photograph(since));
             return;
         }
         crate::ui::send_morph::capture_next_frame(&self.0.panes, move |still| {
@@ -126,7 +129,6 @@ impl MagicStage {
         {
             let mut scene = inner.scene.borrow_mut();
             *scene = Scene::new();
-            scene.backdrop = f32::from(u8::from(inner.backdrop.get()));
             let from: Vec<(Key, i32, Option<Rect>)> =
                 stack.iter().zip(&places).map(|((k, p), (_, r))| (*k, *p, *r)).collect();
             scene.turn_in(cuts, &from);
@@ -134,6 +136,7 @@ impl MagicStage {
                 scene.finish();
             }
         }
+        self.first_place();
         let size = (inner.panes.width() as f32, inner.panes.height() as f32);
         inner.still.replace(still.map(|t| (t, size)));
         self.dress();
@@ -150,12 +153,12 @@ impl MagicStage {
             inner.buffer.set((w, h));
             inner.resized.set(Some(Instant::now()));
             area.queue_render();
-            MagicStage(inner).wake();
+            HoloStage(inner).wake();
         });
         let weak = Rc::downgrade(inner);
         area.connect_render(move |area, _| {
             if let Some(inner) = weak.upgrade() {
-                MagicStage(inner).render(area);
+                HoloStage(inner).render(area);
             }
             glib::Propagation::Stop
         });
@@ -163,7 +166,7 @@ impl MagicStage {
         area.connect_realize(move |area| {
             // Without a context there is never a frame to draw.
             if let (Some(e), Some(inner)) = (area.error(), weak.upgrade()) {
-                MagicStage(inner).fail(e.to_string());
+                HoloStage(inner).fail(e.to_string());
             }
         });
         let weak = Rc::downgrade(inner);
@@ -215,13 +218,13 @@ impl MagicStage {
     }
 
     fn fail(&self, why: String) {
-        tracing::warn!(target: "hylki::magic", "cannot draw: {why}");
+        tracing::warn!(target: "hylki::holo", "cannot draw: {why}");
         // Not from inside the frame being drawn, or the area being set up.
         let this = self.clone();
         glib::idle_add_local_once(move || {
             if this.up() {
                 this.strike();
-                this.emit(MagicEvent::Failed(why));
+                this.emit(HoloEvent::Failed(why));
             }
         });
     }
@@ -230,7 +233,9 @@ impl MagicStage {
         let inner = &self.0;
         let mut painter = inner.painter.borrow_mut();
         if painter.is_none() {
-            *painter = Some(Painter::new()?);
+            let mut new = Painter::new()?;
+            self.hang_first(&mut new)?;
+            *painter = Some(new);
         }
         let Some(painter) = painter.as_mut() else { return Ok(()) };
         if let Some((still, size)) = inner.still.take() {
@@ -269,7 +274,7 @@ impl MagicStage {
         inner.panes.set_can_focus(false);
         self.move_reader(true);
         self.begin_desk();
-        self.emit(MagicEvent::TakenOver);
+        self.emit(HoloEvent::TakenOver);
         self.wake();
     }
 
@@ -449,7 +454,7 @@ impl MagicStage {
         let scale = native.surface().map_or(1.0, |s| s.scale()) as f32;
         let texture = draw(&renderer, &inks, size, scale);
         if let Some(Err(why)) = self.with_painter(|p| p.set_page(key, &texture, fade)) {
-            tracing::warn!(target: "hylki::magic", "no page for {key:?}: {why}");
+            tracing::warn!(target: "hylki::holo", "no page for {key:?}: {why}");
         }
     }
 
@@ -477,7 +482,7 @@ impl MagicStage {
                 let (Some(renderer), Some(inks)) = (renderer, inks) else { return false };
                 let strip = page::strip(inner.stage.upcast_ref(), &renderer, &page, &inks, to.paper.w, scale);
                 if let Some(Err(why)) = self.with_painter(|p| p.set_name(key, &strip)) {
-                    tracing::warn!(target: "hylki::magic", "no name for {key:?}: {why}");
+                    tracing::warn!(target: "hylki::holo", "no name for {key:?}: {why}");
                 }
                 return true;
             }
@@ -567,7 +572,7 @@ impl MagicStage {
             let Some(inner) = weak.upgrade() else {
                 return glib::ControlFlow::Break;
             };
-            if MagicStage(inner.clone()).tick(clock.frame_time()) {
+            if HoloStage(inner.clone()).tick(clock.frame_time()) {
                 glib::ControlFlow::Continue
             } else {
                 inner.ticking.set(false);
@@ -600,7 +605,7 @@ impl MagicStage {
         let phase = inner.scene.borrow().phase;
         if phase == Phase::Gone {
             self.strike();
-            self.emit(MagicEvent::Gone);
+            self.emit(HoloEvent::Gone);
             return false;
         }
         if phase == Phase::Rest && !inner.paused.get() {
@@ -625,7 +630,8 @@ impl MagicStage {
             draw |= to(&inner.levels[2 * i + 1], is(gtk::StateFlags::ACTIVE), ms / 80.0);
         }
         draw |= inner.scene.borrow_mut().light(inner.over.get(), inner.over_desk.get(), ms);
-        let alive = inner.scene.borrow_mut().drift(self.lively(), inner.backdrop.get(), film);
+        let changing = self.change_place();
+        let alive = inner.scene.borrow_mut().drift(self.lively(), film) || changing;
         // Slow as the stars are, half the frames do for them.
         draw |= alive && now - inner.drawn.get() >= DRIFT_FRAME_US;
 
@@ -657,7 +663,7 @@ impl MagicStage {
                         draw = true;
                     }
                     self.meet_page();
-                    self.emit(MagicEvent::Settled);
+                    self.emit(HoloEvent::Settled);
                 }
             }
         }
@@ -713,7 +719,7 @@ impl MagicStage {
             State::Off | State::Closing => return,
             State::Opening => {
                 self.strike();
-                self.emit(MagicEvent::Gone);
+                self.emit(HoloEvent::Gone);
                 return;
             }
             State::On => {}
@@ -783,6 +789,7 @@ impl MagicStage {
         inner.stage.set_child(None::<&gtk::Widget>);
         inner.area.replace(None);
         inner.still.replace(None);
+        self.drop_plates();
         inner.empty.set(false);
         inner.pages.borrow_mut().clear();
         inner.real.borrow_mut().clear();

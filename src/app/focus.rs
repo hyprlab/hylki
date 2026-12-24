@@ -34,7 +34,6 @@ impl AppModel {
             let rail_before = self.rail_wanted();
             self.focus = focus;
             config::save_focus_mode(&focus);
-            self.set_magic_backdrop(focus.magic_backdrop);
             let changed = |part: F| prev.active(part) != focus.active(part);
             if changed(F::ReaderToolbar) || changed(F::ListHeader) {
                 self.sync_focus_chrome();

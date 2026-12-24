@@ -323,7 +323,7 @@ msgid "Focus Mode"
 msgstr "Fokustilstand"
 
 #, fuzzy
-msgid "Magic Focus Mode"
+msgid "Holo Mode"
 msgstr "Fokustilstand"
 
 msgid "Fullscreen"
@@ -1236,8 +1236,9 @@ msgstr "Sortér"
 msgid "New Message from Template…"
 msgstr "Ny meddelelse fra skabelon…"
 
-msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
-msgstr ""
+#, fuzzy
+msgid "Holo Mode needs OpenGL, which could not be started: {error}"
+msgstr "Harper kunne ikke startes: {e}"
 
 #, fuzzy
 msgid "No messages"
@@ -1245,6 +1246,9 @@ msgstr "Ingen meddelelser"
 
 msgid "Edit"
 msgstr "Rediger"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "(no subject)"
 msgstr "(intet emne)"
@@ -1609,11 +1613,11 @@ msgid "Turn Focus Mode On"
 msgstr "Slå fokustilstand til"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode Off"
+msgid "Turn Holo Mode Off"
 msgstr "Slå fokustilstand fra"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode On"
+msgid "Turn Holo Mode On"
 msgstr "Slå fokustilstand til"
 
 msgid "All accounts"
@@ -2283,6 +2287,16 @@ msgstr "Henter vedhæftede filer…"
 
 msgid "Signature"
 msgstr "Signatur"
+
+msgid "Space"
+msgstr ""
+
+msgid "Bliss"
+msgstr ""
+
+#, fuzzy
+msgid "Vacation"
+msgstr "Sted"
 
 msgid "Read/Unread"
 msgstr "Læst/ulæst"
@@ -7004,7 +7018,7 @@ msgid "Turn Focus Mode on or off"
 msgstr "Slå fokustilstand til eller fra"
 
 #, fuzzy
-msgid "Turn Magic Focus Mode on or off"
+msgid "Turn Holo Mode on or off"
 msgstr "Slå fokustilstand til eller fra"
 
 msgid "Turn fullscreen on or off"
@@ -7097,7 +7111,7 @@ msgid "Exit"
 msgstr ""
 
 #, fuzzy
-msgid "Exit Magic Focus Mode"
+msgid "Exit Holo Mode"
 msgstr "Fokustilstand"
 
 #, fuzzy
@@ -8483,9 +8497,6 @@ msgstr "Nederst på listen"
 msgid "Under the text"
 msgstr "Skjul citeret tekst"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
 "Programstarteren viser et ikon, der er valgt et andet sted. Hvis du vælger "
@@ -8917,12 +8928,6 @@ msgstr "Alle knapper flyttes til menuen ⋯."
 msgid "Open messages in Reader View."
 msgstr "Åbn meddelelser i læsevisning."
 
-msgid "Stars and moving lights"
-msgstr ""
-
-msgid "What is behind the messages. Off, it is plain and still."
-msgstr ""
-
 msgid "Instant new mail (push)"
 msgstr "Modtag ny mail straks (push)"
 
@@ -8997,6 +9002,29 @@ msgstr "Lad være uændret"
 
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignorer afsendere (adresser eller domæner)"
+
+#, fuzzy
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+msgstr ""
+"Når tilstanden er aktiv, følger meddelelseslisten og læseruden denne sides "
+"indstillinger frem for deres egne. Aktivér den med Ctrl+Shift+F eller i "
+"hovedmenuen."
+
+msgid ""
+"The open message becomes a sheet of paper in three dimensions, with the rest "
+"of the list behind it."
+msgstr ""
+
+#, fuzzy
+msgid "Show the background"
+msgstr "Vis hver konto"
+
+#, fuzzy
+msgid "Off, it is dark and still behind the messages."
+msgstr ""
+"Når funktionen er slået fra, bevares bredden, og læseruden ændrer størrelse."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatisk bruger enkeltlinjer i brede vinduer."
@@ -11667,6 +11695,22 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Magic Focus Mode"
+#~ msgstr "Fokustilstand"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode Off"
+#~ msgstr "Slå fokustilstand fra"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode On"
+#~ msgstr "Slå fokustilstand til"
+
+#, fuzzy
+#~ msgid "Turn Magic Focus Mode on or off"
+#~ msgstr "Slå fokustilstand til eller fra"
 
 #, fuzzy
 #~ msgid "Leave Magic Focus Mode"

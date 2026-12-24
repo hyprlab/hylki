@@ -1,4 +1,4 @@
-//! Where everything stands in Magic Focus Mode: the room's perspective,
+//! Where everything stands in Holo Mode: the room's perspective,
 //! the paper's place in the window, and which sheet a point is on.
 //!
 //! The room is measured in the window's own pixels: x to the right, y down,

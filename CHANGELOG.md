@@ -2,18 +2,22 @@
 
 ## Unreleased
 
-- **New: Magic Focus Mode.** The button above Settings in the account rail,
-  <kbd>Ctrl+Shift+M</kbd> or **Main Menu → Layout → Magic Focus Mode**
-  takes the window apart and turns the open message into a sheet of paper in a
-  3D room, lit in the colors of your accounts. The rest of the list stands
-  behind it: walk through it with the arrow keys, the two arrows beside the
-  paper or the mouse wheel. The next messages are drawn before you reach
-  them. The handle on the left slides out the accounts and their folders, where
-  a click on an account opens its Inbox, and the one on the right the actions:
-  reply, forward, archive, delete and the rest. A reply is written on a sheet of
-  its own beside the message, with the rest of the stack out of sight.
-  **Settings → Focus Mode → Stars and moving lights** turns the background off.
-  **Exit** at the top right or <kbd>Esc</kbd> puts the window together again.
+- **New: Holo Mode.** The button above Settings in the account rail,
+  <kbd>Ctrl+Shift+M</kbd> or **Main Menu → Layout → Holo Mode** takes the window
+  apart and turns the open message into a sheet of paper in a 3D scene, edged in
+  its account's color. The rest of the list stands behind it: walk through it
+  with the arrow keys, the two arrows beside the paper or the mouse wheel. The
+  next messages are drawn before you reach them. The handle on the left slides
+  out the accounts and their folders, where a click on an account opens its
+  Inbox, and the one on the right the actions: reply, forward, archive, delete
+  and the rest. A reply is written on a sheet of its own beside the message, with
+  the rest of the stack out of sight. **Exit** at the top right or <kbd>Esc</kbd>
+  puts the window together again.
+- **New: three themes for Holo Mode.** **Space** is a dark room with drifting
+  stars, **Bliss** a green meadow under moving clouds and sun beams, and
+  **Vacation** a tropical beach at sunset with a reef under clear water. Pick one
+  in **Settings → Holo Mode** or from **Theme** in the drawer on the right.
+  **Show the background** there turns the scene off.
 - **Fixed: Escape closes the Move To list.** With the cursor in its search field,
   where it starts, the key did nothing.
 

@@ -289,7 +289,7 @@ button, a circle in the desktop's accent color ringed in its accounts'
 colors, blending one into the next, which turns and glows in them under the
 pointer; then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
 while mail waits in it, and last, under a rule of their own, a button
-that starts [Magic Focus Mode](#magic-focus-mode) and a gear that opens
+that starts [Holo Mode](#holo-mode) and a gear that opens
 Settings. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
@@ -3040,13 +3040,12 @@ the toolbar is as arranged in **Settings → Appearance → Toolbar**. Colors, f
 dates and the columns of the single-line layout are the same in and out of Focus
 Mode.
 
-### Magic Focus Mode
+### Holo Mode
 
 <kbd>Ctrl+Shift+M</kbd>, the button above Settings in the
-[account rail](#the-account-rail) or **Main Menu → Layout → Magic Focus Mode** takes the
-window apart and turns the open message into a sheet of paper in a dark room,
-drawn in 3D and lit in the colors of your accounts. The conversations after it
-in the list stand behind it, one behind the other. The message in front is the
+[account rail](#the-account-rail) or **Main Menu → Layout → Holo Mode** takes the
+window apart and turns the open message into a sheet of paper in a 3D scene. The
+conversations after it in the list stand behind it, one behind the other. The message in front is the
 reader itself: scroll it, click its links and use its keys as usual.
 
 - <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into the stack, which is
@@ -3063,7 +3062,8 @@ reader itself: scroll it, click its links and use its keys as usual.
   too.
 - The handle on the right edge slides out a drawer with what can be done with the
   message in front: reply, forward, star, tag, archive, move, delete and the rest
-  of the toolbar's actions. Their keys work too.
+  of the toolbar's actions. Their keys work too. **Theme**, at its end, changes
+  what is behind the messages.
 - <kbd>Esc</kbd> or **Exit** at the top right puts the window together again.
 
 A reply, a forward or a new message is written on a sheet of its own beside the
@@ -3081,10 +3081,18 @@ remote content for the next messages** is on. Text and attachments not on this
 computer yet are not downloaded for it while Hylki
 [saves data on a metered connection](#offline-and-metered-connections).
 
+**Settings → Holo Mode** has the three themes:
+
+- **Space:** a dark room with drifting stars and beams of light in the colors of
+  your accounts.
+- **Bliss:** a green meadow under a blue sky, with moving clouds, their shadows
+  on the hills, and sun beams.
+- **Vacation:** a tropical beach at sunset, with palms, waves and a coral reef
+  under clear water.
+
+**Show the background** there turns all of it off, for a plain dark background
+with nothing moving in it. The background also stands still with power saver on.
 Each sheet is edged in its account's color, which glows under the pointer.
-**Settings → Focus Mode → Stars and moving lights** turns off what is behind the
-messages, for a plain dark background with nothing moving in it. The background
-also stands still with power saver on.
 
 The paper has the light or dark look of the theme. Going to the calendar,
 Contacts or Attachments ends the mode. It is never saved: Hylki always starts
