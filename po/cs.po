@@ -5720,6 +5720,10 @@ msgstr "Příjemce upřednostňuje šifrovanou poštu."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Chybí klíč OpenPGP: poštu pro tohoto příjemce nelze zašifrovat."
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Klíč OpenPGP odeslaný se zprávou příjemce (Autocrypt)."
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

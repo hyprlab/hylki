@@ -261,6 +261,9 @@ pub(crate) struct PeerState {
     pub(crate) found_by: String,
     /// When the address was last looked up; 0 for never.
     pub(crate) found_checked: i64,
+    /// `autocrypt_key` was learned before 2.3.0, when a forged message could
+    /// plant one, and no mail a known server checked has carried a key since.
+    pub(crate) unconfirmed: bool,
 }
 
 impl PeerState {
@@ -300,6 +303,7 @@ impl PeerState {
         self.autocrypt_key = fingerprint.to_string();
         self.autocrypt_digest = digest.to_string();
         self.prefer_encrypt = prefer;
+        self.unconfirmed = false;
     }
 
     /// Whether gossip of this date is newer than what is kept.
@@ -347,7 +351,7 @@ pub(crate) fn recommend(
     let (preliminary, target) = match (key(&peer.autocrypt_key), key(&peer.gossip_key)) {
         (Some(k), _) => {
             let stale = peer.last_seen - peer.autocrypt_timestamp > STALE_SECS;
-            let r = if stale {
+            let r = if stale || peer.unconfirmed {
                 Recommendation::Discourage
             } else {
                 Recommendation::Available
@@ -595,6 +599,14 @@ mod tests {
         for (i, (p, own, reply, want)) in cases.into_iter().enumerate() {
             assert_eq!(recommend(p.as_ref(), all, own, reply).0, want, "case {i}");
         }
+        // An unconfirmed key turns nothing on, except answering encrypted
+        // mail in kind.
+        let p = PeerState {
+            unconfirmed: true,
+            ..peer(10, 10, "K", "", Mutual)
+        };
+        assert_eq!(recommend(Some(&p), all, Mutual, false).0, Discourage);
+        assert_eq!(recommend(Some(&p), all, Mutual, true).0, Encrypt);
         // An unusable key counts as none: the gossip key stands in.
         let p = peer(10, 10, "REVOKED", "G", Mutual);
         assert_eq!(

@@ -195,10 +195,7 @@ impl AppModel {
             return;
         };
         match cache.claim_for(&owners) {
-            Ok(()) => {
-                crate::mail::pgp::clearing::start(&cache);
-                self.cache = Some(cache);
-            }
+            Ok(()) => self.cache = Some(cache),
             Err(e) => {
                 tracing::error!("cache: could not match the cached mail to the accounts: {e}");
                 self.notice_error(i18n(

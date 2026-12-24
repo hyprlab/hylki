@@ -466,49 +466,43 @@ fn v23_drops_the_one_click_handles_the_rules_no_longer_offer() {
     assert!(stored(5).is_none());
 }
 
-/// v27: what was learned from mail about anyone's key is forgotten, what a
-/// lookup found is kept, and the keyring is marked to be cleared, once.
+/// v28: a key an older build learned from mail stays, marked unconfirmed
+/// until mail a known server checked brings it again.
 #[test]
-fn v27_forgets_the_keys_learned_from_mail() {
-    let db = TempDb::new("v27");
+fn v28_marks_the_keys_learned_from_mail() {
+    use crate::mail::pgp::autocrypt::PreferEncrypt;
+    let db = TempDb::new("v28");
     {
         let conn = Connection::open(&db.0).unwrap();
         conn.execute_batch(SCHEMA).unwrap();
         conn.execute_batch(
-            "INSERT INTO pgp_peers VALUES
-                ('ada@x', 9, 9, 'A', 'a', 1, 8, 'G', 'g', '', '', 0),
-                ('bob@x', 9, 9, 'B', 'b', 1, 8, 'H', 'h', 'W', 'wkd', 5),
-                ('cy@x', 9, 9, 'C', 'c', 1, 0, '', '', '', '', 5);
+            "ALTER TABLE pgp_peers DROP COLUMN unconfirmed;
+             INSERT INTO pgp_peers VALUES
+                ('ada@x', 9, 9, 'A', 'a', 1, 8, 'G', 'g', 'W', 'wkd', 5),
+                ('bob@x', 0, 0, '', '', 0, 8, 'H', 'h', 'W', 'wkd', 5);
              PRAGMA user_version = 26;",
         )
         .unwrap();
     }
     let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
-    assert!(cache.pgp_peer("ada@x").is_none());
-    let bob = cache.pgp_peer("bob@x").expect("found by a lookup");
-    let mut looked_up = crate::mail::pgp::autocrypt::PeerState::new("bob@x");
-    looked_up.found_key = "W".into();
-    looked_up.found_by = "wkd".into();
-    looked_up.found_checked = 5;
-    assert_eq!(bob, looked_up);
-    let cy = cache.pgp_peer("cy@x").expect("looked up, not found");
-    assert_eq!((cy.autocrypt_key.as_str(), cy.found_checked), ("", 5));
-    assert_eq!(cache.pgp_peer_keys().unwrap(), ["W"]);
-
-    assert!(cache.found_keys_to_clear());
-    cache.found_keys_cleared();
-    // A key learned since is not touched by the next start.
-    looked_up.take_autocrypt(
-        10,
-        "N",
-        "n",
-        crate::mail::pgp::autocrypt::PreferEncrypt::Mutual,
+    let mut ada = cache.pgp_peer("ada@x").expect("kept");
+    assert!(ada.unconfirmed);
+    assert_eq!(
+        (ada.autocrypt_key.as_str(), ada.gossip_key.as_str()),
+        ("A", "G")
     );
-    cache.save_pgp_peer(&looked_up);
+    assert_eq!(ada.prefer_encrypt, PreferEncrypt::Mutual);
+    let bob = cache.pgp_peer("bob@x").expect("kept");
+    assert!(!bob.unconfirmed, "it has no key of that kind");
+    assert_eq!(bob.gossip_key, "H");
+
+    // Once confirmed it stays so at the next start.
+    ada.take_autocrypt(10, "A", "a", PreferEncrypt::Mutual);
+    assert!(!ada.unconfirmed);
+    cache.save_pgp_peer(&ada);
     drop(cache);
     let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
-    assert!(!cache.found_keys_to_clear());
-    assert_eq!(cache.pgp_peer("bob@x"), Some(looked_up));
+    assert_eq!(cache.pgp_peer("ada@x"), Some(ada));
 }
 
 /// The servers that checked an account's cached mail, by its address.

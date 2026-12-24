@@ -129,14 +129,14 @@ fn encrypts(k: &KeyInfo) -> bool {
 /// header is valid for its From (see `inbound::autocrypt_key`): the key
 /// goes into Hylki's own keyring, never the user's, where the reader checks
 /// signatures against it too. When reading mail has not already recorded a
-/// key for the sender, this one is recorded, no newer than the last mail
-/// from them. The fingerprint, or why not.
+/// confirmed key for the sender, this one is recorded, no newer than the last
+/// mail from them. The fingerprint, or why not.
 pub(crate) fn take_sender_key(addr: &str, keydata: &[u8]) -> Result<String, String> {
     let gpg = Gpg::discovered().ok_or("no data directory")?;
     let fpr = import_one(&gpg, keydata, addr)?;
     if let Ok(cache) = Cache::open() {
         let mut peer = cache.pgp_peer(addr).unwrap_or_else(|| PeerState::new(addr));
-        if peer.autocrypt_key.is_empty() {
+        if peer.autocrypt_key.is_empty() || peer.unconfirmed {
             let date = peer.last_seen;
             peer.take_autocrypt(
                 date,
@@ -399,6 +399,8 @@ pub(crate) enum KeySource {
     /// The user's own keyring: imported or vouched for by the user.
     Keyring,
     Autocrypt,
+    /// From an Autocrypt header, but see [`PeerState::unconfirmed`].
+    Unconfirmed,
     Gossip,
     Wkd,
     Keyserver,
@@ -463,9 +465,10 @@ impl KeyBook {
         let from_header = target
             .as_deref()
             .is_some_and(|t| peer.is_some_and(|p| p.autocrypt_key.eq_ignore_ascii_case(t)));
+        let unconfirmed = from_header && peer.is_some_and(|p| p.unconfirmed);
         let (source, fingerprint) = if keyring {
             (Some(KeySource::Keyring), None)
-        } else if from_header && autocrypt >= Recommendation::Available {
+        } else if from_header && !unconfirmed && autocrypt >= Recommendation::Available {
             (Some(KeySource::Autocrypt), target.clone())
         } else if let Some((fpr, keyserver)) = found {
             let source = if keyserver {
@@ -475,7 +478,9 @@ impl KeyBook {
             };
             (Some(source), Some(fpr))
         } else if let Some(t) = target.clone() {
-            let source = if from_header {
+            let source = if unconfirmed {
+                KeySource::Unconfirmed
+            } else if from_header {
                 KeySource::Autocrypt
             } else {
                 KeySource::Gossip
@@ -486,7 +491,7 @@ impl KeyBook {
         };
         let recommendation = match source {
             None => Recommendation::Disable,
-            Some(KeySource::Autocrypt | KeySource::Gossip) => autocrypt,
+            Some(KeySource::Autocrypt | KeySource::Unconfirmed | KeySource::Gossip) => autocrypt,
             Some(_) => autocrypt.max(Recommendation::Available),
         };
         KeyStatus {
@@ -760,6 +765,21 @@ mod tests {
         assert_eq!(s.fingerprint.as_deref(), Some(ada_fpr.as_str()));
         let s = book.status("ada@example.org", Some(&peer), NoPreference, false);
         assert_eq!(s.recommendation, Recommendation::Available);
+
+        // One learned before 2.3.0 turns nothing on, and gives way to a key
+        // Ada's domain publishes.
+        let mut old = peer.clone();
+        old.unconfirmed = true;
+        let s = book.status("ada@example.org", Some(&old), Mutual, false);
+        assert_eq!(s.source, Some(KeySource::Unconfirmed));
+        assert_eq!(s.recommendation, Recommendation::Discourage);
+        assert_eq!(s.fingerprint.as_deref(), Some(ada_fpr.as_str()));
+        let s = book.status("ada@example.org", Some(&old), Mutual, true);
+        assert_eq!(s.source, Some(KeySource::Unconfirmed));
+        old.found_key = ada_fpr.clone();
+        old.found_by = "wkd".into();
+        let s = book.status("ada@example.org", Some(&old), Mutual, false);
+        assert_eq!(s.source, Some(KeySource::Wkd));
 
         // Mallory's mail with a header naming Ada changes nothing for Ada.
         let forged = raw

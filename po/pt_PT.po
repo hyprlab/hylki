@@ -5682,6 +5682,10 @@ msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Sem chave OpenPGP: o correio para este destinatário não pode ser encriptado."
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Chave OpenPGP enviada com o correio deste destinatário (Autocrypt)."
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

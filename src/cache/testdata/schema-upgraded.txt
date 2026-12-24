@@ -1,4 +1,4 @@
-user_version 27
+user_version 28
 
 table account_owner
 CREATE TABLE account_owner (
@@ -125,9 +125,6 @@ CREATE TABLE folders (
     PRIMARY KEY (account_id, path)
 )
 
-table found_keys_to_clear
-CREATE TABLE found_keys_to_clear (due INTEGER PRIMARY KEY)
-
 table imap_hierarchy
 CREATE TABLE imap_hierarchy (
     account_id INTEGER NOT NULL PRIMARY KEY,
@@ -226,7 +223,10 @@ CREATE TABLE pgp_peers (
     gossip_digest       TEXT    NOT NULL DEFAULT '',
     found_key           TEXT    NOT NULL DEFAULT '',
     found_by            TEXT    NOT NULL DEFAULT '',
-    found_checked       INTEGER NOT NULL DEFAULT 0
+    found_checked       INTEGER NOT NULL DEFAULT 0,
+    -- The Autocrypt key was learned before v28 and not seen since in mail a
+    -- known server checked.
+    unconfirmed         INTEGER NOT NULL DEFAULT 0
 )
 
 table refs_repair

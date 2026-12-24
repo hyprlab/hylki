@@ -5668,6 +5668,10 @@ msgstr "De foretrækker krypteret mail."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Ingen OpenPGP-nøgle: Mail til denne modtager kan ikke krypteres."
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "OpenPGP-nøgle sendt med deres mail (Autocrypt)."
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

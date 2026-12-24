@@ -2488,8 +2488,9 @@ key** in the same group. Once every recipient has a key, in your keyring or
 found through Autocrypt, WKD or keys.openpgp.org, the composer turns Encrypt
 on, and Sign with it; adding a recipient without one turns Encrypt off
 again, and Sign too if it came on with it.
-A key passed on in someone else's mail, or one their recent mail no longer
-carries, does not count. Pressing Encrypt yourself ends this for the
+A key passed on in someone else's mail, one
+[not confirmed](#keys-learned-before-hylki-230), or one their recent mail no
+longer carries does not count. Pressing Encrypt yourself ends this for the
 message. Stored as `encrypt_with_keys = true`.
 
 **Autocrypt, found keys and encrypted drafts**
@@ -2514,17 +2515,17 @@ keyring of Hylki's own (`discovered-keys` in Hylki's data folder), never
 your GnuPG keyring: nobody vouched for them, and gpg would otherwise use them
 for everything else too. Which key belongs to whom is kept in the cache.
 
-Hylki 2.3.0 removed the keys it had learned from mail until then;
-[here is why](#keys-cleared-in-hylki-230).
+Keys learned from mail before Hylki 2.3.0 are marked as not confirmed;
+[here is why](#keys-learned-before-hylki-230).
 
 Sending encrypted to a key the recipient sent with their mail, or one their
 domain or keys.openpgp.org publishes, does not ask first. A key passed on by
-someone else asks, as a key in your keyring that nobody vouched for does,
-and **Send Anyway** stops asking about it.
+someone else asks, and so does one not confirmed or a key in your keyring that
+nobody vouched for. **Send Anyway** stops asking about it.
 
 While you address a message, each recipient's pill shows a lock: green for a
 key in your keyring, blue for one Hylki found (Autocrypt or WKD), amber for
-one passed on by someone else or that may be out of date, and dim (red while
+one passed on by someone else, not confirmed or maybe out of date, and dim (red while
 Encrypt is on) for none. Hovering says where the key came from. The pills
 only show locks when your From address has a key of its own.
 
@@ -2647,7 +2648,7 @@ signature** or **Signed, unknown key**.
 - *Nothing to encrypt with for an address*: that person's key is missing;
   see step 3.
 
-#### Keys cleared in Hylki 2.3.0
+#### Keys learned before Hylki 2.3.0
 
 Hylki 1.49.0 to 2.2.0 could learn a key from forged mail. A mail server
 reports its sender checks in a header, and Hylki took a key when that header
@@ -2658,28 +2659,33 @@ place of theirs. If you encrypted to that person afterwards, the forger's key
 could open the message and theirs could not.
 
 Hylki did not record which server had vouched for each key, so it cannot tell
-a planted one from a real one. The first start of 2.3.0 therefore removes
-every key learned from mail, once. From then on keys are learned as described
-above.
+a planted one from a real one. Since 2.3.0 every key it had learned from an
+Autocrypt header, or with **Fetch Sender's Key** from the message itself, is
+kept but marked as not confirmed:
 
-- **Removed:** keys taken from Autocrypt headers and gossip, including any
-  taken with **Fetch Sender's Key** from the message itself.
-- **Kept:** your own GnuPG keyring, with your keys and every key you imported,
-  and the keys Hylki looked up with the recipient's domain or
-  keys.openpgp.org.
+- Its lock is amber, and hovering says that it is not yet confirmed.
+- It does not turn Encrypt on by itself, except when you answer an encrypted
+  message.
+- Hylki asks before encrypting to it. **Send Anyway** is remembered for that
+  key.
+- A key that the recipient's domain or keys.openpgp.org published is used
+  instead when Hylki has found one.
 
-You don't have to do anything. A contact whose key was removed shows no lock
-until they write to you again, and Encrypt no longer comes on by itself for
-them until then. Mail you already have is not searched for keys again. To
-write encrypted sooner, use **Fetch by address…** under *Settings → Encryption
-→ Other people's keys*, or ask them for their key file.
+A key is confirmed when mail from that person arrives with a key and passes
+the checks described above. If your provider does not report its checks, that
+does not happen, and the key stays as it is. To settle it yourself, compare
+fingerprints with that person by phone or in person, or get their key with
+**Fetch by address…** under *Settings → Encryption → Other people's keys*.
+
+Your own GnuPG keyring and the keys Hylki looked up are not affected. Keys
+passed on by someone else always asked first, and still do.
 
 If someone told you they could not open an encrypted message from you, and
 your provider does not report sender checks, a planted key is one possible
-reason. Compare fingerprints with them by phone or in person before sending
-anything sensitive again. To see whether your provider reports checks, click
-the badge beside the sender's name on a few messages and look for **Checked
-by** with your provider's server.
+reason. Compare fingerprints with them before sending anything sensitive
+again. To see whether your provider reports checks, click the badge beside the
+sender's name on a few messages and look for **Checked by** with your
+provider's server.
 
 ### S/MIME
 

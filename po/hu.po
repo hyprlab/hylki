@@ -6058,6 +6058,9 @@ msgstr "A tárgy elrejtése"
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

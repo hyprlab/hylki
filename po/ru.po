@@ -5959,6 +5959,10 @@ msgstr "Получатель предпочитает зашифрованную
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Нет ключа OpenPGP: почту для этого получателя нельзя зашифровать."
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Ключ OpenPGP отправлен вместе с их письмом (Autocrypt)."
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

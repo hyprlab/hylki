@@ -5734,6 +5734,10 @@ msgstr ""
 "Kein OpenPGP-Schlüssel verfügbar: E-Mails an diese Empfangsadresse lassen "
 "sich nicht verschlüsseln."
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "OpenPGP-Schlüssel, der per E-Mail mitgesendet wurde (Autocrypt)."
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."
@@ -8540,8 +8544,8 @@ msgid ""
 "editable."
 msgstr ""
 "Auf eine Aktion klicken, um ihr eine einzelne Taste oder eine Kombination "
-"mit »Strg« oder »Alt« zuzuweisen. Pfeiltasten, Zahlentasten für Tags "
-"und die Tasten des Editors können nicht bearbeitet werden."
+"mit »Strg« oder »Alt« zuzuweisen. Pfeiltasten, Zahlentasten für Tags und die "
+"Tasten des Editors können nicht bearbeitet werden."
 
 msgid "Restore Default"
 msgstr "Standardeinstellungen wiederherstellen"

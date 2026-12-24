@@ -1,10 +1,6 @@
-//! Whose mail keys are learned from, and the clearing of those learned
-//! before that was asked.
+//! Whose mail keys are learned from.
 
 use super::super::autocrypt::{header_value, PreferEncrypt};
-use super::super::clearing::clear;
-use super::super::keys::list_keys;
-use super::super::{available, drop_test_keyring, export_public, generate_key, import_keys};
 use super::*;
 
 const ME: &str = "me@example.net";
@@ -169,56 +165,4 @@ fn what_is_held_is_bounded() {
     account.held.push((FORGED.into(), big));
     account.release();
     assert_eq!(account.held.len(), 1);
-}
-
-/// Everything an earlier build learned goes from the keyring of found keys,
-/// what a lookup found stays, and the user's own keyring is not touched.
-/// Skipped where gpg is missing.
-#[test]
-fn clearing_leaves_only_the_keys_still_named() {
-    if !available() {
-        eprintln!("gpg not installed; skipping");
-        return;
-    }
-    let home = std::env::temp_dir().join(format!("hylki-clearing-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&home);
-    let main = Gpg::at(home.clone());
-    let mine = generate_key(&main, "", ME, "never", "").expect("a key");
-    let found = main.found_keyring().expect("found keyring");
-    let made = |addr: &str| generate_key(&main, "", addr, "never", "").expect("a key");
-    let (planted, looked_up) = (made("ada@bank.example"), made("bob@example.org"));
-    for fpr in [&planted, &looked_up] {
-        let key = export_public(&main, fpr).expect("exported");
-        import_keys(&found, &key).expect("imported");
-    }
-    assert_eq!(list_keys(&found, false).len(), 2);
-
-    let cache = Cache::in_memory().unwrap();
-    let mut bob = PeerState::new("bob@example.org");
-    bob.found_key = looked_up.clone();
-    cache.save_pgp_peer(&bob);
-    clear(&cache, &main).expect("cleared");
-    let left: Vec<String> = list_keys(&found, false)
-        .into_iter()
-        .map(|k| k.fingerprint)
-        .collect();
-    assert_eq!(left, [looked_up]);
-
-    // A keyring that does not show the key it should has not been read.
-    bob.found_key = "0".repeat(40);
-    cache.save_pgp_peer(&bob);
-    assert!(clear(&cache, &main).is_err());
-    assert_eq!(list_keys(&found, false).len(), 1);
-
-    // With nothing to keep, all of it goes.
-    bob.found_key.clear();
-    cache.save_pgp_peer(&bob);
-    clear(&cache, &main).expect("cleared");
-    assert!(main.found_keyring_if_any().is_none());
-    clear(&cache, &main).expect("nothing to clear");
-
-    let kept = list_keys(&main, false);
-    assert_eq!(kept.len(), 3);
-    assert!(kept.iter().any(|k| k.fingerprint == mine));
-    drop_test_keyring(&home);
 }

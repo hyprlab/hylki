@@ -14,7 +14,7 @@ impl Cache {
             .query_row(
                 "SELECT last_seen, autocrypt_timestamp, autocrypt_key, autocrypt_digest, \
                  prefer_encrypt, gossip_timestamp, gossip_key, gossip_digest, found_key, \
-                 found_by, found_checked FROM pgp_peers WHERE addr = ?1",
+                 found_by, found_checked, unconfirmed FROM pgp_peers WHERE addr = ?1",
                 params![addr],
                 |r| {
                     Ok(PeerState {
@@ -30,6 +30,7 @@ impl Cache {
                         found_key: r.get(8)?,
                         found_by: r.get(9)?,
                         found_checked: r.get(10)?,
+                        unconfirmed: r.get(11)?,
                     })
                 },
             )
@@ -45,8 +46,8 @@ impl Cache {
         if let Err(e) = self.conn.execute(
             "INSERT OR REPLACE INTO pgp_peers (addr, last_seen, autocrypt_timestamp, \
              autocrypt_key, autocrypt_digest, prefer_encrypt, gossip_timestamp, gossip_key, \
-             gossip_digest, found_key, found_by, found_checked) \
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+             gossip_digest, found_key, found_by, found_checked, unconfirmed) \
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
             params![
                 peer.addr,
                 peer.last_seen,
@@ -60,38 +61,10 @@ impl Cache {
                 peer.found_key,
                 peer.found_by,
                 peer.found_checked,
+                peer.unconfirmed,
             ],
         ) {
             tracing::warn!("cache save_pgp_peer for {} failed: {e}", peer.addr);
-        }
-    }
-
-    /// The fingerprint of every key kept for anyone.
-    pub(crate) fn pgp_peer_keys(&self) -> rusqlite::Result<Vec<String>> {
-        let mut stmt = self.conn.prepare(
-            "SELECT found_key FROM pgp_peers WHERE found_key != '' \
-             UNION SELECT autocrypt_key FROM pgp_peers WHERE autocrypt_key != '' \
-             UNION SELECT gossip_key FROM pgp_peers WHERE gossip_key != ''",
-        )?;
-        let rows = stmt.query_map([], |r| r.get(0))?;
-        rows.collect()
-    }
-
-    /// Whether the keyring of found keys still holds what an earlier build
-    /// learned from mail (see `mail::pgp::clearing`).
-    pub(crate) fn found_keys_to_clear(&self) -> bool {
-        self.conn
-            .query_row(
-                "SELECT EXISTS (SELECT 1 FROM found_keys_to_clear)",
-                [],
-                |r| r.get(0),
-            )
-            .unwrap_or(false)
-    }
-
-    pub(crate) fn found_keys_cleared(&self) {
-        if let Err(e) = self.conn.execute("DELETE FROM found_keys_to_clear", []) {
-            tracing::warn!("cache found_keys_cleared failed: {e}");
         }
     }
 
@@ -127,6 +100,7 @@ mod tests {
         p.found_key = "W".into();
         p.found_by = "wkd".into();
         p.found_checked = 5;
+        p.unconfirmed = true;
         cache.save_pgp_peer(&p);
         assert_eq!(cache.pgp_peer("ADA@example.org"), Some(p.clone()));
         p.seen(200);

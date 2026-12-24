@@ -5563,6 +5563,10 @@ msgstr "この受信者は暗号化メールを希望しています。"
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "OpenPGP 鍵がないため、この受信者へのメールは暗号化できません。"
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "この受信者のメールで届いた OpenPGP 鍵です（Autocrypt）。"
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

@@ -73,7 +73,8 @@ pub(super) fn pgp_send_check(
             }
             (Some(source), Some(fpr)) => {
                 check.found.push((s.addr.clone(), fpr.clone()));
-                (fpr.clone(), source == KeySource::Gossip)
+                let ask = matches!(source, KeySource::Gossip | KeySource::Unconfirmed);
+                (fpr.clone(), ask)
             }
             (Some(_), None) => return Err(no_key()),
         };
@@ -218,7 +219,7 @@ mod tests {
     /// asking, one passed on by somebody else (gossip) is asked about
     /// until Send Anyway accepts it. Both go with the message.
     #[test]
-    fn the_send_check_asks_about_gossip_keys_only() {
+    fn the_send_check_asks_about_gossip_and_unconfirmed_keys() {
         use crate::mail::pgp::autocrypt::PeerState;
         use crate::mail::pgp::autocrypt::PreferEncrypt;
         use crate::mail::pgp::discovery::{export_minimal, import_one};
@@ -274,7 +275,21 @@ mod tests {
                 ("dave@hylki.invalid".to_string(), dave),
             ]
         );
-        assert!(check(&[dave_key]).unvouched.is_empty());
+        assert!(check(std::slice::from_ref(&dave_key)).unvouched.is_empty());
+
+        // Carol's, once unconfirmed, is asked about too, until accepted.
+        let mut peer = cache.pgp_peer("carol@hylki.invalid").expect("kept");
+        peer.unconfirmed = true;
+        cache.save_pgp_peer(&peer);
+        let carol_key = AcceptedKey {
+            addr: peer.addr.clone(),
+            fingerprint: peer.autocrypt_key.clone(),
+        };
+        assert_eq!(
+            check(std::slice::from_ref(&dave_key)).unvouched,
+            vec![carol_key.clone()]
+        );
+        assert!(check(&[carol_key, dave_key]).unvouched.is_empty());
         crate::mail::pgp::drop_test_keyring(&root.join("me").join("hylki-discovered"));
         crate::mail::pgp::drop_test_keyring(&root.join("me"));
         crate::mail::pgp::drop_test_keyring(&root.join("them"));

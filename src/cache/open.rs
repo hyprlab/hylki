@@ -323,10 +323,11 @@ impl Cache {
         if (LAYOUT_VERSION..25).contains(&version) {
             Self::drop_plain_bodies_with_addresses(conn);
         }
-        // A cache made anew says nothing of the keyring beside it, which can
-        // be older: that is cleared too.
-        if version < 27 {
-            forget_learned_keys(conn);
+        if version < 28 {
+            let _ = conn.execute(
+                "UPDATE pgp_peers SET unconfirmed = 1 WHERE autocrypt_key != ''",
+                [],
+            );
         }
         // `attachment_meta` is the gallery's record of every attachment that
         // *exists*; `attachments` holds the few whose bytes were downloaded.
@@ -567,18 +568,6 @@ fn drop_unread_smime(conn: &Connection) {
     let _ = conn.execute_batch("DROP TABLE IF EXISTS smime_mail;");
 }
 
-/// Forgets the OpenPGP keys learned from mail and marks them to be removed
-/// from the keyring of found keys (v27). What a lookup found is kept.
-fn forget_learned_keys(conn: &Connection) {
-    let _ = conn.execute_batch(
-        "DELETE FROM pgp_peers WHERE found_key = '' AND found_checked = 0;
-         UPDATE pgp_peers SET last_seen = 0, autocrypt_timestamp = 0, autocrypt_key = '',
-             autocrypt_digest = '', prefer_encrypt = 0, gossip_timestamp = 0,
-             gossip_key = '', gossip_digest = '';
-         INSERT OR IGNORE INTO found_keys_to_clear (due) VALUES (1);",
-    );
-}
-
 /// Deletes what was downloaded for every message whose sender check
 /// matches `condition` (SQL over the check, aliased `s`). Errors are
 /// ignored, as for the rest of the upgrade.
@@ -635,7 +624,7 @@ fn drop_stale_tables(conn: &Connection, version: i64) {
 /// each is added in place rather than dropping the message index, which
 /// would cost every user a full re-sync; the error when a column is already
 /// there is the expected outcome, not a problem.
-const ADDED_COLUMNS: [&str; 24] = [
+const ADDED_COLUMNS: [&str; 25] = [
     // The list preview.
     "ALTER TABLE messages ADD COLUMN preview TEXT NOT NULL DEFAULT ''",
     // Send Later (#145): when a queued message is due; NULL sends at once.
@@ -701,6 +690,9 @@ const ADDED_COLUMNS: [&str; 24] = [
     // And what is known of an S/MIME signature (#847), as JSON. Not in
     // `pgp`, whose rows are cleared at every start.
     "ALTER TABLE sender_checks ADD COLUMN smime TEXT NOT NULL DEFAULT ''",
+    // And whether a key learned from mail still waits to be confirmed:
+    // those an older build learned are marked as the cache is upgraded.
+    "ALTER TABLE pgp_peers ADD COLUMN unconfirmed INTEGER NOT NULL DEFAULT 0",
 ];
 
 /// The cleanups run at every startup, whatever the version.

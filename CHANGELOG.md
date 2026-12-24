@@ -57,12 +57,13 @@
   from their mail when the mail server says the sender is genuine. If your
   provider adds no such report, a forger could write one, and your mail to that
   contact could then be encrypted to the forger's key. A key is now learned
-  only on the word of a server Hylki knows to check your mail. **Keys
-  learned from mail so far are removed once**, because a planted one cannot be
-  told from a real one. Each comes back when that person next writes to you.
-  Your own keyring and keys found by looking up an address stay. Versions
-  1.49.0 to 2.2.0 are affected. See
-  [Keys cleared in Hylki 2.3.0](docs/DOCUMENTATION.md#keys-cleared-in-hylki-230).
+  only on the word of a server Hylki knows to check your mail. **Keys learned
+  from mail so far are kept but marked as not confirmed**: they no longer turn
+  Encrypt on by themselves when you start a message, and Hylki asks once before
+  encrypting to one. A key is confirmed when that person's next checked mail
+  carries it. Your own keyring and keys found by looking up an address are not
+  affected. Versions 1.49.0 to 2.2.0 could learn a forged key. See
+  [Keys learned before Hylki 2.3.0](docs/DOCUMENTATION.md#keys-learned-before-hylki-230).
 - **Fix: Hylki could quit when every display went away** (PR #872 by Edwin
   Krisnha). On Wayland, closing the lid or unplugging the only monitor could
   crash WebKitGTK, which draws the messages, and Hylki with it. It depended on

@@ -5877,6 +5877,10 @@ msgstr "Şifrelenmiş e-postayı tercih ediyorlar."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "OpenPGP anahtarı yok: Bu alıcıya gönderilen e-posta şifrelenemez."
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "E-postalarıyla birlikte gönderilen OpenPGP anahtarı (Autocrypt)."
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."

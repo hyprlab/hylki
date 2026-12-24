@@ -241,11 +241,11 @@ CREATE TABLE IF NOT EXISTS pgp_peers (
     gossip_digest       TEXT    NOT NULL DEFAULT '',
     found_key           TEXT    NOT NULL DEFAULT '',
     found_by            TEXT    NOT NULL DEFAULT '',
-    found_checked       INTEGER NOT NULL DEFAULT 0
+    found_checked       INTEGER NOT NULL DEFAULT 0,
+    -- The Autocrypt key was learned before v28 and not seen since in mail a
+    -- known server checked.
+    unconfirmed         INTEGER NOT NULL DEFAULT 0
 );
--- A row here while the keyring of found keys still holds keys learned from
--- mail before v27, for `mail::pgp::clearing` to remove.
-CREATE TABLE IF NOT EXISTS found_keys_to_clear (due INTEGER PRIMARY KEY);
 ";
 
 /// Every table whose rows belong to one account, by `account_id`. An account's
@@ -352,10 +352,9 @@ pub(super) const DOWNLOADED_TABLES: [&str; 3] = ["bodies", "attachments", "attac
 /// v26: S/MIME mail is decrypted and its signature checked (#847). Messages
 /// known to carry a `smime.p7m` or `smime.p7s` are dropped once: their
 /// cached bodies are blank, or have no verdict.
-/// v27: keys learned from mail (Autocrypt and gossip) are forgotten once, as
-/// a sender could forge the check they were taken on. The keys themselves go
-/// at the next start (`found_keys_to_clear`); ones a lookup found stay.
-pub(super) const SCHEMA_VERSION: i64 = 27;
+/// v28: keys learned from Autocrypt headers are marked unconfirmed, as a
+/// sender could forge the check they were taken on (v27 was never released).
+pub(super) const SCHEMA_VERSION: i64 = 28;
 
 /// The newest version whose change altered how bodies are *rendered* or how
 /// senders are checked. Opening a database older than this drops `bodies` and

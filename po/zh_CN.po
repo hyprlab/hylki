@@ -5357,6 +5357,10 @@ msgstr "他们偏好加密邮件。"
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "没有 OpenPGP 密钥：无法加密发往此收件人的邮件。"
 
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "随他们的邮件发送的 OpenPGP 密钥（Autocrypt）。"
+
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
 "no longer read encrypted mail."
