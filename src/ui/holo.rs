@@ -36,6 +36,7 @@ mod gl;
 mod lift;
 mod live;
 mod page;
+mod morph;
 mod panel;
 mod pieces;
 mod place;
@@ -580,7 +581,7 @@ impl HoloStage {
             } else if child == inner.desk.upcast_ref::<gtk::Widget>() {
                 Some(at(camera::within_line(&layout.desk)))
             } else if child == inner.actions.upcast_ref::<gtk::Widget>() {
-                Some(gdk::Rectangle::new(w - 30, (h - 160) / 2, 30, 160))
+                Some(morph::handle_place(gtk::PositionType::Right, w, h))
             } else if child == inner.panel.drawer().widget().upcast_ref::<gtk::Widget>() {
                 // As large as it needs to be, at the middle of the edge.
                 None
@@ -606,9 +607,9 @@ impl HoloStage {
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
-                Some(gdk::Rectangle::new(0, (h - 160) / 2, 30, 160))
+                Some(morph::handle_place(gtk::PositionType::Left, w, h))
             } else if child == inner.scenes.upcast_ref::<gtk::Widget>() {
-                Some(gdk::Rectangle::new((w - 160) / 2, 0, 160, 26))
+                Some(morph::handle_place(gtk::PositionType::Top, w, h))
             } else if child == inner.gallery.drawer().widget().upcast_ref::<gtk::Widget>() {
                 Some(inner.gallery.place(w))
             } else if is(close.upgrade().and_upcast()) {
@@ -676,9 +677,10 @@ impl HoloStage {
             inner.close_but(Some(inner.gallery.drawer()));
             inner.gallery.show(by_keys);
         });
-        for drawer in self.0.drawers() {
+        for (drawer, handle) in self.0.drawers().into_iter().zip([&self.0.actions, &self.0.handle, &self.0.scenes]) {
+            drawer.hang_on(handle);
             let weak = Rc::downgrade(&self.0);
-            drawer.widget().connect_reveal_child_notify(move |_| {
+            drawer.widget().connect_turned(move || {
                 if let Some(inner) = weak.upgrade() {
                     HoloStage(inner).wake();
                 }

@@ -3365,49 +3365,81 @@ window.code-toast-window {
   box-shadow: none;
   border-radius: 24px;
 }
+/* Only the button: its look is the plate below. */
 .holo-handle,
 .holo-handle:hover,
 .holo-handle:active {
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.40));
-  background-size: 4px 56px;
-  background-position: 9px center;
-  background-repeat: no-repeat;
-  background-color: rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
-  border-radius: 0 15px 15px 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 15px;
   min-width: 0;
-  padding: 0;
-  transition: background-color 180ms ease;
-}
-.holo-handle.end,
-.holo-handle.end:hover,
-.holo-handle.end:active {
-  background-position: 17px center;
-  border-radius: 15px 0 0 15px;
-}
-.holo-handle.upper,
-.holo-handle.upper:hover,
-.holo-handle.upper:active {
-  background-size: 56px 4px;
-  background-position: center 7px;
-  border-radius: 0 0 15px 15px;
   min-height: 0;
+  padding: 0;
 }
-.holo-handle:hover,
-.holo-handle.end:hover,
-.holo-handle.upper:hover {
-  background-color: rgba(255, 255, 255, 0.20);
+.holo-handle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.60);
+  outline-offset: 2px;
+}
+/* The plate of glass that is the handle and grows into the drawer. It is a
+   slab: light catches its upper rim, the lower one is in shade, and its side
+   shows below and at the free edge. */
+.holo-plate {
+  background-color: rgba(18, 21, 32, 0.70);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 90px);
+  transition: border-radius 260ms ease;
+}
+.holo-plate.start {
+  border-radius: 0 15px 15px 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    inset -1px 1px 1px rgba(255, 255, 255, 0.34),
+    inset -5px 5px 7px -4px rgba(255, 255, 255, 0.20),
+    inset -4px -6px 8px -3px rgba(0, 0, 0, 0.55),
+    2px 3px 0 0 rgb(44, 49, 68),
+    3px 5px 0 0 rgb(17, 19, 29),
+    6px 14px 30px rgba(0, 0, 0, 0.50);
+}
+.holo-plate.end {
+  border-radius: 15px 0 0 15px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.34),
+    inset 5px 5px 7px -4px rgba(255, 255, 255, 0.20),
+    inset 4px -6px 8px -3px rgba(0, 0, 0, 0.55),
+    -2px 3px 0 0 rgb(44, 49, 68),
+    -3px 5px 0 0 rgb(17, 19, 29),
+    -6px 14px 30px rgba(0, 0, 0, 0.50);
+}
+.holo-plate.upper {
+  border-radius: 0 0 15px 15px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -7px 9px -4px rgba(0, 0, 0, 0.55),
+    0 3px 0 0 rgb(44, 49, 68),
+    0 5px 0 0 rgb(17, 19, 29),
+    0 14px 30px rgba(0, 0, 0, 0.50);
+}
+.holo-plate.start.out {
+  border-radius: 0 26px 26px 0;
+}
+.holo-plate.end.out {
+  border-radius: 26px 0 0 26px;
+}
+.holo-plate.upper.out {
+  border-radius: 0 0 26px 26px;
+}
+.holo-grip {
+  background-color: rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
 }
 /* The drawers at the two edges, the accounts and folders at the left and the
-   actions at the right: the handles' dark glass, not a piece of the window,
-   and dark whatever the theme. */
+   actions at the right: dark whatever the theme. */
 .holo-glass {
   --accent-color: oklab(from var(--accent-bg-color) max(l, 0.80) a b);
   --popover-bg-color: rgb(34, 38, 52);
   --popover-fg-color: white;
-  background-color: rgba(18, 21, 32, 0.70);
   color: white;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .holo-glass separator {
   background-color: rgba(255, 255, 255, 0.14);
@@ -3556,12 +3588,10 @@ scrollbar.holo-bar > range > trough > slider {
   background-color: rgba(255, 255, 255, 0.70);
 }
 /* Over a bright place (Bliss, Vacation) they are of darker glass. */
-.holo-stage.bright .holo-handle,
 .holo-stage.bright .holo-close,
 .holo-stage.bright .holo-caption {
   background-color: rgba(18, 21, 32, 0.42);
 }
-.holo-stage.bright .holo-handle:hover,
 .holo-stage.bright .holo-close:hover {
   background-color: rgba(18, 21, 32, 0.62);
 }

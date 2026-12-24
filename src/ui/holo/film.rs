@@ -555,12 +555,15 @@ impl HoloStage {
         let walled = f64::from(inner.wall.borrow().shown());
         let reading = shown * f64::from(1.0 - scene.aside()) * (1.0 - walled);
         inner.caption.set_opacity(reading);
-        // The drawers are seen through: their handles go as they come.
-        inner.handle.set_opacity(shown * f64::from(1.0 - inner.side_out.get()));
-        inner.handle.set_can_target(shown > 0.5);
-        inner.actions.set_opacity(reading * f64::from(1.0 - inner.drawer.get()));
+        // The handles are drawn by their drawers, which they turn into.
+        // Not over what is being written in a narrow window.
+        let covers = self.layout_to().desk.x < inner.handle.width() as f32;
+        let beside = if covers { shown * f64::from(1.0 - scene.aside()) } else { shown };
+        inner.side.widget().set_rest(beside);
+        inner.handle.set_can_target(beside > 0.5);
+        inner.panel.drawer().widget().set_rest(reading);
         inner.actions.set_can_target(reading > 0.5);
-        inner.scenes.set_opacity(shown * f64::from(1.0 - inner.gallery_out.get()));
+        inner.gallery.drawer().widget().set_rest(shown);
         inner.scenes.set_can_target(shown > 0.5);
         for (button, place) in [(&inner.deeper, 1), (&inner.nearer, -1)] {
             let on = scene.has_place(place);
@@ -578,7 +581,7 @@ impl HoloStage {
         let inner = &self.0;
         let from = controls.iter().map(|r| r.x).fold(f32::INFINITY, f32::min);
         let to = controls.iter().map(|r| r.x + r.w).fold(0.0, f32::max);
-        let wide = |w: &gtk::Revealer| w.measure(gtk::Orientation::Horizontal, -1).1 as f32;
+        let wide = |w: &super::morph::Morph| w.measure(gtk::Orientation::Horizontal, -1).1 as f32;
         let mut left = 1.0;
         if to > inner.stage.width() as f32 - wide(inner.panel.drawer().widget()) {
             left -= inner.drawer.get();
