@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
-"PO-Revision-Date: 2026-12-22 16:27+0000\n"
+"PO-Revision-Date: 2026-12-24 19:40+0000\n"
 "Last-Translator: inryoku <317369492+yukionr@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -204,9 +204,8 @@ msgstr "添付ファイルの一覧を取得しました"
 msgid "Read an attachment"
 msgstr "添付ファイルを読み取りました"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "添付ファイルを読み取りました"
+msgstr "添付ファイルを保存しました"
 
 msgid "Looked up contacts"
 msgstr "連絡先を検索しました"
@@ -278,9 +277,8 @@ msgstr "レイアウト"
 msgid "Open Message File…"
 msgstr "メッセージファイルを開く…"
 
-#, fuzzy
 msgid "Import Mail…"
-msgstr "ファイルをインポート…"
+msgstr "メールをインポート…"
 
 msgid "Print Preview…"
 msgstr "印刷プレビュー…"
@@ -1076,9 +1074,8 @@ msgstr "メッセージを検索（Ctrl+F）"
 msgid "Search Messages"
 msgstr "メッセージを検索"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "新しい予定（Ctrl+N）"
+msgstr "最近読んだメッセージ（Ctrl+H）"
 
 msgid "Recently Read"
 msgstr "最近読んだメッセージ"
@@ -1215,50 +1212,50 @@ msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
 msgstr ""
+"メールをインポートできるアカウントがありません。「設定」→「アカウント」で「こ"
+"のコンピューター」を追加してください。"
 
 msgid "That mail is already there"
-msgstr ""
+msgstr "このメールはすでにインポートされています"
 
-#, fuzzy
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] "メッセージを作成しました"
+msgstr[0] "メッセージを {n} 件インポートしました"
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
 msgstr[0] ""
+"メッセージを {n} 件インポートしました（ほかに {held} 件はインポート済み）"
 
 msgid "Inbox"
 msgstr "受信トレイ"
 
-#, fuzzy
 msgid "Mail Is Being Imported"
-msgstr "設定をインポートしました"
+msgstr "メールのインポート中"
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
+"全 {total} 件中 {done} 件を処理しました。中止しても、インポート済みのメールは"
+"残ります。"
 
-#, fuzzy
 msgid "Keep Importing"
-msgstr "編集を続ける"
+msgstr "インポートを続ける"
 
-#, fuzzy
 msgid "Stop Import"
-msgstr "インポート"
+msgstr "インポートを中止"
 
-#, fuzzy
 msgid "Importing {n} messages to {account}…"
-msgstr "{n} 件のメッセージを {account} に移動中…"
+msgstr "{account} にメッセージを {n} 件インポート中…"
 
 msgid "Importing {done} of {total} messages…"
 msgstr "メッセージをインポート中… {done} / {total} 通"
 
-#, fuzzy
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] "{n} 件のメッセージを {account} に移動できませんでした: {error}"
+msgstr[0] ""
+"{account} にメッセージを {n} 件インポートできませんでした（{error}）"
 
 msgid "the connection to the server was restarted"
 msgstr "サーバーに再接続しました"
@@ -1319,10 +1316,10 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "{n} 件のメッセージを「このコンピューター」にコピー中…"
 
 msgid "Old messages will stay in this folder."
-msgstr ""
+msgstr "古いメッセージはこのフォルダーに残ります。"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "オフにする"
 
 msgid "Save"
 msgstr "保存"
@@ -1342,22 +1339,18 @@ msgstr "か月"
 msgid "Years"
 msgstr "年"
 
-#, fuzzy
 msgid "Counting messages…"
-msgstr "メッセージを送信中…"
+msgstr "メッセージを集計中…"
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "返信できるメッセージはまだありません。"
+msgstr "指定した期間を過ぎたメッセージはまだありません。"
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "メッセージ {count} 件"
+msgstr[0] "今すぐ {count} 件のメッセージをごみ箱に移動します。"
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "コードをコピーできませんでした"
+msgstr "メッセージを集計できませんでした。"
 
 msgid "No {v1} folder available"
 msgstr "{v1}フォルダーが見つかりません"
@@ -1365,28 +1358,26 @@ msgstr "{v1}フォルダーが見つかりません"
 msgid ""
 "Messages in “{name}” older than this move to Trash. Starred messages stay."
 msgstr ""
+"「{name}」で指定した期間を過ぎたメッセージをごみ箱に移動します。スター付きの"
+"メッセージは残ります。"
 
 msgid "On Gmail they lose their other labels too."
-msgstr ""
+msgstr "Gmail では、ほかのラベルも外れます。"
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "{n} 件のメッセージを削除"
+msgstr "古いメッセージを削除"
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "迷惑メールフォルダーを自動で空にする"
+msgstr "自動的に削除する"
 
 msgid "Keeps checking this folder for old messages"
-msgstr ""
+msgstr "このフォルダーに古いメッセージがないか定期的に確認します。"
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "サーバー上で {n} 件のメッセージを移動できませんでした。"
+msgstr "古いメッセージを今すぐ移動できませんでした。次回の確認時に移動します。"
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "コードをコピーできませんでした"
+msgstr "古いメッセージを移動できませんでした。"
 
 msgid "This message is encrypted. Edit it to read it."
 msgstr "このメッセージは暗号化されています。読むには編集画面を開いてください。"
@@ -4223,12 +4214,13 @@ msgstr "メールを暗号化せずに保存しますか？"
 msgid "Store Unencrypted"
 msgstr "暗号化せずに保存"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "別名を編集"
+msgstr "別名を設定"
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
+"ここでは「{name}」の代わりに別名を表示します。元の名前を使うには空欄にしてく"
+"ださい。"
 
 msgid "Edit Task"
 msgstr "タスクを編集"
@@ -4555,10 +4547,9 @@ msgstr "ファイルを読み取れませんでした（{e}）"
 msgid "The file holds no events."
 msgstr "ファイルに予定が含まれていません。"
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "予定をインポート"
+msgstr[0] "予定を {n} 件インポート"
 
 msgid "Import"
 msgstr "インポート"
@@ -4818,9 +4809,8 @@ msgstr "名前と色…"
 msgid "Color…"
 msgstr "色…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "別名アドレスを追加…"
+msgstr "別名を設定…"
 
 msgid "Refresh"
 msgstr "更新"
@@ -5542,9 +5532,10 @@ msgstr "この受信者は暗号化メールを希望しています。"
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "OpenPGP 鍵がないため、この受信者へのメールは暗号化できません。"
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "この受信者のメールで届いた OpenPGP 鍵です（Autocrypt）。"
+msgstr ""
+"相手のメールから Autocrypt で取得した OpenPGP 鍵です。本人の鍵かどうかは未確"
+"認です。"
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6548,9 +6539,8 @@ msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n}件のメッセージ"
 
-#, fuzzy
 msgid "Import All…"
-msgstr "すべてインポート"
+msgstr "すべてインポート…"
 
 msgid "Search senders and subjects"
 msgstr "差出人と件名を検索"
@@ -6645,13 +6635,11 @@ msgstr "一覧のすべてのスレッドを展開"
 msgid "Fold every conversation in the list"
 msgstr "一覧のすべてのスレッドを折りたたむ"
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "メッセージヘッダーと作成画面に表示します。"
+msgstr "前に読んだメッセージに戻る"
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "転送"
+msgstr "履歴を進む"
 
 msgid "Switch to the message read before, and back"
 msgstr "直前に読んだメッセージと現在のメッセージを切り替え"
@@ -6764,16 +6752,14 @@ msgstr "サイドバーを折りたたむ・展開する"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "サイドバーのアカウントの表示を切り替え"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "「新規メッセージ」ボタンを表示する"
+msgstr "「新規メッセージ」ボタンの表示を切り替え"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr "コンソールを表示（設定でコンソールモードがオンの場合）"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "集中モードを切り替え"
+msgstr "クラシックレイアウトを切り替え"
 
 msgid "Turn Focus Mode on or off"
 msgstr "集中モードを切り替え"
@@ -6781,21 +6767,17 @@ msgstr "集中モードを切り替え"
 msgid "Turn fullscreen on or off"
 msgstr "全画面表示を切り替え"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "ラベルの表示を切り替え"
+msgstr "日別パネルの表示を切り替え"
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "タグの表示を切り替え"
+msgstr "タスクパネルの表示を切り替え"
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "メッセージを拡大・縮小"
+msgstr "メッセージを拡大"
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "メッセージを拡大・縮小"
+msgstr "メッセージを縮小"
 
 msgid "Reset the message zoom"
 msgstr "メッセージのズームをリセット"
@@ -6814,12 +6796,11 @@ msgstr ""
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "単一キーのショートカットには、文字か記号だけを割り当てられます。"
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "テキストファイルではありません"
+msgstr "このキーは変更できません。"
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "このキーは入力欄やメッセージの作成画面で使います。"
 
 msgid "Later today ({time})"
 msgstr "今日中（{time}）"
@@ -6857,58 +6838,45 @@ msgstr ""
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
 
-#, fuzzy
 msgid "Keep Folders"
-msgstr "フォルダー"
+msgstr "フォルダー構成を維持する"
 
-#, fuzzy
 msgid "Folders the account does not have are created."
-msgstr "このアカウントではフォルダー内に別のフォルダーを作成できません。"
+msgstr "アカウントにないフォルダーは新しく作成します。"
 
-#, fuzzy
 msgid "it could not be read"
-msgstr "ファイルを開けませんでした"
+msgstr "読み取れませんでした"
 
-#, fuzzy
 msgid "Add Mail Files"
-msgstr "フィルターを追加"
+msgstr "メールファイルを追加"
 
-#, fuzzy
 msgid "Add Mail Folders"
-msgstr "フォルダーを追加"
+msgstr "メールフォルダーを追加"
 
-#, fuzzy
 msgid "No messages"
 msgstr "メッセージがありません"
 
-#, fuzzy
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] "{folder} 内"
+msgstr[0] "{n} 個のフォルダー"
 
-#, fuzzy
 msgid "Import Mail"
-msgstr "メールからインポート"
+msgstr "メールをインポート"
 
-#, fuzzy
 msgid "Add Files…"
-msgstr "フィルターを追加…"
+msgstr "ファイルを追加…"
 
-#, fuzzy
 msgid ".eml, .msg and mbox files"
-msgstr "メッセージファイルまたはmboxファイルを開く"
+msgstr ".eml、.msg、mbox 形式のファイル"
 
-#, fuzzy
 msgid "Add Folders…"
-msgstr "フォルダーを追加"
+msgstr "フォルダーを追加…"
 
 msgid "Maildir folders, or folders of mail files"
-msgstr ""
+msgstr "Maildir 形式のフォルダー、またはメールファイルを含むフォルダー"
 
-#, fuzzy
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
-"Microsoft 365 アカウントでは、上で指定した間隔で新着メールを確認します。"
+msgstr "Microsoft 365 と POP3 のアカウントにはメールをインポートできません。"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7214,11 +7182,8 @@ msgstr ""
 "メッセージの表示倍率です。クリックするか Ctrl+0 を押すと、既定の倍率に戻りま"
 "す。"
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
-"メッセージの表示倍率です。クリックするか Ctrl+0 を押すと、既定の倍率に戻りま"
-"す。"
+msgstr "メッセージの表示倍率。クリックすると既定の倍率に戻ります。"
 
 msgid "Show quoted text"
 msgstr "引用文を表示"
@@ -8171,11 +8136,8 @@ msgstr ""
 "オフにすると統合セクションだけを表示します。Ctrl+Shift+A またはメインメニュー"
 "で切り替えられます。"
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr ""
-"オフにすると統合セクションだけを表示します。Ctrl+Shift+A またはメインメニュー"
-"で切り替えられます。"
+msgstr "オフにすると、統合セクションのみを表示します。"
 
 msgid "Top of the sidebar"
 msgstr "サイドバーの上部"
@@ -8276,29 +8238,24 @@ msgid "Restore Defaults"
 msgstr "既定値に戻す"
 
 #. Above every group, as it is about them all.
-#, fuzzy
 msgid ""
 "Click an action to give it a single key, or one held with Ctrl or Alt. The "
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
-"操作をクリックすると、別のキーを割り当てられます。矢印キー、タグ用の数字"
-"キー、Ctrl キーと組み合わせて使うキーは変更できません。"
+"操作をクリックすると、単一キーまたは Ctrl や Alt と組み合わせたキーを割り当て"
+"られます。矢印キー、タグ用の数字キー、作成画面のキーは変更できません。"
 
 msgid "Restore Default"
 msgstr "既定値に戻す"
 
-#, fuzzy
 msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""
-"「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除"
-"できます。"
+"「{action}」に割り当てるキーを押してください。Backspace で {key} の割り当てを"
+"解除できます。"
 
-#, fuzzy
 msgid "Press a key for “{action}”."
-msgstr ""
-"「{action}」に割り当てるキーを押してください。Backspace キーで割り当てを解除"
-"できます。"
+msgstr "「{action}」に割り当てるキーを押してください。"
 
 msgid "Set Shortcut"
 msgstr "ショートカットを設定"
@@ -8407,6 +8364,7 @@ msgstr "添付ファイルの閲覧"
 
 msgid "Agents can also save copies, which are kept for a day."
 msgstr ""
+"エージェントは添付ファイルのコピーも保存できます。コピーは1日間保管されます。"
 
 msgid "Prepare messages"
 msgstr "メッセージの作成"
@@ -8597,13 +8555,12 @@ msgstr ""
 "集中モードでは、メッセージ一覧と閲覧ペインにこのページの設定が適用されます。"
 "Ctrl+Shift+F またはメインメニューで有効にできます。"
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
-"集中モードでは、メッセージ一覧と閲覧ペインにこのページの設定が適用されます。"
-"Ctrl+Shift+F またはメインメニューで有効にできます。"
+"オンにすると、メッセージ一覧と閲覧ペインには個別の設定よりもこのページの設定"
+"が優先されます。"
 
 msgid "Start in Focus Mode"
 msgstr "集中モードで起動する"
@@ -8746,9 +8703,8 @@ msgstr "オフにするとプレビューもダウンロードしません。"
 msgid "Group by date"
 msgstr "日付別にまとめる"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "「新規メッセージ」ボタンを表示する"
+msgstr "「最近読んだメッセージ」ボタンを表示する"
 
 msgid "Avatars and Tags"
 msgstr "アバターとタグ"
@@ -9059,6 +9015,8 @@ msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
 "no longer be on the server."
 msgstr ""
+"POP3 アカウントの受信トレイ以外のフォルダーにあるメールは、サーバーに残ってい"
+"ない可能性があるため保持します。"
 
 msgid "Remove Downloaded Mail?"
 msgstr "ダウンロードしたメールを削除しますか？"
@@ -9099,13 +9057,11 @@ msgstr "システムの言語（{language}）"
 msgid "Forget this word"
 msgstr "この単語を辞書から削除"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "ファイルを開けませんでした"
+msgstr "画像を読み取れませんでした。"
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "翻訳できませんでした"
+msgstr "印刷できませんでした"
 
 msgid "Print Message"
 msgstr "メッセージを印刷"
@@ -9367,9 +9323,8 @@ msgstr "フィルターを適用"
 msgid "Edit Filter…"
 msgstr "フィルターを編集…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "{n} 件のメッセージを削除"
+msgstr "古いメッセージを削除…"
 
 msgid "Rename Folder…"
 msgstr "フォルダー名を変更…"
