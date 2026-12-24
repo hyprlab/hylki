@@ -7443,6 +7443,14 @@ msgstr ""
 "l'obertura directa d'enllaços"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Torna a la llista de missatges"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Barra lateral"
 

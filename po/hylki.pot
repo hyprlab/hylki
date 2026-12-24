@@ -6511,6 +6511,12 @@ msgid ""
 "directly"
 msgstr ""
 
+msgid "Show all messages"
+msgstr ""
+
+msgid "Back to the message"
+msgstr ""
+
 msgid "Show sidebar"
 msgstr ""
 

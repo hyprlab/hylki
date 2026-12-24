@@ -7463,6 +7463,14 @@ msgstr ""
 "исправить прямое открытие ссылок"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Показать сообщение"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Вернуться к списку сообщений"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Боковая панель"
 

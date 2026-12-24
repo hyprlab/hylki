@@ -172,7 +172,7 @@ impl Wave {
 }
 
 /// `at` moved toward `to` by `by`; whether that moved it.
-fn toward(at: &mut f32, to: f32, by: f32) -> bool {
+pub(super) fn toward(at: &mut f32, to: f32, by: f32) -> bool {
     let was = *at;
     *at = if was < to { (was + by).min(to) } else { (was - by).max(to) };
     *at != was
@@ -183,7 +183,7 @@ fn along(at: f32, from: f32, over: f32) -> f32 {
     ((at - from) / over).clamp(0.0, 1.0)
 }
 
-fn ease(t: f32) -> f32 {
+pub(super) fn ease(t: f32) -> f32 {
     if t < 0.5 {
         4.0 * t * t * t
     } else {
@@ -191,18 +191,19 @@ fn ease(t: f32) -> f32 {
     }
 }
 
-fn hump(t: f32) -> f32 {
+pub(super) fn hump(t: f32) -> f32 {
     (t.clamp(0.0, 1.0) * std::f32::consts::PI).sin().max(0.0)
 }
 
-/// One step of a spring that goes to its target without overshooting.
-fn spring(at: &mut f32, speed: &mut f32, target: f32, secs: f32) {
+/// One step of a spring that goes to its target without overshooting, the
+/// faster the harder it pulls.
+pub(super) fn spring(at: &mut f32, speed: &mut f32, target: f32, pull: f32, secs: f32) {
     // In closed form, so a slow frame lands where many quick ones would.
     let off = *at - target;
-    let c = *speed + PULL * off;
-    let fade = (-PULL * secs).exp();
+    let c = *speed + pull * off;
+    let fade = (-pull * secs).exp();
     *at = target + (off + c * secs) * fade;
-    *speed = (*speed - PULL * c * secs) * fade;
+    *speed = (*speed - pull * c * secs) * fade;
     if (*at - target).abs() < 0.0008 && speed.abs() < 0.01 {
         *at = target;
         *speed = 0.0;
@@ -585,7 +586,7 @@ impl Scene {
         let at = self.at;
         let secs = ms / 1000.0;
         for s in &mut self.sheets {
-            spring(&mut s.slot, &mut s.speed, s.target, secs);
+            spring(&mut s.slot, &mut s.speed, s.target, PULL, secs);
             if turning {
                 s.arrived = s.progress(at);
             } else if s.wait > 0.0 {
@@ -598,9 +599,9 @@ impl Scene {
             }
         }
         self.sheets.retain(|s| s.leaving.is_none_or(|l| l < 1.0));
-        spring(&mut self.travel, &mut self.travel_speed, self.travel_target, secs);
+        spring(&mut self.travel, &mut self.travel_speed, self.travel_target, PULL, secs);
         let target = self.aside_target();
-        spring(&mut self.aside, &mut self.aside_speed, target, secs);
+        spring(&mut self.aside, &mut self.aside_speed, target, PULL, secs);
         self.desk = self.desk.and_then(|desk| {
             let on = |t: f32, over: f32| Some(t + ms / over).filter(|t| *t < 1.0);
             match desk {

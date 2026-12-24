@@ -94,20 +94,35 @@ impl MessageList {
                 found.push((place * step, at));
             }
         }
-        found
-            .into_iter()
-            .filter_map(|(place, at)| {
-                let message = self.shown.get(at)?.clone();
-                let row = self.shared.model.row(at);
-                let meta = row.as_ref().map(|r| &r.meta);
-                Some(Stacked {
-                    place,
-                    message,
-                    from: meta.and_then(|m| m.from.clone()),
-                    preview: meta.and_then(|m| m.preview.clone()),
-                    date: meta.and_then(|m| m.latest.clone()),
-                })
-            })
-            .collect()
+        found.into_iter().filter_map(|(place, at)| self.stacked_at(place, at)).collect()
+    }
+
+    /// The conversation whose row is at `at`.
+    pub(crate) fn stacked_at(&self, place: i32, at: usize) -> Option<Stacked> {
+        let message = self.shown.get(at)?.clone();
+        let row = self.shared.model.row(at);
+        let meta = row.as_ref().map(|r| &r.meta);
+        Some(Stacked {
+            place,
+            message,
+            from: meta.and_then(|m| m.from.clone()),
+            preview: meta.and_then(|m| m.preview.clone()),
+            date: meta.and_then(|m| m.latest.clone()),
+        })
+    }
+
+    /// The rows that begin a conversation, down the list.
+    pub(crate) fn heads(&self) -> Vec<u32> {
+        self.shared.model.places(|r| !r.meta.is_child && r.meta.folded.is_none())
+    }
+
+    /// Which of `heads` the open conversation is.
+    pub(crate) fn open_head(&self, heads: &[u32]) -> Option<usize> {
+        let open = *self.selected_positions().first()? as u32;
+        heads.partition_point(|h| *h <= open).checked_sub(1)
+    }
+
+    pub(crate) fn key_at(&self, at: usize) -> Option<(u32, u32)> {
+        self.shown.get(at).map(|m| (m.account_id, m.id))
     }
 }

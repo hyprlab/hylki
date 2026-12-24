@@ -7098,6 +7098,14 @@ msgstr ""
 "poderá corrigir a abertura direta das ligações"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Mostrar mensagem"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Voltar à lista de mensagens"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Barra lateral"
 

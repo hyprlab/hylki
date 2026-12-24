@@ -319,6 +319,12 @@ impl MessageModel {
         self.imp().rows.borrow().get(pos).cloned()
     }
 
+    /// Where the rows `f` picks are.
+    pub(crate) fn places(&self, f: impl Fn(&RowData) -> bool) -> Vec<u32> {
+        let rows = self.imp().rows.borrow();
+        rows.iter().enumerate().filter(|(_, r)| f(r)).map(|(i, _)| i as u32).collect()
+    }
+
     /// Where the rows `f` picks are, with them.
     pub(crate) fn find(&self, f: impl Fn(&RowData) -> bool) -> Vec<(usize, Rc<RowData>)> {
         self.imp()

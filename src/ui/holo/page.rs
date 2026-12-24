@@ -68,6 +68,7 @@ const MARGIN: f32 = 27.0;
 const CARD: f32 = 17.0;
 const CARD_MARGIN: f32 = 16.0;
 const FACE: f32 = 26.0;
+const NARROW: f32 = 380.0;
 /// How high the strip with a message's name is: its text hangs a little
 /// below the paper's edge, where the reader has nothing yet.
 const STRIP: f32 = PAPER_EDGE + 6.0;
@@ -146,14 +147,18 @@ pub(super) fn draw(
             put(&letter, x, middle(&letter), &gdk::RGBA::WHITE);
         }
     }
-    let date = set(&page.sent, 12.0, pango::Weight::Normal, 1, across * 0.4);
-    let at = right - 38.0 - date.pixel_size().0 as f32;
-    put(&date, at, middle(&date), &faint(0.6));
+    // A narrow page, on a tile, has room for the name alone.
+    let mut at = right;
+    if w >= NARROW {
+        let date = set(&page.sent, 12.0, pango::Weight::Normal, 1, across * 0.4);
+        at = right - 38.0 - date.pixel_size().0 as f32;
+        put(&date, at, middle(&date), &faint(0.6));
+    }
     let x = left + FACE + 8.0;
     let sender = set(&page.sender, 14.0, pango::Weight::Bold, 1, (at - x - 16.0).max(20.0));
     put(&sender, x, middle(&sender), &inks.ink);
     let x = x + sender.pixel_size().0 as f32 + 8.0;
-    if page.address != page.sender && at - x > 60.0 {
+    if w >= NARROW && page.address != page.sender && at - x > 60.0 {
         let address = set(&page.address, 13.0, pango::Weight::Normal, 1, at - x - 16.0);
         put(&address, x, middle(&address), &faint(0.55));
     }

@@ -100,10 +100,10 @@ pub(super) fn solid() -> (Vec<f32>, Vec<u16>) {
     (points, order)
 }
 
-type Matrix = [f32; 16];
+pub(super) type Matrix = [f32; 16];
 
 /// `a` after `b`, both column by column as OpenGL keeps them.
-fn after(a: &Matrix, b: &Matrix) -> Matrix {
+pub(super) fn after(a: &Matrix, b: &Matrix) -> Matrix {
     let mut m = [0.0; 16];
     for col in 0..4 {
         for row in 0..4 {
@@ -127,8 +127,12 @@ pub(super) fn stance(nearer: bool, level: f32, pressed: f32) -> (Matrix, Matrix)
         1.0, 0.0, 0.0, 0.0, 0.0, c, s, 0.0, 0.0, -s, c, 0.0, 0.0, 0.0, 0.0, 1.0,
     ];
     let turn = after(&tilt, &half_turn);
+    (turn, seen(&turn, 1.0 + 0.06 * level - 0.07 * pressed))
+}
+
+/// What stands as `model` says, as its square picture shows it.
+pub(super) fn seen(model: &Matrix, size: f32) -> Matrix {
     let eye = 5.0;
-    let size = 1.0 + 0.06 * level - 0.07 * pressed;
     let zoom = eye * 0.80 * size;
     let (near, far) = (1.0_f32, 12.0_f32);
     // Back from the eye, then the usual perspective.
@@ -140,7 +144,7 @@ pub(super) fn stance(nearer: bool, level: f32, pressed: f32) -> (Matrix, Matrix)
         0.0, 0.0, -(far + near) / (far - near), -1.0,
         0.0, 0.0, -2.0 * far * near / (far - near), 0.0,
     ];
-    (turn, after(&view, &after(&away, &turn)))
+    after(&view, &after(&away, model))
 }
 
 #[cfg(test)]

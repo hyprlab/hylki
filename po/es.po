@@ -7099,6 +7099,14 @@ msgstr ""
 "la apertura directa de enlaces"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Mostrar el mensaje"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Volver a la lista de mensajes"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Barra lateral"
 

@@ -7456,6 +7456,14 @@ msgstr ""
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Επιστροφή στη λίστα μηνυμάτων"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Πλευρική στήλη"
 

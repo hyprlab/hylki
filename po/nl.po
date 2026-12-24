@@ -7357,6 +7357,14 @@ msgstr ""
 "van links direct verhelpen"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Toon bericht"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Terug naar de berichtenlijst"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Zijbalk"
 

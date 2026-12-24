@@ -7695,6 +7695,14 @@ msgstr ""
 "może rozwiązać problem z bezpośrednim otwieraniem odnośników"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Powrót do listy wiadomości"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Panel boczny"
 

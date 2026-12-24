@@ -60,6 +60,10 @@ impl HoloStage {
             };
             let turned = inner.wheel.notches(scroll, dy);
             let this = HoloStage(inner);
+            let pad = this.0.wheel.pad.get();
+            if this.scroll_wall(if pad { 0.0 } else { dy }, if pad { dy } else { 0.0 }) {
+                return glib::Propagation::Stop;
+            }
             // The paper lets events through while its message is coming up:
             // no less the message's for that.
             let on_paper = scroll

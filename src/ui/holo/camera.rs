@@ -60,6 +60,10 @@ pub(super) fn within_line(paper: &Rect) -> Rect {
 /// answers; in a narrower window it lies in front of it.
 const SIDE_BY_SIDE: f32 = 1120.0;
 
+/// As far down as the Exit button reaches, and the room between the controls.
+const EXIT: f32 = 56.0;
+const CLOSE: f32 = 8.0;
+
 /// The window laid out for the mode.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Layout {
@@ -76,6 +80,8 @@ pub(super) struct Layout {
     /// The two arrows: deeper into the stack, and back out of it.
     pub(super) deeper: Rect,
     pub(super) nearer: Rect,
+    /// The cubes under them, which bring up the wall of all messages.
+    pub(super) cubes: Rect,
 }
 
 impl Layout {
@@ -93,17 +99,21 @@ impl Layout {
             paper_w,
             (height - top.round() - bottom).max(1.0),
         );
-        let (deeper, nearer) = if wide {
-            let x = paper.x + paper.w + ((width - paper.x - paper.w) / 2.0).min(110.0) - 48.0;
-            let y = paper.y + paper.h * 0.5;
-            (Rect::new(x, y - 100.0, 96.0, 96.0), Rect::new(x, y + 4.0, 96.0, 96.0))
+        let controls: [Rect; 3] = if wide {
+            // One above the other, smaller in a low window, and clear of the
+            // Exit button.
+            let clear = height - EXIT - 12.0;
+            let side = ((clear - 2.0 * CLOSE) / 3.0).clamp(40.0, 96.0);
+            let all = 3.0 * side + 2.0 * CLOSE;
+            let x = paper.x + paper.w + ((width - paper.x - paper.w) / 2.0).min(110.0) - side / 2.0;
+            let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(EXIT);
+            std::array::from_fn(|i| Rect::new(x, y + i as f32 * (side + CLOSE), side, side))
         } else {
-            let y = height - 108.0;
-            (
-                Rect::new(width / 2.0 - 84.0, y, 76.0, 76.0),
-                Rect::new(width / 2.0 + 8.0, y, 76.0, 76.0),
-            )
+            let (side, y) = (76.0, height - 108.0);
+            let x = width / 2.0 - 1.5 * side - CLOSE;
+            std::array::from_fn(|i| Rect::new(x + i as f32 * (side + CLOSE), y, side, side))
         };
+        let [deeper, nearer, cubes] = controls;
         Self {
             width,
             height,
@@ -113,7 +123,24 @@ impl Layout {
             back: 0.0,
             deeper,
             nearer,
+            cubes,
         }
+    }
+
+    /// With the wall of all messages `t` of the way up: the cubes make way
+    /// for it, and it is looked at from its middle.
+    pub(super) fn before_wall(mut self, t: f32) -> Self {
+        if t > 0.0 {
+            let side = self.cubes.w;
+            let to = if self.width >= 860.0 {
+                Rect::new(self.width - side - 20.0, self.height / 2.0 - side / 2.0, side, side)
+            } else {
+                Rect::new((self.width - side) / 2.0, self.height - side - 14.0, side, side)
+            };
+            self.cubes = self.cubes.lerp(&to, t);
+            self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
+        }
+        self
     }
 
     /// The window with a message being written in it.
@@ -264,11 +291,13 @@ mod tests {
         for w in [360.0, 600.0, 859.0, 860.0, 1000.0, 1400.0, 3000.0] {
             for h in [300.0, 600.0, 1000.0, 1700.0] {
                 let l = Layout::new(w, h);
-                for r in [l.paper, l.deeper, l.nearer] {
+                for r in [l.paper, l.deeper, l.nearer, l.cubes, l.before_wall(1.0).cubes] {
                     assert!(r.x >= 0.0 && r.x + r.w <= w, "{w}x{h}: {r:?}");
                     assert!(r.y >= 0.0 && r.y + r.h <= h, "{w}x{h}: {r:?}");
                 }
-                assert!(l.paper.clip(&l.deeper).is_none(), "{w}x{h}");
+                for (a, b) in [(l.paper, l.deeper), (l.paper, l.cubes), (l.deeper, l.nearer), (l.nearer, l.cubes)] {
+                    assert!(a.clip(&b).is_none(), "{w}x{h}: {a:?} {b:?}");
+                }
             }
         }
     }

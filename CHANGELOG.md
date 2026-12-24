@@ -8,12 +8,14 @@
   its account's color. The rest of the list stands behind it: walk through it
   with the arrow keys, the two arrows beside the paper or the mouse wheel, or
   point at the top of a message further back, which comes up for its subject to
-  be read, and click it. The next messages are drawn before you reach them. The handle on the left slides
-  out the accounts and their folders, where a click on an account opens its
-  Inbox, and the one on the right the actions: reply, forward, archive, delete
-  and the rest. A reply is written on a sheet of its own beside the message, with
-  the rest of the stack out of sight. **Exit** at the top right or <kbd>Esc</kbd>
-  puts the window together again.
+  be read, and click it. The nine cubes under the arrows show all the messages of
+  the list side by side to scroll through and pick from. The next messages are
+  drawn before you reach them. The handle on the left slides out the accounts and
+  their folders, where a click on an account opens its Inbox, and the one on the
+  right the actions: reply, forward, archive, delete and the rest. A reply is
+  written on a sheet of its own beside the message, with the rest of the stack
+  out of sight. **Exit** at the top right or <kbd>Esc</kbd> puts the window
+  together again.
 - **New: three themes for Holo Mode.** **Space** is a dark room with drifting
   stars, **Bliss** a green meadow under moving clouds and sun beams, and
   **Vacation** a tropical beach at sunset with a reef under clear water. The last

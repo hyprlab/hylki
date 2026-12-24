@@ -8,12 +8,18 @@ use glow::HasContext;
 use gtk::gdk;
 
 use super::arrows;
+use super::cubes::{self, Cubes};
 use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lift::{self, Heading};
 use super::live::{fit, Built, Moment};
 use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
+
+mod tiles;
+
+pub(super) use tiles::WallView;
+use tiles::Thumb;
 
 type Rgb = [f32; 3];
 
@@ -102,8 +108,12 @@ pub(super) struct View<'a> {
     pub(super) desk_account: u32,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
-    /// How far the arrows have come up.
+    /// How far the arrows have come up, and the cubes under them.
     pub(super) arrows: f32,
+    pub(super) cubed: f32,
+    pub(super) cubes: &'a Cubes,
+    /// The wall of all messages, as far as it is up.
+    pub(super) wall: Option<WallView<'a>>,
 }
 
 /// A page on the card, and the one it takes the place of while that fades.
@@ -122,7 +132,10 @@ const ANSWER: f32 = 0.8;
 /// What a sheet has on it.
 #[derive(Clone, Copy, Default)]
 struct Dress<'a> {
-    leaf: Option<&'a Leaf>,
+    page: Option<&'a Picture>,
+    /// What it had before, and how much of the new one shows.
+    was: Option<&'a Picture>,
+    turned: f32,
     /// The strip that says which message it is, and how much of that shows.
     name: Option<&'a Picture>,
     named: f32,
@@ -132,8 +145,17 @@ struct Dress<'a> {
     /// Its account's color, or none for a piece of the window.
     edge: Option<Rgb>,
     glow: f32,
+    /// How much finer its line and corners are, for a sheet smaller than the
+    /// paper: 0 as on that, toward 1.
+    small: f32,
     /// The part of the window it was.
     from: Option<([f32; 4], (f32, f32))>,
+}
+
+impl Dress<'_> {
+    fn radius(&self) -> f32 {
+        RADIUS * (1.0 - 0.6 * self.small)
+    }
 }
 
 pub(super) struct Painter {
@@ -160,6 +182,9 @@ pub(super) struct Painter {
     names: HashMap<Key, Picture>,
     /// Those of sheets that were pointed at, for the size they show at.
     heads: HashMap<Key, (Picture, Heading)>,
+    /// The pages on the tiles of the wall.
+    thumbs: HashMap<Key, Thumb>,
+    cube: Mesh,
 }
 
 impl Painter {
@@ -169,6 +194,8 @@ impl Painter {
         let full = include_str!("full.vert");
         let sheet = include_str!("sheet.vert");
         let (points, order) = arrows::solid();
+        let (cube_points, cube_order) = cubes::solid();
+        let cube = gl.mesh(&cube_points, &cube_order, &[3, 3])?;
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
@@ -188,6 +215,8 @@ impl Painter {
             pages: HashMap::new(),
             names: HashMap::new(),
             heads: HashMap::new(),
+            thumbs: HashMap::new(),
+            cube,
         })
     }
 
@@ -316,6 +345,7 @@ impl Painter {
     pub(super) fn close(mut self) {
         self.drop_still();
         self.keep_pages(|_| false);
+        self.keep_thumbs(|_| false);
         self.drop_both();
         for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
@@ -328,6 +358,7 @@ impl Painter {
         }
         self.gl.drop_mesh(self.grid);
         self.gl.drop_mesh(self.solid);
+        self.gl.drop_mesh(self.cube);
     }
 
     fn drop_both(&mut self) {
@@ -345,7 +376,7 @@ impl Painter {
         }
         fit(&self.gl, &mut self.canvas, w, h, 0)?;
         let scale = w as f32 / view.layout.width;
-        if view.arrows > 0.0 {
+        if view.arrows > 0.0 || view.cubed > 0.0 {
             self.draw_arrows(view, scale)?;
         }
         // SAFETY: plain state on the current context.
@@ -388,9 +419,16 @@ impl Painter {
             let from = self.cut(&from);
             self.draw_sheet(view, &piece, &Dress { from, ..Dress::default() });
         }
-        for (sheet, placed) in view.scene.placed(view.layout) {
+        if let Some(wall) = view.wall {
+            self.draw_tiles(view, wall);
+        }
+        let stack = if view.wall.is_some() { Vec::new() } else { view.scene.placed(view.layout) };
+        for (sheet, placed) in stack {
+            let leaf = self.pages.get(&sheet.key);
             let dress = Dress {
-                leaf: self.pages.get(&sheet.key),
+                page: leaf.map(|l| &l.page),
+                was: leaf.and_then(|l| l.was.as_ref()),
+                turned: leaf.map_or(1.0, |l| l.turned),
                 name: self.names.get(&sheet.key),
                 // In front it says so itself.
                 named: smooth(0.08, 0.62, sheet.slot + view.layout.back),
@@ -399,19 +437,21 @@ impl Painter {
                 edge: Some(view.look.account(sheet.key.0)),
                 glow: sheet.glow,
                 from: sheet.origin.and_then(|r| self.cut(&r)),
+                small: 0.0,
             };
             self.draw_whole(view, &placed, &dress);
         }
         if let Some(placed) = view.scene.placed_desk(view.layout) {
             let dress = Dress {
-                leaf: self.pages.get(&DESK),
+                page: self.pages.get(&DESK).map(|l| &l.page),
+                turned: 1.0,
                 edge: Some(view.look.account(view.desk_account)),
                 glow: view.scene.desk_glow,
                 ..Dress::default()
             };
             self.draw_whole(view, &placed, &dress);
         }
-        if view.arrows > 0.0 {
+        if view.arrows > 0.0 || view.cubed > 0.0 {
             self.lay_arrows(view);
         }
         // SAFETY: as above.
@@ -507,7 +547,7 @@ impl Painter {
             let u = self.room_of(view, &self.halo);
             Self::stand(&u, &placed.rect, pose, pose.z, 92.0);
             u.v3("uHue", hue)
-                .f("uRadius", RADIUS)
+                .f("uRadius", dress.radius())
                 .f("uGlow", dress.glow)
                 .f("uAlpha", pose.alpha * placed.paper * (1.0 - 0.75 * pose.fog * (1.0 - dress.glow)));
             self.gl.draw(&self.grid);
@@ -519,13 +559,11 @@ impl Painter {
         let pose = &placed.pose;
         let still = self.still.as_ref().map(|(p, _)| p).filter(|_| dress.from.is_some());
         let lying = pose.z == 0.0 && pose.tilt == 0.0 && placed.paper == 0.0;
-        let radius = if lying { 0.0 } else { (RADIUS * placed.paper).max(0.5) };
+        let radius = if lying { 0.0 } else { (dress.radius() * placed.paper).max(0.5) };
         let u = self.room_of(view, &self.sheet);
         Self::stand(&u, &placed.rect, pose, pose.z, if lying { 0.0 } else { 2.0 });
         let (uv, size) = dress.from.unwrap_or(([0.0; 4], (1.0, 1.0)));
-        let page = dress.leaf.map(|l| &l.page);
-        let was = dress.leaf.and_then(|l| l.was.as_ref());
-        let turned = dress.leaf.map_or(1.0, |l| l.turned);
+        let (page, was, turned) = (dress.page, dress.was, dress.turned);
         let size_of = |p: Option<&Picture>| p.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
         let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
         let (hw, hh) = size_of(dress.head);
@@ -558,7 +596,7 @@ impl Painter {
             .f("uBlur", pose.blur)
             .v4("uFog", [air[0], air[1], air[2], pose.fog])
             .v4("uEdge", [edge[0], edge[1], edge[2], placed.paper])
-            .f("uLine", BORDER)
+            .f("uLine", BORDER * (1.0 - 0.5 * dress.small))
             // None on the front sheet, or it would show beside the live
             // message laid over it.
             .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))
@@ -566,11 +604,11 @@ impl Painter {
         self.gl.draw(&self.grid);
     }
 
-    /// The arrows on a canvas of their own, one above the other, where
+    /// The arrows and the cubes on a canvas of their own, one above the other, where
     /// their edges can be smoothed.
     fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
         let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
-        fit(&self.gl, &mut self.arrows, side, side * 2, 4)?;
+        fit(&self.gl, &mut self.arrows, side, side * 3, 4)?;
         let Some(canvas) = &self.arrows else { return Ok(()) };
         self.gl.onto(canvas);
         // SAFETY: plain state on the current context.
@@ -578,7 +616,7 @@ impl Painter {
             self.gl.raw.enable(glow::DEPTH_TEST);
             self.gl.raw.disable(glow::BLEND);
         }
-        for (nearer, arrow, y) in [(false, view.deeper, side), (true, view.nearer, 0)] {
+        for (nearer, arrow, y) in [(false, view.deeper, 2 * side), (true, view.nearer, side)] {
             let (turn, matrix) = arrows::stance(nearer, arrow.level, arrow.pressed);
             // SAFETY: as above.
             unsafe { self.gl.raw.viewport(0, y, side, side) };
@@ -589,9 +627,19 @@ impl Painter {
                 .f("uShift", if nearer { 3.0 } else { 0.0 })
                 .f("uLevel", arrow.level)
                 .f("uPressed", arrow.pressed)
-                .f("uUsable", arrow.usable);
+                .f("uUsable", arrow.usable)
+                .v4("uAt", [0.0, 0.0, 0.0, 1.0]);
             palette(&u, view.look);
             self.gl.draw(&self.solid);
+        }
+        // SAFETY: as above.
+        unsafe { self.gl.raw.viewport(0, 0, side, side) };
+        let u = self.gl.use_program(&self.arrow);
+        u.f("uTime", view.scene.time()).f("uShift", 5.0).f("uPressed", 0.0).f("uUsable", 1.0);
+        palette(&u, view.look);
+        for held in (0..9).map(|i| view.cubes.held(i)) {
+            u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
+            self.gl.draw(&self.cube);
         }
         self.gl.settle(canvas);
         Ok(())
@@ -600,17 +648,21 @@ impl Painter {
     fn lay_arrows(&self, view: &View) {
         let Some(canvas) = &self.arrows else { return };
         let (w, h) = (view.layout.width, view.layout.height);
-        for (rect, arrow, y) in [
-            (view.layout.deeper, view.deeper, 0.5),
-            (view.layout.nearer, view.nearer, 0.0),
+        for (rect, level, shown, y) in [
+            (view.layout.deeper, view.deeper.level, view.arrows, 2.0),
+            (view.layout.nearer, view.nearer.level, view.arrows, 1.0),
+            (view.layout.cubes, view.cubes.level(), view.cubed, 0.0),
         ] {
+            if shown <= 0.0 {
+                continue;
+            }
             let u = self.room_of(view, &self.control);
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
-                .v4("uCrop", [0.0, y, 1.0, 0.5])
-                .f("uAlpha", view.arrows)
+                .v4("uCrop", [0.0, y / 3.0, 1.0, 1.0 / 3.0])
+                .f("uAlpha", shown)
                 .v3("uHue", view.look.colors[0])
-                .f("uLevel", arrow.level);
+                .f("uLevel", level);
             self.gl.draw(&self.grid);
         }
     }

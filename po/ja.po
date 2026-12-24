@@ -6945,6 +6945,14 @@ msgstr ""
 "ることがあります。"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "メッセージを表示"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "メッセージ一覧に戻る"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "サイドバー"
 

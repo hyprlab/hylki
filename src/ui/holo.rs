@@ -24,7 +24,9 @@ use crate::ui::reader_swap::ReaderSwap;
 
 mod ahead;
 mod arrows;
+mod browse;
 mod camera;
+mod cubes;
 mod desk;
 mod draw;
 mod drawer;
@@ -39,6 +41,7 @@ mod pieces;
 mod place;
 mod scene;
 mod scenery;
+mod wall;
 mod wheel;
 
 pub(crate) use ahead::{AheadReader, Order};
@@ -71,6 +74,11 @@ pub(crate) enum HoloEvent {
     Sidebar { by_keys: bool },
     /// The panel of actions wants to know what they are now.
     Actions,
+    /// The wall of all messages wants to know what is on the list, and is to
+    /// be told as that changes, or needs it no more.
+    Browse(bool),
+    /// It wants these of the list, counted in conversations.
+    Tiles(std::ops::Range<usize>),
     /// A theme was picked.
     Theme(HoloTheme),
     /// What is being written can be written on.
@@ -127,6 +135,11 @@ struct Inner {
     strip: gtk::WindowHandle,
     deeper: gtk::Button,
     nearer: gtk::Button,
+    /// The cubes under them, and the wall of all messages those bring up.
+    cubes: gtk::Button,
+    cubes_drawn: RefCell<cubes::Cubes>,
+    wall: RefCell<wall::Wall>,
+    browse: browse::Browse,
     caption: gtk::Label,
     /// What can be done with the message in front, and its handle.
     panel: Panel,
@@ -204,7 +217,8 @@ pub(crate) struct HoloStage(Rc<Inner>);
 impl Inner {
     fn layout_to(&self, w: i32, h: i32) -> Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
-        if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) }
+        let layout = if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) };
+        layout.before_wall(f32::from(u8::from(self.wall.borrow().is_up())))
     }
 
     fn drawers(&self) -> [&Drawer; 3] {
@@ -253,6 +267,11 @@ impl HoloStage {
         let strip = gtk::WindowHandle::new();
         let deeper = arrow_button(&i18n("Next message"));
         let nearer = arrow_button(&i18n("Previous message"));
+        for (arrow, name) in [(&deeper, i18n("Next message")), (&nearer, i18n("Previous message"))] {
+            arrow.set_tooltip_text(Some(&name));
+        }
+        let cubes = arrow_button(&i18n("Show all messages"));
+        let browse = browse::Browse::new();
         let handle = gtk::Button::new();
         handle.add_css_class("holo-handle");
         handle.set_tooltip_text(Some(&i18n("Show sidebar")));
@@ -305,6 +324,10 @@ impl HoloStage {
             face.upcast_ref(),
             deeper.upcast_ref(),
             nearer.upcast_ref(),
+            browse.bar.upcast_ref(),
+            browse.tip.upcast_ref(),
+            browse.hint.upcast_ref(),
+            cubes.upcast_ref(),
             handle.upcast_ref(),
             actions.upcast_ref(),
             close.upcast_ref(),
@@ -369,6 +392,10 @@ impl HoloStage {
             face,
             deeper,
             nearer,
+            cubes,
+            cubes_drawn: RefCell::default(),
+            wall: RefCell::default(),
+            browse,
             caption,
             panel,
             actions,
@@ -415,7 +442,8 @@ impl HoloStage {
     /// The window as it is laid out at this moment.
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
-        self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32)
+        let layout = self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32);
+        layout.before_wall(self.0.wall.borrow().shown())
     }
 
     /// And as it will be once all is at rest, which the widgets over it are
@@ -566,6 +594,15 @@ impl HoloStage {
                 Some(at(layout.deeper))
             } else if child == inner.nearer.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.nearer))
+            } else if child == inner.cubes.upcast_ref::<gtk::Widget>() {
+                Some(at(layout.cubes))
+            } else if child == inner.browse.bar.upcast_ref::<gtk::Widget>() {
+                let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
+                Some(gdk::Rectangle::new(w - wide, 56, wide, (h - 64).max(1)))
+            } else if child == inner.browse.tip.upcast_ref::<gtk::Widget>() {
+                Some(HoloStage(inner.clone()).tip_place(w, h))
+            } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
+                Some(browse::hint_place(&layout.cubes, child, w, h))
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
@@ -668,7 +705,8 @@ impl HoloStage {
         }
         // The arrows are drawn in the room; the buttons only say how they
         // are held.
-        for button in [&self.0.deeper, &self.0.nearer] {
+        self.wire_cubes();
+        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes] {
             let weak = Rc::downgrade(&self.0);
             button.connect_state_flags_changed(move |_, _| {
                 if let Some(inner) = weak.upgrade() {
@@ -712,6 +750,9 @@ impl HoloStage {
             if !on_stage || in_drawer || crate::ui::keymap::focus_is_text(&window) {
                 return glib::Propagation::Proceed;
             }
+            if inner.wall.borrow().is_up() {
+                return HoloStage(inner).wall_key(key);
+            }
             // With a reply beside it the message keeps the arrows.
             let writing = inner.desk.first_child().is_some();
             let event = match key {
@@ -748,6 +789,9 @@ impl HoloStage {
         let hover = move |at: Option<(f64, f64)>| {
             let Some(inner) = weak.upgrade() else { return };
             let this = HoloStage(inner);
+            if this.hover_wall(at) {
+                return;
+            }
             let layout = this.layout();
             let front = this.0.scene.borrow().front();
             // Not while sheets pass under a pointer that stands still.
@@ -758,11 +802,7 @@ impl HoloStage {
             if key != this.0.over.get() {
                 this.0.over.set(key);
                 let key = key.filter(|k| Some(*k) != front && !this.writing());
-                let name = key.map(|_| "pointer");
-                if let Some(area) = this.0.area.borrow().as_ref() {
-                    area.set_cursor_from_name(name);
-                }
-                this.0.strip.set_cursor_from_name(name);
+                this.point(key.is_some());
                 this.wake();
             }
         };
@@ -780,7 +820,7 @@ impl HoloStage {
                 this.close_drawers();
                 return;
             }
-            if this.writing() {
+            if this.writing() || this.click_wall(x, y) {
                 return;
             }
             let key = this.0.scene.borrow().pick(&this.layout(), x as f32, y as f32);
@@ -791,6 +831,7 @@ impl HoloStage {
         });
         area.add_controller(click);
         self.wire_wheel(area);
+        self.wire_drag(area);
     }
 }
 
@@ -829,14 +870,6 @@ fn picked_row(widget: &gtk::Widget) -> Option<gtk::ListBoxRow> {
 fn arrow_button(name: &str) -> gtk::Button {
     let button = gtk::Button::new();
     button.add_css_class("holo-arrow");
-    button.set_has_tooltip(true);
-    let text = name.to_string();
-    // Clear of the whole button: by the pointer it would lie on the arrow.
-    button.connect_query_tooltip(move |button, _, _, _, tip| {
-        tip.set_text(Some(&text));
-        tip.set_tip_area(&gdk::Rectangle::new(0, 0, button.width(), button.height()));
-        true
-    });
     button.update_property(&[gtk::accessible::Property::Label(name)]);
     button.set_focus_on_click(false);
     button

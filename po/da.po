@@ -7097,6 +7097,14 @@ msgstr ""
 "problemet med at åbne links direkte"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Vis meddelelse"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Tilbage til meddelelseslisten"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Sidepanel"
 

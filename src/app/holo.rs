@@ -23,6 +23,7 @@ use super::AppModelWidgets;
 use crate::models::FolderKind;
 
 mod ahead;
+mod wall;
 
 #[derive(Debug)]
 pub(crate) enum HoloMsg {
@@ -32,6 +33,8 @@ pub(crate) enum HoloMsg {
     EditDraft,
     /// See whether a message next in line is to be drawn.
     LookAhead,
+    /// Tell the stage of the list as it is by now.
+    Look,
     /// One is; whether all of it.
     DrawnAhead(bool),
 }
@@ -57,6 +60,7 @@ pub(crate) struct Holo {
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
     ahead: ahead::Ahead,
+    wall: wall::WallRows,
 }
 
 impl AppModel {
@@ -121,6 +125,8 @@ impl AppModel {
             HoloMsg::Toggle => self.enter_holo(sender),
             HoloMsg::Stage(event) => self.on_holo_stage(event, sender),
             HoloMsg::LookAhead => self.on_look_ahead(),
+            // Which every update of the app ends with.
+            HoloMsg::Look => {}
             HoloMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
             HoloMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
@@ -170,6 +176,7 @@ impl AppModel {
                     }
                 }
             }
+            HoloEvent::Browse(false) => self.on_browse(false),
             _ if !self.holo.on => {}
             HoloEvent::Step(delta) => {
                 self.holo.ahead.heading = delta.signum();
@@ -183,6 +190,8 @@ impl AppModel {
             HoloEvent::Back | HoloEvent::Leave => self.leave_holo(),
             HoloEvent::Sidebar { by_keys } => self.show_holo_sidebar(by_keys),
             HoloEvent::Actions => self.sync_holo_actions(sender),
+            HoloEvent::Browse(on) => self.on_browse(on),
+            HoloEvent::Tiles(range) => self.on_tiles(range),
             // Picking one brings back a background that was off.
             HoloEvent::Theme(theme) => {
                 self.set_holo_settings(config::HoloSettings { theme, background: true });
@@ -340,6 +349,7 @@ impl AppModel {
             let list = self.message_list.model();
             (list.stack(before, after), list.has_rows() && list.settled())
         };
+        self.sync_wall();
         if stack.is_empty() {
             if waiting && !self.holo.stepped {
                 self.holo.stepped = true;

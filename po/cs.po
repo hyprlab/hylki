@@ -7163,6 +7163,14 @@ msgstr ""
 "otevírání odkazů"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Zobrazit zprávu"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Zpět na seznam zpráv"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Postranní panel"
 

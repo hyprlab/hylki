@@ -3520,6 +3520,41 @@ window.code-toast-window {
   transition: background-color 400ms ease;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
+/* Over the wall of all messages: whose message the tile pointed at is, and
+   the scrollbar. */
+.holo-tip {
+  background-color: rgba(18, 21, 32, 0.92);
+  color: white;
+  padding: 9px 14px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.34);
+}
+.holo-tip-sender {
+  color: rgba(255, 255, 255, 0.76);
+}
+.holo-hint {
+  padding: 5px 12px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.holo-hint.shown {
+  opacity: 1;
+  transition: opacity 180ms ease 420ms;
+}
+scrollbar.holo-bar {
+  background: none;
+  border: none;
+}
+scrollbar.holo-bar > range > trough,
+scrollbar.holo-bar > range > trough:hover {
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+scrollbar.holo-bar > range > trough > slider {
+  background-color: rgba(255, 255, 255, 0.70);
+}
 /* Over a bright place (Bliss, Vacation) they are of darker glass. */
 .holo-stage.bright .holo-handle,
 .holo-stage.bright .holo-close,

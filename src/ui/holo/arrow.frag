@@ -1,4 +1,4 @@
-// A solid arrow, its color a mesh of the accounts' colors: points of color
+// A solid arrow or cube, its color a mesh of the accounts' colors: points of color
 // that wander over it, each blending into those around it.
 in vec3 vPos;
 in vec3 vNormal;

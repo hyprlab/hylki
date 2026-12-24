@@ -7164,6 +7164,14 @@ msgstr ""
 "Öffnen von Links direkt beheben"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "Nachricht anzeigen"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "Zurück zur Nachrichtenliste"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Seitenleiste"
 

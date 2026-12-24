@@ -7353,6 +7353,14 @@ msgstr ""
 "bağlantıların doğrudan açılması sorununu çözebilir"
 
 #, fuzzy
+msgid "Show all messages"
+msgstr "İletiyi Göster"
+
+#, fuzzy
+msgid "Back to the message"
+msgstr "İleti listesine dön"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Kenar Çubuğu"
 
