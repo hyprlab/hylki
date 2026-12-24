@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-23 10:40+0100\n"
+"PO-Revision-Date: 2026-12-23 16:30+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -4709,11 +4709,10 @@ msgstr "Datei konnte nicht gelesen werden: {e}"
 msgid "The file holds no events."
 msgstr "Die Datei enthält keine Termine."
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "Termine importieren"
-msgstr[1] "Termine importieren"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Import"
 msgstr "Importieren"
@@ -6907,13 +6906,11 @@ msgstr "Alle Unterhaltungen in der Liste ausklappen"
 msgid "Fold every conversation in the list"
 msgstr "Alle Unterhaltungen in der Liste einklappen"
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Zur zuvor gelesenen Nachricht wechseln und zurück"
+msgstr "Zur zuletzt gelesenen Nachricht wechseln"
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Weiter"
+msgstr "Wieder zur nächsten Nachricht"
 
 msgid "Switch to the message read before, and back"
 msgstr "Zur zuvor gelesenen Nachricht wechseln und zurück"
@@ -7026,17 +7023,15 @@ msgstr "Seitenleiste ein- oder ausklappen"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Konten in der Seitenleiste ein- oder ausblenden"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Schaltfläche »Neue Nachricht« anzeigen"
+msgstr "Schaltfläche »Neue Nachricht« anzeigen oder ausblenden"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr ""
 "Konsole anzeigen (wenn »Konsolenmodus« in »Einstellungen« aktiviert ist)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Fokusmodus ein- oder ausschalten"
+msgstr "Klassisches Layout ein- oder ausschalten"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Fokusmodus ein- oder ausschalten"
@@ -7044,21 +7039,17 @@ msgstr "Fokusmodus ein- oder ausschalten"
 msgid "Turn fullscreen on or off"
 msgstr "Vollbildmodus ein- oder ausschalten"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Seitenleiste ein- oder ausblenden"
+msgstr "Tagesansicht ein- oder ausblenden"
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Tags ein- oder ausblenden"
+msgstr "Aufgabenansicht ein- oder ausblenden"
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Nachrichtenansicht vergrößern oder verkleinern"
+msgstr "Nachrichtenansicht vergrößern"
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Nachrichtenansicht vergrößern oder verkleinern"
+msgstr "Nachrichtenansicht verkleinern"
 
 msgid "Reset the message zoom"
 msgstr "Nachrichtenzoom zurücksetzen"
@@ -7078,12 +7069,11 @@ msgstr ""
 "Als Tastenkürzel mit nur einer Taste sind ausschließlich Buchstaben oder "
 "Symbole möglich."
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "Die Datei ist keine Textdatei."
+msgstr "Diese Taste lässt sich nicht neu belegen."
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "Eingabefelder und der Nachrichten-Editor benötigen diese Taste."
 
 msgid "Later today ({time})"
 msgstr "Heute später ({time})"
@@ -7471,11 +7461,8 @@ msgstr ""
 "Nachrichtenzoom. Durch Klicken oder Drücken von »Strg+0« wird zur "
 "Standardgröße zurückgekehrt."
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
-"Nachrichtenzoom. Durch Klicken oder Drücken von »Strg+0« wird zur "
-"Standardgröße zurückgekehrt."
+msgstr "Nachrichtenzoom. Klicken, um zur Standardgröße zurückzukehren."
 
 msgid "Show quoted text"
 msgstr "Zitierten Text anzeigen"
@@ -8445,9 +8432,8 @@ msgstr ""
 "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
 "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das Hauptmenü."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr "Nur der einheitliche Abschnitt bleibt bestehen."
+msgstr "Deaktiviert bleibt nur der zusammengeführte Bereich bestehen."
 
 msgid "Top of the sidebar"
 msgstr "Oben in der Seitenleiste"
@@ -8548,28 +8534,23 @@ msgid "Restore Defaults"
 msgstr "Standardeinstellungen wiederherstellen"
 
 #. Above every group, as it is about them all.
-#, fuzzy
 msgid ""
 "Click an action to give it a single key, or one held with Ctrl or Alt. The "
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
-"Aktion auswählen, um ihr eine andere Taste zuzuweisen. Pfeiltasten, "
-"Zahlentasten für Tags sowie mit »Strg« gedrückte Tasten sind nicht "
-"bearbeitbar."
+"Auf eine Aktion klicken, um ihr eine einzelne Taste oder eine Kombination "
+"mit »Strg« oder »Alt« zuzuweisen. Pfeiltasten, Zahlentasten für Tags "
+"und die Tasten des Editors können nicht bearbeitet werden."
 
 msgid "Restore Default"
 msgstr "Standardeinstellungen wiederherstellen"
 
-#, fuzzy
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-"Taste für »{action}« drücken. Die Rücktaste entfernt die zugewiesene Taste."
+msgstr "Taste für »{action}« drücken. »Backspace« entfernt »{key}«."
 
-#, fuzzy
 msgid "Press a key for “{action}”."
-msgstr ""
-"Taste für »{action}« drücken. Die Rücktaste entfernt die zugewiesene Taste."
+msgstr "Taste für »{action}« drücken."
 
 msgid "Set Shortcut"
 msgstr "Tastenkürzel zuweisen"
@@ -8879,14 +8860,12 @@ msgstr ""
 "Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
 "»Strg+Umschalt+F« oder das Hauptmenü."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
 "Ist diese Option aktiv, übernehmen Nachrichtenliste und Lesebereich die "
-"Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
-"»Strg+Umschalt+F« oder das Hauptmenü."
+"Vorgaben dieser Seite statt der eigenen Einstellungen."
 
 msgid "Start in Focus Mode"
 msgstr "Im Fokusmodus starten"
