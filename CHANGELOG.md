@@ -334,11 +334,11 @@
   looked inside; the others listed the encrypted file itself.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
-  throughout, 2805 of 3250 strings translated; German (PRs #851 and #860
-  by Samuel Edlmeier), 3234 of 3250; Brazilian Portuguese (PR #852 by Paulo
-  Fino and PR #861 by Sobeitnow), 3234 of 3250; Portuguese (PR #852 by Paulo
-  Fino), 3179 of 3250; French (PR #853 by frenchy82), 3179 of 3250; Spanish
-  (PR #858 by Miguel Angel Nieto), 3218 of 3250.
+  throughout, 2805 of 3251 strings translated; German (PRs #851 and #860
+  by Samuel Edlmeier), 3234 of 3251; Brazilian Portuguese (PR #852 by Paulo
+  Fino and PRs #861 and #870 by Sobeitnow), 3250 of 3251; Portuguese (PR #852
+  by Paulo Fino), 3179 of 3251; French (PR #853 by frenchy82), 3179 of 3251;
+  Spanish (PR #858 by Miguel Angel Nieto), 3218 of 3251.
 
 ## 2.2.0 — 2026-12-17
 

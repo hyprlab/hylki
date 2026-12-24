@@ -4656,11 +4656,10 @@ msgstr "Não foi possível ler o arquivo: {e}"
 msgid "The file holds no events."
 msgstr "O arquivo não contém eventos."
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "Importar eventos"
-msgstr[1] "Importar eventos"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Import"
 msgstr "Importar"
@@ -6813,13 +6812,11 @@ msgstr "Abrir todas as conversas da lista"
 msgid "Fold every conversation in the list"
 msgstr "Recolher todas as conversas da lista"
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Alternar entre esta mensagem e a lida anteriormente"
+msgstr "Voltar à mensagem lida anteriormente"
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Avançar"
+msgstr "Avançar novamente"
 
 msgid "Switch to the message read before, and back"
 msgstr "Alternar entre esta mensagem e a lida anteriormente"
@@ -6932,17 +6929,15 @@ msgstr "Recolher ou expandir a barra lateral"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Mostrar ou ocultar as contas na barra lateral"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Mostrar o botão Nova mensagem"
+msgstr "Mostrar ou ocultar o botão Nova mensagem"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr ""
 "Mostrar o console (quando o modo de console está ativo nas Configurações)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Ativar ou desativar o modo de foco"
+msgstr "Ativar ou desativar o layout clássico"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Ativar ou desativar o modo de foco"
@@ -6950,21 +6945,17 @@ msgstr "Ativar ou desativar o modo de foco"
 msgid "Turn fullscreen on or off"
 msgstr "Ativar ou desativar a tela cheia"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Mostrar ou ocultar rótulos"
+msgstr "Mostrar ou ocultar o painel do dia"
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Mostrar ou ocultar etiquetas"
+msgstr "Mostrar ou ocultar o painel de tarefas"
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Ampliar ou reduzir a mensagem"
+msgstr "Ampliar a mensagem"
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Ampliar ou reduzir a mensagem"
+msgstr "Reduzir a mensagem"
 
 msgid "Reset the message zoom"
 msgstr "Redefinir o zoom da mensagem"
@@ -6981,12 +6972,11 @@ msgstr "Com as teclas do Gmail, g e * iniciam um atalho de duas teclas."
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Um atalho de uma só tecla precisa ser uma letra ou um símbolo."
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "O arquivo não é um arquivo de texto"
+msgstr "Esta tecla não é editável."
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "Os campos de texto e o editor de mensagens precisam desta tecla."
 
 msgid "Later today ({time})"
 msgstr "Mais tarde, hoje ({time})"
@@ -7375,10 +7365,8 @@ msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
 msgstr ""
 "Zoom da mensagem. Clique ou pressione Ctrl+0 para voltar ao valor padrão."
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
-"Zoom da mensagem. Clique ou pressione Ctrl+0 para voltar ao valor padrão."
+msgstr "Zoom da mensagem. Clique para voltar ao valor padrão."
 
 msgid "Show quoted text"
 msgstr "Mostrar texto citado"
@@ -8336,11 +8324,8 @@ msgstr ""
 "Desativado, mantém apenas a seção unificada. Alterne com Ctrl+Shift+A ou "
 "pelo menu principal."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr ""
-"Desativado, mantém apenas a seção unificada. Alterne com Ctrl+Shift+A ou "
-"pelo menu principal."
+msgstr "Desativado, mantém apenas a seção unificada."
 
 msgid "Top of the sidebar"
 msgstr "Topo da barra lateral"
@@ -8441,27 +8426,23 @@ msgid "Restore Defaults"
 msgstr "Restaurar padrão"
 
 #. Above every group, as it is about them all.
-#, fuzzy
 msgid ""
 "Click an action to give it a single key, or one held with Ctrl or Alt. The "
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
-"Clique em uma ação para lhe atribuir outra tecla. As teclas de direção, as "
-"teclas numéricas para etiquetas e as combinações com Ctrl não são editáveis."
+"Clique em uma ação para atribuir a ela uma tecla isolada, ou uma combinação "
+"com Ctrl ou Alt. As teclas de direção, as teclas numéricas para etiquetas e "
+"as teclas do editor de mensagens não são editáveis."
 
 msgid "Restore Default"
 msgstr "Restaurar padrão"
 
-#, fuzzy
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-"Pressione uma tecla para “{action}”. Backspace remove a tecla atribuída."
+msgstr "Pressione uma tecla para “{action}”. Backspace remove {key}."
 
-#, fuzzy
 msgid "Press a key for “{action}”."
-msgstr ""
-"Pressione uma tecla para “{action}”. Backspace remove a tecla atribuída."
+msgstr "Pressione uma tecla para “{action}”."
 
 msgid "Set Shortcut"
 msgstr "Definir atalho"
@@ -8765,14 +8746,12 @@ msgstr ""
 "página em vez das próprias configurações. Ctrl+Shift+F ou o menu principal "
 "permitem ativá-lo."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
 "Quando está ativo, a lista de mensagens e o painel de leitura seguem esta "
-"página em vez das próprias configurações. Ctrl+Shift+F ou o menu principal "
-"permitem ativá-lo."
+"página em vez das próprias configurações."
 
 msgid "Start in Focus Mode"
 msgstr "Iniciar no Modo de foco"
