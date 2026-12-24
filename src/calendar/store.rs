@@ -311,7 +311,11 @@ pub(crate) fn import(backend: Backend, cal: &CalInfo, text: &str) -> Result<usiz
         };
         for part in parts {
             match part.name.as_str() {
-                "VEVENT" | "VTODO" => changes.push(Change::Create(part)),
+                // EDS keeps events and tasks apart, and refuses one in the
+                // other's list.
+                "VEVENT" if backend == Backend::Eds && cal.tasks => {}
+                "VTODO" if backend == Backend::Eds && !cal.tasks => {}
+                "VEVENT" | "VTODO" => changes.push(Change::Create(part.tidied())),
                 "VTIMEZONE" => zones.push(part),
                 _ => {}
             }
@@ -398,5 +402,19 @@ mod tests {
         assert!(can_delete(&cal("mine", CalKind::Local)));
         assert!(can_delete(&cal("feed", CalKind::Subscription)));
         assert!(!can_delete(&cal("work", CalKind::Remote)));
+    }
+
+    #[test]
+    fn an_import_leaves_out_what_a_server_refuses() {
+        let node = Node::parse(
+            "BEGIN:VEVENT\nUID:a@b\nSUMMARY:Termin\nRRULE:\nGEO:\nLOCATION;LANGUAGE=de: \n\
+             a stray line\nTel 069: 1234\nX-NOTE:kept\nBEGIN:VALARM\nACTION:DISPLAY\nTRIGGER:\nEND:VALARM\n\
+             BEGIN:VALARM\nACTION:DISPLAY\nTRIGGER:-PT15M\nEND:VALARM\nEND:VEVENT\n",
+        )
+        .unwrap()
+        .tidied();
+        assert_eq!(node.lines, ["UID:a@b", "SUMMARY:Termin", "X-NOTE:kept"]);
+        assert_eq!(node.children.len(), 1);
+        assert_eq!(node.children[0].text("TRIGGER"), "-PT15M");
     }
 }

@@ -28,6 +28,11 @@
   to Trash, just once or, with **Delete automatically** on, from then on. The
   dialog says how many messages would go now, and starred messages stay. It
   works on every kind of account, POP3 and On This Computer included.
+- **Fix: some .ics files could not be imported into a Google calendar** (#865,
+  reported by rsx-xp). A file whose event has properties with nothing in them
+  (`RRULE:`, `GEO:`) was refused with "HTTP error code 400 (Bad Request)".
+  Hylki now leaves empty and unreadable lines out. A file holding a task
+  beside its events also imports: the events go in, and the task is left out.
 - **Fix: Junk and Trash never emptied themselves on POP3 accounts.** **Empty
   Junk automatically** and **Empty Trash automatically** could be set but did
   nothing. They now erase that mail, from the server too, once it has been in
