@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-23 16:30+0100\n"
+"PO-Revision-Date: 2026-12-24 14:25+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -1118,9 +1118,8 @@ msgstr "Nachrichten durchsuchen (»Strg+F«)"
 msgid "Search Messages"
 msgstr "Nachrichten durchsuchen"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Zuletzt gelesen"
+msgstr "Zuletzt gelesen (»Strg+H«)"
 
 msgid "Recently Read"
 msgstr "Zuletzt gelesen"
@@ -4377,12 +4376,13 @@ msgstr "Nachrichten unverschlüsselt speichern?"
 msgid "Store Unencrypted"
 msgstr "Unverschlüsselte Speicherung"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Alias bearbeiten"
+msgstr "Alias festlegen"
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
+"Wird hier statt »{name}« angezeigt. Leer lassen, um diesen Namen zu "
+"verwenden."
 
 msgid "Edit Task"
 msgstr "Aufgabe bearbeiten"
@@ -4722,8 +4722,8 @@ msgstr "Die Datei enthält keine Termine."
 
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} Termin importieren"
+msgstr[1] "{n} Termine importieren"
 
 msgid "Import"
 msgstr "Importieren"
@@ -4998,9 +4998,8 @@ msgstr "Name und Farbe…"
 msgid "Color…"
 msgstr "Farbe…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Alias hinzufügen…"
+msgstr "Alias festlegen…"
 
 msgid "Refresh"
 msgstr "Aktualisieren"
@@ -5749,9 +5748,10 @@ msgstr ""
 "Kein OpenPGP-Schlüssel verfügbar: E-Mails an diese Empfangsadresse lassen "
 "sich nicht verschlüsseln."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "OpenPGP-Schlüssel, der per E-Mail mitgesendet wurde (Autocrypt)."
+msgstr ""
+"OpenPGP-Schlüssel aus einer E-Mail (Autocrypt), noch nicht als zugehörig "
+"verifiziert."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -9038,9 +9038,8 @@ msgstr "Bei Deaktivierung werden keine Vorschauen mehr heruntergeladen."
 msgid "Group by date"
 msgstr "Nach Datum gruppieren"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Zuletzt gelesen"
+msgstr "Schaltfläche »Zuletzt gelesen« anzeigen"
 
 msgid "Avatars and Tags"
 msgstr "Avatare und Tags"
@@ -9401,13 +9400,11 @@ msgstr "Systemsprache ({language})"
 msgid "Forget this word"
 msgstr "Dieses Wort vergessen"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "Der Inhalt konnte nicht gelesen werden."
+msgstr "Das Bild konnte nicht gelesen werden."
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Übersetzung nicht möglich"
+msgstr "Druckvorgang fehlgeschlagen"
 
 msgid "Print Message"
 msgstr "Nachricht drucken"
