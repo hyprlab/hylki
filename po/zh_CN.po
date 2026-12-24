@@ -8380,26 +8380,12 @@ msgstr "保持原样"
 msgid "Ignore senders (addresses or domains)"
 msgstr "忽略的发件人（地址或域名）"
 
-#, fuzzy
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
-msgstr ""
-"开启后，邮件列表和阅读窗格将改用此页面的设置，而非各自的设置。Ctrl+Shift+F 或"
-"主菜单可将其开启。"
-
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it."
+msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
 msgid "Show the background"
 msgstr "分别显示每个账户"
-
-#, fuzzy
-msgid "Off, it is dark and still behind the messages."
-msgstr "关闭时，列表保持其宽度，阅读窗格随之调整。"
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "自动模式在宽窗口中采用单行显示。"
@@ -10890,6 +10876,18 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "The open message becomes a sheet of paper in three dimensions, with the "
+#~ "rest of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+#~ msgstr ""
+#~ "开启后，邮件列表和阅读窗格将改用此页面的设置，而非各自的设置。"
+#~ "Ctrl+Shift+F 或主菜单可将其开启。"
+
+#, fuzzy
+#~ msgid "Off, it is dark and still behind the messages."
+#~ msgstr "关闭时，列表保持其宽度，阅读窗格随之调整。"
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

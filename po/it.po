@@ -9051,27 +9051,12 @@ msgstr "Lascia com'è"
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignora mittenti (indirizzi o domini)"
 
-#, fuzzy
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
-msgstr ""
-"Quando attiva, la disposizione usata è quella impostata qui. La modalità si "
-"attiva con Maiusc+Ctrl+F o dal menu principale."
-
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it."
+msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
 msgid "Show the background"
 msgstr "Mostra ogni account"
-
-#, fuzzy
-msgid "Off, it is dark and still behind the messages."
-msgstr ""
-"Se disattivato, mantiene la larghezza e viene ridimensionato il lettore."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatico mostra righe singole in finestre larghe."
@@ -11737,6 +11722,19 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "The open message becomes a sheet of paper in three dimensions, with the "
+#~ "rest of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+#~ msgstr ""
+#~ "Quando attiva, la disposizione usata è quella impostata qui. La modalità "
+#~ "si attiva con Maiusc+Ctrl+F o dal menu principale."
+
+#, fuzzy
+#~ msgid "Off, it is dark and still behind the messages."
+#~ msgstr ""
+#~ "Se disattivato, mantiene la larghezza e viene ridimensionato il lettore."
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

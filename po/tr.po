@@ -9299,26 +9299,12 @@ msgstr "PDF olarak kaydet"
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
-#, fuzzy
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
-msgstr ""
-"Açıkken diğer ayarların yerine yerleşimi bu sayfa belirler. Ctrl+Shift+F "
-"veya ana menü açar."
-
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it."
+msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
 msgid "Show the background"
 msgstr "Her hesabı göster"
-
-#, fuzzy
-msgid "Off, it is dark and still behind the messages."
-msgstr "Kapalıyken genişliğini korur ve okuyucu yeniden boyutlanır."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Otomatik, geniş pencerelerde tek satır kullanır."
@@ -12065,6 +12051,18 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "The open message becomes a sheet of paper in three dimensions, with the "
+#~ "rest of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+#~ msgstr ""
+#~ "Açıkken diğer ayarların yerine yerleşimi bu sayfa belirler. Ctrl+Shift+F "
+#~ "veya ana menü açar."
+
+#, fuzzy
+#~ msgid "Off, it is dark and still behind the messages."
+#~ msgstr "Kapalıyken genişliğini korur ve okuyucu yeniden boyutlanır."
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

@@ -8985,29 +8985,12 @@ msgstr "Deixar como está"
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignorar remetentes (endereços ou domínios)"
 
-#, fuzzy
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
-msgstr ""
-"Quando está ativo, a lista de mensagens e o painel de leitura seguem esta "
-"página em vez das suas próprias definições. Ctrl+Shift+F ou o menu principal "
-"permitem ativá-lo."
-
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it."
+msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
 msgid "Show the background"
 msgstr "Mostrar cada conta"
-
-#, fuzzy
-msgid "Off, it is dark and still behind the messages."
-msgstr ""
-"Quando desativado, a lista mantém a largura e o painel de leitura é "
-"redimensionado."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "O modo Automático utiliza linhas únicas em janelas largas."
@@ -11669,6 +11652,21 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "The open message becomes a sheet of paper in three dimensions, with the "
+#~ "rest of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+#~ msgstr ""
+#~ "Quando está ativo, a lista de mensagens e o painel de leitura seguem esta "
+#~ "página em vez das suas próprias definições. Ctrl+Shift+F ou o menu "
+#~ "principal permitem ativá-lo."
+
+#, fuzzy
+#~ msgid "Off, it is dark and still behind the messages."
+#~ msgstr ""
+#~ "Quando desativado, a lista mantém a largura e o painel de leitura é "
+#~ "redimensionado."
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

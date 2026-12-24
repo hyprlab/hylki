@@ -9065,29 +9065,12 @@ msgstr "Unverändert lassen"
 msgid "Ignore senders (addresses or domains)"
 msgstr "Absender (Adressen oder Domains) ignorieren"
 
-#, fuzzy
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
-msgstr ""
-"Ist diese Option aktiv, übernehmen Nachrichtenliste und Lesebereich die "
-"Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
-"»Strg+Umschalt+F« oder das Hauptmenü."
-
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it."
+msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
 msgid "Show the background"
 msgstr "Jedes Konto anzeigen"
-
-#, fuzzy
-msgid "Off, it is dark and still behind the messages."
-msgstr ""
-"Bei deaktivierter Option bleibt die Breite der Liste konstant, während die "
-"Nachrichtenansicht skaliert wird."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr ""
@@ -11794,6 +11777,21 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "The open message becomes a sheet of paper in three dimensions, with the "
+#~ "rest of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+#~ msgstr ""
+#~ "Ist diese Option aktiv, übernehmen Nachrichtenliste und Lesebereich die "
+#~ "Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
+#~ "»Strg+Umschalt+F« oder das Hauptmenü."
+
+#, fuzzy
+#~ msgid "Off, it is dark and still behind the messages."
+#~ msgstr ""
+#~ "Bei deaktivierter Option bleibt die Breite der Liste konstant, während "
+#~ "die Nachrichtenansicht skaliert wird."
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

@@ -81,11 +81,8 @@ impl HoloPage {
         let group = adw::PreferencesGroup::new();
         group.set_title(&i18n("Holo Mode"));
         follow(&group, |group| {
-            group.set_description(Some(&if held_is_default(Shortcut::Run(Command::HoloMode)) {
-                i18n("The open message becomes a sheet of paper in three dimensions, with the rest of the list behind it. Ctrl+Shift+M or the main menu turns it on.")
-            } else {
-                i18n("The open message becomes a sheet of paper in three dimensions, with the rest of the list behind it.")
-            }));
+            let keys = held_is_default(Shortcut::Run(Command::HoloMode));
+            group.set_description(keys.then(|| i18n("Ctrl+Shift+M or the main menu turns it on.")).as_deref());
         });
         page.add(&group);
 
@@ -110,7 +107,6 @@ impl HoloPage {
 
         let background = adw::SwitchRow::new();
         background.set_title(&i18n("Show the background"));
-        background.set_subtitle(&i18n("Off, it is dark and still behind the messages."));
         let s = sender.clone();
         background.connect_active_notify(move |row| {
             s.input(PrefInput::ToggleHoloBackground(row.is_active()));

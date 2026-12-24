@@ -9078,27 +9078,12 @@ msgstr "Ponechat beze změny"
 msgid "Ignore senders (addresses or domains)"
 msgstr "Ignorovat odesílatele (adresy nebo domény)"
 
-#, fuzzy
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it. Ctrl+Shift+M or the main menu turns it on."
-msgstr ""
-"Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
-"vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
-
-msgid ""
-"The open message becomes a sheet of paper in three dimensions, with the rest "
-"of the list behind it."
+msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
 msgid "Show the background"
 msgstr "Zobrazit každý účet"
-
-#, fuzzy
-msgid "Off, it is dark and still behind the messages."
-msgstr ""
-"Při vypnutí si seznam zachová svou šířku a mění se velikost podokna čtení."
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automaticky používá v širokých oknech jednořádkové zobrazení."
@@ -11751,6 +11736,20 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid ""
+#~ "The open message becomes a sheet of paper in three dimensions, with the "
+#~ "rest of the list behind it. Ctrl+Shift+M or the main menu turns it on."
+#~ msgstr ""
+#~ "Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
+#~ "vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní "
+#~ "nabídky."
+
+#, fuzzy
+#~ msgid "Off, it is dark and still behind the messages."
+#~ msgstr ""
+#~ "Při vypnutí si seznam zachová svou šířku a mění se velikost podokna čtení."
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"
