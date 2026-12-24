@@ -107,7 +107,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
     (
         Group::Move,
         &[(
-            "→  and  ←",
+            "→  /  ←",
             i18n_noop("Open or fold a conversation in the list"),
         )],
     ),
@@ -528,6 +528,7 @@ impl AppModel {
         } else {
             Scheme::Hylki
         };
+        let alternative = i18n(" or ");
         for (section, keys) in help_sections(scheme) {
             let title = gtk::Label::new(Some(section.as_str()));
             title.add_css_class("heading");
@@ -541,6 +542,7 @@ impl AppModel {
             list.set_selection_mode(gtk::SelectionMode::None);
             for (key, what) in keys {
                 let row = adw::ActionRow::builder().title(what).build();
+                let key = key.replace(" or ", &alternative);
                 let label = gtk::Label::new(Some(key.as_str()));
                 label.add_css_class("shortcut-key");
                 label.set_valign(gtk::Align::Center);
