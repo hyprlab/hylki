@@ -21,7 +21,18 @@
 // as the zoom widens it. The fit is undone before each measure, so a wider
 // pane gives the mail its own size back, and the mail's own inline zoom is
 // put back rather than cleared. A frame given a new document forgets it.
-// Settings → Reading → Scale message width to fit reader switches it off
+// The body's padding on the right counts too, which its scroll width leaves
+// out.
+//
+// Text that alone is too long for the pane, a link with a token in it say, is
+// not fitted but broken (`loosen`): WebKit draws no letters under its least
+// size, so the zoom went on shrinking everything round them, the padding to
+// nothing, and the string still ran out of the pane. In a plain block the
+// frame's own style breaks it. A table's column is as wide as its longest word
+// all the same, until that may break anywhere, which is said only of the words
+// in the way: a table of short ones would be squeezed to single letters.
+//
+// Settings → Reading → Scale message width to fit reader switches the fit off
 // (`hylkiFit`), and wide mail then pans sideways in `.hylki-pan`.
 //
 // A frame is shown once its document is parsed, not at its `load` event:
@@ -56,6 +67,13 @@ function zf(d){try{return parseFloat(d.defaultView.getComputedStyle(d.documentEl
 function widen(f,b,e,z){f.style.width='';void f.offsetWidth;var w=0;\
 for(var k=0;k<8;k++){w=Math.max(b?Math.ceil(b.scrollWidth*z):0,e?e.scrollWidth:0);\
 if(w<=f.clientWidth+1)break;f.style.width=w+'px';void f.offsetWidth;}return w;}\
+function loosen(d,p){if(!d.body)return false;var t=d.createTreeWalker(d.body,4),r=d.createRange(),n,did=false;\
+while((n=t.nextNode())){var x=n.parentElement;if(!x||n.data.length<30||/^(STYLE|SCRIPT)$/.test(x.tagName))continue;\
+var c=d.defaultView.getComputedStyle(x);\
+if(/^(pre|nowrap)$/.test(c.whiteSpace)){r.selectNodeContents(n);\
+if(r.getBoundingClientRect().width>p-40){x.style.setProperty('white-space',c.whiteSpace==='pre'?'pre-wrap':'normal','important');did=true;}}\
+if(c.overflowWrap!=='anywhere'&&/\\S{30}/.test(n.data)){x.style.setProperty('overflow-wrap','anywhere','important');did=true;}}\
+return did;}\
 function s(f){if(f._s)return;f._s=1;try{var d=f.contentDocument;if(!d||d.URL==='about:blank')return;\
 f.classList.add('hylki-live');\
 var b=d.body,e=d.documentElement;\
@@ -63,8 +81,10 @@ var sy=window.scrollY;var _r=f.getBoundingClientRect();\
 var above=_r.bottom<=0;var old=_r.height||0;\
 if(f._fit){e.style.zoom=f._fz;f._fit=0;}\
 var z=zf(d),w=widen(f,b,e,z),p=f.parentNode?f.parentNode.clientWidth:0;\
+if(p>0&&w>p+1&&loosen(d,p))w=widen(f,b,e,z);\
 if(window.hylkiFit!==false&&p>0&&w>p+1){f._fz=e.style.zoom;f._fit=1;\
-for(var j=0;j<4&&w>p+1;j++){z=z*(p-2)/w;e.style.zoom=z;w=widen(f,b,e,z);}}\
+var pr=b?parseFloat(d.defaultView.getComputedStyle(b).paddingRight)||0:0,least=z*0.2;\
+for(var j=0;j<4&&w>p+1&&z>least;j++){z=Math.max(z*(p-2)/(w+pr*z),least);e.style.zoom=z;w=widen(f,b,e,z);}}\
 var prev=f.style.height;f.style.height='0px';void f.offsetHeight;\
 var h=Math.max(b?Math.ceil(b.scrollHeight*z):0,e?e.scrollHeight:0,b?Math.ceil(b.offsetHeight*z):0);\
 if(h>0){f.style.height=h+'px';\

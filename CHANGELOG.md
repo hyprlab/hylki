@@ -21,6 +21,11 @@
   edge of the mode itself: the new scene spreads out from there behind a wave of
   light.
   **Show the background** in Settings turns the scene off.
+- **Fixed: a very long link no longer pushes a message out of the reader.** A
+  string with no place to break, such as the links in GitHub's mail, shrank the
+  whole message, left it no margin and still ran out of view. It wraps now, in
+  tables and preformatted text too, and wide mail keeps the same margin on both
+  sides.
 - **Fixed: Escape closes the Move To list.** With the cursor in its search field,
   where it starts, the key did nothing.
 

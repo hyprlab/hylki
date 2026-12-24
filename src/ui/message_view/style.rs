@@ -237,8 +237,9 @@ pub(super) fn inject_csp(html: &str, allow_remote: bool, dark: bool) -> String {
     // Every message gets a comfortable default inset: the UA's 8px body margin
     // is reset so content sits at exactly 20px of breathing room. Injected
     // ahead of the email's own CSS, so a message that styles its body (a
-    // full-bleed design, say) still wins.
-    let body_pad = "body{margin:0;padding:20px;box-sizing:border-box;}";
+    // full-bleed design, say) still wins. A word longer than the line breaks
+    // rather than running out of the card.
+    let body_pad = "body{margin:0;padding:20px;box-sizing:border-box;overflow-wrap:break-word;}";
     // An image with no size of its own (a photo sent from a phone is a bare
     // `<img>`) would otherwise lay out at its pixel width, and the frame
     // widens to whatever its content needs, so the card ran off the pane.
