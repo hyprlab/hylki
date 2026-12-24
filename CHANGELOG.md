@@ -31,6 +31,9 @@
 - **New: see what an .ics file holds before importing it** (#862, requested by
   rsx-xp). The import dialog now shows each event's title, time and place, and
   how often it repeats. A file with one event shows its description too.
+- **Fix: a click beside a previewed attachment zoomed it** (#874, reported by
+  johanneskoester). A click on the dimmed area now closes the preview. One on
+  the picture or page still zooms.
 - **Fix: choosing a calendar closed the New Event popover** (#863, reported by
   rsx-xp). Picking a calendar with a long name made the popover grow, and it
   closed with no event made. It now keeps its size.

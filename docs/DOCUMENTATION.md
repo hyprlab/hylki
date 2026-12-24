@@ -629,7 +629,9 @@ those to Sushi too, in the drawer and in the reader. Off, as it starts,
 **Space** shows them in Hylki's own preview.
 
 Hylki's preview prints the file it shows from its printer button or
-**Ctrl+P**: a PDF as it is, a picture centred on one page.
+**Ctrl+P**: a PDF as it is, a picture centred on one page. A click on the
+picture or page zooms it, and a click on the dimmed area beside it closes the
+preview.
 
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as

@@ -46,8 +46,9 @@ pub(crate) enum LightboxInput {
     Prev,
     Next,
     Close,
-    /// Click on the document: toggle zoom 1x ↔ 3x, anchored at the clicked
-    /// point (picture coordinates at the fitted size).
+    /// Click on the picture: on the document, toggle zoom 1x ↔ 3x, anchored
+    /// at the clicked point (picture coordinates at the fitted size); on the
+    /// dimmed area beside it, close (#874).
     ZoomCycle {
         x: f64,
         y: f64,
@@ -300,6 +301,10 @@ impl Component for Lightbox {
             });
             model.picture.add_controller(click);
         }
+        let s = sender.input_sender().clone();
+        close_on_ground(&root, &model.picture, move || {
+            let _ = s.send(LightboxInput::Close);
+        });
 
         ComponentParts { model, widgets }
     }
@@ -326,10 +331,12 @@ impl Component for Lightbox {
                 self.set_zoom(1);
             }
             LightboxInput::ZoomCycle { x, y } => {
-                if self.zoom == 1 {
+                if self.zoom != 1 {
+                    self.set_zoom(1);
+                } else if on_document(&self.picture, x, y) {
                     self.zoom_to_point(x, y);
                 } else {
-                    self.set_zoom(1);
+                    sender.input_sender().emit(LightboxInput::Close);
                 }
             }
             LightboxInput::Escape => {
@@ -376,6 +383,67 @@ impl Component for Lightbox {
             }
         }
     }
+}
+
+/// Where a `doc` of some size lands in a `room` it is fitted to, centred:
+/// its scale and its top-left corner.
+fn fitted(doc: (f64, f64), room: (f64, f64)) -> (f64, f64, f64) {
+    let s = (room.0 / doc.0).min(room.1 / doc.1);
+    (s, (room.0 - doc.0 * s) / 2.0, (room.1 - doc.1 * s) / 2.0)
+}
+
+/// Whether `(x, y)` in a `room` falls on the `doc` fitted to it.
+fn falls_on(doc: (f64, f64), room: (f64, f64), (x, y): (f64, f64)) -> bool {
+    if doc.0 <= 0.0 || doc.1 <= 0.0 {
+        return false;
+    }
+    let (s, left, top) = fitted(doc, room);
+    (left..=left + doc.0 * s).contains(&x) && (top..=top + doc.1 * s).contains(&y)
+}
+
+/// Whether `(x, y)`, in `picture`'s coordinates, is on what it draws rather
+/// than the empty room beside it: the widget takes all the room there is.
+pub(crate) fn on_document(picture: &gtk::Picture, x: f64, y: f64) -> bool {
+    picture.paintable().is_some_and(|p| {
+        falls_on(
+            (
+                f64::from(p.intrinsic_width()),
+                f64::from(p.intrinsic_height()),
+            ),
+            (f64::from(picture.width()), f64::from(picture.height())),
+            (x, y),
+        )
+    })
+}
+
+/// Call `close` for a click on the lightbox `root`'s dimmed ground: not on
+/// its bars or buttons, nor on `picture`, which answers its own clicks.
+pub(crate) fn close_on_ground(
+    root: &impl IsA<gtk::Widget>,
+    picture: &gtk::Picture,
+    close: impl Fn() + 'static,
+) {
+    let click = gtk::GestureClick::new();
+    click.set_button(gtk::gdk::BUTTON_PRIMARY);
+    let picture = picture.clone().upcast::<gtk::Widget>();
+    click.connect_released(move |g, n, x, y| {
+        let Some(root) = g.widget().filter(|_| n == 1) else {
+            return;
+        };
+        let mut at = root.pick(x, y, gtk::PickFlags::DEFAULT);
+        while let Some(w) = at.filter(|w| *w != root) {
+            if w == picture
+                || w.is::<gtk::Button>()
+                || w.has_css_class("gallery-lightbox-bar")
+                || w.has_css_class("gallery-lightbox-file")
+            {
+                return;
+            }
+            at = w.parent();
+        }
+        close();
+    });
+    root.add_controller(click);
 }
 
 impl Lightbox {
@@ -469,10 +537,7 @@ impl Lightbox {
             return;
         }
         // Where the click lands on the document, 0..1 each way.
-        let fit = move |w: f64, h: f64| {
-            let s = (w / tw).min(h / th);
-            (s, (w - tw * s) / 2.0, (h - th * s) / 2.0)
-        };
+        let fit = move |w: f64, h: f64| fitted((tw, th), (w, h));
         let (s0, ox0, oy0) = fit(
             f64::from(self.picture.width()),
             f64::from(self.picture.height()),
@@ -548,5 +613,25 @@ impl Lightbox {
         thumbnails::lightbox_pdf_texture(att.data.clone(), move |page| {
             let _ = s.send(LightboxInput::Rendered(key, page));
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_click_beside_the_document_is_not_on_it() {
+        // A portrait page in a wide room: empty to its left and right.
+        let (page, room) = ((600.0, 800.0), (1600.0, 800.0));
+        assert!(falls_on(page, room, (800.0, 400.0)));
+        assert!(falls_on(page, room, (501.0, 1.0)));
+        assert!(!falls_on(page, room, (499.0, 400.0)));
+        assert!(!falls_on(page, room, (1101.0, 400.0)));
+        // A wide picture: empty above and below.
+        let wide = (1600.0, 400.0);
+        assert!(!falls_on(wide, room, (800.0, 199.0)));
+        assert!(falls_on(wide, room, (800.0, 201.0)));
+        assert!(!falls_on((0.0, 0.0), room, (800.0, 400.0)));
     }
 }

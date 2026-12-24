@@ -9,6 +9,7 @@ use relm4::ComponentSender;
 
 use crate::i18n::{i18n, i18n_f};
 use crate::models::GalleryItem;
+use crate::ui::lightbox::{close_on_ground, on_document};
 
 use super::labels::version_name;
 use super::{AttachmentsGallery, GalleryInput};
@@ -17,6 +18,7 @@ use super::{AttachmentsGallery, GalleryInput};
 /// go through the files, and Escape closes the lightbox.
 pub(super) fn wire(
     picture: &gtk::Picture,
+    ground: &gtk::Box,
     root: &impl IsA<gtk::Widget>,
     sender: &ComponentSender<AttachmentsGallery>,
 ) {
@@ -29,6 +31,20 @@ pub(super) fn wire(
         }
     });
     picture.add_controller(dbl);
+
+    // A click beside the document closes, as in the reader's (#874).
+    let click = gtk::GestureClick::new();
+    click.set_button(gdk::BUTTON_PRIMARY);
+    let s = sender.clone();
+    let p = picture.clone();
+    click.connect_released(move |_, n, x, y| {
+        if n == 1 && !on_document(&p, x, y) {
+            s.input(GalleryInput::ClosePreview);
+        }
+    });
+    picture.add_controller(click);
+    let s = sender.clone();
+    close_on_ground(ground, picture, move || s.input(GalleryInput::ClosePreview));
 
     let key = gtk::EventControllerKey::new();
     let s = sender.clone();
