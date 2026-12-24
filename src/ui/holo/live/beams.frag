@@ -16,7 +16,7 @@ void main() {
         all += w;
     }
     open /= all;
-    float near = 0.30 * pow(max(toward, 0.0), 6.0) + 0.70 * pow(max(toward, 0.0), 22.0);
+    float near = HAZE * pow(max(toward, 0.0), 6.0) + 0.70 * pow(max(toward, 0.0), 22.0);
     float lit = pow(open, 2.6) * near * 0.46;
     lit += 0.10 * pow(max(toward, 0.0), 90.0);
     oColor = vec4(BEAM * lit, 0.0);

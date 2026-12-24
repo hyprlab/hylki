@@ -13,6 +13,7 @@ const vec3 SHADE_LOW = vec3(0.52, 0.20, 0.31), SHADE_HIGH = vec3(0.36, 0.22, 0.4
 const float COVER = 0.535;
 const float PARTED = 0.85;                 // how far they part before the sun
 const vec3 BEAM = vec3(1.0, 0.46, 0.18) * 0.55;
+const float HAZE = 0.30;
 const vec3 BILLOW = vec3(3400.0, 1700.0, 1300.0);
 const float FRAY = 780.0, TORN = 0.62;
 
