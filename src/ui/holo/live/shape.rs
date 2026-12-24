@@ -39,6 +39,7 @@ pub(super) fn step(from: f32, to: f32, x: f32) -> f32 {
 }
 
 /// Numbers that look like chance (xorshift).
+#[derive(Clone)]
 pub(super) struct Dice(u32);
 
 impl Dice {

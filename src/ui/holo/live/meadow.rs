@@ -7,7 +7,7 @@ use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::eye::Eye;
 use super::shape::{faces, mix, noise, ridged, step, unit, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
-use super::{clouds, Frame};
+use super::{clouds, Frame, Ready, Set};
 
 const DAY: &str = include_str!("day.glsl");
 const MEADOW: &str = include_str!("meadow.glsl");
@@ -46,7 +46,7 @@ pub(super) fn land(x: f32, y: f32) -> f32 {
 }
 
 /// The eye stands still on the near slope: only what is in the wind moves.
-pub(super) fn eye(room: f32) -> Eye {
+fn eye(room: f32) -> Eye {
     Eye::new([0.0, 0.0, land(0.0, 0.0) + 1.75], 0.0, 0.105, 37.4_f32.to_radians(), room)
 }
 
@@ -253,10 +253,6 @@ impl Meadow {
         })
     }
 
-    pub(super) fn sky(&mut self) -> &mut Sky {
-        &mut self.sky
-    }
-
     fn with<'a>(&self, frame: &'a Frame, program: &'a Program) -> Uniforms<'a> {
         let u = frame.gl.use_program(program);
         self.sky.show(&u, frame.secs);
@@ -277,8 +273,18 @@ impl Meadow {
         }
         u.v4s("uSquares", &pairs);
     }
+}
 
-    pub(super) fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
+impl Set for Meadow {
+    fn eye(&self, room: f32) -> Eye {
+        eye(room)
+    }
+
+    fn ready(&mut self, frame: &Frame) -> Result<Ready, String> {
+        self.sky.ready(frame.gl, frame.secs)
+    }
+
+    fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
         self.sky.go_on(frame);
         gl.onto(picture);
@@ -327,7 +333,7 @@ impl Meadow {
         Ok(())
     }
 
-    pub(super) fn close(self, gl: &Gl) {
+    fn close(self: Box<Self>, gl: &Gl) {
         self.sky.close(gl);
         for p in [self.dome, self.soil, self.range, self.grass, self.bloom, self.beams] {
             gl.drop_program(p);

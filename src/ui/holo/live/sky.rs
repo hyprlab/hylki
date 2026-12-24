@@ -9,7 +9,7 @@ use glow::HasContext;
 use super::super::gl::{Canvas, Gl, Mesh, Program, Table, Uniforms};
 use super::clouds::SIDE;
 use super::shape::V3;
-use super::Frame;
+use super::{Frame, Ready};
 
 /// What the sky of a place is like.
 #[derive(Clone, Copy)]
@@ -39,7 +39,7 @@ pub(super) struct Sky {
     /// Whether the card's speed is known, and too low for more than one
     /// map.
     tried: bool,
-    pub(super) hopeless: bool,
+    hopeless: bool,
 }
 
 pub(super) const COMMON: &str = include_str!("common.glsl");
@@ -76,14 +76,26 @@ impl Sky {
         })
     }
 
+    /// Get the next part of the sky ready.
+    pub(super) fn ready(&mut self, gl: &Gl, secs: f32) -> Result<Ready, String> {
+        if self.try_card(gl, secs)? {
+            return Ok(Ready::More);
+        }
+        if !self.full() {
+            self.work(gl, secs, 0.12);
+            return Ok(Ready::More);
+        }
+        Ok(if self.hopeless { Ready::Hopeless } else { Ready::Done })
+    }
+
     /// Whether there is a sky to show.
-    pub(super) fn full(&self) -> bool {
+    fn full(&self) -> bool {
         self.done >= if self.hopeless { 1 } else { 2 }
     }
 
     /// See how fast the card is, and fit the maps to that. Whether that was
     /// still to be done.
-    pub(super) fn try_card(&mut self, gl: &Gl, secs: f32) -> Result<bool, String> {
+    fn try_card(&mut self, gl: &Gl, secs: f32) -> Result<bool, String> {
         if std::mem::replace(&mut self.tried, true) {
             return Ok(false);
         }
@@ -119,7 +131,7 @@ impl Sky {
     }
 
     /// Draw on at the next map, `part` of it.
-    pub(super) fn work(&mut self, gl: &Gl, secs: f32, part: f32) {
+    fn work(&mut self, gl: &Gl, secs: f32, part: f32) {
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.disable(glow::DEPTH_TEST);

@@ -2,13 +2,25 @@
 //! anew for every picture. x goes to the right, y into the depth and z up, in
 //! meters.
 
+mod city;
 mod clouds;
+mod drops;
 mod eye;
+mod forest;
+mod guests;
+mod harbor;
 mod lagoon;
+mod leaves;
 mod meadow;
+mod painted;
 mod plants;
+mod rain;
+mod reef;
+mod sea;
 mod shape;
 mod sky;
+mod stand;
+mod still;
 
 use std::time::Instant;
 
@@ -23,20 +35,44 @@ pub(super) struct Built(Parts);
 enum Parts {
     Meadow(meadow::Built),
     Lagoon(lagoon::Built),
+    Painted(&'static painted::Plan, Vec<u8>),
+    Rain(rain::Built),
+    Harbor(harbor::Built),
+    Forest(forest::Built),
+    Reef(reef::Built),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Site {
     Meadow,
     Lagoon,
+    Lodge,
+    Aurora,
+    Snowfall,
+    Vaporwave,
+    Starship,
+    Rain,
+    Harbor,
+    Forest,
+    Reef,
 }
 
 impl Site {
     /// Takes a while.
     pub(super) fn build(self) -> Built {
+        let painted = |plan| Parts::Painted(plan, clouds::block());
         Built(match self {
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
+            Site::Lodge => painted(&painted::LODGE),
+            Site::Aurora => painted(&painted::AURORA),
+            Site::Snowfall => painted(&painted::SNOWFALL),
+            Site::Vaporwave => painted(&painted::VAPORWAVE),
+            Site::Starship => painted(&painted::STARSHIP),
+            Site::Rain => Parts::Rain(rain::Built::new()),
+            Site::Harbor => Parts::Harbor(harbor::Built::new()),
+            Site::Forest => Parts::Forest(forest::Built::new()),
+            Site::Reef => Parts::Reef(reef::Built::new()),
         })
     }
 }
@@ -81,14 +117,36 @@ const TRIES: u32 = 5;
 /// The tallest a picture is drawn; past that it is drawn out.
 const TALLEST: f32 = 1440.0;
 
-enum Set {
-    Meadow(meadow::Meadow),
-    Lagoon(lagoon::Lagoon),
+/// How far getting a scene ready has come.
+enum Ready {
+    More,
+    Done,
+    /// It can be shown, but the card is too slow for more than one picture.
+    Hopeless,
+}
+
+/// A scene on the card, as the world sees it.
+trait Set {
+    /// Where it is seen from, in a window `room` as wide as it is high.
+    fn eye(&self, room: f32) -> Eye;
+
+    /// Get the next part ready, which may take a few milliseconds.
+    fn ready(&mut self, frame: &Frame) -> Result<Ready, String>;
+
+    /// Whether it has work of its own to go on with, even on a card that
+    /// only shows a still picture.
+    fn busy(&self) -> bool {
+        false
+    }
+
+    fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String>;
+
+    fn close(self: Box<Self>, gl: &Gl);
 }
 
 /// A scene on the card.
 pub(super) struct World {
-    set: Set,
+    set: Box<dyn Set>,
     picture: Option<Canvas>,
     plenty: Plenty,
     tries: u32,
@@ -106,22 +164,30 @@ struct Frame<'a> {
     eye: Eye,
     secs: f32,
     plenty: Plenty,
+    /// The picture's pixels, and those it would have on a fast card.
     size: (i32, i32),
+    full: (i32, i32),
 }
 
 impl World {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let set = match &built.0 {
-            Parts::Meadow(b) => Set::Meadow(meadow::Meadow::new(gl, b)?),
-            Parts::Lagoon(b) => Set::Lagoon(lagoon::Lagoon::new(gl, b)?),
+        let set: Box<dyn Set> = match &built.0 {
+            Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
+            Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
+            Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
+            Parts::Harbor(b) => Box::new(harbor::Harbor::new(gl, b)?),
+            Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
+            Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
+            Parts::Painted(plan, block) => Box::new(painted::Painted::new(gl, plan, block)?),
         };
         Ok(Self {
             set,
             picture: None,
-            plenty: Plenty { scale: 1.0, detail: 1.0 },
-            tries: 0,
+            // Without a card one picture is all there is time for.
+            plenty: if gl.software { POOR } else { Plenty { scale: 1.0, detail: 1.0 } },
+            tries: if gl.software { TRIES - 1 } else { 0 },
             best: f32::MAX,
-            still: false,
+            still: gl.software,
             // Not from nothing, or the first clouds are all noise's zero.
             secs: 60.0,
             taken: None,
@@ -131,21 +197,14 @@ impl World {
     /// Get the next part ready: the clouds, then how long it all takes.
     /// Whether that was the last.
     pub(super) fn ready_next(&mut self, gl: &Gl, moment: Moment) -> Result<bool, String> {
-        let secs = self.secs;
-        let sky = match &mut self.set {
-            Set::Meadow(m) => m.sky(),
-            Set::Lagoon(l) => l.sky(),
-        };
-        if sky.try_card(gl, secs)? {
-            return Ok(false);
-        }
-        if !sky.full() {
-            sky.work(gl, secs, 0.12);
-            return Ok(false);
-        }
-        if sky.hopeless && self.tries < TRIES {
-            tracing::info!(target: "hylki::holo", "the card is too slow for more than a still picture");
-            (self.tries, self.still, self.plenty) = (TRIES, true, POOR);
+        let frame = self.frame(gl, moment);
+        match self.set.ready(&frame)? {
+            Ready::More => return Ok(false),
+            Ready::Hopeless if self.tries < TRIES => {
+                tracing::info!(target: "hylki::holo", "the card is too slow for more than a still picture");
+                (self.tries, self.still, self.plenty) = (TRIES, true, POOR);
+            }
+            _ => {}
         }
         if self.tries == TRIES {
             return Ok(true);
@@ -161,7 +220,7 @@ impl World {
         self.tries += 1;
         // The first ones also stand for what the driver puts off.
         let settled = self.best < BUDGET || self.tries == TRIES;
-        if settled && self.best > BUDGET {
+        if settled && self.best > BUDGET && !gl.software {
             let over = BUDGET / self.best;
             self.plenty = Plenty { scale: over.sqrt().clamp(LEAST.scale, 1.0), detail: over.clamp(LEAST.detail, 1.0) };
             self.still = self.best * self.plenty.scale * self.plenty.scale > TOO_SLOW;
@@ -180,7 +239,8 @@ impl World {
             let gone = at.elapsed().as_millis();
             let same = last.size == moment.size;
             // The wind and the waves do with fewer pictures than frames.
-            if same && (self.still || last == moment || gone < REST_MS) {
+            let rests = self.still && !self.set.busy();
+            if same && (rests || last == moment || gone < REST_MS) {
                 return Ok(());
             }
             self.secs += (moment.time - last.time).rem_euclid(1.0) * ROUND;
@@ -190,23 +250,20 @@ impl World {
         Ok(())
     }
 
-    fn paint(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
+    fn frame<'a>(&self, gl: &'a Gl, moment: Moment) -> Frame<'a> {
         let (w, h) = (moment.size.0 as f32, moment.size.1 as f32);
-        let scale = self.plenty.scale * (TALLEST / h).min(1.0);
-        let size = (((w * scale) as i32).max(8), ((h * scale) as i32).max(8));
-        fit(gl, &mut self.picture, size.0, size.1, 4)?;
-        let Some(picture) = &self.picture else { return Ok(()) };
-        let room = w / h;
-        let secs = self.secs;
-        let eye = match &self.set {
-            Set::Meadow(_) => meadow::eye(room),
-            Set::Lagoon(_) => lagoon::eye(room),
+        let sized = |scale: f32| {
+            let scale = scale * (TALLEST / h).min(1.0);
+            (((w * scale) as i32).max(8), ((h * scale) as i32).max(8))
         };
-        let frame = Frame { gl, eye, secs, plenty: self.plenty, size };
-        match &mut self.set {
-            Set::Meadow(m) => m.paint(&frame, picture)?,
-            Set::Lagoon(l) => l.paint(&frame, picture)?,
-        }
+        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty: self.plenty, size: sized(self.plenty.scale), full: sized(1.0) }
+    }
+
+    fn paint(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
+        let frame = self.frame(gl, moment);
+        fit(gl, &mut self.picture, frame.size.0, frame.size.1, if gl.software { 1 } else { 4 })?;
+        let Some(picture) = &self.picture else { return Ok(()) };
+        self.set.paint(&frame, picture)?;
         gl.settle(picture);
         // SAFETY: plain state on the current context.
         unsafe {
@@ -225,10 +282,7 @@ impl World {
         if let Some(picture) = self.picture {
             gl.drop_canvas(picture);
         }
-        match self.set {
-            Set::Meadow(m) => m.close(gl),
-            Set::Lagoon(l) => l.close(gl),
-        }
+        self.set.close(gl);
     }
 }
 

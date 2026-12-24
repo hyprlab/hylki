@@ -1,0 +1,295 @@
+//! Who swims in the reef: small fish that live there, and visitors that
+//! come out of the blue, pass, and are gone, never the same two times over.
+
+use std::f32::consts::TAU;
+
+use super::shape::{add, mix, sub, times, Dice, V3};
+
+/// The shapes they come in, in the order they are drawn.
+pub(super) const SLIM: usize = 0;
+pub(super) const TALL: usize = 1;
+pub(super) const SHARK: usize = 2;
+pub(super) const TURTLE: usize = 3;
+pub(super) const MANTA: usize = 4;
+pub(super) const JELLY: usize = 5;
+pub(super) const SHAPES: usize = 6;
+
+/// How many there may be of all, and in a row of the table that says where.
+pub(super) const ROW: usize = 1024;
+
+/// What the shader paints them as.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Coat {
+    Orange = 0,
+    Pink = 1,
+    Silver = 2,
+    BlueTang = 3,
+    Yellow = 4,
+    Striped = 5,
+    Green = 6,
+    Other = 7,
+}
+
+/// Fish that stay about one place.
+struct Home {
+    shape: usize,
+    coat: Coat,
+    size: f32,
+    at: V3,
+    room: V3,
+    many: usize,
+}
+
+const HOMES: [Home; 8] = [
+    Home { shape: SLIM, coat: Coat::Orange, size: 0.20, at: [-3.0, 4.6, -5.9], room: [1.3, 1.2, 0.8], many: 46 },
+    Home { shape: SLIM, coat: Coat::Pink, size: 0.18, at: [3.5, 5.2, -5.7], room: [1.4, 1.3, 0.8], many: 44 },
+    Home { shape: SLIM, coat: Coat::Orange, size: 0.20, at: [5.0, 9.0, -5.3], room: [2.0, 2.0, 0.9], many: 50 },
+    Home { shape: SLIM, coat: Coat::Green, size: 0.17, at: [-5.2, 8.6, -5.0], room: [1.9, 1.8, 0.8], many: 46 },
+    Home { shape: TALL, coat: Coat::Yellow, size: 0.34, at: [2.7, 4.1, -7.0], room: [0.8, 0.9, 0.5], many: 5 },
+    Home { shape: TALL, coat: Coat::Striped, size: 0.32, at: [-2.6, 4.2, -7.3], room: [0.8, 0.9, 0.4], many: 4 },
+    Home { shape: TALL, coat: Coat::BlueTang, size: 0.36, at: [-3.9, 6.6, -6.2], room: [1.6, 1.4, 0.7], many: 9 },
+    Home { shape: TALL, coat: Coat::Yellow, size: 0.32, at: [4.6, 7.4, -6.2], room: [1.6, 1.6, 0.6], many: 8 },
+];
+
+/// The visitors: shape, coat, how large, how many together and how far they
+/// spread, how fast, how deep, and how far off they pass.
+struct Sort {
+    shape: usize,
+    coat: Coat,
+    size: (f32, f32),
+    many: (usize, usize),
+    room: V3,
+    speed: f32,
+    deep: (f32, f32),
+    off: (f32, f32),
+}
+
+const SORTS: [Sort; 9] = [
+    Sort { shape: TURTLE, coat: Coat::Other, size: (1.15, 1.4), many: (1, 1), room: [0.0; 3], speed: 0.50, deep: (-6.2, -3.9), off: (5.0, 9.0) },
+    Sort { shape: MANTA, coat: Coat::Other, size: (2.6, 3.4), many: (1, 2), room: [3.0, 2.5, 1.2], speed: 0.95, deep: (-4.4, -2.6), off: (8.5, 14.0) },
+    Sort { shape: SHARK, coat: Coat::Other, size: (1.7, 2.2), many: (1, 1), room: [0.0; 3], speed: 1.0, deep: (-7.6, -5.0), off: (10.0, 17.0) },
+    Sort { shape: SLIM, coat: Coat::Silver, size: (0.50, 0.62), many: (55, 95), room: [2.6, 1.7, 1.1], speed: 1.25, deep: (-5.0, -3.2), off: (7.5, 13.0) },
+    Sort { shape: TALL, coat: Coat::BlueTang, size: (0.36, 0.42), many: (14, 26), room: [1.6, 1.1, 0.7], speed: 0.80, deep: (-6.4, -4.4), off: (5.0, 9.0) },
+    Sort { shape: TALL, coat: Coat::Yellow, size: (0.32, 0.38), many: (8, 18), room: [1.4, 1.0, 0.6], speed: 0.70, deep: (-6.6, -4.8), off: (4.6, 8.0) },
+    Sort { shape: TALL, coat: Coat::Striped, size: (0.32, 0.38), many: (2, 7), room: [0.9, 0.7, 0.4], speed: 0.45, deep: (-7.2, -5.2), off: (4.2, 7.0) },
+    Sort { shape: SLIM, coat: Coat::Green, size: (0.26, 0.32), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 1.05, deep: (-6.0, -3.6), off: (5.5, 11.0) },
+    Sort { shape: JELLY, coat: Coat::Other, size: (0.55, 0.95), many: (2, 5), room: [2.8, 2.4, 1.3], speed: 0.13, deep: (-6.0, -3.4), off: (5.0, 9.0) },
+];
+
+/// A visitor on its way: it comes from `from`, turns by `by` and leaves
+/// toward `to`.
+#[derive(Clone)]
+struct Guest {
+    sort: usize,
+    many: usize,
+    size: f32,
+    seed: u32,
+    way: [V3; 3],
+    since: f32,
+    takes: f32,
+}
+
+#[derive(Clone)]
+pub(super) struct Guests {
+    dice: Dice,
+    here: Vec<Guest>,
+    /// Until somebody comes again.
+    next: f32,
+}
+
+/// The widest a window sees, a side, at a distance of 1.
+const WIDE: f32 = 1.32;
+
+/// A curve from the first point to the last that leans toward the middle
+/// one: where one is on it, and which way it goes there.
+fn along(way: &[V3; 3], t: f32) -> (V3, V3) {
+    let [a, b, c] = *way;
+    let (ab, bc) = (sub(b, a), sub(c, b));
+    let at = add(add(a, times(ab, 2.0 * t)), times(sub(bc, ab), t * t));
+    (at, add(ab, times(sub(bc, ab), t)))
+}
+
+impl Guests {
+    pub(super) fn new() -> Self {
+        let mut all = Self { dice: Dice::new(20), here: Vec::new(), next: 5.0 };
+        // Some are there from the start: at the sides, where they show.
+        for (sort, way, since) in [
+            (0, [[-13.0, 9.0, -4.6], [-3.0, 6.0, -3.0], [-2.0, 40.0, -3.0]], 0.35),
+            (3, [[13.0, 12.0, -4.6], [6.0, 9.5, -3.4], [-9.0, 30.0, -4.0]], 0.24),
+            (1, [[-22.0, 16.0, -3.4], [0.0, 12.5, -2.5], [21.0, 19.0, -3.8]], 0.42),
+        ] {
+            let mut guest = all.guest(sort);
+            guest.way = way;
+            guest.takes = long(&way) / SORTS[sort].speed;
+            guest.since = guest.takes * since;
+            if sort == 1 {
+                guest.many = 1;
+            }
+            all.here.push(guest);
+        }
+        all
+    }
+
+    fn guest(&mut self, sort: usize) -> Guest {
+        let s = &SORTS[sort];
+        let dice = &mut self.dice;
+        let side = if dice.roll() > 0.5 { 1.0 } else { -1.0 };
+        let off = dice.between(s.off.0, s.off.1);
+        let size = dice.between(s.size.0, s.size.1);
+        // Out of sight at a side, or so far off that the water hides it.
+        let spread = s.room[0] + size * 1.5;
+        let mut out = |side: f32| {
+            let deep = dice.between(s.deep.0, s.deep.1);
+            if dice.roll() < 0.28 {
+                [side * dice.between(0.0, 12.0), dice.between(38.0, 46.0), deep]
+            } else {
+                let y = off + dice.between(-1.5, 4.0);
+                [side * (y * WIDE + spread + 0.5), y, deep]
+            }
+        };
+        let (from, to) = (out(side), out(-side));
+        let mut mid = [dice.about(3.5), off, dice.between(s.deep.0, s.deep.1)];
+        let mut way = [from, mid, to];
+        if s.shape == JELLY {
+            // They only drift, so they are not sent across: up they go.
+            mid = [side * dice.between(0.42, 0.95) * off, off, -4.6];
+            way = [add(mid, [dice.about(1.0), 1.0, -7.5]), mid, add(mid, [dice.about(2.0), 1.5, 7.0])];
+        }
+        let many = s.many.0 + (dice.roll() * (s.many.1 - s.many.0 + 1) as f32) as usize;
+        Guest { sort, many: many.min(s.many.1), size, seed: (dice.roll() * 1e6) as u32, way, since: 0.0, takes: long(&way) / s.speed }
+    }
+
+    pub(super) fn go_on(&mut self, secs: f32) {
+        for guest in &mut self.here {
+            guest.since += secs;
+        }
+        self.here.retain(|g| g.since < g.takes);
+        self.next -= secs;
+        if self.next <= 0.0 {
+            self.next = self.dice.between(5.0, 15.0);
+            let sort = (self.dice.roll() * SORTS.len() as f32) as usize % SORTS.len();
+            // One of a sort at a time, and never a crowd.
+            if self.here.len() < 5 && self.here.iter().all(|g| g.sort != sort) {
+                let guest = self.guest(sort);
+                self.here.push(guest);
+            }
+        }
+    }
+
+    /// Where all of them are at `secs`, two rows of fours: the place and the
+    /// turn, then the size, a beat of its own, how steeply it goes and its
+    /// coat. Also which of the places are which shape's.
+    pub(super) fn places(&self, secs: f32, into: &mut Vec<f32>) -> [(i32, i32); SHAPES] {
+        into.clear();
+        into.resize(ROW * 2 * 4, 0.0);
+        let mut count = 0;
+        let mut put = |at: V3, turn: f32, size: f32, beat: f32, steep: f32, coat: Coat| {
+            if count < ROW {
+                into[4 * count..4 * count + 4].copy_from_slice(&[at[0], at[1], at[2], turn]);
+                into[4 * (ROW + count)..4 * (ROW + count) + 4].copy_from_slice(&[size, beat, steep, f32::from(coat as u8)]);
+                count += 1;
+            }
+            count as i32
+        };
+        let mut runs = [(0, 0); SHAPES];
+        let mut last = 0;
+        for (shape, run) in runs.iter_mut().enumerate() {
+            let first = last;
+            for (n, home) in HOMES.iter().enumerate().filter(|(_, h)| h.shape == shape) {
+                let mut dice = Dice::new(300 + n as u32);
+                for _ in 0..home.many {
+                    let own = [dice.roll(), dice.roll(), dice.roll()].map(|r| r * TAU);
+                    let mut at = home.at;
+                    let mut goes = [0.0; 3];
+                    for c in 0..3 {
+                        // About its place, slowly and in no hurry.
+                        let (rest, slow) = (dice.about(1.0), 0.13 + 0.10 * dice.roll());
+                        let a = secs * slow * TAU * 0.5 + own[c];
+                        at[c] += home.room[c] * (rest * 0.8 + 0.35 * a.sin());
+                        goes[c] = home.room[c] * a.cos() * slow;
+                    }
+                    // They stand into the current, more or less.
+                    let turn = (goes[1] * 0.5).atan2(0.09 * (secs * 0.05 + n as f32).sin() + goes[0]);
+                    let size = home.size * dice.between(0.75, 1.15);
+                    last = put(at, turn, size, own[0], (goes[2] * 1.5).clamp(-0.4, 0.4), home.coat);
+                }
+            }
+            for guest in self.here.iter().filter(|g| SORTS[g.sort].shape == shape) {
+                let sort = &SORTS[guest.sort];
+                let mut dice = Dice::new(guest.seed);
+                for k in 0..guest.many {
+                    let own = dice.roll() * TAU;
+                    let (lag, lead) = (dice.about(1.0), if k == 0 { 0.0 } else { 1.0 });
+                    let t = (guest.since / guest.takes).clamp(0.0, 1.0);
+                    let (at, way) = along(&guest.way, t);
+                    let far = (way[0] * way[0] + way[1] * way[1]).sqrt().max(1e-3);
+                    let turn = way[1].atan2(way[0]);
+                    let ahead = [way[0] / far, way[1] / far];
+                    // A school breathes, and each in it has its place.
+                    let wide = 1.0 + 0.16 * (secs * 0.45 + own * 0.2).sin();
+                    let (x, y) = (lag * sort.room[0] * lead, dice.about(1.0) * sort.room[1] * wide * lead);
+                    let z = dice.about(1.0) * sort.room[2] * wide * lead + 0.10 * (secs * 0.8 + own).sin() * lead;
+                    let place = [at[0] + ahead[0] * x - ahead[1] * y, at[1] + ahead[1] * x + ahead[0] * y, at[2] + z];
+                    let turn = turn + 0.12 * (secs * 0.6 + own).sin() * lead;
+                    let size = guest.size * mix(1.0, dice.between(0.8, 1.15), lead);
+                    let steep = if shape == JELLY { 0.16 * (secs * 0.2 + own).sin() } else { way[2].atan2(far) };
+                    last = put(place, turn, size, own, steep, sort.coat);
+                }
+            }
+            *run = (first, last - first);
+        }
+        runs
+    }
+}
+
+fn long(way: &[V3; 3]) -> f32 {
+    let mut sum = 0.0;
+    let mut was = way[0];
+    for i in 1..=20 {
+        let (at, _) = along(way, i as f32 / 20.0);
+        let d = sub(at, was);
+        sum += (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
+        was = at;
+    }
+    sum
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn visitors_come_and_go() {
+        let mut guests = Guests::new();
+        let mut seen = [false; SORTS.len()];
+        let mut fours = Vec::new();
+        let mut crowds = Vec::new();
+        for n in 0..40_000 {
+            guests.go_on(0.1);
+            guests.here.iter().for_each(|g| seen[g.sort] = true);
+            if n % 100 == 0 {
+                let runs = guests.places(n as f32 * 0.1, &mut fours);
+                let all: i32 = runs.iter().map(|r| r.1).sum();
+                assert!((all as usize) < ROW, "{all}");
+                assert!(fours.iter().all(|v| v.is_finite()));
+                // None gets out of the water.
+                assert!((0..all as usize).all(|k| fours[4 * k + 2] < 3.5));
+                crowds.push(guests.here.len());
+            }
+        }
+        assert!(seen.iter().all(|s| *s), "{seen:?}");
+        assert!(crowds.contains(&1) && crowds.iter().any(|c| *c >= 3));
+    }
+
+    #[test]
+    fn nobody_turns_up_in_plain_sight() {
+        let mut guests = Guests::new();
+        for n in 0..300 {
+            let guest = guests.guest(n % SORTS.len());
+            for end in [guest.way[0], guest.way[2]] {
+                let hidden = end[0].abs() > end[1] * WIDE || end[1] > 37.0 || !(-10.5..0.5).contains(&end[2]);
+                assert!(hidden, "{end:?}");
+            }
+        }
+    }
+}

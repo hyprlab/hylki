@@ -10,7 +10,8 @@ use super::eye::Eye;
 use super::plants::{bush, corals, palm, Fine, Kind, ROCK};
 use super::shape::{faces, ridged, rough, step, Dice, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
-use super::{clouds, Frame, POOR};
+use super::stand::{Place, Places};
+use super::{clouds, Frame, Ready, Set, POOR};
 
 const DUSK: &str = include_str!("dusk.glsl");
 const LAGOON: &str = include_str!("lagoon.glsl");
@@ -47,7 +48,7 @@ fn bed(x: f32, y: f32) -> f32 {
 }
 
 /// The eye stands still over the beach: only the water and the leaves move.
-pub(super) fn eye(room: f32) -> Eye {
+fn eye(room: f32) -> Eye {
     Eye::new([0.5, 0.0, 5.2], 0.0, -0.082, 37.4_f32.to_radians(), room)
 }
 
@@ -58,39 +59,6 @@ const CELLS: usize = 640;
 
 /// The part of the beach that shadows are kept for: corner and size.
 const SHADED: [f32; 4] = [-85.0, -6.0, 105.0, 200.0];
-
-/// How many places a row of their table holds. Every place takes two of
-/// them: where it is and how it is turned, then its size, its hue or time,
-/// and how much it gives way.
-const ROW: usize = 1024;
-
-/// Where things stand, and which of the places are which kind's.
-#[derive(Default)]
-struct Places {
-    all: Vec<[[f32; 4]; 2]>,
-    /// The first of a kind, and how many.
-    runs: Vec<(i32, i32)>,
-}
-
-impl Places {
-    fn add(&mut self, run: impl IntoIterator<Item = [[f32; 4]; 2]>) {
-        let first = self.all.len();
-        self.all.extend(run);
-        self.runs.push((first as i32, (self.all.len() - first) as i32));
-    }
-
-    fn table(&self, gl: &Gl) -> Result<Table, String> {
-        let rows = self.all.len().div_ceil(ROW).max(1);
-        let mut values = vec![0.0; ROW * rows * 2 * 4];
-        for (n, place) in self.all.iter().enumerate() {
-            for (half, four) in place.iter().enumerate() {
-                let at = ((n / ROW * 2 + half) * ROW + n % ROW) * 4;
-                values[at..at + 4].copy_from_slice(four);
-            }
-        }
-        gl.table(ROW as i32, rows as i32 * 2, &values, Kept::Fours)
-    }
-}
 
 pub(super) struct Built {
     sand: Shape,
@@ -104,8 +72,8 @@ pub(super) struct Built {
     block: Vec<u8>,
 }
 
-const NEAR_PALM: Fine = Fine { fronds: 23, leaflets: 36, pieces: 4, sides: 10 };
-const FAR_PALM: Fine = Fine { fronds: 17, leaflets: 13, pieces: 2, sides: 5 };
+const NEAR_PALM: Fine = Fine { fronds: 23, leaflets: 36, pieces: 4, sides: 10, wide: 1.0 };
+const FAR_PALM: Fine = Fine { fronds: 17, leaflets: 13, pieces: 2, sides: 5, wide: 1.0 };
 
 /// The palms and what grows between them.
 fn plant() -> (Vec<Shape>, Places) {
@@ -131,7 +99,7 @@ fn plant() -> (Vec<Shape>, Places) {
             stand(shore(y) - dice.between(4.5, 24.0), y, dice.about(1.1), dice.between(0.85, 1.25), dice.roll() * 6.0)
         }));
     }
-    let bushes = |dice: &mut Dice, from: f32, to: f32, count: usize| -> Vec<[[f32; 4]; 2]> {
+    let bushes = |dice: &mut Dice, from: f32, to: f32, count: usize| -> Vec<Place> {
         (0..count)
             .map(|_| {
                 let y = dice.between(from, to);
@@ -152,7 +120,7 @@ fn plant() -> (Vec<Shape>, Places) {
 /// The reef: in patches with lanes of sand between, none near the beach.
 fn grow(kinds: &[Kind]) -> Places {
     let mut dice = Dice::new(31);
-    let mut found: Vec<Vec<[[f32; 4]; 2]>> = kinds.iter().map(|_| Vec::new()).collect();
+    let mut found: Vec<Vec<Place>> = kinds.iter().map(|_| Vec::new()).collect();
     let rocks = kinds.iter().position(|k| k.hues == [ROCK]).unwrap_or(0);
     let mut lay = |count: usize, (from, to): (f32, f32), level: f32, sizes: (f32, f32), pick: &dyn Fn(&mut Dice) -> usize| {
         for _ in 0..count {
@@ -283,7 +251,7 @@ impl Lagoon {
         Ok(Self {
             sky: Sky::new(gl, air, &built.block)?,
             dome: program(gl, "sky", &[dome], &[COMMON, DUSK, include_str!("sky.frag")])?,
-            bottom: program(gl, "bottom", &[COMMON, include_str!("bottom.vert")], &[COMMON, include_str!("bottom.frag")])?,
+            bottom: program(gl, "bottom", &[COMMON, include_str!("bottom.vert")], &[COMMON, include_str!("net.glsl"), include_str!("bottom.frag")])?,
             sand: program(gl, "sand", &[solid], &[COMMON, DUSK, LAGOON, include_str!("sand.frag")])?,
             leaf: program(gl, "leaf", &[COMMON, include_str!("leaf.vert")], &[COMMON, DUSK, LAGOON, include_str!("leaf.frag")])?,
             head: program(gl, "headland", &[solid], &[COMMON, DUSK, LAGOON, include_str!("headland.frag")])?,
@@ -300,10 +268,6 @@ impl Lagoon {
             shade: gl.canvas(1024, 1536, 1)?,
             taken: 0,
         })
-    }
-
-    pub(super) fn sky(&mut self) -> &mut Sky {
-        &mut self.sky
     }
 
     fn with<'a>(&self, frame: &'a Frame, program: &'a Program, mirrored: bool) -> Uniforms<'a> {
@@ -372,8 +336,18 @@ impl Lagoon {
         gl.settle(mirror);
         Ok(())
     }
+}
 
-    pub(super) fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
+impl Set for Lagoon {
+    fn eye(&self, room: f32) -> Eye {
+        eye(room)
+    }
+
+    fn ready(&mut self, frame: &Frame) -> Result<Ready, String> {
+        self.sky.ready(frame.gl, frame.secs)
+    }
+
+    fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
         self.sky.go_on(frame);
         // SAFETY: plain state on the current context.
@@ -409,7 +383,7 @@ impl Lagoon {
         Ok(())
     }
 
-    pub(super) fn close(self, gl: &Gl) {
+    fn close(self: Box<Self>, gl: &Gl) {
         self.sky.close(gl);
         for p in [self.dome, self.bottom, self.sand, self.leaf, self.head, self.water, self.beams] {
             gl.drop_program(p);

@@ -1,0 +1,97 @@
+//! Things that stand in many places: each kind is built once, and a table
+//! on the card says where all of them are.
+
+use super::super::gl::{Gl, Kept, Mesh, Table, Uniforms};
+use super::shape::{Shape, PARTS};
+
+/// How many places a row of their table holds. Every place takes two of
+/// them: where it is and how it is turned, then its size, its hue or time,
+/// and how much it gives way.
+const ROW: usize = 1024;
+
+pub(super) type Place = [[f32; 4]; 2];
+
+/// Where things stand, and which of the places are which kind's.
+#[derive(Default)]
+pub(super) struct Places {
+    pub(super) all: Vec<Place>,
+    /// The first of a kind, and how many.
+    pub(super) runs: Vec<(i32, i32)>,
+}
+
+impl Places {
+    pub(super) fn add(&mut self, run: impl IntoIterator<Item = Place>) {
+        let first = self.all.len();
+        self.all.extend(run);
+        self.runs.push((first as i32, (self.all.len() - first) as i32));
+    }
+
+    pub(super) fn table(&self, gl: &Gl) -> Result<Table, String> {
+        let rows = self.all.len().div_ceil(ROW).max(1);
+        let mut values = vec![0.0; ROW * rows * 2 * 4];
+        for (n, place) in self.all.iter().enumerate() {
+            for (half, four) in place.iter().enumerate() {
+                let at = ((n / ROW * 2 + half) * ROW + n % ROW) * 4;
+                values[at..at + 4].copy_from_slice(four);
+            }
+        }
+        gl.table(ROW as i32, rows as i32 * 2, &values, Kept::Fours)
+    }
+}
+
+/// Kinds of things and their places, off the card.
+#[derive(Default)]
+pub(super) struct Crowd {
+    pub(super) kinds: Vec<Shape>,
+    pub(super) places: Places,
+}
+
+impl Crowd {
+    pub(super) fn add(&mut self, kind: Shape, run: impl IntoIterator<Item = Place>) {
+        self.kinds.push(kind);
+        self.places.add(run);
+    }
+}
+
+/// The same on it.
+pub(super) struct Stand {
+    meshes: Vec<Mesh>,
+    table: Table,
+    runs: Vec<(i32, i32)>,
+}
+
+impl Stand {
+    pub(super) fn new(gl: &Gl, crowd: &Crowd) -> Result<Self, String> {
+        let meshes = crowd.kinds.iter().map(|s| gl.large_mesh(&s.points, &s.order, &PARTS)).collect::<Result<_, _>>()?;
+        Ok(Self { meshes, table: crowd.places.table(gl)?, runs: crowd.places.runs.clone() })
+    }
+
+    /// Hand the places to a program, in unit `at`. Also before it draws
+    /// something else: a table no unit was named for is looked for in the
+    /// first, and the card will not have that.
+    pub(super) fn show(&self, u: &Uniforms, at: u32) {
+        u.table("uPlaces", at, self.table);
+    }
+
+    /// Draw them all with the program `u` is of, once it has their places.
+    /// Of kinds there are many of, only `part`; of the others none are left
+    /// out unless there is no card at all.
+    pub(super) fn draw(&self, gl: &Gl, u: &Uniforms, part: f32) {
+        for (mesh, (first, count)) in self.meshes.iter().zip(&self.runs) {
+            u.i("uFirst", *first);
+            let part = match *count {
+                41.. => part,
+                5.. if gl.software => 0.4,
+                _ => 1.0,
+            };
+            gl.draw_many(mesh, (*count as f32 * part).ceil() as i32);
+        }
+    }
+
+    pub(super) fn close(self, gl: &Gl) {
+        gl.drop_table(self.table);
+        for mesh in self.meshes {
+            gl.drop_mesh(mesh);
+        }
+    }
+}

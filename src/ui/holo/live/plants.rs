@@ -27,11 +27,13 @@ pub(super) struct Fine {
     pub(super) leaflets: usize,
     pub(super) pieces: usize,
     pub(super) sides: usize,
+    /// How wide a leaflet is, next to a palm's.
+    pub(super) wide: f32,
 }
 
 /// A frond along +x from the crown: a rib, and leaflets hanging off it.
 #[allow(clippy::too_many_arguments)]
-fn frond(shape: &mut Shape, dice: &mut Dice, fine: Fine, at: V3, long: f32, droop: f32, (up, turn): (f32, f32), kind: f32) {
+pub(super) fn frond(shape: &mut Shape, dice: &mut Dice, fine: Fine, at: V3, long: f32, droop: f32, (up, turn): (f32, f32), kind: f32) {
     let which = dice.roll();
     let rib = |t: f32| [long * (t - 0.16 * droop * t.powi(3)), 0.0, long * (0.42 * t - droop * t.powf(2.1))];
     let put = |v: V3| add(at, aim(v, up, turn));
@@ -48,7 +50,7 @@ fn frond(shape: &mut Shape, dice: &mut Dice, fine: Fine, at: V3, long: f32, droo
             let tall = long * (0.05 + 0.23 * full) * dice.between(0.84, 1.1);
             let fall = 0.50 + 0.55 * t + dice.about(0.13);
             let way = unit([0.55 + 0.25 * t, side, -fall]);
-            let half = 0.021 * long / 3.4 * few.min(3.2) * dice.between(0.85, 1.15);
+            let half = 0.021 * long / 3.4 * few.min(3.2) * fine.wide * dice.between(0.85, 1.15);
             let faces = aim(unit(cross(along, way)), up, turn);
             let first = shape.len() as u32;
             for k in 0..=fine.pieces {
@@ -100,7 +102,7 @@ pub(super) fn palm(seed: u32, high: f32, lean: f32, fine: Fine) -> Shape {
 }
 
 /// A ball at `at`, pushed out at each place by `swell`.
-fn ball(shape: &mut Shape, at: V3, r: f32, (around, up): (usize, usize), swell: impl Fn(V3, f32) -> f32, tint: impl Fn(f32) -> [f32; 4]) {
+pub(super) fn ball(shape: &mut Shape, at: V3, r: f32, (around, up): (usize, usize), swell: impl Fn(V3, f32) -> f32, tint: impl Fn(f32) -> [f32; 4]) {
     let (first, from) = (shape.len(), shape.order.len());
     for j in 0..=up {
         let t = j as f32 / up as f32;
@@ -264,7 +266,7 @@ mod tests {
     use super::super::shape::POINT;
     use super::*;
 
-    const FINE: Fine = Fine { fronds: 20, leaflets: 20, pieces: 3, sides: 8 };
+    const FINE: Fine = Fine { fronds: 20, leaflets: 20, pieces: 3, sides: 8, wide: 1.0 };
 
     fn sound(shape: &Shape) {
         assert!(!shape.order.is_empty() && shape.order.len() % 3 == 0);

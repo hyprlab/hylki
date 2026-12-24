@@ -58,6 +58,8 @@ pub(super) struct Canvas {
 pub(super) struct Gl {
     pub(super) raw: glow::Context,
     header: &'static str,
+    /// There is no card, the processor does its work.
+    pub(super) software: bool,
     /// Kept open for as long as its functions are called.
     _egl: libloading::Library,
 }
@@ -83,12 +85,14 @@ impl Gl {
                 return Err(format!("OpenGL {major}.{minor} is too old"));
             }
             let header = if es {
-                "#version 300 es\nprecision highp float;\nprecision highp int;\n"
+                "#version 300 es\nprecision highp float;\nprecision highp int;\n#define ON(n) layout(location = n)\n"
             } else {
-                "#version 150\n"
+                "#version 150\n#define ON(n)\n"
             };
-            tracing::info!(target: "hylki::holo", "OpenGL {major}.{minor}{}: {}", if es { " ES" } else { "" }, raw.get_parameter_string(glow::RENDERER));
-            Ok(Self { raw, header, _egl: egl })
+            let card = raw.get_parameter_string(glow::RENDERER);
+            tracing::info!(target: "hylki::holo", "OpenGL {major}.{minor}{}: {card}", if es { " ES" } else { "" });
+            let software = ["llvmpipe", "softpipe", "swrast", "SwiftShader"].iter().any(|name| card.contains(name));
+            Ok(Self { raw, header, software, _egl: egl })
         }
     }
 
@@ -110,6 +114,13 @@ impl Gl {
             }
             for (at, name) in [(0, "aPos"), (0, "aPos3"), (1, "aNormal"), (2, "aTint")] {
                 gl.bind_attrib_location(id, at, name);
+            }
+            // The outputs of a program that draws on several pictures at once,
+            // which only the newer versions let a shader say itself.
+            if !self.raw.version().is_embedded && fragment.contains("ON(0)") {
+                for (on, name) in ["oBase", "oFaces", "oGlow"].into_iter().enumerate() {
+                    gl.bind_frag_data_location(id, on as u32, name);
+                }
             }
             gl.link_program(id);
             if !gl.get_program_link_status(id) {
@@ -252,6 +263,15 @@ impl Gl {
     /// A canvas; with `samples` it has depth, and with more than one its
     /// edges are smoothed.
     pub(super) fn canvas(&self, width: i32, height: i32, samples: i32) -> Result<Canvas, String> {
+        self.canvas_of(width, height, samples, (glow::RGBA8, glow::UNSIGNED_BYTE))
+    }
+
+    /// A canvas of half floats, for light that is added up on it.
+    pub(super) fn deep_canvas(&self, width: i32, height: i32) -> Result<Canvas, String> {
+        self.canvas_of(width, height, 0, (glow::RGBA16F, glow::HALF_FLOAT))
+    }
+
+    fn canvas_of(&self, width: i32, height: i32, samples: i32, (inner, kind): (u32, u32)) -> Result<Canvas, String> {
         let gl = &self.raw;
         // SAFETY: plain calls on the current context.
         unsafe {
@@ -260,12 +280,12 @@ impl Gl {
             gl.tex_image_2d(
                 glow::TEXTURE_2D,
                 0,
-                glow::RGBA8 as i32,
+                inner as i32,
                 width,
                 height,
                 0,
                 glow::RGBA,
-                glow::UNSIGNED_BYTE,
+                kind,
                 glow::PixelUnpackData::Slice(None),
             );
             self.smooth(false);
@@ -291,6 +311,21 @@ impl Gl {
                 None
             };
             Ok(Canvas { frame, picture: Picture { id, width, height }, many })
+        }
+    }
+
+    /// Draw on all of `canvases` at once, which are of one size.
+    pub(super) fn over_all(&self, canvases: &[Canvas]) {
+        let Some(first) = canvases.first() else { return };
+        self.over(first);
+        let on: Vec<u32> = (0..canvases.len() as u32).map(|n| glow::COLOR_ATTACHMENT0 + n).collect();
+        // SAFETY: plain calls on the current context; the pictures are there
+        // for as long as the first canvas is drawn on.
+        unsafe {
+            for (canvas, at) in canvases.iter().zip(&on).skip(1) {
+                self.raw.framebuffer_texture_2d(glow::FRAMEBUFFER, *at, glow::TEXTURE_2D, Some(canvas.picture.id), 0);
+            }
+            self.raw.draw_buffers(&on);
         }
     }
 
@@ -408,6 +443,20 @@ impl Gl {
                 gl.tex_parameter_i32(glow::TEXTURE_2D, name, value as i32);
             }
             Ok(Table { id, target: glow::TEXTURE_2D })
+        }
+    }
+
+    /// Put other `values` in a table of fours made as large as this.
+    pub(super) fn change_table(&self, table: Table, width: i32, height: i32, values: &[f32]) {
+        assert_eq!(values.len(), (width * height * 4) as usize);
+        let bytes: Vec<u8> = values.iter().flat_map(|f| f.to_ne_bytes()).collect();
+        let gl = &self.raw;
+        // SAFETY: `bytes` holds four floats for each of the table's points.
+        unsafe {
+            gl.bind_texture(table.target, Some(table.id));
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 4);
+            let data = glow::PixelUnpackData::Slice(Some(&bytes));
+            gl.tex_sub_image_2d(table.target, 0, 0, 0, width, height, glow::RGBA, glow::FLOAT, data);
         }
     }
 
