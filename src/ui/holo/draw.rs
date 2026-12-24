@@ -10,6 +10,7 @@ use gtk::gdk;
 use super::arrows;
 use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
+use super::lift::{self, Heading};
 use super::live::{fit, Built, Moment};
 use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
@@ -125,6 +126,9 @@ struct Dress<'a> {
     /// The strip that says which message it is, and how much of that shows.
     name: Option<&'a Picture>,
     named: f32,
+    /// The heading it has while pulled up, and how much of that shows.
+    head: Option<&'a Picture>,
+    headed: f32,
     /// Its account's color, or none for a piece of the window.
     edge: Option<Rgb>,
     glow: f32,
@@ -154,6 +158,8 @@ pub(super) struct Painter {
     still: Option<(Picture, (f32, f32))>,
     pages: HashMap<Key, Leaf>,
     names: HashMap<Key, Picture>,
+    /// Those of sheets that were pointed at, for the size they show at.
+    heads: HashMap<Key, (Picture, Heading)>,
 }
 
 impl Painter {
@@ -181,6 +187,7 @@ impl Painter {
             still: None,
             pages: HashMap::new(),
             names: HashMap::new(),
+            heads: HashMap::new(),
         })
     }
 
@@ -221,6 +228,18 @@ impl Painter {
             self.gl.drop_picture(old);
         }
         Ok(())
+    }
+
+    pub(super) fn set_head(&mut self, key: Key, texture: &gdk::Texture, room: Heading) -> Result<(), String> {
+        let picture = self.gl.upload(texture)?;
+        if let Some((old, _)) = self.heads.insert(key, (picture, room)) {
+            self.gl.drop_picture(old);
+        }
+        Ok(())
+    }
+
+    pub(super) fn has_head(&self, key: Key, room: &Heading) -> bool {
+        self.heads.get(&key).is_some_and(|(_, r)| r == room)
     }
 
     /// Get `place` ready, a part of it at a time. Whether it is.
@@ -278,6 +297,13 @@ impl Painter {
             stays
         });
         self.names.retain(|key, picture| {
+            let stays = keep(*key);
+            if !stays {
+                gl.drop_picture(*picture);
+            }
+            stays
+        });
+        self.heads.retain(|key, (picture, _)| {
             let stays = keep(*key);
             if !stays {
                 gl.drop_picture(*picture);
@@ -362,18 +388,14 @@ impl Painter {
             let from = self.cut(&from);
             self.draw_sheet(view, &piece, &Dress { from, ..Dress::default() });
         }
-        for (sheet, mut placed) in view.scene.placed(view.layout) {
-            // Under the pointer it comes up a little, as a card is pulled
-            // from a box.
-            // The front one stays: the live message lies on it.
-            if !sheet.is_front() {
-                placed.rect.y -= 13.0 * sheet.glow * (2.0 - sheet.glow);
-            }
+        for (sheet, placed) in view.scene.placed(view.layout) {
             let dress = Dress {
                 leaf: self.pages.get(&sheet.key),
                 name: self.names.get(&sheet.key),
                 // In front it says so itself.
                 named: smooth(0.08, 0.62, sheet.slot + view.layout.back),
+                head: self.heads.get(&sheet.key).map(|(p, _)| p),
+                headed: smooth(0.05, 0.55, lift::come(sheet)),
                 edge: Some(view.look.account(sheet.key.0)),
                 glow: sheet.glow,
                 from: sheet.origin.and_then(|r| self.cut(&r)),
@@ -506,6 +528,7 @@ impl Painter {
         let turned = dress.leaf.map_or(1.0, |l| l.turned);
         let size_of = |p: Option<&Picture>| p.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
         let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
+        let (hw, hh) = size_of(dress.head);
         let has = |p: Option<&Picture>| f32::from(u8::from(p.is_some()));
         let edge = dress.edge.unwrap_or_default();
         let (was_in, place) = view.scene.places();
@@ -526,6 +549,9 @@ impl Painter {
             .v4("uHas", [has(still), has(page), has(was), has(dress.name)])
             .f("uTurn", turned * turned * (3.0 - 2.0 * turned))
             .f("uNamed", dress.named)
+            .picture("uHead", 4, dress.head)
+            .v2("uHeadSize", hw, hh)
+            .f("uHeaded", dress.headed * has(dress.head))
             .f("uMix", placed.paper)
             .v3("uPaper", if dress.edge.is_some() { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)

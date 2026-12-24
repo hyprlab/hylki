@@ -7,6 +7,7 @@ use gtk::prelude::*;
 use gtk::{gdk, graphene, gsk, pango};
 
 use super::camera::{Rect, PAPER_EDGE};
+use super::lift::Heading;
 use crate::ui::message_view::{ground_rgba, initial_circle, theme_grounds_for};
 
 /// What a page says.
@@ -216,6 +217,48 @@ pub(super) fn strip(
     let room = (wide - at - taken - 16.0).max(20.0);
     let what = set(widget, &page.subject, 11.5, pango::Weight::Normal, 1, room);
     put(&what, left + at, 4.0, &faint(0.78));
+    render(renderer, snap, size, scale)
+}
+
+/// The top of `page`'s sheet as it shows while that is pulled up out of the
+/// stack: what the message is about, who sent it and when, on paper that is
+/// blank down to the front sheet. In window pixels, the size it is seen at.
+pub(super) fn heading(
+    widget: &gtk::Widget,
+    renderer: &gsk::Renderer,
+    page: &Page,
+    inks: &Inks,
+    room: &Heading,
+    scale: f32,
+) -> gdk::Texture {
+    let snap = gtk::Snapshot::new();
+    snap.scale(scale, scale);
+    let size = (room.width, room.height);
+    snap.append_color(&inks.paper, &graphene::Rect::new(0.0, 0.0, size.0, size.1));
+    let left = 24.0;
+    let wide = (room.width - 2.0 * left).max(40.0);
+    let put = |layout: &pango::Layout, x: f32, y: f32, alpha: f32| {
+        let color = gdk::RGBA::new(inks.ink.red(), inks.ink.green(), inks.ink.blue(), alpha);
+        snap.save();
+        snap.translate(&graphene::Point::new(x, y));
+        snap.append_layout(layout, &color);
+        snap.restore();
+    };
+    let tall = |layout: &pango::Layout| layout.pixel_size().1 as f32;
+    let what = set(widget, &page.subject, 15.0, pango::Weight::Bold, 1, wide);
+    let who = set(widget, &page.sender, 12.5, pango::Weight::Normal, 1, wide * 0.66);
+    let when = set(widget, &page.date, 12.5, pango::Weight::Normal, 1, wide * 0.32);
+    let both = tall(&what) + 2.0 + tall(&who);
+    if room.shows >= both + 6.0 {
+        let y = (room.shows - both) / 2.0;
+        put(&what, left, y, 1.0);
+        let y = y + tall(&what) + 2.0;
+        put(&who, left, y, 0.72);
+        put(&when, left + wide - when.pixel_size().0 as f32, y, 0.62);
+    } else {
+        // Room for one line: what it is about.
+        put(&what, left, ((room.shows - tall(&what)) / 2.0 + 1.0).max(2.0), 1.0);
+    }
     render(renderer, snap, size, scale)
 }
 

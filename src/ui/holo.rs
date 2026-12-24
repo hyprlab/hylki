@@ -31,6 +31,7 @@ mod drawer;
 mod film;
 mod gallery;
 mod gl;
+mod lift;
 mod live;
 mod page;
 mod panel;
@@ -123,6 +124,7 @@ struct Inner {
     home: gtk::Box,
     swap: ReaderSwap,
     chrome: Vec<gtk::Widget>,
+    strip: gtk::WindowHandle,
     deeper: gtk::Button,
     nearer: gtk::Button,
     caption: gtk::Label,
@@ -329,6 +331,7 @@ impl HoloStage {
                 strip.clone().upcast(),
                 close.clone().upcast(),
             ],
+            strip: strip.clone(),
             painter: RefCell::default(),
             scene: RefCell::new(Scene::new()),
             stack: RefCell::default(),
@@ -383,6 +386,8 @@ impl HoloStage {
         let this = Self(inner);
         this.place_children(&strip, &close);
         this.wire(&close);
+        // It lies over the stack's farthest sheets.
+        this.wire_area(&strip);
         let weak = Rc::downgrade(&this.0);
         swap.connect_revealed(move |ready| {
             if let Some(inner) = weak.upgrade().filter(|i| ready && i.state.get() == State::On) {
@@ -737,7 +742,7 @@ impl HoloStage {
     }
 
     /// A gesture on the stage beside the sheet and its controls.
-    fn wire_area(&self, area: &gtk::GLArea) {
+    fn wire_area(&self, area: &impl IsA<gtk::Widget>) {
         let motion = gtk::EventControllerMotion::new();
         let weak = Rc::downgrade(&self.0);
         let hover = move |at: Option<(f64, f64)>| {
@@ -753,9 +758,11 @@ impl HoloStage {
             if key != this.0.over.get() {
                 this.0.over.set(key);
                 let key = key.filter(|k| Some(*k) != front && !this.writing());
+                let name = key.map(|_| "pointer");
                 if let Some(area) = this.0.area.borrow().as_ref() {
-                    area.set_cursor_from_name(key.map(|_| "pointer"));
+                    area.set_cursor_from_name(name);
                 }
+                this.0.strip.set_cursor_from_name(name);
                 this.wake();
             }
         };

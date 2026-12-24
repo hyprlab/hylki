@@ -10,6 +10,9 @@ uniform sampler2D uFrom;
 uniform sampler2D uPage;
 uniform sampler2D uWas;     // the page it had before, while uTurn is under 1
 uniform sampler2D uName;    // the strip along its top that says what it is
+uniform sampler2D uHead;    // and the heading it has while pulled up
+uniform vec2 uHeadSize;
+uniform float uHeaded;    // how much of that shows
 uniform vec4 uFromUv;     // the piece, in the window's still
 uniform vec2 uFromSize;   // and its size in pixels
 uniform vec2 uPageSize;
@@ -68,6 +71,10 @@ void main() {
     if (uNamed > 0.0 && uHas.w > 0.5 && strip <= 1.0) {
         vec4 t = texture(uName, vec2(at.x / size.x, strip), uBlur) * uNamed;
         page = t.rgb + page * (1.0 - t.a);
+    }
+    float head = at.y * uHeadSize.x / (size.x * uHeadSize.y);
+    if (uHeaded > 0.0 && head <= 1.0) {
+        page = mix(page, texture(uHead, vec2(at.x / size.x, head)).rgb, uHeaded);
     }
     vec4 piece = vec4(uPaper, 1.0);
     vec2 fq = vec2(at.x / size.x, at.y * uFromSize.x / (size.x * uFromSize.y));

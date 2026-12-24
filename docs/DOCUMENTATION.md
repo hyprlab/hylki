@@ -3054,7 +3054,8 @@ keys as usual.
 - The two arrows beside the paper do the same, and so does the mouse wheel:
   pushed away from you it goes to the next message, pulled back to the one
   before. Over the message in front the wheel only scrolls that message.
-- A click on a message further back brings it to the front.
+- The top of a message further back comes up under the pointer until its
+  subject, sender and date can be read. A click on it brings it to the front.
 - The handle on the left edge slides out a drawer when the pointer is on it, and
   <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
   folders of the account picked there. A click on an account opens its Inbox, and

@@ -1,7 +1,8 @@
 //! The mouse wheel in Holo Mode. Beside the paper it walks the stack, a
 //! notch a message: pushed away it goes deeper, to the next message, and
 //! pulled back to the one before. Over the paper it is the message's own,
-//! which scrolls and stops at its ends.
+//! which scrolls and stops at its ends. Over the wall of all messages it
+//! scrolls that.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -50,7 +51,7 @@ fn pointer(scroll: &gtk::EventControllerScroll, widget: &gtk::Widget) -> Option<
 }
 
 impl HoloStage {
-    pub(super) fn wire_wheel(&self, area: &gtk::GLArea) {
+    pub(super) fn wire_wheel(&self, area: &impl IsA<gtk::Widget>) {
         let scroll = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
         let weak = Rc::downgrade(&self.0);
         scroll.connect_scroll(move |scroll, _, dy| {

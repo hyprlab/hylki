@@ -14,6 +14,7 @@ use gtk::{gdk, glib, graphene};
 
 use super::camera::{under_edge, Rect, DEEPEST};
 use super::draw::{Arrow, Look, Painter, View, DESK};
+use super::lift;
 use super::page::{self, Inks};
 use super::scene::{Key, Phase, Scene};
 use super::scenery::PATIENCE;
@@ -508,6 +509,31 @@ impl HoloStage {
         false
     }
 
+    /// Set the heading of the sheet the pointer is on, which comes up for it
+    /// to be read.
+    fn set_heading(&self) -> bool {
+        let inner = &self.0;
+        let Some(key) = inner.over.get() else { return false };
+        let room = {
+            let scene = inner.scene.borrow();
+            let Some(sheet) = scene.sheets.iter().find(|s| s.key == key && s.slot > 0.0) else { return false };
+            lift::heading(&self.layout_to(), sheet.slot)
+        };
+        if inner.painter.borrow().as_ref().is_none_or(|p| p.has_head(key, &room)) {
+            return false;
+        }
+        let Some(page) = inner.pages.borrow().get(&key).cloned() else { return false };
+        let Some(native) = inner.stage.native() else { return false };
+        let inks = inner.look.borrow().as_ref().map(|(_, i)| *i);
+        let (Some(renderer), Some(inks)) = (native.renderer(), inks) else { return false };
+        let scale = native.surface().map_or(1.0, |s| s.scale()) as f32;
+        let head = page::heading(inner.stage.upcast_ref(), &renderer, &page, &inks, &room, scale);
+        if let Some(Err(why)) = self.with_painter(|p| p.set_head(key, &head, room)) {
+            tracing::warn!(target: "hylki::holo", "no heading for {key:?}: {why}");
+        }
+        true
+    }
+
     /// Which arrow leads anywhere, and how far the controls have come up.
     pub(super) fn show_controls(&self) {
         let inner = &self.0;
@@ -644,6 +670,7 @@ impl HoloStage {
             let scene = inner.scene.borrow();
             self.with_painter(|p| p.keep_pages(|k| k == DESK || scene.has(k)));
         }
+        draw |= self.set_heading();
         draw |= self.set_next_page();
         let turning = self.with_painter(|p| p.turn_pages(film)).unwrap_or(false);
         draw |= turning;

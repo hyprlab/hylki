@@ -6,8 +6,9 @@
   <kbd>Ctrl+Shift+M</kbd> or **Main Menu → Layout → Holo Mode** takes the window
   apart and turns the open message into a sheet of paper in a 3D scene, edged in
   its account's color. The rest of the list stands behind it: walk through it
-  with the arrow keys, the two arrows beside the paper or the mouse wheel. The
-  next messages are drawn before you reach them. The handle on the left slides
+  with the arrow keys, the two arrows beside the paper or the mouse wheel, or
+  point at the top of a message further back, which comes up for its subject to
+  be read, and click it. The next messages are drawn before you reach them. The handle on the left slides
   out the accounts and their folders, where a click on an account opens its
   Inbox, and the one on the right the actions: reply, forward, archive, delete
   and the rest. A reply is written on a sheet of its own beside the message, with

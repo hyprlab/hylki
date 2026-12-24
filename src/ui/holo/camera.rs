@@ -161,6 +161,21 @@ impl Layout {
         )
     }
 
+    /// How large something at depth `z` shows, and the depth it shows so
+    /// large at.
+    pub(super) fn scale_at(z: f32) -> f32 {
+        EYE / (EYE - z).max(1.0)
+    }
+
+    pub(super) fn depth_of(scale: f32) -> f32 {
+        EYE - EYE / scale
+    }
+
+    /// Where the top of the sheet at `slot` shows, with nothing raised.
+    pub(super) fn top_at(&self, slot: f32) -> f32 {
+        self.project(0.0, self.paper.y, pose_at(slot).z).1
+    }
+
     /// The upright rectangle `r`, standing at depth `z`, as the window
     /// shows it.
     pub(super) fn project_rect(&self, r: &Rect, z: f32) -> Rect {
