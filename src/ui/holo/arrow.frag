@@ -64,16 +64,29 @@ float cloud(vec3 p) {
     return mix(mix(m.x, m.y, f.x), mix(m.z, m.w, f.x), f.y);
 }
 
-// How deep the moon is at a place on it: a few round craters.
-float crater(vec3 p) {
-    vec4 at[6] = vec4[6](vec4(0.25, -0.35, -0.90, 0.30), vec4(-0.45, -0.50, -0.74, 0.22), vec4(-0.20, 0.25, -0.95, 0.26),
-                         vec4(0.62, 0.20, -0.76, 0.20), vec4(0.02, -0.80, -0.60, 0.20), vec4(-0.70, 0.10, -0.70, 0.16));
-    float deep = 0.0;
-    for (int i = 0; i < 6; i++) {
-        float r = distance(p, normalize(at[i].xyz)) / at[i].w;
-        deep += (1.0 - smoothstep(0.55, 0.90, r)) - 0.45 * exp(-pow((r - 1.0) * 6.0, 2.0));
+// How bright the moon's ground is at a place on it, by the face it turns to
+// the reader: broad dark seas with ragged shores that run into each other,
+// and one young crater whose rays reach far over the rest. Round pits of one
+// size made a bowling ball of it.
+float moonscape(vec3 p) {
+    vec3 face = vec3(-p.x, dot(p, vec3(0.0, 0.70, -0.72)), dot(p, vec3(0.0, -0.72, -0.70)));
+    vec3 shore = vec3(cloud(face * 3.3 + 7.0), cloud(face * 3.3 + 19.0), cloud(face * 3.3 + 31.0)) - 0.5;
+    shore += 0.5 * (vec3(cloud(face * 8.0 + 3.0), cloud(face * 8.0 + 13.0), cloud(face * 8.0 + 23.0)) - 0.5);
+    vec3 at = normalize(face + 0.24 * shore);
+    vec4 seas[8] = vec4[8](vec4(-0.30, 0.52, 0.80, 0.40), vec4(0.24, 0.46, 0.85, 0.27), vec4(0.44, 0.14, 0.88, 0.31),
+                           vec4(-0.66, 0.12, 0.74, 0.42), vec4(-0.26, -0.26, 0.93, 0.27), vec4(0.66, -0.12, 0.74, 0.19),
+                           vec4(0.78, 0.36, 0.52, 0.15), vec4(-0.55, -0.40, 0.73, 0.17));
+    float dry = 1.0;
+    for (int i = 0; i < 8; i++) {
+        float r = distance(at, normalize(seas[i].xyz)) / seas[i].w;
+        dry *= 1.0 - 0.72 * (1.0 - smoothstep(0.45, 1.20, r));
     }
-    return deep;
+    float ground = mix(0.60, 0.98, dry) * (0.92 + 0.16 * cloud(face * 11.0));
+    vec3 young = normalize(vec3(0.08, -0.56, 0.82));
+    vec3 off = face - young;
+    float r = length(off), round_ = atan(off.y, off.x);
+    float rays = pow(0.5 + 0.5 * sin(round_ * 7.0 + 2.0 * sin(round_ * 3.0)), 3.0) * exp(-r * 3.2);
+    return ground + 0.30 * rays + 0.34 * exp(-r * r * 70.0);
 }
 
 // The ball: a sun that gives light itself, and on its far side a moon that
@@ -87,9 +100,9 @@ vec3 orb(vec3 n, vec3 key) {
     vec3 sun = mix(vec3(1.0, 0.55, 0.10), vec3(1.0, 0.90, 0.46), 0.25 + 0.75 * boil);
     sun *= 0.80 + 0.26 * max(dot(n, key), 0.0);
     sun += vec3(1.0, 0.55, 0.16) * pow(1.0 - clamp(n.z, 0.0, 1.0), 2.0) * 0.5;
-    float deep = crater(p);
-    vec3 stone = vec3(0.80, 0.84, 0.94) * (0.86 + 0.20 * cloud(p * 5.0)) * (1.0 - 0.24 * deep);
-    vec3 night = stone * (0.26 + 0.86 * max(dot(n, normalize(key + vec3(0.25, 0.0, 0.0))), 0.0));
+    float ground = moonscape(p);
+    vec3 stone = mix(vec3(0.90, 0.93, 1.0), vec3(1.0, 0.985, 0.95), smoothstep(0.55, 0.95, ground)) * ground;
+    vec3 night = stone * (0.32 + 0.84 * max(dot(n, normalize(key + vec3(0.25, 0.0, 0.0))), 0.0));
     night += vec3(0.45, 0.58, 1.0) * pow(1.0 - clamp(n.z, 0.0, 1.0), 3.0) * 0.45;
     return mix(sun, night, moon) * (1.0 + 0.10 * uLevel);
 }
