@@ -31,6 +31,7 @@ mod drawer;
 mod film;
 mod gallery;
 mod gl;
+mod live;
 mod page;
 mod panel;
 mod pieces;

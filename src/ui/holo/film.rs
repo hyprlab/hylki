@@ -79,16 +79,16 @@ impl HoloStage {
         self.0.shown.set(0.0);
         self.0.controls.set(0.0);
         self.0.paused.set(false);
-        self.unpack_place();
+        self.build_place();
         self.photograph(Instant::now());
     }
 
     /// Take the window's picture, once a message just opened shows in it.
     fn photograph(&self, since: Instant) {
         let this = self.clone();
-        let unpacking = !self.0.scenery.unpacked() && since.elapsed() < PATIENCE;
-        if unpacking || (self.0.swap.held() && since.elapsed() < Duration::from_millis(1500)) {
-            glib::timeout_add_local_once(Duration::from_millis(if unpacking { 8 } else { 30 }), move || this.photograph(since));
+        let building = !self.0.scenery.is_built() && since.elapsed() < PATIENCE;
+        if building || (self.0.swap.held() && since.elapsed() < Duration::from_millis(1500)) {
+            glib::timeout_add_local_once(Duration::from_millis(if building { 8 } else { 30 }), move || this.photograph(since));
             return;
         }
         crate::ui::send_morph::capture_next_frame(&self.0.panes, move |still| {
@@ -791,7 +791,7 @@ impl HoloStage {
         inner.stage.set_child(None::<&gtk::Widget>);
         inner.area.replace(None);
         inner.still.replace(None);
-        self.drop_plates();
+        self.drop_built();
         inner.empty.set(false);
         inner.pages.borrow_mut().clear();
         inner.real.borrow_mut().clear();

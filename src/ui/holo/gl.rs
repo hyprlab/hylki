@@ -20,6 +20,24 @@ pub(super) struct Mesh {
     array: glow::VertexArray,
     buffers: [glow::Buffer; 2],
     count: i32,
+    /// The type of its indices.
+    index: u32,
+}
+
+/// Numbers for the shaders to look up: one texture, not a picture.
+#[derive(Clone, Copy)]
+pub(super) struct Table {
+    id: glow::Texture,
+    target: u32,
+}
+
+/// How a table of numbers is kept and read.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Kept {
+    /// Four floats each, read one by one.
+    Fours,
+    /// One half float each, read in between too.
+    Smooth,
 }
 
 /// A picture on the card.
@@ -28,14 +46,6 @@ pub(super) struct Picture {
     pub(super) id: glow::Texture,
     pub(super) width: i32,
     pub(super) height: i32,
-}
-
-/// How a picture goes on past its edges.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Wrap {
-    Edge,
-    Mirror,
-    Tile,
 }
 
 /// An offscreen canvas, smoothed by `samples` when there are any.
@@ -98,7 +108,7 @@ impl Gl {
                 gl.attach_shader(id, shader);
                 shaders.push(shader);
             }
-            for (at, name) in [(0, "aPos"), (0, "aPos3"), (1, "aNormal")] {
+            for (at, name) in [(0, "aPos"), (0, "aPos3"), (1, "aNormal"), (2, "aTint")] {
                 gl.bind_attrib_location(id, at, name);
             }
             gl.link_program(id);
@@ -115,9 +125,19 @@ impl Gl {
 
     /// `parts` says how many floats each attribute takes, in order.
     pub(super) fn mesh(&self, vertices: &[f32], indices: &[u16], parts: &[i32]) -> Result<Mesh, String> {
+        let index_bytes: Vec<u8> = indices.iter().flat_map(|i| i.to_ne_bytes()).collect();
+        self.mesh_of(vertices, &index_bytes, indices.len(), glow::UNSIGNED_SHORT, parts)
+    }
+
+    /// A mesh of more points than two bytes count.
+    pub(super) fn large_mesh(&self, vertices: &[f32], indices: &[u32], parts: &[i32]) -> Result<Mesh, String> {
+        let index_bytes: Vec<u8> = indices.iter().flat_map(|i| i.to_ne_bytes()).collect();
+        self.mesh_of(vertices, &index_bytes, indices.len(), glow::UNSIGNED_INT, parts)
+    }
+
+    fn mesh_of(&self, vertices: &[f32], index_bytes: &[u8], count: usize, index: u32, parts: &[i32]) -> Result<Mesh, String> {
         let gl = &self.raw;
         let bytes: Vec<u8> = vertices.iter().flat_map(|f| f.to_ne_bytes()).collect();
-        let index_bytes: Vec<u8> = indices.iter().flat_map(|i| i.to_ne_bytes()).collect();
         // SAFETY: the buffers hold exactly what the attributes read.
         unsafe {
             let array = gl.create_vertex_array()?;
@@ -127,7 +147,7 @@ impl Gl {
             gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &bytes, glow::STATIC_DRAW);
             let order = gl.create_buffer()?;
             gl.bind_buffer(glow::ELEMENT_ARRAY_BUFFER, Some(order));
-            gl.buffer_data_u8_slice(glow::ELEMENT_ARRAY_BUFFER, &index_bytes, glow::STATIC_DRAW);
+            gl.buffer_data_u8_slice(glow::ELEMENT_ARRAY_BUFFER, index_bytes, glow::STATIC_DRAW);
             let stride = parts.iter().sum::<i32>() * 4;
             let mut offset = 0;
             for (i, n) in parts.iter().enumerate() {
@@ -136,7 +156,7 @@ impl Gl {
                 offset += n * 4;
             }
             gl.bind_vertex_array(None);
-            Ok(Mesh { array, buffers: [points, order], count: indices.len() as i32 })
+            Ok(Mesh { array, buffers: [points, order], count: count as i32, index })
         }
     }
 
@@ -159,7 +179,7 @@ impl Gl {
 
     /// Put a GTK texture on the card, with the smaller copies distance and
     /// blur read from.
-    pub(super) fn upload(&self, texture: &gdk::Texture, wrap: Wrap) -> Result<Picture, String> {
+    pub(super) fn upload(&self, texture: &gdk::Texture) -> Result<Picture, String> {
         let (width, height) = (texture.width(), texture.height());
         // SAFETY: a query on the current context.
         let largest = unsafe { self.raw.get_parameter_i32(glow::MAX_TEXTURE_SIZE) };
@@ -191,13 +211,6 @@ impl Gl {
             gl.pixel_store_i32(glow::UNPACK_ROW_LENGTH, 0);
             gl.generate_mipmap(glow::TEXTURE_2D);
             self.smooth(true);
-            let past = match wrap {
-                Wrap::Edge => glow::CLAMP_TO_EDGE,
-                Wrap::Mirror => glow::MIRRORED_REPEAT,
-                Wrap::Tile => glow::REPEAT,
-            };
-            gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, past as i32);
-            gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_T, past as i32);
             Ok(Picture { id, width, height })
         }
     }
@@ -236,7 +249,8 @@ impl Gl {
         unsafe { self.raw.delete_program(program.id) }
     }
 
-    /// A canvas; with `samples`, its edges are smoothed and it has depth.
+    /// A canvas; with `samples` it has depth, and with more than one its
+    /// edges are smoothed.
     pub(super) fn canvas(&self, width: i32, height: i32, samples: i32) -> Result<Canvas, String> {
         let gl = &self.raw;
         // SAFETY: plain calls on the current context.
@@ -300,13 +314,21 @@ impl Gl {
         self.drop_picture(canvas.picture);
     }
 
-    /// Draw on `canvas` from here, cleared to nothing.
-    pub(super) fn onto(&self, canvas: &Canvas) {
+    /// Draw on `canvas` from here, over what is on it.
+    pub(super) fn over(&self, canvas: &Canvas) {
         // SAFETY: plain calls on the current context.
         unsafe {
             let frame = canvas.many.as_ref().map_or(canvas.frame, |m| m.0);
             self.raw.bind_framebuffer(glow::FRAMEBUFFER, Some(frame));
             self.raw.viewport(0, 0, canvas.picture.width, canvas.picture.height);
+        }
+    }
+
+    /// Draw on `canvas` from here, cleared to nothing.
+    pub(super) fn onto(&self, canvas: &Canvas) {
+        self.over(canvas);
+        // SAFETY: plain calls on the current context.
+        unsafe {
             self.raw.clear_color(0.0, 0.0, 0.0, 0.0);
             self.raw.clear(glow::COLOR_BUFFER_BIT | glow::DEPTH_BUFFER_BIT);
         }
@@ -333,9 +355,91 @@ impl Gl {
         // SAFETY: the mesh's array and index buffer are bound together.
         unsafe {
             self.raw.bind_vertex_array(Some(mesh.array));
-            self.raw.draw_elements(glow::TRIANGLES, mesh.count, glow::UNSIGNED_SHORT, 0);
+            self.raw.draw_elements(glow::TRIANGLES, mesh.count, mesh.index, 0);
             self.raw.bind_vertex_array(None);
         }
+    }
+
+    /// Draw `mesh` `times` over. The shader tells one from another by
+    /// gl_InstanceID and looks up where it stands.
+    pub(super) fn draw_many(&self, mesh: &Mesh, times: i32) {
+        // SAFETY: as above.
+        unsafe {
+            self.raw.bind_vertex_array(Some(mesh.array));
+            self.raw.draw_elements_instanced(glow::TRIANGLES, mesh.count, mesh.index, 0, times);
+            self.raw.bind_vertex_array(None);
+        }
+    }
+
+    /// Strips of `points` points, `times` over, which the shader makes up by
+    /// itself: `none` is a mesh whose array is bound only because one has to
+    /// be.
+    pub(super) fn draw_strips(&self, none: &Mesh, points: i32, times: i32) {
+        // SAFETY: the shader in use reads no attribute.
+        unsafe {
+            self.raw.bind_vertex_array(Some(none.array));
+            self.raw.draw_arrays_instanced(glow::TRIANGLE_STRIP, 0, points, times);
+            self.raw.bind_vertex_array(None);
+        }
+    }
+
+    /// A table `width` by `height` of `values`.
+    pub(super) fn table(&self, width: i32, height: i32, values: &[f32], kept: Kept) -> Result<Table, String> {
+        let (inner, format, each, filter) = match kept {
+            Kept::Fours => (glow::RGBA32F, glow::RGBA, 4, glow::NEAREST),
+            Kept::Smooth => (glow::R16F, glow::RED, 1, glow::LINEAR),
+        };
+        assert_eq!(values.len(), (width * height * each) as usize);
+        let bytes: Vec<u8> = values.iter().flat_map(|f| f.to_ne_bytes()).collect();
+        let gl = &self.raw;
+        // SAFETY: `bytes` holds as many floats as the size and format say.
+        unsafe {
+            let id = gl.create_texture()?;
+            gl.bind_texture(glow::TEXTURE_2D, Some(id));
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 4);
+            let data = glow::PixelUnpackData::Slice(Some(&bytes));
+            gl.tex_image_2d(glow::TEXTURE_2D, 0, inner as i32, width, height, 0, format, glow::FLOAT, data);
+            for (name, value) in [
+                (glow::TEXTURE_MIN_FILTER, filter),
+                (glow::TEXTURE_MAG_FILTER, filter),
+                (glow::TEXTURE_WRAP_S, glow::CLAMP_TO_EDGE),
+                (glow::TEXTURE_WRAP_T, glow::CLAMP_TO_EDGE),
+            ] {
+                gl.tex_parameter_i32(glow::TEXTURE_2D, name, value as i32);
+            }
+            Ok(Table { id, target: glow::TEXTURE_2D })
+        }
+    }
+
+    /// A block of `side` cubed points of four bytes that goes on in every
+    /// direction.
+    pub(super) fn block(&self, side: i32, points: &[u8]) -> Result<Table, String> {
+        assert_eq!(points.len(), 4 * (side as usize).pow(3));
+        let gl = &self.raw;
+        // SAFETY: `points` holds the block, tightly packed.
+        unsafe {
+            let id = gl.create_texture()?;
+            gl.bind_texture(glow::TEXTURE_3D, Some(id));
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 4);
+            let data = glow::PixelUnpackData::Slice(Some(points));
+            gl.tex_image_3d(glow::TEXTURE_3D, 0, glow::RGBA8 as i32, side, side, side, 0, glow::RGBA, glow::UNSIGNED_BYTE, data);
+            gl.generate_mipmap(glow::TEXTURE_3D);
+            for (name, value) in [
+                (glow::TEXTURE_MIN_FILTER, glow::LINEAR_MIPMAP_LINEAR),
+                (glow::TEXTURE_MAG_FILTER, glow::LINEAR),
+                (glow::TEXTURE_WRAP_S, glow::REPEAT),
+                (glow::TEXTURE_WRAP_T, glow::REPEAT),
+                (glow::TEXTURE_WRAP_R, glow::REPEAT),
+            ] {
+                gl.tex_parameter_i32(glow::TEXTURE_3D, name, value as i32);
+            }
+            Ok(Table { id, target: glow::TEXTURE_3D })
+        }
+    }
+
+    pub(super) fn drop_table(&self, table: Table) {
+        // SAFETY: the name is this context's, and is not used again.
+        unsafe { self.raw.delete_texture(table.id) }
     }
 
     pub(super) fn use_program<'a>(&'a self, program: &'a Program) -> Uniforms<'a> {
@@ -393,9 +497,22 @@ impl Uniforms<'_> {
         self
     }
 
+    pub(super) fn v4s(&self, name: &'static str, v: &[[f32; 4]]) -> &Self {
+        unsafe { self.gl.raw.uniform_4_f32_slice(self.at(name).as_ref(), v.as_flattened()) };
+        self
+    }
+
     pub(super) fn matrix(&self, name: &'static str, m: &[f32; 16]) -> &Self {
         unsafe { self.gl.raw.uniform_matrix_4_f32_slice(self.at(name).as_ref(), false, m) };
         self
+    }
+
+    pub(super) fn table(&self, name: &'static str, unit: u32, table: Table) -> &Self {
+        unsafe {
+            self.gl.raw.active_texture(glow::TEXTURE0 + unit);
+            self.gl.raw.bind_texture(table.target, Some(table.id));
+        }
+        self.i(name, unit as i32)
     }
 
     pub(super) fn picture(&self, name: &'static str, unit: u32, picture: Option<&Picture>) -> &Self {

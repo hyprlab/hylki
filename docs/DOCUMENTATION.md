@@ -3088,10 +3088,16 @@ computer yet are not downloaded for it while Hylki
 
 - **Space:** a dark room with drifting stars and beams of light in the colors of
   your accounts.
-- **Bliss:** a green meadow under a blue sky, with moving clouds, their shadows
-  on the hills, and sun beams.
-- **Vacation:** a tropical beach at sunset, with palms, waves and a coral reef
-  under clear water.
+- **Bliss:** a green meadow under a blue sky. The wind goes through the grass and
+  the flowers, clouds drift over and throw their shadows on the hills, and the
+  sun comes through them in beams.
+- **Vacation:** a tropical beach at sunset, with swaying palms, waves that run up
+  the sand and a coral reef under clear water.
+
+Bliss and Vacation are 3D scenes drawn while you look at them, not pictures. With
+every message you pass you also move a few steps through the scene. A slower
+graphics card gets less grass and a smaller reef, and without a graphics card the
+scene is a picture that stands still.
 
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.

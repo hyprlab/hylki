@@ -9,7 +9,8 @@ use gtk::gdk;
 
 use super::arrows;
 use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
-use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms, Wrap};
+use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
+use super::live::{fit, Built, Moment};
 use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
 
@@ -184,7 +185,7 @@ impl Painter {
     }
 
     pub(super) fn set_still(&mut self, texture: &gdk::Texture, size: (f32, f32)) -> Result<(), String> {
-        let picture = self.gl.upload(texture, Wrap::Edge)?;
+        let picture = self.gl.upload(texture)?;
         if let Some((old, _)) = self.still.replace((picture, size)) {
             self.gl.drop_picture(old);
         }
@@ -200,7 +201,7 @@ impl Painter {
     /// Put `texture` on `key`'s sheet: at once, or with `fade` over what is
     /// on it now.
     pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
-        let page = self.gl.upload(texture, Wrap::Edge)?;
+        let page = self.gl.upload(texture)?;
         let mut was = None;
         if let Some(old) = self.pages.remove(&key) {
             let mut gone = vec![old.was];
@@ -215,30 +216,23 @@ impl Painter {
     }
 
     pub(super) fn set_name(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
-        let picture = self.gl.upload(texture, Wrap::Edge)?;
+        let picture = self.gl.upload(texture)?;
         if let Some(old) = self.names.insert(key, picture) {
             self.gl.drop_picture(old);
         }
         Ok(())
     }
 
-    /// Get `place` ready, one of its plates at a time. Whether it is.
-    pub(super) fn furnish(&mut self, place: Place, plates: &[gdk::Texture]) -> Result<bool, String> {
+    /// Get `place` ready, a part of it at a time. Whether it is.
+    pub(super) fn furnish(&mut self, place: Place, built: Option<&Built>, moment: Moment) -> Result<bool, String> {
         let at = match self.rooms.iter().position(|r| r.place == place) {
             Some(at) => at,
             None => {
-                self.rooms.push(Room::build(&self.gl, place)?);
+                self.rooms.push(Room::new(&self.gl, place, built)?);
                 self.rooms.len() - 1
             }
         };
-        let room = &mut self.rooms[at];
-        if !room.ready() {
-            if plates.is_empty() {
-                return Err("its plates are missing".into());
-            }
-            room.hang(&self.gl, plates)?;
-        }
-        Ok(room.ready())
+        self.rooms[at].ready_next(&self.gl, moment)
     }
 
     /// Clear every place off the card but this one.
@@ -338,6 +332,10 @@ impl Painter {
         }
         let (was, place) = view.scene.places();
         let wave = view.scene.wave(view.layout);
+        let moment = Moment { size: view.size, time: view.scene.time(), travel: view.scene.travel };
+        for room in self.rooms.iter_mut().filter(|r| r.place == place || (wave.is_some() && r.place == was)) {
+            room.take(&self.gl, moment)?;
+        }
         if wave.is_some() {
             for (at, place) in [was, place].into_iter().enumerate() {
                 fit(&self.gl, &mut self.both[at], w, h, 0)?;
@@ -621,18 +619,6 @@ fn facing(layout: &Layout, placed: &Placed) -> (f32, f32) {
 
 fn palette(u: &Uniforms, look: &Look) {
     u.i("uCount", look.colors.len() as i32).v3s("uColors", &look.colors);
-}
-
-/// `canvas` at this size, made anew when it is another.
-fn fit(gl: &Gl, canvas: &mut Option<Canvas>, w: i32, h: i32, samples: i32) -> Result<(), String> {
-    if canvas.as_ref().is_some_and(|c| (c.picture.width, c.picture.height) == (w, h)) {
-        return Ok(());
-    }
-    if let Some(old) = canvas.take() {
-        gl.drop_canvas(old);
-    }
-    *canvas = Some(gl.canvas(w, h, samples)?);
-    Ok(())
 }
 
 #[cfg(test)]

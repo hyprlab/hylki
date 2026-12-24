@@ -1,42 +1,47 @@
-//! Which place the stack stands in, and going from one to another: its
-//! plates are unpacked, put on the card a frame apart, and only then does
-//! the one turn into the other.
+//! Which place the stack stands in, and going from one to another: the new
+//! one is built, put on the card part by part, and only then does the one
+//! turn into the other.
 
 use std::rc::Rc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use gtk::prelude::*;
-use gtk::{gdk, graphene};
+use gtk::graphene;
 
 use crate::config::{HoloSettings, HoloTheme};
 
+use super::live::{Built, Moment};
 use super::place::Place;
 use super::{HoloEvent, HoloStage, State};
 
-/// How long the window is kept as it is on the way in for the plates to be
-/// ready. Past that they come up behind the sheets.
+/// How long the window is kept as it is on the way in for the place to be
+/// built. Past that it comes up behind the sheets.
 pub(super) const PATIENCE: Duration = Duration::from_millis(350);
+
+/// How long the first frame waits for the place to be ready on the card.
+/// Past that it comes up behind the sheets too.
+const HOLD: Duration = Duration::from_millis(160);
 
 /// Where a place comes up from that was not picked on the stage: out of the
 /// depth, over the stack.
 const FROM: (f32, f32) = (0.5, 0.04);
 
-/// The place wanted, and its plates on their way to the card.
+/// The place wanted, and what it is built of on its way to the card.
 #[derive(Default)]
 pub(super) struct Scenery {
     wanted: std::cell::Cell<Place>,
-    /// Being unpacked, or refused by the card.
+    /// Being built, or refused by the card.
     asked: std::cell::Cell<Option<Place>>,
-    plates: std::cell::RefCell<Option<(Place, Vec<gdk::Texture>)>>,
+    built: std::cell::RefCell<Option<(Place, Option<Built>)>>,
     /// Where in the window it was asked for, as a part of its width and
     /// height.
     from: std::cell::Cell<Option<(f32, f32)>>,
 }
 
 impl Scenery {
-    /// Whether the plates of the place wanted are unpacked.
-    pub(super) fn unpacked(&self) -> bool {
-        self.plates.borrow().as_ref().is_some_and(|(place, _)| *place == self.wanted.get())
+    /// Whether the place wanted is built.
+    pub(super) fn is_built(&self) -> bool {
+        self.built.borrow().as_ref().is_some_and(|(place, _)| *place == self.wanted.get())
     }
 }
 
@@ -44,9 +49,9 @@ impl HoloStage {
     /// The theme, and whether it shows at all.
     pub(crate) fn set_settings(&self, settings: &HoloSettings) {
         self.0.scenery.wanted.set(Place::of(settings));
-        self.0.gallery.mark(Some(settings.theme).filter(|_| settings.background));
+        self.0.gallery.mark(settings.background.then_some(settings.theme));
         if self.0.state.get() != State::Off {
-            self.unpack_place();
+            self.build_place();
             self.wake();
         }
     }
@@ -63,35 +68,35 @@ impl HoloStage {
         self.emit(HoloEvent::Theme(theme));
     }
 
-    /// Get the plates of the place wanted, unless they are on their way.
-    pub(super) fn unpack_place(&self) {
+    /// Have the place wanted built, unless it is under way.
+    pub(super) fn build_place(&self) {
         let scenery = &self.0.scenery;
         let place = scenery.wanted.get();
-        if scenery.unpacked() || scenery.asked.replace(Some(place)) == Some(place) {
+        if scenery.is_built() || scenery.asked.replace(Some(place)) == Some(place) {
             return;
         }
         let weak = Rc::downgrade(&self.0);
-        place.unpack(move |plates| {
+        place.build(move |built| {
             let Some(inner) = weak.upgrade() else { return };
             let scenery = &inner.scenery;
             // Another may have been chosen meanwhile, or the mode left.
             if scenery.asked.get() == Some(place) && inner.state.get() != State::Off {
                 scenery.asked.set(None);
-                scenery.plates.replace(Some((place, plates)));
+                scenery.built.replace(Some((place, built)));
                 HoloStage(inner).wake();
             }
         });
     }
 
-    pub(super) fn drop_plates(&self) {
+    pub(super) fn drop_built(&self) {
         self.0.scenery.asked.set(None);
-        self.0.scenery.plates.replace(None);
+        self.0.scenery.built.replace(None);
     }
 
-    /// Start in the place wanted, if its plates are here.
+    /// Start in the place wanted, if it is built.
     pub(super) fn first_place(&self) {
         let scenery = &self.0.scenery;
-        if scenery.unpacked() {
+        if scenery.is_built() {
             self.0.scene.borrow_mut().stand_in(scenery.wanted.get());
         }
         self.dress_for_place();
@@ -107,12 +112,26 @@ impl HoloStage {
         }
     }
 
-    /// Put the place on the card that the first frame shows, whole.
+    /// What a picture of a place is taken for now.
+    fn moment(&self) -> Moment {
+        let scene = self.0.scene.borrow();
+        Moment { size: self.0.buffer.get(), time: scene.time(), travel: scene.travel }
+    }
+
+    /// Put the place on the card that the first frame shows, or none if
+    /// that takes too long: `change_place` goes on with it then.
     pub(super) fn hang_first(&self, painter: &mut super::draw::Painter) -> Result<(), String> {
         let place = self.0.scene.borrow().stands_in();
-        let mut kept = self.0.scenery.plates.borrow_mut();
-        let plates = kept.take_if(|(p, _)| *p == place).map(|(_, plates)| plates).unwrap_or_default();
-        while !painter.furnish(place, &plates)? {}
+        let (from, moment) = (Instant::now(), self.moment());
+        let mut kept = self.0.scenery.built.borrow_mut();
+        let built = kept.as_ref().filter(|(p, _)| *p == place).and_then(|(_, built)| built.as_ref());
+        while !painter.furnish(place, built, moment)? {
+            if from.elapsed() > HOLD {
+                self.0.scene.borrow_mut().stand_in(Place::Plain);
+                return painter.furnish(Place::Plain, None, moment).map(|_| ());
+            }
+        }
+        kept.take();
         Ok(())
     }
 
@@ -135,28 +154,32 @@ impl HoloStage {
             self.with_painter(|p| p.keep_room(now));
             return false;
         }
-        if !scenery.unpacked() {
+        if !scenery.is_built() {
             // It comes with a call of its own, or was refused.
-            self.unpack_place();
+            self.build_place();
             return false;
         }
         let hung = {
-            let plates = scenery.plates.borrow();
-            let plates = plates.as_ref().map(|(_, plates)| plates.as_slice()).unwrap_or_default();
-            self.with_painter(|p| p.furnish(wanted, plates))
+            let built = scenery.built.borrow();
+            let built = built.as_ref().and_then(|(_, built)| built.as_ref());
+            let moment = self.moment();
+            self.with_painter(|p| p.furnish(wanted, built, moment))
         };
         match hung {
             None | Some(Ok(false)) => {}
             Some(Ok(true)) => {
-                scenery.plates.replace(None);
+                scenery.built.replace(None);
                 self.0.scene.borrow_mut().turn_to(wanted, scenery.from.take().unwrap_or(FROM), self.still_life());
                 self.dress_for_place();
+                // Without a wave to follow it this is the only frame that has
+                // the new place, so it must not count as one too many.
+                self.0.drawn.set(0);
             }
             Some(Err(why)) => {
                 // Where it is now is good enough to read in.
                 tracing::warn!(target: "hylki::holo", "cannot show {wanted:?}: {why}");
                 scenery.asked.set(Some(wanted));
-                scenery.plates.replace(None);
+                scenery.built.replace(None);
                 return false;
             }
         }
