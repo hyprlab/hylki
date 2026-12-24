@@ -133,6 +133,21 @@ impl MockBackend {
             }
         }
 
+        // HYLKI_DEMO_MANY=<n>: that many older messages in the first Inbox,
+        // copies of the sample's, for how a large folder behaves.
+        let many: u32 = std::env::var("HYLKI_DEMO_MANY").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+        let of: Vec<Message> = messages.iter().filter(|m| m.account_id == 1 && m.folder_id == 1).cloned().collect();
+        let oldest = messages.iter().map(|m| m.timestamp).min().unwrap_or(0);
+        for (n, m) in (0..many).zip(of.iter().cycle()) {
+            let mut m = m.clone();
+            (m.id, m.uid) = (100_000 + n, 100_000 + n);
+            m.subject = format!("{n}: {}", m.subject);
+            m.message_id = format!("many-{n}@example.com");
+            m.references.clear();
+            m.timestamp = oldest - 3600 * i64::from(n + 1);
+            messages.push(m);
+        }
+
         Self {
             accounts,
             folders,

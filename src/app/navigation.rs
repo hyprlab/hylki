@@ -496,7 +496,11 @@ impl AppModel {
                 self.select_folder(account_id, folder_id, name, path);
             }
 
-            AppMsg::ReclaimListFocus => self.message_list.emit(MessageListInput::ReclaimFocus),
+            AppMsg::ReclaimListFocus => {
+                if !self.free_magic_keys() {
+                    self.message_list.emit(MessageListInput::ReclaimFocus);
+                }
+            }
             _ => unreachable!("not routed to on_navigation"),
         }
     }

@@ -301,6 +301,10 @@ pub(crate) struct Sidebar {
     /// pick whose view has yet to come through, and the view last open
     /// under each of its items.
     account_rail: bool,
+    /// See `SidebarInput::SetGlass`, and what the app last said of the two
+    /// settings it overrides: the rail, and Refresh at the rail's foot.
+    glass: bool,
+    rail_asked: (bool, bool),
     rail_scope: RailScope,
     rail_pending: Option<RailScope>,
     rail_last: HashMap<RailScope, Sel>,
@@ -574,6 +578,8 @@ impl Component for Sidebar {
             rail_last_click: None,
             show_accounts: true,
             account_rail: false,
+            glass: false,
+            rail_asked: (false, false),
             rail_scope: RailScope::Unified,
             rail_pending: None,
             rail_last: HashMap::new(),
@@ -737,6 +743,7 @@ impl Sidebar {
                 self.on_set_attachments_row(show, widgets, sender)
             }
             SidebarInput::SetCalendarRow(show) => self.on_set_calendar_row(show, widgets, sender),
+            SidebarInput::SetGlass(on) => self.on_set_glass(on, widgets, &sender),
             SidebarInput::HoldModules(on) => self.on_hold_modules(on, widgets, &sender),
             SidebarInput::SetBusy(busy) => self.on_set_busy(busy),
             SidebarInput::SetOffline(offline) => self.on_set_offline(offline, widgets, &sender),

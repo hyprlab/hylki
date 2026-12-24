@@ -20,11 +20,15 @@
 
 use adw::prelude::*;
 use relm4::prelude::*;
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 /// A freeze nothing lifts (a page that never reports in) ends on its own.
 const BACKSTOP_MS: u64 = 1500;
+const BACKSTOP: &str = "backstop";
+
+/// Told that a freeze has ended, and whether the pane said so itself.
+type Revealed = Box<dyn Fn(bool)>;
 
 struct Inner {
     /// Holds the pane, with the still laid over it.
@@ -34,6 +38,7 @@ struct Inner {
     /// Bumped per freeze, so what was meant to end one (a reveal, the
     /// backstop) can't end the next.
     generation: Cell<u64>,
+    revealed: RefCell<Option<Revealed>>,
 }
 
 /// One reading pane's freeze. Cheap to clone; the reader, its attachment
@@ -61,6 +66,7 @@ impl ReaderSwap {
             still,
             frozen: Cell::new(false),
             generation: Cell::new(0),
+            revealed: RefCell::default(),
         }))
     }
 
@@ -105,16 +111,7 @@ impl ReaderSwap {
     /// way carries on: the still up is what the reader last saw.
     pub(crate) fn freeze(&self) {
         let inner = &self.0;
-        if inner.frozen.replace(true) {
-            return;
-        }
-        let generation = inner.generation.get().wrapping_add(1);
-        inner.generation.set(generation);
-        let backstop = self.clone();
-        gtk::glib::timeout_add_local_once(
-            std::time::Duration::from_millis(BACKSTOP_MS),
-            move || backstop.reveal(generation, "backstop"),
-        );
+        let Some(generation) = self.hold(BACKSTOP_MS) else { return };
         let Some(pane) = inner.host.child().filter(|p| p.is_mapped()) else {
             // Nothing on screen: nothing to hold.
             tracing::debug!(target: "hylki::swap", "freeze {generation}: pane not on screen");
@@ -138,6 +135,28 @@ impl ReaderSwap {
         }
     }
 
+    /// A freeze with no still, for a pane that is not to be seen anyway: it
+    /// only waits for the pane to be ready. `None` with one under way.
+    pub(crate) fn hold(&self, at_most_ms: u64) -> Option<u64> {
+        let inner = &self.0;
+        if inner.frozen.replace(true) {
+            return None;
+        }
+        let generation = inner.generation.get().wrapping_add(1);
+        inner.generation.set(generation);
+        let backstop = self.clone();
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(at_most_ms), move || {
+            backstop.reveal(generation, BACKSTOP)
+        });
+        Some(generation)
+    }
+
+    /// Call `then` whenever a freeze ends, with whether the pane was ready
+    /// or only had no more time.
+    pub(crate) fn connect_revealed(&self, then: impl Fn(bool) + 'static) {
+        self.0.revealed.replace(Some(Box::new(then)));
+    }
+
     /// Show the pane as it now is, in one frame: the reader cuts from one
     /// message to the next. Only for the freeze it was meant for: a later
     /// one has a still of its own. `why` is for the log.
@@ -150,6 +169,9 @@ impl ReaderSwap {
         inner.frozen.set(false);
         inner.still.set_visible(false);
         inner.still.set_paintable(None::<&gtk::gdk::Paintable>);
+        if let Some(then) = inner.revealed.borrow().as_ref() {
+            then(why != BACKSTOP);
+        }
     }
 }
 

@@ -69,6 +69,12 @@ impl MessageList {
         (0..self.shown.len()).any(|p| !self.is_stub_at(p))
     }
 
+    /// What opening the row of `m` hands the reader: its conversation, and
+    /// whether that is only a part picked out of one.
+    pub(crate) fn conversation_at(&self, m: &Message) -> (Vec<Message>, bool) {
+        self.reader_conversation_for(m)
+    }
+
     /// The open conversation and those around it: up to `before` nearer the
     /// top of the list and `after` further down. Nothing with none open.
     pub(crate) fn stack(&self, before: i32, after: i32) -> Vec<Stacked> {

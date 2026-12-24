@@ -225,8 +225,9 @@ with or without single-key shortcuts.
 <kbd>Ctrl+Shift+M</kbd> turns
 [Magic Focus Mode](DOCUMENTATION.md#magic-focus-mode) on and off. While it is
 on, <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into the stack,
-<kbd>↓</kbd> or <kbd>←</kbd> comes back out, and <kbd>Esc</kbd> ends the mode,
-or closes the message being written.
+<kbd>↓</kbd> or <kbd>←</kbd> comes back out, <kbd>F9</kbd> slides out the
+accounts and folders, and <kbd>Esc</kbd> ends the mode, or closes what is slid out
+or the message being written.
 
 These work with or without single-key shortcuts too, and most can be
 [changed](#changing-the-keys):

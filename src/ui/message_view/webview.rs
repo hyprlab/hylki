@@ -9,6 +9,14 @@ use adw::prelude::*;
 use relm4::prelude::*;
 use webkit6::prelude::{PolicyDecisionExt, WebViewExt};
 
+/// The name of a web view whose messages nobody has opened yet.
+const UNOPENED: &str = "unopened-message";
+
+/// Whether `webview` shows messages ahead of their being opened.
+pub(crate) fn is_unopened(webview: &webkit6::WebView) -> bool {
+    webview.widget_name() == UNOPENED
+}
+
 /// A web view for the print preview: same sandboxing as the reader's, since it
 /// shows the same message.
 pub(crate) fn new_preview_webview() -> webkit6::WebView {
@@ -265,6 +273,10 @@ fn show_link_tooltips(webview: &webkit6::WebView) {
 }
 
 impl MessageView {
+    pub(super) fn on_set_unopened(&self, on: bool) {
+        self.webview.set_widget_name(if on { UNOPENED } else { "" });
+    }
+
     /// Run a script on the page, ignoring its result: a live patch whose
     /// failure leaves the page as it was.
     pub(super) fn run_js(&self, js: &str) {

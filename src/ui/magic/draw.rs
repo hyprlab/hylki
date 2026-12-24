@@ -8,7 +8,7 @@ use glow::HasContext;
 use gtk::gdk;
 
 use super::arrows;
-use super::camera::{Layout, Pose, Rect, BORDER, EYE, RADIUS};
+use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::scene::{Key, Placed, Scene};
 
@@ -104,9 +104,23 @@ pub(super) struct View<'a> {
     pub(super) arrows: f32,
 }
 
+/// A page on the card, and the one it takes the place of while that fades.
+struct Leaf {
+    page: Picture,
+    was: Option<Picture>,
+    turned: f32,
+}
+
+/// How long a page takes to give way to a truer one.
+const TURN_PAGE_MS: f32 = 190.0;
+
 /// What a sheet has on it.
+#[derive(Default)]
 struct Dress<'a> {
-    page: Option<&'a Picture>,
+    leaf: Option<&'a Leaf>,
+    /// The strip that says which message it is, and how much of that shows.
+    name: Option<&'a Picture>,
+    named: f32,
     /// Its account's color, or none for a piece of the window.
     edge: Option<Rgb>,
     glow: f32,
@@ -130,7 +144,8 @@ pub(super) struct Painter {
     /// The window as it stood, which its pieces are cut from, and its size
     /// in window pixels.
     still: Option<(Picture, (f32, f32))>,
-    pages: HashMap<Key, Picture>,
+    pages: HashMap<Key, Leaf>,
+    names: HashMap<Key, Picture>,
 }
 
 impl Painter {
@@ -155,6 +170,7 @@ impl Painter {
             arrows: None,
             still: None,
             pages: HashMap::new(),
+            names: HashMap::new(),
         })
     }
 
@@ -172,25 +188,73 @@ impl Painter {
         }
     }
 
-    pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
+    /// Put `texture` on `key`'s sheet: at once, or with `fade` over what is
+    /// on it now.
+    pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
+        let page = self.gl.upload(texture)?;
+        let mut was = None;
+        if let Some(old) = self.pages.remove(&key) {
+            let mut gone = vec![old.was];
+            if fade { was = Some(old.page) } else { gone.push(Some(old.page)) }
+            for picture in gone.into_iter().flatten() {
+                self.gl.drop_picture(picture);
+            }
+        }
+        let turned = if was.is_some() { 0.0 } else { 1.0 };
+        self.pages.insert(key, Leaf { page, was, turned });
+        Ok(())
+    }
+
+    pub(super) fn set_name(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
         let picture = self.gl.upload(texture)?;
-        if let Some(old) = self.pages.insert(key, picture) {
+        if let Some(old) = self.names.insert(key, picture) {
             self.gl.drop_picture(old);
         }
         Ok(())
+    }
+
+    /// Let the pages that change go on changing. Whether any still does.
+    pub(super) fn turn_pages(&mut self, ms: f32) -> bool {
+        let mut turning = false;
+        for leaf in self.pages.values_mut().filter(|l| l.turned < 1.0) {
+            leaf.turned = (leaf.turned + ms / TURN_PAGE_MS).min(1.0);
+            turning = true;
+            if leaf.turned >= 1.0 {
+                if let Some(was) = leaf.was.take() {
+                    self.gl.drop_picture(was);
+                }
+            }
+        }
+        turning
     }
 
     pub(super) fn has_page(&self, key: Key) -> bool {
         self.pages.contains_key(&key)
     }
 
+    pub(super) fn has_name(&self, key: Key) -> bool {
+        self.names.contains_key(&key)
+    }
+
     pub(super) fn keep_pages(&mut self, keep: impl Fn(Key) -> bool) {
-        let gone: Vec<Key> = self.pages.keys().copied().filter(|k| !keep(*k)).collect();
-        for key in gone {
-            if let Some(picture) = self.pages.remove(&key) {
-                self.gl.drop_picture(picture);
+        let gl = &self.gl;
+        self.pages.retain(|key, leaf| {
+            let stays = keep(*key);
+            if !stays {
+                gl.drop_picture(leaf.page);
+                if let Some(was) = leaf.was.take() {
+                    gl.drop_picture(was);
+                }
             }
-        }
+            stays
+        });
+        self.names.retain(|key, picture| {
+            let stays = keep(*key);
+            if !stays {
+                gl.drop_picture(*picture);
+            }
+            stays
+        });
     }
 
     /// Give everything on the card back.
@@ -237,7 +301,7 @@ impl Painter {
         }
         for (from, piece) in view.scene.placed_pieces(view.layout) {
             let from = self.cut(&from);
-            self.draw_sheet(view, &piece, &Dress { page: None, edge: None, glow: 0.0, from });
+            self.draw_sheet(view, &piece, &Dress { from, ..Dress::default() });
         }
         for (sheet, mut placed) in view.scene.placed(view.layout) {
             // Under the pointer it comes up a little, as a card is pulled
@@ -247,7 +311,10 @@ impl Painter {
                 placed.rect.y -= 13.0 * sheet.glow * (2.0 - sheet.glow);
             }
             let dress = Dress {
-                page: self.pages.get(&sheet.key),
+                leaf: self.pages.get(&sheet.key),
+                name: self.names.get(&sheet.key),
+                // In front it says so itself.
+                named: smooth(0.08, 0.62, sheet.slot + view.layout.back),
                 edge: Some(view.look.account(sheet.key.0)),
                 glow: sheet.glow,
                 from: sheet.origin.and_then(|r| self.cut(&r)),
@@ -256,10 +323,10 @@ impl Painter {
         }
         if let Some(placed) = view.scene.placed_desk(view.layout) {
             let dress = Dress {
-                page: self.pages.get(&DESK),
+                leaf: self.pages.get(&DESK),
                 edge: Some(view.look.account(view.desk_account)),
                 glow: view.scene.desk_glow,
-                from: None,
+                ..Dress::default()
             };
             self.draw_whole(view, &placed, &dress);
         }
@@ -346,21 +413,31 @@ impl Painter {
 
     fn draw_sheet(&self, view: &View, placed: &Placed, dress: &Dress) {
         let pose = &placed.pose;
-        let page = dress.page;
         let still = self.still.as_ref().map(|(p, _)| p).filter(|_| dress.from.is_some());
         let lying = pose.z == 0.0 && pose.tilt == 0.0 && placed.paper == 0.0;
         let radius = if lying { 0.0 } else { (RADIUS * placed.paper).max(0.5) };
         let u = self.room_of(view, &self.sheet);
         Self::stand(&u, &placed.rect, pose, pose.z, if lying { 0.0 } else { 2.0 });
         let (uv, size) = dress.from.unwrap_or(([0.0; 4], (1.0, 1.0)));
-        let (pw, ph) = page.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
+        let page = dress.leaf.map(|l| &l.page);
+        let was = dress.leaf.and_then(|l| l.was.as_ref());
+        let turned = dress.leaf.map_or(1.0, |l| l.turned);
+        let size_of = |p: Option<&Picture>| p.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
+        let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
+        let has = |p: Option<&Picture>| f32::from(u8::from(p.is_some()));
         let edge = dress.edge.unwrap_or_default();
         u.picture("uFrom", 0, still)
             .picture("uPage", 1, page)
+            .picture("uWas", 2, was)
+            .picture("uName", 3, dress.name)
             .v4("uFromUv", uv)
             .v2("uFromSize", size.0, size.1)
             .v2("uPageSize", pw, ph)
-            .v2("uHas", f32::from(u8::from(still.is_some())), f32::from(u8::from(page.is_some())))
+            .v2("uWasSize", ww, wh)
+            .v2("uNameSize", nw, nh)
+            .v4("uHas", [has(still), has(page), has(was), has(dress.name)])
+            .f("uTurn", turned * turned * (3.0 - 2.0 * turned))
+            .f("uNamed", dress.named)
             .f("uMix", placed.paper)
             .v3("uPaper", if dress.edge.is_some() { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)

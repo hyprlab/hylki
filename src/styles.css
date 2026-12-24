@@ -3383,23 +3383,37 @@ window.code-toast-window {
 .magic-handle.end:hover {
   background-color: rgba(255, 255, 255, 0.20);
 }
-/* The actions at the right edge: a drawer of the handles' dark glass, not a
-   piece of the window. */
-.magic-panel {
+/* The drawers at the two edges, the accounts and folders at the left and the
+   actions at the right: the handles' dark glass, not a piece of the window,
+   and dark whatever the theme. */
+.magic-glass {
+  --accent-color: oklab(from var(--accent-bg-color) max(l, 0.80) a b);
+  --popover-bg-color: rgb(34, 38, 52);
+  --popover-fg-color: white;
   background-color: rgba(18, 21, 32, 0.70);
   color: white;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.magic-glass separator {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+/* What opens from them. */
+.magic-glass popover > contents {
+  color: white;
+}
+.magic-glass popover:not(.rail-hover-label) > contents {
+  background-color: rgb(34, 38, 52);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.magic-glass .rail-hover-shape {
+  color: rgb(34, 38, 52);
+}
+.magic-panel {
   min-width: 268px;
   border-radius: 22px 0 0 22px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .magic-panel > viewport > box {
   padding: 14px 10px;
-}
-/* What opens from it. */
-.magic-panel popover > contents {
-  background-color: rgb(34, 38, 52);
-  color: white;
-  border-color: rgba(255, 255, 255, 0.12);
 }
 .magic-panel button {
   color: white;
@@ -3408,8 +3422,18 @@ window.code-toast-window {
   font-weight: normal;
 }
 .magic-panel separator {
-  background-color: rgba(255, 255, 255, 0.14);
   margin: 7px 10px;
+}
+.magic-side {
+  border-radius: 0 22px 22px 0;
+  padding: 6px 0;
+}
+/* The rings and halos that set a mark off from the icon under it. */
+.magic-side .unread-badge-mini {
+  box-shadow: 0 0 0 2px rgb(27, 30, 42);
+}
+.magic-side .filter-mark {
+  background: rgb(27, 30, 42);
 }
 .magic-close,
 .magic-close:active {

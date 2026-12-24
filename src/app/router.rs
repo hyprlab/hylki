@@ -493,6 +493,11 @@ impl AppModel {
 
     /// Hand a settings change to the module that applies it.
     fn route_pref(&mut self, pref: PrefOutput, sender: ComponentSender<Self>) {
+        if self.magic.on {
+            // The pages drawn ahead are drawn as the reader was set up.
+            self.end_ahead();
+            self.look_ahead();
+        }
         match pref {
             pref @ (PrefOutput::SetFolderSort(..)
             | PrefOutput::SetSidebarHoverExpand(..)

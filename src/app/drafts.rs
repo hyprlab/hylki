@@ -186,17 +186,19 @@ impl AppModel {
     /// Tell the reader which folders hold templates (#360), so a template's
     /// card wears its banner.
     pub(super) fn push_template_folders(&self) {
-        let folders = self
-            .folders
+        self.message_view
+            .emit(MessageViewInput::SetTemplateFolders(self.template_folders()));
+    }
+
+    pub(super) fn template_folders(&self) -> std::collections::HashSet<(u32, u32)> {
+        self.folders
             .iter()
             .flat_map(|(account_id, fs)| {
                 fs.iter()
                     .filter(|f| f.kind == FolderKind::Templates)
                     .map(move |f| (*account_id, f.id))
             })
-            .collect();
-        self.message_view
-            .emit(MessageViewInput::SetTemplateFolders(folders));
+            .collect()
     }
 
     /// Each account's Drafts folder, in account order.

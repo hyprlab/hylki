@@ -190,6 +190,7 @@ impl MagicStage {
         let look = Look::new(&inks.paper, &inks.paper, &inner.accounts.borrow());
         let was = inner.look.replace(Some((look, inks)));
         if was.is_some_and(|(_, old)| old != inks) {
+            inner.real.borrow_mut().clear();
             self.with_painter(|p| p.keep_pages(|k| k == DESK));
         }
     }
@@ -314,7 +315,25 @@ impl MagicStage {
             }
         }
         inner.pages.borrow_mut().retain(|k, _| stack.iter().any(|(s, _)| s == k));
+        inner.real.borrow_mut().retain(|k, _| stack.iter().any(|(s, _)| s == k));
         self.show_controls();
+        self.wake();
+    }
+
+    /// Whether the reader has a message to show. The sheet it leaves empty
+    /// keeps the picture of the one it had, until the list says what comes.
+    pub(crate) fn set_empty(&self, empty: bool) {
+        let inner = &self.0;
+        if inner.empty.replace(empty) == empty || inner.state.get() != State::On {
+            return;
+        }
+        if empty {
+            let front = inner.scene.borrow().front();
+            if let Some(key) = front {
+                self.keep_face(key, false);
+            }
+        }
+        self.hide_face();
         self.wake();
     }
 
@@ -340,20 +359,88 @@ impl MagicStage {
             return;
         }
         let Some(still) = inner.swap.picture() else { return };
-        let paper = self.layout_to().paper;
-        self.lay_page(key, (paper.w, paper.h), |renderer, inks, size, scale| {
-            let live = under_edge(&Rect::new(0.0, 0.0, size.0, size.1));
-            page::frame(renderer, &still, &live, &inks.paper, size, scale)
-        });
-        inner.read.borrow_mut().insert(key);
-        inner.stale.borrow_mut().remove(&key);
+        self.lay_still(key, &still, false);
+        // Good until it has gone: opened again it is not where it was
+        // scrolled to, and a page drawn ahead takes over.
+        inner.real.borrow_mut().remove(&key);
     }
 
-    /// Draw `key`'s page, `size` in window pixels, and hand it to the card.
+    /// Whether `key`'s sheet wears the page drawn ahead for it, and which
+    /// one: the mark it came with.
+    pub(crate) fn wears(&self, key: Key) -> Option<u64> {
+        let paper = self.layout_to().paper;
+        let real = self.0.real.borrow();
+        real.get(&key).filter(|(_, size)| *size == (paper.w, paper.h)).map(|(mark, _)| *mark)
+    }
+
+    /// Whether a page drawn ahead can go on a sheet now: not while the
+    /// window comes apart or together, or its sheets change their width.
+    pub(crate) fn takes_pages(&self) -> bool {
+        let inner = &self.0;
+        let scene = inner.scene.borrow();
+        inner.state.get() == State::On
+            && scene.phase == Phase::Rest
+            && !scene.writing
+            && scene.aside() == 0.0
+            && inner.resized.get().is_none()
+    }
+
+    /// The reader's picture of `key`'s message, drawn before it is opened.
+    pub(crate) fn set_ahead(&self, key: Key, mark: u64, still: &gdk::Texture) {
+        let inner = &self.0;
+        // The one being read shows what was done to it since.
+        let read = inner.scene.borrow().front() == Some(key) && inner.shown.get() > 0.0;
+        if read || !self.takes_pages() || !inner.scene.borrow().has(key) {
+            return;
+        }
+        self.lay_still(key, still, true);
+        let paper = self.layout_to().paper;
+        inner.real.borrow_mut().insert(key, (mark, (paper.w, paper.h)));
+        self.wake();
+    }
+
+    /// The reader has the message it was given: its sheet wears that at
+    /// once, on its way to the front as it may still be.
+    pub(super) fn reader_ready(&self) {
+        let inner = &self.0;
+        let Some(key) = inner.scene.borrow().front() else { return };
+        if inner.empty.get() || inner.shown.get() > 0.0 || inner.real.borrow().contains_key(&key) || !self.takes_pages() {
+            return;
+        }
+        let this = self.clone();
+        let left = std::cell::Cell::new(2);
+        inner.face.add_tick_callback(move |_, _| {
+            left.set(left.get() - 1);
+            if left.get() > 0 {
+                return glib::ControlFlow::Continue;
+            }
+            let inner = &this.0;
+            let front = inner.scene.borrow().front();
+            if front == Some(key) && !inner.empty.get() && inner.shown.get() == 0.0 && !inner.swap.held() && this.takes_pages() {
+                if let Some(still) = inner.swap.picture() {
+                    this.lay_still(key, &still, true);
+                    this.wake();
+                }
+            }
+            glib::ControlFlow::Break
+        });
+    }
+
+    fn lay_still(&self, key: Key, still: &gdk::Texture, fade: bool) {
+        let paper = self.layout_to().paper;
+        self.lay_page(key, (paper.w, paper.h), fade, |renderer, inks, size, scale| {
+            let live = under_edge(&Rect::new(0.0, 0.0, size.0, size.1));
+            page::frame(renderer, still, &live, &inks.paper, size, scale)
+        });
+    }
+
+    /// Draw `key`'s page, `size` in window pixels, and hand it to the card,
+    /// where it comes up over the last one with `fade`.
     pub(super) fn lay_page(
         &self,
         key: Key,
         size: (f32, f32),
+        fade: bool,
         draw: impl FnOnce(&gtk::gsk::Renderer, &Inks, (f32, f32), f32) -> gdk::Texture,
     ) {
         let Some(native) = self.0.stage.native() else { return };
@@ -361,60 +448,57 @@ impl MagicStage {
         let Some(inks) = self.0.look.borrow().as_ref().map(|(_, i)| *i) else { return };
         let scale = native.surface().map_or(1.0, |s| s.scale()) as f32;
         let texture = draw(&renderer, &inks, size, scale);
-        if let Some(Err(why)) = self.with_painter(|p| p.set_page(key, &texture)) {
+        if let Some(Err(why)) = self.with_painter(|p| p.set_page(key, &texture, fade)) {
             tracing::warn!(target: "hylki::magic", "no page for {key:?}: {why}");
         }
     }
 
-    /// Set one page that is missing, the nearest first: one a frame, which
-    /// leaves the film its time.
+    /// Set one page or name that is missing, the nearest first: one a frame,
+    /// which leaves the film its time.
     fn set_next_page(&self) -> bool {
         let inner = &self.0;
-        let (front, at, coming) = {
+        let (front, at, coming, keys, still) = {
             let scene = inner.scene.borrow();
-            (scene.front(), scene.at, scene.phase == Phase::In)
+            let still = scene.phase == Phase::Rest && !scene.moving();
+            (scene.front(), scene.at, scene.phase == Phase::In, scene.by_distance(), still)
         };
         let to = self.layout_to();
-        let missing = {
-            let painter = inner.painter.borrow();
-            let Some(painter) = painter.as_ref() else { return false };
-            let mut keys = inner.scene.borrow().by_distance();
-            let scene = inner.scene.borrow();
-            let read = inner.read.borrow();
-            // Back in the stack, only the top of a sheet shows, and that
-            // says which message it is on a page alone.
-            // So it is with the front one while another lies on it.
-            let behind = |k: Key| scene.rests_behind(k) || (to.back > 0.0 && Some(k) == front);
-            let still = scene.phase == Phase::Rest && !scene.moving();
-            let stale = inner.stale.borrow();
-            keys.retain(|k| {
-                !painter.has_page(*k)
-                    || (read.contains(k) && behind(*k))
-                    || (still && Some(*k) != front && stale.contains(k))
-            });
-            keys
-        };
-        for key in missing {
+        let native = inner.stage.native();
+        let scale = native.as_ref().and_then(|n| n.surface()).map_or(1.0, |s| s.scale()) as f32;
+        for key in keys {
+            let has = |f: fn(&Painter, Key) -> bool| inner.painter.borrow().as_ref().is_some_and(|p| f(p, key));
+            let Some(page): Option<Page> = inner.pages.borrow().get(&key).cloned() else { continue };
+            // Set again for another width only once it lies still.
+            let stale = still && inner.stale.borrow().contains(&key);
+            if !has(Painter::has_name) || stale {
+                inner.stale.borrow_mut().remove(&key);
+                let renderer = native.as_ref().and_then(|n| n.renderer());
+                let inks = inner.look.borrow().as_ref().map(|(_, i)| *i);
+                let (Some(renderer), Some(inks)) = (renderer, inks) else { return false };
+                let strip = page::strip(inner.stage.upcast_ref(), &renderer, &page, &inks, to.paper.w, scale);
+                if let Some(Err(why)) = self.with_painter(|p| p.set_name(key, &strip)) {
+                    tracing::warn!(target: "hylki::magic", "no name for {key:?}: {why}");
+                }
+                return true;
+            }
+            if has(Painter::has_page) {
+                continue;
+            }
             if coming && Some(key) == front {
                 if at < FACE_AT_MS {
                     continue;
                 }
                 if !inner.swap.held() {
                     self.keep_face(key, false);
-                    if inner.painter.borrow().as_ref().is_some_and(|p| p.has_page(key)) {
+                    if has(Painter::has_page) {
                         return true;
                     }
                 }
             }
-            let page: Option<Page> = inner.pages.borrow().get(&key).cloned();
-            if let Some(page) = page {
-                self.lay_page(key, (to.paper.w, to.paper.h), |renderer, inks, size, scale| {
-                    page::draw(inner.stage.upcast_ref(), renderer, &page, inks, size, scale)
-                });
-                inner.read.borrow_mut().remove(&key);
-                inner.stale.borrow_mut().remove(&key);
-                return true;
-            }
+            self.lay_page(key, (to.paper.w, to.paper.h), false, |renderer, inks, size, scale| {
+                page::draw(inner.stage.upcast_ref(), renderer, &page, inks, size, scale)
+            });
+            return true;
         }
         false
     }
@@ -431,7 +515,9 @@ impl MagicStage {
         let scene = inner.scene.borrow();
         let reading = shown * f64::from(1.0 - scene.aside());
         inner.caption.set_opacity(reading);
-        // The drawer is seen through: its handle goes as it comes.
+        // The drawers are seen through: their handles go as they come.
+        inner.handle.set_opacity(shown * f64::from(1.0 - inner.side_out.get()));
+        inner.handle.set_can_target(shown > 0.5);
         inner.actions.set_opacity(reading * f64::from(1.0 - inner.drawer.get()));
         inner.actions.set_can_target(reading > 0.5);
         for (button, place) in [(&inner.deeper, 1), (&inner.nearer, -1)] {
@@ -443,14 +529,21 @@ impl MagicStage {
         }
     }
 
-    /// How much is left of the arrows with the drawer out, which would show
+    /// How much is left of the arrows with a drawer out, which would show
     /// through it where it lies over them.
     fn beside_drawer(&self) -> f32 {
         let inner = &self.0;
-        let arrows = self.layout_to().deeper;
-        let (_, wide, _, _) = inner.panel.widget().measure(gtk::Orientation::Horizontal, -1);
-        let free = inner.stage.width() as f32 - wide as f32;
-        if arrows.x + arrows.w > free { 1.0 - inner.drawer.get() } else { 1.0 }
+        let layout = self.layout_to();
+        let (from, to) = (layout.deeper.x.min(layout.nearer.x), layout.deeper.x.max(layout.nearer.x) + layout.deeper.w);
+        let wide = |w: &gtk::Revealer| w.measure(gtk::Orientation::Horizontal, -1).1 as f32;
+        let mut left = 1.0;
+        if to > inner.stage.width() as f32 - wide(inner.panel.drawer().widget()) {
+            left -= inner.drawer.get();
+        }
+        if from < wide(inner.side.widget()) {
+            left -= inner.side_out.get();
+        }
+        left.max(0.0)
     }
 
     /// Whether the room may move of its own accord: not against the
@@ -519,9 +612,11 @@ impl MagicStage {
             self.show_controls();
             draw = true;
         }
-        if to(&inner.drawer, if inner.panel.open() { 1.0 } else { 0.0 }, ms / 200.0) {
-            self.show_controls();
-            draw = true;
+        for (out, drawer) in [(&inner.drawer, inner.panel.drawer()), (&inner.side_out, &inner.side)] {
+            if to(out, if drawer.is_open() { 1.0 } else { 0.0 }, ms / 200.0) {
+                self.show_controls();
+                draw = true;
+            }
         }
         for (i, button) in [&inner.deeper, &inner.nearer].into_iter().enumerate() {
             let flags = button.state_flags();
@@ -539,22 +634,23 @@ impl MagicStage {
             let scene = inner.scene.borrow();
             self.with_painter(|p| p.keep_pages(|k| k == DESK || scene.has(k)));
         }
-        let paged = self.set_next_page();
-        draw |= paged;
+        draw |= self.set_next_page();
+        let turning = self.with_painter(|p| p.turn_pages(film)).unwrap_or(false);
+        draw |= turning;
 
         // The reader comes up over the front sheet once that lies flat and
         // the message on it is the one the sheet is for.
         let on_top = self.layout_to().back == 0.0;
         let settled = inner.state.get() == State::On && on_top && inner.scene.borrow().front_settled();
         let mut coming = false;
-        if settled && inner.shown.get() < 1.0 {
+        if settled && !inner.empty.get() && inner.shown.get() < 1.0 {
             coming = true;
             if !inner.swap.held() && inner.changed.get().elapsed().as_millis() > REST_MS {
                 let by = if self.still_life() { 1.0 } else { ms / COME_UP_MS };
                 to(&inner.shown, 1.0, by);
                 self.show_face();
                 if inner.shown.get() >= 1.0 {
-                    // The page's own heading would show above the reader.
+                    // What it shows by now: its remote pictures, say.
                     let front = inner.scene.borrow().front();
                     if let Some(key) = front {
                         self.keep_face(key, false);
@@ -601,6 +697,7 @@ impl MagicStage {
         {
             inner.set_for.set((paper.w, paper.h));
             inner.resized.set(None);
+            inner.real.borrow_mut().clear();
             self.with_painter(|p| p.keep_pages(|k| k == DESK));
         } else if inner.scene.borrow().phase != Phase::Rest {
             // Set for this size to begin with.
@@ -625,6 +722,7 @@ impl MagicStage {
             self.keep_face(front, false);
         }
         inner.panel.close();
+        inner.side.close();
         inner.shown.set(0.0);
         self.show_face();
         inner.state.set(State::Closing);
@@ -669,6 +767,7 @@ impl MagicStage {
         let inner = &self.0;
         inner.state.set(State::Off);
         inner.panel.close();
+        inner.side.close();
         while let Some(left) = inner.desk.first_child() {
             inner.desk.remove(&left);
         }
@@ -684,8 +783,10 @@ impl MagicStage {
         inner.stage.set_child(None::<&gtk::Widget>);
         inner.area.replace(None);
         inner.still.replace(None);
+        inner.empty.set(false);
         inner.pages.borrow_mut().clear();
-        inner.read.borrow_mut().clear();
+        inner.real.borrow_mut().clear();
+        self.clear_ahead();
         inner.stale.borrow_mut().clear();
         inner.reface.set(None);
         inner.over.set(None);

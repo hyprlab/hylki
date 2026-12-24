@@ -3055,18 +3055,31 @@ reader itself: scroll it, click its links and use its keys as usual.
   a message longer than the paper the wheel scrolls it first, and goes on to the
   next one from its end.
 - A click on a message further back brings it to the front.
-- The handle on the left edge slides the sidebar out when the pointer is on it.
-  Another folder picked there becomes the stack.
+- The handle on the left edge slides out a drawer when the pointer is on it, and
+  <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
+  folders of the account picked there. A click on an account opens its Inbox, and
+  the button at the top All Inboxes. Any folder picked becomes the stack, and the
+  drawer stays while the pointer is on it. It has the rail in the classic layout
+  too.
 - The handle on the right edge slides out a drawer with what can be done with the
   message in front: reply, forward, star, tag, archive, move, delete and the rest
   of the toolbar's actions. Their keys work too.
 - <kbd>Esc</kbd> or **Exit** at the top right puts the window together again.
 
 A reply, a forward or a new message is written on a sheet of its own beside the
-message, or in front of it in a narrow window. Sending it sends the sheet off
-into the distance. <kbd>Esc</kbd> closes it, after asking when something has been
+message, or in front of it in a narrow window. The rest of the stack goes out of
+sight meanwhile. Sending it sends the sheet off into the distance and brings the
+stack back. <kbd>Esc</kbd> closes it, after asking when something has been
 written, and leaving the mode takes it along into the window. A draft opens as a
 page to read, with **Edit** on the right.
+
+The messages next in each direction are drawn before you get to them, so that a
+page is there in full as it comes to the front. Only a few are, however long the
+list is. Being drawn ahead does not mark a message as read, sends no read
+receipt and fetches no remote content, unless **Settings → Privacy → Pre-load
+remote content for the next messages** is on. Text and attachments not on this
+computer yet are not downloaded for it while Hylki
+[saves data on a metered connection](#offline-and-metered-connections).
 
 Each sheet is edged in its account's color, which glows under the pointer.
 **Settings → Focus Mode → Stars and moving lights** turns off what is behind the

@@ -536,12 +536,6 @@ impl Scene {
             .any(|s| s.leaving.is_none() && s.target == resting(place))
     }
 
-    /// Whether this sheet stands still with another in front of it.
-    pub(super) fn rests_behind(&self, key: Key) -> bool {
-        self.phase == Phase::Rest
-            && self.sheets.iter().any(|s| s.key == key && s.target >= 1.0 && s.slot == s.target)
-    }
-
     /// The stack's messages, the front one first.
     pub(super) fn by_distance(&self) -> Vec<Key> {
         let mut all: Vec<&Sheet> = self.sheets.iter().filter(|s| s.leaving.is_none()).collect();
@@ -566,11 +560,23 @@ impl Scene {
         let mut all: Vec<(&Sheet, Placed)> = self
             .sheets
             .iter()
-            .map(|s| (s, s.place(layout)))
+            .map(|s| (s, self.place(s, layout)))
             .filter(|(_, p)| p.pose.alpha > 0.002)
             .collect();
         all.sort_by(|a, b| b.0.slot.total_cmp(&a.0.slot));
         all
+    }
+
+    /// Where `sheet` stands. All but the front one draw back into the dark
+    /// while a message is being written, the deepest first, and come again
+    /// the other way round.
+    fn place(&self, sheet: &Sheet, layout: &Layout) -> Placed {
+        let mut placed = sheet.place(layout);
+        let wait = 0.4 * (1.0 - (sheet.slot / DEEPEST as f32).clamp(0.0, 1.0));
+        let away = smooth(wait, wait + 0.6, self.aside) * smooth(0.0, 1.0, sheet.slot);
+        placed.pose.z -= 520.0 * away;
+        placed.pose.alpha *= 1.0 - away;
+        placed
     }
 
     /// The window's own pieces, dropping away one after the other, each
@@ -718,6 +724,23 @@ mod tests {
         let (front, p) = placed.last().unwrap();
         assert_eq!((front.key, p.rect, p.paper), ((1, 2), l.paper, 1.0));
         assert!(s.placed_pieces(&l).is_empty());
+    }
+
+    /// Only the message that is answered stays beside the reply, and the
+    /// others are back once that is gone.
+    #[test]
+    fn the_stack_is_out_of_sight_while_writing() {
+        let mut s = entered();
+        run(&mut s, 2000.0);
+        let before = s.placed(&layout()).len();
+        s.open_desk();
+        run(&mut s, 2000.0);
+        let l = s.layout(1400.0, 900.0);
+        let left: Vec<_> = s.placed(&l).iter().map(|(sheet, p)| (sheet.key, p.pose.alpha)).collect();
+        assert_eq!(left, [((1, 2), 1.0)]);
+        s.end_desk(DeskEnd::Sent);
+        run(&mut s, 2500.0);
+        assert_eq!(s.placed(&layout()).len(), before);
     }
 
     #[test]

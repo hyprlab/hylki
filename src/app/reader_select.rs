@@ -124,6 +124,7 @@ impl AppModel {
                 {
                     self.thread_related_pending = false;
                 }
+                self.related_ahead((account_id, message_id), &messages);
                 let found = messages.len();
                 self.merge_related(account_id, message_id, messages);
                 tracing::debug!(
@@ -545,7 +546,9 @@ impl AppModel {
         // time: freeze the pane first, so they change unseen and show
         // together. What this update emits (the emptied drawer above
         // included) is only handled once it returns, under the freeze.
-        if thread.len() > 1 {
+        // One of its folder, but with the rest of it found already.
+        let known = !solo && self.magic.on && self.thread_cache.contains_key(&body_key(&m));
+        if thread.len() > 1 || known {
             self.reader_swap.freeze();
             // A reply picked out of a reply tree, with the replies under it
             // (#820): a part of a conversation, never stored as the whole

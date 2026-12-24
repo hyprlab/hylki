@@ -225,3 +225,16 @@ fn ctrl_scroll_zoom(
     });
     scroll
 }
+
+/// Whether a menu (any popover) under `widget` is showing.
+pub(crate) fn has_open_popover(widget: &gtk::Widget) -> bool {
+    use gtk::prelude::*;
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        if (c.is::<gtk::Popover>() && c.is_visible()) || has_open_popover(&c) {
+            return true;
+        }
+        child = c.next_sibling();
+    }
+    false
+}

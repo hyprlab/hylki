@@ -51,6 +51,7 @@ use self::chrome::ClassRules;
 use self::page_load::PendingLoad;
 use crate::models::Message;
 
+pub(crate) use document::initial_circle;
 pub(crate) use faces::set_face_tiers;
 pub(crate) use frame::ground_rgba;
 pub(crate) use frame::theme_grounds_for;
@@ -63,7 +64,7 @@ pub(crate) use types::{
     TrState, UnsubState,
 };
 pub(crate) use webview::{
-    keep_tab_out_of_key_translator, new_preview_webview, private_settings, shared_web_context,
+    is_unopened, keep_tab_out_of_key_translator, new_preview_webview, private_settings, shared_web_context,
 };
 
 /// Each card's detected language, with the body length it was worked out

@@ -1,21 +1,15 @@
-//! What can be done with the message in front: a drawer of dark glass at the
-//! right edge that slides out when the pointer is on its handle, as the
-//! sidebar does at the left, and goes again once the pointer has left it.
+//! What can be done with the message in front, in the drawer at the right
+//! edge.
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::rc::Rc;
-use std::time::Duration;
 
 use gtk::prelude::*;
-use gtk::{glib, pango};
+use gtk::pango;
 
 use crate::ui::context_menu::{show_context_menu, MenuEntry, Shown};
 
-/// How long the pointer may be off the panel before it goes.
-const LEAVE_MS: u64 = 320;
-const SLIDE_MS: u32 = 260;
-/// The least room above and below it.
-const EDGE: i32 = 60;
+use super::drawer::Drawer;
 
 /// Actions that belong together. One that opens something elsewhere sends
 /// the panel away.
@@ -32,16 +26,14 @@ struct Row {
 }
 
 struct Inner {
-    slot: gtk::Revealer,
+    drawer: Drawer,
     list: gtk::Box,
-    pointer: gtk::EventControllerMotion,
     rows: RefCell<Vec<Row>>,
     /// What the rows say, group by group, and what they do.
     shown: RefCell<Vec<Vec<Shown>>>,
     groups: RefCell<Vec<ActionGroup>>,
     /// The row used last, which a menu it asks for hangs from.
     used: RefCell<Option<gtk::Button>>,
-    waits: Cell<bool>,
     /// Ask the app for the groups as they are now.
     ask: Box<dyn Fn()>,
 }
@@ -58,120 +50,49 @@ impl Panel {
         scroller.set_propagate_natural_height(true);
         scroller.set_child(Some(&list));
         scroller.add_css_class("magic-panel");
-        frost(&scroller);
-        let slot = gtk::Revealer::new();
-        slot.set_transition_type(gtk::RevealerTransitionType::SlideLeft);
-        slot.set_transition_duration(SLIDE_MS);
-        slot.set_halign(gtk::Align::End);
-        slot.set_valign(gtk::Align::Center);
-        // Clear of the button that ends the mode, however low the window.
-        slot.set_margin_top(EDGE);
-        slot.set_margin_bottom(EDGE);
-        slot.set_child(Some(&scroller));
-        let pointer = gtk::EventControllerMotion::new();
-        slot.add_controller(pointer.clone());
-        let this = Self(Rc::new(Inner {
-            slot,
+        Self(Rc::new(Inner {
+            drawer: Drawer::new(&scroller, gtk::Align::End),
             list,
-            pointer,
             rows: RefCell::default(),
             shown: RefCell::default(),
             groups: RefCell::default(),
             used: RefCell::default(),
-            waits: Cell::new(false),
             ask: Box::new(ask),
-        }));
-        let weak = Rc::downgrade(&this.0);
-        this.0.pointer.connect_leave(move |_| {
-            if let Some(inner) = weak.upgrade() {
-                Self(inner).wait_to_close();
-            }
-        });
-        this
+        }))
     }
 
-    pub(super) fn widget(&self) -> &gtk::Revealer {
-        &self.0.slot
+    pub(super) fn drawer(&self) -> &Drawer {
+        &self.0.drawer
     }
 
     pub(super) fn open(&self) -> bool {
-        self.0.slot.reveals_child()
+        self.0.drawer.is_open()
     }
 
     /// Slide out. `by_keys` puts the keyboard on the first action.
     pub(super) fn show(&self, by_keys: bool) {
         (self.0.ask)();
-        self.0.slot.set_reveal_child(true);
-        if by_keys {
-            let first = self.0.rows.borrow().iter().find(|r| r.button.is_sensitive()).map(|r| r.button.clone());
-            if let Some(button) = first {
-                // Not on screen until the slide has begun.
-                glib::idle_add_local_once(move || {
-                    button.grab_focus();
-                });
-            }
+        if !by_keys {
+            self.0.drawer.open();
+            return;
         }
+        let weak = Rc::downgrade(&self.0);
+        self.0.drawer.open_for_keys(move || {
+            let Some(inner) = weak.upgrade() else { return };
+            let first = inner.rows.borrow().iter().find(|r| r.button.is_sensitive()).map(|r| r.button.clone());
+            if let Some(button) = first {
+                button.grab_focus();
+            }
+        });
     }
 
     pub(super) fn close(&self) {
-        self.0.slot.set_reveal_child(false);
+        self.0.drawer.close();
     }
 
     /// Where a menu that belongs to an action opens, while the panel is out.
     pub(super) fn anchor(&self) -> Option<gtk::Button> {
         self.0.used.borrow().clone().filter(|b| self.open() && b.is_mapped())
-    }
-
-    fn menu_open(&self) -> bool {
-        self.0.rows.borrow().iter().any(|row| {
-            let mut child = row.button.first_child();
-            while let Some(c) = child {
-                if c.is::<gtk::Popover>() && c.is_visible() {
-                    return true;
-                }
-                child = c.next_sibling();
-            }
-            false
-        })
-    }
-
-    /// Whether the pointer is on the panel. After a menu closes the
-    /// controller only knows once the pointer moves, so where it stands is
-    /// asked for too.
-    fn under_pointer(&self) -> bool {
-        let slot = &self.0.slot;
-        let at = || {
-            let native = slot.native()?;
-            let pointer = slot.display().default_seat()?.pointer()?;
-            let (x, y, _) = native.surface()?.device_position(&pointer)?;
-            let (dx, dy) = native.surface_transform();
-            let bounds = slot.compute_bounds(&native)?;
-            Some(bounds.contains_point(&gtk::graphene::Point::new((x - dx) as f32, (y - dy) as f32)))
-        };
-        self.0.pointer.contains_pointer() || at().unwrap_or(false)
-    }
-
-    /// Go once the pointer has stayed away, unless a menu of the panel's is
-    /// open: the pointer is in that.
-    fn wait_to_close(&self) {
-        if self.0.waits.replace(true) {
-            return;
-        }
-        let weak = Rc::downgrade(&self.0);
-        glib::timeout_add_local(Duration::from_millis(LEAVE_MS), move || {
-            let Some(inner) = weak.upgrade() else {
-                return glib::ControlFlow::Break;
-            };
-            let this = Self(inner);
-            if this.open() && !this.under_pointer() {
-                if this.menu_open() {
-                    return glib::ControlFlow::Continue;
-                }
-                this.close();
-            }
-            this.0.waits.set(false);
-            glib::ControlFlow::Break
-        });
     }
 
     /// The actions as they are now. The rows stay the same widgets as long
@@ -257,13 +178,4 @@ impl Panel {
             self.close();
         }
     }
-}
-
-/// Blur what is seen through `glass`, where this GTK can. One that cannot
-/// calls the property an error, which the handler keeps out of the log.
-fn frost(glass: &gtk::ScrolledWindow) {
-    let css = gtk::CssProvider::new();
-    css.connect_parsing_error(|_, _, _| {});
-    css.load_from_string(".magic-panel { backdrop-filter: blur(18px); }");
-    gtk::style_context_add_provider_for_display(&glass.display(), &css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
 }

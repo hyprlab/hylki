@@ -23,6 +23,7 @@ pub(super) struct Mesh {
 }
 
 /// A picture on the card.
+#[derive(Clone, Copy)]
 pub(super) struct Picture {
     pub(super) id: glow::Texture,
     pub(super) width: i32,

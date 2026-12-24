@@ -1,19 +1,23 @@
-//! A message set as a page, for the sheets of the stack: who, when, what
-//! about, and how it begins. The one in front is the live reader instead,
-//! and a page once read keeps the reader's own picture.
+//! What is on the sheets of the stack: the reader's own picture of the
+//! message, set ahead of time, or until there is one a page that says who,
+//! when, what about, and how it begins. The strip along a sheet's top is a
+//! picture of its own, since it goes as the sheet comes to the front.
 
 use gtk::prelude::*;
 use gtk::{gdk, graphene, gsk, pango};
 
 use super::camera::{Rect, PAPER_EDGE};
-use crate::ui::initials::InitialsPaintable;
+use crate::ui::message_view::{ground_rgba, initial_circle, theme_grounds_for};
 
 /// What a page says.
 #[derive(Clone, Debug)]
 pub(crate) struct Page {
     pub(crate) sender: String,
+    pub(crate) address: String,
     pub(crate) subject: String,
     pub(crate) date: String,
+    /// The date as the message itself gives it.
+    pub(crate) sent: String,
     /// How the message begins, as text.
     pub(crate) text: String,
     pub(crate) account: String,
@@ -26,6 +30,10 @@ pub(crate) struct Page {
 pub(super) struct Inks {
     pub(super) paper: gdk::RGBA,
     pub(super) ink: gdk::RGBA,
+    /// What the reader lays its cards on, and the cards themselves.
+    ground: gdk::RGBA,
+    card: gdk::RGBA,
+    dark: bool,
 }
 
 impl Inks {
@@ -45,15 +53,23 @@ impl Inks {
             over(ink.blue(), paper.blue()),
             1.0,
         );
-        Self { paper, ink }
+        let dark = adw::StyleManager::default().is_dark();
+        let (card, ground, _) = theme_grounds_for(widget, dark);
+        Self { paper, ink, ground: ground_rgba(&ground), card: ground_rgba(&card), dark }
     }
 }
 
 /// The most text a page can show, whatever the message holds.
 const TEXT_LIMIT: usize = 2600;
-/// The page's side margin, about the reader's own.
-const MARGIN: f32 = 24.0;
-const FACE: f32 = 36.0;
+/// Where the reader has things, in pixels from the paper's edges, so that a
+/// page gives way to its picture with little moving.
+const MARGIN: f32 = 27.0;
+const CARD: f32 = 17.0;
+const CARD_MARGIN: f32 = 16.0;
+const FACE: f32 = 26.0;
+/// How high the strip with a message's name is: its text hangs a little
+/// below the paper's edge, where the reader has nothing yet.
+const STRIP: f32 = PAPER_EDGE + 6.0;
 
 /// Set `page` on a sheet of `size` (window pixels), at `scale`.
 pub(super) fn draw(
@@ -69,24 +85,9 @@ pub(super) fn draw(
     let (w, h) = size;
     snap.append_color(&inks.paper, &graphene::Rect::new(0.0, 0.0, w, h));
 
-    let left = MARGIN;
-    let wide = (w - 2.0 * left).max(40.0);
-    let base = {
-        let set = widget.pango_context().font_description();
-        let size = set.map_or(0, |d| d.size());
-        if size > 0 { size as f32 / pango::SCALE as f32 } else { 11.0 }
-    };
-    let set = |text: &str, times: f32, weight: pango::Weight, lines: i32, width: f32| {
-        let layout = widget.create_pango_layout(Some(text));
-        let mut font = layout.context().font_description().unwrap_or_default();
-        font.set_size((base * times * pango::SCALE as f32) as i32);
-        font.set_weight(weight);
-        layout.set_font_description(Some(&font));
-        layout.set_width((width * pango::SCALE as f32) as i32);
-        layout.set_wrap(pango::WrapMode::WordChar);
-        layout.set_ellipsize(pango::EllipsizeMode::End);
-        layout.set_height(-lines);
-        layout
+    let wide = (w - 2.0 * MARGIN).max(40.0);
+    let set = |text: &str, px: f32, weight: pango::Weight, lines: i32, width: f32| {
+        set(widget, text, px, weight, lines, width)
     };
     let put = |layout: &pango::Layout, x: f32, y: f32, color: &gdk::RGBA| {
         snap.save();
@@ -95,70 +96,126 @@ pub(super) fn draw(
         snap.restore();
     };
     let faint = |a: f32| gdk::RGBA::new(inks.ink.red(), inks.ink.green(), inks.ink.blue(), a);
-    // What shows of a sheet behind another is its top: it says which message
-    // it is.
-    let when = set(&page.date, 0.72, pango::Weight::Normal, 1, wide * 0.35);
-    let taken = when.pixel_size().0 as f32;
-    put(&when, left + wide - taken, 5.0, &faint(0.62));
-    let who = set(&page.sender, 0.78, pango::Weight::Bold, 1, wide * 0.32);
-    put(&who, left, 4.0, &inks.ink);
-    let at = who.pixel_size().0 as f32 + 10.0;
-    let what = set(&page.subject, 0.78, pango::Weight::Normal, 1, (wide - at - taken - 16.0).max(20.0));
-    put(&what, left + at, 4.0, &faint(0.78));
-
-    let mut y = PAPER_EDGE + 14.0;
-
-    if !page.account.is_empty() {
-        let name = set(&page.account, 0.82, pango::Weight::Bold, 1, wide);
-        let (nw, nh) = name.pixel_size();
-        let chip = graphene::Rect::new(left, y, nw as f32 + 20.0, nh as f32 + 6.0);
-        let round = gsk::RoundedRect::from_rect(chip, chip.height() / 2.0);
-        snap.push_rounded_clip(&round);
-        snap.append_color(&page.color, &chip);
+    let round = |rect: &graphene::Rect, r: f32, color: &gdk::RGBA| {
+        snap.push_rounded_clip(&gsk::RoundedRect::from_rect(*rect, r));
+        snap.append_color(color, rect);
         snap.pop();
-        let on = gdk::RGBA::parse(crate::color::readable_text(&crate::color::to_hex(&page.color)))
-            .unwrap_or(gdk::RGBA::WHITE);
-        put(&name, left + 10.0, y + 3.0, &on);
-        y += chip.height() + 12.0;
-    }
+    };
 
-    let subject = set(&page.subject, 1.5, pango::Weight::Ultrabold, 2, wide);
-    put(&subject, left, y, &inks.ink);
-    y += subject.pixel_size().1 as f32 + 16.0;
-
-    let circle = graphene::Rect::new(left, y, FACE, FACE);
-    snap.push_rounded_clip(&gsk::RoundedRect::from_rect(circle, FACE / 2.0));
-    match (&page.face, InitialsPaintable::for_name(&page.sender)) {
-        (Some(face), _) => snap.append_texture(face, &circle),
-        (None, Some(initials)) => {
-            snap.save();
-            snap.translate(&graphene::Point::new(left, y));
-            initials.snapshot(&snap, f64::from(FACE), f64::from(FACE));
-            snap.restore();
-        }
-        (None, None) => snap.append_color(&faint(0.15), &circle),
+    let mut y = PAPER_EDGE + 5.0;
+    if !page.account.is_empty() {
+        let color = crate::color::to_hex(&page.color);
+        let text = crate::color::tinted_text(&color, 0.18, &crate::color::to_hex(&inks.paper), 4.5);
+        let name = set(&page.account, 11.0, pango::Weight::Bold, 1, wide * 0.7);
+        let (nw, nh) = name.pixel_size();
+        let chip = graphene::Rect::new(MARGIN, y, nw as f32 + 18.0, 17.0);
+        let mut ground = page.color;
+        ground.set_alpha(0.18);
+        round(&chip, 8.5, &ground);
+        put(&name, MARGIN + 9.0, y + (17.0 - nh as f32) / 2.0, &gdk::RGBA::parse(&text).unwrap_or(inks.ink));
+        y += 17.0 + 12.0;
     }
-    snap.pop();
-    let date = set(&page.date, 0.9, pango::Weight::Normal, 1, wide * 0.4);
-    let (dw, dh) = date.pixel_size();
-    put(&date, left + wide - dw as f32, y + (FACE - dh as f32) / 2.0, &faint(0.6));
-    let names = (wide - FACE - 12.0 - dw as f32 - 16.0).max(20.0);
-    let sender = set(&page.sender, 1.0, pango::Weight::Bold, 1, names);
-    let sh = sender.pixel_size().1 as f32;
-    put(&sender, left + FACE + 12.0, y + (FACE - sh) / 2.0, &inks.ink);
-    y += FACE + 14.0;
-    snap.append_color(&faint(0.12), &graphene::Rect::new(left, y, wide, 1.0));
-    y += 18.0;
+    let subject = set(&page.subject, 20.0, pango::Weight::Bold, 2, wide);
+    put(&subject, MARGIN, y, &inks.ink);
+    y += subject.pixel_size().1 as f32 + 18.0;
+    snap.append_color(&inks.ground, &graphene::Rect::new(0.0, y, w, (h - y).max(0.0)));
+    y += 14.0;
 
     let text: String = page.text.chars().take(TEXT_LIMIT).collect();
-    let body = set(&text, 1.05, pango::Weight::Normal, 200, wide);
-    body.set_line_spacing(1.25);
-    let foot = h - PAPER_EDGE - 8.0;
-    if foot > y {
-        snap.push_clip(&graphene::Rect::new(0.0, y, w, foot - y));
-        put(&body, left, y, &faint(0.88));
-        snap.pop();
+    let across = w - 2.0 * (CARD + CARD_MARGIN + 4.0);
+    let body = set(&text, 14.0, pango::Weight::Normal, 200, across.max(40.0));
+    body.set_line_spacing(1.2);
+    let tall = (72.0 + body.pixel_size().1 as f32 + 20.0).min((h - y - CARD).max(1.0));
+    round(&graphene::Rect::new(CARD, y, w - 2.0 * CARD, tall), 12.0, &inks.card);
+
+    let (left, right) = (CARD + CARD_MARGIN, w - CARD - CARD_MARGIN);
+    let circle = graphene::Rect::new(left, y + 11.0, FACE, FACE);
+    let middle = |layout: &pango::Layout| y + 11.0 + (FACE - layout.pixel_size().1 as f32) / 2.0;
+    match &page.face {
+        Some(face) => {
+            snap.push_rounded_clip(&gsk::RoundedRect::from_rect(circle, FACE / 2.0));
+            snap.append_texture(face, &circle);
+            snap.pop();
+        }
+        None => {
+            let (initial, hue, light) = initial_circle(&page.sender, &page.address, inks.dark);
+            round(&circle, FACE / 2.0, &crate::ui::initials::hsl(f64::from(hue), 0.52, f64::from(light) / 100.0));
+            let letter = set(&initial, 12.0, pango::Weight::Bold, 1, FACE);
+            let x = left + (FACE - letter.pixel_size().0 as f32) / 2.0;
+            put(&letter, x, middle(&letter), &gdk::RGBA::WHITE);
+        }
     }
+    let date = set(&page.sent, 12.0, pango::Weight::Normal, 1, across * 0.4);
+    let at = right - 38.0 - date.pixel_size().0 as f32;
+    put(&date, at, middle(&date), &faint(0.6));
+    let x = left + FACE + 8.0;
+    let sender = set(&page.sender, 14.0, pango::Weight::Bold, 1, (at - x - 16.0).max(20.0));
+    put(&sender, x, middle(&sender), &inks.ink);
+    let x = x + sender.pixel_size().0 as f32 + 8.0;
+    if page.address != page.sender && at - x > 60.0 {
+        let address = set(&page.address, 13.0, pango::Weight::Normal, 1, at - x - 16.0);
+        put(&address, x, middle(&address), &faint(0.55));
+    }
+    snap.push_clip(&graphene::Rect::new(CARD, y, w - 2.0 * CARD, tall));
+    put(&body, left + 4.0, y + 70.0, &faint(0.94));
+    snap.pop();
+    render(renderer, snap, size, scale)
+}
+
+/// `text` laid out in the window's font, `px` high.
+fn set(
+    widget: &gtk::Widget,
+    text: &str,
+    px: f32,
+    weight: pango::Weight,
+    lines: i32,
+    width: f32,
+) -> pango::Layout {
+    let layout = widget.create_pango_layout(Some(text));
+    let mut font = layout.context().font_description().unwrap_or_default();
+    font.set_absolute_size(f64::from(px) * f64::from(pango::SCALE));
+    font.set_weight(weight);
+    layout.set_font_description(Some(&font));
+    layout.set_width((width * pango::SCALE as f32) as i32);
+    layout.set_wrap(pango::WrapMode::WordChar);
+    layout.set_ellipsize(pango::EllipsizeMode::End);
+    layout.set_height(-lines);
+    layout
+}
+
+/// The strip along the top of `page`'s sheet, which is all that shows of one
+/// behind another: it says which message it is.
+pub(super) fn strip(
+    widget: &gtk::Widget,
+    renderer: &gsk::Renderer,
+    page: &Page,
+    inks: &Inks,
+    width: f32,
+    scale: f32,
+) -> gdk::Texture {
+    let snap = gtk::Snapshot::new();
+    snap.scale(scale, scale);
+    let size = (width, STRIP);
+    // Its own ground, or a page that is not blank there would show through.
+    snap.append_color(&inks.paper, &graphene::Rect::new(0.0, 0.0, size.0, size.1));
+    let left = MARGIN;
+    let wide = (width - 2.0 * left).max(40.0);
+    let put = |layout: &pango::Layout, x: f32, y: f32, color: &gdk::RGBA| {
+        snap.save();
+        snap.translate(&graphene::Point::new(x, y));
+        snap.append_layout(layout, color);
+        snap.restore();
+    };
+    let faint = |a: f32| gdk::RGBA::new(inks.ink.red(), inks.ink.green(), inks.ink.blue(), a);
+    let when = set(widget, &page.date, 10.5, pango::Weight::Normal, 1, wide * 0.35);
+    let taken = when.pixel_size().0 as f32;
+    put(&when, left + wide - taken, 5.0, &faint(0.62));
+    let who = set(widget, &page.sender, 11.5, pango::Weight::Bold, 1, wide * 0.32);
+    put(&who, left, 4.0, &inks.ink);
+    let at = who.pixel_size().0 as f32 + 10.0;
+    let room = (wide - at - taken - 16.0).max(20.0);
+    let what = set(widget, &page.subject, 11.5, pango::Weight::Normal, 1, room);
+    put(&what, left + at, 4.0, &faint(0.78));
     render(renderer, snap, size, scale)
 }
 

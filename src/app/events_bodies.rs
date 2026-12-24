@@ -244,6 +244,7 @@ impl AppModel {
         if let Some(k) = key {
             self.attachment_cache.insert(k, items.clone());
         }
+        self.look_ahead();
         self.resume_auto_forwards(account_id, message_id, key, false);
         let is_target = |m: &Message| is_event_target(m, key, account_id, message_id);
         // A file the gallery asked for: hand the bytes straight over so
@@ -326,6 +327,7 @@ impl AppModel {
         if let Some(k) = key {
             self.body_cache.insert(k, body.clone());
         }
+        self.look_ahead();
         self.print_body_arrived(account_id, message_id, &body);
         // The new-mail notification may be waiting on this body for a
         // verification code.

@@ -13,6 +13,7 @@ use crate::ui::context_menu::MenuEntry;
 use crate::ui::magic::{Accounts, ActionGroup, DeskEnd, Key, MagicEvent, MagicStage, Measured, Page};
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::MessageViewInput;
+use crate::ui::sidebar::SidebarInput;
 
 use super::conversation::body_key;
 use super::model::AppModel;
@@ -20,12 +21,18 @@ use super::msg::AppMsg;
 use super::AppModelWidgets;
 use crate::models::FolderKind;
 
+mod ahead;
+
 #[derive(Debug)]
 pub(crate) enum MagicMsg {
     Toggle,
     Stage(MagicEvent),
     /// Write on in the draft or template in front.
     EditDraft,
+    /// See whether a message next in line is to be drawn.
+    LookAhead,
+    /// One is; whether all of it.
+    DrawnAhead(bool),
 }
 
 /// How much of a body is looked through for the page's first lines.
@@ -47,11 +54,11 @@ pub(crate) struct Magic {
     stepped: bool,
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
+    ahead: ahead::Ahead,
 }
 
 impl AppModel {
-    /// Put the stage between the peek panel and the panes, so the sidebar
-    /// slides out over the room as it does over the panes.
+    /// Put the stage between the peek panel and the panes.
     pub(super) fn init_magic(
         &mut self,
         root: &adw::ApplicationWindow,
@@ -110,6 +117,8 @@ impl AppModel {
             MagicMsg::Toggle if self.magic.on => self.leave_magic(),
             MagicMsg::Toggle => self.enter_magic(sender),
             MagicMsg::Stage(event) => self.on_magic_stage(event, sender),
+            MagicMsg::LookAhead => self.on_look_ahead(),
+            MagicMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
             MagicMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
                     self.open_draft(m, true, Default::default(), sender);
@@ -123,6 +132,7 @@ impl AppModel {
             MagicEvent::Failed(why) => {
                 self.magic_is(false);
                 self.magic.reading = false;
+                self.take_back_sidebar();
                 self.notice_error(
                     i18n("Magic Focus Mode needs OpenGL, which could not be started: {error}")
                         .replace("{error}", &why),
@@ -135,8 +145,11 @@ impl AppModel {
                     self.open_selected();
                 }
                 self.compose_onto_desk();
+                self.look_ahead();
             }
             MagicEvent::Gone => {
+                self.end_ahead();
+                self.take_back_sidebar();
                 // Asked for again while it was on its way out.
                 self.magic.told = Default::default();
                 // The reader lost the keyboard on its way back.
@@ -156,22 +169,24 @@ impl AppModel {
             }
             _ if !self.magic.on => {}
             MagicEvent::Step(delta) => {
+                self.magic.ahead.heading = delta.signum();
                 self.message_list.emit(MessageListInput::StepConversation(delta));
             }
             MagicEvent::Open(key) => {
                 self.message_list.emit(MessageListInput::SelectAndLoad(key));
             }
-            // An open sidebar goes first, then what is being written, which
-            // asks whether to keep it.
-            MagicEvent::Back if self.sidebar_peek => self.close_sidebar_peek(),
+            // What is being written goes first, which asks whether to keep it.
             MagicEvent::Back if self.magic_writes() => self.to_desk_composer(ComposeInput::Cancel),
             MagicEvent::Back | MagicEvent::Leave => self.leave_magic(),
-            MagicEvent::Sidebar => self.show_magic_sidebar(),
+            MagicEvent::Sidebar { by_keys } => self.show_magic_sidebar(by_keys),
             MagicEvent::Actions => self.sync_magic_actions(sender),
             MagicEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
             MagicEvent::Settled => {
+                self.lend_sidebar();
+                self.look_ahead();
                 // So that Space and Page Down scroll it.
-                if !self.sidebar_peek && !self.magic_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
+                let in_drawer = self.magic.stage.as_ref().is_some_and(MagicStage::drawer_has_keys);
+                if !in_drawer && !self.magic_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
                     self.message_view.emit(MessageViewInput::FocusBody);
                 }
             }
@@ -179,11 +194,10 @@ impl AppModel {
         }
     }
 
-    fn show_magic_sidebar(&mut self) {
-        if !self.sidebar_peek {
-            self.rail_active = false;
-            self.set_sidebar_peek(true, true);
-            self.peek_by_hover = true;
+    fn show_magic_sidebar(&mut self, by_keys: bool) {
+        self.lend_sidebar();
+        if let Some(stage) = &self.magic.stage {
+            stage.show_side(by_keys);
         }
     }
 
@@ -193,12 +207,58 @@ impl AppModel {
         if !self.magic.on {
             return false;
         }
-        if self.sidebar_peek {
-            self.close_sidebar_peek();
-        } else {
-            self.show_magic_sidebar();
+        match &self.magic.stage {
+            Some(stage) if stage.side_shown() => stage.close_drawers(),
+            _ => self.show_magic_sidebar(true),
         }
         true
+    }
+
+    /// A click in the drawer left the keyboard on the row it picked: give the
+    /// arrows back to the stack. `false` when the mode is off.
+    pub(super) fn free_magic_keys(&self) -> bool {
+        match &self.magic.stage {
+            Some(stage) if self.magic.on => stage.free_keys(),
+            _ => return false,
+        }
+        true
+    }
+
+    /// Put the floating sidebar's rows on the stage's glass, the account
+    /// rail with them whichever layout the window has. Not before the room
+    /// is up: they take a moment to be made, and the panel they come from
+    /// may still be sliding away.
+    fn lend_sidebar(&self) {
+        let (Some(stage), Some(panel)) = (&self.magic.stage, self.peek_panel()) else {
+            return;
+        };
+        if stage.has_side() {
+            return;
+        }
+        panel.set_content(None::<&gtk::Widget>);
+        stage.set_side(self.peek_sidebar.widget(), self.magic_sidebar_width());
+        self.peek_sidebar.emit(SidebarInput::SetGlass(true));
+    }
+
+    fn take_back_sidebar(&self) {
+        let (Some(stage), Some(panel)) = (&self.magic.stage, self.peek_panel()) else {
+            return;
+        };
+        if let Some(sidebar) = stage.take_side() {
+            panel.set_content(Some(&sidebar));
+            self.peek_sidebar.emit(SidebarInput::SetGlass(false));
+        }
+    }
+
+    fn peek_panel(&self) -> Option<adw::ToolbarView> {
+        self.peek_split.as_ref()?.sidebar().and_downcast()
+    }
+
+    /// Keep the drawer as wide as the text needs it.
+    pub(super) fn size_magic_sidebar(&self) {
+        if let Some(stage) = &self.magic.stage {
+            stage.size_side(self.magic_sidebar_width());
+        }
     }
 
     fn magic_is(&mut self, on: bool) {
@@ -243,9 +303,6 @@ impl AppModel {
             return;
         }
         self.magic_is(false);
-        if self.sidebar_peek {
-            self.close_sidebar_peek();
-        }
         self.compose_off_desk();
         // It takes its picture of the message before that is cleared.
         if let Some(stage) = &self.magic.stage {
@@ -327,6 +384,7 @@ impl AppModel {
             stage.enter(told.0.clone(), told.1.clone());
         }
         self.magic.told = told;
+        self.look_ahead();
     }
 
     /// What the panel at the right offers for the message in front, while it
@@ -379,6 +437,14 @@ impl AppModel {
             Some(stage) if self.magic.on && stage.up() => stage.anchor(),
             _ if button.is_mapped() => button.clone(),
             _ => self.reader_overflow_btn.clone(),
+        }
+    }
+
+    /// The reader is about to show a message, or none: said before it does,
+    /// while it still has the last one.
+    pub(super) fn magic_reader_holds(&self, message: bool) {
+        if let Some(stage) = self.magic.stage.as_ref().filter(|_| self.magic.on) {
+            stage.set_empty(!message);
         }
     }
 
@@ -474,6 +540,8 @@ impl AppModel {
         let text = begins(&html_to_text(body));
         Page {
             sender: if name.trim().is_empty() { address.clone() } else { name },
+            address: address.clone(),
+            sent: m.datetime_full(),
             subject: if m.subject.trim().is_empty() {
                 i18n("(no subject)")
             } else {

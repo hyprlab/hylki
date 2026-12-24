@@ -108,8 +108,17 @@ impl AppModel {
         }
     }
 
+    /// The width of Magic Focus Mode's sidebar, which always has the rail:
+    /// the docked one's otherwise, or the usual one in the phone layout.
+    pub(super) fn magic_sidebar_width(&self) -> i32 {
+        let folders = (SIDEBAR_WIDTH * text_factor()).round();
+        let extra = if self.phone.on { 0.0 } else { self.sidebar_extra.get() };
+        (folders + extra) as i32 + crate::ui::sidebar::ACCOUNT_RAIL_WIDTH
+    }
+
     /// Size the floating sidebar.
     pub(super) fn apply_peek_width(&self) {
+        self.size_magic_sidebar();
         if let Some(peek) = &self.peek_split {
             let width = self.peek_sidebar_width();
             peek.set_min_sidebar_width(width);

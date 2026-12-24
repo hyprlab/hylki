@@ -21,10 +21,12 @@ use gtk::{gdk, glib, graphene};
 use crate::i18n::i18n;
 use crate::ui::reader_swap::ReaderSwap;
 
+mod ahead;
 mod arrows;
 mod camera;
 mod desk;
 mod draw;
+mod drawer;
 mod film;
 mod gl;
 mod page;
@@ -33,11 +35,13 @@ mod pieces;
 mod scene;
 mod wheel;
 
+pub(crate) use ahead::{AheadReader, Order};
 use camera::Layout;
 use draw::{Look, Painter};
 use page::Inks;
 pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
+use drawer::Drawer;
 use panel::Panel;
 pub(crate) use scene::{DeskEnd, Key};
 use scene::Scene;
@@ -53,8 +57,9 @@ pub(crate) enum MagicEvent {
     Leave,
     /// Escape: out of whatever is innermost.
     Back,
-    /// The pointer is on the handle: show the sidebar.
-    Sidebar,
+    /// The drawer with the accounts and folders is asked for, from the
+    /// keyboard or with the pointer on its handle.
+    Sidebar { by_keys: bool },
     /// The panel of actions wants to know what they are now.
     Actions,
     /// What is being written can be written on.
@@ -90,6 +95,12 @@ enum State {
     Closing,
 }
 
+/// What a page was drawn from, as a mark, and the size it was drawn at.
+type Worn = (u64, (f32, f32));
+
+/// The height the drawer at the left stops at in a high window.
+const SIDE_HIGH: i32 = 780;
+
 struct Inner {
     /// Holds the panes, with the stage laid over them.
     root: gtk::Overlay,
@@ -108,6 +119,11 @@ struct Inner {
     /// What can be done with the message in front, and its handle.
     panel: Panel,
     actions: gtk::Button,
+    /// The accounts and folders, and their handle: the drawer, and the glass
+    /// the sidebar is lent to while the mode is on.
+    side: Drawer,
+    glass: gtk::Box,
+    handle: gtk::Button,
     /// The face of the sheet being written on: a composer, while there is
     /// one. How far that has come up over its sheet, and since when it is
     /// there.
@@ -122,8 +138,10 @@ struct Inner {
     look: RefCell<Option<(Look, Inks)>>,
     accounts: RefCell<Accounts>,
     pages: RefCell<HashMap<Key, Page>>,
-    /// The sheets that wear the reader's picture.
-    read: RefCell<HashSet<Key>>,
+    /// The sheets that wear a page drawn ahead of opening them.
+    real: RefCell<HashMap<Key, Worn>>,
+    /// Where the reader is that draws those, unseen on the front sheet.
+    ahead: gtk::Box,
     /// The sheets to be set again for another width, once they lie still,
     /// and since when the reader has had that width.
     stale: RefCell<HashSet<Key>>,
@@ -140,11 +158,14 @@ struct Inner {
     /// may: what is in front changed then.
     shown: Cell<f32>,
     changed: Cell<Instant>,
+    /// The reader has no message: it says so, which is not for a sheet.
+    empty: Cell<bool>,
     /// The film stands while the window is being put together under it.
     paused: Cell<bool>,
     controls: Cell<f32>,
-    /// How far the drawer at the right is out, 0 to 1.
+    /// How far the drawers at the right and at the left are out, 0 to 1.
     drawer: Cell<f32>,
+    side_out: Cell<f32>,
     levels: [Cell<f32>; 4],
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
@@ -188,6 +209,13 @@ impl MagicStage {
         face.add_css_class("magic-face");
         face.set_overflow(gtk::Overflow::Hidden);
 
+        let ahead = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        ahead.set_opacity(film::UNSEEN);
+        ahead.set_can_target(false);
+        ahead.set_can_focus(false);
+        ahead.set_overflow(gtk::Overflow::Hidden);
+        ahead.update_state(&[gtk::accessible::State::Hidden(true)]);
+
         // Along the top the window can be moved, as by its header bar.
         let strip = gtk::WindowHandle::new();
         let deeper = arrow_button(&i18n("Next message"));
@@ -208,6 +236,14 @@ impl MagicStage {
         let emit: Rc<dyn Fn(MagicEvent)> = Rc::new(emit);
         let ask = emit.clone();
         let panel = Panel::new(move || ask(MagicEvent::Actions));
+        let glass = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        glass.add_css_class("magic-side");
+        glass.set_overflow(gtk::Overflow::Hidden);
+        let side = Drawer::new(&glass, gtk::Align::Start);
+        // Its place is worked out in full (see `place_children`).
+        side.widget().set_valign(gtk::Align::Fill);
+        side.widget().set_margin_top(0);
+        side.widget().set_margin_bottom(0);
         let content = adw::ButtonContent::new();
         content.set_icon_name("adw-application-exit-symbolic");
         content.set_label(&i18n("Exit"));
@@ -222,7 +258,8 @@ impl MagicStage {
         caption.set_can_target(false);
 
         for w in [
-            strip.upcast_ref::<gtk::Widget>(),
+            ahead.upcast_ref::<gtk::Widget>(),
+            strip.upcast_ref(),
             face.upcast_ref(),
             deeper.upcast_ref(),
             nearer.upcast_ref(),
@@ -231,7 +268,8 @@ impl MagicStage {
             close.upcast_ref(),
             caption.upcast_ref(),
             desk.upcast_ref(),
-            panel.widget().upcast_ref(),
+            panel.drawer().widget().upcast_ref(),
+            side.widget().upcast_ref(),
         ] {
             stage.add_overlay(w);
         }
@@ -247,7 +285,6 @@ impl MagicStage {
             swap: swap.clone(),
             chrome: vec![
                 strip.clone().upcast(),
-                handle.clone().upcast(),
                 close.clone().upcast(),
             ],
             painter: RefCell::default(),
@@ -256,7 +293,8 @@ impl MagicStage {
             look: RefCell::default(),
             accounts: RefCell::default(),
             pages: RefCell::default(),
-            read: RefCell::default(),
+            real: RefCell::default(),
+            ahead,
             stale: RefCell::default(),
             reface: Cell::new(None),
             state: Cell::new(State::Off),
@@ -266,9 +304,11 @@ impl MagicStage {
             resized: Cell::new(None),
             shown: Cell::new(0.0),
             changed: Cell::new(Instant::now()),
+            empty: Cell::new(false),
             paused: Cell::new(false),
             controls: Cell::new(0.0),
             drawer: Cell::new(0.0),
+            side_out: Cell::new(0.0),
             levels: Default::default(),
             over: Cell::new(None),
             over_desk: Cell::new(false),
@@ -286,14 +326,23 @@ impl MagicStage {
             caption,
             panel,
             actions,
+            side,
+            glass,
+            handle,
             desk,
             desk_account: Cell::new(0),
             desk_shown: Cell::new(0.0),
             desk_since: Cell::new(Instant::now()),
         });
         let this = Self(inner);
-        this.place_children(&strip, &handle, &close);
-        this.wire(&handle, &close);
+        this.place_children(&strip, &close);
+        this.wire(&close);
+        let weak = Rc::downgrade(&this.0);
+        swap.connect_revealed(move |ready| {
+            if let Some(inner) = weak.upgrade().filter(|i| ready && i.state.get() == State::On) {
+                MagicStage(inner).reader_ready();
+            }
+        });
         this
     }
 
@@ -340,6 +389,99 @@ impl MagicStage {
         self.0.panel.anchor().unwrap_or_else(|| self.0.actions.clone())
     }
 
+    /// Whether the drawer at the left has the sidebar in it.
+    pub(crate) fn has_side(&self) -> bool {
+        self.0.glass.first_child().is_some()
+    }
+
+    /// Put `sidebar` on the glass of the drawer at the left, `width` wide.
+    pub(crate) fn set_side(&self, sidebar: &impl IsA<gtk::Widget>, width: i32) {
+        self.0.glass.append(sidebar);
+        self.size_side(width);
+    }
+
+    pub(crate) fn size_side(&self, width: i32) {
+        self.0.glass.set_size_request(width, -1);
+    }
+
+    /// Give the sidebar back.
+    pub(crate) fn take_side(&self) -> Option<gtk::Widget> {
+        let sidebar = self.0.glass.first_child()?;
+        self.0.glass.remove(&sidebar);
+        Some(sidebar)
+    }
+
+    /// Slide the drawer at the left out. `by_keys` puts the keyboard on what
+    /// is open in it.
+    pub(crate) fn show_side(&self, by_keys: bool) {
+        let inner = &self.0;
+        if inner.state.get() != State::On {
+            return;
+        }
+        inner.panel.close();
+        if !by_keys {
+            inner.side.open();
+            return;
+        }
+        let glass = inner.glass.downgrade();
+        inner.side.open_for_keys(move || {
+            let Some(glass) = glass.upgrade() else { return };
+            if !picked_row(glass.upcast_ref()).is_some_and(|row| row.grab_focus()) {
+                glass.child_focus(gtk::DirectionType::TabForward);
+            }
+        });
+    }
+
+    pub(crate) fn side_shown(&self) -> bool {
+        self.0.side.is_open()
+    }
+
+    /// Whether the keyboard is in a drawer, which it then stays in.
+    pub(crate) fn drawer_has_keys(&self) -> bool {
+        let focus = self.0.root.root().and_then(|r| r.focus());
+        [self.0.panel.drawer(), &self.0.side].into_iter().any(|d| d.has(focus.as_ref()))
+    }
+
+    /// Send both drawers away, and the keyboard back to the message if it
+    /// was in one.
+    pub(crate) fn close_drawers(&self) {
+        let had = self.drawer_has_keys();
+        self.0.panel.close();
+        self.0.side.close();
+        if had {
+            self.free_keys();
+            self.emit(MagicEvent::Settled);
+        }
+    }
+
+    /// Take the keyboard out of a drawer the pointer picked something in, so
+    /// that the arrows are the stack's again.
+    pub(crate) fn free_keys(&self) {
+        if let Some(root) = self.0.root.root().filter(|_| self.drawer_has_keys()) {
+            root.set_focus(None::<&gtk::Widget>);
+        }
+    }
+
+    /// Seat `reader`, which draws pages ahead of their being opened, where
+    /// the front sheet's message is: only what is on screen is laid out and
+    /// drawn, at the size it has there.
+    pub(crate) fn seat_ahead(&self, reader: &impl IsA<gtk::Widget>) {
+        self.clear_ahead();
+        self.0.ahead.append(reader);
+    }
+
+    /// Take none of the pages drawn ahead for current, and their reader away.
+    pub(crate) fn forget_ahead(&self) {
+        self.clear_ahead();
+        self.0.real.borrow_mut().clear();
+    }
+
+    fn clear_ahead(&self) {
+        while let Some(left) = self.0.ahead.first_child() {
+            self.0.ahead.remove(&left);
+        }
+    }
+
     /// Whether there are stars and moving lights behind the sheets.
     pub(crate) fn set_backdrop(&self, on: bool) {
         self.0.backdrop.set(on);
@@ -352,31 +494,37 @@ impl MagicStage {
 
     /// Every part of the stage by the window's layout, which the drawing
     /// goes by too.
-    fn place_children(&self, strip: &gtk::WindowHandle, handle: &gtk::Button, close: &gtk::Button) {
+    fn place_children(&self, strip: &gtk::WindowHandle, close: &gtk::Button) {
         let weak = Rc::downgrade(&self.0);
-        let (strip, handle, close) = (strip.downgrade(), handle.downgrade(), close.downgrade());
+        let (strip, close) = (strip.downgrade(), close.downgrade());
         self.0.stage.connect_get_child_position(move |stage, child| {
             let inner = weak.upgrade()?;
             let (w, h) = (stage.width(), stage.height());
             let layout = inner.layout_to(w, h);
             let at = |r: camera::Rect| gdk::Rectangle::new(r.x as i32, r.y as i32, r.w.max(1.0) as i32, r.h.max(1.0) as i32);
             let is = |w: Option<gtk::Widget>| w.as_ref() == Some(child);
-            if child == inner.face.upcast_ref::<gtk::Widget>() {
+            if child == inner.face.upcast_ref::<gtk::Widget>() || child == inner.ahead.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.face()))
             } else if child == inner.desk.upcast_ref::<gtk::Widget>() {
                 Some(at(camera::within_line(&layout.desk)))
             } else if child == inner.actions.upcast_ref::<gtk::Widget>() {
                 Some(gdk::Rectangle::new(w - 30, (h - 160) / 2, 30, 160))
-            } else if child == inner.panel.widget().upcast_ref::<gtk::Widget>() {
+            } else if child == inner.panel.drawer().widget().upcast_ref::<gtk::Widget>() {
                 // As large as it needs to be, at the middle of the edge.
                 None
+            } else if child == inner.side.widget().upcast_ref::<gtk::Widget>() {
+                // As high whatever it lists, so that it stands still while
+                // one account after another is looked at.
+                let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
+                let high = (h - 2 * drawer::EDGE).clamp(1, SIDE_HIGH);
+                Some(gdk::Rectangle::new(0, (h - high) / 2, wide, high))
             } else if child == inner.deeper.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.deeper))
             } else if child == inner.nearer.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.nearer))
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
-            } else if is(handle.upgrade().and_upcast()) {
+            } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
                 Some(gdk::Rectangle::new(0, (h - 160) / 2, 30, 160))
             } else if is(close.upgrade().and_upcast()) {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
@@ -392,7 +540,7 @@ impl MagicStage {
         });
     }
 
-    fn wire(&self, handle: &gtk::Button, close: &gtk::Button) {
+    fn wire(&self, close: &gtk::Button) {
         let on = |button: &gtk::Button, event: MagicEvent| {
             let weak = Rc::downgrade(&self.0);
             button.connect_clicked(move |_| {
@@ -403,20 +551,26 @@ impl MagicStage {
         };
         on(&self.0.deeper, MagicEvent::Step(1));
         on(&self.0.nearer, MagicEvent::Step(-1));
-        on(handle, MagicEvent::Sidebar);
         on(close, MagicEvent::Leave);
         let motion = gtk::EventControllerMotion::new();
         let weak = Rc::downgrade(&self.0);
         motion.connect_enter(move |_, _, _| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
-                (inner.emit)(MagicEvent::Sidebar);
+                (inner.emit)(MagicEvent::Sidebar { by_keys: false });
             }
         });
-        handle.add_controller(motion);
+        self.0.handle.add_controller(motion);
+        let weak = Rc::downgrade(&self.0);
+        self.0.handle.connect_clicked(move |button| {
+            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                (inner.emit)(MagicEvent::Sidebar { by_keys: button.has_focus() });
+            }
+        });
         let motion = gtk::EventControllerMotion::new();
         let weak = Rc::downgrade(&self.0);
         motion.connect_enter(move |_, _, _| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.side.close();
                 inner.panel.show(false);
             }
         });
@@ -424,15 +578,18 @@ impl MagicStage {
         let weak = Rc::downgrade(&self.0);
         self.0.actions.connect_clicked(move |button| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.side.close();
                 inner.panel.show(button.has_focus());
             }
         });
-        let weak = Rc::downgrade(&self.0);
-        self.0.panel.widget().connect_reveal_child_notify(move |_| {
-            if let Some(inner) = weak.upgrade() {
-                MagicStage(inner).wake();
-            }
-        });
+        for drawer in [self.0.panel.drawer(), &self.0.side] {
+            let weak = Rc::downgrade(&self.0);
+            drawer.widget().connect_reveal_child_notify(move |_| {
+                if let Some(inner) = weak.upgrade() {
+                    MagicStage(inner).wake();
+                }
+            });
+        }
         // The two sheets with a widget on them light up under the pointer as
         // the others do.
         for (sheet, desk) in [(&self.0.face, false), (&self.0.desk, true)] {
@@ -483,20 +640,20 @@ impl MagicStage {
             let Some(window) = window.filter(|_| !mods.intersects(held)) else {
                 return glib::Propagation::Proceed;
             };
-            // A dialog, a menu and a text field keep their keys, and the
-            // sidebar slid out over the room keeps its arrows.
+            // A dialog, a menu and a text field keep their keys, and a
+            // drawer the keyboard is in keeps its arrows.
             let focus = gtk::prelude::GtkWindowExt::focus(&window);
             if focus.as_ref().is_some_and(|f| f.is_ancestor(&inner.desk)) {
                 return glib::Propagation::Proceed;
             }
-            if key == gdk::Key::Escape && inner.panel.open() {
-                inner.panel.close();
+            let on_stage = on_stage(focus.as_ref(), &inner.root);
+            // Not from a menu of the drawer's, which goes first.
+            if on_stage && key == gdk::Key::Escape && (inner.panel.open() || inner.side.is_open()) {
+                MagicStage(inner).close_drawers();
                 return glib::Propagation::Stop;
             }
-            let in_panel = focus.as_ref().is_some_and(|f| f.is_ancestor(inner.panel.widget()));
-            let place = place_of(focus, &inner.root);
-            let ours = place == Place::Stage || (place == Place::Sidebar && key == gdk::Key::Escape);
-            if !ours || in_panel || crate::ui::keymap::focus_is_text(&window) {
+            let in_drawer = [inner.panel.drawer(), &inner.side].into_iter().any(|d| d.has(focus.as_ref()));
+            if !on_stage || in_drawer || crate::ui::keymap::focus_is_text(&window) {
                 return glib::Propagation::Proceed;
             }
             // With a reply beside it the message keeps the arrows.
@@ -561,8 +718,8 @@ impl MagicStage {
         click.connect_released(move |_, _, x, y| {
             let Some(inner) = weak.upgrade() else { return };
             let this = MagicStage(inner);
-            if this.0.panel.open() {
-                this.0.panel.close();
+            if this.0.panel.open() || this.0.side.is_open() {
+                this.close_drawers();
                 return;
             }
             if this.writing() {
@@ -579,33 +736,36 @@ impl MagicStage {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-enum Place {
-    Stage,
-    Sidebar,
-    Elsewhere,
-}
-
-/// Where the keyboard is. The stage's holder is the content of the split
-/// view the sidebar slides out of.
-fn place_of(focus: Option<gtk::Widget>, root: &gtk::Overlay) -> Place {
-    let Some(focus) = focus.filter(|f| !root.is_ancestor(f)) else {
-        return Place::Stage;
-    };
-    let mut at = Some(focus);
+/// Whether the keyboard is on the stage `root` holds, or nowhere. A dialog
+/// and a menu that is open have it to themselves.
+fn on_stage(focus: Option<&gtk::Widget>, root: &gtk::Overlay) -> bool {
+    let mut at = focus.filter(|f| !root.is_ancestor(*f)).cloned();
+    if at.is_none() {
+        return true;
+    }
     while let Some(w) = at {
         if w.is::<gtk::Popover>() {
-            return Place::Elsewhere;
+            return false;
         }
         if w == *root {
-            return Place::Stage;
-        }
-        if w.is::<adw::OverlaySplitView>() && root.is_ancestor(&w) {
-            return Place::Sidebar;
+            return true;
         }
         at = w.parent();
     }
-    Place::Elsewhere
+    false
+}
+
+/// The folder picked in the sidebar under `widget`, if its row is on screen.
+fn picked_row(widget: &gtk::Widget) -> Option<gtk::ListBoxRow> {
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        let row = c.downcast_ref::<gtk::ListBoxRow>().filter(|r| r.is_selected() && r.is_mapped()).cloned();
+        if let Some(row) = row.or_else(|| picked_row(&c)) {
+            return Some(row);
+        }
+        child = c.next_sibling();
+    }
+    None
 }
 
 fn arrow_button(name: &str) -> gtk::Button {

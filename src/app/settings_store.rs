@@ -211,9 +211,38 @@ impl AppModel {
         });
     }
 
+    /// How the reader is set up, for the reading pane and for the one that
+    /// draws the pages of Magic Focus Mode ahead of it.
+    pub(super) fn reader_settings(&self) -> Vec<MessageViewInput> {
+        use MessageViewInput as I;
+        vec![
+            I::SetReadMark(self.read_mark),
+            I::SetFoldLook { preview_lines: self.list_preview_lines() },
+            I::SetContentTheme(self.message_theme.dark_override()),
+            I::SetReaderStyle(self.reader_style()),
+            I::SetAlwaysShowRecipients(self.always_show_recipients),
+            I::SetPgpLabels(self.pgp_labels),
+            I::SetFitWide(self.fit_wide_mail),
+            I::SetFindBottom(self.reader_find_bottom),
+            I::SetSingleMessageCard(self.single_message_card),
+            I::SetFoldMessages(self.fold_messages),
+            I::SetReaderMode(self.effective_reader_mode()),
+            I::SetZoomDefault(self.zoom_default),
+            I::SetZoom(self.zoom),
+            I::SetReaderSwitchShown(self.reader_switch),
+            I::SetThemeSwitchShown(self.theme_switch),
+            I::SetAccountChipShown(self.account_chip),
+            I::SetReaderDefault(self.effective_reader_default()),
+            I::SetCardAttachmentsShown(self.card_attachments),
+            I::SetAttachedShown(self.attached_messages),
+            I::SetAttachmentDrawer(self.drawer_enabled),
+            I::SetUnsubscribed(self.unsubscribed_map()),
+            I::SetIdentities(self.identities_map()),
+            I::SetInviteAnswers(self.invite_answers_map()),
+        ]
+    }
+
     pub(super) fn push_settings_to_children(&self) {
-        self.message_view
-            .emit(MessageViewInput::SetReadMark(self.read_mark));
         self.message_list
             .emit(MessageListInput::SetGravatar(self.gravatar));
         self.message_list
@@ -237,9 +266,6 @@ impl AppModel {
         self.push_list_marks();
         self.message_list
             .emit(MessageListInput::SetPillsBelow(self.list_pills_below_now()));
-        self.message_view.emit(MessageViewInput::SetFoldLook {
-            preview_lines: self.list_preview_lines(),
-        });
         self.push_single_line();
         self.message_list
             .emit(MessageListInput::SetColumns(self.list_columns.clone()));
@@ -271,56 +297,8 @@ impl AppModel {
             .emit(MessageListInput::SetThreadTree(self.thread_tree));
         self.message_list
             .emit(MessageListInput::SetThreadsExpanded(self.threads_expanded));
-        self.message_view.emit(MessageViewInput::SetContentTheme(
-            self.message_theme.dark_override(),
-        ));
-        self.message_view
-            .emit(MessageViewInput::SetReaderStyle(self.reader_style()));
-        self.message_view
-            .emit(MessageViewInput::SetAlwaysShowRecipients(
-                self.always_show_recipients,
-            ));
-        self.message_view
-            .emit(MessageViewInput::SetPgpLabels(self.pgp_labels));
-        self.message_view
-            .emit(MessageViewInput::SetFitWide(self.fit_wide_mail));
-        self.message_view
-            .emit(MessageViewInput::SetFindBottom(self.reader_find_bottom));
-        self.message_view
-            .emit(MessageViewInput::SetSingleMessageCard(
-                self.single_message_card,
-            ));
-        self.message_view
-            .emit(MessageViewInput::SetFoldMessages(self.fold_messages));
-        self.message_view.emit(MessageViewInput::SetReaderMode(
-            self.effective_reader_mode(),
-        ));
-        self.message_view
-            .emit(MessageViewInput::SetZoomDefault(self.zoom_default));
-        self.message_view.emit(MessageViewInput::SetZoom(self.zoom));
-        self.message_view
-            .emit(MessageViewInput::SetReaderSwitchShown(self.reader_switch));
-        self.message_view
-            .emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch));
-        self.message_view
-            .emit(MessageViewInput::SetAccountChipShown(self.account_chip));
-        self.message_view.emit(MessageViewInput::SetReaderDefault(
-            self.effective_reader_default(),
-        ));
-        self.message_view
-            .emit(MessageViewInput::SetCardAttachmentsShown(
-                self.card_attachments,
-            ));
-        self.message_view
-            .emit(MessageViewInput::SetAttachedShown(self.attached_messages));
-        self.message_view
-            .emit(MessageViewInput::SetAttachmentDrawer(self.drawer_enabled));
-        self.message_view
-            .emit(MessageViewInput::SetUnsubscribed(self.unsubscribed_map()));
-        self.message_view
-            .emit(MessageViewInput::SetIdentities(self.identities_map()));
-        self.message_view.emit(MessageViewInput::SetInviteAnswers(
-            self.invite_answers_map(),
-        ));
+        for setting in self.reader_settings() {
+            self.message_view.emit(setting);
+        }
     }
 }

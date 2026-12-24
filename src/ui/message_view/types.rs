@@ -76,6 +76,9 @@ pub(crate) enum MessageViewInput {
     Mapped,
     /// The window was hidden to run in the background (#727).
     Backgrounded,
+    /// What it shows has not been opened: no remote content is fetched for
+    /// it, only shown where it is here already.
+    SetUnopened(bool),
     /// Another message of the same window took the view's place, or it is
     /// back on screen (#835).
     SetAside(bool),

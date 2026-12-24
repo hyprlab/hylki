@@ -8,10 +8,16 @@ out vec4 oColor;
 uniform vec4 uRect;
 uniform sampler2D uFrom;
 uniform sampler2D uPage;
+uniform sampler2D uWas;     // the page it had before, while uTurn is under 1
+uniform sampler2D uName;    // the strip along its top that says what it is
 uniform vec4 uFromUv;     // the piece, in the window's still
 uniform vec2 uFromSize;   // and its size in pixels
 uniform vec2 uPageSize;
-uniform vec2 uHas;        // whether each picture is there
+uniform vec2 uWasSize;
+uniform vec2 uNameSize;
+uniform vec4 uHas;        // whether each picture is there: piece, page, was, name
+uniform float uTurn;
+uniform float uNamed;     // how much of the strip shows
 uniform float uMix;       // 0 the piece, 1 the page
 uniform vec3 uPaper;
 uniform float uRadius;
@@ -36,6 +42,14 @@ float outline(vec2 at, vec2 size, float r) {
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
+// A picture as wide as the sheet that hangs from its top.
+vec3 hung(sampler2D picture, vec2 there, vec2 at, float has) {
+    vec2 q = vec2(at.x / uRect.z, at.y * there.x / (uRect.z * there.y));
+    if (has < 0.5 || q.y > 1.0) return uPaper;
+    vec4 t = texture(picture, q, uBlur);
+    return t.rgb + uPaper * (1.0 - t.a);
+}
+
 void main() {
     vec2 size = uRect.zw;
     float d = outline(vAt, size, uRadius);
@@ -48,11 +62,12 @@ void main() {
     // Both pictures keep their width on the sheet and hang from its top:
     // a list row unrolls into a page rather than stretching into one.
     vec3 color = uPaper;
-    vec2 pq = vec2(at.x / size.x, at.y * uPageSize.x / (size.x * uPageSize.y));
-    vec4 page = vec4(uPaper, 1.0);
-    if (uHas.y > 0.5 && pq.y <= 1.0) {
-        vec4 t = texture(uPage, pq, uBlur);
-        page.rgb = t.rgb + uPaper * (1.0 - t.a);
+    vec3 page = hung(uPage, uPageSize, at, uHas.y);
+    if (uTurn < 1.0) page = mix(hung(uWas, uWasSize, at, uHas.z), page, uTurn);
+    float strip = at.y * uNameSize.x / (size.x * uNameSize.y);
+    if (uNamed > 0.0 && uHas.w > 0.5 && strip <= 1.0) {
+        vec4 t = texture(uName, vec2(at.x / size.x, strip), uBlur) * uNamed;
+        page = t.rgb + page * (1.0 - t.a);
     }
     vec4 piece = vec4(uPaper, 1.0);
     vec2 fq = vec2(at.x / size.x, at.y * uFromSize.x / (size.x * uFromSize.y));
@@ -60,7 +75,7 @@ void main() {
         vec4 t = texture(uFrom, uFromUv.xy + fq * uFromUv.zw, uBlur);
         piece.rgb = t.rgb + uPaper * (1.0 - t.a);
     }
-    color = mix(piece.rgb, page.rgb, uMix);
+    color = mix(piece.rgb, page, uMix);
 
     // The fibres, and the light: 1.0 on a flat sheet facing the reader.
     float fibre = hash(floor(at * 1.5)) - 0.5 + 0.6 * (hash(floor(at * vec2(0.35, 2.0))) - 0.5);
@@ -73,14 +88,14 @@ void main() {
     float sheen = pow(max(dot(n, half_way), 0.0), 40.0) - pow(half_way.z, 40.0);
     color += max(sheen, 0.0) * 0.10;
 
-    color += uGlow * uGrain * 4.0;
     color = mix(color, uFog.rgb, uFog.a * (1.0 - 0.45 * uGlow));
     // The account's color runs all round it, a light of its own that the
-    // dark takes less of. Lit, it shines on the paper beside it too.
-    vec3 line = mix(uEdge.rgb * (1.0 + 0.20 * uGlow) + 0.06 * uGlow, uFog.rgb, uFog.a * 0.45 * (1.0 - uGlow));
-    float shine = exp(min(d + uLine, 0.0) / 9.0) * 0.34 * uGlow;
+    // dark takes less of. Lit, it only comes nearer to white: on the paper
+    // itself its light would end in a line where the live message begins.
+    vec3 lit_line = mix(uEdge.rgb, vec3(1.0), 0.22 * uGlow);
+    vec3 line = mix(lit_line, uFog.rgb, uFog.a * 0.45 * (1.0 - uGlow));
     float edge = smoothstep(-uLine - 0.5 * soft, -uLine + 0.5 * soft, d);
-    color = mix(color, line, max(edge, shine) * uEdge.a);
+    color = mix(color, line, edge * uEdge.a);
     float a = cover * uAlpha;
     oColor = vec4(color * a, a);
 }

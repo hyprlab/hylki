@@ -170,6 +170,7 @@ impl AppModel {
         if !self.reader_shown() && message.is_some() {
             return;
         }
+        self.magic_reader_holds(message.is_some());
         let allow_remote = message.as_ref().is_some_and(|m| self.remote_allowed(m));
         let (account_name, account_color) = match message.as_ref() {
             Some(m) => (
@@ -249,8 +250,7 @@ impl AppModel {
             return;
         };
         let primary = self.current.clone().unwrap_or_else(|| head.clone());
-        let account_id = primary.account_id;
-        let allow_remote = self.remote_allowed(&primary);
+        self.magic_reader_holds(true);
         // Spin while any of the conversation is still on its way: a partial
         // render would be replaced moments later, and each replacement is a full
         // page load in the WebView — which is what the flashing was.
@@ -267,51 +267,59 @@ impl AppModel {
         } else {
             primary.body.is_empty()
         };
-        // Display order is a preference (#70): newest first flips the stored
-        // chronological order for rendering only — stepping (w/b) and the
-        // related-message bookkeeping stay chronological.
-        let mut thread = self.current_thread.clone();
-        if self.thread_newest_first {
-            thread.reverse();
-        }
-        self.message_view.emit(MessageViewInput::Show {
-            thread,
-            allow_remote,
-            account_name: Some(self.account_name(account_id)),
-            account_color: Some(self.account_color(account_id)),
-            loading,
-            folder_labels: self.thread_folder_labels(),
-            sent: self.thread_sent(),
-            primary: Some(Box::new(primary)),
-            // Nothing to wait for when the conversation was already assembled
-            // and its bodies are in hand.
-            instant: self.thread_painted && !loading,
-        });
+        // Nothing to wait for when the conversation was already assembled and
+        // its bodies are in hand.
+        let instant = self.thread_painted && !loading;
+        let show = self.showing(&self.current_thread, primary, loading, instant);
+        self.message_view.emit(show);
         self.push_member_checks();
     }
 
-    /// The open conversation's messages that are filed in a Sent folder.
-    fn thread_sent(&self) -> std::collections::HashSet<(u32, u32)> {
-        self.current_thread
+    /// What the reader is told to show a conversation, given in the order it
+    /// is stored in, headed by `primary`.
+    pub(super) fn showing(
+        &self,
+        thread: &[Message],
+        primary: Message,
+        loading: bool,
+        instant: bool,
+    ) -> MessageViewInput {
+        let account_id = primary.account_id;
+        // The conversation's messages that are filed in a Sent folder.
+        let sent = thread
             .iter()
             .filter(|m| self.folder_kind(m.account_id, m.folder_id) == Some(FolderKind::Sent))
             .map(|m| (m.account_id, m.id))
-            .collect()
-    }
-
-    /// Name the folder each conversation message came from, for the ones that
-    /// aren't from the folder on screen. The message list only ever shows one
-    /// folder, so anything else was pulled in from the cache (#21).
-    fn thread_folder_labels(&self) -> HashMap<(u32, u32), String> {
-        let shown_folder = self.current.as_ref().map(|m| m.folder_id);
-        self.current_thread
+            .collect();
+        // The folder each message came from, for the ones that aren't from
+        // the primary's. The message list only ever shows one folder, so
+        // anything else was pulled in from the cache (#21).
+        let folder_labels = thread
             .iter()
-            .filter(|m| Some(m.folder_id) != shown_folder)
+            .filter(|m| m.folder_id != primary.folder_id)
             .filter_map(|m| {
                 let name = self.folder_by_id(m.account_id, m.folder_id)?.name.clone();
                 Some(((m.account_id, m.id), name))
             })
-            .collect()
+            .collect();
+        // Display order is a preference (#70): newest first flips the stored
+        // chronological order for rendering only. Stepping (w/b) and the
+        // related-message bookkeeping stay chronological.
+        let mut thread = thread.to_vec();
+        if self.thread_newest_first {
+            thread.reverse();
+        }
+        MessageViewInput::Show {
+            thread,
+            allow_remote: self.remote_allowed(&primary),
+            account_name: Some(self.account_name(account_id)),
+            account_color: Some(self.account_color(account_id)),
+            loading,
+            folder_labels,
+            sent,
+            primary: Some(Box::new(primary)),
+            instant,
+        }
     }
 
     /// Push every cached sender verdict for the on-screen conversation into
@@ -422,11 +430,31 @@ impl AppModel {
         if current.account_id != account_id || current.id != message_id || !self.threading {
             return;
         }
-        let mut conv = if self.current_thread.is_empty() {
+        let conv = if self.current_thread.is_empty() {
             vec![current.clone()]
         } else {
             self.current_thread.clone()
         };
+        // Missing bodies were asked for when the conversation was shown;
+        // asking again for nothing new would fetch one still on its way a
+        // second time.
+        let Some(conv) = self.joined(&current, conv, messages) else { return };
+        // Late arrivals bring bodies of their own; give them the same grace
+        // period so they join the first paint instead of causing a second.
+        self.thread_opened_at = Some(std::time::Instant::now());
+        self.current_thread = conv;
+        self.load_missing_thread_bodies(None);
+    }
+
+    /// `conv`, the conversation `current` heads, with `messages` of it from
+    /// the account's other folders. `None` when they add nothing.
+    pub(super) fn joined(
+        &mut self,
+        current: &Message,
+        mut conv: Vec<Message>,
+        messages: Vec<Message>,
+    ) -> Option<Vec<Message>> {
+        let account_id = current.account_id;
         let messages = dedupe_label_copies(messages, &conv, current.folder_id);
         // The cache may not have a tag given a moment ago yet, nor the copy
         // of a reply just sent what its card was given (#873).
@@ -500,18 +528,12 @@ impl AppModel {
             }
         }
         if added.is_empty() && retired.is_empty() {
-            // Missing bodies were asked for when the conversation was shown;
-            // asking again here would fetch one still on its way a second time.
-            return;
+            return None;
         }
         conv.extend(added);
         // Oldest first, as the list threads.
         conv.sort_by_key(|m| m.timestamp);
-        // Late arrivals bring bodies of their own; give them the same grace
-        // period so they join the first paint instead of causing a second.
-        self.thread_opened_at = Some(std::time::Instant::now());
-        self.current_thread = conv;
-        self.load_missing_thread_bodies(None);
+        Some(conv)
     }
 
     /// Give every member of the conversation on screen that has no body the
@@ -601,6 +623,7 @@ impl AppModel {
     /// Forget assembled conversations for an account — its mail has changed
     /// underneath them, so what they hold may no longer be the conversation.
     pub(super) fn forget_threads(&mut self, account_id: u32) {
+        self.forget_related_ahead(account_id);
         self.thread_cache
             .retain(|(aid, _, _), _| *aid != account_id);
         self.thread_cache_order

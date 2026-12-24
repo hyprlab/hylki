@@ -186,7 +186,8 @@ impl Sidebar {
     /// A rail item was clicked: list what it holds, and open the view last
     /// open there (its default the first time, or when it is already the
     /// one listed). The floating sidebar only lists it: it is for looking
-    /// around, and opening a view would fold it away.
+    /// around, and opening a view would fold it away. Magic Focus Mode's
+    /// stays, and always opens the default.
     pub(super) fn on_rail_pick(
         &mut self,
         scope: RailScope,
@@ -208,7 +209,7 @@ impl Sidebar {
         let target = self
             .rail_last
             .get(&scope)
-            .filter(|_| scope != current)
+            .filter(|_| scope != current && !self.glass)
             .filter(|sel| self.rail_sel_listed(sel))
             .cloned()
             .or_else(|| self.rail_default(scope));
@@ -217,7 +218,7 @@ impl Sidebar {
         if scope != current {
             self.rebuild(widgets, &sender);
         }
-        if self.mirror {
+        if self.mirror && !self.glass {
             return;
         }
         // The row's own handler takes the pick up and tells the app.
@@ -415,13 +416,16 @@ impl Sidebar {
             edge_marked(row);
             list.append(row);
         }
-        let magic = magic_row();
-        edge_marked(&magic);
-        list.append(&magic);
+        // On its own glass the mode has a button to end it.
+        let magic = (!self.glass).then(magic_row);
+        if let Some(row) = &magic {
+            edge_marked(row);
+            list.append(row);
+        }
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);
         edge_marked(&row);
         list.append(&row);
-        let magic = magic.downgrade();
+        let magic = magic.map(|row| row.downgrade());
         let update = update.map(|row| row.downgrade());
         let refresh = refresh.map(|row| row.downgrade());
         let s = sender.clone();
@@ -432,7 +436,7 @@ impl Sidebar {
             }
             let action = if update.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "win.updates"
-            } else if magic.upgrade().as_ref() == Some(row) {
+            } else if magic.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "app.magic-focus"
             } else {
                 "win.accounts"

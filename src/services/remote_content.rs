@@ -156,6 +156,16 @@ fn handle(request: &webkit6::URISchemeRequest) {
         respond(request, None);
         return;
     };
+    // A page drawn before its message is opened shows what is here already:
+    // the sender learns nothing of a message that was only next in line.
+    if request.web_view().is_some_and(|v| crate::ui::message_view::is_unopened(&v)) {
+        let request = request.clone();
+        glib::spawn_future_local(async move {
+            let hit = gio::spawn_blocking(move || store::read(&url)).await;
+            respond(&request, hit.ok().flatten().map(Arc::new).as_ref());
+        });
+        return;
+    }
     let joined = WAITING.with(|w| {
         let mut w = w.borrow_mut();
         match w.get_mut(&url) {

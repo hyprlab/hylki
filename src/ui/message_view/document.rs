@@ -399,18 +399,7 @@ pub(super) fn circle_html(name: &str, addr: &str, face_addr: &str, dark: bool) -
             .map(|uri| format!("<img class=\"hylki-ava\" src=\"{uri}\" alt=\"\">"))
     };
     own.or_else(face).unwrap_or_else(|| {
-        let initial = crate::ui::initials::word_initials(name)
-            .first()
-            .copied()
-            .or_else(|| face_addr.trim().chars().next())
-            .map(|c| c.to_uppercase().to_string())
-            .unwrap_or_else(|| "?".to_string());
-        let hue = face_addr
-            .to_ascii_lowercase()
-            .bytes()
-            .fold(0u32, |h, b| h.wrapping_mul(31).wrapping_add(b as u32))
-            % 360;
-        let l = if dark { 38 } else { 45 };
+        let (initial, hue, l) = initial_circle(name, face_addr, dark);
         // Drawn ink-centred by ui::initials and embedded as
         // a PNG (the same tint); the markup span stands in
         // only before a window exists to render with.
@@ -423,6 +412,23 @@ pub(super) fn circle_html(name: &str, addr: &str, face_addr: &str, dark: bool) -
             ),
         }
     })
+}
+
+/// The letter that stands in for a picture of `name`, and the hue and
+/// lightness (in percent) of its circle.
+pub(crate) fn initial_circle(name: &str, face_addr: &str, dark: bool) -> (String, u32, u32) {
+    let initial = crate::ui::initials::word_initials(name)
+        .first()
+        .copied()
+        .or_else(|| face_addr.trim().chars().next())
+        .map(|c| c.to_uppercase().to_string())
+        .unwrap_or_else(|| "?".to_string());
+    let hue = face_addr
+        .to_ascii_lowercase()
+        .bytes()
+        .fold(0u32, |h, b| h.wrapping_mul(31).wrapping_add(b as u32))
+        % 360;
+    (initial, hue, if dark { 38 } else { 45 })
 }
 
 /// A recipient as a sent card's top line names them (#724): by name when

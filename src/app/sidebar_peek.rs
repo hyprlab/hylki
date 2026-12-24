@@ -643,7 +643,7 @@ fn watch_peek_leave(widgets: &AppModelWidgets, button: &gtk::Button, sender: &Co
                         pending_in.take();
                         return gtk::glib::ControlFlow::Break;
                     }
-                    if has_open_popover(panel.upcast_ref()) {
+                    if crate::ui::has_open_popover(panel.upcast_ref()) {
                         return gtk::glib::ControlFlow::Continue;
                     }
                     pending_in.take();
@@ -668,16 +668,4 @@ fn watch_peek_leave(widgets: &AppModelWidgets, button: &gtk::Button, sender: &Co
     }
     panel.add_controller(on_panel);
     button.add_controller(on_button);
-}
-
-/// Whether a menu (any popover) under `widget` is showing.
-fn has_open_popover(widget: &gtk::Widget) -> bool {
-    let mut child = widget.first_child();
-    while let Some(c) = child {
-        if (c.is::<gtk::Popover>() && c.is_visible()) || has_open_popover(&c) {
-            return true;
-        }
-        child = c.next_sibling();
-    }
-    false
 }

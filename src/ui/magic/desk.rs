@@ -112,7 +112,7 @@ impl MagicStage {
             return false;
         };
         let desk = self.layout_to().desk;
-        self.lay_page(DESK, (desk.w, desk.h), |renderer, inks, size, scale| {
+        self.lay_page(DESK, (desk.w, desk.h), false, |renderer, inks, size, scale| {
             let live = within_line(&Rect::new(0.0, 0.0, size.0, size.1));
             page::frame(renderer, &still, &live, &inks.paper, size, scale)
         });

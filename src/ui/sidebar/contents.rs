@@ -73,7 +73,6 @@ impl Sidebar {
         self.message_totals = message_totals;
         self.trash_junk_unread = trash_junk_unread;
         self.compose_button = compose_button;
-        self.refresh_bottom = refresh_bottom;
         self.rail_hold_lists = rail_hold_lists;
         // "Fold up expanded items" is a view of the rail, not a
         // change to what is saved: the rebuild below draws the
@@ -91,12 +90,9 @@ impl Sidebar {
         self.smart_folders = smart_folders;
         self.unified_kinds = unified_kinds;
         self.show_accounts = show_accounts;
-        if self.account_rail != account_rail {
-            // Picked afresh each time the rail comes up.
-            self.rail_pending = None;
-            self.rail_last.clear();
-        }
-        self.account_rail = account_rail;
+        self.rail_asked = (account_rail, refresh_bottom);
+        self.settle_rail();
+        let account_rail = self.account_rail;
         // Contacts', the calendar's and the gallery's own sidebars are the
         // rail's: the layout switched with one open, the sidebar follows.
         self.contacts_view =
@@ -108,6 +104,28 @@ impl Sidebar {
         self.fill_filtered_rows();
         self.settle_selection();
         self.rebuild(widgets, &sender);
+    }
+
+    /// Whether there is a rail, and Refresh at its foot: as the app asked,
+    /// or always on Magic Focus Mode's glass, which has no header.
+    fn settle_rail(&mut self) {
+        let (rail, bottom) = self.rail_asked;
+        self.refresh_bottom = bottom || self.glass;
+        let rail = rail || self.glass;
+        if self.account_rail != rail {
+            // Picked afresh each time the rail comes up.
+            self.rail_pending = None;
+            self.rail_last.clear();
+        }
+        self.account_rail = rail;
+    }
+
+    pub(super) fn on_set_glass(&mut self, on: bool, widgets: &SidebarWidgets, sender: &ComponentSender<Self>) {
+        if self.glass != on {
+            self.glass = on;
+            self.settle_rail();
+            self.rebuild(widgets, sender);
+        }
     }
 
     /// Every Filtered Folders section's rows: the unified one's (narrowed

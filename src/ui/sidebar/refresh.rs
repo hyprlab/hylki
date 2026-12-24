@@ -35,6 +35,12 @@ impl Sidebar {
         widgets: &SidebarWidgets,
         sender: &ComponentSender<Self>,
     ) {
+        if self.glass {
+            // No header here, and rounded corners to keep clear of.
+            widgets.rail_box.set_margin_top(STRIP_TOP);
+            widgets.body_box.set_margin_top(0);
+            return;
+        }
         let Some(view) = widgets
             .rail_box
             .ancestor(adw::ToolbarView::static_type())
