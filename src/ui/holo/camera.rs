@@ -44,7 +44,7 @@ pub(super) const PAPER_EDGE: f32 = 18.0;
 /// The line in the account's color round a sheet, and how round its corners
 /// are. The strip is tall enough to clear them.
 pub(super) const BORDER: f32 = 3.0;
-pub(super) const RADIUS: f32 = 24.0;
+pub(super) const RADIUS: f32 = 18.0;
 
 /// A sheet without its strip and its line.
 pub(super) fn under_edge(paper: &Rect) -> Rect {
