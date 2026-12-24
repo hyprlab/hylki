@@ -7357,12 +7357,20 @@ msgstr ""
 "van links direct verhelpen"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Terug naar de berichtenlijst"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Toon bericht"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Terug naar de berichtenlijst"
+msgid "Switch to light"
+msgstr "Overstappen op platte tekst?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Overstappen op platte tekst?"
 
 #, fuzzy
 msgid "Show sidebar"

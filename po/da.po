@@ -7097,12 +7097,20 @@ msgstr ""
 "problemet med at åbne links direkte"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Tilbage til meddelelseslisten"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Vis meddelelse"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Tilbage til meddelelseslisten"
+msgid "Switch to light"
+msgstr "Skift til ren tekst?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Skift til ren tekst?"
 
 #, fuzzy
 msgid "Show sidebar"

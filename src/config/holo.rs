@@ -40,11 +40,15 @@ pub(crate) struct HoloSettings {
     /// The theme shows behind the messages; off, it is plain and still there.
     #[serde(default = "default_on")]
     pub(crate) background: bool,
+    /// Its messages are dark, or light, whatever the app is. Not set, they
+    /// go by the app.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) dark: Option<bool>,
 }
 
 impl Default for HoloSettings {
     fn default() -> Self {
-        Self { theme: HoloTheme::default(), background: true }
+        Self { theme: HoloTheme::default(), background: true, dark: None }
     }
 }
 

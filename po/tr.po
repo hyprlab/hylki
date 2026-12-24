@@ -7353,12 +7353,20 @@ msgstr ""
 "bağlantıların doğrudan açılması sorununu çözebilir"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "İleti listesine dön"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "İletiyi Göster"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "İleti listesine dön"
+msgid "Switch to light"
+msgstr "Düz metne geçilsin mi?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Düz metne geçilsin mi?"
 
 #, fuzzy
 msgid "Show sidebar"

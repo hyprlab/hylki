@@ -50,6 +50,7 @@ impl HoloStage {
     pub(crate) fn set_settings(&self, settings: &HoloSettings) {
         self.0.scenery.wanted.set(Place::of(settings));
         self.0.gallery.mark(settings.background.then_some(settings.theme));
+        self.0.dark.set(settings.dark);
         if self.0.state.get() != State::Off {
             self.build_place();
             self.wake();

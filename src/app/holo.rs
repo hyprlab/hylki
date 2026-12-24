@@ -18,6 +18,7 @@ use crate::ui::sidebar::SidebarInput;
 
 use super::conversation::body_key;
 use super::model::AppModel;
+use super::theme::hold_for_holo;
 use super::msg::AppMsg;
 use super::AppModelWidgets;
 use crate::models::FolderKind;
@@ -57,6 +58,8 @@ pub(crate) struct Holo {
     told: (Vec<(Key, i32)>, Accounts),
     /// The list was asked to open its first message, since none was.
     stepped: bool,
+    /// Whether the app itself is dark, whatever the mode has its sheets.
+    app_dark: bool,
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
     ahead: ahead::Ahead,
@@ -141,6 +144,7 @@ impl AppModel {
             HoloEvent::Failed(why) => {
                 self.holo_is(false);
                 self.holo.reading = false;
+                hold_for_holo(None, self.app_theme);
                 self.take_back_sidebar();
                 self.notice_error(
                     i18n("Holo Mode needs OpenGL, which could not be started: {error}")
@@ -149,6 +153,7 @@ impl AppModel {
             }
             HoloEvent::TakenOver if self.holo.on => {
                 self.holo.reading = true;
+                hold_for_holo(self.holo.settings.dark, self.app_theme);
                 // With the reading pane off nothing was open, only selected.
                 if self.pane() == config::ReadingPane::Off {
                     self.open_selected();
@@ -194,7 +199,13 @@ impl AppModel {
             HoloEvent::Tiles(range) => self.on_tiles(range),
             // Picking one brings back a background that was off.
             HoloEvent::Theme(theme) => {
-                self.set_holo_settings(config::HoloSettings { theme, background: true });
+                self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
+            }
+            HoloEvent::Dark(dark) => {
+                // The same as the app again: go by that from now on.
+                let dark = Some(dark).filter(|d| *d != self.holo.app_dark);
+                self.set_holo_settings(config::HoloSettings { dark, ..self.holo.settings });
+                hold_for_holo(dark, self.app_theme);
             }
             HoloEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
             HoloEvent::Settled => {
@@ -311,6 +322,10 @@ impl AppModel {
         if self.sidebar_peek {
             self.close_sidebar_peek();
         }
+        self.holo.app_dark = adw::StyleManager::default().is_dark();
+        if let Some(stage) = &self.holo.stage {
+            stage.light_lamp(self.holo.settings.dark.unwrap_or(self.holo.app_dark));
+        }
         self.holo_is(true);
     }
 
@@ -324,6 +339,7 @@ impl AppModel {
         if let Some(stage) = &self.holo.stage {
             stage.leave();
         }
+        hold_for_holo(None, self.app_theme);
         if std::mem::take(&mut self.holo.reading) && self.pane() == config::ReadingPane::Off {
             self.blank_reader();
         }

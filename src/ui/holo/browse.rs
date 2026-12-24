@@ -40,6 +40,8 @@ pub(super) struct Browse {
     pub(super) bar: gtk::Scrollbar,
     /// What the cubes do, beside them: a tooltip would lie on them.
     pub(super) hint: gtk::Label,
+    /// Which of the controls that is for: the arrows, the cubes, the switch.
+    pub(super) hinted: std::cell::Cell<usize>,
     /// The tile the tip speaks of.
     named: std::cell::Cell<Option<usize>>,
     /// Tiles asked for and not come yet.
@@ -77,12 +79,13 @@ impl Browse {
         let bar = gtk::Scrollbar::new(gtk::Orientation::Vertical, Some(&gtk::Adjustment::default()));
         bar.add_css_class("holo-bar");
         bar.set_visible(false);
-        let hint = gtk::Label::new(Some(&i18n("Show all messages")));
+        let hint = gtk::Label::new(None);
         hint.add_css_class("holo-tip");
         hint.add_css_class("holo-hint");
         hint.set_can_target(false);
         Self {
             hint,
+            hinted: std::cell::Cell::new(2),
             tip,
             subject,
             sender,
@@ -97,13 +100,13 @@ impl Browse {
     }
 }
 
-/// Under the cubes, or over them where the window ends.
-pub(super) fn hint_place(cubes: &Rect, hint: &gtk::Widget, w: i32, h: i32) -> gdk::Rectangle {
+/// Under a control, or over it where the window ends.
+pub(super) fn hint_place(control: &Rect, hint: &gtk::Widget, w: i32, h: i32) -> gdk::Rectangle {
     let (_, wide, _, _) = hint.measure(gtk::Orientation::Horizontal, -1);
     let (_, high, _, _) = hint.measure(gtk::Orientation::Vertical, -1);
-    let x = ((cubes.x + cubes.w / 2.0) as i32 - wide / 2).min(w - 12 - wide).max(12);
-    let under = (cubes.y + cubes.h) as i32 + 4;
-    let y = if under + high > h - 8 { cubes.y as i32 - 4 - high } else { under };
+    let x = ((control.x + control.w / 2.0) as i32 - wide / 2).min(w - 12 - wide).max(12);
+    let under = (control.y + control.h) as i32 + 4;
+    let y = if under + high > h - 8 { control.y as i32 - 4 - high } else { under };
     gdk::Rectangle::new(x, y, wide, high)
 }
 
@@ -119,28 +122,13 @@ impl HoloStage {
 
     pub(super) fn wire_cubes(&self) {
         let button = &self.0.cubes;
-        let motion = gtk::EventControllerMotion::new();
-        let weak = Rc::downgrade(&self.0);
-        let over = move |motion: &gtk::EventControllerMotion, x: f64, y: f64| {
-            let (Some(inner), Some(on)) = (weak.upgrade(), motion.widget()) else { return };
-            let part = |at: f64, of: i32| (at / f64::from(of.max(1)) * 2.0 - 1.0).clamp(-1.0, 1.0) as f32;
-            inner.browse.on_cubes.set(Some((part(x, on.width()), -part(y, on.height()))));
-            let this = HoloStage(inner);
-            // The tiles are made ready before the click.
-            this.look_at_list();
-            this.wake();
-        };
-        let enter = over.clone();
-        motion.connect_enter(move |m, x, y| enter(m, x, y));
-        motion.connect_motion(move |m, x, y| over(m, x, y));
-        let weak = Rc::downgrade(&self.0);
-        motion.connect_leave(move |_| {
-            if let Some(inner) = weak.upgrade() {
-                inner.browse.on_cubes.set(None);
-                HoloStage(inner).wake();
+        self.follow(button, |this, at| {
+            this.0.browse.on_cubes.set(at);
+            if at.is_some() {
+                // The tiles are made ready before the click.
+                this.look_at_list();
             }
         });
-        button.add_controller(motion);
         let weak = Rc::downgrade(&self.0);
         button.connect_clicked(move |_| {
             if let Some(inner) = weak.upgrade() {
@@ -238,15 +226,18 @@ impl HoloStage {
         self.wall_changed();
     }
 
-    fn name_cubes(&self, up: bool) {
-        let name = if up { i18n("Back to the message") } else { i18n("Show all messages") };
-        self.0.browse.hint.set_label(&name);
+    /// What a click on the cubes does.
+    pub(super) fn cubes_name(&self) -> String {
+        if self.wall_up() { i18n("Back to the message") } else { i18n("Show all messages") }
+    }
+
+    fn name_cubes(&self) {
+        let name = self.cubes_name();
         self.0.cubes.update_property(&[gtk::accessible::Property::Label(&name)]);
     }
 
     fn wall_changed(&self) {
-        let up = self.wall_up();
-        self.name_cubes(up);
+        self.name_cubes();
         self.0.stage.queue_allocate();
         self.show_controls();
         self.wake();
@@ -361,13 +352,6 @@ impl HoloStage {
             inner.cubes.state_flags().contains(gtk::StateFlags::ACTIVE),
         );
         let shown = inner.wall.borrow().shown();
-        let hint = &inner.browse.hint;
-        // Not while it goes from where the cubes were to where they will be.
-        if at.is_some() && !inner.wall.borrow().flying() {
-            hint.add_css_class("shown");
-        } else {
-            hint.remove_css_class("shown");
-        }
         let swinging = inner.cubes_drawn.borrow_mut().step(ms, at, pressed, shown, still);
         if !inner.wall.borrow().told {
             return (swinging, false);
@@ -685,9 +669,10 @@ impl HoloStage {
         let told = self.0.wall.borrow().told;
         self.0.browse.on_cubes.set(None);
         *self.0.cubes_drawn.borrow_mut() = Default::default();
+        *self.0.sways.borrow_mut() = Default::default();
         if told {
             self.leave_list();
-            self.name_cubes(false);
+            self.name_cubes();
         }
     }
 }

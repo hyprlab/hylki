@@ -10,8 +10,11 @@ use crate::config;
 /// preference — the whole chrome, not just message content, which has its own
 /// setting.
 pub(super) fn apply_app_theme(theme: config::AppTheme) {
+    let held = HOLO_HOLDS.get();
     let scheme = if WIZARD_HOLDS_LIGHT.load(std::sync::atomic::Ordering::Relaxed) {
         adw::ColorScheme::ForceLight
+    } else if let Some(dark) = held {
+        if dark { adw::ColorScheme::ForceDark } else { adw::ColorScheme::ForceLight }
     } else {
         match theme {
             config::AppTheme::System => adw::ColorScheme::Default,
@@ -20,6 +23,20 @@ pub(super) fn apply_app_theme(theme: config::AppTheme) {
         }
     };
     adw::StyleManager::default().set_color_scheme(scheme);
+}
+
+thread_local! {
+    /// Light or dark as Holo Mode has it while it is on, over the setting.
+    /// libadwaita has no scheme per window, so it holds for the whole app.
+    static HOLO_HOLDS: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
+}
+
+/// Hold the app `dark`, or light, for Holo Mode, or with `None` let it go
+/// back to `theme`.
+pub(super) fn hold_for_holo(dark: Option<bool>, theme: config::AppTheme) {
+    if HOLO_HOLDS.replace(dark) != dark {
+        apply_app_theme(theme);
+    }
 }
 
 /// Set while the welcome wizard is open. Its blue ground is designed for the

@@ -7135,12 +7135,20 @@ msgstr ""
 "l'apertura diretta dei link"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Torna all'elenco messaggi"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Mostra messaggio"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Torna all'elenco messaggi"
+msgid "Switch to light"
+msgstr "Passare al testo normale?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Passare al testo normale?"
 
 #, fuzzy
 msgid "Show sidebar"

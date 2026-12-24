@@ -6577,12 +6577,20 @@ msgstr ""
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "返回邮件列表"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "显示邮件"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "返回邮件列表"
+msgid "Switch to light"
+msgstr "切换到纯文本？"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "切换到纯文本？"
 
 #, fuzzy
 msgid "Show sidebar"

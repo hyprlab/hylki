@@ -7567,12 +7567,20 @@ msgstr ""
 "a hivatkozások közvetlen megnyitásának problémáját"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Vissza az üzenetlistához"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Megjelenítés az üzenetben"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Vissza az üzenetlistához"
+msgid "Switch to light"
+msgstr "Beillesztés egyszerű szövegként"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Beillesztés egyszerű szövegként"
 
 #, fuzzy
 msgid "Show sidebar"

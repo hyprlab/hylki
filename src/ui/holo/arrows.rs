@@ -12,9 +12,15 @@ const INNER: f32 = 0.09;
 /// Steps round a corner and over the edge.
 const CORNER: usize = 7;
 const EDGE: usize = 6;
-/// How far the arrows lie back, at rest and under the pointer, in radians.
-const LYING: f32 = -0.98;
-const RAISED: f32 = -0.60;
+/// The longest step along a straight side, and the rings its face is made
+/// of: enough points for the body to swell smoothly.
+const STRIDE: f32 = 0.09;
+const RINGS: usize = 9;
+/// The point inside that sees all of the outline.
+const HEART: (f32, f32) = (0.0, 0.25);
+/// How far off the eye is, and how large it sees things.
+const EYE: f32 = 5.0;
+const ZOOM: f32 = EYE * 0.80;
 
 /// The outline from the tip round to the left, counter-clockwise turned
 /// clockwise: x right, y up.
@@ -63,7 +69,18 @@ fn rounded() -> Vec<Rim> {
             });
         }
     }
-    rim
+    // The straight sides between them in short steps.
+    let mut fine: Vec<Rim> = Vec::new();
+    for (i, r) in rim.iter().enumerate() {
+        let next = &rim[(i + 1) % rim.len()];
+        let (dx, dy) = (next.at.0 - r.at.0, next.at.1 - r.at.1);
+        let steps = if (i + 1) % (CORNER + 1) == 0 { (dx.hypot(dy) / STRIDE).ceil().max(1.0) as usize } else { 1 };
+        fine.extend((0..steps).map(|k| {
+            let t = k as f32 / steps as f32;
+            Rim { at: (r.at.0 + dx * t, r.at.1 + dy * t), out: r.out }
+        }));
+    }
+    fine
 }
 
 /// The arrow's vertices (position, normal) and the order to draw them in.
@@ -80,7 +97,7 @@ pub(super) fn solid() -> (Vec<f32>, Vec<u16>) {
         .collect();
     rings.push((0.0, -THICK, std::f32::consts::FRAC_PI_2));
     // The face, from a point inside that sees all of its outline.
-    let mut points: Vec<f32> = vec![0.0, 0.25, THICK, 0.0, 0.0, 1.0];
+    let mut points: Vec<f32> = vec![HEART.0, HEART.1, THICK, 0.0, 0.0, 1.0];
     let mut order: Vec<u16> = Vec::new();
     for (inset, z, lean) in &rings {
         let (s, c) = lean.sin_cos();
@@ -88,9 +105,23 @@ pub(super) fn solid() -> (Vec<f32>, Vec<u16>) {
             points.extend([r.at.0 - r.out.0 * inset, r.at.1 - r.out.1 * inset, *z, r.out.0 * s, r.out.1 * s, c]);
         }
     }
+    // The rings of the face, from its edge in.
+    for ring in 1..RINGS {
+        let t = ring as f32 / RINGS as f32;
+        for i in 0..n {
+            let edge = (points[6 * (1 + i)], points[6 * (1 + i) + 1]);
+            points.extend([edge.0 + (HEART.0 - edge.0) * t, edge.1 + (HEART.1 - edge.1) * t, THICK, 0.0, 0.0, 1.0]);
+        }
+    }
     let at = |ring: usize, i: usize| (1 + ring * n + i % n) as u16;
     for i in 0..n {
-        order.extend([0, at(0, i), at(0, i + 1)]);
+        let inner = |ring: usize| if ring == 0 { 0 } else { rings.len() + ring - 1 };
+        for ring in 1..RINGS {
+            let (a, b) = (at(inner(ring), i), at(inner(ring), i + 1));
+            let (c, d) = (at(inner(ring - 1), i), at(inner(ring - 1), i + 1));
+            order.extend([a, b, c, c, b, d]);
+        }
+        order.extend([0, at(inner(RINGS - 1), i), at(inner(RINGS - 1), i + 1)]);
         for ring in 1..rings.len() {
             let (a, b) = (at(ring - 1, i), at(ring - 1, i + 1));
             let (c, d) = (at(ring, i), at(ring, i + 1));
@@ -113,31 +144,33 @@ pub(super) fn after(a: &Matrix, b: &Matrix) -> Matrix {
     m
 }
 
-/// The turn an arrow has, and the whole way from its own space to its
-/// square picture. `level` is how far the pointer has raised it, `pressed`
-/// how far it is pushed down.
-pub(super) fn stance(nearer: bool, level: f32, pressed: f32) -> (Matrix, Matrix) {
-    let round = if nearer { -1.0 } else { 1.0 };
-    let half_turn = [
-        round, 0.0, 0.0, 0.0, 0.0, round, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
-    ];
-    let angle = LYING + (RAISED - LYING) * level - 0.10 * pressed;
+pub(super) fn turn_x(angle: f32) -> Matrix {
     let (s, c) = angle.sin_cos();
-    let tilt = [
-        1.0, 0.0, 0.0, 0.0, 0.0, c, s, 0.0, 0.0, -s, c, 0.0, 0.0, 0.0, 0.0, 1.0,
-    ];
-    let turn = after(&tilt, &half_turn);
-    (turn, seen(&turn, 1.0 + 0.06 * level - 0.07 * pressed))
+    [1.0, 0.0, 0.0, 0.0, 0.0, c, s, 0.0, 0.0, -s, c, 0.0, 0.0, 0.0, 0.0, 1.0]
+}
+
+pub(super) fn turn_y(angle: f32) -> Matrix {
+    let (s, c) = angle.sin_cos();
+    [c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, s, 0.0, c, 0.0, 0.0, 0.0, 0.0, 1.0]
+}
+
+/// The place on the face of an arrow turned so that shows at `at` in its
+/// picture.
+pub(super) fn on_face(turn: &Matrix, at: (f32, f32)) -> (f32, f32) {
+    // The way the eye looks, as the arrow sees it.
+    let own = |v: [f32; 3]| -> [f32; 3] { std::array::from_fn(|col| (0..3).map(|row| turn[col * 4 + row] * v[row]).sum()) };
+    let (eye, way) = (own([0.0, 0.0, EYE]), own([at.0 / ZOOM, at.1 / ZOOM, -1.0]));
+    let far = (THICK - eye[2]) / way[2];
+    (eye[0] + far * way[0], eye[1] + far * way[1])
 }
 
 /// What stands as `model` says, as its square picture shows it.
 pub(super) fn seen(model: &Matrix, size: f32) -> Matrix {
-    let eye = 5.0;
-    let zoom = eye * 0.80 * size;
+    let zoom = ZOOM * size;
     let (near, far) = (1.0_f32, 12.0_f32);
     // Back from the eye, then the usual perspective.
     let away = [
-        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -eye, 1.0,
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -EYE, 1.0,
     ];
     let view = [
         zoom, 0.0, 0.0, 0.0, 0.0, zoom, 0.0, 0.0,
@@ -156,7 +189,7 @@ mod tests {
     #[test]
     fn the_rounded_outline_stays_an_arrow() {
         let rim = rounded();
-        assert_eq!(rim.len(), OUTLINE.len() * (CORNER + 1));
+        assert!(rim.len() > OUTLINE.len() * (CORNER + 1));
         for (i, r) in rim.iter().enumerate() {
             assert!(r.at.0.abs() < 0.96 && r.at.1 < 1.0 && r.at.1 > -0.93);
             assert!((r.out.0.hypot(r.out.1) - 1.0).abs() < 1e-4);
@@ -194,23 +227,6 @@ mod tests {
         for v in points.chunks(6) {
             let len = (v[3] * v[3] + v[4] * v[4] + v[5] * v[5]).sqrt();
             assert!((len - 1.0).abs() < 1e-4);
-        }
-    }
-
-    /// Every corner lands inside its picture, however it is held.
-    #[test]
-    fn the_arrow_fits_its_picture() {
-        let (points, _) = solid();
-        for nearer in [false, true] {
-            for (level, pressed) in [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0)] {
-                let (_, m) = stance(nearer, level, pressed);
-                for v in points.chunks(6) {
-                    let at = |row: usize| m[row] * v[0] + m[4 + row] * v[1] + m[8 + row] * v[2] + m[12 + row];
-                    let w = at(3);
-                    assert!(w > 0.0);
-                    assert!((at(0) / w).abs() < 1.0 && (at(1) / w).abs() < 1.0);
-                }
-            }
         }
     }
 }

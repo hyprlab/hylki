@@ -18,6 +18,7 @@ use super::lift;
 use super::page::{self, Inks};
 use super::scene::{Key, Phase, Scene};
 use super::scenery::PATIENCE;
+use super::sway::{DEEPER, NEARER};
 use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State};
 
 /// Hidden, the reader still has to be drawn, or WebKit waits for a frame
@@ -190,16 +191,40 @@ impl HoloStage {
     /// colors are set again.
     fn dress(&self) {
         let inner = &self.0;
-        let inks = Inks::of(inner.panes.upcast_ref());
-        let look = Look::new(&inks.paper, &inks.paper, &inner.accounts.borrow());
-        let was = inner.look.replace(Some((look, inks)));
-        if was.is_some_and(|(_, old)| old != inks) {
-            inner.real.borrow_mut().clear();
-            self.with_painter(|p| {
-                p.keep_pages(|k| k == DESK);
-                p.keep_thumbs(|_| false);
-            });
+        let inks = Inks::of(inner.panes.upcast_ref(), inner.dark.get());
+        let mut look = Look::new(&inks.paper, &inks.paper, &inner.accounts.borrow());
+        let was = inner.look.take();
+        let up = inner.state.get() == State::On;
+        if let Some((old, _)) = was.as_ref().filter(|_| up && !self.still_life()) {
+            look.come_from(old);
         }
+        inner.look.replace(Some((look, inks)));
+        if was.is_none_or(|(_, old)| old == inks) {
+            return;
+        }
+        // Those on screen keep what they wear until the new is set, the
+        // nearest first. What is in front the reader draws itself.
+        inner.real.borrow_mut().clear();
+        let scene = inner.scene.borrow();
+        let front = scene.front();
+        let keys = || scene.by_distance().into_iter();
+        inner.stale.borrow_mut().extend(keys());
+        inner.worn_out.borrow_mut().extend(keys().filter(|k| Some(*k) != front));
+        self.with_painter(|p| {
+            p.keep_pages(|k| k == DESK || scene.has(k));
+            p.drop_heads();
+            p.keep_thumbs(|_| false);
+        });
+    }
+
+    /// The app has turned light or dark.
+    pub(super) fn recolor(&self) {
+        // The reader is drawing its message anew, unseen.
+        if self.layout_to().back == 0.0 {
+            self.hide_face();
+        }
+        self.dress();
+        self.wake();
     }
 
     pub(super) fn with_painter<T>(&self, f: impl FnOnce(&mut Painter) -> T) -> Option<T> {
@@ -249,9 +274,8 @@ impl HoloStage {
         let Some((look, _)) = look.as_ref() else { return Ok(()) };
         let scene = inner.scene.borrow();
         let (wall, plan, to) = (inner.wall.borrow(), self.plan(), self.layout_to());
-        let arrow = |level: usize, pressed: usize, place: i32| Arrow {
-            level: inner.levels[level].get(),
-            pressed: inner.levels[pressed].get(),
+        let arrow = |i: usize, place: i32| Arrow {
+            stance: inner.sways.borrow()[i].stance(if i == 1 { &NEARER } else { &DEEPER }),
             usable: if scene.has_place(place) { 1.0 } else { 0.0 },
         };
         let view = View {
@@ -260,11 +284,12 @@ impl HoloStage {
             size: inner.buffer.get(),
             look,
             desk_account: inner.desk_account.get(),
-            deeper: arrow(0, 1, 1),
-            nearer: arrow(2, 3, -1),
-            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer]),
+            deeper: arrow(0, 1),
+            nearer: arrow(1, -1),
+            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp]),
             cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.cubes]),
             cubes: &inner.cubes_drawn.borrow(),
+            lamp: inner.lamp.look(),
             wall: Some(WallView { wall: &wall, plan: &plan }).filter(|w| w.wall.shows()),
         };
         painter.draw(&view, || area.attach_buffers())
@@ -495,7 +520,8 @@ impl HoloStage {
                 }
                 return true;
             }
-            if has(Painter::has_page) {
+            let worn_out = still && inner.worn_out.borrow_mut().remove(&key);
+            if has(Painter::has_page) && !worn_out {
                 continue;
             }
             if coming && Some(key) == front {
@@ -509,7 +535,7 @@ impl HoloStage {
                     }
                 }
             }
-            self.lay_page(key, (to.paper.w, to.paper.h), false, |renderer, inks, size, scale| {
+            self.lay_page(key, (to.paper.w, to.paper.h), worn_out, |renderer, inks, size, scale| {
                 page::draw(inner.stage.upcast_ref(), renderer, &page, inks, size, scale)
             });
             return true;
@@ -572,6 +598,7 @@ impl HoloStage {
             }
             button.set_can_target(reading > 0.5);
         }
+        inner.lamp.button.set_can_target(reading > 0.5);
         inner.cubes.set_can_target(shown * f64::from(1.0 - scene.aside()) > 0.5);
     }
 
@@ -664,12 +691,9 @@ impl HoloStage {
                 draw = true;
             }
         }
-        for (i, button) in [&inner.deeper, &inner.nearer].into_iter().enumerate() {
-            let flags = button.state_flags();
-            let is = |f: gtk::StateFlags| if flags.contains(f) { 1.0 } else { 0.0 };
-            draw |= to(&inner.levels[2 * i], is(gtk::StateFlags::PRELIGHT), ms / 170.0);
-            draw |= to(&inner.levels[2 * i + 1], is(gtk::StateFlags::ACTIVE), ms / 80.0);
-        }
+        self.tick_hint();
+        draw |= self.tick_arrows(ms) | self.tick_lamp(ms);
+        draw |= inner.look.borrow_mut().as_mut().is_some_and(|(look, _)| look.settle(ms));
         draw |= inner.scene.borrow_mut().light(inner.over.get(), inner.over_desk.get(), ms);
         let changing = self.change_place();
         let alive = inner.scene.borrow_mut().drift(self.lively(), film) || changing;
@@ -788,9 +812,15 @@ impl HoloStage {
         inner.panes.set_can_focus(true);
         self.wake();
         let this = self.clone();
-        glib::timeout_add_local_once(Duration::from_millis(SETTLE_MS), move || {
-            let panes = this.0.panes.clone();
+        let since = Instant::now();
+        glib::timeout_add_local(Duration::from_millis(SETTLE_MS), move || {
+            // The reader may be going back to the app's own colors.
+            if this.0.swap.held() && since.elapsed() < PATIENCE {
+                return glib::ControlFlow::Continue;
+            }
+            let (panes, this) = (this.0.panes.clone(), this.clone());
             crate::ui::send_morph::capture_next_frame(&panes, move |still| this.close(still.map(|(t, _)| t)));
+            glib::ControlFlow::Break
         });
     }
 
@@ -844,6 +874,7 @@ impl HoloStage {
         inner.real.borrow_mut().clear();
         self.clear_ahead();
         inner.stale.borrow_mut().clear();
+        inner.worn_out.borrow_mut().clear();
         inner.reface.set(None);
         inner.over.set(None);
         *inner.scene.borrow_mut() = Scene::new();

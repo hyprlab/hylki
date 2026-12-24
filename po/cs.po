@@ -7163,12 +7163,20 @@ msgstr ""
 "otevírání odkazů"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Zpět na seznam zpráv"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Zobrazit zprávu"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Zpět na seznam zpráv"
+msgid "Switch to light"
+msgstr "Přepnout na prostý text?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Přepnout na prostý text?"
 
 #, fuzzy
 msgid "Show sidebar"

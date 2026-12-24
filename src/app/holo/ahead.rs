@@ -189,7 +189,8 @@ impl AppModel {
         let mut seen = HashSet::new();
         let mut inputs = Vec::new();
         let mark = &mut std::hash::DefaultHasher::new();
-        (self.zoom, self.effective_reader_mode(), self.remote_allowed(&current)).hash(mark);
+        let dark = adw::StyleManager::default().is_dark();
+        (self.zoom, self.effective_reader_mode(), self.remote_allowed(&current), dark).hash(mark);
         for c in &conv {
             (c.account_id, c.id, c.unread, c.starred, c.body.len(), &c.keywords).hash(mark);
             if let Some(items) = self.attachment_cache.get(&body_key(c)).filter(|i| !i.is_empty()) {

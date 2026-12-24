@@ -7463,12 +7463,20 @@ msgstr ""
 "исправить прямое открытие ссылок"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Вернуться к списку сообщений"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Показать сообщение"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Вернуться к списку сообщений"
+msgid "Switch to light"
+msgstr "Переключиться на обычный текст?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Переключиться на обычный текст?"
 
 #, fuzzy
 msgid "Show sidebar"

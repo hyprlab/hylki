@@ -7099,12 +7099,20 @@ msgstr ""
 "la apertura directa de enlaces"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Volver a la lista de mensajes"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Mostrar el mensaje"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Volver a la lista de mensajes"
+msgid "Switch to light"
+msgstr "¿Cambiar a texto sin formato?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "¿Cambiar a texto sin formato?"
 
 #, fuzzy
 msgid "Show sidebar"

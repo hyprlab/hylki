@@ -3063,16 +3063,20 @@ keys as usual.
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on the
   cubes goes back to the message you were on.
-- The handle on the left edge slides out a drawer when the pointer is on it, and
+- The switch under the cubes makes the messages dark, or light again. It is
+  remembered for Holo Mode and leaves **Settings → Appearance** alone: the window
+  has its own look back when the mode ends. Other Hylki windows that are open
+  meanwhile change along with it.
+- The handle on the left edge opens into a drawer when the pointer is on it, and
   <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
   folders of the account picked there. A click on an account opens its Inbox, and
   the button at the top All Inboxes. Any folder picked becomes the stack, and the
   drawer stays while the pointer is on it. It has the rail in the classic layout
   too.
-- The handle on the right edge slides out a drawer with what can be done with the
+- The handle on the right edge opens into a drawer with what can be done with the
   message in front: reply, forward, star, tag, archive, move, delete and the rest
   of the toolbar's actions. Their keys work too.
-- The handle on the top edge slides out the themes. A click on one changes what
+- The handle on the top edge opens into the themes. A click on one changes what
   is behind the messages, and the drawer stays while the pointer is on it.
 - <kbd>Esc</kbd> or **Exit** at the top right puts the window together again.
 

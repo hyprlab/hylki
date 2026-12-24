@@ -6511,10 +6511,16 @@ msgid ""
 "directly"
 msgstr ""
 
+msgid "Back to the message"
+msgstr ""
+
 msgid "Show all messages"
 msgstr ""
 
-msgid "Back to the message"
+msgid "Switch to light"
+msgstr ""
+
+msgid "Switch to dark"
 msgstr ""
 
 msgid "Show sidebar"

@@ -6945,12 +6945,20 @@ msgstr ""
 "ることがあります。"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "メッセージ一覧に戻る"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "メッセージを表示"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "メッセージ一覧に戻る"
+msgid "Switch to light"
+msgstr "プレーンテキストに切り替えますか？"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "プレーンテキストに切り替えますか？"
 
 #, fuzzy
 msgid "Show sidebar"

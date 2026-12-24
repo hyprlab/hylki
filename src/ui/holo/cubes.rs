@@ -3,9 +3,10 @@
 //! over all nine as one. Each hangs on a spring of its own, so the pointer
 //! goes through them as a hand through grass.
 
-use super::arrows::{after, seen, Matrix};
+use super::arrows::{after, seen, turn_x, turn_y, Matrix};
 use super::camera::smooth;
 use super::scene::toward;
+use super::sway::Swing;
 
 /// From the middle of one cube to the next, with the outermost middles at 1,
 /// and half a cube's side.
@@ -20,9 +21,6 @@ const EDGE: usize = 4;
 const LYING: f32 = -0.92;
 const RAISED: f32 = -0.70;
 const STANDING: f32 = -0.16;
-/// The springs: how stiff, and how soon they calm down. They swing past.
-const STIFF: f32 = 170.0;
-const CALM: f32 = 11.0;
 /// How far round the pointer the cubes rise.
 const NEAR: f32 = 0.62;
 
@@ -69,16 +67,10 @@ pub(super) fn solid() -> (Vec<f32>, Vec<u16>) {
     (points, order)
 }
 
-#[derive(Clone, Copy, Debug, Default)]
-struct Cube {
-    /// How far it has come up, about 0 to 1, and how fast it goes.
-    up: f32,
-    speed: f32,
-}
-
 #[derive(Default)]
 pub(super) struct Cubes {
-    all: [Cube; 9],
+    /// How far each has come up, about 0 to 1.
+    all: [Swing; 9],
     /// Where the pointer was last, in the board's own measure, and how much
     /// of it is there.
     at: (f32, f32),
@@ -131,23 +123,7 @@ impl Cubes {
             // Under the pointer they never quite rest: a wave runs outward.
             let wave = if still { 0.0 } else { 0.09 * (3.0 * self.time - 3.4 * far).sin() };
             let target = level * ((-(far / NEAR).powi(2)).exp() + wave) - 0.35 * self.pressed * (-(far / 0.8).powi(2)).exp();
-            if still {
-                changed |= std::mem::replace(&mut cube.up, target) != target;
-                cube.speed = 0.0;
-                continue;
-            }
-            // In short steps, or a slow frame would throw it off.
-            let steps = (secs / 0.004).ceil().max(1.0);
-            let dt = secs / steps;
-            for _ in 0..steps as usize {
-                cube.speed += (STIFF * (target - cube.up) - CALM * cube.speed) * dt;
-                cube.up += cube.speed * dt;
-            }
-            if (cube.up - target).abs() < 0.0005 && cube.speed.abs() < 0.004 {
-                (cube.up, cube.speed) = (target, 0.0);
-            } else {
-                changed = true;
-            }
+            changed |= cube.step(target, secs, still);
         }
         changed || level > 0.0 && !still
     }
@@ -168,7 +144,7 @@ impl Cubes {
     pub(super) fn held(&self, i: usize) -> Held {
         let (x, y) = middle(i);
         // A push may swing it far, but not out of the picture.
-        let up = self.all[i].up.clamp(-0.6, 1.2);
+        let up = self.all[i].at.clamp(-0.6, 1.2);
         let level = self.level();
         let lying = LYING + (RAISED - LYING) * level;
         let pitch = lying + (STANDING - lying) * self.open;
@@ -195,16 +171,6 @@ impl Cubes {
             level: (0.35 * level + 0.65 * up).clamp(0.0, 1.0),
         }
     }
-}
-
-fn turn_x(angle: f32) -> Matrix {
-    let (s, c) = angle.sin_cos();
-    [1.0, 0.0, 0.0, 0.0, 0.0, c, s, 0.0, 0.0, -s, c, 0.0, 0.0, 0.0, 0.0, 1.0]
-}
-
-fn turn_y(angle: f32) -> Matrix {
-    let (s, c) = angle.sin_cos();
-    [c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, s, 0.0, c, 0.0, 0.0, 0.0, 0.0, 1.0]
 }
 
 #[cfg(test)]
@@ -257,15 +223,15 @@ mod tests {
         let mut most = 0.0_f32;
         for _ in 0..60 {
             cubes.step(16.0, Some((0.0, 0.0)), false, 0.0, false);
-            most = most.max(cubes.all[4].up);
+            most = most.max(cubes.all[4].at);
         }
         assert!(most > 1.05);
-        assert!((0..9).all(|i| i == 4 || cubes.all[i].up < cubes.all[4].up));
+        assert!((0..9).all(|i| i == 4 || cubes.all[i].at < cubes.all[4].at));
         let mut frames = 0;
         while cubes.step(16.0, None, false, 0.0, false) {
             frames += 1;
             assert!(frames < 400);
         }
-        assert!(cubes.all.iter().all(|c| c.up == 0.0));
+        assert!(cubes.all.iter().all(|c| c.at == 0.0));
     }
 }

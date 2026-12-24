@@ -7443,12 +7443,20 @@ msgstr ""
 "l'obertura directa d'enllaços"
 
 #, fuzzy
+msgid "Back to the message"
+msgstr "Torna a la llista de missatges"
+
+#, fuzzy
 msgid "Show all messages"
 msgstr "Mostra al missatge"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Torna a la llista de missatges"
+msgid "Switch to light"
+msgstr "Vols canviar a text pla?"
+
+#, fuzzy
+msgid "Switch to dark"
+msgstr "Vols canviar a text pla?"
 
 #, fuzzy
 msgid "Show sidebar"

@@ -33,15 +33,17 @@ mod drawer;
 mod film;
 mod gallery;
 mod gl;
+mod lamp;
 mod lift;
 mod live;
-mod page;
 mod morph;
+mod page;
 mod panel;
 mod pieces;
 mod place;
 mod scene;
 mod scenery;
+mod sway;
 mod wall;
 mod wheel;
 
@@ -70,6 +72,8 @@ pub(crate) enum HoloEvent {
     Leave,
     /// Escape: out of whatever is innermost.
     Back,
+    /// The sheets are to be dark, or light, whatever the app is.
+    Dark(bool),
     /// The drawer with the accounts and folders is asked for, from the
     /// keyboard or with the pointer on its handle.
     Sidebar { by_keys: bool },
@@ -141,6 +145,10 @@ struct Inner {
     cubes_drawn: RefCell<cubes::Cubes>,
     wall: RefCell<wall::Wall>,
     browse: browse::Browse,
+    /// The switch between light and dark sheets, and which they are to be:
+    /// as the app is, or their own.
+    lamp: lamp::Lamp,
+    dark: Cell<Option<bool>>,
     caption: gtk::Label,
     /// What can be done with the message in front, and its handle.
     panel: Panel,
@@ -174,6 +182,8 @@ struct Inner {
     /// The sheets to be set again for another width, once they lie still,
     /// and since when the reader has had that width.
     stale: RefCell<HashSet<Key>>,
+    /// The sheets whose page is in colors no longer used.
+    worn_out: RefCell<HashSet<Key>>,
     reface: Cell<Option<Instant>>,
     state: Cell<State>,
     /// The window's picture on its way to the card, and its size.
@@ -197,7 +207,8 @@ struct Inner {
     drawer: Cell<f32>,
     side_out: Cell<f32>,
     gallery_out: Cell<f32>,
-    levels: [Cell<f32>; 4],
+    /// How the arrows are held: the deeper one, then the nearer.
+    sways: RefCell<[sway::Sway; 2]>,
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
     over_desk: Cell<bool>,
@@ -268,11 +279,9 @@ impl HoloStage {
         let strip = gtk::WindowHandle::new();
         let deeper = arrow_button(&i18n("Next message"));
         let nearer = arrow_button(&i18n("Previous message"));
-        for (arrow, name) in [(&deeper, i18n("Next message")), (&nearer, i18n("Previous message"))] {
-            arrow.set_tooltip_text(Some(&name));
-        }
         let cubes = arrow_button(&i18n("Show all messages"));
         let browse = browse::Browse::new();
+        let lamp = lamp::Lamp::new(arrow_button(""));
         let handle = gtk::Button::new();
         handle.add_css_class("holo-handle");
         handle.set_tooltip_text(Some(&i18n("Show sidebar")));
@@ -329,6 +338,7 @@ impl HoloStage {
             browse.tip.upcast_ref(),
             browse.hint.upcast_ref(),
             cubes.upcast_ref(),
+            lamp.button.upcast_ref(),
             handle.upcast_ref(),
             actions.upcast_ref(),
             close.upcast_ref(),
@@ -365,6 +375,7 @@ impl HoloStage {
             real: RefCell::default(),
             ahead,
             stale: RefCell::default(),
+            worn_out: RefCell::default(),
             reface: Cell::new(None),
             state: Cell::new(State::Off),
             still: RefCell::default(),
@@ -379,7 +390,7 @@ impl HoloStage {
             drawer: Cell::new(0.0),
             side_out: Cell::new(0.0),
             gallery_out: Cell::new(0.0),
-            levels: Default::default(),
+            sways: Default::default(),
             over: Cell::new(None),
             over_desk: Cell::new(false),
             wheel: Default::default(),
@@ -395,6 +406,8 @@ impl HoloStage {
             nearer,
             cubes,
             cubes_drawn: RefCell::default(),
+            lamp,
+            dark: Cell::new(None),
             wall: RefCell::default(),
             browse,
             caption,
@@ -597,13 +610,16 @@ impl HoloStage {
                 Some(at(layout.nearer))
             } else if child == inner.cubes.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.cubes))
+            } else if child == inner.lamp.button.upcast_ref::<gtk::Widget>() {
+                Some(at(layout.lamp))
             } else if child == inner.browse.bar.upcast_ref::<gtk::Widget>() {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide, 56, wide, (h - 64).max(1)))
             } else if child == inner.browse.tip.upcast_ref::<gtk::Widget>() {
                 Some(HoloStage(inner.clone()).tip_place(w, h))
             } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
-                Some(browse::hint_place(&layout.cubes, child, w, h))
+                let controls = [layout.deeper, layout.nearer, layout.cubes, layout.lamp];
+                Some(browse::hint_place(&controls[inner.browse.hinted.get().min(3)], child, w, h))
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
@@ -707,8 +723,10 @@ impl HoloStage {
         }
         // The arrows are drawn in the room; the buttons only say how they
         // are held.
+        self.wire_arrows();
         self.wire_cubes();
-        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes] {
+        self.wire_lamp();
+        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes, &self.0.lamp.button] {
             let weak = Rc::downgrade(&self.0);
             button.connect_state_flags_changed(move |_, _| {
                 if let Some(inner) = weak.upgrade() {

@@ -11,10 +11,12 @@ use super::arrows;
 use super::cubes::{self, Cubes};
 use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
+use super::lamp::{self, LampLook};
 use super::lift::{self, Heading};
 use super::live::{fit, Built, Moment};
 use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
+use super::sway::Stance;
 
 mod tiles;
 
@@ -32,6 +34,8 @@ pub(super) struct Look {
     /// The window's own ground, which the room grows out of.
     pub(super) ground: Rgb,
     pub(super) paper: Rgb,
+    /// What those two are on their way to.
+    aim: [Rgb; 2],
     /// The accounts' colors in their order, at least one.
     colors: Vec<Rgb>,
     weights: Vec<Rgb>,
@@ -63,10 +67,30 @@ impl Look {
         Self {
             ground: rgb(ground),
             paper: rgb(paper),
+            aim: [rgb(ground), rgb(paper)],
             weights: weights(&colors),
             colors,
             of_account: accounts.iter().map(|(id, c)| (*id, rgb(c))).collect(),
         }
+    }
+
+    /// Come to its ground and paper from those of `old`.
+    pub(super) fn come_from(&mut self, old: &Look) {
+        (self.ground, self.paper) = (old.ground, old.paper);
+    }
+
+    /// One frame of that. Says whether something changed.
+    pub(super) fn settle(&mut self, ms: f32) -> bool {
+        if [self.ground, self.paper] == self.aim {
+            return false;
+        }
+        let by = 1.0 - (-ms / 90.0).exp();
+        for (now, aim) in [&mut self.ground, &mut self.paper].into_iter().zip(self.aim) {
+            for (now, aim) in now.iter_mut().zip(aim) {
+                *now = if (*now - aim).abs() < 0.003 { aim } else { *now + (aim - *now) * by };
+            }
+        }
+        true
     }
 
     fn account(&self, id: u32) -> Rgb {
@@ -89,12 +113,10 @@ fn weights(colors: &[Rgb]) -> Vec<Rgb> {
         .collect()
 }
 
-/// An arrow as it stands: 0 to 1 raised under the pointer, pushed in, and
-/// whether there is anywhere to go.
-#[derive(Clone, Copy, Debug, Default)]
+/// An arrow as it is held, and whether there is anywhere to go.
+#[derive(Clone, Copy, Debug)]
 pub(super) struct Arrow {
-    pub(super) level: f32,
-    pub(super) pressed: f32,
+    pub(super) stance: Stance,
     pub(super) usable: f32,
 }
 
@@ -112,6 +134,7 @@ pub(super) struct View<'a> {
     pub(super) arrows: f32,
     pub(super) cubed: f32,
     pub(super) cubes: &'a Cubes,
+    pub(super) lamp: LampLook,
     /// The wall of all messages, as far as it is up.
     pub(super) wall: Option<WallView<'a>>,
 }
@@ -185,6 +208,8 @@ pub(super) struct Painter {
     /// The pages on the tiles of the wall.
     thumbs: HashMap<Key, Thumb>,
     cube: Mesh,
+    tray: Mesh,
+    ball: Mesh,
 }
 
 impl Painter {
@@ -196,6 +221,7 @@ impl Painter {
         let (points, order) = arrows::solid();
         let (cube_points, cube_order) = cubes::solid();
         let cube = gl.mesh(&cube_points, &cube_order, &[3, 3])?;
+        let [tray, ball] = [lamp::tray(), lamp::ball()].map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
@@ -217,6 +243,8 @@ impl Painter {
             heads: HashMap::new(),
             thumbs: HashMap::new(),
             cube,
+            tray: tray?,
+            ball: ball?,
         })
     }
 
@@ -265,6 +293,13 @@ impl Painter {
             self.gl.drop_picture(old);
         }
         Ok(())
+    }
+
+    /// The headings are set again when they are next asked for.
+    pub(super) fn drop_heads(&mut self) {
+        for (_, (picture, _)) in self.heads.drain() {
+            self.gl.drop_picture(picture);
+        }
     }
 
     pub(super) fn has_head(&self, key: Key, room: &Heading) -> bool {
@@ -604,11 +639,11 @@ impl Painter {
         self.gl.draw(&self.grid);
     }
 
-    /// The arrows and the cubes on a canvas of their own, one above the other, where
+    /// The arrows, the cubes and the switch on a canvas of their own, one above the other, where
     /// their edges can be smoothed.
     fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
         let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
-        fit(&self.gl, &mut self.arrows, side, side * 3, 4)?;
+        fit(&self.gl, &mut self.arrows, side, side * 4, 4)?;
         let Some(canvas) = &self.arrows else { return Ok(()) };
         self.gl.onto(canvas);
         // SAFETY: plain state on the current context.
@@ -616,31 +651,47 @@ impl Painter {
             self.gl.raw.enable(glow::DEPTH_TEST);
             self.gl.raw.disable(glow::BLEND);
         }
-        for (nearer, arrow, y) in [(false, view.deeper, 2 * side), (true, view.nearer, side)] {
-            let (turn, matrix) = arrows::stance(nearer, arrow.level, arrow.pressed);
+        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 3 * side), (3.0, view.nearer, 2 * side)] {
             // SAFETY: as above.
             unsafe { self.gl.raw.viewport(0, y, side, side) };
             let u = self.gl.use_program(&self.arrow);
-            u.matrix("uMatrix", &matrix)
-                .matrix("uTurn", &turn)
+            u.matrix("uMatrix", &stance.matrix)
+                .matrix("uTurn", &stance.turn)
+                .v4("uPoke", stance.poke)
+                .f("uPhase", stance.phase)
                 .f("uTime", view.scene.time())
-                .f("uShift", if nearer { 3.0 } else { 0.0 })
-                .f("uLevel", arrow.level)
-                .f("uPressed", arrow.pressed)
-                .f("uUsable", arrow.usable)
+                .f("uShift", shift)
+                .f("uLevel", stance.level)
+                .f("uPressed", stance.pressed)
+                .f("uUsable", usable)
                 .v4("uAt", [0.0, 0.0, 0.0, 1.0]);
             palette(&u, view.look);
             self.gl.draw(&self.solid);
         }
         // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, 0, side, side) };
+        unsafe { self.gl.raw.viewport(0, side, side, side) };
         let u = self.gl.use_program(&self.arrow);
-        u.f("uTime", view.scene.time()).f("uShift", 5.0).f("uPressed", 0.0).f("uUsable", 1.0);
+        u.f("uTime", view.scene.time()).f("uShift", 5.0).f("uPressed", 0.0).f("uUsable", 1.0).v4("uPoke", [0.0; 4]);
         palette(&u, view.look);
         for held in (0..9).map(|i| view.cubes.held(i)) {
             u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
             self.gl.draw(&self.cube);
         }
+        // SAFETY: as above.
+        unsafe { self.gl.raw.viewport(0, 0, side, side) };
+        let LampLook { stance, ball, ball_turn, dusk } = view.lamp;
+        u.f("uShift", 1.0)
+            .f("uLevel", stance.level)
+            .f("uPressed", stance.pressed)
+            .f("uDusk", dusk)
+            .f("uPhase", stance.phase)
+            .v4("uAt", [0.0, 0.0, 0.0, 1.0]);
+        let [x, y, height, wave] = stance.poke;
+        u.i("uKind", 1).matrix("uMatrix", &stance.matrix).matrix("uTurn", &stance.turn).v4("uPoke", [x, y, 0.4 * height, 0.4 * wave]);
+        self.gl.draw(&self.tray);
+        u.i("uKind", 2).matrix("uMatrix", &ball).matrix("uTurn", &ball_turn).v4("uPoke", [0.0; 4]);
+        self.gl.draw(&self.ball);
+        u.i("uKind", 0);
         self.gl.settle(canvas);
         Ok(())
     }
@@ -648,10 +699,15 @@ impl Painter {
     fn lay_arrows(&self, view: &View) {
         let Some(canvas) = &self.arrows else { return };
         let (w, h) = (view.layout.width, view.layout.height);
-        for (rect, level, shown, y) in [
-            (view.layout.deeper, view.deeper.level, view.arrows, 2.0),
-            (view.layout.nearer, view.nearer.level, view.arrows, 1.0),
-            (view.layout.cubes, view.cubes.level(), view.cubed, 0.0),
+        let hue = view.look.colors[0];
+        // The sun gives light of its own.
+        let (lamp, sun) = (&view.lamp, 1.0 - view.lamp.dusk);
+        let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
+        for (rect, level, shown, y, hue) in [
+            (view.layout.deeper, view.deeper.stance.level, view.arrows, 3.0, hue),
+            (view.layout.nearer, view.nearer.stance.level, view.arrows, 2.0, hue),
+            (view.layout.cubes, view.cubes.level(), view.cubed, 1.0, hue),
+            (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 0.0, shine),
         ] {
             if shown <= 0.0 {
                 continue;
@@ -659,9 +715,9 @@ impl Painter {
             let u = self.room_of(view, &self.control);
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
-                .v4("uCrop", [0.0, y / 3.0, 1.0, 1.0 / 3.0])
+                .v4("uCrop", [0.0, y / 4.0, 1.0, 0.25])
                 .f("uAlpha", shown)
-                .v3("uHue", view.look.colors[0])
+                .v3("uHue", hue)
                 .f("uLevel", level);
             self.gl.draw(&self.grid);
         }
