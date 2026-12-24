@@ -63,6 +63,10 @@
   Your own keyring and keys found by looking up an address stay. Versions
   1.49.0 to 2.2.0 are affected. See
   [Keys cleared in Hylki 2.3.0](docs/DOCUMENTATION.md#keys-cleared-in-hylki-230).
+- **Fix: Hylki could quit when every display went away** (PR #872 by Edwin
+  Krisnha). On Wayland, closing the lid or unplugging the only monitor could
+  crash WebKitGTK, which draws the messages, and Hylki with it. It depended on
+  timing, so it did not happen every time.
 - **Fix: "Sender not verified" on mail that was signed properly** (PR #867 by
   inryoku). A message signed by both its sender and a mailing service could show
   that badge, depending on which signature the mail server listed last. Any

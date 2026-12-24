@@ -236,6 +236,8 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   reader, and a review of the Italian translation.
 - [**Guillaume Fourrier**](https://github.com/EkilDeew) ([#839](https://github.com/hyprlab/hylki/pull/839)):
   a keychain of Hylki's own for its passwords and sign-in tokens.
+- [**Edwin Krisnha**](https://github.com/edwinkrisnha) ([#872](https://github.com/hyprlab/hylki/pull/872)):
+  a crash found and stopped when every display goes away on Wayland.
 
 ## Reports, design and ideas
 
