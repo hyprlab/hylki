@@ -17,7 +17,7 @@ const DEEP: f32 = 30.0;
 const DEEP_TOP: f32 = 26.0;
 /// How round the free corners are, as in styles.css.
 const ROUND: (f32, f32) = (15.0, 26.0);
-/// How much of the plate lies past the window's edge, so that its rim is
+/// How much of the plate lies past the window's edge, so that its line is
 /// only on the free sides.
 const PAST: f32 = 24.0;
 /// The line on the handle: its size, and its way from the edge.
