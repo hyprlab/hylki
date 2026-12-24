@@ -7349,9 +7349,12 @@ msgstr "Kenar Çubuğu"
 msgid "Show message actions"
 msgstr "İletiyi Göster"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Odak Kipinde başlat"
+msgid "Exit Magic Focus Mode"
+msgstr "Odak Modu"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -12036,6 +12039,10 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Odak Kipinde başlat"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr "Okuma bölmesini listenin sağına veya altına yerleştir ya da kapat"

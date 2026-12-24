@@ -7452,9 +7452,12 @@ msgstr "Πλευρική στήλη"
 msgid "Show message actions"
 msgstr "Εμφάνιση στο μήνυμα"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Έναρξη σε Λειτουργία συγκέντρωσης"
+msgid "Exit Magic Focus Mode"
+msgstr "Λειτουργία συγκέντρωσης"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -12249,6 +12252,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Έναρξη σε Λειτουργία συγκέντρωσης"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr ""

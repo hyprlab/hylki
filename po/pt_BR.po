@@ -7063,9 +7063,12 @@ msgstr "Barra lateral"
 msgid "Show message actions"
 msgstr "Mostrar totais de mensagens"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Iniciar no Modo de foco"
+msgid "Exit Magic Focus Mode"
+msgstr "Modo de foco"
 
 msgid "Keep Folders"
 msgstr "Manter pastas"
@@ -11584,6 +11587,10 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Iniciar no Modo de foco"
 
 #~ msgid "Back to the message read before, or forward again"
 #~ msgstr "Voltar à mensagem lida anteriormente, ou avançar novamente"

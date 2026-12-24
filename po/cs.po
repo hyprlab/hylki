@@ -7159,9 +7159,12 @@ msgstr "Postranní panel"
 msgid "Show message actions"
 msgstr "Zobrazit celkové počty zpráv"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Spouštět v režimu soustředění"
+msgid "Exit Magic Focus Mode"
+msgstr "Režim soustředění"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -11721,6 +11724,10 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Spouštět v režimu soustředění"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"

@@ -7160,9 +7160,12 @@ msgstr "Seitenleiste"
 msgid "Show message actions"
 msgstr "Gesamtzahl der Nachrichten anzeigen"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Im Fokusmodus starten"
+msgid "Exit Magic Focus Mode"
+msgstr "Fokusmodus"
 
 msgid "Keep Folders"
 msgstr "Ordner behalten"
@@ -11762,6 +11765,10 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Im Fokusmodus starten"
 
 #~ msgid "Back to the message read before, or forward again"
 #~ msgstr "Zurück zur zuvor gelesenen Nachricht oder wieder vorwärts"

@@ -6508,7 +6508,10 @@ msgstr ""
 msgid "Show message actions"
 msgstr ""
 
-msgid "Leave Magic Focus Mode"
+msgid "Exit"
+msgstr ""
+
+msgid "Exit Magic Focus Mode"
 msgstr ""
 
 msgid "Keep Folders"

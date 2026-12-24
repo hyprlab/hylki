@@ -1,6 +1,6 @@
-//! What can be done with the message in front: a panel at the right edge
-//! that slides out when the pointer is on its handle, as the sidebar does at
-//! the left, and goes again once the pointer has left it.
+//! What can be done with the message in front: a drawer of dark glass at the
+//! right edge that slides out when the pointer is on its handle, as the
+//! sidebar does at the left, and goes again once the pointer has left it.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -14,6 +14,8 @@ use crate::ui::context_menu::{show_context_menu, MenuEntry, Shown};
 /// How long the pointer may be off the panel before it goes.
 const LEAVE_MS: u64 = 320;
 const SLIDE_MS: u32 = 260;
+/// The least room above and below it.
+const EDGE: i32 = 60;
 
 /// Actions that belong together. One that opens something elsewhere sends
 /// the panel away.
@@ -53,12 +55,18 @@ impl Panel {
         list.set_valign(gtk::Align::Center);
         let scroller = gtk::ScrolledWindow::new();
         scroller.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
+        scroller.set_propagate_natural_height(true);
         scroller.set_child(Some(&list));
         scroller.add_css_class("magic-panel");
+        frost(&scroller);
         let slot = gtk::Revealer::new();
         slot.set_transition_type(gtk::RevealerTransitionType::SlideLeft);
         slot.set_transition_duration(SLIDE_MS);
         slot.set_halign(gtk::Align::End);
+        slot.set_valign(gtk::Align::Center);
+        // Clear of the button that ends the mode, however low the window.
+        slot.set_margin_top(EDGE);
+        slot.set_margin_bottom(EDGE);
         slot.set_child(Some(&scroller));
         let pointer = gtk::EventControllerMotion::new();
         slot.add_controller(pointer.clone());
@@ -127,6 +135,22 @@ impl Panel {
         })
     }
 
+    /// Whether the pointer is on the panel. After a menu closes the
+    /// controller only knows once the pointer moves, so where it stands is
+    /// asked for too.
+    fn under_pointer(&self) -> bool {
+        let slot = &self.0.slot;
+        let at = || {
+            let native = slot.native()?;
+            let pointer = slot.display().default_seat()?.pointer()?;
+            let (x, y, _) = native.surface()?.device_position(&pointer)?;
+            let (dx, dy) = native.surface_transform();
+            let bounds = slot.compute_bounds(&native)?;
+            Some(bounds.contains_point(&gtk::graphene::Point::new((x - dx) as f32, (y - dy) as f32)))
+        };
+        self.0.pointer.contains_pointer() || at().unwrap_or(false)
+    }
+
     /// Go once the pointer has stayed away, unless a menu of the panel's is
     /// open: the pointer is in that.
     fn wait_to_close(&self) {
@@ -139,7 +163,7 @@ impl Panel {
                 return glib::ControlFlow::Break;
             };
             let this = Self(inner);
-            if this.open() && !this.0.pointer.contains_pointer() {
+            if this.open() && !this.under_pointer() {
                 if this.menu_open() {
                     return glib::ControlFlow::Continue;
                 }
@@ -233,4 +257,13 @@ impl Panel {
             self.close();
         }
     }
+}
+
+/// Blur what is seen through `glass`, where this GTK can. One that cannot
+/// calls the property an error, which the handler keeps out of the log.
+fn frost(glass: &gtk::ScrolledWindow) {
+    let css = gtk::CssProvider::new();
+    css.connect_parsing_error(|_, _, _| {});
+    css.load_from_string(".magic-panel { backdrop-filter: blur(18px); }");
+    gtk::style_context_add_provider_for_display(&glass.display(), &css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
 }

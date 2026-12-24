@@ -7131,9 +7131,12 @@ msgstr "Barra Laterale"
 msgid "Show message actions"
 msgstr "Mostra totale messaggi"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Avvia in Modalità focus"
+msgid "Exit Magic Focus Mode"
+msgstr "Modalità focus"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -11707,6 +11710,10 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Avvia in Modalità focus"
 
 #~ msgid "Back to the message read before, or forward again"
 #~ msgstr "Torna al messaggio letto prima, oppure vai avanti di nuovo"

@@ -509,24 +509,14 @@ impl Sidebar {
     }
 }
 
-/// Magic Focus Mode's item, the strip's one icon in color. Under it lies a
-/// blurred copy of itself, which the pointer lights (see `.rail-magic`).
+/// Magic Focus Mode's item: an icon as gray as the others, until the pointer
+/// is on it.
 fn magic_row() -> gtk::ListBoxRow {
-    let icon = |class: &str| {
-        let img = gtk::Image::from_icon_name("hylki-magic-focus");
-        img.add_css_class(class);
-        pin_icon_size(&img);
-        img
-    };
-    let faces = gtk::Overlay::new();
-    faces.set_child(Some(&icon("rail-magic-glow")));
-    faces.add_overlay(&icon("rail-magic-icon"));
+    let row = gtk::ListBoxRow::new();
     let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     hbox.add_css_class("folder-row");
     hbox.set_halign(gtk::Align::Center);
-    hbox.append(&faces);
-    let row = gtk::ListBoxRow::new();
-    row.add_css_class("rail-magic");
+    hbox.append(&super::magic_icon::magic_icon(&row));
     row.set_child(Some(&hbox));
     row.set_tooltip_text(Some(&i18n("Magic Focus Mode")));
     row

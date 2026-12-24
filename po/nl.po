@@ -7353,9 +7353,12 @@ msgstr "Zijbalk"
 msgid "Show message actions"
 msgstr "Toon bericht"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Opstarten in focusmodus"
+msgid "Exit Magic Focus Mode"
+msgstr "Focusmodus"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -12086,6 +12089,10 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Opstarten in focusmodus"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"

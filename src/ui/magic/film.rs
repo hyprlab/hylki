@@ -251,7 +251,7 @@ impl MagicStage {
             desk_account: inner.desk_account.get(),
             deeper: arrow(0, 1, 1),
             nearer: arrow(2, 3, -1),
-            arrows: inner.controls.get() * (1.0 - scene.aside()),
+            arrows: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(),
         };
         painter.draw(&view, || area.attach_buffers())
     }
@@ -431,7 +431,8 @@ impl MagicStage {
         let scene = inner.scene.borrow();
         let reading = shown * f64::from(1.0 - scene.aside());
         inner.caption.set_opacity(reading);
-        inner.actions.set_opacity(reading);
+        // The drawer is seen through: its handle goes as it comes.
+        inner.actions.set_opacity(reading * f64::from(1.0 - inner.drawer.get()));
         inner.actions.set_can_target(reading > 0.5);
         for (button, place) in [(&inner.deeper, 1), (&inner.nearer, -1)] {
             let on = scene.has_place(place);
@@ -440,6 +441,16 @@ impl MagicStage {
             }
             button.set_can_target(reading > 0.5);
         }
+    }
+
+    /// How much is left of the arrows with the drawer out, which would show
+    /// through it where it lies over them.
+    fn beside_drawer(&self) -> f32 {
+        let inner = &self.0;
+        let arrows = self.layout_to().deeper;
+        let (_, wide, _, _) = inner.panel.widget().measure(gtk::Orientation::Horizontal, -1);
+        let free = inner.stage.width() as f32 - wide as f32;
+        if arrows.x + arrows.w > free { 1.0 - inner.drawer.get() } else { 1.0 }
     }
 
     /// Whether the room may move of its own accord: not against the
@@ -505,6 +516,10 @@ impl MagicStage {
 
         let up = inner.state.get() == State::On && (phase == Phase::Rest || inner.scene.borrow().at > 1150.0);
         if to(&inner.controls, if up { 1.0 } else { 0.0 }, film / 260.0) {
+            self.show_controls();
+            draw = true;
+        }
+        if to(&inner.drawer, if inner.panel.open() { 1.0 } else { 0.0 }, ms / 200.0) {
             self.show_controls();
             draw = true;
         }

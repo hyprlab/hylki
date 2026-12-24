@@ -7439,9 +7439,12 @@ msgstr "Barra lateral"
 msgid "Show message actions"
 msgstr "Mostra al missatge"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Comença en mode d'enfocament"
+msgid "Exit Magic Focus Mode"
+msgstr "Mode d'enfocament"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -12211,6 +12214,10 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Comença en mode d'enfocament"
 
 #, fuzzy
 #~ msgid "Copy All To…"

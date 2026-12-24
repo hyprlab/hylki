@@ -6573,9 +6573,12 @@ msgstr "侧边栏"
 msgid "Show message actions"
 msgstr "显示邮件总数"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "启动时进入专注模式"
+msgid "Exit Magic Focus Mode"
+msgstr "专注模式"
 
 msgid "Keep Folders"
 msgstr "保留文件夹"
@@ -10861,6 +10864,10 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "启动时进入专注模式"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr "阅读窗格位于列表右侧、下方，或关闭"

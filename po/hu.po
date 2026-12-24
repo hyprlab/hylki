@@ -7563,9 +7563,12 @@ msgstr "Oldalsáv"
 msgid "Show message actions"
 msgstr "Megjelenítés az üzenetben"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Indítás fókusz módban"
+msgid "Exit Magic Focus Mode"
+msgstr "Fókusz mód"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -12429,6 +12432,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Indítás fókusz módban"
 
 #, fuzzy
 #~ msgid "Copy All To…"

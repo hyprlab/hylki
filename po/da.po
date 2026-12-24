@@ -7093,9 +7093,12 @@ msgstr "Sidepanel"
 msgid "Show message actions"
 msgstr "Vis samlet antal meddelelser"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "Start i fokustilstand"
+msgid "Exit Magic Focus Mode"
+msgstr "Fokustilstand"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -11664,6 +11667,10 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "Start i fokustilstand"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr "Læserude til højre for listen, under den eller skjult"

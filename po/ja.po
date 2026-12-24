@@ -6941,9 +6941,12 @@ msgstr "サイドバー"
 msgid "Show message actions"
 msgstr "メッセージの総数を表示する"
 
+msgid "Exit"
+msgstr ""
+
 #, fuzzy
-msgid "Leave Magic Focus Mode"
-msgstr "集中モードで起動する"
+msgid "Exit Magic Focus Mode"
+msgstr "集中モード"
 
 #, fuzzy
 msgid "Keep Folders"
@@ -11472,6 +11475,10 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Leave Magic Focus Mode"
+#~ msgstr "集中モードで起動する"
 
 #~ msgid "Reading pane right of the list, below it, or off"
 #~ msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"

@@ -33,8 +33,9 @@ const EASE_SECS: f64 = 0.45;
 /// the pointer is on it, how far it has turned, and the frame it was last
 /// moved on. Every ring the rail builds shares it, and only the first
 /// tick of a frame moves it, however many rings are ticking.
-#[derive(Default)]
-struct Motion {
+pub(super) struct Motion {
+    /// A full turn's time at full speed.
+    turn_secs: f64,
     level: Cell<f64>,
     hovered: Cell<bool>,
     angle: Cell<f64>,
@@ -42,8 +43,23 @@ struct Motion {
 }
 
 impl Motion {
+    pub(super) fn new(turn_secs: f64) -> Self {
+        Self {
+            turn_secs,
+            level: Cell::default(),
+            hovered: Cell::default(),
+            angle: Cell::default(),
+            last_frame: Cell::default(),
+        }
+    }
+
+    /// How far everything drawn by it has turned.
+    pub(super) fn angle(&self) -> f64 {
+        self.angle.get()
+    }
+
     /// The hover level eased at both ends, for the speed and the glow.
-    fn eased(&self) -> f64 {
+    pub(super) fn eased(&self) -> f64 {
         let t = self.level.get();
         t * t * (3.0 - 2.0 * t)
     }
@@ -68,7 +84,7 @@ impl Motion {
         } else {
             (level - step).max(target)
         });
-        let turn = std::f64::consts::TAU / TURN_SECS * self.eased() * dt;
+        let turn = std::f64::consts::TAU / self.turn_secs * self.eased() * dt;
         self.angle.set((self.angle.get() + turn) % std::f64::consts::TAU);
     }
 
@@ -79,10 +95,12 @@ impl Motion {
 }
 
 thread_local! {
-    static MOTION: Motion = Motion::default();
+    static MOTION: Motion = Motion::new(TURN_SECS);
 }
 
-/// A ring's own frame callback, while it is animating.
+/// The motion several drawings share, one after the other.
+pub(super) type Shared = &'static std::thread::LocalKey<Motion>;
+/// A drawing's own frame callback, while it is animating.
 type Tick = Rc<RefCell<Option<gtk::TickCallbackId>>>;
 
 /// `circle` in a ring whose colors blend from one of `colors` to the next
@@ -125,49 +143,55 @@ pub(super) fn ringed(circle: &gtk::Box, colors: &[&str]) -> gtk::Widget {
             o.height() + 2 * GLOW,
         ))
     });
-    let tick: Tick = Rc::default();
-    let hover = gtk::EventControllerMotion::new();
-    let (t, r) = (tick.clone(), ring.clone());
-    hover.connect_enter(move |_, _, _| set_hovered(&t, &r, true));
-    let (t, r) = (tick.clone(), ring.clone());
-    hover.connect_leave(move |_| set_hovered(&t, &r, false));
-    overlay.add_controller(hover);
-    // Built while the last ring was still easing out (the click that
-    // rebuilt the rail was on another circle): this one carries it on.
-    // The pointer is not on a ring just built; one that is gets an enter.
-    MOTION.with(|m| m.hovered.set(false));
-    if !MOTION.with(Motion::at_rest) {
-        start_tick(&tick, &ring);
-    }
+    follow_hover(&MOTION, &overlay, &ring);
     overlay.upcast()
 }
 
-/// The pointer came onto the button or left it: the ring eases toward
-/// turning and glowing, or back to rest, a frame at a time.
-fn set_hovered(tick: &Tick, ring: &gtk::DrawingArea, on: bool) {
-    MOTION.with(|m| m.hovered.set(on));
-    // With the desktop's animations off, the glow comes and goes at once
-    // and the ring stays still.
-    if !animations_on(ring) {
-        MOTION.with(|m| m.level.set(if on { 1.0 } else { 0.0 }));
-        ring.queue_draw();
-        return;
+/// Let `motion` go by whether the pointer is on `over`, and `drawing` be
+/// drawn anew as it does.
+pub(super) fn follow_hover(motion: Shared, over: &impl IsA<gtk::Widget>, drawing: &gtk::DrawingArea) {
+    let tick: Tick = Rc::default();
+    let hover = gtk::EventControllerMotion::new();
+    let (t, d) = (tick.clone(), drawing.clone());
+    hover.connect_enter(move |_, _, _| set_hovered(motion, &t, &d, true));
+    let (t, d) = (tick.clone(), drawing.clone());
+    hover.connect_leave(move |_| set_hovered(motion, &t, &d, false));
+    over.add_controller(hover);
+    // Built while the last one was still easing out (the click that
+    // rebuilt the rail was on another item): this one carries it on.
+    // The pointer is not on a widget just built; one that is gets an enter.
+    motion.with(|m| m.hovered.set(false));
+    if !motion.with(Motion::at_rest) {
+        start_tick(motion, &tick, drawing);
     }
-    start_tick(tick, ring);
 }
 
-/// Animate `ring` a frame at a time until the shared motion is at rest.
-fn start_tick(tick: &Tick, ring: &gtk::DrawingArea) {
+/// The pointer came onto the button or left it: the drawing eases toward
+/// turning and glowing, or back to rest, a frame at a time.
+fn set_hovered(motion: Shared, tick: &Tick, drawing: &gtk::DrawingArea, on: bool) {
+    motion.with(|m| m.hovered.set(on));
+    // With the desktop's animations off, the glow comes and goes at once
+    // and nothing turns.
+    if !animations_on(drawing) {
+        motion.with(|m| m.level.set(if on { 1.0 } else { 0.0 }));
+        drawing.queue_draw();
+        return;
+    }
+    start_tick(motion, tick, drawing);
+}
+
+/// Animate `drawing` a frame at a time until the motion is at rest.
+fn start_tick(motion: Shared, tick: &Tick, drawing: &gtk::DrawingArea) {
     if tick.borrow().is_some() {
         return;
     }
     let t = tick.clone();
-    let id = ring.add_tick_callback(move |ring, clock| {
-        let done = MOTION.with(|m| {
+    let id = drawing.add_tick_callback(move |drawing, clock| {
+        let done = motion.with(|m| {
             m.advance(clock.frame_time());
             m.at_rest()
         });
-        ring.queue_draw();
+        drawing.queue_draw();
         if done {
             t.borrow_mut().take();
             gtk::glib::ControlFlow::Break

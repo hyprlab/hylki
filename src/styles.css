@@ -345,32 +345,6 @@ headerbar.account-rail-header .account-rail-head {
   margin-top: 0;
   margin-bottom: 3px;
 }
-/* Magic Focus Mode's rainbow icon. The pointer lights the blurred copy
-   under it, whose colors then drift. */
-.rail-magic-icon {
-  transition: transform 260ms ease-out, filter 260ms ease-out;
-}
-.rail-magic-glow {
-  opacity: 0;
-  filter: blur(4px) saturate(1.8);
-  transform: scale(1.1);
-  transition: opacity 320ms ease-out, transform 320ms ease-out;
-}
-.rail-magic:hover .rail-magic-icon,
-.rail-magic:focus-visible .rail-magic-icon {
-  filter: brightness(1.12);
-  transform: scale(1.08);
-}
-.rail-magic:hover .rail-magic-glow,
-.rail-magic:focus-visible .rail-magic-glow {
-  opacity: 1;
-  transform: scale(1.8);
-  animation: rail-magic-drift 6s linear infinite;
-}
-@keyframes rail-magic-drift {
-  from { filter: blur(4px) saturate(1.8) hue-rotate(0deg); }
-  to { filter: blur(4px) saturate(1.8) hue-rotate(360deg); }
-}
 /* The unified views' button: a disc the accounts' size in the desktop's
    accent color, ringed in its accounts' colors (drawn, see `ringed`); the
    ring's room is given back so it sits where the accounts' circles do. */
@@ -3409,33 +3383,45 @@ window.code-toast-window {
 .magic-handle.end:hover {
   background-color: rgba(255, 255, 255, 0.20);
 }
-/* The actions at the right edge, in the look of the sidebar at the left. */
+/* The actions at the right edge: a drawer of the handles' dark glass, not a
+   piece of the window. */
 .magic-panel {
-  background-color: @sidebar_bg_color;
-  color: @sidebar_fg_color;
+  background-color: rgba(18, 21, 32, 0.70);
+  color: white;
   min-width: 268px;
-  border-left: 1px solid alpha(@borders, 0.6);
+  border-radius: 22px 0 0 22px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .magic-panel > viewport > box {
-  padding: 12px 10px;
+  padding: 14px 10px;
+}
+/* What opens from it. */
+.magic-panel popover > contents {
+  background-color: rgb(34, 38, 52);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 .magic-panel button {
+  color: white;
   padding: 9px 12px;
   border-radius: 9px;
   font-weight: normal;
 }
 .magic-panel separator {
+  background-color: rgba(255, 255, 255, 0.14);
   margin: 7px 10px;
 }
-.magic-close {
-  background-color: rgba(255, 255, 255, 0.12);
+.magic-close,
+.magic-close:active {
+  background-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   color: white;
-  min-width: 34px;
-  min-height: 34px;
-  padding: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
 }
 .magic-close:hover {
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.28);
 }
 .magic-caption {
   color: rgba(255, 255, 255, 0.78);

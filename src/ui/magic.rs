@@ -143,6 +143,8 @@ struct Inner {
     /// The film stands while the window is being put together under it.
     paused: Cell<bool>,
     controls: Cell<f32>,
+    /// How far the drawer at the right is out, 0 to 1.
+    drawer: Cell<f32>,
     levels: [Cell<f32>; 4],
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
@@ -206,10 +208,13 @@ impl MagicStage {
         let emit: Rc<dyn Fn(MagicEvent)> = Rc::new(emit);
         let ask = emit.clone();
         let panel = Panel::new(move || ask(MagicEvent::Actions));
-        let close = gtk::Button::from_icon_name("window-close-symbolic");
+        let content = adw::ButtonContent::new();
+        content.set_icon_name("adw-application-exit-symbolic");
+        content.set_label(&i18n("Exit"));
+        let close = gtk::Button::new();
+        close.set_child(Some(&content));
         close.add_css_class("magic-close");
-        close.add_css_class("circular");
-        close.set_tooltip_text(Some(&i18n("Leave Magic Focus Mode")));
+        close.set_tooltip_text(Some(&i18n("Exit Magic Focus Mode")));
         close.set_focus_on_click(false);
         let caption = gtk::Label::new(None);
         caption.add_css_class("magic-caption");
@@ -263,6 +268,7 @@ impl MagicStage {
             changed: Cell::new(Instant::now()),
             paused: Cell::new(false),
             controls: Cell::new(0.0),
+            drawer: Cell::new(0.0),
             levels: Default::default(),
             over: Cell::new(None),
             over_desk: Cell::new(false),
@@ -362,7 +368,7 @@ impl MagicStage {
             } else if child == inner.actions.upcast_ref::<gtk::Widget>() {
                 Some(gdk::Rectangle::new(w - 30, (h - 160) / 2, 30, 160))
             } else if child == inner.panel.widget().upcast_ref::<gtk::Widget>() {
-                // By its own width, along the whole edge.
+                // As large as it needs to be, at the middle of the edge.
                 None
             } else if child == inner.deeper.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.deeper))
@@ -373,7 +379,8 @@ impl MagicStage {
             } else if is(handle.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, (h - 160) / 2, 30, 160))
             } else if is(close.upgrade().and_upcast()) {
-                Some(gdk::Rectangle::new(w - 34 - 12, 12, 34, 34))
+                let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
+                Some(gdk::Rectangle::new(w - wide - 12, 12, wide, 36))
             } else {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 let wide = wide.min(w - 24).max(1);
@@ -418,6 +425,12 @@ impl MagicStage {
         self.0.actions.connect_clicked(move |button| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
                 inner.panel.show(button.has_focus());
+            }
+        });
+        let weak = Rc::downgrade(&self.0);
+        self.0.panel.widget().connect_reveal_child_notify(move |_| {
+            if let Some(inner) = weak.upgrade() {
+                MagicStage(inner).wake();
             }
         });
         // The two sheets with a widget on them light up under the pointer as
