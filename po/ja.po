@@ -9457,7 +9457,7 @@ msgstr "会話"
 
 #. People and places.
 msgid "Person"
-msgstr "人物"
+msgstr "人"
 
 msgid "People"
 msgstr "人々"
@@ -9500,7 +9500,7 @@ msgid "Document"
 msgstr "文書"
 
 msgid "Spreadsheet"
-msgstr "表計算シート"
+msgstr "スプレッドシート"
 
 msgid "Presentation"
 msgstr "プレゼンテーション"
