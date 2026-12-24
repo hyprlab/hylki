@@ -8,6 +8,8 @@
   the list stands behind it: walk through it with the arrow keys, the two arrows
   beside the paper or the mouse wheel. The handle on the left shows the sidebar,
   and <kbd>Esc</kbd> puts the window together again.
+- **Fixed: Escape closes the Move To list.** With the cursor in its search field,
+  where it starts, the key did nothing.
 
 ## 2.3.0 — 2026-12-24
 
