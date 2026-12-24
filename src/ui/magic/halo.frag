@@ -1,5 +1,5 @@
-// The light a sheet's line throws round it, in the account's color: faint at
-// rest, wide and bright under the pointer.
+// The light a sheet's line throws round it: faint and in the account's color
+// at rest, wider and paler under the pointer.
 in vec2 vAt;
 in vec3 vNormal;
 out vec4 oColor;
@@ -17,11 +17,13 @@ float outline(vec2 at, vec2 size, float r) {
 
 void main() {
     float d = max(outline(vAt, uRect.zw, uRadius), 0.0);
-    float close = exp(-d / mix(4.0, 7.0, uGlow));
-    float wide = exp(-d / mix(13.0, 24.0, uGlow));
-    float a = (close * mix(0.30, 0.62, uGlow) + wide * mix(0.11, 0.44, uGlow)) * uAlpha;
+    float close = exp(-d / mix(4.0, 5.0, uGlow));
+    float wide = exp(-d / mix(13.0, 20.0, uGlow));
+    float a = (close * mix(0.22, 0.26, uGlow) + wide * mix(0.08, 0.17, uGlow)) * uAlpha;
     // Nothing is left of it at the edge of what is drawn.
     a *= 1.0 - smoothstep(60.0, 90.0, d);
     // A tint rather than light alone, which bleached the sheet behind.
-    oColor = vec4(uHue * a, min(a * 0.85, 1.0));
+    float gray = dot(uHue, vec3(0.30, 0.59, 0.11));
+    vec3 hue = mix(uHue, vec3(gray * 0.6 + 0.4), mix(0.10, 0.42, uGlow));
+    oColor = vec4(hue * a, min(a * 0.85, 1.0));
 }
