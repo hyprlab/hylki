@@ -3427,31 +3427,41 @@ window.code-toast-window {
 .holo-glass .context-menu-selected label {
   color: var(--accent-color);
 }
+/* A row keeps 10px from every edge of its drawer, and its corners run
+   concentric with the drawer's: 26px less those 10. */
 .holo-panel {
   min-width: 268px;
-  border-radius: 22px 0 0 22px;
+  border-radius: 26px 0 0 26px;
 }
 .holo-panel > viewport > box {
-  padding: 14px 10px;
+  padding: 10px;
 }
 .holo-panel button {
   color: white;
   padding: 9px 12px;
-  border-radius: 9px;
+  border-radius: 16px;
   font-weight: normal;
 }
 .holo-panel separator {
   margin: 7px 10px;
 }
 .holo-side {
-  border-radius: 0 22px 22px 0;
-  padding: 6px 0;
+  border-radius: 0 26px 26px 0;
+  /* The lists in it bring 6px of their own. */
+  padding: 4px 0;
+}
+.holo-side .navigation-sidebar:not(.account-rail-list) > row,
+.holo-side .account-header,
+.holo-side .folders-toggle {
+  margin-left: 10px;
+  margin-right: 10px;
+  border-radius: 16px;
 }
 /* The themes, at the top edge. The one there is wears a ring of light, and
    one under the pointer comes up a little. */
 .holo-gallery-drawer {
-  border-radius: 0 0 24px 24px;
-  padding: 14px 14px 10px 14px;
+  border-radius: 0 0 26px 26px;
+  padding: 10px;
 }
 .holo-gallery-drawer button {
   background: none;
