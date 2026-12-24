@@ -30,6 +30,7 @@ fn cal(uid: &str, name: &str, account: Option<&str>, color: &str, kind: CalKind)
     CalInfo {
         uid: uid.into(),
         name: name.into(),
+        own_name: name.into(),
         account: account.map(Into::into),
         address: None,
         color: color.into(),
@@ -288,6 +289,7 @@ pub(crate) fn set_look(cal: &CalInfo, name: &str, color: &str) {
         if let Some(c) = d.calendars.iter_mut().find(|c| c.uid == cal.uid) {
             if !name.trim().is_empty() {
                 c.name = name.trim().into();
+                c.own_name = c.name.clone();
             }
             c.color = color.into();
         }

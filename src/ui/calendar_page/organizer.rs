@@ -96,6 +96,7 @@ mod tests {
         CalInfo {
             uid: "c".into(),
             name: "Calendar".into(),
+            own_name: "Calendar".into(),
             account: None,
             address: address.map(Into::into),
             color: "#3584e4".into(),

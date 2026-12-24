@@ -68,7 +68,7 @@ impl CalendarPage {
         d.set_default_response(Some("save"));
         let bx = gtk::Box::new(gtk::Orientation::Vertical, 12);
         let name = gtk::Entry::new();
-        name.set_text(&cal.name);
+        name.set_text(&cal.own_name);
         name.set_activates_default(true);
         name.set_visible(named);
         bx.append(&name);

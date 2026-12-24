@@ -265,6 +265,7 @@ mod tests {
         CalInfo {
             uid: uid.into(),
             name: name.into(),
+            own_name: name.into(),
             account: None,
             address: None,
             color: "#3584e4".into(),

@@ -1258,7 +1258,9 @@ any is hidden, and **Show All** brings them back. With the account rail
 the calendars are in the sidebar instead, under the search, with
 **Show All** and **Add Calendar** at its
 foot, and a click on an account circle goes back to the mail. A calendar's ⋯ button (or
-a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
+a right-click) has **Show Only This Calendar**, its color, **Set Alias…**
+(a name of your own shown in Hylki alone, stored as `aliases` in
+`calendar.toml`), **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
 to a published calendar (a `webcal://` or `.ics` address, read again every
@@ -1344,8 +1346,8 @@ The list at the top of the panel picks one task list, or **All Tasks**.
 The **Task Lists** button beside it shows and hides lists: a check for each
 list, grouped by account, and one for each account that does all of its
 lists. A hidden list is left out of **All Tasks**, the list at the top and
-the task dialog. Right-click a list for **Show Only This List**; **Show
-All** brings every one back. The button is tinted while any list is hidden.
+the task dialog. Right-click a list for **Show Only This List** or **Set
+Alias…**; **Show All** brings every one back. The button is tinted while any list is hidden.
 An account's switch in **Settings → Calendar** hides its task lists along
 with its calendars, and the account's page there has a switch for each
 list.
@@ -1409,6 +1411,11 @@ Calendars menu does; other apps go on showing them. Its page has a switch
 for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
+
+An account goes by the name given to it, here and wherever its calendars are
+listed or picked. Without one it goes by its user name, followed by the server
+when another account signs in with the same user name, or by the calendar
+address when they share the server too, as with DavMail.
 
 An account set up in two places, in GNOME Online Accounts and in Evolution
 say, brings each of its calendars and task lists twice. Hylki asks whether to

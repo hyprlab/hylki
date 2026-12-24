@@ -70,7 +70,9 @@ fn calendar_choice(row: &adw::ComboRow, changed: Rc<dyn Fn(CalendarPrefs)>) -> R
         gtk::glib::spawn_future_local(async move {
             let list = gtk::gio::spawn_blocking(|| {
                 let backend = crate::calendar::store::backend();
-                crate::calendar::store::calendars(backend, Default::default()).unwrap_or_default()
+                let mail = crate::config::load().unwrap_or_default();
+                let names = crate::calendar::AccountNames::of(&mail);
+                crate::calendar::store::calendars(backend, names).unwrap_or_default()
             })
             .await
             .unwrap_or_default();

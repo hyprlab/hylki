@@ -31,6 +31,15 @@
 - **New: see what an .ics file holds before importing it** (#862, requested by
   rsx-xp). The import dialog now shows each event's title, time and place, and
   how often it repeats. A file with one event shows its description too.
+- **New: give a calendar an alias** (#878, requested by c-s-1). Right-click a
+  calendar or a task list and choose **Set Alias…** to have Hylki show a name
+  of your own for it, in the lists and wherever a calendar is picked. The
+  server keeps its own name.
+- **Fix: calendars of different accounts under one heading** (#878, reported
+  by c-s-1). Accounts that sign in with the same user name were listed as one,
+  as with DavMail. Each now has a heading of its own: the name given to the
+  account, or the user name with the server or its address where several
+  accounts share it. Settings and the calendar pickers use the same names.
 - **Fix: printing that failed said nothing** (#875, reported by
   johanneskoester). When a message or an attachment cannot be printed, a
   dialog now says so with the reason, which is in the log too.
