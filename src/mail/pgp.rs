@@ -28,6 +28,7 @@ mod details;
 pub(crate) mod discovery;
 mod inbound;
 mod keys;
+pub(crate) mod learn;
 mod outbound;
 mod prompt;
 #[cfg(test)]

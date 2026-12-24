@@ -118,6 +118,27 @@ impl Node {
         }
     }
 
+    /// The component of a file from elsewhere, without the lines that say
+    /// nothing: a property with no value (`RRULE:`, `GEO:`), for which
+    /// Google and others refuse the whole event (#865), and text that is no
+    /// property at all, which EDS would send on as an `X-LIC-ERROR`. An
+    /// alarm left with no time to go off at goes too.
+    pub(crate) fn tidied(mut self) -> Node {
+        self.lines.retain(|l| {
+            split_line(l).is_some_and(|line| {
+                !line.raw.trim().is_empty()
+                    && line.name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+            })
+        });
+        self.children = self
+            .children
+            .into_iter()
+            .map(Node::tidied)
+            .filter(|c| c.name != "VALARM" || c.prop("TRIGGER").is_some())
+            .collect();
+        self
+    }
+
     /// Add a line after the rest.
     pub(crate) fn push(&mut self, line: String) {
         self.lines.push(line);

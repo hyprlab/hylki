@@ -455,10 +455,6 @@ msgstr "Нет папки для установки."
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Сервис Evolution Data Server недоступен"
 
-#, fuzzy
-msgid "The file holds no events."
-msgstr "Не удалось открыть файл"
-
 msgid "A group needs a name."
 msgstr "Группе необходимо название."
 
@@ -1134,6 +1130,13 @@ msgstr "Поиск сообщений (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Поиск сообщений"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Новое событие"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Найти в сообщении (Ctrl+F)"
 
@@ -1560,9 +1563,6 @@ msgstr "Перейти в архив"
 
 msgid "Go to Contacts"
 msgstr "Перейти в Контакты"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Выбрать каждую строку или ни одной"
@@ -2947,11 +2947,11 @@ msgstr "DMARC (подлинность адреса в поле «От»)"
 msgid "DKIM (signature)"
 msgstr "DKIM (цифровая подпись)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (сервер отправки)"
-
 msgid "Signed by: {d}"
 msgstr "Подписано: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (сервер отправки)"
 
 msgid "Checked by: {who}"
 msgstr "Проверено: {who}"
@@ -4484,6 +4484,13 @@ msgid "Store Unencrypted"
 msgstr "Хранить без шифрования"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Изменить псевдоним"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Редактировать тег"
 
@@ -4843,6 +4850,45 @@ msgstr[1] "ещё {n} адреса"
 msgstr[2] "ещё {n} адресов"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Календарь"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Импортировать в"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Не удалось создать папку: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Импортировать в"
+msgstr[1] "Импортировать в"
+msgstr[2] "Импортировать в"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Could not import: {e}"
+msgstr "Не удалось импортировать: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "Метка добавлена к {n} письму"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Встреча"
 
@@ -4854,10 +4900,6 @@ msgstr "Подробности"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "Метка добавлена к {n} письму"
 
 msgid "Going"
 msgstr ""
@@ -4908,16 +4950,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Не удалось перевести: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Календарь"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Импортировать в"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Отписаться от «{name}»?"
 
@@ -4946,22 +4978,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Настройки"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "Не удалось создать папку: {e}"
-
-msgid "Import"
-msgstr "Импорт"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Could not import: {e}"
-msgstr "Не удалось импортировать: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -4994,6 +5010,16 @@ msgstr "Нечего экспортировать."
 #, fuzzy
 msgid "More Details…"
 msgstr "Подробности"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Новое событие"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5179,6 +5205,10 @@ msgstr "Переименовать папку…"
 msgid "Color…"
 msgstr "Цвет"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Добавить псевдоним…"
+
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -5242,16 +5272,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Поиск отправителей"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Новое событие"
 
 #, fuzzy
 msgid "No Calendars"
@@ -5953,6 +5973,10 @@ msgstr "Получатель предпочитает зашифрованную
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Нет ключа OpenPGP: почту для этого получателя нельзя зашифровать."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Ключ OpenPGP отправлен вместе с их письмом (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -9376,6 +9400,10 @@ msgstr "Выкл. также останавливает загрузку пре�
 msgid "Group by date"
 msgstr "Группировать по дате"
 
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Показать сообщение"
+
 msgid "Avatars and Tags"
 msgstr ""
 
@@ -9751,6 +9779,14 @@ msgstr "Системный язык — {language}"
 
 msgid "Forget this word"
 msgstr "Удалить это слово"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Не удалось перевести"
 
 msgid "Print Message"
 msgstr "Печать сообщения"

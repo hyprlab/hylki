@@ -491,10 +491,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "L'Evolution Data Server no està disponible"
 
 #, fuzzy
-msgid "The file holds no events."
-msgstr "No s'ha pogut obrir el fitxer"
-
-#, fuzzy
 msgid "A group needs a name."
 msgstr "Nom de la carpeta"
 
@@ -1161,6 +1157,13 @@ msgstr "Cerca missatges (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Cerca missatges"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Contacte nou"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Cerca al missatge (Ctrl+F)"
 
@@ -1590,9 +1593,6 @@ msgstr "Ves a l'arxiu"
 
 msgid "Go to Contacts"
 msgstr "Ves a contactes"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Selecciona totes les files, o cap"
@@ -2959,11 +2959,11 @@ msgstr "DMARC (és autèntica l'adreça De:)"
 msgid "DKIM (signature)"
 msgstr "DKIM (signatura)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (servidor d'enviament)"
-
 msgid "Signed by: {d}"
 msgstr "Signat per: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (servidor d'enviament)"
 
 msgid "Checked by: {who}"
 msgstr "Comprovat per: {who}"
@@ -4491,6 +4491,13 @@ msgid "Store Unencrypted"
 msgstr "No desxifrat"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Edita l'àlies"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Edita l'etiqueta"
 
@@ -4856,6 +4863,44 @@ msgstr[0] "{n} adreça més"
 msgstr[1] "{n} adreces més"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Afegeix al calendari"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Importa una signatura"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "No s'ha pogut crear la carpeta: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importa una signatura"
+msgstr[1] "Importa una signatura"
+
+#, fuzzy
+msgid "Import"
+msgstr "Importa…"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "No s'ha pogut importar: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "S'ha etiquetat {n} missatge"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Reunió"
 
@@ -4867,10 +4912,6 @@ msgstr "Detalls"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "S'ha etiquetat {n} missatge"
 
 msgid "Going"
 msgstr ""
@@ -4921,16 +4962,6 @@ msgid "Could not subscribe: {e}"
 msgstr "No s'ha pogut traduir: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Afegeix al calendari"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Importa una signatura"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Vols donar-te de baixa de {name}?"
 
@@ -4955,22 +4986,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Paràmetres"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "No s'ha pogut crear la carpeta: {e}"
-
-#, fuzzy
-msgid "Import"
-msgstr "Importa…"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "No s'ha pogut importar: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -5002,6 +5017,16 @@ msgstr "No hi ha res per exportar."
 #, fuzzy
 msgid "More Details…"
 msgstr "Detalls"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Contacte nou"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5176,6 +5201,10 @@ msgstr "Canvia el nom de la carpeta…"
 msgid "Color…"
 msgstr "Color"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Afegeix un àlies…"
+
 msgid "Refresh"
 msgstr "Actualitza"
 
@@ -5238,16 +5267,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Cerca remitents"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Contacte nou"
 
 #, fuzzy
 msgid "No Calendars"
@@ -5948,6 +5967,9 @@ msgid "They prefer encrypted mail."
 msgstr "Amaga l'assumpte del correu xifrat"
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
 
 msgid ""
@@ -9379,6 +9401,10 @@ msgstr "Desactivat també atura la baixada de previsualitzacions."
 msgid "Group by date"
 msgstr "Agrupa per data"
 
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Mostra al missatge"
+
 msgid "Avatars and Tags"
 msgstr ""
 
@@ -9752,6 +9778,14 @@ msgstr "Idioma del sistema — {language}"
 
 msgid "Forget this word"
 msgstr "Oblida aquesta paraula"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "No s'ha pogut traduir"
 
 msgid "Print Message"
 msgstr "Imprimeix el missatge"

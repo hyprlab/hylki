@@ -216,6 +216,7 @@ pub(crate) struct PrefInit {
     pub(crate) list_pills_below: bool,
     pub(crate) list_follows_window: bool,
     pub(crate) list_search_open: bool,
+    pub(crate) list_recent_button: bool,
     pub(crate) contacts_search_open: bool,
     pub(crate) contact_names: bool,
     pub(crate) reply_to_sender: bool,
@@ -670,6 +671,8 @@ pub(crate) enum PrefOutput {
     SetListFollowsWindow(bool),
     /// Keep the list's search field open (#446).
     SetListSearchOpen(bool),
+    /// Show Recently Read beside the list's search button (#824).
+    SetListRecentButton(bool),
     /// Keep Contacts' search field open.
     SetContactsSearchOpen(bool),
     /// Saved contacts go by their address-book names (#541).

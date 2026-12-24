@@ -186,9 +186,10 @@ pub(super) async fn load_raw(
 
 /// Returns the rendered body, the sender verdict, and whether the message
 /// actually carries attachments — all three from the one fetch. `None` when
-/// the folder no longer holds the message.
+/// the folder no longer holds the message. `mailbox` is the account's address.
 pub(in crate::worker) async fn load_body(
     session: &mut ImapSession,
+    mailbox: &str,
     path: &str,
     uid: u32,
 ) -> Result<Option<(String, crate::models::SenderCheck, bool)>, async_imap::error::Error> {
@@ -209,7 +210,7 @@ pub(in crate::worker) async fn load_body(
     // blank, and was cached as such.
     match fetch_raw_message(session, uid).await? {
         Raw::Gone => Ok(None),
-        raw => Ok(Some(render_raw(&raw.bytes(uid)?))),
+        raw => Ok(Some(render_raw(&raw.bytes(uid)?, Some(mailbox)))),
     }
 }
 
@@ -222,6 +223,7 @@ pub(in crate::worker) async fn load_body(
 /// show in its place.
 pub(super) async fn load_bodies(
     session: &mut ImapSession,
+    mailbox: &str,
     path: &str,
     uids: &[u32],
 ) -> Result<
@@ -231,7 +233,7 @@ pub(super) async fn load_bodies(
     Ok(load_raws(session, path, uids)
         .await?
         .into_iter()
-        .map(|(uid, raw)| (uid, render_raw(&raw)))
+        .map(|(uid, raw)| (uid, render_raw(&raw, Some(mailbox))))
         .collect())
 }
 

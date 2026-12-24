@@ -118,6 +118,9 @@ pub(crate) struct CalendarPrefs {
     /// The calendars and task lists on this computer left out altogether,
     /// by UID: EDS's own Personal ones can't be deleted (#800).
     pub(crate) left_out: Vec<String>,
+    /// The names given to calendars and task lists here, by UID, in place
+    /// of their own, which their servers keep (#878).
+    pub(crate) aliases: std::collections::BTreeMap<String, String>,
     /// Accounts set up in more than one place, and which one shows (#845).
     pub(crate) duplicates: Vec<super::twins::Choice>,
     /// The height of an hour in the day and week views, in pixels.
@@ -166,6 +169,7 @@ impl Default for CalendarPrefs {
             default_calendar: String::new(),
             hidden: Vec::new(),
             left_out: Vec::new(),
+            aliases: Default::default(),
             duplicates: Vec::new(),
             hour_height: 48.0,
             day_panel: false,
@@ -202,6 +206,17 @@ impl CalendarPrefs {
     pub(crate) fn shows(&self, occ: &Occ, me: &[String]) -> bool {
         (self.show_declined || occ.comp.my_status(me) != Some("DECLINED"))
             && !self.dropped.iter().any(|d| d.covers(occ))
+    }
+
+    /// Call the calendar `uid` `alias` here, or by its `own` name again when
+    /// that is blank or the same.
+    pub(crate) fn set_alias(&mut self, uid: &str, own: &str, alias: &str) {
+        let alias = alias.trim();
+        if alias.is_empty() || alias == own {
+            self.aliases.remove(uid);
+        } else {
+            self.aliases.insert(uid.to_string(), alias.to_string());
+        }
     }
 
     /// The panel docked on the window's right.

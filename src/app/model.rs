@@ -29,7 +29,7 @@ use super::list_header::ListHeaderWidgets;
 use super::msg::AppMsg;
 use super::popout::PopOut;
 use super::reader_toolbar::ReaderToolbarWidgets;
-use super::send_morph::{MorphPending, Provisional, SentFile};
+use super::send_morph::{MorphPending, Provisional, SentFile, StandIn};
 use super::tags::TagScan;
 use super::transfer::{Transfer, TransferTally};
 use super::types::{FolderMessages, SelectedFolder, UnifiedView};
@@ -102,6 +102,9 @@ pub(crate) struct AppModel {
     /// The cards standing in for replies sent from here until their copies
     /// are read back from Sent, by (account, id).
     pub(super) provisionals: HashMap<(u32, u32), Provisional>,
+    /// The replies sent from here this session, by their stand-in's key,
+    /// and the copy each turned out to have (send_morph.rs).
+    pub(super) stand_ins: HashMap<(u32, u32), StandIn>,
     /// The files each reply sent from here went with, by its card, which
     /// lists them until its copy's own attachments are read back.
     pub(super) sent_files: HashMap<(u32, u32), Vec<SentFile>>,
@@ -593,6 +596,8 @@ pub(crate) struct AppModel {
     pub(super) list_folded_days: std::collections::BTreeMap<String, Vec<String>>,
     /// The list's search field stays open (#446).
     pub(super) list_search_open: bool,
+    /// The list header has a Recently Read button (#824).
+    pub(super) list_recent_button: bool,
     /// Contacts' search field stays open.
     pub(super) contacts_search_open: bool,
     /// Saved contacts go by their address-book names (#541).

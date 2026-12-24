@@ -65,7 +65,7 @@ pub(crate) struct Rendered {
 
 impl Rendered {
     fn of(raw: &[u8]) -> Self {
-        let (body, check, has_attachment) = crate::worker::render_raw(raw);
+        let (body, check, has_attachment) = crate::worker::render_raw(raw, None);
         Rendered {
             body,
             check,

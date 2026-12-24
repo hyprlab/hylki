@@ -6,8 +6,10 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use chrono::{Duration, NaiveDate, NaiveDateTime, NaiveTime};
+use relm4::prelude::*;
 
 use super::ctx::Anchor;
+use super::{CalendarInput, CalendarPage};
 use crate::calendar::edit::Span;
 use crate::calendar::store::CalInfo;
 use crate::i18n::i18n;
@@ -19,6 +21,22 @@ pub(crate) enum NewEvent {
     Add { title: String, calendar: String },
     /// Open the editor with what was typed.
     More { title: String, calendar: String },
+}
+
+/// A dropdown of `calendars` with `calendar` picked. It is as wide as its
+/// place, not as the picked name: a popover that grew to fit a longer name
+/// closed itself, and the new event with it (#863). The list shows the names
+/// whole.
+pub(super) fn calendar_picker(calendars: &[CalInfo], calendar: &str) -> gtk::DropDown {
+    let names: Vec<String> = calendars.iter().map(CalInfo::full_name).collect();
+    let names: Vec<&str> = names.iter().map(String::as_str).collect();
+    let pick = gtk::DropDown::from_strings(&names);
+    pick.set_factory(Some(&crate::ui::contacts_page::book_label_factory(true)));
+    pick.set_list_factory(Some(&crate::ui::contacts_page::book_label_factory(false)));
+    if let Some(i) = calendars.iter().position(|c| c.uid == calendar) {
+        pick.set_selected(i as u32);
+    }
+    pick
 }
 
 /// The popover for a new event over `span`.
@@ -45,12 +63,7 @@ pub(crate) fn new_event(
     entry.set_placeholder_text(Some(&i18n("Title")));
     entry.set_activates_default(true);
     bx.append(&entry);
-    let names: Vec<String> = calendars.iter().map(CalInfo::full_name).collect();
-    let names: Vec<&str> = names.iter().map(String::as_str).collect();
-    let pick = gtk::DropDown::from_strings(&names);
-    if let Some(i) = calendars.iter().position(|c| c.uid == calendar) {
-        pick.set_selected(i as u32);
-    }
+    let pick = calendar_picker(calendars, calendar);
     pick.set_visible(calendars.len() > 1);
     bx.append(&pick);
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
@@ -113,6 +126,50 @@ pub(crate) fn new_event(
     });
     crate::ui::context_menu::popup(&pop);
     entry.grab_focus();
+    pop
+}
+
+/// The quick-add popover: one line read as an event. Its New Event…
+/// button sends `full`.
+pub(super) fn quick_add_popover(sender: &ComponentSender<CalendarPage>, full_msg: fn() -> CalendarInput) -> gtk::Popover {
+    let pop = gtk::Popover::new();
+    let bx = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    bx.set_width_request(340);
+    let entry = gtk::Entry::new();
+    entry.set_placeholder_text(Some(&i18n("Lunch with Sam tomorrow at 12:30")));
+    bx.append(&entry);
+    let hint = gtk::Label::new(Some(&i18n("Type what and when, then press Enter.")));
+    hint.add_css_class("dim-label");
+    hint.add_css_class("caption");
+    hint.set_xalign(0.0);
+    hint.set_wrap(true);
+    bx.append(&hint);
+    let full = gtk::Button::with_label(&i18n("New Event…"));
+    full.add_css_class("flat");
+    full.set_halign(gtk::Align::Start);
+    bx.append(&full);
+    pop.set_child(Some(&bx));
+    let s = sender.input_sender().clone();
+    let p = pop.clone();
+    entry.connect_activate(move |e| {
+        let text = e.text().to_string();
+        if text.trim().is_empty() {
+            return;
+        }
+        e.set_text("");
+        crate::ui::context_menu::popdown(&p);
+        let _ = s.send(CalendarInput::QuickAdd(text));
+    });
+    let s = sender.input_sender().clone();
+    let p = pop.clone();
+    full.connect_clicked(move |_| {
+        crate::ui::context_menu::popdown(&p);
+        let _ = s.send(full_msg());
+    });
+    let e = entry.clone();
+    pop.connect_show(move |_| {
+        e.grab_focus();
+    });
     pop
 }
 

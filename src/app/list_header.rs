@@ -27,6 +27,8 @@ const LIST_WIDE_OFF: i32 = 560;
 pub(super) struct ListHeaderWidgets {
     pub(super) revealers: Vec<gtk::Revealer>,
     pub(super) overflow: gtk::Revealer,
+    /// Recently Read (#824), there while its setting is on.
+    pub(super) recent: gtk::Revealer,
     filter: SortFilterPopover,
     sort: gtk::gio::SimpleAction,
 }
@@ -586,7 +588,14 @@ impl AppModel {
             })
             .collect();
         let names = MenuEntry::submenu(i18n("Show"), vec![names]).icon("avatar-default-symbolic");
-        let sections = vec![vec![search], vec![filter, sort, names]];
+        let mut first = vec![search];
+        if self.list_recent_button {
+            first.push(
+                MenuEntry::submenu(i18n("Recently Read"), self.history_sections(sender))
+                    .icon("document-open-recent-symbolic"),
+            );
+        }
+        let sections = vec![first, vec![filter, sort, names]];
         // The message count heads the menu, where the header showed it.
         let header = (!self.list_count.is_empty()).then(|| self.list_count.clone());
         let btn = lh.overflow.clone();
@@ -770,6 +779,7 @@ impl AppModel {
 
         for revealer in [
             &widgets.lh_search,
+            &widgets.lh_recent,
             &widgets.lh_filter,
             &widgets.lh_count,
             &widgets.lh_overflow,
@@ -789,6 +799,7 @@ impl AppModel {
                 widgets.lh_count.clone(),
             ],
             overflow: widgets.lh_overflow.clone(),
+            recent: widgets.lh_recent.clone(),
             filter: SortFilterPopover::new(
                 widgets.list_filter_btn.clone(),
                 &sort_action,

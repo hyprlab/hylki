@@ -1,11 +1,9 @@
 //! Other people's keys that Hylki finds by itself: from Autocrypt headers
-//! and gossip in mail that arrives, and by WKD (or, when the user allows it,
-//! a keyserver) while a message is being addressed. They go into Hylki's
-//! own keyring (`Gpg::discovered`), never the user's, and the cache keeps
+//! and gossip in mail that arrives (see `learn`), and by WKD (or, when the
+//! user allows it, a keyserver) while a message is being addressed. They go
+//! into Hylki's own keyring (`Gpg::discovered`), never the user's, and the cache keeps
 //! which key belongs to which address (`PeerState`). What the composer
 //! shows and encrypts to is read from both keyrings by [`KeyBook`].
-
-use std::sync::RwLock;
 
 use sha2::{Digest, Sha256};
 
@@ -127,141 +125,18 @@ fn encrypts(k: &KeyInfo) -> bool {
     k.usable() && k.can_encrypt
 }
 
-// ---------------------------------------------------------------------------
-// Incoming mail
-// ---------------------------------------------------------------------------
-
-/// The accounts Autocrypt is on for, as the reader needs them: their own
-/// addresses, which are never anyone's peer. Empty while no account has it
-/// on, and then nothing is read.
-static AUTOCRYPT_ACCOUNTS: RwLock<Vec<String>> = RwLock::new(Vec::new());
-
-/// Note which accounts have Autocrypt on, each time the accounts are read
-/// or saved. Every address of every account counts as the user's own.
-pub(crate) fn note_accounts(accounts: &[crate::config::AccountConfig]) {
-    let on = accounts.iter().any(|a| a.enabled && a.autocrypt);
-    let own: Vec<String> = if on {
-        accounts
-            .iter()
-            .flat_map(|a| {
-                std::iter::once(a.email.to_ascii_lowercase())
-                    .chain(a.aliases.iter().map(|al| al.address().to_ascii_lowercase()))
-            })
-            .collect()
-    } else {
-        Vec::new()
-    };
-    if let Ok(mut held) = AUTOCRYPT_ACCOUNTS.write() {
-        *held = own;
-    }
-}
-
-/// Learn from a message as it is read: the sender's Autocrypt header,
-/// and, in a decrypted `inner` entity, gossip about the other recipients.
-/// Runs on whatever worker thread rendered the message, with a cache
-/// connection of that thread's own.
-pub(crate) fn observe(raw: &[u8], inner: Option<&[u8]>) {
-    let own = match AUTOCRYPT_ACCOUNTS.read() {
-        Ok(own) if !own.is_empty() => own.clone(),
-        _ => return,
-    };
-    thread_local! {
-        static CACHE: Option<Cache> = Cache::open().ok();
-    }
-    let Some(gpg) = Gpg::discovered() else {
-        return;
-    };
-    CACHE.with(|cache| {
-        if let Some(cache) = cache {
-            observe_with(cache, &gpg, raw, inner, &own, crate::datefmt::now());
-        }
-    });
-}
-
-/// [`observe`] with everything it uses handed in.
-pub(crate) fn observe_with(
-    cache: &Cache,
-    gpg: &Gpg,
-    raw: &[u8],
-    inner: Option<&[u8]>,
-    own: &[String],
-    now: i64,
-) {
-    let Some(msg) = autocrypt::incoming(raw, now) else {
-        return;
-    };
-    if own.contains(&msg.from) {
-        return;
-    }
-    let mut peer = cache
-        .pgp_peer(&msg.from)
-        .unwrap_or_else(|| PeerState::new(&msg.from));
-    if !peer.accepts(msg.date) {
-        return;
-    }
-    match &msg.header {
-        Some(h) => {
-            let digest = keydata_digest(&h.keydata);
-            let fpr = if digest == peer.autocrypt_digest && !peer.autocrypt_key.is_empty() {
-                Ok(peer.autocrypt_key.clone())
-            } else {
-                import_one(gpg, &h.keydata, &msg.from)
-            };
-            match fpr {
-                Ok(fpr) => peer.take_autocrypt(msg.date, &fpr, &digest, h.prefer_encrypt),
-                Err(e) => {
-                    tracing::info!(target: "hylki::pgp", "Autocrypt key of {} not taken: {e}", msg.from);
-                    peer.seen(msg.date);
-                }
-            }
-        }
-        None => peer.seen(msg.date),
-    }
-    cache.save_pgp_peer(&peer);
-
-    let Some(inner) = inner else {
-        return;
-    };
-    for g in autocrypt::gossip(inner, &msg.recipients) {
-        if own.contains(&g.addr) || g.addr == msg.from {
-            continue;
-        }
-        let mut about = cache
-            .pgp_peer(&g.addr)
-            .unwrap_or_else(|| PeerState::new(&g.addr));
-        if !about.accepts_gossip(msg.date) {
-            continue;
-        }
-        let digest = keydata_digest(&g.keydata);
-        let fpr = if digest == about.gossip_digest && !about.gossip_key.is_empty() {
-            Ok(about.gossip_key.clone())
-        } else {
-            import_one(gpg, &g.keydata, &g.addr)
-        };
-        match fpr {
-            Ok(fpr) => {
-                about.take_gossip(msg.date, &fpr, &digest);
-                cache.save_pgp_peer(&about);
-            }
-            Err(e) => {
-                tracing::info!(target: "hylki::pgp", "gossip about {} not taken: {e}", g.addr)
-            }
-        }
-    }
-}
-
 /// The reader's "Fetch the sender's key" for a message whose Autocrypt
 /// header is valid for its From (see `inbound::autocrypt_key`): the key
 /// goes into Hylki's own keyring, never the user's, where the reader checks
 /// signatures against it too. When reading mail has not already recorded a
-/// key for the sender, this one is recorded, no newer than the last mail
-/// from them. The fingerprint, or why not.
+/// confirmed key for the sender, this one is recorded, no newer than the last
+/// mail from them. The fingerprint, or why not.
 pub(crate) fn take_sender_key(addr: &str, keydata: &[u8]) -> Result<String, String> {
     let gpg = Gpg::discovered().ok_or("no data directory")?;
     let fpr = import_one(&gpg, keydata, addr)?;
     if let Ok(cache) = Cache::open() {
         let mut peer = cache.pgp_peer(addr).unwrap_or_else(|| PeerState::new(addr));
-        if peer.autocrypt_key.is_empty() {
+        if peer.autocrypt_key.is_empty() || peer.unconfirmed {
             let date = peer.last_seen;
             peer.take_autocrypt(
                 date,
@@ -524,6 +399,8 @@ pub(crate) enum KeySource {
     /// The user's own keyring: imported or vouched for by the user.
     Keyring,
     Autocrypt,
+    /// From an Autocrypt header, but see [`PeerState::unconfirmed`].
+    Unconfirmed,
     Gossip,
     Wkd,
     Keyserver,
@@ -588,9 +465,10 @@ impl KeyBook {
         let from_header = target
             .as_deref()
             .is_some_and(|t| peer.is_some_and(|p| p.autocrypt_key.eq_ignore_ascii_case(t)));
+        let unconfirmed = from_header && peer.is_some_and(|p| p.unconfirmed);
         let (source, fingerprint) = if keyring {
             (Some(KeySource::Keyring), None)
-        } else if from_header && autocrypt >= Recommendation::Available {
+        } else if from_header && !unconfirmed && autocrypt >= Recommendation::Available {
             (Some(KeySource::Autocrypt), target.clone())
         } else if let Some((fpr, keyserver)) = found {
             let source = if keyserver {
@@ -600,7 +478,9 @@ impl KeyBook {
             };
             (Some(source), Some(fpr))
         } else if let Some(t) = target.clone() {
-            let source = if from_header {
+            let source = if unconfirmed {
+                KeySource::Unconfirmed
+            } else if from_header {
                 KeySource::Autocrypt
             } else {
                 KeySource::Gossip
@@ -611,7 +491,7 @@ impl KeyBook {
         };
         let recommendation = match source {
             None => Recommendation::Disable,
-            Some(KeySource::Autocrypt | KeySource::Gossip) => autocrypt,
+            Some(KeySource::Autocrypt | KeySource::Unconfirmed | KeySource::Gossip) => autocrypt,
             Some(_) => autocrypt.max(Recommendation::Available),
         };
         KeyStatus {
@@ -668,7 +548,22 @@ pub(crate) fn overall(statuses: &[KeyStatus]) -> Recommendation {
 
 #[cfg(test)]
 mod tests {
+    use super::super::learn::Lesson;
     use super::*;
+
+    /// A message whose sender check was believed, learned from.
+    fn observe_with(
+        cache: &Cache,
+        gpg: &Gpg,
+        raw: &[u8],
+        inner: Option<&[u8]>,
+        own: &[String],
+        now: i64,
+    ) {
+        if let Some(lesson) = Lesson::read(raw, inner, now) {
+            lesson.take(cache, gpg, own);
+        }
+    }
 
     #[test]
     fn wkd_urls_follow_the_draft() {
@@ -870,6 +765,21 @@ mod tests {
         assert_eq!(s.fingerprint.as_deref(), Some(ada_fpr.as_str()));
         let s = book.status("ada@example.org", Some(&peer), NoPreference, false);
         assert_eq!(s.recommendation, Recommendation::Available);
+
+        // One learned before 2.3.0 turns nothing on, and gives way to a key
+        // Ada's domain publishes.
+        let mut old = peer.clone();
+        old.unconfirmed = true;
+        let s = book.status("ada@example.org", Some(&old), Mutual, false);
+        assert_eq!(s.source, Some(KeySource::Unconfirmed));
+        assert_eq!(s.recommendation, Recommendation::Discourage);
+        assert_eq!(s.fingerprint.as_deref(), Some(ada_fpr.as_str()));
+        let s = book.status("ada@example.org", Some(&old), Mutual, true);
+        assert_eq!(s.source, Some(KeySource::Unconfirmed));
+        old.found_key = ada_fpr.clone();
+        old.found_by = "wkd".into();
+        let s = book.status("ada@example.org", Some(&old), Mutual, false);
+        assert_eq!(s.source, Some(KeySource::Wkd));
 
         // Mallory's mail with a header naming Ada changes nothing for Ada.
         let forged = raw

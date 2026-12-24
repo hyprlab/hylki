@@ -237,6 +237,8 @@ impl Preferences {
         p.list_follows_window_row
             .set_active(init.list_follows_window);
         p.list_search_open_row.set_active(init.list_search_open);
+        p.list_recent_button_row
+            .set_active(init.list_recent_button);
         for (row, bottom) in [
             (&p.list_search_place_row, init.list_search_bottom),
             (&p.list_bulk_place_row, init.list_bulk_bar_bottom),

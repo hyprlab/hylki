@@ -119,6 +119,10 @@ impl CalendarPrefs {
         };
         for (copies, stays) in t.kept(keep) {
             let copy = |uid: &str| copies.of.iter().any(|(_, u)| u == uid);
+            let alias = copies.of.iter().find_map(|(_, u)| self.aliases.get(u)).cloned();
+            if let Some(alias) = alias {
+                self.aliases.entry(stays.to_string()).or_insert(alias);
+            }
             if copies.tasks {
                 if copy(&self.task_list) {
                     self.task_list = stays.to_string();

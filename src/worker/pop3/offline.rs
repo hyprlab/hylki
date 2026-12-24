@@ -74,6 +74,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             return;
         };
         let account_id = self.account_id;
+        let account = (account_id, self.account.email.as_str());
         let offline = &mut self.offline;
         let lost: Vec<u32> = c
             .offline_missing(
@@ -123,7 +124,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                 current = Some(w.uid);
                 let raw = pop.retr(w.num).await?;
                 if w.lost {
-                    if !keep(c, account_id, INBOX, w.uid, &raw, true) {
+                    if !keep(c, account, INBOX, w.uid, &raw, true) {
                         offline.not_kept(INBOX, w.uid);
                     }
                     continue;
@@ -139,7 +140,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                     break;
                 }
                 // OpenPGP mail joins the list, its body left for the reader.
-                keep(c, account_id, INBOX, w.uid, &raw, true);
+                keep(c, account, INBOX, w.uid, &raw, true);
                 c.upsert_messages(account_id, INBOX, std::slice::from_ref(&msg));
                 (self.emit)(WorkerEvent::MessagesAppend {
                     folder_id: INBOX_ID,

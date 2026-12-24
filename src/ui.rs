@@ -7,6 +7,7 @@ pub(crate) mod attachment_drawer;
 pub(crate) mod attachment_io;
 pub(crate) mod attachments_gallery;
 pub(crate) mod cache_unlock;
+mod calendar_alias;
 pub(crate) mod calendar_item;
 pub(crate) mod calendar_page;
 pub(crate) mod calendar_settings;

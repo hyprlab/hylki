@@ -609,6 +609,7 @@ impl AppModel {
             | PrefOutput::SetListHeadings(..)
             | PrefOutput::SetListColumnScroll(..)
             | PrefOutput::SetListSearchOpen(..)
+            | PrefOutput::SetListRecentButton(..)
             | PrefOutput::SetContactsSearchOpen(..)
             | PrefOutput::SetContactNames(..)
             | PrefOutput::SetReplyToSender(..)

@@ -468,9 +468,6 @@ msgstr "カレンダーを保存するデータフォルダーがありません
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "購読にはEvolution Data Serverが必要ですが、利用できません。"
 
-msgid "The file holds no events."
-msgstr "ファイルに予定が含まれていません。"
-
 msgid "A group needs a name."
 msgstr "グループ名を入力してください。"
 
@@ -1079,6 +1076,13 @@ msgstr "メッセージを検索（Ctrl+F）"
 msgid "Search Messages"
 msgstr "メッセージを検索"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "新しい予定（Ctrl+N）"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "メッセージ内を検索（Ctrl+F）"
 
@@ -1474,9 +1478,6 @@ msgstr "アーカイブを開く"
 
 msgid "Go to Contacts"
 msgstr "連絡先を開く"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "すべての行を選択・選択解除"
@@ -2762,11 +2763,11 @@ msgstr "DMARC（Fromアドレスの正当性）"
 msgid "DKIM (signature)"
 msgstr "DKIM（署名）"
 
-msgid "SPF (sending server)"
-msgstr "SPF（送信サーバー）"
-
 msgid "Signed by: {d}"
 msgstr "署名元: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF（送信サーバー）"
 
 msgid "Checked by: {who}"
 msgstr "検証元: {who}"
@@ -4258,6 +4259,13 @@ msgstr "メールを暗号化せずに保存しますか？"
 msgid "Store Unencrypted"
 msgstr "暗号化せずに保存"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "別名を編集"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "タスクを編集"
 
@@ -4572,6 +4580,36 @@ msgid "{n} more"
 msgid_plural "{n} more"
 msgstr[0] "ほか{n}件"
 
+msgid "Calendar files"
+msgstr "カレンダーファイル"
+
+msgid "Import Events"
+msgstr "予定をインポート"
+
+msgid "Could not read the file: {e}"
+msgstr "ファイルを読み取れませんでした（{e}）"
+
+msgid "The file holds no events."
+msgstr "ファイルに予定が含まれていません。"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "予定をインポート"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "{calendar}に{n}件の予定をインポートしました"
+
+msgid "Could not import: {e}"
+msgstr "インポートできませんでした（{e}）"
+
+msgid "and {n} more"
+msgstr "ほか{n}人"
+
 msgid "Join Meeting"
 msgstr "会議に参加"
 
@@ -4583,9 +4621,6 @@ msgstr "詳細"
 
 msgid "{n} invited, {yes} going"
 msgstr "招待{n}人、参加{yes}人"
-
-msgid "and {n} more"
-msgstr "ほか{n}人"
 
 msgid "Going"
 msgstr "参加"
@@ -4627,14 +4662,6 @@ msgstr "購読"
 msgid "Could not subscribe: {e}"
 msgstr "購読できませんでした（{e}）"
 
-msgid "Calendar files"
-msgstr "カレンダーファイル"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "予定をインポート"
-
 msgid "Unsubscribe from {name}?"
 msgstr "「{name}」の購読を解除しますか？"
 
@@ -4663,19 +4690,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "設定を開く"
 
-msgid "Could not read the file: {e}"
-msgstr "ファイルを読み取れませんでした（{e}）"
-
-msgid "Import"
-msgstr "インポート"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "{calendar}に{n}件の予定をインポートしました"
-
-msgid "Could not import: {e}"
-msgstr "インポートできませんでした（{e}）"
-
 msgid "Previous Day"
 msgstr "前の日"
 
@@ -4700,6 +4714,15 @@ msgstr "今後の予定はありません"
 
 msgid "More Details…"
 msgstr "詳細を入力…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "サムとランチ 明日 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "予定の内容と日時を入力してEnterキーを押してください。"
+
+msgid "New Event…"
+msgstr "新しい予定…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4832,6 +4855,10 @@ msgstr "名前と色…"
 msgid "Color…"
 msgstr "色…"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "別名アドレスを追加…"
+
 msgid "Refresh"
 msgstr "更新"
 
@@ -4885,15 +4912,6 @@ msgstr "一覧"
 
 msgid "Search events"
 msgstr "予定を検索"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "サムとランチ 明日 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "予定の内容と日時を入力してEnterキーを押してください。"
-
-msgid "New Event…"
-msgstr "新しい予定…"
 
 msgid "No Calendars"
 msgstr "カレンダーがありません"
@@ -5559,6 +5577,10 @@ msgstr "この受信者は暗号化メールを希望しています。"
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "OpenPGP 鍵がないため、この受信者へのメールは暗号化できません。"
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "この受信者のメールで届いた OpenPGP 鍵です（Autocrypt）。"
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -8784,6 +8806,10 @@ msgstr "オフにするとプレビューもダウンロードしません。"
 msgid "Group by date"
 msgstr "日付別にまとめる"
 
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "「新規メッセージ」ボタンを表示する"
+
 msgid "Avatars and Tags"
 msgstr "アバターとタグ"
 
@@ -9134,6 +9160,14 @@ msgstr "システムの言語（{language}）"
 
 msgid "Forget this word"
 msgstr "この単語を辞書から削除"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "ファイルを開けませんでした"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "翻訳できませんでした"
 
 msgid "Print Message"
 msgstr "メッセージを印刷"

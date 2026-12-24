@@ -129,6 +129,7 @@ impl AppModel {
             morph_pending: None,
             self_sender: sender.input_sender().clone(),
             provisionals: HashMap::new(),
+            stand_ins: HashMap::new(),
             sent_files: HashMap::new(),
             draining_composers: Vec::new(),
             reader_split_top: {
@@ -433,6 +434,7 @@ impl AppModel {
             list_recipients: prefs.list_recipients.clone(),
             list_folded_days: prefs.list_folded_days.clone(),
             list_search_open: prefs.list_search_open,
+            list_recent_button: prefs.list_recent_button,
             contacts_search_open: prefs.contacts_search_open,
             contact_names: prefs.contact_names,
             reply_to_sender: prefs.reply_to_sender,

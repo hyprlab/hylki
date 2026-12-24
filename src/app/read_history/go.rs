@@ -105,8 +105,8 @@ impl AppModel {
         if self.showing_contacts || self.showing_calendar {
             return;
         }
-        if step == HistoryStep::Menu {
-            self.show_recent_menu(&sender);
+        if matches!(step, HistoryStep::Menu | HistoryStep::ListMenu) {
+            self.show_recent_menu(step == HistoryStep::ListMenu, &sender);
             return;
         }
         let mut history = std::mem::take(&mut self.read_history);

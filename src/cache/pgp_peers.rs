@@ -14,7 +14,7 @@ impl Cache {
             .query_row(
                 "SELECT last_seen, autocrypt_timestamp, autocrypt_key, autocrypt_digest, \
                  prefer_encrypt, gossip_timestamp, gossip_key, gossip_digest, found_key, \
-                 found_by, found_checked FROM pgp_peers WHERE addr = ?1",
+                 found_by, found_checked, unconfirmed FROM pgp_peers WHERE addr = ?1",
                 params![addr],
                 |r| {
                     Ok(PeerState {
@@ -30,6 +30,7 @@ impl Cache {
                         found_key: r.get(8)?,
                         found_by: r.get(9)?,
                         found_checked: r.get(10)?,
+                        unconfirmed: r.get(11)?,
                     })
                 },
             )
@@ -45,8 +46,8 @@ impl Cache {
         if let Err(e) = self.conn.execute(
             "INSERT OR REPLACE INTO pgp_peers (addr, last_seen, autocrypt_timestamp, \
              autocrypt_key, autocrypt_digest, prefer_encrypt, gossip_timestamp, gossip_key, \
-             gossip_digest, found_key, found_by, found_checked) \
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+             gossip_digest, found_key, found_by, found_checked, unconfirmed) \
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
             params![
                 peer.addr,
                 peer.last_seen,
@@ -60,10 +61,28 @@ impl Cache {
                 peer.found_key,
                 peer.found_by,
                 peer.found_checked,
+                peer.unconfirmed,
             ],
         ) {
             tracing::warn!("cache save_pgp_peer for {} failed: {e}", peer.addr);
         }
+    }
+
+    /// For the account at `email`, each server that reported on cached mail
+    /// (`None` where none did) with the domain that mail was from.
+    pub(crate) fn checked_sites(
+        &self,
+        email: &str,
+    ) -> rusqlite::Result<Vec<(Option<String>, String)>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT DISTINCT s.authority, s.from_domain FROM sender_checks s \
+             JOIN account_owner o ON o.account_id = s.account_id \
+             WHERE o.email = ?1 AND s.from_domain != ''",
+        )?;
+        let rows = stmt.query_map([email.trim().to_lowercase()], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })?;
+        rows.collect()
     }
 }
 
@@ -81,6 +100,7 @@ mod tests {
         p.found_key = "W".into();
         p.found_by = "wkd".into();
         p.found_checked = 5;
+        p.unconfirmed = true;
         cache.save_pgp_peer(&p);
         assert_eq!(cache.pgp_peer("ADA@example.org"), Some(p.clone()));
         p.seen(200);

@@ -191,8 +191,9 @@ The full list. The [README](../README.md) carries a shorter one.
   send, with your S/MIME certificate, through gpgsm. Recipients' certificates
   come from their signed mail or your organization's LDAP directory. See
   [S/MIME](DOCUMENTATION.md#smime).
-- **Sender identity:** DKIM, SPF and DMARC checked on arrival, with BIMI
-  logos where a domain publishes one.
+- **Sender identity:** click the badge beside the sender's name for the
+  DKIM, SPF and DMARC results. Hylki also shows BIMI logos where a domain
+  publishes one. See [Sender authentication](DOCUMENTATION.md#sender-authentication).
 - **Message previews:** the first one to three lines of each message under
   its subject in the list, or off.
 - **mid: links:** a link to another message opens it (RFC 2392).

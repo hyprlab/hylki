@@ -1,14 +1,14 @@
 //! Calendars and task lists in Evolution Data Server: which ones can take a
 //! new item, and writing one there.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use gtk::gio;
 use gtk::glib;
 use gtk::prelude::*;
 
 use super::store::{CalInfo, CalKind};
-use super::{ical, twins, AccountNames, Item, ItemKind, Source};
+use super::{ical, labels, twins, AccountNames, Item, ItemKind, Source};
 use crate::desktop::platform::{keyfile, keyfile_value};
 
 pub(super) const FACTORY_PATH: &str = "/org/gnome/evolution/dataserver/CalendarFactory";
@@ -30,9 +30,11 @@ pub(crate) fn sources(kind: ItemKind, mut names: AccountNames) -> Option<Vec<Sou
         .map(|(_, uid, data)| (uid, data))
         .collect();
     names.given = crate::contacts::contact_sources::names();
-    let choices = super::prefs::CalendarPrefs::load().duplicates;
-    let dropped = twins::dropped(&twins::find(&data), &choices);
-    let mut found = sources_from(kind, &data, &names);
+    let prefs = super::prefs::CalendarPrefs::load();
+    names.aliases = prefs.aliases;
+    let dropped = twins::dropped(&twins::find(&data), &prefs.duplicates);
+    let labels = labels::accounts(&data, &names, &dropped);
+    let mut found = sources_from(kind, &data, &names, &labels);
     found.retain(|s| !dropped.contains(&(s.uid.clone(), kind == ItemKind::Task)));
     Some(found)
 }
@@ -42,9 +44,9 @@ fn sources_from(
     kind: ItemKind,
     registry: &HashMap<String, String>,
     names: &AccountNames,
+    labels: &HashMap<String, String>,
 ) -> Vec<Source> {
     let section = section(kind);
-    let shared = shared_identities(registry);
     let mut found: Vec<(Option<String>, Source)> = Vec::new();
     for (uid, data) in registry {
         let Some(kf) = keyfile(data) else {
@@ -59,10 +61,11 @@ fn sources_from(
         }
         let account = match collection(data, registry) {
             Some(Collection { enabled: false, .. }) => continue,
-            Some(c) => Some(c.name(names, |i| shared.contains(i))),
+            Some(c) => Some(labels.get(&c.uid).cloned().unwrap_or(c.uid)),
             None => None,
         };
         let own = keyfile_value(data, "Data Source", "DisplayName").unwrap_or_else(|| uid.clone());
+        let own = names.calendar(uid, &own);
         let name = match &account {
             Some(a) if *a != own => format!("{a} · {own}"),
             _ => own,
@@ -98,15 +101,24 @@ pub(crate) fn calendars(mut names: AccountNames, choices: &[twins::Choice]) -> O
         .map(|(_, uid, data)| (uid, data))
         .collect();
     names.given = crate::contacts::contact_sources::names();
-    let dropped = twins::dropped(&twins::find(&data), choices);
-    let mut found = calendars_from(&data, &names);
+    let prefs = super::prefs::CalendarPrefs::load();
+    names.aliases = prefs.aliases;
+    let twins = twins::find(&data);
+    let dropped = twins::dropped(&twins, choices);
+    // An account's name goes by the copies in use, whichever are listed:
+    // Settings lists them all.
+    let labels = labels::accounts(&data, &names, &twins::dropped(&twins, &prefs.duplicates));
+    let mut found = calendars_from(&data, &names, &labels);
     found.retain(|c| !dropped.contains(&(c.uid.clone(), c.tasks)));
     Some(found)
 }
 
 /// [`calendars`], from the registry's sources by UID.
-fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> Vec<CalInfo> {
-    let shared = shared_identities(registry);
+fn calendars_from(
+    registry: &HashMap<String, String>,
+    names: &AccountNames,
+    labels: &HashMap<String, String>,
+) -> Vec<CalInfo> {
     let mut found: Vec<CalInfo> = Vec::new();
     for (uid, data) in registry {
         let Some(kf) = keyfile(data) else {
@@ -123,7 +135,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
             let collection = collection(data, registry);
             let account = match &collection {
                 Some(Collection { enabled: false, .. }) => continue,
-                Some(c) => Some(c.name(names, |i| shared.contains(i))),
+                Some(c) => Some(labels.get(&c.uid).unwrap_or(&c.uid).clone()),
                 None => None,
             };
             let address = schedules_as(data, collection.as_ref());
@@ -135,7 +147,7 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 "weather" => CalKind::Other,
                 _ => CalKind::Remote,
             };
-            let name = keyfile_value(data, "Data Source", "DisplayName").unwrap_or_else(|| uid.clone());
+            let own_name = keyfile_value(data, "Data Source", "DisplayName").unwrap_or_else(|| uid.clone());
             let color = kf
                 .string(section, "Color")
                 .ok()
@@ -149,7 +161,8 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 // nothing the calendar's own name doesn't.
                 account: account.filter(|_| kind != CalKind::Local),
                 address: address.filter(|_| kind == CalKind::Remote),
-                name,
+                name: names.calendar(uid, &own_name),
+                own_name,
                 color,
                 writable: !READ_ONLY_BACKENDS.contains(&backend.as_str()),
                 tasks,
@@ -170,6 +183,8 @@ fn calendars_from(registry: &HashMap<String, String>, names: &AccountNames) -> V
                 CalKind::Birthdays | CalKind::Other => 2,
             },
             c.account.as_ref().map(|a| a.to_lowercase()),
+            // Two accounts of one name keep their calendars together.
+            c.parent.clone(),
             c.name.to_lowercase(),
             c.uid.clone(),
         )
@@ -187,25 +202,6 @@ fn upgraded_reminders(data: &str) -> bool {
     host.ends_with("icloud.com") && name.contains('\u{26A0}')
 }
 
-/// The addresses, lowercase, more than one service's accounts sign in with
-/// (iCloud's and Microsoft's, say): these can't say which mail account's
-/// nickname is meant. One account set up in two places (#845) is one.
-fn shared_identities(registry: &HashMap<String, String>) -> HashSet<String> {
-    let mut services: HashMap<String, Vec<Option<String>>> = HashMap::new();
-    for data in registry.values() {
-        let Some(identity) = keyfile_value(data, "Collection", "Identity") else {
-            continue;
-        };
-        let service = provider(data);
-        let seen = services.entry(identity.to_lowercase()).or_default();
-        if service.is_none() || !seen.contains(&service) {
-            seen.push(service);
-        }
-    }
-    services.retain(|_, seen| seen.len() > 1);
-    services.into_keys().collect()
-}
-
 /// The keyfile group that marks a source as a calendar or a task list.
 fn section(kind: ItemKind) -> &'static str {
     match kind {
@@ -219,38 +215,10 @@ pub(super) struct Collection {
     pub(super) uid: String,
     /// The address it signs in with.
     pub(super) identity: Option<String>,
-    /// Its name in EDS.
-    display: Option<String>,
     /// Who serves it ("iCloud", "Google"), where that is known.
     provider: Option<String>,
     /// Whether calendars are switched on for it (GOA's Calendar switch).
     pub(super) enabled: bool,
-}
-
-impl Collection {
-    /// What the account is called here: the name given to it in Settings →
-    /// Contacts, else the nickname of the mail account with its address,
-    /// else the address. An address more than one account signs in with
-    /// (`shared`, given lowercase) can't say which mail account is meant,
-    /// so the provider's name stands in for it.
-    fn name(&self, names: &AccountNames, shared: impl Fn(&str) -> bool) -> String {
-        let identity = self.identity.as_ref().map(|i| i.to_lowercase());
-        let shared = identity.as_deref().is_some_and(shared);
-        names
-            .given
-            .get(&self.uid)
-            .or_else(|| {
-                if shared {
-                    self.provider.as_ref()
-                } else {
-                    identity.as_ref().and_then(|i| names.nicknames.get(i))
-                }
-            })
-            .or(self.identity.as_ref())
-            .or(self.display.as_ref())
-            .cloned()
-            .unwrap_or_else(|| self.uid.clone())
-    }
 }
 
 /// The address a server's calendar schedules meetings as (#814): its own
@@ -276,7 +244,6 @@ pub(super) fn collection(data: &str, registry: &HashMap<String, String>) -> Opti
             return Some(Collection {
                 uid: parent,
                 identity: keyfile_value(parent_data, "Collection", "Identity"),
-                display: keyfile_value(parent_data, "Data Source", "DisplayName"),
                 provider: provider(parent_data),
                 enabled: on("Data Source", "Enabled") && on("Collection", "CalendarEnabled"),
             });
@@ -306,7 +273,7 @@ fn drops_event_color(backend: &str, data: &str, provider: Option<&str>) -> Optio
 
 /// The provider of an account collection, by its backend, or for a
 /// WebDAV one by its server: GNOME connects to iCloud over WebDAV.
-fn provider(data: &str) -> Option<String> {
+pub(super) fn provider(data: &str) -> Option<String> {
     let url = |group: &str| keyfile_value(data, group, "CalendarUrl").unwrap_or_default();
     match keyfile_value(data, "Collection", "BackendName").as_deref() {
         Some("google") => Some("Google".into()),
@@ -390,6 +357,8 @@ pub(super) fn remote_message(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashSet;
+
     use super::*;
 
     fn registry() -> HashMap<String, String> {
@@ -411,7 +380,8 @@ mod tests {
             (
                 "icloud",
                 "[Data Source]\nDisplayName=iCloud\nEnabled=true\n\
-                 [Collection]\nBackendName=webdav\nIdentity=ada@icloud.com\nCalendarUrl=https://caldav.icloud.com/\n",
+                 [Collection]\nBackendName=webdav\nIdentity=ada@icloud.com\nCalendarUrl=https://caldav.icloud.com/\n\
+                 [GNOME Online Accounts]\nAccountId=account_1\n",
             ),
             (
                 "work",
@@ -460,8 +430,18 @@ mod tests {
         .collect()
     }
 
+    fn listed(kind: ItemKind, registry: &HashMap<String, String>, names: &AccountNames) -> Vec<Source> {
+        let labels = labels::accounts(registry, names, &HashSet::new());
+        sources_from(kind, registry, names, &labels)
+    }
+
+    fn calendars_of(registry: &HashMap<String, String>, names: &AccountNames) -> Vec<CalInfo> {
+        let labels = labels::accounts(registry, names, &HashSet::new());
+        calendars_from(registry, names, &labels)
+    }
+
     fn names_with(kind: ItemKind, names: &AccountNames) -> Vec<String> {
-        sources_from(kind, &registry(), names)
+        listed(kind, &registry(), names)
             .into_iter()
             .map(|s| s.name)
             .collect()
@@ -503,6 +483,27 @@ mod tests {
     }
 
     #[test]
+    fn an_alias_stands_in_for_a_calendars_name_everywhere() {
+        let mut prefs = crate::calendar::prefs::CalendarPrefs::default();
+        prefs.set_alias("work", "Work", " Office ");
+        prefs.set_alias("home", "Home", "Home");
+        let names = AccountNames {
+            aliases: prefs.aliases.clone(),
+            ..Default::default()
+        };
+        assert_eq!(
+            names_with(ItemKind::Event, &names),
+            ["Personal", "ada@icloud.com · Home", "ada@icloud.com · Office"]
+        );
+        let cals = calendars_of(&registry(), &names);
+        let work = cals.iter().find(|c| c.uid == "work").unwrap();
+        assert_eq!((work.name.as_str(), work.own_name.as_str()), ("Office", "Work"));
+        // Emptied, it goes by its own name again.
+        prefs.set_alias("work", "Work", "");
+        assert!(prefs.aliases.is_empty());
+    }
+
+    #[test]
     fn a_shared_address_keeps_its_nickname_to_itself() {
         let mut registry = registry();
         registry.insert(
@@ -521,7 +522,7 @@ mod tests {
         names
             .nicknames
             .insert("ada@icloud.com".into(), "Mail".into());
-        let listed: Vec<String> = sources_from(ItemKind::Task, &registry, &names)
+        let listed: Vec<String> = listed(ItemKind::Task, &registry, &names)
             .into_iter()
             .map(|s| s.name)
             .collect();
@@ -537,7 +538,7 @@ mod tests {
              [Calendar]\nBackendName=local\nColor=#ff7800ff\n"
                 .into(),
         );
-        let cals = calendars_from(&registry, &AccountNames::default());
+        let cals = calendars_of(&registry, &AccountNames::default());
         let names: Vec<String> = cals.iter().map(|c| c.full_name()).collect();
         assert_eq!(
             names,
@@ -581,7 +582,7 @@ mod tests {
              [Calendar]\nBackendName=microsoft365\n"
                 .into(),
         );
-        let cals = calendars_from(&registry, &AccountNames::default());
+        let cals = calendars_of(&registry, &AccountNames::default());
         let drops = |uid: &str| {
             cals.iter()
                 .find(|c| c.uid == uid)
@@ -619,7 +620,7 @@ mod tests {
              [Calendar]\nBackendName=caldav\n"
                 .into(),
         );
-        let cals = calendars_from(&registry, &AccountNames::default());
+        let cals = calendars_of(&registry, &AccountNames::default());
         let address = |uid: &str| cals.iter().find(|c| c.uid == uid).unwrap().address.clone();
         assert_eq!(address("work").as_deref(), Some("ada@icloud.com"));
         assert_eq!(address("nc-cal").as_deref(), Some("ada@example.org"));

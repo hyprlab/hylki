@@ -324,6 +324,8 @@ fn install_startup_handlers(adw_app: &adw::Application) {
     use gtk::gio::prelude::ApplicationExt;
     // Every window's text fields open their emoji chooser at the cursor.
     adw_app.connect_startup(|_| crate::ui::emoji::follow_all());
+    // Before any window can hold a web view.
+    adw_app.connect_startup(|_| desktop::null_monitor::install());
     // GTK takes its direction from its own gtk40 catalogue ("default:LTR"
     // translated as "default:RTL"), which a Flatpak runtime or a minimal
     // install often lacks, and which a language chosen in Settings never

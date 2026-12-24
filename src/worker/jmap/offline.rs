@@ -71,7 +71,14 @@ pub(super) async fn jmap_offline_step(
     match blocking(move || jmap_download(&sess, &blob)).await {
         Ok(raw) => {
             offline.succeeded();
-            if !keep(c, account_id, &path, uid, &raw, account.offline_attachments) {
+            if !keep(
+                c,
+                (account_id, &account.email),
+                &path,
+                uid,
+                &raw,
+                account.offline_attachments,
+            ) {
                 offline.not_kept(&path, uid);
             }
         }

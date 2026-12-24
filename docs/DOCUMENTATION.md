@@ -21,6 +21,7 @@ keyboard.
 - [OpenPGP (encrypted and signed mail)](#openpgp-encrypted-and-signed-mail)
 - [S/MIME](#smime)
 - [Send with Hylki from GNOME Files](#send-with-hylki-from-gnome-files)
+- [Sender authentication](#sender-authentication)
 - [Privacy](#privacy)
 
 ## Configuration
@@ -628,7 +629,9 @@ those to Sushi too, in the drawer and in the reader. Off, as it starts,
 **Space** shows them in Hylki's own preview.
 
 Hylki's preview prints the file it shows from its printer button or
-**Ctrl+P**: a PDF as it is, a picture centred on one page.
+**Ctrl+P**: a PDF as it is, a picture centred on one page. A click on the
+picture or page zooms it, and a click on the dimmed area beside it closes the
+preview.
 
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as
@@ -1229,8 +1232,8 @@ day panel, the task panel and the reminders go. The launcher's **Calendar** acti
 To make Hylki the desktop's calendar, choose **Hylki** under **Calendar** in
 GNOME Settings → Apps → Default Apps. The calendar in the clock menu then
 opens Hylki on its calendar, and an `.ics` file opened from Files, a browser
-or another program asks which calendar its events go to, as **Add Calendar →
-Import Events…** does.
+or another program shows its events and asks which calendar they go to, as
+**Add Calendar → Import Events…** does.
 
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with **Coming Up** underneath:
@@ -1255,7 +1258,9 @@ any is hidden, and **Show All** brings them back. With the account rail
 the calendars are in the sidebar instead, under the search, with
 **Show All** and **Add Calendar** at its
 foot, and a click on an account circle goes back to the mail. A calendar's ⋯ button (or
-a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
+a right-click) has **Show Only This Calendar**, its color, **Set Alias…**
+(a name of your own shown in Hylki alone, stored as `aliases` in
+`calendar.toml`), **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
 to a published calendar (a `webcal://` or `.ics` address, read again every
@@ -1341,8 +1346,8 @@ The list at the top of the panel picks one task list, or **All Tasks**.
 The **Task Lists** button beside it shows and hides lists: a check for each
 list, grouped by account, and one for each account that does all of its
 lists. A hidden list is left out of **All Tasks**, the list at the top and
-the task dialog. Right-click a list for **Show Only This List**; **Show
-All** brings every one back. The button is tinted while any list is hidden.
+the task dialog. Right-click a list for **Show Only This List** or **Set
+Alias…**; **Show All** brings every one back. The button is tinted while any list is hidden.
 An account's switch in **Settings → Calendar** hides its task lists along
 with its calendars, and the account's page there has a switch for each
 list.
@@ -1406,6 +1411,11 @@ Calendars menu does; other apps go on showing them. Its page has a switch
 for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
+
+An account goes by the name given to it, here and wherever its calendars are
+listed or picked. Without one it goes by its user name, followed by the server
+when another account signs in with the same user name, or by the calendar
+address when they share the server too, as with DavMail.
 
 An account set up in two places, in GNOME Online Accounts and in Evolution
 say, brings each of its calendars and task lists twice. Hylki asks whether to
@@ -2392,8 +2402,9 @@ signature. There are four ways to get one, none of which need a terminal:
   gpg is set up with. When none of them has the key, Hylki asks the provider
   again itself and then keys.openpgp.org, whichever keyserver gpg uses.
   A key from the message's Autocrypt header is taken only when the header
-  names the sender's own address, and it goes into Hylki's own keyring of
-  found keys, never yours (see below).
+  names the sender's own address and the message shows as from a
+  [verified sender](#sender-authentication). It goes into Hylki's own keyring
+  of found keys, never yours (see below).
 - A message with a key file attached shows an **Import OpenPGP key** button on
   that attachment.
 - Under *Settings → Encryption → Other people's keys*, **Fetch by address…**
@@ -2486,8 +2497,9 @@ key** in the same group. Once every recipient has a key, in your keyring or
 found through Autocrypt, WKD or keys.openpgp.org, the composer turns Encrypt
 on, and Sign with it; adding a recipient without one turns Encrypt off
 again, and Sign too if it came on with it.
-A key passed on in someone else's mail, or one their recent mail no longer
-carries, does not count. Pressing Encrypt yourself ends this for the
+A key passed on in someone else's mail, one
+[not confirmed](#keys-learned-before-hylki-230), or one their recent mail no
+longer carries does not count. Pressing Encrypt yourself ends this for the
 message. Stored as `encrypt_with_keys = true`.
 
 **Autocrypt, found keys and encrypted drafts**
@@ -2496,9 +2508,14 @@ Turn on **Send your key with your mail** under an account's *OpenPGP* group
 and every message from it carries your public key in an `Autocrypt:` header
 (Autocrypt Level 1). Hylki then also keeps the keys other people send that
 way, and the keys passed on inside encrypted mail to several people
-(Autocrypt gossip). A key is taken only from mail whose From address the
-receiving server authenticated (a green sender check), and only for that
-address. **Encrypt by default** under it says you prefer encrypted mail:
+(Autocrypt gossip). A key in the header is taken only for the address the mail
+is from. Both kinds are taken only from mail that passed the
+[sender checks](#sender-authentication), as reported by a server Hylki knows
+to check that account's mail. In an account you have just added, that server
+is not known yet, so keys wait until it is. If your provider does not report
+its checks, no keys are learned from that account's mail, and none ever are
+from a message opened from a file.
+**Encrypt by default** under it says you prefer encrypted mail:
 when everyone you write to says the same, the composer turns Encrypt on by
 itself. Stored as `autocrypt = true` and `autocrypt_mutual = true`.
 
@@ -2507,14 +2524,17 @@ keyring of Hylki's own (`discovered-keys` in Hylki's data folder), never
 your GnuPG keyring: nobody vouched for them, and gpg would otherwise use them
 for everything else too. Which key belongs to whom is kept in the cache.
 
+Keys learned from mail before Hylki 2.3.0 are marked as not confirmed;
+[here is why](#keys-learned-before-hylki-230).
+
 Sending encrypted to a key the recipient sent with their mail, or one their
 domain or keys.openpgp.org publishes, does not ask first. A key passed on by
-someone else asks, as a key in your keyring that nobody vouched for does,
-and **Send Anyway** stops asking about it.
+someone else asks, and so does one not confirmed or a key in your keyring that
+nobody vouched for. **Send Anyway** stops asking about it.
 
 While you address a message, each recipient's pill shows a lock: green for a
 key in your keyring, blue for one Hylki found (Autocrypt or WKD), amber for
-one passed on by someone else or that may be out of date, and dim (red while
+one passed on by someone else, not confirmed or maybe out of date, and dim (red while
 Encrypt is on) for none. Hovering says where the key came from. The pills
 only show locks when your From address has a key of its own.
 
@@ -2636,6 +2656,45 @@ signature** or **Signed, unknown key**.
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;
   see step 3.
+
+#### Keys learned before Hylki 2.3.0
+
+Hylki 1.49.0 to 2.2.0 could learn a key from forged mail. A mail server
+reports its sender checks in a header, and Hylki took a key when that header
+said the sender passed. A forger can write the same header. Most providers put
+their own above it, but some add none, and Hylki then believed the forger's.
+Mail pretending to be from someone you know could put the forger's key in
+place of theirs. If you encrypted to that person afterwards, the forger's key
+could open the message and theirs could not.
+
+Hylki did not record which server had vouched for each key, so it cannot tell
+a planted one from a real one. Since 2.3.0 every key it had learned from an
+Autocrypt header, or with **Fetch Sender's Key** from the message itself, is
+kept but marked as not confirmed:
+
+- Its lock is amber, and hovering says that it is not yet confirmed.
+- It does not turn Encrypt on by itself, except when you answer an encrypted
+  message.
+- Hylki asks before encrypting to it. **Send Anyway** is remembered for that
+  key.
+- A key that the recipient's domain or keys.openpgp.org published is used
+  instead when Hylki has found one.
+
+A key is confirmed when mail from that person arrives with a key and passes
+the checks described above. If your provider does not report its checks, that
+does not happen, and the key stays as it is. To settle it yourself, compare
+fingerprints with that person by phone or in person, or get their key with
+**Fetch by address…** under *Settings → Encryption → Other people's keys*.
+
+Your own GnuPG keyring and the keys Hylki looked up are not affected. Keys
+passed on by someone else always asked first, and still do.
+
+If someone told you they could not open an encrypted message from you, and
+your provider does not report sender checks, a planted key is one possible
+reason. Compare fingerprints with them before sending anything sensitive
+again. To see whether your provider reports checks, click the badge beside the
+sender's name on a few messages and look for **Checked by** with your
+provider's server.
 
 ### S/MIME
 
@@ -3018,6 +3077,10 @@ it went to, when that folder has been opened.
 Appearance → Toolbar**. A click goes back, and a right-click, or a finger
 held on it, opens Recently Read.
 
+**Settings → Message List → Show Recently Read button** puts a button for the
+list beside the search button above the message list, where it stays with no
+message open. The message closed last is then at the top of it.
+
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a
@@ -3182,6 +3245,78 @@ Above the subject, the message header names the account the message is in,
 in the account's color. **Settings → Reading → Show account in message
 header** hides it, in the main window and in a message's own window. It is
 stored as `account_chip` in `privacy.toml`.
+
+### Sender authentication
+
+Once the sender check is ready, a badge appears beside the sender's name.
+Hover over it to read the verdict or click it to see the individual
+results. When available, **Signed by** gives the DKIM signing domain and
+**Checked by** names the server that reported a result.
+
+SPF checks whether the sending server was allowed to send mail for a
+domain. DKIM checks a digital signature. DMARC checks whether a domain
+authenticated by either method matches the domain in the From address.
+A blue badge confirms the From domain. It cannot tell you who wrote the
+message or whether a link is safe.
+
+Hylki reads the results from the message's `Authentication-Results`
+headers. If they omit SPF, it looks for `Received-SPF`. For results Hylki
+trusts, the first matching row gives the verdict before Hylki checks the
+sender's name and reply address.
+
+| DMARC | DKIM and SPF | Badge |
+| --- | --- | --- |
+| Passed | Any result | Blue, **Verified sender** |
+| Failed | Any result | Red, **Possible forgery** |
+| Missing or inconclusive | DKIM passed for the From domain | Blue, **Verified sender** |
+| Missing or inconclusive | At least one failed and neither passed | Amber, **Check this sender** |
+| Missing or inconclusive | Any other combination | Dimmed, **Sender not verified** |
+
+For a message from `billing@example.org`, a DKIM signing domain of
+`mail.example.org` counts as a match. If DMARC gave no answer and only
+SPF passed, the badge stays dimmed, even if DKIM failed. It is also
+dimmed when the server reported no checks.
+
+Hylki counts `fail` and `softfail` as failures, and `permerror` too for
+DKIM and SPF. For DMARC, `permerror` is inconclusive: it means the domain's
+DMARC record could not be read, not that the message failed the check.
+Results such as `none`, `neutral` and `temperror` are inconclusive for all
+three.
+
+**Possible forgery** and **Check this sender** also put a red banner above
+the message. **Settings → Privacy → Warn when the addressing does not match**
+hides it for **Check this sender**. It is stored as `show_spoof_banner` in
+`privacy.toml`. A possible forgery always shows the banner.
+
+**Why is the badge dimmed when all three checks passed?**
+
+A sender can add an `Authentication-Results` header too. Hylki learns
+which servers check mail for each account. Until it recognizes the
+source, you can see the results but the badge says **Sender not verified**.
+
+Hylki groups servers by domain, so `mx1.example.net` and `mx2.example.net`
+count together. It trusts their results once both conditions hold.
+
+- The servers have checked mail from at least three distinct sender domains.
+- Those domains make up at least half of all the sender domains Hylki has
+  seen for that account.
+
+For example, with eight sender domains, the servers must have checked
+mail from at least four. Each domain counts once. After a restart, Hylki
+counts again as it loads mail, including cached messages. The badge can
+turn blue while you read a message even though the results recorded on
+it stay the same.
+
+A message opened from a file belongs to no account, so Hylki cannot tell
+who added its results. It never shows as verified.
+
+**Why is the badge amber when DMARC passed?**
+
+A message from `billing@example.org` can pass DMARC and still show
+**Check this sender** if the display name claims another domain such as
+`example.net`. Hylki also warns when a message from an organization's
+own domain directs replies to a public mail service such as Gmail.
+A different Return-Path alone does not change the badge.
 
 ### Mail wider than the reader
 

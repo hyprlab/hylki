@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-23 10:40+0100\n"
+"PO-Revision-Date: 2026-12-23 16:30+0100\n"
 "Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -475,9 +475,6 @@ msgstr "Es ist kein Datenordner zum Speichern von Kalendern vorhanden."
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Abonnements erfordern »Evolution Data Server«, der nicht installiert ist."
-
-msgid "The file holds no events."
-msgstr "Die Datei enthält keine Termine."
 
 msgid "A group needs a name."
 msgstr "Für die Kontaktliste muss ein Name angegeben werden."
@@ -1121,6 +1118,13 @@ msgstr "Nachrichten durchsuchen (»Strg+F«)"
 msgid "Search Messages"
 msgstr "Nachrichten durchsuchen"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Zuletzt gelesen"
+
+msgid "Recently Read"
+msgstr "Zuletzt gelesen"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "In Nachricht suchen (»Strg+F«)"
 
@@ -1519,9 +1523,6 @@ msgstr "Gehe zum Archiv"
 
 msgid "Go to Contacts"
 msgstr "Gehe zu Kontakten"
-
-msgid "Recently Read"
-msgstr "Zuletzt gelesen"
 
 msgid "Select every row, or none"
 msgstr "Alle Zeilen oder keine auswählen"
@@ -2863,11 +2864,11 @@ msgstr "DMARC (ist die Absenderadresse echt?)"
 msgid "DKIM (signature)"
 msgstr "DKIM (Signatur)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (Sendeserver)"
-
 msgid "Signed by: {d}"
 msgstr "Unterzeichnet von: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (Sendeserver)"
 
 msgid "Checked by: {who}"
 msgstr "Geprüft von: {who}"
@@ -4376,6 +4377,13 @@ msgstr "Nachrichten unverschlüsselt speichern?"
 msgid "Store Unencrypted"
 msgstr "Unverschlüsselte Speicherung"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Alias bearbeiten"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Aufgabe bearbeiten"
 
@@ -4700,6 +4708,37 @@ msgid_plural "{n} more"
 msgstr[0] "{n} weiterer"
 msgstr[1] "{n} weitere"
 
+msgid "Calendar files"
+msgstr "Kalenderdateien"
+
+msgid "Import Events"
+msgstr "Termine importieren"
+
+msgid "Could not read the file: {e}"
+msgstr "Datei konnte nicht gelesen werden: {e}"
+
+msgid "The file holds no events."
+msgstr "Die Datei enthält keine Termine."
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "{n} Termin in »{calendar}« importiert"
+msgstr[1] "{n} Termine in »{calendar}« importiert"
+
+msgid "Could not import: {e}"
+msgstr "Konnte nicht importieren: {e}"
+
+msgid "and {n} more"
+msgstr "und {n} weitere"
+
 msgid "Join Meeting"
 msgstr "An Besprechung teilnehmen"
 
@@ -4711,9 +4750,6 @@ msgstr "Details"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} eingeladen, {yes} zugesagt"
-
-msgid "and {n} more"
-msgstr "und {n} weitere"
 
 msgid "Going"
 msgstr "Zugesagt"
@@ -4755,14 +4791,6 @@ msgstr "Abonnieren"
 msgid "Could not subscribe: {e}"
 msgstr "Abonnieren fehlgeschlagen: {e}"
 
-msgid "Calendar files"
-msgstr "Kalenderdateien"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Termine importieren"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Abonnement von »{name}« beenden?"
 
@@ -4790,20 +4818,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Zu den Einstellungen"
 
-msgid "Could not read the file: {e}"
-msgstr "Datei konnte nicht gelesen werden: {e}"
-
-msgid "Import"
-msgstr "Importieren"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "{n} Termin in »{calendar}« importiert"
-msgstr[1] "{n} Termine in »{calendar}« importiert"
-
-msgid "Could not import: {e}"
-msgstr "Konnte nicht importieren: {e}"
-
 msgid "Previous Day"
 msgstr "Vorheriger Tag"
 
@@ -4829,6 +4843,15 @@ msgstr "Keine anstehenden Termine"
 
 msgid "More Details…"
 msgstr "Weitere Details…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Morgen um 12:30 Uhr Mittagessen mit Sam"
+
+msgid "Type what and when, then press Enter."
+msgstr "Termin und Zeit eingeben, dann Eingabetaste drücken."
+
+msgid "New Event…"
+msgstr "Neuer Termin…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4975,6 +4998,10 @@ msgstr "Name und Farbe…"
 msgid "Color…"
 msgstr "Farbe…"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Alias hinzufügen…"
+
 msgid "Refresh"
 msgstr "Aktualisieren"
 
@@ -5029,15 +5056,6 @@ msgstr "Listenansicht"
 
 msgid "Search events"
 msgstr "Termine suchen"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Morgen um 12:30 Uhr Mittagessen mit Sam"
-
-msgid "Type what and when, then press Enter."
-msgstr "Termin und Zeit eingeben, dann Eingabetaste drücken."
-
-msgid "New Event…"
-msgstr "Neuer Termin…"
 
 msgid "No Calendars"
 msgstr "Keine Kalender"
@@ -5730,6 +5748,10 @@ msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Kein OpenPGP-Schlüssel verfügbar: E-Mails an diese Empfangsadresse lassen "
 "sich nicht verschlüsseln."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "OpenPGP-Schlüssel, der per E-Mail mitgesendet wurde (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6903,13 +6925,11 @@ msgstr "Alle Unterhaltungen in der Liste ausklappen"
 msgid "Fold every conversation in the list"
 msgstr "Alle Unterhaltungen in der Liste einklappen"
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Zur zuvor gelesenen Nachricht wechseln und zurück"
+msgstr "Zur zuletzt gelesenen Nachricht wechseln"
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Weiter"
+msgstr "Wieder zur nächsten Nachricht"
 
 msgid "Switch to the message read before, and back"
 msgstr "Zur zuvor gelesenen Nachricht wechseln und zurück"
@@ -7022,17 +7042,15 @@ msgstr "Seitenleiste ein- oder ausklappen"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Konten in der Seitenleiste ein- oder ausblenden"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Schaltfläche »Neue Nachricht« anzeigen"
+msgstr "Schaltfläche »Neue Nachricht« anzeigen oder ausblenden"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr ""
 "Konsole anzeigen (wenn »Konsolenmodus« in »Einstellungen« aktiviert ist)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Fokusmodus ein- oder ausschalten"
+msgstr "Klassisches Layout ein- oder ausschalten"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Fokusmodus ein- oder ausschalten"
@@ -7040,21 +7058,17 @@ msgstr "Fokusmodus ein- oder ausschalten"
 msgid "Turn fullscreen on or off"
 msgstr "Vollbildmodus ein- oder ausschalten"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Seitenleiste ein- oder ausblenden"
+msgstr "Tagesansicht ein- oder ausblenden"
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Tags ein- oder ausblenden"
+msgstr "Aufgabenansicht ein- oder ausblenden"
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Nachrichtenansicht vergrößern oder verkleinern"
+msgstr "Nachrichtenansicht vergrößern"
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Nachrichtenansicht vergrößern oder verkleinern"
+msgstr "Nachrichtenansicht verkleinern"
 
 msgid "Reset the message zoom"
 msgstr "Nachrichtenzoom zurücksetzen"
@@ -7074,12 +7088,11 @@ msgstr ""
 "Als Tastenkürzel mit nur einer Taste sind ausschließlich Buchstaben oder "
 "Symbole möglich."
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "Die Datei ist keine Textdatei."
+msgstr "Diese Taste lässt sich nicht neu belegen."
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "Eingabefelder und der Nachrichten-Editor benötigen diese Taste."
 
 msgid "Later today ({time})"
 msgstr "Heute später ({time})"
@@ -7467,11 +7480,8 @@ msgstr ""
 "Nachrichtenzoom. Durch Klicken oder Drücken von »Strg+0« wird zur "
 "Standardgröße zurückgekehrt."
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
-"Nachrichtenzoom. Durch Klicken oder Drücken von »Strg+0« wird zur "
-"Standardgröße zurückgekehrt."
+msgstr "Nachrichtenzoom. Klicken, um zur Standardgröße zurückzukehren."
 
 msgid "Show quoted text"
 msgstr "Zitierten Text anzeigen"
@@ -8441,9 +8451,8 @@ msgstr ""
 "Bei Deaktivierung bleibt nur der vereinheitlichte Bereich sichtbar. "
 "Aktivierung/Deaktivierung mittels »Strg+Umschalt+A« oder über das Hauptmenü."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr "Nur der einheitliche Abschnitt bleibt bestehen."
+msgstr "Deaktiviert bleibt nur der zusammengeführte Bereich bestehen."
 
 msgid "Top of the sidebar"
 msgstr "Oben in der Seitenleiste"
@@ -8544,28 +8553,23 @@ msgid "Restore Defaults"
 msgstr "Standardeinstellungen wiederherstellen"
 
 #. Above every group, as it is about them all.
-#, fuzzy
 msgid ""
 "Click an action to give it a single key, or one held with Ctrl or Alt. The "
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
-"Aktion auswählen, um ihr eine andere Taste zuzuweisen. Pfeiltasten, "
-"Zahlentasten für Tags sowie mit »Strg« gedrückte Tasten sind nicht "
-"bearbeitbar."
+"Auf eine Aktion klicken, um ihr eine einzelne Taste oder eine Kombination "
+"mit »Strg« oder »Alt« zuzuweisen. Pfeiltasten, Zahlentasten für Tags und die "
+"Tasten des Editors können nicht bearbeitet werden."
 
 msgid "Restore Default"
 msgstr "Standardeinstellungen wiederherstellen"
 
-#, fuzzy
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-"Taste für »{action}« drücken. Die Rücktaste entfernt die zugewiesene Taste."
+msgstr "Taste für »{action}« drücken. »Backspace« entfernt »{key}«."
 
-#, fuzzy
 msgid "Press a key for “{action}”."
-msgstr ""
-"Taste für »{action}« drücken. Die Rücktaste entfernt die zugewiesene Taste."
+msgstr "Taste für »{action}« drücken."
 
 msgid "Set Shortcut"
 msgstr "Tastenkürzel zuweisen"
@@ -8875,14 +8879,12 @@ msgstr ""
 "Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
 "»Strg+Umschalt+F« oder das Hauptmenü."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
 "Ist diese Option aktiv, übernehmen Nachrichtenliste und Lesebereich die "
-"Vorgaben dieser Seite statt der eigenen Einstellungen. Aktivierung über "
-"»Strg+Umschalt+F« oder das Hauptmenü."
+"Vorgaben dieser Seite statt der eigenen Einstellungen."
 
 msgid "Start in Focus Mode"
 msgstr "Im Fokusmodus starten"
@@ -9035,6 +9037,10 @@ msgstr "Bei Deaktivierung werden keine Vorschauen mehr heruntergeladen."
 
 msgid "Group by date"
 msgstr "Nach Datum gruppieren"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Zuletzt gelesen"
 
 msgid "Avatars and Tags"
 msgstr "Avatare und Tags"
@@ -9394,6 +9400,14 @@ msgstr "Systemsprache ({language})"
 
 msgid "Forget this word"
 msgstr "Dieses Wort vergessen"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Der Inhalt konnte nicht gelesen werden."
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Übersetzung nicht möglich"
 
 msgid "Print Message"
 msgstr "Nachricht drucken"

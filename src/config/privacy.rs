@@ -565,6 +565,10 @@ pub(crate) struct PrivacyFile {
     /// search button (#446). Off by default.
     #[serde(default)]
     pub(crate) list_search_open: bool,
+    /// A Recently Read button beside the list's search button (#824). Off
+    /// by default.
+    #[serde(default)]
+    pub(crate) list_recent_button: bool,
     /// Contacts' own search field stays above its list, as
     /// `list_search_open` keeps the message list's. Off by default.
     #[serde(default)]
@@ -998,6 +1002,7 @@ impl Default for PrivacyFile {
             mail_ages: Default::default(),
             date_groups_default_applied: true,
             list_search_open: false,
+            list_recent_button: false,
             contacts_search_open: false,
             contact_names: false,
             reply_to_sender: false,

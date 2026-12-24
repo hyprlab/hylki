@@ -87,25 +87,9 @@ impl AppModel {
     }
 
     /// The mail accounts' nicknames by address, for the calendars of the
-    /// same accounts in EDS. An address two mail accounts share names
-    /// neither.
+    /// same accounts in EDS.
     pub(super) fn calendar_account_names(&self) -> crate::calendar::AccountNames {
-        let mut names = crate::calendar::AccountNames::default();
-        let mut shared = Vec::new();
-        for cfg in self.effective_config() {
-            let email = cfg.email.trim().to_lowercase();
-            if names
-                .nicknames
-                .insert(email.clone(), cfg.display_label())
-                .is_some()
-            {
-                shared.push(email);
-            }
-        }
-        for email in shared {
-            names.nicknames.remove(&email);
-        }
-        names
+        crate::calendar::AccountNames::of(self.effective_config())
     }
 
     /// A body fetched for Create Event or Create Task has arrived.

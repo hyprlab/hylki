@@ -191,6 +191,9 @@ pub(crate) struct RowMeta {
     /// The newest member's sender, preview and time (thread heads only):
     /// the row speaks for the conversation's latest message.
     pub(super) from: Option<(String, String)>,
+    /// Whose face the row wears instead, when you wrote that newest member:
+    /// the other person who wrote last.
+    pub(super) face: Option<(String, String)>,
     pub(super) preview: Option<String>,
     pub(super) latest: Option<String>,
     /// When that newest member arrived, and its date header, for a short

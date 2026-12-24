@@ -323,6 +323,12 @@ impl Cache {
         if (LAYOUT_VERSION..25).contains(&version) {
             Self::drop_plain_bodies_with_addresses(conn);
         }
+        if version < 28 {
+            let _ = conn.execute(
+                "UPDATE pgp_peers SET unconfirmed = 1 WHERE autocrypt_key != ''",
+                [],
+            );
+        }
         // `attachment_meta` is the gallery's record of every attachment that
         // *exists*; `attachments` holds the few whose bytes were downloaded.
         // Seed the first from the second so files already in hand keep showing
@@ -618,7 +624,7 @@ fn drop_stale_tables(conn: &Connection, version: i64) {
 /// each is added in place rather than dropping the message index, which
 /// would cost every user a full re-sync; the error when a column is already
 /// there is the expected outcome, not a problem.
-const ADDED_COLUMNS: [&str; 24] = [
+const ADDED_COLUMNS: [&str; 25] = [
     // The list preview.
     "ALTER TABLE messages ADD COLUMN preview TEXT NOT NULL DEFAULT ''",
     // Send Later (#145): when a queued message is due; NULL sends at once.
@@ -684,6 +690,9 @@ const ADDED_COLUMNS: [&str; 24] = [
     // And what is known of an S/MIME signature (#847), as JSON. Not in
     // `pgp`, whose rows are cleared at every start.
     "ALTER TABLE sender_checks ADD COLUMN smime TEXT NOT NULL DEFAULT ''",
+    // And whether a key learned from mail still waits to be confirmed:
+    // those an older build learned are marked as the cache is upgraded.
+    "ALTER TABLE pgp_peers ADD COLUMN unconfirmed INTEGER NOT NULL DEFAULT 0",
 ];
 
 /// The cleanups run at every startup, whatever the version.

@@ -25,8 +25,9 @@ pub(crate) struct Vouchers {
     accounts: HashMap<u32, Tally>,
 }
 
+/// The sites one account hears from, and who reported on their mail.
 #[derive(Debug, Default)]
-struct Tally {
+pub(crate) struct Tally {
     /// Authority (its registrable domain, empty for an unnamed one) to the
     /// sender sites it reported on.
     by_authority: HashMap<String, HashSet<String>>,
@@ -35,7 +36,23 @@ struct Tally {
 }
 
 impl Tally {
-    fn trusts(&self, authority: &str) -> bool {
+    /// Count mail from `from_domain` that `authority` reported on, if any
+    /// server did.
+    pub(crate) fn note(&mut self, from_domain: &str, authority: Option<&str>) {
+        if from_domain.is_empty() {
+            return;
+        }
+        let site = registrable(from_domain);
+        if let Some(who) = authority {
+            self.by_authority
+                .entry(registrable(who))
+                .or_default()
+                .insert(site.clone());
+        }
+        self.sites.insert(site);
+    }
+
+    pub(crate) fn trusts(&self, authority: &str) -> bool {
         self.by_authority
             .get(&registrable(authority))
             .is_some_and(|s| s.len() >= MIN_SITES && s.len() * 2 >= self.sites.len())
@@ -58,17 +75,9 @@ impl Vouchers {
         if check.from_domain.is_empty() {
             return false;
         }
-        let site = registrable(&check.from_domain);
         let tally = self.accounts.entry(account_id).or_default();
         let before: HashSet<String> = tally.trusted().into_iter().map(str::to_string).collect();
-        tally.sites.insert(site.clone());
-        if let Some(who) = &check.authority {
-            tally
-                .by_authority
-                .entry(registrable(who))
-                .or_default()
-                .insert(site);
-        }
+        tally.note(&check.from_domain, check.authority.as_deref());
         let after = tally.trusted();
         before.len() != after.len() || after.iter().any(|a| !before.contains(*a))
     }
@@ -95,6 +104,10 @@ impl Vouchers {
             &check.from_domain
         };
         check.trust = SenderTrust::Unverified;
+        // Nor does the reader offer the key it carried.
+        if let Some(pgp) = &mut check.pgp {
+            pgp.autocrypt = None;
+        }
         check.summary = i18n_f(
             "Nothing here proves this came from {from}, or that it did not.",
             &[("from", from)],
@@ -159,6 +172,42 @@ mod tests {
         v.gate(Some(1), &mut c);
         assert!(c.summary.contains("bank.example"));
         assert_eq!(c.findings.len(), 1);
+    }
+
+    /// The key in the message's own header is no better than its verdict.
+    #[test]
+    fn an_unbelieved_pass_offers_no_key() {
+        let mut c = pass("bank.example", "mx.google.com");
+        c.pgp = Some(crate::models::PgpStatus {
+            autocrypt: Some("a2V5".into()),
+            ..Default::default()
+        });
+        let offered = |v: &Vouchers, account| {
+            let mut c = c.clone();
+            v.gate(account, &mut c);
+            c.pgp.unwrap().autocrypt.is_some()
+        };
+        let mut v = Vouchers::default();
+        assert!(!offered(&v, Some(1)));
+        for site in ["a.example", "b.example", "c.example"] {
+            v.note(1, &pass(site, "mx.google.com"));
+        }
+        assert!(offered(&v, Some(1)));
+        assert!(!offered(&v, None), "a file");
+    }
+
+    #[test]
+    fn distinct_schools_count_separately_but_their_subdomains_do_not() {
+        let mut v = Vouchers::default();
+        let school = |site| pass(site, "mx.example.net");
+        assert!(!v.note(1, &school("first.ed.jp")));
+        assert!(!v.note(1, &school("mail.first.ed.jp")));
+        assert!(!v.note(1, &school("second.ed.jp")));
+        assert!(v.note(1, &school("third.ed.jp")));
+        assert_eq!(
+            shown(&v, Some(1), &school("first.ed.jp")),
+            SenderTrust::Pass
+        );
     }
 
     #[test]

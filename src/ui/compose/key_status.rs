@@ -38,6 +38,10 @@ fn badge_for(status: &KeyStatus, encrypting: bool) -> KeyBadge {
             class: if encrypting { "key-missing" } else { "key-none" },
             tooltip: i18n("No OpenPGP key: mail to this recipient cannot be encrypted."),
         },
+        Some(KeySource::Unconfirmed) => found(
+            "key-weak",
+            i18n("OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."),
+        ),
         Some(_) if status.recommendation == Recommendation::Discourage => found(
             "key-weak",
             i18n("OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."),
@@ -170,7 +174,8 @@ fn look_up(job: Lookup, out: relm4::Sender<ComposeInput>) {
 }
 
 /// A key to encrypt to that is worth turning Encrypt on for: not one
-/// passed on in someone else's mail, nor one their recent mail dropped.
+/// passed on in someone else's mail, not confirmed as theirs, nor one their
+/// recent mail dropped.
 fn has_key(status: &KeyStatus) -> bool {
     matches!(
         status.source,

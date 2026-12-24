@@ -478,9 +478,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "As subscrições precisam do Evolution Data Server, que não está disponível."
 
-msgid "The file holds no events."
-msgstr "O ficheiro não contém eventos."
-
 msgid "A group needs a name."
 msgstr "Um grupo precisa de um nome."
 
@@ -1124,6 +1121,13 @@ msgstr "Pesquisar mensagens (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Pesquisar mensagens"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Lidas recentemente"
+
+msgid "Recently Read"
+msgstr "Lidas recentemente"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Localizar na mensagem (Ctrl+F)"
 
@@ -1520,9 +1524,6 @@ msgstr "Ir para Arquivo"
 
 msgid "Go to Contacts"
 msgstr "Ir para Contactos"
-
-msgid "Recently Read"
-msgstr "Lidas recentemente"
 
 msgid "Select every row, or none"
 msgstr "Selecionar todas as linhas ou nenhuma"
@@ -2842,11 +2843,11 @@ msgstr "DMARC (o endereço De: é genuíno)"
 msgid "DKIM (signature)"
 msgstr "DKIM (assinatura)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (servidor de envio)"
-
 msgid "Signed by: {d}"
 msgstr "Assinada por: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (servidor de envio)"
 
 msgid "Checked by: {who}"
 msgstr "Verificada por: {who}"
@@ -4350,6 +4351,13 @@ msgstr "Guardar o correio sem encriptação?"
 msgid "Store Unencrypted"
 msgstr "Guardar sem encriptação"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Editar endereço alternativo"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Editar tarefa"
 
@@ -4666,6 +4674,38 @@ msgid_plural "{n} more"
 msgstr[0] "Mais {n}"
 msgstr[1] "Mais {n}"
 
+msgid "Calendar files"
+msgstr "Ficheiros de calendário"
+
+msgid "Import Events"
+msgstr "Importar eventos"
+
+msgid "Could not read the file: {e}"
+msgstr "Não foi possível ler o ficheiro: {e}"
+
+msgid "The file holds no events."
+msgstr "O ficheiro não contém eventos."
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importar eventos"
+msgstr[1] "Importar eventos"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Importado {n} evento para {calendar}"
+msgstr[1] "Importados {n} eventos para {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "Não foi possível importar: {e}"
+
+msgid "and {n} more"
+msgstr "e mais {n}"
+
 msgid "Join Meeting"
 msgstr "Participar na reunião"
 
@@ -4677,9 +4717,6 @@ msgstr "Detalhes"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} convidados, {yes} vão participar"
-
-msgid "and {n} more"
-msgstr "e mais {n}"
 
 msgid "Going"
 msgstr "Vai participar"
@@ -4721,14 +4758,6 @@ msgstr "Subscrever"
 msgid "Could not subscribe: {e}"
 msgstr "Não foi possível subscrever: {e}"
 
-msgid "Calendar files"
-msgstr "Ficheiros de calendário"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importar eventos"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Anular a subscrição de {name}?"
 
@@ -4755,20 +4784,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Abrir as Definições"
 
-msgid "Could not read the file: {e}"
-msgstr "Não foi possível ler o ficheiro: {e}"
-
-msgid "Import"
-msgstr "Importar"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Importado {n} evento para {calendar}"
-msgstr[1] "Importados {n} eventos para {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "Não foi possível importar: {e}"
-
 msgid "Previous Day"
 msgstr "Dia anterior"
 
@@ -4794,6 +4809,15 @@ msgstr "Nada em breve"
 
 msgid "More Details…"
 msgstr "Mais detalhes…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Almoço com o Sam amanhã às 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Escreva o quê e quando e prima Enter."
+
+msgid "New Event…"
+msgstr "Novo evento…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4937,6 +4961,10 @@ msgstr "Nome e cor…"
 msgid "Color…"
 msgstr "Cor…"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Adicionar endereço alternativo…"
+
 msgid "Refresh"
 msgstr "Atualizar"
 
@@ -4990,15 +5018,6 @@ msgstr "Lista"
 
 msgid "Search events"
 msgstr "Pesquisar eventos"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Almoço com o Sam amanhã às 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Escreva o quê e quando e prima Enter."
-
-msgid "New Event…"
-msgstr "Novo evento…"
 
 msgid "No Calendars"
 msgstr "Sem calendários"
@@ -5677,6 +5696,10 @@ msgstr "Este destinatário prefere correio encriptado."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Sem chave OpenPGP: o correio para este destinatário não pode ser encriptado."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Chave OpenPGP enviada com o correio deste destinatário (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -8934,6 +8957,10 @@ msgstr "Desativado, também deixa de transferir pré-visualizações."
 msgid "Group by date"
 msgstr "Agrupar por data"
 
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Lidas recentemente"
+
 msgid "Avatars and Tags"
 msgstr "Avatares e etiquetas"
 
@@ -9283,6 +9310,14 @@ msgstr "Idioma do sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Esquecer esta palavra"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Não foi possível remover os ficheiros."
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Não foi possível traduzir"
 
 msgid "Print Message"
 msgstr "Imprimir mensagem"

@@ -456,10 +456,6 @@ msgstr "Yükleme yapılacak bir klasör yok."
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Evolution Veri Sunucusu kullanılamıyor"
 
-#, fuzzy
-msgid "The file holds no events."
-msgstr "Dosya açılamadı"
-
 msgid "A group needs a name."
 msgstr "Bir grubun adı olmalıdır."
 
@@ -1108,6 +1104,13 @@ msgstr "İletilerde ara (Ctrl+F)"
 msgid "Search Messages"
 msgstr "İletilerde Ara"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Yeni Etkinlik"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "İletide bul (Ctrl+F)"
 
@@ -1525,9 +1528,6 @@ msgstr "Arşiv'e git"
 
 msgid "Go to Contacts"
 msgstr "Kişiler'e git"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Tüm satırları seç veya seçimi kaldır"
@@ -2892,11 +2892,11 @@ msgstr "DMARC (Gönderen adresinin gerçek olup olmadığı)"
 msgid "DKIM (signature)"
 msgstr "DKIM (imza)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (gönderen sunucu)"
-
 msgid "Signed by: {d}"
 msgstr "İmzalayan: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (gönderen sunucu)"
 
 msgid "Checked by: {who}"
 msgstr "Denetleyen: {who}"
@@ -4422,6 +4422,13 @@ msgid "Store Unencrypted"
 msgstr "Şifrelemeden Sakla"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Takma Adı Düzenle"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Etiketi Düzenle"
 
@@ -4775,6 +4782,43 @@ msgstr[0] "{n} adres daha"
 msgstr[1] "{n} adres daha"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Takvim"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Şuraya içe aktar"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Klasör oluşturulamadı: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Dosya açılamadı"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Şuraya içe aktar"
+msgstr[1] "Şuraya içe aktar"
+
+msgid "Import"
+msgstr "İçe Aktar"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "İçe aktarılamadı: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} ileti etiketlendi"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Toplantı"
 
@@ -4786,10 +4830,6 @@ msgstr "Ayrıntılar"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "{n} ileti etiketlendi"
 
 msgid "Going"
 msgstr ""
@@ -4840,16 +4880,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Çeviri yapılamadı: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Takvim"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Şuraya içe aktar"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "{name} aboneliğinden çıkılsın mı?"
 
@@ -4878,21 +4908,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Ayarlar"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "Klasör oluşturulamadı: {e}"
-
-msgid "Import"
-msgstr "İçe Aktar"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "İçe aktarılamadı: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -4924,6 +4939,16 @@ msgstr "Dışa aktarılacak bir şey yok."
 #, fuzzy
 msgid "More Details…"
 msgstr "Ayrıntılar"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Yeni Etkinlik"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5098,6 +5123,10 @@ msgstr "Klasörü Yeniden Adlandır…"
 msgid "Color…"
 msgstr "Renk"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Takma Ad Ekle…"
+
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -5161,16 +5190,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Gönderenlerde ara"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Yeni Etkinlik"
 
 #, fuzzy
 msgid "No Calendars"
@@ -5872,6 +5891,10 @@ msgstr "Şifrelenmiş e-postayı tercih ediyorlar."
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "OpenPGP anahtarı yok: Bu alıcıya gönderilen e-posta şifrelenemez."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "E-postalarıyla birlikte gönderilen OpenPGP anahtarı (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -9246,6 +9269,10 @@ msgstr "Kapalıyken önizlemelerin indirilmesi de durur."
 msgid "Group by date"
 msgstr "Tarihe göre grupla"
 
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "İletiyi Göster"
+
 msgid "Avatars and Tags"
 msgstr ""
 
@@ -9609,6 +9636,14 @@ msgstr "Sistem dili — {language}"
 
 msgid "Forget this word"
 msgstr "Bu sözcüğü unut"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Dosya açılamadı"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Çeviri yapılamadı"
 
 msgid "Print Message"
 msgstr "İletiyi Yazdır"

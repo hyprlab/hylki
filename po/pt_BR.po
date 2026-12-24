@@ -472,9 +472,6 @@ msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "As assinaturas precisam do Evolution Data Server, que não está disponível."
 
-msgid "The file holds no events."
-msgstr "O arquivo não contém eventos."
-
 msgid "A group needs a name."
 msgstr "Um grupo precisa de um nome."
 
@@ -1116,6 +1113,13 @@ msgstr "Pesquisar mensagens (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Pesquisar mensagens"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Lidas recentemente"
+
+msgid "Recently Read"
+msgstr "Lidas recentemente"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Localizar na mensagem (Ctrl+F)"
 
@@ -1512,9 +1516,6 @@ msgstr "Ir para Arquivo"
 
 msgid "Go to Contacts"
 msgstr "Ir para Contatos"
-
-msgid "Recently Read"
-msgstr "Lidas recentemente"
 
 msgid "Select every row, or none"
 msgstr "Selecionar todas as linhas ou nenhuma"
@@ -2835,11 +2836,11 @@ msgstr "DMARC (o endereço De: é genuíno)"
 msgid "DKIM (signature)"
 msgstr "DKIM (assinatura)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (servidor de envio)"
-
 msgid "Signed by: {d}"
 msgstr "Assinada por: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (servidor de envio)"
 
 msgid "Checked by: {who}"
 msgstr "Verificada por: {who}"
@@ -4330,6 +4331,13 @@ msgstr "Salvar emails sem criptografia?"
 msgid "Store Unencrypted"
 msgstr "Salvar sem criptografia"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Editar endereço alternativo"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Editar tarefa"
 
@@ -4647,6 +4655,37 @@ msgid_plural "{n} more"
 msgstr[0] "Mais {n}"
 msgstr[1] "Mais {n}"
 
+msgid "Calendar files"
+msgstr "Arquivos de calendário"
+
+msgid "Import Events"
+msgstr "Importar eventos"
+
+msgid "Could not read the file: {e}"
+msgstr "Não foi possível ler o arquivo: {e}"
+
+msgid "The file holds no events."
+msgstr "O arquivo não contém eventos."
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Importado {n} evento para {calendar}"
+msgstr[1] "Importados {n} eventos para {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "Não foi possível importar: {e}"
+
+msgid "and {n} more"
+msgstr "e mais {n}"
+
 msgid "Join Meeting"
 msgstr "Participar da reunião"
 
@@ -4658,9 +4697,6 @@ msgstr "Detalhes"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} convidados, {yes} vão participar"
-
-msgid "and {n} more"
-msgstr "e mais {n}"
 
 msgid "Going"
 msgstr "Vai participar"
@@ -4702,14 +4738,6 @@ msgstr "Assinar"
 msgid "Could not subscribe: {e}"
 msgstr "Não foi possível assinar: {e}"
 
-msgid "Calendar files"
-msgstr "Arquivos de calendário"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importar eventos"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Cancelar a assinatura de {name}?"
 
@@ -4736,20 +4764,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Abrir as Configurações"
 
-msgid "Could not read the file: {e}"
-msgstr "Não foi possível ler o arquivo: {e}"
-
-msgid "Import"
-msgstr "Importar"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Importado {n} evento para {calendar}"
-msgstr[1] "Importados {n} eventos para {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "Não foi possível importar: {e}"
-
 msgid "Previous Day"
 msgstr "Dia anterior"
 
@@ -4775,6 +4789,15 @@ msgstr "Nada em breve"
 
 msgid "More Details…"
 msgstr "Mais detalhes…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Almoço com Sam amanhã às 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Digite o quê e quando e pressione Enter."
+
+msgid "New Event…"
+msgstr "Novo evento…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4918,6 +4941,10 @@ msgstr "Nome e cor…"
 msgid "Color…"
 msgstr "Cor…"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Adicionar endereço alternativo…"
+
 msgid "Refresh"
 msgstr "Atualizar"
 
@@ -4971,15 +4998,6 @@ msgstr "Lista"
 
 msgid "Search events"
 msgstr "Pesquisar eventos"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Almoço com Sam amanhã às 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Digite o quê e quando e pressione Enter."
-
-msgid "New Event…"
-msgstr "Novo evento…"
 
 msgid "No Calendars"
 msgstr "Sem calendários"
@@ -5656,6 +5674,10 @@ msgstr "Este destinatário prefere emails criptografados."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Sem chave OpenPGP: não é possível criptografar emails para este destinatário."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Chave OpenPGP enviada com os emails deste destinatário (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6809,13 +6831,11 @@ msgstr "Abrir todas as conversas da lista"
 msgid "Fold every conversation in the list"
 msgstr "Recolher todas as conversas da lista"
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Alternar entre esta mensagem e a lida anteriormente"
+msgstr "Voltar à mensagem lida anteriormente"
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Avançar"
+msgstr "Avançar novamente"
 
 msgid "Switch to the message read before, and back"
 msgstr "Alternar entre esta mensagem e a lida anteriormente"
@@ -6928,17 +6948,15 @@ msgstr "Recolher ou expandir a barra lateral"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Mostrar ou ocultar as contas na barra lateral"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Mostrar o botão Nova mensagem"
+msgstr "Mostrar ou ocultar o botão Nova mensagem"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr ""
 "Mostrar o console (quando o modo de console está ativo nas Configurações)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Ativar ou desativar o modo de foco"
+msgstr "Ativar ou desativar o layout clássico"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Ativar ou desativar o modo de foco"
@@ -6946,21 +6964,17 @@ msgstr "Ativar ou desativar o modo de foco"
 msgid "Turn fullscreen on or off"
 msgstr "Ativar ou desativar a tela cheia"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Mostrar ou ocultar rótulos"
+msgstr "Mostrar ou ocultar o painel do dia"
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Mostrar ou ocultar etiquetas"
+msgstr "Mostrar ou ocultar o painel de tarefas"
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Ampliar ou reduzir a mensagem"
+msgstr "Ampliar a mensagem"
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Ampliar ou reduzir a mensagem"
+msgstr "Reduzir a mensagem"
 
 msgid "Reset the message zoom"
 msgstr "Redefinir o zoom da mensagem"
@@ -6977,12 +6991,11 @@ msgstr "Com as teclas do Gmail, g e * iniciam um atalho de duas teclas."
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Um atalho de uma só tecla precisa ser uma letra ou um símbolo."
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "O arquivo não é um arquivo de texto"
+msgstr "Esta tecla não é editável."
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "Os campos de texto e o editor de mensagens precisam desta tecla."
 
 msgid "Later today ({time})"
 msgstr "Mais tarde, hoje ({time})"
@@ -7371,10 +7384,8 @@ msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
 msgstr ""
 "Zoom da mensagem. Clique ou pressione Ctrl+0 para voltar ao valor padrão."
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
-"Zoom da mensagem. Clique ou pressione Ctrl+0 para voltar ao valor padrão."
+msgstr "Zoom da mensagem. Clique para voltar ao valor padrão."
 
 msgid "Show quoted text"
 msgstr "Mostrar texto citado"
@@ -8332,11 +8343,8 @@ msgstr ""
 "Desativado, mantém apenas a seção unificada. Alterne com Ctrl+Shift+A ou "
 "pelo menu principal."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr ""
-"Desativado, mantém apenas a seção unificada. Alterne com Ctrl+Shift+A ou "
-"pelo menu principal."
+msgstr "Desativado, mantém apenas a seção unificada."
 
 msgid "Top of the sidebar"
 msgstr "Topo da barra lateral"
@@ -8437,27 +8445,23 @@ msgid "Restore Defaults"
 msgstr "Restaurar padrão"
 
 #. Above every group, as it is about them all.
-#, fuzzy
 msgid ""
 "Click an action to give it a single key, or one held with Ctrl or Alt. The "
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
-"Clique em uma ação para lhe atribuir outra tecla. As teclas de direção, as "
-"teclas numéricas para etiquetas e as combinações com Ctrl não são editáveis."
+"Clique em uma ação para atribuir a ela uma tecla isolada, ou uma combinação "
+"com Ctrl ou Alt. As teclas de direção, as teclas numéricas para etiquetas e "
+"as teclas do editor de mensagens não são editáveis."
 
 msgid "Restore Default"
 msgstr "Restaurar padrão"
 
-#, fuzzy
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-"Pressione uma tecla para “{action}”. Backspace remove a tecla atribuída."
+msgstr "Pressione uma tecla para “{action}”. Backspace remove {key}."
 
-#, fuzzy
 msgid "Press a key for “{action}”."
-msgstr ""
-"Pressione uma tecla para “{action}”. Backspace remove a tecla atribuída."
+msgstr "Pressione uma tecla para “{action}”."
 
 msgid "Set Shortcut"
 msgstr "Definir atalho"
@@ -8761,14 +8765,12 @@ msgstr ""
 "página em vez das próprias configurações. Ctrl+Shift+F ou o menu principal "
 "permitem ativá-lo."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
 "Quando está ativo, a lista de mensagens e o painel de leitura seguem esta "
-"página em vez das próprias configurações. Ctrl+Shift+F ou o menu principal "
-"permitem ativá-lo."
+"página em vez das próprias configurações."
 
 msgid "Start in Focus Mode"
 msgstr "Iniciar no Modo de foco"
@@ -8913,6 +8915,10 @@ msgstr "Desativado, também deixa de baixar visualizações."
 
 msgid "Group by date"
 msgstr "Agrupar por data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Lidas recentemente"
 
 msgid "Avatars and Tags"
 msgstr "Avatares e etiquetas"
@@ -9265,6 +9271,14 @@ msgstr "Idioma do sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Esquecer esta palavra"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "não foi possível ler"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Não foi possível traduzir"
 
 msgid "Print Message"
 msgstr "Imprimir mensagem"

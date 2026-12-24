@@ -626,6 +626,7 @@ impl Component for AttachmentsGallery {
             },
 
             // Lightbox overlay, shown while previewing an item.
+            #[name = "preview_ground"]
             add_overlay = &gtk::Box {
                 add_css_class: "gallery-lightbox",
                 set_orientation: gtk::Orientation::Vertical,
@@ -852,7 +853,12 @@ impl Component for AttachmentsGallery {
             glib::timeout_add_local_once(std::time::Duration::from_secs(6), move || b.popup());
         }
 
-        lightbox::wire(&widgets.preview_picture, &root, &sender);
+        lightbox::wire(
+            &widgets.preview_picture,
+            &widgets.preview_ground,
+            &root,
+            &sender,
+        );
 
         ComponentParts { model, widgets }
     }

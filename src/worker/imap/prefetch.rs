@@ -72,7 +72,7 @@ pub(super) async fn run_one_prefetch(
                     emit(WorkerEvent::Status(prefetch_status(prefetch.len())));
                     return;
                 }
-                let (body, check, _) = render_raw(&raw);
+                let (body, check, _) = render_raw(&raw, Some(&account.email));
                 let (attachments, _) = attachments_of(&raw);
                 emit(WorkerEvent::SenderChecked {
                     path: path.to_string(),
@@ -240,7 +240,7 @@ pub(super) async fn run_one_body_prefetch(
             emitted.insert((path, uid));
             return;
         }
-        let (body, check, has_attachments) = render_raw(&raw);
+        let (body, check, has_attachments) = render_raw(&raw, Some(&account.email));
         if let Some(c) = cache {
             c.save_body(account_id, &path, uid, &body);
             c.save_sender_check(account_id, &path, uid, &check);
