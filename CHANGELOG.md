@@ -343,7 +343,8 @@
   by Samuel Edlmeier), 3250 of 3251; Brazilian Portuguese (PR #852 by Paulo
   Fino and PRs #861 and #870 by Sobeitnow), 3250 of 3251; Portuguese (PR #852
   by Paulo Fino), 3179 of 3251; French (PR #853 by frenchy82), 3179 of 3251;
-  Spanish (PR #858 by Miguel Angel Nieto), 3218 of 3251.
+  Spanish (PR #858 by Miguel Angel Nieto), 3218 of 3251; Simplified Chinese
+  (PR #876 by lancelee25), 3250 of 3252.
 
 ## 2.2.0 — 2026-12-17
 

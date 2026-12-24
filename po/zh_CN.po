@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
-"PO-Revision-Date: 2026-12-07 17:10+0800\n"
+"PO-Revision-Date: 2026-12-24 15:29+0800\n"
 "Last-Translator: lance <linanjun@163.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -197,9 +197,8 @@ msgstr "列出了附件"
 msgid "Read an attachment"
 msgstr "读取了一个附件"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "读取了一个附件"
+msgstr "已保存附件"
 
 msgid "Looked up contacts"
 msgstr "查找了联系人"
@@ -270,9 +269,8 @@ msgstr "布局"
 msgid "Open Message File…"
 msgstr "打开邮件文件…"
 
-#, fuzzy
 msgid "Import Mail…"
-msgstr "导入文件…"
+msgstr "导入邮件…"
 
 msgid "Print Preview…"
 msgstr "打印预览…"
@@ -304,9 +302,8 @@ msgstr "阅读窗格"
 msgid "Day Panel"
 msgstr "日期面板"
 
-#, fuzzy
 msgid "Task Panel"
-msgstr "日期面板"
+msgstr "任务面板"
 
 msgid "Focus Mode"
 msgstr "专注模式"
@@ -1057,9 +1054,8 @@ msgstr "在邮件中查找"
 msgid "Print Preview (Ctrl+Shift+P)"
 msgstr "打印预览（Ctrl+Shift+P）"
 
-#, fuzzy
 msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "日期面板（Ctrl+Shift+D）"
+msgstr "任务面板（Ctrl+Shift+O）"
 
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "日期面板（Ctrl+Shift+D）"
@@ -1172,51 +1168,45 @@ msgstr "从模板新建邮件…"
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
-msgstr ""
+msgstr "此处没有可接收导入邮件的账户。请在“设置 → 账户”中添加“本机”。"
 
 msgid "That mail is already there"
-msgstr ""
+msgstr "这些邮件已存在"
 
-#, fuzzy
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] "准备了一封邮件"
+msgstr[0] "已导入 {n} 封邮件"
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
-msgstr[0] ""
+msgstr[0] "已导入 {n} 封邮件，其中 {held} 封已存在"
 
 msgid "Inbox"
 msgstr "收件箱"
 
-#, fuzzy
 msgid "Mail Is Being Imported"
-msgstr "设置已导入"
+msgstr "正在导入邮件"
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
-msgstr ""
+msgstr "已完成 {total} 封中的 {done} 封。停止后已导入的邮件会保留。"
 
-#, fuzzy
 msgid "Keep Importing"
-msgstr "继续编辑"
+msgstr "继续导入"
 
-#, fuzzy
 msgid "Stop Import"
-msgstr "导入"
+msgstr "停止导入"
 
-#, fuzzy
 msgid "Importing {n} messages to {account}…"
-msgstr "正在将 {n} 封邮件移动到 {account}…"
+msgstr "正在将 {n} 封邮件导入到 {account}…"
 
 msgid "Importing {done} of {total} messages…"
 msgstr "正在导入 {done}/{total} 封邮件…"
 
-#, fuzzy
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] "{n} 封邮件无法移动到 {account}：{error}"
+msgstr[0] "{n} 封邮件无法导入到 {account}：{error}"
 
 msgid "the connection to the server was restarted"
 msgstr "与服务器的连接已重启"
@@ -1277,10 +1267,10 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "正在将 {n} 封邮件复制到本机…"
 
 msgid "Old messages will stay in this folder."
-msgstr ""
+msgstr "旧邮件将保留在此文件夹中。"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "关闭"
 
 msgid "Save"
 msgstr "保存"
@@ -1300,59 +1290,49 @@ msgstr "月"
 msgid "Years"
 msgstr "年"
 
-#, fuzzy
 msgid "Counting messages…"
-msgstr "正在发送邮件…"
+msgstr "正在统计邮件…"
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "还没有可回复的邮件。"
+msgstr "还没有邮件达到这个时长。"
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "{count} 封邮件"
+msgstr[0] "现在将移动 {count} 封邮件。"
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "无法复制验证码"
+msgstr "无法统计邮件数量。"
 
 msgid "No {v1} folder available"
 msgstr "没有可用的 {v1} 文件夹"
 
 msgid ""
 "Messages in “{name}” older than this move to Trash. Starred messages stay."
-msgstr ""
+msgstr "“{name}”中早于此时长的邮件会移入垃圾箱。已加星标的邮件会保留。"
 
 msgid "On Gmail they lose their other labels too."
-msgstr ""
+msgstr "在 Gmail 上，它们还会失去其他标签。"
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "删除 {n} 封邮件"
+msgstr "删除旧邮件"
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "自动清空垃圾邮件"
+msgstr "自动删除"
 
 msgid "Keeps checking this folder for old messages"
-msgstr ""
+msgstr "持续检查此文件夹中的旧邮件"
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "{n} 封邮件无法在服务器上移动。"
+msgstr "旧邮件现在无法移动。将在之后的检查中移动。"
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "无法复制验证码"
+msgstr "旧邮件无法移动。"
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
-msgstr "该邮件已签名或加密，移除文件会使其损坏"
+msgstr "此邮件已加密。编辑它即可阅读。"
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "无法保存邮件：{e}"
+msgstr "无法解密该邮件：{e}"
 
 msgid "Sending message…"
 msgstr "正在发送邮件…"
@@ -1436,7 +1416,7 @@ msgid "Go to Contacts"
 msgstr "转到联系人"
 
 msgid "Recently Read"
-msgstr ""
+msgstr "最近阅读"
 
 msgid "Select every row, or none"
 msgstr "选中所有行，或全不选"
@@ -1468,13 +1448,11 @@ msgstr "标记为已读或未读"
 msgid "Move to Folder"
 msgstr "移动到文件夹"
 
-#, fuzzy
 msgid "Go Back"
-msgstr "返回"
+msgstr "后退"
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "转发"
+msgstr "前进"
 
 msgid "Redo"
 msgstr "重做"
@@ -1495,11 +1473,10 @@ msgid "Hide Reading Pane"
 msgstr "隐藏阅读窗格"
 
 msgid "Turn Conversation Grouping Off"
-msgstr ""
+msgstr "关闭会话分组"
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "为会话加星标"
+msgstr "开启会话分组"
 
 msgid "Mail Accounts"
 msgstr "邮件账户"
@@ -1546,13 +1523,11 @@ msgstr "单键快捷键已关闭。请在设置 → 系统中开启。"
 msgid "Your tags"
 msgstr "你的标签"
 
-#, fuzzy
 msgid "Customize…"
 msgstr "自定义…"
 
-#, fuzzy
 msgid "Customize Shortcuts"
-msgstr "自定义列…"
+msgstr "自定义快捷键"
 
 msgid "Hide Status Bar"
 msgstr "隐藏状态栏"
@@ -1664,9 +1639,8 @@ msgstr "渲染器将在下次启动 Hylki 时生效。"
 msgid "The new language applies after app restarts."
 msgstr "新语言将在应用重启后生效。"
 
-#, fuzzy
 msgid "Quote Selection"
-msgstr "清除选择"
+msgstr "引用所选内容"
 
 msgid "Edit this message"
 msgstr "编辑此邮件"
@@ -1753,19 +1727,16 @@ msgstr "此账户没有可用的收件箱文件夹"
 msgid "No {v1} folder available for some messages"
 msgstr "部分邮件没有可用的 {v1} 文件夹"
 
-#, fuzzy
 msgid "Fetching the message to save…"
-msgstr "正在搜索服务器…"
+msgstr "正在获取要保存的邮件…"
 
-#, fuzzy
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] "正在发送 {n} 封邮件…"
+msgstr[0] "正在获取 {n} 封待保存的邮件…"
 
-#, fuzzy
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] "已发送 {n}/{total} 封邮件"
+msgstr[0] "已获取 {n}/{total} 封邮件…"
 
 msgid "Remove Account?"
 msgstr "移除账户？"
@@ -1966,100 +1937,87 @@ msgid "The list’s unsubscribe page is open in your browser."
 msgstr "邮件列表的退订页面已在你的浏览器中打开。"
 
 msgid "Hylki {version} is available"
-msgstr ""
+msgstr "Hylki {version} 已发布"
 
 msgid "You have {old}."
-msgstr ""
+msgstr "你当前使用的是 {old}。"
 
-#, fuzzy
 msgid "Update Available"
-msgstr "无可用预览"
+msgstr "有可用更新"
 
 msgid "A newer version of Hylki is available."
-msgstr ""
+msgstr "Hylki 有新版本可用。"
 
 msgid "Install it with Software, or in a terminal:"
-msgstr ""
+msgstr "请用“软件”安装，或在终端中运行："
 
 msgid "Skip This Version"
-msgstr ""
+msgstr "跳过此版本"
 
-#, fuzzy
 msgid "Copy Command"
-msgstr "复制验证码"
+msgstr "复制命令"
 
 msgid "Update"
 msgstr "更新"
 
-#, fuzzy
 msgid "Updating to {version}"
-msgstr "OpenPGP 密钥"
+msgstr "正在更新到 {version}"
 
-#, fuzzy
 msgid "Updating Hylki"
-msgstr "正在重启 Hylki"
+msgstr "正在更新 Hylki"
 
 msgid "Hide"
-msgstr ""
+msgstr "隐藏"
 
-#, fuzzy
 msgid "Updated to {version}"
-msgstr "OpenPGP 密钥"
+msgstr "已更新到 {version}"
 
-#, fuzzy
 msgid "Restart to use it."
-msgstr "立即重启"
+msgstr "重启即可使用。"
 
-#, fuzzy
 msgid "Restart to Update"
-msgstr "立即重启"
+msgstr "重启以更新"
 
 msgid "A newer version of Hylki is installed. Restart to use it."
-msgstr ""
+msgstr "已安装较新版本的 Hylki。重启即可使用。"
 
-#, fuzzy
 msgid "Close the messages you are writing first."
-msgstr "发送正在撰写的邮件"
+msgstr "请先关闭正在撰写的邮件。"
 
 msgid "Hylki Is Up to Date"
-msgstr ""
+msgstr "Hylki 已是最新版本"
 
-#, fuzzy
 msgid "Version {version} is the newest."
-msgstr "版本 {version}，位于此计算机上。"
+msgstr "版本 {version} 已是最新。"
 
 msgid "OK"
 msgstr "确定"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and open Hylki again to use the new "
 "version."
-msgstr "无法自动重启 — 请退出并重新打开 Hylki 以完成图标切换。"
+msgstr "无法自动重启。请退出并重新打开 Hylki 以使用新版本。"
 
 msgid "Update Available…"
-msgstr ""
+msgstr "有可用更新…"
 
-#, fuzzy
 msgid "Updating…"
-msgstr "正在上传…"
+msgstr "正在更新…"
 
 msgid "Restart to Update…"
-msgstr ""
+msgstr "重启以更新…"
 
 msgid "Check for Updates…"
-msgstr ""
+msgstr "检查更新…"
 
-#, fuzzy
 msgid "Could Not Check for Updates"
-msgstr "无法保存你的密码"
+msgstr "无法检查更新"
 
 msgid "Software, or flatpak update in a terminal, can install it instead."
-msgstr ""
+msgstr "也可以用“软件”或在终端中运行 flatpak update 来安装。"
 
-#, fuzzy
 msgid "Could Not Update"
-msgstr "无法上传 {name}"
+msgstr "无法更新"
 
 msgid "No message with the ID {id} was found"
 msgstr "未找到 ID 为 {id} 的邮件"
@@ -2089,7 +2047,7 @@ msgid ""
 msgstr "与 {account} 的连接反复因内部错误而中断。请重新启动 Hylki 以再次连接。"
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
-msgstr ""
+msgstr "缓存的邮件未显示：无法将其与账户对应"
 
 msgid "Main Menu"
 msgstr "主菜单"
@@ -2259,50 +2217,58 @@ msgid ""
 "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
+"gpg-agent 无法询问口令，而 gpg-agent.conf 中的 no-allow-loopback-pinentry 使"
+"其无法在此处询问。"
 
-#, fuzzy
 msgid "The passphrase prompt was canceled, so the message was not signed."
-msgstr "应用在邮件发送前关闭了。"
+msgstr "口令提示已取消，因此邮件未签名。"
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot start its agent and your secret keys cannot be used. To "
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
+"此 Hylki 是 FlatPark 重新打包的版本，它使 ~/.gnupg 变为只读，导致 GnuPG 无法"
+"启动代理，你的私钥也无法使用。要允许使用，请在终端中运行以下命令并重启 "
+"Hylki："
 
 msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent "
 "and your secret keys cannot be used. To allow it, run this in a terminal and "
 "restart Hylki:"
 msgstr ""
+"在 Hylki 的沙盒中 ~/.gnupg 是只读的，导致 GnuPG 无法启动代理，你的私钥也无法"
+"使用。要允许使用，请在终端中运行以下命令并重启 Hylki："
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
 "so GnuPG cannot save the key. To allow it, run this in a terminal and "
 "restart Hylki:"
 msgstr ""
+"此 Hylki 是 FlatPark 重新打包的版本，它使 ~/.gnupg 变为只读，导致 GnuPG 无法"
+"保存密钥。要允许使用，请在终端中运行以下命令并重启 Hylki："
 
 msgid ""
 "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To "
 "allow it, run this in a terminal and restart Hylki:"
 msgstr ""
+"在 Hylki 的沙盒中 ~/.gnupg 是只读的，导致 GnuPG 无法保存密钥。要允许使用，请"
+"在终端中运行以下命令并重启 Hylki："
 
 msgid "certifies"
-msgstr ""
+msgstr "认证"
 
 msgid "signs"
-msgstr ""
+msgstr "签名"
 
-#, fuzzy
 msgid "encrypts"
 msgstr "加密"
 
 msgid "authenticates"
-msgstr ""
+msgstr "身份验证"
 
-#, fuzzy
 msgid "No usage set"
-msgstr "未选择邮件"
+msgstr "未设置用途"
 
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
@@ -2318,12 +2284,11 @@ msgstr "已使用你的密钥解密。"
 
 msgid ""
 "The passphrase prompt was cancelled. Open the message again to decrypt it."
-msgstr ""
+msgstr "口令提示已取消。请重新打开该邮件以解密。"
 
 #. gpg counts it as a missing key too.
-#, fuzzy
 msgid "Wrong passphrase, so the message was not decrypted."
-msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+msgstr "口令错误，因此邮件未解密。"
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "已加密至密钥 {id}，该密钥不在你的密钥环中。"
@@ -2359,9 +2324,8 @@ msgstr "受信任"
 msgid "Your own key"
 msgstr "你自己的密钥"
 
-#, fuzzy
 msgid "OpenPGP v{version}"
-msgstr "OpenPGP 密钥"
+msgstr "OpenPGP v{version}"
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr "{uid}（{id}，Sequoia）"
@@ -2477,104 +2441,87 @@ msgid ""
 "are not applied here."
 msgstr "发件人所在组织将此邮件标记为“{label}”。此处不会应用该标签的规则。"
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "服务器响应超时。"
+msgstr "服务器没有响应。"
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "无法读取服务器的响应。"
+msgstr "服务器的响应不是 LDAP。"
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "已使用你的密钥解密。"
+msgstr "已使用你的证书解密。"
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
-msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+msgstr "未安装 gpgsm，因此无法读取此邮件。"
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+msgstr "gpg-agent 未运行，因此无法解密该邮件。"
 
-#, fuzzy
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr "{address} 的 S/MIME 证书已过期。"
+msgstr "{address} 的 S/MIME 证书口令错误。"
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
-msgstr "{address} 的 S/MIME 证书已被吊销。"
+msgstr "{address} 的 S/MIME 证书无法解密此邮件：{reason}。"
 
-#, fuzzy
 msgid "Encrypted to a certificate you do not have."
-msgstr "已加密；使用你没有的密钥（{id}）签名"
+msgstr "已使用你没有的证书加密。"
 
-#, fuzzy
 msgid "The encrypted message is damaged."
-msgstr "加密邮件"
+msgstr "加密邮件已损坏。"
 
-#, fuzzy
 msgid "gpgsm could not check the signature."
-msgstr "gpg 无法删除该密钥。"
+msgstr "gpgsm 无法检查签名。"
 
-#, fuzzy
 msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr "未安装 GnuPG（gpg），因此无法读取此邮件。"
+msgstr "未安装 gpgsm，因此无法检查签名。"
 
-#, fuzzy
 msgid "Issued by {name}."
-msgstr "由 {name} 发起"
+msgstr "由 {name} 颁发。"
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"签名密钥并不属于 {addr}（此邮件的发件地址），因此该签名无法表明是谁发送的。"
+"该证书并不属于 {addr}（此邮件的发件地址），因此该签名无法表明是谁发送的。"
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
 "{signed}, before that."
-msgstr ""
+msgstr "证书已于 {expired} 过期。签名所载日期为 {signed}，早于该时间。"
 
-#, fuzzy
 msgid "The certificate expired on {expired}."
-msgstr "{address} 的 S/MIME 证书已过期。"
+msgstr "证书已于 {expired} 过期。"
 
 msgid ""
 "The authority that issued the certificate is not trusted on this computer."
-msgstr ""
+msgstr "颁发该证书的机构在此计算机上不受信任。"
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
-msgstr ""
+msgstr "发件人的证书与受信任机构之间缺少一个证书。"
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "本机上的文件夹"
+msgstr "在此计算机上不受信任"
 
 msgid "its issuer’s certificate is missing"
-msgstr ""
+msgstr "缺少其颁发者的证书"
 
-#, fuzzy
 msgid "revoked"
-msgstr "已撤销"
+msgstr "已吊销"
 
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
 msgstr ""
+"你没有用于 {address} 的 S/MIME 证书，因此无法读取“已发送”中的这封邮件。"
 
-#, fuzzy
 msgid ""
 "There is no S/MIME certificate for {address}. It comes with any signed "
 "message from them."
-msgstr "{address} 的 S/MIME 证书已被吊销。"
+msgstr "没有 {address} 的 S/MIME 证书。它随对方任何已签名的邮件一同提供。"
 
-#, fuzzy
 msgid "The S/MIME certificate for {address} is only for signing."
-msgstr "{address} 的 S/MIME 证书已被吊销。"
+msgstr "{address} 的 S/MIME 证书仅用于签名。"
 
 msgid "The S/MIME certificate for {address} has expired."
 msgstr "{address} 的 S/MIME 证书已过期。"
@@ -2582,36 +2529,33 @@ msgstr "{address} 的 S/MIME 证书已过期。"
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "{address} 的 S/MIME 证书已被吊销。"
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} was issued by {issuer}, which is not "
 "trusted on this computer."
-msgstr "{address} 的 S/MIME 证书已被吊销。"
+msgstr ""
+"{address} 的 S/MIME 证书由 {issuer} 颁发，而该机构在此计算机上不受信任。"
 
 msgid ""
 "The certificate that issued the S/MIME certificate for {address} is missing. "
 "Import your certificate authority’s certificates with gpgsm."
 msgstr ""
+"缺少颁发 {address} 的 S/MIME 证书的上层证书。请用 gpgsm 导入你所在证书机构的"
+"证书。"
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr "{address} 的 S/MIME 证书已过期。"
+msgstr "来自 {issuer} 的 S/MIME 证书，有效期至 {date}。"
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}."
-msgstr "{address} 的 S/MIME 证书已过期。"
+msgstr "来自 {issuer} 的 S/MIME 证书。"
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "无法验证服务器的证书：{error}"
+msgstr "无法查询证书目录：{error}"
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "gpg 未能加密该邮件。"
+msgstr "gpgsm 未加密该邮件：{error}"
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "无法验证服务器的证书。"
+msgstr "无法检查该证书是否已被吊销。"
 
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm 未对邮件进行签名。"
@@ -2735,15 +2679,13 @@ msgstr "{who}，{when}"
 msgid "Read by {count} of {total}"
 msgstr "{total} 人中有 {count} 人已读"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "已使用 OpenPGP 加密；无法解密"
+msgstr "已使用 S/MIME 加密；无法解密"
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
-msgstr "已加密，并由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
+msgstr "已加密，并由 {signer} 签名，但其证书不属于发件人地址 {addr}"
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "已加密，并由 {signer} 签名"
@@ -2753,53 +2695,42 @@ msgid ""
 "altered"
 msgstr "已加密；签名不匹配，邮件可能已被篡改"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "已加密，并由 {signer} 使用已过期的密钥签名"
+msgstr "已加密，并由 {signer} 使用已过期的证书签名"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "已加密，并由 {signer} 使用已撤销的密钥签名"
+msgstr "已加密，并由 {signer} 使用已吊销的证书签名"
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "使用 S/MIME 签名"
+msgstr "已使用 S/MIME 加密"
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr "由 {signer} 签名，但其密钥不属于发件人地址 {addr}"
+msgstr "由 {signer} 签名，但其证书不属于发件人地址 {addr}"
 
 msgid "Signed by {signer}"
 msgstr "由 {signer} 签名"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr "OpenPGP 签名不匹配；邮件可能已被篡改"
+msgstr "S/MIME 签名不匹配；邮件可能已被改动"
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "由 {signer} 使用已过期的密钥签名"
+msgstr "由 {signer} 使用已过期的证书签名"
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "由 {signer} 使用已撤销的密钥签名"
+msgstr "由 {signer} 使用已吊销的证书签名"
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "已使用 OpenPGP 签名；无法检查该签名"
+msgstr "已使用 S/MIME 签名；无法检查签名"
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "已签名，密钥不受信任"
+msgstr "已签名，证书不受信任"
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "已签名，密钥已过期"
+msgstr "已签名，证书已过期"
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "已签名，密钥已撤销"
+msgstr "已签名，证书已吊销"
 
 msgid "Verified sender"
 msgstr "发件人已验证"
@@ -3742,12 +3673,11 @@ msgstr "从服务器删除…"
 msgid "Key imported"
 msgstr "密钥已导入"
 
-#, fuzzy
 msgid ""
 "The key is in your keyring now. Trust it under Settings → Encryption, once "
 "you have checked its fingerprint with its owner."
 msgstr ""
-"密钥现已存入你的密钥环。与所有者核对指纹后，可在“设置”的“OpenPGP”中信任它。"
+"密钥现已存入你的密钥环。与所有者核对指纹后，可在“设置 → 加密”中信任它。"
 
 msgid "Already in your keyring"
 msgstr "已在你的密钥环中"
@@ -3843,13 +3773,12 @@ msgstr "正在加载更多…"
 msgid "{shown} of {total}"
 msgstr "{shown} / {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} 人"
+msgstr[0] "{n} 个版本"
 
 msgid "Version {n}"
-msgstr ""
+msgstr "版本 {n}"
 
 msgid "Previous"
 msgstr "上一个"
@@ -3869,9 +3798,8 @@ msgstr "类型"
 msgid "Folders to pull from"
 msgstr "要获取的文件夹"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "按会话为邮件分组"
+msgstr "将各版本归为一组"
 
 msgid "File"
 msgstr "文件"
@@ -4080,9 +4008,8 @@ msgstr "以未加密方式存储邮件？"
 msgid "Store Unencrypted"
 msgstr "以未加密方式存储"
 
-#, fuzzy
 msgid "Edit Task"
-msgstr "编辑标签"
+msgstr "编辑任务"
 
 msgid "New Event"
 msgstr "新建事件"
@@ -4177,15 +4104,13 @@ msgid ""
 "series."
 msgstr "删除仅此事件、此事件及其后的所有事件，还是该系列中的所有事件。"
 
-#, fuzzy
 msgid "Answer a Repeating Event?"
-msgstr "更改重复事件？"
+msgstr "回复重复事件？"
 
-#, fuzzy
 msgid ""
 "Answer for only this event, this and the ones after it, or every event in "
 "the series."
-msgstr "更改仅此事件、此事件及其后的所有事件，还是该系列中的所有事件。"
+msgstr "仅回复此事件、此事件及其后的所有事件，还是该系列中的每个事件。"
 
 msgid "Only This Event"
 msgstr "仅此事件"
@@ -4238,16 +4163,14 @@ msgstr "明天"
 msgid "Repeats"
 msgstr "重复"
 
-#, fuzzy
 msgid "Mark as Not Completed"
-msgstr "邮件缓存未转换"
+msgstr "标记为未完成"
 
-#, fuzzy
 msgid "Mark as Completed"
-msgstr "标记为已读"
+msgstr "标记为已完成"
 
 msgid "Overdue"
-msgstr ""
+msgstr "已逾期"
 
 msgid "Loading the calendar list"
 msgstr "正在加载日历列表"
@@ -4262,9 +4185,8 @@ msgstr[0] "正在加载日历：{names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "无法将更改保存到 {calendar}：{e}"
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "无法将其添加到日历：{e}"
+msgstr "无法删除“{title}”：{calendar} 保留了它"
 
 msgid "{n} minutes after"
 msgstr "{n} 分钟后"
@@ -4403,10 +4325,9 @@ msgstr "无法读取文件：{e}"
 msgid "The file holds no events."
 msgstr "该文件中没有事件。"
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "导入事件"
+msgstr[0] ""
 
 msgid "Import"
 msgstr "导入"
@@ -4484,19 +4405,16 @@ msgstr "删除 {name}？"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "该日历及其中的所有事件都将从本机删除。"
 
-#, fuzzy
 msgid "{name} Cannot Be Deleted"
-msgstr "无法解锁邮件缓存"
+msgstr "无法删除 {name}"
 
-#, fuzzy
 msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
-msgstr "此会话中的全部 {n} 封邮件将被删除。你可以在设置中关闭此警告。"
+msgstr "Evolution Data Server 不允许删除它。你可以改为在设置中关闭它。"
 
-#, fuzzy
 msgid "Open Settings"
-msgstr "设置"
+msgstr "打开设置"
 
 msgid "Previous Day"
 msgstr "前一天"
@@ -4513,10 +4431,9 @@ msgstr "昨天"
 msgid "No events in the week ahead."
 msgstr "未来一周没有事件。"
 
-#, fuzzy
 msgid "No events in the next {n} day."
 msgid_plural "No events in the next {n} days."
-msgstr[0] "未来 60 天内没有事件。"
+msgstr[0] "未来 {n} 天内没有事件。"
 
 msgid "Nothing Coming Up"
 msgstr "近期没有安排"
@@ -4670,32 +4587,26 @@ msgstr "刷新"
 msgid "Delete Calendar…"
 msgstr "删除日历…"
 
-#, fuzzy
 msgid "Overdue since {date}"
-msgstr "自 {date} 起"
+msgstr "自 {date} 起已逾期"
 
-#, fuzzy
 msgid "Due {date}"
-msgstr "日期：{date}"
+msgstr "{date} 到期"
 
-#, fuzzy
 msgid "Due Today"
-msgstr "今天"
+msgstr "今天到期"
 
-#, fuzzy
 msgid "Due Tomorrow"
-msgstr "明天"
+msgstr "明天到期"
 
 msgid "Due in a Week"
-msgstr ""
+msgstr "一周后到期"
 
-#, fuzzy
 msgid "No Due Date"
-msgstr "截止日期"
+msgstr "无截止日期"
 
-#, fuzzy
 msgid "New Task Here"
-msgstr "新建任务"
+msgstr "在此新建任务"
 
 msgid "Go to today (T)"
 msgstr "转到今天（T）"
@@ -4744,27 +4655,23 @@ msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} 分钟"
 
-#, fuzzy
 msgid "Tasks"
-msgstr "新建任务"
+msgstr "任务"
 
-#, fuzzy
 msgid "Show tasks in the calendar"
-msgstr "显示其日历"
+msgstr "在日历中显示任务"
 
 msgid "Each task with a due date, on its day beside the events."
-msgstr ""
+msgstr "每个设有截止日期的任务，显示在当天的事件旁。"
 
-#, fuzzy
 msgid "Show completed tasks"
-msgstr "显示格式化文本"
+msgstr "显示已完成的任务"
 
 msgid "Show overdue tasks on today"
-msgstr ""
+msgstr "在今天中显示已逾期的任务"
 
-#, fuzzy
 msgid "Disabled when tasks are not shown in the calendar"
-msgstr "仅在启用经典布局时使用。"
+msgstr "日历中不显示任务时禁用"
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr "关闭后它会从侧边栏移除，并停止提醒。"
@@ -4775,23 +4682,19 @@ msgstr "外观"
 msgid "Dim past events"
 msgstr "淡化过去的事件"
 
-#, fuzzy
 msgid "Show the day's hours"
-msgstr "显示附件"
+msgstr "显示当天的时段"
 
-#, fuzzy
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] "{n} 周前"
+msgstr[0] "{n} 周"
 
-#, fuzzy
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] "{n} 天前"
+msgstr[0] "{n} 天"
 
-#, fuzzy
 msgid "Coming Up shows"
-msgstr "即将到来"
+msgstr "“即将到来”显示"
 
 msgid "First day of the week"
 msgstr "每周的第一天"
@@ -4854,23 +4757,21 @@ msgid ""
 "{account} is set up in {place} and in {other}. Settings → Accounts can "
 "change this later."
 msgstr ""
+"{account} 同时在 {place} 和 {other} 中设置。之后可在“设置 → 账户”中更改。"
 
 msgid ""
 "{account} is set up more than once. Settings → Accounts can change this "
 "later."
-msgstr ""
+msgstr "{account} 被设置了不止一次。之后可在“设置 → 账户”中更改。"
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "日历文件"
+msgstr "日历显示两次"
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "显示或隐藏"
+msgstr "显示两次"
 
-#, fuzzy
 msgid "Show Once"
-msgstr "已显示"
+msgstr "显示一次"
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "欢迎使用 Hylki（原 {old}）"
@@ -5357,9 +5258,8 @@ msgstr "他们偏好加密邮件。"
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "没有 OpenPGP 密钥：无法加密发往此收件人的邮件。"
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "随他们的邮件发送的 OpenPGP 密钥（Autocrypt）。"
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -5386,10 +5286,9 @@ msgstr "来自密钥服务器 keys.openpgp.org 的 OpenPGP 密钥。"
 msgid "Cannot Merge an Encrypted Message"
 msgstr "无法合并加密邮件"
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr "每封邮件都需要其收件人的密钥。请关闭“加密”以合并。"
+msgstr "每封邮件都需要其收件人的密钥。请关闭加密后再合并。"
 
 msgid "Check the From Address"
 msgstr "检查发件人地址"
@@ -5403,25 +5302,22 @@ msgstr "联系人组"
 msgid "Choose a CSV File…"
 msgstr "选择 CSV 文件…"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
 "→ Encryption, or choose a key in the account’s settings."
 msgstr ""
-"{addr} 没有你自己的 OpenPGP 密钥。请在“设置”的“OpenPGP”中生成一个，或在账户设"
-"置中选择一个密钥。"
+"{addr} 没有你自己的 OpenPGP 密钥。请在“设置 → 加密”中生成一个，或在账户设置中"
+"选择一个密钥。"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
 "it under Settings → Encryption."
 msgstr ""
-"没有 {addr} 的 OpenPGP 密钥。请向他们索取公钥，或在“设置”的“OpenPGP”中获取。"
+"没有 {addr} 的 OpenPGP 密钥。请向他们索取公钥，或在“设置 → 加密”中获取。"
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "加密到尚未核验的密钥？"
 
-#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
@@ -5430,12 +5326,11 @@ msgid ""
 msgstr ""
 "没有任何证据能确认 {addresses} 的密钥属于他们。如果其中某个密钥属于他人，那个"
 "人就能读取此邮件，而收件人反而不能。要核验密钥，请将它的指纹与其所有者比对，"
-"并在“设置”的“OpenPGP”中信任它。“仍然发送”不会再就这些密钥询问。"
+"并在“设置 → 加密”中信任它。“仍然发送”不会再就这些密钥询问。"
 
 msgid "OpenPGP Key"
 msgstr "OpenPGP 密钥"
 
-#, fuzzy
 msgid "In Sequoia’s key store"
 msgstr "在 Sequoia 密钥库中"
 
@@ -5532,44 +5427,36 @@ msgstr "插入到正文之后"
 msgid "Sign with S/MIME"
 msgstr "使用 S/MIME 签名"
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "使用 S/MIME 签名"
+msgstr "使用 S/MIME 加密"
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "已使用 OpenPGP 加密；无法解密"
+msgstr "已使用 S/MIME 加密并签名。主题未加密。"
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "已使用 OpenPGP 加密；无法解密"
+msgstr "已使用 S/MIME 加密。主题未加密。"
 
 msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
+msgstr "原邮件是加密的。此邮件将以未加密方式发送。"
 
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "使用 OpenPGP 发送的邮件不会再用 S/MIME 签名。"
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "已使用 OpenPGP 加密"
+msgstr "此邮件已使用 OpenPGP 加密。"
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "隐藏加密邮件的主题"
+msgstr "主题未加密。"
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "使用 S/MIME 签名"
+msgstr "无法使用 S/MIME 加密"
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "收件人"
+msgstr[0] "移除收件人"
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "以未加密方式存储"
+msgstr "以未加密方式发送"
 
 msgid "Send Without a Subject?"
 msgstr "不带主题发送？"
@@ -6003,9 +5890,8 @@ msgstr "添加到联系人"
 msgid "Directory"
 msgstr "目录"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "验证码"
+msgstr "S/MIME 证书"
 
 msgid "Members"
 msgstr "成员"
@@ -6339,17 +6225,15 @@ msgid "Start a message with a download link"
 msgid_plural "Start a message with download links"
 msgstr[0] "开始撰写一封带有下载链接的邮件"
 
-#, fuzzy
 msgid "One Color"
-msgstr "颜色"
+msgstr "单色"
 
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "{n} 封邮件"
 
-#, fuzzy
 msgid "Import All…"
-msgstr "全部导入"
+msgstr "全部导入…"
 
 msgid "Search senders and subjects"
 msgstr "搜索发件人和主题"
@@ -6372,21 +6256,17 @@ msgstr "下一个匹配项"
 msgid "Close find"
 msgstr "关闭查找"
 
-#, fuzzy
 msgid "Icon"
-msgstr "图标栏"
+msgstr "图标"
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "包括其他文件夹"
+msgstr "代替文件夹图标。"
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "表情符号"
+msgstr "表情符号…"
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "符号图标"
+msgstr "符号…"
 
 msgid "Search folders"
 msgstr "搜索文件夹"
@@ -6412,13 +6292,11 @@ msgstr "下一封邮件"
 msgid "Previous message"
 msgstr "上一封邮件"
 
-#, fuzzy
 msgid "Move down the list without opening"
-msgstr "选中此行而不打开"
+msgstr "向下移动选中行而不打开"
 
-#, fuzzy
 msgid "Move up the list without opening"
-msgstr "选中此行而不打开"
+msgstr "向上移动选中行而不打开"
 
 msgid "Open the message the cursor is on"
 msgstr "打开光标所在的邮件"
@@ -6438,44 +6316,35 @@ msgstr "会话中的下一封邮件"
 msgid "Previous message in the conversation"
 msgstr "会话中的上一封邮件"
 
-#, fuzzy
 msgid "Expand every message of the conversation"
-msgstr "展开或折叠会话中的所有邮件"
+msgstr "展开会话中的所有邮件"
 
-#, fuzzy
 msgid "Collapse every message of the conversation"
-msgstr "展开或折叠会话中的所有邮件"
+msgstr "折叠会话中的所有邮件"
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "在列表中打开或折叠会话"
+msgstr "展开列表中所有会话"
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "在列表中打开或折叠会话"
+msgstr "折叠列表中所有会话"
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "显示在邮件标头和撰写窗口中。"
+msgstr "回到上一封读过的邮件"
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "转发"
+msgstr "再次前进"
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "显示在邮件标头和撰写窗口中。"
+msgstr "切换到上一封读过的邮件，再切回"
 
 msgid "Reply to all"
 msgstr "全部回复"
 
-#, fuzzy
 msgid "Reply in a window"
-msgstr "在窗口中撰写"
+msgstr "在窗口中回复"
 
-#, fuzzy
 msgid "Reply to all in a window"
-msgstr "在窗口中回复或全部回复"
+msgstr "在窗口中全部回复"
 
 msgid "Forward in a window"
 msgstr "在窗口中转发"
@@ -6510,16 +6379,14 @@ msgstr "标记为已读"
 msgid "Mark the conversation as unread and close it"
 msgstr "将会话标记为未读并关闭"
 
-#, fuzzy
 msgid "Mark as unread"
 msgstr "标记为未读"
 
 msgid "Mark as unread from this message on and close it"
 msgstr "从此邮件起标记为未读并关闭"
 
-#, fuzzy
 msgid "Mark as unread from this message on"
-msgstr "从此邮件起标记为未读并关闭"
+msgstr "从此邮件起标记为未读"
 
 msgid "Select this row without opening it"
 msgstr "选中此行而不打开"
@@ -6536,9 +6403,8 @@ msgstr "撤销上一步操作"
 msgid "Show the plain text or the formatted text"
 msgstr "显示纯文本或格式化文本"
 
-#, fuzzy
 msgid "Load remote content"
-msgstr "始终加载远程内容"
+msgstr "加载远程内容"
 
 msgid "Print the message you are reading"
 msgstr "打印正在阅读的邮件"
@@ -6558,9 +6424,8 @@ msgstr "基于模板新建邮件"
 msgid "Check for new mail"
 msgstr "检查新邮件"
 
-#, fuzzy
 msgid "Show the keyboard shortcuts"
-msgstr "键盘快捷键"
+msgstr "显示键盘快捷键"
 
 msgid "Command palette: search actions, folders and tags"
 msgstr "命令面板：搜索操作、文件夹和标签"
@@ -6571,9 +6436,8 @@ msgstr "命令面板，仅搜索操作"
 msgid "Open a message or mbox file"
 msgstr "打开邮件或 mbox 文件"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "开启或关闭专注模式"
+msgstr "开启或关闭会话分组"
 
 msgid "Collapse or expand the sidebar"
 msgstr "折叠或展开侧边栏"
@@ -6581,16 +6445,14 @@ msgstr "折叠或展开侧边栏"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "显示或隐藏侧边栏中的账户"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "显示“新邮件”按钮"
+msgstr "显示或隐藏“新邮件”按钮"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr "显示控制台（需在设置中开启控制台模式）"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "开启或关闭专注模式"
+msgstr "开启或关闭经典布局"
 
 msgid "Turn Focus Mode on or off"
 msgstr "开启或关闭专注模式"
@@ -6598,21 +6460,17 @@ msgstr "开启或关闭专注模式"
 msgid "Turn fullscreen on or off"
 msgstr "开启或关闭全屏"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "显示或隐藏侧边栏"
+msgstr "显示或隐藏日期面板"
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "显示或隐藏标签"
+msgstr "显示或隐藏任务面板"
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "放大或缩小邮件"
+msgstr "放大邮件"
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "放大或缩小邮件"
+msgstr "缩小邮件"
 
 msgid "Reset the message zoom"
 msgstr "重置邮件缩放"
@@ -6620,22 +6478,20 @@ msgstr "重置邮件缩放"
 msgid "Show the status bar (also: long-press Refresh)"
 msgstr "显示状态栏（也可长按刷新）"
 
-#, fuzzy
 msgid "The number keys add and remove tags."
-msgstr "添加和移除标签"
+msgstr "数字键用于添加和移除标签。"
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
+msgstr "在 Gmail 的按键中，g 和 * 会开始一个双键快捷键。"
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
+msgstr "只有字母或符号才能作为单键快捷键。"
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "该文件不是文本文件"
+msgstr "此按键不可编辑。"
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "文本输入框和撰写窗口需要此键。"
 
 msgid "Later today ({time})"
 msgstr "今天稍后（{time}）"
@@ -6672,57 +6528,45 @@ msgstr ""
 "• 右键单击链接，复制后在浏览器中打开\n"
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
 
-#, fuzzy
 msgid "Keep Folders"
-msgstr "文件夹"
+msgstr "保留文件夹"
 
-#, fuzzy
 msgid "Folders the account does not have are created."
-msgstr "此账户的文件夹不能包含其他文件夹。"
+msgstr "账户没有的文件夹会被创建。"
 
-#, fuzzy
 msgid "it could not be read"
-msgstr "无法打开该文件"
+msgstr "无法读取它"
 
-#, fuzzy
 msgid "Add Mail Files"
-msgstr "添加过滤规则"
+msgstr "添加邮件文件"
 
-#, fuzzy
 msgid "Add Mail Folders"
-msgstr "添加文件夹"
+msgstr "添加邮件文件夹"
 
-#, fuzzy
 msgid "No messages"
 msgstr "没有邮件"
 
-#, fuzzy
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] "在 {folder} 中"
+msgstr[0] "{n} 个文件夹"
 
-#, fuzzy
 msgid "Import Mail"
-msgstr "从邮件导入"
+msgstr "导入邮件"
 
-#, fuzzy
 msgid "Add Files…"
-msgstr "添加过滤规则…"
+msgstr "添加文件…"
 
-#, fuzzy
 msgid ".eml, .msg and mbox files"
-msgstr "打开邮件或 mbox 文件"
+msgstr ".eml、.msg 和 mbox 文件"
 
-#, fuzzy
 msgid "Add Folders…"
-msgstr "添加文件夹"
+msgstr "添加文件夹…"
 
 msgid "Maildir folders, or folders of mail files"
-msgstr ""
+msgstr "Maildir 文件夹，或存放邮件文件的文件夹"
 
-#, fuzzy
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr "Microsoft 365 账户按上述间隔检查。"
+msgstr "Microsoft 365 和 POP3 账户无法接收导入的邮件。"
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "“收件人”需要存放地址的字段，例如 {{Email}}。"
@@ -6926,13 +6770,11 @@ msgstr "已转发"
 msgid "Snoozed until {when}"
 msgstr "已稍后处理至 {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "文件夹"
+msgstr "折叠回复"
 
-#, fuzzy
 msgid "Show replies"
-msgstr "显示收件人"
+msgstr "显示回复"
 
 msgid "In {folder}"
 msgstr "在 {folder} 中"
@@ -6972,9 +6814,8 @@ msgstr "已复制"
 msgid "Puts the code on the clipboard"
 msgstr "将验证码复制到剪贴板"
 
-#, fuzzy
 msgid "Not sent:"
-msgstr "不显示"
+msgstr "未发送："
 
 msgid "The actions above the list apply to all of them."
 msgstr "列表上方的操作将应用于全部。"
@@ -7024,9 +6865,8 @@ msgstr "正在加载…"
 msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
 msgstr "邮件缩放。单击或按 Ctrl+0 恢复默认值。"
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr "邮件缩放。单击或按 Ctrl+0 恢复默认值。"
+msgstr "邮件缩放。点击可恢复默认值。"
 
 msgid "Show quoted text"
 msgstr "显示引用文本"
@@ -7178,13 +7018,11 @@ msgstr "该密钥已不在你的密钥环中。"
 msgid "Key trusted."
 msgstr "已信任该密钥。"
 
-#, fuzzy
 msgid ""
 "Generate a key of your own first (Settings → Encryption): trusting a key "
 "means signing it with yours."
 msgstr ""
-"请先生成你自己的密钥（设置中的 OpenPGP）：信任某个密钥意味着用你的密钥为它签"
-"名。"
+"请先生成你自己的密钥（设置 → 加密）：信任某个密钥意味着用你的密钥为它签名。"
 
 msgid "From:"
 msgstr "发件人："
@@ -7242,7 +7080,7 @@ msgstr "发件人的密钥已在你的密钥环中。"
 msgid ""
 "Remote content is not loaded: nothing shows that the message was not altered "
 "on its way."
-msgstr ""
+msgstr "未加载远程内容：没有任何信息能证明邮件在传输途中未被改动。"
 
 msgid "Fetch Sender’s Key"
 msgstr "获取发件人的密钥"
@@ -7324,12 +7162,11 @@ msgstr "退订…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "在浏览器中打开该列表的退订页面"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "打开邮件文件"
+msgstr "已打开的邮件"
 
 msgid "Close Others"
-msgstr ""
+msgstr "关闭其他"
 
 msgid "Clear All"
 msgstr "全部清除"
@@ -7351,38 +7188,32 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "状态栏（{n}）"
 
-#, fuzzy
 msgid "Wrong passphrase. Try again."
-msgstr "密码错误，请重试。"
+msgstr "口令错误，请重试。"
 
 msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
+msgstr "输入你密钥的口令以解密此邮件。"
 
-#, fuzzy
 msgid "Enter the passphrase of your key to sign this message."
-msgstr "请输入密码以登录。"
+msgstr "输入你密钥的口令以为此邮件签名。"
 
-#, fuzzy
 msgid "Passphrase Needed"
-msgstr "口令"
+msgstr "需要口令"
 
-#, fuzzy
 msgid "Unlock"
-msgstr "时钟"
+msgstr "解锁"
 
 msgid "Passphrase"
 msgstr "口令"
 
-#, fuzzy
 msgid "Remember passphrase"
-msgstr "确认口令"
+msgstr "记住口令"
 
 msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
+msgstr "在密钥环中。任何能解锁它的人都能使用该密钥。"
 
-#, fuzzy
 msgid "issued by {issuer}"
-msgstr "由 {signer} 签名"
+msgstr "由 {issuer} 颁发"
 
 msgid "Paste the fingerprint they gave you"
 msgstr "粘贴对方提供的密钥指纹"
@@ -7394,14 +7225,13 @@ msgid "The fingerprints do not match. Do not trust this key."
 msgstr "指纹不一致，请勿信任此密钥。"
 
 msgid "Primary key"
-msgstr ""
+msgstr "主密钥"
 
 msgid "Subkey"
-msgstr ""
+msgstr "子密钥"
 
-#, fuzzy
 msgid "created {date}"
-msgstr "日期：{date}"
+msgstr "创建于 {date}"
 
 msgid "expires {date}"
 msgstr "{date} 过期"
@@ -7409,73 +7239,63 @@ msgstr "{date} 过期"
 msgid "expired {date}"
 msgstr "已于 {date} 过期"
 
-#, fuzzy
 msgid "Not valid"
-msgstr "未安装"
+msgstr "无效"
 
-#, fuzzy
 msgid "secret key available"
-msgstr "无可用预览"
+msgstr "有可用私钥"
 
 msgid "Fingerprint"
-msgstr ""
+msgstr "指纹"
 
 msgid "Copy Fingerprint"
-msgstr ""
+msgstr "复制指纹"
 
 msgid "Version"
-msgstr ""
+msgstr "版本"
 
-#, fuzzy
 msgid "Sequoia’s key store"
-msgstr "在 Sequoia 密钥库中"
+msgstr "Sequoia 密钥库"
 
-#, fuzzy
 msgid "Sequoia’s certificate store"
-msgstr "在 Sequoia 密钥库中"
+msgstr "Sequoia 证书库"
 
 msgid "GnuPG"
 msgstr "GnuPG"
 
 msgid "Kept by"
-msgstr ""
+msgstr "保存于"
 
 msgid "User IDs"
-msgstr ""
+msgstr "用户 ID"
 
 msgid "Keys"
-msgstr ""
+msgstr "密钥"
 
-#, fuzzy
 msgid "Key Details"
-msgstr "详情"
+msgstr "密钥详情"
 
-#, fuzzy
 msgid "Forget Passphrase"
-msgstr "口令"
+msgstr "清除口令"
 
-#, fuzzy
 msgid "gpgsm {version} found."
-msgstr "已找到 GnuPG {version}。"
+msgstr "已找到 gpgsm {version}。"
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr "未找到 GnuPG。请安装 gnupg 软件包以阅读加密邮件并验证签名。"
+msgstr "未找到 gpgsm。请安装它以使用 S/MIME 签名和加密邮件。"
 
-#, fuzzy
 msgid "No certificate of your own"
-msgstr "通知按钮"
+msgstr "没有你自己的证书"
 
 msgid "Import one with gpgsm --import."
-msgstr ""
+msgstr "用 gpgsm --import 导入一个。"
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "其他人的密钥"
+msgstr "其他人的证书"
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
+msgstr[0] "{n} 个证书，来自已签名的邮件或某个目录"
 
 msgid "2 years"
 msgstr "2 年"
@@ -7551,7 +7371,7 @@ msgstr "移除此密钥"
 
 msgid ""
 "Each account chooses its key and whether it signs and encrypts by default."
-msgstr ""
+msgstr "每个账户各自选择密钥，以及默认是否签名和加密。"
 
 msgid "Finding keys"
 msgstr "查找密钥"
@@ -7595,7 +7415,7 @@ msgstr "“仍然发送”已停止对这些密钥发出警告。"
 msgid ""
 "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in "
 "its settings."
-msgstr ""
+msgstr "你的证书，由 gpgsm 保存。每个账户在自己的设置中开启 S/MIME 签名。"
 
 msgid "No keys from other people yet."
 msgstr "还没有其他人的密钥。"
@@ -7965,17 +7785,14 @@ msgid ""
 "menu."
 msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr "仅保留统一区域。"
+msgstr "关闭后仅保留统一部分。"
 
-#, fuzzy
 msgid "Top of the sidebar"
-msgstr "收起侧边栏"
+msgstr "侧边栏顶部"
 
-#, fuzzy
 msgid "Bottom of the sidebar"
-msgstr "窗口底部"
+msgstr "侧边栏底部"
 
 msgid "All Inboxes"
 msgstr "所有收件箱"
@@ -8010,9 +7827,8 @@ msgstr "列表顶部"
 msgid "Bottom of the list"
 msgstr "列表底部"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "隐藏引用文本"
+msgstr "文本下方"
 
 msgid "Theme"
 msgstr "主题"
@@ -8074,43 +7890,40 @@ msgid ""
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
+"点击某项操作可为它指定单键，或与 Ctrl、Alt 组合的按键。方向键、标签的数字键和"
+"撰写窗口的按键不可编辑。"
 
 msgid "Restore Default"
 msgstr "恢复默认值"
 
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
+msgstr "为“{action}”按下一个键。按 Backspace 可移除 {key}。"
 
 msgid "Press a key for “{action}”."
-msgstr ""
+msgstr "为“{action}”按下一个键。"
 
-#, fuzzy
 msgid "Set Shortcut"
-msgstr "键盘快捷键"
+msgstr "设置快捷键"
 
-#, fuzzy
 msgid "Remove Key"
-msgstr "移除此密钥？"
+msgstr "移除按键"
 
-#, fuzzy
 msgid "Replace"
-msgstr "已回复"
+msgstr "替换"
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
-msgstr ""
+msgstr "{key} 已经是“{action}”的按键。按回车替换它，或按其他键。"
 
-#, fuzzy
 msgid "Restore the Default Shortcuts?"
-msgstr "恢复默认值"
+msgstr "恢复默认快捷键？"
 
 msgid "Every key changed here goes back to its default."
-msgstr ""
+msgstr "此处更改的按键都会恢复默认值。"
 
-#, fuzzy
 msgid "Restore"
-msgstr "重启"
+msgstr "恢复"
 
 msgid "Filters"
 msgstr "过滤规则"
@@ -8193,7 +8006,7 @@ msgid "Read attachments"
 msgstr "读取附件"
 
 msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
+msgstr "代理还可以保存副本，副本保留一天。"
 
 msgid "Prepare messages"
 msgstr "准备邮件"
@@ -8306,12 +8119,11 @@ msgstr "关闭时，会话中的邮件只在阅读窗格中显示。"
 msgid "Expand conversations by default"
 msgstr "默认展开会话"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "以列表显示"
+msgstr "以树状显示回复"
 
 msgid "In the one-line list, under the message each one answers."
-msgstr ""
+msgstr "单行列表中，显示在每封所回复邮件的下方。"
 
 msgid "Show your own replies in the message list"
 msgstr "在邮件列表中显示你自己的回复"
@@ -8320,10 +8132,10 @@ msgid "Off shows the last message that arrived."
 msgstr "关闭时显示最后到达的邮件。"
 
 msgid "Move conversations up when you reply"
-msgstr ""
+msgstr "回复时将会话排在前面"
 
 msgid "Only when sorted newest first."
-msgstr ""
+msgstr "仅当按最新优先排序时可用。"
 
 msgid "Show all senders"
 msgstr "显示所有发件人"
@@ -8355,13 +8167,11 @@ msgstr "跟随阅读顺序会将其放在会话结束的位置。"
 msgid "Attachments on each message"
 msgstr "每封邮件上的附件"
 
-#, fuzzy
 msgid "Show attached messages in full"
-msgstr "按将要发送的样子显示邮件"
+msgstr "完整显示附加的邮件"
 
-#, fuzzy
 msgid "Below the message they came with."
-msgstr "发送正在撰写的邮件"
+msgstr "显示在它们所属邮件的下方。"
 
 msgid "Attachment drawer"
 msgstr "附件抽屉"
@@ -8382,13 +8192,10 @@ msgstr ""
 "开启后，邮件列表和阅读窗格将改用此页面的设置，而非各自的设置。Ctrl+Shift+F 或"
 "主菜单可将其开启。"
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
-msgstr ""
-"开启后，邮件列表和阅读窗格将改用此页面的设置，而非各自的设置。Ctrl+Shift+F 或"
-"主菜单可将其开启。"
+msgstr "开启后，邮件列表和阅读窗格将改用此页面的设置，而非各自的设置。"
 
 msgid "Start in Focus Mode"
 msgstr "启动时进入专注模式"
@@ -8580,16 +8387,14 @@ msgstr "触控板滑动灵敏度"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "如果滑动距离不足，请调高此值。鼠标拖动不受影响。"
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "在邮件列表中显示你自己的回复"
+msgstr "在邮件列表中显示操作按钮"
 
 msgid "Only on hover"
-msgstr ""
+msgstr "仅在悬停时"
 
-#, fuzzy
 msgid "Position"
-msgstr "目标位置"
+msgstr "位置"
 
 msgid "Columns"
 msgstr "列"
@@ -8670,16 +8475,14 @@ msgstr "显示账户"
 msgid "Show New Message button"
 msgstr "显示“新邮件”按钮"
 
-#, fuzzy
 msgid "Refresh button position"
-msgstr "回复编辑器位置"
+msgstr "刷新按钮的位置"
 
-#, fuzzy
 msgid "Show folders on long press in rail"
-msgstr "显示发件人徽标"
+msgstr "长按账户栏中的账户时显示文件夹"
 
 msgid "Disabled when sidebar is expanded"
-msgstr ""
+msgstr "侧边栏展开时禁用"
 
 msgid "Open at startup"
 msgstr "启动时打开"
@@ -8774,13 +8577,11 @@ msgstr "折叠已展开的项目"
 msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr "下列项目在图标栏中初始为折叠状态。长按可展开其一。"
 
-#, fuzzy
 msgid "Disabled when classic layout is enabled"
-msgstr "仅在启用经典布局时使用。"
+msgstr "经典布局启用时禁用"
 
-#, fuzzy
 msgid "Disabled when standard layout is enabled"
-msgstr "仅在启用经典布局时使用。"
+msgstr "标准布局启用时禁用"
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -8827,7 +8628,7 @@ msgstr ""
 msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
 "no longer be on the server."
-msgstr ""
+msgstr "POP3 账户收件箱以外文件夹中的邮件会被保留：它们可能已不在服务器上。"
 
 msgid "Remove Downloaded Mail?"
 msgstr "移除已下载的邮件？"
@@ -8910,9 +8711,8 @@ msgstr "语法检查失败：{error}"
 msgid "No suggestions"
 msgstr "无建议"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "移除操作"
+msgstr "移除链接"
 
 msgid "Spelling Language"
 msgstr "拼写语言"
@@ -9004,85 +8804,69 @@ msgstr "插入链接"
 msgid "Insert"
 msgstr "插入"
 
-#, fuzzy
 msgid "Could not read the task lists: {e}"
-msgstr "无法添加任务：{e}"
+msgstr "无法读取任务列表：{e}"
 
 #. Never narrower than All Tasks: the panel is held wide enough for it
 #. and every button beside it, and a longer name shortens instead.
-#, fuzzy
 msgid "All Tasks"
-msgstr "所有密钥"
+msgstr "所有任务"
 
-#, fuzzy
 msgid "Next due {date}"
-msgstr "{date} 过期"
+msgstr "下次到期 {date}"
 
-#, fuzzy
 msgid "Task completed"
-msgstr "任务列表"
+msgstr "任务已完成"
 
-#, fuzzy
 msgid "Task moved"
-msgstr "任务列表"
+msgstr "任务已移动"
 
-#, fuzzy
 msgid "Task deleted"
-msgstr "任务列表"
+msgstr "任务已删除"
 
-#, fuzzy
 msgid "Task Lists"
 msgstr "任务列表"
 
-#, fuzzy
 msgid "Show Only This List"
-msgstr "仅显示此类型"
+msgstr "仅显示此列表"
 
-#, fuzzy
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] "日历：已隐藏 {n} 个"
+msgstr[0] "任务列表：已隐藏 {n} 个"
 
-#, fuzzy
 msgid "This Week"
-msgstr "周"
+msgstr "本周"
 
 msgid "Completed ({n})"
-msgstr ""
+msgstr "已完成（{n}）"
 
-#, fuzzy
 msgid "Add to {list}"
-msgstr "添加别名"
+msgstr "添加到 {list}"
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
-msgstr ""
+msgstr "文本中的日期会设置截止日期，例如“Pay rent on Friday”。"
 
-#, fuzzy
 msgid "No Task Lists"
-msgstr "任务列表"
+msgstr "没有任务列表"
 
-#, fuzzy
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
 msgstr ""
-"Google 和 Microsoft 365 通过 GNOME 在线账户登录。在那里添加账户并开启“日历”，"
-"其日历就会显示在这里。"
+"请在“GNOME 在线账户”中登录 Google、Microsoft 365 或 Nextcloud，并开启“日历”。"
 
 msgid "Every Task List Hidden"
-msgstr ""
+msgstr "已隐藏所有任务列表"
 
-#, fuzzy
 msgid "No Tasks"
-msgstr "新建任务"
+msgstr "没有任务"
 
-#, fuzzy
 msgid "Delete “{task}”?"
-msgstr "删除“{name}”？"
+msgstr "删除“{task}”？"
 
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
+msgstr[0] "其 {n} 个子任务也会被删除。"
 
 msgid "Show or hide favorites"
 msgstr "显示或隐藏收藏"
@@ -9144,9 +8928,8 @@ msgstr "应用过滤规则"
 msgid "Edit Filter…"
 msgstr "编辑过滤规则…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "删除 {n} 封邮件"
+msgstr "删除旧邮件…"
 
 msgid "Rename Folder…"
 msgstr "重命名文件夹…"
@@ -9202,189 +8985,167 @@ msgstr "编辑智能文件夹…"
 msgid "Delete Smart Folder…"
 msgstr "删除智能文件夹…"
 
-#, fuzzy
 msgid "Downloads"
 msgstr "下载"
 
 msgid "Music"
-msgstr ""
+msgstr "音乐"
 
 msgid "Videos"
-msgstr ""
+msgstr "视频"
 
-#, fuzzy
 msgid "Projects"
 msgstr "项目"
 
 msgid "Envelope"
-msgstr ""
+msgstr "信封"
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "纯文本"
+msgstr "纸飞机"
 
 msgid "Paperclip"
-msgstr ""
+msgstr "回形针"
 
-#, fuzzy
 msgid "Important"
-msgstr "重要性"
+msgstr "重要"
 
 msgid "Bookmark"
-msgstr ""
+msgstr "书签"
 
-#, fuzzy
 msgid "Conversation"
 msgstr "会话"
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "个人"
+msgstr "人物"
 
 msgid "People"
-msgstr ""
+msgstr "人群"
 
 msgid "Heart"
-msgstr ""
+msgstr "心形"
 
 msgid "Smile"
-msgstr ""
+msgstr "笑脸"
 
 msgid "Network"
-msgstr ""
+msgstr "网络"
 
 msgid "Globe"
-msgstr ""
+msgstr "地球"
 
 msgid "Airplane"
-msgstr ""
+msgstr "飞机"
 
 msgid "Travel"
-msgstr ""
+msgstr "旅行"
 
 msgid "Food"
-msgstr ""
+msgstr "食物"
 
-#, fuzzy
 msgid "Nature"
-msgstr "签名"
+msgstr "自然"
 
 msgid "Activities"
-msgstr ""
+msgstr "活动"
 
 msgid "Games"
-msgstr ""
+msgstr "游戏"
 
 msgid "Bell"
-msgstr ""
+msgstr "铃铛"
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
 msgstr "文档"
 
 msgid "Spreadsheet"
-msgstr ""
+msgstr "电子表格"
 
-#, fuzzy
 msgid "Presentation"
-msgstr "目标位置"
+msgstr "演示文稿"
 
 msgid "Pencil"
-msgstr ""
+msgstr "铅笔"
 
 msgid "Book"
-msgstr ""
+msgstr "书"
 
-#, fuzzy
 msgid "Certificate"
-msgstr "验证码"
+msgstr "证书"
 
 msgid "Package"
-msgstr ""
+msgstr "包裹"
 
-#, fuzzy
 msgid "Printer"
-msgstr "打印"
+msgstr "打印机"
 
-#, fuzzy
 msgid "Code"
-msgstr "复制验证码"
+msgstr "代码"
 
 msgid "Terminal"
-msgstr ""
+msgstr "终端"
 
 msgid "Engineering"
-msgstr ""
+msgstr "工程"
 
 msgid "Science"
-msgstr ""
+msgstr "科学"
 
 msgid "Puzzle"
-msgstr ""
+msgstr "拼图"
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "浅色"
+msgstr "灯泡"
 
-#, fuzzy
 msgid "Computer"
-msgstr "撰写"
+msgstr "计算机"
 
 msgid "Camera"
-msgstr ""
+msgstr "相机"
 
 msgid "Picture"
 msgstr "图片"
 
-#, fuzzy
 msgid "Music note"
-msgstr "不是"
+msgstr "音符"
 
 msgid "Cloud"
-msgstr ""
+msgstr "云"
 
-#, fuzzy
 msgid "Sun"
-msgstr "声音"
+msgstr "太阳"
 
 msgid "Moon"
-msgstr ""
+msgstr "月亮"
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "字段"
+msgstr "盾牌"
 
 msgid "Lock"
-msgstr ""
+msgstr "锁"
 
 msgid "Key"
 msgstr "密钥"
 
-#, fuzzy
 msgid "Verified"
-msgstr "发件人已验证"
+msgstr "已验证"
 
-#, fuzzy
 msgid "Check mark"
-msgstr "检查器"
+msgstr "对勾"
 
-#, fuzzy
 msgid "Information"
-msgstr "邀请"
+msgstr "信息"
 
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
-#, fuzzy
 msgid "Question"
-msgstr "无建议"
+msgstr "问号"
 
-#, fuzzy
 msgid "Symbols"
-msgstr "符号图标"
+msgstr "符号"
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -9602,9 +9363,8 @@ msgid ""
 "again at the next connection."
 msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会重试。"
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "仍无法发送“{subject}”：{e}"
+msgstr "无法发送“{subject}”：{e}。它已在发件箱中。"
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "仍无法发送“{subject}”：{e}"
@@ -9612,19 +9372,17 @@ msgstr "仍无法发送“{subject}”：{e}"
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."
-msgstr ""
+msgstr "一封带密送收件人的加密邮件要从发件箱发送，但发件箱无法打开。"
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "该草稿不是 OpenPGP 邮件。"
+msgstr "该草稿不是加密邮件。"
 
 msgid "The draft could not be decrypted."
 msgstr "无法解密该草稿。"
 
-#, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
-msgstr "{addr} 没有你自己的 OpenPGP 密钥；请在设置 → OpenPGP 中生成一个"
+msgstr "{addr} 没有你自己的 OpenPGP 密钥；请在“设置 → 加密”中生成一个"
 
 msgid ""
 "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign "
@@ -9633,14 +9391,13 @@ msgstr ""
 "没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
 "用 S/MIME 签名”。"
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} has no private key. Import the "
 "certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
 "off Sign with S/MIME in the Send menu."
 msgstr ""
-"没有 {address} 的 S/MIME 证书。请用 gpgsm 导入一个，或在“发送”菜单中关闭“使"
-"用 S/MIME 签名”。"
+"{address} 的 S/MIME 证书没有私钥。请用 gpgsm 导入证书及其密钥（.p12 或 .pfx "
+"文件），或在“发送”菜单中关闭“使用 S/MIME 签名”。"
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -9726,22 +9483,20 @@ msgstr "无法移除附件：{e}"
 
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-#, fuzzy
 msgid ""
 "Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
 "Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
-"Microsoft 未接受 {email} 的已保存登录信息。请打开 Hylki 的设置 → 邮件账户并重"
-"新登录。"
+"Microsoft 未接受 {email} 的已保存登录信息（{reason}）。请打开 Hylki 的“设置 "
+"→ 邮件账户”并重新登录。"
 
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
-#, fuzzy
 msgid ""
 "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
 "next sync."
-msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会重试。"
+msgstr "无法为 {email} 续订登录信息（{reason}）。Hylki 将在下次同步时重试。"
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "服务器上的该邮件中已没有此附件"
@@ -10034,9 +9789,8 @@ msgstr "添加过滤规则…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "对所有收件箱中已有的邮件运行每条规则"
 
-#, fuzzy
 msgid "Keys are managed under Encryption in the sidebar."
-msgstr "密钥在侧边栏的 OpenPGP 下管理。"
+msgstr "密钥在侧边栏的“加密”中管理。"
 
 msgid "Automatic uses the key whose address matches."
 msgstr "自动选择地址匹配的密钥。"
@@ -10044,9 +9798,8 @@ msgstr "自动选择地址匹配的密钥。"
 msgid "Sign messages by default"
 msgstr "默认签名邮件"
 
-#, fuzzy
 msgid "Encrypt when every recipient has a key"
-msgstr "用 OpenPGP 加密到每个收件人的密钥"
+msgstr "当每个收件人都有密钥时加密"
 
 msgid "Hide the subject of encrypted mail"
 msgstr "隐藏加密邮件的主题"
@@ -10066,29 +9819,27 @@ msgstr "默认加密"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "发给要求加密的人的邮件会被加密。"
 
-#, fuzzy
 msgid "Certificates are listed under Encryption in the sidebar."
-msgstr "密钥在侧边栏的 OpenPGP 下管理。"
+msgstr "证书列在侧边栏的“加密”中。"
 
 msgid "The Send menu turns it off for one message."
 msgstr "“发送”菜单可以针对单封邮件关闭它。"
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "已加密并签名"
+msgstr "尽可能加密"
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "用 OpenPGP 加密到每个收件人的密钥"
+msgstr "当每个收件人都有证书时。"
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
+"证书随已签名的邮件而来。组织的 LDAP 目录中可能有更多，例如位于 {address} 的目"
+"录。它会知道你把信写给哪些地址。"
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "验证码"
+msgstr "证书目录"
 
 msgid "GNOME Online Account"
 msgstr "GNOME 在线账户"
@@ -10370,15 +10121,12 @@ msgstr "添加标签…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "检查所有邮箱以查找其他客户端设置的标签"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP 密钥"
+msgstr "较旧版本"
 
-#, fuzzy
 msgid "Newer version"
-msgstr "删除会话"
+msgstr "较新版本"
 
-#, fuzzy
 msgid "Version {n} of {total}"
 msgstr "第 {n} 个，共 {total} 个"
 
@@ -10400,16 +10148,14 @@ msgstr "在 Evolution 中设置"
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr "由 Evolution Data Server 保存；其登录信息在 Evolution 中更改。"
 
-#, fuzzy
 msgid "Kept on this computer"
-msgstr "保存在本机。"
+msgstr "保存在此计算机上"
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
+msgstr "关闭后，该日历也会从日历列表中消失。"
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "在 {places} 中"
+msgstr "来自 {place}"
 
 msgid "Add Account"
 msgstr "添加账户"
@@ -10455,9 +10201,8 @@ msgstr "它们的日历尚未添加。"
 msgid "Show its calendars"
 msgstr "显示其日历"
 
-#, fuzzy
 msgid "Show its calendars and task lists"
-msgstr "显示其日历"
+msgstr "显示其日历和任务列表"
 
 msgid "A CardDAV account in Settings → Contacts"
 msgstr "“设置 → 联系人”中的 CardDAV 账户"
@@ -10666,9 +10411,8 @@ msgstr "重新启动后生效。"
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "标记为已读或未读"
+msgstr "移入垃圾箱时标记为已读"
 
 msgid "Scale wide messages to fit the reading pane"
 msgstr "将过宽的邮件缩放以适应阅读窗格"
@@ -10679,12 +10423,11 @@ msgstr "单封邮件显示为卡片"
 msgid "Off fills the pane edge to edge."
 msgstr "关闭时内容会填满整个窗格。"
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "在阅读器视图中打开邮件。"
+msgstr "在单个窗口中打开邮件"
 
 msgid "A sidebar switches between them. Off opens a window for each."
-msgstr ""
+msgstr "开启时用侧边栏在它们之间切换；关闭后每封各开一个窗口。"
 
 msgid "Find bar position"
 msgstr "查找栏位置"
@@ -10845,12 +10588,11 @@ msgstr "控制台模式"
 msgid "Shows a console in the status bar."
 msgstr "在状态栏中显示控制台。"
 
-#, fuzzy
 msgid "Check for updates"
-msgstr "检查新邮件"
+msgstr "检查更新"
 
 msgid "Asks the server this copy was installed from, once a day."
-msgstr ""
+msgstr "每天向此副本的安装来源服务器询问一次。"
 
 msgid "For bug reports. Addresses are cut to their domain for privacy."
 msgstr "用于错误报告。为保护隐私，地址会被截断为域名。"
