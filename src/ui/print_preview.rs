@@ -27,6 +27,7 @@ use crate::config::PrintOptions;
 use crate::i18n::{i18n, i18n_f};
 
 mod attachment;
+mod failure;
 pub(crate) use attachment::print_attachment;
 
 /// The margin on every side of a printed page, in millimetres. The paper's
@@ -87,15 +88,11 @@ pub(super) fn print_html(html: &str, job_name: &str, parent: Option<gtk::Window>
     let job = job_name.to_string();
     let chooser = dialog.clone();
     let owner = parent.clone();
-    chooser.setup(owner.as_ref(), gio::Cancellable::NONE, move |result| {
+    let over = parent.clone();
+    chooser.setup(over.as_ref(), gio::Cancellable::NONE, move |result| {
         let setup = match result {
             Ok(setup) => setup,
-            // Dismissing the dialog arrives here as an error; it is the
-            // ordinary way to change your mind, not a failure.
-            Err(e) => {
-                tracing::debug!("print dialog dismissed: {e}");
-                return;
-            }
+            Err(e) => return failure::from_dialog(owner.as_ref(), &e),
         };
         let page = setup.page_setup();
         if let Some(printer) = setup.print_settings().printer() {
@@ -105,7 +102,7 @@ pub(super) fn print_html(html: &str, job_name: &str, parent: Option<gtk::Window>
             // Without a PDF writer there is no file to add a footer to, so
             // WebKit prints straight to the printer instead.
             tracing::warn!("no PDF writer: printing without the page footer");
-            print_direct(&html, &setup);
+            print_direct(&html, &setup, parent);
             return;
         }
         render_pdf(&html, &page, &job, move |result| match result {
@@ -117,21 +114,19 @@ pub(super) fn print_html(html: &str, job_name: &str, parent: Option<gtk::Window>
                     &file,
                     gio::Cancellable::NONE,
                     move |r| {
-                        if let Err(e) = r {
-                            tracing::warn!("printing failed: {e}");
-                        }
+                        failure::sent(owner.as_ref(), r);
                         let _ = std::fs::remove_file(&path);
                     },
                 );
             }
-            Err(e) => tracing::warn!("printing failed: {e}"),
+            Err(e) => failure::show(owner.as_ref(), &e),
         });
     });
 }
 
 /// WebKit prints `html` itself, without the footer: the fallback for a
 /// system with no PDF writer.
-fn print_direct(html: &str, setup: &gtk::PrintSetup) {
+fn print_direct(html: &str, setup: &gtk::PrintSetup, parent: Option<gtk::Window>) {
     let page = laid_out(
         &setup.page_setup(),
         PrintOptions {
@@ -145,7 +140,7 @@ fn print_direct(html: &str, setup: &gtk::PrintSetup) {
         let print = webkit6::PrintOperation::new(view);
         print.set_print_settings(&settings);
         print.set_page_setup(&page);
-        print.connect_failed(|_, error| tracing::warn!("printing failed: {error}"));
+        print.connect_failed(move |_, error| failure::show(parent.as_ref(), &error.to_string()));
         // Keep the operation alive until WebKit says it is done; dropping it
         // would cancel the job. `finished` follows `failed` too.
         let keep = RefCell::new(Some((print.clone(), finished)));

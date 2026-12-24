@@ -31,6 +31,9 @@
 - **New: see what an .ics file holds before importing it** (#862, requested by
   rsx-xp). The import dialog now shows each event's title, time and place, and
   how often it repeats. A file with one event shows its description too.
+- **Fix: printing that failed said nothing** (#875, reported by
+  johanneskoester). When a message or an attachment cannot be printed, a
+  dialog now says so with the reason, which is in the log too.
 - **Fix: a click beside a previewed attachment zoomed it** (#874, reported by
   johanneskoester). A click on the dimmed area now closes the preview. One on
   the picture or page still zooms.
