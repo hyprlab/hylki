@@ -47,6 +47,11 @@
   A tag or a star given to a reply in its conversation before its copy was
   back from Sent did not reach the server. It now goes to the copy once that
   arrives.
+- **Fix: your own picture on a conversation you answered.** With **Show your
+  own replies in the message list** on, a reply put your account's picture on
+  the conversation's row. The row now keeps the picture of the other person
+  who wrote last. With **Show all senders** off, the row names only who wrote
+  last and still shows their picture.
 - **Fix: a click beside a previewed attachment zoomed it** (#874, reported by
   johanneskoester). A click on the dimmed area now closes the preview. One on
   the picture or page still zooms.

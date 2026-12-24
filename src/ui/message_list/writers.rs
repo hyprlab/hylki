@@ -1,5 +1,7 @@
 //! Who wrote in a conversation, for its row's name line (#752).
 
+use std::collections::HashSet;
+
 use crate::i18n::i18n;
 use crate::models::Message;
 use crate::ui::message_row::Writer;
@@ -57,6 +59,26 @@ pub(super) fn thread_writers(msgs: &[(&Message, bool)]) -> Vec<Writer> {
         .chain(found)
         .map(|(writer, _)| writer)
         .collect()
+}
+
+/// Whose face a conversation's row wears when `last`, who wrote last, is
+/// you: the other person who wrote last, as (name, address), so answering a
+/// message does not put your own picture on it. `None` when the last word
+/// is not yours, or nobody else wrote.
+pub(super) fn face_of_other<'a>(
+    msgs: impl Iterator<Item = &'a Message>,
+    last: &str,
+    own: &HashSet<String>,
+) -> Option<(String, String)> {
+    let is_own = |addr: &str| own.contains(&addr.trim().to_lowercase());
+    if !is_own(last) {
+        return None;
+    }
+    let other = msgs
+        .filter(|m| !is_own(&m.from_addr))
+        .max_by_key(|m| m.timestamp)?;
+    let (name, addr) = other.sender();
+    Some((name.to_string(), addr.to_string()))
 }
 
 /// The name a row of several writers calls someone by, as Gmail does: the

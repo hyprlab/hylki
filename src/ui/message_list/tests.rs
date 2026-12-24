@@ -7,7 +7,7 @@ use super::threading::{
     compute_thread_keys, heads_its_row, latest_elsewhere, nested_members, reader_conversation,
     row_for_reader_key, row_holding, thread_slot, unasked_threads,
 };
-use super::writers::thread_writers;
+use super::writers::{face_of_other, thread_writers};
 use crate::models::Message;
 use crate::ui::message_row::{
     row_edits, swap_wanted, swipe_progress_px, writers_lines, writers_tip, DaySection, RowData,
@@ -317,6 +317,35 @@ fn a_conversation_names_everyone_who_wrote() {
     let lines = writers_lines(&thread_writers(&six), 800);
     assert_eq!(lines.first().unwrap(), "P0 … P2, P3, P4, P5");
     assert_eq!(lines.last().unwrap(), "P0 … P5");
+}
+
+/// Answering a message leaves the other side's face on the row.
+#[test]
+fn your_reply_does_not_take_over_the_face() {
+    let from = |id, addr: &str, ts| Message {
+        from_name: addr.to_uppercase(),
+        from_addr: addr.into(),
+        timestamp: ts,
+        ..msg(id, "", "")
+    };
+    let own = ["me@example.com".to_string(), "alias@example.com".into()].into();
+    let all = [
+        from(1, "mark@example.com", 10),
+        from(2, "Me@example.com", 20),
+        from(3, "sophie@example.com", 30),
+        from(4, "alias@example.com", 40),
+    ];
+    let face = |msgs: &[Message]| {
+        let last = &msgs.last().unwrap().from_addr;
+        face_of_other(msgs.iter(), last, &own).map(|(_, addr)| addr)
+    };
+    assert_eq!(face(&all[..2]).as_deref(), Some("mark@example.com"));
+    // The latest of several others, as the row had it before you answered.
+    assert_eq!(face(&all).as_deref(), Some("sophie@example.com"));
+    // They wrote last: the row's own way of showing them stands.
+    assert_eq!(face(&all[..3]), None);
+    // Nobody but you.
+    assert_eq!(face(&all[3..]), None);
 }
 
 /// #309: a conversation opens out into its parts in other folders, but

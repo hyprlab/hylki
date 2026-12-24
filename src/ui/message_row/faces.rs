@@ -165,14 +165,15 @@ impl Row {
     }
 
     /// What the avatar's initials (and face lookups) key on: the first
-    /// recipient in a Sent folder, the sender everywhere else.
+    /// recipient in a Sent folder, the sender everywhere else, and never you
+    /// on a conversation's row that names the others too.
     pub(super) fn face_name(&self, data: &RowData, look: &RowLook) -> String {
         if look.show_recipient {
             if let Some(first) = names_of(&data.msg.to).into_iter().next() {
                 return first;
             }
         }
-        if let Some((name, addr)) = &data.meta.from {
+        if let Some((name, addr)) = data.meta.face.as_ref().or(data.meta.from.as_ref()) {
             return crate::contacts::shown_name(name, addr).into_owned();
         }
         data.msg.shown_from_name().into_owned()
@@ -188,7 +189,7 @@ impl Row {
                 return crate::contacts::shown_addr(&addr).into_owned();
             }
         }
-        if let Some((_, addr)) = &data.meta.from {
+        if let Some((_, addr)) = data.meta.face.as_ref().or(data.meta.from.as_ref()) {
             return crate::contacts::shown_addr(addr).into_owned();
         }
         data.msg.face_addr().into_owned()
