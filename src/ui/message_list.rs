@@ -390,6 +390,8 @@ pub(crate) struct MessageList {
     heading_bins: std::cell::RefCell<
         std::collections::HashMap<crate::config::ListColumn, crate::ui::column_bin::ColumnBin>,
     >,
+    /// Last pointer press for click-initiated selection delay.
+    last_click: std::cell::Cell<Option<std::time::Instant>>,
 }
 
 #[cfg(test)]

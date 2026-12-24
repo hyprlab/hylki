@@ -139,6 +139,7 @@ impl MessageList {
             pane_width: 0,
             heading_bins: Default::default(),
             bulk_tag_btn: gtk::Button::new(),
+            last_click: std::cell::Cell::new(None),
         }
     }
 }

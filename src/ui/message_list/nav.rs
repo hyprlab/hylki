@@ -1,7 +1,7 @@
 //! The selection and the keyboard: positions, the cursor, focus, and
 //! stepping through conversations.
 
-use super::layout::hold_top;
+use super::layout::{ensure_buffer_visible, hold_top};
 use super::threading::thread_slot;
 use super::types::{MessageListInput, MessageListOutput, SelectionProbe};
 use super::MessageList;
@@ -97,6 +97,71 @@ impl MessageList {
                 .scroll_to(idx as u32, gtk::ListScrollFlags::FOCUS, None);
             self.reveal_first_heading(idx);
             self.list_view.grab_focus();
+        }
+    }
+
+    /// Scroll row `idx` into view without moving keyboard focus.
+    pub(super) fn scroll_to_buffered(&self, idx: usize, flags: gtk::ListScrollFlags) {
+        if idx < self.shown.len() {
+            self.list_view.scroll_to(idx as u32, flags, None);
+            self.reveal_first_heading(idx);
+        }
+    }
+
+    pub(super) fn apply_buffer(&self, idx: usize) {
+        let Some(scroller) = self.scroller.clone() else {
+            return;
+        };
+        let Some(clock) = self.list_view.frame_clock() else {
+            return;
+        };
+        ensure_buffer_visible(scroller, self.shared.clone(), clock, idx, self.nav_direction);
+    }
+
+    pub(super) fn buffer_for_selection(&mut self, positions: &[usize]) {
+        if positions.is_empty() || self.from_reader != 0 {
+            return;
+        }
+        let old_pos = self
+            .selected_ids
+            .iter()
+            .filter_map(|k| self.shown.iter().position(|m| (m.account_id, m.id) == *k))
+            .collect::<Vec<_>>();
+        let new_pos = positions;
+        if let (Some(&old_min), Some(&old_max)) = (old_pos.iter().min(), old_pos.iter().max()) {
+            if let (Some(&new_min), Some(&new_max)) = (new_pos.iter().min(), new_pos.iter().max()) {
+                if new_min < old_min {
+                    self.nav_direction = -1;
+                } else if new_max > old_max {
+                    self.nav_direction = 1;
+                }
+            }
+        }
+        let idx = if self.nav_direction < 0 {
+            positions.iter().min().copied()
+        } else {
+            positions.iter().max().copied()
+        };
+        let Some(idx) = idx else {
+            return;
+        };
+        let dbl = gtk::Settings::default().map(|s| s.gtk_double_click_time()).unwrap_or(400);
+        let delay = std::time::Duration::from_millis((dbl + 100) as u64);
+        if self.last_click.get().is_some_and(|t| t.elapsed() < delay) {
+            let scroller = self.scroller.clone();
+            let shared = self.shared.clone();
+            let direction = self.nav_direction;
+            let list_view = self.list_view.clone();
+            gtk::glib::timeout_add_local_once(delay, move || {
+                let clock = list_view.frame_clock().or_else(|| {
+                    shared.row_at(idx).and_then(|r| r.widget()).and_then(|w| w.frame_clock())
+                });
+                if let (Some(scroller), Some(clock)) = (scroller, clock) {
+                    ensure_buffer_visible(scroller, shared, clock, idx, direction);
+                }
+            });
+        } else {
+            self.apply_buffer(idx);
         }
     }
 
