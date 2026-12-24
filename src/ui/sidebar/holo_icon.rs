@@ -19,9 +19,9 @@ const GLOW_STRENGTH: f64 = 0.045;
 const MARGIN: i32 = 7;
 /// Slower than the ring: these colors are over the whole icon.
 const TURN_SECS: f64 = 7.0;
-/// The time the light takes to come on or go. The colors are there well
-/// before it, or the icon would seem not to notice the pointer.
-const EASE_SECS: f64 = 0.45;
+/// The time the colors and their light take to come on or go, at an even
+/// pace: held back at either end, they seem to wait and then jump.
+const EASE_SECS: f64 = 0.32;
 /// `.folder-icon`'s opacity, which the icons beside it have.
 const GRAY: f64 = 0.75;
 
@@ -58,7 +58,7 @@ pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
     let drawing = gtk::DrawingArea::new();
     drawing.set_can_target(false);
     drawing.set_draw_func(|area, cr, _, _| {
-        let (angle, level) = MOTION.with(|m| (m.angle(), (m.quick(), m.eased())));
+        let (angle, level) = MOTION.with(|m| (m.angle(), m.even()));
         // A picture that cannot be drawn is no icon, and no more than that.
         let _ = draw(cr, &area.color(), angle, level);
     });
@@ -75,14 +75,14 @@ pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
     overlay.upcast()
 }
 
-fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, (level, light): (f64, f64)) -> Result<(), cairo::Error> {
+fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> Result<(), cairo::Error> {
     cr.translate(f64::from(MARGIN), f64::from(MARGIN));
-    let part = |c: f32| f64::from(c);
-    cr.set_source_rgba(part(gray.red()), part(gray.green()), part(gray.blue()), part(gray.alpha()) * GRAY * (1.0 - level));
-    trace(cr);
-    cr.fill()?;
+    let [r, g, b, a] = [gray.red(), gray.green(), gray.blue(), gray.alpha()].map(f64::from);
+    let gray_alpha = a * GRAY;
     if level <= 0.0 {
-        return Ok(());
+        cr.set_source_rgba(r, g, b, gray_alpha);
+        trace(cr);
+        return cr.fill();
     }
     // The mesh shows through the sheets, and faintly through the lines
     // drawn wider and wider around them.
@@ -91,18 +91,21 @@ fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, (level, light): 
     for i in 1..=GLOW_LAYERS {
         let out = i as f64 / GLOW_LAYERS as f64;
         let strength = GLOW_STRENGTH * (1.0 - out + 1.0 / GLOW_LAYERS as f64).powf(1.5);
-        // The light comes on behind the colors, and goes before them.
-        cr.set_source_rgba(0.0, 0.0, 0.0, strength * light * light);
+        cr.set_source_rgba(0.0, 0.0, 0.0, strength * level);
         cr.set_line_width(2.0 * GLOW * out);
         trace(cr);
         cr.stroke()?;
     }
-    cr.set_source_rgba(0.0, 0.0, 0.0, level);
+    cr.set_source_rgba(0.0, 0.0, 0.0, gray_alpha + (1.0 - gray_alpha) * level);
     trace(cr);
     cr.fill()?;
     let shape = cr.pop_group()?;
+    // Each point goes from the gray to its own color. One picture fading out
+    // under another would dim halfway.
     cr.push_group();
-    paint_mesh(cr, angle)?;
+    cr.set_source_rgb(r, g, b);
+    cr.paint()?;
+    paint_mesh(cr, angle, level)?;
     cr.pop_group_to_source()?;
     cr.mask(&shape)
 }
@@ -120,8 +123,8 @@ fn trace(cr: &cairo::Context) {
 }
 
 /// The mesh over the icon and the room around it, one color per point of
-/// the drawing: it is smooth enough to be stretched on a sharper screen.
-fn paint_mesh(cr: &cairo::Context, angle: f64) -> Result<(), cairo::Error> {
+/// the drawing, over what is there by `level`: it is smooth enough to be stretched on a sharper screen.
+fn paint_mesh(cr: &cairo::Context, angle: f64, level: f64) -> Result<(), cairo::Error> {
     const SIDE: i32 = SIZE + 2 * MARGIN;
     let half = f64::from(SIZE) / 2.0;
     let points = mesh_at(angle);
@@ -137,7 +140,7 @@ fn paint_mesh(cr: &cairo::Context, angle: f64) -> Result<(), cairo::Error> {
     let picture = cairo::ImageSurface::create_for_data(pixels, cairo::Format::Rgb24, SIDE, SIDE, SIDE * 4)?;
     cr.set_source_surface(&picture, -f64::from(MARGIN), -f64::from(MARGIN))?;
     cr.source().set_extend(cairo::Extend::Pad);
-    cr.paint()
+    cr.paint_with_alpha(level)
 }
 
 /// Where the mesh's points are once the turn has come to `angle`. Each goes

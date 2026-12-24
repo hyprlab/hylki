@@ -67,9 +67,10 @@ impl Motion {
         t * t * (3.0 - 2.0 * t)
     }
 
-    /// The hover level most of the way there at once, and eased at its end.
-    pub(super) fn quick(&self) -> f64 {
-        1.0 - (1.0 - self.level.get()).powi(3)
+    /// The hover level at an even pace, only its ends a little softened: the
+    /// same on the way back as on the way there.
+    pub(super) fn even(&self) -> f64 {
+        0.6 * self.level.get() + 0.4 * self.eased()
     }
 
     /// Move to the frame at `now`: the level a step toward the hover, the
