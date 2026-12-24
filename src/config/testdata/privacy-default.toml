@@ -129,6 +129,7 @@ list_sort = ""
 list_sort_reversed = false
 date_groups_default_applied = true
 list_search_open = false
+list_recent_button = false
 contacts_search_open = false
 contact_names = false
 reply_to_sender = false

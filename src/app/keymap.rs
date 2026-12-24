@@ -20,6 +20,14 @@ pub(super) fn name_keys(widgets: &AppModelWidgets) {
             i18n("Search Messages"),
         );
     }
+    if let Some(button) = widgets.lh_recent.child() {
+        keys_tooltip(
+            &button,
+            Shortcut::RecentlyRead,
+            i18n("Recently Read (Ctrl+H)"),
+            i18n("Recently Read"),
+        );
+    }
     if let Some(button) = widgets.tb_find.child() {
         keys_tooltip(
             &button,

@@ -1104,6 +1104,13 @@ msgstr "İletilerde ara (Ctrl+F)"
 msgid "Search Messages"
 msgstr "İletilerde Ara"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Yeni Etkinlik"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "İletide bul (Ctrl+F)"
 
@@ -1521,9 +1528,6 @@ msgstr "Arşiv'e git"
 
 msgid "Go to Contacts"
 msgstr "Kişiler'e git"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Tüm satırları seç veya seçimi kaldır"
@@ -9264,6 +9268,10 @@ msgstr "Kapalıyken önizlemelerin indirilmesi de durur."
 
 msgid "Group by date"
 msgstr "Tarihe göre grupla"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "İletiyi Göster"
 
 msgid "Avatars and Tags"
 msgstr ""

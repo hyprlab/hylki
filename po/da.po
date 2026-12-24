@@ -1099,6 +1099,13 @@ msgstr "Søg i meddelelser (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Søg i meddelelser"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Ny begivenhed (Ctrl+N)"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Find i meddelelse (Ctrl+F)"
 
@@ -1505,9 +1512,6 @@ msgstr "Gå til arkiv"
 
 msgid "Go to Contacts"
 msgstr "Gå til kontakter"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Markér alle eller ingen rækker"
@@ -8969,6 +8973,10 @@ msgstr "Når slået fra, hentes forhåndsvisninger heller ikke."
 
 msgid "Group by date"
 msgstr "Gruppér efter dato"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Vis knappen Ny meddelelse"
 
 msgid "Avatars and Tags"
 msgstr "Afsenderbilleder og mærkater"

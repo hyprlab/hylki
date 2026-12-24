@@ -1076,6 +1076,13 @@ msgstr "メッセージを検索（Ctrl+F）"
 msgid "Search Messages"
 msgstr "メッセージを検索"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "新しい予定（Ctrl+N）"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "メッセージ内を検索（Ctrl+F）"
 
@@ -1471,9 +1478,6 @@ msgstr "アーカイブを開く"
 
 msgid "Go to Contacts"
 msgstr "連絡先を開く"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "すべての行を選択・選択解除"
@@ -8801,6 +8805,10 @@ msgstr "オフにするとプレビューもダウンロードしません。"
 
 msgid "Group by date"
 msgstr "日付別にまとめる"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "「新規メッセージ」ボタンを表示する"
 
 msgid "Avatars and Tags"
 msgstr "アバターとタグ"

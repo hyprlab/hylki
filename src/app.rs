@@ -183,6 +183,7 @@ use crate::calendar::prefs::SidePanel;
 use contacts::start_contacts_sync;
 use diagnostics::start_heap_trim;
 use palette::palette_key;
+use read_history::HistoryStep;
 use theme::{apply_app_theme, follow_motion_setting};
 use window::{exit_now, install_window_actions, save_window_geometry};
 use workers::watch_system_events;
@@ -466,6 +467,22 @@ impl SimpleComponent for AppModel {
                                         add_css_class: "flat",
                                         connect_clicked[sender] => move |_| {
                                             sender.input(AppMsg::OpenListSearch);
+                                        },
+                                    },
+                                },
+                                // The messages read lately (#824): here,
+                                // unlike the toolbar's Go Back, it stays
+                                // with no message open. Off by default.
+                                #[name = "lh_recent"]
+                                pack_start = &gtk::Revealer {
+                                    set_transition_type: gtk::RevealerTransitionType::SlideRight,
+                                    set_transition_duration: FOCUS_ANIM_MS,
+                                    add_css_class: "focus-fade",
+                                    gtk::Button {
+                                        set_icon_name: "document-open-recent-symbolic",
+                                        add_css_class: "flat",
+                                        connect_clicked[sender] => move |_| {
+                                            sender.input(AppMsg::History(HistoryStep::ListMenu));
                                         },
                                     },
                                 },
@@ -1116,6 +1133,6 @@ impl SimpleComponent for AppModel {
         self.sync_sidebar_menu_item();
         self.sync_side_panel();
         self.sync_phone_chrome();
-        self.sync_history_button();
+        self.sync_history_buttons();
     }
 }

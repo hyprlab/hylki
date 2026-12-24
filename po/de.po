@@ -1118,6 +1118,13 @@ msgstr "Nachrichten durchsuchen (»Strg+F«)"
 msgid "Search Messages"
 msgstr "Nachrichten durchsuchen"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Zuletzt gelesen"
+
+msgid "Recently Read"
+msgstr "Zuletzt gelesen"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "In Nachricht suchen (»Strg+F«)"
 
@@ -1516,9 +1523,6 @@ msgstr "Gehe zum Archiv"
 
 msgid "Go to Contacts"
 msgstr "Gehe zu Kontakten"
-
-msgid "Recently Read"
-msgstr "Zuletzt gelesen"
 
 msgid "Select every row, or none"
 msgstr "Alle Zeilen oder keine auswählen"
@@ -9033,6 +9037,10 @@ msgstr "Bei Deaktivierung werden keine Vorschauen mehr heruntergeladen."
 
 msgid "Group by date"
 msgstr "Nach Datum gruppieren"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Zuletzt gelesen"
 
 msgid "Avatars and Tags"
 msgstr "Avatare und Tags"

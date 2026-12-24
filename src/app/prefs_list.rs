@@ -38,6 +38,11 @@ impl AppModel {
                         .emit(MessageListInput::SetSearchPinned(on));
                 }
             }
+            PrefOutput::SetListRecentButton(on) => {
+                if pref!(self.list_recent_button = on) {
+                    self.sync_focus_chrome();
+                }
+            }
             PrefOutput::SetContactNames(on) => {
                 if pref!(self.contact_names = on) {
                     self.read_contact_names(&sender);

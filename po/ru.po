@@ -1130,6 +1130,13 @@ msgstr "Поиск сообщений (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Поиск сообщений"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Новое событие"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Найти в сообщении (Ctrl+F)"
 
@@ -1556,9 +1563,6 @@ msgstr "Перейти в архив"
 
 msgid "Go to Contacts"
 msgstr "Перейти в Контакты"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Выбрать каждую строку или ни одной"
@@ -9395,6 +9399,10 @@ msgstr "Выкл. также останавливает загрузку пре�
 
 msgid "Group by date"
 msgstr "Группировать по дате"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Показать сообщение"
 
 msgid "Avatars and Tags"
 msgstr ""

@@ -1202,6 +1202,13 @@ msgstr "Przeszukaj wiadomości (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Przeszukaj wiadomości…"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Nowy kontakt"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Znajdź w wiadomości (Ctrl+F)"
 
@@ -1656,9 +1663,6 @@ msgstr "Archiwizuj"
 #, fuzzy
 msgid "Go to Contacts"
 msgstr "Dodaj do kontaktów"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr ""
@@ -9709,6 +9713,10 @@ msgstr ""
 
 msgid "Group by date"
 msgstr ""
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Wyświetl w wiadomości"
 
 msgid "Avatars and Tags"
 msgstr ""

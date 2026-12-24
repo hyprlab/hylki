@@ -1114,6 +1114,13 @@ msgstr "Cerca messaggi (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Cerca messaggi"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Letto di Recente"
+
+msgid "Recently Read"
+msgstr "Letto di Recente"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Trova nel messaggio (Ctrl+F)"
 
@@ -1519,9 +1526,6 @@ msgstr "Sposta in archivio"
 
 msgid "Go to Contacts"
 msgstr "Vai ai Contatti"
-
-msgid "Recently Read"
-msgstr "Letto di Recente"
 
 msgid "Select every row, or none"
 msgstr "Seleziona tutte le righe, o nessuna"
@@ -9017,6 +9021,10 @@ msgstr "Se disattivato non vengono scaricate nemmeno le anteprime."
 
 msgid "Group by date"
 msgstr "Raggruppa per data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Letto di Recente"
 
 msgid "Avatars and Tags"
 msgstr "Avatar e Etichette"

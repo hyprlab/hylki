@@ -1027,6 +1027,12 @@ msgstr ""
 msgid "Search Messages"
 msgstr ""
 
+msgid "Recently Read (Ctrl+H)"
+msgstr ""
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr ""
 
@@ -1405,9 +1411,6 @@ msgid "Go to Archive"
 msgstr ""
 
 msgid "Go to Contacts"
-msgstr ""
-
-msgid "Recently Read"
 msgstr ""
 
 msgid "Select every row, or none"
@@ -8276,6 +8279,9 @@ msgid "Off also stops downloading previews."
 msgstr ""
 
 msgid "Group by date"
+msgstr ""
+
+msgid "Show Recently Read button"
 msgstr ""
 
 msgid "Avatars and Tags"

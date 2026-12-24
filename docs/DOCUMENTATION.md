@@ -3077,6 +3077,10 @@ it went to, when that folder has been opened.
 Appearance → Toolbar**. A click goes back, and a right-click, or a finger
 held on it, opens Recently Read.
 
+**Settings → Message List → Show Recently Read button** puts a button for the
+list beside the search button above the message list, where it stays with no
+message open. The message closed last is then at the top of it.
+
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a

@@ -1173,6 +1173,13 @@ msgstr "Üzenetek keresése (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Üzenetek keresése..."
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Új névjegy"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Keresés az üzenetben (Ctrl+F)"
 
@@ -1623,9 +1630,6 @@ msgstr "Archiválás"
 #, fuzzy
 msgid "Go to Contacts"
 msgstr "Hozzáadás a névjegyekhez"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr ""
@@ -9563,6 +9567,10 @@ msgstr ""
 
 msgid "Group by date"
 msgstr ""
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Megjelenítés az üzenetben"
 
 msgid "Avatars and Tags"
 msgstr ""

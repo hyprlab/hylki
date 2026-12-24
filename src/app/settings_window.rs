@@ -223,6 +223,7 @@ impl AppModel {
             list_pills_below: self.list_pills_below,
             list_follows_window: self.mail_split.follows(),
             list_search_open: self.list_search_open,
+            list_recent_button: self.list_recent_button,
             contacts_search_open: self.contacts_search_open,
             contact_names: self.contact_names,
             reply_to_sender: self.reply_to_sender,

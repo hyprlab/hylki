@@ -1163,6 +1163,13 @@ msgstr "Αναζήτηση μηνυμάτων (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Αναζήτηση μηνυμάτων"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Νέο συμβάν"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Εύρεση στο μήνυμα (Ctrl+F)"
 
@@ -1580,9 +1587,6 @@ msgstr "Μετάβαση στο Αρχείο"
 
 msgid "Go to Contacts"
 msgstr "Μετάβαση στις Επαφές"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Επιλογή όλων των γραμμών ή καμίας"
@@ -9392,6 +9396,10 @@ msgstr "Ανενεργό: σταματά επίσης τη λήψη προεπι
 
 msgid "Group by date"
 msgstr "Ομαδοποίηση κατά ημερομηνία"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Εμφάνιση στο μήνυμα"
 
 msgid "Avatars and Tags"
 msgstr ""

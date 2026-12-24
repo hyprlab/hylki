@@ -1157,6 +1157,13 @@ msgstr "Cerca missatges (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Cerca missatges"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Contacte nou"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Cerca al missatge (Ctrl+F)"
 
@@ -1586,9 +1593,6 @@ msgstr "Ves a l'arxiu"
 
 msgid "Go to Contacts"
 msgstr "Ves a contactes"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Selecciona totes les files, o cap"
@@ -9396,6 +9400,10 @@ msgstr "Desactivat també atura la baixada de previsualitzacions."
 
 msgid "Group by date"
 msgstr "Agrupa per data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Mostra al missatge"
 
 msgid "Avatars and Tags"
 msgstr ""

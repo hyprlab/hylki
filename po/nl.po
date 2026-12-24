@@ -1105,6 +1105,13 @@ msgstr "Berichten zoeken (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Berichten zoeken"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Nieuw evenement"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Zoeken in bericht (Ctrl+F)"
 
@@ -1527,9 +1534,6 @@ msgstr "Ga naar Archief"
 
 msgid "Go to Contacts"
 msgstr "Ga naar Contacten"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Selecteer elke rij, of geen"
@@ -9279,6 +9283,10 @@ msgstr "Uit stopt ook met het downloaden van voorbeelden."
 
 msgid "Group by date"
 msgstr "Groepeer op datum"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Toon bericht"
 
 msgid "Avatars and Tags"
 msgstr ""

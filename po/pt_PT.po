@@ -1121,6 +1121,13 @@ msgstr "Pesquisar mensagens (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Pesquisar mensagens"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Lidas recentemente"
+
+msgid "Recently Read"
+msgstr "Lidas recentemente"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Localizar na mensagem (Ctrl+F)"
 
@@ -1517,9 +1524,6 @@ msgstr "Ir para Arquivo"
 
 msgid "Go to Contacts"
 msgstr "Ir para Contactos"
-
-msgid "Recently Read"
-msgstr "Lidas recentemente"
 
 msgid "Select every row, or none"
 msgstr "Selecionar todas as linhas ou nenhuma"
@@ -8952,6 +8956,10 @@ msgstr "Desativado, também deixa de transferir pré-visualizações."
 
 msgid "Group by date"
 msgstr "Agrupar por data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Lidas recentemente"
 
 msgid "Avatars and Tags"
 msgstr "Avatares e etiquetas"

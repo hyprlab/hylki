@@ -1043,6 +1043,13 @@ msgstr "搜索邮件（Ctrl+F）"
 msgid "Search Messages"
 msgstr "搜索邮件"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "最近阅读"
+
+msgid "Recently Read"
+msgstr "最近阅读"
+
 msgid "Find in message (Ctrl+F)"
 msgstr "在邮件中查找（Ctrl+F）"
 
@@ -1414,9 +1421,6 @@ msgstr "转到归档"
 
 msgid "Go to Contacts"
 msgstr "转到联系人"
-
-msgid "Recently Read"
-msgstr "最近阅读"
 
 msgid "Select every row, or none"
 msgstr "选中所有行，或全不选"
@@ -8345,6 +8349,10 @@ msgstr "关闭后也会停止下载预览。"
 
 msgid "Group by date"
 msgstr "按日期分组"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "最近阅读"
 
 msgid "Avatars and Tags"
 msgstr "头像与标签"

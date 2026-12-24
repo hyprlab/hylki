@@ -1126,6 +1126,13 @@ msgstr "Hledat ve zprávách (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Hledat ve zprávách"
 
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Nová událost (Ctrl+N)"
+
+msgid "Recently Read"
+msgstr ""
+
 msgid "Find in message (Ctrl+F)"
 msgstr "Najít ve zprávě (Ctrl+F)"
 
@@ -1534,9 +1541,6 @@ msgstr "Přejít do Archivu"
 
 msgid "Go to Contacts"
 msgstr "Přejít do Kontaktů"
-
-msgid "Recently Read"
-msgstr ""
 
 msgid "Select every row, or none"
 msgstr "Vybrat všechny řádky, nebo žádný"
@@ -9044,6 +9048,10 @@ msgstr "Při vypnutí se také přestanou stahovat náhledy."
 
 msgid "Group by date"
 msgstr "Seskupit podle data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Zobrazit tlačítko Nová zpráva"
 
 msgid "Avatars and Tags"
 msgstr "Avatary a štítky"

@@ -231,7 +231,9 @@
   <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd> <kbd>h</kbd> with Gmail keys) and
   the command palette open **Recently Read**, the last twelve. A **Go Back**
   button, its right-click opening the same list, can be added in
-  **Settings → Appearance → Toolbar**.
+  **Settings → Appearance → Toolbar**, and **Settings → Message List → Show
+  Recently Read button** puts one for the list beside the search button above
+  the messages.
 - **New: replies as a tree in the one-line list** (#820, requested by
   glemco). An opened-out conversation puts each reply under the message it
   answers, set in a step per level, so the replies to each patch of a

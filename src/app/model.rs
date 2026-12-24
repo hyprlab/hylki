@@ -596,6 +596,8 @@ pub(crate) struct AppModel {
     pub(super) list_folded_days: std::collections::BTreeMap<String, Vec<String>>,
     /// The list's search field stays open (#446).
     pub(super) list_search_open: bool,
+    /// The list header has a Recently Read button (#824).
+    pub(super) list_recent_button: bool,
     /// Contacts' search field stays open.
     pub(super) contacts_search_open: bool,
     /// Saved contacts go by their address-book names (#541).
