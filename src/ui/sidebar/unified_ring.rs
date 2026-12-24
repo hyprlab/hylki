@@ -67,6 +67,11 @@ impl Motion {
         t * t * (3.0 - 2.0 * t)
     }
 
+    /// The hover level most of the way there at once, and eased at its end.
+    pub(super) fn quick(&self) -> f64 {
+        1.0 - (1.0 - self.level.get()).powi(3)
+    }
+
     /// Move to the frame at `now`: the level a step toward the hover, the
     /// ring turned at the speed it gives. Nothing moves on a frame already
     /// counted, nor on the first after a pause (a rest, or no ring on

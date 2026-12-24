@@ -19,8 +19,9 @@ const GLOW_STRENGTH: f64 = 0.045;
 const MARGIN: i32 = 7;
 /// Slower than the ring: these colors are over the whole icon.
 const TURN_SECS: f64 = 7.0;
-/// The time the colors take to come on or go.
-const EASE_SECS: f64 = 0.9;
+/// The time the light takes to come on or go. The colors are there well
+/// before it, or the icon would seem not to notice the pointer.
+const EASE_SECS: f64 = 0.45;
 /// `.folder-icon`'s opacity, which the icons beside it have.
 const GRAY: f64 = 0.75;
 
@@ -57,7 +58,7 @@ pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
     let drawing = gtk::DrawingArea::new();
     drawing.set_can_target(false);
     drawing.set_draw_func(|area, cr, _, _| {
-        let (angle, level) = MOTION.with(|m| (m.angle(), m.eased()));
+        let (angle, level) = MOTION.with(|m| (m.angle(), (m.quick(), m.eased())));
         // A picture that cannot be drawn is no icon, and no more than that.
         let _ = draw(cr, &area.color(), angle, level);
     });
@@ -74,7 +75,7 @@ pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
     overlay.upcast()
 }
 
-fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> Result<(), cairo::Error> {
+fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, (level, light): (f64, f64)) -> Result<(), cairo::Error> {
     cr.translate(f64::from(MARGIN), f64::from(MARGIN));
     let part = |c: f32| f64::from(c);
     cr.set_source_rgba(part(gray.red()), part(gray.green()), part(gray.blue()), part(gray.alpha()) * GRAY * (1.0 - level));
@@ -91,7 +92,7 @@ fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> R
         let out = i as f64 / GLOW_LAYERS as f64;
         let strength = GLOW_STRENGTH * (1.0 - out + 1.0 / GLOW_LAYERS as f64).powf(1.5);
         // The light comes on behind the colors, and goes before them.
-        cr.set_source_rgba(0.0, 0.0, 0.0, strength * level * level);
+        cr.set_source_rgba(0.0, 0.0, 0.0, strength * light * light);
         cr.set_line_width(2.0 * GLOW * out);
         trace(cr);
         cr.stroke()?;
