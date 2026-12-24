@@ -233,6 +233,7 @@ impl MessageList {
     }
 
     pub(super) fn on_pointer_pressed(&mut self, extend: bool, sender: &ComponentSender<Self>) {
+        self.last_click.set(Some(std::time::Instant::now()));
         self.shared.set_cursor(None);
         if !extend {
             self.stop_checking(sender);

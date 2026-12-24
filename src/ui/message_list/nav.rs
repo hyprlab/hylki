@@ -142,7 +142,25 @@ impl MessageList {
         } else {
             positions.iter().max().copied()
         };
-        if let Some(idx) = idx {
+        let Some(idx) = idx else {
+            return;
+        };
+        let dbl = gtk::Settings::default().map(|s| s.gtk_double_click_time()).unwrap_or(400);
+        let delay = std::time::Duration::from_millis((dbl + 100) as u64);
+        if self.last_click.get().is_some_and(|t| t.elapsed() < delay) {
+            let scroller = self.scroller.clone();
+            let shared = self.shared.clone();
+            let direction = self.nav_direction;
+            let list_view = self.list_view.clone();
+            gtk::glib::timeout_add_local_once(delay, move || {
+                let clock = list_view.frame_clock().or_else(|| {
+                    shared.row_at(idx).and_then(|r| r.widget()).and_then(|w| w.frame_clock())
+                });
+                if let (Some(scroller), Some(clock)) = (scroller, clock) {
+                    ensure_buffer_visible(scroller, shared, clock, idx, direction);
+                }
+            });
+        } else {
             self.apply_buffer(idx);
         }
     }
