@@ -1,6 +1,6 @@
 // A live scene behind the sheets: the picture just taken of it, drawn a
-// little nearer while the stack moves, its lights spread as an eye spreads
-// them, and out of the window's own ground as the mode comes up.
+// little nearer while one place turns into another, its lights spread as an
+// eye spreads them, and out of the window's own ground as the mode comes up.
 in vec2 vUv;
 in vec2 vPart;
 out vec4 oColor;
@@ -10,7 +10,7 @@ uniform vec4 uRoom;
 uniform vec2 uVanish;
 uniform vec3 uGround;
 uniform float uDim;      // 0 the window's own ground, 1 the room
-uniform float uRush;     // how fast the stack is moving
+uniform float uRush;     // how fast that goes
 
 float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));

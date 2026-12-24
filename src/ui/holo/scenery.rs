@@ -115,7 +115,7 @@ impl HoloStage {
     /// What a picture of a place is taken for now.
     fn moment(&self) -> Moment {
         let scene = self.0.scene.borrow();
-        Moment { size: self.0.buffer.get(), time: scene.time(), travel: scene.travel }
+        Moment { size: self.0.buffer.get(), time: scene.time() }
     }
 
     /// Put the place on the card that the first frame shows, or none if

@@ -332,7 +332,7 @@ impl Painter {
         }
         let (was, place) = view.scene.places();
         let wave = view.scene.wave(view.layout);
-        let moment = Moment { size: view.size, time: view.scene.time(), travel: view.scene.travel };
+        let moment = Moment { size: view.size, time: view.scene.time() };
         for room in self.rooms.iter_mut().filter(|r| r.place == place || (wave.is_some() && r.place == was)) {
             room.take(&self.gl, moment)?;
         }

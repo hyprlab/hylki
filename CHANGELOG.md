@@ -16,11 +16,10 @@
 - **New: three themes for Holo Mode.** **Space** is a dark room with drifting
   stars, **Bliss** a green meadow under moving clouds and sun beams, and
   **Vacation** a tropical beach at sunset with a reef under clear water. The last
-  two are 3D scenes drawn live, and you move through them as you go through your
-  messages. Pick one in **Settings → Holo Mode** or from the handle on the top
-  edge of the mode itself: the new scene spreads out from there behind a wave of
-  light.
-  **Show the background** in Settings turns the scene off.
+  two are 3D scenes drawn live. Pick one in **Settings → Holo Mode** or from the
+  handle on the top edge of the mode itself: the new scene spreads out from there
+  behind a wave of light. **Show the background** in Settings turns the scene
+  off.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in

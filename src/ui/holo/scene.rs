@@ -704,9 +704,10 @@ impl Scene {
         smooth(0.0, 820.0, self.at)
     }
 
-    /// How fast the stack is being walked, 0 to 1.
+    /// How fast the room goes by as the stack is walked, 0 to 1. Only space
+    /// does: a landscape stays where it is.
     pub(super) fn rush(&self) -> f32 {
-        (self.travel_speed.abs() / 7.0).min(1.0)
+        if self.place == Place::Space { (self.travel_speed.abs() / 7.0).min(1.0) } else { 0.0 }
     }
 
     /// And how fast the room goes by, which a change of place sets going too.
@@ -853,7 +854,11 @@ mod tests {
         s.set_stack(&stack(3));
         assert!(s.moving() && !s.front_settled());
         run(&mut s, 100.0);
+        assert_eq!(s.rush(), 0.0);
+        s.stand_in(Place::Space);
         assert!(s.rush() > 0.1);
+        s.stand_in(Place::Bliss);
+        assert_eq!((s.rush(), s.split()), (0.0, 0.0));
         run(&mut s, 1200.0);
         assert!(s.front_settled() && !s.moving());
         assert_eq!(s.travel, 1.0);

@@ -666,7 +666,6 @@ impl HoloStage {
                         self.keep_face(key, false);
                         draw = true;
                     }
-                    self.meet_page();
                     self.emit(HoloEvent::Settled);
                 }
             }

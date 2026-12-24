@@ -1,6 +1,6 @@
 //! The places that are scenes: built of meshes, lit and moved on the card
-//! anew for every picture, and seen by an eye that really walks through
-//! them. x goes to the right, y into the depth and z up, in meters.
+//! anew for every picture. x goes to the right, y into the depth and z up, in
+//! meters.
 
 mod clouds;
 mod eye;
@@ -48,8 +48,6 @@ pub(super) struct Moment {
     pub(super) size: (i32, i32),
     /// Where the room's clock stands, 0 to 1 a round.
     pub(super) time: f32,
-    /// How many messages have been walked past.
-    pub(super) travel: f32,
 }
 
 /// How long one round of the room's clock is, in seconds.
@@ -75,6 +73,8 @@ const BUDGET: f32 = 7.0;
 /// A card slower than this, with as little as there is, gets a picture that
 /// stands still.
 const TOO_SLOW: f32 = 45.0;
+/// A picture is good for this long.
+const REST_MS: u128 = 26;
 /// How often it is tried how long a picture takes. A card that was idle has
 /// to wake up first.
 const TRIES: u32 = 5;
@@ -179,11 +179,8 @@ impl World {
         if let Some((last, at)) = self.taken {
             let gone = at.elapsed().as_millis();
             let same = last.size == moment.size;
-            // Walking has every frame a quick card can give; the wind and
-            // the waves do with fewer.
-            let walking = last.travel != moment.travel;
-            let rest = if walking && self.best < BUDGET { 0 } else { 26 };
-            if same && (self.still || last == moment || gone < rest) {
+            // The wind and the waves do with fewer pictures than frames.
+            if same && (self.still || last == moment || gone < REST_MS) {
                 return Ok(());
             }
             self.secs += (moment.time - last.time).rem_euclid(1.0) * ROUND;
@@ -200,10 +197,10 @@ impl World {
         fit(gl, &mut self.picture, size.0, size.1, 4)?;
         let Some(picture) = &self.picture else { return Ok(()) };
         let room = w / h;
-        let (secs, travel) = (self.secs, moment.travel);
+        let secs = self.secs;
         let eye = match &self.set {
-            Set::Meadow(_) => meadow::eye(secs, travel, room),
-            Set::Lagoon(_) => lagoon::eye(secs, travel, room),
+            Set::Meadow(_) => meadow::eye(room),
+            Set::Lagoon(_) => lagoon::eye(room),
         };
         let frame = Frame { gl, eye, secs, plenty: self.plenty, size };
         match &mut self.set {

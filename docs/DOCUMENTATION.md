@@ -3053,8 +3053,7 @@ keys as usual.
   one further down the list. <kbd>↓</kbd> or <kbd>←</kbd> comes back out.
 - The two arrows beside the paper do the same, and so does the mouse wheel:
   pushed away from you it goes to the next message, pulled back to the one
-  before. Over a message longer than the paper the wheel scrolls it as usual, and
-  walks on from its top or its end.
+  before. Over the message in front the wheel only scrolls that message.
 - A click on a message further back brings it to the front.
 - The handle on the left edge slides out a drawer when the pointer is on it, and
   <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
@@ -3094,8 +3093,9 @@ computer yet are not downloaded for it while Hylki
 - **Vacation:** a tropical beach at sunset, with swaying palms, waves that run up
   the sand and a coral reef under clear water.
 
-Bliss and Vacation are 3D scenes drawn while you look at them, not pictures. With
-every message you pass you also move a few steps through the scene. A slower
+Bliss and Vacation are 3D scenes drawn while you look at them, not pictures. You
+stay where you are in them as you go through your messages, while in Space the
+stars rush past. A slower
 graphics card gets less grass and a smaller reef, and without a graphics card the
 scene is a picture that stands still.
 

@@ -45,15 +45,9 @@ pub(super) fn land(x: f32, y: f32) -> f32 {
     z - 22.0 * step(500.0, 1500.0, y)
 }
 
-/// The eye goes over the near slope as messages are walked past: a way that
-/// comes back on itself, never far from where the hills are at their best.
-pub(super) fn eye(secs: f32, travel: f32, room: f32) -> Eye {
-    let x = 8.0 * (travel * 0.36).sin() + 0.45 * (secs * 0.071).sin();
-    let y = 5.0 - 5.0 * (travel * 0.23).cos() + 0.35 * (secs * 0.053).sin();
-    let high = land(x, y) + 1.75 + 0.05 * (secs * 0.11).sin();
-    let yaw = 0.016 * (secs * 0.043).sin() - 0.045 * (travel * 0.36).sin();
-    let pitch = 0.105 + 0.004 * (secs * 0.061).sin();
-    Eye::new([x, y, high], yaw, pitch, 37.4_f32.to_radians(), room)
+/// The eye stands still on the near slope: only what is in the wind moves.
+pub(super) fn eye(room: f32) -> Eye {
+    Eye::new([0.0, 0.0, land(0.0, 0.0) + 1.75], 0.0, 0.105, 37.4_f32.to_radians(), room)
 }
 
 /// The part of the land the tables tell of: from here, this far.
@@ -350,19 +344,6 @@ impl Meadow {
 mod tests {
     use super::*;
 
-    /// However far one walks, the eye stays over the ground the tables tell
-    /// of, a grown person's height above it, and looks at the hills.
-    #[test]
-    fn the_eye_stays_on_the_near_slope() {
-        for n in 0..400 {
-            let at = eye(n as f32 * 13.7, n as f32 * 0.77 - 90.0, 1.6);
-            let [x, y, z] = at.at;
-            assert!((-9.0..9.0).contains(&x) && (-1.0..11.0).contains(&y));
-            assert!((1.6..1.9).contains(&(z - land(x, y))));
-            assert!(at.ahead[1] > 0.98);
-        }
-    }
-
     #[test]
     fn the_sheet_and_the_table_agree_on_the_land() {
         let heights: Vec<f32> = (0..CELLS * CELLS).map(spot).map(|(x, y)| land(x, y)).collect();
@@ -374,11 +355,5 @@ mod tests {
         assert!(lit.iter().all(|l| (0.0..=1.0).contains(l)));
         // There is sun and there is shade.
         assert!(lit.iter().any(|l| *l < 0.1) && lit.iter().any(|l| *l > 0.9));
-    }
-
-    #[test]
-    fn walking_shows_the_hills_from_another_side() {
-        let (here, there) = (eye(0.0, 0.0, 1.6).at, eye(0.0, 1.0, 1.6).at);
-        assert!((there[0] - here[0]).hypot(there[1] - here[1]) > 1.5);
     }
 }

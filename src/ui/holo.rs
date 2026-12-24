@@ -661,7 +661,6 @@ impl HoloStage {
             motion.connect_leave(move |_| over(false));
             sheet.add_controller(motion);
         }
-        self.wire_wheel_over(&self.0.face);
         // The arrows are drawn in the room; the buttons only say how they
         // are held.
         for button in [&self.0.deeper, &self.0.nearer] {
@@ -784,7 +783,7 @@ impl HoloStage {
             }
         });
         area.add_controller(click);
-        self.wire_wheel_beside(area);
+        self.wire_wheel(area);
     }
 }
 

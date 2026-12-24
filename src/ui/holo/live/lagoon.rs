@@ -46,13 +46,9 @@ fn bed(x: f32, y: f32) -> f32 {
     z - 4.0 * step(105.0, 265.0, y) * step(0.0, 12.0, out)
 }
 
-/// Along the beach and back as messages are walked past.
-pub(super) fn eye(secs: f32, travel: f32, room: f32) -> Eye {
-    let x = 0.5 + 4.6 * (travel * 0.36).sin() + 0.35 * (secs * 0.067).sin();
-    let y = 4.0 - 4.0 * (travel * 0.23).cos() + 0.3 * (secs * 0.051).sin();
-    let high = 5.2 + 0.7 * (travel * 0.29).sin() + 0.06 * (secs * 0.13).sin();
-    let yaw = 0.012 * (secs * 0.041).sin() - 0.035 * (travel * 0.36).sin();
-    Eye::new([x, y, high], yaw, -0.082 + 0.003 * (secs * 0.057).sin(), 37.4_f32.to_radians(), room)
+/// The eye stands still over the beach: only the water and the leaves move.
+pub(super) fn eye(room: f32) -> Eye {
+    Eye::new([0.5, 0.0, 5.2], 0.0, -0.082, 37.4_f32.to_radians(), room)
 }
 
 /// The part of the bed the table tells of: from here, this far.
@@ -455,14 +451,10 @@ mod tests {
         assert!(reef.all.len() > 2000 && reef.all.iter().all(|[at, _]| at[2] < -0.3));
     }
 
-    /// The eye neither walks into the sea nor through a palm.
     #[test]
-    fn the_eye_stays_over_the_beach() {
+    fn no_palm_stands_before_the_eye() {
         let (_, planted) = plant();
-        for n in 0..400 {
-            let [x, y, z] = eye(n as f32 * 9.1, n as f32 * 0.61 - 70.0, 1.6).at;
-            assert!(z > 4.0);
-            assert!(planted.all.iter().all(|[at, _]| (at[0] - x).hypot(at[1] - y) > 6.0), "{x} {y}");
-        }
+        let [x, y, _] = eye(1.6).at;
+        assert!(planted.all.iter().all(|[at, _]| (at[0] - x).hypot(at[1] - y) > 6.0));
     }
 }
