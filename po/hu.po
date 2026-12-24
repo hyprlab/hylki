@@ -330,6 +330,10 @@ msgstr "Ez a lista"
 msgid "Focus Mode"
 msgstr "Fókusz mód"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Fókusz mód"
+
 msgid "Fullscreen"
 msgstr ""
 
@@ -1323,6 +1327,16 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nincsenek üzenetek"
+
+msgid "(no subject)"
+msgstr "(nincs tárgy)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1725,6 +1739,14 @@ msgstr "Névjegy"
 msgid "Turn Focus Mode On"
 msgstr "Fókusz mód"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Fókusz mód"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Fókusz mód"
+
 msgid "All accounts"
 msgstr "Összes fiók"
 
@@ -1791,9 +1813,6 @@ msgstr "Inkább új üzenet"
 
 msgid "Search by sender, subject or account"
 msgstr "Keresés feladó, tárgy vagy fiók szerint"
-
-msgid "(no subject)"
-msgstr "(nincs tárgy)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7449,6 +7468,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Fókuszmód be- vagy kikapcsolása"
 
@@ -7533,6 +7556,14 @@ msgstr ""
 "a hivatkozások közvetlen megnyitásának problémáját"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Oldalsáv"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Indítás fókusz módban"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Mappák"
 
@@ -7551,10 +7582,6 @@ msgstr "Szűrő hozzáadása"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Mappa hozzáadása"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Nincsenek üzenetek"
 
 #, fuzzy
 msgid "{n} folder"

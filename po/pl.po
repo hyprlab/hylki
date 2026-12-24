@@ -329,6 +329,10 @@ msgstr "Ta lista"
 msgid "Focus Mode"
 msgstr "Tryb skupienia"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Tryb skupienia"
+
 msgid "Fullscreen"
 msgstr ""
 
@@ -1352,6 +1356,16 @@ msgstr "Sortuj"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Brak wiadomości"
+
+msgid "(no subject)"
+msgstr "(bez tematu)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1758,6 +1772,14 @@ msgstr "O aplikacji"
 msgid "Turn Focus Mode On"
 msgstr "Tryb skupienia"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Tryb skupienia"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Tryb skupienia"
+
 msgid "All accounts"
 msgstr "Wszystkie konta"
 
@@ -1822,9 +1844,6 @@ msgstr "Nowa wiadomość"
 
 msgid "Search by sender, subject or account"
 msgstr "Wyszukaj według nadawcy, tematu lub konta"
-
-msgid "(no subject)"
-msgstr "(bez tematu)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7577,6 +7596,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Włącz lub wyłącz tryb skupienia"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Włącz lub wyłącz tryb skupienia"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Włącz lub wyłącz tryb skupienia"
 
@@ -7661,6 +7684,14 @@ msgstr ""
 "może rozwiązać problem z bezpośrednim otwieraniem odnośników"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Panel boczny"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Uruchamianie w trybie skupienia"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Katalogi"
 
@@ -7679,10 +7710,6 @@ msgstr "Dodaj filtr"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Dodaj katalog"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Brak wiadomości"
 
 #, fuzzy
 msgid "{n} folder"

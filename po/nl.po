@@ -299,6 +299,10 @@ msgstr "Takenlijst"
 msgid "Focus Mode"
 msgstr "Focusmodus"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Focusmodus"
+
 msgid "Fullscreen"
 msgstr "Volledig scherm"
 
@@ -1246,6 +1250,16 @@ msgstr "Sorteren"
 msgid "New Message from Template…"
 msgstr "Nieuw bericht van sjabloon…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Geen berichten"
+
+msgid "(no subject)"
+msgstr "(geen onderwerp)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1617,6 +1631,14 @@ msgstr "Over Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Schakel de focusmodus in"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Schakel de scherpstelmodus uit"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Schakel de focusmodus in"
+
 msgid "All accounts"
 msgstr "Alle accounts"
 
@@ -1679,9 +1701,6 @@ msgstr "Nieuw bericht in plaats daarvan"
 
 msgid "Search by sender, subject or account"
 msgstr "Zoek op afzender, onderwerp of account"
-
-msgid "(no subject)"
-msgstr "(geen onderwerp)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7241,6 +7260,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Focusmodus aan of uit"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Volledig scherm aan of uit"
 
@@ -7323,6 +7346,14 @@ msgstr ""
 "van links direct verhelpen"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Zijbalk"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Opstarten in focusmodus"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Mappen"
 
@@ -7341,10 +7372,6 @@ msgstr "Filter toevoegen"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Map toevoegen"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Geen berichten"
 
 #, fuzzy
 msgid "{n} folder"

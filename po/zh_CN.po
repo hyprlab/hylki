@@ -308,6 +308,10 @@ msgstr "任务面板"
 msgid "Focus Mode"
 msgstr "专注模式"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "专注模式"
+
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -1172,6 +1176,15 @@ msgstr "排序"
 msgid "New Message from Template…"
 msgstr "从模板新建邮件…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+msgid "No messages"
+msgstr "没有邮件"
+
+msgid "(no subject)"
+msgstr "（无主题）"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1497,6 +1510,14 @@ msgstr "关于 Hylki"
 msgid "Turn Focus Mode On"
 msgstr "开启专注模式"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "关闭专注模式"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "开启专注模式"
+
 msgid "All accounts"
 msgstr "所有账户"
 
@@ -1550,9 +1571,6 @@ msgstr "改为新建邮件"
 
 msgid "Search by sender, subject or account"
 msgstr "按发件人、主题或账户搜索"
-
-msgid "(no subject)"
-msgstr "（无主题）"
 
 msgid "Could not load the formatted message."
 msgstr "无法加载格式化的邮件。"
@@ -6472,6 +6490,10 @@ msgstr "开启或关闭经典布局"
 msgid "Turn Focus Mode on or off"
 msgstr "开启或关闭专注模式"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "开启或关闭专注模式"
+
 msgid "Turn fullscreen on or off"
 msgstr "开启或关闭全屏"
 
@@ -6543,6 +6565,14 @@ msgstr ""
 "• 右键单击链接，复制后在浏览器中打开\n"
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
 
+#, fuzzy
+msgid "Show sidebar"
+msgstr "侧边栏"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "启动时进入专注模式"
+
 msgid "Keep Folders"
 msgstr "保留文件夹"
 
@@ -6557,9 +6587,6 @@ msgstr "添加邮件文件"
 
 msgid "Add Mail Folders"
 msgstr "添加邮件文件夹"
-
-msgid "No messages"
-msgstr "没有邮件"
 
 msgid "{n} folder"
 msgid_plural "{n} folders"

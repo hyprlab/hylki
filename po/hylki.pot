@@ -281,6 +281,9 @@ msgstr ""
 msgid "Focus Mode"
 msgstr ""
 
+msgid "Magic Focus Mode"
+msgstr ""
+
 msgid "Fullscreen"
 msgstr ""
 
@@ -1155,6 +1158,15 @@ msgstr ""
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "(no subject)"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1488,6 +1500,12 @@ msgstr ""
 msgid "Turn Focus Mode On"
 msgstr ""
 
+msgid "Turn Magic Focus Mode Off"
+msgstr ""
+
+msgid "Turn Magic Focus Mode On"
+msgstr ""
+
 msgid "All accounts"
 msgstr ""
 
@@ -1540,9 +1558,6 @@ msgid "New Message Instead"
 msgstr ""
 
 msgid "Search by sender, subject or account"
-msgstr ""
-
-msgid "(no subject)"
 msgstr ""
 
 msgid "Could not load the formatted message."
@@ -6417,6 +6432,9 @@ msgstr ""
 msgid "Turn Focus Mode on or off"
 msgstr ""
 
+msgid "Turn Magic Focus Mode on or off"
+msgstr ""
+
 msgid "Turn fullscreen on or off"
 msgstr ""
 
@@ -6484,6 +6502,12 @@ msgid ""
 "directly"
 msgstr ""
 
+msgid "Show sidebar"
+msgstr ""
+
+msgid "Leave Magic Focus Mode"
+msgstr ""
+
 msgid "Keep Folders"
 msgstr ""
 
@@ -6497,9 +6521,6 @@ msgid "Add Mail Files"
 msgstr ""
 
 msgid "Add Mail Folders"
-msgstr ""
-
-msgid "No messages"
 msgstr ""
 
 msgid "{n} folder"

@@ -322,6 +322,10 @@ msgstr "Dagspanel"
 msgid "Focus Mode"
 msgstr "Fokustilstand"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Fokustilstand"
+
 msgid "Fullscreen"
 msgstr "Fuld skærm"
 
@@ -1232,6 +1236,16 @@ msgstr "Sortér"
 msgid "New Message from Template…"
 msgstr "Ny meddelelse fra skabelon…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Ingen meddelelser"
+
+msgid "(no subject)"
+msgstr "(intet emne)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1591,6 +1605,14 @@ msgstr "Om Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Slå fokustilstand til"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Slå fokustilstand fra"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Slå fokustilstand til"
+
 msgid "All accounts"
 msgstr "Alle konti"
 
@@ -1649,9 +1671,6 @@ msgstr "Ny meddelelse i stedet"
 
 msgid "Search by sender, subject or account"
 msgstr "Søg efter afsender, emne eller konto"
-
-msgid "(no subject)"
-msgstr "(intet emne)"
 
 msgid "Could not load the formatted message."
 msgstr "Kunne ikke indlæse den formaterede meddelelse."
@@ -6984,6 +7003,10 @@ msgstr "Slå fokustilstand til eller fra"
 msgid "Turn Focus Mode on or off"
 msgstr "Slå fokustilstand til eller fra"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Slå fokustilstand til eller fra"
+
 msgid "Turn fullscreen on or off"
 msgstr "Slå fuld skærm til eller fra"
 
@@ -7063,6 +7086,14 @@ msgstr ""
 "problemet med at åbne links direkte"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Sidepanel"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Start i fokustilstand"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Mapper"
 
@@ -7081,10 +7112,6 @@ msgstr "Tilføj filter"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Tilføj mappe"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Ingen meddelelser"
 
 #, fuzzy
 msgid "{n} folder"

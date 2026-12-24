@@ -321,6 +321,10 @@ msgstr "Panel úkolů"
 msgid "Focus Mode"
 msgstr "Režim soustředění"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Režim soustředění"
+
 msgid "Fullscreen"
 msgstr "Celá obrazovka"
 
@@ -1259,6 +1263,16 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Žádné zprávy"
+
+msgid "(no subject)"
+msgstr "(bez předmětu)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1620,6 +1634,14 @@ msgstr "O aplikaci Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Zapnout režim soustředění"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Vypnout režim soustředění"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Zapnout režim soustředění"
+
 msgid "All accounts"
 msgstr "Všechny účty"
 
@@ -1675,9 +1697,6 @@ msgstr "Místo toho nová zpráva"
 
 msgid "Search by sender, subject or account"
 msgstr "Hledat podle odesílatele, předmětu nebo účtu"
-
-msgid "(no subject)"
-msgstr "(bez předmětu)"
 
 msgid "Could not load the formatted message."
 msgstr "Nepodařilo se načíst formátovanou zprávu."
@@ -7049,6 +7068,10 @@ msgstr "Zapnout nebo vypnout režim soustředění"
 msgid "Turn Focus Mode on or off"
 msgstr "Zapnout nebo vypnout režim soustředění"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
 msgid "Turn fullscreen on or off"
 msgstr "Zapnout nebo vypnout celou obrazovku"
 
@@ -7129,6 +7152,14 @@ msgstr ""
 "otevírání odkazů"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Postranní panel"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Spouštět v režimu soustředění"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Složky"
 
@@ -7147,10 +7178,6 @@ msgstr "Přidat filtr"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Přidat složku"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Žádné zprávy"
 
 #, fuzzy
 msgid "{n} folder"

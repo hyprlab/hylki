@@ -324,6 +324,10 @@ msgstr "Panneau des tâches"
 msgid "Focus Mode"
 msgstr "Mode Focus"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Mode Focus"
+
 msgid "Fullscreen"
 msgstr "Plein écran"
 
@@ -1250,6 +1254,15 @@ msgstr "Trier"
 msgid "New Message from Template…"
 msgstr "Nouveau message à partir d’un modèle…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "(no subject)"
+msgstr "(sans objet)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1596,6 +1609,14 @@ msgstr "À propos de Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Activer le mode Focus"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Désactiver le mode Focus"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Activer le mode Focus"
+
 msgid "All accounts"
 msgstr "Tous les comptes"
 
@@ -1653,9 +1674,6 @@ msgstr "Nouveau message à la place"
 
 msgid "Search by sender, subject or account"
 msgstr "Rechercher par expéditeur, objet ou compte"
-
-msgid "(no subject)"
-msgstr "(sans objet)"
 
 msgid "Could not load the formatted message."
 msgstr "Impossible de charger le message mis en forme."
@@ -7004,6 +7022,10 @@ msgstr "Activer ou désactiver le mode Focus"
 msgid "Turn Focus Mode on or off"
 msgstr "Activer ou désactiver le mode Focus"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Activer ou désactiver le mode Focus"
+
 msgid "Turn fullscreen on or off"
 msgstr "Activer ou désactiver le plein écran"
 
@@ -7083,6 +7105,14 @@ msgstr ""
 "• Mettre à jour « xdg-desktop-portal » et vous reconnecter peut résoudre "
 "l’ouverture directe des liens"
 
+#, fuzzy
+msgid "Show sidebar"
+msgstr "Barre latérale"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Démarrer en mode Focus"
+
 msgid "Keep Folders"
 msgstr ""
 
@@ -7096,9 +7126,6 @@ msgid "Add Mail Files"
 msgstr ""
 
 msgid "Add Mail Folders"
-msgstr ""
-
-msgid "No messages"
 msgstr ""
 
 msgid "{n} folder"

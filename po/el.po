@@ -328,6 +328,10 @@ msgstr "Λίστα εργασιών"
 msgid "Focus Mode"
 msgstr "Λειτουργία συγκέντρωσης"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Λειτουργία συγκέντρωσης"
+
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
@@ -1300,6 +1304,16 @@ msgstr "Ταξινόμηση"
 msgid "New Message from Template…"
 msgstr "Νέο μήνυμα από πρότυπο…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Δεν υπάρχουν μηνύματα"
+
+msgid "(no subject)"
+msgstr "(χωρίς θέμα)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1670,6 +1684,14 @@ msgstr "Σχετικά με το Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Ενεργοποίηση λειτουργίας συγκέντρωσης"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Απενεργοποίηση λειτουργίας συγκέντρωσης"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Ενεργοποίηση λειτουργίας συγκέντρωσης"
+
 msgid "All accounts"
 msgstr "Όλοι οι λογαριασμοί"
 
@@ -1732,9 +1754,6 @@ msgstr "Νέο μήνυμα αντί αυτού"
 
 msgid "Search by sender, subject or account"
 msgstr "Αναζήτηση κατά αποστολέα, θέμα ή λογαριασμό"
-
-msgid "(no subject)"
-msgstr "(χωρίς θέμα)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7339,6 +7358,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτουργίας συγκέντρωσης"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση της Λειτουργίας συγκέντρωσης"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Ενεργοποίηση ή απενεργοποίηση πλήρους οθόνης"
 
@@ -7422,6 +7445,14 @@ msgstr ""
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Πλευρική στήλη"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Έναρξη σε Λειτουργία συγκέντρωσης"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Φάκελοι"
 
@@ -7441,10 +7472,6 @@ msgstr "Προσθήκη φίλτρου"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Προσθήκη φακέλου"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Δεν υπάρχουν μηνύματα"
 
 #, fuzzy
 msgid "{n} folder"

@@ -324,6 +324,10 @@ msgstr "Pannello Attività"
 msgid "Focus Mode"
 msgstr "Modalità focus"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Modalità focus"
+
 msgid "Fullscreen"
 msgstr "Schermo intero"
 
@@ -1249,6 +1253,16 @@ msgstr "Ordina"
 msgid "New Message from Template…"
 msgstr "Nuovo messaggio da modello…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nessun messaggio"
+
+msgid "(no subject)"
+msgstr "(nessun oggetto)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1602,6 +1616,14 @@ msgstr "Informazioni su Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Attiva modalità focus"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Disattiva modalità focus"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Attiva modalità focus"
+
 msgid "All accounts"
 msgstr "Tutti gli account"
 
@@ -1659,9 +1681,6 @@ msgstr "Nuovo messaggio invece"
 
 msgid "Search by sender, subject or account"
 msgstr "Cerca per mittente, oggetto o account"
-
-msgid "(no subject)"
-msgstr "(nessun oggetto)"
 
 msgid "Could not load the formatted message."
 msgstr "Impossibile caricare il messaggio formattato."
@@ -7022,6 +7041,10 @@ msgstr "Modalità focus attiva o disattiva"
 msgid "Turn Focus Mode on or off"
 msgstr "Modalità focus attiva o disattiva"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Modalità focus attiva o disattiva"
+
 msgid "Turn fullscreen on or off"
 msgstr "Modalità schermo intero attiva o disattiva"
 
@@ -7101,6 +7124,14 @@ msgstr ""
 "l'apertura diretta dei link"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Barra Laterale"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Avvia in Modalità focus"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Cartelle"
 
@@ -7119,10 +7150,6 @@ msgstr "Aggiungi filtro"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Aggiungi cartella"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Nessun messaggio"
 
 #, fuzzy
 msgid "{n} folder"

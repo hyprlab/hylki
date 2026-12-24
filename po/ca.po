@@ -327,6 +327,10 @@ msgstr "Aquesta llista"
 msgid "Focus Mode"
 msgstr "Mode d'enfocament"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Mode d'enfocament"
+
 msgid "Fullscreen"
 msgstr ""
 
@@ -1302,6 +1306,16 @@ msgstr "Ordena"
 msgid "New Message from Template…"
 msgstr "Missatge nou a partir d'una plantilla…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "No hi ha missatges"
+
+msgid "(no subject)"
+msgstr "(sense assumpte)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1676,6 +1690,14 @@ msgstr "Quant a l'Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Activa el mode d'enfocament"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Activa el mode d'enfocament"
+
 msgid "All accounts"
 msgstr "Tots els comptes"
 
@@ -1738,9 +1760,6 @@ msgstr "Millor un missatge nou"
 
 msgid "Search by sender, subject or account"
 msgstr "Cerca per remitent, assumpte o compte"
-
-msgid "(no subject)"
-msgstr "(sense assumpte)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7326,6 +7345,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Activa o desactiva el mode d'enfocament"
 
@@ -7409,6 +7432,14 @@ msgstr ""
 "l'obertura directa d'enllaços"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Barra lateral"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Comença en mode d'enfocament"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Carpetes"
 
@@ -7427,10 +7458,6 @@ msgstr "Afegeix un filtre"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Afegeix una carpeta"
-
-#, fuzzy
-msgid "No messages"
-msgstr "No hi ha missatges"
 
 #, fuzzy
 msgid "{n} folder"

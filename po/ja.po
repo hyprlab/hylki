@@ -318,6 +318,10 @@ msgstr "タスクパネル"
 msgid "Focus Mode"
 msgstr "集中モード"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "集中モード"
+
 msgid "Fullscreen"
 msgstr "全画面表示"
 
@@ -1211,6 +1215,16 @@ msgstr "並べ替え"
 msgid "New Message from Template…"
 msgstr "テンプレートから新規メッセージを作成…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "メッセージがありません"
+
+msgid "(no subject)"
+msgstr "（件名なし）"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1557,6 +1571,14 @@ msgstr "Hylkiについて"
 msgid "Turn Focus Mode On"
 msgstr "集中モードをオンにする"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "集中モードをオフにする"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "集中モードをオンにする"
+
 msgid "All accounts"
 msgstr "すべてのアカウント"
 
@@ -1614,9 +1636,6 @@ msgstr "新規メッセージに切り替え"
 
 msgid "Search by sender, subject or account"
 msgstr "差出人、件名、アカウントで検索"
-
-msgid "(no subject)"
-msgstr "（件名なし）"
 
 msgid "Could not load the formatted message."
 msgstr "書式付きのメッセージを読み込めませんでした。"
@@ -6831,6 +6850,10 @@ msgstr "集中モードを切り替え"
 msgid "Turn Focus Mode on or off"
 msgstr "集中モードを切り替え"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "集中モードを切り替え"
+
 msgid "Turn fullscreen on or off"
 msgstr "全画面表示を切り替え"
 
@@ -6911,6 +6934,14 @@ msgstr ""
 "ることがあります。"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "サイドバー"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "集中モードで起動する"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "フォルダー"
 
@@ -6929,10 +6960,6 @@ msgstr "フィルターを追加"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "フォルダーを追加"
-
-#, fuzzy
-msgid "No messages"
-msgstr "メッセージがありません"
 
 #, fuzzy
 msgid "{n} folder"

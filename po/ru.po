@@ -299,6 +299,10 @@ msgstr "Список задач"
 msgid "Focus Mode"
 msgstr "Режим фокусировки"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Режим фокусировки"
+
 msgid "Fullscreen"
 msgstr "Полный экран"
 
@@ -1271,6 +1275,16 @@ msgstr "Сортировать"
 msgid "New Message from Template…"
 msgstr "Новое сообщение из шаблона…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "Нет сообщений"
+
+msgid "(no subject)"
+msgstr "(без темы)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1646,6 +1660,14 @@ msgstr "О Хюльках"
 msgid "Turn Focus Mode On"
 msgstr "Включить режим фокусировки"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Выключить режим фокусировки"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Включить режим фокусировки"
+
 msgid "All accounts"
 msgstr "Все учётные записи"
 
@@ -1708,9 +1730,6 @@ msgstr "Написать новое письмо"
 
 msgid "Search by sender, subject or account"
 msgstr "Поиск по отправителю, теме или учётной записи"
-
-msgid "(no subject)"
-msgstr "(без темы)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7347,6 +7366,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Включить или выключить режим концентрации"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Включить или выключить режим концентрации"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Полноэкранный режим включен или выключен"
 
@@ -7429,6 +7452,14 @@ msgstr ""
 "исправить прямое открытие ссылок"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Боковая панель"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Запускать в режиме концентрации"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Папки"
 
@@ -7447,10 +7478,6 @@ msgstr "Добавить фильтр"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Добавить папку"
-
-#, fuzzy
-msgid "No messages"
-msgstr "Нет сообщений"
 
 #, fuzzy
 msgid "{n} folder"

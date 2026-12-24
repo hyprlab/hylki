@@ -320,6 +320,10 @@ msgstr "Panel de tareas"
 msgid "Focus Mode"
 msgstr "Modo de concentración"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Modo de concentración"
+
 msgid "Fullscreen"
 msgstr "Pantalla completa"
 
@@ -1248,6 +1252,15 @@ msgstr "Ordenar"
 msgid "New Message from Template…"
 msgstr "Mensaje nuevo a partir de una plantilla…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+msgid "No messages"
+msgstr "No hay mensajes"
+
+msgid "(no subject)"
+msgstr "(sin asunto)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1597,6 +1610,14 @@ msgstr "Acerca de Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Activar el modo de concentración"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Desactivar el modo de concentración"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Activar el modo de concentración"
+
 msgid "All accounts"
 msgstr "Todas las cuentas"
 
@@ -1654,9 +1675,6 @@ msgstr "Crear un mensaje nuevo"
 
 msgid "Search by sender, subject or account"
 msgstr "Buscar por remitente, asunto o cuenta"
-
-msgid "(no subject)"
-msgstr "(sin asunto)"
 
 msgid "Could not load the formatted message."
 msgstr "No se pudo cargar el mensaje con formato."
@@ -6986,6 +7004,10 @@ msgstr "Activar o desactivar el modo de concentración"
 msgid "Turn Focus Mode on or off"
 msgstr "Activar o desactivar el modo de concentración"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Activar o desactivar el modo de concentración"
+
 msgid "Turn fullscreen on or off"
 msgstr "Activar o desactivar la pantalla completa"
 
@@ -7065,6 +7087,14 @@ msgstr ""
 "• Actualizar «xdg-desktop-portal» y volver a iniciar sesión puede solucionar "
 "la apertura directa de enlaces"
 
+#, fuzzy
+msgid "Show sidebar"
+msgstr "Barra lateral"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Iniciar en modo de concentración"
+
 msgid "Keep Folders"
 msgstr "Conservar las carpetas"
 
@@ -7079,9 +7109,6 @@ msgstr "Añadir archivos de correo"
 
 msgid "Add Mail Folders"
 msgstr "Añadir carpetas de correo"
-
-msgid "No messages"
-msgstr "No hay mensajes"
 
 msgid "{n} folder"
 msgid_plural "{n} folders"

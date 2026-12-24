@@ -300,6 +300,10 @@ msgstr "Görev listesi"
 msgid "Focus Mode"
 msgstr "Odak Modu"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Odak Modu"
+
 msgid "Fullscreen"
 msgstr "Tam Ekran"
 
@@ -1245,6 +1249,16 @@ msgstr "Sırala"
 msgid "New Message from Template…"
 msgstr "Şablondan Yeni İleti…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+#, fuzzy
+msgid "No messages"
+msgstr "İleti Yok"
+
+msgid "(no subject)"
+msgstr "(konu yok)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1611,6 +1625,14 @@ msgstr "Hylki Hakkında"
 msgid "Turn Focus Mode On"
 msgstr "Odak Modunu Aç"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Odak Modunu Kapat"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Odak Modunu Aç"
+
 msgid "All accounts"
 msgstr "Tüm hesaplar"
 
@@ -1673,9 +1695,6 @@ msgstr "Bunun Yerine Yeni İleti Oluştur"
 
 msgid "Search by sender, subject or account"
 msgstr "Gönderen, konu veya hesaba göre ara"
-
-msgid "(no subject)"
-msgstr "(konu yok)"
 
 #, fuzzy
 msgid "Could not load the formatted message."
@@ -7238,6 +7257,10 @@ msgid "Turn Focus Mode on or off"
 msgstr "Odak Modu'nu aç veya kapat"
 
 #, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Odak Modu'nu aç veya kapat"
+
+#, fuzzy
 msgid "Turn fullscreen on or off"
 msgstr "Tam ekranı aç veya kapat"
 
@@ -7319,6 +7342,14 @@ msgstr ""
 "bağlantıların doğrudan açılması sorununu çözebilir"
 
 #, fuzzy
+msgid "Show sidebar"
+msgstr "Kenar Çubuğu"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Odak Kipinde başlat"
+
+#, fuzzy
 msgid "Keep Folders"
 msgstr "Klasörler"
 
@@ -7337,10 +7368,6 @@ msgstr "Süzgeç Ekle"
 #, fuzzy
 msgid "Add Mail Folders"
 msgstr "Klasör Ekle"
-
-#, fuzzy
-msgid "No messages"
-msgstr "İleti Yok"
 
 #, fuzzy
 msgid "{n} folder"

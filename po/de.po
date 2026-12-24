@@ -325,6 +325,10 @@ msgstr "Aufgabenansicht"
 msgid "Focus Mode"
 msgstr "Fokusmodus"
 
+#, fuzzy
+msgid "Magic Focus Mode"
+msgstr "Fokusmodus"
+
 msgid "Fullscreen"
 msgstr "Vollbild"
 
@@ -1253,6 +1257,15 @@ msgstr "Sortieren"
 msgid "New Message from Template…"
 msgstr "Aus Vorlage erstellen…"
 
+msgid "Magic Focus Mode needs OpenGL, which could not be started: {error}"
+msgstr ""
+
+msgid "No messages"
+msgstr "Keine Nachrichten"
+
+msgid "(no subject)"
+msgstr "(kein Betreff)"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1599,6 +1612,14 @@ msgstr "Über Hylki"
 msgid "Turn Focus Mode On"
 msgstr "Fokusmodus ein"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode Off"
+msgstr "Fokusmodus aus"
+
+#, fuzzy
+msgid "Turn Magic Focus Mode On"
+msgstr "Fokusmodus ein"
+
 msgid "All accounts"
 msgstr "Alle Konten"
 
@@ -1655,9 +1676,6 @@ msgstr "Stattdessen neue Nachricht verfassen"
 
 msgid "Search by sender, subject or account"
 msgstr "Suche nach Absender, Betreff oder Konto"
-
-msgid "(no subject)"
-msgstr "(kein Betreff)"
 
 msgid "Could not load the formatted message."
 msgstr "Die formatierte Nachricht konnte nicht geladen werden."
@@ -7055,6 +7073,10 @@ msgstr "Klassisches Layout ein- oder ausschalten"
 msgid "Turn Focus Mode on or off"
 msgstr "Fokusmodus ein- oder ausschalten"
 
+#, fuzzy
+msgid "Turn Magic Focus Mode on or off"
+msgstr "Fokusmodus ein- oder ausschalten"
+
 msgid "Turn fullscreen on or off"
 msgstr "Vollbildmodus ein- oder ausschalten"
 
@@ -7130,6 +7152,14 @@ msgstr ""
 "• Aktualisieren von »xdg-desktop-portal« und Wiedereinloggen können das "
 "Öffnen von Links direkt beheben"
 
+#, fuzzy
+msgid "Show sidebar"
+msgstr "Seitenleiste"
+
+#, fuzzy
+msgid "Leave Magic Focus Mode"
+msgstr "Im Fokusmodus starten"
+
 msgid "Keep Folders"
 msgstr "Ordner behalten"
 
@@ -7144,9 +7174,6 @@ msgstr "Nachrichtendateien hinzufügen"
 
 msgid "Add Mail Folders"
 msgstr "Nachrichtenordner hinzufügen"
-
-msgid "No messages"
-msgstr "Keine Nachrichten"
 
 msgid "{n} folder"
 msgid_plural "{n} folders"
