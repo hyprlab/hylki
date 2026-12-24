@@ -164,6 +164,7 @@ impl AppModel {
         folder_id: u32,
         mut messages: Vec<Message>,
     ) -> Vec<Message> {
+        self.settle_stand_ins(&mut messages);
         let now = std::time::Instant::now();
         self.pending_tags.retain(|_, (_, until, _)| *until > now);
         if !self

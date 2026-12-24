@@ -34,6 +34,10 @@
 - **Fix: printing that failed said nothing** (#875, reported by
   johanneskoester). When a message or an attachment cannot be printed, a
   dialog now says so with the reason, which is in the log too.
+- **Fix: a tag on a reply just sent was lost** (#873, reported by amadeusp).
+  A tag or a star given to a reply in its conversation before its copy was
+  back from Sent did not reach the server. It now goes to the copy once that
+  arrives.
 - **Fix: a click beside a previewed attachment zoomed it** (#874, reported by
   johanneskoester). A click on the dimmed area now closes the preview. One on
   the picture or page still zooms.

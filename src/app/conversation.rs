@@ -428,6 +428,16 @@ impl AppModel {
             self.current_thread.clone()
         };
         let messages = dedupe_label_copies(messages, &conv, current.folder_id);
+        // The cache may not have a tag given a moment ago yet, nor the copy
+        // of a reply just sent what its card was given (#873).
+        let mut by_folder: std::collections::BTreeMap<u32, Vec<Message>> = Default::default();
+        for m in messages {
+            by_folder.entry(m.folder_id).or_default().push(m);
+        }
+        let messages: Vec<Message> = by_folder
+            .into_iter()
+            .flat_map(|(f, list)| self.apply_pending_tags(account_id, f, list))
+            .collect();
         // A reply sent from here, read back from Sent, takes over the card
         // that stood in for it, and that card's id, so the card stays where
         // it is. Its body, until its own is loaded, is the stand-in's: the
