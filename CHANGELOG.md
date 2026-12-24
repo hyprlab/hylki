@@ -365,12 +365,12 @@
   looked inside; the others listed the encrypted file itself.
 
 - **Translations:** Italian (PR #837 by Gabriele Monaco), reviewed
-  throughout, 2805 of 3251 strings translated; German (PRs #851, #860 and #871
-  by Samuel Edlmeier), 3250 of 3251; Brazilian Portuguese (PR #852 by Paulo
-  Fino and PRs #861 and #870 by Sobeitnow), 3250 of 3251; Portuguese (PR #852
-  by Paulo Fino), 3179 of 3251; French (PR #853 by frenchy82), 3179 of 3251;
-  Spanish (PR #858 by Miguel Angel Nieto), 3218 of 3251; Simplified Chinese
-  (PR #876 by lancelee25), 3250 of 3252.
+  throughout, 2805 of 3259 strings translated; German (PRs #851, #860 and #871
+  by Samuel Edlmeier), 3250 of 3259; Brazilian Portuguese (PR #852 by Paulo
+  Fino and PRs #861 and #870 by Sobeitnow), 3250 of 3259; Portuguese (PR #852
+  by Paulo Fino), 3179 of 3259; French (PR #853 by frenchy82), 3179 of 3259;
+  Spanish (PR #858 by Miguel Angel Nieto), 3218 of 3259; Simplified Chinese
+  (PR #876 by lancelee25), 3250 of 3259.
 
 ## 2.2.0 — 2026-12-17
 
