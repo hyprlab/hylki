@@ -28,6 +28,9 @@
   to Trash, just once or, with **Delete automatically** on, from then on. The
   dialog says how many messages would go now, and starred messages stay. It
   works on every kind of account, POP3 and On This Computer included.
+- **Fix: choosing a calendar closed the New Event popover** (#863, reported by
+  rsx-xp). Picking a calendar with a long name made the popover grow, and it
+  closed with no event made. It now keeps its size.
 - **Fix: some .ics files could not be imported into a Google calendar** (#865,
   reported by rsx-xp). A file whose event has properties with nothing in them
   (`RRULE:`, `GEO:`) was refused with "HTTP error code 400 (Bad Request)".
