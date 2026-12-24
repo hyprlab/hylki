@@ -4564,6 +4564,13 @@ msgid "Store Unencrypted"
 msgstr "Nincs dekódolva"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Címke szerkesztése"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Címke szerkesztése"
 
@@ -5266,6 +5273,10 @@ msgstr "Mappa átnevezése…"
 #, fuzzy
 msgid "Color…"
 msgstr "Szín"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Álnév (alias) hozzáadása…"
 
 msgid "Refresh"
 msgstr "Frissítés"
@@ -9919,6 +9930,14 @@ msgstr "Rendszer nyelve — {language}"
 
 msgid "Forget this word"
 msgstr "Szó elfelejtése"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Az üzenet nem címkézhető: {e}"
 
 msgid "Print Message"
 msgstr "Üzenet nyomtatása"

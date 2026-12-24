@@ -4255,6 +4255,13 @@ msgstr "メールを暗号化せずに保存しますか？"
 msgid "Store Unencrypted"
 msgstr "暗号化せずに保存"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "別名を編集"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "タスクを編集"
 
@@ -4843,6 +4850,10 @@ msgstr "名前と色…"
 
 msgid "Color…"
 msgstr "色…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "別名アドレスを追加…"
 
 msgid "Refresh"
 msgstr "更新"
@@ -9141,6 +9152,14 @@ msgstr "システムの言語（{language}）"
 
 msgid "Forget this word"
 msgstr "この単語を辞書から削除"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "ファイルを開けませんでした"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "翻訳できませんでした"
 
 msgid "Print Message"
 msgstr "メッセージを印刷"

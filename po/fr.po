@@ -4350,6 +4350,13 @@ msgstr "Stocker les messages sans chiffrement ?"
 msgid "Store Unencrypted"
 msgstr "Stocker sans chiffrement"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Modifier l’alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Modifier la tâche"
 
@@ -4954,6 +4961,10 @@ msgstr "Nom et couleur…"
 
 msgid "Color…"
 msgstr "Couleur…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Ajouter un alias…"
 
 msgid "Refresh"
 msgstr "Actualiser"
@@ -9322,6 +9333,14 @@ msgstr "Langue du système ({language})"
 
 msgid "Forget this word"
 msgstr "Oublier ce mot"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Les fichiers n’ont pas pu être supprimés."
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Impossible de traduire"
 
 msgid "Print Message"
 msgstr "Imprimer le message"

@@ -4480,6 +4480,13 @@ msgid "Store Unencrypted"
 msgstr "Хранить без шифрования"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Изменить псевдоним"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Редактировать тег"
 
@@ -5193,6 +5200,10 @@ msgstr "Переименовать папку…"
 #, fuzzy
 msgid "Color…"
 msgstr "Цвет"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Добавить псевдоним…"
 
 msgid "Refresh"
 msgstr "Обновить"
@@ -9760,6 +9771,14 @@ msgstr "Системный язык — {language}"
 
 msgid "Forget this word"
 msgstr "Удалить это слово"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Не удалось перевести"
 
 msgid "Print Message"
 msgstr "Печать сообщения"

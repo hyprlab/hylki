@@ -4342,6 +4342,13 @@ msgstr "Memorizzare la posta non crittografata?"
 msgid "Store Unencrypted"
 msgstr "Registra non crittografati"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Modifica alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Modifica Attività"
 
@@ -4960,6 +4967,10 @@ msgstr "Nome e Colore…"
 
 msgid "Color…"
 msgstr "Colore…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Aggiungi alias…"
 
 msgid "Refresh"
 msgstr "Aggiorna"
@@ -9355,6 +9366,14 @@ msgstr "Lingua di sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Dimentica questa parola"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Impossibile aprire il file"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Traduzione non riuscita"
 
 msgid "Print Message"
 msgstr "Stampa messaggio"

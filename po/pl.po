@@ -4656,6 +4656,13 @@ msgid "Store Unencrypted"
 msgstr "Wiadomość zaszyfrowana"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Modyfikuj etykietę"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Modyfikuj etykietę"
 
@@ -5378,6 +5385,10 @@ msgstr "Zmień nazwę katalogu…"
 #, fuzzy
 msgid "Color…"
 msgstr "Kolor"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Dodaj alias…"
 
 msgid "Refresh"
 msgstr "Odśwież"
@@ -10061,6 +10072,14 @@ msgstr "Język systemu – {language}"
 
 msgid "Forget this word"
 msgstr "Usuń to słowo ze słownika"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Nie udało się otworzyć pliku"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Nie udało się oznaczyć wiadomości etykietą: {e}"
 
 msgid "Print Message"
 msgstr "Drukuj wiadomość"

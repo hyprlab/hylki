@@ -4373,6 +4373,13 @@ msgstr "Ukládat poštu nezašifrovaně?"
 msgid "Store Unencrypted"
 msgstr "Ukládat nezašifrovaně"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Upravit alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Upravit úkol"
 
@@ -4997,6 +5004,10 @@ msgstr "Název a barva…"
 
 msgid "Color…"
 msgstr "Barva…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Přidat alias…"
 
 msgid "Refresh"
 msgstr "Obnovit"
@@ -9378,6 +9389,14 @@ msgstr "Jazyk systému ({language})"
 
 msgid "Forget this word"
 msgstr "Zapomenout toto slovo"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Soubor se nepodařilo otevřít"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Nepodařilo se přeložit"
 
 msgid "Print Message"
 msgstr "Vytisknout zprávu"

@@ -4475,6 +4475,13 @@ msgid "Store Unencrypted"
 msgstr "Δεν έχει αποκρυπτογραφηθεί"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Επεξεργασία ψευδωνύμου"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Επεξεργασία ετικέτας"
 
@@ -5163,6 +5170,10 @@ msgstr "Μετονομασία φακέλου…"
 #, fuzzy
 msgid "Color…"
 msgstr "Χρώμα"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Προσθήκη ψευδωνύμου…"
 
 msgid "Refresh"
 msgstr "Ανανέωση"
@@ -9758,6 +9769,14 @@ msgstr "Γλώσσα συστήματος — {language}"
 
 msgid "Forget this word"
 msgstr "Να ξεχαστεί αυτή η λέξη"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Δεν ήταν δυνατή η μετάφραση"
 
 msgid "Print Message"
 msgstr "Εκτύπωση μηνύματος"

@@ -4008,6 +4008,13 @@ msgstr "以未加密方式存储邮件？"
 msgid "Store Unencrypted"
 msgstr "以未加密方式存储"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "编辑别名"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "编辑任务"
 
@@ -4580,6 +4587,10 @@ msgstr "名称和颜色…"
 
 msgid "Color…"
 msgstr "颜色…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "添加别名…"
 
 msgid "Refresh"
 msgstr "刷新"
@@ -8668,6 +8679,14 @@ msgstr "系统语言（{language}）"
 
 msgid "Forget this word"
 msgstr "忘记此单词"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "无法读取它"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "无法翻译"
 
 msgid "Print Message"
 msgstr "打印邮件"

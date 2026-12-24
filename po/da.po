@@ -4321,6 +4321,13 @@ msgid "Store Unencrypted"
 msgstr "Gem ukrypteret"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Rediger alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Rediger mærkat"
 
@@ -4934,6 +4941,10 @@ msgstr "Navn og farve…"
 
 msgid "Color…"
 msgstr "Farve…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Tilføj alias…"
 
 msgid "Refresh"
 msgstr "Opdatér"
@@ -9315,6 +9326,14 @@ msgstr "Systemsprog ({language})"
 
 msgid "Forget this word"
 msgstr "Glem dette ord"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Filen kunne ikke åbnes"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Kunne ikke oversætte"
 
 msgid "Print Message"
 msgstr "Udskriv meddelelse"

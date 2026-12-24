@@ -4487,6 +4487,13 @@ msgid "Store Unencrypted"
 msgstr "No desxifrat"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Edita l'àlies"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Edita l'etiqueta"
 
@@ -5189,6 +5196,10 @@ msgstr "Canvia el nom de la carpeta…"
 #, fuzzy
 msgid "Color…"
 msgstr "Color"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Afegeix un àlies…"
 
 msgid "Refresh"
 msgstr "Actualitza"
@@ -9759,6 +9770,14 @@ msgstr "Idioma del sistema — {language}"
 
 msgid "Forget this word"
 msgstr "Oblida aquesta paraula"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "No s'ha pogut traduir"
 
 msgid "Print Message"
 msgstr "Imprimeix el missatge"

@@ -4418,6 +4418,13 @@ msgid "Store Unencrypted"
 msgstr "Şifrelemeden Sakla"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Takma Adı Düzenle"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Etiketi Düzenle"
 
@@ -5111,6 +5118,10 @@ msgstr "Klasörü Yeniden Adlandır…"
 #, fuzzy
 msgid "Color…"
 msgstr "Renk"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Takma Ad Ekle…"
 
 msgid "Refresh"
 msgstr "Yenile"
@@ -9617,6 +9628,14 @@ msgstr "Sistem dili — {language}"
 
 msgid "Forget this word"
 msgstr "Bu sözcüğü unut"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Dosya açılamadı"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Çeviri yapılamadı"
 
 msgid "Print Message"
 msgstr "İletiyi Yazdır"

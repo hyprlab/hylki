@@ -4373,6 +4373,13 @@ msgstr "Nachrichten unverschlüsselt speichern?"
 msgid "Store Unencrypted"
 msgstr "Unverschlüsselte Speicherung"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Alias bearbeiten"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Aufgabe bearbeiten"
 
@@ -4986,6 +4993,10 @@ msgstr "Name und Farbe…"
 
 msgid "Color…"
 msgstr "Farbe…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Alias hinzufügen…"
 
 msgid "Refresh"
 msgstr "Aktualisieren"
@@ -9381,6 +9392,14 @@ msgstr "Systemsprache ({language})"
 
 msgid "Forget this word"
 msgstr "Dieses Wort vergessen"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Der Inhalt konnte nicht gelesen werden."
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Übersetzung nicht möglich"
 
 msgid "Print Message"
 msgstr "Nachricht drucken"

@@ -4427,6 +4427,13 @@ msgid "Store Unencrypted"
 msgstr "Onversleuteld opslaan"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Alias bewerken"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Tag bewerken"
 
@@ -5120,6 +5127,10 @@ msgstr "Map hernoemen…"
 #, fuzzy
 msgid "Color…"
 msgstr "Kleur"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Alias toevoegen…"
 
 msgid "Refresh"
 msgstr "Vernieuwen"
@@ -9639,6 +9650,14 @@ msgstr "Systeemtaal — {language}"
 
 msgid "Forget this word"
 msgstr "Vergeet dit woord"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Kon niet vertalen"
 
 msgid "Print Message"
 msgstr "Bericht afdrukken"

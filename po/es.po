@@ -4338,6 +4338,13 @@ msgstr "¿Almacenar el correo sin cifrar?"
 msgid "Store Unencrypted"
 msgstr "Almacenar sin cifrar"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Editar alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Editar tarea"
 
@@ -4941,6 +4948,10 @@ msgstr "Nombre y color…"
 
 msgid "Color…"
 msgstr "Color…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Añadir alias…"
 
 msgid "Refresh"
 msgstr "Actualizar"
@@ -9309,6 +9320,14 @@ msgstr "Idioma del sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Olvidar esta palabra"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "no se pudo leer"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "No se pudo traducir"
 
 msgid "Print Message"
 msgstr "Imprimir mensaje"

@@ -3970,6 +3970,12 @@ msgstr ""
 msgid "Store Unencrypted"
 msgstr ""
 
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr ""
 
@@ -4560,6 +4566,9 @@ msgid "Name and Color…"
 msgstr ""
 
 msgid "Color…"
+msgstr ""
+
+msgid "Set Alias…"
 msgstr ""
 
 msgid "Refresh"
@@ -8592,6 +8601,12 @@ msgid "System language ({language})"
 msgstr ""
 
 msgid "Forget this word"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
 msgstr ""
 
 msgid "Print Message"

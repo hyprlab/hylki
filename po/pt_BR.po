@@ -4327,6 +4327,13 @@ msgstr "Salvar emails sem criptografia?"
 msgid "Store Unencrypted"
 msgstr "Salvar sem criptografia"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Editar endereço alternativo"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Editar tarefa"
 
@@ -4929,6 +4936,10 @@ msgstr "Nome e cor…"
 
 msgid "Color…"
 msgstr "Cor…"
+
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Adicionar endereço alternativo…"
 
 msgid "Refresh"
 msgstr "Atualizar"
@@ -9252,6 +9263,14 @@ msgstr "Idioma do sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Esquecer esta palavra"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "não foi possível ler"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Não foi possível traduzir"
 
 msgid "Print Message"
 msgstr "Imprimir mensagem"
