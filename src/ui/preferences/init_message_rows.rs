@@ -93,6 +93,11 @@ impl Preferences {
         p.reader_zoom_row
             .set_model(Some(&gtk::StringList::new(&zoom_labels)));
         no_truncate(&p.reader_zoom_row);
+        super::init_rows::default_key_subtitle(
+            &p.reader_zoom_row,
+            crate::ui::keymap::Command::Zoom(0),
+            || i18n("Ctrl+0 returns to the default."),
+        );
         p.reader_zoom_row.set_selected(
             crate::config::READER_ZOOM_STEPS
                 .iter()

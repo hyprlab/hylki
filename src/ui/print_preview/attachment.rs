@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use gtk::prelude::*;
 use gtk::{cairo, gio};
 
-use super::{LAST, MARGIN_MM, POINTS_PER_MM};
+use super::{failure, LAST, MARGIN_MM, POINTS_PER_MM};
 use crate::i18n::i18n;
 
 /// Ask for the printer and the paper, then print `data`, the attachment
@@ -18,8 +18,7 @@ pub(crate) fn print_attachment(name: &str, data: &[u8], parent: Option<gtk::Wind
         match crate::ui::thumbnails::texture_from(data) {
             Some(t) => Some(t),
             None => {
-                tracing::warn!("printing an attachment: the image does not decode");
-                return;
+                return failure::show(parent.as_ref(), &i18n("The picture could not be read."));
             }
         }
     } else {
@@ -46,14 +45,11 @@ pub(crate) fn print_attachment(name: &str, data: &[u8], parent: Option<gtk::Wind
     let name = name.to_string();
     let chooser = dialog.clone();
     let owner = parent.clone();
-    chooser.setup(owner.as_ref(), gio::Cancellable::NONE, move |result| {
+    let over = parent.clone();
+    chooser.setup(over.as_ref(), gio::Cancellable::NONE, move |result| {
         let setup = match result {
             Ok(setup) => setup,
-            // Dismissing the dialog is not a failure.
-            Err(e) => {
-                tracing::debug!("print dialog dismissed: {e}");
-                return;
-            }
+            Err(e) => return failure::from_dialog(parent.as_ref(), &e),
         };
         let page = setup.page_setup();
         if let Some(printer) = setup.print_settings().printer() {
@@ -61,10 +57,7 @@ pub(crate) fn print_attachment(name: &str, data: &[u8], parent: Option<gtk::Wind
         }
         let path = match write_printable(&name, &data, texture.as_ref(), &page) {
             Ok(path) => path,
-            Err(e) => {
-                tracing::warn!("printing an attachment failed: {e}");
-                return;
-            }
+            Err(e) => return failure::show(parent.as_ref(), &e),
         };
         let file = gio::File::for_path(&path);
         dialog.print_file(
@@ -73,9 +66,7 @@ pub(crate) fn print_attachment(name: &str, data: &[u8], parent: Option<gtk::Wind
             &file,
             gio::Cancellable::NONE,
             move |r| {
-                if let Err(e) = r {
-                    tracing::warn!("printing an attachment failed: {e}");
-                }
+                failure::sent(owner.as_ref(), r);
                 let _ = std::fs::remove_file(&path);
             },
         );

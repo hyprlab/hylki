@@ -6,6 +6,7 @@
 use crate::cache::Cache;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::Folder;
+use crate::worker::chores::{auto_empty_due, auto_empty_roles, role_folder_path};
 use crate::worker::folders::{classify_with_source, number_folders};
 use crate::worker::{SeenMarks, WorkerEvent};
 
@@ -213,6 +214,49 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
         self.show_folder(folder_id, &path);
     }
 
+    /// Erase what has been in Junk or Trash longer than the account's choice
+    /// (#140), counted from when it was filed there. Mail the server would
+    /// not erase stays, and is tried again at the next look.
+    pub(super) async fn auto_empty(&mut self) {
+        if !auto_empty_due(&self.account, &mut self.last_auto_empty) {
+            return;
+        }
+        for (kind, role, days) in auto_empty_roles(&self.account) {
+            let Some(path) =
+                role_folder_path(&self.account, &self.folders, kind, role).filter(|p| p != INBOX)
+            else {
+                continue;
+            };
+            let Some(cache) = self.cache.as_ref() else {
+                return;
+            };
+            let now = crate::datefmt::now();
+            let cutoff = now - i64::from(days) * 86_400;
+            let uids = match cache.filed_before(self.account_id, &path, cutoff, now) {
+                Ok(uids) => uids,
+                Err(e) => {
+                    tracing::warn!("auto-empty: could not look through {path}: {e}");
+                    continue;
+                }
+            };
+            if uids.is_empty() {
+                continue;
+            }
+            let rows: Vec<(String, u32)> = uids.iter().map(|uid| (path.clone(), *uid)).collect();
+            if let Err(e) = self.erase(&rows).await {
+                tracing::warn!("auto-empty: could not empty {path}: {e}");
+                self.last_auto_empty = None;
+                continue;
+            }
+            self.show_folder(self.folder_id(&path), &path);
+            tracing::info!(
+                "auto-empty: deleted {} message(s) older than {days} days from {path} on account {}",
+                uids.len(),
+                self.account_id
+            );
+        }
+    }
+
     /// Make a local folder. The app drew it before asking (#554); the listing
     /// then says how it really is.
     pub(super) fn on_create_folder(&mut self, path: String) {
@@ -293,7 +337,8 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::models::FolderKind;
+    use crate::models::{FolderKind, Message};
+    use crate::worker::MailRequest;
 
     fn kind_of(folders: &[Folder], path: &str) -> Option<FolderKind> {
         folders.iter().find(|f| f.path == path).map(|f| f.kind)
@@ -365,6 +410,7 @@ mod tests {
             },
             offline: crate::worker::offline::Offline::default(),
             folders: seed_folders(1, None, &[]),
+            last_auto_empty: None,
         };
         let rt = tokio::runtime::Builder::new_current_thread()
             .enable_all()
@@ -379,6 +425,101 @@ mod tests {
         let c = worker.cache.as_ref().unwrap();
         assert!(c.uids_outside(1, INBOX).contains(&42));
         assert!(worker.folders.iter().any(|f| f.path == "Trash"));
+    }
+
+    /// Junk and Trash empty themselves (#140) only of mail the server has
+    /// erased too, and say nothing when it cannot be reached.
+    #[test]
+    fn mail_past_its_age_in_trash_stays_until_the_server_erases_it() {
+        let closed = std::net::TcpListener::bind("127.0.0.1:0")
+            .and_then(|l| l.local_addr())
+            .unwrap()
+            .port();
+        let account = crate::config::AccountConfig {
+            imap_host: "127.0.0.1".into(),
+            imap_port: closed,
+            protocol: crate::config::Protocol::Pop3,
+            empty_trash_days: 7,
+            ..crate::worker::test_support::sample_account()
+        };
+        let cache = Cache::in_memory().unwrap();
+        cache.save_messages(1, "Trash", &[crate::models::test_util::msg(1, 4, 42)]);
+        let long_ago = crate::datefmt::now() - 8 * 86_400;
+        assert!(cache
+            .filed_before(1, "Trash", 0, long_ago)
+            .unwrap()
+            .is_empty());
+        let mut worker = Pop3Worker {
+            account_id: 1,
+            account,
+            cache: Some(cache),
+            emit: |e| panic!("said something: {e:?}"),
+            offline: crate::worker::offline::Offline::default(),
+            folders: seed_folders(1, None, &[]),
+            last_auto_empty: None,
+        };
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        rt.block_on(worker.auto_empty());
+        let c = worker.cache.as_ref().unwrap();
+        assert_eq!(c.folder_counts(1, "Trash").0, 1);
+        assert!(worker.last_auto_empty.is_none(), "tried again next time");
+    }
+
+    /// Old mail (#842) is found in the inbox kept here and goes to the local
+    /// Trash without the server, which a sync then leaves there.
+    #[test]
+    fn old_mail_goes_to_the_local_trash() {
+        let cache = Cache::in_memory().unwrap();
+        let row = |uid, timestamp, starred| Message {
+            timestamp,
+            starred,
+            ..crate::models::test_util::msg(1, 1, uid)
+        };
+        cache.save_messages(
+            1,
+            INBOX,
+            &[row(1, 100, false), row(2, 100, true), row(3, 900, false)],
+        );
+        let found = std::cell::RefCell::new(None);
+        let mut worker = Pop3Worker {
+            account_id: 1,
+            account: crate::worker::test_support::sample_account(),
+            cache: Some(cache),
+            emit: |e| {
+                if let WorkerEvent::OldFound { gen: 5, uids } = e {
+                    *found.borrow_mut() = uids;
+                }
+            },
+            offline: crate::worker::offline::Offline::default(),
+            folders: seed_folders(1, None, &[]),
+            last_auto_empty: None,
+        };
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        rt.block_on(async {
+            let path = INBOX.to_string();
+            let find = MailRequest::FindOld {
+                path: path.clone(),
+                before: 500,
+                gen: 5,
+            };
+            worker.handle(find).await;
+            let uids = found.borrow_mut().take().expect("an answer");
+            assert_eq!(uids, [1]);
+            let dest = "Trash".to_string();
+            worker
+                .handle(MailRequest::MoveMessages { path, uids, dest })
+                .await;
+        });
+        let c = worker.cache.as_ref().unwrap();
+        assert_eq!(c.folder_counts(1, INBOX).0, 2);
+        assert_eq!(c.folder_counts(1, "Trash").0, 1);
+        assert!(c.uids_outside(1, INBOX).contains(&1));
     }
 
     #[test]
@@ -416,6 +557,7 @@ mod tests {
             emit: |_| {},
             offline: crate::worker::offline::Offline::default(),
             folders: seed_folders(1, None, &[]),
+            last_auto_empty: None,
         };
         let ids = ["a@x".to_string(), "b@x".to_string()];
         worker.move_back("Trash", INBOX, 1, &ids, &SeenMarks::unread(["a@x".into()]));

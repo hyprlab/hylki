@@ -88,6 +88,17 @@ impl AppModel {
         let Some(path) = self.resolve_folder_path(m) else {
             return;
         };
+        // A reply just sent has no copy on the server yet: the card keeps
+        // the tag for it, or passes it on to the copy once that is known.
+        if let Some(copy) = self.change_stand_in(m, |c| c.set_keyword(keyword, add)) {
+            let mut patched = m.clone();
+            patched.set_keyword(keyword, add);
+            self.show_tags(m, patched.keywords, patched.labels);
+            if let Some(copy) = copy {
+                self.set_tag(&copy, keyword, add);
+            }
+            return;
+        }
         self.pending_tags.insert(
             (m.account_id, path.clone(), m.uid, keyword.to_lowercase()),
             (
@@ -119,18 +130,34 @@ impl AppModel {
             _ => patched.set_keyword(keyword, add),
         }
         self.nudge_view_counts(&path, m, &patched);
-        let (keywords, labels) = (patched.keywords.clone(), patched.labels.clone());
-        let (aid, fid, id) = (m.account_id, m.folder_id, m.id);
+        self.show_tags(m, patched.keywords, patched.labels);
+        // In this tag's own view an untagged message has no row to keep.
+        if !add
+            && self.tag_view.as_ref().is_some_and(|(_, v)| {
+                v.as_deref()
+                    .is_some_and(|v| v.eq_ignore_ascii_case(keyword))
+            })
+        {
+            self.message_list.emit(MessageListInput::Remove(m.id));
+        }
+    }
+
+    /// Put `m`'s tags as they are now on every copy of it the UI holds.
+    fn show_tags(&mut self, m: &Message, keywords: Vec<String>, labels: Vec<String>) {
+        let (aid, fid, id, uid) = (m.account_id, m.folder_id, m.id, m.uid);
         let same = |c: &Message| c.account_id == aid && c.id == id;
+        // A conversation's card from another folder has an id of its own;
+        // in that folder's list the UID is what names it (#873).
+        let listed = |c: &Message| c.id == id || (uid != 0 && c.uid == uid);
         let patch = |c: &mut Message| {
             c.keywords = keywords.clone();
             c.labels = labels.clone();
         };
         if let Some(msgs) = self.message_cache.get_mut(&(aid, fid)) {
-            msgs.iter_mut().filter(|c| same(c)).for_each(patch);
+            msgs.iter_mut().filter(|c| listed(c)).for_each(patch);
         }
         if let Some(msgs) = self.unified_slices.get_mut(&(aid, fid)) {
-            msgs.iter_mut().filter(|c| same(c)).for_each(patch);
+            msgs.iter_mut().filter(|c| listed(c)).for_each(patch);
         }
         self.current_thread
             .iter_mut()
@@ -154,15 +181,6 @@ impl AppModel {
             p.controller
                 .emit(MessageWindowInput::SetKeywords(keywords, labels));
         }
-        // In this tag's own view an untagged message has no row to keep.
-        if !add
-            && self.tag_view.as_ref().is_some_and(|(_, v)| {
-                v.as_deref()
-                    .is_some_and(|v| v.eq_ignore_ascii_case(keyword))
-            })
-        {
-            self.message_list.emit(MessageListInput::Remove(id));
-        }
     }
 
     /// Star/unstar a message, updating the server, the list, and the reader.
@@ -170,15 +188,22 @@ impl AppModel {
         let Some(path) = self.resolve_folder_path(m) else {
             return;
         };
-        self.note_flag_star(m, &path, starred);
-        self.send_to(
-            m.account_id,
-            MailRequest::SetFlagged {
-                path,
-                uid: m.uid,
-                flagged: starred,
-            },
-        );
+        match self.change_stand_in(m, |c| c.starred = starred) {
+            // Kept on the card of a reply just sent until its copy is there.
+            Some(None) => {}
+            Some(Some(copy)) => self.set_star(&copy, starred),
+            None => {
+                self.note_flag_star(m, &path, starred);
+                self.send_to(
+                    m.account_id,
+                    MailRequest::SetFlagged {
+                        path,
+                        uid: m.uid,
+                        flagged: starred,
+                    },
+                );
+            }
+        }
         self.message_list.emit(MessageListInput::SetStarred {
             slot: (m.account_id, m.folder_id, m.id),
             starred,

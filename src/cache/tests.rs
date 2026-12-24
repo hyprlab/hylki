@@ -108,9 +108,9 @@ fn downloaded_mail_goes_and_the_index_stays() {
         c.conn.execute("INSERT INTO attachments (account_id, folder_path, uid, idx, name, data) VALUES (1, 'INBOX', ?1, 0, 'a', x'0102')", [uid]).unwrap();
     }
     assert_eq!(c.downloaded_size(), (10, 4));
-    assert_eq!(c.remove_downloaded(Some(300)).unwrap(), 1);
+    assert_eq!(c.remove_downloaded(Some(300), &[]).unwrap(), 1);
     assert_eq!(c.downloaded_size(), (5, 2));
-    assert_eq!(c.remove_downloaded(None).unwrap(), 1);
+    assert_eq!(c.remove_downloaded(None, &[]).unwrap(), 1);
     assert_eq!(c.downloaded_size(), (0, 0));
     let left: i64 = c
         .conn
@@ -592,6 +592,26 @@ fn a_folder_saved_whole_keeps_its_previews() {
     };
     c.save_messages(1, "Inbox", std::slice::from_ref(&m));
     assert_eq!(c.load_messages(1, "Inbox", 2), [m]);
+}
+
+#[test]
+fn a_failed_message_batch_leaves_the_previous_folder_intact() {
+    use crate::models::test_util::msg;
+
+    let c = Cache::in_memory().unwrap();
+    let original = [msg(1, 1, 1)];
+    c.save_messages(1, "INBOX", &original);
+    c.conn
+        .execute_batch(
+            "CREATE TEMP TRIGGER reject_last BEFORE INSERT ON messages
+             WHEN NEW.uid = 3 BEGIN SELECT RAISE(ABORT, 'last row'); END;",
+        )
+        .unwrap();
+    let batch = [msg(1, 1, 2), msg(1, 1, 3)];
+    c.save_messages(1, "INBOX", &batch);
+    assert_eq!(c.load_messages(1, "INBOX", 1), original);
+    c.upsert_messages(1, "INBOX", &batch);
+    assert_eq!(c.load_messages(1, "INBOX", 1), original);
 }
 
 /// Every sync re-saves headers the cache already holds. Rewriting a row

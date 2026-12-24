@@ -29,7 +29,7 @@ use crate::worker::{summary_from_raw, MailRequest, WorkerEvent};
 pub(super) mod copy;
 mod handle;
 mod import;
-mod maildir;
+pub(super) mod maildir;
 mod ops;
 pub(super) mod sent;
 
@@ -487,10 +487,10 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             return;
         };
         for uid in uids {
-            let kept = self
-                .store
-                .read(&path, uid)
-                .is_ok_and(|raw| keep(c, self.account_id, &path, uid, &raw, false));
+            let kept = self.store.read(&path, uid).is_ok_and(|raw| {
+                let account = (self.account_id, self.account.email.as_str());
+                keep(c, account, &path, uid, &raw, false)
+            });
             if !kept {
                 self.offline.not_kept(&path, uid);
             }

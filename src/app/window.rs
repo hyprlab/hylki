@@ -1,18 +1,19 @@
 //! The main window: its size and breakpoints, and the app and window actions.
 
 use adw::prelude::*;
-use relm4::actions::{AccelsPlus, ActionGroupName, RelmAction, RelmActionGroup};
+use relm4::actions::{ActionGroupName, RelmAction, RelmActionGroup};
 use relm4::prelude::*;
 
 use crate::config;
+use crate::ui::keymap::Command;
 
 use super::accounts::finish_keyring_writes;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::{
     AboutAction, AccountsAction, AppModelWidgets, ConsoleAction, FindAction, FullscreenAction,
-    OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction, RedoAction,
-    ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
+    ImportMailAction, OpenFileAction, PreferencesAction, PrintAction, PrintPreviewAction,
+    RedoAction, ShortcutsAction, StatusBarAction, UndoAction, UpdatesAction, WindowActionGroup,
 };
 
 /// Which saved size a window keeps: the main window's, or the one every
@@ -363,123 +364,45 @@ impl AppModel {
             exit_now(&outgoing, &merges)
         });
         app.add_action(&quit);
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(&app, "app.quit", &["<Ctrl>q"]);
-        // Ctrl+Shift+A shows or hides the sidebar's account sections,
-        // Ctrl+Shift+B its New Message button (#750) and Ctrl+Shift+C opens
-        // the console, but in a composer they are Thunderbird's Attach, Bcc
-        // and Cc (#490, #491). An application key
-        // reaches the main window before the composer in it, so the two
+        // Shown or hidden: the sidebar's account sections, its New Message
+        // button (#750) and the console. In a composer their keys attach
+        // files and go to Bcc and Cc (#490, #491), and an accelerator
+        // reaches the main window before the composer in it, so they
         // belong to actions of their own that ask where the focus is
-        // (AppMsg::ComposerKey). The menus keep the real actions, with
-        // the keys shown beside them, so a click there never reaches a
-        // composer that had the focus before.
-        for (name, keyval, accel) in [
-            ("accounts-key", gtk::gdk::Key::a, "<Ctrl><Shift>a"),
-            ("compose-button-key", gtk::gdk::Key::b, "<Ctrl><Shift>b"),
-            ("console-key", gtk::gdk::Key::c, "<Ctrl><Shift>c"),
+        // (AppMsg::ComposerKey).
+        for (name, command) in [
+            ("accounts-key", Command::Accounts),
+            ("compose-button-key", Command::ComposeButton),
+            ("console-key", Command::Console),
         ] {
             let action = gtk::gio::SimpleAction::new(name, None);
             let s = sender.clone();
-            action.connect_activate(move |_, _| s.input(AppMsg::ComposerKey(keyval)));
+            action.connect_activate(move |_, _| s.input(AppMsg::ComposerKey(command)));
             app.add_action(&action);
-            gtk::prelude::GtkApplicationExt::set_accels_for_action(
-                &app,
-                &format!("app.{name}"),
-                &[accel],
-            );
         }
-        // Ctrl+Alt+1, 2 and 3: the reader right of the list, below it, or
-        // off (#475). The menu shows them beside its radio items.
-        for (pane, accel) in [
-            (config::ReadingPane::Right, "<Ctrl><Alt>1"),
-            (config::ReadingPane::Below, "<Ctrl><Alt>2"),
-            (config::ReadingPane::Off, "<Ctrl><Alt>3"),
-        ] {
-            gtk::prelude::GtkApplicationExt::set_accels_for_action(
-                &app,
-                &format!("app.reading-pane::{}", pane.key()),
-                &[accel],
-            );
-        }
-        // Ctrl+Shift+D shows or hides the calendar's day panel (#715).
-        let day_panel = gtk::gio::SimpleAction::new("day-panel", None);
-        let s = sender.clone();
-        day_panel.connect_activate(move |_, _| s.input(AppMsg::ToggleDayPanel));
-        app.add_action(&day_panel);
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(
-            &app,
-            "app.day-panel",
-            &["<Ctrl><Shift>d"],
-        );
-        // Ctrl+Shift+O the task panel, in the same place (#783): O for
-        // to-do, the letters of "task" being taken.
-        let task_panel = gtk::gio::SimpleAction::new("task-panel", None);
-        let s = sender.clone();
-        task_panel.connect_activate(move |_, _| s.input(AppMsg::ToggleTaskPanel));
-        app.add_action(&task_panel);
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(
-            &app,
-            "app.task-panel",
-            &["<Ctrl><Shift>o"],
-        );
-        // F9 folds or opens the sidebar, as the sidebar button does: GNOME's
-        // key for a sidebar (Files, Text Editor, Builder).
-        let toggle_sidebar = gtk::gio::SimpleAction::new("toggle-sidebar", None);
-        let s = sender.clone();
-        toggle_sidebar.connect_activate(move |_, _| s.input(AppMsg::ToggleSidebar));
-        app.add_action(&toggle_sidebar);
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(
-            &app,
-            "app.toggle-sidebar",
-            &["F9"],
-        );
-        // Ctrl+Shift+L switches the classic layout on and off (L for
-        // Layout, the menu it is in).
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(
-            &app,
-            "app.classic-layout",
-            &["<Ctrl><Shift>l"],
-        );
-        // Ctrl+Shift+F switches Focus Mode on and off.
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(
-            &app,
-            "app.focus-mode",
-            &["<Ctrl><Shift>f"],
-        );
-        // F5 checks for new mail, as Refresh does, whichever key map is
-        // on (#678).
-        let refresh = gtk::gio::SimpleAction::new("refresh", None);
-        let s = sender.clone();
-        refresh.connect_activate(move |_, _| s.input(AppMsg::Refresh));
-        app.add_action(&refresh);
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(&app, "app.refresh", &["F5"]);
-        // Ctrl+ / Ctrl- / Ctrl+0: message zoom, the bodies alone. The
-        // = key stands in for + on layouts where + needs Shift, and the
-        // keypad's keys count too, as in every browser.
-        for (name, step, keys) in [
-            (
-                "zoom-in",
-                1i8,
-                &["<Ctrl>plus", "<Ctrl>equal", "<Ctrl>KP_Add"][..],
-            ),
-            ("zoom-out", -1, &["<Ctrl>minus", "<Ctrl>KP_Subtract"][..]),
-            ("zoom-reset", 0, &["<Ctrl>0", "<Ctrl>KP_0"][..]),
+        // The calendar's day panel (#715) and the task panel in the same
+        // place (#783), the sidebar folded or opened as its button does, a
+        // check for new mail as Refresh does, whichever key map is on
+        // (#678), and the message zoom, the bodies alone.
+        for (name, msg) in [
+            ("day-panel", (|| AppMsg::ToggleDayPanel) as fn() -> AppMsg),
+            ("task-panel", || AppMsg::ToggleTaskPanel),
+            ("toggle-sidebar", || AppMsg::ToggleSidebar),
+            ("refresh", || AppMsg::Refresh),
+            ("zoom-in", || AppMsg::ZoomKey(1)),
+            ("zoom-out", || AppMsg::ZoomKey(-1)),
+            ("zoom-reset", || AppMsg::ZoomKey(0)),
         ] {
             let action = gtk::gio::SimpleAction::new(name, None);
             let s = sender.clone();
-            action.connect_activate(move |_, _| s.input(AppMsg::ZoomKey(step)));
+            action.connect_activate(move |_, _| s.input(msg()));
             app.add_action(&action);
-            gtk::prelude::GtkApplicationExt::set_accels_for_action(
-                &app,
-                &format!("app.{name}"),
-                keys,
-            );
         }
         // Ctrl+W closes the window only (issue #64): with "run in the
         // background" on, mail keeps arriving — unlike Ctrl+Q, which
         // quits outright. GTK's built-in window.close action does
         // exactly the same as the titlebar's close button.
-        gtk::prelude::GtkApplicationExt::set_accels_for_action(&app, "window.close", &["<Ctrl>w"]);
+        crate::ui::keymap::install();
 
         // Activating the app again — its icon, a notification, or the
         // autostart entry — brings the hidden window back rather than doing
@@ -539,6 +462,10 @@ pub(super) fn install_window_actions(
     group.add_action(RelmAction::<OpenFileAction>::new_stateless(move |_| {
         open_sender.input(AppMsg::PickMessageFile);
     }));
+    let import_sender = sender.clone();
+    group.add_action(RelmAction::<ImportMailAction>::new_stateless(move |_| {
+        import_sender.input(AppMsg::ImportMail);
+    }));
     // The status bar reveals itself for errors; this is the manual path
     // (the dedicated button is gone from the sidebar).
     let status_sender = sender.clone();
@@ -594,29 +521,5 @@ pub(super) fn install_window_actions(
     root.insert_action_group(WindowActionGroup::NAME, Some(&group));
     crate::ui::context_menu::register_actions(WindowActionGroup::NAME, &group);
 
-    // A real accelerator rather than a key handler: GTK matches these before
-    // the keystroke reaches whatever has focus, so Ctrl+? works while reading
-    // a message (the web view would otherwise swallow it). Both spellings are
-    // bound because layouts disagree about whether Ctrl+Shift+/ arrives as
-    // `question` or as `slash`, and F1 is the GNOME convention.
-    relm4::main_application().set_accelerators_for_action::<PrintAction>(&["<Ctrl>p"]);
-    relm4::main_application()
-        .set_accelerators_for_action::<PrintPreviewAction>(&["<Ctrl><Shift>p"]);
-    // A window action, so Ctrl+O opens a message file from the main window
-    // and does nothing in a composer or message window (#398).
-    relm4::main_application().set_accelerators_for_action::<OpenFileAction>(&["<Ctrl>o"]);
-    relm4::main_application().set_accelerators_for_action::<StatusBarAction>(&["<Ctrl><Shift>s"]);
-    relm4::main_application().set_accelerators_for_action::<FindAction>(&["<Ctrl>f"]);
-    relm4::main_application().set_accelerators_for_action::<FullscreenAction>(&["F11"]);
-    // On the menu's action, so the menu shows the keys beside Settings
-    // (#513).
-    relm4::main_application().set_accelerators_for_action::<AccountsAction>(&["<Ctrl>comma"]);
-    relm4::main_application().set_accelerators_for_action::<ShortcutsAction>(&[
-        "<Ctrl>question",
-        "<Ctrl><Shift>question",
-        "<Ctrl>slash",
-        "<Ctrl><Shift>slash",
-        "F1",
-    ]);
     (undo_action, redo_action)
 }

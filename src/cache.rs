@@ -22,6 +22,7 @@ mod gallery_versions;
 mod local_copies;
 mod messages;
 mod offline;
+mod old_mail;
 mod open;
 mod owners;
 mod outbox;
@@ -39,6 +40,7 @@ pub(crate) use assistant::{MailScope, ScopedFolder};
 pub(crate) use gallery::*;
 pub(crate) use local_copies::CopyKey;
 pub(crate) use messages::*;
+pub(crate) use offline::pop3_accounts;
 pub(crate) use smart::TagMarks;
 pub(crate) use text_index::body_text;
 

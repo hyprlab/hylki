@@ -182,6 +182,10 @@ msgstr "Просмотренные вложения"
 msgid "Read an attachment"
 msgstr "Прочитать вложение"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Прочитать вложение"
+
 msgid "Looked up contacts"
 msgstr "Выполнил поиск контактов"
 
@@ -251,6 +255,10 @@ msgstr "Разметка"
 
 msgid "Open Message File…"
 msgstr "Открыть файл сообщения…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Импортировать файл…"
 
 msgid "Print Preview…"
 msgstr "Предпросмотр печати…"
@@ -377,6 +385,9 @@ msgstr "Сохранить как файл…"
 msgid "More"
 msgstr "Ещё"
 
+msgid "Import…"
+msgstr "Импортировать…"
+
 msgid "Copy To…"
 msgstr "Копировать в…"
 
@@ -443,10 +454,6 @@ msgstr "Нет папки для установки."
 #, fuzzy
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Сервис Evolution Data Server недоступен"
-
-#, fuzzy
-msgid "The file holds no events."
-msgstr "Не удалось открыть файл"
 
 msgid "A group needs a name."
 msgstr "Группе необходимо название."
@@ -1117,6 +1124,38 @@ msgstr "Ваш ответ отправлен: возможно."
 msgid "Your answer has been sent: declined."
 msgstr "Ваш ответ отправлен: отклонено."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Поиск сообщений (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Поиск сообщений"
+
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Новое событие"
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Найти в сообщении (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Найти в сообщении"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Предпросмотр печати (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Предпросмотр печати (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Предпросмотр печати (Ctrl+Shift+P)"
+
 msgid "Retry"
 msgstr "Повторить"
 
@@ -1232,6 +1271,65 @@ msgstr "Сортировать"
 msgid "New Message from Template…"
 msgstr "Новое сообщение из шаблона…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Подготовил сообщение"
+msgstr[1] "Подготовил сообщение"
+msgstr[2] "Подготовил сообщение"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Входящие"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Настройки импортированы"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Продолжить редактирование"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Импорт"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Перемещение {n} сообщения в «{account}»…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Импорт сообщений: {done} из {total}…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Не удалось переместить {n} сообщение в «{account}»: {error}"
+msgstr[1] "Не удалось переместить {n} сообщения в «{account}»: {error}"
+msgstr[2] "Не удалось переместить {n} сообщений в «{account}»: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Не удалось подключиться к серверу."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Отправка {n} сообщения…"
@@ -1298,6 +1396,79 @@ msgstr[0] "Копирование {n} сообщения на этот комп�
 msgstr[1] "Копирование {n} сообщений на этот компьютер…"
 msgstr[2] "Копирование {n} сообщений на этот компьютер…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Move to Trash"
+msgstr "Отправить в корзину"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Год"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Отправка сообщения…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Пока нет писем для ответа."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} письмо"
+msgstr[1] "{n} письма"
+msgstr[2] "{n} писем"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Не удалось открыть файл"
+
+msgid "No {v1} folder available"
+msgstr "Нет доступной папки {v1}"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Удалить {n} сообщений"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Автоматически очищать «Спам»"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Не удалось скопировать {n} сообщение в «{account}»: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Не удалось открыть файл"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1317,38 +1488,11 @@ msgstr "Отправка «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Открыть или свернуть переписку в списке"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr ""
-"Отображать переключатель в заголовке сообщения рядом с именем учётной записи."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Добавить или удалить тег (первые девять — в порядке настроек)"
 
 msgid "Remove every tag"
 msgstr "Удалить все теги"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Показать удалённое содержимое"
-
-msgid "Print the message you are reading"
-msgstr "Печать открытого сообщения"
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "New message from a template"
-msgstr "Новое сообщение из шаблона"
 
 msgid "Send the message you are writing"
 msgstr "Отправить создаваемое сообщение"
@@ -1381,62 +1525,14 @@ msgstr ""
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Повторить отменённое действие (Ctrl+Y делает то же самое)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Показать строку состояния (также: удерживание «Обновить»)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Показывать или скрывать учётные записи на боковой панели"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Свернуть боковую панель"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Включить или выключить режим концентрации"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Полноэкранный режим включен или выключен"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Включить или выключить режим концентрации"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Область чтения справа от списка, под ним или выключена"
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Увеличить или уменьшить масштаб сообщения"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Удалить это сообщение"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Открыть файл сообщения"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Поиск в окне «Параметры», когда оно открыто"
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Консольный режим (если включен в Настройках)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Закрыть окно (фоновая синхронизация продолжит работу)"
 
 msgid "Quit Hylki entirely"
 msgstr "Полностью выйти из Hylki"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Палитра команд: действия поиска, папки и теги"
-
-msgid "Command palette, actions only"
-msgstr "Палитра команд, только действия"
 
 msgid "Preview the highlighted attachment"
 msgstr "Предпросмотр выделенного вложения"
@@ -1486,9 +1582,6 @@ msgstr "Действие"
 msgid "Reply to All"
 msgstr "Ответить всем"
 
-msgid "Find in Message"
-msgstr "Найти в сообщении"
-
 msgid "Delete Permanently"
 msgstr "Удалить навсегда"
 
@@ -1514,9 +1607,6 @@ msgstr "Повторить"
 
 msgid "Check for New Mail"
 msgstr "Проверить новую почту"
-
-msgid "Search Messages"
-msgstr "Поиск сообщений"
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -1836,9 +1926,6 @@ msgstr ""
 "Они будут удалены с сервера, а не отправлены в корзину. Это невозможно "
 "отменить."
 
-msgid "No {v1} folder available"
-msgstr "Нет доступной папки {v1}"
-
 msgid "No Junk folder available for this account"
 msgstr "Для этой учётной записи недоступна папка «Спам»"
 
@@ -1991,10 +2078,6 @@ msgstr "Не удалось добавить событие: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Не удалось добавить задачу: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Не удалось подключиться к серверу."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2276,27 +2359,8 @@ msgstr "Главное меню"
 msgid "Collapse sidebar"
 msgstr "Свернуть боковую панель"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Поиск сообщений (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Поиск, фильтры и сортировка"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Предпросмотр печати (Ctrl+Shift+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Предпросмотр печати (Ctrl+Shift+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Предпросмотр печати (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Найти в сообщении (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Загрузка вложений…"
@@ -2883,11 +2947,11 @@ msgstr "DMARC (подлинность адреса в поле «От»)"
 msgid "DKIM (signature)"
 msgstr "DKIM (цифровая подпись)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (сервер отправки)"
-
 msgid "Signed by: {d}"
 msgstr "Подписано: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (сервер отправки)"
 
 msgid "Checked by: {who}"
 msgstr "Проверено: {who}"
@@ -3380,9 +3444,6 @@ msgstr "Изменить псевдоним"
 
 msgid "Add Alias"
 msgstr "Добавить псевдоним"
-
-msgid "Save"
-msgstr "Сохранить"
 
 msgid "Display name (optional)"
 msgstr "Необязательно. Отображается вместо инициалов."
@@ -3952,9 +4013,6 @@ msgstr "Все, кроме мусора и барахла"
 msgid "Remove smart folder"
 msgstr "Удалить смарт-папку"
 
-msgid "Inbox"
-msgstr "Входящие"
-
 msgid "Sent"
 msgstr "Отправленные"
 
@@ -4426,6 +4484,13 @@ msgid "Store Unencrypted"
 msgstr "Хранить без шифрования"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Изменить псевдоним"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Редактировать тег"
 
@@ -4741,19 +4806,6 @@ msgstr "Везде"
 msgid "Unit"
 msgstr ""
 
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Год"
-
 msgid "Day {n}"
 msgstr ""
 
@@ -4798,6 +4850,45 @@ msgstr[1] "ещё {n} адреса"
 msgstr[2] "ещё {n} адресов"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Календарь"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Импортировать в"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Не удалось создать папку: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Импортировать в"
+msgstr[1] "Импортировать в"
+msgstr[2] "Импортировать в"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Could not import: {e}"
+msgstr "Не удалось импортировать: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "Метка добавлена к {n} письму"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Встреча"
 
@@ -4809,10 +4900,6 @@ msgstr "Подробности"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "Метка добавлена к {n} письму"
 
 msgid "Going"
 msgstr ""
@@ -4863,16 +4950,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Не удалось перевести: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Календарь"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Импортировать в"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Отписаться от «{name}»?"
 
@@ -4901,22 +4978,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Настройки"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "Не удалось создать папку: {e}"
-
-msgid "Import"
-msgstr "Импорт"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Could not import: {e}"
-msgstr "Не удалось импортировать: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -4949,6 +5010,16 @@ msgstr "Нечего экспортировать."
 #, fuzzy
 msgid "More Details…"
 msgstr "Подробности"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Новое событие"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5134,6 +5205,10 @@ msgstr "Переименовать папку…"
 msgid "Color…"
 msgstr "Цвет"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Добавить псевдоним…"
+
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -5197,16 +5272,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Поиск отправителей"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Новое событие"
 
 #, fuzzy
 msgid "No Calendars"
@@ -5908,6 +5973,10 @@ msgstr "Получатель предпочитает зашифрованную
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Нет ключа OpenPGP: почту для этого получателя нельзя зашифровать."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Ключ OpenPGP отправлен вместе с их письмом (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -7023,8 +7092,8 @@ msgstr[1] "Новое сообщение"
 msgstr[2] "Новое сообщение"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Копировать в…"
+msgid "Import All…"
+msgstr "Импортировать все"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7130,6 +7199,20 @@ msgstr "Открыть или свернуть переписку в списк�
 msgid "Fold every conversation in the list"
 msgstr "Открыть или свернуть переписку в списке"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr ""
+"Отображать переключатель в заголовке сообщения рядом с именем учётной записи."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Переслать"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr ""
+"Отображать переключатель в заголовке сообщения рядом с именем учётной записи."
+
 msgid "Reply to all"
 msgstr "Ответить всем"
 
@@ -7197,11 +7280,27 @@ msgstr "Переместить в папку"
 msgid "Undo the last action"
 msgstr "Отменить последнее действие"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Показать удалённое содержимое"
+
+msgid "Print the message you are reading"
+msgstr "Печать открытого сообщения"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Написать"
 
 msgid "Compose in a window"
 msgstr "Написать в окне"
+
+msgid "New message from a template"
+msgstr "Новое сообщение из шаблона"
 
 msgid "Check for new mail"
 msgstr "Проверка новой почты"
@@ -7209,6 +7308,71 @@ msgstr "Проверка новой почты"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Сочетания клавиш"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Палитра команд: действия поиска, папки и теги"
+
+msgid "Command palette, actions only"
+msgstr "Палитра команд, только действия"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Открыть файл сообщения"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Включить или выключить режим концентрации"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Свернуть боковую панель"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Показывать или скрывать учётные записи на боковой панели"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Показать сообщение"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Консольный режим (если включен в Настройках)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Включить или выключить режим концентрации"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Включить или выключить режим концентрации"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Полноэкранный режим включен или выключен"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Показать или скрыть боковую панель"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Показать или скрыть метки"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Увеличить или уменьшить масштаб сообщения"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Увеличить или уменьшить масштаб сообщения"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Удалить это сообщение"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Показать строку состояния (также: удерживание «Обновить»)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7218,6 +7382,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Файл не является текстовым файлом"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
@@ -7256,6 +7427,60 @@ msgstr ""
 "браузере\n"
 "• Обновление пакета «xdg-desktop-portal» и повторный вход в систему могут "
 "исправить прямое открытие ссылок"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Папки"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Папки этой учётной записи не могут содержать другие папки."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Добавить фильтр"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Добавить папку"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Нет сообщений"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "В {folder}"
+msgstr[1] "В {folder}"
+msgstr[2] "В {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Импорт файлов Mbox"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Добавить фильтр…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Открыть файл сообщения"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Добавить папку"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Учётные записи Microsoft 365 проверяются с интервалом, указанным выше."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "To необходимо поле, содержащее адрес, например {{Email}}."
@@ -7558,10 +7783,6 @@ msgstr "Совпадений не найдено"
 msgid "{cur} of {total}"
 msgstr "{cur} из {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Сбросить масштаб сообщения к исходному"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7582,6 +7803,14 @@ msgstr "Режим чтения"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Загрузка…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Сбросить масштаб сообщения к исходному"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Сбросить масштаб сообщения к исходному"
 
 msgid "Show quoted text"
 msgstr "Показать цитируемый текст"
@@ -8167,9 +8396,6 @@ msgstr "Сервер keys.openpgp.org узнает, кому вы пишете."
 msgid "Your keys"
 msgstr "Ваши ключи"
 
-msgid "Import…"
-msgstr "Импортировать…"
-
 msgid "Generate…"
 msgstr "Сгенерировать…"
 
@@ -8538,6 +8764,9 @@ msgstr "Режим чтения: включён"
 msgid "Reader View off"
 msgstr "Режим чтения: выключен"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 возвращает значение по умолчанию."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Требуется Sushi — средство предпросмотра файлов GNOME."
 
@@ -8570,6 +8799,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Добавить слово"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Выкл. оставляет только единый раздел. Переключитесь с помощью Ctrl+Shift+A "
+"или главного меню."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Остаётся только общий раздел."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8630,6 +8870,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "ПО"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 включает и выключает полноэкранный режим."
+
 msgid "A year"
 msgstr "Год"
 
@@ -8671,14 +8914,18 @@ msgstr "Восстановить по умолчанию"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 msgid "Restore Default"
 msgstr "Восстановить настройки по умолчанию"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8692,9 +8939,6 @@ msgstr "Удалить этот ключ?"
 #, fuzzy
 msgid "Replace"
 msgstr "Ответил"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8793,6 +9037,9 @@ msgstr "Находит почту, которая еще не загружена
 msgid "Read attachments"
 msgstr "Читать вложения"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Подготовьте сообщения"
 
@@ -8807,9 +9054,6 @@ msgstr "Добавляйте и удаляйте теги"
 
 msgid "Move and archive"
 msgstr "Переместить и заархивировать"
-
-msgid "Move to Trash"
-msgstr "Отправить в корзину"
 
 msgid "See open conversation"
 msgstr "Посмотреть открытую переписку"
@@ -9001,6 +9245,14 @@ msgstr ""
 "Пока он включен, эта страница определяет макет вместо других настроек. "
 "Ctrl+Shift+F или главное меню включает его."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Пока он включен, эта страница определяет макет вместо других настроек. "
+"Ctrl+Shift+F или главное меню включает его."
+
 msgid "Start in Focus Mode"
 msgstr "Запускать в режиме концентрации"
 
@@ -9147,6 +9399,10 @@ msgstr "Выкл. также останавливает загрузку пре�
 
 msgid "Group by date"
 msgstr "Группировать по дате"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Показать сообщение"
 
 msgid "Avatars and Tags"
 msgstr ""
@@ -9299,13 +9555,6 @@ msgstr "Классический"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Показывать учётные записи"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Выкл. оставляет только единый раздел. Переключитесь с помощью Ctrl+Shift+A "
-"или главного меню."
 
 #, fuzzy
 msgid "Show New Message button"
@@ -9477,15 +9726,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Не удалось установить расширение"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Удалить загруженную почту?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Почта и вложения на этом компьютере удаляются и загружаются снова при "
 "открытии. На сервере ничего не меняется."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Удалить загруженную почту?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Не удалось удалить расширение"
@@ -9525,6 +9779,14 @@ msgstr "Системный язык — {language}"
 
 msgid "Forget this word"
 msgstr "Удалить это слово"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Не удалось открыть файл"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Не удалось перевести"
 
 msgid "Print Message"
 msgstr "Печать сообщения"
@@ -9807,6 +10069,10 @@ msgstr "Применить фильтры"
 
 msgid "Edit Filter…"
 msgstr "Редактировать фильтр…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Удалить {n} сообщений"
 
 msgid "Rename Folder…"
 msgstr "Переименовать папку…"
@@ -10569,9 +10835,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Не удалось импортировать {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Импорт сообщений: {done} из {total}…"
 
 msgid "A folder by that name already exists"
 msgstr "Папка с таким названием уже существует"
@@ -11491,9 +11754,6 @@ msgstr ""
 msgid "Mark as read when moved to Trash"
 msgstr "Отметить как прочитанное или непрочитанное"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 возвращает значение по умолчанию."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Начинать сообщения с этой подписью"
@@ -11642,9 +11902,6 @@ msgstr "Запускается в скрытом режиме."
 msgid "Start fullscreen"
 msgstr "Запускать в полноэкранном режиме"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 включает и выключает полноэкранный режим."
-
 msgid "Show a tray icon"
 msgstr "Показывать значок в трее"
 
@@ -11676,9 +11933,6 @@ msgstr "Ключи Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Заменяет одноклавишные сочетания клавиш эквивалентами Gmail."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Строка состояния"
@@ -11924,6 +12178,13 @@ msgstr "Общие входящие в светлом режиме"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Область чтения справа от списка, под ним или выключена"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Копировать в…"
+
 #, fuzzy
 #~ msgid "Hover Actions"
 #~ msgstr "Действия"
@@ -12008,9 +12269,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Скрывать учётные записи на боковой панели"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Остаётся только общий раздел."
 
 #~ msgid "Fold up the accounts"
 #~ msgstr "Сложите счета"
@@ -12180,9 +12438,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Предпросмотр в формате PDF"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Показать или скрыть боковую панель"
 
 #~ msgid "Reading Pane Off"
 #~ msgstr "Панель чтения выключена"

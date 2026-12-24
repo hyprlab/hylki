@@ -28,6 +28,15 @@ pub(super) struct Provisional {
     pub(super) answers: String,
 }
 
+/// What a reply sent from here was tagged and starred with on its stand-in
+/// card, for its copy (#873). Kept once the copy has taken the card over: a
+/// menu opened before that still names the stand-in, which has no UID.
+pub(super) struct StandIn {
+    card: Provisional,
+    /// Its copy, once a folder's list has shown it.
+    copy: Option<Message>,
+}
+
 /// A file a reply sent from here went with, as its card lists it, and
 /// where it is on disk for opening it from the card.
 pub(super) struct SentFile {
@@ -63,6 +72,17 @@ impl Provisional {
             && m.account_id == self.message.account_id
             && m.timestamp >= self.message.timestamp - 30
             && m.references.split_whitespace().any(|x| x == self.answers)
+    }
+
+    /// This reply's own copy among `messages`: from the same sender, as
+    /// others answer the same message, and the one dated nearest, as a
+    /// second reply does too.
+    fn copy_in<'a>(&self, messages: &'a [Message]) -> Option<&'a Message> {
+        messages
+            .iter()
+            .filter(|m| self.copied_by(m))
+            .filter(|m| m.from_addr.eq_ignore_ascii_case(&self.message.from_addr))
+            .min_by_key(|m| (m.timestamp - self.message.timestamp).abs())
     }
 }
 
@@ -336,6 +356,18 @@ impl AppModel {
             .last()
             .unwrap_or_default()
             .to_string();
+        let mut card = message.clone();
+        card.body = String::new();
+        self.stand_ins.insert(
+            (account_id, id),
+            StandIn {
+                card: Provisional {
+                    message: card,
+                    answers: answers.clone(),
+                },
+                copy: None,
+            },
+        );
         self.provisionals.insert(
             (account_id, id),
             Provisional {
@@ -367,6 +399,86 @@ impl AppModel {
         true
     }
 
+    /// Whether `m` is the stand-in card of a reply sent from here, which
+    /// has no UID to tag or star.
+    pub(super) fn is_stand_in(&self, m: &Message) -> bool {
+        m.uid == 0 && self.stand_ins.contains_key(&(m.account_id, m.id))
+    }
+
+    /// Make `change` to the stand-in card `m`, for its copy to take over.
+    /// `None` when `m` is not one; else the copy as it was, when it is known
+    /// by now.
+    pub(super) fn change_stand_in(
+        &mut self,
+        m: &Message,
+        change: impl Fn(&mut Message),
+    ) -> Option<Option<Message>> {
+        if !self.is_stand_in(m) {
+            return None;
+        }
+        let key = (m.account_id, m.id);
+        if let Some(p) = self.provisionals.get_mut(&key) {
+            change(&mut p.message);
+        }
+        let s = self.stand_ins.get_mut(&key)?;
+        change(&mut s.card.message);
+        let copy = s.copy.clone();
+        if let Some(c) = s.copy.as_mut() {
+            change(c);
+        }
+        Some(copy)
+    }
+
+    /// Give the copies among `messages` of replies sent from here the tags
+    /// and the star their stand-in cards were given while there was no copy
+    /// to put them on (#873). A tag then shows through the pending tags, as
+    /// one put on the copy itself does; a star is set here.
+    pub(super) fn settle_stand_ins(&mut self, messages: &mut [Message]) {
+        let found: Vec<((u32, u32), Message)> = self
+            .stand_ins
+            .iter()
+            .filter(|(_, s)| s.copy.is_none())
+            .filter_map(|(k, s)| {
+                let copy = s.card.copy_in(messages)?;
+                // The draft it was written as answers the same message, and
+                // one sent to oneself is in the Inbox as well as in Sent.
+                let own = copy.folder_id == s.card.message.folder_id
+                    || !(self.is_drafts_folder(copy.account_id, copy.folder_id)
+                        || self
+                            .inbox_of(copy.account_id)
+                            .is_some_and(|f| f.id == copy.folder_id));
+                own.then(|| (*k, copy.clone()))
+            })
+            .collect();
+        for (key, copy) in found {
+            let Some(s) = self.stand_ins.get_mut(&key) else {
+                continue;
+            };
+            let (keywords, starred) = (
+                s.card.message.keywords.clone(),
+                s.card.message.starred,
+            );
+            let mut settled = copy.clone();
+            for keyword in &keywords {
+                settled.set_keyword(keyword, true);
+            }
+            settled.starred |= starred;
+            s.copy = Some(settled);
+            for keyword in keywords.iter().filter(|k| !copy.has_keyword(k)) {
+                self.set_tag(&copy, keyword, true);
+            }
+            if starred && !copy.starred {
+                self.set_star(&copy, true);
+                for m in messages
+                    .iter_mut()
+                    .filter(|m| m.folder_id == copy.folder_id && m.uid == copy.uid)
+                {
+                    m.starred = true;
+                }
+            }
+        }
+    }
+
     /// Take a sent reply's stand-in card out of the conversation: its send
     /// was refused, and the composer is back.
     pub(super) fn drop_provisional(&mut self, in_reply_to: &str) {
@@ -381,6 +493,7 @@ impl AppModel {
         }
         for k in &refused {
             self.provisionals.remove(k);
+            self.stand_ins.remove(k);
             self.sent_files.remove(k);
         }
         let before = self.current_thread.len();
@@ -471,5 +584,32 @@ mod tests {
         };
         copy.account_id = 1;
         assert!(!empty.copied_by(&copy));
+    }
+
+    /// Two replies to one message are told apart by when they were sent, so
+    /// a tag goes to the copy of the one it was put on (#873).
+    #[test]
+    fn the_copy_dated_nearest_is_the_replys_own() {
+        let mut sent = msg(1, 5, 0);
+        sent.timestamp = 1000;
+        let p = Provisional {
+            message: sent,
+            answers: "parent@x".into(),
+        };
+        let copy = |uid: u32, timestamp: i64| {
+            let mut m = msg(1, 9, uid);
+            m.timestamp = timestamp;
+            m.references = "parent@x".into();
+            m
+        };
+        let mut other = copy(76, 1001);
+        other.references = "elsewhere@x".into();
+        let list = [copy(78, 1200), copy(77, 1002), other];
+        assert_eq!(p.copy_in(&list).map(|m| m.uid), Some(77));
+        assert!(p.copy_in(&list[2..]).is_none());
+        // Someone else's answer to the same message is not it.
+        let mut theirs = copy(79, 1000);
+        theirs.from_addr = "someone@else.x".into();
+        assert!(p.copy_in(&[theirs]).is_none());
     }
 }

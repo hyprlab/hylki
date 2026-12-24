@@ -99,6 +99,8 @@ pub(crate) enum HistoryStep {
     BackKey,
     /// The Recently Read menu.
     Menu,
+    /// The same, from the message list's own button.
+    ListMenu,
     /// The Nth entry of the Recently Read menu, as `recent()` listed it.
     To(usize),
 }
@@ -117,6 +119,8 @@ pub(super) struct ReadHistory {
     /// The list's search is open: a message read there is gone back to in
     /// its own folder, since a search is not opened again.
     pub(super) searching: bool,
+    /// No message is open: the last one read is one to go back to as well.
+    pub(super) closed: bool,
 }
 
 impl ReadHistory {
@@ -187,12 +191,12 @@ impl ReadHistory {
             }
             HistoryStep::To(n) => {
                 let target = self.recent().get(n).cloned()?;
-                self.back.retain(|v| v.key() != target.key());
-                self.forward.retain(|v| v.key() != target.key());
+                // The target can be the current visit, closed since.
                 self.leave_current();
+                self.back.retain(|v| v.key() != target.key());
                 target
             }
-            HistoryStep::Menu => return None,
+            HistoryStep::Menu | HistoryStep::ListMenu => return None,
         };
         self.current = Some(target.clone());
         self.arriving = Some(Instant::now());
@@ -222,21 +226,27 @@ impl ReadHistory {
     /// The Recently Read menu's entries, the latest first, without the one
     /// open now.
     pub(super) fn recent(&self) -> Vec<Visit> {
-        let now = self.current.as_ref().map(Visit::key);
-        self.recent
-            .iter()
-            .filter(|v| Some(v.key()) != now)
-            .take(RECENT_MAX)
-            .cloned()
-            .collect()
+        self.not_open().take(RECENT_MAX).cloned().collect()
+    }
+
+    pub(super) fn has_recent(&self) -> bool {
+        self.not_open().next().is_some()
+    }
+
+    fn not_open(&self) -> impl Iterator<Item = &Visit> {
+        let now = self.current.as_ref().filter(|_| !self.closed);
+        let now = now.map(Visit::key);
+        self.recent.iter().filter(move |v| Some(v.key()) != now)
     }
 
     /// An account went away. The accounts reconnect under new numbers,
     /// so no visit names the message it did: all of them go.
     pub(super) fn clear(&mut self) {
-        let searching = self.searching;
-        *self = ReadHistory::default();
-        self.searching = searching;
+        *self = ReadHistory {
+            searching: self.searching,
+            closed: self.closed,
+            ..Default::default()
+        };
     }
 
     /// Every visit, mapped by `f` (a message that moved is found where it
@@ -339,6 +349,23 @@ mod tests {
         assert!(!h.can_go_forward());
         assert_eq!(go(&mut h, HistoryStep::Back), Some(2));
         assert_eq!(go(&mut h, HistoryStep::To(9)), None);
+    }
+
+    #[test]
+    fn the_menu_lists_the_last_message_once_it_is_closed() {
+        let mut h = ReadHistory::default();
+        assert!(!h.has_recent());
+        h.record(visit(1));
+        assert!(!h.has_recent());
+        h.closed = true;
+        assert!(h.has_recent());
+        h.record(visit(2));
+        assert_eq!(ids(&h.recent()), vec![2, 1]);
+        // Reopening it leaves no step back to itself.
+        assert_eq!(go(&mut h, HistoryStep::To(0)), Some(2));
+        h.closed = false;
+        assert_eq!(ids(&h.back), vec![1]);
+        assert_eq!(ids(&h.recent()), vec![1]);
     }
 
     #[test]

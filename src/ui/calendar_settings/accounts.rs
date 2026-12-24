@@ -108,6 +108,8 @@ enum Row {
     /// (UID, name), once EDS lists them.
     CalDav {
         account: Account,
+        /// Its name, as the calendar's own list has it (#878).
+        label: String,
         status: Status,
         calendars: Vec<(String, String)>,
         /// Its task lists, the same way (#783).
@@ -134,7 +136,7 @@ impl Row {
 
     fn title(&self) -> String {
         match self {
-            Row::CalDav { account, .. } => account.title(),
+            Row::CalDav { label, .. } => label.clone(),
             Row::Other(a) => a.name.clone(),
             Row::Local { .. } => i18n("On This Computer"),
         }
@@ -780,14 +782,11 @@ fn find() -> Found {
         .map(|(_, uid, data)| (uid, data))
         .collect();
     let mail = crate::config::load().unwrap_or_default();
-    let mut names = crate::calendar::AccountNames::default();
-    for a in &mail {
-        if !a.name.trim().is_empty() {
-            names
-                .nicknames
-                .insert(a.email.to_lowercase(), a.name.trim().to_string());
-        }
-    }
+    let mut names = crate::calendar::AccountNames::of(&mail);
+    names.given = crate::contacts::contact_sources::names();
+    let twins = crate::calendar::twins::find(&registry);
+    let dropped = crate::calendar::twins::dropped(&twins, &CalendarPrefs::load().duplicates);
+    let labels = crate::calendar::labels::accounts(&registry, &names, &dropped);
     let cals = if eds {
         crate::calendar::store::every_calendar(crate::calendar::store::Backend::Eds, names)
             .unwrap_or_default()
@@ -810,8 +809,10 @@ fn find() -> Found {
                     .collect()
             };
             let (calendars, task_lists) = (lists(false), lists(true));
+            let label = labels.get(&account.uid).cloned().unwrap_or_else(|| account.title());
             Row::CalDav {
                 account,
+                label,
                 status,
                 calendars,
                 task_lists,
@@ -850,7 +851,7 @@ fn find() -> Found {
     Found {
         rows,
         suggestions,
-        twins: crate::calendar::twins::find(&registry),
+        twins,
         eds,
     }
 }

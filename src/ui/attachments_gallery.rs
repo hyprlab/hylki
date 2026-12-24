@@ -215,8 +215,6 @@ impl Component for AttachmentsGallery {
 
                 gtk::Stack {
                     set_vexpand: true,
-                    #[watch]
-                    set_visible_child_name: model.page(),
 
                     add_named[Some("loading")] = &gtk::Box {
                         set_halign: gtk::Align::Center,
@@ -382,6 +380,9 @@ impl Component for AttachmentsGallery {
                             },
                         },
                     },
+
+                    #[watch]
+                    set_visible_child_name: model.page(),
                 },
 
                 // Footer: view toggle, filtering/ordering, size, count — the
@@ -625,6 +626,7 @@ impl Component for AttachmentsGallery {
             },
 
             // Lightbox overlay, shown while previewing an item.
+            #[name = "preview_ground"]
             add_overlay = &gtk::Box {
                 add_css_class: "gallery-lightbox",
                 set_orientation: gtk::Orientation::Vertical,
@@ -674,17 +676,6 @@ impl Component for AttachmentsGallery {
                     gtk::Stack {
                         set_hexpand: true,
                         set_vexpand: true,
-                        #[watch]
-                        set_visible_child_name: if model.preview_texture.is_some() {
-                            "image"
-                        } else if !model.preview_failed
-                            && model.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some())
-                        {
-                            // A PDF whose full-size render is still on its way.
-                            "rendering"
-                        } else {
-                            "file"
-                        },
 
                         #[name = "preview_picture"]
                         add_named[Some("image")] = &gtk::Picture {
@@ -732,6 +723,18 @@ impl Component for AttachmentsGallery {
                                 #[watch]
                                 set_visible: model.preview_failed,
                             },
+                        },
+
+                        #[watch]
+                        set_visible_child_name: if model.preview_texture.is_some() {
+                            "image"
+                        } else if !model.preview_failed
+                            && model.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some())
+                        {
+                            // A PDF whose full-size render is still on its way.
+                            "rendering"
+                        } else {
+                            "file"
                         },
                     },
 
@@ -850,7 +853,12 @@ impl Component for AttachmentsGallery {
             glib::timeout_add_local_once(std::time::Duration::from_secs(6), move || b.popup());
         }
 
-        lightbox::wire(&widgets.preview_picture, &root, &sender);
+        lightbox::wire(
+            &widgets.preview_picture,
+            &widgets.preview_ground,
+            &root,
+            &sender,
+        );
 
         ComponentParts { model, widgets }
     }

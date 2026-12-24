@@ -210,6 +210,10 @@ msgstr "Allegati elencati"
 msgid "Read an attachment"
 msgstr "Leggere un allegato"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Leggere un allegato"
+
 msgid "Looked up contacts"
 msgstr "Contatti cercati"
 
@@ -279,6 +283,10 @@ msgstr "Disposizione"
 
 msgid "Open Message File…"
 msgstr "Apri file messaggio…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importa file…"
 
 msgid "Print Preview…"
 msgstr "Anteprima di stampa…"
@@ -400,6 +408,9 @@ msgstr "Salva come file…"
 msgid "More"
 msgstr "Altro"
 
+msgid "Import…"
+msgstr "Importa…"
+
 msgid "Copy To…"
 msgstr "Copia in…"
 
@@ -463,9 +474,6 @@ msgstr "Non esiste una cartella dati dove salvare i calendari."
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Le iscrizioni hanno bisogno di Evolution Data Server, che non è disponibile."
-
-msgid "The file holds no events."
-msgstr "Il file non ha nessun evento."
 
 msgid "A group needs a name."
 msgstr "Un gruppo ha bisogno di un nome."
@@ -1100,6 +1108,36 @@ msgstr "La risposta è stata inviata: forse."
 msgid "Your answer has been sent: declined."
 msgstr "La risposta è stata inviata: rifiutato."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Cerca messaggi (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Cerca messaggi"
+
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Letto di Recente"
+
+msgid "Recently Read"
+msgstr "Letto di Recente"
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Trova nel messaggio (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Trova nel messaggio"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Anteprima di stampa (Ctrl+Shift+P)"
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Pannello Attività (Ctrl+Shift+O)"
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Pannello Agenda (Ctrl+Shift+D)"
+
 msgid "Retry"
 msgstr "Riprova"
 
@@ -1211,6 +1249,61 @@ msgstr "Ordina"
 msgid "New Message from Template…"
 msgstr "Nuovo messaggio da modello…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Ha preparato un messaggio"
+msgstr[1] "Ha preparato un messaggio"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Posta in arrivo"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Impostazioni importate"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Continua a modificare"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importa"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Spostamento di un messaggio in {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importazione {done} di {total} messaggi…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Un messaggio non è stato spostato in {account}: {error}"
+msgstr[1] "{n} messaggi non sono stati spostati in {account}: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "la connessione al server è stata riavviata"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Invio di {n} messaggio…"
@@ -1270,6 +1363,77 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Copia di un messaggio su questo dispositivo…"
 msgstr[1] "Copia di {n} messaggi su questo dispositivo…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Move to Trash"
+msgstr "Spostare nel cestino"
+
+msgid "Days"
+msgstr "Giorni"
+
+msgid "Weeks"
+msgstr "Settimane"
+
+msgid "Months"
+msgstr "Mesi"
+
+msgid "Years"
+msgstr "Anni"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Invio messaggio…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Ancora nessun messaggio a cui rispondere."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} messaggio"
+msgstr[1] "{count} messaggi"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Impossibile trovare il nome del server."
+
+msgid "No {v1} folder available"
+msgstr "Nessuna cartella {v1} disponibile"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Elimina {n} messaggi"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Svuota Indesiderata automaticamente"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Impossibile spostare un messaggio sul server."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Impossibile trovare il nome del server."
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1288,36 +1452,12 @@ msgstr "Invio in corso di “{subject}”…"
 msgid "Open or fold a conversation in the list"
 msgstr "Apre o chiude una conversazione nella lista"
 
-msgid "Back to the message read before, or forward again"
-msgstr "Torna al messaggio letto prima, oppure vai avanti di nuovo"
-
-msgid "Switch to the message read before, and back"
-msgstr "Passa al messaggio letto prima, e viceversa"
-
-msgid "Recently Read"
-msgstr "Letto di Recente"
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Aggiungi o rimuovi un'etichetta (le prime nove, nell'ordine di Impostazioni)"
 
 msgid "Remove every tag"
 msgstr "Rimuovi tutte le etichette"
-
-msgid "Show the plain text or the formatted text"
-msgstr "Mostra il testo normale o il testo formattato"
-
-msgid "Load remote content"
-msgstr "Carica il contenuto remoto"
-
-msgid "Print the message you are reading"
-msgstr "Stampa il messaggio che stai leggendo"
-
-msgid "Preview before printing"
-msgstr "Mostra l'anteprima prima di stampare"
-
-msgid "New message from a template"
-msgstr "Nuovo messaggio da un modello"
 
 msgid "Send the message you are writing"
 msgstr "Invia il messaggio che stai scrivendo"
@@ -1348,53 +1488,14 @@ msgstr "Annulla l'ultima azione, o l'ultima modifica durante la scrittura"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Ripristina (Ctrl+Y fa lo stesso)"
 
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Mostra la barra di stato (anche: tieni premuto Aggiorna)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Mostra o nascondi gli account nella barra laterale"
-
-msgid "Collapse or expand the sidebar"
-msgstr "Comprimi o espandi barra laterale"
-
-msgid "Turn Focus Mode on or off"
-msgstr "Modalità focus attiva o disattiva"
-
-msgid "Turn fullscreen on or off"
-msgstr "Modalità schermo intero attiva o disattiva"
-
-msgid "Turn conversation grouping on or off"
-msgstr "Attiva o disattiva raggruppa per conversazioni"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Pannello di lettura a destra della lista, sotto o disattivato"
-
-msgid "Zoom the message in or out"
-msgstr "Zoom del messaggio avanti o indietro"
-
-msgid "Reset the message zoom"
-msgstr "Ripristina zoom messaggio"
-
-msgid "Open a message or mbox file"
-msgstr "Apri un messaggio o file mbox"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca nella finestra Impostazioni, quando è aperta"
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Mostra la console (se la modalità Console è attiva nelle Impostazioni)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Chiudi la finestra (la sincronizzazione in background continua)"
 
 msgid "Quit Hylki entirely"
 msgstr "Esci completamente da Hylki"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Palette comandi: cerca azioni, cartelle ed etichette"
-
-msgid "Command palette, actions only"
-msgstr "Palette comandi, solo azioni"
 
 msgid "Preview the highlighted attachment"
 msgstr "Anteprima dell'allegato evidenziato"
@@ -1444,9 +1545,6 @@ msgstr "Azione"
 msgid "Reply to All"
 msgstr "Rispondi a tutti"
 
-msgid "Find in Message"
-msgstr "Trova nel messaggio"
-
 msgid "Delete Permanently"
 msgstr "Eliminare definitivamente"
 
@@ -1470,9 +1568,6 @@ msgstr "Ripeti"
 
 msgid "Check for New Mail"
 msgstr "Controlla nuova posta"
-
-msgid "Search Messages"
-msgstr "Cerca messaggi"
 
 msgid "Expand or Collapse the Sidebar"
 msgstr "Espandi o Comprimi la Barra Laterale"
@@ -1765,9 +1860,6 @@ msgstr ""
 "Saranno cancellati dal server invece che andare nel Cestino. Questa azione "
 "non può essere annullata."
 
-msgid "No {v1} folder available"
-msgstr "Nessuna cartella {v1} disponibile"
-
 msgid "No Junk folder available for this account"
 msgstr "Nessuna cartella Indesiderata disponibile per questo account"
 
@@ -1890,9 +1982,6 @@ msgstr "Impossibile aggiungere l'evento: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Impossibile aggiungere l'attività: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "la connessione al server è stata riavviata"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2154,25 +2243,8 @@ msgstr "Menu principale"
 msgid "Collapse sidebar"
 msgstr "Comprimi barra laterale"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Cerca messaggi (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Cerca, filtri e ordinamento"
-
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Pannello Attività (Ctrl+Shift+O)"
-
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Pannello Agenda (Ctrl+Shift+D)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Anteprima di stampa (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Trova nel messaggio (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Download allegati in corso…"
@@ -2754,11 +2826,11 @@ msgstr "DMARC (l'indirizzo Da: è autentico)"
 msgid "DKIM (signature)"
 msgstr "DKIM (firma)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (server di invio)"
-
 msgid "Signed by: {d}"
 msgstr "Firmato da: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (server di invio)"
 
 msgid "Checked by: {who}"
 msgstr "Verificato da: {who}"
@@ -3250,9 +3322,6 @@ msgstr "Modifica alias"
 
 msgid "Add Alias"
 msgstr "Aggiungi alias"
-
-msgid "Save"
-msgstr "Salva"
 
 msgid "Display name (optional)"
 msgstr "Nome visualizzato (opzionale)"
@@ -3813,9 +3882,6 @@ msgstr "Tutto tranne Cestino e Indesiderata"
 msgid "Remove smart folder"
 msgstr "Rimuovi cartella intelligente"
 
-msgid "Inbox"
-msgstr "Posta in arrivo"
-
 msgid "Sent"
 msgstr "Inviata"
 
@@ -4280,6 +4346,13 @@ msgstr "Memorizzare la posta non crittografata?"
 msgid "Store Unencrypted"
 msgstr "Registra non crittografati"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Modifica alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Modifica Attività"
 
@@ -4572,18 +4645,6 @@ msgstr "Ogni"
 msgid "Unit"
 msgstr "Unità"
 
-msgid "Days"
-msgstr "Giorni"
-
-msgid "Weeks"
-msgstr "Settimane"
-
-msgid "Months"
-msgstr "Mesi"
-
-msgid "Years"
-msgstr "Anni"
-
 msgid "Day {n}"
 msgstr "Giorno {n}"
 
@@ -4622,6 +4683,38 @@ msgid_plural "{n} more"
 msgstr[0] "{n} altro"
 msgstr[1] "{n} altri"
 
+msgid "Calendar files"
+msgstr "File calendario"
+
+msgid "Import Events"
+msgstr "Importa eventi"
+
+msgid "Could not read the file: {e}"
+msgstr "Impossibile leggere il file: {e}"
+
+msgid "The file holds no events."
+msgstr "Il file non ha nessun evento."
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importa eventi"
+msgstr[1] "Importa eventi"
+
+msgid "Import"
+msgstr "Importa"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Importato {n} evento in {calendar}"
+msgstr[1] "Importati {n} eventi in {calendar}"
+
+msgid "Could not import: {e}"
+msgstr "Impossibile importare: {e}"
+
+msgid "and {n} more"
+msgstr "e altri {n}"
+
 msgid "Join Meeting"
 msgstr "Partecipa alla Riunione"
 
@@ -4633,9 +4726,6 @@ msgstr "Dettagli"
 
 msgid "{n} invited, {yes} going"
 msgstr "{n} invitati, accettato da {yes}"
-
-msgid "and {n} more"
-msgstr "e altri {n}"
 
 msgid "Going"
 msgstr "Accettato"
@@ -4678,14 +4768,6 @@ msgstr "Iscriviti"
 msgid "Could not subscribe: {e}"
 msgstr "Iscrizione non riuscita: {e}"
 
-msgid "Calendar files"
-msgstr "File calendario"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importa eventi"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Disiscriversi da {name}?"
 
@@ -4712,20 +4794,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr "Apri Impostazioni"
 
-msgid "Could not read the file: {e}"
-msgstr "Impossibile leggere il file: {e}"
-
-msgid "Import"
-msgstr "Importa"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Importato {n} evento in {calendar}"
-msgstr[1] "Importati {n} eventi in {calendar}"
-
-msgid "Could not import: {e}"
-msgstr "Impossibile importare: {e}"
-
 msgid "Previous Day"
 msgstr "Giorno Precedente"
 
@@ -4751,6 +4819,15 @@ msgstr "Niente in Programma"
 
 msgid "More Details…"
 msgstr "Più Dettagli…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Pranzo con Sam domani alle 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Scrivi cosa e quando, poi premi Invio."
+
+msgid "New Event…"
+msgstr "Nuovo Evento…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4895,6 +4972,10 @@ msgstr "Nome e Colore…"
 msgid "Color…"
 msgstr "Colore…"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Aggiungi alias…"
+
 msgid "Refresh"
 msgstr "Aggiorna"
 
@@ -4948,15 +5029,6 @@ msgstr "Elenco"
 
 msgid "Search events"
 msgstr "Cerca eventi"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Pranzo con Sam domani alle 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Scrivi cosa e quando, poi premi Invio."
-
-msgid "New Event…"
-msgstr "Nuovo Evento…"
 
 msgid "No Calendars"
 msgstr "Nessun Calendario"
@@ -5640,6 +5712,10 @@ msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Nessuna chiave OpenPGP: le email destinate a questo destinatario non possono "
 "essere crittografate."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Chiave OpenPGP inviata insieme alla loro email (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6709,8 +6785,9 @@ msgid_plural "{n} messages"
 msgstr[0] "Un messaggio"
 msgstr[1] "{n} messaggi"
 
-msgid "Copy All To…"
-msgstr "Copia Tutto in…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importa tutti"
 
 msgid "Search senders and subjects"
 msgstr "Cerca mittenti e oggetti"
@@ -6811,6 +6888,17 @@ msgstr "Apre o chiude una conversazione nella lista"
 msgid "Fold every conversation in the list"
 msgstr "Apre o chiude una conversazione nella lista"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Passa al messaggio letto prima, e viceversa"
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Avanti"
+
+msgid "Switch to the message read before, and back"
+msgstr "Passa al messaggio letto prima, e viceversa"
+
 msgid "Reply to all"
 msgstr "Rispondi a tutti"
 
@@ -6875,17 +6963,89 @@ msgstr "Sposta in una cartella"
 msgid "Undo the last action"
 msgstr "Annulla l'ultima azione"
 
+msgid "Show the plain text or the formatted text"
+msgstr "Mostra il testo normale o il testo formattato"
+
+msgid "Load remote content"
+msgstr "Carica il contenuto remoto"
+
+msgid "Print the message you are reading"
+msgstr "Stampa il messaggio che stai leggendo"
+
+msgid "Preview before printing"
+msgstr "Mostra l'anteprima prima di stampare"
+
 msgid "Compose"
 msgstr "Componi"
 
 msgid "Compose in a window"
 msgstr "Componi in una finestra"
 
+msgid "New message from a template"
+msgstr "Nuovo messaggio da un modello"
+
 msgid "Check for new mail"
 msgstr "Controlla nuova posta"
 
 msgid "Show the keyboard shortcuts"
 msgstr "Mostra le scorciatoie da tastiera"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Palette comandi: cerca azioni, cartelle ed etichette"
+
+msgid "Command palette, actions only"
+msgstr "Palette comandi, solo azioni"
+
+msgid "Open a message or mbox file"
+msgstr "Apri un messaggio o file mbox"
+
+msgid "Turn conversation grouping on or off"
+msgstr "Attiva o disattiva raggruppa per conversazioni"
+
+msgid "Collapse or expand the sidebar"
+msgstr "Comprimi o espandi barra laterale"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Mostra o nascondi gli account nella barra laterale"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Mostra Pulsante Nuovo Messaggio"
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Mostra la console (se la modalità Console è attiva nelle Impostazioni)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Modalità focus attiva o disattiva"
+
+msgid "Turn Focus Mode on or off"
+msgstr "Modalità focus attiva o disattiva"
+
+msgid "Turn fullscreen on or off"
+msgstr "Modalità schermo intero attiva o disattiva"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Mostra o nascondi la barra laterale"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Mostra o nascondi le etichette"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Zoom del messaggio avanti o indietro"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Zoom del messaggio avanti o indietro"
+
+msgid "Reset the message zoom"
+msgstr "Ripristina zoom messaggio"
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Mostra la barra di stato (anche: tieni premuto Aggiorna)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -6895,6 +7055,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Il file non è un file di testo"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
@@ -6932,6 +7099,59 @@ msgstr ""
 "• Fai clic destro sul link, copialo e aprilo nel browser\n"
 "• Aggiornare “xdg-desktop-portal” e rieseguire l'accesso potrebbe risolvere "
 "l'apertura diretta dei link"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Cartelle"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Le cartelle in questo account non possono contenere altre cartelle."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Impossibile aprire il file"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Aggiungi filtro"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Aggiungi cartella"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nessun messaggio"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "In {folder}"
+msgstr[1] "In {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importa file…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Nuovo filtro…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Apri un messaggio o file mbox"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Aggiungi cartella"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Gli account Microsoft 365 controllano seguendo l'intervallo sopra."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7222,10 +7442,6 @@ msgstr "Nessuna corrispondenza"
 msgid "{cur} of {total}"
 msgstr "{cur} di {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Ripristina lo zoom del messaggio al valore predefinito"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7248,6 +7464,14 @@ msgstr "Modalità lettore"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Caricamento in corso…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Ripristina lo zoom del messaggio al valore predefinito"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Ripristina lo zoom del messaggio al valore predefinito"
 
 msgid "Show quoted text"
 msgstr "Mostra testo citato"
@@ -7815,9 +8039,6 @@ msgstr "keys.openpgp.org memorizza a chi si scrive."
 msgid "Your keys"
 msgstr "Chiavi"
 
-msgid "Import…"
-msgstr "Importa…"
-
 msgid "Generate…"
 msgstr "Genera…"
 
@@ -8189,6 +8410,9 @@ msgstr "Modalità lettore attiva"
 msgid "Reader View off"
 msgstr "Modalità lettore disattivata"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 ripristina lo zoom predefinito."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Necessita di Sushi, il visualizzatore di anteprime di GNOME."
 
@@ -8220,6 +8444,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Aggiungi una parola"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Se disattivato, resta solo la sezione unificata. Si attiva con Maiusc+Ctrl+A "
+"o dal menu principale."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Rimane solo la sezione unificata."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8279,6 +8514,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 attiva o disattiva lo schermo intero."
+
 msgid "A year"
 msgstr "Un anno"
 
@@ -8320,14 +8558,18 @@ msgstr "Ripristina predefiniti"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 msgid "Restore Default"
 msgstr "Ripristina predefiniti"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 msgid "Set Shortcut"
@@ -8338,10 +8580,6 @@ msgstr "Rimuovi Tasto"
 
 msgid "Replace"
 msgstr "Sostituisci"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
-"Le combinazioni con Ctrl o Alt non sono modificabili. Premi un tasto da solo."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8439,6 +8677,9 @@ msgstr "Trova posta non ancora scaricata."
 msgid "Read attachments"
 msgstr "Leggere gli allegati"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Preparare i messaggi"
 
@@ -8454,9 +8695,6 @@ msgstr "Aggiungere e rimuovere tag"
 
 msgid "Move and archive"
 msgstr "Spostare e archiviare"
-
-msgid "Move to Trash"
-msgstr "Spostare nel cestino"
 
 msgid "See open conversation"
 msgstr "Vedere la conversazione aperta"
@@ -8632,6 +8870,14 @@ msgstr ""
 "Quando attiva, la disposizione usata è quella impostata qui. La modalità si "
 "attiva con Maiusc+Ctrl+F o dal menu principale."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Quando attiva, la disposizione usata è quella impostata qui. La modalità si "
+"attiva con Maiusc+Ctrl+F o dal menu principale."
+
 msgid "Start in Focus Mode"
 msgstr "Avvia in Modalità focus"
 
@@ -8776,6 +9022,10 @@ msgstr "Se disattivato non vengono scaricate nemmeno le anteprime."
 msgid "Group by date"
 msgstr "Raggruppa per data"
 
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Letto di Recente"
+
 msgid "Avatars and Tags"
 msgstr "Avatar e Etichette"
 
@@ -8918,13 +9168,6 @@ msgstr "Layout classico"
 
 msgid "Show accounts"
 msgstr "Mostra account"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Se disattivato, resta solo la sezione unificata. Si attiva con Maiusc+Ctrl+A "
-"o dal menu principale."
 
 msgid "Show New Message button"
 msgstr "Mostra Pulsante Nuovo Messaggio"
@@ -9077,9 +9320,6 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Impossibile installare l'estensione"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Rimuovere la posta scaricata?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
@@ -9087,6 +9327,14 @@ msgstr ""
 "Le email e gli allegati presenti su questo dispositivo vengono rimossi e "
 "scaricati nuovamente al momento dell'apertura. Nulla viene modificato sul "
 "server."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Rimuovere la posta scaricata?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Impossibile rimuovere l'estensione"
@@ -9126,6 +9374,14 @@ msgstr "Lingua di sistema ({language})"
 
 msgid "Forget this word"
 msgstr "Dimentica questa parola"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Impossibile aprire il file"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Traduzione non riuscita"
 
 msgid "Print Message"
 msgstr "Stampa messaggio"
@@ -9390,6 +9646,10 @@ msgstr "Applica filtri"
 
 msgid "Edit Filter…"
 msgstr "Modifica filtro…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Elimina {n} messaggi"
 
 msgid "Rename Folder…"
 msgstr "Rinomina cartella…"
@@ -10106,9 +10366,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Impossibile importare {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Importazione {done} di {total} messaggi…"
 
 msgid "A folder by that name already exists"
 msgstr "Esiste già una cartella con lo stesso nome"
@@ -10987,9 +11244,6 @@ msgstr ""
 msgid "Mark as read when moved to Trash"
 msgstr "Segnare come letto o non letto"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 ripristina lo zoom predefinito."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Inizia un messaggio con il file allegato"
@@ -11140,9 +11394,6 @@ msgstr "Avvia minimizzato."
 msgid "Start fullscreen"
 msgstr "Avvia a schermo intero"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 attiva o disattiva lo schermo intero."
-
 msgid "Show a tray icon"
 msgstr "Mostra un'icona nel pannello"
 
@@ -11173,9 +11424,6 @@ msgstr "Tasti Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Sostituire le scorciatoie a tasto singolo con equivalenti Gmail."
-
-msgid "Give an action another single key."
-msgstr "Assegna un altro tasto singolo a un'azione."
 
 msgid "Status bar"
 msgstr "Barra di stato"
@@ -11423,6 +11671,23 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Back to the message read before, or forward again"
+#~ msgstr "Torna al messaggio letto prima, oppure vai avanti di nuovo"
+
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Pannello di lettura a destra della lista, sotto o disattivato"
+
+#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+#~ msgstr ""
+#~ "Le combinazioni con Ctrl o Alt non sono modificabili. Premi un tasto da "
+#~ "solo."
+
+#~ msgid "Give an action another single key."
+#~ msgstr "Assegna un altro tasto singolo a un'azione."
+
+#~ msgid "Copy All To…"
+#~ msgstr "Copia Tutto in…"
+
 #~ msgid "Hover Actions"
 #~ msgstr "Azioni al passaggio del mouse"
 
@@ -11496,9 +11761,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Account nascosti nella barra laterale"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Rimane solo la sezione unificata."
 
 #~ msgid "Fold up the accounts"
 #~ msgstr "Account compressi"
@@ -11738,9 +12000,6 @@ msgstr "Hyprlab"
 #~ msgid "This account can't have folders at the top level."
 #~ msgstr "Questo account non può avere cartelle nel livello più alto."
 
-#~ msgid "Folders on this account can't hold other folders."
-#~ msgstr "Le cartelle in questo account non possono contenere altre cartelle."
-
 #~ msgid "{name} can't hold other folders."
 #~ msgstr "{name} non può contenere altre cartelle."
 
@@ -11822,9 +12081,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Console mode (when enabled in Settings)"
 #~ msgstr "Modalità console (se abilitata in Impostazioni)"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Mostra o nascondi la barra laterale"
 
 #~ msgid "Reading Pane Right"
 #~ msgstr "Pannello di lettura a destra"
@@ -12070,9 +12326,6 @@ msgstr "Hyprlab"
 
 #~ msgid "The server's answer could not be read."
 #~ msgstr "Impossibile leggere la risposta del server."
-
-#~ msgid "The server's name could not be found."
-#~ msgstr "Impossibile trovare il nome del server."
 
 #~ msgid "The server's address is not valid."
 #~ msgstr "L'indirizzo del server non è valido."

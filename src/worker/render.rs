@@ -41,22 +41,22 @@ pub(crate) fn render_attached(raw: &[u8]) -> String {
 /// OpenPGP or S/MIME verdict, #133, when the message had any), and whether it has
 /// attachments. An encrypted message is decrypted through the user's GnuPG
 /// here, which may raise the agent's passphrase prompt — so this runs only
-/// for an explicit open, never for the background prefetch.
-pub(crate) fn render_raw(raw: &[u8]) -> (String, crate::models::SenderCheck, bool) {
+/// for an explicit open, never for the background prefetch. `mailbox` is the
+/// address of the account the message came to, `None` for a file.
+pub(crate) fn render_raw(
+    raw: &[u8],
+    mailbox: Option<&str>,
+) -> (String, crate::models::SenderCheck, bool) {
     let mut check = crate::mail::verify::check_sender(raw);
     let prefer_plain = PREFER_PLAIN.load(Ordering::Relaxed);
-    // Autocrypt (Level 1) takes keys only from mail whose From the
-    // receiving server authenticated: anyone can type a From, and a key
-    // taken from a forged one would be encrypted to without asking.
-    let authentic = check.trust == crate::models::SenderTrust::Pass;
     match crate::mail::protected::unwrap_message(raw) {
         Some(mut u) => {
             // Gossip only comes from inside a decrypted message.
             let decrypted = u.inner.as_deref().filter(|_| u.status.decrypted);
-            if authentic {
-                crate::mail::pgp::discovery::observe(raw, decrypted);
-            } else {
-                // Nor does the reader offer to import it.
+            crate::mail::pgp::learn::observe(raw, decrypted, &check, mailbox);
+            if check.trust != crate::models::SenderTrust::Pass {
+                // The reader does not offer the key of a sender nobody
+                // vouched for (see also `Vouchers::gate`).
                 u.status.autocrypt = None;
             }
             let body = match &u.inner {
@@ -74,9 +74,7 @@ pub(crate) fn render_raw(raw: &[u8]) -> (String, crate::models::SenderCheck, boo
             (body, check, has)
         }
         None => {
-            if authentic {
-                crate::mail::pgp::discovery::observe(raw, None);
-            }
+            crate::mail::pgp::learn::observe(raw, None, &check, mailbox);
             (
                 reader_body(raw, prefer_plain),
                 check,

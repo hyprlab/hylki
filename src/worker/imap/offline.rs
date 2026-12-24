@@ -39,9 +39,10 @@ impl<E: Emit> ImapWorker<E> {
             Some(Ok(raws)) => {
                 self.offline.succeeded();
                 for uid in &uids {
+                    let account = (account_id, self.account.email.as_str());
                     let kept = raws
                         .get(uid)
-                        .is_some_and(|raw| keep(cache, account_id, &path, *uid, raw, attachments));
+                        .is_some_and(|raw| keep(cache, account, &path, *uid, raw, attachments));
                     if !kept {
                         self.offline.not_kept(&path, *uid);
                     }

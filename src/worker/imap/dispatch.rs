@@ -203,6 +203,25 @@ impl<E: Emit> ImapWorker<E> {
         // is indistinguishable from one that is still streaming — and
         // in a unified view one such account pins the spinner for
         // every account's mail.
+        // An import has to hear that a message was not stored, or it would
+        // wait on it for ever.
+        if let MailRequest::ImportRaw { token, .. } = &req {
+            emit(WorkerEvent::RawImported {
+                token: *token,
+                result: Err(if crate::desktop::power::reaches(&account.imap_host) {
+                    i18n("could not reach the server")
+                } else {
+                    offline_text()
+                }),
+            });
+        }
+        // The next look finds the old mail (#842).
+        if let MailRequest::FindOld { gen, .. } = &req {
+            emit(WorkerEvent::OldFound {
+                gen: *gen,
+                uids: None,
+            });
+        }
         // Snoozed mail waits for the next try (#527).
         if let MailRequest::Unsnooze { message_ids, .. } = &req {
             emit(WorkerEvent::Unsnoozed {
@@ -394,7 +413,11 @@ impl<E: Emit> ImapWorker<E> {
                 raw,
                 seen,
                 flagged,
-            } => self.on_import_raw(token, path, raw, seen, flagged).await,
+                from_file,
+            } => {
+                self.on_import_raw(token, path, raw, seen, flagged, from_file)
+                    .await
+            }
             MailRequest::DeleteAttachment {
                 message_id,
                 path,
@@ -418,6 +441,9 @@ impl<E: Emit> ImapWorker<E> {
             MailRequest::FindKeywords => self.on_find_keywords().await,
             MailRequest::Quota => self.on_quota().await,
             MailRequest::CountFolder { path } => self.on_count_folder(path).await,
+            MailRequest::FindOld { path, before, gen } => {
+                self.on_find_old(path, before, gen).await
+            }
             // Only On This Computer imports mail (#552).
             MailRequest::ImportMail { .. } => After::Done,
             MailRequest::RefreshKeywords { keywords } => self.on_refresh_keywords(keywords).await,

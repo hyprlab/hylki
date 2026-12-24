@@ -21,6 +21,7 @@ keyboard.
 - [OpenPGP (encrypted and signed mail)](#openpgp-encrypted-and-signed-mail)
 - [S/MIME](#smime)
 - [Send with Hylki from GNOME Files](#send-with-hylki-from-gnome-files)
+- [Sender authentication](#sender-authentication)
 - [Privacy](#privacy)
 
 ## Configuration
@@ -147,6 +148,10 @@ Junk**, Shift+Delete, or deleting a folder without moving its mail to Trash.
 When the server cannot be reached, nothing is erased and the mail stays where
 it was. These folders live in Hylki's cache, so clearing the cache puts the
 mail still on the server back in the inbox and loses the folders.
+
+**Empty Junk automatically** and **Empty Trash automatically** erase mail from
+the server too. They count the days from when a message came into the folder,
+not from its own date.
 
 ### Folder order
 
@@ -437,6 +442,42 @@ level), so a "Notes" folder on any other server is left alone. The look is
 taken once per account; a folder brought back from the Hidden Folders list
 stays back.
 
+### Deleting old messages
+
+Right-click the Inbox or a folder of your own in the sidebar and choose
+**Delete Old Messages…** to move the mail past an age to Trash: a number of
+days, weeks, months or years. The dialog says how many messages would go now.
+
+- With **Delete automatically** off, **Move to Trash** moves them this once.
+- With it on, **Save** moves them and keeps doing so as more mail reaches that
+  age. Open the dialog again to change the age, or switch **Delete
+  automatically** off and choose **Turn Off** to stop; that moves nothing.
+
+It is off for every folder until you switch it on, and works on every kind of
+account and in [On This Computer](#on-this-computer).
+
+Starred messages stay, however old. Read and unread messages go alike, and
+only from that folder, not from its sub-folders. The messages can be taken
+back out of Trash until it is emptied, by the mail service or by **Empty Trash
+automatically**. On IMAP, JMAP and Microsoft accounts that setting counts from
+when a message was received, so with a shorter time there than here, old mail
+is erased soon after it reaches Trash. On Gmail, a message moved to Trash also
+loses its other labels.
+
+While Hylki runs, each folder with it on is checked about a minute after it
+starts and then about every six hours. A message open in the reader is left
+for a later check, and so is a folder whose account is offline. A hidden
+folder is not checked.
+
+The age counts from when the server received the message. For a POP3 account
+and On This Computer it counts from the date shown in the list, and a message
+without a date stays. A snoozed message that comes back still has its old
+date: star it to keep it.
+
+A folder renamed in Hylki keeps its age, and a deleted folder's age goes with
+it. A folder renamed elsewhere counts as a new one, with no age. The ages are
+stored in `privacy.toml` under `mail_ages`.
+
 ### Keeping an account out of All Inboxes
 
 **Settings → Accounts → the account → Show in All Inboxes** decides whether
@@ -536,7 +577,8 @@ there the next time the account connects.
 #### Importing from another program
 
 **Settings → Accounts → On This Computer → Import** takes mail from
-another program's folders:
+another program's folders. **Main Menu → Import Mail…** does the same for any
+account (see [Importing mail files](#importing-mail-files)).
 
 - **Maildir folders**: a Maildir tree, such as Evolution's own On This
   Computer folders in `~/.local/share/evolution/mail/local/` (where the
@@ -587,7 +629,9 @@ those to Sushi too, in the drawer and in the reader. Off, as it starts,
 **Space** shows them in Hylki's own preview.
 
 Hylki's preview prints the file it shows from its printer button or
-**Ctrl+P**: a PDF as it is, a picture centred on one page.
+**Ctrl+P**: a PDF as it is, a picture centred on one page. A click on the
+picture or page zooms it, and a click on the dimmed area beside it closes the
+preview.
 
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as
@@ -1188,8 +1232,8 @@ day panel, the task panel and the reminders go. The launcher's **Calendar** acti
 To make Hylki the desktop's calendar, choose **Hylki** under **Calendar** in
 GNOME Settings → Apps → Default Apps. The calendar in the clock menu then
 opens Hylki on its calendar, and an `.ics` file opened from Files, a browser
-or another program asks which calendar its events go to, as **Add Calendar →
-Import Events…** does.
+or another program shows its events and asks which calendar they go to, as
+**Add Calendar → Import Events…** does.
 
 The **day panel** shows one day's hours down the right of the window,
 beside the mail, Contacts or the attachments, with **Coming Up** underneath:
@@ -1214,7 +1258,9 @@ any is hidden, and **Show All** brings them back. With the account rail
 the calendars are in the sidebar instead, under the search, with
 **Show All** and **Add Calendar** at its
 foot, and a click on an account circle goes back to the mail. A calendar's ⋯ button (or
-a right-click) has **Show Only This Calendar**, its color, **Refresh**, and
+a right-click) has **Show Only This Calendar**, its color, **Set Alias…**
+(a name of your own shown in Hylki alone, stored as `aliases` in
+`calendar.toml`), **Refresh**, and
 for a calendar on this computer or a subscription its name and **Delete
 Calendar…**. **Add Calendar** makes a calendar on this computer, subscribes
 to a published calendar (a `webcal://` or `.ics` address, read again every
@@ -1300,8 +1346,8 @@ The list at the top of the panel picks one task list, or **All Tasks**.
 The **Task Lists** button beside it shows and hides lists: a check for each
 list, grouped by account, and one for each account that does all of its
 lists. A hidden list is left out of **All Tasks**, the list at the top and
-the task dialog. Right-click a list for **Show Only This List**; **Show
-All** brings every one back. The button is tinted while any list is hidden.
+the task dialog. Right-click a list for **Show Only This List** or **Set
+Alias…**; **Show All** brings every one back. The button is tinted while any list is hidden.
 An account's switch in **Settings → Calendar** hides its task lists along
 with its calendars, and the account's page there has a switch for each
 list.
@@ -1365,6 +1411,11 @@ Calendars menu does; other apps go on showing them. Its page has a switch
 for each calendar, and says where its sign-in is changed: **Open Online
 Accounts** for GNOME Online Accounts, its page under **Contacts** on the
 same Accounts page for a CardDAV account (**Back to Accounts**).
+
+An account goes by the name given to it, here and wherever its calendars are
+listed or picked. Without one it goes by its user name, followed by the server
+when another account signs in with the same user name, or by the calendar
+address when they share the server too, as with DavMail.
 
 An account set up in two places, in GNOME Online Accounts and in Evolution
 say, brings each of its calendars and task lists twice. Hylki asks whether to
@@ -2198,12 +2249,12 @@ on, it has these, each on its own:
 | See message lists | Senders, subjects, dates, previews and folders | On |
 | Read message text | The text of a message, and searching it | On |
 | Search on the mail server | Finds mail not downloaded yet, and needs **Read message text** | On |
-| Read attachments | The files on a message; a PDF as its text, and pages without text as pictures | Off |
+| Read attachments | The files on a message; a PDF as its text, and pages without text as pictures. Also saving copies of them | Off |
 | Prepare messages | New messages, replies and forwards, opened for you to check | On |
 | Mark as read or unread | | Off |
 | Add and remove stars | | Off |
 | Add and remove tags | Only tags you already have | Off |
-| Move and archive | Within the account | Off |
+| Move and archive | Within the account, and to another account that has this on too | Off |
 | Move to Trash | Mail already in Trash stays there | Off |
 | See open conversation | The conversation you have open, in the main window or a message window | Off |
 | Read and edit open drafts | Messages agents prepared that are still open | Off |
@@ -2216,6 +2267,22 @@ It can still move mail to Trash without seeing into it. It changes neither the
 last three switches in the table, which are about what you are doing right now, nor
 the contacts switches, nor what no setting allows, and your own choices come back
 when you turn it off.
+
+**Saving attachments.** An agent with **Read attachments** can have a file saved
+as it was sent, to file an invoice say. Hylki writes it to a folder of its own,
+`~/.cache/hylki/agent-files` (in the Flatpak,
+`~/.var/app/co.hyprlab.Hylki/cache/hylki/agent-files`), and the agent moves it on
+from there with whatever access to your files it has itself. Hylki never writes
+where an agent says to. Copies left there are deleted a day later, or when Hylki next
+runs.
+
+**Moving to another account.** An agent can move mail from one account to
+another when **Move and archive** is on in both. It works as
+[Move To](#moving-mail-to-another-account) does: the message is copied, then the
+original goes to its own account's Trash, and Undo brings it back. Hylki refuses
+where the original would be erased instead, because it is in Trash already or its
+account has no Trash folder. Microsoft 365 and POP3 accounts can be moved from but
+not into.
 
 **Suggested changes.** An agent allowed to edit a draft suggests a change, and
 nothing changes until you press **Accept**. New and removed words show over the
@@ -2335,8 +2402,9 @@ signature. There are four ways to get one, none of which need a terminal:
   gpg is set up with. When none of them has the key, Hylki asks the provider
   again itself and then keys.openpgp.org, whichever keyserver gpg uses.
   A key from the message's Autocrypt header is taken only when the header
-  names the sender's own address, and it goes into Hylki's own keyring of
-  found keys, never yours (see below).
+  names the sender's own address and the message shows as from a
+  [verified sender](#sender-authentication). It goes into Hylki's own keyring
+  of found keys, never yours (see below).
 - A message with a key file attached shows an **Import OpenPGP key** button on
   that attachment.
 - Under *Settings → Encryption → Other people's keys*, **Fetch by address…**
@@ -2429,8 +2497,9 @@ key** in the same group. Once every recipient has a key, in your keyring or
 found through Autocrypt, WKD or keys.openpgp.org, the composer turns Encrypt
 on, and Sign with it; adding a recipient without one turns Encrypt off
 again, and Sign too if it came on with it.
-A key passed on in someone else's mail, or one their recent mail no longer
-carries, does not count. Pressing Encrypt yourself ends this for the
+A key passed on in someone else's mail, one
+[not confirmed](#keys-learned-before-hylki-230), or one their recent mail no
+longer carries does not count. Pressing Encrypt yourself ends this for the
 message. Stored as `encrypt_with_keys = true`.
 
 **Autocrypt, found keys and encrypted drafts**
@@ -2439,9 +2508,14 @@ Turn on **Send your key with your mail** under an account's *OpenPGP* group
 and every message from it carries your public key in an `Autocrypt:` header
 (Autocrypt Level 1). Hylki then also keeps the keys other people send that
 way, and the keys passed on inside encrypted mail to several people
-(Autocrypt gossip). A key is taken only from mail whose From address the
-receiving server authenticated (a green sender check), and only for that
-address. **Encrypt by default** under it says you prefer encrypted mail:
+(Autocrypt gossip). A key in the header is taken only for the address the mail
+is from. Both kinds are taken only from mail that passed the
+[sender checks](#sender-authentication), as reported by a server Hylki knows
+to check that account's mail. In an account you have just added, that server
+is not known yet, so keys wait until it is. If your provider does not report
+its checks, no keys are learned from that account's mail, and none ever are
+from a message opened from a file.
+**Encrypt by default** under it says you prefer encrypted mail:
 when everyone you write to says the same, the composer turns Encrypt on by
 itself. Stored as `autocrypt = true` and `autocrypt_mutual = true`.
 
@@ -2450,14 +2524,17 @@ keyring of Hylki's own (`discovered-keys` in Hylki's data folder), never
 your GnuPG keyring: nobody vouched for them, and gpg would otherwise use them
 for everything else too. Which key belongs to whom is kept in the cache.
 
+Keys learned from mail before Hylki 2.3.0 are marked as not confirmed;
+[here is why](#keys-learned-before-hylki-230).
+
 Sending encrypted to a key the recipient sent with their mail, or one their
 domain or keys.openpgp.org publishes, does not ask first. A key passed on by
-someone else asks, as a key in your keyring that nobody vouched for does,
-and **Send Anyway** stops asking about it.
+someone else asks, and so does one not confirmed or a key in your keyring that
+nobody vouched for. **Send Anyway** stops asking about it.
 
 While you address a message, each recipient's pill shows a lock: green for a
 key in your keyring, blue for one Hylki found (Autocrypt or WKD), amber for
-one passed on by someone else or that may be out of date, and dim (red while
+one passed on by someone else, not confirmed or maybe out of date, and dim (red while
 Encrypt is on) for none. Hovering says where the key came from. The pills
 only show locks when your From address has a key of its own.
 
@@ -2579,6 +2656,45 @@ signature** or **Signed, unknown key**.
   have. Ask the sender to use the public key you exported in step 2.
 - *Nothing to encrypt with for an address*: that person's key is missing;
   see step 3.
+
+#### Keys learned before Hylki 2.3.0
+
+Hylki 1.49.0 to 2.2.0 could learn a key from forged mail. A mail server
+reports its sender checks in a header, and Hylki took a key when that header
+said the sender passed. A forger can write the same header. Most providers put
+their own above it, but some add none, and Hylki then believed the forger's.
+Mail pretending to be from someone you know could put the forger's key in
+place of theirs. If you encrypted to that person afterwards, the forger's key
+could open the message and theirs could not.
+
+Hylki did not record which server had vouched for each key, so it cannot tell
+a planted one from a real one. Since 2.3.0 every key it had learned from an
+Autocrypt header, or with **Fetch Sender's Key** from the message itself, is
+kept but marked as not confirmed:
+
+- Its lock is amber, and hovering says that it is not yet confirmed.
+- It does not turn Encrypt on by itself, except when you answer an encrypted
+  message.
+- Hylki asks before encrypting to it. **Send Anyway** is remembered for that
+  key.
+- A key that the recipient's domain or keys.openpgp.org published is used
+  instead when Hylki has found one.
+
+A key is confirmed when mail from that person arrives with a key and passes
+the checks described above. If your provider does not report its checks, that
+does not happen, and the key stays as it is. To settle it yourself, compare
+fingerprints with that person by phone or in person, or get their key with
+**Fetch by address…** under *Settings → Encryption → Other people's keys*.
+
+Your own GnuPG keyring and the keys Hylki looked up are not affected. Keys
+passed on by someone else always asked first, and still do.
+
+If someone told you they could not open an encrypted message from you, and
+your provider does not report sender checks, a planted key is one possible
+reason. Compare fingerprints with them before sending anything sensitive
+again. To see whether your provider reports checks, click the badge beside the
+sender's name on a few messages and look for **Checked by** with your
+provider's server.
 
 ### S/MIME
 
@@ -2952,24 +3068,28 @@ to the message read before, list and all, and <kbd>Alt+→</kbd> forward
 again, as in a browser; the mouse's back and forward buttons do the same.
 <kbd>Ctrl+Tab</kbd> switches to the message read before, and a second press
 comes back, so a message a notification opened doesn't lose the one you
-were reading. <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd> <kbd>h</kbd> with Gmail
-keys) opens **Recently Read**, the last twelve messages read, to pick one;
-the command palette has it too. A message moved since is found in the folder
+were reading. <kbd>Ctrl+H</kbd> or <kbd>Ctrl+Shift+Tab</kbd> (<kbd>g</kbd>
+<kbd>h</kbd> with Gmail keys) opens **Recently Read**, the last twelve messages
+read, to pick one; the command palette has it too. A message moved since is found in the folder
 it went to, when that folder has been opened.
 
 **Go Back** can also sit in the toolbar: drag it in from **Settings →
 Appearance → Toolbar**. A click goes back, and a right-click, or a finger
 held on it, opens Recently Read.
 
+**Settings → Message List → Show Recently Read button** puts a button for the
+list beside the search button above the message list, where it stays with no
+message open. The message closed last is then at the top of it.
+
 ### A message in its own window
 
 Double-clicking a message in the list, or a message's header in a
-conversation, opens it in a window of its own. Its toolbar is the reader's:
+conversation, opens it outside the main window. Its toolbar is the reader's:
 the same buttons, Go Back aside, in the order **Settings → Appearance →
 Toolbar** gives them, and the right-hand group folds into a ⋯ menu as it does in the main
 window. Its files are in the attachment drawer under the
 message, and on each message's card when those are switched on, and images
-and PDFs open in the same full-window preview. A conversation's window
+and PDFs open in the same full-window preview. A conversation opened this way
 gathers the files of every message in it. Its Reader View switch changes
 that window alone; the main window and the choice Hylki remembers stay as
 they were. **Ctrl+F** finds in the message and **Ctrl+P** prints it.
@@ -2982,12 +3102,12 @@ or an AI assistant moves to Trash. Undo brings the mail back unread, and Redo
 marks it read again. Drafts are left as they are. It is off by default, and
 stored as `trash_mark_read` in `privacy.toml`.
 
-**Settings → Reading → Open messages in one window** puts every message
-opened this way in the same window. Once it holds two, a sidebar lists them by
-sender and subject, in the order they were opened, and a click shows one.
-Opening a message that is there already goes to it. Unlike a
-message's own window, which stays above the main one, this window can go
-behind it.
+Every message opened this way goes to the same window, on its own beside the
+main one. Once it holds two, a sidebar lists them by sender and subject, in
+the order they were opened, and a click shows one. Opening a message that is
+there already goes to it. With **Settings → Reading → Open messages in one
+window** off, each message has a window of its own. None of these windows is
+kept above the main one.
 
 - **Ctrl+Tab** and **Ctrl+Shift+Tab**, or **Ctrl+Page Down** and
   **Ctrl+Page Up**, go to the next message and the one before. **Alt+1** to
@@ -3001,8 +3121,9 @@ behind it.
   over the message instead of sitting beside it.
 
 A message left behind another for five minutes gives its memory back, and is
-drawn again where it was when you return to it. Changing the setting leaves
-the windows already open as they are.
+drawn again where it was when you return to it. Switching the setting on
+brings the messages already open into one window. Switching it off leaves them
+there, and the next message opens in a window of its own.
 
 ### Message files (.eml, .msg and .mbox)
 
@@ -3013,16 +3134,17 @@ double-click it in GNOME Files (Hylki is offered for email files), pass it to
 (**Ctrl+O**, also in the command palette). It is drawn as mail from a server
 is, with its attachments in the drawer, and **Reply**, **Reply All** and
 **Forward** write from the account in view. It belongs to no folder, so
-there is nothing to star, move or delete. **Copy To…**, in the window's
-toolbar and in its right-click menu, stores it in a folder of any account
-that takes mail, On This Computer included, marked read; the window stays
-open.
+there is nothing to star, move or delete. **Import…**, in the window's
+toolbar and in its right-click menu, stores it in a folder of your choice, in
+any account that takes mail, On This Computer included, marked read; the
+window stays open. To import files without opening them, see
+[Importing mail files](#importing-mail-files).
 
 An mbox file, such as a conversation saved by Hylki or a Thunderbird folder,
 opens the same way. Up to 50 messages show as one conversation, oldest
 first. A bigger file opens as a list of its messages, newest first, with a
 search over senders and subjects, and a message opens in a window of its
-own when it is clicked. **Copy All To…**, in the toolbar of either window,
+own when it is clicked. **Import All…**, in the toolbar of either window,
 stores every message of the file in a folder, read and starred as the file
 marks them. Messages the file marks as deleted are left out.
 
@@ -3030,15 +3152,42 @@ marks them. Messages the file marks as deleted are left out.
 or on its card, saves the message whole, as the server keeps it, under its subject with
 `.eml` on the end. On a conversation's row it saves every message of the
 conversation, oldest first, as one `.mbox` file, which On This Computer
-imports again (see [Importing from another program](#importing-from-another-program)). The command palette's **Save as
-File…** saves the message or conversation open in the reader. In a message
-window, the same menu also has **Copy To…**.
+imports again (see [Importing mail files](#importing-mail-files)). The command
+palette's **Save as File…** saves the message or conversation open in the
+reader. In a message window, the same menu also has **Copy To…**, or
+**Import…** when the window shows a file.
 
 A `.msg` keeps the headers the mail server sent when Outlook has them, and
 otherwise its sender, recipients, subject and date are read from the file.
 Its HTML or plain text, its attachments and the pictures in its text all
 come through. A message whose text Outlook kept only as RTF shows no text,
 and a message attached to it is left out.
+
+### Importing mail files
+
+**Main Menu → Import Mail…**, also in the command palette, takes mail saved as
+files into an account. **Add Files…** picks `.eml`, `.msg` and mbox files, and
+**Add Folders…** a Maildir tree or a folder of message files. Each one is
+listed with the number of messages found in it.
+
+- **Account** offers every account that takes mail: IMAP and JMAP accounts and
+  On This Computer. A Microsoft 365 account can only file a message as a
+  draft, and a POP3 account has no folders on its server, so neither is
+  offered.
+- **Folder** is the folder the mail lands in. When everything chosen comes
+  from folders, such as a Maildir tree or mbox files, **Keep Folders** puts
+  each message in the folder of the same name instead, and creates the ones
+  the account does not have.
+
+Messages keep their dates and are read, starred and replied to as they were.
+Tags are kept on On This Computer only. A message its folder already holds,
+by its Message-ID, is left out, so an import run twice adds nothing. Mail
+imported into an Inbox goes through your filters as any other mail there
+does, but shows no notification.
+
+The status bar counts the import as it goes. While mail is still on its way
+to an IMAP or JMAP account, choosing **Import Mail…** again offers to stop
+it. What has been stored by then stays.
 
 ### Attached messages
 
@@ -3096,6 +3245,78 @@ Above the subject, the message header names the account the message is in,
 in the account's color. **Settings → Reading → Show account in message
 header** hides it, in the main window and in a message's own window. It is
 stored as `account_chip` in `privacy.toml`.
+
+### Sender authentication
+
+Once the sender check is ready, a badge appears beside the sender's name.
+Hover over it to read the verdict or click it to see the individual
+results. When available, **Signed by** gives the DKIM signing domain and
+**Checked by** names the server that reported a result.
+
+SPF checks whether the sending server was allowed to send mail for a
+domain. DKIM checks a digital signature. DMARC checks whether a domain
+authenticated by either method matches the domain in the From address.
+A blue badge confirms the From domain. It cannot tell you who wrote the
+message or whether a link is safe.
+
+Hylki reads the results from the message's `Authentication-Results`
+headers. If they omit SPF, it looks for `Received-SPF`. For results Hylki
+trusts, the first matching row gives the verdict before Hylki checks the
+sender's name and reply address.
+
+| DMARC | DKIM and SPF | Badge |
+| --- | --- | --- |
+| Passed | Any result | Blue, **Verified sender** |
+| Failed | Any result | Red, **Possible forgery** |
+| Missing or inconclusive | DKIM passed for the From domain | Blue, **Verified sender** |
+| Missing or inconclusive | At least one failed and neither passed | Amber, **Check this sender** |
+| Missing or inconclusive | Any other combination | Dimmed, **Sender not verified** |
+
+For a message from `billing@example.org`, a DKIM signing domain of
+`mail.example.org` counts as a match. If DMARC gave no answer and only
+SPF passed, the badge stays dimmed, even if DKIM failed. It is also
+dimmed when the server reported no checks.
+
+Hylki counts `fail` and `softfail` as failures, and `permerror` too for
+DKIM and SPF. For DMARC, `permerror` is inconclusive: it means the domain's
+DMARC record could not be read, not that the message failed the check.
+Results such as `none`, `neutral` and `temperror` are inconclusive for all
+three.
+
+**Possible forgery** and **Check this sender** also put a red banner above
+the message. **Settings → Privacy → Warn when the addressing does not match**
+hides it for **Check this sender**. It is stored as `show_spoof_banner` in
+`privacy.toml`. A possible forgery always shows the banner.
+
+**Why is the badge dimmed when all three checks passed?**
+
+A sender can add an `Authentication-Results` header too. Hylki learns
+which servers check mail for each account. Until it recognizes the
+source, you can see the results but the badge says **Sender not verified**.
+
+Hylki groups servers by domain, so `mx1.example.net` and `mx2.example.net`
+count together. It trusts their results once both conditions hold.
+
+- The servers have checked mail from at least three distinct sender domains.
+- Those domains make up at least half of all the sender domains Hylki has
+  seen for that account.
+
+For example, with eight sender domains, the servers must have checked
+mail from at least four. Each domain counts once. After a restart, Hylki
+counts again as it loads mail, including cached messages. The badge can
+turn blue while you read a message even though the results recorded on
+it stay the same.
+
+A message opened from a file belongs to no account, so Hylki cannot tell
+who added its results. It never shows as verified.
+
+**Why is the badge amber when DMARC passed?**
+
+A message from `billing@example.org` can pass DMARC and still show
+**Check this sender** if the display name claims another domain such as
+`example.net`. Hylki also warns when a message from an organization's
+own domain directs replies to a public mail service such as Gmail.
+A different Return-Path alone does not change the badge.
 
 ### Mail wider than the reader
 
@@ -3760,7 +3981,9 @@ offline. **Settings → System → Storage** shows what they take up.
 or 30 days) removes older ones a couple of minutes after Hylki starts and
 every six hours after. Either way the list of every message stays, so the
 message list and search are unchanged, and a removed message is fetched again
-when it is opened. Nothing on the server changes.
+when it is opened. Nothing on the server changes. On a POP3 account both clear
+only the inbox: mail in its other folders is kept, as it may no longer be on
+the server (see [POP3 folders](#pop3-folders)).
 
 **Keep mail cached**, in an account's Syncing settings, downloads every
 message of a period ahead of being opened: the last week, month or year, or all

@@ -74,6 +74,7 @@ impl AppModel {
                 self.stage_account_rail(sender);
                 self.stage_row_menu();
                 list::stage_apply_filters(sender);
+                list::stage_old_mail(sender);
                 list::stage_toolbar_gap(sender);
                 list::stage_toolbar_menu(widgets, sender);
                 list::stage_reader_menu(sender);

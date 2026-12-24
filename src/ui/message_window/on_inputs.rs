@@ -1,7 +1,8 @@
 //! The pop-out's longer `update` arms: a member's body and flags arriving,
 //! its attachments, and the actions that close or move it.
 
-use super::types::MessageWindowOutput;
+use super::keys::key_controller;
+use super::types::{MessageWindowInput, MessageWindowOutput};
 use super::MessageWindow;
 use crate::models::{Attachment, Message};
 use adw::prelude::*;
@@ -15,6 +16,28 @@ use crate::ui::message_list::RowAction;
 use crate::ui::message_view::{ChipAction, MessageViewInput};
 
 impl MessageWindow {
+    /// Put the page in its place, and hand that what works through the
+    /// window: the keys, the focus and the sidebar's coming and going.
+    pub(super) fn settle(&self, sender: &ComponentSender<Self>) {
+        self.place.set_page(&self.page);
+        self.relayout_toolbar();
+        self.sync_toolbar();
+        self.place.add_keys(key_controller(
+            sender,
+            &self.place,
+            self.single_key.clone(),
+            self.gmail_keys.clone(),
+        ));
+        let view = self.view.sender().clone();
+        self.place.on_focus(move || {
+            let _ = view.send(MessageViewInput::FocusBody);
+        });
+        let s = sender.input_sender().clone();
+        self.place.on_sidebar(move || {
+            let _ = s.send(MessageWindowInput::FitFold);
+        });
+    }
+
     pub(super) fn on_invite_action(
         &mut self,
         message: Box<Message>,

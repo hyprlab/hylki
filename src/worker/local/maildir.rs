@@ -23,7 +23,7 @@ const UIDS_FILE: &str = "hylki-uids";
 /// The file that names a folder's tag letters, as Dovecot writes it.
 const KEYWORDS_FILE: &str = "dovecot-keywords";
 /// The Inbox, the tree's root.
-pub(super) const INBOX: &str = "INBOX";
+pub(crate) const INBOX: &str = "INBOX";
 
 /// One message as its folder lists it.
 #[derive(Debug, Clone, PartialEq)]
@@ -595,7 +595,7 @@ fn encode_name(name: &str) -> String {
     name.replace('_', "_5F").replace('.', "_2E")
 }
 
-pub(super) fn decode_name(name: &str) -> String {
+pub(in crate::worker) fn decode_name(name: &str) -> String {
     let mut out = String::with_capacity(name.len());
     let mut rest = name;
     while let Some(i) = rest.find('_') {
@@ -622,7 +622,7 @@ fn unique_of(name: &str) -> &str {
 }
 
 /// A file name's unique part and its flags.
-pub(super) fn split_name(name: &str) -> (&str, &str) {
+pub(in crate::worker) fn split_name(name: &str) -> (&str, &str) {
     match name.split_once(":2,") {
         Some((unique, flags)) => (unique, flags),
         None => (name.split(':').next().unwrap_or(name), ""),
@@ -660,7 +660,7 @@ fn entry(uid: u32, name: &str, letters: &BTreeMap<char, String>) -> Entry {
 }
 
 /// The tags a file name's lower case letters stand for.
-pub(super) fn keywords_of(flags: &str, letters: &BTreeMap<char, String>) -> Vec<String> {
+pub(in crate::worker) fn keywords_of(flags: &str, letters: &BTreeMap<char, String>) -> Vec<String> {
     flags
         .chars()
         .filter_map(|c| letters.get(&c).cloned())
@@ -689,7 +689,7 @@ fn read_uids(dir: &Path) -> (Vec<(u32, String)>, u32) {
 }
 
 /// A folder's tag letters: `a` for the tag numbered 0, and so on.
-pub(super) fn read_keywords(dir: &Path) -> BTreeMap<char, String> {
+pub(in crate::worker) fn read_keywords(dir: &Path) -> BTreeMap<char, String> {
     let Ok(text) = std::fs::read_to_string(dir.join(KEYWORDS_FILE)) else {
         return BTreeMap::new();
     };
@@ -764,4 +764,4 @@ fn hostname() -> String {
 
 #[cfg(test)]
 #[path = "maildir_tests.rs"]
-pub(super) mod tests;
+pub(in crate::worker) mod tests;

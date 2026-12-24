@@ -182,6 +182,10 @@ msgstr "Vermelde bijlagen"
 msgid "Read an attachment"
 msgstr "Lees een bijlage"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Lees een bijlage"
+
 msgid "Looked up contacts"
 msgstr "Contacten opgezocht"
 
@@ -251,6 +255,10 @@ msgstr "Indeling"
 
 msgid "Open Message File…"
 msgstr "Berichtenbestand openen…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Bestand importeren…"
 
 msgid "Print Preview…"
 msgstr "Afdrukvoorbeeld…"
@@ -377,6 +385,9 @@ msgstr "Opslaan als bestand…"
 msgid "More"
 msgstr "Meer"
 
+msgid "Import…"
+msgstr "Importeren…"
+
 msgid "Copy To…"
 msgstr "Kopiëren naar…"
 
@@ -443,10 +454,6 @@ msgstr "Er is geen map om in te installeren."
 #, fuzzy
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Evolution Data Server is niet beschikbaar"
-
-#, fuzzy
-msgid "The file holds no events."
-msgstr "Het bestand kon niet worden geopend"
 
 msgid "A group needs a name."
 msgstr "Een groep heeft een naam nodig."
@@ -1092,6 +1099,38 @@ msgstr "Je antwoord is verzonden: misschien."
 msgid "Your answer has been sent: declined."
 msgstr "Je antwoord is verzonden: geweigerd."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Berichten zoeken (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Berichten zoeken"
+
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Nieuw evenement"
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Zoeken in bericht (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Zoeken in bericht"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+
 msgid "Retry"
 msgstr "Opnieuw proberen"
 
@@ -1207,6 +1246,64 @@ msgstr "Sorteren"
 msgid "New Message from Template…"
 msgstr "Nieuw bericht van sjabloon…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Een bericht voorbereid"
+msgstr[1] "Een bericht voorbereid"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Postvak IN"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Instellingen geïmporteerd"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Blijf bewerken"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importeren"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Eén bericht verplaatsen naar {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "{done} van {total} berichten importeren…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Eén bericht kon niet worden verplaatst naar {account}: {error}"
+msgstr[1] "{n} berichten kunnen niet worden verplaatst naar {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr ""
+"De verbinding met {account} stopte na een interne fout en werd opnieuw "
+"opgestart."
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "{n} bericht aan het versturen…"
@@ -1269,6 +1366,78 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Eén bericht kopiëren naar Op deze computer…"
 msgstr[1] "{n} berichten kopiëren naar op deze computer…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Move to Trash"
+msgstr "Naar de prullenbak"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Jaar"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Bericht versturen…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Nog geen berichten om op te reageren."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} bericht"
+msgstr[1] "{count} berichten"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Het bestand kon niet worden geopend"
+
+msgid "No {v1} folder available"
+msgstr "Geen {v1}-map beschikbaar"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Verwijder {n} berichten"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Spam automatisch legen"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Het bestand kon niet worden geopend"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1288,16 +1457,6 @@ msgstr "“{subject}” verzenden…"
 msgid "Open or fold a conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Weergegeven in de berichtkop en de opsteller."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Een tag toevoegen of verwijderen (de eerste negen, in de volgorde "
@@ -1305,22 +1464,6 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Verwijder elke tag"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Laad altijd externe inhoud"
-
-msgid "Print the message you are reading"
-msgstr "Druk het bericht af dat je aan het lezen bent"
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "New message from a template"
-msgstr "Nieuw bericht vanuit een sjabloon"
 
 msgid "Send the message you are writing"
 msgstr "Verzend het bericht dat je schrijft"
@@ -1353,62 +1496,14 @@ msgstr ""
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Opnieuw uitvoeren (Ctrl+Y doet hetzelfde)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Geef de statusbalk weer (ook: houd Vernieuwen lang ingedrukt)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Toon of verberg de accounts in de zijbalk"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Zijbalk samenvouwen"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Focusmodus aan of uit"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Volledig scherm aan of uit"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Focusmodus aan of uit"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Bericht in- of uitzoomen"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Boven de berichten"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Berichtenbestand openen"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Zoek in het venster Instellingen wanneer dit geopend is"
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Consolemodus (indien ingeschakeld in Instellingen)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Sluit het venster (achtergrondsynchronisatie blijft actief)"
 
 msgid "Quit Hylki entirely"
 msgstr "Hylki helemaal afsluiten"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Commandopalet: zoekacties, mappen en tags"
-
-msgid "Command palette, actions only"
-msgstr "Commandopalet, alleen acties"
 
 msgid "Preview the highlighted attachment"
 msgstr "Bekijk een voorbeeld van de gemarkeerde bijlage"
@@ -1458,9 +1553,6 @@ msgstr "Actie"
 msgid "Reply to All"
 msgstr "Allen beantwoorden"
 
-msgid "Find in Message"
-msgstr "Zoeken in bericht"
-
 msgid "Delete Permanently"
 msgstr "Definitief verwijderen"
 
@@ -1486,9 +1578,6 @@ msgstr "Opnieuw uitvoeren"
 
 msgid "Check for New Mail"
 msgstr "Controleren op nieuwe mail"
-
-msgid "Search Messages"
-msgstr "Berichten zoeken"
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -1797,9 +1886,6 @@ msgstr ""
 "Ze worden van de server gewist in plaats van naar de prullenbak te gaan. Dit "
 "kan niet ongedaan worden gemaakt."
 
-msgid "No {v1} folder available"
-msgstr "Geen {v1}-map beschikbaar"
-
 msgid "No Junk folder available for this account"
 msgstr "Er is geen map met ongewenste e-mail beschikbaar voor dit account"
 
@@ -1938,12 +2024,6 @@ msgstr "Kon de gebeurtenis niet toevoegen: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Kan de taak niet toevoegen: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr ""
-"De verbinding met {account} stopte na een interne fout en werd opnieuw "
-"opgestart."
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2225,27 +2305,8 @@ msgstr "Hoofdmenu"
 msgid "Collapse sidebar"
 msgstr "Zijbalk samenvouwen"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Berichten zoeken (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Zoeken, filteren en sorteren"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Zoeken in bericht (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Bijlagen downloaden…"
@@ -2844,11 +2905,11 @@ msgstr "DMARC (is het Van:-adres echt)"
 msgid "DKIM (signature)"
 msgstr "DKIM (handtekening)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (verzendende server)"
-
 msgid "Signed by: {d}"
 msgstr "Gesigneerd door: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (verzendende server)"
 
 msgid "Checked by: {who}"
 msgstr "Gecontroleerd door: {who}"
@@ -3344,9 +3405,6 @@ msgstr "Alias bewerken"
 
 msgid "Add Alias"
 msgstr "Alias toevoegen"
-
-msgid "Save"
-msgstr "Opslaan"
 
 msgid "Display name (optional)"
 msgstr "Weergavenaam (optioneel)"
@@ -3907,9 +3965,6 @@ msgstr "Alles behalve Prullenbak en Spam"
 msgid "Remove smart folder"
 msgstr "Slimme map verwijderen"
 
-msgid "Inbox"
-msgstr "Postvak IN"
-
 msgid "Sent"
 msgstr "Verzonden"
 
@@ -4376,6 +4431,13 @@ msgid "Store Unencrypted"
 msgstr "Onversleuteld opslaan"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Alias bewerken"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Tag bewerken"
 
@@ -4686,19 +4748,6 @@ msgstr "Overal"
 msgid "Unit"
 msgstr ""
 
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Jaar"
-
 msgid "Day {n}"
 msgstr ""
 
@@ -4742,6 +4791,43 @@ msgstr[0] "nog {n} adres"
 msgstr[1] "nog {n} adressen"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Kalender"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Importeren in"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "Kan map niet maken: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importeren in"
+msgstr[1] "Importeren in"
+
+msgid "Import"
+msgstr "Importeren"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Kan niet importeren: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} bericht getagd"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Vergadering"
 
@@ -4753,10 +4839,6 @@ msgstr "Details"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "{n} bericht getagd"
 
 msgid "Going"
 msgstr ""
@@ -4807,16 +4889,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Kon niet vertalen: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Kalender"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Importeren in"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Afmelden voor {name}?"
 
@@ -4845,21 +4917,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Instellingen"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "Kan map niet maken: {e}"
-
-msgid "Import"
-msgstr "Importeren"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "Kan niet importeren: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -4891,6 +4948,16 @@ msgstr "Niets om te exporteren."
 #, fuzzy
 msgid "More Details…"
 msgstr "Details"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Nieuw evenement"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5065,6 +5132,10 @@ msgstr "Map hernoemen…"
 msgid "Color…"
 msgstr "Kleur"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Alias toevoegen…"
+
 msgid "Refresh"
 msgstr "Vernieuwen"
 
@@ -5128,16 +5199,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Zoek afzenders"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Nieuw evenement"
 
 #, fuzzy
 msgid "No Calendars"
@@ -5835,6 +5896,10 @@ msgstr "Ze geven de voorkeur aan gecodeerde e-mail."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Geen OpenPGP-sleutel: e-mail naar deze ontvanger kan niet worden gecodeerd."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "OpenPGP-sleutel verzonden met hun e-mail (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6922,8 +6987,8 @@ msgstr[0] "Een nieuw bericht"
 msgstr[1] "Een nieuw bericht"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Kopiëren naar…"
+msgid "Import All…"
+msgstr "Alles importeren"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7029,6 +7094,18 @@ msgstr "Open of vouw een gesprek in de lijst"
 msgid "Fold every conversation in the list"
 msgstr "Open of vouw een gesprek in de lijst"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Weergegeven in de berichtkop en de opsteller."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Doorsturen"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Weergegeven in de berichtkop en de opsteller."
+
 msgid "Reply to all"
 msgstr "Allen beantwoorden"
 
@@ -7097,11 +7174,27 @@ msgstr "Verplaats naar een map"
 msgid "Undo the last action"
 msgstr "Maak de laatste actie ongedaan"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Laad altijd externe inhoud"
+
+msgid "Print the message you are reading"
+msgstr "Druk het bericht af dat je aan het lezen bent"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Opstellen"
 
 msgid "Compose in a window"
 msgstr "Opstellen in een venster"
+
+msgid "New message from a template"
+msgstr "Nieuw bericht vanuit een sjabloon"
 
 msgid "Check for new mail"
 msgstr "Controleren op nieuwe mail"
@@ -7109,6 +7202,71 @@ msgstr "Controleren op nieuwe mail"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Sneltoetsen"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Commandopalet: zoekacties, mappen en tags"
+
+msgid "Command palette, actions only"
+msgstr "Commandopalet, alleen acties"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Berichtenbestand openen"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Zijbalk samenvouwen"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Toon of verberg de accounts in de zijbalk"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Toon bericht"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Consolemodus (indien ingeschakeld in Instellingen)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Focusmodus aan of uit"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Volledig scherm aan of uit"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Toon of verberg de zijbalk"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Toon of verberg tags"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Bericht in- of uitzoomen"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Bericht in- of uitzoomen"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Boven de berichten"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Geef de statusbalk weer (ook: houd Vernieuwen lang ingedrukt)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7118,6 +7276,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Het bestand is geen tekstbestand"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
@@ -7156,6 +7321,59 @@ msgstr ""
 "browser \n"
 " • Het updaten van \"xdg-desktop-portal\" en opnieuw inloggen kan het openen "
 "van links direct verhelpen"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mappen"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Mappen in dit account kunnen geen andere mappen bevatten."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Filter toevoegen"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Map toevoegen"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Geen berichten"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "In {folder}"
+msgstr[1] "In {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importeren uit e-mail"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Filter toevoegen…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Berichtenbestand openen"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Map toevoegen"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Microsoft 365-accounts controleren met het bovenstaande interval."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Hiervoor heb je het veld nodig dat het adres bevat, zoals {{Email}}."
@@ -7450,10 +7668,6 @@ msgstr "Niets gevonden"
 msgid "{cur} of {total}"
 msgstr "{cur} van {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Berichtzoom terug naar de standaardwaarde"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7476,6 +7690,14 @@ msgstr "Leesweergave"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Laden…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Berichtzoom terug naar de standaardwaarde"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Berichtzoom terug naar de standaardwaarde"
 
 msgid "Show quoted text"
 msgstr "Geciteerde tekst tonen"
@@ -8055,9 +8277,6 @@ msgstr "keys.openpgp.org leert naar wie je schrijft."
 msgid "Your keys"
 msgstr "Jouw sleutels"
 
-msgid "Import…"
-msgstr "Importeren…"
-
 msgid "Generate…"
 msgstr "Genereer…"
 
@@ -8424,6 +8643,9 @@ msgstr "Leesweergave aan"
 msgid "Reader View off"
 msgstr "Leesweergave uit"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 keert terug naar de standaardwaarde."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Heeft Sushi nodig, de GNOME-bestandspreviewer."
 
@@ -8455,6 +8677,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Voeg een woord toe"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
+"het hoofdmenu."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Alleen het verenigde gedeelte blijft bestaan."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8515,6 +8748,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "F11 schakelt volledig scherm in en uit."
+
 msgid "A year"
 msgstr "Een jaar"
 
@@ -8556,14 +8792,18 @@ msgstr "Standaardinstellingen herstellen"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 msgid "Restore Default"
 msgstr "Standaard herstellen"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8577,9 +8817,6 @@ msgstr "Deze sleutel verwijderen?"
 #, fuzzy
 msgid "Replace"
 msgstr "Beantwoord"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8678,6 +8915,9 @@ msgstr "Vindt e-mail die nog niet is gedownload."
 msgid "Read attachments"
 msgstr "Lees bijlagen"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Berichten voorbereiden"
 
@@ -8694,9 +8934,6 @@ msgstr "Tags toevoegen en verwijderen"
 
 msgid "Move and archive"
 msgstr "Verplaatsen en archiveren"
-
-msgid "Move to Trash"
-msgstr "Naar de prullenbak"
 
 msgid "See open conversation"
 msgstr "Zie open gesprek"
@@ -8889,6 +9126,14 @@ msgstr ""
 "Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
 "andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
+"andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
+
 msgid "Start in Focus Mode"
 msgstr "Opstarten in focusmodus"
 
@@ -9038,6 +9283,10 @@ msgstr "Uit stopt ook met het downloaden van voorbeelden."
 
 msgid "Group by date"
 msgstr "Groepeer op datum"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Toon bericht"
 
 msgid "Avatars and Tags"
 msgstr ""
@@ -9189,13 +9438,6 @@ msgstr "Klassiek"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Accounts weergeven"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
-"het hoofdmenu."
 
 #, fuzzy
 msgid "Show New Message button"
@@ -9363,15 +9605,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "Kan de extensie niet installeren"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Gedownloade e-mail verwijderen?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "E-mail en bijlagen op deze computer worden verwijderd en opnieuw opgehaald "
 "wanneer ze worden geopend. Er verandert niets op de server."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Gedownloade e-mail verwijderen?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Kan de extensie niet verwijderen"
@@ -9411,6 +9658,14 @@ msgstr "Systeemtaal — {language}"
 
 msgid "Forget this word"
 msgstr "Vergeet dit woord"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Het bestand kon niet worden geopend"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Kon niet vertalen"
 
 msgid "Print Message"
 msgstr "Bericht afdrukken"
@@ -9690,6 +9945,10 @@ msgstr "Filters toepassen"
 
 msgid "Edit Filter…"
 msgstr "Filter bewerken…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Verwijder {n} berichten"
 
 msgid "Rename Folder…"
 msgstr "Map hernoemen…"
@@ -10450,9 +10709,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Kan {path}: {e} niet importeren"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "{done} van {total} berichten importeren…"
 
 msgid "A folder by that name already exists"
 msgstr "Er bestaat al een map met die naam"
@@ -11367,9 +11623,6 @@ msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 msgid "Mark as read when moved to Trash"
 msgstr "Markeer als gelezen of ongelezen"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 keert terug naar de standaardwaarde."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Begin berichten met deze handtekening"
@@ -11521,9 +11774,6 @@ msgstr "Begint verborgen."
 msgid "Start fullscreen"
 msgstr "Volledig scherm starten"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "F11 schakelt volledig scherm in en uit."
-
 msgid "Show a tray icon"
 msgstr "Toon een systeemvakpictogram"
 
@@ -11554,9 +11804,6 @@ msgstr "Gmail-sleutels"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Wisselt de sneltoetsen met één toets om voor Gmail-equivalenten."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Statusbalk"
@@ -11803,6 +12050,13 @@ msgstr "De uniforme inbox in lichte modus"
 msgid "Hyprlab"
 msgstr "Hyprlab"
 
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
+
+#, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Kopiëren naar…"
+
 #, fuzzy
 #~ msgid "Plain Emoji"
 #~ msgstr "Emoji"
@@ -11868,9 +12122,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Verberg de accounts in de zijbalk"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Alleen het verenigde gedeelte blijft bestaan."
 
 #~ msgid "Fold up the accounts"
 #~ msgstr "Vouw de accounts op"
@@ -12042,9 +12293,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Bekijk het eerst als pdf"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Toon of verberg de zijbalk"
 
 #~ msgid "Reading Pane Off"
 #~ msgstr "Leesvenster uitgeschakeld"

@@ -63,6 +63,7 @@ impl AppModel {
             }
         }
         self.fail_stalled_transfers(account_id);
+        self.fail_stalled_import(account_id, sender);
         let kept = !tickets.is_empty();
         // Settled after the restart, so a merge hands its next message to the
         // new worker.

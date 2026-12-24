@@ -483,7 +483,7 @@ impl Children {
                 boot.rail_now,
                 false,
                 start,
-                super::uri_queue::opening_view(),
+                super::uri_queue::opening_view(boot.prefs.contacts_enabled),
             ))
             .forward(sender.input_sender(), sidebar_output_msg);
         // The peek panel's rows: a second, always-expanded instance.

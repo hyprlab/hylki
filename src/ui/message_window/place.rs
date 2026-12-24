@@ -45,10 +45,15 @@ impl Place {
 
     /// Bring the message forward: its window, and in a shared one its page.
     pub(crate) fn present(&self) {
+        self.select();
+        self.window().present();
+    }
+
+    /// Show the message's page in a shared window.
+    pub(crate) fn select(&self) {
         if let Self::Tab(tabs, id) = self {
             tabs.select(*id);
         }
-        self.window().present();
     }
 
     /// Close the message. A shared window stays while it holds another.
@@ -71,6 +76,15 @@ impl Place {
     /// shows it.
     pub(crate) fn is_in_front(&self) -> bool {
         self.window().is_active() && self.is_shown()
+    }
+
+    /// Let the page go to another place, and with it the window it had to
+    /// itself. Nothing is told that the message closed.
+    pub(super) fn leave(&self) {
+        if let Self::Alone(window) = self {
+            window.set_content(None::<&gtk::Widget>);
+            window.destroy();
+        }
     }
 
     pub(super) fn set_page(&self, page: &impl IsA<gtk::Widget>) {

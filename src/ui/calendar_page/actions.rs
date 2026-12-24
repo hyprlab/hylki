@@ -832,6 +832,14 @@ impl CalendarPage {
                     self.look_dialog(c, sender);
                 }
             }
+            SideAct::Alias(uid) => {
+                if let Some(c) = self.cal(&uid) {
+                    let out = sender.output_sender().clone();
+                    crate::ui::calendar_alias::ask(&self.parts.views, c, move || {
+                        let _ = out.send(CalendarOutput::AccountsChanged);
+                    });
+                }
+            }
             SideAct::Delete(uid) => {
                 if let Some(c) = self.cal(&uid).cloned() {
                     self.delete_calendar(c, sender);

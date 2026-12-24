@@ -9,25 +9,35 @@ use std::rc::Rc;
 use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::Message;
 
+/// The icon of everything that imports mail.
+pub(crate) const IMPORT_ICON: &str = "folder-download-symbolic";
+
 /// What the window asks of the app.
 pub(crate) struct FileListHooks {
     /// Open the message at this index of the list handed in.
     pub(crate) open: Box<dyn Fn(usize)>,
-    /// Copy every message somewhere: the button, to place the picker under.
-    pub(crate) copy_all: Box<dyn Fn(&gtk::Button)>,
+    /// Import every message: the button, to place the picker under.
+    pub(crate) import_all: Box<dyn Fn(&gtk::Button)>,
     pub(crate) closed: Box<dyn Fn()>,
 }
 
-/// Build and show the window over `parent`, titled with the file's name.
+/// What an Import… button holds: the arrow Download has, and its label.
+pub(crate) fn import_content(label: &str) -> adw::ButtonContent {
+    adw::ButtonContent::builder()
+        .icon_name(IMPORT_ICON)
+        .label(label)
+        .build()
+}
+
+/// Build and show the window, titled with the file's name. Like a message's
+/// own window it has no parent, so it can go behind the main one.
 pub(crate) fn show(
-    parent: &gtk::Window,
     file_name: &str,
     messages: Rc<Vec<Message>>,
     hooks: FileListHooks,
 ) -> adw::Window {
     let hooks = Rc::new(hooks);
     let window = adw::Window::builder()
-        .transient_for(parent)
         .default_width(720)
         .default_height(640)
         .title(file_name)
@@ -44,12 +54,13 @@ pub(crate) fn show(
     );
     let header = adw::HeaderBar::new();
     header.set_title_widget(Some(&title));
-    let copy = gtk::Button::with_label(&i18n("Copy All To…"));
+    let import = gtk::Button::new();
+    import.set_child(Some(&import_content(&i18n("Import All…"))));
     {
         let hooks = hooks.clone();
-        copy.connect_clicked(move |b| (hooks.copy_all)(b));
+        import.connect_clicked(move |b| (hooks.import_all)(b));
     }
-    header.pack_start(&copy);
+    header.pack_start(&import);
 
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(&i18n("Search senders and subjects")));

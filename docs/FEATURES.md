@@ -46,6 +46,10 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Moving mail between accounts:** Move To lists every account's folders,
   and mail dragged onto another account's folder goes there too. Copy To
   stores a copy anywhere and leaves the original.
+- **Import Mail:** `.eml`, `.msg` and mbox files, Maildir trees and folders of
+  message files go into any IMAP or JMAP account or On This Computer, in one
+  folder or in the folders they came in, with their dates and read and
+  starred marks.
 - **Full folder management:** create, rename, move, reorder and delete
   folders, assign the special roles (Drafts, Sent, Junk, Trash, Archive),
   and hide the ones you never open. An Exchange server's calendar, contacts
@@ -71,6 +75,8 @@ The full list. The [README](../README.md) carries a shorter one.
   you keep in Favorites.
 - **Empty Trash and Junk**, by hand or automatically after a number of days,
   and move old newsletter and mailing-list mail out of the Inbox the same way.
+- **Delete old messages:** move a folder's mail past an age in days, weeks,
+  months or years to Trash, once or automatically. Starred messages stay.
 - **Attachment gallery:** every attachment in an account or folder in one
   place, with PDF first-page thumbnails, scoped by account and folder, and a
   deep archive scan that finds old attachments without downloading them. A
@@ -185,8 +191,9 @@ The full list. The [README](../README.md) carries a shorter one.
   send, with your S/MIME certificate, through gpgsm. Recipients' certificates
   come from their signed mail or your organization's LDAP directory. See
   [S/MIME](DOCUMENTATION.md#smime).
-- **Sender identity:** DKIM, SPF and DMARC checked on arrival, with BIMI
-  logos where a domain publishes one.
+- **Sender identity:** click the badge beside the sender's name for the
+  DKIM, SPF and DMARC results. Hylki also shows BIMI logos where a domain
+  publishes one. See [Sender authentication](DOCUMENTATION.md#sender-authentication).
 - **Message previews:** the first one to three lines of each message under
   its subject in the list, or off.
 - **mid: links:** a link to another message opens it (RFC 2392).

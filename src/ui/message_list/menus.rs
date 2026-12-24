@@ -60,7 +60,7 @@ impl MessageList {
                 at,
                 MenuEntry::submenu(i18n("Snooze"), menu)
                     .icon("alarm-symbolic")
-                    .keys(A::Snooze.keys(KeysOf::Main)),
+                    .keys(A::Snooze.keys()),
             );
         }
         // The first page holds what is done to mail every day; the rest
@@ -199,7 +199,7 @@ impl MessageList {
             } else {
                 "starred-symbolic"
             })
-            .keys(A::Star.keys(KeysOf::Main))
+            .keys(A::Star.keys())
         } else if msg.starred {
             item(
                 RowAction::ToggleStar,
@@ -233,7 +233,7 @@ impl MessageList {
             });
         })
         .icon("folder-symbolic")
-        .keys(A::MoveTo.keys(KeysOf::Main))
+        .keys(A::MoveTo.keys())
     }
 
     /// Copy To… (#552): what Move To… offers, for a copy.
@@ -309,7 +309,7 @@ impl MessageList {
                     } else {
                         A::MarkUnread
                     }
-                    .keys(KeysOf::Main),
+                    .keys(),
                 ),
             )
         } else if msg.unread {
@@ -344,7 +344,7 @@ impl MessageList {
         (!entries.is_empty()).then(|| {
             MenuEntry::submenu(i18n("Tags"), vec![entries])
                 .icon("tag-outline-symbolic")
-                .keys(A::Tags.keys(KeysOf::Main))
+                .keys(A::Tags.keys())
         })
     }
 
@@ -530,7 +530,7 @@ impl MessageList {
             };
             MenuEntry::new(label, move || s.input(MessageListInput::Bulk(action)))
                 .icon(icon)
-                .keys(hint.and_then(|a| a.keys(KeysOf::Main)))
+                .keys(hint.and_then(|a| a.keys()))
         };
 
         // Where the selection goes comes before its star, read state and
@@ -573,7 +573,7 @@ impl MessageList {
                             });
                         })
                         .icon("folder-symbolic")
-                        .keys(A::MoveTo.keys(KeysOf::Main)),
+                        .keys(A::MoveTo.keys()),
                     );
                     let messages = self.selected_conversations();
                     let s = sender.clone();
@@ -606,7 +606,7 @@ impl MessageList {
                     section.push(
                         MenuEntry::submenu(i18n("Snooze"), menu)
                             .icon("alarm-symbolic")
-                            .keys(A::Snooze.keys(KeysOf::Main)),
+                            .keys(A::Snooze.keys()),
                     );
                 }
                 section.push(item(
@@ -651,7 +651,7 @@ impl MessageList {
                     section.push(
                         MenuEntry::submenu(i18n("Tags"), vec![tags])
                             .icon("tag-outline-symbolic")
-                            .keys(A::Tags.keys(KeysOf::Main)),
+                            .keys(A::Tags.keys()),
                     );
                 }
                 section

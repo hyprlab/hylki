@@ -16,6 +16,7 @@ pub(in crate::ui::preferences) struct ListPage {
     pub(in crate::ui::preferences) list_follows_window_row: adw::SwitchRow,
     pub(in crate::ui::preferences) preview_lines_row: adw::ComboRow,
     pub(in crate::ui::preferences) group_by_date_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) list_recent_button_row: adw::SwitchRow,
     pub(in crate::ui::preferences) pills_below_row: adw::SwitchRow,
     pub(in crate::ui::preferences) list_search_open_row: adw::SwitchRow,
     pub(in crate::ui::preferences) list_search_place_row: adw::ComboRow,
@@ -77,6 +78,15 @@ impl ListPage {
                         set_title: &i18n("Group by date"),
                         connect_active_notify[sender] => move |row| {
                             let _ = sender.output(PrefOutput::SetGroupByDate(row.is_active()));
+                        },
+                    },
+
+                    // The messages read lately, to go back to one (#824).
+                    #[name = "list_recent_button_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Show Recently Read button"),
+                        connect_active_notify[sender] => move |row| {
+                            let _ = sender.output(PrefOutput::SetListRecentButton(row.is_active()));
                         },
                     },
                 },
@@ -300,6 +310,7 @@ impl ListPage {
             list_follows_window_row,
             preview_lines_row,
             group_by_date_row,
+            list_recent_button_row,
             pills_below_row,
             list_search_open_row,
             list_search_place_row,

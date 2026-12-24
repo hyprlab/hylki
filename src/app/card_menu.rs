@@ -6,6 +6,7 @@ use relm4::prelude::*;
 use crate::i18n::i18n;
 use crate::models::{FolderKind, Message};
 use crate::ui::context_menu::{show_context_menu, MenuEntry};
+use crate::ui::keymap::{held_accel, held_key, Command, Shortcut};
 use crate::ui::message_actions::{KeysOf, MessageAction};
 use crate::ui::message_list::RowAction;
 use crate::ui::message_window::MessageWindowInput;
@@ -148,6 +149,11 @@ fn sender_style_entry(hit: &crate::ui::message_view::MenuHit, m: &Message) -> Op
     )
 }
 
+/// The key of one of the window's own actions, for its menu entry.
+fn key_hint(command: Command) -> Option<&'static str> {
+    held_key(Shortcut::Run(command)).map(held_accel)
+}
+
 /// Show Plain Text or Show Formatted Text (#747).
 fn plain_text_entry(
     hit: &crate::ui::message_view::MenuHit,
@@ -169,7 +175,7 @@ fn plain_text_entry(
             });
         })
         .icon("text-x-generic-symbolic")
-        .keys(Some("<Control><Shift>t")),
+        .keys(key_hint(Command::PlainText)),
     )
 }
 
@@ -297,7 +303,7 @@ impl AppModel {
         let from_file = m.folder_id == FILE_FOLDER;
         if from_file {
             // A message open from a file (#398) has no server to star,
-            // tag, file or delete it on: it can only be copied into one.
+            // tag, file or delete it on: it can only be imported into one.
             sections.push(vec![self.copy_to_entry(&m, popout, (x, y), sender)]);
         } else {
             let mut flags = flag_entries(&item, &m);
@@ -363,7 +369,8 @@ impl AppModel {
         sections
     }
 
-    /// Copy To…, its picker over the window the menu is in.
+    /// Copy To…, or Import… for a message open from a file, its picker over
+    /// the window the menu is in.
     fn copy_to_entry(
         &self,
         m: &Message,
@@ -373,7 +380,12 @@ impl AppModel {
     ) -> MenuEntry {
         let s = sender.input_sender().clone();
         let message = m.clone();
-        MenuEntry::new(i18n("Copy To…"), move || {
+        let (label, icon) = if m.folder_id == FILE_FOLDER {
+            (i18n("Import…"), crate::ui::file_list::IMPORT_ICON)
+        } else {
+            (i18n("Copy To…"), "edit-copy-symbolic")
+        };
+        MenuEntry::new(label, move || {
             let _ = s.send(match popout {
                 Some(key) => AppMsg::PopoutCopyTo {
                     key,
@@ -389,7 +401,7 @@ impl AppModel {
                 },
             });
         })
-        .icon("edit-copy-symbolic")
+        .icon(icon)
     }
 
     /// The Tags submenu, when there are tags.
@@ -410,7 +422,7 @@ impl AppModel {
         Some(
             MenuEntry::submenu(i18n("Tags"), vec![entries])
                 .icon("tag-outline-symbolic")
-                .keys(MessageAction::Tags.keys(KeysOf::Main)),
+                .keys(MessageAction::Tags.keys()),
         )
     }
 
@@ -462,7 +474,7 @@ impl AppModel {
                     });
                 })
                 .icon("folder-symbolic")
-                .keys(MessageAction::MoveTo.keys(KeysOf::Main)),
+                .keys(MessageAction::MoveTo.keys()),
             );
         }
         acts.push(item(RowAction::Archive, i18n("Archive"), "mail-archive"));
@@ -479,7 +491,7 @@ impl AppModel {
             acts.push(
                 MenuEntry::submenu(i18n("Snooze"), menu)
                     .icon("alarm-symbolic")
-                    .keys(MessageAction::Snooze.keys(keys_of(popout))),
+                    .keys(MessageAction::Snooze.keys()),
             );
         }
         acts.push(item(RowAction::Delete, i18n("Delete"), "user-trash"));
@@ -512,7 +524,7 @@ impl AppModel {
             });
         })
         .icon(format!("{icon}-symbolic"))
-        .keys((!showing).then_some("<Control>i"))
+        .keys(key_hint(Command::RemoteContent).filter(|_| !showing))
     }
 
     /// Printing prints what the reader shows, the whole conversation in
@@ -545,8 +557,8 @@ impl AppModel {
         vec![
             print(i18n("Print Preview"), true)
                 .icon("printer-symbolic")
-                .keys(Some("<Control><Shift>p")),
-            print(i18n("Print…"), false).keys(Some("<Control>p")),
+                .keys(key_hint(Command::PrintPreview)),
+            print(i18n("Print…"), false).keys(key_hint(Command::Print)),
         ]
     }
 

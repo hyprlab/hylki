@@ -3,6 +3,7 @@
 
 use crate::i18n::i18n;
 use crate::ui::context_menu::{hold_for_menu, show_context_menu, MenuEntry};
+use crate::ui::keymap::{held_accels, Command, Shortcut};
 use adw::prelude::*;
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
@@ -193,7 +194,11 @@ impl MessageTabs {
             "<Control><Shift>Tab|<Control><Shift>ISO_Left_Tab|<Control>Page_Up",
             Box::new(|tabs| tabs.step(-1)),
         );
-        add("F9", Box::new(|tabs| tabs.toggle_sidebar()));
+        // The main window's key for its sidebar.
+        let sidebar = held_accels(Shortcut::Run(Command::Sidebar)).join("|");
+        if !sidebar.is_empty() {
+            add(&sidebar, Box::new(|tabs| tabs.toggle_sidebar()));
+        }
         for n in 1..=9usize {
             add(
                 &format!("<Alt>{n}"),

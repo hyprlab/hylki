@@ -59,6 +59,26 @@ impl SeenMarks {
 }
 
 /// A request from the UI to the worker.
+/// What a message imported from a file carries beside its read and starred
+/// state. One its folder already holds is left out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct FromFile {
+    pub(crate) answered: bool,
+    /// When it was sent, which the server files it under rather than the
+    /// time of the import.
+    pub(crate) received: Option<i64>,
+    /// The folder was made for the import: there is nothing to look for.
+    pub(crate) new_folder: bool,
+}
+
+/// How a [`MailRequest::ImportRaw`] went.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Stored {
+    New,
+    /// Its folder held it already, and it was left out.
+    AlreadyThere,
+}
+
 #[derive(Debug)]
 pub(crate) enum MailRequest {
     /// Load the message summaries for a folder.
@@ -295,13 +315,16 @@ pub(crate) enum MailRequest {
         raw: Vec<u8>,
         seen: bool,
         flagged: bool,
+        /// Set for mail imported from a file.
+        from_file: Option<FromFile>,
     },
-    /// Import mail from another program into On This Computer (#552):
-    /// Maildir trees, or with `mbox`, mbox files. Only that account's
-    /// worker answers it.
+    /// Import mail files and folders into On This Computer (#552), all of
+    /// it into the folder `into`, or each message into the folder it was
+    /// kept in. Only that account's worker answers it, with
+    /// [`WorkerEvent::MailImported`].
     ImportMail {
         sources: Vec<std::path::PathBuf>,
-        mbox: bool,
+        into: Option<String>,
     },
     /// Take one attachment out of a message on the server (#289), found by
     /// its name and, among files sharing the name, its decoded size.
@@ -329,6 +352,11 @@ pub(crate) enum MailRequest {
     /// Empty Trash / Empty Junk question (#676). Always answered with
     /// [`WorkerEvent::FolderCounted`], `None` when the server gives no number.
     CountFolder { path: String },
+    /// Which messages of the folder `path` were received before `before` (a
+    /// Unix time), the starred left out (#842). Changes nothing: the app
+    /// counts them, or moves them to Trash itself. Always answered with
+    /// [`WorkerEvent::OldFound`] carrying `gen`.
+    FindOld { path: String, before: i64, gen: u32 },
     /// Bring every folder's cached keywords in line with the server (#166):
     /// a tag set or cleared on another device reaches the tag views here
     /// without the folder it sits in being opened. `keywords` are the
@@ -615,6 +643,9 @@ pub(crate) enum WorkerEvent {
     Quota(Option<MailboxQuota>),
     /// The answer to [`MailRequest::CountFolder`].
     FolderCounted { path: String, count: Option<u32> },
+    /// The answer to [`MailRequest::FindOld`]; `None` when the server could
+    /// not be asked.
+    OldFound { gen: u32, uids: Option<Vec<u32>> },
     /// The answer to [`MailRequest::RefreshKeywords`]: the folders whose
     /// cached keywords changed (empty when nothing did).
     KeywordsSynced {
@@ -718,7 +749,16 @@ pub(crate) enum WorkerEvent {
     /// The answer to [`MailRequest::ImportRaw`].
     RawImported {
         token: u64,
-        result: Result<(), String>,
+        result: Result<Stored, String>,
+    },
+    /// An import into On This Computer is done: how many messages were
+    /// stored, were already there, and could not be stored, with the first
+    /// reason why.
+    MailImported {
+        stored: usize,
+        held: usize,
+        failed: usize,
+        error: Option<String>,
     },
     /// The answer to [`MailRequest::DeleteAttachment`]: the message that was
     /// `uid` in `path` is now `new_uid` there, `None` when the copy could not

@@ -466,6 +466,79 @@ fn v23_drops_the_one_click_handles_the_rules_no_longer_offer() {
     assert!(stored(5).is_none());
 }
 
+/// v28: a key an older build learned from mail stays, marked unconfirmed
+/// until mail a known server checked brings it again.
+#[test]
+fn v28_marks_the_keys_learned_from_mail() {
+    use crate::mail::pgp::autocrypt::PreferEncrypt;
+    let db = TempDb::new("v28");
+    {
+        let conn = Connection::open(&db.0).unwrap();
+        conn.execute_batch(SCHEMA).unwrap();
+        conn.execute_batch(
+            "ALTER TABLE pgp_peers DROP COLUMN unconfirmed;
+             INSERT INTO pgp_peers VALUES
+                ('ada@x', 9, 9, 'A', 'a', 1, 8, 'G', 'g', 'W', 'wkd', 5),
+                ('bob@x', 0, 0, '', '', 0, 8, 'H', 'h', 'W', 'wkd', 5);
+             PRAGMA user_version = 26;",
+        )
+        .unwrap();
+    }
+    let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
+    let mut ada = cache.pgp_peer("ada@x").expect("kept");
+    assert!(ada.unconfirmed);
+    assert_eq!(
+        (ada.autocrypt_key.as_str(), ada.gossip_key.as_str()),
+        ("A", "G")
+    );
+    assert_eq!(ada.prefer_encrypt, PreferEncrypt::Mutual);
+    let bob = cache.pgp_peer("bob@x").expect("kept");
+    assert!(!bob.unconfirmed, "it has no key of that kind");
+    assert_eq!(bob.gossip_key, "H");
+
+    // Once confirmed it stays so at the next start.
+    ada.take_autocrypt(10, "A", "a", PreferEncrypt::Mutual);
+    assert!(!ada.unconfirmed);
+    cache.save_pgp_peer(&ada);
+    drop(cache);
+    let cache = Cache::open_at(&db.0, Protection::Plain).unwrap();
+    assert_eq!(cache.pgp_peer("ada@x"), Some(ada));
+}
+
+/// The servers that checked an account's cached mail, by its address.
+#[test]
+fn checked_sites_are_the_accounts_own() {
+    let cache = Cache::in_memory().unwrap();
+    cache
+        .claim_accounts(&[(1, "Me@x".into()), (2, "other@x".into())])
+        .unwrap();
+    for (account, uid, authority, from) in [
+        (1, 1, Some("mx.x"), "a.example"),
+        (1, 2, Some("mx.x"), "a.example"),
+        (1, 3, None, "b.example"),
+        (1, 4, None, ""),
+        (2, 5, Some("mx.y"), "c.example"),
+    ] {
+        let check = crate::models::SenderCheck {
+            authority: authority.map(str::to_string),
+            from_domain: from.into(),
+            ..Default::default()
+        };
+        cache.save_sender_check(account, "INBOX", uid, &check);
+    }
+    let mut mine = cache.checked_sites("me@x").unwrap();
+    mine.sort();
+    assert_eq!(
+        mine,
+        [
+            (None, "b.example".to_string()),
+            (Some("mx.x".to_string()), "a.example".to_string()),
+        ]
+    );
+    assert_eq!(cache.checked_sites("OTHER@x").unwrap().len(), 1);
+    assert!(cache.checked_sites("gone@x").unwrap().is_empty());
+}
+
 /// An S/MIME signature is kept with its message and judged when served
 /// (#847); the messages an earlier build made nothing of are dropped once.
 #[test]

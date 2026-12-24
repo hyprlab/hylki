@@ -6,7 +6,8 @@ use super::{MessageWindow, Place};
 use crate::config::ToolbarItem;
 use crate::i18n::i18n;
 use crate::ui::context_menu::{show_context_menu, MenuEntry};
-use crate::ui::message_actions::{KeysOf, MessageAction};
+use crate::ui::keymap::{keys_tooltip, Command, Shortcut};
+use crate::ui::message_actions::MessageAction;
 use adw::prelude::*;
 use relm4::prelude::*;
 
@@ -72,7 +73,24 @@ pub(super) fn build_toolbar(
                 }),
                 ToolbarItem::Back => unreachable!("left out above"),
             };
-            (*item, button(item.icon(), tooltip, msg))
+            let button = button(item.icon(), tooltip.clone(), msg);
+            // These two name their key, which Settings can change.
+            match item {
+                ToolbarItem::Find => keys_tooltip(
+                    &button,
+                    Shortcut::Search,
+                    tooltip,
+                    i18n("Find in Message"),
+                ),
+                ToolbarItem::Print => keys_tooltip(
+                    &button,
+                    Shortcut::Run(Command::PrintPreview),
+                    tooltip,
+                    i18n("Print Preview"),
+                ),
+                _ => {}
+            }
+            (*item, button)
         })
         .collect();
     // Rightmost, beside the window controls, as in the main window.
@@ -334,7 +352,7 @@ impl MessageWindow {
                 let _ = s.send(msg());
             })
             .icon(format!("{}-symbolic", action.icon()))
-            .keys(action.keys(KeysOf::Popout))
+            .keys(action.keys())
         };
         let mut section = Vec::new();
         for item in &self.toolbar.right {
@@ -365,7 +383,7 @@ impl MessageWindow {
                                 self.snooze_entries(snoozed, sender),
                             )
                             .icon("alarm-symbolic")
-                            .keys(A::Snooze.keys(KeysOf::Popout)),
+                            .keys(A::Snooze.keys()),
                         );
                     }
                 }
@@ -393,17 +411,17 @@ impl MessageWindow {
                         section.push(
                             MenuEntry::submenu(A::Tags.label(), vec![self.tag_entries(sender)])
                                 .icon("tag-outline-symbolic")
-                                .keys(A::Tags.keys(KeysOf::Popout)),
+                                .keys(A::Tags.keys()),
                         );
                     }
                 }
-                ToolbarItem::MoveTo if self.copy_label.is_some() => {
+                ToolbarItem::MoveTo if self.import_label.is_some() => {
                     let s = sender.input_sender().clone();
                     section.push(
-                        MenuEntry::new(self.copy_label.clone().unwrap_or_default(), move || {
+                        MenuEntry::new(self.import_label.clone().unwrap_or_default(), move || {
                             let _ = s.send(MessageWindowInput::MoveTo);
                         })
-                        .icon("edit-copy-symbolic"),
+                        .icon(crate::ui::file_list::IMPORT_ICON),
                     );
                 }
                 ToolbarItem::MoveTo => {

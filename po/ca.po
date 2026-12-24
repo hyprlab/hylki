@@ -198,6 +198,10 @@ msgid "Read an attachment"
 msgstr "{n} adjunt"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} adjunt"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Afegit a contactes"
 
@@ -278,6 +282,10 @@ msgstr "Disposició"
 
 msgid "Open Message File…"
 msgstr "Obre un fitxer de missatge…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importa un fitxer…"
 
 msgid "Print Preview…"
 msgstr "Previsualització d'impressió…"
@@ -410,6 +418,9 @@ msgstr "Desa com a fitxer…"
 msgid "More"
 msgstr "Més"
 
+msgid "Import…"
+msgstr "Importa…"
+
 #, fuzzy
 msgid "Copy To…"
 msgstr "Mou a…"
@@ -478,10 +489,6 @@ msgstr "No hi ha text per traduir."
 #, fuzzy
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "L'Evolution Data Server no està disponible"
-
-#, fuzzy
-msgid "The file holds no events."
-msgstr "No s'ha pogut obrir el fitxer"
 
 #, fuzzy
 msgid "A group needs a name."
@@ -1144,6 +1151,38 @@ msgstr "La teva resposta s'ha enviat: potser."
 msgid "Your answer has been sent: declined."
 msgstr "La teva resposta s'ha enviat: rebutjat."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Cerca missatges (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Cerca missatges"
+
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Contacte nou"
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Cerca al missatge (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Cerca al missatge"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
+
 msgid "Retry"
 msgstr ""
 
@@ -1263,6 +1302,63 @@ msgstr "Ordena"
 msgid "New Message from Template…"
 msgstr "Missatge nou a partir d'una plantilla…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Reenvia aquest missatge"
+msgstr[1] "Reenvia aquest missatge"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Bústia d'entrada"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Paràmetres importats"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Continua editant"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importa…"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "S'està movent un missatge a {account}…"
+
+#, fuzzy
+msgid "Importing {done} of {total} messages…"
+msgstr "Carpeta {done} de {total}"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "No s'ha pogut moure un missatge a {account}: {error}"
+msgstr[1] "No s'han pogut moure {n} missatges a {account}: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "No s'ha pogut connectar al servidor."
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1330,6 +1426,79 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "S'està movent un missatge a {account}…"
 msgstr[1] "S'estan movent {n} missatges a {account}…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Desa"
+
+#, fuzzy
+msgid "Move to Trash"
+msgstr "Mou el correu de llistes a la paperera"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "Any"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "S'està enviant el missatge…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Encara no hi ha missatges per respondre."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} missatge"
+msgstr[1] "{n} missatges"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "No s'ha pogut obrir el fitxer"
+
+msgid "No {v1} folder available"
+msgstr "No hi ha cap carpeta {v1} disponible"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Suprimeix {n} missatges"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Buida la brossa automàticament"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "No s'ha pogut moure un missatge a {account}: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "No s'ha pogut obrir el fitxer"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr "El missatge està signat o xifrat, i eliminar un fitxer el trencaria"
@@ -1348,38 +1517,12 @@ msgstr "S'està enviant «{subject}»…"
 msgid "Open or fold a conversation in the list"
 msgstr "Tanca la conversa i torna a la llista"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Es mostra a l'encapçalament de cada missatge."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Afegeix o treu una etiqueta (les nou primeres, en l'ordre dels paràmetres)"
 
 msgid "Remove every tag"
 msgstr "Treu totes les etiquetes"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Mostra el contingut remot"
-
-msgid "Print the message you are reading"
-msgstr "Imprimeix el missatge que estàs llegint"
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "New message from a template"
-msgstr "Missatge nou a partir d'una plantilla"
 
 msgid "Send the message you are writing"
 msgstr "Envia el missatge que estàs escrivint"
@@ -1411,62 +1554,14 @@ msgstr "Desfés l'última acció, o l'última edició mentre escrius"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Refés-ho (Ctrl+Y fa el mateix)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Mostra la barra d'estat (també: mantén premut Actualitza)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Mostra o amaga els comptes a la barra lateral"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Replega la barra lateral"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Activa o desactiva el mode d'enfocament"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Activa o desactiva el mode d'enfocament"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Activa o desactiva el mode d'enfocament"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Amplia o redueix el missatge"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Suprimeix aquest missatge"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Obre un fitxer de missatge"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca a la finestra de paràmetres, quan és oberta"
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Mode de consola (quan està activat als paràmetres)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Tanca la finestra (la sincronització en segon pla continua)"
 
 msgid "Quit Hylki entirely"
 msgstr "Surt de l'Hylki completament"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Paleta d'ordres: cerca accions, carpetes i etiquetes"
-
-msgid "Command palette, actions only"
-msgstr "Paleta d'ordres, només accions"
 
 msgid "Preview the highlighted attachment"
 msgstr "Previsualitza l'adjunt ressaltat"
@@ -1517,9 +1612,6 @@ msgstr "Acció"
 msgid "Reply to All"
 msgstr "Respon a tots"
 
-msgid "Find in Message"
-msgstr "Cerca al missatge"
-
 msgid "Delete Permanently"
 msgstr "Suprimeix permanentment"
 
@@ -1545,9 +1637,6 @@ msgstr "Refés"
 
 msgid "Check for New Mail"
 msgstr "Comprova si hi ha correu nou"
-
-msgid "Search Messages"
-msgstr "Cerca missatges"
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -1851,9 +1940,6 @@ msgstr ""
 "S'esborraran del servidor en lloc d'anar a la paperera. Això no es pot "
 "desfer."
 
-msgid "No {v1} folder available"
-msgstr "No hi ha cap carpeta {v1} disponible"
-
 msgid "No Junk folder available for this account"
 msgstr "No hi ha cap carpeta de brossa disponible per a aquest compte"
 
@@ -1995,10 +2081,6 @@ msgstr "No s'ha pogut desar el missatge: {e}"
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "No s'ha pogut canviar la destacat: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "No s'ha pogut connectar al servidor."
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2275,27 +2357,8 @@ msgstr "Menú principal"
 msgid "Collapse sidebar"
 msgstr "Replega la barra lateral"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Cerca missatges (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Cerca, filtres i ordenació"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Previsualització d'impressió (Ctrl+Maj+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Cerca al missatge (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "S'estan baixant els adjunts…"
@@ -2896,11 +2959,11 @@ msgstr "DMARC (és autèntica l'adreça De:)"
 msgid "DKIM (signature)"
 msgstr "DKIM (signatura)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (servidor d'enviament)"
-
 msgid "Signed by: {d}"
 msgstr "Signat per: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (servidor d'enviament)"
 
 msgid "Checked by: {who}"
 msgstr "Comprovat per: {who}"
@@ -3416,9 +3479,6 @@ msgstr "Edita l'àlies"
 
 msgid "Add Alias"
 msgstr "Afegeix un àlies"
-
-msgid "Save"
-msgstr "Desa"
 
 msgid "Display name (optional)"
 msgstr "Nom visible (opcional)"
@@ -3978,9 +4038,6 @@ msgstr "Totes menys la paperera i la brossa"
 msgid "Remove smart folder"
 msgstr "Elimina la carpeta intel·ligent"
 
-msgid "Inbox"
-msgstr "Bústia d'entrada"
-
 msgid "Sent"
 msgstr "Enviats"
 
@@ -4434,6 +4491,13 @@ msgid "Store Unencrypted"
 msgstr "No desxifrat"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Edita l'àlies"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Edita l'etiqueta"
 
@@ -4756,19 +4820,6 @@ msgstr "A tot arreu"
 msgid "Unit"
 msgstr ""
 
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "Any"
-
 msgid "Day {n}"
 msgstr ""
 
@@ -4812,6 +4863,44 @@ msgstr[0] "{n} adreça més"
 msgstr[1] "{n} adreces més"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Afegeix al calendari"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Importa una signatura"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "No s'ha pogut crear la carpeta: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importa una signatura"
+msgstr[1] "Importa una signatura"
+
+#, fuzzy
+msgid "Import"
+msgstr "Importa…"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "No s'ha pogut importar: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "S'ha etiquetat {n} missatge"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Reunió"
 
@@ -4823,10 +4912,6 @@ msgstr "Detalls"
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "S'ha etiquetat {n} missatge"
 
 msgid "Going"
 msgstr ""
@@ -4877,16 +4962,6 @@ msgid "Could not subscribe: {e}"
 msgstr "No s'ha pogut traduir: {why}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Afegeix al calendari"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Importa una signatura"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Vols donar-te de baixa de {name}?"
 
@@ -4911,22 +4986,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Paràmetres"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "No s'ha pogut crear la carpeta: {e}"
-
-#, fuzzy
-msgid "Import"
-msgstr "Importa…"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "No s'ha pogut importar: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -4958,6 +5017,16 @@ msgstr "No hi ha res per exportar."
 #, fuzzy
 msgid "More Details…"
 msgstr "Detalls"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Contacte nou"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5132,6 +5201,10 @@ msgstr "Canvia el nom de la carpeta…"
 msgid "Color…"
 msgstr "Color"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Afegeix un àlies…"
+
 msgid "Refresh"
 msgstr "Actualitza"
 
@@ -5194,16 +5267,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Cerca remitents"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Contacte nou"
 
 #, fuzzy
 msgid "No Calendars"
@@ -5904,6 +5967,9 @@ msgid "They prefer encrypted mail."
 msgstr "Amaga l'assumpte del correu xifrat"
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
 
 msgid ""
@@ -7007,8 +7073,8 @@ msgstr[0] "Un missatge nou"
 msgstr[1] "Un missatge nou"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Mou a…"
+msgid "Import All…"
+msgstr "Importa-ho tot"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7114,6 +7180,18 @@ msgstr "Tanca la conversa i torna a la llista"
 msgid "Fold every conversation in the list"
 msgstr "Tanca la conversa i torna a la llista"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Es mostra a l'encapçalament de cada missatge."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Reenvia"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Es mostra a l'encapçalament de cada missatge."
+
 msgid "Reply to all"
 msgstr "Respon a tots"
 
@@ -7181,11 +7259,27 @@ msgstr "Mou a una carpeta"
 msgid "Undo the last action"
 msgstr "Desfés l'última acció"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Mostra el contingut remot"
+
+msgid "Print the message you are reading"
+msgstr "Imprimeix el missatge que estàs llegint"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Redacta"
 
 msgid "Compose in a window"
 msgstr "Redacta en una finestra"
+
+msgid "New message from a template"
+msgstr "Missatge nou a partir d'una plantilla"
 
 msgid "Check for new mail"
 msgstr "Comprova si hi ha correu nou"
@@ -7193,6 +7287,71 @@ msgstr "Comprova si hi ha correu nou"
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Dreceres de teclat"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Paleta d'ordres: cerca accions, carpetes i etiquetes"
+
+msgid "Command palette, actions only"
+msgstr "Paleta d'ordres, només accions"
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Obre un fitxer de missatge"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Replega la barra lateral"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Mostra o amaga els comptes a la barra lateral"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Mode de consola (quan està activat als paràmetres)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Activa o desactiva el mode d'enfocament"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Mostra o amaga la barra lateral"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Mostra o amaga les etiquetes"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Amplia o redueix el missatge"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Amplia o redueix el missatge"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Suprimeix aquest missatge"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Mostra la barra d'estat (també: mantén premut Actualitza)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7202,6 +7361,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "El fitxer no és un fitxer de text"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 #, fuzzy
@@ -7241,6 +7407,59 @@ msgstr ""
 "• Fes clic dret a l'enllaç, copia'l i obre'l al navegador\n"
 "• Actualitzar «xdg-desktop-portal» i tornar a iniciar sessió pot arreglar "
 "l'obertura directa d'enllaços"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Carpetes"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Ofereix aquest compte al redactor"
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Afegeix un filtre"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Afegeix una carpeta"
+
+#, fuzzy
+msgid "No messages"
+msgstr "No hi ha missatges"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "A {folder}"
+msgstr[1] "A {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importa un fitxer…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Afegeix un filtre…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Obre un fitxer de missatge"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Afegeix una carpeta"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Els comptes de Microsoft 365 comproven a l'interval de dalt."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7554,10 +7773,6 @@ msgstr "No hi ha coincidències"
 msgid "{cur} of {total}"
 msgstr "{cur} de {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Torna a la mida de missatge per defecte"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7580,6 +7795,14 @@ msgstr "Vista de lector"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "S'està carregant…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Torna a la mida de missatge per defecte"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Torna a la mida de missatge per defecte"
 
 msgid "Show quoted text"
 msgstr "Mostra el text citat"
@@ -8166,9 +8389,6 @@ msgstr ""
 msgid "Your keys"
 msgstr "Les teves claus"
 
-msgid "Import…"
-msgstr "Importa…"
-
 msgid "Generate…"
 msgstr "Genera…"
 
@@ -8549,6 +8769,9 @@ msgstr "Vista de lector activada"
 msgid "Reader View off"
 msgstr "Vista de lector desactivada"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 torna al valor per defecte."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
@@ -8581,6 +8804,17 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Afegeix una paraula"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el menú "
+"principal."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Només queda la secció unificada."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8641,6 +8875,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr "Programari"
 
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
 msgid "A year"
 msgstr "Un any"
 
@@ -8682,15 +8919,19 @@ msgstr "Restaura els valors per defecte"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 #, fuzzy
 msgid "Restore Default"
 msgstr "Restaura els valors per defecte"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8704,9 +8945,6 @@ msgstr "Vols eliminar aquesta clau?"
 #, fuzzy
 msgid "Replace"
 msgstr "Respost"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8810,6 +9048,9 @@ msgstr "El missatge encara no s'ha carregat."
 msgid "Read attachments"
 msgstr "Té adjunts"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 #, fuzzy
 msgid "Prepare messages"
 msgstr "Reenvia aquest missatge"
@@ -8828,10 +9069,6 @@ msgstr "Treu l'etiqueta"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Ves a l'arxiu"
-
-#, fuzzy
-msgid "Move to Trash"
-msgstr "Mou el correu de llistes a la paperera"
 
 #, fuzzy
 msgid "See open conversation"
@@ -9011,6 +9248,11 @@ msgid ""
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+
 msgid "Start in Focus Mode"
 msgstr "Comença en mode d'enfocament"
 
@@ -9158,6 +9400,10 @@ msgstr "Desactivat també atura la baixada de previsualitzacions."
 
 msgid "Group by date"
 msgstr "Agrupa per data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Mostra al missatge"
 
 msgid "Avatars and Tags"
 msgstr ""
@@ -9311,13 +9557,6 @@ msgstr "Clàssic"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Mostra els comptes"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Desactivat només deixa la secció unificada. Alterna amb Ctrl+Maj+A o el menú "
-"principal."
 
 #, fuzzy
 msgid "Show New Message button"
@@ -9486,15 +9725,20 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "No s'ha pogut instal·lar l'extensió"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Vols eliminar el correu baixat?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "El correu i els adjunts d'aquest ordinador s'eliminen i es tornen a obtenir "
 "quan s'obren. Res canvia al servidor."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Vols eliminar el correu baixat?"
 
 msgid "Could Not Remove the Extension"
 msgstr "No s'ha pogut eliminar l'extensió"
@@ -9534,6 +9778,14 @@ msgstr "Idioma del sistema — {language}"
 
 msgid "Forget this word"
 msgstr "Oblida aquesta paraula"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "No s'ha pogut obrir el fitxer"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "No s'ha pogut traduir"
 
 msgid "Print Message"
 msgstr "Imprimeix el missatge"
@@ -9813,6 +10065,10 @@ msgstr "Aplica els filtres"
 
 msgid "Edit Filter…"
 msgstr "Edita el filtre…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Suprimeix {n} missatges"
 
 msgid "Rename Folder…"
 msgstr "Canvia el nom de la carpeta…"
@@ -10567,10 +10823,6 @@ msgstr ""
 #, fuzzy
 msgid "Could not import {path}: {e}"
 msgstr "No s'ha pogut importar: {e}"
-
-#, fuzzy
-msgid "Importing {done} of {total} messages…"
-msgstr "Carpeta {done} de {total}"
 
 #, fuzzy
 msgid "A folder by that name already exists"
@@ -11494,9 +11746,6 @@ msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."
 msgid "Mark as read when moved to Trash"
 msgstr "Marca com a llegit o no llegit"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 torna al valor per defecte."
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Comença els missatges amb aquesta signatura"
@@ -11649,9 +11898,6 @@ msgstr "S'inicia amagat."
 msgid "Start fullscreen"
 msgstr ""
 
-msgid "F11 switches fullscreen on and off."
-msgstr ""
-
 msgid "Show a tray icon"
 msgstr "Mostra una icona a la safata"
 
@@ -11683,9 +11929,6 @@ msgstr "Tecles del Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Canvia les dreceres d'una sola tecla per les equivalents del Gmail."
-
-msgid "Give an action another single key."
-msgstr ""
 
 msgid "Status bar"
 msgstr "Barra d'estat"
@@ -11933,6 +12176,10 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Mou a…"
+
+#, fuzzy
 #~ msgid "Hover Actions"
 #~ msgstr "Accions"
 
@@ -12006,9 +12253,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "Amaga els comptes a la barra lateral"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Només queda la secció unificada."
 
 #, fuzzy
 #~ msgid "Fold up the accounts"
@@ -12174,9 +12418,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Previsualitza'l primer com a PDF"
-
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Mostra o amaga la barra lateral"
 
 #, fuzzy
 #~ msgid "Reading Pane Off"

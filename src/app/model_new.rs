@@ -92,8 +92,6 @@ impl AppModel {
             reading_pane_action,
             sidebar_section,
         } = main_menu;
-        crate::ui::keymap::set_key_mode(prefs.single_key_shortcuts, prefs.gmail_keys);
-        crate::ui::keymap::set_key_changes(prefs.key_changes.clone());
         crate::worker::set_prefer_plain(prefs.prefer_plain);
         let launcher_badge = prefs.launcher_badge();
         let remember_sidebar = prefs.remember_sidebar;
@@ -112,6 +110,8 @@ impl AppModel {
             tag_scan_gen: 0,
             empty_ask: None,
             empty_ask_gen: 0,
+            old_mail: Default::default(),
+            mail_ages: prefs.mail_ages.clone(),
             demo_config: if demo_mode() && config.is_empty() {
                 demo_account_configs_saved()
             } else {
@@ -129,6 +129,7 @@ impl AppModel {
             morph_pending: None,
             self_sender: sender.input_sender().clone(),
             provisionals: HashMap::new(),
+            stand_ins: HashMap::new(),
             sent_files: HashMap::new(),
             draining_composers: Vec::new(),
             reader_split_top: {
@@ -298,6 +299,8 @@ impl AppModel {
             next_transfer: 0,
             next_local_id: u32::MAX - 1,
             file_raws: HashMap::new(),
+            mail_import: None,
+            imported_ids: Default::default(),
             file_lists: HashMap::new(),
             pending_saves: HashMap::new(),
             save_tokens: HashMap::new(),
@@ -431,6 +434,7 @@ impl AppModel {
             list_recipients: prefs.list_recipients.clone(),
             list_folded_days: prefs.list_folded_days.clone(),
             list_search_open: prefs.list_search_open,
+            list_recent_button: prefs.list_recent_button,
             contacts_search_open: prefs.contacts_search_open,
             contact_names: prefs.contact_names,
             reply_to_sender: prefs.reply_to_sender,

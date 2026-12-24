@@ -6,18 +6,20 @@ use crate::i18n::{i18n, i18n_f};
 use crate::models::slashed_name;
 use crate::worker::folders::restore_folders;
 use crate::worker::ids::hash_uid;
+use crate::worker::import_plan::exact_message_id;
 use crate::worker::index_queue::IndexQueue;
 use crate::worker::jmap::folders::{
     jmap_create_mailbox, jmap_ensure_mailbox, refresh_jmap_folders,
 };
 use crate::worker::jmap::index::jmap_load_folder;
+use crate::worker::jmap::messages::jmap_query_ids;
 use crate::worker::jmap::ops::{
-    jmap_all_ids_in, jmap_destroy_all, jmap_import, jmap_move_uids, jmap_patch_all,
+    jmap_all_ids_in, jmap_destroy_all, jmap_import_email, jmap_move_uids, jmap_patch_all,
     jmap_patch_message, jmap_patch_uids, jmap_purge_uids, jmap_strip_attachment, jmap_undo_move,
 };
 use crate::worker::jmap::wire::{args, call, jmap_call, jmap_session, CAP_CORE, CAP_MAIL};
 use crate::worker::strip::{cache_rewritten, strip_refused};
-use crate::worker::{blocking, MailFlag, SeenMarks, WorkerEvent};
+use crate::worker::{blocking, cached_in, FromFile, MailFlag, SeenMarks, Stored, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     /// Mark a message read or unread.
@@ -743,7 +745,17 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         raw: Vec<u8>,
         seen: bool,
         flagged: bool,
+        from_file: Option<FromFile>,
     ) {
+        if from_file.is_some()
+            && !cached_in(self.cache.as_ref(), self.account_id, &path, &raw).is_empty()
+        {
+            (self.emit)(WorkerEvent::RawImported {
+                token,
+                result: Ok(Stored::AlreadyThere),
+            });
+            return;
+        }
         let account = &self.account;
         let state = &mut self.state;
         let emit = &self.emit;
@@ -757,11 +769,33 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 if flagged {
                     keywords.insert("$flagged".into(), true.into());
                 }
+                if from_file.is_some_and(|f| f.answered) {
+                    keywords.insert("$answered".into(), true.into());
+                }
                 blocking(move || {
-                    jmap_import(&s, &raw, &mailbox, serde_json::Value::Object(keywords))
+                    let mut email = serde_json::json!({
+                        "mailboxIds": { mailbox.clone(): true },
+                        "keywords": keywords,
+                    });
+                    if let Some(f) = from_file {
+                        let id = exact_message_id(&raw).filter(|_| !f.new_folder);
+                        if let Some(id) = id {
+                            let filter = serde_json::json!({ "inMailbox": mailbox, "header": ["Message-ID", format!("<{id}>")] });
+                            // A server that can't look for a header leaves
+                            // it at what the cache knew.
+                            if jmap_query_ids(&s, filter, 1).is_ok_and(|ids| !ids.is_empty()) {
+                                return Ok(Stored::AlreadyThere);
+                            }
+                        }
+                        let at = f.received.and_then(|t| chrono::DateTime::from_timestamp(t, 0));
+                        if let Some(at) = at {
+                            email["receivedAt"] =
+                                at.format("%Y-%m-%dT%H:%M:%SZ").to_string().into();
+                        }
+                    }
+                    jmap_import_email(&s, &raw, email).map(|_| Stored::New)
                 })
                 .await
-                .map(|_| ())
             }
             (None, _) => Err(i18n("Could not reach the server")),
             (_, None) => Err(i18n("That folder is not on the server")),

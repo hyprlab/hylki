@@ -7,7 +7,6 @@
 
 use std::collections::HashMap;
 
-use relm4::prelude::*;
 
 use crate::config::{self, AccountConfig};
 use crate::models::{
@@ -974,6 +973,10 @@ pub(crate) enum AppMsg {
     // ---- on_updates (updates.rs) ----
     /// Updates of Hylki itself.
     Updates(super::updates::UpdateMsg),
+
+    // ---- on_old_mail (old_mail.rs) ----
+    /// A folder's old mail going to Trash (#842).
+    OldMail(super::old_mail::OldMailMsg),
     /// "View all unread" was chosen from the tray icon's menu: go to All
     /// Inboxes, or without it to the first inbox holding unread mail.
     TrayViewUnread,
@@ -997,10 +1000,10 @@ pub(crate) enum AppMsg {
     /// The zoom keys in the main window: the inline composer's while it has
     /// the focus and its format zooms, else the message's.
     ZoomKey(i8),
-    /// Ctrl+Shift+A or Ctrl+Shift+C in the main window: the inline
-    /// composer's while it has the focus, else the accounts switch or the
-    /// console.
-    ComposerKey(gtk::gdk::Key),
+    /// The key of the accounts switch, the New Message button or the console
+    /// in the main window: the inline composer's while it has the focus and
+    /// the key is one of its own.
+    ComposerKey(crate::ui::keymap::Command),
     /// Message zoom (Ctrl+ / Ctrl- / Ctrl+0): a step up, a step down, or
     /// back to the default, for this session.
     ZoomMessage(i8),
@@ -1191,18 +1194,40 @@ pub(crate) enum AppMsg {
     },
     /// An mbox file's list window closed.
     FileListClosed(std::path::PathBuf),
-    /// Copy All To… in an mbox file's list, its button at (`x`, `y`).
-    FileListCopyAll {
+    /// Import All… in an mbox file's list, its button at (`x`, `y`).
+    FileListImportAll {
         path: std::path::PathBuf,
         x: f64,
         y: f64,
     },
-    /// Copy messages open from a file into `dest`, with the read and
+
+    // ---- on_mail_import (mail_import.rs) ----
+    /// Import Mail… (#398): the window to choose files and folders in.
+    ImportMail,
+    /// The import window's answer.
+    MailImportChosen(Box<crate::ui::mail_import::ImportRequest>),
+    /// Import messages open from a file into `dest`, with the read and
     /// starred state their file gave them.
-    CopyFilesTo {
+    ImportFilesTo {
         keys: Vec<(u32, u32)>,
         account_id: u32,
         dest: String,
+    },
+    /// A message of the import is read, off the main loop; `None` for one
+    /// its mbox file marks as deleted.
+    ImportRead {
+        token: u64,
+        read: Result<Option<super::mail_import::ReadMail>, String>,
+    },
+    /// Stop Import: what is not imported yet is left alone.
+    StopMailImport,
+    /// An import into On This Computer is done.
+    MailImported {
+        account_id: u32,
+        stored: usize,
+        held: usize,
+        failed: usize,
+        error: Option<String>,
     },
 
     // ---- on_uri_queue (uri_queue.rs) ----
@@ -1383,12 +1408,9 @@ pub(crate) enum AppMsg {
     ImportGoaAccount(Box<AccountConfig>),
     /// An account was removed in Settings: its secrets and its config go.
     AccountRemoved { email: String },
-    /// Import mail from another program into On This Computer (#552):
-    /// Maildir trees, or with `mbox`, mbox files.
-    ImportLocalMail {
-        sources: Vec<std::path::PathBuf>,
-        mbox: bool,
-    },
+    /// Import mail from another program into On This Computer (#552), each
+    /// message into the folder it was kept in.
+    ImportLocalMail(Vec<std::path::PathBuf>),
     /// GNOME Online Accounts changed on the session bus. Carries the fresh live
     /// state, already fetched (debounced) on the watcher thread so the GTK main
     /// thread never does D-Bus I/O — re-reconcile against it.
@@ -1639,7 +1661,7 @@ pub(crate) enum AppMsg {
     /// or why not.
     RawImported {
         token: u64,
-        result: Result<(), String>,
+        result: Result<crate::worker::Stored, String>,
     },
     /// An encrypted draft decrypted for its editor (the pending sealed
     /// draft's `token`): the message with its protected headers, or why

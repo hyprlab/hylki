@@ -3,10 +3,10 @@ use super::*;
 const RAW: &[u8] = b"From: a@example.org\r\nSubject: Hi\r\n\r\nbody\r\n";
 
 /// A directory of its own for one test, gone when it ends.
-pub(in crate::worker::local) struct Scratch(PathBuf);
+pub(in crate::worker) struct Scratch(PathBuf);
 
 impl Scratch {
-    pub(in crate::worker::local) fn new() -> Scratch {
+    pub(in crate::worker) fn new() -> Scratch {
         use std::sync::atomic::{AtomicU32, Ordering};
         static N: AtomicU32 = AtomicU32::new(0);
         let dir = std::env::temp_dir().join(format!(
@@ -19,7 +19,7 @@ impl Scratch {
         Scratch(dir)
     }
 
-    pub(in crate::worker::local) fn path(&self) -> &Path {
+    pub(in crate::worker) fn path(&self) -> &Path {
         &self.0
     }
 }

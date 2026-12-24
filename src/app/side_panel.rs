@@ -118,6 +118,7 @@ impl AppModel {
                 }
             }
             AppMsg::Tasks(TaskOutput::Error(text)) => self.notice_error(text),
+            AppMsg::Tasks(TaskOutput::ListsRenamed) => self.calendar_accounts_changed(),
             AppMsg::Tasks(TaskOutput::Feed(feed)) => self.calendar_page.emit(CalendarInput::Tasks(feed)),
             AppMsg::Tasks(TaskOutput::Toast { text, undo }) => {
                 self.calendar_page.emit(CalendarInput::TaskToast(text, undo));

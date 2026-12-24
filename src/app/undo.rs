@@ -158,6 +158,13 @@ impl AppModel {
     /// there are many (see `sweep.rs`). The messages are ones that change.
     fn set_flags(&mut self, msgs: &[Message], kind: &FlagKind, value: bool) {
         if msgs.len() >= SWEEP_FROM {
+            // A reply just sent has no UID to go in a sweep.
+            let (stand_ins, msgs): (Vec<Message>, Vec<Message>) =
+                msgs.iter().cloned().partition(|m| self.is_stand_in(m));
+            for m in &stand_ins {
+                self.set_flag(m, kind, value);
+            }
+            let msgs = &msgs[..];
             match kind {
                 FlagKind::Tag(keyword) => self.sweep_tags(msgs, keyword, value),
                 _ => self.sweep_flags(msgs, kind, value),
@@ -586,6 +593,20 @@ impl AppModel {
                                     .filter(|m| keys.contains(&(m.uid, m.id)))
                                     .cloned(),
                             );
+                        }
+                    }
+                    // A card of the open conversation goes by an id of its
+                    // own, and one tagged as just sent had no UID then.
+                    for m in self
+                        .current_thread
+                        .iter()
+                        .filter(|m| m.account_id == account_id)
+                    {
+                        let asked = wanted.get(&m.folder_id).is_some_and(|keys| {
+                            keys.contains(&(m.uid, m.id)) || keys.contains(&(0, m.id))
+                        });
+                        if asked && !found.iter().any(|f| f.id == m.id) {
+                            found.push(m.clone());
                         }
                     }
                     touched += found.len();

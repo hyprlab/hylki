@@ -11,6 +11,7 @@ use super::look::{
     default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListLayout,
     MessageTheme, ReadingPane, TrayIcon,
 };
+use super::mail_age::MailAge;
 use super::prefs::{
     default_files_limit_mb, default_reader_zoom, default_swipe_sensitivity, default_undo_send_secs,
     ComposeFormat, FilesAction, FilesLarge, FoldMessages, LauncherBadge, NotificationButtons,
@@ -208,9 +209,14 @@ pub(crate) struct PrivacyFile {
     #[serde(default = "default_on")]
     pub(crate) attached_messages: bool,
     /// Messages opened out of the list share one window, with a sidebar that
-    /// lists them (#835); off, each has a window of its own.
+    /// lists them (#835); off, each has a window of its own. On for everyone
+    /// once since 2.3 (see `apply_new_defaults`).
     #[serde(default)]
     pub(crate) message_tabs: bool,
+    /// Whether that has been turned on once for a file from before it was
+    /// the default. A new install starts with this set.
+    #[serde(default)]
+    pub(crate) message_tabs_default_applied: bool,
     /// The attachment drawer beneath the reader, gathering every attachment
     /// in the open conversation (#213).
     #[serde(default = "default_on")]
@@ -545,6 +551,10 @@ pub(crate) struct PrivacyFile {
     /// as in `list_sorts`. A view not named here has none folded.
     #[serde(default)]
     pub(crate) list_folded_days: std::collections::BTreeMap<String, Vec<String>>,
+    /// The age mail may reach in a folder before it goes to Trash (#842), by
+    /// "email\tpath". A folder not named here keeps its mail.
+    #[serde(default)]
+    pub(crate) mail_ages: std::collections::BTreeMap<String, MailAge>,
     /// Grouping by date was turned on once for an install from before it
     /// became the default: every save writes every key, so those files
     /// carry the old `false` without anyone having chosen it. A new
@@ -555,6 +565,10 @@ pub(crate) struct PrivacyFile {
     /// search button (#446). Off by default.
     #[serde(default)]
     pub(crate) list_search_open: bool,
+    /// A Recently Read button beside the list's search button (#824). Off
+    /// by default.
+    #[serde(default)]
+    pub(crate) list_recent_button: bool,
     /// Contacts' own search field stays above its list, as
     /// `list_search_open` keeps the message list's. Off by default.
     #[serde(default)]
@@ -903,7 +917,8 @@ impl Default for PrivacyFile {
             reader_zoom: default_reader_zoom(),
             card_attachments: true,
             attached_messages: true,
-            message_tabs: false,
+            message_tabs: true,
+            message_tabs_default_applied: true,
             attachment_drawer: true,
             previewer_pictures: false,
             confirm_thread_delete: true,
@@ -984,8 +999,10 @@ impl Default for PrivacyFile {
             list_sorts: Default::default(),
             list_recipients: Default::default(),
             list_folded_days: Default::default(),
+            mail_ages: Default::default(),
             date_groups_default_applied: true,
             list_search_open: false,
+            list_recent_button: false,
             contacts_search_open: false,
             contact_names: false,
             reply_to_sender: false,

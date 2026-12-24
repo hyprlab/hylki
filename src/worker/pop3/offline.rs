@@ -74,6 +74,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             return;
         };
         let account_id = self.account_id;
+        let account = (account_id, self.account.email.as_str());
         let offline = &mut self.offline;
         let lost: Vec<u32> = c
             .offline_missing(
@@ -123,7 +124,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                 current = Some(w.uid);
                 let raw = pop.retr(w.num).await?;
                 if w.lost {
-                    if !keep(c, account_id, INBOX, w.uid, &raw, true) {
+                    if !keep(c, account, INBOX, w.uid, &raw, true) {
                         offline.not_kept(INBOX, w.uid);
                     }
                     continue;
@@ -139,7 +140,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                     break;
                 }
                 // OpenPGP mail joins the list, its body left for the reader.
-                keep(c, account_id, INBOX, w.uid, &raw, true);
+                keep(c, account, INBOX, w.uid, &raw, true);
                 c.upsert_messages(account_id, INBOX, std::slice::from_ref(&msg));
                 (self.emit)(WorkerEvent::MessagesAppend {
                     folder_id: INBOX_ID,
@@ -248,6 +249,7 @@ mod tests {
                 emit: |e| events.borrow_mut().push(e),
                 offline: Offline::default(),
                 folders: Vec::new(),
+                last_auto_empty: None,
             };
             for _ in 0..20 {
                 if worker.offline.wait().is_some() {
@@ -266,7 +268,7 @@ mod tests {
             let kept = first.is_some_and(|m| c.load_body(1, INBOX, m.uid).is_some());
 
             // A body removed (Keep downloaded mail, say) comes back.
-            c.remove_downloaded(None).expect("remove");
+            c.remove_downloaded(None, &[]).expect("remove");
             worker.offline = Offline::default();
             for _ in 0..20 {
                 if worker.offline.wait().is_some() {

@@ -200,6 +200,10 @@ msgid "Read an attachment"
 msgstr "{n} melléklet"
 
 #, fuzzy
+msgid "Saved an attachment"
+msgstr "{n} melléklet"
+
+#, fuzzy
 msgid "Looked up contacts"
 msgstr "Névjegyek rendezése"
 
@@ -281,6 +285,10 @@ msgstr ""
 #, fuzzy
 msgid "Open Message File…"
 msgstr "Nyomtatás…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Fájl importálása…"
 
 msgid "Print Preview…"
 msgstr "Nyomtatási előnézet…"
@@ -418,6 +426,9 @@ msgstr "Mentés PDF-ként…"
 msgid "More"
 msgstr "Továbbiak"
 
+msgid "Import…"
+msgstr "Importálás…"
+
 #, fuzzy
 msgid "Copy To…"
 msgstr "Áthelyezés ide…"
@@ -484,10 +495,6 @@ msgstr ""
 #, fuzzy
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Az Evolution Data Server nem érhető el"
-
-#, fuzzy
-msgid "The file holds no events."
-msgstr "A fájl nem megnyitható"
 
 #, fuzzy
 msgid "A group needs a name."
@@ -1159,6 +1166,39 @@ msgstr "Válasza elküldve: talán."
 msgid "Your answer has been sent: declined."
 msgstr "Válasza elküldve: elutasítva."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Üzenetek keresése (Ctrl+F)"
+
+#, fuzzy
+msgid "Search Messages"
+msgstr "Üzenetek keresése..."
+
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Új névjegy"
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Keresés az üzenetben (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Keresés az üzenetben"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
+#, fuzzy
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
+
 msgid "Retry"
 msgstr ""
 
@@ -1283,6 +1323,63 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Üzenet továbbítása"
+msgstr[1] "Üzenet továbbítása"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Inbox"
+msgstr "Beérkezett üzenetek"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Beállítások importálva"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Szerkesztés folytatása"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importálás…"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Egy üzenet áthelyezése a {account} fiókba…"
+
+#, fuzzy
+msgid "Importing {done} of {total} messages…"
+msgstr "{done} mappa a {total} közül"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+msgstr[1] "{n} üzeneteket nem sikerült áthelyezni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "the connection to the server was restarted"
+msgstr "Nem sikerült elérni a kiszolgálót"
+
 #, fuzzy
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1356,6 +1453,79 @@ msgid_plural "Copying {n} messages to On This Computer…"
 msgstr[0] "Egy üzenet áthelyezése a {account} fiókba…"
 msgstr[1] "{n} üzenet áthelyezése a {account} fiókba…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Mentés"
+
+#, fuzzy
+msgid "Move to Trash"
+msgstr "Piszkozat áthelyezése a Kukába"
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+#, fuzzy
+msgid "Years"
+msgstr "2 év"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "{n} üzenet indexelése…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Még nincs olyan üzenet, amelyre válaszolnod kellene."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{n} üzenet"
+msgstr[1] "{n} üzenet"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "A fájl nem megnyitható"
+
+msgid "No {v1} folder available"
+msgstr "Nem érhető el a(z) {v1} mappa"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "{n} üzenet törlése"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Levélszemét automatikus kiürítése"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Egy üzenet nem tudott átkerülni a {account} fiókba: {error}"
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "A fájl nem megnyitható"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
@@ -1377,16 +1547,6 @@ msgstr ""
 msgid "Open or fold a conversation in the list"
 msgstr "A teljes beszélgetés"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr ""
 "Címke hozzáadása vagy eltávolítása (az első kilenc, a Beállítások "
@@ -1394,23 +1554,6 @@ msgstr ""
 
 msgid "Remove every tag"
 msgstr "Minden címke eltávolítása"
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-#, fuzzy
-msgid "Load remote content"
-msgstr "Távoli tartalom megjelenítése"
-
-msgid "Print the message you are reading"
-msgstr "Olvasott üzenet nyomtatása"
-
-msgid "Preview before printing"
-msgstr ""
-
-#, fuzzy
-msgid "New message from a template"
-msgstr "Legújabb üzenet elöl"
 
 msgid "Send the message you are writing"
 msgstr "Küldd el az éppen írt üzenetet"
@@ -1441,62 +1584,14 @@ msgstr ""
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Újra (a Ctrl+Y ugyanezt teszi)"
 
-#, fuzzy
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Állapotsáv megjelenítése (vagy a Frissítés hosszan lenyomva tartása)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
-
-#, fuzzy
-msgid "Collapse or expand the sidebar"
-msgstr "Oldalsáv összecsukása"
-
-#, fuzzy
-msgid "Turn Focus Mode on or off"
-msgstr "Fókuszmód be- vagy kikapcsolása"
-
-#, fuzzy
-msgid "Turn fullscreen on or off"
-msgstr "Fókuszmód be- vagy kikapcsolása"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Fókuszmód be- vagy kikapcsolása"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr ""
-
-#, fuzzy
-msgid "Zoom the message in or out"
-msgstr "Üzenet nagyítása vagy kicsinyítése"
-
-#, fuzzy
-msgid "Reset the message zoom"
-msgstr "Üzenet törlése"
-
-#, fuzzy
-msgid "Open a message or mbox file"
-msgstr "Új üzenet"
-
 msgid "Search the Settings window, when it is open"
 msgstr ""
-
-#, fuzzy
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Konzol mód (ha engedélyezve van a Beállításokban)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Ablak bezárása (a háttérben futó szinkronizálás folytatódik)"
 
 msgid "Quit Hylki entirely"
 msgstr "Kilépés teljesen a Hylkiből"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr ""
-
-msgid "Command palette, actions only"
-msgstr ""
 
 #, fuzzy
 msgid "Preview the highlighted attachment"
@@ -1558,9 +1653,6 @@ msgstr "Műveletek"
 msgid "Reply to All"
 msgstr "Válasz mindenkinek"
 
-msgid "Find in Message"
-msgstr "Keresés az üzenetben"
-
 #, fuzzy
 msgid "Delete Permanently"
 msgstr "Véglegesen törli ezt az üzenetet?"
@@ -1591,10 +1683,6 @@ msgstr "Újra"
 #, fuzzy
 msgid "Check for New Mail"
 msgstr "Új levelek keresése"
-
-#, fuzzy
-msgid "Search Messages"
-msgstr "Üzenetek keresése..."
 
 #, fuzzy
 msgid "Expand or Collapse the Sidebar"
@@ -1902,9 +1990,6 @@ msgid ""
 msgstr ""
 "A benne lévő összes üzenet törlődik a kiszolgálóról. Ez nem vonható vissza."
 
-msgid "No {v1} folder available"
-msgstr "Nem érhető el a(z) {v1} mappa"
-
 msgid "No Junk folder available for this account"
 msgstr "Ehhez a fiókhoz nem érhető el Levélszemét mappa"
 
@@ -2045,10 +2130,6 @@ msgstr "Az üzenet nem frissíthető: {e}"
 #, fuzzy
 msgid "Could not add the task: {e}"
 msgstr "Nem sikerült a csillagozás: {e}"
-
-#, fuzzy
-msgid "the connection to the server was restarted"
-msgstr "Nem sikerült elérni a kiszolgálót"
 
 #, fuzzy
 msgid "One message could not be copied to {account}: {error}"
@@ -2327,27 +2408,8 @@ msgstr "Főmenü"
 msgid "Collapse sidebar"
 msgstr "Oldalsáv összecsukása"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Üzenetek keresése (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Keresés, szűrők és rendezés"
-
-#, fuzzy
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
-
-#, fuzzy
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Nyomtatási előnézet (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Keresés az üzenetben (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Mellékletek letöltése…"
@@ -2945,11 +3007,11 @@ msgstr "DMARC (hiteles-e a küldő címe)"
 msgid "DKIM (signature)"
 msgstr "DKIM (aláírás)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (küldő kiszolgáló)"
-
 msgid "Signed by: {d}"
 msgstr "Aláírta: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (küldő kiszolgáló)"
 
 msgid "Checked by: {who}"
 msgstr "Ellenőrizte: {who}"
@@ -3456,9 +3518,6 @@ msgstr "Címke szerkesztése"
 #, fuzzy
 msgid "Add Alias"
 msgstr "Álnév (alias) hozzáadása…"
-
-msgid "Save"
-msgstr "Mentés"
 
 msgid "Display name (optional)"
 msgstr "Megjelenítendő név (opcionális)"
@@ -4044,9 +4103,6 @@ msgstr ""
 msgid "Remove smart folder"
 msgstr "Szűrő eltávolítása"
 
-msgid "Inbox"
-msgstr "Beérkezett üzenetek"
-
 msgid "Sent"
 msgstr "Elküldött"
 
@@ -4512,6 +4568,13 @@ msgid "Store Unencrypted"
 msgstr "Nincs dekódolva"
 
 #, fuzzy
+msgid "Set Alias"
+msgstr "Címke szerkesztése"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+#, fuzzy
 msgid "Edit Task"
 msgstr "Címke szerkesztése"
 
@@ -4832,19 +4895,6 @@ msgstr "Vagy ahol"
 msgid "Unit"
 msgstr ""
 
-msgid "Days"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Months"
-msgstr ""
-
-#, fuzzy
-msgid "Years"
-msgstr "2 év"
-
 msgid "Day {n}"
 msgstr ""
 
@@ -4888,6 +4938,44 @@ msgstr[0] "még {n} cím"
 msgstr[1] "még {n} cím"
 
 #, fuzzy
+msgid "Calendar files"
+msgstr "Hozzáadás a naptárhoz"
+
+#, fuzzy
+msgid "Import Events"
+msgstr "Aláírás importálása"
+
+#, fuzzy
+msgid "Could not read the file: {e}"
+msgstr "A mappa nem hozható létre: {e}"
+
+#, fuzzy
+msgid "The file holds no events."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Aláírás importálása"
+msgstr[1] "Aláírás importálása"
+
+#, fuzzy
+msgid "Import"
+msgstr "Importálás…"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not import: {e}"
+msgstr "Nem importálható: {e}"
+
+#, fuzzy
+msgid "and {n} more"
+msgstr "{n} db üzenet címkézve"
+
+#, fuzzy
 msgid "Join Meeting"
 msgstr "Megbeszélés"
 
@@ -4899,10 +4987,6 @@ msgstr ""
 
 msgid "{n} invited, {yes} going"
 msgstr ""
-
-#, fuzzy
-msgid "and {n} more"
-msgstr "{n} db üzenet címkézve"
 
 msgid "Going"
 msgstr ""
@@ -4953,16 +5037,6 @@ msgid "Could not subscribe: {e}"
 msgstr "Az üzenet nem címkézhető: {e}"
 
 #, fuzzy
-msgid "Calendar files"
-msgstr "Hozzáadás a naptárhoz"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-#, fuzzy
-msgid "Import Events"
-msgstr "Aláírás importálása"
-
-#, fuzzy
 msgid "Unsubscribe from {name}?"
 msgstr "Leiratkozás innen: {name}?"
 
@@ -4987,22 +5061,6 @@ msgstr ""
 #, fuzzy
 msgid "Open Settings"
 msgstr "Beállítások"
-
-#, fuzzy
-msgid "Could not read the file: {e}"
-msgstr "A mappa nem hozható létre: {e}"
-
-#, fuzzy
-msgid "Import"
-msgstr "Importálás…"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not import: {e}"
-msgstr "Nem importálható: {e}"
 
 #, fuzzy
 msgid "Previous Day"
@@ -5035,6 +5093,16 @@ msgstr "Nincs semmi exportálható."
 #, fuzzy
 msgid "More Details…"
 msgstr "Kiszolgáló adatai"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+#, fuzzy
+msgid "New Event…"
+msgstr "Új névjegy"
 
 #, fuzzy
 msgid "In {n} hour"
@@ -5210,6 +5278,10 @@ msgstr "Mappa átnevezése…"
 msgid "Color…"
 msgstr "Szín"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Álnév (alias) hozzáadása…"
+
 msgid "Refresh"
 msgstr "Frissítés"
 
@@ -5271,16 +5343,6 @@ msgstr ""
 #, fuzzy
 msgid "Search events"
 msgstr "Feladók keresése"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-#, fuzzy
-msgid "New Event…"
-msgstr "Új névjegy"
 
 #, fuzzy
 msgid "No Calendars"
@@ -6009,6 +6071,9 @@ msgid "They prefer encrypted mail."
 msgstr "A tárgy elrejtése"
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
 
 msgid ""
@@ -7116,8 +7181,8 @@ msgstr[0] "Új üzenet"
 msgstr[1] "Új üzenet"
 
 #, fuzzy
-msgid "Copy All To…"
-msgstr "Áthelyezés ide…"
+msgid "Import All…"
+msgstr "Összes importálása"
 
 #, fuzzy
 msgid "Search senders and subjects"
@@ -7226,6 +7291,18 @@ msgstr "A teljes beszélgetés"
 msgid "Fold every conversation in the list"
 msgstr "A teljes beszélgetés"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Továbbítás"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Jelenítsd meg a kapcsolót az üzenet fejlécében, a fióknév mellett."
+
 msgid "Reply to all"
 msgstr "Válasz mindenkinek"
 
@@ -7303,6 +7380,19 @@ msgstr "Mappa áthelyezése"
 msgid "Undo the last action"
 msgstr "Legutóbbi áthelyezés vagy törlés visszavonása"
 
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+#, fuzzy
+msgid "Load remote content"
+msgstr "Távoli tartalom megjelenítése"
+
+msgid "Print the message you are reading"
+msgstr "Olvasott üzenet nyomtatása"
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose"
 msgstr "Levélírás"
 
@@ -7310,12 +7400,81 @@ msgstr "Levélírás"
 msgid "Compose in a window"
 msgstr "Levélírás a főablakban"
 
+#, fuzzy
+msgid "New message from a template"
+msgstr "Legújabb üzenet elöl"
+
 msgid "Check for new mail"
 msgstr "Új levelek keresése"
 
 #, fuzzy
 msgid "Show the keyboard shortcuts"
 msgstr "Billentyűparancsok"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr ""
+
+msgid "Command palette, actions only"
+msgstr ""
+
+#, fuzzy
+msgid "Open a message or mbox file"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Collapse or expand the sidebar"
+msgstr "Oldalsáv összecsukása"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Megjelenítés az üzenetben"
+
+#, fuzzy
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Konzol mód (ha engedélyezve van a Beállításokban)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Turn Focus Mode on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Turn fullscreen on or off"
+msgstr "Fókuszmód be- vagy kikapcsolása"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Címkék megjelenítése vagy elrejtése"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Üzenet nagyítása vagy kicsinyítése"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Üzenet nagyítása vagy kicsinyítése"
+
+#, fuzzy
+msgid "Reset the message zoom"
+msgstr "Üzenet törlése"
+
+#, fuzzy
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Állapotsáv megjelenítése (vagy a Frissítés hosszan lenyomva tartása)"
 
 #, fuzzy
 msgid "The number keys add and remove tags."
@@ -7325,6 +7484,13 @@ msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "A mappa nincs a kiszolgálón"
+
+msgid "Text fields and the composer need this key."
 msgstr ""
 
 #, fuzzy
@@ -7365,6 +7531,58 @@ msgstr ""
 "böngésződben\n"
 "• Az „xdg-desktop-portal” frissítése és az újbóli bejelentkezés megoldhatja "
 "a hivatkozások közvetlen megnyitásának problémáját"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Mappák"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Ajánld fel ezt a fiókot a programnak "
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Szűrő hozzáadása"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Mappa hozzáadása"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Nincsenek üzenetek"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Minden mappa megjelenítése"
+msgstr[1] "Minden mappa megjelenítése"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Fájl importálása…"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Szűrő hozzáadása…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Új üzenet"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Mappa hozzáadása"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7690,10 +7908,6 @@ msgstr "Nincs találat"
 msgid "{cur} of {total}"
 msgstr "{cur} / {total}"
 
-#, fuzzy
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Az üzenet nagyítását visszaállítani az alapértelmezett értékre"
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7715,6 +7929,14 @@ msgstr "Olvasó nézet"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Betöltés…"
+
+#, fuzzy
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr "Az üzenet nagyítását visszaállítani az alapértelmezett értékre"
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr "Az üzenet nagyítását visszaállítani az alapértelmezett értékre"
 
 #, fuzzy
 msgid "Show quoted text"
@@ -8312,9 +8534,6 @@ msgstr ""
 msgid "Your keys"
 msgstr "Saját kulcsok"
 
-msgid "Import…"
-msgstr "Importálás…"
-
 msgid "Generate…"
 msgstr "Létrehozás…"
 
@@ -8701,6 +8920,9 @@ msgstr "Olvasói nézet Be"
 msgid "Reader View off"
 msgstr "Olvasói nézet Ki"
 
+msgid "Ctrl+0 returns to the default."
+msgstr ""
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""
 
@@ -8733,6 +8955,15 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Szó hozzáadása"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr "Csak az összevont szakasz marad meg."
 
 #, fuzzy
 msgid "Top of the sidebar"
@@ -8797,6 +9028,9 @@ msgstr "{percent}%"
 msgid "Software"
 msgstr ""
 
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
 #, fuzzy
 msgid "A year"
 msgstr "1 év"
@@ -8841,15 +9075,19 @@ msgstr "Alapértelmezett beállítások visszaállítása"
 
 #. Above every group, as it is about them all.
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 
 #, fuzzy
 msgid "Restore Default"
 msgstr "Alapértelmezett beállítások visszaállítása"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
 msgstr ""
 
 #, fuzzy
@@ -8863,9 +9101,6 @@ msgstr "Eltávolítja ezt a kulcsot?"
 #, fuzzy
 msgid "Replace"
 msgstr "Válasz"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8972,6 +9207,9 @@ msgstr "Ezt az üzenetet még nem ellenőrizték."
 msgid "Read attachments"
 msgstr "Nincsenek mellékletek"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 #, fuzzy
 msgid "Prepare messages"
 msgstr "Üzenet továbbítása"
@@ -8990,10 +9228,6 @@ msgstr "Címke eltávolítása"
 #, fuzzy
 msgid "Move and archive"
 msgstr "Archiválás"
-
-#, fuzzy
-msgid "Move to Trash"
-msgstr "Piszkozat áthelyezése a Kukába"
 
 #, fuzzy
 msgid "See open conversation"
@@ -9177,6 +9411,11 @@ msgid ""
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+
 msgid "Start in Focus Mode"
 msgstr "Indítás fókusz módban"
 
@@ -9328,6 +9567,10 @@ msgstr ""
 
 msgid "Group by date"
 msgstr ""
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Megjelenítés az üzenetben"
 
 msgid "Avatars and Tags"
 msgstr ""
@@ -9483,11 +9726,6 @@ msgstr "Klasszikus"
 #, fuzzy
 msgid "Show accounts"
 msgstr "Fiókok megjelenítése"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
 
 #, fuzzy
 msgid "Show New Message button"
@@ -9648,9 +9886,6 @@ msgstr ""
 msgid "Could Not Install the Extension"
 msgstr "A bővítmény telepítése nem sikerült"
 
-msgid "Remove Downloaded Mail?"
-msgstr ""
-
 #, fuzzy
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
@@ -9659,6 +9894,14 @@ msgstr ""
 "A könyvtár eltávolításra kerül az Evolution Data Server-ről, így az "
 "Evolution és az azt használó egyéb alkalmazások sem látják többé. A "
 "kiszolgálón semmi sem változik."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr ""
 
 msgid "Could Not Remove the Extension"
 msgstr "A bővítményt nem sikerült eltávolítani"
@@ -9695,6 +9938,14 @@ msgstr "Rendszer nyelve — {language}"
 
 msgid "Forget this word"
 msgstr "Szó elfelejtése"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "A fájl nem megnyitható"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Az üzenet nem címkézhető: {e}"
 
 msgid "Print Message"
 msgstr "Üzenet nyomtatása"
@@ -9996,6 +10247,10 @@ msgstr "Szűrők alkalmazása"
 
 msgid "Edit Filter…"
 msgstr "Szűrő szerkesztése…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "{n} üzenet törlése"
 
 msgid "Rename Folder…"
 msgstr "Mappa átnevezése…"
@@ -10742,10 +10997,6 @@ msgstr ""
 #, fuzzy
 msgid "Could not import {path}: {e}"
 msgstr "Nem importálható: {e}"
-
-#, fuzzy
-msgid "Importing {done} of {total} messages…"
-msgstr "{done} mappa a {total} közül"
 
 #, fuzzy
 msgid "A folder by that name already exists"
@@ -11706,9 +11957,6 @@ msgstr ""
 msgid "Mark as read when moved to Trash"
 msgstr "Megjelölés olvasottként vagy olvasatlanként"
 
-msgid "Ctrl+0 returns to the default."
-msgstr ""
-
 #, fuzzy
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Üzenet indítása a melléklet csatolásával"
@@ -11865,9 +12113,6 @@ msgstr ""
 msgid "Start fullscreen"
 msgstr ""
 
-msgid "F11 switches fullscreen on and off."
-msgstr ""
-
 msgid "Show a tray icon"
 msgstr "Tálcaikon megjelenítése"
 
@@ -11897,9 +12142,6 @@ msgid "Gmail keys"
 msgstr "E-mail-cím"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
-msgstr ""
-
-msgid "Give an action another single key."
 msgstr ""
 
 #, fuzzy
@@ -12152,6 +12394,10 @@ msgid "Hyprlab"
 msgstr "Hyprlab"
 
 #, fuzzy
+#~ msgid "Copy All To…"
+#~ msgstr "Áthelyezés ide…"
+
+#, fuzzy
 #~ msgid "Hover Actions"
 #~ msgstr "Műveletek"
 
@@ -12223,9 +12469,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Hide the accounts in the sidebar"
 #~ msgstr "A fiókok elrejtése az oldalsávban"
-
-#~ msgid "Only the unified section stays."
-#~ msgstr "Csak az összevont szakasz marad meg."
 
 #, fuzzy
 #~ msgid "Fold up the accounts"
@@ -12383,10 +12626,6 @@ msgstr "Hyprlab"
 
 #~ msgid "Preview it as a PDF first"
 #~ msgstr "Először PDF-ként való megtekintés"
-
-#, fuzzy
-#~ msgid "Show or Hide the Sidebar"
-#~ msgstr "Fiókok megjelenítése vagy elrejtése az oldalsávban"
 
 #, fuzzy
 #~ msgid "Reading Pane Off"

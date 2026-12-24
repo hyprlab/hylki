@@ -181,11 +181,15 @@ impl ListsMenu {
             let Some(w) = g.widget() else {
                 return;
             };
-            let (s, uid) = (s.clone(), uid.clone());
-            let only = MenuEntry::new(i18n("Show Only This List"), move || {
-                let _ = s.send(TaskInput::OnlyList(uid.clone()));
-            });
-            show_context_menu(&w, x, y, vec![vec![only]]);
+            let entry = |label: String, msg: fn(String) -> TaskInput| {
+                let (s, uid) = (s.clone(), uid.clone());
+                MenuEntry::new(label, move || {
+                    let _ = s.send(msg(uid.clone()));
+                })
+            };
+            let only = entry(i18n("Show Only This List"), TaskInput::OnlyList);
+            let alias = entry(i18n("Set Alias…"), TaskInput::Alias);
+            show_context_menu(&w, x, y, vec![vec![only, alias]]);
         });
         crate::ui::context_menu::hold_for_menu(&row, &menu);
         row.add_controller(menu);

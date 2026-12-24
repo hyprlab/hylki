@@ -4,11 +4,14 @@
 use super::{name_labels, GraphWorker};
 use crate::i18n::{i18n, i18n_f};
 use crate::models::KeywordFinding;
+use crate::worker::chores::old_mail_instant;
 use crate::worker::graph::chores::{auto_empty_graph, emit_graph_body_hits, graph_preset_color};
 use crate::worker::graph::folders::graph_refresh_unread;
 use crate::worker::graph::http::{graph_get_json, graph_token};
 use crate::worker::graph::index::{graph_load_folder, graph_sync_folder};
+use crate::worker::graph::messages::graph_old_ids;
 use crate::worker::graph::ops::graph_fetch_raw;
+use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
@@ -38,6 +41,30 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             }
         }
         emit(WorkerEvent::FolderCounted { path, count });
+    }
+
+    /// A folder's old mail (#842), and its ids kept for the move after it.
+    pub(super) async fn on_find_old(&mut self, path: String, before: i64, gen: u32) {
+        let mut uids = None;
+        if let (Some(token), Some((_, gid)), Some(before)) = (
+            graph_token(&self.account, &|_| {}).await,
+            self.state.folders.get(&path).cloned(),
+            old_mail_instant(before),
+        ) {
+            let base = self.state.mailbox.clone();
+            match blocking(move || graph_old_ids(&token, &base, &gid, &before)).await {
+                Ok(ids) => {
+                    let found = ids.into_iter().map(|id| {
+                        let uid = hash_uid(&id);
+                        self.state.uids.insert(uid, id);
+                        uid
+                    });
+                    uids = Some(found.collect());
+                }
+                Err(e) => tracing::warn!("old mail: could not search {path}: {e}"),
+            }
+        }
+        (self.emit)(WorkerEvent::OldFound { gen, uids });
     }
 
     /// The categories defined for the mailbox, with the cached counts.
@@ -200,7 +227,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         }
         match graph_fetch_raw(account, state, &path, uid, emit).await {
             Ok(raw) => {
-                let (body, check, has) = render_raw(&raw);
+                let (body, check, has) = render_raw(&raw, Some(&account.email));
                 let files = files_found(
                     cache.as_ref(),
                     (account_id, &path, uid),
@@ -266,7 +293,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             }
             match graph_fetch_raw(account, state, &path, uid, emit).await {
                 Ok(raw) => {
-                    let (body, check, has) = render_raw(&raw);
+                    let (body, check, has) = render_raw(&raw, Some(&account.email));
                     let files = files_found(
                         cache.as_ref(),
                         (account_id, &path, uid),

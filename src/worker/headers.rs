@@ -65,7 +65,8 @@ pub(crate) fn reply_to_display_name(reply_to: &str, name: Option<&str>) -> Strin
     if reply_to.is_empty() {
         return String::new();
     }
-    let first = reply_to.split(',').next().unwrap_or("").trim();
+    let first = crate::worker::split_recipient_list(reply_to)[0];
+    let first = crate::worker::bare_recipient(first);
     let name = clean_display_name(name.unwrap_or(""));
     if name.eq_ignore_ascii_case(first) {
         String::new()

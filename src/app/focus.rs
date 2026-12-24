@@ -103,6 +103,7 @@ impl AppModel {
             for r in &lh.revealers {
                 focus_reveal(r, shown);
             }
+            focus_reveal(&lh.recent, shown && self.list_recent_button);
             focus_reveal(&lh.overflow, !shown);
         }
     }

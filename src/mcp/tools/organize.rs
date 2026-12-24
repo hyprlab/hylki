@@ -50,8 +50,12 @@ pub(super) struct SetTagArgs {
 pub(super) struct MoveArgs {
     /// The `id`s of messages, at most 100.
     ids: Vec<String>,
-    /// A folder role or a path from list_folders, in each message's own account.
+    /// A folder role or a path from list_folders: in `account` when given, otherwise in each
+    /// message's own account.
     folder: String,
+    /// The account to move them to (its email address), from whichever accounts they are in.
+    /// Each message stays in its own account when left out.
+    account: Option<String>,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -85,6 +89,13 @@ struct ChangedOut {
 const NOTE: &str = "The user can undo this in Hylki. It shows in listings a moment later. A \
     message that moved has a new id: list or search its new folder after a few seconds to find \
     it.";
+
+/// The same for mail going to another account, which is copied there first.
+const ACROSS_NOTE: &str = "Mail from another account is on its way: Hylki copies it, which can \
+    take a while, and only once the copy is stored does the original go to its own account's \
+    Trash. One that cannot be copied stays where it was, and Hylki tells the user why. Do not \
+    ask again for one listed as changed. To check, list the folder it goes to, where it has a \
+    new id. The user can undo this in Hylki.";
 
 #[tool_router(router = organize_tools, vis = "pub(super)")]
 impl Mail {
@@ -158,8 +169,10 @@ impl Mail {
     }
 
     #[tool(
-        description = "Move messages to a folder of their own account. The user can undo it in \
-        Hylki. Messages already in that folder stay where they are.",
+        description = "Move messages to a folder: of their own account, or with `account`, of \
+        that one, which copies mail from other accounts there and puts the originals in Trash. \
+        Both accounts have to allow moving mail. The user can undo it in Hylki. Messages \
+        already in that folder stay where they are.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -167,8 +180,11 @@ impl Mail {
         )
     )]
     async fn move_messages(&self, Parameters(args): Parameters<MoveArgs>) -> CallToolResult {
-        // Each account's own folder of that name, among those it shares. Mail
-        // does not change accounts here.
+        let to = args.account.as_deref().map(str::trim);
+        if let Some(to) = to.filter(|a| !a.is_empty()) {
+            return self.move_to_account(&args.ids, to, &args.folder).await;
+        }
+        // Each account's own folder of that name, among those it shares.
         let accounts = match self.scope(None, AssistantCap::Move) {
             Ok(accounts) => accounts,
             Err(e) => return failure(e),
@@ -222,6 +238,27 @@ impl Mail {
 }
 
 impl Mail {
+    /// Move messages into a shared folder of `account`, which has to allow
+    /// moves as each message's own account does.
+    async fn move_to_account(&self, ids: &[String], account: &str, folder: &str) -> CallToolResult {
+        let account = match self.scope(Some(account), AssistantCap::Move) {
+            Ok(mut accounts) => accounts.swap_remove(0),
+            Err(e) => return failure(e),
+        };
+        let found = resolve_folder(&self.lock(), &account, folder);
+        let Some(Folder::Path(path)) = found else {
+            return failure(format!(
+                "no folder \"{folder}\" is shared in {}",
+                account.address
+            ));
+        };
+        let change = Change::MoveToAccount {
+            account_id: account.id,
+            path,
+        };
+        self.apply(ids, AssistantCap::Move, change).await
+    }
+
     /// Check each message against `cap` and hand those allowed to the app:
     /// one refused does not stop the others, and the answer says which.
     async fn apply(&self, ids: &[String], cap: AssistantCap, change: Change) -> CallToolResult {
@@ -234,6 +271,10 @@ impl Mail {
                 ids.len()
             ));
         }
+        let note = match change {
+            Change::MoveToAccount { .. } => ACROSS_NOTE,
+            _ => NOTE,
+        };
         let mut targets = Vec::new();
         let mut skipped = Vec::new();
         for id in ids {
@@ -253,7 +294,7 @@ impl Mail {
             return json(&ChangedOut {
                 changed: Vec::new(),
                 skipped,
-                note: NOTE,
+                note,
             });
         }
         let (done, answer) = tokio::sync::oneshot::channel();
@@ -278,7 +319,7 @@ impl Mail {
                 json(&ChangedOut {
                     changed: done.changed,
                     skipped,
-                    note: NOTE,
+                    note,
                 })
             }
             Ok(Err(_)) => failure("Hylki could not make the change".into()),

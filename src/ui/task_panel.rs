@@ -70,6 +70,8 @@ pub(crate) enum TaskInput {
     /// Show or hide these lists, from the Task Lists popover.
     ShowLists(Vec<String>, bool),
     OnlyList(String),
+    /// Ask for a name of the user's own for a list (#878).
+    Alias(String),
     ShowAllLists,
     /// Settings showed or hid an account's lists, and has saved them.
     HiddenChanged,
@@ -112,6 +114,8 @@ pub(crate) enum TaskOutput {
     /// What was done, said where the panel isn't on screen to say it: with
     /// `undo`, the toast's Undo sends `TaskInput::Undo`.
     Toast { text: String, undo: bool },
+    /// A list was given another name here, which the calendar shows too.
+    ListsRenamed,
 }
 
 struct Parts {
@@ -292,6 +296,14 @@ impl Component for TaskPanel {
                     }
                 }
                 self.save_hidden(&sender);
+            }
+            TaskInput::Alias(uid) => {
+                if let Some(l) = self.info(&uid) {
+                    let out = sender.output_sender().clone();
+                    crate::ui::calendar_alias::ask(&self.parts.toasts, l, move || {
+                        let _ = out.send(TaskOutput::ListsRenamed);
+                    });
+                }
             }
             TaskInput::OnlyList(uid) => {
                 self.hidden = self.lists.iter().filter(|l| l.uid != uid).map(|l| l.uid.clone()).collect();

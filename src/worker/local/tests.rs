@@ -3,7 +3,7 @@ use std::rc::Rc;
 
 use super::maildir::tests::Scratch;
 use super::*;
-use crate::worker::{MailFlag, SeenMarks};
+use crate::worker::{MailFlag, SeenMarks, Stored};
 
 const RAW: &[u8] = b"From: Ann <ann@example.org>\r\n\
 To: me@example.com\r\n\
@@ -45,6 +45,7 @@ fn import(w: &mut LocalWorker<impl Fn(WorkerEvent)>, path: &str, seen: bool) {
             raw: RAW.to_vec(),
             seen,
             flagged: false,
+            from_file: None,
         },
     );
 }
@@ -114,6 +115,7 @@ References: <kept-1@example.org>\r\n\r\nThe reply\r\n";
             raw: REPLY.to_vec(),
             seen: true,
             flagged: false,
+            from_file: None,
         },
     );
     assert!(w.folder(INBOX).is_none());
@@ -178,7 +180,7 @@ fn mail_moved_in_is_stored_listed_and_answered() {
         e,
         WorkerEvent::RawImported {
             token: 7,
-            result: Ok(())
+            result: Ok(Stored::New)
         }
     )));
     // The folder it asked for was made, and listed.
@@ -477,4 +479,24 @@ fn what_is_left_to_copy_is_reported() {
     super::copy::set_pending(9001, 0);
     w.report_copies();
     assert_eq!(progress(&events).len(), 2);
+}
+
+/// Old mail (#842) goes by the date the list shows: the message is from
+/// 2025, though its file was made just now.
+#[test]
+fn old_mail_goes_by_the_messages_date() {
+    let dir = Scratch::new();
+    let (mut w, events) = worker(&dir);
+    import(&mut w, "Lists", true);
+    let sent = 1_751_359_957;
+    let mut find = |before| {
+        let path = "Lists".to_string();
+        run(&mut w, MailRequest::FindOld { path, before, gen: 3 });
+        match events.borrow().last() {
+            Some(WorkerEvent::OldFound { gen: 3, uids }) => uids.clone().map(|u| u.len()),
+            other => panic!("{other:?}"),
+        }
+    };
+    assert_eq!(find(sent), Some(0));
+    assert_eq!(find(sent + 1), Some(1));
 }

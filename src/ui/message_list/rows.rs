@@ -362,6 +362,13 @@ impl MessageList {
         // word.
         let (latest, from, preview, latest_at) =
             newest_line(elsewhere.as_ref(), &newest_here, count);
+        // Beside everyone's names your own face says nothing: the row keeps
+        // the other side's. Naming only who wrote last, it shows that one.
+        let face = from.as_ref().filter(|_| !writers.is_empty()).and_then(|f| {
+            let elsewhere = summary.iter().flat_map(|s| s.members.iter());
+            let all = msgs.iter().map(|m| &**m).chain(elsewhere);
+            super::writers::face_of_other(all, &f.1, &self.own_addresses)
+        });
         let any_starred = count > 1 && msgs.iter().any(|m| m.starred);
         let (answered, forwarded) = (
             count > 1 && newest_here.answered,
@@ -377,6 +384,7 @@ impl MessageList {
             expanded,
             key: (count > 1).then(|| key.clone()),
             from,
+            face,
             preview,
             latest,
             latest_at,

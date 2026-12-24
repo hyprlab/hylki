@@ -285,13 +285,19 @@ fn css_colors_parse_as_today() {
 #[test]
 fn address_lists_split_outside_quotes_only() {
     assert_eq!(
-        split_addr_list("\"Doe, Jane\" <j@x>, b@y"),
+        crate::worker::split_recipient_list("\"Doe, Jane\" <j@x>, b@y"),
         vec!["\"Doe, Jane\" <j@x>", " b@y"]
     );
-    assert_eq!(split_addr_list(""), vec![""]);
-    assert_eq!(split_addr_list("a,,b"), vec!["a", "", "b"]);
+    assert_eq!(crate::worker::split_recipient_list(""), vec![""]);
+    assert_eq!(
+        crate::worker::split_recipient_list("a,,b"),
+        vec!["a", "", "b"]
+    );
     // An unbalanced quote swallows the rest of the list.
-    assert_eq!(split_addr_list("\"a, b, c"), vec!["\"a, b, c"]);
+    assert_eq!(
+        crate::worker::split_recipient_list("\"a, b, c"),
+        vec!["\"a, b, c"]
+    );
 }
 
 #[test]

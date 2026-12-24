@@ -263,6 +263,7 @@ impl AppModel {
             | AppMsg::ContactsImported(..)) => self.on_contacts(msg, sender),
             msg @ AppMsg::OpenAbout => self.on_about(msg, sender),
             AppMsg::Updates(msg) => self.on_updates(msg, sender),
+            AppMsg::OldMail(msg) => self.on_old_mail(msg, &sender),
             msg @ (AppMsg::AllowSender(..)
             | AppMsg::AddSender(..)
             | AppMsg::RemoveSender(..)
@@ -360,8 +361,13 @@ impl AppModel {
             | AppMsg::MessageFileRead { .. }
             | AppMsg::OpenFileListMessage { .. }
             | AppMsg::FileListClosed(..)
-            | AppMsg::FileListCopyAll { .. }
-            | AppMsg::CopyFilesTo { .. }) => self.on_message_files(msg, sender),
+            | AppMsg::FileListImportAll { .. }) => self.on_message_files(msg, sender),
+            msg @ (AppMsg::ImportMail
+            | AppMsg::MailImportChosen(..)
+            | AppMsg::ImportFilesTo { .. }
+            | AppMsg::ImportRead { .. }
+            | AppMsg::StopMailImport
+            | AppMsg::MailImported { .. }) => self.on_mail_import(msg, sender),
             msg @ (AppMsg::SaveAsFileCurrent
             | AppMsg::SaveSlow(..)
             | AppMsg::StopSave(..)
@@ -413,7 +419,7 @@ impl AppModel {
             | AppMsg::ApplyWelcomePrefs(..)
             | AppMsg::ImportGoaAccount(..)
             | AppMsg::AccountRemoved { .. }
-            | AppMsg::ImportLocalMail { .. }
+            | AppMsg::ImportLocalMail(..)
             | AppMsg::GoaChanged(..)
             | AppMsg::SetAccount(..)) => self.on_accounts(msg, sender),
             msg @ (AppMsg::OpenConsole | AppMsg::ExportLogTo(..)) => self.on_diagnostics(msg),
@@ -596,13 +602,14 @@ impl AppModel {
             | PrefOutput::SetReaderFont(..)
             | PrefOutput::SetPlainMonospace(..)
             | PrefOutput::SetPlainFont(..)
-            | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref),
+            | PrefOutput::SetOverrideColors(..)) => self.on_prefs_reader_pref(pref, &sender),
             PrefOutput::SetPreferPlain(on) => self.set_prefer_plain(on, &sender),
             PrefOutput::SetThreadSortReplies(on) => self.set_thread_sort_replies(on, &sender),
             pref @ (PrefOutput::SetListLayout(..)
             | PrefOutput::SetListHeadings(..)
             | PrefOutput::SetListColumnScroll(..)
             | PrefOutput::SetListSearchOpen(..)
+            | PrefOutput::SetListRecentButton(..)
             | PrefOutput::SetContactsSearchOpen(..)
             | PrefOutput::SetContactNames(..)
             | PrefOutput::SetReplyToSender(..)

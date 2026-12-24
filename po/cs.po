@@ -207,6 +207,10 @@ msgstr "Vypsal přílohy"
 msgid "Read an attachment"
 msgstr "Přečetl přílohu"
 
+#, fuzzy
+msgid "Saved an attachment"
+msgstr "Přečetl přílohu"
+
 msgid "Looked up contacts"
 msgstr "Vyhledal kontakty"
 
@@ -276,6 +280,10 @@ msgstr "Rozložení"
 
 msgid "Open Message File…"
 msgstr "Otevřít soubor zprávy…"
+
+#, fuzzy
+msgid "Import Mail…"
+msgstr "Importovat soubor…"
 
 msgid "Print Preview…"
 msgstr "Náhled tisku…"
@@ -397,6 +405,9 @@ msgstr "Uložit jako soubor…"
 msgid "More"
 msgstr "Další"
 
+msgid "Import…"
+msgstr "Importovat…"
+
 msgid "Copy To…"
 msgstr "Kopírovat do…"
 
@@ -459,9 +470,6 @@ msgstr "Chybí datová složka pro ukládání kalendářů."
 
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Odběry vyžadují Evolution Data Server, který není k dispozici."
-
-msgid "The file holds no events."
-msgstr "Soubor neobsahuje žádné události."
 
 msgid "A group needs a name."
 msgstr "Skupina musí mít název."
@@ -1112,6 +1120,36 @@ msgstr "Vaše odpověď byla odeslána: možná."
 msgid "Your answer has been sent: declined."
 msgstr "Vaše odpověď byla odeslána: odmítnuto."
 
+msgid "Search messages (Ctrl+F)"
+msgstr "Hledat ve zprávách (Ctrl+F)"
+
+msgid "Search Messages"
+msgstr "Hledat ve zprávách"
+
+#, fuzzy
+msgid "Recently Read (Ctrl+H)"
+msgstr "Nová událost (Ctrl+N)"
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Find in message (Ctrl+F)"
+msgstr "Najít ve zprávě (Ctrl+F)"
+
+msgid "Find in Message"
+msgstr "Najít ve zprávě"
+
+#. The preview, not the print dialog: it shows what will come
+#. out and prints from there (#359).
+msgid "Print Preview (Ctrl+Shift+P)"
+msgstr "Náhled tisku (Ctrl+Shift+P)"
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr "Panel úkolů (Ctrl+Shift+O)"
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr "Panel dne (Ctrl+Shift+D)"
+
 msgid "Retry"
 msgstr "Zkusit znovu"
 
@@ -1221,6 +1259,64 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
+msgid ""
+"No account here takes imported mail. Add On This Computer in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+#, fuzzy
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] "Připravil zprávu"
+msgstr[1] "Připravil zprávu"
+msgstr[2] "Připravil zprávu"
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Inbox"
+msgstr "Doručená pošta"
+
+#, fuzzy
+msgid "Mail Is Being Imported"
+msgstr "Nastavení importováno"
+
+msgid ""
+"{done} of {total} messages are done. What is imported already stays if you "
+"stop."
+msgstr ""
+
+#, fuzzy
+msgid "Keep Importing"
+msgstr "Pokračovat v úpravách"
+
+#, fuzzy
+msgid "Stop Import"
+msgstr "Importovat"
+
+#, fuzzy
+msgid "Importing {n} messages to {account}…"
+msgstr "Přesouvání jedné zprávy do účtu {account}…"
+
+msgid "Importing {done} of {total} messages…"
+msgstr "Importování {done} z {total} zpráv…"
+
+#, fuzzy
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] "Jednu zprávu se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[1] "{n} zprávy se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[2] "{n} zpráv se nepodařilo přesunout do účtu {account}: {error}"
+
+msgid "the connection to the server was restarted"
+msgstr "připojení k serveru bylo restartováno"
+
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
 msgstr[0] "Odesílání {n} zprávy…"
@@ -1284,6 +1380,78 @@ msgstr[0] "Kopírování jedné zprávy do složky Na tomto počítači…"
 msgstr[1] "Kopírování {n} zpráv do složky Na tomto počítači…"
 msgstr[2] "Kopírování {n} zpráv do složky Na tomto počítači…"
 
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Move to Trash"
+msgstr "Přesouvat do koše"
+
+msgid "Days"
+msgstr "Dny"
+
+msgid "Weeks"
+msgstr "Týdny"
+
+msgid "Months"
+msgstr "Měsíce"
+
+msgid "Years"
+msgstr "Roky"
+
+#, fuzzy
+msgid "Counting messages…"
+msgstr "Odesílání zprávy…"
+
+#, fuzzy
+msgid "No messages are that old yet."
+msgstr "Zatím nejsou žádné zprávy, na které by šlo odpovědět."
+
+#, fuzzy
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] "{count} zpráva"
+msgstr[1] "{count} zprávy"
+msgstr[2] "{count} zpráv"
+
+#, fuzzy
+msgid "The messages could not be counted."
+msgstr "Kód se nepodařilo zkopírovat"
+
+msgid "No {v1} folder available"
+msgstr "Složka {v1} není k dispozici"
+
+msgid ""
+"Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+#, fuzzy
+msgid "Delete Old Messages"
+msgstr "Smazat zprávy ({n})"
+
+#, fuzzy
+msgid "Delete automatically"
+msgstr "Automaticky vysypávat Nevyžádanou poštu"
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+#, fuzzy
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr "Jednu zprávu se na serveru nepodařilo přesunout."
+
+#, fuzzy
+msgid "The old messages could not be moved."
+msgstr "Kód se nepodařilo zkopírovat"
+
 #, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr "Zpráva je podepsaná nebo šifrovaná a odebrání souboru by ji porušilo"
@@ -1301,36 +1469,11 @@ msgstr "Odesílání „{subject}“…"
 msgid "Open or fold a conversation in the list"
 msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 
-msgid "Back to the message read before, or forward again"
-msgstr ""
-
-#, fuzzy
-msgid "Switch to the message read before, and back"
-msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
-
-msgid "Recently Read"
-msgstr ""
-
 msgid "Add or remove a tag (the first nine, in Settings order)"
 msgstr "Přidat nebo odebrat štítek (prvních devět v pořadí podle Nastavení)"
 
 msgid "Remove every tag"
 msgstr "Odebrat všechny štítky"
-
-msgid "Show the plain text or the formatted text"
-msgstr "Zobrazit prostý nebo formátovaný text"
-
-msgid "Load remote content"
-msgstr "Načíst vzdálený obsah"
-
-msgid "Print the message you are reading"
-msgstr "Vytisknout právě čtenou zprávu"
-
-msgid "Preview before printing"
-msgstr "Náhled před tiskem"
-
-msgid "New message from a template"
-msgstr "Nová zpráva ze šablony"
 
 msgid "Send the message you are writing"
 msgstr "Odeslat rozepsanou zprávu"
@@ -1360,54 +1503,14 @@ msgstr "Vrátit zpět poslední akci nebo poslední úpravu při psaní"
 msgid "Redo it (Ctrl+Y does the same)"
 msgstr "Znovu provést (Ctrl+Y udělá totéž)"
 
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Zobrazit stavovou lištu (také dlouhým stiskem Obnovit)"
-
-msgid "Show or hide the accounts in the sidebar"
-msgstr "Zobrazit nebo skrýt účty v postranním panelu"
-
-msgid "Collapse or expand the sidebar"
-msgstr "Sbalit nebo rozbalit postranní panel"
-
-msgid "Turn Focus Mode on or off"
-msgstr "Zapnout nebo vypnout režim soustředění"
-
-msgid "Turn fullscreen on or off"
-msgstr "Zapnout nebo vypnout celou obrazovku"
-
-#, fuzzy
-msgid "Turn conversation grouping on or off"
-msgstr "Zapnout nebo vypnout režim soustředění"
-
-msgid "Reading pane right of the list, below it, or off"
-msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"
-
-msgid "Zoom the message in or out"
-msgstr "Přiblížit nebo oddálit zprávu"
-
-msgid "Reset the message zoom"
-msgstr "Obnovit výchozí přiblížení zprávy"
-
-msgid "Open a message or mbox file"
-msgstr "Otevřít zprávu nebo soubor mbox"
-
 msgid "Search the Settings window, when it is open"
 msgstr "Hledat v okně Nastavení, pokud je otevřené"
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Zobrazit konzoli (je-li v Nastavení zapnutý režim konzole)"
 
 msgid "Close the window (background sync keeps running)"
 msgstr "Zavřít okno (synchronizace na pozadí zůstane spuštěná)"
 
 msgid "Quit Hylki entirely"
 msgstr "Zcela ukončit Hylki"
-
-msgid "Command palette: search actions, folders and tags"
-msgstr "Paleta příkazů: vyhledávání akcí, složek a štítků"
-
-msgid "Command palette, actions only"
-msgstr "Paleta příkazů, pouze akce"
 
 msgid "Preview the highlighted attachment"
 msgstr "Zobrazit náhled zvýrazněné přílohy"
@@ -1457,9 +1560,6 @@ msgstr "Akce"
 msgid "Reply to All"
 msgstr "Odpovědět všem"
 
-msgid "Find in Message"
-msgstr "Najít ve zprávě"
-
 msgid "Delete Permanently"
 msgstr "Trvale smazat"
 
@@ -1485,9 +1585,6 @@ msgstr "Znovu provést"
 
 msgid "Check for New Mail"
 msgstr "Zkontrolovat novou poštu"
-
-msgid "Search Messages"
-msgstr "Hledat ve zprávách"
 
 msgid "Expand or Collapse the Sidebar"
 msgstr "Rozbalit nebo sbalit postranní panel"
@@ -1788,9 +1885,6 @@ msgstr ""
 "Zprávy budou místo přesunu do koše vymazány ze serveru. Tuto akci nelze "
 "vrátit zpět."
 
-msgid "No {v1} folder available"
-msgstr "Složka {v1} není k dispozici"
-
 msgid "No Junk folder available for this account"
 msgstr "Pro tento účet není k dispozici složka Nevyžádaná pošta"
 
@@ -1926,9 +2020,6 @@ msgstr "Nepodařilo se přidat událost: {e}"
 
 msgid "Could not add the task: {e}"
 msgstr "Nepodařilo se přidat úkol: {e}"
-
-msgid "the connection to the server was restarted"
-msgstr "připojení k serveru bylo restartováno"
 
 msgid "One message could not be copied to {account}: {error}"
 msgid_plural "{n} messages could not be copied to {account}: {error}"
@@ -2196,25 +2287,8 @@ msgstr "Hlavní nabídka"
 msgid "Collapse sidebar"
 msgstr "Sbalit postranní panel"
 
-msgid "Search messages (Ctrl+F)"
-msgstr "Hledat ve zprávách (Ctrl+F)"
-
 msgid "Search, filters and sort"
 msgstr "Hledání, filtry a řazení"
-
-msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Panel úkolů (Ctrl+Shift+O)"
-
-msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Panel dne (Ctrl+Shift+D)"
-
-#. The preview, not the print dialog: it shows what will come
-#. out and prints from there (#359).
-msgid "Print Preview (Ctrl+Shift+P)"
-msgstr "Náhled tisku (Ctrl+Shift+P)"
-
-msgid "Find in message (Ctrl+F)"
-msgstr "Najít ve zprávě (Ctrl+F)"
 
 msgid "Downloading attachments…"
 msgstr "Stahování příloh…"
@@ -2814,11 +2888,11 @@ msgstr "DMARC (zda je adresa v poli Od: pravá)"
 msgid "DKIM (signature)"
 msgstr "DKIM (podpis)"
 
-msgid "SPF (sending server)"
-msgstr "SPF (odesílající server)"
-
 msgid "Signed by: {d}"
 msgstr "Podepsáno: {d}"
+
+msgid "SPF (sending server)"
+msgstr "SPF (odesílající server)"
 
 msgid "Checked by: {who}"
 msgstr "Zkontrolováno: {who}"
@@ -3297,9 +3371,6 @@ msgstr "Upravit alias"
 
 msgid "Add Alias"
 msgstr "Přidat alias"
-
-msgid "Save"
-msgstr "Uložit"
 
 msgid "Display name (optional)"
 msgstr "Zobrazované jméno (volitelné)"
@@ -3846,9 +3917,6 @@ msgstr "Vše kromě Koše a Nevyžádané pošty"
 msgid "Remove smart folder"
 msgstr "Odebrat chytrou složku"
 
-msgid "Inbox"
-msgstr "Doručená pošta"
-
 msgid "Sent"
 msgstr "Odeslaná pošta"
 
@@ -4309,6 +4377,13 @@ msgstr "Ukládat poštu nezašifrovaně?"
 msgid "Store Unencrypted"
 msgstr "Ukládat nezašifrovaně"
 
+#, fuzzy
+msgid "Set Alias"
+msgstr "Upravit alias"
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
 msgid "Edit Task"
 msgstr "Upravit úkol"
 
@@ -4594,18 +4669,6 @@ msgstr "Každých"
 msgid "Unit"
 msgstr "Jednotka"
 
-msgid "Days"
-msgstr "Dny"
-
-msgid "Weeks"
-msgstr "Týdny"
-
-msgid "Months"
-msgstr "Měsíce"
-
-msgid "Years"
-msgstr "Roky"
-
 msgid "Day {n}"
 msgstr "{n}. den"
 
@@ -4645,6 +4708,40 @@ msgstr[0] "{n} další"
 msgstr[1] "{n} další"
 msgstr[2] "{n} dalších"
 
+msgid "Calendar files"
+msgstr "Soubory kalendáře"
+
+msgid "Import Events"
+msgstr "Importovat události"
+
+msgid "Could not read the file: {e}"
+msgstr "Nepodařilo se přečíst soubor: {e}"
+
+msgid "The file holds no events."
+msgstr "Soubor neobsahuje žádné události."
+
+#, fuzzy
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] "Importovat události"
+msgstr[1] "Importovat události"
+msgstr[2] "Importovat události"
+
+msgid "Import"
+msgstr "Importovat"
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] "Do kalendáře {calendar} byla importována {n} událost"
+msgstr[1] "Do kalendáře {calendar} byly importovány {n} události"
+msgstr[2] "Do kalendáře {calendar} bylo importováno {n} událostí"
+
+msgid "Could not import: {e}"
+msgstr "Nepodařilo se importovat: {e}"
+
+msgid "and {n} more"
+msgstr "a ještě {n}"
+
 msgid "Join Meeting"
 msgstr "Připojit se ke schůzce"
 
@@ -4656,9 +4753,6 @@ msgstr "Podrobnosti"
 
 msgid "{n} invited, {yes} going"
 msgstr "Pozváno: {n}, zúčastní se: {yes}"
-
-msgid "and {n} more"
-msgstr "a ještě {n}"
 
 msgid "Going"
 msgstr "Zúčastní se"
@@ -4700,14 +4794,6 @@ msgstr "Odebírat"
 msgid "Could not subscribe: {e}"
 msgstr "Nepodařilo se přihlásit k odběru: {e}"
 
-msgid "Calendar files"
-msgstr "Soubory kalendáře"
-
-#. The file's name says which one is being imported: a file opened
-#. from Files or a browser arrives with no chooser before it.
-msgid "Import Events"
-msgstr "Importovat události"
-
 msgid "Unsubscribe from {name}?"
 msgstr "Odhlásit odběr kalendáře {name}?"
 
@@ -4733,21 +4819,6 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Otevřít nastavení"
-
-msgid "Could not read the file: {e}"
-msgstr "Nepodařilo se přečíst soubor: {e}"
-
-msgid "Import"
-msgstr "Importovat"
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] "Do kalendáře {calendar} byla importována {n} událost"
-msgstr[1] "Do kalendáře {calendar} byly importovány {n} události"
-msgstr[2] "Do kalendáře {calendar} bylo importováno {n} událostí"
-
-msgid "Could not import: {e}"
-msgstr "Nepodařilo se importovat: {e}"
 
 msgid "Previous Day"
 msgstr "Předchozí den"
@@ -4775,6 +4846,15 @@ msgstr "Žádné nadcházející události"
 
 msgid "More Details…"
 msgstr "Další podrobnosti…"
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr "Oběd se Samem zítra ve 12:30"
+
+msgid "Type what and when, then press Enter."
+msgstr "Napište co a kdy a stiskněte Enter."
+
+msgid "New Event…"
+msgstr "Nová událost…"
 
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
@@ -4929,6 +5009,10 @@ msgstr "Název a barva…"
 msgid "Color…"
 msgstr "Barva…"
 
+#, fuzzy
+msgid "Set Alias…"
+msgstr "Přidat alias…"
+
 msgid "Refresh"
 msgstr "Obnovit"
 
@@ -4982,15 +5066,6 @@ msgstr "Seznam"
 
 msgid "Search events"
 msgstr "Hledat události"
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr "Oběd se Samem zítra ve 12:30"
-
-msgid "Type what and when, then press Enter."
-msgstr "Napište co a kdy a stiskněte Enter."
-
-msgid "New Event…"
-msgstr "Nová událost…"
 
 msgid "No Calendars"
 msgstr "Žádné kalendáře"
@@ -5659,6 +5734,10 @@ msgstr "Příjemce upřednostňuje šifrovanou poštu."
 
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Chybí klíč OpenPGP: poštu pro tohoto příjemce nelze zašifrovat."
+
+#, fuzzy
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr "Klíč OpenPGP odeslaný se zprávou příjemce (Autocrypt)."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6732,8 +6811,9 @@ msgstr[0] "Jedna zpráva"
 msgstr[1] "{n} zprávy"
 msgstr[2] "{n} zpráv"
 
-msgid "Copy All To…"
-msgstr "Zkopírovat vše do…"
+#, fuzzy
+msgid "Import All…"
+msgstr "Importovat vše"
 
 msgid "Search senders and subjects"
 msgstr "Hledat odesílatele a předměty"
@@ -6834,6 +6914,18 @@ msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 msgid "Fold every conversation in the list"
 msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
 
+#, fuzzy
+msgid "Go back to the message read before"
+msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+
+#, fuzzy
+msgid "Go forward again"
+msgstr "Přeposlat"
+
+#, fuzzy
+msgid "Switch to the message read before, and back"
+msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+
 msgid "Reply to all"
 msgstr "Odpovědět všem"
 
@@ -6897,17 +6989,90 @@ msgstr "Přesunout do složky"
 msgid "Undo the last action"
 msgstr "Vrátit zpět poslední akci"
 
+msgid "Show the plain text or the formatted text"
+msgstr "Zobrazit prostý nebo formátovaný text"
+
+msgid "Load remote content"
+msgstr "Načíst vzdálený obsah"
+
+msgid "Print the message you are reading"
+msgstr "Vytisknout právě čtenou zprávu"
+
+msgid "Preview before printing"
+msgstr "Náhled před tiskem"
+
 msgid "Compose"
 msgstr "Napsat zprávu"
 
 msgid "Compose in a window"
 msgstr "Napsat zprávu v okně"
 
+msgid "New message from a template"
+msgstr "Nová zpráva ze šablony"
+
 msgid "Check for new mail"
 msgstr "Zkontrolovat novou poštu"
 
 msgid "Show the keyboard shortcuts"
 msgstr "Zobrazit klávesové zkratky"
+
+msgid "Command palette: search actions, folders and tags"
+msgstr "Paleta příkazů: vyhledávání akcí, složek a štítků"
+
+msgid "Command palette, actions only"
+msgstr "Paleta příkazů, pouze akce"
+
+msgid "Open a message or mbox file"
+msgstr "Otevřít zprávu nebo soubor mbox"
+
+#, fuzzy
+msgid "Turn conversation grouping on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
+msgid "Collapse or expand the sidebar"
+msgstr "Sbalit nebo rozbalit postranní panel"
+
+msgid "Show or hide the accounts in the sidebar"
+msgstr "Zobrazit nebo skrýt účty v postranním panelu"
+
+#, fuzzy
+msgid "Show or hide the New Message button"
+msgstr "Zobrazit tlačítko Nová zpráva"
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr "Zobrazit konzoli (je-li v Nastavení zapnutý režim konzole)"
+
+#, fuzzy
+msgid "Turn the classic layout on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
+msgid "Turn Focus Mode on or off"
+msgstr "Zapnout nebo vypnout režim soustředění"
+
+msgid "Turn fullscreen on or off"
+msgstr "Zapnout nebo vypnout celou obrazovku"
+
+#, fuzzy
+msgid "Show or hide the day panel"
+msgstr "Zobrazit nebo skrýt štítky"
+
+#, fuzzy
+msgid "Show or hide the task panel"
+msgstr "Zobrazit nebo skrýt štítky"
+
+#, fuzzy
+msgid "Zoom the message in"
+msgstr "Přiblížit nebo oddálit zprávu"
+
+#, fuzzy
+msgid "Zoom the message out"
+msgstr "Přiblížit nebo oddálit zprávu"
+
+msgid "Reset the message zoom"
+msgstr "Obnovit výchozí přiblížení zprávy"
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr "Zobrazit stavovou lištu (také dlouhým stiskem Obnovit)"
 
 msgid "The number keys add and remove tags."
 msgstr "Číselné klávesy přidávají a odebírají štítky."
@@ -6918,6 +7083,13 @@ msgstr ""
 
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Jednoklávesovou zkratkou může být pouze písmeno nebo symbol."
+
+#, fuzzy
+msgid "This key is not editable."
+msgstr "Soubor není textový soubor"
+
+msgid "Text fields and the composer need this key."
+msgstr ""
 
 msgid "Later today ({time})"
 msgstr "Později dnes ({time})"
@@ -6955,6 +7127,60 @@ msgstr ""
 "prohlížeči\n"
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
+
+#, fuzzy
+msgid "Keep Folders"
+msgstr "Složky"
+
+#, fuzzy
+msgid "Folders the account does not have are created."
+msgstr "Složky v tomto účtu nemohou obsahovat další složky."
+
+#, fuzzy
+msgid "it could not be read"
+msgstr "Soubor se nepodařilo otevřít"
+
+#, fuzzy
+msgid "Add Mail Files"
+msgstr "Přidat filtr"
+
+#, fuzzy
+msgid "Add Mail Folders"
+msgstr "Přidat složku"
+
+#, fuzzy
+msgid "No messages"
+msgstr "Žádné zprávy"
+
+#, fuzzy
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] "Ve složce {folder}"
+msgstr[1] "Ve složce {folder}"
+msgstr[2] "Ve složce {folder}"
+
+#, fuzzy
+msgid "Import Mail"
+msgstr "Importovat z pošty"
+
+#, fuzzy
+msgid "Add Files…"
+msgstr "Přidat filtr…"
+
+#, fuzzy
+msgid ".eml, .msg and mbox files"
+msgstr "Otevřít zprávu nebo soubor mbox"
+
+#, fuzzy
+msgid "Add Folders…"
+msgstr "Přidat složku"
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+#, fuzzy
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr "Účty Microsoft 365 kontrolují poštu v intervalu nastaveném výše."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Pole „Komu“ vyžaduje sloupec obsahující adresu, například {{Email}}."
@@ -7246,11 +7472,6 @@ msgstr "Žádné shody"
 msgid "{cur} of {total}"
 msgstr "{cur} z {total}"
 
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
-"velikost."
-
 msgid ""
 "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
@@ -7272,6 +7493,17 @@ msgstr "Režim čtení"
 #. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Načítání…"
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
+"velikost."
+
+#, fuzzy
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
+"velikost."
 
 msgid "Show quoted text"
 msgstr "Zobrazit citovaný text"
@@ -7837,9 +8069,6 @@ msgstr "Server keys.openpgp.org se dozví, komu píšete."
 msgid "Your keys"
 msgstr "Vaše klíče"
 
-msgid "Import…"
-msgstr "Importovat…"
-
 msgid "Generate…"
 msgstr "Vygenerovat…"
 
@@ -8205,6 +8434,9 @@ msgstr "Režim čtení zapnut"
 msgid "Reader View off"
 msgstr "Režim čtení vypnut"
 
+msgid "Ctrl+0 returns to the default."
+msgstr "Ctrl+0 obnoví výchozí nastavení."
+
 msgid "Needs Sushi, the GNOME file previewer."
 msgstr "Vyžaduje Sushi, prohlížeč náhledů souborů pro GNOME."
 
@@ -8237,6 +8469,19 @@ msgstr ""
 
 msgid "Add a word"
 msgstr "Přidat slovo"
+
+msgid ""
+"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
+"menu."
+msgstr ""
+"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
+"nebo v hlavní nabídce."
+
+#, fuzzy
+msgid "Off leaves only the unified section."
+msgstr ""
+"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
+"nebo v hlavní nabídce."
 
 msgid "Top of the sidebar"
 msgstr "Nahoře v postranním panelu"
@@ -8294,6 +8539,9 @@ msgstr "{percent} %"
 msgid "Software"
 msgstr "Software"
 
+msgid "F11 switches fullscreen on and off."
+msgstr "Klávesa F11 zapíná a vypíná režim celé obrazovky."
+
 msgid "A year"
 msgstr "Rok"
 
@@ -8334,9 +8582,11 @@ msgid "Restore Defaults"
 msgstr "Obnovit výchozí"
 
 #. Above every group, as it is about them all.
+#, fuzzy
 msgid ""
-"Click an action to give it another key. The arrow keys, the number keys for "
-"tags and the keys held with Ctrl are not editable."
+"Click an action to give it a single key, or one held with Ctrl or Alt. The "
+"arrow keys, the number keys for tags and the composer’s keys are not "
+"editable."
 msgstr ""
 "Kliknutím na akci jí přiřadíte jinou klávesu. Šipky, číselné klávesy pro "
 "štítky a zkratky s klávesou Ctrl nelze upravovat."
@@ -8344,7 +8594,13 @@ msgstr ""
 msgid "Restore Default"
 msgstr "Obnovit výchozí"
 
-msgid "Press a key for “{action}”. Backspace removes its key."
+#, fuzzy
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+"Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
+
+#, fuzzy
+msgid "Press a key for “{action}”."
 msgstr ""
 "Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
 
@@ -8356,11 +8612,6 @@ msgstr "Odebrat klávesu"
 
 msgid "Replace"
 msgstr "Nahradit"
-
-msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-msgstr ""
-"Zkratky s klávesou Ctrl nebo Alt nelze upravovat. Stiskněte samostatnou "
-"klávesu."
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
@@ -8458,6 +8709,9 @@ msgstr "Najde i poštu, která ještě není stažená."
 msgid "Read attachments"
 msgstr "Číst přílohy"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Prepare messages"
 msgstr "Připravovat zprávy"
 
@@ -8472,9 +8726,6 @@ msgstr "Přidávat a odebírat štítky"
 
 msgid "Move and archive"
 msgstr "Přesouvat a archivovat"
-
-msgid "Move to Trash"
-msgstr "Přesouvat do koše"
 
 msgid "See open conversation"
 msgstr "Zobrazovat otevřenou konverzaci"
@@ -8651,6 +8902,14 @@ msgstr ""
 "Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
 "vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
 
+#, fuzzy
+msgid ""
+"While it is on, the message list and the reader follow this page in place of "
+"their own settings."
+msgstr ""
+"Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
+"vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
+
 msgid "Start in Focus Mode"
 msgstr "Spouštět v režimu soustředění"
 
@@ -8789,6 +9048,10 @@ msgstr "Při vypnutí se také přestanou stahovat náhledy."
 
 msgid "Group by date"
 msgstr "Seskupit podle data"
+
+#, fuzzy
+msgid "Show Recently Read button"
+msgstr "Zobrazit tlačítko Nová zpráva"
 
 msgid "Avatars and Tags"
 msgstr "Avatary a štítky"
@@ -8931,13 +9194,6 @@ msgstr "Klasické rozvržení"
 
 msgid "Show accounts"
 msgstr "Zobrazit účty"
-
-msgid ""
-"Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
-"menu."
-msgstr ""
-"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
-"nebo v hlavní nabídce."
 
 msgid "Show New Message button"
 msgstr "Zobrazit tlačítko Nová zpráva"
@@ -9089,15 +9345,20 @@ msgstr "Zprávy {bodies}, přílohy {files}. Celkem {total} včetně seznamu zpr
 msgid "Could Not Install the Extension"
 msgstr "Rozšíření se nepodařilo nainstalovat"
 
-msgid "Remove Downloaded Mail?"
-msgstr "Odebrat staženou poštu?"
-
 msgid ""
 "Mail and attachments on this computer are removed and fetched again when "
 "opened. Nothing on the server changes."
 msgstr ""
 "Pošta a přílohy v tomto počítači budou odebrány a při otevření se znovu "
 "stáhnou. Na serveru se nic nezmění."
+
+msgid ""
+"Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
+"no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr "Odebrat staženou poštu?"
 
 msgid "Could Not Remove the Extension"
 msgstr "Rozšíření se nepodařilo odebrat"
@@ -9136,6 +9397,14 @@ msgstr "Jazyk systému ({language})"
 
 msgid "Forget this word"
 msgstr "Zapomenout toto slovo"
+
+#, fuzzy
+msgid "The picture could not be read."
+msgstr "Soubor se nepodařilo otevřít"
+
+#, fuzzy
+msgid "Could Not Print"
+msgstr "Nepodařilo se přeložit"
 
 msgid "Print Message"
 msgstr "Vytisknout zprávu"
@@ -9401,6 +9670,10 @@ msgstr "Použít filtry"
 
 msgid "Edit Filter…"
 msgstr "Upravit filtr…"
+
+#, fuzzy
+msgid "Delete Old Messages…"
+msgstr "Smazat zprávy ({n})"
 
 msgid "Rename Folder…"
 msgstr "Přejmenovat složku…"
@@ -10148,9 +10421,6 @@ msgstr ""
 
 msgid "Could not import {path}: {e}"
 msgstr "Nepodařilo se importovat {path}: {e}"
-
-msgid "Importing {done} of {total} messages…"
-msgstr "Importování {done} z {total} zpráv…"
 
 msgid "A folder by that name already exists"
 msgstr "Složka s tímto názvem již existuje"
@@ -10998,9 +11268,6 @@ msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."
 msgid "Mark as read when moved to Trash"
 msgstr "Označit jako přečtené nebo nepřečtené"
 
-msgid "Ctrl+0 returns to the default."
-msgstr "Ctrl+0 obnoví výchozí nastavení."
-
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Přizpůsobit široké zprávy panelu čtení"
 
@@ -11141,9 +11408,6 @@ msgstr "Spustí se skrytě."
 msgid "Start fullscreen"
 msgstr "Spustit na celou obrazovku"
 
-msgid "F11 switches fullscreen on and off."
-msgstr "Klávesa F11 zapíná a vypíná režim celé obrazovky."
-
 msgid "Show a tray icon"
 msgstr "Zobrazovat ikonu v oznamovací oblasti"
 
@@ -11174,9 +11438,6 @@ msgstr "Klávesové zkratky Gmail"
 
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr "Nahradí jednoklávesové zkratky jejich ekvivalenty z Gmailu."
-
-msgid "Give an action another single key."
-msgstr "Přiřadit akci jinou jednoklávesovou zkratku."
 
 msgid "Status bar"
 msgstr "Stavová lišta"
@@ -11423,6 +11684,20 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#~ msgid "Reading pane right of the list, below it, or off"
+#~ msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"
+
+#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
+#~ msgstr ""
+#~ "Zkratky s klávesou Ctrl nebo Alt nelze upravovat. Stiskněte samostatnou "
+#~ "klávesu."
+
+#~ msgid "Give an action another single key."
+#~ msgstr "Přiřadit akci jinou jednoklávesovou zkratku."
+
+#~ msgid "Copy All To…"
+#~ msgstr "Zkopírovat vše do…"
 
 #~ msgid "Hover Actions"
 #~ msgstr "Akce po najetí myší"

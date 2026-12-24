@@ -216,6 +216,16 @@ CREATE TABLE IF NOT EXISTS draft_copies (
     raw         BLOB    NOT NULL,
     PRIMARY KEY (account_id, folder_path, uid)
 );
+-- When a POP3 account's Trash and Junk were first seen to hold a message
+-- (Unix time), which is what their automatic emptying counts from: the
+-- folders are only here, and no server says when mail came into them.
+CREATE TABLE IF NOT EXISTS filed_mail (
+    account_id  INTEGER NOT NULL,
+    folder_path TEXT    NOT NULL,
+    uid         INTEGER NOT NULL,
+    seen_at     INTEGER NOT NULL,
+    PRIMARY KEY (account_id, folder_path, uid)
+);
 -- OpenPGP correspondents (Autocrypt Level 1 peer state, plus what a WKD or
 -- keyserver lookup found), by lowercased address. Keys are fingerprints in
 -- Hylki's own keyring of discovered keys, never the keys themselves.
@@ -231,14 +241,17 @@ CREATE TABLE IF NOT EXISTS pgp_peers (
     gossip_digest       TEXT    NOT NULL DEFAULT '',
     found_key           TEXT    NOT NULL DEFAULT '',
     found_by            TEXT    NOT NULL DEFAULT '',
-    found_checked       INTEGER NOT NULL DEFAULT 0
+    found_checked       INTEGER NOT NULL DEFAULT 0,
+    -- The Autocrypt key was learned before v28 and not seen since in mail a
+    -- known server checked.
+    unconfirmed         INTEGER NOT NULL DEFAULT 0
 );
 ";
 
 /// Every table whose rows belong to one account, by `account_id`. An account's
 /// id is its place in the account list, so `Cache::claim_accounts` moves
 /// these rows when the places change.
-pub(super) const ACCOUNT_TABLES: [&str; 15] = [
+pub(super) const ACCOUNT_TABLES: [&str; 16] = [
     "folders",
     "imap_hierarchy",
     "refs_repair",
@@ -254,13 +267,14 @@ pub(super) const ACCOUNT_TABLES: [&str; 15] = [
     "attachment_scan",
     "local_copies",
     "draft_copies",
+    "filed_mail",
 ];
 
 /// The tables of what can be had again from a server, by the folder it is
 /// in, which go with a folder the account no longer has. Not `draft_copies`,
 /// which prune themselves, or `local_copies`, which remembers what has been
 /// copied whichever folder it came from.
-pub(super) const FOLDER_TABLES: [&str; 9] = [
+pub(super) const FOLDER_TABLES: [&str; 10] = [
     "messages",
     "bodies",
     "sender_checks",
@@ -270,6 +284,7 @@ pub(super) const FOLDER_TABLES: [&str; 9] = [
     "attachment_scan",
     "refs_repair",
     "label_fill",
+    "filed_mail",
 ];
 
 /// The tables holding what was downloaded for one message, which are
@@ -337,7 +352,9 @@ pub(super) const DOWNLOADED_TABLES: [&str; 3] = ["bodies", "attachments", "attac
 /// v26: S/MIME mail is decrypted and its signature checked (#847). Messages
 /// known to carry a `smime.p7m` or `smime.p7s` are dropped once: their
 /// cached bodies are blank, or have no verdict.
-pub(super) const SCHEMA_VERSION: i64 = 26;
+/// v28: keys learned from Autocrypt headers are marked unconfirmed, as a
+/// sender could forge the check they were taken on (v27 was never released).
+pub(super) const SCHEMA_VERSION: i64 = 28;
 
 /// The newest version whose change altered how bodies are *rendered* or how
 /// senders are checked. Opening a database older than this drops `bodies` and

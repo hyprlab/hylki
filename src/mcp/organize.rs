@@ -26,6 +26,11 @@ pub(crate) enum Change {
     },
     /// To this folder of each account, by account id.
     MoveTo(HashMap<u32, String>),
+    /// To this folder of one account, whichever account each message is in.
+    MoveToAccount {
+        account_id: u32,
+        path: String,
+    },
     Archive,
     Trash,
 }

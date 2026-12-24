@@ -104,6 +104,15 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 let count = Some(self.store.counts(&path).0);
                 emit(WorkerEvent::FolderCounted { path, count });
             }
+            // By the date the list shows (#842), not by the file's change
+            // time, which reading or starring a message moves.
+            MailRequest::FindOld { path, before, gen } => {
+                let uids = self
+                    .cache
+                    .as_ref()
+                    .and_then(|c| c.older_than(account_id, &path, before));
+                emit(WorkerEvent::OldFound { gen, uids });
+            }
             MailRequest::LoadRelated { message_id, ids } => {
                 let messages = self
                     .cache
@@ -218,8 +227,9 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 raw,
                 seen,
                 flagged,
-            } => self.on_import_raw(token, path, raw, seen, flagged),
-            MailRequest::ImportMail { sources, mbox } => self.on_import(sources, mbox),
+                from_file,
+            } => self.on_import_raw(token, path, raw, seen, flagged, from_file),
+            MailRequest::ImportMail { sources, into } => self.on_import(sources, into),
             MailRequest::DeleteAttachment {
                 message_id,
                 path,
@@ -261,7 +271,7 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 return;
             }
         };
-        let (body, check, has) = render_raw(&raw);
+        let (body, check, has) = render_raw(&raw, Some(&self.account.email));
         let files = files_found(
             self.cache.as_ref(),
             (account_id, path, uid),

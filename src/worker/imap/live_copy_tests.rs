@@ -91,9 +91,9 @@ fn live_copy_to_this_computer() {
         assert_eq!(uids.len(), 2);
         for uid in &uids {
             let raw = load_raw(&mut sess, &path, *uid).await.expect("raw");
-            keep(&cache, 1, &path, *uid, &raw, false);
+            keep(&cache, (1, &account.email), &path, *uid, &raw, false);
             // Downloaded again for its body: not copied twice.
-            keep(&cache, 1, &path, *uid, &raw, false);
+            keep(&cache, (1, &account.email), &path, *uid, &raw, false);
         }
         crate::worker::local::copy::forget(1);
         assert!(!offline.fill(&cache, 1, &account), "everything is copied");

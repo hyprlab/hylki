@@ -855,7 +855,7 @@ pub(crate) fn load() -> Option<Vec<AccountConfig>> {
                 cfg.accounts.len(),
                 path.display()
             );
-            crate::mail::pgp::discovery::note_accounts(&cfg.accounts);
+            crate::mail::pgp::learn::note_accounts(&cfg.accounts);
             Some(cfg.accounts)
         }
         Ok(_) => None,
@@ -879,7 +879,7 @@ pub(crate) fn load() -> Option<Vec<AccountConfig>> {
 /// queued after this call sees them.
 pub(crate) fn save(accounts: &[AccountConfig]) -> std::io::Result<()> {
     write_config(accounts)?;
-    crate::mail::pgp::discovery::note_accounts(accounts);
+    crate::mail::pgp::learn::note_accounts(accounts);
     prune_avatars(accounts);
     let accounts = accounts.to_vec();
     keyring_later(move || store_secrets(&accounts));

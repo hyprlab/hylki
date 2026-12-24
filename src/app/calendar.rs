@@ -265,11 +265,11 @@ impl AppModel {
 /// Put an invitation's event in the calendar where new events go, with the
 /// user's answer on it when there is one (`status`, a PARTSTAT). Answers the
 /// calendar's name, or why it could not.
-fn add_invite(ics: &str, status: Option<&str>, me: &[String]) -> Result<String, String> {
+fn add_invite(ics: &str, status: Option<&str>, me: &[String], names: AccountNames) -> Result<String, String> {
     use crate::calendar::store;
     let backend = store::backend();
     let prefs = crate::calendar::prefs::CalendarPrefs::load();
-    let cals: Vec<_> = store::calendars(backend, AccountNames::default())?
+    let cals: Vec<_> = store::calendars(backend, names)?
         .into_iter()
         .filter(|c| c.writable && !c.tasks)
         .collect();
@@ -304,7 +304,9 @@ fn add_invite(ics: &str, status: Option<&str>, me: &[String]) -> Result<String, 
         }
         None => ics.to_string(),
     };
-    store::import(backend, cal, &text)?;
+    crate::calendar::import::IcsFile::read(backend, &text)
+        .ok_or_else(|| i18n("The file holds no events."))?
+        .add_to(backend, cal)?;
     Ok(cal.full_name())
 }
 
@@ -314,10 +316,11 @@ impl AppModel {
     /// worked.
     pub(super) fn invite_to_calendar(&self, ics: String, status: Option<String>, quiet: bool) {
         let (me, _) = identities(self.effective_config());
+        let names = self.calendar_account_names();
         let notices = self.notifications.sender().clone();
         let page = self.calendar_page.sender().clone();
         gtk::glib::spawn_future_local(async move {
-            let r = gtk::gio::spawn_blocking(move || add_invite(&ics, status.as_deref(), &me))
+            let r = gtk::gio::spawn_blocking(move || add_invite(&ics, status.as_deref(), &me, names))
                 .await
                 .unwrap_or_else(|_| Err(String::new()));
             let (text, error) = match r {

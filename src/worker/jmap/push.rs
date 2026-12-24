@@ -141,10 +141,11 @@ pub(super) fn serve_cached(
     true
 }
 
-/// Fetch, render and cache one body.
+/// Fetch, render and cache one body, for the account with this number and
+/// address.
 pub(super) async fn jmap_deliver_body(
     s: &JmapSession,
-    account_id: u32,
+    (account_id, mailbox): (u32, &str),
     message_id: u32,
     path: &str,
     uid: u32,
@@ -154,7 +155,7 @@ pub(super) async fn jmap_deliver_body(
 ) {
     match jmap_fetch_raw(s, state, path, uid).await {
         Ok(raw) => {
-            let (body, check, has) = render_raw(&raw);
+            let (body, check, has) = render_raw(&raw, Some(mailbox));
             let files = files_found(cache, (account_id, path, uid), message_id, &check, has);
             if let Some(c) = cache {
                 if body_cacheable(&check) {

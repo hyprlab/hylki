@@ -128,6 +128,21 @@ impl AppModel {
                     .collect();
                 self.move_for_assistant(moving, &mut done);
             }
+            Change::MoveToAccount { account_id, path } => {
+                let (own, others): (Vec<_>, Vec<_>) = ready
+                    .into_iter()
+                    .partition(|(_, m)| m.account_id == account_id);
+                let own = own
+                    .into_iter()
+                    .map(|(id, message)| Moving {
+                        id,
+                        message,
+                        dest: path.clone(),
+                    })
+                    .collect();
+                self.move_for_assistant(own, &mut done);
+                self.transfer_for_assistant(others, account_id, path, &mut done);
+            }
             Change::Archive => {
                 let moving = ready
                     .into_iter()
@@ -272,6 +287,94 @@ impl AppModel {
         self.update_busy_indicator();
         self.message_list.emit(MessageListInput::RemoveExact(gone));
         self.push_unread_counts();
+    }
+
+    /// Move messages into another account, as Move To does. That erases an
+    /// original with no Trash to go to, and cannot be undone without a Trash
+    /// at both ends; an agent's move is refused there instead.
+    fn transfer_for_assistant(
+        &mut self,
+        ready: Vec<(String, Message)>,
+        dest_account: u32,
+        dest: String,
+        done: &mut Organized,
+    ) {
+        if ready.is_empty() {
+            return;
+        }
+        if let Some(why) = self.cannot_transfer_into(dest_account, &dest) {
+            done.skipped
+                .extend(ready.into_iter().map(|(id, _)| (id, why.to_string())));
+            return;
+        }
+        let all: HashSet<(u32, u32)> = ready.iter().map(|(_, m)| (m.account_id, m.id)).collect();
+        let mut leaving: HashSet<FlagKey> = HashSet::new();
+        let mut gone: Vec<(u32, u32, u32)> = Vec::new();
+        let mut moving: Vec<(String, Message)> = Vec::new();
+        for (id, message) in ready {
+            let account_id = message.account_id;
+            let Some(src) = self.resolve_folder_path(&message) else {
+                done.skipped
+                    .push((id, "its folder is not known right now".to_string()));
+                continue;
+            };
+            let has_trash = self
+                .folder_path_for(account_id, FolderKind::Trash)
+                .is_some_and(|trash| trash != src);
+            if !has_trash || self.in_trash(&message) {
+                done.skipped.push((
+                    id,
+                    "its original would be erased for good: it is in Trash, or its account has \
+                     no Trash folder"
+                        .to_string(),
+                ));
+                continue;
+            }
+            // Until the original has left, its id still names it: asked for
+            // twice, it would be copied twice.
+            if self.being_moved(account_id, &src, message.uid)
+                || !leaving.insert((account_id, src.clone(), message.uid))
+            {
+                done.skipped
+                    .push((id, "it is already being moved".to_string()));
+                continue;
+            }
+            if self.discard_for_assistant(&message, &all) {
+                gone.push((account_id, message.folder_id, message.id));
+            }
+            moving.push((src, message));
+            done.changed.push(id);
+        }
+        if moving.is_empty() {
+            return;
+        }
+        self.message_list.emit(MessageListInput::RemoveExact(gone));
+        self.push_unread_counts();
+        self.transfer_named(moving, dest_account, dest);
+    }
+
+    /// Why mail from other accounts cannot be moved into a folder, in words
+    /// for the agent; `None` when it can.
+    fn cannot_transfer_into(&self, account_id: u32, path: &str) -> Option<&'static str> {
+        if !self.can_receive(account_id) {
+            return Some(
+                "that account cannot take mail from another account (Microsoft 365 and POP3 \
+                 accounts cannot)",
+            );
+        }
+        if !self.workers.contains_key(&account_id) {
+            return Some("the account to move it to is off or offline");
+        }
+        if self.folder_by_path(account_id, path).is_none() {
+            return Some("the folder to move it to is not known right now");
+        }
+        match self.folder_path_for(account_id, FolderKind::Trash) {
+            None => Some("the user could not undo it: that account has no Trash folder"),
+            Some(trash) if trash == path => {
+                Some("mail cannot be moved into another account's Trash; use trash_messages")
+            }
+            Some(_) => None,
+        }
     }
 
     /// Take a message that is leaving out of what the app holds. Returns

@@ -28,6 +28,7 @@ mod draft;
 mod organize;
 mod pdf;
 mod relay;
+mod saved;
 mod server;
 mod tools;
 
@@ -37,6 +38,7 @@ pub(crate) use draft::{
 };
 pub(crate) use organize::{Change, Organized, Target};
 pub(crate) use relay::run as run_relay;
+pub(crate) use saved::keep_tidy as keep_saved_files_tidy;
 pub(crate) use server::{remove_socket, AppCall, OpenNow, OpenThread, Server, SharedPolicy, Shown};
 
 /// The command-line flag that runs the relay instead of the app.

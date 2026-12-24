@@ -5,6 +5,7 @@ use relm4::prelude::*;
 
 use crate::config::ToolbarItem;
 use crate::i18n::i18n;
+use crate::ui::keymap::{held_key, Command, Shortcut};
 use crate::ui::context_menu::{hold_for_menu, show_context_menu_with_header, MenuEntry};
 
 use super::super::model::AppModel;
@@ -59,27 +60,27 @@ impl AppModel {
         &self,
         sender: &ComponentSender<Self>,
     ) -> Vec<Vec<MenuEntry>> {
-        let step = |label: String, icon: &str, keys: &str, step: HistoryStep, on: bool| {
+        let step = |label: String, icon: &str, key: Command, step: HistoryStep, on: bool| {
             let s = sender.input_sender().clone();
             MenuEntry::new(label, move || {
                 let _ = s.send(AppMsg::History(step));
             })
             .icon(icon)
-            .accel(keys)
+            .keys(held_key(Shortcut::Run(key)).map(|k| k.accel()).as_deref())
             .enabled(on)
         };
         let steps = vec![
             step(
                 i18n("Go Back"),
                 "go-previous-symbolic",
-                "<Alt>Left",
+                Command::GoBack,
                 HistoryStep::Back,
                 self.read_history.can_go_back(),
             ),
             step(
                 i18n("Go Forward"),
                 "go-next-symbolic",
-                "<Alt>Right",
+                Command::GoForward,
                 HistoryStep::Forward,
                 self.read_history.can_go_forward(),
             ),
@@ -98,9 +99,10 @@ impl AppModel {
         }
     }
 
-    /// Recently Read, from the Go Back button when the toolbar shows it,
-    /// else from the top of the reader (or of the window).
-    pub(in crate::app) fn show_recent_menu(&self, sender: &ComponentSender<Self>) {
+    /// Recently Read, from the list's own button when that was clicked.
+    /// Else from the Go Back button when the toolbar shows it, the list's
+    /// button, or the top of the reader (or of the window).
+    pub(in crate::app) fn show_recent_menu(&self, from_list: bool, sender: &ComponentSender<Self>) {
         let sections = self.history_sections(sender);
         tracing::debug!(
             "history: Recently Read with {} messages",
@@ -108,9 +110,12 @@ impl AppModel {
         );
         let title = i18n("Recently Read");
         let header = self.reader_header.get().filter(|h| h.is_mapped());
-        let (anchor, x, y): (gtk::Widget, f64, f64) = if self.history_btn.is_mapped() {
-            let b = &self.history_btn;
-            (b.clone().upcast(), (b.width() / 2).into(), b.height().into())
+        let in_list = self.list_recent_btn().filter(|b| b.is_mapped());
+        let in_toolbar = Some(self.history_btn.clone().upcast())
+            .filter(|b: &gtk::Widget| b.is_mapped() && !(from_list && in_list.is_some()));
+        let (anchor, x, y): (gtk::Widget, f64, f64) = if let Some(b) = in_toolbar.or(in_list) {
+            let (x, y) = (b.width() / 2, b.height());
+            (b, x.into(), y.into())
         } else if let Some(h) = header {
             (h.clone().upcast(), (h.width() / 2).into(), h.height().into())
         } else {
@@ -120,8 +125,20 @@ impl AppModel {
         show_context_menu_with_header(&anchor, x, y, Some(&title), sections);
     }
 
-    /// The button greys out with nothing to go back to.
-    pub(in crate::app) fn sync_history_button(&self) {
+    /// The list header's Recently Read button, whether it shows or not.
+    fn list_recent_btn(&self) -> Option<gtk::Widget> {
+        self.list_header_widgets.get()?.recent.child()
+    }
+
+    /// The buttons grey out with nothing to go back to.
+    pub(in crate::app) fn sync_history_buttons(&mut self) {
+        self.read_history.closed = self.current.is_none();
+        if let Some(b) = self.list_recent_btn() {
+            let on = self.read_history.has_recent();
+            if b.is_sensitive() != on {
+                b.set_sensitive(on);
+            }
+        }
         let on = self.read_history.can_go_back();
         if self.history_btn.is_sensitive() != on {
             self.history_btn.set_sensitive(on);

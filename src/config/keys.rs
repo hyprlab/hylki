@@ -1,6 +1,6 @@
-//! The single-key shortcuts changed in Settings → System → Customize
-//! Shortcuts (#803), kept apart for Hylki's keys and Gmail's so switching
-//! between the two loses neither.
+//! The shortcuts changed in Settings → System → Customize Shortcuts (#803).
+//! The single keys are kept apart for Hylki's keys and Gmail's, so switching
+//! between the two loses neither; the keys held with Ctrl or Alt are one set.
 
 use std::collections::BTreeMap;
 
@@ -13,11 +13,14 @@ pub(crate) struct KeyChanges {
     pub(crate) hylki: BTreeMap<String, Vec<String>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub(crate) gmail: BTreeMap<String, Vec<String>>,
+    /// As GTK accelerators: "<Control><Shift>r", "F9".
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub(crate) held: BTreeMap<String, Vec<String>>,
 }
 
 impl KeyChanges {
     pub(crate) fn is_empty(&self) -> bool {
-        self.hylki.is_empty() && self.gmail.is_empty()
+        self.hylki.is_empty() && self.gmail.is_empty() && self.held.is_empty()
     }
 }
 
@@ -32,9 +35,16 @@ mod tests {
             .hylki
             .insert("mark-read".into(), vec!["r".into()]);
         changes.hylki.insert("reply".into(), vec![]);
+        changes
+            .held
+            .insert("archive".into(), vec!["<Control>e".into()]);
         let text = toml::to_string(&changes).unwrap();
         assert_eq!(toml::from_str::<KeyChanges>(&text).unwrap(), changes);
         // A file without the table reads as no changes.
         assert!(toml::from_str::<KeyChanges>("").unwrap().is_empty());
+        // One from before the held keys keeps its single ones.
+        let old = toml::from_str::<KeyChanges>("[hylki]\nreply = [\"y\"]\n").unwrap();
+        assert_eq!(old.hylki["reply"], vec!["y".to_string()]);
+        assert!(old.held.is_empty());
     }
 }

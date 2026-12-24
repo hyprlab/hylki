@@ -23,6 +23,8 @@ pub(crate) enum SideAct {
     Only(String),
     ShowAll,
     Look(String),
+    /// Ask for a name of the user's own for it (#878).
+    Alias(String),
     Delete(String),
     Refresh(String),
     NewCalendar,
@@ -434,7 +436,9 @@ fn groups(calendars: &[CalInfo]) -> Vec<(String, Vec<&CalInfo>)> {
             CalKind::Birthdays | CalKind::Other => i18n("Other"),
             CalKind::Remote => c.account.clone().unwrap_or_else(|| i18n("Online")),
         };
-        match groups.iter_mut().find(|(h, _)| *h == heading) {
+        // Two accounts can go by one name, and are two all the same.
+        let apart = |v: &[&CalInfo]| c.kind == CalKind::Remote && v[0].parent != c.parent;
+        match groups.iter_mut().find(|(h, v)| *h == heading && !apart(v)) {
             Some((_, v)) => v.push(c),
             None => groups.push((heading, vec![c])),
         }
@@ -504,6 +508,9 @@ fn calendar_menu(w: &gtk::Widget, x: f64, y: f64, c: &CalInfo, on: Rc<dyn Fn(Sid
         i18n("Color…")
     };
     entries.push(MenuEntry::new(look, move || o(SideAct::Look(uid.clone()))));
+    let uid = c.uid.clone();
+    let o = on.clone();
+    entries.push(MenuEntry::new(i18n("Set Alias…"), move || o(SideAct::Alias(uid.clone()))));
     if c.kind != CalKind::Local {
         let uid = c.uid.clone();
         let o = on.clone();

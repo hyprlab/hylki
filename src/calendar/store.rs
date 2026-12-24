@@ -31,8 +31,11 @@ pub(crate) enum CalKind {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct CalInfo {
     pub(crate) uid: String,
-    /// Its own name.
+    /// What it is called here: the alias given to it (#878), else its own
+    /// name.
     pub(crate) name: String,
+    /// Its own name, as its server or file has it.
+    pub(crate) own_name: String,
     /// The account it belongs to, named as elsewhere here.
     pub(crate) account: Option<String>,
     /// The address its account schedules meetings as, the organizer of
@@ -147,9 +150,20 @@ pub(crate) fn every_calendar(backend: Backend, names: AccountNames) -> Result<Ve
 fn listed(backend: Backend, names: AccountNames, duplicates: &[Choice]) -> Result<Vec<CalInfo>, String> {
     match backend {
         Backend::Eds => super::eds::calendars(names, duplicates).ok_or_else(crate::contacts::directory::eds_source::not_available),
-        Backend::Files => Ok(super::files::calendars()),
-        Backend::Demo => Ok(super::demo::calendars()),
+        Backend::Files => Ok(aliased(super::files::calendars())),
+        Backend::Demo => Ok(aliased(super::demo::calendars())),
     }
+}
+
+/// `cals` under the aliases given to them; EDS's are named as they are read.
+fn aliased(mut cals: Vec<CalInfo>) -> Vec<CalInfo> {
+    let mut aliases = super::prefs::CalendarPrefs::load().aliases;
+    for c in &mut cals {
+        if let Some(alias) = aliases.remove(&c.uid) {
+            c.name = alias;
+        }
+    }
+    cals
 }
 
 /// What a calendar holds, read.
@@ -298,39 +312,6 @@ pub(crate) fn delete_calendar(backend: Backend, cal: &CalInfo) -> Result<(), Str
     }
 }
 
-/// Add every event in an `.ics` document to `cal`: answers how many.
-/// Events already there (by UID) are replaced, so importing twice is safe.
-pub(crate) fn import(backend: Backend, cal: &CalInfo, text: &str) -> Result<usize, String> {
-    let mut changes = Vec::new();
-    let mut zones = Vec::new();
-    for node in Node::parse_all(text) {
-        let parts: Vec<Node> = if node.name == "VCALENDAR" {
-            node.children
-        } else {
-            vec![node]
-        };
-        for part in parts {
-            match part.name.as_str() {
-                "VEVENT" | "VTODO" => changes.push(Change::Create(part)),
-                "VTIMEZONE" => zones.push(part),
-                _ => {}
-            }
-        }
-    }
-    if changes.is_empty() {
-        return Err(crate::i18n::i18n("The file holds no events."));
-    }
-    let count = changes
-        .iter()
-        .filter(|c| matches!(c, Change::Create(n) if n.prop("RECURRENCE-ID").is_none()))
-        .count();
-    if backend == Backend::Eds {
-        super::eds_cal::add_zones(cal, &zones);
-    }
-    apply(backend, cal, &changes)?;
-    Ok(count)
-}
-
 /// `changes` made to a calendar's loaded copy, as the store will make them.
 pub(crate) fn apply_local(book: &mut Book, changes: &[Change]) {
     for c in changes {
@@ -367,6 +348,7 @@ mod tests {
         CalInfo {
             uid: uid.into(),
             name: uid.into(),
+            own_name: uid.into(),
             account: None,
             address: None,
             color: "#3584e4".into(),

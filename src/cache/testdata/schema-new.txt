@@ -1,4 +1,4 @@
-user_version 26
+user_version 28
 
 table account_owner
 CREATE TABLE account_owner (
@@ -99,6 +99,15 @@ CREATE TABLE draft_copies (
     message_id  TEXT    NOT NULL,
     ts          INTEGER NOT NULL,
     raw         BLOB    NOT NULL,
+    PRIMARY KEY (account_id, folder_path, uid)
+)
+
+table filed_mail
+CREATE TABLE filed_mail (
+    account_id  INTEGER NOT NULL,
+    folder_path TEXT    NOT NULL,
+    uid         INTEGER NOT NULL,
+    seen_at     INTEGER NOT NULL,
     PRIMARY KEY (account_id, folder_path, uid)
 )
 
@@ -228,7 +237,10 @@ CREATE TABLE pgp_peers (
     gossip_digest       TEXT    NOT NULL DEFAULT '',
     found_key           TEXT    NOT NULL DEFAULT '',
     found_by            TEXT    NOT NULL DEFAULT '',
-    found_checked       INTEGER NOT NULL DEFAULT 0
+    found_checked       INTEGER NOT NULL DEFAULT 0,
+    -- The Autocrypt key was learned before v28 and not seen since in mail a
+    -- known server checked.
+    unconfirmed         INTEGER NOT NULL DEFAULT 0
 )
 
 table refs_repair
@@ -290,6 +302,9 @@ index sqlite_autoindex_bodies_1
 
 
 index sqlite_autoindex_draft_copies_1
+
+
+index sqlite_autoindex_filed_mail_1
 
 
 index sqlite_autoindex_folders_1
