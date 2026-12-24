@@ -525,6 +525,8 @@ impl HoloStage {
         inner.handle.set_can_target(shown > 0.5);
         inner.actions.set_opacity(reading * f64::from(1.0 - inner.drawer.get()));
         inner.actions.set_can_target(reading > 0.5);
+        inner.scenes.set_opacity(shown * f64::from(1.0 - inner.gallery_out.get()));
+        inner.scenes.set_can_target(shown > 0.5);
         for (button, place) in [(&inner.deeper, 1), (&inner.nearer, -1)] {
             let on = scene.has_place(place);
             if button.is_sensitive() != on {
@@ -617,7 +619,7 @@ impl HoloStage {
             self.show_controls();
             draw = true;
         }
-        for (out, drawer) in [(&inner.drawer, inner.panel.drawer()), (&inner.side_out, &inner.side)] {
+        for (out, drawer) in [&inner.drawer, &inner.side_out, &inner.gallery_out].into_iter().zip(inner.drawers()) {
             if to(out, if drawer.is_open() { 1.0 } else { 0.0 }, ms / 200.0) {
                 self.show_controls();
                 draw = true;
@@ -632,6 +634,8 @@ impl HoloStage {
         draw |= inner.scene.borrow_mut().light(inner.over.get(), inner.over_desk.get(), ms);
         let changing = self.change_place();
         let alive = inner.scene.borrow_mut().drift(self.lively(), film) || changing;
+        // One place turning into another has every frame.
+        draw |= inner.scene.borrow().turning();
         // Slow as the stars are, half the frames do for them.
         draw |= alive && now - inner.drawn.get() >= DRIFT_FRAME_US;
 
@@ -727,8 +731,7 @@ impl HoloStage {
         if let Some(front) = inner.scene.borrow().front() {
             self.keep_face(front, false);
         }
-        inner.panel.close();
-        inner.side.close();
+        inner.close_but(None);
         inner.shown.set(0.0);
         self.show_face();
         inner.state.set(State::Closing);
@@ -772,8 +775,7 @@ impl HoloStage {
     fn strike(&self) {
         let inner = &self.0;
         inner.state.set(State::Off);
-        inner.panel.close();
-        inner.side.close();
+        inner.close_but(None);
         while let Some(left) = inner.desk.first_child() {
             inner.desk.remove(&left);
         }

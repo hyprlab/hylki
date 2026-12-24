@@ -1226,9 +1226,6 @@ msgstr "メッセージがありません"
 msgid "Edit"
 msgstr "編集"
 
-msgid "Theme"
-msgstr "テーマ"
-
 msgid "(no subject)"
 msgstr "（件名なし）"
 
@@ -6955,6 +6952,10 @@ msgstr "サイドバー"
 msgid "Show message actions"
 msgstr "メッセージの総数を表示する"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "リマインダーを表示"
+
 msgid "Exit"
 msgstr ""
 
@@ -8325,6 +8326,9 @@ msgstr "一覧の下部"
 #, fuzzy
 msgid "Under the text"
 msgstr "引用文を隠す"
+
+msgid "Theme"
+msgstr "テーマ"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

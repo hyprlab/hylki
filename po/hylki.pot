@@ -1167,9 +1167,6 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-msgid "Theme"
-msgstr ""
-
 msgid "(no subject)"
 msgstr ""
 
@@ -6520,6 +6517,9 @@ msgstr ""
 msgid "Show message actions"
 msgstr ""
 
+msgid "Show themes"
+msgstr ""
+
 msgid "Exit"
 msgstr ""
 
@@ -7822,6 +7822,9 @@ msgid "Bottom of the list"
 msgstr ""
 
 msgid "Under the text"
+msgstr ""
+
+msgid "Theme"
 msgstr ""
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."

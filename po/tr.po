@@ -1260,9 +1260,6 @@ msgstr "İleti Yok"
 msgid "Edit"
 msgstr "Düzenle"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "(no subject)"
 msgstr "(konu yok)"
 
@@ -7363,6 +7360,10 @@ msgstr "Kenar Çubuğu"
 msgid "Show message actions"
 msgstr "İletiyi Göster"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Gönderen logolarını göster"
+
 msgid "Exit"
 msgstr ""
 
@@ -8776,6 +8777,9 @@ msgstr "Listenin en altı"
 #, fuzzy
 msgid "Under the text"
 msgstr "Alıntılanan metni gizle"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

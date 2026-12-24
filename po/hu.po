@@ -1338,9 +1338,6 @@ msgstr "Nincsenek üzenetek"
 msgid "Edit"
 msgstr "Szerkesztés"
 
-msgid "Theme"
-msgstr "Téma"
-
 msgid "(no subject)"
 msgstr "(nincs tárgy)"
 
@@ -7577,6 +7574,10 @@ msgstr "Oldalsáv"
 msgid "Show message actions"
 msgstr "Megjelenítés az üzenetben"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Feladói logók megjelenítése"
+
 msgid "Exit"
 msgstr ""
 
@@ -9060,6 +9061,9 @@ msgstr "Levélírás a főablakban"
 #, fuzzy
 msgid "Under the text"
 msgstr "Elrejtés a preview text"
+
+msgid "Theme"
+msgstr "Téma"
 
 #, fuzzy
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."

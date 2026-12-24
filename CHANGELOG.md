@@ -16,8 +16,9 @@
 - **New: three themes for Holo Mode.** **Space** is a dark room with drifting
   stars, **Bliss** a green meadow under moving clouds and sun beams, and
   **Vacation** a tropical beach at sunset with a reef under clear water. Pick one
-  in **Settings → Holo Mode** or from **Theme** in the drawer on the right.
-  **Show the background** there turns the scene off.
+  in **Settings → Holo Mode** or from the handle on the top edge of the mode
+  itself: the new scene spreads out from there behind a wave of light.
+  **Show the background** in Settings turns the scene off.
 - **Fixed: Escape closes the Move To list.** With the cursor in its search field,
   where it starts, the key did nothing.
 

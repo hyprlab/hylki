@@ -1,21 +1,25 @@
 //! Which place the stack stands in, and going from one to another: its
 //! plates are unpacked, put on the card a frame apart, and only then does
-//! the one fade into the other.
+//! the one turn into the other.
 
 use std::rc::Rc;
 use std::time::Duration;
 
-use gtk::gdk;
 use gtk::prelude::*;
+use gtk::{gdk, graphene};
 
-use crate::config::HoloSettings;
+use crate::config::{HoloSettings, HoloTheme};
 
 use super::place::Place;
-use super::{HoloStage, State};
+use super::{HoloEvent, HoloStage, State};
 
 /// How long the window is kept as it is on the way in for the plates to be
 /// ready. Past that they come up behind the sheets.
 pub(super) const PATIENCE: Duration = Duration::from_millis(350);
+
+/// Where a place comes up from that was not picked on the stage: out of the
+/// depth, over the stack.
+const FROM: (f32, f32) = (0.5, 0.04);
 
 /// The place wanted, and its plates on their way to the card.
 #[derive(Default)]
@@ -24,6 +28,9 @@ pub(super) struct Scenery {
     /// Being unpacked, or refused by the card.
     asked: std::cell::Cell<Option<Place>>,
     plates: std::cell::RefCell<Option<(Place, Vec<gdk::Texture>)>>,
+    /// Where in the window it was asked for, as a part of its width and
+    /// height.
+    from: std::cell::Cell<Option<(f32, f32)>>,
 }
 
 impl Scenery {
@@ -37,10 +44,23 @@ impl HoloStage {
     /// The theme, and whether it shows at all.
     pub(crate) fn set_settings(&self, settings: &HoloSettings) {
         self.0.scenery.wanted.set(Place::of(settings));
+        self.0.gallery.mark(Some(settings.theme).filter(|_| settings.background));
         if self.0.state.get() != State::Off {
             self.unpack_place();
             self.wake();
         }
+    }
+
+    /// The theme on `card` was picked: it comes up from there.
+    pub(super) fn pick_theme(&self, theme: HoloTheme, card: &gtk::ToggleButton) {
+        let stage = &self.0.stage;
+        let middle = graphene::Point::new(card.width() as f32 / 2.0, card.height() as f32 / 2.0);
+        let at = card.compute_point(stage, &middle);
+        let (w, h) = (stage.width().max(1) as f32, stage.height().max(1) as f32);
+        self.0.scenery.from.set(at.map(|p| (p.x() / w, p.y() / h)));
+        // GTK took the mark off a card clicked again.
+        self.0.gallery.mark(Some(theme));
+        self.emit(HoloEvent::Theme(theme));
     }
 
     /// Get the plates of the place wanted, unless they are on their way.
@@ -106,6 +126,9 @@ impl HoloStage {
             (scene.stands_in(), scene.turning())
         };
         if turning {
+            if now != wanted {
+                self.0.scene.borrow_mut().hurry();
+            }
             return true;
         }
         if now == wanted {
@@ -126,7 +149,7 @@ impl HoloStage {
             None | Some(Ok(false)) => {}
             Some(Ok(true)) => {
                 scenery.plates.replace(None);
-                self.0.scene.borrow_mut().turn_to(wanted, self.still_life());
+                self.0.scene.borrow_mut().turn_to(wanted, scenery.from.take().unwrap_or(FROM), self.still_life());
                 self.dress_for_place();
             }
             Some(Err(why)) => {

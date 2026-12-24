@@ -1264,9 +1264,6 @@ msgstr "Nessun messaggio"
 msgid "Edit"
 msgstr "Modifica"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "(no subject)"
 msgstr "(nessun oggetto)"
 
@@ -7145,6 +7142,10 @@ msgstr "Barra Laterale"
 msgid "Show message actions"
 msgstr "Mostra totale messaggi"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Mostra promemoria"
+
 msgid "Exit"
 msgstr ""
 
@@ -8547,6 +8548,9 @@ msgstr "Fine dell'elenco"
 #, fuzzy
 msgid "Under the text"
 msgstr "Nascondi testo citato"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

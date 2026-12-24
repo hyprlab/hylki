@@ -1286,9 +1286,6 @@ msgstr "Нет сообщений"
 msgid "Edit"
 msgstr "Редактировать"
 
-msgid "Theme"
-msgstr "Тема"
-
 msgid "(no subject)"
 msgstr "(без темы)"
 
@@ -7473,6 +7470,10 @@ msgstr "Боковая панель"
 msgid "Show message actions"
 msgstr "Показать сообщение"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Показывать логотипы отправителей"
+
 msgid "Exit"
 msgstr ""
 
@@ -8903,6 +8904,9 @@ msgstr "Внизу списка"
 #, fuzzy
 msgid "Under the text"
 msgstr "Скрыть цитируемый текст"
+
+msgid "Theme"
+msgstr "Тема"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

@@ -1274,9 +1274,6 @@ msgstr "Žádné zprávy"
 msgid "Edit"
 msgstr "Upravit"
 
-msgid "Theme"
-msgstr "Motiv"
-
 msgid "(no subject)"
 msgstr "(bez předmětu)"
 
@@ -7173,6 +7170,10 @@ msgstr "Postranní panel"
 msgid "Show message actions"
 msgstr "Zobrazit celkové počty zpráv"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Zobrazovat připomínky"
+
 msgid "Exit"
 msgstr ""
 
@@ -8573,6 +8574,9 @@ msgstr "Dole v seznamu"
 #, fuzzy
 msgid "Under the text"
 msgstr "Skrýt citovaný text"
+
+msgid "Theme"
+msgstr "Motiv"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

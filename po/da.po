@@ -1247,9 +1247,6 @@ msgstr "Ingen meddelelser"
 msgid "Edit"
 msgstr "Rediger"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "(no subject)"
 msgstr "(intet emne)"
 
@@ -7107,6 +7104,10 @@ msgstr "Sidepanel"
 msgid "Show message actions"
 msgstr "Vis samlet antal meddelelser"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Vis påmindelser"
+
 msgid "Exit"
 msgstr ""
 
@@ -8496,6 +8497,9 @@ msgstr "Nederst på listen"
 #, fuzzy
 msgid "Under the text"
 msgstr "Skjul citeret tekst"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

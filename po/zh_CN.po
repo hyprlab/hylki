@@ -1186,9 +1186,6 @@ msgstr "没有邮件"
 msgid "Edit"
 msgstr "编辑"
 
-msgid "Theme"
-msgstr "主题"
-
 msgid "(no subject)"
 msgstr "（无主题）"
 
@@ -6587,6 +6584,10 @@ msgstr "侧边栏"
 msgid "Show message actions"
 msgstr "显示邮件总数"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "显示提醒"
+
 msgid "Exit"
 msgstr ""
 
@@ -7892,6 +7893,9 @@ msgstr "列表底部"
 
 msgid "Under the text"
 msgstr "文本下方"
+
+msgid "Theme"
+msgstr "主题"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr "启动器在其他位置显示了一套图标。在此处选择一套会替换它。"

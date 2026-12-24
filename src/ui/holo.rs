@@ -18,6 +18,7 @@ use std::time::Instant;
 use gtk::prelude::*;
 use gtk::{gdk, glib, graphene};
 
+use crate::config::HoloTheme;
 use crate::i18n::i18n;
 use crate::ui::reader_swap::ReaderSwap;
 
@@ -28,6 +29,7 @@ mod desk;
 mod draw;
 mod drawer;
 mod film;
+mod gallery;
 mod gl;
 mod page;
 mod panel;
@@ -44,6 +46,8 @@ use page::Inks;
 pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 use drawer::Drawer;
+pub(crate) use gallery::theme_picture;
+use gallery::Gallery;
 use panel::Panel;
 pub(crate) use scene::{DeskEnd, Key};
 use scene::Scene;
@@ -65,6 +69,8 @@ pub(crate) enum HoloEvent {
     Sidebar { by_keys: bool },
     /// The panel of actions wants to know what they are now.
     Actions,
+    /// A theme was picked.
+    Theme(HoloTheme),
     /// What is being written can be written on.
     DeskReady,
     /// The room is up and the reader on its sheet.
@@ -127,6 +133,9 @@ struct Inner {
     side: Drawer,
     glass: gtk::Box,
     handle: gtk::Button,
+    /// The themes, and their handle.
+    gallery: Gallery,
+    scenes: gtk::Button,
     /// The face of the sheet being written on: a composer, while there is
     /// one. How far that has come up over its sheet, and since when it is
     /// there.
@@ -166,9 +175,11 @@ struct Inner {
     /// The film stands while the window is being put together under it.
     paused: Cell<bool>,
     controls: Cell<f32>,
-    /// How far the drawers at the right and at the left are out, 0 to 1.
+    /// How far the drawers at the right, at the left and at the top are out,
+    /// 0 to 1.
     drawer: Cell<f32>,
     side_out: Cell<f32>,
+    gallery_out: Cell<f32>,
     levels: [Cell<f32>; 4],
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
@@ -191,6 +202,23 @@ impl Inner {
     fn layout_to(&self, w: i32, h: i32) -> Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
         if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) }
+    }
+
+    fn drawers(&self) -> [&Drawer; 3] {
+        [self.panel.drawer(), &self.side, self.gallery.drawer()]
+    }
+
+    fn drawer_open(&self) -> bool {
+        self.drawers().into_iter().any(Drawer::is_open)
+    }
+
+    /// Send every drawer away but `kept`.
+    fn close_but(&self, kept: Option<&Drawer>) {
+        for drawer in self.drawers() {
+            if kept.is_none_or(|k| k.widget() != drawer.widget()) {
+                drawer.close();
+            }
+        }
     }
 }
 
@@ -241,11 +269,20 @@ impl HoloStage {
         let glass = gtk::Box::new(gtk::Orientation::Vertical, 0);
         glass.add_css_class("holo-side");
         glass.set_overflow(gtk::Overflow::Hidden);
-        let side = Drawer::new(&glass, gtk::Align::Start);
-        // Its place is worked out in full (see `place_children`).
-        side.widget().set_valign(gtk::Align::Fill);
-        side.widget().set_margin_top(0);
-        side.widget().set_margin_bottom(0);
+        let side = Drawer::new(&glass, gtk::PositionType::Left);
+        let scenes = gtk::Button::new();
+        scenes.add_css_class("holo-handle");
+        // Not "top": GTK's overlay hands that class out itself.
+        scenes.add_css_class("upper");
+        scenes.set_tooltip_text(Some(&i18n("Show themes")));
+        scenes.set_focus_on_click(false);
+        let picked = Rc::<std::cell::OnceCell<std::rc::Weak<Inner>>>::default();
+        let stage_of = picked.clone();
+        let gallery = Gallery::new(move |theme, card| {
+            if let Some(inner) = stage_of.get().and_then(std::rc::Weak::upgrade) {
+                HoloStage(inner).pick_theme(theme, card);
+            }
+        });
         let content = adw::ButtonContent::new();
         content.set_icon_name("adw-application-exit-symbolic");
         content.set_label(&i18n("Exit"));
@@ -272,6 +309,8 @@ impl HoloStage {
             desk.upcast_ref(),
             panel.drawer().widget().upcast_ref(),
             side.widget().upcast_ref(),
+            scenes.upcast_ref(),
+            gallery.drawer().widget().upcast_ref(),
         ] {
             stage.add_overlay(w);
         }
@@ -311,6 +350,7 @@ impl HoloStage {
             controls: Cell::new(0.0),
             drawer: Cell::new(0.0),
             side_out: Cell::new(0.0),
+            gallery_out: Cell::new(0.0),
             levels: Default::default(),
             over: Cell::new(None),
             over_desk: Cell::new(false),
@@ -331,11 +371,14 @@ impl HoloStage {
             side,
             glass,
             handle,
+            gallery,
+            scenes,
             desk,
             desk_account: Cell::new(0),
             desk_shown: Cell::new(0.0),
             desk_since: Cell::new(Instant::now()),
         });
+        let _ = picked.set(Rc::downgrade(&inner));
         let this = Self(inner);
         this.place_children(&strip, &close);
         this.wire(&close);
@@ -420,7 +463,7 @@ impl HoloStage {
         if inner.state.get() != State::On {
             return;
         }
-        inner.panel.close();
+        inner.close_but(Some(&inner.side));
         if !by_keys {
             inner.side.open();
             return;
@@ -441,15 +484,14 @@ impl HoloStage {
     /// Whether the keyboard is in a drawer, which it then stays in.
     pub(crate) fn drawer_has_keys(&self) -> bool {
         let focus = self.0.root.root().and_then(|r| r.focus());
-        [self.0.panel.drawer(), &self.0.side].into_iter().any(|d| d.has(focus.as_ref()))
+        self.0.drawers().into_iter().any(|d| d.has(focus.as_ref()))
     }
 
-    /// Send both drawers away, and the keyboard back to the message if it
+    /// Send the drawers away, and the keyboard back to the message if it
     /// was in one.
     pub(crate) fn close_drawers(&self) {
         let had = self.drawer_has_keys();
-        self.0.panel.close();
-        self.0.side.close();
+        self.0.close_but(None);
         if had {
             self.free_keys();
             self.emit(HoloEvent::Settled);
@@ -522,6 +564,10 @@ impl HoloStage {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
                 Some(gdk::Rectangle::new(0, (h - 160) / 2, 30, 160))
+            } else if child == inner.scenes.upcast_ref::<gtk::Widget>() {
+                Some(gdk::Rectangle::new((w - 160) / 2, 0, 160, 26))
+            } else if child == inner.gallery.drawer().widget().upcast_ref::<gtk::Widget>() {
+                Some(inner.gallery.place(w))
             } else if is(close.upgrade().and_upcast()) {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide - 12, 12, wide, 36))
@@ -562,23 +608,32 @@ impl HoloStage {
                 (inner.emit)(HoloEvent::Sidebar { by_keys: button.has_focus() });
             }
         });
-        let motion = gtk::EventControllerMotion::new();
-        let weak = Rc::downgrade(&self.0);
-        motion.connect_enter(move |_, _, _| {
-            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
-                inner.side.close();
-                inner.panel.show(false);
-            }
+        // The other two are the stage's own affair.
+        let slide = |handle: &gtk::Button, out: fn(&Inner, bool)| {
+            let motion = gtk::EventControllerMotion::new();
+            let weak = Rc::downgrade(&self.0);
+            motion.connect_enter(move |_, _, _| {
+                if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                    out(&inner, false);
+                }
+            });
+            handle.add_controller(motion);
+            let weak = Rc::downgrade(&self.0);
+            handle.connect_clicked(move |button| {
+                if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                    out(&inner, button.has_focus());
+                }
+            });
+        };
+        slide(&self.0.actions, |inner, by_keys| {
+            inner.close_but(Some(inner.panel.drawer()));
+            inner.panel.show(by_keys);
         });
-        self.0.actions.add_controller(motion);
-        let weak = Rc::downgrade(&self.0);
-        self.0.actions.connect_clicked(move |button| {
-            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
-                inner.side.close();
-                inner.panel.show(button.has_focus());
-            }
+        slide(&self.0.scenes, |inner, by_keys| {
+            inner.close_but(Some(inner.gallery.drawer()));
+            inner.gallery.show(by_keys);
         });
-        for drawer in [self.0.panel.drawer(), &self.0.side] {
+        for drawer in self.0.drawers() {
             let weak = Rc::downgrade(&self.0);
             drawer.widget().connect_reveal_child_notify(move |_| {
                 if let Some(inner) = weak.upgrade() {
@@ -644,11 +699,11 @@ impl HoloStage {
             }
             let on_stage = on_stage(focus.as_ref(), &inner.root);
             // Not from a menu of the drawer's, which goes first.
-            if on_stage && key == gdk::Key::Escape && (inner.panel.open() || inner.side.is_open()) {
+            if on_stage && key == gdk::Key::Escape && inner.drawer_open() {
                 HoloStage(inner).close_drawers();
                 return glib::Propagation::Stop;
             }
-            let in_drawer = [inner.panel.drawer(), &inner.side].into_iter().any(|d| d.has(focus.as_ref()));
+            let in_drawer = inner.drawers().into_iter().any(|d| d.has(focus.as_ref()));
             if !on_stage || in_drawer || crate::ui::keymap::focus_is_text(&window) {
                 return glib::Propagation::Proceed;
             }
@@ -714,7 +769,7 @@ impl HoloStage {
         click.connect_released(move |_, _, x, y| {
             let Some(inner) = weak.upgrade() else { return };
             let this = HoloStage(inner);
-            if this.0.panel.open() || this.0.side.is_open() {
+            if this.0.drawer_open() {
                 this.close_drawers();
                 return;
             }

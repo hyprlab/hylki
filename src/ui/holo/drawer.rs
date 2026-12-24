@@ -26,21 +26,24 @@ struct Inner {
 pub(super) struct Drawer(Rc<Inner>);
 
 impl Drawer {
-    /// `glass` slides out of the edge `at`.
-    pub(super) fn new(glass: &impl IsA<gtk::Widget>, at: gtk::Align) -> Self {
+    /// `glass` slides out of the edge `at`: a side, or the top.
+    pub(super) fn new(glass: &impl IsA<gtk::Widget>, at: gtk::PositionType) -> Self {
         glass.add_css_class("holo-glass");
         frost(&glass.display());
         let slot = gtk::Revealer::new();
-        slot.set_transition_type(if at == gtk::Align::End {
-            gtk::RevealerTransitionType::SlideLeft
-        } else {
-            gtk::RevealerTransitionType::SlideRight
+        slot.set_transition_type(match at {
+            gtk::PositionType::Right => gtk::RevealerTransitionType::SlideLeft,
+            gtk::PositionType::Top => gtk::RevealerTransitionType::SlideDown,
+            _ => gtk::RevealerTransitionType::SlideRight,
         });
         slot.set_transition_duration(SLIDE_MS);
-        slot.set_halign(at);
-        slot.set_valign(gtk::Align::Center);
-        slot.set_margin_top(EDGE);
-        slot.set_margin_bottom(EDGE);
+        if at == gtk::PositionType::Right {
+            // The others' places are worked out in full, see `place_children`.
+            slot.set_halign(gtk::Align::End);
+            slot.set_valign(gtk::Align::Center);
+            slot.set_margin_top(EDGE);
+            slot.set_margin_bottom(EDGE);
+        }
         slot.set_child(Some(glass));
         let pointer = gtk::EventControllerMotion::new();
         slot.add_controller(pointer.clone());

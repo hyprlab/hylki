@@ -5,7 +5,7 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
-use crate::config::{self, HoloTheme, ToolbarItem};
+use crate::config::{self, ToolbarItem};
 use crate::i18n::i18n;
 use crate::mail::verification_code::html_to_text;
 use crate::ui::compose::ComposeInput;
@@ -13,7 +13,7 @@ use crate::ui::context_menu::MenuEntry;
 use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage, Measured, Page};
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::MessageViewInput;
-use crate::ui::preferences::{PrefInput, PrefOutput};
+use crate::ui::preferences::PrefInput;
 use crate::ui::sidebar::SidebarInput;
 
 use super::conversation::body_key;
@@ -183,6 +183,10 @@ impl AppModel {
             HoloEvent::Back | HoloEvent::Leave => self.leave_holo(),
             HoloEvent::Sidebar { by_keys } => self.show_holo_sidebar(by_keys),
             HoloEvent::Actions => self.sync_holo_actions(sender),
+            // Picking one brings back a background that was off.
+            HoloEvent::Theme(theme) => {
+                self.set_holo_settings(config::HoloSettings { theme, background: true });
+            }
             HoloEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
             HoloEvent::Settled => {
                 self.lend_sidebar();
@@ -400,9 +404,7 @@ impl AppModel {
         let group = |closes: bool, entries: Vec<MenuEntry>| ActionGroup { closes, entries };
         if self.showing_outbox {
             let sections = self.outbox_overflow_sections(has_current, true, sender);
-            let mut groups: Vec<_> = sections.into_iter().map(|s| group(false, s)).collect();
-            groups.push(group(false, vec![self.holo_themes(sender)]));
-            stage.set_actions(groups);
+            stage.set_actions(sections.into_iter().map(|s| group(false, s)).collect());
             return;
         }
         let of = |items: &[T]| {
@@ -428,7 +430,6 @@ impl AppModel {
             group(false, of(&[T::Star, T::ReadUnread, T::Tags])),
             group(false, of(&[T::Archive, T::Snooze, T::MoveTo, T::Spam, T::Delete])),
             group(true, of(&[T::Find, T::Print])),
-            group(false, vec![self.holo_themes(sender)]),
         ]);
     }
 
@@ -466,23 +467,6 @@ impl AppModel {
         if let Some(prefs) = &self.prefs {
             prefs.emit(PrefInput::SetHolo(settings));
         }
-    }
-
-    /// The themes, for the mode's own panel. Picking one brings back a
-    /// background that was off.
-    fn holo_themes(&self, sender: &ComponentSender<Self>) -> MenuEntry {
-        let now = self.holo.settings;
-        let entries = HoloTheme::ALL
-            .iter()
-            .map(|&theme| {
-                let s = sender.input_sender().clone();
-                MenuEntry::new(i18n(theme.label()), move || {
-                    let _ = s.send(AppMsg::Pref(PrefOutput::SetHolo(config::HoloSettings { theme, background: true })));
-                })
-                .selected(now.background && now.theme == theme)
-            })
-            .collect();
-        MenuEntry::submenu(i18n("Theme"), vec![entries]).icon("preferences-desktop-appearance-symbolic")
     }
 
     // ---- Writing ----

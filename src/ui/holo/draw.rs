@@ -11,7 +11,7 @@ use super::arrows;
 use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms, Wrap};
 use super::place::{Place, Room};
-use super::scene::{Key, Placed, Scene};
+use super::scene::{Key, Placed, Scene, Wave};
 
 type Rgb = [f32; 3];
 
@@ -114,8 +114,11 @@ struct Leaf {
 /// How long a page takes to give way to a truer one.
 const TURN_PAGE_MS: f32 = 190.0;
 
+/// How much of a sheet's glow a passing wave brings up.
+const ANSWER: f32 = 0.8;
+
 /// What a sheet has on it.
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 struct Dress<'a> {
     leaf: Option<&'a Leaf>,
     /// The strip that says which message it is, and how much of that shows.
@@ -135,12 +138,15 @@ pub(super) struct Painter {
     halo: Program,
     /// Where the stack stands, and while that changes where it stood.
     rooms: Vec<Room>,
+    turn: Program,
     lens: Program,
     arrow: Program,
     control: Program,
     grid: Mesh,
     solid: Mesh,
     canvas: Option<Canvas>,
+    /// The two places, while one turns into the other.
+    both: [Option<Canvas>; 2],
     arrows: Option<Canvas>,
     /// The window as it stood, which its pieces are cut from, and its size
     /// in window pixels.
@@ -161,6 +167,7 @@ impl Painter {
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
             halo: gl.program(sheet, include_str!("halo.frag"))?,
             rooms: Vec::new(),
+            turn: gl.program(full, include_str!("turn.frag"))?,
             lens: gl.program(full, include_str!("lens.frag"))?,
             arrow: gl.program(include_str!("arrow.vert"), include_str!("arrow.frag"))?,
             control: gl.program(full, include_str!("control.frag"))?,
@@ -168,6 +175,7 @@ impl Painter {
             solid: gl.mesh(&points, &order, &[3, 3])?,
             gl,
             canvas: None,
+            both: [None, None],
             arrows: None,
             still: None,
             pages: HashMap::new(),
@@ -288,10 +296,11 @@ impl Painter {
     pub(super) fn close(mut self) {
         self.drop_still();
         self.keep_pages(|_| false);
+        self.drop_both();
         for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
         }
-        for program in [self.sheet, self.shadow, self.halo, self.lens, self.arrow, self.control] {
+        for program in [self.sheet, self.shadow, self.halo, self.turn, self.lens, self.arrow, self.control] {
             self.gl.drop_program(program);
         }
         for room in self.rooms {
@@ -299,6 +308,12 @@ impl Painter {
         }
         self.gl.drop_mesh(self.grid);
         self.gl.drop_mesh(self.solid);
+    }
+
+    fn drop_both(&mut self) {
+        for canvas in self.both.iter_mut().filter_map(Option::take) {
+            self.gl.drop_canvas(canvas);
+        }
     }
 
     /// Draw a frame. `onto_window` binds the area's own buffer for the last
@@ -313,8 +328,6 @@ impl Painter {
         if view.arrows > 0.0 {
             self.draw_arrows(view, scale)?;
         }
-        let Some(canvas) = &self.canvas else { return Ok(()) };
-        self.gl.onto(canvas);
         // SAFETY: plain state on the current context.
         unsafe {
             let raw = &self.gl.raw;
@@ -323,17 +336,25 @@ impl Painter {
             raw.disable(glow::SCISSOR_TEST);
             raw.disable(glow::BLEND);
         }
-        let (was, place, turned) = view.scene.places();
-        if turned < 1.0 {
-            self.draw_room(view, was);
-            // SAFETY: as above.
-            unsafe {
-                self.gl.raw.enable(glow::BLEND);
-                self.gl.raw.blend_color(0.0, 0.0, 0.0, turned);
-                self.gl.raw.blend_func(glow::CONSTANT_ALPHA, glow::ONE_MINUS_CONSTANT_ALPHA);
+        let (was, place) = view.scene.places();
+        let wave = view.scene.wave(view.layout);
+        if wave.is_some() {
+            for (at, place) in [was, place].into_iter().enumerate() {
+                fit(&self.gl, &mut self.both[at], w, h, 0)?;
+                if let Some(canvas) = &self.both[at] {
+                    self.gl.onto(canvas);
+                    self.draw_room(view, place);
+                }
             }
+        } else {
+            self.drop_both();
         }
-        self.draw_room(view, place);
+        let Some(canvas) = &self.canvas else { return Ok(()) };
+        self.gl.onto(canvas);
+        match &wave {
+            Some(wave) => self.draw_turn(view, wave),
+            None => self.draw_room(view, place),
+        }
         // SAFETY: as above.
         unsafe {
             self.gl.raw.enable(glow::BLEND);
@@ -406,9 +427,24 @@ impl Painter {
             .f("uTime", view.scene.time())
             .f("uBackdrop", f32::from(u8::from(place.lives())))
             .f("uTravel", view.scene.travel)
-            .f("uRush", view.scene.rush());
+            .f("uRush", view.scene.surge());
         palette(&u, view.look);
         room.show(&u);
+        self.gl.draw(&self.grid);
+    }
+
+    /// Both places at once, the wave between them.
+    fn draw_turn(&self, view: &View, wave: &Wave) {
+        let [was, now] = &self.both;
+        let u = self.room_of(view, &self.turn);
+        u.v4("uPart", [0.0, 0.0, 1.0, 1.0])
+            .picture("uWas", 0, was.as_ref().map(|c| &c.picture))
+            .picture("uNow", 1, now.as_ref().map(|c| &c.picture))
+            .v2("uFrom", wave.from.0, wave.from.1)
+            .f("uReach", wave.reach)
+            .f("uFront", wave.front)
+            .f("uTurned", wave.turned);
+        palette(&u, view.look);
         self.gl.draw(&self.grid);
     }
 
@@ -440,6 +476,12 @@ impl Painter {
     /// A sheet with its shadow and its light.
     fn draw_whole(&self, view: &View, placed: &Placed, dress: &Dress) {
         self.draw_shadow(view, placed);
+        // Its line answers the wave that turns one place into another.
+        let answer = view.scene.wave(view.layout).map_or(0.0, |wave| {
+            let (x, y) = facing(view.layout, placed);
+            ANSWER * wave.lights(x, y)
+        });
+        let dress = &Dress { glow: dress.glow.max(answer), ..*dress };
         if let Some(hue) = dress.edge.filter(|_| placed.paper > 0.0) {
             let pose = &placed.pose;
             let u = self.room_of(view, &self.halo);
@@ -468,8 +510,12 @@ impl Painter {
         let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
         let has = |p: Option<&Picture>| f32::from(u8::from(p.is_some()));
         let edge = dress.edge.unwrap_or_default();
-        let (was_in, place, turned_to) = view.scene.places();
-        let air: Rgb = std::array::from_fn(|c| was_in.air()[c] + (place.air()[c] - was_in.air()[c]) * turned_to);
+        let (was_in, place) = view.scene.places();
+        let come = view.scene.wave(view.layout).map_or(1.0, |wave| {
+            let (x, y) = facing(view.layout, placed);
+            wave.air(x, y)
+        });
+        let air: Rgb = std::array::from_fn(|c| was_in.air()[c] + (place.air()[c] - was_in.air()[c]) * come);
         u.picture("uFrom", 0, still)
             .picture("uPage", 1, page)
             .picture("uWas", 2, was)
@@ -564,6 +610,13 @@ impl Painter {
         palette(&u, view.look);
         self.gl.draw(&self.grid);
     }
+}
+
+/// The point of the window a sheet counts as standing at: on its upper part,
+/// which the ones before it leave to see.
+fn facing(layout: &Layout, placed: &Placed) -> (f32, f32) {
+    let rect = layout.project_rect(&placed.rect, placed.pose.z);
+    (rect.x + rect.w / 2.0, rect.y + rect.h * 0.2)
 }
 
 fn palette(u: &Uniforms, look: &Look) {

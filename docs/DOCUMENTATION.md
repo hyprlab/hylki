@@ -3045,14 +3045,16 @@ Mode.
 <kbd>Ctrl+Shift+M</kbd>, the button above Settings in the
 [account rail](#the-account-rail) or **Main Menu → Layout → Holo Mode** takes the
 window apart and turns the open message into a sheet of paper in a 3D scene. The
-conversations after it in the list stand behind it, one behind the other. The message in front is the
-reader itself: scroll it, click its links and use its keys as usual.
+conversations after it in the list stand behind it, one behind the other. The
+message in front is the reader itself: scroll it, click its links and use its
+keys as usual.
 
 - <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into the stack, which is
   one further down the list. <kbd>↓</kbd> or <kbd>←</kbd> comes back out.
-- The two arrows beside the paper do the same, and so does the mouse wheel. Over
-  a message longer than the paper the wheel scrolls it first, and goes on to the
-  next one from its end.
+- The two arrows beside the paper do the same, and so does the mouse wheel:
+  pushed away from you it goes to the next message, pulled back to the one
+  before. Over a message longer than the paper the wheel scrolls it as usual, and
+  walks on from its top or its end.
 - A click on a message further back brings it to the front.
 - The handle on the left edge slides out a drawer when the pointer is on it, and
   <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
@@ -3062,8 +3064,9 @@ reader itself: scroll it, click its links and use its keys as usual.
   too.
 - The handle on the right edge slides out a drawer with what can be done with the
   message in front: reply, forward, star, tag, archive, move, delete and the rest
-  of the toolbar's actions. Their keys work too. **Theme**, at its end, changes
-  what is behind the messages.
+  of the toolbar's actions. Their keys work too.
+- The handle on the top edge slides out the themes. A click on one changes what
+  is behind the messages, and the drawer stays while the pointer is on it.
 - <kbd>Esc</kbd> or **Exit** at the top right puts the window together again.
 
 A reply, a forward or a new message is written on a sheet of its own beside the

@@ -51,7 +51,7 @@ impl Panel {
         scroller.set_child(Some(&list));
         scroller.add_css_class("holo-panel");
         Self(Rc::new(Inner {
-            drawer: Drawer::new(&scroller, gtk::Align::End),
+            drawer: Drawer::new(&scroller, gtk::PositionType::Right),
             list,
             rows: RefCell::default(),
             shown: RefCell::default(),

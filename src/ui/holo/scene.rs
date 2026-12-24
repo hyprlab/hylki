@@ -80,7 +80,10 @@ const FADE_MS: f32 = 420.0;
 pub(super) const LOOP_SECS: f64 = 600.0;
 /// How long the room takes to start moving, to stop, and to come or go.
 const DRIFT_MS: f32 = 1600.0;
-const TURN_PLACE_MS: f32 = 900.0;
+/// How long one place takes to turn into another, and how much faster it
+/// goes with a third one waiting.
+const TURN_PLACE_MS: f32 = 2300.0;
+const HURRY: f32 = 2.6;
 
 /// A piece of the window that is neither the message nor a row: it drops
 /// away behind them.
@@ -123,6 +126,40 @@ pub(super) struct Scene {
     place: Place,
     was_in: Place,
     turned: f32,
+    /// Where in the window that starts, as a part of its width and height,
+    /// and how fast it goes.
+    from: (f32, f32),
+    haste: f32,
+}
+
+/// The wave one place turns into another behind, in window pixels.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Wave {
+    pub(super) from: (f32, f32),
+    /// From there to the farthest corner.
+    pub(super) reach: f32,
+    /// How far it has come, in reaches: below 0 it has yet to start.
+    pub(super) front: f32,
+    /// How much of the way the change has come, 0 to 1.
+    pub(super) turned: f32,
+}
+
+impl Wave {
+    /// How far past a point it is, in reaches.
+    fn past(&self, x: f32, y: f32) -> f32 {
+        self.front - (x - self.from.0).hypot(y - self.from.1) / self.reach
+    }
+
+    /// How much of the new place's air is around a point.
+    pub(super) fn air(&self, x: f32, y: f32) -> f32 {
+        smooth(0.0, 0.22, self.past(x, y))
+    }
+
+    /// How brightly a sheet's line answers as the wave goes by, 0 to 1.
+    pub(super) fn lights(&self, x: f32, y: f32) -> f32 {
+        let past = self.past(x, y);
+        (-(past / if past < 0.0 { 0.07 } else { 0.20 }).powi(2)).exp()
+    }
 }
 
 /// `at` moved toward `to` by `by`; whether that moved it.
@@ -255,6 +292,8 @@ impl Scene {
             place: Place::Plain,
             was_in: Place::Plain,
             turned: 1.0,
+            from: (0.5, 0.0),
+            haste: 1.0,
         }
     }
 
@@ -346,8 +385,10 @@ impl Scene {
         (self.was_in, self.place, self.turned) = (place, place, 1.0);
     }
 
-    /// Go over to `place`, or be there `at_once`.
-    pub(super) fn turn_to(&mut self, place: Place, at_once: bool) {
+    /// Go over to `place`, behind a wave that starts `from` there in the
+    /// window, or be there `at_once`.
+    pub(super) fn turn_to(&mut self, place: Place, from: (f32, f32), at_once: bool) {
+        (self.from, self.haste) = (from, 1.0);
         self.was_in = self.place;
         self.place = place;
         self.turned = if at_once { 1.0 } else { 0.0 };
@@ -361,16 +402,36 @@ impl Scene {
         self.turned < 1.0
     }
 
-    /// The place before, the place now, and how much of that shows.
-    pub(super) fn places(&self) -> (Place, Place, f32) {
-        (self.was_in, self.place, smooth(0.0, 1.0, self.turned))
+    /// Another place is wanted already: get this one over with.
+    pub(super) fn hurry(&mut self) {
+        self.haste = HURRY;
+    }
+
+    /// The place before and the place now.
+    pub(super) fn places(&self) -> (Place, Place) {
+        (self.was_in, self.place)
+    }
+
+    /// The wave between the two, while there is one.
+    pub(super) fn wave(&self, layout: &Layout) -> Option<Wave> {
+        if !self.turning() {
+            return None;
+        }
+        let (w, h) = (layout.width, layout.height);
+        let from = (self.from.0 * w, self.from.1 * h);
+        let reach = from.0.max(w - from.0).hypot(from.1.max(h - from.1));
+        // Off at once, as it was asked for, and slower as it widens. It ends
+        // with the last corner as clear as the rest.
+        let t = self.turned;
+        let way = 1.0 - (1.0 - t).powf(1.45);
+        Some(Wave { from, reach, front: -0.12 + 1.70 * way, turned: smooth(0.0, 1.0, t) })
     }
 
     /// Let the room's time run on, or come to a stop with `on` off, and one
     /// place turn into another. Whether there is anything new to see.
     pub(super) fn drift(&mut self, on: bool, ms: f32) -> bool {
         toward(&mut self.pace, f32::from(u8::from(on && self.place.lives())), ms / DRIFT_MS);
-        let faded = toward(&mut self.turned, 1.0, ms / TURN_PLACE_MS);
+        let faded = toward(&mut self.turned, 1.0, ms * self.haste / TURN_PLACE_MS);
         // Slow in and slow out.
         let pace = f64::from(self.pace * self.pace * (3.0 - 2.0 * self.pace));
         self.time = (self.time + f64::from(ms) / 1000.0 * pace) % LOOP_SECS;
@@ -648,6 +709,11 @@ impl Scene {
         (self.travel_speed.abs() / 7.0).min(1.0)
     }
 
+    /// And how fast the room goes by, which a change of place sets going too.
+    pub(super) fn surge(&self) -> f32 {
+        self.rush().max(0.85 * hump(self.turned))
+    }
+
     /// How far the lens splits the colors at the window's corners, in
     /// pixels.
     pub(super) fn split(&self) -> f32 {
@@ -887,13 +953,45 @@ mod tests {
         }
         let at = s.time();
         assert!(at > 0.0 && at < 1.0);
-        s.turn_to(Place::Plain, false);
-        assert_eq!(s.places(), (Place::Bliss, Place::Plain, 0.0));
+        s.turn_to(Place::Plain, (0.5, 0.0), false);
+        assert_eq!(s.places(), (Place::Bliss, Place::Plain));
         assert!(s.turning());
         for _ in 0..200 {
             s.drift(true, 16.0);
         }
         assert!(!s.drift(true, 16.0) && !s.turning());
-        assert_eq!(s.places().2, 1.0);
+        assert_eq!(s.wave(&layout()), None);
+    }
+
+    /// Nothing of the new place shows at the start, and at the end there is
+    /// nothing left to see of the wave.
+    #[test]
+    fn the_wave_crosses_the_whole_window() {
+        let l = layout();
+        let mut s = entered();
+        s.stand_in(Place::Space);
+        s.turn_to(Place::Bliss, (0.2, 0.1), false);
+        let start = s.wave(&l).unwrap();
+        assert!(start.front < -0.1);
+        assert_eq!(start.air(start.from.0, start.from.1), 0.0);
+        let mut last = start;
+        let mut frames = 0;
+        while let Some(wave) = s.wave(&l) {
+            assert!(wave.front >= last.front);
+            last = wave;
+            s.drift(true, 8.0);
+            frames += 1;
+        }
+        assert!(last.front > 1.5);
+        assert!([(0.0, 0.0), (l.width, l.height)].iter().all(|c| last.air(c.0, c.1) == 1.0 && last.lights(c.0, c.1) < 0.01));
+
+        s.turn_to(Place::Space, (0.5, 0.0), false);
+        s.hurry();
+        let mut quick = 0;
+        while s.turning() {
+            s.drift(true, 8.0);
+            quick += 1;
+        }
+        assert!(quick * 2 < frames);
     }
 }

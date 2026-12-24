@@ -1267,9 +1267,6 @@ msgstr "Keine Nachrichten"
 msgid "Edit"
 msgstr "Bearbeiten"
 
-msgid "Theme"
-msgstr "Erscheinungsbild"
-
 msgid "(no subject)"
 msgstr "(kein Betreff)"
 
@@ -7174,6 +7171,10 @@ msgstr "Seitenleiste"
 msgid "Show message actions"
 msgstr "Gesamtzahl der Nachrichten anzeigen"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Erinnerungen anzeigen"
+
 msgid "Exit"
 msgstr ""
 
@@ -8543,6 +8544,9 @@ msgstr "Unterstes Element der Liste"
 
 msgid "Under the text"
 msgstr "Unter dem Text"
+
+msgid "Theme"
+msgstr "Erscheinungsbild"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

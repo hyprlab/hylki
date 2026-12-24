@@ -3,11 +3,11 @@
 use std::rc::Rc;
 
 use adw::prelude::*;
-use gtk::gdk;
 
 use super::super::{PrefInput, Preferences, ViewSender};
 use crate::config::HoloTheme;
 use crate::i18n::i18n;
+use crate::ui::holo::theme_picture;
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// The least a theme's picture is wide: three still fit a phone. It grows
@@ -20,14 +20,6 @@ pub(in crate::ui::preferences) struct HoloPage {
     pub(in crate::ui::preferences) page: adw::PreferencesPage,
     themes: gtk::FlowBox,
     background: adw::SwitchRow,
-}
-
-fn picture_of(theme: HoloTheme) -> &'static [u8] {
-    match theme {
-        HoloTheme::Space => include_bytes!("../../../../data/holo/space-small.jpg"),
-        HoloTheme::Bliss => include_bytes!("../../../../data/holo/bliss-small.jpg"),
-        HoloTheme::Vacation => include_bytes!("../../../../data/holo/vacation-small.jpg"),
-    }
 }
 
 /// One card per theme, in the order of [`HoloTheme::ALL`].
@@ -47,10 +39,7 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
     for theme in HoloTheme::ALL {
         let name = i18n(theme.label());
         let picture = gtk::Picture::new();
-        let bytes = gtk::glib::Bytes::from_static(picture_of(theme));
-        if let Ok(texture) = gdk::Texture::from_bytes(&bytes) {
-            picture.set_paintable(Some(&texture));
-        }
+        picture.set_paintable(theme_picture(theme).as_ref());
         picture.set_content_fit(gtk::ContentFit::Cover);
         picture.set_can_shrink(true);
         picture.set_size_request(PICTURE_MIN_W, -1);

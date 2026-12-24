@@ -3385,8 +3385,17 @@ window.code-toast-window {
   background-position: 17px center;
   border-radius: 15px 0 0 15px;
 }
+.holo-handle.upper,
+.holo-handle.upper:hover,
+.holo-handle.upper:active {
+  background-size: 56px 4px;
+  background-position: center 7px;
+  border-radius: 0 0 15px 15px;
+  min-height: 0;
+}
 .holo-handle:hover,
-.holo-handle.end:hover {
+.holo-handle.end:hover,
+.holo-handle.upper:hover {
   background-color: rgba(255, 255, 255, 0.20);
 }
 /* The drawers at the two edges, the accounts and folders at the left and the
@@ -3437,6 +3446,43 @@ window.code-toast-window {
 .holo-side {
   border-radius: 0 22px 22px 0;
   padding: 6px 0;
+}
+/* The themes, at the top edge. The one there is wears a ring of light, and
+   one under the pointer comes up a little. */
+.holo-gallery-drawer {
+  border-radius: 0 0 24px 24px;
+  padding: 14px 14px 10px 14px;
+}
+.holo-gallery-drawer button {
+  background: none;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  padding: 6px 6px 4px 6px;
+  border-radius: 16px;
+  transition: color 220ms ease;
+}
+.holo-gallery-drawer button:hover,
+.holo-gallery-drawer button:checked {
+  color: white;
+}
+.holo-gallery-drawer button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: -1px;
+}
+.holo-scene {
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 0 rgba(255, 255, 255, 0);
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease;
+}
+.holo-gallery-drawer button:hover .holo-scene {
+  transform: scale(1.03);
+}
+.holo-gallery-drawer button:active .holo-scene {
+  transform: scale(0.98);
+}
+.holo-gallery-drawer button:checked .holo-scene {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 0 16px 2px rgba(255, 255, 255, 0.30);
 }
 /* The rings and halos that set a mark off from the icon under it. */
 .holo-side .unread-badge-mini {

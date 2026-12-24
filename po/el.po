@@ -1315,9 +1315,6 @@ msgstr "Δεν υπάρχουν μηνύματα"
 msgid "Edit"
 msgstr "Επεξεργασία"
 
-msgid "Theme"
-msgstr "Θέμα"
-
 msgid "(no subject)"
 msgstr "(χωρίς θέμα)"
 
@@ -7466,6 +7463,10 @@ msgstr "Πλευρική στήλη"
 msgid "Show message actions"
 msgstr "Εμφάνιση στο μήνυμα"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Εμφάνιση λογοτύπων αποστολέων"
+
 msgid "Exit"
 msgstr ""
 
@@ -8898,6 +8899,9 @@ msgstr "Στο κάτω μέρος της λίστας"
 #, fuzzy
 msgid "Under the text"
 msgstr "Απόκρυψη παρατιθέμενου κειμένου"
+
+msgid "Theme"
+msgstr "Θέμα"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""

@@ -1367,9 +1367,6 @@ msgstr "Brak wiadomości"
 msgid "Edit"
 msgstr "Modyfikuj"
 
-msgid "Theme"
-msgstr "Motyw"
-
 msgid "(no subject)"
 msgstr "(bez tematu)"
 
@@ -7705,6 +7702,10 @@ msgstr "Panel boczny"
 msgid "Show message actions"
 msgstr "Wyświetl w wiadomości"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Logo nadawców"
+
 msgid "Exit"
 msgstr ""
 
@@ -9209,6 +9210,9 @@ msgstr "Pisanie w oknie głównym"
 #, fuzzy
 msgid "Under the text"
 msgstr "Ukrywanie podglądu treści"
+
+msgid "Theme"
+msgstr "Motyw"
 
 #, fuzzy
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."

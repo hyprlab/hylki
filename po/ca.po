@@ -1317,9 +1317,6 @@ msgstr "No hi ha missatges"
 msgid "Edit"
 msgstr "Edita"
 
-msgid "Theme"
-msgstr "Tema"
-
 msgid "(no subject)"
 msgstr "(sense assumpte)"
 
@@ -7453,6 +7450,10 @@ msgstr "Barra lateral"
 msgid "Show message actions"
 msgstr "Mostra al missatge"
 
+#, fuzzy
+msgid "Show themes"
+msgstr "Mostra els logotips dels remitents"
+
 msgid "Exit"
 msgstr ""
 
@@ -8908,6 +8909,9 @@ msgstr "A la part inferior de la llista"
 #, fuzzy
 msgid "Under the text"
 msgstr "Amaga el text citat"
+
+msgid "Theme"
+msgstr "Tema"
 
 msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
 msgstr ""
