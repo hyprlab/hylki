@@ -93,17 +93,45 @@ fn a_step_deeper_brings_the_next_one_forward() {
     run(&mut s, 2000.0);
     s.set_stack(&stack(3));
     assert!(s.moving() && !s.front_settled());
-    run(&mut s, 100.0);
-    assert_eq!(s.rush(), 0.0);
-    s.stand_in(Place::Space);
-    assert!(s.rush() > 0.1);
-    assert_eq!((s.surge(), s.split()), (0.0, 0.0));
-    s.stand_in(Place::Meadow);
-    assert_eq!((s.rush(), s.split()), (0.0, 0.0));
     run(&mut s, 1200.0);
     assert!(s.front_settled() && !s.moving());
-    assert_eq!(s.travel, 1.0);
     assert_eq!(s.placed(&layout()).last().unwrap().0.key, (1, 3));
+}
+
+/// Only space is flown through, and that gathers speed and loses it without
+/// a jolt, however the keys come.
+#[test]
+fn the_flight_is_smooth() {
+    let mut s = entered();
+    run(&mut s, 2000.0);
+    s.stand_in(Place::Meadow);
+    s.set_stack(&stack(3));
+    s.drift(true, 8.0);
+    assert!(!s.flying() && s.rush() == 0.0);
+
+    s.stand_in(Place::Space);
+    let (mut at, mut speed, mut top) = (s.travel, 0.0, 0.0_f32);
+    let (mut frames, mut open) = (0, 3);
+    for frame in 0..1200 {
+        // One, then a key held down, and part of the way back.
+        match frame {
+            0 | 300..=440 if frame % 20 == 0 => {
+                open += 1;
+                s.set_stack(&stack(open));
+            }
+            600 => s.set_stack(&stack(open - 1)),
+            _ => {}
+        }
+        run(&mut s, 16.0);
+        s.drift(true, 8.0);
+        let now = (s.travel - at) / 0.008;
+        assert!((now - speed).abs() < 0.35, "frame {frame}: {speed} to {now}");
+        (at, speed, top) = (s.travel, now, top.max(now));
+        frames += i32::from(s.flying());
+    }
+    assert!((2.0..7.0).contains(&top), "{top}");
+    assert!(!s.flying() && frames < 1000);
+    assert_eq!((s.surge(), s.split()), (0.0, 0.0));
 }
 
 /// Another folder: the old stack falls away, the new one cascades in.

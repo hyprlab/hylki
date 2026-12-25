@@ -1,10 +1,7 @@
-// The stars, four points each. Far off they stand still; the near specks of
+// The stars, four points each. The far ones hardly move; the near specks of
 // dust go by, drawn out when it goes fast.
-uniform mat4 uSee;
 uniform highp sampler2D uStars;
-uniform highp sampler2D uGas;
-uniform highp sampler2D uNext;
-uniform float uBetween;
+uniform float uDeep;      // how far was flown, for all but the dust
 uniform vec2 uSize;      // the picture's pixels
 uniform float uGone;
 uniform float uTrail;    // how far is flown while a speck is looked at
@@ -45,7 +42,13 @@ void main() {
         core = min(core, 2.6 * unit);
         vLight = mix(vec3(0.70, 0.80, 1.0), vec3(1.0, 0.86, 0.72), fract(star.w * 7.3)) * light;
     } else {
-        vec3 dir = normalize(vec3(star.x, 1.0, star.y));
+        // Flown toward, a star moves out from the middle, the nearer ones
+        // sooner. There is no end of them: each comes up out of the dark, goes
+        // some way and starts over where it was, so they are never fewer.
+        float near = fract(star.w * 13.7);
+        float way = fract(star.w * 31.1 + uDeep * mix(0.007, 0.028, near * near));
+        float grown = exp(0.34 * (way - 0.5));
+        vec3 dir = normalize(vec3(star.x * grown, 1.0, star.y * grown));
         vec4 a = uSee * vec4(dir * 900.0, 1.0);
         head = a.xy / a.w;
         tail = head;
@@ -53,10 +56,9 @@ void main() {
         // Few are bright and most are hardly there.
         float bright = star.z;
         core = (0.62 + 0.95 * bright) * unit;
-        light = 0.34 + 0.95 * bright;
+        light = (0.34 + 0.95 * bright) * 1.12 * smoothstep(0.0, 0.2, way) * smoothstep(1.0, 0.8, way);
         light *= 1.0 + 0.10 * sin(uSecs * (1.1 + 2.0 * fract(star.w * 5.1)) + star.w * 60.0);
-        float hidden = mix(textureLod(uGas, head * 0.5 + 0.5, 0.0).a, textureLod(uNext, head * 0.5 + 0.5, 0.0).a, uBetween);
-        light *= 1.0 - 0.70 * hidden;
+        light *= 1.0 - 0.70 * clouds(dir).a;
         vSpikes = smoothstep(0.80, 1.0, bright);
         vLight = heat(star.w) * light;
     }

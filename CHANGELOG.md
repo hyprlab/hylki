@@ -19,8 +19,8 @@
   together again.
 - **New: eight themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go
-  through the colors of your accounts, with dust that rushes past as you go
-  through the messages; **Meadow**, grass and wildflowers before snowy mountains;
+  through the colors of your accounts, which you fly further into with every
+  message; **Meadow**, grass and wildflowers before snowy mountains;
   **Vacation**, a tropical beach at sunset; **Winter Woods**, snowy trees and a
   low sun; **Vaporwave**, a glowing grid, palms and the head of David; **Rainy
   Window**, drops running down the glass in front of misty mountains;

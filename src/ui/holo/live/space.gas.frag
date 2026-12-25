@@ -4,18 +4,21 @@ in vec3 vDir;
 out vec4 oColor;
 
 uniform float uSteps;
+uniform float uDeep;      // how far the eye has flown
 
 // Where the clouds are thick. Banks run along where a slow noise is halfway,
 // so that there always are some, but never for long in one place: they wander,
 // tear, close up and leave dark sky for the stars. Each of the noises goes its
-// own way through the block, or they would come round again.
-float bank(vec3 dir) {
-    vec2 at = dir.xz / max(dir.y, 0.2);
-    vec4 bend = block(vec3(at * 0.90 + uSecs * vec2(0.0037, 0.0050), 0.3 - 0.0180 * uSecs));
+// own way through the block, or they would come round again. They are drawn
+// out along the way that is flown.
+float bank(vec3 p) {
+    vec2 at = p.xz / 55.0;
+    float along = (p.y - 55.0) * 0.0065;
+    vec4 bend = block(vec3(at * 0.90 + uSecs * vec2(0.0037, 0.0050), 0.3 - 0.0180 * uSecs + along));
     at += 0.16 * (bend.ba - 0.5);
-    float run = block(vec3(at * 0.56 + uSecs * vec2(0.0067, -0.0093), 0.0270 * uSecs)).a - 0.5;
-    float tear = block(vec3(at * 0.42 + 0.6 - uSecs * vec2(0.0079, -0.0041), 0.5 - 0.0210 * uSecs)).b;
-    float heap = block(vec3(at * 0.40 + 0.2 + uSecs * vec2(-0.0061, 0.0073), 0.8 + 0.0240 * uSecs)).a;
+    float run = block(vec3(at * 0.56 + uSecs * vec2(0.0067, -0.0093), 0.0270 * uSecs + along)).a - 0.5;
+    float tear = block(vec3(at * 0.42 + 0.6 - uSecs * vec2(0.0079, -0.0041), 0.5 - 0.0210 * uSecs - along)).b;
+    float heap = block(vec3(at * 0.40 + 0.2 + uSecs * vec2(-0.0061, 0.0073), 0.8 + 0.0240 * uSecs - along)).a;
     float banks = exp(-run * run / 0.012) * smoothstep(0.22, 0.62, tear);
     return -0.17 + 0.40 * max(banks, smoothstep(0.62, 0.92, heap));
 }
@@ -42,8 +45,11 @@ vec2 thick(vec3 p, float much, float lod) {
 
 void main() {
     vec3 dir = normalize(vDir);
-    float much = bank(dir);
     const float NEAR = 16.0, FAR = 118.0;
+    // The banks are wide: four looks at them do for the whole way.
+    vec3 flown = vec3(0.0, uDeep, 0.0);
+    float banks[4];
+    for (int i = 0; i < 4; i++) banks[i] = bank(dir * mix(NEAR, FAR, float(i) / 3.0) + flown);
     float by = (FAR - NEAR) / uSteps;
     // The sixteen pixels of a square each start elsewhere; space.even.frag
     // puts them together again.
@@ -56,11 +62,13 @@ void main() {
     float side = side_of(dir);
     for (int i = 0; i < 64; i++) {
         if (float(i) >= uSteps || left < 0.02) break;
-        vec3 p = dir * t;
+        vec3 p = dir * t + flown;
+        float part = clamp((t - NEAR) / (FAR - NEAR), 0.0, 0.999) * 3.0;
+        float much = mix(banks[int(part)], banks[int(part) + 1], fract(part));
         vec2 here = thick(p, much, 0.0);
         float d = here.x;
         if (d > 0.003) {
-            vec3 to = uLamp - p;
+            vec3 to = uLamp - dir * t;
             float way = length(to);
             to /= way;
             // What stands between here and the light.

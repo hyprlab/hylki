@@ -24,6 +24,12 @@ const LEAVE_MS: f32 = 480.0;
 
 /// How stiff the walk through the stack is.
 const PULL: f32 = 12.5;
+/// How stiff the flight through space is that goes with it: one spring after
+/// the other, so that it gathers speed slowly and loses it slowly.
+const FLY_PULL: f32 = 5.0;
+/// The most it falls behind, in sheets: with a key held down it flies on at
+/// one speed.
+const FLY_BEHIND: f32 = 2.4;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) enum Phase {
@@ -119,6 +125,9 @@ pub(super) struct Scene {
     /// dust and rays.
     pub(super) travel: f32,
     travel_speed: f32,
+    /// What it goes after, which itself goes after the target.
+    lead: f32,
+    lead_speed: f32,
     travel_target: f32,
     /// How far the window has made room for a message being written.
     aside: f32,
@@ -284,6 +293,8 @@ impl Scene {
             pieces: Vec::new(),
             travel: 0.0,
             travel_speed: 0.0,
+            lead: 0.0,
+            lead_speed: 0.0,
             travel_target: 0.0,
             aside: 0.0,
             aside_speed: 0.0,
@@ -430,12 +441,31 @@ impl Scene {
     /// Let the room's time run on, or come to a stop with `on` off, and one
     /// place turn into another. Whether there is anything new to see.
     pub(super) fn drift(&mut self, on: bool, ms: f32) -> bool {
+        self.fly(ms / 1000.0);
         toward(&mut self.pace, f32::from(u8::from(on && self.place.lives())), ms / DRIFT_MS);
         let faded = toward(&mut self.turned, 1.0, ms * self.haste / TURN_PLACE_MS);
         // Slow in and slow out.
         let pace = f64::from(self.pace * self.pace * (3.0 - 2.0 * self.pace));
         self.time = (self.time + f64::from(ms) / 1000.0 * pace) % LOOP_SECS;
         faded || self.pace > 0.0
+    }
+
+    /// The flight goes on after the stack has come to rest.
+    fn fly(&mut self, secs: f32) {
+        if self.place != Place::Space {
+            return self.land();
+        }
+        spring(&mut self.lead, &mut self.lead_speed, self.travel_target, FLY_PULL, secs);
+        spring(&mut self.travel, &mut self.travel_speed, self.lead, FLY_PULL, secs);
+    }
+
+    fn land(&mut self) {
+        (self.lead, self.travel) = (self.travel_target, self.travel_target);
+        (self.lead_speed, self.travel_speed) = (0.0, 0.0);
+    }
+
+    pub(super) fn flying(&self) -> bool {
+        self.travel != self.travel_target
     }
 
     /// The room's time as a part of its round, 0 to 1.
@@ -486,7 +516,7 @@ impl Scene {
             .filter(|s| s.leaving.is_none())
             .find_map(|s| Some(s.target - resting(place_of(s.key)?)).filter(|d| *d != 0.0));
         if let Some(steps) = steps {
-            self.travel_target += steps.clamp(-4.0, 4.0);
+            self.travel_target = (self.travel_target + steps).clamp(self.travel - FLY_BEHIND, self.travel + FLY_BEHIND);
         }
         for sheet in &mut self.sheets {
             match place_of(sheet.key) {
@@ -537,6 +567,12 @@ impl Scene {
     /// Everything where it is going, at once: the desktop asks for no
     /// motion.
     pub(super) fn finish(&mut self) {
+        self.finish_stack();
+        self.land();
+    }
+
+    /// The same, but for the flight through space, which is seen behind it.
+    pub(super) fn finish_stack(&mut self) {
         match self.phase {
             Phase::In => (self.at, self.phase) = (TURN_MS, Phase::Rest),
             Phase::Out => (self.at, self.phase) = (0.0, Phase::Gone),
@@ -546,7 +582,6 @@ impl Scene {
         for s in &mut self.sheets {
             (s.slot, s.speed, s.arrived, s.wait) = (s.target, 0.0, 1.0, 0.0);
         }
-        (self.travel, self.travel_speed) = (self.travel_target, 0.0);
         (self.aside, self.aside_speed) = (self.aside_target(), 0.0);
         self.desk = self.desk.filter(|_| self.writing).map(|_| Desk::Here);
     }
@@ -588,7 +623,6 @@ impl Scene {
             }
         }
         self.sheets.retain(|s| s.leaving.is_none_or(|l| l < 1.0));
-        spring(&mut self.travel, &mut self.travel_speed, self.travel_target, PULL, secs);
         let target = self.aside_target();
         spring(&mut self.aside, &mut self.aside_speed, target, PULL, secs);
         self.desk = self.desk.and_then(|desk| {
@@ -604,7 +638,6 @@ impl Scene {
 
     pub(super) fn moving(&self) -> bool {
         matches!(self.phase, Phase::In | Phase::Out)
-            || self.travel != self.travel_target
             || self.aside != self.aside_target()
             || self.desk.is_some_and(|d| d != Desk::Here)
             || self
@@ -712,10 +745,9 @@ impl Scene {
         smooth(0.0, 820.0, self.at)
     }
 
-    /// How fast the dust in space goes by as the stack is walked, 0 to 1.
-    /// Nothing else does: what lies behind it stays where it is.
+    /// How fast space goes by as the stack is walked, 0 to 1.
     pub(super) fn rush(&self) -> f32 {
-        if self.place == Place::Space { (self.travel_speed.abs() / 7.0).min(1.0) } else { 0.0 }
+        if self.place == Place::Space { (self.travel_speed.abs() / 3.6).min(1.0) } else { 0.0 }
     }
 
     /// How far the room comes nearer while it turns into another.

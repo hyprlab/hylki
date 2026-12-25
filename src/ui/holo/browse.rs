@@ -185,7 +185,7 @@ impl HoloStage {
             // What moved in the stack meanwhile did so out of sight.
             let mut scene = inner.scene.borrow_mut();
             if scene.phase == Phase::Rest && !scene.writing {
-                scene.finish();
+                scene.finish_stack();
             }
             let mut wall = inner.wall.borrow_mut();
             wall.lower();

@@ -1,6 +1,6 @@
 //! Space: stars, thin clouds of gas that slowly turn into others and go
-//! through the accounts' colors, and dust that goes by, the faster the faster
-//! the stack is walked through.
+//! through the accounts' colors, and dust that goes by. Walking through the
+//! stack flies into all this, or back out of it.
 
 use std::f32::consts::TAU;
 
@@ -19,6 +19,9 @@ const SPACE: &str = include_str!("space.glsl");
 /// second while nobody touches anything.
 const SHEET: f32 = 15.0;
 const DRIFT: f32 = 1.3;
+/// The same for the clouds and the stars, which are so large and so far off
+/// that they go by more slowly.
+const DEEP_SHEET: f32 = 9.0;
 
 /// A row of the table of stars.
 const ROW: usize = 1024;
@@ -34,6 +37,12 @@ const CALM: f32 = 1.0 / 3.0;
 /// seconds of their own, and in how many strips at most that is done.
 const STEP: f32 = 0.16;
 const STRIPS: i32 = 12;
+/// Flying, they are also looked at anew every so many meters, or what is near
+/// would not go by as it should.
+const STEP_FLOWN: f32 = 1.6;
+/// How much more than the window that takes in: flying back, what was past the
+/// edges comes in.
+const WIDE: f32 = 1.16;
 
 /// Where the light is that falls on the clouds, with the picture from -1 to 1
 /// across and up, and how far off: past the corner of a window of any shape.
@@ -45,7 +54,7 @@ fn lamp(eye: &Eye) -> V3 {
     times(way, LAMP_FAR)
 }
 
-/// The stars that stand still: where each is over a depth of 1, how bright,
+/// The stars: where each is over a depth of 1, how bright,
 /// and how hot.
 fn stars() -> Vec<f32> {
     let mut dice = Dice::new(5);
@@ -91,6 +100,48 @@ impl Built {
     }
 }
 
+/// When and where the clouds are looked at.
+#[derive(Clone, Copy, Debug, Default)]
+struct Look {
+    /// The clouds' own time.
+    secs: f32,
+    /// How far was flown.
+    deep: f32,
+}
+
+/// Counts the looks at the clouds, by the time that goes and by the way.
+#[derive(Default)]
+struct Clock {
+    at: f32,
+    last: Look,
+    /// What a step comes to now.
+    pace: Look,
+}
+
+impl Clock {
+    fn go(&mut self, now: Look) {
+        let gone = Look { secs: now.secs - self.last.secs, deep: now.deep - self.last.deep };
+        self.last = now;
+        // Never past a look that has not been finished.
+        let by = (gone.secs.max(0.0) / STEP + gone.deep.abs() / STEP_FLOWN).min(0.5);
+        if by > 0.0 {
+            self.at += by;
+            self.pace = Look { secs: gone.secs / by, deep: gone.deep / by };
+        }
+    }
+
+    /// Which step it is, and how far into it.
+    fn step(&self) -> (f32, f32) {
+        (self.at.floor(), self.at.fract())
+    }
+
+    /// Where things will be once that step is there.
+    fn ahead(&self, step: f32) -> Look {
+        let by = step - self.at;
+        Look { secs: self.last.secs + by * self.pace.secs, deep: self.last.deep + by * self.pace.deep }
+    }
+}
+
 pub(super) struct Space {
     /// Where its clouds' own time starts, or they would be the same ones in
     /// the same places whenever it is looked at.
@@ -106,6 +157,10 @@ pub(super) struct Space {
     /// The clouds of the step after next, and how many rows of them are there.
     raw: Option<Canvas>,
     rows: i32,
+    /// What for, and what the two below are.
+    look: Look,
+    looks: [Look; 2],
+    clock: Clock,
     /// The clouds of this step and the next, evened out.
     clouds: [Option<Canvas>; 2],
     /// What they were taken for, and at which step.
@@ -125,10 +180,13 @@ impl Space {
             square: gl.grid(1)?,
             gas: make("space gas", whole, &[SPACE, include_str!("space.gas.frag")])?,
             even: make("even gas", whole, &[include_str!("space.even.frag")])?,
-            sky: make("space sky", whole, &[SPACE, include_str!("space.sky.frag")])?,
-            star: make("stars", include_str!("space.stars.vert"), &[include_str!("space.stars.frag")])?,
+            sky: make("space sky", whole, &[SPACE, include_str!("space.clouds.glsl"), include_str!("space.sky.frag")])?,
+            star: make("stars", concat!(include_str!("space.clouds.glsl"), include_str!("space.stars.vert")), &[include_str!("space.stars.frag")])?,
             raw: None,
             rows: 0,
+            look: Look::default(),
+            looks: [Look::default(); 2],
+            clock: Clock::default(),
             clouds: [None, None],
             taken: None,
         })
@@ -141,6 +199,8 @@ impl Space {
             .v3("uLamp", lamp(&frame.eye))
             .f("uSecs", self.time(frame))
             .f("uGone", self.gone(frame))
+            .f("uDeep", frame.travel * DEEP_SHEET)
+            .f("uWide", 1.0)
             .v2("uSize", frame.size.0 as f32, frame.size.1 as f32);
         frame.hues.show(&u);
         u
@@ -161,15 +221,18 @@ impl Space {
     /// next.
     fn take_clouds(&mut self, frame: &Frame) -> Result<(), String> {
         let gl = frame.gl;
-        let step = self.step(frame).0;
+        self.clock.go(Look { secs: self.time(frame), deep: frame.travel * DEEP_SHEET });
+        let step = self.clock.step().0;
         let by = if gl.software { 2 } else { 1 };
-        let (w, h) = ((frame.size.0 / by).max(4), (frame.size.1 / by).max(4));
+        let sized = |of: i32| ((of as f32 * WIDE) as i32 / by).max(4);
+        let (w, h) = (sized(frame.size.0), sized(frame.size.1));
         let wanted = (frame.size, frame.hues, frame.plenty.detail);
         match self.taken {
             Some((of, last)) if of == wanted && step == last => {}
             Some((of, last)) if of == wanted && step == last + 1.0 => {
                 self.look(frame, step + 1.0, h);
                 self.clouds.swap(0, 1);
+                self.looks.swap(0, 1);
                 self.even_out(frame, 1);
             }
             _ => {
@@ -193,16 +256,10 @@ impl Space {
         }
         self.taken = Some((wanted, step));
         if !gl.software {
-            let due = (self.step(frame).1 * h as f32) as i32;
+            let due = (self.clock.step().1 * h as f32) as i32;
             self.look(frame, step + 2.0, due.max(self.rows + h / STRIPS + 1).min(h));
         }
         Ok(())
-    }
-
-    /// Which step of the clouds' own time it is, and how far into it.
-    fn step(&self, frame: &Frame) -> (f32, f32) {
-        let steps = self.time(frame) / STEP;
-        (steps.floor(), steps.fract())
     }
 
     /// Look at the clouds of that step, up to that row.
@@ -212,13 +269,19 @@ impl Space {
         if rows <= self.rows {
             return;
         }
+        // All its strips are of one time and place.
+        if self.rows == 0 {
+            self.look = self.clock.ahead(step);
+        }
+        let Look { secs, deep } = self.look;
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.enable(glow::SCISSOR_TEST);
             gl.raw.scissor(0, self.rows, raw.picture.width, rows - self.rows);
         }
         gl.onto(raw);
-        self.with(frame, &self.gas).f("uSecs", step * STEP).f("uSteps", (16.0 + 44.0 * frame.plenty.detail).round());
+        let u = self.with(frame, &self.gas);
+        u.f("uSecs", secs).f("uDeep", deep).f("uWide", WIDE).f("uSteps", (16.0 + 44.0 * frame.plenty.detail).round());
         gl.draw(&self.square);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::SCISSOR_TEST) };
@@ -231,12 +294,18 @@ impl Space {
         frame.gl.onto(clouds);
         self.with(frame, &self.even).picture("uGas", 1, Some(&raw.picture));
         frame.gl.draw(&self.square);
+        self.looks[which] = self.look;
         self.rows = 0;
     }
 
     fn show_clouds(&self, frame: &Frame, u: &Uniforms) {
         let [was, next] = self.clouds.each_ref().map(|c| c.as_ref().map(|c| &c.picture));
-        u.picture("uGas", 1, was).picture("uNext", 2, next).f("uBetween", self.step(frame).1);
+        let since = self.looks.map(|l| frame.travel * DEEP_SHEET - l.deep);
+        u.picture("uGas", 1, was)
+            .picture("uNext", 2, next)
+            .f("uBetween", self.clock.step().1)
+            .v2("uSince", since[0], since[1])
+            .f("uTaken", WIDE);
     }
 
     /// The stars, or the specks that go by.
@@ -303,6 +372,27 @@ impl Set for Space {
 mod tests {
     use super::super::shape::dot;
     use super::*;
+
+    /// Every step is one of time and way ahead, at rest and in flight, and
+    /// none is left out.
+    #[test]
+    fn the_clouds_are_looked_at_in_time() {
+        let mut clock = Clock::default();
+        let (mut now, mut step) = (Look { secs: 100.0, deep: 0.0 }, None);
+        clock.go(now);
+        for frame in 0..900 {
+            let speed = if (300..600).contains(&frame) { 0.4 } else { 0.0 };
+            now = Look { secs: now.secs + 0.016 * CALM, deep: now.deep - speed };
+            clock.go(now);
+            let at = clock.step().0;
+            assert!(step.is_none_or(|s| at == s || at == s + 1.0));
+            step = Some(at);
+            let next = clock.ahead(at + 2.0);
+            assert!((0.0..=2.01 * STEP).contains(&(next.secs - now.secs)));
+            assert!((now.deep - next.deep).abs() <= 2.01 * STEP_FLOWN);
+            assert_eq!(next.deep < now.deep, speed > 0.0);
+        }
+    }
 
     #[test]
     fn the_shader_goes_as_deep() {

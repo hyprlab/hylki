@@ -747,8 +747,9 @@ impl HoloStage {
         draw |= inner.scene.borrow_mut().raise(inner.over.get(), ms);
         let changing = self.change_place();
         let alive = inner.scene.borrow_mut().drift(self.lively(), film) || changing;
-        // One place turning into another has every frame.
-        draw |= inner.scene.borrow().turning();
+        // One place turning into another has every frame, and so has flying.
+        let flying = inner.scene.borrow().flying();
+        draw |= flying || inner.scene.borrow().turning();
         // Slow as the stars are, half the frames do for them.
         draw |= alive && now - inner.drawn.get() >= DRIFT_FRAME_US;
 
