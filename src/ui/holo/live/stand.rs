@@ -81,7 +81,7 @@ impl Stand {
             u.i("uFirst", *first);
             let part = match *count {
                 41.. => part,
-                5.. if gl.software => 0.4,
+                5.. if gl.software => 0.15,
                 _ => 1.0,
             };
             gl.draw_many(mesh, (*count as f32 * part).ceil() as i32);

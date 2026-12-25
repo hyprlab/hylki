@@ -8,10 +8,11 @@ use glow::HasContext;
 use super::super::gl::{Canvas, Gl, Mesh, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
-use super::leaves::kinds;
+use super::leaves::{self, Fine};
 use super::shape::{faces, rough, step, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
+use super::woods::{liana, log, rock, trunk, vine};
 use super::{Frame, Ready, Set, POOR};
 
 const OVER: &str = include_str!("over.glsl");
@@ -33,13 +34,31 @@ fn ground(x: f32, y: f32) -> f32 {
     -0.30 + 0.62 * step(wide * 0.6, wide * 1.9, off) + 0.13 * (off - wide * 1.5).max(0.0) + 0.09 * rough(x * 0.9, y * 0.9, 3, 4, 0.5)
 }
 
-fn plant() -> Crowd {
-    let mut dice = Dice::new(41);
-    let k = kinds();
-    let mut crowd = Crowd::default();
-    // What of a kind is put where the eye has it near, then a number of them
-    // from so far to so far, so far from the brook.
-    let some = |dice: &mut Dice, near: &[(f32, f32, f32, f32)], count: usize, (from, to): (f32, f32), (least, most): (f32, f32), (small, large): (f32, f32)| {
+/// How hard it rains, up to 1: it comes on, stays a while, and lets up until
+/// there are only a few drops.
+fn rain(secs: f32) -> f32 {
+    /// One round of it, in seconds.
+    const ROUND: f32 = 150.0;
+    let wave = 0.5 + 0.5 * (secs / ROUND * TAU).cos();
+    0.06 + 0.94 * step(0.12, 0.88, wave)
+}
+
+/// Where something stands: x, y, how it is turned and how large it is.
+type Spot = (f32, f32, f32, f32);
+
+/// How many of a kind there are besides, and where: from so far to so far
+/// off, between so far and so far from the brook, and of which sizes.
+struct Many(usize, (f32, f32), (f32, f32), (f32, f32));
+
+struct Planter {
+    dice: Dice,
+    crowd: Crowd,
+}
+
+impl Planter {
+    /// What of a kind is put where the eye has it near, then the rest.
+    fn some(&mut self, kind: Shape, near: &[Spot], Many(count, (from, to), (least, most), (small, large)): Many) {
+        let dice = &mut self.dice;
         let mut all: Vec<Place> = near
             .iter()
             .map(|&(x, y, turn, size)| [[x, y, ground(x, y) - 0.03, turn], [size, x * 7.0 + y, 1.0, 0.0]])
@@ -49,42 +68,103 @@ fn plant() -> Crowd {
             let side = if dice.roll() > 0.5 { 1.0 } else { -1.0 };
             let x = brook(y) + side * (dice.between(least, most) + 0.10 * y * dice.roll());
             // Nothing stands right before the eye.
-            if y < 5.0 && x.abs() < 0.62 * y + 0.35 {
+            if y < 5.0 && x.abs() < 0.62 * y + 0.35 && small > 0.3 {
                 continue;
             }
             all.push([[x, y, ground(x, y) - 0.03, dice.roll() * TAU], [dice.between(small, large), dice.roll() * 9.0, 1.0, 0.0]]);
         }
-        all
+        self.crowd.add(kind, all);
+    }
+
+    /// Some of a kind only where they are put.
+    fn near(&mut self, kind: Shape, near: &[Spot]) {
+        self.some(kind, near, Many(0, (0.0, 1.0), (0.0, 1.0), (1.0, 1.0)));
+    }
+
+    /// What sits on a tree or hangs from one: x, y, z, turn, size.
+    fn high(&mut self, kind: Shape, spots: &[(f32, f32, f32, f32, f32)], hangs: bool) {
+        let dice = &mut self.dice;
+        let gives = if hangs { 1.0 } else { 0.0 };
+        self.crowd.add(kind, spots.iter().map(|&(x, y, z, turn, size)| [[x, y, z, turn], [size, dice.roll() * 9.0, 1.0, gives]]).collect::<Vec<_>>());
+    }
+}
+
+/// The tree that fell: where its broken end is, how it is turned, and how
+/// long and how thick it is.
+const FALLEN: (f32, f32, f32) = (1.50, 4.35, 0.36);
+const FALLEN_SIZE: (f32, f32) = (4.4, 0.27);
+
+/// The middle of it so far along; it lies on the bank.
+fn in_log(along: f32) -> (f32, f32, f32) {
+    let (x, y, turn) = FALLEN;
+    let (long, thick) = FALLEN_SIZE;
+    let at = |along: f32| (x + along * turn.cos(), y + along * turn.sin());
+    let low = |along: f32| ground(at(along).0, at(along).1);
+    (at(along).0, at(along).1, low(0.4) + (low(long) - low(0.4)) * along / long + thick * 0.72)
+}
+
+fn plant() -> Crowd {
+    let mut p = Planter { dice: Dice::new(41), crowd: Crowd::default() };
+    let (near, far) = (Fine(true), Fine(false));
+    // The tall ones that frame it all.
+    p.near(leaves::banana(4, 10, near), &[(-3.45, 4.7, -0.3, 1.0), (3.55, 4.4, 3.0, 0.92)]);
+    p.some(leaves::banana(5, 9, far), &[(4.6, 7.4, 2.7, 1.2), (-4.9, 8.2, 0.2, 1.25)], Many(8, (10.0, 22.0), (3.4, 8.0), (0.9, 1.4)));
+    p.near(leaves::tree_fern(21, 2.6), &[(-2.75, 7.6, 0.6, 1.0), (5.4, 10.5, 2.0, 1.2)]);
+    p.some(leaves::tree_fern(22, 1.7), &[(2.75, 6.9, 1.0, 1.0)], Many(8, (10.0, 21.0), (2.6, 7.0), (0.9, 1.5)));
+    p.some(leaves::palm(23, 3), &[(-4.3, 6.1, 0.8, 1.15), (4.35, 5.7, 0.0, 1.1)], Many(9, (7.5, 20.0), (2.8, 7.0), (0.8, 1.4)));
+    p.near(leaves::heliconia(24, near), &[(2.95, 5.2, 2.6, 1.05)]);
+    p.some(leaves::heliconia(25, far), &[(-3.35, 6.4, 5.4, 1.1)], Many(7, (8.0, 18.0), (2.2, 5.5), (0.8, 1.25)));
+    p.some(leaves::ginger(26, 10), &[(-2.95, 4.0, 0.2, 0.95), (3.9, 6.6, 1.2, 1.15)], Many(12, (6.5, 18.0), (2.2, 6.0), (0.8, 1.3)));
+    // Broad leaves at the height of the eye and below.
+    p.near(leaves::ear(1, 9, 1.35, near), &[(-2.45, 3.15, 0.4, 0.92)]);
+    p.near(leaves::ear(2, 8, 1.05, near), &[(2.05, 2.75, 2.0, 0.90), (-1.95, 4.7, 1.0, 0.85)]);
+    p.some(leaves::ear(3, 9, 1.5, far), &[(3.6, 6.1, 3.3, 1.0)], Many(26, (6.0, 21.0), (1.9, 6.5), (0.6, 1.25)));
+    p.near(leaves::slit(6, 11, near), &[(-1.80, 2.55, 0.6, 0.80), (2.55, 3.6, 1.8, 1.0)]);
+    p.some(leaves::slit(7, 11, far), &[(-3.0, 5.2, 0.0, 1.1)], Many(20, (5.5, 16.0), (1.7, 5.0), (0.8, 1.3)));
+    p.some(leaves::fan(27, 9), &[(-2.25, 5.6, 0.3, 0.95), (2.45, 5.9, 2.0, 0.85)], Many(12, (7.0, 18.0), (1.8, 5.5), (0.8, 1.4)));
+    p.near(leaves::nest(28, 22), &[(2.35, 4.25, 0.0, 0.62), (-1.62, 5.4, 1.0, 0.7), (-2.7, 3.55, 0.6, 0.66)]);
+    // Ferns and what stays low.
+    p.near(leaves::fern(8, 15, near), &[(-1.62, 3.35, 0.0, 0.66), (1.62, 3.5, 1.0, 0.62), (-2.2, 2.55, 2.0, 0.55)]);
+    p.some(leaves::fern(9, 13, far), &[], Many(46, (4.6, 18.0), (1.30, 5.0), (0.5, 1.25)));
+    p.near(leaves::tuft(29, 18, false, near), &[(-1.48, 2.75, 0.0, 0.72), (1.85, 3.9, 1.4, 0.80)]);
+    p.some(leaves::tuft(30, 15, false, far), &[], Many(15, (4.6, 13.0), (1.35, 3.6), (0.7, 1.3)));
+    p.near(leaves::tuft(31, 16, true, near), &[(1.50, 2.75, 0.9, 0.70), (-1.72, 4.05, 0.0, 0.85)]);
+    p.some(leaves::tuft(32, 14, true, far), &[], Many(13, (4.6, 12.0), (1.35, 3.2), (0.7, 1.2)));
+    p.some(leaves::strap(11, 26), &[(-1.50, 4.5, 0.0, 0.72), (2.02, 4.75, 1.0, 0.80), (1.36, 3.12, 0.4, 0.46)], Many(9, (5.0, 12.0), (1.4, 3.0), (0.55, 0.95)));
+    p.some(leaves::shrub(10, false), &[], Many(34, (6.0, 25.0), (2.4, 9.0), (0.7, 1.7)));
+    p.some(leaves::shrub(33, true), &[(-3.9, 5.3, 0.0, 1.0), (3.2, 7.6, 0.0, 1.1)], Many(30, (6.5, 26.0), (2.2, 9.5), (0.7, 1.8)));
+    p.some(leaves::grass(34, 46), &[(-1.20, 2.9, 0.0, 0.6), (1.22, 3.35, 0.0, 0.6), (-0.98, 4.6, 0.0, 0.7), (1.28, 4.5, 0.0, 0.7)], Many(80, (3.4, 14.0), (0.85, 3.2), (0.28, 0.95)));
+    p.some(leaves::creeper(35, 90, 0.052), &[(-1.25, 3.2, 0.0, 0.9), (1.28, 2.95, 0.0, 0.9), (-1.35, 3.8, 1.0, 1.0), (1.42, 3.7, 1.0, 1.0)], Many(70, (3.2, 13.0), (0.95, 3.4), (0.29, 1.4)));
+    p.some(leaves::creeper(36, 60, 0.085), &[(-1.75, 3.0, 0.0, 0.8)], Many(50, (3.6, 14.0), (1.2, 4.0), (0.29, 1.4)));
+    // Trees, and what hangs between them.
+    p.near(trunk(12, 0.42, 2.5, near), &[(-3.9, 8.2, 0.0, 1.0), (4.9, 9.6, 1.0, 1.0)]);
+    p.some(trunk(42, 0.42, 2.5, far), &[], Many(8, (12.0, 27.0), (2.6, 11.0), (0.7, 1.2)));
+    p.near(trunk(13, 0.26, 2.0, near), &[(2.9, 7.9, 0.0, 1.0)]);
+    p.some(trunk(43, 0.26, 2.0, far), &[(-2.7, 11.8, 2.0, 1.1)], Many(14, (12.0, 28.0), (1.9, 11.0), (0.7, 1.4)));
+    p.some(trunk(14, 0.62, 3.0, far), &[(-6.4, 12.5, 0.5, 1.15), (3.8, 15.0, 0.0, 1.1)], Many(3, (17.0, 27.0), (4.0, 11.0), (0.9, 1.2)));
+    p.high(vine(15, 5.5, 0.85), &[(-2.9, 5.4, 6.6, 0.0, 1.0), (3.5, 6.4, 7.0, 1.0, 1.0), (-1.5, 8.6, 7.6, 2.0, 1.0), (5.7, 8.7, 7.7, 3.0, 1.0), (0.6, 13.0, 9.6, 4.0, 1.0)], true);
+    p.high(vine(16, 4.0, 0.45), &[(2.75, 4.9, 5.4, 0.0, 1.0), (-3.5, 6.3, 6.6, 1.0, 1.0), (1.2, 7.2, 7.2, 2.0, 1.0), (-0.7, 10.6, 8.2, 3.0, 1.0), (4.3, 7.6, 6.9, 4.0, 1.0)], true);
+    p.high(vine(17, 4.6, 0.0), &[(-2.1, 7.0, 7.0, 0.0, 1.0), (2.2, 9.4, 8.0, 2.0, 1.0), (-4.4, 7.4, 6.6, 1.0, 1.0), (1.75, 6.0, 6.3, 0.5, 1.0)], true);
+    p.high(liana(18, ([-3.7, 8.0, 5.4], [2.9, 7.8, 5.9]), 1.15), &[(0.0, 0.0, 0.0, 0.0, 1.0)], true);
+    p.high(liana(19, ([-6.0, 12.0, 6.6], [4.9, 9.6, 6.2]), 1.7), &[(0.0, 0.0, 0.0, 0.0, 1.0)], true);
+    p.high(leaves::bough(37), &[(-4.1, 4.4, 3.95, -0.25, 1.0), (4.2, 4.6, 4.05, 3.45, 1.0), (-4.3, 7.0, 5.0, 0.15, 1.2), (4.6, 7.5, 5.3, 2.85, 1.25)], true);
+    // The fallen tree and its garden, then those on the trunks.
+    let (long, thick) = FALLEN_SIZE;
+    let ((x, y, z), (_, _, end)) = (in_log(0.0), in_log(long));
+    p.high(log(20, long, thick, (end - z) / long), &[(x, y, z, FALLEN.2, 1.0)], true);
+    let garden = |along: f32, size: f32, turn: f32| {
+        let (x, y, z) = in_log(along);
+        (x, y, z + FALLEN_SIZE.1 * 0.88, turn, size)
     };
-    let [ear_a, ear_b, ear_c] = k.ears;
-    crowd.add(ear_a, some(&mut dice, &[(-2.35, 3.1, 0.4, 1.0), (2.9, 4.2, 2.4, 1.05)], 18, (4.5, 20.0), (1.9, 6.0), (0.75, 1.2)));
-    crowd.add(ear_b, some(&mut dice, &[(1.95, 2.75, 2.0, 0.95), (-1.95, 4.5, 1.0, 0.9)], 22, (4.5, 18.0), (1.6, 4.5), (0.7, 1.2)));
-    crowd.add(ear_c, some(&mut dice, &[(3.4, 5.6, 3.3, 1.0)], 12, (6.0, 22.0), (2.6, 7.0), (0.8, 1.25)));
-    let [banana_a, banana_b] = k.bananas;
-    crowd.add(banana_a, some(&mut dice, &[(-3.3, 4.7, -0.3, 1.05), (4.2, 6.6, 2.7, 1.15)], 9, (7.0, 22.0), (3.0, 7.5), (0.9, 1.4)));
-    crowd.add(banana_b, some(&mut dice, &[(3.35, 4.1, 3.0, 0.95), (-4.4, 6.9, 0.2, 1.2)], 9, (8.0, 22.0), (3.0, 7.5), (0.9, 1.4)));
-    let [slit_a, slit_b] = k.slits;
-    crowd.add(slit_a, some(&mut dice, &[(-1.72, 2.45, 0.6, 0.85), (2.5, 3.5, 1.8, 1.05)], 14, (4.0, 14.0), (1.5, 4.5), (0.8, 1.3)));
-    crowd.add(slit_b, some(&mut dice, &[(-2.8, 3.7, 0.0, 1.15)], 14, (4.5, 16.0), (1.7, 5.0), (0.8, 1.3)));
-    let [fern_a, fern_b] = k.ferns;
-    crowd.add(fern_a, some(&mut dice, &[(-1.55, 3.3, 0.0, 0.62), (1.65, 3.5, 1.0, 0.66)], 34, (4.0, 17.0), (1.35, 5.0), (0.6, 1.3)));
-    crowd.add(fern_b, some(&mut dice, &[], 36, (4.5, 19.0), (1.35, 5.5), (0.55, 1.2)));
-    crowd.add(k.shrub, some(&mut dice, &[], 60, (6.5, 26.0), (2.4, 9.5), (0.7, 1.9)));
-    let [bloom] = k.blooms;
-    crowd.add(bloom, some(&mut dice, &[(-1.62, 3.95, 0.0, 0.62), (1.98, 4.6, 1.0, 0.70)], 7, (5.0, 11.0), (1.4, 2.8), (0.55, 0.85)));
-    let [trunk_a, trunk_b, trunk_c] = k.trunks;
-    crowd.add(trunk_a, some(&mut dice, &[(-3.9, 8.2, 0.0, 1.0), (4.9, 9.6, 1.0, 1.0)], 9, (12.0, 27.0), (2.6, 11.0), (0.7, 1.2)));
-    crowd.add(trunk_b, some(&mut dice, &[(2.9, 7.4, 0.0, 1.0), (-2.7, 11.8, 2.0, 1.1)], 16, (12.0, 28.0), (1.9, 11.0), (0.7, 1.4)));
-    crowd.add(trunk_c, some(&mut dice, &[(-6.4, 12.5, 0.5, 1.15), (3.8, 15.0, 0.0, 1.1)], 3, (17.0, 27.0), (4.0, 11.0), (0.9, 1.2)));
-    let [vine_a, vine_b] = k.vines;
-    let mut hang = |many: &[(f32, f32, f32)]| -> Vec<Place> { many.iter().map(|&(x, y, z)| [[x, y, z, dice.roll() * TAU], [1.0, dice.roll() * 9.0, 1.0, 1.0]]).collect() };
-    crowd.add(vine_a, hang(&[(-2.9, 5.4, 6.6), (3.5, 6.4, 7.0), (-1.5, 8.6, 7.6), (2.2, 9.4, 8.0), (-5.0, 9.0, 7.8), (5.7, 8.7, 7.7), (0.6, 13.0, 9.6)]));
-    crowd.add(vine_b, hang(&[(2.75, 4.9, 5.4), (-3.5, 6.3, 6.6), (1.2, 7.2, 7.2), (-0.7, 10.6, 8.2), (4.3, 7.6, 6.9), (-2.2, 7.4, 7.0)]));
-    let [rock_a, rock_b] = k.rocks;
-    let stones = |list: &[(f32, f32, f32, f32)]| -> Vec<Place> { list.iter().map(|&(x, y, turn, size)| [[x, y, ground(x, y).max(-0.12), turn], [size, 0.0, 0.0, 0.0]]).collect() };
-    crowd.add(rock_a, stones(&[(-0.95, 4.1, 0.4, 0.62), (1.35, 5.3, 1.9, 0.85), (-0.5, 7.4, 2.7, 0.7), (1.5, 9.2, 0.0, 1.1), (-1.35, 3.0, 0.0, 0.5)]));
-    crowd.add(rock_b, stones(&[(1.02, 3.6, 0.9, 0.45), (-1.35, 5.9, 0.2, 0.95), (0.75, 6.6, 1.4, 0.5), (-1.0, 9.4, 2.2, 0.9), (0.2, 11.6, 1.0, 0.8)]));
-    crowd
+    p.high(leaves::fern(38, 11, near), &[garden(0.75, 0.36, 0.0), garden(1.9, 0.5, 2.0), garden(2.6, 0.42, 1.0)], false);
+    p.high(leaves::strap(39, 24), &[garden(1.3, 0.62, 0.0), (-3.62, 7.72, 2.5, 0.0, 0.9), (2.72, 7.55, 3.1, 1.0, 0.8), (4.65, 9.0, 3.4, 0.0, 1.0)], false);
+    p.high(leaves::nest(40, 20), &[(-3.58, 7.70, 3.55, 0.4, 0.95), (3.05, 7.55, 2.35, 2.0, 0.75), (4.55, 9.05, 4.6, 1.0, 1.1)], false);
+    p.high(leaves::orchid(41), &[garden(0.42, 0.85, 0.3), (-3.55, 7.68, 1.85, 0.2, 1.15), (2.75, 7.50, 1.75, -0.2, 1.1)], false);
+    let [rock_a, rock_b] = [rock(17), rock(18)];
+    let stones = |list: &[Spot]| -> Vec<Place> { list.iter().map(|&(x, y, turn, size)| [[x, y, ground(x, y).max(-0.12), turn], [size, 0.0, 0.0, 0.0]]).collect() };
+    p.crowd.add(rock_a, stones(&[(-0.95, 4.1, 0.4, 0.62), (1.35, 5.3, 1.9, 0.85), (-0.5, 7.4, 2.7, 0.7), (1.5, 9.2, 0.0, 1.1), (-1.15, 2.95, 0.0, 0.5), (0.72, 4.6, 0.9, 0.24), (-0.62, 3.45, 2.2, 0.20)]));
+    p.crowd.add(rock_b, stones(&[(1.02, 3.6, 0.9, 0.45), (-1.05, 6.5, 0.2, 0.7), (0.75, 6.6, 1.4, 0.5), (-1.0, 9.4, 2.2, 0.9), (0.2, 11.6, 1.0, 0.8), (0.88, 3.05, 1.3, 0.17), (-0.70, 4.75, 0.3, 0.26)]));
+    p.crowd
 }
 
 pub(super) struct Built {
@@ -135,7 +215,7 @@ pub(super) struct Forest {
 impl Forest {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
         let over = |name, vertex: &str, fragment: &str| program(gl, name, &[vertex], &[OVER, WOODS, fragment]);
-        let (sees, stands, grows) = (include_str!("sky.vert"), include_str!("solid.vert"), include_str!("forest.vert"));
+        let (sees, stands, grows) = (include_str!("sky.vert"), include_str!("solid.vert"), concat!(include_str!("forest.kinds.glsl"), include_str!("forest.vert")));
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         Ok(Self {
             block: gl.block(SIDE as i32, &built.block)?,
@@ -144,7 +224,7 @@ impl Forest {
             water: mesh(&built.water)?,
             square: gl.grid(1)?,
             dome: over("forest mist", sees, include_str!("forest.mist.frag"))?,
-            leaf: over("forest leaves", grows, include_str!("forest.leaf.frag"))?,
+            leaf: over("forest leaves", grows, concat!(include_str!("forest.kinds.glsl"), include_str!("forest.leaf.frag")))?,
             above: over("forest shade", grows, include_str!("forest.above.frag"))?,
             soil: over("forest soil", stands, include_str!("forest.soil.frag"))?,
             brook: over("brook", stands, include_str!("forest.brook.frag"))?,
@@ -162,6 +242,7 @@ impl Forest {
             .picture("uShade", 1, Some(&self.shade.picture))
             .v4("uShaded", SHADED)
             .f("uSecs", frame.secs)
+            .f("uRain", rain(frame.secs))
             .f("uExposure", 1.0)
             .f("uFlat", 0.0)
             .f("uDown", if mirrored { -1.0 } else { 1.0 })
@@ -179,7 +260,8 @@ impl Forest {
         unsafe { gl.raw.enable(glow::DEPTH_TEST) };
         let u = self.with(frame, &self.leaf, size, mirrored);
         self.stand.show(&u, 2);
-        self.stand.draw(gl, &u, frame.plenty.detail);
+        // The brook shows little of them.
+        self.stand.draw(gl, &u, frame.plenty.detail * if mirrored { 0.4 } else { 1.0 });
         self.with(frame, &self.soil, size, mirrored);
         gl.draw(&self.ground);
     }
@@ -257,6 +339,29 @@ mod tests {
     use super::*;
 
     #[test]
+    fn the_rain_lets_up_and_comes_back() {
+        let all: Vec<f32> = (0..300).map(|s| rain(s as f32)).collect();
+        assert!(all.iter().all(|r| (0.05..=1.0).contains(r)));
+        for hard in [true, false] {
+            // For a good while each time, and never at a jump.
+            let count = all.iter().filter(|r| if hard { **r > 0.9 } else { **r < 0.1 }).count();
+            assert!((40..160).contains(&count), "{hard} {count}");
+        }
+        assert!(all.windows(2).all(|w| (w[0] - w[1]).abs() < 0.04));
+    }
+
+    #[test]
+    fn all_that_grows_is_whole() {
+        for (n, shape) in plant().kinds.iter().enumerate() {
+            assert!(!shape.order.is_empty() && shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
+            for p in shape.points.as_chunks::<{ super::super::shape::POINT }>().0 {
+                assert!(p.iter().all(|v| v.is_finite()), "{n}: {p:?}");
+                assert!((0.0..=19.0).contains(&p[6]) && (0.0..=1.0).contains(&p[8]) && (0.0..=1.0).contains(&p[9]), "{n}: {p:?}");
+            }
+        }
+    }
+
+    #[test]
     fn the_brook_is_free_and_leaves_stand_beside_it() {
         for y in [2.0, 6.0, 12.0, 20.0] {
             assert!(ground(brook(y), y) < -0.1 && ground(brook(y) + 4.0, y) > 0.1, "{y}");
@@ -264,7 +369,17 @@ mod tests {
         let crowd = plant();
         assert_eq!(crowd.kinds.len(), crowd.places.runs.len());
         assert!(crowd.places.all.len() > 250);
-        // None but stones stands where the eye does.
-        assert!(crowd.places.all.iter().all(|[at, how]| how[2] == 0.0 || at[1] > 2.0));
+        // And none of it is right before the eye.
+        for (n, (kind, (first, count))) in crowd.kinds.iter().zip(&crowd.places.runs).enumerate() {
+            for [at, how] in &crowd.places.all[*first as usize..(first + count) as usize] {
+                let (sin, cos) = at[3].sin_cos();
+                for p in kind.points.as_chunks::<{ super::super::shape::POINT }>().0 {
+                    let x = at[0] + how[0] * (p[0] * cos - p[1] * sin);
+                    let y = at[1] + how[0] * (p[0] * sin + p[1] * cos);
+                    let z = at[2] + how[0] * p[2];
+                    assert!(y > 2.2 || x.abs() > 0.45 || !(0.9..2.2).contains(&z), "{n}: {x} {y} {z}");
+                }
+            }
+        }
     }
 }

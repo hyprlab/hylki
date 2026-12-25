@@ -3108,7 +3108,8 @@ computer yet are not downloaded for it while Hylki
 - **Vaporwave:** a glowing grid, a low sun, palms and marble columns.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and run down it.
-- **Rainforest:** broad wet leaves over a brook, in light rain.
+- **Rainforest:** palms, tree ferns, lianas and flowers along a brook. The rain
+  comes on and lets up again.
 - **Coral Reef:** beams of light from the waves above, and fish, rays, turtles
   and jellyfish that come and go.
 

@@ -1,3 +1,5 @@
+uniform float uRain;     // how hard it rains, up to 1
+
 // Light that comes down through the gap in shafts, soft rain in it, and
 // drops that fall from the leaves.
 void main() {
@@ -11,7 +13,7 @@ void main() {
     float shaft = smoothstep(0.42, 0.80, block(vec3(a * 1.15 + 0.0022 * uSecs, 0.3, 0.0035 * uSecs)).b) * 0.7
                 + smoothstep(0.45, 0.85, block(vec3(a * 3.1 - 0.0030 * uSecs, 0.7, 0.2)).b) * 0.4;
     shaft *= smoothstep(-0.42, 0.55, q.y) * exp(-pow((q.x - 0.06) * 1.35, 2.0));
-    vec3 light = vec3(0.60, 0.80, 0.58) * shaft * 0.24;
+    vec3 light = vec3(0.60, 0.80, 0.58) * shaft * (0.34 - 0.10 * uRain);
     float cover = 0.0;
     for (int i = 0; i < 4; i++) {
         float n = float(i), off = 1.6 + 1.9 * n;
@@ -21,12 +23,14 @@ void main() {
         float lane = floor(g.x), h = hash(vec2(lane, n));
         g.y += uSecs * (5.2 + 1.4 * h) + 11.0 * h;
         vec2 cell = vec2(lane, floor(g.y));
-        if (hash(cell + 5.0 * n) < 0.66) continue;
+        // The fewer there are, the more are none.
+        float there = smoothstep(0.0, 0.04, hash(cell + 5.0 * n) - 1.0 + 0.36 * uRain);
+        if (there <= 0.0) continue;
         float d = abs(fract(g.x) - 0.2 - 0.6 * hash(cell + 2.0)) * size.x, pixel = 2.0 * length(uUp) / uSize.y * off;
         float wide = 0.0016 + 0.0012 * off * 0.4;
         float f = fract(g.y), long_ = 0.20 + 0.18 * h;
         float streak = smoothstep(wide + pixel, wide * 0.3, d) * clamp(wide / pixel * 1.6, 0.2, 1.0) * smoothstep(0.0, 0.03, f) * smoothstep(long_, long_ * 0.3, f);
-        cover += streak * (0.42 - 0.06 * n);
+        cover += streak * there * (0.42 - 0.06 * n);
     }
     // Heavy drops from the tips, each from a place of its own.
     for (int i = 0; i < 9; i++) {

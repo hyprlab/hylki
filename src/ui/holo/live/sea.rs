@@ -4,8 +4,8 @@
 use std::f32::consts::{PI, TAU};
 
 use super::plants::ball;
-use super::shape::{add, sub, times, unit, Dice, Shape, V3};
-use super::swimmers::{on, Curve, BODY, FIN, LIMB, TAIL};
+use super::shape::{add, on, sub, times, unit, Curve, Dice, Shape, V3};
+use super::swimmers::{BODY, FIN, LIMB, TAIL};
 
 /// A thin fin between two edges, each given by how far along it one is.
 fn fin(shape: &mut Shape, part: f32, root: impl Fn(f32) -> V3, edge: impl Fn(f32) -> V3) {

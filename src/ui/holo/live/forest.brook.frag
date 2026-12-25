@@ -1,6 +1,8 @@
 // The brook: clear, quick, and dimpled by the rain.
 in vec3 vAt;
 
+uniform float uRain;     // how hard it rains, up to 1
+
 vec2 rings(vec2 p) {
     vec2 sum = vec2(0.0);
     for (int i = 0; i < 3; i++) {
@@ -9,7 +11,7 @@ vec2 rings(vec2 p) {
         float beat = uSecs * (0.75 + 0.2 * n) + 9.0 * hash(cell + n), age = fract(beat);
         vec2 h = hash2(cell + floor(beat) * 1.7), d = fract(q) - 0.3 - 0.4 * h;
         float r = length(d), ring = r - 0.42 * age;
-        sum += d / max(r, 0.01) * sin(ring * 60.0) * exp(-ring * ring * 420.0) * (1.0 - age) * smoothstep(0.30, 0.22, r) * step(0.30, h.x);
+        sum += d / max(r, 0.01) * sin(ring * 60.0) * exp(-ring * ring * 420.0) * (1.0 - age) * smoothstep(0.30, 0.22, r) * step(1.0 - 0.70 * uRain, h.x);
     }
     return sum;
 }

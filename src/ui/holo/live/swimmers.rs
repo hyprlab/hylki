@@ -3,7 +3,7 @@
 
 use std::f32::consts::{PI, TAU};
 
-use super::shape::{add, cross, mix, sub, times, unit, Shape, V3};
+use super::shape::{add, cross, mix, on, sub, times, unit, Curve, Shape, V3};
 
 /// The parts of an animal, for the shader.
 pub(super) const BODY: f32 = 0.0;
@@ -21,34 +21,6 @@ const SKIN: f32 = 6.0;
 /// Where a fish's body begins and where its tail does.
 const NOSE: f32 = 0.5;
 const ROOT: f32 = -0.30;
-
-/// Some value along something, given at a few places: a curve through them
-/// that never swings past them.
-pub(super) type Curve = [(f32, f32)];
-
-pub(super) fn on(curve: &Curve, t: f32) -> f32 {
-    let last = curve.len() - 1;
-    if t <= curve[0].0 {
-        return curve[0].1;
-    }
-    if t >= curve[last].0 {
-        return curve[last].1;
-    }
-    let i = curve.iter().rposition(|p| p.0 <= t).unwrap_or(0).min(last - 1);
-    let slope = |k: usize| (curve[k + 1].1 - curve[k].1) / (curve[k + 1].0 - curve[k].0);
-    let lean = |k: usize| match k {
-        0 => slope(0),
-        k if k == last => slope(last - 1),
-        k => {
-            let (a, b) = (slope(k - 1), slope(k));
-            if a * b <= 0.0 { 0.0 } else { 2.0 * a * b / (a + b) }
-        }
-    };
-    let ((x0, y0), (x1, y1)) = (curve[i], curve[i + 1]);
-    let (wide, s) = (x1 - x0, (t - x0) / (x1 - x0));
-    let (s2, s3) = (s * s, s * s * s);
-    y0 * (2.0 * s3 - 3.0 * s2 + 1.0) + lean(i) * wide * (s3 - 2.0 * s2 + s) + y1 * (3.0 * s2 - 2.0 * s3) + lean(i + 1) * wide * (s3 - s2)
-}
 
 /// A fin along the back or the belly.
 struct Ridge {
