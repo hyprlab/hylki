@@ -181,6 +181,11 @@ struct Inner {
     stale: RefCell<HashSet<Key>>,
     /// The sheets whose page is in colors no longer used.
     worn_out: RefCell<HashSet<Key>>,
+    /// Since when the sheets go from light to dark or back, whether the
+    /// front one still has to, and when the last of the others did.
+    recolored: Cell<Option<Instant>>,
+    front_first: Cell<bool>,
+    turned_at: Cell<Option<Instant>>,
     reface: Cell<Option<Instant>>,
     state: Cell<State>,
     /// The window's picture on its way to the card, and its size.
@@ -372,6 +377,9 @@ impl HoloStage {
             ahead,
             stale: RefCell::default(),
             worn_out: RefCell::default(),
+            recolored: Cell::new(None),
+            front_first: Cell::new(false),
+            turned_at: Cell::new(None),
             reface: Cell::new(None),
             state: Cell::new(State::Off),
             still: RefCell::default(),

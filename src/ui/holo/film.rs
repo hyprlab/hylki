@@ -21,6 +21,11 @@ use super::scenery::PATIENCE;
 use super::sway::{DEEPER, NEARER};
 use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State};
 
+/// How long the front sheet may take to turn light or dark before those
+/// behind it do without it, and what lies between one of them and the next.
+const FRONT_WAIT: Duration = Duration::from_millis(1200);
+const NEXT_TURNS: Duration = Duration::from_millis(30);
+
 /// Hidden, the reader still has to be drawn, or WebKit waits for a frame
 /// that never comes and a message never reports in. This is under one step
 /// of an eight-bit color.
@@ -224,7 +229,28 @@ impl HoloStage {
             self.hide_face();
         }
         self.dress();
+        let inner = &self.0;
+        inner.recolored.set(Some(Instant::now()));
+        inner.front_first.set(inner.scene.borrow().front().is_some() && !inner.empty.get());
         self.wake();
+    }
+
+    /// Whether the front sheet has yet to turn light or dark. Those behind
+    /// it wait for that, and follow it one after another.
+    fn waits_for_front(&self) -> bool {
+        let inner = &self.0;
+        let late = inner.recolored.get().is_none_or(|at| at.elapsed() > FRONT_WAIT);
+        if late || inner.shown.get() > 0.0 {
+            inner.front_first.set(false);
+        }
+        inner.front_first.get()
+    }
+
+    /// Whether the sheets are still at it.
+    fn turns_over(&self) -> bool {
+        let inner = &self.0;
+        let recent = inner.recolored.get().is_some_and(|at| at.elapsed() < 2 * FRONT_WAIT);
+        recent && (inner.front_first.get() || !inner.worn_out.borrow().is_empty())
     }
 
     pub(super) fn with_painter<T>(&self, f: impl FnOnce(&mut Painter) -> T) -> Option<T> {
@@ -413,6 +439,11 @@ impl HoloStage {
     /// Whether a page drawn ahead can go on a sheet now: not while the
     /// window comes apart or together, or its sheets change their width.
     pub(crate) fn takes_pages(&self) -> bool {
+        // One drawn ahead would be light or dark before its turn.
+        self.lies_still() && !self.turns_over()
+    }
+
+    fn lies_still(&self) -> bool {
         let inner = &self.0;
         let scene = inner.scene.borrow();
         inner.state.get() == State::On
@@ -442,7 +473,7 @@ impl HoloStage {
     pub(super) fn reader_ready(&self) {
         let inner = &self.0;
         let Some(key) = inner.scene.borrow().front() else { return };
-        if inner.empty.get() || inner.shown.get() > 0.0 || inner.real.borrow().contains_key(&key) || !self.takes_pages() {
+        if inner.empty.get() || inner.shown.get() > 0.0 || inner.real.borrow().contains_key(&key) || !self.lies_still() {
             return;
         }
         let this = self.clone();
@@ -454,9 +485,11 @@ impl HoloStage {
             }
             let inner = &this.0;
             let front = inner.scene.borrow().front();
-            if front == Some(key) && !inner.empty.get() && inner.shown.get() == 0.0 && !inner.swap.held() && this.takes_pages() {
+            if front == Some(key) && !inner.empty.get() && inner.shown.get() == 0.0 && !inner.swap.held() && this.lies_still() {
                 if let Some(still) = inner.swap.picture() {
                     this.lay_still(key, &still, true);
+                    inner.front_first.set(false);
+                    inner.turned_at.set(Some(Instant::now() + 2 * NEXT_TURNS));
                     this.wake();
                 }
             }
@@ -503,10 +536,15 @@ impl HoloStage {
         let to = self.layout_to();
         let native = inner.stage.native();
         let scale = native.as_ref().and_then(|n| n.surface()).map_or(1.0, |s| s.scale()) as f32;
+        let waits = self.waits_for_front() || inner.turned_at.get().is_some_and(|at| at.elapsed() < NEXT_TURNS);
         for key in keys {
             let has = |f: fn(&Painter, Key) -> bool| inner.painter.borrow().as_ref().is_some_and(|p| f(p, key));
             let Some(page): Option<Page> = inner.pages.borrow().get(&key).cloned() else { continue };
             // Set again for another width only once it lies still.
+            let worn_out = still && inner.worn_out.borrow().contains(&key);
+            if worn_out && waits {
+                continue;
+            }
             let stale = still && inner.stale.borrow().contains(&key);
             if !has(Painter::has_name) || stale {
                 inner.stale.borrow_mut().remove(&key);
@@ -514,12 +552,18 @@ impl HoloStage {
                 let inks = inner.look.borrow().as_ref().map(|(_, i)| *i);
                 let (Some(renderer), Some(inks)) = (renderer, inks) else { return false };
                 let strip = page::strip(inner.stage.upcast_ref(), &renderer, &page, &inks, to.paper.w, scale);
-                if let Some(Err(why)) = self.with_painter(|p| p.set_name(key, &strip)) {
+                if let Some(Err(why)) = self.with_painter(|p| p.set_name(key, &strip, worn_out)) {
                     tracing::warn!(target: "hylki::holo", "no name for {key:?}: {why}");
                 }
-                return true;
+                // One that turns light or dark does so as a whole.
+                if !worn_out {
+                    return true;
+                }
             }
-            let worn_out = still && inner.worn_out.borrow_mut().remove(&key);
+            if worn_out {
+                inner.worn_out.borrow_mut().remove(&key);
+                inner.turned_at.set(Some(Instant::now()));
+            }
             if has(Painter::has_page) && !worn_out {
                 continue;
             }
@@ -722,6 +766,16 @@ impl HoloStage {
         if settled && !inner.empty.get() && inner.shown.get() < 1.0 {
             coming = true;
             if !inner.swap.held() && inner.changed.get().elapsed().as_millis() > REST_MS {
+                // Its sheet turns light or dark with it, edge and all, and
+                // the next one a moment after.
+                if self.waits_for_front() {
+                    inner.front_first.set(false);
+                    inner.turned_at.set(Some(Instant::now() + 2 * NEXT_TURNS));
+                    let front = inner.scene.borrow().front();
+                    if let (Some(key), Some(still)) = (front, inner.swap.picture()) {
+                        self.lay_still(key, &still, true);
+                    }
+                }
                 let by = if self.still_life() { 1.0 } else { ms / COME_UP_MS };
                 to(&inner.shown, 1.0, by);
                 self.show_face();
@@ -757,7 +811,7 @@ impl HoloStage {
             }
         }
         let moving = inner.scene.borrow().moving() && !inner.paused.get();
-        draw || moving || coming || writing || browsing || alive || inner.resized.get().is_some()
+        draw || moving || coming || self.turns_over() || writing || browsing || alive || inner.resized.get().is_some()
     }
 
     /// The window has another size: the pages are set for it once it stops

@@ -138,8 +138,25 @@ struct Leaf {
     turned: f32,
 }
 
+/// Put `page` in the place of `key`'s: at once, or with `fade` over it.
+fn turn_leaf(gl: &Gl, leaves: &mut HashMap<Key, Leaf>, key: Key, page: Picture, fade: bool) {
+    let mut was = None;
+    if let Some(old) = leaves.remove(&key) {
+        let mut gone = vec![old.was];
+        if fade { was = Some(old.page) } else { gone.push(Some(old.page)) }
+        for picture in gone.into_iter().flatten() {
+            gl.drop_picture(picture);
+        }
+    }
+    let turned = if was.is_some() { 0.0 } else { 1.0 };
+    leaves.insert(key, Leaf { page, was, turned });
+}
+
 /// How long a page takes to give way to a truer one.
 const TURN_PAGE_MS: f32 = 190.0;
+
+/// How much of the room shows through a sheet wholly in the haze.
+const GLASS: f32 = 0.92;
 
 /// What a sheet has on it.
 #[derive(Clone, Copy, Default)]
@@ -149,7 +166,7 @@ struct Dress<'a> {
     was: Option<&'a Picture>,
     turned: f32,
     /// The strip that says which message it is, and how much of that shows.
-    name: Option<&'a Picture>,
+    name: Option<&'a Leaf>,
     named: f32,
     /// The heading it has while pulled up, and how much of that shows.
     head: Option<&'a Picture>,
@@ -159,6 +176,9 @@ struct Dress<'a> {
     /// How much finer its corners are, for a sheet smaller than the paper:
     /// 0 as on that, toward 1.
     small: f32,
+    /// How much of a glass it is: the farther back, the more of the room
+    /// shows through it, and of that alone.
+    glass: f32,
     /// The part of the window it was.
     from: Option<([f32; 4], (f32, f32))>,
 }
@@ -182,6 +202,8 @@ pub(super) struct Painter {
     grid: Mesh,
     solid: Mesh,
     canvas: Option<Canvas>,
+    /// The room before any sheet is in it.
+    bare: Option<Canvas>,
     /// The two places, while one turns into the other.
     both: [Option<Canvas>; 2],
     arrows: Option<Canvas>,
@@ -189,7 +211,7 @@ pub(super) struct Painter {
     /// in window pixels.
     still: Option<(Picture, (f32, f32))>,
     pages: HashMap<Key, Leaf>,
-    names: HashMap<Key, Picture>,
+    names: HashMap<Key, Leaf>,
     /// Those of sheets that were pointed at, for the size they show at.
     heads: HashMap<Key, (Picture, Heading)>,
     /// The pages on the tiles of the wall.
@@ -221,6 +243,7 @@ impl Painter {
             solid: gl.mesh(&points, &order, &[3, 3])?,
             gl,
             canvas: None,
+            bare: None,
             both: [None, None],
             arrows: None,
             still: None,
@@ -252,24 +275,14 @@ impl Painter {
     /// on it now.
     pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
         let page = self.gl.upload(texture)?;
-        let mut was = None;
-        if let Some(old) = self.pages.remove(&key) {
-            let mut gone = vec![old.was];
-            if fade { was = Some(old.page) } else { gone.push(Some(old.page)) }
-            for picture in gone.into_iter().flatten() {
-                self.gl.drop_picture(picture);
-            }
-        }
-        let turned = if was.is_some() { 0.0 } else { 1.0 };
-        self.pages.insert(key, Leaf { page, was, turned });
+        turn_leaf(&self.gl, &mut self.pages, key, page, fade);
         Ok(())
     }
 
-    pub(super) fn set_name(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
-        let picture = self.gl.upload(texture)?;
-        if let Some(old) = self.names.insert(key, picture) {
-            self.gl.drop_picture(old);
-        }
+    /// The same for the strip that says which message it is.
+    pub(super) fn set_name(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
+        let name = self.gl.upload(texture)?;
+        turn_leaf(&self.gl, &mut self.names, key, name, fade);
         Ok(())
     }
 
@@ -314,7 +327,7 @@ impl Painter {
     /// Let the pages that change go on changing. Whether any still does.
     pub(super) fn turn_pages(&mut self, ms: f32) -> bool {
         let mut turning = false;
-        for leaf in self.pages.values_mut().filter(|l| l.turned < 1.0) {
+        for leaf in self.pages.values_mut().chain(self.names.values_mut()).filter(|l| l.turned < 1.0) {
             leaf.turned = (leaf.turned + ms / TURN_PAGE_MS).min(1.0);
             turning = true;
             if leaf.turned >= 1.0 {
@@ -336,23 +349,18 @@ impl Painter {
 
     pub(super) fn keep_pages(&mut self, keep: impl Fn(Key) -> bool) {
         let gl = &self.gl;
-        self.pages.retain(|key, leaf| {
-            let stays = keep(*key);
-            if !stays {
-                gl.drop_picture(leaf.page);
-                if let Some(was) = leaf.was.take() {
-                    gl.drop_picture(was);
+        for leaves in [&mut self.pages, &mut self.names] {
+            leaves.retain(|key, leaf| {
+                let stays = keep(*key);
+                if !stays {
+                    gl.drop_picture(leaf.page);
+                    if let Some(was) = leaf.was.take() {
+                        gl.drop_picture(was);
+                    }
                 }
-            }
-            stays
-        });
-        self.names.retain(|key, picture| {
-            let stays = keep(*key);
-            if !stays {
-                gl.drop_picture(*picture);
-            }
-            stays
-        });
+                stays
+            });
+        }
         self.heads.retain(|key, (picture, _)| {
             let stays = keep(*key);
             if !stays {
@@ -368,7 +376,7 @@ impl Painter {
         self.keep_pages(|_| false);
         self.keep_thumbs(|_| false);
         self.drop_both();
-        for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
+        for canvas in [self.canvas.take(), self.bare.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
         }
         for program in [self.sheet, self.shadow, self.turn, self.lens, self.arrow, self.control] {
@@ -396,6 +404,7 @@ impl Painter {
             return Ok(());
         }
         fit(&self.gl, &mut self.canvas, w, h, 0)?;
+        fit(&self.gl, &mut self.bare, w, h, 0)?;
         let scale = w as f32 / view.layout.width;
         if view.arrows > 0.0 || view.cubed > 0.0 {
             self.draw_arrows(view, scale)?;
@@ -431,6 +440,9 @@ impl Painter {
             Some(wave) => self.draw_turn(view, wave),
             None => self.draw_room(view, place),
         }
+        if let Some(bare) = &self.bare {
+            self.gl.copy(canvas, bare);
+        }
         // SAFETY: as above.
         unsafe {
             self.gl.raw.enable(glow::BLEND);
@@ -458,6 +470,7 @@ impl Painter {
                 paper: true,
                 from: sheet.origin.and_then(|r| self.cut(&r)),
                 small: 0.0,
+                glass: 1.0,
             };
             self.draw_whole(view, &placed, &dress);
         }
@@ -567,9 +580,11 @@ impl Painter {
         Self::stand(&u, &placed.rect, pose, pose.z, if lying { 0.0 } else { 2.0 });
         let (uv, size) = dress.from.unwrap_or(([0.0; 4], (1.0, 1.0)));
         let (page, was, turned) = (dress.page, dress.was, dress.turned);
+        let name = dress.name.map(|n| &n.page);
         let size_of = |p: Option<&Picture>| p.map_or((1.0, 1.0), |p| (p.width as f32, p.height as f32));
-        let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
+        let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(name));
         let (hw, hh) = size_of(dress.head);
+        let ease = |t: f32| t * t * (3.0 - 2.0 * t);
         let has = |p: Option<&Picture>| f32::from(u8::from(p.is_some()));
         let (was_in, place) = view.scene.places();
         let come = view.scene.wave(view.layout).map_or(1.0, |wave| {
@@ -580,14 +595,16 @@ impl Painter {
         u.picture("uFrom", 0, still)
             .picture("uPage", 1, page)
             .picture("uWas", 2, was)
-            .picture("uName", 3, dress.name)
+            .picture("uName", 3, name)
+            .picture("uNameWas", 6, dress.name.and_then(|n| n.was.as_ref()))
+            .f("uNameTurn", dress.name.map_or(1.0, |n| ease(n.turned)))
             .v4("uFromUv", uv)
             .v2("uFromSize", size.0, size.1)
             .v2("uPageSize", pw, ph)
             .v2("uWasSize", ww, wh)
             .v2("uNameSize", nw, nh)
-            .v4("uHas", [has(still), has(page), has(was), has(dress.name)])
-            .f("uTurn", turned * turned * (3.0 - 2.0 * turned))
+            .v4("uHas", [has(still), has(page), has(was), has(name)])
+            .f("uTurn", ease(turned))
             .f("uNamed", dress.named)
             .picture("uHead", 4, dress.head)
             .v2("uHeadSize", hw, hh)
@@ -596,7 +613,9 @@ impl Painter {
             .v3("uPaper", if dress.paper { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)
             .f("uBlur", pose.blur)
-            .v4("uFog", [air[0], air[1], air[2], pose.fog])
+            .v4("uFog", [air[0], air[1], air[2], pose.fog * (1.0 - 0.30 * dress.glass)])
+            .picture("uBare", 5, self.bare.as_ref().map(|c| &c.picture))
+            .f("uSee", GLASS * dress.glass * pose.fog * placed.paper)
             // None on the front sheet, or it would show beside the live
             // message laid over it.
             .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))

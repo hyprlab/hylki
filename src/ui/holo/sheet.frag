@@ -10,6 +10,8 @@ uniform sampler2D uFrom;
 uniform sampler2D uPage;
 uniform sampler2D uWas;     // the page it had before, while uTurn is under 1
 uniform sampler2D uName;    // the strip along its top that says what it is
+uniform sampler2D uNameWas; // the one it had before, while uNameTurn is under 1
+uniform float uNameTurn;
 uniform sampler2D uHead;    // and the heading it has while pulled up
 uniform vec2 uHeadSize;
 uniform float uHeaded;    // how much of that shows
@@ -27,6 +29,8 @@ uniform float uRadius;
 uniform float uAlpha;
 uniform float uBlur;
 uniform vec4 uFog;        // the room's color, and how much of it
+uniform sampler2D uBare;   // the room with nothing in it
+uniform float uSee;       // how much of that shows through
 uniform float uGrain;
 uniform float uBehind;    // 0 for the one in front, 1 for those behind it
 
@@ -67,7 +71,10 @@ void main() {
     if (uTurn < 1.0) page = mix(hung(uWas, uWasSize, at, uHas.z), page, uTurn);
     float strip = at.y * uNameSize.x / (size.x * uNameSize.y);
     if (uNamed > 0.0 && uHas.w > 0.5 && strip <= 1.0) {
-        vec4 t = texture(uName, vec2(at.x / size.x, strip), uBlur) * uNamed;
+        vec2 q = vec2(at.x / size.x, strip);
+        vec4 t = texture(uName, q, uBlur);
+        if (uNameTurn < 1.0) t = mix(texture(uNameWas, q, uBlur), t, uNameTurn);
+        t *= uNamed;
         page = t.rgb + page * (1.0 - t.a);
     }
     float head = at.y * uHeadSize.x / (size.x * uHeadSize.y);
@@ -99,6 +106,8 @@ void main() {
     vec3 gray = vec3(0.30, 0.59, 0.11);
     float dark = (1.0 - smoothstep(0.15, 0.45, dot(uPaper, gray))) * (1.0 - smoothstep(0.05, 0.12, dot(uFog.rgb, gray)));
     color += dark * uBehind * uMix * 0.11 * exp(-at.y / 13.0);
+    // Not what stands behind it: one text through another cannot be read.
+    if (uSee > 0.0) color = mix(color, texelFetch(uBare, ivec2(gl_FragCoord.xy), 0).rgb, uSee);
     float a = cover * uAlpha;
     oColor = vec4(color * a, a);
 }

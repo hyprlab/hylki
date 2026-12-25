@@ -359,6 +359,19 @@ impl Gl {
         }
     }
 
+    /// What is on `from`, put on `to`, which is as large. Goes on drawing on
+    /// `from`.
+    pub(super) fn copy(&self, from: &Canvas, to: &Canvas) {
+        let (w, h) = (from.picture.width, from.picture.height);
+        // SAFETY: plain calls on the current context.
+        unsafe {
+            self.raw.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(from.frame));
+            self.raw.bind_framebuffer(glow::DRAW_FRAMEBUFFER, Some(to.frame));
+            self.raw.blit_framebuffer(0, 0, w, h, 0, 0, w, h, glow::COLOR_BUFFER_BIT, glow::NEAREST);
+        }
+        self.over(from);
+    }
+
     /// Draw on `canvas` from here, cleared to nothing.
     pub(super) fn onto(&self, canvas: &Canvas) {
         self.over(canvas);

@@ -82,6 +82,7 @@ impl Painter {
                 name: self.names.get(&sheet.key),
                 named: smooth(0.08, 0.62, sheet.slot + view.layout.back),
                 paper: true,
+                glass: 1.0,
                 ..Dress::default()
             };
             // Off the list or not known to it: it goes where it stands.
@@ -105,6 +106,7 @@ impl Painter {
             }
             dress.named *= 1.0 - smooth(0.0, 0.5, come);
             dress.small = come * (1.0 - small);
+            dress.glass = 1.0 - smooth(0.0, 0.5, come);
             let lit = wall.light(index);
             all.push((1.0 + come * lit * 2.0, at, dress));
         }
