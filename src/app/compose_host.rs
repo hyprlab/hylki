@@ -323,6 +323,7 @@ impl AppModel {
                 let window = self.compose_window_host(&widget, id, sender);
                 r.window = Some(window);
                 r.controller.emit(ComposeInput::SetWindowed(true));
+                r.controller.emit(ComposeInput::SetThemeSwitchShown(self.theme_switch_on(true)));
             }
             Some(window) => {
                 // window → inline: unparent from the window, drop it back in place.
@@ -331,7 +332,7 @@ impl AppModel {
                 let desk = self.holo_desk();
                 if desk {
                     widget.add_css_class("inline-compose-surface");
-                    self.put_on_desk(&widget, self.active_account());
+                    self.put_on_desk(&r.controller);
                 } else {
                     self.cover_with_composer(&widget);
                 }

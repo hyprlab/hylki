@@ -9,7 +9,7 @@ use gtk::gdk;
 
 use super::arrows;
 use super::cubes::{self, Cubes};
-use super::camera::{smooth, Layout, Pose, Rect, BORDER, EYE, RADIUS};
+use super::camera::{smooth, Layout, Pose, Rect, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
 use super::lift::{self, Heading};
@@ -39,7 +39,6 @@ pub(super) struct Look {
     /// The accounts' colors in their order, at least one.
     colors: Vec<Rgb>,
     weights: Vec<Rgb>,
-    of_account: HashMap<u32, Rgb>,
 }
 
 /// The page of the sheet being written on, which is no message's.
@@ -70,7 +69,6 @@ impl Look {
             aim: [rgb(ground), rgb(paper)],
             weights: weights(&colors),
             colors,
-            of_account: accounts.iter().map(|(id, c)| (*id, rgb(c))).collect(),
         }
     }
 
@@ -91,10 +89,6 @@ impl Look {
             }
         }
         true
-    }
-
-    fn account(&self, id: u32) -> Rgb {
-        self.of_account.get(&id).copied().unwrap_or(self.colors[0])
     }
 }
 
@@ -126,8 +120,6 @@ pub(super) struct View<'a> {
     /// The buffer, in its own pixels.
     pub(super) size: (i32, i32),
     pub(super) look: &'a Look,
-    /// The account the message being written goes out from.
-    pub(super) desk_account: u32,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
     /// How far the arrows have come up, and the cubes under them.
@@ -149,9 +141,6 @@ struct Leaf {
 /// How long a page takes to give way to a truer one.
 const TURN_PAGE_MS: f32 = 190.0;
 
-/// How much of a sheet's glow a passing wave brings up.
-const ANSWER: f32 = 0.8;
-
 /// What a sheet has on it.
 #[derive(Clone, Copy, Default)]
 struct Dress<'a> {
@@ -165,11 +154,10 @@ struct Dress<'a> {
     /// The heading it has while pulled up, and how much of that shows.
     head: Option<&'a Picture>,
     headed: f32,
-    /// Its account's color, or none for a piece of the window.
-    edge: Option<Rgb>,
-    glow: f32,
-    /// How much finer its line and corners are, for a sheet smaller than the
-    /// paper: 0 as on that, toward 1.
+    /// Whether it is a sheet of paper and not a piece of the window.
+    paper: bool,
+    /// How much finer its corners are, for a sheet smaller than the paper:
+    /// 0 as on that, toward 1.
     small: f32,
     /// The part of the window it was.
     from: Option<([f32; 4], (f32, f32))>,
@@ -185,7 +173,6 @@ pub(super) struct Painter {
     gl: Gl,
     sheet: Program,
     shadow: Program,
-    halo: Program,
     /// Where the stack stands, and while that changes where it stood.
     rooms: Vec<Room>,
     turn: Program,
@@ -225,7 +212,6 @@ impl Painter {
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
-            halo: gl.program(sheet, include_str!("halo.frag"))?,
             rooms: Vec::new(),
             turn: gl.program(full, include_str!("turn.frag"))?,
             lens: gl.program(full, include_str!("lens.frag"))?,
@@ -385,7 +371,7 @@ impl Painter {
         for canvas in [self.canvas.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
         }
-        for program in [self.sheet, self.shadow, self.halo, self.turn, self.lens, self.arrow, self.control] {
+        for program in [self.sheet, self.shadow, self.turn, self.lens, self.arrow, self.control] {
             self.gl.drop_program(program);
         }
         for room in self.rooms {
@@ -469,8 +455,7 @@ impl Painter {
                 named: smooth(0.08, 0.62, sheet.slot + view.layout.back),
                 head: self.heads.get(&sheet.key).map(|(p, _)| p),
                 headed: smooth(0.05, 0.55, lift::come(sheet)),
-                edge: Some(view.look.account(sheet.key.0)),
-                glow: sheet.glow,
+                paper: true,
                 from: sheet.origin.and_then(|r| self.cut(&r)),
                 small: 0.0,
             };
@@ -480,8 +465,7 @@ impl Painter {
             let dress = Dress {
                 page: self.pages.get(&DESK).map(|l| &l.page),
                 turned: 1.0,
-                edge: Some(view.look.account(view.desk_account)),
-                glow: view.scene.desk_glow,
+                paper: true,
                 ..Dress::default()
             };
             self.draw_whole(view, &placed, &dress);
@@ -568,25 +552,9 @@ impl Painter {
         self.gl.draw(&self.grid);
     }
 
-    /// A sheet with its shadow and its light.
+    /// A sheet with its shadow.
     fn draw_whole(&self, view: &View, placed: &Placed, dress: &Dress) {
         self.draw_shadow(view, placed);
-        // Its line answers the wave that turns one place into another.
-        let answer = view.scene.wave(view.layout).map_or(0.0, |wave| {
-            let (x, y) = facing(view.layout, placed);
-            ANSWER * wave.lights(x, y)
-        });
-        let dress = &Dress { glow: dress.glow.max(answer), ..*dress };
-        if let Some(hue) = dress.edge.filter(|_| placed.paper > 0.0) {
-            let pose = &placed.pose;
-            let u = self.room_of(view, &self.halo);
-            Self::stand(&u, &placed.rect, pose, pose.z, 92.0);
-            u.v3("uHue", hue)
-                .f("uRadius", dress.radius())
-                .f("uGlow", dress.glow)
-                .f("uAlpha", pose.alpha * placed.paper * (1.0 - 0.75 * pose.fog * (1.0 - dress.glow)));
-            self.gl.draw(&self.grid);
-        }
         self.draw_sheet(view, placed, dress);
     }
 
@@ -603,7 +571,6 @@ impl Painter {
         let ((pw, ph), (ww, wh), (nw, nh)) = (size_of(page), size_of(was), size_of(dress.name));
         let (hw, hh) = size_of(dress.head);
         let has = |p: Option<&Picture>| f32::from(u8::from(p.is_some()));
-        let edge = dress.edge.unwrap_or_default();
         let (was_in, place) = view.scene.places();
         let come = view.scene.wave(view.layout).map_or(1.0, |wave| {
             let (x, y) = facing(view.layout, placed);
@@ -626,16 +593,14 @@ impl Painter {
             .v2("uHeadSize", hw, hh)
             .f("uHeaded", dress.headed * has(dress.head))
             .f("uMix", placed.paper)
-            .v3("uPaper", if dress.edge.is_some() { view.look.paper } else { view.look.ground })
+            .v3("uPaper", if dress.paper { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)
             .f("uBlur", pose.blur)
             .v4("uFog", [air[0], air[1], air[2], pose.fog])
-            .v4("uEdge", [edge[0], edge[1], edge[2], placed.paper])
-            .f("uLine", BORDER * (1.0 - 0.5 * dress.small))
             // None on the front sheet, or it would show beside the live
             // message laid over it.
             .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))
-            .f("uGlow", dress.glow);
+            .f("uBehind", (pose.z.abs() / 60.0).min(1.0));
         self.gl.draw(&self.grid);
     }
 
@@ -780,7 +745,6 @@ mod tests {
             (0..12).map(|i| (i, gdk::RGBA::new(i as f32 / 12.0, 0.5, 0.5, 1.0))).collect();
         let look = Look::new(&gdk::RGBA::WHITE, &gdk::RGBA::WHITE, &accounts);
         assert_eq!((look.colors.len(), look.weights.len()), (MOST, MOST));
-        assert_eq!(look.account(11)[0], 11.0 / 12.0);
         let none = Look::new(&gdk::RGBA::WHITE, &gdk::RGBA::WHITE, &[]);
         assert_eq!(none.colors, vec![NO_ACCOUNT]);
     }

@@ -230,7 +230,7 @@ impl AppModel {
             I::SetZoomDefault(self.zoom_default),
             I::SetZoom(self.zoom),
             I::SetReaderSwitchShown(self.reader_switch),
-            I::SetThemeSwitchShown(self.theme_switch),
+            I::SetThemeSwitchShown(self.theme_switch_on(!self.holo.on)),
             I::SetAccountChipShown(self.account_chip),
             I::SetReaderDefault(self.effective_reader_default()),
             I::SetCardAttachmentsShown(self.card_attachments),

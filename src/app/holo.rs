@@ -8,7 +8,7 @@ use relm4::prelude::*;
 use crate::config::{self, ToolbarItem};
 use crate::i18n::i18n;
 use crate::mail::verification_code::html_to_text;
-use crate::ui::compose::ComposeInput;
+use crate::ui::compose::{Compose, ComposeInput};
 use crate::ui::context_menu::MenuEntry;
 use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage, Measured, Page};
 use crate::ui::message_list::{MessageListInput, Stacked};
@@ -286,9 +286,16 @@ impl AppModel {
     fn holo_is(&mut self, on: bool) {
         self.holo.on = on;
         self.holo.stepped = false;
+        self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!on)));
         if let Some(action) = &self.holo.action {
             action.set_state(&on.to_variant());
         }
+    }
+
+    /// Whether a Light / Dark Mode switch is shown: as Settings has it, but
+    /// not on a sheet, since the mode has a switch of its own.
+    pub(super) fn theme_switch_on(&self, in_window: bool) -> bool {
+        self.theme_switch && in_window
     }
 
     fn enter_holo(&mut self, sender: &ComponentSender<Self>) {
@@ -501,9 +508,10 @@ impl AppModel {
         self.holo.stage.as_ref().is_some_and(HoloStage::writing)
     }
 
-    pub(super) fn put_on_desk(&self, composer: &impl IsA<gtk::Widget>, account_id: u32) {
+    pub(super) fn put_on_desk(&self, composer: &Controller<Compose>) {
+        composer.emit(ComposeInput::SetThemeSwitchShown(self.theme_switch_on(false)));
         if let Some(stage) = &self.holo.stage {
-            stage.open_desk(composer.upcast_ref(), account_id);
+            stage.open_desk(composer.widget().upcast_ref());
         }
     }
 
@@ -525,8 +533,7 @@ impl AppModel {
         };
         self.clear_compose_slots();
         r.controller.emit(ComposeInput::SetDecorations(false));
-        let account_id = r.answering.map_or_else(|| self.active_account(), |(account, _)| account);
-        self.put_on_desk(r.controller.widget(), account_id);
+        self.put_on_desk(&r.controller);
         self.reader_compose = Some(r);
     }
 
@@ -541,6 +548,7 @@ impl AppModel {
             return;
         };
         r.controller.emit(ComposeInput::SetDecorations(true));
+        r.controller.emit(ComposeInput::SetThemeSwitchShown(self.theme_switch_on(true)));
         // At once: the window is photographed next.
         let slot = self.compose_slot().clone();
         let slow = slot.transition_duration();

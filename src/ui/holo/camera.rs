@@ -41,19 +41,12 @@ impl Rect {
 
 /// The blank strip along the top of the paper, over the live message.
 pub(super) const PAPER_EDGE: f32 = 18.0;
-/// The line in the account's color round a sheet, and how round its corners
-/// are. The strip is tall enough to clear them.
-pub(super) const BORDER: f32 = 3.0;
+/// How round a sheet's corners are. The strip is tall enough to clear them.
 pub(super) const RADIUS: f32 = 18.0;
 
-/// A sheet without its strip and its line.
+/// A sheet without its strip.
 pub(super) fn under_edge(paper: &Rect) -> Rect {
-    Rect::new(paper.x + BORDER, paper.y + PAPER_EDGE, paper.w - 2.0 * BORDER, paper.h - PAPER_EDGE - BORDER)
-}
-
-/// A sheet without its line, for one that has no strip.
-pub(super) fn within_line(paper: &Rect) -> Rect {
-    Rect::new(paper.x + BORDER, paper.y + BORDER, paper.w - 2.0 * BORDER, paper.h - 2.0 * BORDER)
+    Rect::new(paper.x, paper.y + PAPER_EDGE, paper.w, paper.h - PAPER_EDGE)
 }
 
 /// From this width on, what is being written lies beside the message it
@@ -318,12 +311,7 @@ mod tests {
     }
 
     /// Or the square corners of the live message would stand out.
-    #[test]
-    fn the_strip_clears_the_round_corners() {
-        let down = RADIUS - PAPER_EDGE;
-        let inset = RADIUS - (RADIUS * RADIUS - down * down).sqrt();
-        assert!(inset < BORDER);
-    }
+    const _: () = assert!(PAPER_EDGE >= RADIUS);
 
     #[test]
     fn a_sheet_is_gone_once_it_has_passed() {

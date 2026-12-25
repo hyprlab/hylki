@@ -34,13 +34,15 @@ fn ground(x: f32, y: f32) -> f32 {
     -0.30 + 0.62 * step(wide * 0.6, wide * 1.9, off) + 0.13 * (off - wide * 1.5).max(0.0) + 0.09 * rough(x * 0.9, y * 0.9, 3, 4, 0.5)
 }
 
-/// How hard it rains, up to 1: it comes on, stays a while, and lets up until
-/// there are only a few drops.
+/// How hard it rains, where 1 would be a downpour: it comes on, stays a
+/// while, and lets up until there are only a few drops.
 fn rain(secs: f32) -> f32 {
     /// One round of it, in seconds.
     const ROUND: f32 = 150.0;
+    const LEAST: f32 = 0.06;
+    const MOST: f32 = 0.5;
     let wave = 0.5 + 0.5 * (secs / ROUND * TAU).cos();
-    0.06 + 0.94 * step(0.12, 0.88, wave)
+    LEAST + (MOST - LEAST) * step(0.12, 0.88, wave)
 }
 
 /// Where something stands: x, y, how it is turned and how large it is.
@@ -341,10 +343,10 @@ mod tests {
     #[test]
     fn the_rain_lets_up_and_comes_back() {
         let all: Vec<f32> = (0..300).map(|s| rain(s as f32)).collect();
-        assert!(all.iter().all(|r| (0.05..=1.0).contains(r)));
+        assert!(all.iter().all(|r| (0.05..=0.5).contains(r)));
         for hard in [true, false] {
             // For a good while each time, and never at a jump.
-            let count = all.iter().filter(|r| if hard { **r > 0.9 } else { **r < 0.1 }).count();
+            let count = all.iter().filter(|r| if hard { **r > 0.45 } else { **r < 0.08 }).count();
             assert!((40..160).contains(&count), "{hard} {count}");
         }
         assert!(all.windows(2).all(|w| (w[0] - w[1]).abs() < 0.04));

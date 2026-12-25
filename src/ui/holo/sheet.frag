@@ -27,10 +27,8 @@ uniform float uRadius;
 uniform float uAlpha;
 uniform float uBlur;
 uniform vec4 uFog;        // the room's color, and how much of it
-uniform vec4 uEdge;       // the account's color round it, and how much
-uniform float uLine;      // how wide that line is
 uniform float uGrain;
-uniform float uGlow;      // under the pointer
+uniform float uBehind;    // 0 for the one in front, 1 for those behind it
 
 const vec3 LIGHT = vec3(-0.30, -0.50, 0.81);
 
@@ -95,14 +93,12 @@ void main() {
     float sheen = pow(max(dot(n, half_way), 0.0), 40.0) - pow(half_way.z, 40.0);
     color += max(sheen, 0.0) * 0.10;
 
-    color = mix(color, uFog.rgb, uFog.a * (1.0 - 0.45 * uGlow));
-    // The account's color runs all round it, a light of its own that the
-    // dark takes less of. Lit, it only comes nearer to white: on the paper
-    // itself its light would end in a line where the live message begins.
-    vec3 lit_line = mix(uEdge.rgb, vec3(1.0), 0.22 * uGlow);
-    vec3 line = mix(lit_line, uFog.rgb, uFog.a * 0.45 * (1.0 - uGlow));
-    float edge = smoothstep(-uLine - 0.5 * soft, -uLine + 0.5 * soft, d);
-    color = mix(color, line, edge * uEdge.a);
+    color = mix(color, uFog.rgb, uFog.a);
+    // Dark sheets one behind the other in the dark would run into one: the
+    // light catches their edge a little.
+    float dark = 1.0 - smoothstep(0.15, 0.45, dot(uPaper, vec3(0.30, 0.59, 0.11)));
+    float edge = smoothstep(-2.0 * soft, -soft, d);
+    color += edge * dark * uBehind * uMix * 0.17 * (1.0 - 0.45 * uFog.a);
     float a = cover * uAlpha;
     oColor = vec4(color * a, a);
 }

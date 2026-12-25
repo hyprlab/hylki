@@ -237,7 +237,7 @@ impl AppModel {
         widget.set_hexpand(true);
         widget.add_css_class("inline-compose-surface");
         if desk {
-            self.put_on_desk(widget, account_id);
+            self.put_on_desk(&controller);
         } else if contextual && !self.showing_contacts {
             self.open_split_panel(&controller, bottom, focus);
         } else {

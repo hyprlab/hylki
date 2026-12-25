@@ -175,17 +175,14 @@ fn a_message_is_written_beside_and_sent_off() {
 }
 
 #[test]
-fn one_line_glows_at_a_time() {
+fn one_sheet_is_up_at_a_time() {
     let mut s = entered();
-    for _ in 0..100 {
-        s.light(Some((1, 2)), false, 16.0);
+    let front = s.front().unwrap();
+    let other = s.sheets.iter().find(|x| x.key != front && x.slot > 0.5).unwrap().key;
+    for (over, up) in [(Some(other), 1), (Some(front), 0), (None, 0)] {
+        while s.raise(over, 16.0) {}
+        assert_eq!(s.sheets.iter().filter(|x| x.raised > 0.0).count(), up);
     }
-    assert!(!s.light(Some((1, 2)), false, 16.0));
-    for _ in 0..100 {
-        s.light(None, true, 16.0);
-    }
-    assert!(s.sheets.iter().all(|x| x.glow == 0.0));
-    assert_eq!(s.desk_glow, 1.0);
 }
 
 /// Off, the room comes to a stop, so that nothing is drawn at rest.
@@ -228,7 +225,7 @@ fn the_wave_crosses_the_whole_window() {
         frames += 1;
     }
     assert!(last.front > 1.5);
-    assert!([(0.0, 0.0), (l.width, l.height)].iter().all(|c| last.air(c.0, c.1) == 1.0 && last.lights(c.0, c.1) < 0.01));
+    assert!([(0.0, 0.0), (l.width, l.height)].iter().all(|c| last.air(c.0, c.1) == 1.0));
 
     s.turn_to(Place::Space, (0.5, 0.0), false);
     s.hurry();
@@ -253,7 +250,7 @@ fn the_sheet_pointed_at_shows_its_heading() {
             let y = l.top_at(slot) + 1.0;
             assert_eq!(s.pick(&l, w / 2.0, y), Some((1, id)), "{w}x{h}");
             for _ in 0..40 {
-                s.light(Some((1, id)), false, 16.0);
+                s.raise(Some((1, id)), 16.0);
                 // The pointer does not lose it on its way up.
                 assert_eq!(s.pick(&l, w / 2.0, y), Some((1, id)), "{w}x{h} sheet {id}");
             }
@@ -278,13 +275,13 @@ fn the_pointer_passes_from_sheet_to_sheet() {
     let mut s = entered();
     run(&mut s, 2000.0);
     for _ in 0..40 {
-        s.light(Some((1, 5)), false, 16.0);
+        s.raise(Some((1, 5)), 16.0);
     }
     let front = s.placed(&l).iter().find(|(x, _)| x.key.1 == 5).map(|(_, p)| l.project_rect(&p.rect, p.pose.z).y);
     let y = front.unwrap() - 2.0;
     assert_eq!(s.pick(&l, 700.0, y), Some((1, 6)));
     for _ in 0..60 {
-        s.light(Some((1, 6)), false, 16.0);
+        s.raise(Some((1, 6)), 16.0);
         assert_eq!(s.pick(&l, 700.0, y), Some((1, 6)));
     }
 }

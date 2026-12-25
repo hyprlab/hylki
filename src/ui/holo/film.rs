@@ -283,7 +283,6 @@ impl HoloStage {
             scene: &scene,
             size: inner.buffer.get(),
             look,
-            desk_account: inner.desk_account.get(),
             deeper: arrow(0, 1),
             nearer: arrow(1, -1),
             arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp]),
@@ -694,7 +693,7 @@ impl HoloStage {
         self.tick_hint();
         draw |= self.tick_arrows(ms) | self.tick_lamp(ms);
         draw |= inner.look.borrow_mut().as_mut().is_some_and(|(look, _)| look.settle(ms));
-        draw |= inner.scene.borrow_mut().light(inner.over.get(), inner.over_desk.get(), ms);
+        draw |= inner.scene.borrow_mut().raise(inner.over.get(), ms);
         let changing = self.change_place();
         let alive = inner.scene.borrow_mut().drift(self.lively(), film) || changing;
         // One place turning into another has every frame.

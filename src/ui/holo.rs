@@ -163,7 +163,6 @@ struct Inner {
     /// one. How far that has come up over its sheet, and since when it is
     /// there.
     desk: gtk::Box,
-    desk_account: Cell<u32>,
     desk_shown: Cell<f32>,
     desk_since: Cell<Instant>,
     painter: RefCell<Option<Painter>>,
@@ -209,7 +208,6 @@ struct Inner {
     sways: RefCell<[sway::Sway; 2]>,
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
-    over_desk: Cell<bool>,
     wheel: wheel::Wheel,
     /// What is behind the sheets, and when it was last drawn.
     scenery: Scenery,
@@ -390,7 +388,6 @@ impl HoloStage {
             gallery_out: Cell::new(0.0),
             sways: Default::default(),
             over: Cell::new(None),
-            over_desk: Cell::new(false),
             wheel: Default::default(),
             scenery: Scenery::default(),
             drawn: Cell::new(0),
@@ -416,7 +413,6 @@ impl HoloStage {
             gallery,
             scenes,
             desk,
-            desk_account: Cell::new(0),
             desk_shown: Cell::new(0.0),
             desk_since: Cell::new(Instant::now()),
         });
@@ -589,7 +585,7 @@ impl HoloStage {
             if child == inner.face.upcast_ref::<gtk::Widget>() || child == inner.ahead.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.face()))
             } else if child == inner.desk.upcast_ref::<gtk::Widget>() {
-                Some(at(camera::within_line(&layout.desk)))
+                Some(at(layout.desk))
             } else if child == inner.actions.upcast_ref::<gtk::Widget>() {
                 Some(morph::handle_place(gtk::PositionType::Right, w, h))
             } else if child == inner.panel.drawer().widget().upcast_ref::<gtk::Widget>() {
@@ -699,23 +695,17 @@ impl HoloStage {
                 }
             });
         }
-        // The two sheets with a widget on them light up under the pointer as
-        // the others do.
-        for (sheet, desk) in [(&self.0.face, false), (&self.0.desk, true)] {
+        // On one of the two sheets with a widget on them the pointer is on
+        // none of the stack's.
+        for sheet in [&self.0.face, &self.0.desk] {
             let motion = gtk::EventControllerMotion::new();
             let weak = Rc::downgrade(&self.0);
-            let over = move |on: bool| {
-                let Some(inner) = weak.upgrade() else { return };
-                if desk {
-                    inner.over_desk.set(on);
-                } else {
-                    inner.over.set(inner.scene.borrow().front().filter(|_| on));
+            motion.connect_enter(move |_, _, _| {
+                if let Some(inner) = weak.upgrade() {
+                    inner.over.set(None);
+                    HoloStage(inner).wake();
                 }
-                HoloStage(inner).wake();
-            };
-            let enter = over.clone();
-            motion.connect_enter(move |_, _, _| enter(true));
-            motion.connect_leave(move |_| over(false));
+            });
             sheet.add_controller(motion);
         }
         // The arrows are drawn in the room; the buttons only say how they

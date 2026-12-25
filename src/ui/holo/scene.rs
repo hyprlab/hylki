@@ -47,8 +47,6 @@ pub(super) struct Sheet {
     wait: f32,
     /// Off the list: how far it has fallen away.
     leaving: Option<f32>,
-    /// How brightly its line glows, 0 to 1.
-    pub(super) glow: f32,
     /// How far it is pulled up behind the others for its heading to be read,
     /// 0 to 1 at an even pace.
     pub(super) raised: f32,
@@ -76,9 +74,6 @@ pub(crate) enum DeskEnd {
 const DESK_IN_MS: f32 = 680.0;
 const DESK_SENT_MS: f32 = 900.0;
 const DESK_DROP_MS: f32 = 460.0;
-/// How long a line takes to light up, and to go out again.
-const LIGHT_MS: f32 = 160.0;
-const FADE_MS: f32 = 420.0;
 /// How long a sheet takes to come up out of the stack, and to go back. The
 /// slower one is what keeps the pointer on the next as it passes from sheet
 /// to sheet.
@@ -126,7 +121,6 @@ pub(super) struct Scene {
     aside_speed: f32,
     pub(super) writing: bool,
     desk: Option<Desk>,
-    pub(super) desk_glow: f32,
     /// The room's own time, and how fast it runs, 0 to 1.
     time: f64,
     pace: f32,
@@ -162,12 +156,6 @@ impl Wave {
     /// How much of the new place's air is around a point.
     pub(super) fn air(&self, x: f32, y: f32) -> f32 {
         smooth(0.0, 0.22, self.past(x, y))
-    }
-
-    /// How brightly a sheet's line answers as the wave goes by, 0 to 1.
-    pub(super) fn lights(&self, x: f32, y: f32) -> f32 {
-        let past = self.past(x, y);
-        (-(past / if past < 0.0 { 0.07 } else { 0.20 }).powi(2)).exp()
     }
 }
 
@@ -296,7 +284,6 @@ impl Scene {
             aside_speed: 0.0,
             writing: false,
             desk: None,
-            desk_glow: 0.0,
             time: 0.0,
             pace: 0.0,
             place: Place::Plain,
@@ -321,7 +308,6 @@ impl Scene {
     pub(super) fn open_desk(&mut self) {
         self.writing = true;
         self.desk = Some(Desk::Coming(0.0));
-        self.desk_glow = 0.0;
     }
 
     pub(super) fn end_desk(&mut self, end: DeskEnd) {
@@ -377,18 +363,13 @@ impl Scene {
         Some(Placed { rect, pose, paper: 1.0 })
     }
 
-    /// Light the line of one sheet and let the others go out: the stack's
-    /// `lit`, or the one being written on. Whether anything changed.
-    pub(super) fn light(&mut self, lit: Option<Key>, desk: bool, ms: f32) -> bool {
-        let step = |glow: &mut f32, on: bool| {
-            toward(glow, f32::from(u8::from(on)), ms / if on { LIGHT_MS } else { FADE_MS })
-        };
-        let mut changed = step(&mut self.desk_glow, desk);
+    /// Pull up the sheet the pointer is on and let the others go back.
+    /// Whether anything changed.
+    pub(super) fn raise(&mut self, over: Option<Key>, ms: f32) -> bool {
+        let mut changed = false;
         for s in &mut self.sheets {
-            let on = lit == Some(s.key);
-            changed |= step(&mut s.glow, on);
             // The front one lies as it is, under the live message.
-            let up = on && !desk && s.target > 0.0 && s.leaving.is_none();
+            let up = over == Some(s.key) && s.target > 0.0 && s.leaving.is_none();
             changed |= toward(&mut s.raised, f32::from(u8::from(up)), ms / if up { RAISE_MS } else { LOWER_MS });
         }
         changed
@@ -474,7 +455,6 @@ impl Scene {
                 arrived: 0.0,
                 wait: 0.0,
                 leaving: None,
-                glow: 0.0,
                 raised: 0.0,
             })
             .collect();
@@ -536,7 +516,6 @@ impl Scene {
                 arrived: if at_end { 1.0 } else { 0.0 },
                 wait: late,
                 leaving: None,
-                glow: 0.0,
                 raised: 0.0,
             });
             if !at_end {

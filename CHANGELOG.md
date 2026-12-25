@@ -4,8 +4,8 @@
 
 - **New: Holo Mode.** The button above Settings in the account rail,
   <kbd>Ctrl+Shift+M</kbd> or **Main Menu → Layout → Holo Mode** takes the window
-  apart and turns the open message into a sheet of paper in a 3D scene, edged in
-  its account's color. The rest of the list stands behind it: walk through it
+  apart and turns the open message into a sheet of paper in a 3D scene.
+  The rest of the list stands behind it: walk through it
   with the arrow keys, the two arrows beside the paper or the mouse wheel, or
   point at the top of a message further back, which comes up for its subject to
   be read, and click it. The nine cubes under the arrows show all the messages of

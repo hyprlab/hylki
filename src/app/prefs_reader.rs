@@ -4,6 +4,7 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::config;
+use crate::ui::compose::ComposeInput;
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
@@ -405,12 +406,15 @@ impl AppModel {
             AppMsg::SetThemeSwitchShown(on) => {
                 if pref!(self.theme_switch = on) {
                     self.message_view
-                        .emit(MessageViewInput::SetThemeSwitchShown(on));
+                        .emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!self.holo.on)));
                     self.popouts_emit(|| MessageWindowInput::SetThemeSwitchShown(on));
                     // The same row hides the composers' switch.
-                    let composers = self.reader_compose.iter().map(|r| &r.controller);
-                    for c in composers.chain(self.composers.iter().map(|h| &h.controller)) {
-                        c.emit(crate::ui::compose::ComposeInput::SetThemeSwitchShown(on));
+                    if let Some(r) = &self.reader_compose {
+                        let beside = !(self.holo_writes() && r.window.is_none());
+                        r.controller.emit(ComposeInput::SetThemeSwitchShown(self.theme_switch_on(beside)));
+                    }
+                    for h in &self.composers {
+                        h.controller.emit(ComposeInput::SetThemeSwitchShown(on));
                     }
                 }
             }

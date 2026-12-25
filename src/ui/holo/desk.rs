@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use gtk::prelude::*;
 
-use super::camera::{within_line, Rect};
+use super::camera::Rect;
 use super::draw::DESK;
 use super::film::{to, COME_UP_MS, UNSEEN};
 use super::scene::{DeskEnd, Phase};
@@ -27,13 +27,12 @@ impl HoloStage {
 
     /// Put `composer` on a sheet of its own. Before the room is up it waits
     /// for that.
-    pub(crate) fn open_desk(&self, composer: &gtk::Widget, account: u32) {
+    pub(crate) fn open_desk(&self, composer: &gtk::Widget) {
         let inner = &self.0;
         self.empty_desk();
         composer.set_hexpand(true);
         composer.set_vexpand(true);
         inner.desk.append(composer);
-        inner.desk_account.set(account);
         self.begin_desk();
     }
 
@@ -69,7 +68,6 @@ impl HoloStage {
         let composer = self.0.desk.first_child()?;
         self.0.desk.remove(&composer);
         self.0.desk.set_visible(false);
-        self.0.over_desk.set(false);
         Some(composer)
     }
 
@@ -113,7 +111,7 @@ impl HoloStage {
         };
         let desk = self.layout_to().desk;
         self.lay_page(DESK, (desk.w, desk.h), false, |renderer, inks, size, scale| {
-            let live = within_line(&Rect::new(0.0, 0.0, size.0, size.1));
+            let live = Rect::new(0.0, 0.0, size.0, size.1);
             page::frame(renderer, &still, &live, &inks.paper, size, scale)
         });
         true

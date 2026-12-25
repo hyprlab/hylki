@@ -81,8 +81,7 @@ impl Painter {
                 turned: 1.0,
                 name: self.names.get(&sheet.key),
                 named: smooth(0.08, 0.62, sheet.slot + view.layout.back),
-                edge: Some(view.look.account(sheet.key.0)),
-                glow: sheet.glow,
+                paper: true,
                 ..Dress::default()
             };
             // Off the list or not known to it: it goes where it stands.
@@ -105,7 +104,6 @@ impl Painter {
                 dress.page = Some(&thumb.picture);
             }
             dress.named *= 1.0 - smooth(0.0, 0.5, come);
-            dress.glow = dress.glow.max(wall.light(index));
             dress.small = come * (1.0 - small);
             let lit = wall.light(index);
             all.push((1.0 + come * lit * 2.0, at, dress));
@@ -117,8 +115,7 @@ impl Painter {
             let dress = Dress {
                 page: thumb.map(|t| &t.picture),
                 turned: thumb.map_or(1.0, |t| t.come),
-                edge: Some(view.look.account(tile.key.0)),
-                glow: lit,
+                paper: true,
                 small: 1.0 - small,
                 ..Dress::default()
             };

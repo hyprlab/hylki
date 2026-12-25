@@ -3351,11 +3351,11 @@ window.code-toast-window {
    is dark whatever the theme. */
 .holo-face {
   background-color: @window_bg_color;
-  border-radius: 6px 6px 15px 15px;
+  border-radius: 0 0 18px 18px;
 }
 .holo-desk {
   background-color: @window_bg_color;
-  border-radius: 15px;
+  border-radius: 18px;
 }
 .holo-arrow,
 .holo-arrow:hover,

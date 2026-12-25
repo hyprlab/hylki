@@ -3122,7 +3122,6 @@ in them is worked out.
 
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.
-Each sheet is edged in its account's color, which glows under the pointer.
 
 The paper has the light or dark look of the theme. Going to the calendar,
 Contacts or Attachments ends the mode. It is never saved: Hylki always starts
