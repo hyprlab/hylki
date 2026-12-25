@@ -74,12 +74,14 @@ const NARROW: f32 = 380.0;
 /// below the paper's edge, where the reader has nothing yet.
 const STRIP: f32 = PAPER_EDGE + 6.0;
 
-/// Set `page` on a sheet of `size` (window pixels), at `scale`.
+/// Set `page` on a sheet of `size` (window pixels), at `scale`: with the
+/// `mail` as the reader draws it, or while there is none with its text.
 pub(super) fn draw(
     widget: &gtk::Widget,
     renderer: &gsk::Renderer,
     page: &Page,
     inks: &Inks,
+    mail: Option<&gdk::Texture>,
     size: (f32, f32),
     scale: f32,
 ) -> gdk::Texture {
@@ -134,6 +136,12 @@ pub(super) fn draw(
     put(&subject, MARGIN, y, &inks.ink);
     y += subject.pixel_size().1 as f32 + 18.0;
     snap.append_color(&inks.ground, &graphene::Rect::new(0.0, y, w, (h - y).max(0.0)));
+    if let Some(mail) = mail {
+        let high = w * mail.height() as f32 / mail.width().max(1) as f32;
+        let at = graphene::Rect::new(0.0, y, w, high);
+        snap.append_scaled_texture(mail, gsk::ScalingFilter::Trilinear, &at);
+        return render(renderer, snap, size, scale);
+    }
     y += 14.0;
 
     let text: String = page.text.chars().take(TEXT_LIMIT).collect();

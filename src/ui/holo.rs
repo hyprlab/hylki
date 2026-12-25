@@ -36,6 +36,7 @@ mod gl;
 mod lamp;
 mod lift;
 mod live;
+mod mails;
 mod morph;
 mod page;
 mod panel;
@@ -48,6 +49,7 @@ mod wall;
 mod wheel;
 
 pub(crate) use ahead::{AheadReader, Order};
+pub(crate) use mails::SHOWN;
 use camera::Layout;
 use draw::{Look, Painter};
 use page::Inks;
@@ -84,6 +86,8 @@ pub(crate) enum HoloEvent {
     Browse(bool),
     /// It wants these of the list, counted in conversations.
     Tiles(std::ops::Range<usize>),
+    /// Other tiles are in view, and may be without their mail.
+    Mails,
     /// A theme was picked.
     Theme(HoloTheme),
     /// What is being written can be written on.
@@ -176,6 +180,8 @@ struct Inner {
     real: RefCell<HashMap<Key, Worn>>,
     /// Where the reader is that draws those, unseen on the front sheet.
     ahead: gtk::Box,
+    /// The mails on the tiles of the wall, and the readers that draw those.
+    mails: mails::Mails,
     /// The sheets to be set again for another width, once they lie still,
     /// and since when the reader has had that width.
     stale: RefCell<HashSet<Key>>,
@@ -277,6 +283,7 @@ impl HoloStage {
         ahead.set_can_focus(false);
         ahead.set_overflow(gtk::Overflow::Hidden);
         ahead.update_state(&[gtk::accessible::State::Hidden(true)]);
+        let mails = mails::Mails::new();
 
         // Along the top the window can be moved, as by its header bar.
         let strip = gtk::WindowHandle::new();
@@ -333,6 +340,7 @@ impl HoloStage {
 
         for w in [
             ahead.upcast_ref::<gtk::Widget>(),
+            mails.seat().upcast_ref(),
             strip.upcast_ref(),
             face.upcast_ref(),
             deeper.upcast_ref(),
@@ -376,6 +384,7 @@ impl HoloStage {
             pages: RefCell::default(),
             real: RefCell::default(),
             ahead,
+            mails,
             stale: RefCell::default(),
             worn_out: RefCell::default(),
             recolored: Cell::new(None),
@@ -594,6 +603,8 @@ impl HoloStage {
             let is = |w: Option<gtk::Widget>| w.as_ref() == Some(child);
             if child == inner.face.upcast_ref::<gtk::Widget>() || child == inner.ahead.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.face()))
+            } else if child == inner.mails.seat().upcast_ref::<gtk::Widget>() {
+                Some(inner.mails.place())
             } else if child == inner.desk.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.desk))
             } else if child == inner.actions.upcast_ref::<gtk::Widget>() {

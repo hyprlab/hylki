@@ -17,6 +17,8 @@ const COME_MS: f32 = 200.0;
 /// The page on a tile.
 pub(in crate::ui::holo) struct Thumb {
     picture: Picture,
+    /// What it had before, while that fades.
+    was: Option<Picture>,
     /// The width it was set for, in window pixels.
     width: f32,
     come: f32,
@@ -33,11 +35,21 @@ impl Painter {
     /// `seen` is a tile already in view: its page fades in.
     pub(in crate::ui::holo) fn set_thumb(&mut self, key: Key, texture: &gdk::Texture, width: f32, seen: bool) -> Result<(), String> {
         let picture = self.gl.upload(texture)?;
-        // One set again for another width takes the last one's place at once.
-        let come = if seen && !self.thumbs.contains_key(&key) { 0.0 } else { 1.0 };
-        if let Some(old) = self.thumbs.insert(key, Thumb { picture, width, come }) {
-            self.gl.drop_picture(old.picture);
+        let mut thumb = Thumb { picture, was: None, width, come: if seen { 0.0 } else { 1.0 } };
+        if let Some(old) = self.thumbs.remove(&key) {
+            // One set again for another width takes the last one's place at
+            // once.
+            if seen && old.width == width {
+                thumb.was = Some(old.picture);
+            } else {
+                self.gl.drop_picture(old.picture);
+                thumb.come = 1.0;
+            }
+            if let Some(was) = old.was {
+                self.gl.drop_picture(was);
+            }
         }
+        self.thumbs.insert(key, thumb);
         Ok(())
     }
 
@@ -51,6 +63,9 @@ impl Painter {
             let stays = keep(*key);
             if !stays {
                 gl.drop_picture(thumb.picture);
+                if let Some(was) = thumb.was.take() {
+                    gl.drop_picture(was);
+                }
             }
             stays
         });
@@ -62,6 +77,9 @@ impl Painter {
         for thumb in self.thumbs.values_mut().filter(|t| t.come < 1.0) {
             thumb.come = (thumb.come + ms / COME_MS).min(1.0);
             coming = true;
+            if let Some(was) = thumb.was.take_if(|_| thumb.come >= 1.0) {
+                self.gl.drop_picture(was);
+            }
         }
         coming
     }
@@ -99,8 +117,12 @@ impl Painter {
             // can be read at the size of a tile.
             let key = wall.tile(index).map_or(sheet.key, |t| t.key);
             if let Some(thumb) = self.thumbs.get(&key) {
-                if leaf.is_some() {
-                    (dress.was, dress.turned) = (dress.page, smooth(0.30, 0.85, come) * thumb.come);
+                let way = smooth(0.30, 0.85, come);
+                if thumb.was.is_some() && way >= 1.0 {
+                    (dress.was, dress.turned) = (thumb.was.as_ref(), thumb.come);
+                } else if leaf.is_some() {
+                    let there = if thumb.was.is_some() { 1.0 } else { thumb.come };
+                    (dress.was, dress.turned) = (dress.page, way * there);
                 }
                 dress.page = Some(&thumb.picture);
             }
@@ -116,6 +138,7 @@ impl Painter {
             let lit = wall.light(index);
             let dress = Dress {
                 page: thumb.map(|t| &t.picture),
+                was: thumb.and_then(|t| t.was.as_ref()),
                 turned: thumb.map_or(1.0, |t| t.come),
                 paper: true,
                 small: 1.0 - small,

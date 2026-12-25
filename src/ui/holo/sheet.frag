@@ -94,11 +94,14 @@ void main() {
     color *= 1.0 + uGrain * fibre;
     vec3 n = normalize(vNormal);
     if (!gl_FrontFacing) n = -n;
-    float lit = clamp(dot(n, LIGHT) / LIGHT.z, 0.0, 1.35);
+    // White has nothing above it: lit any more, pale print would be lost.
+    float pale = smoothstep(0.4, 0.9, dot(uPaper, vec3(0.30, 0.59, 0.11)));
+    float most = mix(1.35, 1.0, pale);
+    float lit = clamp(dot(n, LIGHT) / LIGHT.z, 0.0, most);
     color *= mix(1.0, lit, 0.62);
     vec3 half_way = normalize(LIGHT + vec3(0.0, 0.0, 1.0));
     float sheen = pow(max(dot(n, half_way), 0.0), 40.0) - pow(half_way.z, 40.0);
-    color += max(sheen, 0.0) * 0.10;
+    color += max(sheen, 0.0) * 0.10 * (1.0 - pale);
 
     color = mix(color, uFog.rgb, uFog.a);
     // Dark sheets one behind the other in a dark room would run into one:

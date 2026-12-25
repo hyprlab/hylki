@@ -14,12 +14,21 @@ use relm4::prelude::*;
 use crate::models::Attachment;
 use crate::ui::attachment_drawer::{AttachmentDrawer, AttachmentDrawerInput, DrawerInit};
 use crate::ui::message_view::{MessageView, MessageViewInput};
-use crate::ui::reader_swap::{still_of, ReaderSwap};
+use crate::ui::reader_swap::{still_of, still_of_part, ReaderSwap};
+use crate::ui::send_morph::find_widget;
 
 /// How long a message may take to draw itself. Nobody waits for it.
 const AT_MOST_MS: u64 = 4000;
 /// The frames between a page saying it is drawn and that being on screen.
 const FRAMES: u32 = 4;
+
+/// What a tile has no use for: it says when the mail is from itself, and
+/// nothing on it can be clicked.
+const PLAIN: &str = "
+    .hylki-acts-toggle, .hylki-hdr-meta, .hylki-rcpt, .hylki-verify, .hylki-pgp,
+    .hylki-unsub, .hylki-tr, .hylki-mdn, .hylki-inv-acts, .hylki-attsave { display: none !important; }
+    html { scrollbar-width: none !important; }
+    ::-webkit-scrollbar { display: none !important; }";
 
 /// What is to be drawn: the reader's inputs in order, `Show` last but for
 /// what is known about the messages it shows, and the drawer's files.
@@ -92,5 +101,29 @@ impl AheadReader {
     pub(crate) fn picture(&self) -> Option<gtk::gdk::Texture> {
         let pane = self.swap.host().child().filter(|p| p.is_mapped())?;
         still_of(self.swap.host(), &pane).ok()
+    }
+
+    /// Draw no more than the mail and who it is from.
+    pub(crate) fn keep_plain(&self) {
+        use webkit6::prelude::WebViewExt;
+        use webkit6::{UserContentInjectedFrames as Frames, UserStyleLevel, UserStyleSheet};
+        let web = self.web().and_then(|w| w.downcast::<webkit6::WebView>().ok());
+        if let Some(content) = web.and_then(|w| w.user_content_manager()) {
+            content.add_style_sheet(&UserStyleSheet::new(PLAIN, Frames::TopFrame, UserStyleLevel::User, &[], &[]));
+        }
+    }
+
+    fn web(&self) -> Option<gtk::Widget> {
+        find_widget(self.view.widget().upcast_ref(), &|w| w.is::<webkit6::WebView>())
+    }
+
+    /// The top of the mail alone, `high` pixels of it, without what the
+    /// reader has over it.
+    pub(crate) fn mail(&self, high: f32) -> Option<gtk::gdk::Texture> {
+        let host = self.swap.host();
+        let pane = host.child().filter(|p| p.is_mapped())?;
+        let at = self.web()?.compute_bounds(host)?;
+        let part = gtk::graphene::Rect::new(at.x(), at.y(), at.width(), at.height().min(high));
+        still_of_part(host, &pane, &part).ok()
     }
 }

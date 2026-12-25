@@ -17,15 +17,17 @@ const WHOLE_MS: u64 = 40;
 #[derive(Default)]
 pub(crate) struct WallRows {
     /// The wall is up, or about to be.
-    on: bool,
+    pub(super) on: bool,
     /// The rows of the list that begin a conversation.
-    heads: Vec<u32>,
+    pub(super) heads: Vec<u32>,
 }
 
 impl AppModel {
     pub(super) fn on_browse(&mut self, on: bool) {
         self.holo.wall = WallRows { on, heads: Vec::new() };
+        self.recheck_mails();
         if !on {
+            self.end_mails();
             return;
         }
         // The list puts its rows on screen as it is scrolled down to them.
@@ -58,6 +60,8 @@ impl AppModel {
                 Some((i, (row.message.account_id, row.message.id), self.holo_page(&row)))
             })
             .collect();
+        drop(list);
         stage.add_tiles(tiles);
+        self.look_mails();
     }
 }

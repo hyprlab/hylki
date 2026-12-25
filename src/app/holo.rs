@@ -26,6 +26,7 @@ use super::AppModelWidgets;
 use crate::models::FolderKind;
 
 mod ahead;
+mod mails;
 mod wall;
 
 #[derive(Debug)]
@@ -42,6 +43,10 @@ pub(crate) enum HoloMsg {
     Look,
     /// One is; whether all of it.
     DrawnAhead(bool),
+    /// See whether a tile of the wall is without its mail.
+    LookMails,
+    /// The reader of this number has drawn one.
+    MailDrawn(u64),
 }
 
 /// How long the list may take to have a message for the mode to begin with,
@@ -75,6 +80,7 @@ pub(crate) struct Holo {
     pub(super) sent: Option<u32>,
     ahead: ahead::Ahead,
     wall: wall::WallRows,
+    mails: mails::Mails,
 }
 
 impl AppModel {
@@ -143,6 +149,8 @@ impl AppModel {
             // Which every update of the app ends with.
             HoloMsg::Look => self.holo.looks = false,
             HoloMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
+            HoloMsg::LookMails => self.on_look_mails(),
+            HoloMsg::MailDrawn(reader) => self.on_mail_drawn(reader),
             HoloMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
                     self.open_draft(m, true, Default::default(), sender);
@@ -208,6 +216,7 @@ impl AppModel {
             HoloEvent::Actions => self.sync_holo_actions(sender),
             HoloEvent::Browse(on) => self.on_browse(on),
             HoloEvent::Tiles(range) => self.on_tiles(range),
+            HoloEvent::Mails => self.look_mails(),
             // Picking one brings back a background that was off.
             HoloEvent::Theme(theme) => {
                 self.set_holo_settings(config::HoloSettings { theme, background: true });

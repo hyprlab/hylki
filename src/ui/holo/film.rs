@@ -216,6 +216,7 @@ impl HoloStage {
         // Those on screen keep what they wear until the new is set, the
         // nearest first. What is in front the reader draws itself.
         inner.real.borrow_mut().clear();
+        self.forget_mails();
         let scene = inner.scene.borrow();
         let front = scene.front();
         let keys = || scene.by_distance().into_iter();
@@ -585,7 +586,7 @@ impl HoloStage {
                 }
             }
             self.lay_page(key, (to.paper.w, to.paper.h), worn_out, |renderer, inks, size, scale| {
-                page::draw(inner.stage.upcast_ref(), renderer, &page, inks, size, scale)
+                page::draw(inner.stage.upcast_ref(), renderer, &page, inks, None, size, scale)
             });
             return true;
         }

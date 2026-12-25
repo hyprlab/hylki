@@ -19,7 +19,7 @@ use super::{HoloEvent, HoloStage, State};
 
 /// The paper a tile's page is set on, in pixels across: narrow, so that it
 /// can be read at a tile's size.
-const PAPER: f32 = 350.0;
+pub(super) const PAPER: f32 = 350.0;
 /// A tile's page is drawn this much larger than the tile, for when that is
 /// pointed at.
 const LARGER: f32 = 1.12;
@@ -251,7 +251,7 @@ impl HoloStage {
     }
 
     /// The tiles there is a use for: those in view, and some round them.
-    fn wanted(&self, plan: &Plan) -> (Range<usize>, Range<usize>) {
+    pub(super) fn wanted(&self, plan: &Plan) -> (Range<usize>, Range<usize>) {
         let wall = self.0.wall.borrow();
         let at = wall.rests_at(plan);
         let beyond = if wall.shows() { BEYOND * self.0.stage.height() as f32 } else { 0.0 };
@@ -292,7 +292,7 @@ impl HoloStage {
                 let wall = inner.wall.borrow();
                 let Some(tile) = wall.tile(index) else { continue };
                 let has = inner.painter.borrow().as_ref().is_none_or(|p| p.has_thumb(tile.key, width));
-                if has {
+                if has && !inner.mails.is_new(tile.key) {
                     continue;
                 }
                 (tile.key, tile.page.clone())
@@ -302,7 +302,7 @@ impl HoloStage {
             }
             let size = (PAPER, PAPER * plan.tile.1 / width);
             let finer = width * LARGER / PAPER * scale;
-            let texture = page::draw(inner.stage.upcast_ref(), &renderer, &page, &inks, size, finer);
+            let texture = page::draw(inner.stage.upcast_ref(), &renderer, &page, &inks, inner.mails.take(key).as_ref(), size, finer);
             let in_view = inner.wall.borrow().shows() && seen.contains(&index);
             if let Some(Err(why)) = self.with_painter(|p| p.set_thumb(key, &texture, width, in_view)) {
                 tracing::warn!(target: "hylki::holo", "no tile for {key:?}: {why}");
@@ -364,6 +364,7 @@ impl HoloStage {
             self.with_painter(|p| p.keep_thumbs(|k| known.contains(&k)));
         }
         let asking = self.ask_tiles(&seen, &all);
+        self.ask_mails(&seen);
         let (set, more) = self.set_thumbs(&plan, &seen, &all);
         let coming = self.with_painter(|p| p.bring_thumbs(ms)).unwrap_or(false);
         draw |= set || coming;

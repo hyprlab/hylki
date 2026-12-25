@@ -180,12 +180,21 @@ impl ReaderSwap {
 /// there is none, for the log.
 /// What `pane` shows, which fills `host`, as a picture.
 pub(crate) fn still_of(host: &impl IsA<gtk::Widget>, pane: &gtk::Widget) -> Result<gtk::gdk::Texture, String> {
+    let all = gtk::graphene::Rect::new(0.0, 0.0, host.width() as f32, host.height() as f32);
+    still_of_part(host, pane, &all)
+}
+
+/// The same of a part of `host`.
+pub(crate) fn still_of_part(
+    host: &impl IsA<gtk::Widget>,
+    pane: &gtk::Widget,
+    part: &gtk::graphene::Rect,
+) -> Result<gtk::gdk::Texture, String> {
     let native = host.native().ok_or("no native")?;
     let renderer = native.renderer().ok_or("no renderer")?;
     let scale = native.surface().map(|s| s.scale()).unwrap_or(1.0) as f32;
-    let (width, height) = (host.width() as f32, host.height() as f32);
-    if width <= 0.0 || height <= 0.0 {
-        return Err(format!("host is {width}x{height}"));
+    if part.width() <= 0.0 || part.height() <= 0.0 {
+        return Err(format!("{}x{} to show", part.width(), part.height()));
     }
     // GTK lays widgets out at the next frame and will not draw one that is
     // waiting for it ("snapshot without a current allocation"): something
@@ -205,6 +214,6 @@ pub(crate) fn still_of(host: &impl IsA<gtk::Widget>, pane: &gtk::Widget) -> Resu
             pane.opacity()
         )
     })?;
-    let viewport = gtk::graphene::Rect::new(0.0, 0.0, width * scale, height * scale);
+    let viewport = part.scale(scale, scale);
     Ok(renderer.render_texture(&node, Some(&viewport)))
 }

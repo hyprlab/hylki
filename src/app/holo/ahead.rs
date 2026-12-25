@@ -52,6 +52,7 @@ impl AppModel {
     /// Look, shortly, whether there is a message to draw ahead.
     pub(in crate::app) fn look_ahead(&mut self) {
         self.look_ahead_in(LOOK_MS);
+        self.look_mails();
     }
 
     fn look_ahead_in(&mut self, ms: u64) {
@@ -70,7 +71,9 @@ impl AppModel {
         self.holo.ahead = Ahead { heading, ..Ahead::default() };
         if let Some(stage) = &self.holo.stage {
             stage.forget_ahead();
+            stage.forget_mails();
         }
+        self.end_mails();
     }
 
     /// The answer to a [`MailRequest::LoadRelated`] sent from here.
@@ -123,14 +126,20 @@ impl AppModel {
         }
     }
 
+    /// How a reader is set up that nobody sees.
+    pub(super) fn unseen_settings(&self) -> Vec<MessageViewInput> {
+        let mut settings = self.reader_settings();
+        settings.push(MessageViewInput::SetTags(self.tags.clone()));
+        settings.push(MessageViewInput::SetTemplateFolders(self.template_folders()));
+        settings.push(MessageViewInput::SetReadMark(crate::config::ReadMark::Manual));
+        settings.push(MessageViewInput::SetUnopened(!self.remote_ahead));
+        settings
+    }
+
     fn draw_ahead(&mut self, key: Key, mark: u64, order: Order) {
         let Some(stage) = self.holo.stage.clone() else { return };
         if self.holo.ahead.reader.is_none() {
-            let mut settings = self.reader_settings();
-            settings.push(MessageViewInput::SetTags(self.tags.clone()));
-            settings.push(MessageViewInput::SetTemplateFolders(self.template_folders()));
-            settings.push(MessageViewInput::SetReadMark(crate::config::ReadMark::Manual));
-            settings.push(MessageViewInput::SetUnopened(!self.remote_ahead));
+            let settings = self.unseen_settings();
             let s = self.self_sender.clone();
             let reader = AheadReader::new(settings, move |whole| {
                 let _ = s.send(AppMsg::Holo(HoloMsg::DrawnAhead(whole)));
@@ -176,6 +185,20 @@ impl AppModel {
             self.remember_thread_for(body_key(&m), conv.clone());
         }
         let near = row.place.abs() == 1;
+        self.order_of(conv, key, lone, near, self.zoom, waits)
+    }
+
+    /// The same for the message `key` in the conversation `conv`, whose
+    /// bodies are all there.
+    pub(super) fn order_of(
+        &mut self,
+        mut conv: Vec<Message>,
+        key: Key,
+        lone: bool,
+        near: bool,
+        zoom: u32,
+        waits: &mut bool,
+    ) -> Option<(u64, Order)> {
         self.ask_files(&conv, near, waits)?;
         let at = conv.iter().position(|c| (c.account_id, c.id) == key)?;
         if lone {
@@ -190,7 +213,7 @@ impl AppModel {
         let mut inputs = Vec::new();
         let mark = &mut std::hash::DefaultHasher::new();
         let dark = adw::StyleManager::default().is_dark();
-        (self.zoom, self.effective_reader_mode(), self.remote_allowed(&current), dark).hash(mark);
+        (zoom, self.effective_reader_mode(), self.remote_allowed(&current), dark).hash(mark);
         for c in &conv {
             (c.account_id, c.id, c.unread, c.starred, c.body.len(), &c.keywords).hash(mark);
             if let Some(items) = self.attachment_cache.get(&body_key(c)).filter(|i| !i.is_empty()) {
@@ -202,7 +225,7 @@ impl AppModel {
         if !self.drawer_enabled {
             files.clear();
         }
-        inputs.push(MessageViewInput::SetZoom(self.zoom));
+        inputs.push(MessageViewInput::SetZoom(zoom));
         inputs.push(MessageViewInput::SetReaderMode(self.effective_reader_mode()));
         inputs.push(MessageViewInput::SetSelectedCards(vec![key]));
         inputs.push(MessageViewInput::SetCardAttachments(cards));
@@ -267,6 +290,12 @@ impl AppModel {
         if missing.is_empty() {
             return Some(());
         }
+        self.ask_bodies(&missing);
+        None
+    }
+
+    /// Ask for the bodies of `missing`, all or none.
+    pub(super) fn ask_bodies(&mut self, missing: &[&Message]) {
         // An encrypted one may ask for a passphrase, which only opening it
         // may do. Without a preview it is not known whether it is one.
         let may_ask = |m: &&Message| !m.preview.is_empty() && !preview_is_encrypted(&m.preview);
@@ -280,7 +309,6 @@ impl AppModel {
             self.request_bodies(load);
             self.holo.ahead.bodies.extend(asked);
         }
-        None
     }
 
     /// Ask for the files of `conv`: those on disk, and for a `near` one the

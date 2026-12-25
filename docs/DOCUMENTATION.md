@@ -3057,7 +3057,8 @@ keys as usual.
 - The top of a message further back comes up under the pointer until its
   subject, sender and date can be read. A click on it brings it to the front.
 - The nine cubes under the arrows bring up all the messages of the list side by
-  side, each with its account and date at the top. The wheel, the scrollbar at the
+  side, each with its account and date at the top and the message itself below,
+  as the reader shows it. In a conversation that is the newest one. The wheel, the scrollbar at the
   right or a finger scrolls them. A click on one brings it to the front of the
   stack. The arrow keys, <kbd>Page Up</kbd>,
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
@@ -3087,9 +3088,9 @@ stack back. <kbd>Esc</kbd> closes it, after asking when something has been
 written, and leaving the mode takes it along into the window. A draft opens as a
 page to read, with **Edit** on the right.
 
-The messages next in each direction are drawn before you get to them, so that a
-page is there in full as it comes to the front. Only a few are, however long the
-list is. Being drawn ahead does not mark a message as read, sends no read
+The messages next in each direction, and the ones side by side, are drawn before you get to them, so that a
+page is there in full as it comes to the front. Only those near the ones in view
+are, however long the list is. Being drawn ahead does not mark a message as read, sends no read
 receipt and fetches no remote content, unless **Settings → Privacy → Pre-load
 remote content for the next messages** is on. Text and attachments not on this
 computer yet are not downloaded for it while Hylki
