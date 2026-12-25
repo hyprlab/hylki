@@ -117,7 +117,7 @@ impl Sky {
             }
         }
         self.drawn = 0.0;
-        self.hopeless = best > HOPELESS_MS;
+        self.hopeless = best > HOPELESS_MS && !super::is_able();
         if best > MAP_MS {
             let by = (MAP_MS / best).sqrt().max(LEAST);
             let size = |side: i32| (side as f32 * by) as i32;

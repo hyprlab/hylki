@@ -32,6 +32,7 @@ mod wildflowers;
 mod winter;
 mod woods;
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
 
 use glow::HasContext;
@@ -130,6 +131,15 @@ const REST_MS: u128 = 26;
 /// How often it is tried how long a picture takes. A card that was idle has
 /// to wake up first.
 const TRIES: u32 = 5;
+
+/// Whether the card has shown that it has time to spare, in any scene since
+/// Hylki was started. One that is busy with something else when the next is
+/// tried does not get a still picture for that.
+static ABLE: AtomicBool = AtomicBool::new(false);
+
+fn is_able() -> bool {
+    ABLE.load(Ordering::Relaxed)
+}
 
 /// How far getting a scene ready has come.
 enum Ready {
@@ -245,7 +255,11 @@ impl World {
         let settled = self.cost.ms < BUDGET || self.tries == TRIES;
         if settled {
             self.tries = TRIES;
-            tracing::info!(target: "hylki::holo", "a picture of {}x{} takes {:.1} ms", frame.size.0, frame.size.1, self.cost.ms);
+            if !gl.software && self.cost.ms < BUDGET {
+                ABLE.store(true, Ordering::Relaxed);
+            }
+            let how = if self.stands_still(moment) { "stands still" } else { "is drawn live" };
+            tracing::info!(target: "hylki::holo", "a picture of {}x{} takes {:.1} ms, the scene {how}", frame.size.0, frame.size.1, self.cost.ms);
         }
         self.taken = None;
         Ok(settled)
@@ -273,7 +287,7 @@ impl World {
     /// Whether one picture is all there is time for, now that the card has
     /// been tried.
     pub(super) fn stands_still(&self, moment: Moment) -> bool {
-        self.tries == TRIES && self.plenty(moment).still
+        self.tries == TRIES && (self.poor || (self.plenty(moment).still && !is_able()))
     }
 
     fn plenty(&self, moment: Moment) -> Plenty {
