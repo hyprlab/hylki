@@ -77,6 +77,7 @@ pub(super) struct Rain {
     blur: Program,
     drop: Program,
     track: Program,
+    thread: Program,
     glass: Program,
     pane: Pane,
     /// Two fours a drop, and the rows of the table made of them.
@@ -105,6 +106,7 @@ impl Rain {
             blur: program(gl, "blur", &[full], &[include_str!("blur.frag")])?,
             drop: program(gl, "drop", &[lies], &[include_str!("drop.frag")])?,
             track: program(gl, "track", &[lies], &[include_str!("track.frag")])?,
+            thread: program(gl, "thread", &[include_str!("thread.vert")], &[include_str!("thread.frag")])?,
             glass: over("glass", sees, include_str!("glass.frag"))?,
             pane: built.pane.clone(),
             fours: [Vec::new(), Vec::new()],
@@ -170,7 +172,7 @@ impl Rain {
         self.secs = Some(frame.secs);
         self.pane.go_on(gone);
         let [first, second] = &mut self.fours;
-        let (running, all) = self.pane.fours(first, second);
+        let [running, drops, all] = self.pane.fours(first, second);
         // A row of the one, then the same row of the other.
         self.rows.clear();
         for (a, b) in first.chunks(ROW).zip(second.chunks(ROW)) {
@@ -216,9 +218,19 @@ impl Rain {
         gl.onto(water);
         // SAFETY: as above.
         unsafe { gl.raw.blend_func(glow::ONE, glow::ONE) };
-        draw(&self.drop, all, 0.0);
+        draw(&self.drop, drops, 0.0);
+        if all > drops {
+            // SAFETY: as above.
+            unsafe { gl.raw.blend_equation(glow::MAX) };
+            let u = gl.use_program(&self.thread);
+            u.table("uDrops", 0, self.table).f("uRoom", w as f32 / h as f32).f("uLine", 1.0 / h as f32).f("uFirst", drops as f32);
+            gl.draw_many(&self.square, all - drops);
+        }
         // SAFETY: as above.
-        unsafe { gl.raw.disable(glow::BLEND) };
+        unsafe {
+            gl.raw.blend_equation(glow::FUNC_ADD);
+            gl.raw.disable(glow::BLEND);
+        }
         Ok(())
     }
 }
@@ -247,7 +259,7 @@ impl Set for Rain {
     }
 
     fn close(self: Box<Self>, gl: &Gl) {
-        for p in [self.dome, self.range, self.blur, self.drop, self.track, self.glass] {
+        for p in [self.dome, self.range, self.blur, self.drop, self.track, self.thread, self.glass] {
             gl.drop_program(p);
         }
         gl.drop_mesh(self.ranges);

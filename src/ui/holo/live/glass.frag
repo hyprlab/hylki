@@ -1,10 +1,12 @@
 // The pane: the view behind it out of focus, and water on it. In every drop
 // there is the whole view again, on its head.
 
-// How thick the water is at a place, by its rim: 0 there, 1 in the middle of
-// a drop, more where several have flowed together.
-float thick(vec2 at) {
-    return 1.9 * sqrt(textureLod(uPlateC, at, 0.0).r) - 0.9;
+// How high the water stands at a place, in dots: as drops, and as the thread
+// behind one. Below 0 there is none.
+vec2 stands(vec2 at) {
+    vec3 w = textureLod(uPlateC, at, 0.0).rgb;
+    float drop = w.r > 1e-4 ? w.g / w.r * (0.95 * sqrt(w.r) - 0.45) : -0.01;
+    return vec2(drop, w.b - 0.01) * uSize.y;
 }
 
 // What is seen through water that leans that way.
@@ -60,14 +62,20 @@ void main() {
     // Under a drop the glass is a little darker, and light falls through it.
     float under = 1.9 * sqrt(textureLod(uPlateC, at + vec2(0.0, 0.0030), 0.0).r) - 0.9;
     c *= 1.0 - 0.20 * smoothstep(-0.55, 0.35, under);
-    float high = 1.9 * sqrt(w.r) - 0.9;
+    vec2 high = stands(at);
     float size = w.g / max(w.r, 1e-4) * uSize.y;
-    // As wide as a dot, however large the drop.
-    float soft_ = clamp(1.3 / max(size, 0.8), 0.03, 0.9);
-    float in_ = smoothstep(-soft_, soft_, high);
+    // The thread flows into the drop: no corner where they meet.
+    float round_ = clamp(0.16 * size, 0.6, 5.0);
+    float meet = max(round_ - abs(high.x - high.y), 0.0);
+    float top = max(high.x, high.y) + meet * meet / (4.0 * round_);
+    float in_ = smoothstep(-0.65, 0.65, top);
     if (in_ > 0.0) {
-        vec2 slope = vec2(thick(at + vec2(dot_.x, 0.0)) - thick(at - vec2(dot_.x, 0.0)), thick(at + vec2(0.0, dot_.y)) - thick(at - vec2(0.0, dot_.y))) * 0.5;
-        vec2 lean = -slope * size * 0.5;
+        vec2 e = vec2(1.0, 0.0);
+        vec2 dx = stands(at + e.xy * dot_) - stands(at - e.xy * dot_), dy = stands(at + e.yx * dot_) - stands(at - e.yx * dot_);
+        // The thread is so flat that it hardly bends the light.
+        float thin = smoothstep(-round_, round_, high.y - high.x);
+        vec2 lean = -0.5 * mix(vec2(dx.x, dy.x), 0.5 * vec2(dx.y, dy.y), thin);
+        size = mix(size, 4.0, thin);
         lean /= pow(1.0 + pow(length(lean), 4.0), 0.25);
         vec3 seen = through(at, lean * 1.18, size);
         // The sky on its skin.

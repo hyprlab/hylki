@@ -59,26 +59,40 @@ struct Drop {
     /// to where it next leaves a bead.
     ran: f32,
     bead: f32,
+    /// Where its thread was last knotted.
+    knot: Option<Knot>,
+    /// How far it leans from upright, toward where it came from.
+    leans: f32,
     /// Its own, 0 to 63.
     own: u8,
 }
 
-/// A piece of the thread behind a drop. It only thins out: its water drains
-/// after the drop.
+/// A place on the way of a drop, and how thick the thread is there. The thread
+/// only thins out: its water drains after the drop.
 #[derive(Clone, Copy)]
-struct Thread {
+struct Knot {
     at: [f32; 2],
     r: f32,
-    long: [f32; 2],
-    /// How long it lasts in all, in seconds, and how much of that is left.
-    lasts: f32,
-    left: f32,
+    born: f32,
+    until: f32,
+    /// How much thicker it is where it comes out of the drop, and for how long
+    /// the drop is that near.
+    neck: f32,
+    near: f32,
+}
+
+impl Knot {
+    fn thick(&self, now: f32) -> f32 {
+        let left = ((self.until - now) / (self.until - self.born).max(1e-3)).clamp(0.0, 1.0).powf(0.7);
+        left * (self.r + self.neck * (-(now - self.born) / self.near).exp())
+    }
 }
 
 #[derive(Clone)]
 pub(super) struct Pane {
     drops: Vec<Drop>,
-    threads: Vec<Thread>,
+    /// Each from one knot to the one before it.
+    threads: Vec<[Knot; 2]>,
     /// Places no drop is at, and those that became so just now.
     free: Vec<u32>,
     gone: Vec<u32>,
@@ -152,10 +166,13 @@ impl Pane {
         }
     }
 
-    /// A pane it has been raining on for a while.
+    /// A pane it has been raining on for a while. The window opens on it, so
+    /// this must not take long: what fell in that while lands at once, and
+    /// only the last of it is gone through step by step.
     pub(super) fn new() -> Self {
         let mut pane = Self::dry(12);
-        for _ in 0..700 {
+        pane.land(45.0);
+        for _ in 0..50 {
             pane.go_on(0.1);
         }
         pane
@@ -173,10 +190,8 @@ impl Pane {
     fn step(&mut self, secs: f32) {
         self.now += secs;
         self.turn += 1;
-        self.threads.retain_mut(|t| {
-            t.left -= secs;
-            t.left > 0.0
-        });
+        let now = self.now;
+        self.threads.retain(|t| t[0].until > now);
         self.land(secs);
         self.sort();
         for n in 0..self.drops.len() {
@@ -213,7 +228,7 @@ impl Pane {
     }
 
     fn land(&mut self, secs: f32) {
-        for (kind, (many, sizes)) in LANDING.into_iter().enumerate() {
+        for (kind, (many, sizes)) in LANDING.into_iter().enumerate().rev() {
             self.due[kind] += many * 2.0 * HALF * secs;
             while self.due[kind] >= 1.0 {
                 self.due[kind] -= 1.0;
@@ -249,7 +264,7 @@ impl Pane {
 
     fn add(&mut self, at: [f32; 2], r: f32) -> Option<usize> {
         let own = (self.dice.roll() * 63.99) as u8;
-        let drop = Drop { at, r, speed: [0.0; 2], long: [0.0; 2], swing: [0.0; 2], rest: [0.0; 2], sags: 0.0, runs: false, into: NONE, fresh: 0.0, ran: 0.0, bead: 0.0, own };
+        let drop = Drop { at, r, speed: [0.0; 2], long: [0.0; 2], swing: [0.0; 2], rest: [0.0; 2], sags: 0.0, runs: false, into: NONE, fresh: 0.0, ran: 0.0, bead: 0.0, knot: None, leans: 0.0, own };
         if let Some(n) = self.free.pop() {
             self.drops[n as usize] = drop;
             return Some(n as usize);
@@ -317,6 +332,8 @@ impl Pane {
         }
         if goes == had || d.r < 0.0004 {
             d.r = 0.0;
+            // The thread now hangs on the other one.
+            o.knot = o.knot.or(d.knot);
             self.gone.push(n as u32);
         }
         self.drops[to] = o;
@@ -359,6 +376,9 @@ impl Pane {
             for c in 0..2 {
                 d.rest[c] += (same * towards[c] - d.rest[c]) * (went / (1.6 * d.r)).min(1.0);
             }
+            // Its upper end is where the whole of it was just now.
+            let came = (-d.speed[0]).atan2(-d.speed[1]);
+            d.leans += (came - d.leans) * (went / (1.1 * d.r)).min(1.0);
             let wide = (0.6 * d.r / PATH) as i32;
             for k in -wide..=wide {
                 self.paths[path_of(d.at[0] + k as f32 * PATH, d.at[1])] = self.now;
@@ -384,25 +404,27 @@ impl Pane {
         self.drops[n] = d;
     }
 
+    /// The thread where it begins, in the middle of the drop.
+    fn root(&self, d: &Drop) -> Knot {
+        let swell = noise(d.at[1] * 45.0, f32::from(d.own) * 3.7, 8);
+        Knot { at: d.at, r: d.r * (0.13 + 0.10 * swell), born: self.now, until: self.now + 1.0, neck: 0.52 * d.r, near: 1.0 }
+    }
+
     /// What a drop leaves behind where it ran: a thread for a moment, and now
     /// and then a bead that the thread breaks off from.
     fn leave(&mut self, d: &mut Drop, fast: f32, went: f32) {
-        let way = d.speed.map(|c| c / fast);
-        let tail = |d: &Drop, back: f32| {
-            let back = d.reach([0.0, 1.0]) * 1.12 + back;
-            [d.at[0] - way[0] * back, d.at[1] - way[1] * back]
-        };
         // It wets the glass, which costs it some of itself.
         d.r *= 1.0 - 0.45 * went;
-        // Now thicker, now thinner, but never from one piece to the next.
-        let swell = noise(d.at[1] * 45.0, f32::from(d.own) * 3.7, 8);
-        let thick = d.r * (0.16 + 0.12 * swell);
-        while d.ran > thick {
-            d.ran -= thick;
-            let lasts = 0.16 + 0.60 * noise(d.at[1] * 14.0, f32::from(d.own) * 5.3, 11);
-            if self.threads.len() < THREADS {
-                self.threads.push(Thread { at: tail(d, d.ran), r: thick, long: way.map(|c| c * 0.7), lasts, left: lasts });
+        if d.ran > 0.4 * d.r || d.knot.is_none() {
+            d.ran = 0.0;
+            let lasts = 0.20 + 0.60 * noise(d.at[1] * 14.0, f32::from(d.own) * 5.3, 11);
+            // It drains from its far end, so none goes before the one behind it.
+            let until = (self.now + lasts).max(d.knot.map_or(0.0, |k| k.until));
+            let knot = Knot { until, near: 0.9 * d.r / fast, ..self.root(d) };
+            if let Some(last) = d.knot.filter(|_| self.threads.len() < THREADS) {
+                self.threads.push([knot, last]);
             }
+            d.knot = Some(knot);
         }
         d.bead -= went;
         if d.bead > 0.0 {
@@ -412,8 +434,9 @@ impl Pane {
         // no saying where the next one comes.
         let r = d.r * (0.07 + 0.36 * self.dice.roll().powi(3));
         d.bead = d.r * (0.6 - 8.5 * self.dice.roll().max(1e-3).ln());
-        let mut at = tail(d, 0.0);
-        at[0] += self.dice.about(0.32) * d.r;
+        let (s, c) = d.leans.sin_cos();
+        let back = 1.1 * d.reach([0.0, 1.0]);
+        let at = [d.at[0] + s * back + self.dice.about(0.32) * d.r, d.at[1] + c * back];
         let shape = [self.dice.about(0.16), self.dice.about(0.16)];
         if let Some(n) = self.add(at, r) {
             let bead = &mut self.drops[n];
@@ -470,27 +493,36 @@ impl Pane {
         step(0.45, 1.05, far / o.reach(off.map(|c| c / far)).max(1e-6))
     }
 
-    /// For the shader, two fours each: where, how large, and its own number,
-    /// which is below 0 for a piece of thread;
-    /// then how it is drawn out, how it sags, and how much of it still shows.
-    /// Those that run come first, and how many of them there are.
-    pub(super) fn fours(&self, first: &mut Vec<[f32; 4]>, second: &mut Vec<[f32; 4]>) -> (i32, i32) {
+    /// For the shader, two fours each: where, how large, and its own number
+    /// with how it leans for a fraction; then how it is drawn out, how it sags,
+    /// and how much of it still shows. Those that run come first.
+    ///
+    /// The pieces of thread come last: where and how thick, at either end.
+    ///
+    /// Tells how many run, how many drops there are, and how many of all.
+    pub(super) fn fours(&self, first: &mut Vec<[f32; 4]>, second: &mut Vec<[f32; 4]>) -> [i32; 3] {
         first.clear();
         second.clear();
         let mut put = |running: bool| {
             for d in self.drops.iter().filter(|d| d.r > 0.0 && d.runs == running) {
-                first.push([d.at[0], d.at[1], d.r, f32::from(d.own)]);
+                first.push([d.at[0], d.at[1], d.r, f32::from(d.own) + (0.5 + 0.25 * d.leans).clamp(0.05, 0.95)]);
                 second.push([d.long[0], d.long[1], d.sags, self.shows(d)]);
             }
             first.len() as i32
         };
-        let running = put(true);
-        put(false);
-        for t in &self.threads {
-            first.push([t.at[0], t.at[1], t.r * (t.left / t.lasts).powf(0.7), -1.0]);
-            second.push([t.long[0], t.long[1], 0.0, 1.0]);
+        let (running, drops) = (put(true), put(false));
+        let mut tie = |[a, b]: [Knot; 2]| {
+            first.push([a.at[0], a.at[1], a.thick(self.now), 0.0]);
+            second.push([b.at[0], b.at[1], b.thick(self.now), 0.0]);
+        };
+        self.threads.iter().for_each(|t| tie(*t));
+        // And from the last knot into the drop, wherever that is by now.
+        for d in self.drops.iter().filter(|d| d.r > 0.0) {
+            if let Some(knot) = d.knot.filter(|k| k.until > self.now) {
+                tie([self.root(d), knot]);
+            }
         }
-        (running, first.len() as i32)
+        [running, drops, first.len() as i32]
     }
 }
 
@@ -514,8 +546,8 @@ mod tests {
         for _ in 0..1500 {
             pane.go_on(0.04);
             assert!((1200..MOST).contains(&pane.count()), "{}", pane.count());
-            let (running, all) = pane.fours(&mut fours, &mut more);
-            assert!(fours.len() == all as usize && more.len() == all as usize && running <= 150, "{running} {all}");
+            let [running, drops, all] = pane.fours(&mut fours, &mut more);
+            assert!(all as usize <= MOST && fours.len() == all as usize && more.len() == all as usize && running <= 150 && drops <= all, "{running} {all}");
             ran += running;
         }
         // At most times some are on their way.
@@ -541,7 +573,7 @@ mod tests {
         let left = water(&pane) / (0.019_f32.powi(3) + 0.003_f32.powi(3));
         assert!((0.3..0.99).contains(&left), "{left}");
         // Its thread is no longer than where it was just now.
-        assert!(pane.threads.iter().all(|t| t.at[1] - large.at[1] < 0.45));
+        assert!(pane.threads.iter().all(|t| t[1].at[1] - large.at[1] < 0.45));
     }
 
     #[test]
@@ -566,5 +598,27 @@ mod tests {
         assert!((water(&pane) / had - 1.0).abs() < 0.01);
         // It lies where most of its water was, longer toward the other.
         assert!((0.0005..0.005).contains(&one.at[0]) && one.rest[0].abs() > 0.05 && one.lies(), "{:?} {:?}", one.at, one.rest);
+    }
+    #[test]
+    fn a_thread_hangs_on_its_drop_without_a_gap() {
+        let mut pane = still(5);
+        pane.add([0.0, 0.95], 0.017);
+        let (mut a, mut b) = (Vec::new(), Vec::new());
+        let mut seen = 0;
+        for _ in 0..150 {
+            pane.go_on(0.02);
+            let [running, drops, all] = pane.fours(&mut a, &mut b);
+            let (drops, all) = (drops as usize, all as usize);
+            if running == 0 || all == drops {
+                continue;
+            }
+            seen += 1;
+            // The last piece starts in the drop, and each goes on from another.
+            assert_eq!(a[all - 1][..2], a[0][..2]);
+            for n in drops..all - 1 {
+                assert!((n + 1..all).any(|m| b[m][..2] == a[n][..2]), "{n} of {drops}..{all}");
+            }
+        }
+        assert!(seen > 40, "{seen}");
     }
 }
