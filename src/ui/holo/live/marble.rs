@@ -1,5 +1,5 @@
 //! What stands about in the Vaporwave scene: fluted columns with scrolls,
-//! steps, pedestals, a head in marble, and shapes with no use at all.
+//! steps, pedestals, the head of David, and shapes with no use at all.
 
 use std::f32::consts::{PI, TAU};
 
@@ -7,7 +7,6 @@ use super::shape::{add, cross, mix, on, rough, step, sub, times, unit, Curve, Di
 
 /// What a face is made of, as vapor.kinds.glsl numbers it.
 pub(super) const MARBLE: f32 = 30.0;
-pub(super) const GOLD: f32 = 31.0;
 pub(super) const TILE: f32 = 32.0;
 pub(super) const CHROME: f32 = 33.0;
 pub(super) const GEM: f32 = 34.0;
@@ -448,8 +447,8 @@ pub(super) fn squiggle() -> Shape {
     shape
 }
 
-/// The head, which tools/gen-holo-bust.py made: a woman of no name, with a
-/// gilt wreath. She stands on nothing and looks toward -y.
+/// The head of Michelangelo's David, which tools/gen-holo-bust.py made from a
+/// scan. His chest is toward -y, and he looks toward +x.
 pub(super) fn bust(size: f32) -> Shape {
     const FILE: &[u8] = include_bytes!("../../../../data/holo/bust.mesh");
     read(FILE, size).expect("the bust that was built in")
@@ -461,16 +460,15 @@ fn read(file: &[u8], size: f32) -> Option<Shape> {
     let word = |i: usize| <[u8; 4]>::try_from(&head[i..i + 4]).ok();
     let (points, corners) = (u32::from_le_bytes(word(0)?) as usize, u32::from_le_bytes(word(4)?) as usize);
     let size = f32::from_le_bytes(word(8)?) * size / 32767.0;
-    let (places, order) = rest.split_at_checked(points.checked_mul(11)?)?;
+    let (places, order) = rest.split_at_checked(points.checked_mul(10)?)?;
     if order.len() != corners.checked_mul(2)? {
         return None;
     }
     let mut shape = Shape::default();
-    for p in places.as_chunks::<11>().0 {
+    for p in places.as_chunks::<10>().0 {
         let place = |i: usize| f32::from(i16::from_le_bytes([p[i], p[i + 1]])) * size;
         let way = |i: usize| f32::from(p[i] as i8) / 127.0;
-        let kind = if p[10] == 0 { MARBLE + 0.3 } else { GOLD };
-        shape.point([place(0), place(2), place(4)], [way(6), way(7), way(8)], [kind, 0.0, 0.0, f32::from(p[9]) / 255.0]);
+        shape.point([place(0), place(2), place(4)], [way(6), way(7), way(8)], [MARBLE + 0.3, 0.0, 0.0, f32::from(p[9]) / 255.0]);
     }
     shape.order = order.as_chunks::<2>().0.iter().map(|c| u32::from(u16::from_le_bytes(*c))).collect();
     shape.order.iter().all(|i| (*i as usize) < points).then_some(shape)

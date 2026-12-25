@@ -3108,7 +3108,7 @@ computer yet are not downloaded for it while Hylki
   between them and a trail that leads away. Snow drifts down, and now and then a
   bough lets go of its load.
 - **Vaporwave:** a glowing grid on a polished floor, a sun cut into stripes,
-  palms, marble columns and a Greek bust with a gilt wreath in front of a neon
+  palms, marble columns and the head of Michelangelo's David in front of a neon
   ring. Chrome balls, a crystal and other shapes float about and mirror it all.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes

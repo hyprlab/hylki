@@ -1,5 +1,5 @@
 //! Vaporwave: a floor of light under a sun cut into stripes, palms, columns
-//! and a marble bust with a ring of neon behind her.
+//! and the head of David with a ring of neon behind him.
 
 use std::f32::consts::{FRAC_PI_2, TAU};
 
@@ -44,6 +44,11 @@ fn afloat(x: f32, y: f32, z: f32, turn: f32, every: f32) -> Place {
     [[x, y, z, turn], [1.0, x * 3.1 + y, 0.0, TAU / every]]
 }
 
+/// The same, but it only turns so far to both sides and back.
+fn rocks(x: f32, y: f32, z: f32, turn: f32, far: f32, every: f32) -> Place {
+    [[x, y, z, turn], [1.0, x * 3.1 + y, -far, TAU / every]]
+}
+
 fn sways(x: f32, y: f32, turn: f32, size: f32) -> Place {
     [[x, y, 0.0, turn], [size, x * 3.1 + y, 1.0, 0.0]]
 }
@@ -54,6 +59,17 @@ fn leaning(mut shape: Shape, by: f32) -> Shape {
     for p in shape.points.as_chunks_mut::<{ super::shape::POINT }>().0 {
         for i in [0, 3] {
             (p[i], p[i + 2]) = (p[i] * c - p[i + 2] * s, p[i] * s + p[i + 2] * c);
+        }
+    }
+    shape
+}
+
+/// Tip a thing toward the eye, so that it is seen from above a little.
+fn tipped(mut shape: Shape, by: f32) -> Shape {
+    let (s, c) = by.sin_cos();
+    for p in shape.points.as_chunks_mut::<{ super::shape::POINT }>().0 {
+        for i in [1, 4] {
+            (p[i], p[i + 1]) = (p[i] * c - p[i + 1] * s, p[i] * s + p[i + 1] * c);
         }
     }
     shape
@@ -85,7 +101,7 @@ fn set_up() -> Crowd {
         &|| sphere(0.38),
         &|| sphere(0.36),
         &gem,
-        &|| leaning(ring(0.44, 0.17, (96, 40), GLOSS), 0.5),
+        &|| tipped(ring(0.50, 0.20, (112, 48), GLOSS), 0.42),
         &|| leaning(squiggle(), -0.45),
     ];
     let places: [&[Place]; 17] = [
@@ -99,13 +115,13 @@ fn set_up() -> Crowd {
         &[at(5.35, 7.55, 0.0, -0.45)],
         &[at(-6.5, 10.75, 0.0, 0.0)],
         &[at(BUST[0], BUST[1], 0.0, 0.42)],
-        &[at(BUST[0], BUST[1], BUST[2], 0.92)],
+        &[at(BUST[0], BUST[1], BUST[2], 0.08)],
         &[at(RING[0], RING[1], RING[2], 0.0)],
         &[afloat(BALLS[0][0], BALLS[0][1], BALLS[0][2], 0.0, 60.0)],
         &[afloat(BALLS[1][0], BALLS[1][1], BALLS[1][2], 0.0, 70.0)],
         &[[[3.60, 6.35, 1.42, 0.0], [0.86, 1.0, 0.0, TAU / 46.0]]],
-        &[afloat(-4.60, 8.1, 5.05, 0.6, 38.0)],
-        &[afloat(5.60, 8.8, 4.55, 0.4, 52.0)],
+        &[rocks(-4.45, 8.1, 5.05, 0.35, 0.50, 26.0)],
+        &[rocks(5.60, 8.8, 4.55, -0.45, 0.70, 34.0)],
     ];
     let mut crowd = Crowd::default();
     std::thread::scope(|s| {
@@ -357,7 +373,8 @@ mod tests {
 
     #[test]
     fn what_leans_keeps_its_shape() {
-        let (before, after) = (ring(0.4, 0.1, (12, 6), GLOSS), leaning(ring(0.4, 0.1, (12, 6), GLOSS), 0.7));
+        let before = ring(0.4, 0.1, (12, 6), GLOSS);
+        let after = tipped(leaning(before.clone(), 0.7), 0.4);
         for (a, b) in before.points.as_chunks::<POINT>().0.iter().zip(after.points.as_chunks::<POINT>().0) {
             for i in [0, 3] {
                 let (a, b): (V3, V3) = (std::array::from_fn(|c| a[i + c]), std::array::from_fn(|c| b[i + c]));

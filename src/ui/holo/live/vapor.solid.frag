@@ -1,4 +1,4 @@
-// Marble, gold, chrome, glass and glaze, and palms the color of a pool.
+// Marble, chrome, glass and glaze, and palms the color of a pool.
 in vec3 vAt;
 in vec3 vFaces;
 in vec4 vTint;
@@ -126,9 +126,6 @@ void main() {
         float k = key(vTint.yz * vec2(1.0, 1.0));
         base = mix(vec3(0.060, 0.022, 0.13), vec3(0.86, 0.80, 0.84), k);
         gloss = 0.05;
-    } else if (kind == GOLD) {
-        base = vec3(0.60, 0.36, 0.055);
-        tone = vec3(1.0, 0.80, 0.34); gloss = 0.55; rough = 0.16;
     } else if (kind == CHROME) {
         base = vec3(0.0); gloss = 0.88; rough = clamp(length(fwidth(back)) * 0.8 - 0.008, 0.0, 0.5); tone = vec3(0.96, 0.97, 1.0);
     } else if (kind == GLOSS) {
@@ -198,7 +195,7 @@ void main() {
     float shine = gloss + (1.0 - gloss) * rim * (kind == CHROME ? 0.6 : 0.30) * (1.0 - rough);
     if (kind != BARK && kind != STALK && kind != DRIFT) c += mirrored(vAt, back, rough) * tone * shine * mix(0.35, 1.0, open);
     vec3 h = normalize(KEY - dir);
-    if (kind == MARBLE || kind == GLOSS || kind == GOLD || kind == TILE) c += vec3(1.5, 1.1, 1.05) * tone * pow(max(dot(n, h), 0.0), kind == GLOSS ? 260.0 : 60.0) * key_ * (kind == GLOSS ? 2.2 : kind == GOLD ? 0.9 : 0.16);
+    if (kind == MARBLE || kind == GLOSS || kind == TILE) c += vec3(1.5, 1.1, 1.05) * tone * pow(max(dot(n, h), 0.0), kind == GLOSS ? 260.0 : 60.0) * key_ * (kind == GLOSS ? 2.2 : 0.16);
     // Warm light goes a little way into the stone.
     if (kind == MARBLE) c += vec3(0.16, 0.030, 0.055) * smoothstep(-0.30, 0.10, faces_) * smoothstep(0.55, 0.05, faces_) * open;
     c = mix(c, mix(LOW, MID, 0.35) * 0.85, 1.0 - exp(-far * far / 9000.0));

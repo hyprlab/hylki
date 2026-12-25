@@ -20,7 +20,8 @@ void main() {
     ivec2 at = ivec2((uFirst + gl_InstanceID) % 1024, (uFirst + gl_InstanceID) / 1024 * 2);
     vec4 place = texelFetch(uPlaces, at, 0);
     vec4 how = texelFetch(uPlaces, at + ivec2(0, 1), 0);
-    float turn_ = place.w + how.w * uSecs;
+    // Some go round and round; some only sway, and never show their thin side.
+    float turn_ = place.w + (how.z < 0.0 ? -how.z * sin(how.w * uSecs) : how.w * uSecs);
     mat2 round_ = mat2(cos(turn_), sin(turn_), -sin(turn_), cos(turn_));
     vec3 p = aPos3 * how.x;
     p.xy = round_ * p.xy;
