@@ -51,7 +51,7 @@ vec3 veer(vec3 c, float by) {
 
 // Which of the colors lies this way. They slowly go round.
 float side_of(vec3 dir) {
-    return 0.5 + 0.42 * dir.x / max(dir.y, 0.25) + uSecs / 140.0;
+    return 0.5 + 0.42 * dir.x / max(dir.y, 0.25) + uSecs / 110.0;
 }
 
 vec3 shown(vec3 c) {

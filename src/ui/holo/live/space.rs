@@ -30,8 +30,8 @@ const DEEP: f32 = 90.0;
 
 /// How long the clouds take from one time they are looked at to the next, in
 /// seconds, and in how many strips at most that is done.
-const STEP: f32 = 0.25;
-const STRIPS: i32 = 8;
+const STEP: f32 = 0.16;
+const STRIPS: i32 = 5;
 
 /// Where the light is that falls on the clouds, with the picture from -1 to 1
 /// across and up, and how far off: past the corner of a window of any shape.
@@ -90,6 +90,9 @@ impl Built {
 }
 
 pub(super) struct Space {
+    /// Where its clouds' own time starts, or they would be the same ones in
+    /// the same places whenever it is looked at.
+    start: f32,
     block: Table,
     stars: Table,
     specks: Table,
@@ -113,6 +116,7 @@ impl Space {
         let make = |name: &str, vertex: &str, fragment: &[&str]| program(gl, name, &[vertex], fragment);
         let table = |of: &[f32]| gl.table(ROW as i32, (of.len() / 4 / ROW) as i32, of, Kept::Fours);
         Ok(Self {
+            start: gtk::glib::random_double_range(0.0, 3600.0) as f32,
             block: gl.block(SIDE as i32, &built.block)?,
             stars: table(&built.stars)?,
             specks: table(&built.specks)?,
@@ -133,7 +137,7 @@ impl Space {
         frame.eye.show(&u, false);
         u.table("uBlock", 0, self.block)
             .v3("uLamp", lamp(&frame.eye))
-            .f("uSecs", frame.secs)
+            .f("uSecs", self.start + frame.secs)
             .f("uGone", self.gone(frame))
             .v2("uSize", frame.size.0 as f32, frame.size.1 as f32);
         frame.hues.show(&u);
@@ -190,7 +194,7 @@ impl Space {
 
     /// Which step of the clouds' own time it is, and how far into it.
     fn step(&self, frame: &Frame) -> (f32, f32) {
-        let steps = frame.secs / STEP;
+        let steps = (self.start + frame.secs) / STEP;
         (steps.floor(), steps.fract())
     }
 
