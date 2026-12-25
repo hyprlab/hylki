@@ -162,7 +162,7 @@ pub(super) fn mountains() -> Shape {
     })
 }
 
-/// The hills before them, under woods and pastures.
+/// The hills before them, under grass.
 pub(super) fn foothills() -> Shape {
     let rise = |x: f32, y: f32| {
         let t = (y - 1500.0) / 2900.0;
@@ -171,15 +171,10 @@ pub(super) fn foothills() -> Shape {
         // Lower where the mountains are to be seen.
         hills * (1.0 - 0.35 * bell((x + 200.0) / 1500.0)) - 32.0
     };
-    // Where woods stand it is higher by a tree.
-    let woods = |x: f32, y: f32| step(-0.10, 0.06, rough(x / 420.0, y / 330.0, 83, 4, 0.55) + 0.10);
-    let high = |x: f32, y: f32| rise(x, y) + woods(x, y) * (13.0 + 9.0 * noise(x / 13.0, y / 13.0, 91));
     Shape::sheet(560, 260, |s, t| {
         let y = 1500.0 + 2900.0 * t * (0.6 + 0.4 * t);
         let x = (2.0 * s - 1.0) * y * 0.95;
-        let by = 7.0;
-        let n = super::shape::faces(high, x, y, by);
-        ([x, y, high(x, y)], n, [0.5, woods(x, y), 1.0, 0.0])
+        ([x, y, rise(x, y)], super::shape::faces(rise, x, y, 7.0), [0.5, 0.5, 1.0, 0.0])
     })
 }
 

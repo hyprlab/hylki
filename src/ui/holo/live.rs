@@ -3,6 +3,7 @@
 //! meters.
 
 mod beach;
+mod bliss;
 mod clouds;
 mod drops;
 mod eye;
@@ -23,7 +24,6 @@ mod sky;
 mod stand;
 mod still;
 mod swimmers;
-mod trees;
 mod wildflowers;
 mod woods;
 
@@ -39,6 +39,7 @@ pub(super) struct Built(Parts);
 
 enum Parts {
     Meadow(meadow::Built),
+    Bliss(bliss::Built),
     Lagoon(lagoon::Built),
     Painted(&'static painted::Plan, Vec<u8>),
     Rain(rain::Built),
@@ -49,6 +50,7 @@ enum Parts {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Site {
     Meadow,
+    Bliss,
     Lagoon,
     Snowfall,
     Vaporwave,
@@ -63,6 +65,7 @@ impl Site {
         let painted = |plan| Parts::Painted(plan, clouds::block());
         Built(match self {
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
+            Site::Bliss => Parts::Bliss(bliss::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
             Site::Snowfall => painted(&painted::SNOWFALL),
             Site::Vaporwave => painted(&painted::VAPORWAVE),
@@ -169,6 +172,7 @@ impl World {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
         let set: Box<dyn Set> = match &built.0 {
             Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
+            Parts::Bliss(b) => Box::new(bliss::Bliss::new(gl, b)?),
             Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
             Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
             Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),

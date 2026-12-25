@@ -15,6 +15,7 @@ pub(super) enum Place {
     Plain,
     Space,
     Meadow,
+    Bliss,
     Vacation,
     Snowfall,
     Vaporwave,
@@ -29,6 +30,7 @@ impl Place {
             _ if !settings.background => Place::Plain,
             HoloTheme::Space => Place::Space,
             HoloTheme::Meadow => Place::Meadow,
+            HoloTheme::Bliss => Place::Bliss,
             HoloTheme::Vacation => Place::Vacation,
             HoloTheme::Snowfall => Place::Snowfall,
             HoloTheme::Vaporwave => Place::Vaporwave,
@@ -42,7 +44,7 @@ impl Place {
     pub(super) fn air(self) -> [f32; 3] {
         match self {
             Place::Plain | Place::Space => [0.030, 0.034, 0.052],
-            Place::Meadow => [0.50, 0.68, 0.90],
+            Place::Meadow | Place::Bliss => [0.50, 0.68, 0.90],
             Place::Vacation => [0.72, 0.40, 0.44],
             Place::Snowfall => [0.66, 0.72, 0.82],
             Place::Vaporwave => [0.60, 0.26, 0.68],
@@ -67,6 +69,7 @@ impl Place {
         match self {
             Place::Plain | Place::Space => None,
             Place::Meadow => Some(Site::Meadow),
+            Place::Bliss => Some(Site::Bliss),
             Place::Vacation => Some(Site::Lagoon),
             Place::Snowfall => Some(Site::Snowfall),
             Place::Vaporwave => Some(Site::Vaporwave),

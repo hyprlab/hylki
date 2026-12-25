@@ -18,7 +18,7 @@
   out of sight. **Exit** at the bottom left or <kbd>Esc</kbd> puts the window
   together again.
 - **New: eight themes for Holo Mode.** **Space** is a dark room with drifting
-  stars. The others are 3D scenes drawn live: **Meadow**, wildflowers and oaks
+  stars. The others are 3D scenes drawn live: **Meadow**, grass and wildflowers
   before snowy mountains; **Vacation**, a tropical beach at sunset; **Winter
   Woods**, firs in falling snow; **Vaporwave**; **Rainy Window**, drops running
   down the glass in front of misty mountains; **Rainforest**; and **Coral

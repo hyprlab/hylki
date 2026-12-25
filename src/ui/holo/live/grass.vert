@@ -44,10 +44,7 @@ void main() {
     // Tufts stand higher than what grows between them.
     float tuft = textureLod(uBlock, vec3(foot / 5.5, 0.4), 0.0).g;
     float tall = rank(foot);
-    vec2 worn = track(foot);
     float high = uBlade.x * (0.42 + 0.60 * a.w + 1.35 * max(tuft - 0.42, 0.0)) * (0.78 + 0.75 * tall) * here;
-    // Trodden down by the track, and gone where the wheels run.
-    high *= (1.0 - 0.52 * worn.y) * (1.0 - smoothstep(0.25, 0.75, worn.x + 0.3 * (a.z - 0.5)));
     float wide = max(uBlade.y * (0.75 + 0.5 * b.y), 1.15 * uPixel * far);
 
     int last = uPoints - 1;
@@ -86,7 +83,6 @@ void main() {
     // Deep in the grass there is little light; the tips have it all.
     float deep = mix(0.14, 1.0, pow(t, 0.9)) * mix(0.62, 1.22, tuft);
     deep = mix(deep, 0.80 + 0.20 * t, smoothstep(12.0, 60.0, far));
-    deep = mix(deep, 0.75 + 0.35 * t, 0.8 * worn.y);
     float slope = clamp(dot(n, uSun) * 0.92 + 0.12, 0.0, 1.0);
     vec3 light = SUNLIGHT * open * (slope * (0.72 + 0.50 * abs(dot(face, uSun)))
                + (0.16 + 0.62 * pow(toward, 3.0)) * t * vec3(0.92, 1.05, 0.30));

@@ -15,11 +15,9 @@ void main() {
     vec4 wide = texture(uBlock, vAt / 830.0), mid = texture(uBlock, vAt / 270.0), fine = texture(uBlock, vAt / 91.0);
     float shut = 1.0;
     if (vTint.z > 0.5) {
-        // Pastures, and woods that swallow the light.
-        float woods = smoothstep(0.35, 0.65, vTint.y);
-        base = mix(mix(vec3(0.090, 0.170, 0.028), vec3(0.170, 0.200, 0.055), wide.b), mix(vec3(0.016, 0.044, 0.014), vec3(0.040, 0.082, 0.020), fine.g), woods);
-        n = normalize(n + 0.5 * woods * vec3(fine.ga - 0.48, 0.0));
-        shut = mix(1.0, 0.72, woods);
+        // Open grass, in patches of two greens.
+        base = mix(vec3(0.075, 0.160, 0.024), vec3(0.170, 0.205, 0.052), clamp(0.6 * wide.b + 0.5 * mid.a, 0.0, 1.0)) * (0.80 + 0.45 * fine.g);
+        n = normalize(n + 0.30 * vec3(mid.ga - 0.48, 0.0));
     } else {
         // Gullies too fine for the mesh.
         // They run down the faces.
@@ -29,10 +27,8 @@ void main() {
         float layers = 0.5 + 0.5 * sin(z / 17.0 + 9.0 * wide.b + 2.0 * mid.g);
         vec3 rock = mix(vec3(0.050, 0.047, 0.050), vec3(0.235, 0.210, 0.188), clamp(0.35 * thin.g + 0.25 * runs.g + 0.28 * layers + 0.35 * (vTint.y - 0.5), 0.0, 1.0));
         vec3 alp = mix(vec3(0.075, 0.110, 0.030), vec3(0.150, 0.150, 0.060), wide.a);
-        vec3 woods = mix(vec3(0.012, 0.034, 0.014), vec3(0.030, 0.060, 0.022), fine.g);
         float ragged = 210.0 * (wide.g - 0.45) + 150.0 * (mid.g - 0.45);
         base = mix(rock, alp, smoothstep(0.55, 0.74, n.z + 0.35 * (0.5 - vTint.y)) * (1.0 - smoothstep(430.0, 700.0, z + ragged)));
-        base = mix(base, woods, smoothstep(0.42, 0.62, n.z + 0.1) * (1.0 - smoothstep(250.0, 380.0, z + ragged)));
         // Snow lies where it is not too steep, and longest in the hollows.
         float snow = smoothstep(700.0, 960.0, z + 0.7 * ragged + 620.0 * (hollow - 0.5)) * smoothstep(0.47, 0.57, normalize(vFaces).z + 0.55 * (hollow - 0.5) + 0.20 * (runs.g - 0.47) + 0.10 * (thin.g - 0.47) + 0.00018 * (z - 900.0));
         base = mix(base, vec3(0.86, 0.90, 0.97), snow);

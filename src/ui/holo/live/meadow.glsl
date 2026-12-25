@@ -8,7 +8,7 @@ float ground(vec2 p) {
     return textureLod(uHeights, (p - uField.xy) / uField.z, 0.0).r;
 }
 
-// How much of the sun a place gets past the hills and the trees.
+// How much of the sun a place gets past the hills.
 float sunny(vec2 p) {
     vec2 at = (p - uField.xy) / uField.z;
     vec2 edge = abs(at - 0.5);
@@ -28,22 +28,6 @@ float gust(vec2 p) {
     float broad = textureLod(uBlock, vec3(on / 88.0, 0.11), 0.0).b;
     float fine = textureLod(uBlock, vec3((on - vec2(1.1, 0.7) * uSecs) / 31.0, 0.63), 0.0).a;
     return smoothstep(0.34, 0.86, 0.65 * broad + 0.35 * fine);
-}
-
-// The middle of the track; meadow.rs has it too.
-float track_at(float y) {
-    float bend = (y - 62.0) / 38.0;
-    return -3.0 - 15.0 * exp(-bend * bend);
-}
-
-// How bare a place is where wheels have gone, and how much it is trodden.
-vec2 track(vec2 p) {
-    float along = track_at(p.y + 0.5) - track_at(p.y - 0.5);
-    float off = abs(p.x - track_at(p.y)) / sqrt(1.0 + along * along);
-    if (off > 3.0) return vec2(0.0);
-    float ragged = textureLod(uBlock, vec3(p / 2.7, 0.85), 0.0).g - 0.45;
-    float rut = 1.0 - smoothstep(0.10, 0.34, abs(off - 0.72) + 0.34 * ragged);
-    return vec2(rut, 1.0 - smoothstep(0.85, 1.75, off + 0.5 * ragged));
 }
 
 // How rank the grass is there: low and dense, or high and going to seed.
@@ -68,7 +52,7 @@ vec4 drifts(vec2 p) {
     vec4 a = textureLod(uBlock, vec3(p / 63.0, 0.15), 0.0), b = textureLod(uBlock, vec3(p / 49.0, 0.71), 0.0);
     vec4 fine = textureLod(uBlock, vec3(p / 9.0, 0.44), 0.0);
     vec4 d = vec4(a.b, a.a, b.b, b.a) + 0.16 * (fine.baba - 0.5);
-    return smoothstep(vec4(0.43, 0.42, 0.53, 0.48), vec4(0.63, 0.63, 0.70, 0.67), d) * (1.0 - track(p).y);
+    return smoothstep(vec4(0.43, 0.42, 0.53, 0.48), vec4(0.63, 0.63, 0.70, 0.67), d);
 }
 
 // What they do to the color of a slope too far off to see any one of them.

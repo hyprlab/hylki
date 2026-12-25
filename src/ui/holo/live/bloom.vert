@@ -35,12 +35,11 @@ void main() {
     vec3 off = root - uEye;
     float far = length(off.xy);
     vec4 d = drifts(foot);
-    vec2 worn = track(foot);
     float much = uKind == DAISY ? d.x : uKind == BUTTERCUP ? d.y : uKind == POPPY ? 0.85 * d.z : uKind == CORNFLOWER ? 0.8 * d.w * (1.0 - 0.5 * d.x)
                : uKind == CLOVER ? 0.45 * (1.0 - rank(foot)) * (0.25 + d.w) : uKind == PARSLEY ? 0.9 * rank(foot) * (1.0 - d.z) : uKind == SAGE ? 0.9 * d.w
-               : uKind == ROSETTE ? 0.4 + 0.5 * worn.y : 0.12 + 0.75 * rank(foot);
+               : uKind == ROSETTE ? 0.4 : 0.12 + 0.75 * rank(foot);
     // A few stray far from the others.
-    much = max(much, uKind < SEEDS ? 0.060 : 0.0) * (1.0 - smoothstep(0.2, 0.6, worn.x)) * (uKind == ROSETTE || uKind == CLOVER ? 1.0 : 1.0 - worn.y);
+    much = max(much, uKind < SEEDS ? 0.060 : 0.0);
     float here = step(a.z, much) * step(far, uFrom.y * (0.86 + 0.14 * a.w)) * step(uFrom.x * (1.0 + 0.10 * a.w), far + 0.001);
     vec2 on = abs((foot - uField.xy) / uField.z - 0.5);
     here *= step(max(on.x, on.y), 0.47);

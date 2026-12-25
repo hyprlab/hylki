@@ -14,9 +14,13 @@ pub(crate) enum HoloTheme {
     #[default]
     Space,
     /// Green hills under a blue sky.
-    /// `bliss` is what it was called at first.
+    /// `bliss` is what it was saved as at first.
     #[serde(alias = "bliss")]
     Meadow,
+    /// What the Meadow was at first. Kept, but not offered: only
+    /// `theme = "old-bliss"` in holo.toml brings it up.
+    #[serde(rename = "old-bliss")]
+    Bliss,
     /// A lagoon at sunset.
     Vacation,
     /// Snow coming down among the firs.
@@ -32,6 +36,7 @@ pub(crate) enum HoloTheme {
 }
 
 impl HoloTheme {
+    /// The ones to pick from.
     pub(crate) const ALL: [HoloTheme; 8] = [
         HoloTheme::Space,
         HoloTheme::Meadow,
@@ -48,6 +53,7 @@ impl HoloTheme {
         match self {
             HoloTheme::Space => i18n_noop("Space"),
             HoloTheme::Meadow => i18n_noop("Meadow"),
+            HoloTheme::Bliss => "Bliss",
             HoloTheme::Vacation => i18n_noop("Vacation"),
             HoloTheme::Snowfall => i18n_noop("Winter Woods"),
             HoloTheme::Vaporwave => i18n_noop("Vaporwave"),
@@ -97,5 +103,13 @@ mod tests {
             assert_eq!(holo.theme, HoloTheme::Meadow);
         }
         assert!(toml::to_string(&HoloSettings { theme: HoloTheme::Meadow, background: true }).unwrap().contains("\"meadow\""));
+    }
+
+    #[test]
+    fn the_old_bliss_is_there_but_not_offered() {
+        assert!(!HoloTheme::ALL.contains(&HoloTheme::Bliss));
+        let holo: HoloSettings = toml::from_str("theme = \"old-bliss\"").unwrap();
+        assert_eq!(holo.theme, HoloTheme::Bliss);
+        assert_eq!(toml::from_str::<HoloSettings>(&toml::to_string(&holo).unwrap()).unwrap(), holo);
     }
 }

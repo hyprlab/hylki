@@ -110,9 +110,11 @@ impl HoloPage {
 
     /// The rows as the settings now are: they can change in the mode itself.
     pub(in crate::ui::preferences) fn update_view(&self, model: &Preferences) {
-        let at = HoloTheme::ALL.iter().position(|t| *t == model.holo.theme).unwrap_or(0);
-        if let Some(child) = self.themes.child_at_index(at as i32).filter(|c| !c.is_selected()) {
-            self.themes.select_child(&child);
+        match HoloTheme::ALL.iter().position(|t| *t == model.holo.theme).and_then(|at| self.themes.child_at_index(at as i32)) {
+            Some(child) if !child.is_selected() => self.themes.select_child(&child),
+            Some(_) => {}
+            // One that is not offered. Any card selected would replace it.
+            None => self.themes.unselect_all(),
         }
         self.background.set_active(model.holo.background);
         self.themes.set_sensitive(model.holo.background);
