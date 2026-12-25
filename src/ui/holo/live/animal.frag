@@ -2,7 +2,7 @@
 in vec3 vAt;
 in vec3 vFaces;
 in vec4 vTint;
-flat in int vCoat;
+flat in float vOwn;
 in vec3 vOn;
 uniform int uKind;
 
@@ -10,83 +10,334 @@ float bar(float x, float at, float wide) {
     return smoothstep(wide, wide * 0.72, abs(x - at));
 }
 
+// A line as sharp as the picture has points for.
+float line(float x, float wide) {
+    float soft = fwidth(x) + 1e-5;
+    return 1.0 - smoothstep(wide - soft, wide + soft, abs(x));
+}
+
+float edge(float from, float x) {
+    float soft = fwidth(x) + 0.004;
+    return smoothstep(from - soft, from + soft, x);
+}
+
+// Scales that lie over one another like tiles, `many` to the length of the
+// fish: how the skin leans there, and how dark the gap before the next is.
+vec3 scales(vec2 at, float many) {
+    vec2 q = at * many;
+    float fine = max(fwidth(q.x), fwidth(q.y));
+    float there = smoothstep(0.55, 0.18, fine);
+    if (there <= 0.0) return vec3(0.0);
+    // The ones ahead lie on top, each with its round end to the tail.
+    float row = floor(q.x);
+    vec3 found = vec3(0.0);
+    for (int i = 1; i >= 0; i--) {
+        float r = row + float(i);
+        vec2 mid = vec2(r + 0.62, floor(q.y - 0.5 * mod(r, 2.0)) + 0.5 + 0.5 * mod(r, 2.0));
+        vec2 d = q - mid;
+        float far = length(d * vec2(0.80, 1.0));
+        if (far < 0.66) found = vec3(d * vec2(0.50, 0.75), smoothstep(0.46, 0.66, far));
+    }
+    return found * there;
+}
+
+// The coat of a fish: `v` is how far up its side, -1 to 1. `fin` is a fin or
+// the tail, and `out_` how far out on that.
+vec3 coat(vec2 at, float v, float part, float out_, inout float gloss) {
+    float x = at.x, z = at.y;
+    bool fin = part >= TAIL && part <= OAR, tail = part == TAIL, oar = part == OAR;
+    vec3 c;
+    if (uKind == CLOWN) {
+        c = mix(vec3(0.95, 0.22, 0.012), vec3(1.0, 0.38, 0.045), smoothstep(0.1, -0.9, v));
+        float bow = 0.030 * (1.0 - v * v);
+        // Three white bands, the middle one with a bulge ahead, all edged in
+        // black.
+        float a = abs(x - 0.262 + 0.030 * v * v) - 0.036, b = abs(x - 0.015 - 0.9 * bow) - 0.036 - 0.8 * bow, d = abs(x + 0.262) - 0.026;
+        float band = min(a, min(b, d));
+        if (!fin) {
+            c = mix(c, vec3(0.012), edge(-0.016, -band));
+            c = mix(c, vec3(0.93, 0.94, 0.92), edge(0.0, -band));
+        } else {
+            if (!tail && !oar) c = mix(c, vec3(0.93), edge(0.0, -b) * (1.0 - edge(0.5, out_)));
+            c = mix(c, vec3(0.012), edge(tail || oar ? 0.80 : 0.70, out_));
+            c = mix(c, vec3(0.80, 0.85, 0.90), edge(0.95, out_));
+        }
+    } else if (uKind == TANG) {
+        c = mix(vec3(0.012, 0.060, 0.74), vec3(0.025, 0.150, 0.92), smoothstep(0.6, -0.6, v));
+        // The black palette: along the back, and down in a loop with blue
+        // in it.
+        float back = z - 0.105 + 0.9 * (x - 0.02) * (x - 0.02);
+        float loop = length(vec2((x + 0.050) * 0.72, z - 0.022)) - 0.128;
+        float hole = length(vec2((x + 0.010) * 0.62, z - 0.030)) - 0.068;
+        float dark = max(edge(0.0, back) * edge(-0.27, x) * edge(-0.40, -x), edge(0.0, -loop) * edge(0.0, hole));
+        dark = max(dark, edge(-0.030, -abs(z - 0.02 - 0.12 * (x + 0.1))) * edge(0.10, -x));
+        c = mix(c, vec3(0.006, 0.007, 0.024), dark);
+        if (tail) {
+            c = vec3(1.0, 0.70, 0.020);
+            c = mix(c, vec3(0.008, 0.010, 0.030), edge(0.80, abs(vTint.w)));
+        } else if (oar) c = mix(vec3(0.02, 0.10, 0.72), vec3(1.0, 0.70, 0.03), smoothstep(0.35, 0.75, out_));
+        else if (fin) c = mix(vec3(0.012, 0.050, 0.62), vec3(0.006, 0.007, 0.024), edge(0.72, out_));
+        c = mix(c, vec3(1.0, 0.72, 0.03), edge(-0.012, -length(vec2((x + 0.282) * 0.5, z))) * float(!fin));
+        gloss = 0.12;
+    } else if (uKind == SAIL) {
+        c = mix(vec3(0.98, 0.62, 0.004), vec3(1.0, 0.80, 0.030), 0.5 + 0.5 * v);
+        c = mix(c, vec3(1.0, 0.90, 0.36), 0.45 * line(z - 0.012, 0.010) * smoothstep(0.32, 0.0, abs(x)));
+        if (fin) c = mix(vec3(1.0, 0.76, 0.02), vec3(0.95, 0.52, 0.004), out_);
+        if (!fin) c = mix(c, vec3(0.97), edge(-0.010, -length(vec2((x + 0.272) * 0.45, z))));
+        gloss = 0.06;
+    } else if (uKind == BUTTERFLY) {
+        c = mix(vec3(1.0, 0.58, 0.012), vec3(1.0, 0.76, 0.060), smoothstep(0.5, -0.8, v));
+        // Thin dark lines that rise backwards, and a dark back.
+        float s = (x * 0.62 + z) * 21.0;
+        c = mix(c, vec3(0.50, 0.20, 0.010), 0.62 * smoothstep(0.30, 0.42, abs(fract(s) - 0.5)) * smoothstep(0.26, 0.10, x));
+        c = mix(c, vec3(0.060, 0.030, 0.012), 0.80 * smoothstep(0.30, 0.95, v + 0.7 * x) * float(!fin));
+        // The mask over its eye, white behind, and the black shoulder.
+        float mask = x - 0.360 + 0.42 * z;
+        c = mix(c, vec3(0.93, 0.93, 0.88), line(mask + 0.075, 0.030) * edge(0.0, z + 0.03));
+        c = mix(c, vec3(0.010), line(mask, 0.042) * edge(-0.10, z));
+        c = mix(c, vec3(0.010), edge(0.0, 0.052 - abs(x + 0.75 * z - 0.255)) * edge(0.055, z));
+        if (!fin) c = mix(c, vec3(0.012), edge(-0.024, -abs(x + 0.255)) * edge(0.0, z + 0.02));
+        if (tail) c = mix(vec3(1.0, 0.70, 0.03), vec3(0.02), line(out_ - 0.80, 0.06));
+        else if (oar) c = vec3(1.0, 0.82, 0.30);
+        else if (fin) c = mix(vec3(1.0, 0.62, 0.015), vec3(0.030, 0.015, 0.010), edge(0.86, out_));
+    } else if (uKind == IDOL) {
+        // Black, white, black and yellow, one behind the other.
+        float s = x + 0.10 * z * sign(z);
+        c = mix(vec3(0.95, 0.94, 0.84), vec3(1.0, 0.80, 0.12), smoothstep(0.02, -0.13, x) * (fin ? 1.0 : 0.85));
+        c = mix(c, vec3(0.012), edge(0.0, 0.092 - abs(s - 0.285)));
+        c = mix(c, vec3(0.55, 0.80, 0.95), 0.7 * line(s - 0.196, 0.006));
+        c = mix(c, vec3(0.012), edge(0.0, 0.066 - abs(s + 0.200)));
+        c = mix(c, vec3(0.95, 0.94, 0.90), edge(0.395, x));
+        c = mix(c, vec3(1.0, 0.45, 0.02), edge(0.425, x) * edge(-0.028, z));
+        c = mix(c, vec3(0.012), max(edge(0.482, x), edge(0.420, x) * edge(0.058, -z)));
+        if (tail) {
+            c = mix(vec3(0.012), vec3(0.70, 0.86, 0.95), line(out_ - 0.90, 0.05));
+            c = mix(c, vec3(1.0, 0.80, 0.12), edge(-0.05, -out_));
+        } else if (oar) c = vec3(0.90, 0.90, 0.82);
+        // The streamer is white.
+        if (fin && z > 0.30) c = vec3(0.95, 0.95, 0.90);
+    } else if (uKind == ANGEL) {
+        // Yellow lines on blue, all rising a little toward the tail.
+        float s = (z + 0.16 * x + 0.55 * max(-x, 0.0) * z) * 30.0;
+        float lines = smoothstep(0.24, 0.30, abs(fract(s) - 0.5));
+        c = mix(vec3(0.012, 0.045, 0.40), vec3(1.0, 0.72, 0.050), lines);
+        float face = x - 0.215 - 0.26 * z * z;
+        c = mix(c, vec3(0.012, 0.014, 0.060), edge(0.0, 0.050 - abs(face)) * edge(-0.13, -z + 0.03));
+        c = mix(c, vec3(0.10, 0.42, 1.0), max(line(face + 0.052, 0.006), line(face - 0.052, 0.006)) * edge(-0.17, z));
+        float head = edge(0.055, face);
+        c = mix(c, vec3(0.50, 0.55, 0.32), head);
+        float mask = x - 0.392 + 0.30 * abs(z - 0.05);
+        c = mix(c, vec3(0.008, 0.010, 0.045), head * edge(0.0, 0.034 - abs(mask)) * edge(-0.05, z));
+        c = mix(c, vec3(0.12, 0.45, 1.0), head * max(line(mask - 0.036, 0.005), line(mask + 0.036, 0.005)) * edge(-0.05, z));
+        c = mix(c, vec3(0.90, 0.92, 0.86), edge(0.445, x));
+        if (tail) c = mix(vec3(1.0, 0.62, 0.02), vec3(1.0, 0.74, 0.08), out_);
+        else if (oar) c = vec3(0.02, 0.05, 0.22);
+        else if (fin && z < 0.0) {
+            float t = fract(out_ * 3.5);
+            c = mix(vec3(0.010, 0.030, 0.24), vec3(0.10, 0.42, 0.95), smoothstep(0.62, 0.74, t));
+        }
+        gloss = 0.14;
+    } else if (uKind == ANTHIAS) {
+        c = mix(vec3(1.0, 0.24, 0.10), vec3(1.0, 0.50, 0.34), smoothstep(0.4, -0.9, v));
+        // Some of them are the purple ones.
+        vec3 other = mix(vec3(0.74, 0.10, 0.52), vec3(0.98, 0.44, 0.50), smoothstep(0.5, -0.8, v));
+        c = mix(c, other, step(0.72, vOwn));
+        c = mix(c, vec3(0.80, 0.30, 0.95), 0.85 * line(z - 0.018 + 0.42 * (0.41 - x), 0.007) * edge(0.21, x) * edge(-0.415, -x));
+        if (tail) c = mix(c, vec3(0.86, 0.40, 1.0), smoothstep(0.55, 1.0, abs(vTint.w)));
+        else if (oar) c = mix(vec3(1.0, 0.55, 0.30), vec3(0.90, 0.10, 0.45), edge(0.55, out_));
+        else if (fin) c = mix(vec3(1.0, 0.42, 0.20), vec3(0.80, 0.30, 0.90), smoothstep(0.5, 1.0, out_));
+    } else if (uKind == CHROMIS) {
+        c = mix(vec3(0.030, 0.42, 0.44), vec3(0.22, 0.78, 0.60), smoothstep(0.7, -0.7, v));
+        c = mix(c, vec3(0.12, 0.42, 0.86), 0.55 * smoothstep(0.15, 0.95, v) + 0.25 * vOwn);
+        c = mix(c, vec3(0.16, 0.45, 0.95), 0.8 * line(z - 0.026 + 0.30 * (0.408 - x), 0.006) * edge(0.36, x));
+        if (fin) c = mix(vec3(0.16, 0.56, 0.62), vec3(0.42, 0.80, 0.86), out_);
+        gloss = 0.32;
+    } else if (uKind == FUSILIER) {
+        c = mix(vec3(0.78, 0.86, 0.92), vec3(0.060, 0.30, 0.66), smoothstep(-0.45, 0.35, v));
+        // One yellow line from its eye to the tail, and a dark one under it.
+        float s = z - 0.030 + 0.05 * (0.2 - x) * (0.2 - x);
+        c = mix(c, vec3(0.020, 0.080, 0.25), 0.8 * line(s + 0.016, 0.006) * float(!fin));
+        c = mix(c, vec3(1.0, 0.78, 0.060), line(s, 0.011) * float(!fin) * edge(-0.41, -x));
+        if (tail) c = mix(vec3(0.50, 0.66, 0.80), vec3(0.010, 0.015, 0.035), edge(0.72, abs(vTint.w)) * edge(0.45, out_));
+        else if (fin) c = vec3(0.56, 0.70, 0.80);
+        gloss = 0.55;
+    } else if (uKind == PARROT) {
+        // Green and pink scales, green lips, and a lined face.
+        c = mix(vec3(0.030, 0.50, 0.46), vec3(0.18, 0.72, 0.52), smoothstep(-0.7, 0.5, v));
+        vec3 tile = scales(at, 25.0);
+        c = mix(c, vec3(0.88, 0.32, 0.36), clamp(0.80 * tile.z + 0.35 * smoothstep(0.02, -0.30, tile.x) , 0.0, 1.0) * edge(-0.25, -x));
+        float face = edge(0.0, x - 0.255 - 0.35 * z * z);
+        c = mix(c, vec3(0.060, 0.54, 0.56), face);
+        c = mix(c, vec3(0.94, 0.42, 0.40), 0.75 * face * max(line(z + 0.012 - 0.30 * (x - 0.40), 0.010), max(line(z - 0.092 + 0.55 * (x - 0.36), 0.010), line(z - 0.030 - 0.18 * (x - 0.40), 0.005))));
+        c = mix(c, vec3(0.92, 0.90, 0.74), edge(0.476, x));
+        if (tail) c = mix(vec3(0.050, 0.56, 0.62), vec3(0.95, 0.36, 0.42), line(abs(vTint.w) - 0.72, 0.10));
+        else if (oar) c = mix(vec3(0.92, 0.42, 0.44), vec3(0.030, 0.46, 0.66), edge(0.30, vTint.y / 9.0));
+        else if (fin) c = mix(vec3(0.94, 0.40, 0.44), vec3(0.030, 0.50, 0.72), max(edge(0.78, out_), edge(-0.22, -out_)));
+        gloss = 0.16;
+    } else {
+        // The grouper: red, with blue spots all over.
+        c = mix(vec3(0.80, 0.075, 0.020), vec3(0.95, 0.24, 0.10), smoothstep(0.2, -0.9, v));
+        vec2 q = (fin ? vec2(x, z) : vec2(x, z)) * 21.0;
+        q.x += 0.5 * mod(floor(q.y), 2.0);
+        vec2 cell = floor(q);
+        float d = length(fract(q) - 0.5 - 0.42 * (hash2(cell) - 0.5));
+        c = mix(c, vec3(0.05, 0.03, 0.10), smoothstep(0.32, 0.24, d) * 0.7);
+        c = mix(c, vec3(0.24, 0.60, 1.0), smoothstep(0.24, 0.17, d));
+        if (tail || (fin && !oar)) c = mix(c, vec3(0.10, 0.22, 0.62), 0.8 * edge(0.90, out_));
+        if (oar) c = vec3(0.92, 0.28, 0.08);
+    }
+    return c;
+}
+
 void main() {
     vec3 off = vAt - uEye, dir = normalize(off), n = normalize(vFaces);
-    if (dot(n, dir) > 0.0) n = -n;
-    float x = vOn.x, z = vOn.z, part = vTint.x, waves = caught(vAt);
+    float x = vOn.x, z = vOn.z, part = vTint.x, behind = dot(n, dir);
+    // A thin fin has two sides. What is solid only faces away where its
+    // points are far apart, and is bent back as little as it takes.
+    bool solid = part == BODY && uKind != JELLY || part == EYE || part == SKIN || uKind == TURTLE;
+    if (behind > 0.0) n = solid ? normalize(n - 1.02 * behind * dir) : -n;
+    float waves = caught(vAt);
     vec3 base = vec3(0.5);
-    float gloss = 0.10, cover = 1.0;
-    if (uKind <= 1) {
-        bool fin = part > 0.5;
-        float ray = fin ? 0.80 + 0.35 * abs(fract(vTint.y * 13.0) - 0.5) : 1.0;
-        if (vCoat == 0) {
-            base = mix(vec3(1.0, 0.30, 0.035), vec3(1.0, 0.52, 0.20), smoothstep(0.02, -0.12, z));
-            if (fin) base = vec3(1.0, 0.42, 0.16);
-        } else if (vCoat == 1) {
-            base = mix(vec3(0.92, 0.10, 0.42), vec3(1.0, 0.52, 0.28), smoothstep(0.06, -0.30, x));
-            if (fin) base = vec3(0.78, 0.18, 0.72);
-        } else if (vCoat == 2) {
-            base = mix(vec3(0.66, 0.74, 0.80), vec3(0.13, 0.24, 0.34), smoothstep(0.03, 0.11, z));
-            if (fin) base = vec3(0.52, 0.56, 0.38);
-            gloss = 0.75;
-        } else if (vCoat == 3) {
-            base = vec3(0.025, 0.115, 0.86);
-            float dark = max(bar(z - 0.13 + 0.5 * x * x, 0.02, 0.065) * step(-0.24, x), bar(length(vec2(x + 0.02, (z - 0.03) * 1.4)), 0.17, 0.035) * step(-0.02, z));
-            base = mix(base, vec3(0.010, 0.012, 0.045), dark);
-            if (part == 1.0) base = vec3(1.0, 0.74, 0.04);
-            else if (fin) base = vec3(0.020, 0.060, 0.50);
-        } else if (vCoat == 4) {
-            base = mix(vec3(1.0, 0.72, 0.02), vec3(1.0, 0.86, 0.12), smoothstep(-0.2, 0.2, z));
+    float gloss = 0.10, cover = 1.0, through = 0.0;
+    if (part == EYE) {
+        // A dark ring, the iris with its rim of gold or silver, the pupil.
+        float r = vTint.w;
+        vec3 iris = uKind == SHARK ? vec3(0.42, 0.44, 0.40) : uKind == TURTLE ? vec3(0.020, 0.014, 0.010) : uKind == CLOWN || uKind == GROUPER || uKind == PARROT ? vec3(0.62, 0.20, 0.030) : uKind == TANG || uKind == IDOL ? vec3(0.10, 0.07, 0.05) : vec3(0.52, 0.44, 0.24);
+        iris *= 0.60 + 0.7 * smoothstep(0.80, 0.62, r);
+        base = mix(iris, vec3(0.002), smoothstep(0.62, 0.56, uKind == SHARK ? length(vTint.yz * vec2(1.8, 0.75)) : r));
+        base = mix(base, vec3(0.012), smoothstep(0.82, 0.92, r));
+        gloss = 1.0;
+    } else if (uKind < SHARK) {
+        bool fin = part != BODY;
+        base = coat(vec2(x, z), vTint.w, part, vTint.z, gloss);
+        if (fin) {
+            // Rays with thinner skin between them, which lets light through.
+            float ray = abs(fract(vTint.y) - 0.5) * 2.0;
+            float seen = smoothstep(0.9, 0.3, fwidth(vTint.y));
+            base *= 1.0 + seen * (0.30 * smoothstep(0.55, 0.95, ray) - 0.16) * (0.6 + 0.4 * vTint.z);
+            n = normalize(n + seen * vec3(0.0, 0.0, 0.5 * (fract(vTint.y) - 0.5)));
+            through = part == OAR ? 0.70 : 0.42;
+            gloss *= 0.4;
+            // Thin enough to see the water behind it.
+            if (part == OAR) base = mix(base, blue(dir) * 1.3, 0.30 * seen * (1.0 - smoothstep(0.55, 0.95, ray)));
+        } else {
+            float many = uKind == PARROT ? 25.0 : uKind == FUSILIER || uKind == TANG || uKind == SAIL ? 62.0 : uKind == GROUPER ? 70.0 : 44.0;
+            float body = smoothstep(0.30, 0.24, x);
+            vec3 tile = scales(vec2(x, z), many) * body;
+            n = normalize(n + 0.55 * vec3(tile.x, 0.0, tile.y));
+            base *= 1.0 - 0.30 * tile.z;
+            // The cover of its gills, a slit behind that, the fine line down
+            // its side, and the mouth.
+            float slit = x - 0.262 + 1.5 * (z + 0.01) * (z + 0.01);
+            float gill = smoothstep(0.88, 0.60, abs(vTint.w));
+            base *= 1.0 - 0.42 * gill * smoothstep(0.008, 0.0, abs(slit));
+            n.x += 0.55 * gill * smoothstep(0.030, 0.0, slit) * smoothstep(-0.006, 0.004, slit);
+            base *= 1.0 - 0.16 * smoothstep(0.004, 0.001, abs(z - 0.055 + 0.32 * (x - 0.02) * (x - 0.02))) * smoothstep(0.24, 0.20, x) * smoothstep(-0.29, -0.25, x);
+            bool wide_ = uKind == GROUPER;
+            float mouth = z + (uKind == GROUPER ? 0.030 : uKind == TANG || uKind == SAIL || uKind == BUTTERFLY || uKind == IDOL ? 0.046 : uKind == PARROT || uKind == ANGEL ? 0.022 : 0.008) + (wide_ ? 0.55 : 0.30) * (0.5 - x);
+            base *= 1.0 - 0.85 * smoothstep(0.0045, 0.0015, abs(mouth)) * smoothstep(wide_ ? 0.395 : 0.455, wide_ ? 0.405 : 0.463, x);
+            // Darker above than below, as they all are.
+            base *= mix(1.0, 0.82, smoothstep(0.2, 1.0, vTint.w));
+            n = normalize(n);
+        }
+        // No skin has one color all over.
+        vec4 cloud = block(vOn * 1.7 + vOwn);
+        base *= (0.92 + 0.16 * vOwn) * (0.72 + 0.56 * mix(cloud.g, block(vOn * 6.0).g, 0.4));
+    } else if (uKind == SHARK) {
+        float v = vTint.w;
+        // Gray above and white below, with the pale wedge on its flank.
+        float wedge = 0.55 * smoothstep(0.16, -0.10, x) * smoothstep(-0.34, -0.12, x);
+        base = mix(vec3(0.70, 0.73, 0.72), vec3(0.165, 0.185, 0.190), smoothstep(-0.16, 0.12, v - wedge + 0.10 * sin(x * 17.0)));
+        if (part != BODY) {
+            base = mix(vec3(0.20, 0.22, 0.22), vec3(0.018), smoothstep(0.66, 0.80, vTint.z + (part == TAIL ? 0.25 * smoothstep(0.2, 1.0, -vTint.w) : 0.0)));
+            through = 0.12;
+        } else {
+            for (int i = 0; i < 5; i++) {
+                float s = x + 0.18 * z - 0.245 + 0.017 * float(i);
+                base *= 1.0 - 0.62 * smoothstep(0.0032, 0.0008, abs(s)) * smoothstep(0.038, 0.030, abs(z + 0.002));
+                n.x += 0.35 * smoothstep(0.010, 0.0, s) * step(0.0, s) * smoothstep(0.038, 0.030, abs(z + 0.002));
+            }
+            base *= 1.0 - 0.75 * smoothstep(0.0040, 0.0012, abs(z + 0.030 - 1.4 * (x - 0.425) * (x - 0.425) * 3.0)) * smoothstep(0.390, 0.396, x) * smoothstep(0.462, 0.456, x);
+            n = normalize(n);
+        }
+        gloss = 0.10;
+    } else if (uKind == TURTLE) {
+        float grain = block(vOn * 2.7 + 0.3).g;
+        if (part == BODY && vTint.w > 0.0) {
+            // The big plates: five down the back, four to each side of them,
+            // and a row of small ones around the edge. Where the second
+            // nearest is as near as the nearest there is a seam.
+            vec2 q = vec2(vTint.y, abs(vTint.z));
+            float r = length(q), a = atan(q.y, q.x);
+            float first = 9.0, second = 9.0, which = 0.0;
+            vec2 mid = vec2(0.0);
+            for (int i = 0; i < 9; i++) {
+                float k = float(i);
+                vec2 c = i < 5 ? vec2(0.70 - 0.345 * k, 0.0) : vec2(0.515 - 0.350 * (k - 5.0), 0.56 - 0.055 * abs(k - 6.4));
+                float d = length((q - c) * vec2(1.0, i < 5 ? 1.08 : 0.86));
+                if (d < first) { second = first; first = d; which = k; mid = c; } else second = min(second, d);
+            }
+            float seam = (second - first) * 0.5;
+            vec2 from = q - mid;
+            float rim = 0.845 + 0.012 * cos(a * 11.0), around_ = a / TAU * 24.0;
+            if (r > rim) {
+                which = 20.0 + floor(around_);
+                seam = min(r - rim, (0.5 - abs(fract(around_) - 0.5)) * 0.24);
+                from = vec2(r - 1.02, (fract(around_) - 0.5) * 0.22);
+            } else seam = min(seam, rim - r);
+            // Streaks run out from the oldest corner of each plate.
+            vec2 out_ = from + vec2(-0.06, which > 4.5 && which < 9.0 ? 0.10 : 0.0);
+            float way = atan(out_.y, out_.x);
+            float streak = block(vec3(way * 0.95 + which * 0.37, length(out_) * 0.25, which * 0.13)).g * 0.62 + block(vec3(way * 2.3 + which * 0.71, length(out_) * 0.5, 0.4)).g * 0.38;
+            base = mix(vec3(0.050, 0.030, 0.012), vec3(0.46, 0.25, 0.060), smoothstep(0.36, 0.62, streak));
+            base = mix(base, vec3(0.72, 0.50, 0.18), 0.6 * smoothstep(0.60, 0.76, streak));
+            // Rings of growth along the edge of each.
+            base *= 0.90 + 0.10 * sin(seam * 150.0) * smoothstep(0.12, 0.02, seam);
+            float soft = fwidth(seam) + 0.002;
+            base = mix(vec3(0.50, 0.42, 0.22), base, smoothstep(0.006, 0.010 + soft, seam));
+            vec2 slope = vec2(dFdx(seam), dFdy(seam));
+            float bevel = smoothstep(0.035, 0.0, seam);
+            vec3 px = dFdx(vAt), py = dFdy(vAt);
+            vec3 lean = (cross(py, n) * slope.x + cross(n, px) * slope.y) / max(abs(dot(px, cross(py, n))), 1e-9);
+            n = normalize(n - 0.12 * bevel * lean * sign(dot(px, cross(py, n))));
+            // Weed and dust take the shine off in places.
+            base = mix(base, vec3(0.16, 0.20, 0.10), 0.40 * smoothstep(0.50, 0.72, grain));
+            gloss = 0.30 * (1.0 - bevel);
+        } else if (part == BODY) {
+            // Its belly, in pale plates.
+            vec2 q = vec2(vTint.y * 3.2, abs(vTint.z));
+            float seam = min(abs(fract(q.x) - 0.5), abs(q.y));
+            base = mix(vec3(0.40, 0.31, 0.15), vec3(0.74, 0.62, 0.36), smoothstep(0.0, 0.05, seam)) * (0.70 + 0.60 * grain);
+        } else {
+            // Dark plates in pale skin: large ones on the head and the front
+            // edge of the flippers, small ones elsewhere.
+            bool limb = part == LIMB;
+            float large = limb ? smoothstep(-0.2, 0.7, vTint.y) : smoothstep(0.55, 0.25, vTint.y);
+            vec2 q = limb ? vec2(vTint.y * 2.6, vTint.z * 13.0) * mix(1.6, 1.0, large) : vec2(vTint.y * 13.0, atan(vTint.w, abs(vTint.z)) * 2.4);
+            vec2 cell = floor(q), f = fract(q);
+            float one = 9.0, two = 9.0;
+            for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+                vec2 g = vec2(i, j);
+                float d = length(g + 0.5 + 0.62 * (hash2(cell + g) - 0.5) - f);
+                if (d < one) { two = one; one = d; } else two = min(two, d);
+            }
+            float seam = two - one, soft = fwidth(seam) + 0.02;
+            vec3 dark = mix(vec3(0.115, 0.080, 0.035), vec3(0.200, 0.150, 0.060), hash(cell + 3.0));
+            base = mix(vec3(0.76, 0.68, 0.42), dark, smoothstep(0.06, 0.12 + soft, seam));
+            // Paler beneath.
+            float below = limb ? smoothstep(0.0, -0.5, vFaces.z) : smoothstep(-0.25, -0.65, vTint.w);
+            base = mix(base, vec3(0.70, 0.60, 0.36), below * (limb ? 0.72 : 0.92));
+            if (!limb) {
+                // The beak and the line of the mouth.
+                float beak = smoothstep(0.085, 0.060, vTint.y);
+                base = mix(base, vec3(0.50, 0.40, 0.20), beak);
+                float mouth = vOn.z + 0.030 - 0.10 * (0.775 - vOn.x);
+                base *= 1.0 - 0.75 * smoothstep(0.0045, 0.0015, abs(mouth)) * smoothstep(0.655, 0.670, vOn.x);
+            }
+            n = normalize(n + 0.10 * smoothstep(0.25, 0.0, seam) * vec3(f - 0.5, 0.0));
             gloss = 0.05;
-        } else if (vCoat == 5) {
-            base = vec3(0.92, 0.92, 0.84);
-            float dark = max(bar(x + 0.25 * z, 0.30, 0.045), max(bar(x + 0.30 * z, 0.08, 0.040), bar(x + 0.35 * z, -0.12, 0.045)));
-            base = mix(base, vec3(0.020, 0.018, 0.022), dark);
-            base = mix(base, vec3(1.0, 0.68, 0.03), max(smoothstep(-0.16, -0.24, x), fin ? 0.85 : 0.0));
-        } else {
-            base = mix(vec3(0.10, 0.62, 0.48), vec3(0.55, 0.92, 0.62), smoothstep(0.06, -0.08, z));
-            if (fin) base = vec3(0.20, 0.55, 0.60);
         }
-        base *= ray;
-        if (!fin) {
-            // Scales, the slit of its gill and an eye.
-            vec2 q = vec2(x * 34.0, z * 34.0 + 0.5 * mod(floor(x * 34.0), 2.0));
-            float near = smoothstep(9.0, 4.0, length(off));
-            base *= 1.0 - 0.16 * near * smoothstep(0.30, 0.52, length(fract(q) - 0.5));
-            base *= 1.0 - 0.35 * bar(x - 0.35 * z * z * 6.0, 0.235, 0.012);
-            float eye = length(vec2(x - 0.375, z - 0.035));
-            base = mix(base, vec3(0.90, 0.86, 0.70), smoothstep(0.036, 0.030, eye));
-            base = mix(base, vec3(0.008), smoothstep(0.023, 0.018, eye));
-        }
-    } else if (uKind == 2) {
-        base = mix(vec3(0.66, 0.70, 0.70), vec3(0.150, 0.195, 0.225), smoothstep(-0.018, 0.020, z + 0.02 * sin(x * 21.0)));
-        if (part > 0.5) base = mix(vec3(0.16, 0.20, 0.23), vec3(0.030, 0.036, 0.042), smoothstep(0.62, 0.92, vTint.z));
-        else {
-            float eye = length(vec2(x - 0.425, z - 0.012));
-            base = mix(base, vec3(0.006), smoothstep(0.011, 0.008, eye));
-            for (int i = 0; i < 4; i++) base *= 1.0 - 0.45 * bar(x + 0.2 * z, 0.27 - 0.020 * float(i), 0.0035) * step(abs(z), 0.036);
-        }
-        gloss = 0.08;
-    } else if (uKind == 3) {
-        if (part == 0.0) {
-            // Plates down the back and to both sides of them.
-            vec2 q = vTint.yz * vec2(1.9, 1.6);
-            q.x += 0.5 * step(0.55, abs(q.y));
-            vec2 f = fract(q + vec2(0.0, 0.5)) - 0.5, cell = floor(q + vec2(0.0, 0.5));
-            float seam = 0.5 - max(abs(f.x), abs(f.y));
-            float rays = 0.5 + 0.5 * sin(atan(f.y, f.x) * 11.0 + 9.0 * hash(cell));
-            base = mix(vec3(0.115, 0.060, 0.022), vec3(0.430, 0.250, 0.075), rays * smoothstep(0.0, 0.28, length(f)));
-            base = mix(vec3(0.62, 0.52, 0.27), base, smoothstep(0.015, 0.055, seam));
-            if (z < 0.0) base = vec3(0.78, 0.70, 0.46);
-        } else {
-            vec2 q = vOn.xy * 17.0, cell = floor(q);
-            float d = length(fract(q) - 0.5 + 0.25 * (hash2(cell) - 0.5));
-            base = mix(vec3(0.170, 0.135, 0.070), vec3(0.72, 0.64, 0.38), smoothstep(0.34, 0.50, d));
-            float eye = length(vOn - vec3(0.655, sign(vOn.y) * 0.072, 0.025));
-            base = mix(base, vec3(0.008), smoothstep(0.024, 0.017, eye));
-        }
-        gloss = 0.12;
-    } else if (uKind == 4) {
+    } else if (uKind == MANTA) {
         base = vec3(0.030, 0.042, 0.058);
         if (part == 0.0) {
             float shoulder = smoothstep(0.17, 0.05, abs(abs(vTint.y) - 0.24 - 0.10 * vTint.z)) * smoothstep(0.52, 0.22, vTint.z) * step(0.10, abs(vTint.y));
@@ -118,9 +369,12 @@ void main() {
         return;
     }
     float faces = max(dot(n, LIGHT), 0.0);
-    vec3 light = base * (vec3(1.45, 1.52, 1.38) * faces * (0.55 + 1.15 * waves) + vec3(0.30, 0.47, 0.56) * (0.62 + 0.38 * n.z));
+    vec3 light = base * (vec3(1.45, 1.52, 1.38) * faces * (0.55 + 1.15 * waves) + vec3(0.33, 0.50, 0.58) * (0.50 + 0.50 * n.z));
+    // What is thin glows with the light on its other side.
+    light += base * through * vec3(1.45, 1.52, 1.38) * max(dot(-n, LIGHT), 0.0) * (0.55 + 1.15 * waves);
     light += base * vec3(0.46, 0.38, 0.34) * max(-dot(n, dir), 0.0) * exp(-length(off) * 0.10);
     vec3 way = reflect(dir, n);
-    light += gloss * (blue(way) * 1.3 + vec3(1.3, 1.5, 1.4) * pow(max(dot(way, LIGHT), 0.0), 24.0));
+    float skim = pow(1.0 - abs(dot(n, dir)), 3.0);
+    light += gloss * (blue(way) * (0.12 + 1.1 * skim) + vec3(1.3, 1.5, 1.4) * pow(max(dot(way, LIGHT), 0.0), part == EYE ? 60.0 : 20.0));
     oColor = vec4(shown(watery(light, off)), 1.0);
 }

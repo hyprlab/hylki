@@ -8,16 +8,19 @@ use glow::HasContext;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
-use super::guests::{Guests, JELLY, ROW, SHAPES};
+use super::guests::{self, Guests, ROW, SHAPES};
 use super::plants::{corals, ROCK};
-use super::sea::{anemone, fan, fish, jelly, manta, pipes, shark, turtle};
+use super::sea::{anemone, fan, jelly, manta, pipes};
 use super::shape::{faces, rough, step, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
-use super::{Frame, Ready, Set};
+use super::swimmers::{self, shark, turtle};
+use super::{Frame, Ready, Set, POOR};
 
 const OVER: &str = include_str!("over.glsl");
 const SEA: &str = concat!(include_str!("net.glsl"), include_str!("reef.glsl"), include_str!("shade.glsl"));
+
+const KINDS: &str = include_str!("animal.glsl");
 
 const SHADED: [f32; 4] = [-14.0, 0.0, 28.0, 28.0];
 const SHADE_SIDE: i32 = 1024;
@@ -104,6 +107,27 @@ fn grow() -> Crowd {
     crowd
 }
 
+/// One of each kind, in the order of the guests' numbers for them.
+fn animals() -> [Shape; SHAPES] {
+    std::array::from_fn(|kind| match kind {
+        guests::CLOWN => swimmers::CLOWN.shape(),
+        guests::TANG => swimmers::TANG.shape(),
+        guests::SAIL => swimmers::SAIL.shape(),
+        guests::BUTTERFLY => swimmers::BUTTERFLY.shape(),
+        guests::IDOL => swimmers::IDOL.shape(),
+        guests::ANGEL => swimmers::ANGEL.shape(),
+        guests::ANTHIAS => swimmers::ANTHIAS.shape(),
+        guests::CHROMIS => swimmers::CHROMIS.shape(),
+        guests::FUSILIER => swimmers::FUSILIER.shape(),
+        guests::PARROT => swimmers::PARROT.shape(),
+        guests::GROUPER => swimmers::GROUPER.shape(),
+        guests::SHARK => shark(),
+        guests::TURTLE => turtle(),
+        guests::MANTA => manta(),
+        _ => jelly(),
+    })
+}
+
 pub(super) struct Built {
     crowd: Crowd,
     bed: Shape,
@@ -122,8 +146,7 @@ impl Built {
                 let x = lane(y) + s * (0.35 + 0.65 * s * s) * (7.0 + 1.6 * y);
                 ([x, y, bed(x, y)], faces(bed, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
             });
-            let animals = [fish(0.30, 0.13, 0.13, 0.05), fish(0.56, 0.11, 0.05, 0.10), shark(), turtle(), manta(), jelly()];
-            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals, block: block.join().expect("the block") }
+            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals: animals(), block: block.join().expect("the block") }
         })
     }
 }
@@ -161,7 +184,7 @@ impl Reef {
             blue: over("the blue", sees, include_str!("reef.blue.frag"))?,
             coral: over("coral", grows, include_str!("reef.coral.frag"))?,
             above: over("reef shade", grows, include_str!("forest.above.frag"))?,
-            animal: over("animals", include_str!("animal.vert"), include_str!("animal.frag"))?,
+            animal: program(gl, "animals", &[KINDS, include_str!("animal.vert")], &[OVER, SEA, KINDS, include_str!("animal.frag")])?,
             beams: over("reef beams", sees, include_str!("reef.beams.frag"))?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             guests: Guests::new(),
@@ -238,7 +261,7 @@ impl Set for Reef {
             if count == 0 {
                 continue;
             }
-            if shape == JELLY {
+            if shape == guests::JELLY {
                 // One sees through them.
                 // SAFETY: as above.
                 unsafe {
@@ -247,6 +270,8 @@ impl Set for Reef {
                     gl.raw.depth_mask(false);
                 }
             }
+            // Without a card a few of a school have to do.
+            let count = if frame.plenty.detail <= POOR.detail { count.min(16) } else { count };
             u.i("uFirst", first).i("uKind", shape as i32);
             gl.draw_many(mesh, count);
         }

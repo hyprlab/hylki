@@ -19,6 +19,7 @@ mod shape;
 mod sky;
 mod stand;
 mod still;
+mod swimmers;
 
 use std::time::Instant;
 

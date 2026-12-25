@@ -5,57 +5,58 @@ use std::f32::consts::TAU;
 
 use super::shape::{add, mix, sub, times, Dice, V3};
 
-/// The shapes they come in, in the order they are drawn.
-pub(super) const SLIM: usize = 0;
-pub(super) const TALL: usize = 1;
-pub(super) const SHARK: usize = 2;
-pub(super) const TURTLE: usize = 3;
-pub(super) const MANTA: usize = 4;
-pub(super) const JELLY: usize = 5;
-pub(super) const SHAPES: usize = 6;
+/// The kinds there are, in the order they are drawn; the shader has them too.
+pub(super) const CLOWN: usize = 0;
+pub(super) const TANG: usize = 1;
+pub(super) const SAIL: usize = 2;
+pub(super) const BUTTERFLY: usize = 3;
+pub(super) const IDOL: usize = 4;
+pub(super) const ANGEL: usize = 5;
+pub(super) const ANTHIAS: usize = 6;
+pub(super) const CHROMIS: usize = 7;
+pub(super) const FUSILIER: usize = 8;
+pub(super) const PARROT: usize = 9;
+pub(super) const GROUPER: usize = 10;
+pub(super) const SHARK: usize = 11;
+pub(super) const TURTLE: usize = 12;
+pub(super) const MANTA: usize = 13;
+pub(super) const JELLY: usize = 14;
+pub(super) const SHAPES: usize = 15;
 
 /// How many there may be of all, and in a row of the table that says where.
 pub(super) const ROW: usize = 1024;
 
-/// What the shader paints them as.
-#[derive(Clone, Copy, PartialEq, Debug)]
-enum Coat {
-    Orange = 0,
-    Pink = 1,
-    Silver = 2,
-    BlueTang = 3,
-    Yellow = 4,
-    Striped = 5,
-    Green = 6,
-    Other = 7,
-}
-
 /// Fish that stay about one place.
 struct Home {
     shape: usize,
-    coat: Coat,
     size: f32,
     at: V3,
     room: V3,
     many: usize,
 }
 
-const HOMES: [Home; 8] = [
-    Home { shape: SLIM, coat: Coat::Orange, size: 0.20, at: [-3.0, 4.6, -5.9], room: [1.3, 1.2, 0.8], many: 46 },
-    Home { shape: SLIM, coat: Coat::Pink, size: 0.18, at: [3.5, 5.2, -5.7], room: [1.4, 1.3, 0.8], many: 44 },
-    Home { shape: SLIM, coat: Coat::Orange, size: 0.20, at: [5.0, 9.0, -5.3], room: [2.0, 2.0, 0.9], many: 50 },
-    Home { shape: SLIM, coat: Coat::Green, size: 0.17, at: [-5.2, 8.6, -5.0], room: [1.9, 1.8, 0.8], many: 46 },
-    Home { shape: TALL, coat: Coat::Yellow, size: 0.34, at: [2.7, 4.1, -7.0], room: [0.8, 0.9, 0.5], many: 5 },
-    Home { shape: TALL, coat: Coat::Striped, size: 0.32, at: [-2.6, 4.2, -7.3], room: [0.8, 0.9, 0.4], many: 4 },
-    Home { shape: TALL, coat: Coat::BlueTang, size: 0.36, at: [-3.9, 6.6, -6.2], room: [1.6, 1.4, 0.7], many: 9 },
-    Home { shape: TALL, coat: Coat::Yellow, size: 0.32, at: [4.6, 7.4, -6.2], room: [1.6, 1.6, 0.6], many: 8 },
+const HOMES: [Home; 14] = [
+    // By the anemones in front.
+    Home { shape: CLOWN, size: 0.20, at: [2.05, 2.95, -8.05], room: [0.26, 0.20, 0.12], many: 3 },
+    Home { shape: CLOWN, size: 0.21, at: [-2.75, 4.35, -7.70], room: [0.34, 0.24, 0.14], many: 4 },
+    Home { shape: ANTHIAS, size: 0.21, at: [-3.0, 4.6, -5.9], room: [1.3, 1.2, 0.8], many: 44 },
+    Home { shape: ANTHIAS, size: 0.20, at: [5.0, 8.4, -5.3], room: [2.0, 2.0, 0.9], many: 52 },
+    Home { shape: CHROMIS, size: 0.18, at: [3.5, 5.2, -5.7], room: [1.4, 1.3, 0.8], many: 42 },
+    Home { shape: CHROMIS, size: 0.18, at: [-5.2, 8.6, -5.0], room: [1.9, 1.8, 0.8], many: 48 },
+    Home { shape: SAIL, size: 0.34, at: [2.7, 4.1, -7.0], room: [0.8, 0.9, 0.5], many: 5 },
+    Home { shape: SAIL, size: 0.33, at: [4.6, 7.4, -6.2], room: [1.6, 1.6, 0.6], many: 8 },
+    Home { shape: TANG, size: 0.36, at: [-3.9, 6.6, -6.2], room: [1.6, 1.4, 0.7], many: 9 },
+    Home { shape: BUTTERFLY, size: 0.33, at: [-2.6, 4.0, -7.2], room: [0.7, 0.7, 0.4], many: 2 },
+    Home { shape: BUTTERFLY, size: 0.33, at: [3.3, 5.0, -6.6], room: [0.8, 0.8, 0.4], many: 2 },
+    Home { shape: IDOL, size: 0.40, at: [-3.3, 5.2, -6.7], room: [0.9, 0.8, 0.4], many: 3 },
+    Home { shape: GROUPER, size: 0.62, at: [3.4, 5.6, -7.5], room: [0.8, 0.6, 0.2], many: 1 },
+    Home { shape: ANGEL, size: 0.56, at: [-3.1, 4.9, -6.4], room: [1.0, 0.7, 0.4], many: 1 },
 ];
 
 /// The visitors: shape, coat, how large, how many together and how far they
 /// spread, how fast, how deep, and how far off they pass.
 struct Sort {
     shape: usize,
-    coat: Coat,
     size: (f32, f32),
     many: (usize, usize),
     room: V3,
@@ -64,16 +65,21 @@ struct Sort {
     off: (f32, f32),
 }
 
-const SORTS: [Sort; 9] = [
-    Sort { shape: TURTLE, coat: Coat::Other, size: (1.15, 1.4), many: (1, 1), room: [0.0; 3], speed: 0.50, deep: (-6.2, -3.9), off: (5.0, 9.0) },
-    Sort { shape: MANTA, coat: Coat::Other, size: (2.6, 3.4), many: (1, 2), room: [3.0, 2.5, 1.2], speed: 0.95, deep: (-4.4, -2.6), off: (8.5, 14.0) },
-    Sort { shape: SHARK, coat: Coat::Other, size: (1.7, 2.2), many: (1, 1), room: [0.0; 3], speed: 1.0, deep: (-7.6, -5.0), off: (10.0, 17.0) },
-    Sort { shape: SLIM, coat: Coat::Silver, size: (0.50, 0.62), many: (55, 95), room: [2.6, 1.7, 1.1], speed: 1.25, deep: (-5.0, -3.2), off: (7.5, 13.0) },
-    Sort { shape: TALL, coat: Coat::BlueTang, size: (0.36, 0.42), many: (14, 26), room: [1.6, 1.1, 0.7], speed: 0.80, deep: (-6.4, -4.4), off: (5.0, 9.0) },
-    Sort { shape: TALL, coat: Coat::Yellow, size: (0.32, 0.38), many: (8, 18), room: [1.4, 1.0, 0.6], speed: 0.70, deep: (-6.6, -4.8), off: (4.6, 8.0) },
-    Sort { shape: TALL, coat: Coat::Striped, size: (0.32, 0.38), many: (2, 7), room: [0.9, 0.7, 0.4], speed: 0.45, deep: (-7.2, -5.2), off: (4.2, 7.0) },
-    Sort { shape: SLIM, coat: Coat::Green, size: (0.26, 0.32), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 1.05, deep: (-6.0, -3.6), off: (5.5, 11.0) },
-    Sort { shape: JELLY, coat: Coat::Other, size: (0.55, 0.95), many: (2, 5), room: [2.8, 2.4, 1.3], speed: 0.13, deep: (-6.0, -3.4), off: (5.0, 9.0) },
+const SORTS: [Sort; 14] = [
+    Sort { shape: TURTLE, size: (1.15, 1.4), many: (1, 1), room: [0.0; 3], speed: 0.50, deep: (-6.2, -3.9), off: (4.6, 8.0) },
+    Sort { shape: MANTA, size: (2.6, 3.4), many: (1, 2), room: [3.0, 2.5, 1.2], speed: 0.95, deep: (-4.4, -2.6), off: (8.5, 14.0) },
+    Sort { shape: SHARK, size: (2.1, 2.7), many: (1, 1), room: [0.0; 3], speed: 1.0, deep: (-7.2, -4.8), off: (8.5, 15.0) },
+    Sort { shape: FUSILIER, size: (0.42, 0.52), many: (55, 95), room: [2.6, 1.7, 1.1], speed: 1.25, deep: (-5.0, -3.2), off: (6.5, 12.0) },
+    Sort { shape: TANG, size: (0.36, 0.42), many: (12, 24), room: [1.6, 1.1, 0.7], speed: 0.80, deep: (-6.4, -4.4), off: (4.8, 9.0) },
+    Sort { shape: SAIL, size: (0.32, 0.38), many: (8, 18), room: [1.4, 1.0, 0.6], speed: 0.70, deep: (-6.6, -4.8), off: (4.4, 8.0) },
+    Sort { shape: BUTTERFLY, size: (0.32, 0.38), many: (2, 5), room: [0.9, 0.7, 0.4], speed: 0.45, deep: (-7.2, -5.2), off: (3.8, 6.5) },
+    Sort { shape: IDOL, size: (0.38, 0.46), many: (2, 7), room: [1.1, 0.8, 0.5], speed: 0.50, deep: (-7.0, -5.0), off: (3.8, 6.5) },
+    Sort { shape: ANGEL, size: (0.52, 0.66), many: (1, 2), room: [0.8, 0.6, 0.3], speed: 0.45, deep: (-7.0, -5.0), off: (3.8, 6.0) },
+    Sort { shape: PARROT, size: (0.70, 0.92), many: (1, 4), room: [1.3, 0.9, 0.5], speed: 0.70, deep: (-6.8, -4.8), off: (4.2, 8.0) },
+    Sort { shape: GROUPER, size: (0.66, 0.84), many: (1, 1), room: [0.0; 3], speed: 0.40, deep: (-7.6, -6.0), off: (4.2, 6.5) },
+    Sort { shape: CHROMIS, size: (0.20, 0.25), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 0.95, deep: (-6.0, -3.6), off: (5.0, 10.0) },
+    Sort { shape: ANTHIAS, size: (0.22, 0.27), many: (30, 60), room: [2.0, 1.2, 0.8], speed: 0.85, deep: (-6.4, -4.0), off: (5.0, 9.0) },
+    Sort { shape: JELLY, size: (0.55, 0.95), many: (2, 5), room: [2.8, 2.4, 1.3], speed: 0.13, deep: (-6.0, -3.4), off: (5.0, 9.0) },
 ];
 
 /// A visitor on its way: it comes from `from`, turns by `by` and leaves
@@ -114,7 +120,7 @@ impl Guests {
         let mut all = Self { dice: Dice::new(20), here: Vec::new(), next: 5.0 };
         // Some are there from the start: at the sides, where they show.
         for (sort, way, since) in [
-            (0, [[-13.0, 9.0, -4.6], [-3.0, 6.0, -3.0], [-2.0, 40.0, -3.0]], 0.35),
+            (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
             (3, [[13.0, 12.0, -4.6], [6.0, 9.5, -3.4], [-9.0, 30.0, -4.0]], 0.24),
             (1, [[-22.0, 16.0, -3.4], [0.0, 12.5, -2.5], [21.0, 19.0, -3.8]], 0.42),
         ] {
@@ -177,16 +183,16 @@ impl Guests {
     }
 
     /// Where all of them are at `secs`, two rows of fours: the place and the
-    /// turn, then the size, a beat of its own, how steeply it goes and its
-    /// coat. Also which of the places are which shape's.
+    /// turn, then the size, a beat of its own, how steeply it goes and a
+    /// number of its own. Also which of the places are which shape's.
     pub(super) fn places(&self, secs: f32, into: &mut Vec<f32>) -> [(i32, i32); SHAPES] {
         into.clear();
         into.resize(ROW * 2 * 4, 0.0);
         let mut count = 0;
-        let mut put = |at: V3, turn: f32, size: f32, beat: f32, steep: f32, coat: Coat| {
+        let mut put = |at: V3, turn: f32, size: f32, beat: f32, steep: f32, own: f32| {
             if count < ROW {
                 into[4 * count..4 * count + 4].copy_from_slice(&[at[0], at[1], at[2], turn]);
-                into[4 * (ROW + count)..4 * (ROW + count) + 4].copy_from_slice(&[size, beat, steep, f32::from(coat as u8)]);
+                into[4 * (ROW + count)..4 * (ROW + count) + 4].copy_from_slice(&[size, beat, steep, own]);
                 count += 1;
             }
             count as i32
@@ -211,7 +217,7 @@ impl Guests {
                     // They stand into the current, more or less.
                     let turn = (goes[1] * 0.5).atan2(0.09 * (secs * 0.05 + n as f32).sin() + goes[0]);
                     let size = home.size * dice.between(0.75, 1.15);
-                    last = put(at, turn, size, own[0], (goes[2] * 1.5).clamp(-0.4, 0.4), home.coat);
+                    last = put(at, turn, size, own[0], (goes[2] * 1.5).clamp(-0.4, 0.4), own[1] / TAU);
                 }
             }
             for guest in self.here.iter().filter(|g| SORTS[g.sort].shape == shape) {
@@ -233,7 +239,7 @@ impl Guests {
                     let turn = turn + 0.12 * (secs * 0.6 + own).sin() * lead;
                     let size = guest.size * mix(1.0, dice.between(0.8, 1.15), lead);
                     let steep = if shape == JELLY { 0.16 * (secs * 0.2 + own).sin() } else { way[2].atan2(far) };
-                    last = put(place, turn, size, own, steep, sort.coat);
+                    last = put(place, turn, size, own, steep, (own * 7.0).fract());
                 }
             }
             *run = (first, last - first);
