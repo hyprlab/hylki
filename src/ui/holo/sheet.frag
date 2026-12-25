@@ -94,11 +94,11 @@ void main() {
     color += max(sheen, 0.0) * 0.10;
 
     color = mix(color, uFog.rgb, uFog.a);
-    // Dark sheets one behind the other in the dark would run into one: the
-    // light catches their edge a little.
-    float dark = 1.0 - smoothstep(0.15, 0.45, dot(uPaper, vec3(0.30, 0.59, 0.11)));
-    float edge = smoothstep(-2.0 * soft, -soft, d);
-    color += edge * dark * uBehind * uMix * 0.17 * (1.0 - 0.45 * uFog.a);
+    // Dark sheets one behind the other in a dark room would run into one:
+    // there each is a little lighter toward its top, with no line anywhere.
+    vec3 gray = vec3(0.30, 0.59, 0.11);
+    float dark = (1.0 - smoothstep(0.15, 0.45, dot(uPaper, gray))) * (1.0 - smoothstep(0.05, 0.12, dot(uFog.rgb, gray)));
+    color += dark * uBehind * uMix * 0.11 * exp(-at.y / 13.0);
     float a = cover * uAlpha;
     oColor = vec4(color * a, a);
 }
