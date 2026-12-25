@@ -71,7 +71,10 @@ void main() {
 
     vec2 screen = vScreen.xy / vScreen.w * 0.5 + 0.5;
     // Down through it: the slope of the surface moves what is seen below.
-    vec2 bent = screen + vec2(slope.x, slope.y * cosine) * -0.42 * min(deep, 3.0) / far * vec2(1.0 / uPixel) * 0.0012;
+    // By a quarter of the slope for each meter of depth, however large the
+    // window is.
+    vec2 size = vec2(textureSize(uBottom, 0));
+    vec2 bent = screen - vec2(slope.x, slope.y * cosine) * 0.25 * min(deep, 3.0) / (far * uPixel * size);
     vec4 under = texture(uBottom, clamp(bent, 0.002, 0.998));
     float d = 8.0 * (1.0 - under.a) * (1.0 - under.a);
     if (d < 0.02) {
@@ -83,9 +86,9 @@ void main() {
     bottom *= mix(vec3(0.50, 0.42, 0.38), vec3(1.0), smoothstep(0.0, 0.55, deep));
     float steep = sqrt(1.0 - (1.0 - cosine * cosine) / 1.777);
     float way = d / steep + 1.1 * d;
-    const vec3 TAKES = vec3(0.52, 0.060, 0.050);
+    const vec3 TAKES = vec3(0.35, 0.060, 0.055);
     vec3 light = bottom * exp(-way * TAKES) * 1.45;
-    light += vec3(0.001, 0.330, 0.430) * (1.0 - exp(-way * 0.095));
+    light += vec3(0.001, 0.330, 0.430) * (1.0 - exp(-pow(way * 0.100, 1.35)));
 
     // Seen low, ripples turn toward the eye, and mirror less than a flat
     // sheet would.
@@ -93,7 +96,8 @@ void main() {
     facing = 0.5 * (facing + sqrt(facing * facing + 0.020));
     facing = clamp(max(facing, 0.8 * cosine), 0.0, 1.0);
     float mirrors = 0.02 + 0.98 * pow(1.0 - facing, 5.0);
-    mirrors = min(mirrors, 0.80);
+    // Near by one looks into it, as through a filter for a lens.
+    mirrors = min(mirrors, 0.80) * mix(0.36, 1.0, smoothstep(16.0, 105.0, far));
     vec3 r = reflect(dir, normalize(vec3(-slope * 0.8, 1.0)));
     r.z = abs(r.z) + 0.6 * sqrt(lost);
     r = normalize(r);

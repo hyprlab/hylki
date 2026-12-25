@@ -8,8 +8,8 @@ use glow::HasContext;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::beach::{litter, palm, screw, shrub, thicket, FAR, NEAR};
 use super::eye::Eye;
+use super::garden::{self, Garden};
 use super::leaves;
-use super::plants::{corals, Kind, ROCK};
 use super::shape::{faces, ridged, rough, step, Dice, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
 use super::stand::{Place, Places};
@@ -32,12 +32,12 @@ fn bell(x: f32) -> f32 {
 }
 
 /// How far to the left the sand reaches at a distance.
-fn shore(y: f32) -> f32 {
+pub(super) fn shore(y: f32) -> f32 {
     1.2 - 0.40 * y + 3.4 * (y * 0.052 + 0.2).sin() - 6.0 * bell((y - 62.0) / 16.0) + 16.0 * bell((y - 118.0) / 22.0)
 }
 
 /// How high the sand lies, on land and under water.
-fn bed(x: f32, y: f32) -> f32 {
+pub(super) fn bed(x: f32, y: f32) -> f32 {
     // Out from the shore: a gentle beach, a shelf, then the edge.
     let out = (x - shore(y)) * 0.86;
     // Nearly level where the waves run up, so that they come far.
@@ -73,8 +73,7 @@ pub(super) struct Built {
     heads: Shape,
     plants: Vec<Shape>,
     planted: Places,
-    corals: Vec<Shape>,
-    reef: Places,
+    garden: Garden,
     heights: Vec<f32>,
     block: Vec<u8>,
 }
@@ -137,43 +136,6 @@ fn plant() -> (Vec<Shape>, Places) {
     (shapes, places)
 }
 
-/// The reef: in patches with lanes of sand between, none near the beach.
-fn grow(kinds: &[Kind]) -> Places {
-    let mut dice = Dice::new(31);
-    let mut found: Vec<Vec<Place>> = kinds.iter().map(|_| Vec::new()).collect();
-    let rocks = kinds.iter().position(|k| k.hues == [ROCK]).unwrap_or(0);
-    let mut lay = |count: usize, (from, to): (f32, f32), level: f32, sizes: (f32, f32), pick: &dyn Fn(&mut Dice) -> usize| {
-        for _ in 0..count {
-            let y = dice.between(from * from, to * to).sqrt();
-            let x = dice.between(-0.85, 0.85) * (y + 9.0);
-            let out = (x - shore(y)) * 0.86;
-            let mut lie = 1.5 * rough(x * 0.075, y * 0.075, 8, 4, 0.55);
-            // Where the water is nearest, and seen into the deepest.
-            lie += 0.75 * bell((x - 11.0) / 5.0) * bell((y - 22.0) / 3.6) + 0.55 * bell((x - 3.5) / 4.0) * bell((y - 27.0) / 3.0);
-            let kind = pick(&mut dice);
-            let hues = kinds[kind].hues;
-            let hue = f32::from(hues[(dice.roll() * hues.len() as f32) as usize % hues.len()]);
-            let (turn, tone, size) = (dice.roll() * TAU, dice.roll() * 0.98, dice.between(sizes.0, sizes.1));
-            if lie < level || out < 5.0 {
-                continue;
-            }
-            let size = size * ((lie - level) * 2.4).clamp(0.35, 1.0);
-            found[kind].push([[x, y, bed(x, y) - 0.03, turn], [size, hue + tone, 0.0, kinds[kind].soft]]);
-        }
-    };
-    let rock = move |d: &mut Dice| rocks + usize::from(d.roll() > 0.5);
-    lay(1500, (10.0, 62.0), 0.02, (0.6, 1.5), &rock);
-    lay(12500, (10.0, 55.0), 0.05, (0.50, 1.25), &|d| (d.roll() * rocks as f32) as usize % rocks);
-    // Farther off only the broad ones tell.
-    lay(6500, (50.0, 150.0), 0.08, (1.2, 2.8), &|d| 3 + (d.roll() * 7.0) as usize % 7);
-    let mut places = Places::default();
-    for run in &mut found {
-        run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
-        places.add(run.drain(..));
-    }
-    places
-}
-
 /// The hills across the water.
 fn headlands() -> Shape {
     let mut all = Shape::default();
@@ -206,8 +168,7 @@ impl Built {
                 let part = |c: usize| (c as f32 + 0.5) / CELLS as f32 * FIELD;
                 (0..CELLS * CELLS).map(|n| bed(FROM.0 + part(n % CELLS), FROM.1 + part(n / CELLS))).collect()
             });
-            let kinds = corals();
-            let reef = grow(&kinds);
+            let garden = s.spawn(Garden::new);
             // Closer meshed the nearer it is, and where the water ends.
             let sand = Shape::sheet(340, 300, |s, t| {
                 let y = -8.0 + 330.0 * t * (0.12 + 0.88 * t);
@@ -228,8 +189,7 @@ impl Built {
                 heads: heads.join().expect("the headlands"),
                 plants,
                 planted,
-                corals: kinds.into_iter().map(|k| k.shape).collect(),
-                reef,
+                garden: garden.join().expect("the reef"),
                 heights: heights.join().expect("the bed"),
                 block: block.join().expect("the clouds"),
             }
@@ -246,12 +206,14 @@ pub(super) struct Lagoon {
     head: Program,
     water: Program,
     beams: Program,
-    meshes: [Mesh; 3],
+    meshes: [Mesh; 4],
     plants: Vec<Mesh>,
     planted: (Table, Vec<(i32, i32)>),
     corals: Vec<Mesh>,
     reef: (Table, Vec<(i32, i32)>),
     heights: Table,
+    /// Below which height the reef's own shadow lies.
+    dark: Table,
     /// What lies under the water, what stands mirrored in it, and the
     /// shadows on the sand.
     under: Option<Canvas>,
@@ -278,11 +240,12 @@ impl Lagoon {
             head: program(gl, "headland", &[solid], &[COMMON, DUSK, LAGOON, include_str!("headland.frag")])?,
             water: program(gl, "water", &[COMMON, DUSK, LAGOON, include_str!("water.vert")], &[COMMON, DUSK, LAGOON, include_str!("water.frag")])?,
             beams: program(gl, "beams", &[dome], &[COMMON, DUSK, include_str!("beams.frag")])?,
-            meshes: [mesh(&built.sand)?, mesh(&built.heads)?, mesh(&built.water)?],
+            meshes: [mesh(&built.sand)?, mesh(&built.heads)?, mesh(&built.water)?, mesh(&built.garden.rock)?],
             plants: all(&built.plants)?,
             planted: (built.planted.table(gl)?, built.planted.runs.clone()),
-            corals: all(&built.corals)?,
-            reef: (built.reef.table(gl)?, built.reef.runs.clone()),
+            corals: all(&built.garden.shapes)?,
+            reef: (built.garden.places.table(gl)?, built.garden.places.runs.clone()),
+            dark: gl.table(garden::CAST.0 as i32, garden::CAST.1 as i32, &built.garden.dark, Kept::Smooth)?,
             heights: gl.table(CELLS as i32, CELLS as i32, &built.heights, Kept::Smooth)?,
             under: None,
             mirror: None,
@@ -341,8 +304,9 @@ impl Lagoon {
         }
         gl.onto(under);
         let u = self.with(frame, &self.bottom, false);
-        u.table("uPlaces", OWN + 1, self.reef.0).i("uFirst", -1);
+        u.table("uPlaces", OWN + 1, self.reef.0).table("uDark", OWN + 2, self.dark).v4("uWedge", garden::WEDGE).v3("uDown", garden::DOWN).i("uFirst", -1);
         gl.draw(&self.meshes[0]);
+        gl.draw(&self.meshes[3]);
         for (mesh, (first, count)) in self.corals.iter().zip(&self.reef.1) {
             u.i("uFirst", *first);
             // The nearest come first, and are the last to be left out.
@@ -412,7 +376,7 @@ impl Set for Lagoon {
         for m in self.meshes.into_iter().chain(self.plants).chain(self.corals) {
             gl.drop_mesh(m);
         }
-        for t in [self.planted.0, self.reef.0, self.heights] {
+        for t in [self.planted.0, self.reef.0, self.heights, self.dark] {
             gl.drop_table(t);
         }
         for c in [self.under, self.mirror, Some(self.shade)].into_iter().flatten() {
@@ -434,16 +398,10 @@ mod tests {
     }
 
     #[test]
-    fn palms_stand_on_land_and_corals_under_water() {
+    fn palms_stand_on_land() {
         let (shapes, planted) = plant();
         assert_eq!(shapes.len(), planted.runs.len());
         assert!(planted.all.iter().all(|[at, how]| at[2] > 0.2 || how[3] == 1.0));
-        let kinds = corals();
-        let reef = grow(&kinds);
-        assert_eq!(kinds.len(), reef.runs.len());
-        assert_eq!(reef.runs.iter().map(|(_, n)| *n as usize).sum::<usize>(), reef.all.len());
-        // None reaches out of the water: the tallest are 1.2 of their size.
-        assert!(reef.all.len() > 2000 && reef.all.iter().all(|[at, _]| at[2] < -0.3));
     }
 
     #[test]

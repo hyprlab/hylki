@@ -7,6 +7,7 @@ mod clouds;
 mod drops;
 mod eye;
 mod forest;
+mod garden;
 mod guests;
 mod lagoon;
 mod leaves;

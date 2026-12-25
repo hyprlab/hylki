@@ -34,7 +34,8 @@ void main() {
     float phase = aTint.z * TAU + how.y;
     p.z += along * how.z * (0.16 * sin(1.7 * uSecs + phase) + 0.10 * sin(2.9 * uSecs + 1.7 * phase)) * breath;
     p.xy += along * how.z * vec2(0.30, 0.12) * breath * (0.6 + 0.4 * sin(2.1 * uSecs + phase));
-    if (kind == PALM) p += fract(aTint.x + 0.002) * 0.050 * vec3(0.4, 0.3, 1.0) * sin(4.3 * uSecs + phase + 9.0 * aTint.w) * breath;
+    // One that fell lies still.
+    if (kind == PALM && how.w < 0.5) p += fract(aTint.x + 0.002) * 0.050 * vec3(0.4, 0.3, 1.0) * sin(4.3 * uSecs + phase + 9.0 * aTint.w) * breath;
 
     vAt = place.xyz + p;
     vFaces = n;

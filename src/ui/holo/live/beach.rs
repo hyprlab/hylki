@@ -364,7 +364,7 @@ pub(super) fn litter(bed: impl Fn(f32, f32) -> f32, shore: impl Fn(f32) -> f32) 
     frond(&mut shape, &mut dice, Fine { leaflets: 40, ..NEAR }, [x, y, 0.0], -0.75, (2.9, 0.05, 1.0));
     for p in shape.points.as_chunks_mut::<{ super::shape::POINT }>().0.iter_mut().skip(first) {
         // Flat on the sand, however that lies.
-        p[2] = bed(p[0], p[1]) + 0.03 + 0.13 * ((p[2] + 1.4) / 1.6).clamp(0.0, 1.0);
+        p[2] = bed(p[0], p[1]) + 0.012 + 0.065 * ((p[2] + 1.4) / 1.6).clamp(0.0, 1.0);
         p[9] = 0.0;
     }
     shape
