@@ -31,6 +31,8 @@ mod wall;
 #[derive(Debug)]
 pub(crate) enum HoloMsg {
     Toggle,
+    /// Shift was held on the rail's icon: come on, in slow motion.
+    Slowly,
     Stage(HoloEvent),
     /// Write on in the draft or template in front.
     EditDraft,
@@ -133,8 +135,9 @@ impl AppModel {
 
     pub(super) fn on_holo(&mut self, msg: HoloMsg, sender: &ComponentSender<Self>) {
         match msg {
-            HoloMsg::Toggle if self.holo.on => self.leave_holo(),
-            HoloMsg::Toggle => self.enter_holo(sender),
+            HoloMsg::Toggle | HoloMsg::Slowly if self.holo.on => self.leave_holo(),
+            HoloMsg::Toggle => self.enter_holo(false, sender),
+            HoloMsg::Slowly => self.enter_holo(true, sender),
             HoloMsg::Stage(event) => self.on_holo_stage(event, sender),
             HoloMsg::LookAhead => self.on_look_ahead(),
             // Which every update of the app ends with.
@@ -310,7 +313,7 @@ impl AppModel {
         self.theme_switch && in_window
     }
 
-    fn enter_holo(&mut self, sender: &ComponentSender<Self>) {
+    fn enter_holo(&mut self, slowly: bool, sender: &ComponentSender<Self>) {
         // Told again, or the menu's check mark would stay on.
         if self.holo.stage.as_ref().is_none_or(|s| s.up()) {
             self.holo_is(false);
@@ -338,6 +341,7 @@ impl AppModel {
         }
         if let Some(stage) = &self.holo.stage {
             stage.light_lamp(adw::StyleManager::default().is_dark());
+            stage.come_slowly(slowly);
         }
         self.holo_is(true);
     }

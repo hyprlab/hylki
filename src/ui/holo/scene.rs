@@ -13,6 +13,8 @@ pub(crate) type Key = (u32, u32);
 /// Coming back is the same film run backward, `BACK` times as fast.
 pub(super) const TURN_MS: f32 = 1980.0;
 const BACK: f32 = 1.9;
+/// How fast it comes apart when that is asked for slowly.
+const SLOWLY: f32 = 0.25;
 
 /// A sheet that comes later, on its own: how long it takes, and how long
 /// each waits for the one before it.
@@ -109,6 +111,8 @@ pub(super) struct Scene {
     pub(super) phase: Phase,
     /// The window's clock: 0 whole, `TURN_MS` the room.
     pub(super) at: f32,
+    /// The window is to come apart slowly, for the fun of it.
+    pub(super) slowly: bool,
     pub(super) sheets: Vec<Sheet>,
     pub(super) pieces: Vec<Piece>,
     /// The way walked through the stack so far, in sheets, for the room's
@@ -275,6 +279,7 @@ impl Scene {
         Self {
             phase: Phase::Gone,
             at: 0.0,
+            slowly: false,
             sheets: Vec::new(),
             pieces: Vec::new(),
             travel: 0.0,
@@ -522,6 +527,11 @@ impl Scene {
                 late += ARRIVE_GAP_MS;
             }
         }
+    }
+
+    /// How fast the film runs now. Only the way in can be slow.
+    pub(super) fn pace(&self) -> f32 {
+        if self.slowly && self.phase == Phase::In { SLOWLY } else { 1.0 }
     }
 
     /// Everything where it is going, at once: the desktop asks for no

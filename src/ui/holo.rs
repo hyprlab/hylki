@@ -203,6 +203,7 @@ struct Inner {
     empty: Cell<bool>,
     /// The film stands while the window is being put together under it.
     paused: Cell<bool>,
+    slowly: Cell<bool>,
     controls: Cell<f32>,
     /// How far the drawers at the right, at the left and at the top are out,
     /// 0 to 1.
@@ -390,6 +391,7 @@ impl HoloStage {
             changed: Cell::new(Instant::now()),
             empty: Cell::new(false),
             paused: Cell::new(false),
+            slowly: Cell::new(false),
             controls: Cell::new(0.0),
             drawer: Cell::new(0.0),
             side_out: Cell::new(0.0),

@@ -284,6 +284,8 @@ pub(crate) enum SidebarOutput {
     ComposeFromTemplateRequested,
     /// The refresh button beside it.
     RefreshRequested,
+    /// Holo Mode's icon in the rail, clicked with Shift held.
+    HoloSlowly,
     /// Long-press on the rail's refresh button: reveal the status bar.
     StatusBarRequested,
     /// Right-click on the Contacts row: open the GNOME Contacts app.

@@ -285,3 +285,22 @@ fn the_pointer_passes_from_sheet_to_sheet() {
         assert_eq!(s.pick(&l, 700.0, y), Some((1, 6)));
     }
 }
+
+#[test]
+fn only_the_way_in_can_be_slow() {
+    let way_in = |slowly: bool| {
+        let mut s = entered();
+        s.slowly = slowly;
+        let mut frames = 0_i32;
+        while s.phase == Phase::In {
+            s.step(16.0 * s.pace());
+            frames += 1;
+        }
+        (s, frames)
+    };
+    let ((_, quick), (mut s, slow)) = (way_in(false), way_in(true));
+    assert!((slow - 4 * quick).abs() <= 4, "{slow} {quick}");
+    assert_eq!(s.pace(), 1.0);
+    s.turn_out(Vec::new(), &[]);
+    assert_eq!(s.pace(), 1.0);
+}

@@ -350,6 +350,7 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
         SidebarOutput::CalendarSelected => AppMsg::ShowCalendar,
         SidebarOutput::ContactsClicked => AppMsg::OpenContacts,
         SidebarOutput::RefreshRequested => AppMsg::Refresh,
+        SidebarOutput::HoloSlowly => AppMsg::Holo(super::holo::HoloMsg::Slowly),
         SidebarOutput::StatusBarRequested => AppMsg::ToggleNotifications,
         SidebarOutput::OpenGnomeContacts => AppMsg::LaunchGnomeContacts,
         SidebarOutput::ContactScope(scope) => AppMsg::ContactScope(scope),

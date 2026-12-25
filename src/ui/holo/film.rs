@@ -74,6 +74,11 @@ impl HoloStage {
         !self.0.stage.settings().is_gtk_enable_animations()
     }
 
+    /// Before the mode comes on: whether it takes its time.
+    pub(crate) fn come_slowly(&self, slowly: bool) {
+        self.0.slowly.set(slowly);
+    }
+
     /// Put the stage up. `stack` is the open conversation (place 0) and
     /// those around it.
     pub(crate) fn enter(&self, stack: Vec<(Key, i32)>, accounts: Accounts) {
@@ -136,6 +141,7 @@ impl HoloStage {
         {
             let mut scene = inner.scene.borrow_mut();
             *scene = Scene::new();
+            scene.slowly = inner.slowly.get();
             let from: Vec<(Key, i32, Option<Rect>)> =
                 stack.iter().zip(&places).map(|((k, p), (_, r))| (*k, *p, *r)).collect();
             scene.turn_in(cuts, &from);
@@ -700,7 +706,7 @@ impl HoloStage {
             return false;
         }
         let ms = if last == 0 { 0.0 } else { ((now - last) as f32 / 1000.0).min(LONGEST_FRAME_MS) };
-        let film = ms / slowness();
+        let film = ms * inner.scene.borrow().pace() / slowness();
         self.check_size();
         let mut draw = last == 0;
 

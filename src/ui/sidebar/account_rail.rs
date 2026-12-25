@@ -428,15 +428,29 @@ impl Sidebar {
         let holo = holo.map(|row| row.downgrade());
         let update = update.map(|row| row.downgrade());
         let refresh = refresh.map(|row| row.downgrade());
+        // A row says that it was clicked, not with which keys.
+        let shift = std::rc::Rc::new(std::cell::Cell::new(false));
+        let click = gtk::GestureClick::new();
+        click.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let held = shift.clone();
+        click.connect_pressed(move |click, _, _, _| {
+            held.set(click.current_event_state().contains(gtk::gdk::ModifierType::SHIFT_MASK));
+        });
+        list.add_controller(click);
         let s = sender.clone();
         list.connect_row_activated(move |list, row| {
             if refresh.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 let _ = s.output(SidebarOutput::RefreshRequested);
                 return;
             }
+            let is_holo = holo.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row);
+            if is_holo && shift.take() {
+                let _ = s.output(SidebarOutput::HoloSlowly);
+                return;
+            }
             let action = if update.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
                 "win.updates"
-            } else if holo.as_ref().and_then(|r| r.upgrade()).as_ref() == Some(row) {
+            } else if is_holo {
                 "app.holo-mode"
             } else {
                 "win.accounts"
