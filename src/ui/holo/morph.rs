@@ -51,6 +51,16 @@ fn plate(at: gtk::PositionType, w: f32, h: f32, out: f32) -> Rect {
     }
 }
 
+/// The least room a drawer asks for: its handle's, which is drawn in it. One
+/// that has nothing in it yet would have the handle cut short.
+fn least(at: gtk::PositionType, orientation: gtk::Orientation) -> f32 {
+    match (at == gtk::PositionType::Top, orientation == gtk::Orientation::Horizontal) {
+        (true, true) | (false, false) => LONG,
+        (true, false) => DEEP_TOP,
+        (false, true) => DEEP,
+    }
+}
+
 mod imp {
     use super::*;
 
@@ -107,7 +117,7 @@ mod imp {
         fn measure(&self, orientation: gtk::Orientation, for_size: i32) -> (i32, i32, i32, i32) {
             let Some(content) = self.content.get() else { return (0, 0, -1, -1) };
             let (min, nat, _, _) = content.measure(orientation, for_size);
-            (min, nat, -1, -1)
+            (min, nat.max(least(self.at.get(), orientation) as i32), -1, -1)
         }
 
         fn size_allocate(&self, width: i32, height: i32, _baseline: i32) {
@@ -333,6 +343,16 @@ mod tests {
         assert_eq!((r.x(), r.y(), r.width(), r.height()), (1370, 370, 30, 160));
         let r = handle_place(gtk::PositionType::Top, 1400, 900);
         assert_eq!((r.x(), r.y(), r.width(), r.height()), (620, 0, 160, 26));
+    }
+
+    /// A drawer with nothing in it yet still has room for the whole handle.
+    #[test]
+    fn an_empty_drawer_leaves_the_handle_whole() {
+        for at in EDGES {
+            let (w, h) = (least(at, gtk::Orientation::Horizontal), least(at, gtk::Orientation::Vertical));
+            let (empty, full) = (plate(at, w, h, 0.0), plate(at, 300.0, 640.0, 0.0));
+            assert_eq!((empty.w, empty.h), (full.w, full.h), "{at:?}");
+        }
     }
 
     /// A drawer smaller than its handle does not turn it inside out.
