@@ -53,8 +53,9 @@ pub(super) fn under_edge(paper: &Rect) -> Rect {
 /// answers; in a narrower window it lies in front of it.
 const SIDE_BY_SIDE: f32 = 1120.0;
 
-/// As far down as the Exit button reaches, and the room between the controls.
-const EXIT: f32 = 56.0;
+/// How much of the window's foot the Exit button takes, with the room round
+/// it, and the room between the controls.
+const EXIT: f32 = 44.0;
 const CLOSE: f32 = 8.0;
 
 /// The window laid out for the mode.
@@ -84,7 +85,7 @@ impl Layout {
         let wide = width >= 860.0;
         // The stack rises above the front sheet and needs the room there.
         let top = (height * 0.21).clamp(76.0, 210.0);
-        let bottom = if wide { 58.0 } else { 120.0 };
+        let bottom = if wide { 58.0 } else { EXIT + 88.0 };
         let side = if wide { 140.0 } else { 16.0 };
         let paper_w = (width - 2.0 * side).clamp(1.0, 860.0).round();
         // Whole pixels: the live message is laid out on this rectangle.
@@ -95,16 +96,15 @@ impl Layout {
             (height - top.round() - bottom).max(1.0),
         );
         let controls: [Rect; 4] = if wide {
-            // One above the other, smaller in a low window, and clear of the
-            // Exit button.
-            let clear = height - EXIT - 12.0;
+            // One above the other, smaller in a low window.
+            let clear = height - 24.0;
             let side = ((clear - 3.0 * CLOSE) / 4.0).clamp(40.0, 96.0);
             let all = 4.0 * side + 3.0 * CLOSE;
             let x = paper.x + paper.w + ((width - paper.x - paper.w) / 2.0).min(110.0) - side / 2.0;
-            let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(EXIT);
+            let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(12.0);
             std::array::from_fn(|i| Rect::new(x, y + i as f32 * (side + CLOSE), side, side))
         } else {
-            let (side, y) = (76.0, height - 108.0);
+            let (side, y) = (76.0, height - EXIT - 76.0);
             let x = width / 2.0 - 2.0 * side - 1.5 * CLOSE;
             std::array::from_fn(|i| Rect::new(x + i as f32 * (side + CLOSE), y, side, side))
         };
@@ -114,7 +114,7 @@ impl Layout {
             height,
             vanish: (width / 2.0, (top * 0.12).round()),
             paper,
-            desk: Rect::new(paper.x, paper.y, paper.w, (height - paper.y - 24.0).max(1.0)),
+            desk: Rect::new(paper.x, paper.y, paper.w, (height - paper.y - if wide { 24.0 } else { EXIT + 8.0 }).max(1.0)),
             back: 0.0,
             deeper,
             nearer,

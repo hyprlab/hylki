@@ -8,10 +8,8 @@ use super::scene::{Placed, Sheet};
 /// How much of a raised sheet shows above the one before it, in window
 /// pixels: the subject, and who sent it when.
 pub(super) const HEADING: f32 = 58.0;
-/// As far up as one is raised: clear of the handle at the top edge, and in a
-/// narrow window of the Exit button.
+/// As far up as one is raised: clear of the handle at the top edge.
 const TOP: f32 = 30.0;
-const TOP_NARROW: f32 = 54.0;
 /// A sheet from far back comes nearer until it shows this large, or its
 /// heading would not have room for a subject.
 const SCALE: f32 = 0.62;
@@ -32,9 +30,8 @@ pub(super) struct Heading {
 
 /// Where the top of the sheet at `slot` comes to show.
 fn top_of(layout: &Layout, slot: f32) -> f32 {
-    let highest = if layout.width < 860.0 { TOP_NARROW } else { TOP };
     let rest = layout.top_at(slot);
-    (layout.top_at((slot - 1.0).max(0.0)) - HEADING).max(highest).min(rest)
+    (layout.top_at((slot - 1.0).max(0.0)) - HEADING).max(TOP).min(rest)
 }
 
 /// The heading of the sheet at `slot`, for when it is up.

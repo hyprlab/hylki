@@ -15,7 +15,7 @@
   their folders, where a click on an account opens its Inbox, and the one on the
   right the actions: reply, forward, archive, delete and the rest. A reply is
   written on a sheet of its own beside the message, with the rest of the stack
-  out of sight. **Exit** at the top right or <kbd>Esc</kbd> puts the window
+  out of sight. **Exit** at the bottom left or <kbd>Esc</kbd> puts the window
   together again.
 - **New: eight themes for Holo Mode.** **Space** is a dark room with drifting
   stars. The others are 3D scenes drawn live: **Bliss**, a green meadow under

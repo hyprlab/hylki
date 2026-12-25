@@ -12,12 +12,8 @@ use crate::i18n::i18n;
 
 use super::drawer::{Drawer, EDGE};
 
-/// How wide it is where there is room, and what it leaves at each side for
-/// the button that ends the mode.
+/// How wide it is where there is room.
 const WIDE: i32 = 700;
-const BESIDE: i32 = 118;
-/// With less room than this between those it goes over them.
-const NARROW: i32 = 420;
 /// Between two cards.
 const GAP: i32 = 6;
 
@@ -69,9 +65,9 @@ mod imp {
             if orientation == gtk::Orientation::Horizontal {
                 let card = cards_of(all).map(|c| c.measure(orientation, -1).0).max().unwrap_or(0);
                 let least = card * across(0) + GAP * (across(0) - 1);
-                return (least, least.max(NARROW), -1, -1);
+                return (least, least.max(WIDE), -1, -1);
             }
-            let w = if w < 0 { NARROW } else { w };
+            let w = if w < 0 { WIDE } else { w };
             let rows = (cards_of(all).count() as i32 + across(w) - 1) / across(w);
             let whole = rows * row_high(all, w) + GAP * (rows - 1).max(0);
             (whole, whole, -1, -1)
@@ -179,8 +175,7 @@ impl Gallery {
     /// Where it goes in a window of `w` by `h`. One too low for all the cards
     /// has them scroll.
     pub(super) fn place(&self, w: i32, h: i32) -> gdk::Rectangle {
-        let room = w - 2 * BESIDE;
-        let wide = if room >= NARROW { room.min(WIDE) } else { (w - 16).clamp(1, NARROW) };
+        let wide = (w - 16).clamp(1, WIDE);
         let (_, high, _, _) = self.all.measure(gtk::Orientation::Vertical, wide);
         gdk::Rectangle::new((w - wide) / 2, 0, wide, high.min(h - EDGE).max(1))
     }

@@ -607,7 +607,7 @@ impl HoloStage {
                 Some(at(layout.lamp))
             } else if child == inner.browse.bar.upcast_ref::<gtk::Widget>() {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
-                Some(gdk::Rectangle::new(w - wide, 56, wide, (h - 64).max(1)))
+                Some(gdk::Rectangle::new(w - wide, 12, wide, (h - 24).max(1)))
             } else if child == inner.browse.tip.upcast_ref::<gtk::Widget>() {
                 Some(HoloStage(inner.clone()).tip_place(w, h))
             } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
@@ -623,14 +623,22 @@ impl HoloStage {
                 Some(inner.gallery.place(w, h))
             } else if is(close.upgrade().and_upcast()) {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
-                Some(gdk::Rectangle::new(w - wide - 12, 12, wide, 36))
+                // At the foot, on the left: right at the edge where the arrows
+                // are above it.
+                let off = if layout.deeper.y > layout.paper.y + layout.paper.h { 4 } else { 12 };
+                Some(gdk::Rectangle::new(12, h - 36 - off, wide, 36))
             } else {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 let wide = wide.min(w - 24).max(1);
-                // Under the sheet, or above the arrows where those are.
+                // Under the sheet, or under the arrows where those are.
                 let foot = (layout.paper.y + layout.paper.h) as i32;
-                let y = if layout.deeper.y as i32 > foot { h - 26 } else { foot + 18 };
-                Some(gdk::Rectangle::new((w - wide) / 2, y, wide, 24))
+                if (layout.deeper.y as i32) <= foot {
+                    return Some(gdk::Rectangle::new((w - wide) / 2, foot + 18, wide, 24));
+                }
+                // There the Exit button is beside it.
+                let exit = close.upgrade().map_or(0, |c| c.measure(gtk::Orientation::Horizontal, -1).1);
+                let x = ((w - wide) / 2).max(20 + exit).min((w - wide).max(0));
+                Some(gdk::Rectangle::new(x, h - 34, wide, 24))
             }
         });
     }

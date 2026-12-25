@@ -3078,7 +3078,7 @@ keys as usual.
   of the toolbar's actions. Their keys work too.
 - The handle on the top edge opens into the themes. A click on one changes what
   is behind the messages, and the drawer stays while the pointer is on it.
-- <kbd>Esc</kbd> or **Exit** at the top right puts the window together again.
+- <kbd>Esc</kbd> or **Exit** at the bottom left puts the window together again.
 
 A reply, a forward or a new message is written on a sheet of its own beside the
 message, or in front of it in a narrow window. The rest of the stack goes out of
