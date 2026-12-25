@@ -68,6 +68,7 @@ const MARGIN: f32 = 27.0;
 const CARD: f32 = 17.0;
 const CARD_MARGIN: f32 = 16.0;
 const FACE: f32 = 26.0;
+/// A page narrower than this is on a tile.
 const NARROW: f32 = 380.0;
 /// How high the strip with a message's name is: its text hangs a little
 /// below the paper's edge, where the reader has nothing yet.
@@ -105,16 +106,28 @@ pub(super) fn draw(
     };
 
     let mut y = PAPER_EDGE + 5.0;
+    // A tile says when at its top, across from the account: beside the name
+    // there is no room.
+    let tile = w < NARROW;
+    let mut beside = wide * 0.7;
+    if tile && !page.date.is_empty() {
+        let date = set(&page.date, 13.0, pango::Weight::Medium, 1, wide * 0.6);
+        let (dw, dh) = date.pixel_size();
+        put(&date, w - MARGIN - dw as f32, y + (17.0 - dh as f32) / 2.0, &faint(0.80));
+        beside = (wide - dw as f32 - 28.0).max(40.0);
+    }
     if !page.account.is_empty() {
         let color = crate::color::to_hex(&page.color);
         let text = crate::color::tinted_text(&color, 0.18, &crate::color::to_hex(&inks.paper), 4.5);
-        let name = set(&page.account, 11.0, pango::Weight::Bold, 1, wide * 0.7);
+        let name = set(&page.account, 11.0, pango::Weight::Bold, 1, beside);
         let (nw, nh) = name.pixel_size();
         let chip = graphene::Rect::new(MARGIN, y, nw as f32 + 18.0, 17.0);
         let mut ground = page.color;
         ground.set_alpha(0.18);
         round(&chip, 8.5, &ground);
         put(&name, MARGIN + 9.0, y + (17.0 - nh as f32) / 2.0, &gdk::RGBA::parse(&text).unwrap_or(inks.ink));
+    }
+    if tile || !page.account.is_empty() {
         y += 17.0 + 12.0;
     }
     let subject = set(&page.subject, 20.0, pango::Weight::Bold, 2, wide);
@@ -147,9 +160,8 @@ pub(super) fn draw(
             put(&letter, x, middle(&letter), &gdk::RGBA::WHITE);
         }
     }
-    // A narrow page, on a tile, has room for the name alone.
     let mut at = right;
-    if w >= NARROW {
+    if !tile {
         let date = set(&page.sent, 12.0, pango::Weight::Normal, 1, across * 0.4);
         at = right - 38.0 - date.pixel_size().0 as f32;
         put(&date, at, middle(&date), &faint(0.6));
@@ -158,7 +170,7 @@ pub(super) fn draw(
     let sender = set(&page.sender, 14.0, pango::Weight::Bold, 1, (at - x - 16.0).max(20.0));
     put(&sender, x, middle(&sender), &inks.ink);
     let x = x + sender.pixel_size().0 as f32 + 8.0;
-    if w >= NARROW && page.address != page.sender && at - x > 60.0 {
+    if !tile && page.address != page.sender && at - x > 60.0 {
         let address = set(&page.address, 13.0, pango::Weight::Normal, 1, at - x - 16.0);
         put(&address, x, middle(&address), &faint(0.55));
     }

@@ -11,7 +11,7 @@ use gtk::{gdk, glib};
 
 use crate::i18n::i18n;
 
-use super::camera::{Layout, Rect};
+use super::camera::Rect;
 use super::page::{self, Page};
 use super::scene::{Key, Phase};
 use super::wall::{Plan, Tile, Wall, BEYOND};
@@ -34,16 +34,11 @@ const NOTCH: f64 = 0.55;
 
 /// The widgets over the wall, and what it is waiting for.
 pub(super) struct Browse {
-    pub(super) tip: gtk::Box,
-    subject: gtk::Label,
-    sender: gtk::Label,
     pub(super) bar: gtk::Scrollbar,
     /// What the cubes do, beside them: a tooltip would lie on them.
     pub(super) hint: gtk::Label,
     /// Which of the controls that is for: the arrows, the cubes, the switch.
     pub(super) hinted: std::cell::Cell<usize>,
-    /// The tile the tip speaks of.
-    named: std::cell::Cell<Option<usize>>,
     /// Tiles asked for and not come yet.
     asked: std::cell::RefCell<Range<usize>>,
     /// The message picked, and since when.
@@ -58,24 +53,6 @@ pub(super) struct Browse {
 
 impl Browse {
     pub(super) fn new() -> Self {
-        let label = |class: &str| {
-            let label = gtk::Label::new(None);
-            label.add_css_class(class);
-            label.set_xalign(0.0);
-            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-            label.set_max_width_chars(44);
-            label
-        };
-        let (subject, sender) = (label("heading"), label("holo-tip-sender"));
-        subject.set_wrap(true);
-        subject.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-        subject.set_lines(2);
-        let tip = gtk::Box::new(gtk::Orientation::Vertical, 2);
-        tip.add_css_class("holo-tip");
-        tip.set_can_target(false);
-        tip.set_opacity(0.0);
-        tip.append(&subject);
-        tip.append(&sender);
         let bar = gtk::Scrollbar::new(gtk::Orientation::Vertical, Some(&gtk::Adjustment::default()));
         bar.add_css_class("holo-bar");
         bar.set_visible(false);
@@ -86,11 +63,7 @@ impl Browse {
         Self {
             hint,
             hinted: std::cell::Cell::new(2),
-            tip,
-            subject,
-            sender,
             bar,
-            named: Default::default(),
             asked: Default::default(),
             picked: Default::default(),
             at: Default::default(),
@@ -161,8 +134,6 @@ impl HoloStage {
     fn leave_list(&self) {
         *self.0.wall.borrow_mut() = Wall::default();
         self.0.browse.bar.set_visible(false);
-        self.0.browse.tip.set_opacity(0.0);
-        self.0.browse.named.set(None);
         self.0.browse.asked.replace(0..0);
         self.0.browse.picked.set(None);
         self.with_painter(|p| p.keep_thumbs(|_| false));
@@ -398,7 +369,6 @@ impl HoloStage {
         draw |= set || coming;
         self.follow_pick();
         if inner.wall.borrow().shows() {
-            self.name_tile(&plan);
             self.move_bar(&plan);
             if draw {
                 self.show_controls();
@@ -596,57 +566,6 @@ impl HoloStage {
     }
 
     // ---- What lies over it ----
-
-    /// Say whose message the tile pointed at is, and what about.
-    fn name_tile(&self, plan: &Plan) {
-        let inner = &self.0;
-        let browse = &inner.browse;
-        let over = inner.wall.borrow().over;
-        if let Some(index) = over {
-            let wall = inner.wall.borrow();
-            let Some(tile) = wall.tile(index) else {
-                browse.tip.set_opacity(0.0);
-                return;
-            };
-            let who = if tile.page.date.is_empty() {
-                tile.page.sender.clone()
-            } else {
-                format!("{} · {}", tile.page.sender, tile.page.date)
-            };
-            if browse.named.replace(Some(index)) != Some(index) || browse.sender.label() != who {
-                browse.subject.set_label(&tile.page.subject);
-                browse.sender.set_label(&who);
-            }
-        }
-        let light = browse.named.get().map_or(0.0, |i| {
-            let wall = inner.wall.borrow();
-            wall.light(i) * wall.come(i, plan) * if over.is_some_and(|o| o != i) { 0.0 } else { 1.0 }
-        });
-        browse.tip.set_opacity(f64::from(light));
-        if light > 0.0 {
-            inner.stage.queue_allocate();
-        } else if over.is_none() {
-            browse.named.set(None);
-        }
-    }
-
-    /// Where the tip goes: under its tile, or over it where that is too low.
-    pub(super) fn tip_place(&self, w: i32, h: i32) -> gdk::Rectangle {
-        let inner = &self.0;
-        let tip = &inner.browse.tip;
-        let layout: Layout = self.layout();
-        // With none pointed at it is not seen, wherever it is.
-        let index = inner.browse.named.get().unwrap_or(0);
-        let placed = inner.wall.borrow().hangs(index, &self.plan());
-        let tile = layout.project_rect(&placed.rect, placed.pose.z);
-        let (_, natural, _, _) = tip.measure(gtk::Orientation::Horizontal, -1);
-        let wide = natural.min(w - 24).max(1);
-        let (_, high, _, _) = tip.measure(gtk::Orientation::Vertical, wide);
-        let x = ((tile.x + tile.w / 2.0) as i32 - wide / 2).clamp(12, (w - 12 - wide).max(12));
-        let under = (tile.y + tile.h) as i32 + 10;
-        let y = if under + high > h - 12 { tile.y as i32 - 10 - high } else { under };
-        gdk::Rectangle::new(x, y.clamp(12, (h - 12 - high).max(12)), wide, high.max(1))
-    }
 
     fn move_bar(&self, plan: &Plan) {
         let inner = &self.0;

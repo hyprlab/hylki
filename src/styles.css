@@ -3529,17 +3529,14 @@ window.code-toast-window {
   transition: background-color 400ms ease;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
-/* Over the wall of all messages: whose message the tile pointed at is, and
-   the scrollbar. */
+/* What a control does, under it, and the scrollbar of the wall of all
+   messages. */
 .holo-tip {
   background-color: rgba(18, 21, 32, 0.92);
   color: white;
   padding: 9px 14px;
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.34);
-}
-.holo-tip-sender {
-  color: rgba(255, 255, 255, 0.76);
 }
 .holo-hint {
   padding: 5px 12px;

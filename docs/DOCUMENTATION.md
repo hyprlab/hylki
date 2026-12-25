@@ -3057,9 +3057,9 @@ keys as usual.
 - The top of a message further back comes up under the pointer until its
   subject, sender and date can be read. A click on it brings it to the front.
 - The nine cubes under the arrows bring up all the messages of the list side by
-  side. The wheel, the scrollbar at the right or a finger scrolls them, and the
-  one under the pointer tells its subject, sender and date. A click on it brings
-  it to the front of the stack. The arrow keys, <kbd>Page Up</kbd>,
+  side, each with its account and date at the top. The wheel, the scrollbar at the
+  right or a finger scrolls them. A click on one brings it to the front of the
+  stack. The arrow keys, <kbd>Page Up</kbd>,
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on the
   cubes goes back to the message you were on.

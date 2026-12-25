@@ -338,7 +338,6 @@ impl HoloStage {
             deeper.upcast_ref(),
             nearer.upcast_ref(),
             browse.bar.upcast_ref(),
-            browse.tip.upcast_ref(),
             browse.hint.upcast_ref(),
             cubes.upcast_ref(),
             lamp.button.upcast_ref(),
@@ -619,8 +618,6 @@ impl HoloStage {
             } else if child == inner.browse.bar.upcast_ref::<gtk::Widget>() {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide, 12, wide, (h - 24).max(1)))
-            } else if child == inner.browse.tip.upcast_ref::<gtk::Widget>() {
-                Some(HoloStage(inner.clone()).tip_place(w, h))
             } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
                 let controls = [layout.deeper, layout.nearer, layout.cubes, layout.lamp];
                 Some(browse::hint_place(&controls[inner.browse.hinted.get().min(3)], child, w, h))
