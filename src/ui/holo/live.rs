@@ -6,6 +6,7 @@ mod bare;
 mod beach;
 mod bliss;
 mod clouds;
+mod colony;
 mod conifers;
 mod drops;
 mod eye;

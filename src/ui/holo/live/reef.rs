@@ -9,9 +9,12 @@ use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::guests::{self, Guests, ROW, SHAPES};
-use super::plants::{corals, ROCK};
-use super::sea::{anemone, fan, jelly, manta, pipes};
-use super::shape::{faces, rough, step, Dice, Shape, PARTS};
+use super::colony::{
+    self, ANEMONE, BARREL, BRAIN, CLAM, CUSHION, FAN_A, FAN_B, FEATHERS, KINDS, KNOBS, LEAF_SIDE, LEATHER, PIPES, ROCKS, ROSE, STAGHORN, STAR, TABLE, TABLES, TREE, URCHIN,
+};
+use super::garden::Taken;
+use super::sea::{jelly, manta};
+use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
 use super::swimmers::{self, shark, turtle};
@@ -20,7 +23,7 @@ use super::{Frame, Ready, Set, POOR};
 const OVER: &str = include_str!("over.glsl");
 const SEA: &str = concat!(include_str!("net.glsl"), include_str!("reef.glsl"), include_str!("shade.glsl"));
 
-const KINDS: &str = include_str!("animal.glsl");
+const SWIMMERS: &str = include_str!("animal.glsl");
 
 const SHADED: [f32; 4] = [-14.0, 0.0, 28.0, 28.0];
 const SHADE_SIDE: i32 = 1024;
@@ -38,69 +41,130 @@ fn bed(x: f32, y: f32) -> f32 {
     -10.1 + wall * (4.0 + 2.2 * lumps) + 0.9 * lumps * step(1.0, 3.0, off) + 0.06 * rough(x, y, 9, 2, 0.5) - 9.0 * step(20.0, 40.0, y)
 }
 
+/// From here on the plain make of everything will do, but for a few
+/// whose twigs and folds show from farther off.
+const FAR: f32 = 7.5;
+const FAR_FINE: f32 = 12.0;
+
+/// Where in the list of kinds one stands that is so far off.
+fn made(kind: usize, y: f32) -> usize {
+    let far = if matches!(kind, TABLE | TABLES | LEATHER) { FAR_FINE } else { FAR };
+    kind + if y < far { 0 } else { KINDS }
+}
+
+/// Which way something there grows: up, and out from the slope by `part`. Two
+/// numbers from -1 to 1 in one.
+fn lean(x: f32, y: f32, part: f32) -> f32 {
+    let n = faces(bed, x, y, 0.35);
+    let up = unit([n[0] * part, n[1] * part, mix(1.0, n[2], part)]);
+    let half = |v: f32| (v * 0.5 + 0.5).clamp(0.0, 0.999);
+    (half(up[0]) * 1000.0).floor() + half(up[1])
+}
+
+/// The kind, where, how large, how turned and in which of its colors.
+const CHOSEN: [(usize, f32, f32, f32, f32, usize); 18] = [
+    (FAN_A, -3.35, 3.9, 1.25, 0.30, 0),
+    (FAN_A, 3.85, 4.5, 1.55, -0.30, 3),
+    (ANEMONE, 4.3, 6.6, 1.25, 0.0, 0),
+    (ANEMONE, -3.3, 5.4, 1.15, 0.0, 1),
+    (STAGHORN, -2.35, 2.75, 1.05, 0.0, 0),
+    (TREE, -1.85, 3.55, 0.95, 0.0, 0),
+    (CUSHION, 1.62, 3.75, 0.80, 0.0, 0),
+    (ROSE, 2.75, 3.6, 1.05, 2.0, 1),
+    (BRAIN, -1.55, 4.55, 0.95, 0.0, 0),
+    (TABLE, -4.6, 6.3, 1.5, 0.0, 0),
+    (TABLES, 3.3, 5.6, 1.5, 0.0, 1),
+    (KNOBS, 1.80, 4.9, 1.0, 0.0, 1),
+    (PIPES, 2.55, 4.7, 1.1, 1.0, 0),
+    (TREE, 5.3, 6.1, 1.2, 0.0, 1),
+    (BARREL, -2.35, 5.6, 1.0, 0.0, 0),
+    (FAN_A, 5.6, 7.4, 1.6, 0.2, 1),
+    (FAN_B, -5.1, 6.6, 1.6, -0.1, 3),
+    (CLAM, -0.95, 4.0, 0.62, 0.5, 0),
+];
+
 fn grow() -> Crowd {
+    let (near, far) = std::thread::scope(|s| {
+        let near = s.spawn(|| colony::kinds(true));
+        (near.join().expect("the corals"), colony::kinds(false))
+    });
     let mut dice = Dice::new(63);
-    let mut kinds = corals();
-    // How large they are, the hues they come in, and how often there is one.
-    let more = [
-        (fan(31), 0.25, &[7, 0, 1][..]),
-        (fan(32), 0.25, &[2, 7, 4][..]),
-        (pipes(33, 9), 0.0, &[2, 1, 4][..]),
-        (pipes(34, 6), 0.0, &[7, 3, 0][..]),
-        (anemone(35), 1.0, &[6, 4, 1][..]),
-    ];
-    let first = kinds.len();
-    kinds.extend(more.into_iter().map(|(shape, soft, hues)| super::plants::Kind { shape, soft, hues }));
-    let mut found: Vec<Vec<Place>> = kinds.iter().map(|_| Vec::new()).collect();
-    let mut set = |dice: &mut Dice, kind: usize, x: f32, y: f32, size: f32, turn: f32| {
-        let hues = kinds[kind].hues;
-        let hue = f32::from(hues[(dice.roll() * hues.len() as f32) as usize % hues.len()]);
-        found[kind].push([[x, y, bed(x, y) - 0.05, turn], [size, hue + dice.roll() * 0.98, 0.0, kinds[kind].soft]]);
+    let mut found: Vec<Vec<Place>> = (0..2 * KINDS).map(|_| Vec::new()).collect();
+    let mut taken = Taken::default();
+    let mut set = |dice: &mut Dice, kind: usize, (x, y): (f32, f32), size: f32, turn: f32, hue: usize| {
+        let k = &near[kind];
+        let hue = f32::from(k.hues[hue % k.hues.len()]) + dice.roll() * 0.98;
+        // Never out of the water, nor so near to it that it would show.
+        let z = bed(x, y) - 0.05;
+        let size = size.min((-0.8 - z) / k.high);
+        let part = if (FAN_A..=FAN_B).contains(&kind) { 0.3 } else { 0.85 };
+        found[made(kind, y)].push([[x, y, z, turn], [size, hue, lean(x, y, part), k.soft]]);
     };
     // What stands nearest is put there, not left to chance.
-    for (kind, x, y, size, turn) in [
-        (first, -3.15, 3.5, 1.45, 0.35),
-        (first + 1, 3.6, 4.1, 1.95, -0.30),
-        (first + 2, -2.25, 3.3, 1.05, 0.0),
-        (first + 3, 2.55, 3.4, 0.95, 1.0),
-        (first + 4, 2.05, 3.0, 0.95, 0.0),
-        (first + 4, -2.9, 4.6, 1.1, 0.0),
-        (0, -2.4, 2.65, 1.25, 0.0),
-        (1, 2.75, 2.85, 1.3, 2.0),
-        (5, -3.5, 4.4, 1.5, 0.0),
-        (6, 3.2, 5.2, 1.6, 0.0),
-        (3, 1.75, 4.2, 1.0, 0.0),
-        (4, -1.75, 4.4, 1.05, 0.0),
-        (first, 4.7, 6.3, 1.7, 0.2),
-        (first + 1, -4.9, 6.4, 1.6, -0.1),
-        (first + 2, 4.0, 7.2, 1.5, 0.0),
-    ] {
-        set(&mut dice, kind, x, y, size, turn);
+    for (kind, x, y, size, turn, hue) in CHOSEN {
+        taken.take(x, y, size * near[kind].reach * 0.8, 0.0);
+        if kind == ANEMONE {
+            // Nothing in front of it: its clownfish are to be seen.
+            for part in [0.86, 0.72, 0.58] {
+                taken.take(x * part, y * part, 0.75, 0.0);
+            }
+        }
+        set(&mut dice, kind, (x, y), size, turn, hue);
     }
-    let rocks = kinds.iter().position(|k| k.hues == [ROCK]).unwrap_or(0);
-    for _ in 0..5200 {
-        let y = dice.between(2.0_f32.powi(2), 25.0_f32.powi(2)).sqrt();
-        let x = dice.between(-1.0, 1.0) * (y * 1.15 + 4.0);
-        let off = (x - lane(y)).abs() - (1.35 + 0.08 * y);
-        // Thick on the walls, a few on the sand.
-        let lies = rough(x * 0.35, y * 0.35, 17, 3, 0.5);
-        if off < 0.0 && dice.roll() > 0.035 || lies < -0.32 || y < 3.0 && x.abs() < 1.6 {
+    let all: f32 = near[..ROCKS].iter().map(|k| k.often).sum();
+    let mut lay = |count: usize, (small, large): (f32, f32), close: f32, rocks: bool| {
+        for _ in 0..count {
+            let y = dice.between(2.0_f32.powi(2), 25.0_f32.powi(2)).sqrt();
+            let x = dice.between(-1.0, 1.0) * (y * 1.15 + 4.0);
+            let off = (x - lane(y)).abs() - (1.35 + 0.08 * y);
+            // Thick on the walls, a few on the sand.
+            if off < 0.0 && dice.roll() > 0.03 || y < 3.0 && x.abs() < 1.6 {
+                continue;
+            }
+            // The same kinds keep together, and so do their colors.
+            let mut kind = if rocks { ROCKS + usize::from(dice.roll() > 0.5) } else { 0 };
+            if !rocks {
+                let keeps = 0.5 + 1.1 * rough(x * 0.37, y * 0.37, 41, 2, 0.5) + dice.about(0.30);
+                let mut left = keeps.rem_euclid(1.0) * all;
+                while kind + 1 < ROCKS && left > near[kind].often {
+                    left -= near[kind].often;
+                    kind += 1;
+                }
+            }
+            let k = &near[kind];
+            let hue = 0.5 + 0.8 * rough(x * 0.45 + 9.0 * kind as f32, y * 0.45, 53, 2, 0.5) + dice.about(0.35);
+            let hue = (hue.rem_euclid(1.0) * k.hues.len() as f32) as usize;
+            let turn = if (FAN_A..=FAN_B).contains(&kind) { dice.about(0.6) } else { dice.roll() * TAU };
+            let size = mix(k.sizes.0, k.sizes.1, dice.between(small, large)) * (1.0 + 0.02 * y);
+            // A steep place has more room than it seems from above.
+            let steep = faces(bed, x, y, 0.35)[2];
+            if taken.take(x, y, (size * k.reach * mix(0.35, 1.0, steep)).min(0.95), close) {
+                set(&mut dice, kind, (x, y), size, turn, hue);
+            }
+        }
+    };
+    lay(500, (0.3, 1.0), 0.90, true);
+    lay(5000, (0.45, 1.0), 0.62, false);
+    lay(22000, (0.0, 0.5), 0.42, false);
+    // Those that crawl or sit about.
+    for _ in 0..420 {
+        let y = dice.between(2.0_f32.powi(2), 13.0_f32.powi(2)).sqrt();
+        let side = if dice.roll() > 0.5 { 1.0 } else { -1.0 };
+        let x = lane(y) + side * dice.between(0.5, 3.4 + 0.2 * y);
+        let kind = [CLAM, STAR, STAR, URCHIN, URCHIN, FEATHERS, FEATHERS][(dice.roll() * 7.0) as usize % 7];
+        // Feather stars climb to where the water moves; the others keep down.
+        if (kind == FEATHERS) != (bed(x, y) > -8.6) || kind != FEATHERS && dice.roll() > 0.4 {
             continue;
         }
-        let kind = match dice.roll() {
-            r if r < 0.10 => rocks + usize::from(r < 0.05),
-            r if r < 0.17 => first + usize::from(r < 0.135),
-            r if r < 0.27 => first + 2 + usize::from(r < 0.22),
-            r if r < 0.35 => first + 4,
-            r => ((r - 0.35) / 0.65 * rocks as f32) as usize % rocks,
-        };
-        let fans = kind == first || kind == first + 1;
-        let turn = if fans { dice.about(0.6) } else { dice.roll() * TAU };
-        let size = dice.between(0.55, 1.35) * (1.0 + 0.03 * y);
-        set(&mut dice, kind, x, y, size, turn);
+        let k = &near[kind];
+        let size = dice.between(k.sizes.0, k.sizes.1);
+        if taken.take(x, y, size * k.reach, if kind == FEATHERS { 0.2 } else { 0.7 }) {
+            let (turn, hue) = (dice.roll() * TAU, (dice.roll() * 5.0) as usize);
+            set(&mut dice, kind, (x, y), size, turn, hue);
+        }
     }
     let mut crowd = Crowd::default();
-    for (kind, mut run) in kinds.into_iter().zip(found) {
+    for (kind, mut run) in near.into_iter().chain(far).zip(found) {
         run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
         crowd.add(kind.shape, run);
     }
@@ -133,6 +197,7 @@ pub(super) struct Built {
     bed: Shape,
     animals: [Shape; SHAPES],
     block: Vec<u8>,
+    leaves: Vec<u8>,
 }
 
 impl Built {
@@ -140,19 +205,21 @@ impl Built {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
             let crowd = s.spawn(grow);
+            let leaves = s.spawn(colony::branches);
             let sand = Shape::sheet(220, 200, |s, t| {
                 let y = 0.5 + 45.0 * t.powf(1.6);
                 let s = s * 2.0 - 1.0;
                 let x = lane(y) + s * (0.35 + 0.65 * s * s) * (7.0 + 1.6 * y);
                 ([x, y, bed(x, y)], faces(bed, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
             });
-            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals: animals(), block: block.join().expect("the block") }
+            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals: animals(), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
         })
     }
 }
 
 pub(super) struct Reef {
     block: Table,
+    leaves: Table,
     stand: Stand,
     bed: Mesh,
     animals: Vec<Mesh>,
@@ -177,6 +244,7 @@ impl Reef {
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         Ok(Self {
             block: gl.block(SIDE as i32, &built.block)?,
+            leaves: gl.sheet(2 * LEAF_SIDE as i32, LEAF_SIDE as i32, &built.leaves)?,
             stand: Stand::new(gl, &built.crowd)?,
             bed: mesh(&built.bed)?,
             animals: built.animals.iter().map(mesh).collect::<Result<_, _>>()?,
@@ -184,7 +252,7 @@ impl Reef {
             blue: over("the blue", sees, include_str!("reef.blue.frag"))?,
             coral: over("coral", grows, include_str!("reef.coral.frag"))?,
             above: over("reef shade", grows, include_str!("forest.above.frag"))?,
-            animal: program(gl, "animals", &[KINDS, include_str!("animal.vert")], &[OVER, SEA, KINDS, include_str!("animal.frag")])?,
+            animal: program(gl, "animals", &[SWIMMERS, include_str!("animal.vert")], &[OVER, SEA, SWIMMERS, include_str!("animal.frag")])?,
             beams: over("reef beams", sees, include_str!("reef.beams.frag"))?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             guests: Guests::new(),
@@ -210,6 +278,7 @@ impl Reef {
 
     fn draw_reef(&self, frame: &Frame, u: &Uniforms) {
         self.stand.show(u, 2);
+        u.table("uLeaves", 3, self.leaves);
         u.i("uFirst", -1);
         frame.gl.draw(&self.bed);
         self.stand.draw(frame.gl, u, frame.plenty.detail);
@@ -298,6 +367,7 @@ impl Set for Reef {
         }
         self.stand.close(gl);
         gl.drop_table(self.block);
+        gl.drop_table(self.leaves);
         gl.drop_table(self.places);
         gl.drop_canvas(self.shade);
     }

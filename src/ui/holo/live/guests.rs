@@ -37,8 +37,8 @@ struct Home {
 
 const HOMES: [Home; 14] = [
     // By the anemones in front.
-    Home { shape: CLOWN, size: 0.20, at: [2.05, 2.95, -8.05], room: [0.26, 0.20, 0.12], many: 3 },
-    Home { shape: CLOWN, size: 0.21, at: [-2.75, 4.35, -7.70], room: [0.34, 0.24, 0.14], many: 4 },
+    Home { shape: CLOWN, size: 0.24, at: [4.15, 6.25, -8.25], room: [0.36, 0.22, 0.14], many: 4 },
+    Home { shape: CLOWN, size: 0.22, at: [-3.1, 5.1, -7.85], room: [0.34, 0.20, 0.14], many: 4 },
     Home { shape: ANTHIAS, size: 0.21, at: [-3.0, 4.6, -5.9], room: [1.3, 1.2, 0.8], many: 44 },
     Home { shape: ANTHIAS, size: 0.20, at: [5.0, 8.4, -5.3], room: [2.0, 2.0, 0.9], many: 52 },
     Home { shape: CHROMIS, size: 0.18, at: [3.5, 5.2, -5.7], room: [1.4, 1.3, 0.8], many: 42 },
@@ -79,7 +79,7 @@ const SORTS: [Sort; 14] = [
     Sort { shape: GROUPER, size: (0.66, 0.84), many: (1, 1), room: [0.0; 3], speed: 0.40, deep: (-7.6, -6.0), off: (4.2, 6.5) },
     Sort { shape: CHROMIS, size: (0.20, 0.25), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 0.95, deep: (-6.0, -3.6), off: (5.0, 10.0) },
     Sort { shape: ANTHIAS, size: (0.22, 0.27), many: (30, 60), room: [2.0, 1.2, 0.8], speed: 0.85, deep: (-6.4, -4.0), off: (5.0, 9.0) },
-    Sort { shape: JELLY, size: (0.55, 0.95), many: (2, 5), room: [2.8, 2.4, 1.3], speed: 0.13, deep: (-6.0, -3.4), off: (5.0, 9.0) },
+    Sort { shape: JELLY, size: (0.60, 1.05), many: (2, 5), room: [2.7, 2.6, 1.3], speed: 0.16, deep: (-7.4, -6.4), off: (4.2, 7.5) },
 ];
 
 /// A visitor on its way: it comes from `from`, turns by `by` and leaves
@@ -123,6 +123,7 @@ impl Guests {
             (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
             (3, [[13.0, 12.0, -4.6], [6.0, 9.5, -3.4], [-9.0, 30.0, -4.0]], 0.24),
             (1, [[-22.0, 16.0, -3.4], [0.0, 12.5, -2.5], [21.0, 19.0, -3.8]], 0.42),
+            (13, [[9.0, 7.0, -7.4], [2.6, 5.6, -7.0], [0.4, 6.6, 1.2]], 0.16),
         ] {
             let mut guest = all.guest(sort);
             guest.way = way;
@@ -157,9 +158,10 @@ impl Guests {
         let mut mid = [dice.about(3.5), off, dice.between(s.deep.0, s.deep.1)];
         let mut way = [from, mid, to];
         if s.shape == JELLY {
-            // They only drift, so they are not sent across: up they go.
-            mid = [side * dice.between(0.42, 0.95) * off, off, -4.6];
-            way = [add(mid, [dice.about(1.0), 1.0, -7.5]), mid, add(mid, [dice.about(2.0), 1.5, 7.0])];
+            // They only drift, so they are not sent across: in from a side
+            // and up, until they are out of sight above.
+            mid = [side * dice.between(0.30, 0.75) * off, off, dice.between(-7.0, -6.0)];
+            way = [[side * ((off + 1.0) * WIDE + spread + 0.5), off + 1.0, from[2]], mid, [mid[0] * dice.between(0.1, 0.8), off + 1.0, 1.2]];
         }
         let many = s.many.0 + (dice.roll() * (s.many.1 - s.many.0 + 1) as f32) as usize;
         Guest { sort, many: many.min(s.many.1), size, seed: (dice.roll() * 1e6) as u32, way, since: 0.0, takes: long(&way) / s.speed }
@@ -238,7 +240,12 @@ impl Guests {
                     let place = [at[0] + ahead[0] * x - ahead[1] * y, at[1] + ahead[1] * x + ahead[0] * y, at[2] + z];
                     let turn = turn + 0.12 * (secs * 0.6 + own).sin() * lead;
                     let size = guest.size * mix(1.0, dice.between(0.8, 1.15), lead);
-                    let steep = if shape == JELLY { 0.16 * (secs * 0.2 + own).sin() } else { way[2].atan2(far) };
+                    let steep = if shape == JELLY {
+                        // It swims with its top ahead, and rather up than on.
+                        0.12 * (secs * 0.2 + own).sin() - 0.6 * far.atan2(way[2].max(0.05))
+                    } else {
+                        way[2].atan2(far)
+                    };
                     last = put(place, turn, size, own, steep, (own * 7.0).fract());
                 }
             }

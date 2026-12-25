@@ -484,6 +484,31 @@ impl Gl {
         }
     }
 
+    /// A picture of two bytes a point, sharp near by and soft far off.
+    pub(super) fn sheet(&self, width: i32, height: i32, points: &[u8]) -> Result<Table, String> {
+        assert_eq!(points.len(), (2 * width * height) as usize);
+        let gl = &self.raw;
+        // SAFETY: `points` holds the picture, tightly packed.
+        unsafe {
+            let id = gl.create_texture()?;
+            gl.bind_texture(glow::TEXTURE_2D, Some(id));
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 2);
+            let data = glow::PixelUnpackData::Slice(Some(points));
+            gl.tex_image_2d(glow::TEXTURE_2D, 0, glow::RG8 as i32, width, height, 0, glow::RG, glow::UNSIGNED_BYTE, data);
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 4);
+            gl.generate_mipmap(glow::TEXTURE_2D);
+            for (name, value) in [
+                (glow::TEXTURE_MIN_FILTER, glow::LINEAR_MIPMAP_LINEAR),
+                (glow::TEXTURE_MAG_FILTER, glow::LINEAR),
+                (glow::TEXTURE_WRAP_S, glow::CLAMP_TO_EDGE),
+                (glow::TEXTURE_WRAP_T, glow::CLAMP_TO_EDGE),
+            ] {
+                gl.tex_parameter_i32(glow::TEXTURE_2D, name, value as i32);
+            }
+            Ok(Table { id, target: glow::TEXTURE_2D })
+        }
+    }
+
     pub(super) fn drop_table(&self, table: Table) {
         // SAFETY: the name is this context's, and is not used again.
         unsafe { self.raw.delete_texture(table.id) }

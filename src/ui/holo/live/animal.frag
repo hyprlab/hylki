@@ -248,6 +248,7 @@ void main() {
         // Gray above and white below, with the pale wedge on its flank.
         float wedge = 0.55 * smoothstep(0.16, -0.10, x) * smoothstep(-0.34, -0.12, x);
         base = mix(vec3(0.70, 0.73, 0.72), vec3(0.165, 0.185, 0.190), smoothstep(-0.16, 0.12, v - wedge + 0.10 * sin(x * 17.0)));
+        base *= 0.78 + 0.44 * mix(block(vOn * 1.3).g, block(vOn * 5.0).g, 0.35);
         if (part != BODY) {
             base = mix(vec3(0.20, 0.22, 0.22), vec3(0.018), smoothstep(0.66, 0.80, vTint.z + (part == TAIL ? 0.25 * smoothstep(0.2, 1.0, -vTint.w) : 0.0)));
             through = 0.12;
@@ -341,7 +342,7 @@ void main() {
         base = vec3(0.030, 0.042, 0.058);
         if (part == 0.0) {
             float shoulder = smoothstep(0.17, 0.05, abs(abs(vTint.y) - 0.24 - 0.10 * vTint.z)) * smoothstep(0.52, 0.22, vTint.z) * step(0.10, abs(vTint.y));
-            if (vFaces.z > -0.05) base = mix(base, vec3(0.50, 0.56, 0.60), 0.75 * shoulder);
+            if (vFaces.z > -0.05) base = mix(base * (0.7 + 0.8 * block(vOn * 1.4).g), vec3(0.42, 0.48, 0.52), 0.70 * smoothstep(0.15, 0.95, shoulder + 0.7 * (block(vOn * 2.2).g - 0.45)));
             else {
                 base = mix(vec3(0.80, 0.84, 0.84), base, smoothstep(0.50, 0.95, vTint.w + 0.25 * smoothstep(0.7, 1.0, vTint.z)));
                 for (int i = 0; i < 5; i++) base *= 1.0 - 0.7 * bar(vTint.z, 0.26 + 0.045 * float(i), 0.008) * bar(abs(vTint.y), 0.12, 0.055);
@@ -349,32 +350,55 @@ void main() {
         }
         gloss = 0.10;
     } else {
-        float rim = pow(1.0 - abs(dot(n, dir)), 1.8);
-        if (part == 0.0) {
-            float rib = pow(abs(cos(vTint.y * TAU * 8.0)), 9.0), inner = 0.5 + 0.5 * cos(vTint.y * TAU * 4.0);
-            base = mix(vec3(0.95, 0.42, 0.78), vec3(0.45, 0.50, 1.0), vTint.z);
-            cover = 0.10 + 0.52 * rim + 0.16 * rib * vTint.z + 0.30 * smoothstep(0.35, 0.0, abs(vTint.z - 0.34)) * smoothstep(0.35, 0.8, inner) + 0.25 * smoothstep(0.93, 1.0, vTint.z);
-        } else if (part == 3.0) {
-            base = vec3(1.0, 0.66, 0.86);
-            cover = 0.42 * (1.0 - vTint.y * 0.6);
+        // A jellyfish: some are rose, some amber, some nearly clear.
+        float down = vTint.z, a = vTint.y, rim = pow(1.0 - abs(dot(n, dir)), 1.7);
+        vec3 body = vOwn < 0.4 ? vec3(1.00, 0.42, 0.70) : vOwn < 0.7 ? vec3(1.00, 0.58, 0.24) : vec3(0.60, 0.76, 1.00);
+        vec3 deep = vOwn < 0.4 ? vec3(0.60, 0.10, 0.42) : vOwn < 0.7 ? vec3(0.72, 0.20, 0.06) : vec3(0.42, 0.30, 0.85);
+        float grain = block(vec3(a * 2.0, down * 0.8, vOwn)).g;
+        if (part == BELL) {
+            // Bands that widen toward the rim, freckles, and a dark hem.
+            float band = abs(fract(a * 16.0) - 0.5) * 2.0;
+            float bands = smoothstep(0.95 - 0.55 * down, 1.0, band) * smoothstep(0.22, 0.60, down);
+            float hem = smoothstep(0.90, 0.97, down);
+            base = mix(mix(body, vec3(1.0), 0.22 * rim), deep, clamp(0.12 + 0.75 * bands + 0.40 * hem, 0.0, 1.0));
+            cover = 0.20 + 0.66 * rim + 0.34 * bands + 0.24 * hem + 0.16 * smoothstep(0.52, 0.66, grain);
+            // Light catches on the wet dome.
+            gloss = 0.9 * pow(max(dot(reflect(dir, n), LIGHT), 0.0), 18.0);
+        } else if (part == LINING) {
+            // The canals, and the four horseshoes amid them.
+            float fine = pow(abs(cos(a * TAU * 16.0 + 0.7 * sin(down * 9.0))), 14.0) * smoothstep(0.30, 0.55, down);
+            vec2 q = vec2(down - 0.26, (fract(a * 4.0) - 0.5) * 1.57 * down);
+            float shoe = smoothstep(0.045, 0.020, abs(length(q) - 0.095)) * smoothstep(0.075, 0.035, q.x);
+            base = mix(mix(body, vec3(1.0), 0.35), deep * 1.3, shoe * 0.7);
+            cover = 0.12 + 0.26 * rim + 0.24 * fine + 0.55 * shoe;
+        } else if (part == FRILL) {
+            float side = abs(vTint.w > 0.0 ? vTint.w - 4.0 : vTint.w + 4.0);
+            base = mix(mix(body, vec3(1.0, 0.93, 0.90), 0.30), deep, 0.55 * smoothstep(0.75, 0.0, side));
+            cover = (0.34 + 0.36 * smoothstep(0.45, 1.0, side) + 0.22 * rim + 0.25 * (grain - 0.4)) * smoothstep(0.0, 0.05, down) * (1.0 - 0.75 * down);
         } else {
-            base = vec3(0.86, 0.66, 1.0);
-            cover = 0.38 * (1.0 - vTint.z);
+            base = mix(body, deep, 0.25 * (1.0 - down));
+            cover = 0.62 * (1.0 - 0.80 * down);
         }
-        // It holds the light it is in.
-        vec3 light = base * (vec3(0.80, 0.95, 1.05) + 0.55 * waves);
+        cover = clamp(cover, 0.0, 0.95);
+        // It holds the light it is in, most of all what comes from behind it.
+        vec3 light = base * (vec3(0.70, 0.86, 0.96) + 0.60 * waves + 0.45 * pow(max(dot(dir, LIGHT), 0.0), 2.0) + 0.25 * max(n.z, 0.0));
+        light += gloss * vec3(0.8, 1.0, 1.0);
         float far = length(off), left = exp(-far * 0.05);
         cover *= left;
         oColor = vec4(shown(watery(light, off)) * cover, cover);
         return;
     }
     float faces = max(dot(n, LIGHT), 0.0);
-    vec3 light = base * (vec3(1.45, 1.52, 1.38) * faces * (0.55 + 1.15 * waves) + vec3(0.33, 0.50, 0.58) * (0.50 + 0.50 * n.z));
+    // Bright from above and dim from below, as light is down there.
+    vec3 light = base * (vec3(1.60, 1.66, 1.48) * faces * (0.50 + 1.25 * waves) + vec3(0.30, 0.47, 0.56) * mix(0.14, 0.95, 0.5 + 0.5 * n.z));
     // What is thin glows with the light on its other side.
     light += base * through * vec3(1.45, 1.52, 1.38) * max(dot(-n, LIGHT), 0.0) * (0.55 + 1.15 * waves);
-    light += base * vec3(0.46, 0.38, 0.34) * max(-dot(n, dir), 0.0) * exp(-length(off) * 0.10);
+    float toward = max(-dot(n, dir), 0.0);
+    light += base * vec3(0.52, 0.42, 0.37) * toward * toward * exp(-length(off) * 0.10);
+    // The sand throws some back up.
+    light += base * vec3(0.10, 0.14, 0.14) * max(-n.z, 0.0);
     vec3 way = reflect(dir, n);
-    float skim = pow(1.0 - abs(dot(n, dir)), 3.0);
-    light += gloss * (blue(way) * (0.12 + 1.1 * skim) + vec3(1.3, 1.5, 1.4) * pow(max(dot(way, LIGHT), 0.0), part == EYE ? 60.0 : 20.0));
+    float skim = pow(1.0 - toward, 3.0);
+    light += gloss * (blue(way) * (0.12 + 1.1 * skim) + vec3(1.3, 1.5, 1.4) * pow(max(dot(way, LIGHT), 0.0), part == EYE ? 60.0 : 20.0) * (0.5 + 0.9 * waves));
     oColor = vec4(shown(watery(light, off)), 1.0);
 }
