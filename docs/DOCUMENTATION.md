@@ -3109,7 +3109,8 @@ computer yet are not downloaded for it while Hylki
   bough lets go of its load.
 - **Vaporwave:** a glowing grid, a low sun, palms and marble columns.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
-  gather on the glass and run down it.
+  gather on the glass and flow into one another. A heavy one runs down, takes
+  others with it, and leaves a thread of water that breaks up into beads.
 - **Rainforest:** palms, tree ferns, lianas and flowers along a brook. The rain
   comes on and lets up again.
 - **Coral Reef:** beams of light from the waves above, and fish, rays, turtles

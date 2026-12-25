@@ -79,7 +79,9 @@ pub(super) struct Rain {
     track: Program,
     glass: Program,
     pane: Pane,
-    fours: Vec<f32>,
+    /// Two fours a drop, and the rows of the table made of them.
+    fours: [Vec<[f32; 4]>; 2],
+    rows: Vec<f32>,
     table: Table,
     /// The view, and the same out of focus, with one to blur it by way of.
     far: Option<Canvas>,
@@ -105,8 +107,9 @@ impl Rain {
             track: program(gl, "track", &[lies], &[include_str!("track.frag")])?,
             glass: over("glass", sees, include_str!("glass.frag"))?,
             pane: built.pane.clone(),
-            fours: Vec::new(),
-            table: gl.table(ROW as i32, (MOST / ROW) as i32, &vec![0.0; 4 * MOST], Kept::Fours)?,
+            fours: [Vec::new(), Vec::new()],
+            rows: Vec::new(),
+            table: gl.table(ROW as i32, (2 * MOST / ROW) as i32, &vec![0.0; 8 * MOST], Kept::Fours)?,
             far: None,
             soft: [None, None],
             water: None,
@@ -166,10 +169,19 @@ impl Rain {
         let gone = self.secs.map_or(0.0, |was| (frame.secs - was).clamp(0.0, 0.2));
         self.secs = Some(frame.secs);
         self.pane.go_on(gone);
-        let (running, all) = self.pane.fours(&mut self.fours);
-        let rows = (all as usize).div_ceil(ROW).max(1);
-        self.fours.resize(4 * rows * ROW, 0.0);
-        gl.change_table(self.table, ROW as i32, rows as i32, &self.fours);
+        let [first, second] = &mut self.fours;
+        let (running, all) = self.pane.fours(first, second);
+        // A row of the one, then the same row of the other.
+        self.rows.clear();
+        for (a, b) in first.chunks(ROW).zip(second.chunks(ROW)) {
+            for part in [a, b] {
+                self.rows.extend(part.iter().flatten());
+                self.rows.resize(self.rows.len().next_multiple_of(4 * ROW), 0.0);
+            }
+        }
+        if all > 0 {
+            gl.change_table(self.table, ROW as i32, (self.rows.len() / (4 * ROW)) as i32, &self.rows);
+        }
         let deep = |canvas: &mut Option<Canvas>, w: i32, h: i32| -> Result<(), String> {
             if canvas.as_ref().is_none_or(|c| (c.picture.width, c.picture.height) != (w, h)) {
                 let new = gl.deep_canvas(w, h)?;

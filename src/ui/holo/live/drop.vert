@@ -4,20 +4,21 @@ uniform highp sampler2D uDrops;
 uniform float uRoom;
 uniform float uLine;
 uniform float uFades;    // above 0 it is the whole pane that is meant
-out vec2 vIn;
+out vec2 vIn;            // in sizes of the drop
 out float vSize;
-out float vLong;
 out float vOwn;
+out vec4 vHow;           // how it is drawn out, how it sags, how much shows
 
 void main() {
-    vec4 d = texelFetch(uDrops, ivec2(gl_InstanceID % 1024, gl_InstanceID / 1024), 0);
-    vOwn = floor(d.w);
-    vLong = d.w - vOwn;
+    ivec2 at = ivec2(gl_InstanceID % 1024, gl_InstanceID / 1024 * 2);
+    vec4 d = texelFetch(uDrops, at, 0);
+    vHow = texelFetch(uDrops, at + ivec2(0, 1), 0);
+    vOwn = d.w;
     vSize = d.z;
     vec2 to = aPos * 2.0 - 1.0;
-    // Drawn out upwards, the way it came.
-    vIn = to * vec2(1.45, 1.45 + 1.1 * vLong) + vec2(0.0, 1.1 * vLong);
-    vec2 at = d.xy + vIn * (d.z + 0.6 * uLine);
-    gl_Position = vec4(at.x * 2.0 / uRoom, at.y * 2.0 - 1.0, 0.0, 1.0);
+    float reach = 1.55 * (1.0 + length(vHow.xy));
+    vIn = to * vec2(reach, reach * (1.0 + 0.5 * vHow.z)) + vec2(0.0, 0.5 * reach * vHow.z);
+    vec2 there = d.xy + vIn * (d.z + 0.6 * uLine);
+    gl_Position = vec4(there.x * 2.0 / uRoom, there.y * 2.0 - 1.0, 0.0, 1.0);
     if (uFades > 0.0) gl_Position = vec4(to, 0.0, 1.0);
 }

@@ -1,50 +1,80 @@
 // The pane: the view behind it out of focus, and water on it. In every drop
 // there is the whole view again, on its head.
+
+// How thick the water is at a place, by its rim: 0 there, 1 in the middle of
+// a drop, more where several have flowed together.
+float thick(vec2 at) {
+    return 1.9 * sqrt(textureLod(uPlateC, at, 0.0).r) - 0.9;
+}
+
+// What is seen through water that leans that way.
+vec3 through(vec2 at, vec2 lean, float size) {
+    float steep = length(lean);
+    // Flat in the middle, the more so the larger it is, and steep at its rim.
+    float flat_ = mix(0.55, 0.30, smoothstep(6.0, 26.0, size));
+    vec2 bent = lean * (flat_ + (1.0 - flat_) * steep * steep);
+    vec2 there = clamp(vec2(0.5, 0.52) + (at - 0.5) * 0.50 - bent * vec2(0.44, 0.50), 0.01, 0.99);
+    vec3 seen = mix(textureLod(uPlateA, there, 0.0).rgb, textureLod(uPlateB, there, 0.0).rgb, 0.30);
+    seen = pow(seen, vec3(1.15)) * 1.12;
+    // Above, its rim turns the light away; below, it gathers the sky.
+    float rim = smoothstep(0.55, 1.0, steep);
+    float up = lean.y / max(steep, 1e-3);
+    seen *= 1.0 - rim * mix(0.30, 0.74, smoothstep(-0.5, 0.7, up));
+    seen += vec3(0.30, 0.39, 0.46) * smoothstep(0.45, 0.85, steep) * smoothstep(1.02, 0.90, steep) * smoothstep(0.15, 0.95, -up);
+    return seen;
+}
+
 void main() {
     vec2 at = gl_FragCoord.xy / uSize;
     vec2 dot_ = 1.0 / uSize;
+    vec2 pane = vec2((at.x - 0.5) * uSize.x / uSize.y, at.y);
     vec3 soft = textureLod(uPlateB, at, 0.0).rgb;
-    float wiped = clamp(texture(uPlateD, at).r, 0.0, 1.0);
+    float wiped = smoothstep(0.0, 1.0, textureLod(uPlateD, at, 0.0).r);
     // The glass is misted, but for where drops have run.
-    vec3 misted = mix(soft, vec3(0.44, 0.58, 0.72), 0.09) + 0.012 * (hash(gl_FragCoord.xy) - 0.5);
-    vec3 c = mix(misted, soft * vec3(0.93, 0.97, 1.0), wiped);
+    vec3 misted = mix(soft, vec3(0.46, 0.60, 0.73), 0.13) + 0.012 * (hash(gl_FragCoord.xy) - 0.5);
+    vec3 c = mix(misted, soft * vec3(0.86, 0.92, 0.97), wiped);
     // Rain that falls behind it, too near to be in focus.
-    for (int i = 0; i < 2; i++) {
-        float n = float(i), many = 46.0 + 34.0 * n;
-        vec2 q = vec2((at.x - 0.5) * uSize.x / uSize.y + 0.045 * at.y, at.y) * vec2(many, 1.7 + 0.7 * n);
+    for (int i = 0; i < 3; i++) {
+        float n = float(i), many = 34.0 + 31.0 * n;
+        vec2 q = vec2(pane.x + (0.030 + 0.012 * n) * at.y, at.y) * vec2(many, 1.3 + 0.8 * n);
         float lane = floor(q.x);
-        q.y += uSecs * (3.3 + 1.2 * n) * (0.9 + 0.2 * hash(vec2(lane, n))) + 17.0 * hash(vec2(lane, n + 4.0));
-        float on = step(0.58, hash(vec2(lane, floor(q.y) + 9.0 * n)));
-        float streak = smoothstep(0.5, 0.0, abs(fract(q.x) - 0.5)) * smoothstep(0.0, 0.45, fract(q.y)) * smoothstep(1.0, 0.55, fract(q.y));
-        c += vec3(0.017, 0.022, 0.027) * streak * on;
+        q.y += uSecs * (3.6 + 1.5 * n) * (0.85 + 0.3 * hash(vec2(lane, n))) + 17.0 * hash(vec2(lane, n + 4.0));
+        vec2 own = hash2(vec2(lane, floor(q.y) + 9.0 * n));
+        float wide = 0.10 + 0.13 * own.y;
+        float streak = smoothstep(wide, 0.0, abs(fract(q.x) - mix(0.25, 0.75, fract(own.y * 7.0)))) * smoothstep(0.0, 0.5, fract(q.y)) * smoothstep(1.0, 0.6, fract(q.y));
+        c += vec3(0.020, 0.025, 0.030) * streak * step(0.62, own.x);
     }
+    // The mist itself is beads, too fine to run.
+    for (int i = 0; i < 2; i++) {
+        float grain = 0.0042 + 0.0021 * float(i);
+        vec2 q = turn(0.6 + 1.3 * float(i)) * pane / grain;
+        vec2 own = hash2(floor(q) + 40.0 + 9.0 * float(i));
+        float bead = grain * mix(0.10, 0.27, own.x * own.x);
+        vec2 in_bead = (fract(q) - 0.5 - 0.5 * (hash2(floor(q) + 7.0) - 0.5)) * grain / bead * turn(0.6 + 1.3 * float(i));
+        float far = length(in_bead), line = 0.8 * dot_.y / bead;
+        float there = smoothstep(1.0 + line, 1.0 - line, far) * smoothstep(0.7, 1.6, bead * uSize.y) * step(own.y, 0.55) * (1.0 - wiped);
+        c += there * vec3(0.15, 0.17, 0.18) * (-0.8 * in_bead.y * far - 0.03);
+    }
+
     vec4 w = textureLod(uPlateC, at, 0.0);
-    // Under a drop the glass is a little darker.
-    float shade = textureLod(uPlateC, at + vec2(0.0, 5.0) * dot_, 0.0).r;
-    c *= 1.0 - 0.13 * smoothstep(0.10, 0.45, shade);
-    const float EDGE = 0.22;
-    float in_ = smoothstep(EDGE - 0.05, EDGE + 0.07, w.r);
+    // Under a drop the glass is a little darker, and light falls through it.
+    float under = 1.9 * sqrt(textureLod(uPlateC, at + vec2(0.0, 0.0030), 0.0).r) - 0.9;
+    c *= 1.0 - 0.20 * smoothstep(-0.55, 0.35, under);
+    float high = 1.9 * sqrt(w.r) - 0.9;
+    float size = w.g / max(w.r, 1e-4) * uSize.y;
+    // As wide as a dot, however large the drop.
+    float soft_ = clamp(1.3 / max(size, 0.8), 0.03, 0.9);
+    float in_ = smoothstep(-soft_, soft_, high);
     if (in_ > 0.0) {
-        float e = 1.0;
-        vec2 slope = vec2(textureLod(uPlateC, at + vec2(e, 0.0) * dot_, 0.0).r - textureLod(uPlateC, at - vec2(e, 0.0) * dot_, 0.0).r,
-                          textureLod(uPlateC, at + vec2(0.0, e) * dot_, 0.0).r - textureLod(uPlateC, at - vec2(0.0, e) * dot_, 0.0).r) / (2.0 * e);
-        float size = w.g / max(w.r, 1e-4) * uSize.y;
-        // Like a lens: flat in the middle, steep at its edge.
-        float high = clamp((w.r - EDGE) / (1.0 - EDGE), 0.0, 1.0);
-        vec2 lean = -slope * size * 0.95;
-        float steep = min(length(lean), 1.0);
-        lean = lean / max(length(lean), 1e-4) * steep;
-        vec2 there = vec2(0.5) + (at - 0.5) * 0.55 - lean * vec2(0.42, 0.52) + vec2(0.0, 0.02);
-        vec3 seen = textureLod(uPlateA, clamp(there, 0.01, 0.99), 0.0).rgb;
-        seen = mix(seen, textureLod(uPlateB, clamp(there, 0.01, 0.99), 0.0).rgb, 0.35);
-        seen = pow(seen, vec3(1.12)) * 1.10;
-        // Its rim is dark but for where the sky comes in below.
-        float rim = smoothstep(0.42, 1.0, steep) * (1.0 - high * 0.6);
-        seen *= 1.0 - 0.62 * rim * smoothstep(-0.75, 0.55, lean.y);
-        seen += vec3(0.34, 0.42, 0.48) * rim * smoothstep(0.35, 0.95, -lean.y) * 0.75;
-        float shine = smoothstep(0.30, 0.10, length(lean - vec2(-0.40, 0.46))) * smoothstep(2.0, 6.0, size);
-        seen += vec3(0.80, 0.88, 0.95) * shine * 0.72;
-        c = mix(c, seen, in_ * mix(0.75, 1.0, smoothstep(1.0, 4.0, size)));
+        vec2 slope = vec2(thick(at + vec2(dot_.x, 0.0)) - thick(at - vec2(dot_.x, 0.0)), thick(at + vec2(0.0, dot_.y)) - thick(at - vec2(0.0, dot_.y))) * 0.5;
+        vec2 lean = -slope * size * 0.5;
+        lean /= pow(1.0 + pow(length(lean), 4.0), 0.25);
+        vec3 seen = through(at, lean * 1.18, size);
+        // The sky on its skin.
+        float shine = smoothstep(0.24, 0.06, length((lean - vec2(-0.36, 0.52)) * vec2(1.0, 1.35))) * smoothstep(2.5, 8.0, size);
+        seen += vec3(0.78, 0.87, 0.95) * shine * 0.62;
+        seen += vec3(0.16, 0.20, 0.23) * smoothstep(0.30, 0.0, length(lean - vec2(0.42, -0.42))) * smoothstep(5.0, 12.0, size);
+        c = mix(c, seen, in_ * mix(0.70, 1.0, smoothstep(1.0, 4.0, size)));
     }
     oColor = vec4(c, 1.0);
 }
