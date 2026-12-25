@@ -2,6 +2,7 @@
 // what it mirrors, the sun's path, and foam where it meets the sand.
 in vec3 vAt;
 in vec4 vScreen;
+in vec2 vShore;
 out vec4 oColor;
 
 uniform highp sampler2D uBottom;
@@ -21,6 +22,25 @@ vec2 ripples(vec2 p, vec2 drift, float size, float steep, float pixel, inout flo
     return d / (2.0 * E) * 0.32 * steep * seen;
 }
 
+// How large a wave is so far off the shore: it rises as the bottom does, and
+// falls over just before the sand.
+float grows(float o) {
+    return 0.020 + 0.190 * smoothstep(18.0, 3.6, o) * smoothstep(-0.4, 2.6, o);
+}
+
+// Where the one next there is: before 0 its steep front, after it its back.
+vec2 wave_at(float o, float y) {
+    float at = uSecs / ROUND + o / APART + lag(y) + 0.020 * sin(0.9 * y + 0.5 * o);
+    float k = floor(at + 0.5);
+    return vec2(k, at - k);
+}
+
+float swell(float o, float y) {
+    vec2 w = wave_at(o, y);
+    float r = w.y / (w.y < 0.0 ? 0.032 : 0.115);
+    return grows(o) * strength(w.x, y) * exp(-r * r);
+}
+
 void main() {
     vec3 off = vAt - uEye;
     float far = length(off);
@@ -29,7 +49,10 @@ void main() {
     // As wide as a pixel is on the water, and as long.
     float pixel = uPixel * far * mix(1.0, 1.0 / cosine, 0.35);
 
-    float deep = vAt.z - bed(vAt.xy);
+    float o = vShore.x, y = vAt.y;
+    bool shallows = o < 24.0 && far < 260.0;
+    float heave = shallows ? swell(o, y) : 0.0, steep_ = 0.0;
+    float deep = vAt.z + heave - bed(vAt.xy);
     float calm = smoothstep(0.0, 1.2, deep);
     float lost = 0.00035;
     vec2 slope = ripples(vAt.xy, vec2(0.9, 0.6), 47.0, 0.022, pixel, lost)
@@ -39,6 +62,11 @@ void main() {
                + ripples(vAt.xy, vec2(0.24, -0.30), 0.43, 0.055, pixel, lost)
                + ripples(vAt.xy, vec2(-0.15, -0.17), 0.17, 0.045, pixel, lost);
     slope *= 0.35 + 0.65 * calm;
+    if (shallows) {
+        float e = 0.04 + 0.0015 * far;
+        steep_ = (swell(o + e, y) - swell(o - e, y)) / (2.0 * e) * exp(-far / 120.0);
+        slope += steep_ * vec2(0.86, -0.86 * vShore.y);
+    }
     vec3 n = normalize(vec3(-slope, 1.0));
 
     vec2 screen = vScreen.xy / vScreen.w * 0.5 + 0.5;
@@ -51,6 +79,8 @@ void main() {
         d = 8.0 * (1.0 - under.a) * (1.0 - under.a);
     }
     vec3 bottom = under.rgb * under.rgb * 2.0;
+    // Under the last of the water the sand is as wet as beside it.
+    bottom *= mix(vec3(0.50, 0.42, 0.38), vec3(1.0), smoothstep(0.0, 0.55, deep));
     float steep = sqrt(1.0 - (1.0 - cosine * cosine) / 1.777);
     float way = d / steep + 1.1 * d;
     const vec3 TAKES = vec3(0.52, 0.060, 0.050);
@@ -75,6 +105,12 @@ void main() {
     above = mix(above, stands.rgb * stands.rgb * 1.1, stands.a);
     light = mix(light, above, mirrors);
 
+    // The front of a wave stands against the light, which comes through it
+    // green, and its top is where it is thinnest.
+    float front = clamp(steep_ * 2.6, 0.0, 1.0);
+    light = mix(light, vec3(0.075, 0.40, 0.37) * (0.55 + 3.4 * heave), 0.72 * front);
+    light += vec3(0.50, 0.40, 0.34) * clamp(-steep_ * 1.6, 0.0, 0.5) * smoothstep(0.02, 0.10, heave);
+
     // The sun in every ripple that leans the right way.
     vec3 h = normalize(uSun - dir);
     vec2 lean = h.xy / h.z - n.xy / n.z;
@@ -87,21 +123,31 @@ void main() {
     vec4 before = clouds(uSun);
     light += SUNLIGHT * glints * 0.026 * (1.0 - 0.8 * before.a) * (1.0 - stands.a);
 
-    // Foam: a lip where the water ends, and lace that trails off behind the
-    // waves that come in.
-    float lace = texture(uBlock, vec3(vAt.xy / 1.9, 0.06 * uSecs)).r;
-    float finer = texture(uBlock, vec3(vAt.xy / 0.55 + 0.1 * uSecs, 0.3)).g;
-    float net = 0.62 * lace + 0.38 * finer;
-    float lip = 1.0 - smoothstep(0.025, 0.125, deep + 0.11 * (net - 0.5));
-    float come = fract(deep * 1.55 + 0.105 * uSecs + 0.25 * texture(uBlock, vec3(vAt.xy / 16.0, 0.4)).a);
-    float roll = smoothstep(0.80, 0.985, come) * (1.0 - smoothstep(0.985, 1.0, come));
-    float trail = roll * (1.0 - smoothstep(0.15, 1.0, deep)) * smoothstep(0.38, 0.62, net);
-    float foam = clamp(max(lip * smoothstep(0.18, 0.50, net), 1.0 * trail), 0.0, 1.0);
-    foam *= exp(-far / 170.0);
-    light = mix(light, vec3(0.98, 0.95, 0.93) * (vec3(1.05, 0.86, 0.86) + SUNLIGHT * 0.16), 0.92 * foam);
+    // Foam: on a wave from where it falls over, trailing off behind it, and
+    // as the edge of what runs up the sand.
+    vec2 foam = vec2(0.0);
+    float edge_ = 0.0;
+    if (shallows && far < 190.0) {
+        vec2 w = wave_at(o, y), now = turn_of(y);
+        float rough_ = texture(uBlock, vec3(vAt.xy / 3.1, 0.02 * uSecs)).g - 0.45;
+        float falls = smoothstep(5.4, 2.4, o + 5.0 * rough_ - 2.2 * (strength(w.x, y) - 0.6));
+        float top = falls * smoothstep(-0.040, -0.010, w.y) * smoothstep(0.050, 0.006, w.y + 0.09 * rough_);
+        float behind = falls * step(0.0, w.y) * exp(-w.y * 7.0) * 0.60;
+        // The sheet that runs up carries its foam before it.
+        float up = smoothstep(UP + 0.08, UP - 0.12, now.y);
+        edge_ = smoothstep(0.050, 0.004, deep + 0.045 * rough_) * smoothstep(0.02, 0.10, now.y);
+        float sheet = smoothstep(1.6, -0.4, o) * (0.62 * exp(-now.y * 2.6));
+        float cover = max(max(top, behind), max(edge_ * mix(0.34, 0.98, up), sheet));
+        foam = foam_at(vAt.xy + vec2(0.0, 0.10 * o), cover, smoothstep(26.0, 14.0, far)) * exp(-far / 170.0);
+        foam.y = max(foam.y, 0.85 * top * foam.x);
+        // Where it falls it is thick, and throws a shadow of its own.
+        light *= 1.0 - 0.30 * top * smoothstep(0.0, -0.045, w.y);
+    }
+    float thick = 0.84 + 0.35 * texture(uBlock, vec3(vAt.xy / 0.7, 0.05 * uSecs)).g;
+    light = mix(light, foam_light(foam.y, 1.0) * thick, 0.92 * foam.x);
 
     light = airy(light, off, 6500.0);
-    float there = smoothstep(0.0, 0.035, deep);
-    there = max(there, foam * smoothstep(-0.004, 0.006, deep));
+    float there = smoothstep(0.0, 0.022, deep);
+    there = max(there, foam.x * smoothstep(-0.004, 0.004, deep));
     oColor = vec4(shown(light), 1.0) * there;
 }

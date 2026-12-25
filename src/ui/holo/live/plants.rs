@@ -1,105 +1,9 @@
-//! What stands on the beach and grows under the water, each kind built once
-//! or a few times over and put down in many places.
+//! What grows under the water, each kind built once or a few times over and
+//! put down in many places.
 
 use std::f32::consts::TAU;
 
-use super::shape::{add, cross, mix, rough, sub, times, unit, Dice, Shape, V3};
-
-/// What a leaf shader makes of the first of a point's four numbers.
-const BARK: f32 = 0.0;
-const LEAF: f32 = 1.0;
-const DRY: f32 = 2.0;
-const NUT: f32 = 3.0;
-
-/// Turn `v` up about the y axis, then round to `turn`.
-fn aim(v: V3, up: f32, turn: f32) -> V3 {
-    let (s, c) = up.sin_cos();
-    let v = [v[0] * c - v[2] * s, v[1], v[0] * s + v[2] * c];
-    let (s, c) = turn.sin_cos();
-    [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]
-}
-
-/// How finely a palm is built.
-#[derive(Clone, Copy)]
-pub(super) struct Fine {
-    pub(super) fronds: usize,
-    /// Leaflets on one side of a frond, and the pieces of each.
-    pub(super) leaflets: usize,
-    pub(super) pieces: usize,
-    pub(super) sides: usize,
-    /// How wide a leaflet is, next to a palm's.
-    pub(super) wide: f32,
-}
-
-/// A frond along +x from the crown: a rib, and leaflets hanging off it.
-#[allow(clippy::too_many_arguments)]
-pub(super) fn frond(shape: &mut Shape, dice: &mut Dice, fine: Fine, at: V3, long: f32, droop: f32, (up, turn): (f32, f32), kind: f32) {
-    let which = dice.roll();
-    let rib = |t: f32| [long * (t - 0.16 * droop * t.powi(3)), 0.0, long * (0.42 * t - droop * t.powf(2.1))];
-    let put = |v: V3| add(at, aim(v, up, turn));
-    let steps = 9;
-    let path: Vec<V3> = (0..=steps).map(|i| put(rib(i as f32 / steps as f32))).collect();
-    let radii: Vec<f32> = (0..=steps).map(|i| mix(0.030, 0.006, i as f32 / steps as f32)).collect();
-    shape.tube(&path, &radii, 4, |t| [kind, 0.0, which, t]);
-    let few = 40.0 / fine.leaflets as f32;
-    for i in 0..fine.leaflets {
-        let t = 0.09 + 0.91 * (i as f32 + 0.5) / fine.leaflets as f32;
-        let along = unit(sub(rib((t + 0.02).min(1.0)), rib(t - 0.02)));
-        for side in [-1.0_f32, 1.0] {
-            let full = (std::f32::consts::PI * (0.16 + 0.84 * t).powf(0.85)).sin().max(0.0).powf(0.7);
-            let tall = long * (0.05 + 0.23 * full) * dice.between(0.84, 1.1);
-            let fall = 0.50 + 0.55 * t + dice.about(0.13);
-            let way = unit([0.55 + 0.25 * t, side, -fall]);
-            let half = 0.021 * long / 3.4 * few.min(3.2) * fine.wide * dice.between(0.85, 1.15);
-            let faces = aim(unit(cross(along, way)), up, turn);
-            let first = shape.len() as u32;
-            for k in 0..=fine.pieces {
-                let u = k as f32 / fine.pieces as f32;
-                let mid = add(add(rib(t), times(way, tall * u)), [0.0, 0.0, -tall * 0.36 * u * u]);
-                let slim = (1.0 - u.powf(1.7)) * (0.45 + 1.5 * (u * 3.0).min(1.0)) * 0.75 + 0.05;
-                let by = times(along, half * slim);
-                let tint = [kind, 0.25 + 0.75 * u, which, t];
-                shape.point(put(sub(mid, by)), faces, tint);
-                shape.point(put(add(mid, by)), faces, tint);
-            }
-            for k in 0..fine.pieces as u32 {
-                let a = first + 2 * k;
-                shape.quad(a, a + 1, a + 3, a + 2);
-            }
-        }
-    }
-}
-
-/// A palm, its foot at nothing, leaning toward +x.
-pub(super) fn palm(seed: u32, high: f32, lean: f32, fine: Fine) -> Shape {
-    let mut dice = Dice::new(seed);
-    let mut shape = Shape::default();
-    let rings = 18;
-    let path: Vec<V3> = (0..=rings)
-        .map(|i| {
-            let t = i as f32 / rings as f32;
-            let off = lean * high * (0.25 * t + 0.75 * t * t) * (1.0 - 0.22 * t);
-            [off, 0.10 * (t * 5.0 + seed as f32).sin() * t, high * (t - 0.06 * lean * t * t) - 0.3 * (1.0 - t)]
-        })
-        .collect();
-    let radii: Vec<f32> = (0..=rings).map(|i| 0.125 + 0.15 * (-(i as f32) * 0.9).exp() + 0.010 * (i % 2) as f32).collect();
-    shape.tube(&path, &radii, fine.sides, |t| [BARK, 0.0, 0.5, 0.0 * t]);
-    let top = path[rings];
-    for i in 0..fine.fronds {
-        let t = i as f32 / fine.fronds as f32;
-        let turn = i as f32 * 2.399_96 + dice.about(0.16);
-        // The young ones stand up in the middle, the old hang below.
-        let up = (0.95 - 1.55 * t) * 0.72 + dice.about(0.12);
-        let droop = dice.between(0.42, 0.62) + 0.28 * t;
-        let long = 3.5 * dice.between(0.86, 1.1);
-        frond(&mut shape, &mut dice, fine, top, long, droop, (up, turn), if t > 0.90 { DRY } else { LEAF });
-    }
-    for i in 0..6 {
-        let (s, c) = (i as f32 * 1.05).sin_cos();
-        ball(&mut shape, add(top, [0.20 * c, 0.20 * s, -0.20]), 0.115, (8, 6), |_, _| 1.0, |_| [NUT, 0.0, 0.5, 0.0]);
-    }
-    shape
-}
+use super::shape::{add, mix, rough, times, unit, Dice, Shape, V3};
 
 /// A ball at `at`, pushed out at each place by `swell`.
 pub(super) fn ball(shape: &mut Shape, at: V3, r: f32, (around, up): (usize, usize), swell: impl Fn(V3, f32) -> f32, tint: impl Fn(f32) -> [f32; 4]) {
@@ -121,31 +25,6 @@ pub(super) fn ball(shape: &mut Shape, at: V3, r: f32, (around, up): (usize, usiz
         }
     }
     shape.smooth_from(first, from);
-}
-
-/// A bush: leaves on a ball, every one its own.
-pub(super) fn bush(seed: u32, leaves: usize) -> Shape {
-    let mut dice = Dice::new(seed);
-    let mut shape = Shape::default();
-    let large = (900.0 / leaves as f32).sqrt();
-    for _ in 0..leaves {
-        let v = unit([dice.about(1.0), dice.about(1.0), dice.about(1.0) + 0.15]);
-        let r = dice.between(0.60, 1.0);
-        let at = [v[0] * r, v[1] * r, v[2] * r * 0.74 + 0.42];
-        let side = unit(cross(v, [dice.about(1.0), dice.about(1.0), dice.about(1.0) + 0.01]));
-        let up = unit(add(cross(side, v), [0.0, 0.0, 0.5]));
-        let (tall, wide) = (dice.between(0.13, 0.26) * large, dice.between(0.020, 0.038) * large);
-        // Dark within, light without.
-        let tint = [LEAF, (r - 0.60) * 2.5, dice.roll(), 0.0];
-        let faces = unit(add(v, times(up, 0.3)));
-        let mid = add(at, times(up, tall * 0.5));
-        let a = shape.point(at, faces, tint);
-        let b = shape.point(add(mid, times(side, wide)), faces, tint);
-        let c = shape.point(add(at, add(times(up, tall), times(v, 0.05))), faces, tint);
-        let d = shape.point(sub(mid, times(side, wide)), faces, tint);
-        shape.quad(a, b, c, d);
-    }
-    shape
 }
 
 /// One arm of a staghorn, and those that branch off it.
@@ -266,8 +145,6 @@ mod tests {
     use super::super::shape::POINT;
     use super::*;
 
-    const FINE: Fine = Fine { fronds: 20, leaflets: 20, pieces: 3, sides: 8, wide: 1.0 };
-
     fn sound(shape: &Shape) {
         assert!(!shape.order.is_empty() && shape.order.len() % 3 == 0);
         assert!(shape.order.iter().all(|i| (*i as usize) < shape.len()));
@@ -280,17 +157,9 @@ mod tests {
 
     #[test]
     fn everything_that_grows_is_whole() {
-        for shape in [palm(1, 9.0, 0.3, FINE), bush(2, 60)] {
-            sound(&shape);
-        }
         for kind in corals() {
             sound(&kind.shape);
             assert!(!kind.hues.is_empty() && kind.hues.iter().all(|h| *h <= ROCK));
         }
-    }
-
-    #[test]
-    fn the_same_palm_grows_from_the_same_seed() {
-        assert_eq!(palm(5, 9.0, 0.3, FINE).points, palm(5, 9.0, 0.3, FINE).points);
     }
 }

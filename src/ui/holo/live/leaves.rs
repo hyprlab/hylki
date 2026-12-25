@@ -15,56 +15,56 @@ const BANANA: f32 = 5.0;
 const SLIT: f32 = 6.0;
 const FERN: f32 = 7.0;
 pub(super) const SHRUB: f32 = 8.0;
-const PALM: f32 = 9.0;
+pub(super) const PALM: f32 = 9.0;
 const FAN: f32 = 10.0;
 const STRIPED: f32 = 11.0;
 const PAINTED: f32 = 12.0;
 const GINGER: f32 = 13.0;
 const NEST: f32 = 14.0;
-const GRASS: f32 = 15.0;
-const CREEPER: f32 = 16.0;
+pub(super) const GRASS: f32 = 15.0;
+pub(super) const CREEPER: f32 = 16.0;
 const STRAP: f32 = 17.0;
 /// What is not green: the bracts of a heliconia, and petals.
 const CLAW: f32 = 18.0;
-const PETAL: f32 = 19.0;
+pub(super) const PETAL: f32 = 19.0;
 
 /// Outlines: how wide a leaf is along itself, of its whole width.
-const HEART: &Curve = &[(0.0, 0.62), (0.08, 0.88), (0.20, 1.0), (0.38, 0.93), (0.60, 0.66), (0.80, 0.33), (0.93, 0.10), (1.0, 0.0)];
+pub(super) const HEART: &Curve = &[(0.0, 0.62), (0.08, 0.88), (0.20, 1.0), (0.38, 0.93), (0.60, 0.66), (0.80, 0.33), (0.93, 0.10), (1.0, 0.0)];
 const OAR: &Curve = &[(0.0, 0.0), (0.03, 0.34), (0.12, 0.74), (0.30, 0.97), (0.52, 1.0), (0.74, 0.86), (0.90, 0.50), (0.97, 0.22), (1.0, 0.0)];
 const OVAL: &Curve = &[(0.0, 0.0), (0.05, 0.38), (0.20, 0.82), (0.42, 1.0), (0.65, 0.84), (0.85, 0.42), (0.95, 0.13), (1.0, 0.0)];
-const LANCE: &Curve = &[(0.0, 0.0), (0.08, 0.40), (0.28, 0.92), (0.45, 1.0), (0.68, 0.70), (0.88, 0.26), (1.0, 0.0)];
+pub(super) const LANCE: &Curve = &[(0.0, 0.0), (0.08, 0.40), (0.28, 0.92), (0.45, 1.0), (0.68, 0.70), (0.88, 0.26), (1.0, 0.0)];
 const BAND: &Curve = &[(0.0, 0.55), (0.15, 0.72), (0.50, 1.0), (0.75, 0.92), (0.90, 0.55), (1.0, 0.0)];
-const BLADE: &Curve = &[(0.0, 0.80), (0.25, 1.0), (0.60, 0.72), (0.85, 0.32), (1.0, 0.0)];
+pub(super) const BLADE: &Curve = &[(0.0, 0.80), (0.25, 1.0), (0.60, 0.72), (0.85, 0.32), (1.0, 0.0)];
 
 /// How a leaf is made.
 #[derive(Clone, Copy)]
-struct Leaf {
-    kind: f32,
-    long: f32,
-    wide: f32,
-    edge: &'static Curve,
+pub(super) struct Leaf {
+    pub(super) kind: f32,
+    pub(super) long: f32,
+    pub(super) wide: f32,
+    pub(super) edge: &'static Curve,
     /// How steeply it leaves its stalk, and how far it bends down.
-    up: f32,
-    droop: f32,
+    pub(super) up: f32,
+    pub(super) droop: f32,
     /// How much its sides hang, or stand up.
-    hang: f32,
+    pub(super) hang: f32,
     /// How far it reaches back past its stalk.
-    lobes: f32,
+    pub(super) lobes: f32,
     /// How much its edge ripples, and how often.
-    ripple: (f32, f32),
+    pub(super) ripple: (f32, f32),
     /// How far it may turn aside and about itself.
-    sway: f32,
+    pub(super) sway: f32,
     /// How often the wind has torn it to its rib.
-    tears: usize,
+    pub(super) tears: usize,
     /// Its cells, along it and across.
-    cells: (usize, usize),
+    pub(super) cells: (usize, usize),
 }
 
-const PLAIN: Leaf = Leaf { kind: SHRUB, long: 1.0, wide: 0.3, edge: OVAL, up: 0.2, droop: 0.8, hang: 0.2, lobes: 0.0, ripple: (0.0, 0.0), sway: 0.3, tears: 0, cells: (6, 2) };
+pub(super) const PLAIN: Leaf = Leaf { kind: SHRUB, long: 1.0, wide: 0.3, edge: OVAL, up: 0.2, droop: 0.8, hang: 0.2, lobes: 0.0, ripple: (0.0, 0.0), sway: 0.3, tears: 0, cells: (6, 2) };
 
 /// A leaf from `at` on, toward `turn`. Points know how far along and across
 /// it they are, and which leaf they are of.
-fn leaf(shape: &mut Shape, dice: &mut Dice, at: V3, turn: f32, l: Leaf) {
+pub(super) fn leaf(shape: &mut Shape, dice: &mut Dice, at: V3, turn: f32, l: Leaf) {
     const STEPS: usize = 24;
     let which = dice.roll();
     let (aside, about) = (dice.about(l.sway), dice.about(l.sway));
@@ -670,7 +670,7 @@ fn outward(a: f32, r: f32) -> f32 {
 }
 
 /// Twigs with leaves by turns on them, from `at` toward `way`.
-fn twig(shape: &mut Shape, dice: &mut Dice, at: V3, way: V3, (long, r): (f32, f32), (leaves, l): (usize, Leaf)) -> Vec<V3> {
+pub(super) fn twig(shape: &mut Shape, dice: &mut Dice, at: V3, way: V3, (long, r): (f32, f32), (leaves, l): (usize, Leaf)) -> Vec<V3> {
     let (mut path, mut way) = (vec![at], way);
     for _ in 0..7 {
         way = unit(add(way, [dice.about(0.20), dice.about(0.20), dice.about(0.12) - 0.05]));

@@ -2,6 +2,7 @@
 //! anew for every picture. x goes to the right, y into the depth and z up, in
 //! meters.
 
+mod beach;
 mod clouds;
 mod drops;
 mod eye;

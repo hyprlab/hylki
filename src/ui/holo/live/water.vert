@@ -1,14 +1,16 @@
 // The water: a sheet that heaves, less so where it is shallow.
 in vec3 aPos3;
 in vec3 aNormal;
-in vec4 aTint;
+in vec4 aTint;           // how far off the shore, and how that runs there
 uniform mat4 uSee;
 out vec3 vAt;
 out vec4 vScreen;
+out vec2 vShore;
 
 void main() {
     vec2 p = aPos3.xy;
     float deep = max(-bed(p), 0.0);
+    vShore = aTint.xy;
     float room = clamp(deep / 1.6, 0.0, 1.0) * exp(-length(p - uEye.xy) / 260.0);
     float z = 0.060 * sin(dot(p, vec2(0.42, 0.31)) - 1.05 * uSecs)
             + 0.042 * sin(dot(p, vec2(0.71, -0.22)) - 1.43 * uSecs + 1.0)
