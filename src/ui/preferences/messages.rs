@@ -372,8 +372,12 @@ pub(crate) enum PrefInput {
     SetFocusPreviewLines(u32),
     /// The app's Focus Mode changed elsewhere (menu, shortcut): follow.
     SetFocusMode(crate::config::FocusMode),
+    ToggleHolo(bool),
     SetHoloTheme(crate::config::HoloTheme),
     ToggleHoloBackground(bool),
+    /// The rows in their combos.
+    SetHoloResolution(u32),
+    SetHoloQuality(u32),
     /// Holo Mode's settings changed elsewhere: follow.
     SetHolo(crate::config::HoloSettings),
     /// The main menu flipped "Show Accounts": the switch follows.

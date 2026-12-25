@@ -83,6 +83,17 @@ pub(crate) struct Holo {
     mails: mails::Mails,
 }
 
+/// libadwaita opens its preview of phones, a tool for developers, on the
+/// mode's own key once that does nothing. The keys of the app come first.
+fn keep_key_from_preview() -> gtk::ShortcutController {
+    let keys = gtk::ShortcutController::new();
+    keys.add_shortcut(gtk::Shortcut::new(
+        gtk::ShortcutTrigger::parse_string("<Control><Shift>m"),
+        Some(gtk::CallbackAction::new(|_, _| gtk::glib::Propagation::Stop)),
+    ));
+    keys
+}
+
 impl AppModel {
     /// Put the stage between the peek panel and the panes.
     pub(super) fn init_holo(
@@ -128,6 +139,7 @@ impl AppModel {
         );
         widgets.peek_split.set_content(Some(stage.root()));
         root.add_controller(stage.key_controller());
+        root.add_controller(keep_key_from_preview());
         self.holo.settings = config::load_holo();
         stage.set_settings(&self.holo.settings);
         let action = gtk::gio::SimpleAction::new_stateful("holo-mode", None, &false.to_variant());
@@ -137,11 +149,16 @@ impl AppModel {
         relm4::main_application().add_action(&action);
         self.holo.action = Some(action);
         self.holo.stage = Some(stage);
+        if !self.holo.settings.enabled {
+            self.allow_holo(false);
+        }
     }
 
     pub(super) fn on_holo(&mut self, msg: HoloMsg, sender: &ComponentSender<Self>) {
         match msg {
             HoloMsg::Toggle | HoloMsg::Slowly if self.holo.on => self.leave_holo(),
+            // Its action is off then, but the click may have been on its way.
+            HoloMsg::Toggle | HoloMsg::Slowly if !self.holo.settings.enabled => self.holo_is(false),
             HoloMsg::Toggle => self.enter_holo(false, sender),
             HoloMsg::Slowly => self.enter_holo(true, sender),
             HoloMsg::Stage(event) => self.on_holo_stage(event, sender),
@@ -219,7 +236,7 @@ impl AppModel {
             HoloEvent::Mails => self.look_mails(),
             // Picking one brings back a background that was off.
             HoloEvent::Theme(theme) => {
-                self.set_holo_settings(config::HoloSettings { theme, background: true });
+                self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
             }
             HoloEvent::Dark(dark) => {
                 // Only until the mode ends: it always comes on as the window is.
@@ -527,14 +544,29 @@ impl AppModel {
         if self.holo.settings == settings {
             return;
         }
-        self.holo.settings = settings;
+        let was = std::mem::replace(&mut self.holo.settings, settings);
         config::save_holo(&settings);
+        if was.enabled != settings.enabled {
+            self.allow_holo(settings.enabled);
+        }
         if let Some(stage) = &self.holo.stage {
             stage.set_settings(&settings);
         }
         if let Some(prefs) = &self.prefs {
             prefs.emit(PrefInput::SetHolo(settings));
         }
+    }
+
+    /// Turned off in Settings, the mode ends and nothing in the window starts
+    /// it: not the rail, the menu, the keys or the command palette.
+    fn allow_holo(&mut self, allowed: bool) {
+        if !allowed {
+            self.leave_holo();
+        }
+        if let Some(action) = &self.holo.action {
+            action.set_enabled(allowed);
+        }
+        self.sidebars_emit(SidebarInput::SetHoloShown(allowed));
     }
 
     // ---- Writing ----

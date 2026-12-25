@@ -316,6 +316,7 @@ impl HoloStage {
             scene: &scene,
             size: inner.buffer.get(),
             look,
+            wants: inner.scenery.wants.get(),
             deeper: arrow(0, 1),
             nearer: arrow(1, -1),
             arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp]),

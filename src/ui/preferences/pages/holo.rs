@@ -1,9 +1,12 @@
-//! Settings → Holo Mode: the place its messages stand in.
+//! Settings → Holo Mode: whether there is one, the place its messages stand
+//! in, and how finely that is drawn.
 
 use std::rc::Rc;
 
 use adw::prelude::*;
 
+use super::super::choices::{index_of, HOLO_QUALITIES, HOLO_RESOLUTIONS};
+use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
 use crate::config::HoloTheme;
 use crate::i18n::i18n;
@@ -19,8 +22,22 @@ const PICTURE_MIN_W: i32 = 72;
 #[derive(Debug)]
 pub(in crate::ui::preferences) struct HoloPage {
     pub(in crate::ui::preferences) page: adw::PreferencesPage,
+    enabled: adw::SwitchRow,
+    theme: adw::PreferencesRow,
     themes: gtk::FlowBox,
     background: adw::SwitchRow,
+    resolution: adw::ComboRow,
+    quality: adw::ComboRow,
+}
+
+fn combo<T>(title: &str, choices: &[(&str, T)], on_pick: impl Fn(u32) + 'static) -> adw::ComboRow {
+    let names: Vec<String> = choices.iter().map(|(name, _)| i18n(name)).collect();
+    let row = adw::ComboRow::new();
+    row.set_title(title);
+    row.set_model(Some(&gtk::StringList::new(&names.iter().map(String::as_str).collect::<Vec<_>>())));
+    no_truncate(&row);
+    row.connect_selected_notify(move |row| on_pick(row.selected()));
+    row
 }
 
 /// One card per theme, in the order of [`HoloTheme::ALL`].
@@ -70,11 +87,20 @@ impl HoloPage {
         let page = adw::PreferencesPage::new();
         let group = adw::PreferencesGroup::new();
         group.set_title(&i18n("Holo Mode"));
+        // There with the mode off too, or the switch would move from under the
+        // pointer.
         follow(&group, |group| {
             let keys = held_is_default(Shortcut::Run(Command::HoloMode));
             group.set_description(keys.then(|| i18n("Ctrl+Shift+M or the main menu turns it on.")).as_deref());
         });
         page.add(&group);
+
+        let enabled = adw::SwitchRow::new();
+        enabled.set_title(&i18n("Use Holo Mode"));
+        enabled.set_active(model.holo.enabled);
+        let s = sender.clone();
+        enabled.connect_active_notify(move |row| s.input(PrefInput::ToggleHolo(row.is_active())));
+        group.add(&enabled);
 
         let s = sender.clone();
         let themes = gallery(Rc::new(move |theme| s.input(PrefInput::SetHoloTheme(theme))));
@@ -88,12 +114,12 @@ impl HoloPage {
         body.set_margin_end(12);
         body.append(&title);
         body.append(&themes);
-        let row = adw::PreferencesRow::new();
-        row.set_title(&i18n("Theme"));
-        row.set_activatable(false);
-        row.set_focusable(false);
-        row.set_child(Some(&body));
-        group.add(&row);
+        let theme = adw::PreferencesRow::new();
+        theme.set_title(&i18n("Theme"));
+        theme.set_activatable(false);
+        theme.set_focusable(false);
+        theme.set_child(Some(&body));
+        group.add(&theme);
 
         let background = adw::SwitchRow::new();
         background.set_title(&i18n("Show the background"));
@@ -103,7 +129,17 @@ impl HoloPage {
         });
         group.add(&background);
 
-        let page = Self { page, themes, background };
+        let s = sender.clone();
+        let resolution = combo(&i18n("Resolution"), HOLO_RESOLUTIONS, move |i| s.input(PrefInput::SetHoloResolution(i)));
+        let s = sender.clone();
+        let quality = combo(&i18n("Quality"), HOLO_QUALITIES, move |i| s.input(PrefInput::SetHoloQuality(i)));
+        let drawing = adw::PreferencesGroup::new();
+        drawing.set_title(&i18n("Background Rendering"));
+        drawing.add(&resolution);
+        drawing.add(&quality);
+        page.add(&drawing);
+
+        let page = Self { page, enabled, theme, themes, background, resolution, quality };
         page.update_view(model);
         page
     }
@@ -116,7 +152,15 @@ impl HoloPage {
             // One that is not offered. Any card selected would replace it.
             None => self.themes.unselect_all(),
         }
+        let (on, shown) = (model.holo.enabled, model.holo.enabled && model.holo.background);
+        self.enabled.set_active(on);
         self.background.set_active(model.holo.background);
-        self.themes.set_sensitive(model.holo.background);
+        self.background.set_sensitive(on);
+        self.theme.set_sensitive(on);
+        self.themes.set_sensitive(shown);
+        self.resolution.set_selected(index_of(HOLO_RESOLUTIONS, &model.holo.resolution));
+        self.resolution.set_sensitive(shown);
+        self.quality.set_selected(index_of(HOLO_QUALITIES, &model.holo.quality));
+        self.quality.set_sensitive(shown);
     }
 }

@@ -1,2 +1,5 @@
+enabled = true
 theme = "space"
 background = true
+resolution = "auto"
+quality = "auto"

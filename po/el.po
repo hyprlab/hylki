@@ -8660,6 +8660,16 @@ msgstr "Φωτεινό"
 msgid "Dark"
 msgstr "Σκοτεινό"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Προσωρινή αποδοχή: {subject}"
+
+msgid "Medium"
+msgstr "Μεσαίο"
+
 msgid "Aug 23, 2026"
 msgstr "23 Αυγ 2026"
 
@@ -9467,8 +9477,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Λειτουργία συγκέντρωσης"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Εμφάνιση κάθε λογαριασμού"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Η αυτόματη επιλογή χρησιμοποιεί μονές γραμμές σε πλατιά παράθυρα."
@@ -12141,9 +12165,6 @@ msgstr "Αποστολή ως συνημμένο αντί για σύνδεσμ�
 
 msgid "Small"
 msgstr "Μικρό"
-
-msgid "Medium"
-msgstr "Μεσαίο"
 
 msgid "Large"
 msgstr "Μεγάλο"

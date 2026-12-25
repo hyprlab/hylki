@@ -8340,6 +8340,16 @@ msgstr "Světlý"
 msgid "Dark"
 msgstr "Tmavý"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Nezávazně"
+
+msgid "Medium"
+msgstr "Střední"
+
 msgid "Aug 23, 2026"
 msgstr "srp 23, 2026"
 
@@ -9118,8 +9128,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Režim soustředění"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Zobrazit každý účet"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automaticky používá v širokých oknech jednořádkové zobrazení."
@@ -11615,9 +11639,6 @@ msgstr "Odeslat raději jako přílohu"
 
 msgid "Small"
 msgstr "Malá"
-
-msgid "Medium"
-msgstr "Střední"
 
 msgid "Large"
 msgstr "Velká"

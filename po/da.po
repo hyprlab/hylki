@@ -8262,6 +8262,16 @@ msgstr "Lys"
 msgid "Dark"
 msgstr "Mørk"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Foreløbig"
+
+msgid "Medium"
+msgstr "Mellem"
+
 msgid "Aug 23, 2026"
 msgstr "23. aug. 2026"
 
@@ -9043,8 +9053,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Fokustilstand"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Vis hver konto"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatisk bruger enkeltlinjer i brede vinduer."
@@ -11563,9 +11587,6 @@ msgstr "Send som vedhæftet fil i stedet"
 
 msgid "Small"
 msgstr "Lille"
-
-msgid "Medium"
-msgstr "Mellem"
 
 msgid "Large"
 msgstr "Stor"

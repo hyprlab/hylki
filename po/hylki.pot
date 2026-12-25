@@ -7593,6 +7593,15 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+msgid "Native"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
 msgid "Aug 23, 2026"
 msgstr ""
 
@@ -8335,7 +8344,19 @@ msgstr ""
 msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
+msgid "Use Holo Mode"
+msgstr ""
+
 msgid "Show the background"
+msgstr ""
+
+msgid "Resolution"
+msgstr ""
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -10653,9 +10674,6 @@ msgid "Send as Attachment Instead"
 msgstr ""
 
 msgid "Small"
-msgstr ""
-
-msgid "Medium"
 msgstr ""
 
 msgid "Large"

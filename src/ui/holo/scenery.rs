@@ -10,7 +10,7 @@ use gtk::graphene;
 
 use crate::config::{HoloSettings, HoloTheme};
 
-use super::live::{Built, Hues, Moment};
+use super::live::{Built, Hues, Moment, Wants};
 use super::place::Place;
 use super::{HoloEvent, HoloStage, State};
 
@@ -31,6 +31,8 @@ const FROM: (f32, f32) = (0.5, 0.04);
 #[derive(Default)]
 pub(super) struct Scenery {
     wanted: std::cell::Cell<Place>,
+    /// How finely, and how much of it.
+    pub(super) wants: std::cell::Cell<Wants>,
     /// Being built, or refused by the card.
     asked: std::cell::Cell<Option<Place>>,
     /// When it was, for the log.
@@ -52,6 +54,9 @@ impl HoloStage {
     /// The theme, and whether it shows at all.
     pub(crate) fn set_settings(&self, settings: &HoloSettings) {
         self.0.scenery.wanted.set(Place::of(settings));
+        self.0.scenery.wants.set(Wants { resolution: settings.resolution, quality: settings.quality });
+        // Drawn anew at once, not when the next picture is due.
+        self.0.drawn.set(0);
         self.0.gallery.mark(settings.background.then_some(settings.theme));
         if self.0.state.get() != State::Off {
             self.build_place();
@@ -122,7 +127,7 @@ impl HoloStage {
         let scene = self.0.scene.borrow();
         let look = self.0.look.borrow();
         let hues = look.as_ref().map_or(Hues::new(&[]), |(look, _)| look.hues());
-        Moment { size: self.0.buffer.get(), time: scene.time(), travel: scene.travel, rush: scene.rush(), hues }
+        Moment { size: self.0.buffer.get(), time: scene.time(), travel: scene.travel, rush: scene.rush(), hues, wants: self.0.scenery.wants.get() }
     }
 
     /// Put the place on the card that the first frame shows, or none if

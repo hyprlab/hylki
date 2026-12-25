@@ -332,6 +332,16 @@ impl Set for Space {
         Ok(Ready::Done)
     }
 
+    /// In flight an eighth of the clouds is looked at in every picture.
+    fn strain(&mut self, frame: &Frame) {
+        let Some(h) = self.raw.as_ref().map(|c| c.picture.height) else { return };
+        let step = self.clock.step().0 + 2.0;
+        self.look = self.clock.ahead(step);
+        self.rows = h * 7 / 16;
+        self.look(frame, step, h * 9 / 16);
+        self.rows = 0;
+    }
+
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
         // SAFETY: plain state on the current context.

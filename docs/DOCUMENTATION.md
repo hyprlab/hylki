@@ -3123,11 +3123,30 @@ computer yet are not downloaded for it while Hylki
 
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
-rush past. A slower graphics card gets fewer details, and without a graphics card
-the scene is a picture that stands still.
+rush past.
 
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.
+
+Two settings under **Background Rendering** decide how much work the scene is for
+the graphics card. Messages, arrows and drawers always have every pixel of the
+screen.
+
+- **Resolution:** **Automatic (up to 1080p)** measures the graphics card as the
+  scene starts and goes below 1080 lines on a slow one. **Native** has every pixel
+  of the screen, and **1440p**, **1080p**, **720p** and **540p** as many lines as
+  they say, but never more than the window. On a window taller than it is wide
+  they count across.
+- **Quality:** how much there is in the scene, such as stars, grass and leaves.
+  **Automatic** goes by the graphics card, and **Low**, **Medium** and **High**
+  are kept to whatever it is.
+
+With both on automatic a very slow graphics card shows a picture that stands
+still, and so does a computer without one, whatever is chosen.
+
+**Use Holo Mode** at the top of the page turns the mode off altogether. The button
+leaves the account rail, the menu item is greyed out, and the shortcut and the
+command palette no longer start it.
 
 The paper has the light or dark look of the theme. Going to the calendar,
 Contacts or Attachments ends the mode. It is never saved: Hylki always starts

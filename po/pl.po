@@ -8958,6 +8958,16 @@ msgstr "Jasny"
 msgid "Dark"
 msgstr "Ciemny"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Wstępnie zaakceptowane: {subject}"
+
+msgid "Medium"
+msgstr "Średnie"
+
 msgid "Aug 23, 2026"
 msgstr "sie 23, 2026"
 
@@ -9784,8 +9794,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Tryb skupienia"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Wyświetl poszczególne konta"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Zaktualizowane zaproszenie"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr ""
@@ -12466,9 +12490,6 @@ msgstr "Wyślij jako załącznik"
 
 msgid "Small"
 msgstr "Małe"
-
-msgid "Medium"
-msgstr "Średnie"
 
 msgid "Large"
 msgstr "Duże"

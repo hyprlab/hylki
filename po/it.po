@@ -8313,6 +8313,16 @@ msgstr "Chiaro"
 msgid "Dark"
 msgstr "Scuro"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Forse"
+
+msgid "Medium"
+msgstr "Medio"
+
 msgid "Aug 23, 2026"
 msgstr "23 ago 2026"
 
@@ -9091,8 +9101,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Modalità focus"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Mostra ogni account"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatico mostra righe singole in finestre larghe."
@@ -11601,9 +11625,6 @@ msgstr "Invia invece come allegato"
 
 msgid "Small"
 msgstr "Piccolo"
-
-msgid "Medium"
-msgstr "Medio"
 
 msgid "Large"
 msgstr "Grande"

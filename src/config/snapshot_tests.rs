@@ -437,9 +437,18 @@ fn holo_toml() {
     assert_golden("config/testdata/holo-default.toml", &pretty(&HoloSettings::default()));
     assert_eq!(toml::from_str::<HoloSettings>("").unwrap(), HoloSettings::default());
     for theme in HoloTheme::ALL {
-        let set = HoloSettings { theme, background: false };
+        let set = HoloSettings { theme, background: false, ..Default::default() };
         assert_eq!(toml::from_str::<HoloSettings>(&pretty(&set)).unwrap(), set);
     }
+    let text = "enabled = false\nresolution = \"720p\"\nquality = \"low\"";
+    let set = HoloSettings {
+        enabled: false,
+        resolution: HoloResolution::P720,
+        quality: HoloQuality::Low,
+        ..Default::default()
+    };
+    assert_eq!(toml::from_str::<HoloSettings>(text).unwrap(), set);
+    assert_eq!(toml::from_str::<HoloSettings>(&pretty(&set)).unwrap(), set);
 }
 
 #[test]

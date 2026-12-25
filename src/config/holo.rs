@@ -64,19 +64,65 @@ impl HoloTheme {
     }
 }
 
+/// How finely the place behind the messages is drawn. What stands in front of
+/// it always has every pixel of the screen.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub(crate) enum HoloResolution {
+    /// As the graphics card can, up to 1080 lines.
+    #[default]
+    Auto,
+    /// Every pixel of the screen.
+    Native,
+    #[serde(rename = "1440p")]
+    P1440,
+    #[serde(rename = "1080p")]
+    P1080,
+    #[serde(rename = "720p")]
+    P720,
+    #[serde(rename = "540p")]
+    P540,
+}
+
+/// How much there is in the place behind the messages.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub(crate) enum HoloQuality {
+    /// As the graphics card can.
+    #[default]
+    Auto,
+    Low,
+    Medium,
+    High,
+}
+
 /// Settings → Holo Mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct HoloSettings {
+    /// Whether there is a Holo Mode at all: off, nothing in the window leads
+    /// to it.
+    #[serde(default = "default_on")]
+    pub(crate) enabled: bool,
     #[serde(default)]
     pub(crate) theme: HoloTheme,
     /// The theme shows behind the messages; off, it is plain and still there.
     #[serde(default = "default_on")]
     pub(crate) background: bool,
+    #[serde(default)]
+    pub(crate) resolution: HoloResolution,
+    #[serde(default)]
+    pub(crate) quality: HoloQuality,
 }
 
 impl Default for HoloSettings {
     fn default() -> Self {
-        Self { theme: HoloTheme::default(), background: true }
+        Self {
+            enabled: true,
+            theme: HoloTheme::default(),
+            background: true,
+            resolution: HoloResolution::default(),
+            quality: HoloQuality::default(),
+        }
     }
 }
 
@@ -102,7 +148,7 @@ mod tests {
             let holo: HoloSettings = toml::from_str(&format!("theme = \"{name}\"")).unwrap();
             assert_eq!(holo.theme, HoloTheme::Meadow);
         }
-        assert!(toml::to_string(&HoloSettings { theme: HoloTheme::Meadow, background: true }).unwrap().contains("\"meadow\""));
+        assert!(toml::to_string(&HoloSettings { theme: HoloTheme::Meadow, ..Default::default() }).unwrap().contains("\"meadow\""));
     }
 
     #[test]

@@ -8541,6 +8541,16 @@ msgstr "Açık"
 msgid "Dark"
 msgstr "Koyu"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Geçici olarak kabul edildi: {subject}"
+
+msgid "Medium"
+msgstr "Orta"
+
 msgid "Aug 23, 2026"
 msgstr "23 Ağu 2026"
 
@@ -9339,8 +9349,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Odak Modu"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Her hesabı göster"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Otomatik, geniş pencerelerde tek satır kullanır."
@@ -11932,9 +11956,6 @@ msgstr "Bunun Yerine Ek Olarak Gönder"
 
 msgid "Small"
 msgstr "Küçük"
-
-msgid "Medium"
-msgstr "Orta"
 
 msgid "Large"
 msgstr "Büyük"

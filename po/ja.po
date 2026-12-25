@@ -8092,6 +8092,16 @@ msgstr "ライト"
 msgid "Dark"
 msgstr "ダーク"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "仮予定"
+
+msgid "Medium"
+msgstr "中"
+
 msgid "Aug 23, 2026"
 msgstr "8月 23, 2026"
 
@@ -8876,8 +8886,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "集中モード"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "各アカウントを表示"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "「自動」では、ウィンドウが広いときに1行で表示します。"
@@ -11376,9 +11400,6 @@ msgstr "添付ファイルとして送信"
 
 msgid "Small"
 msgstr "小"
-
-msgid "Medium"
-msgstr "中"
 
 msgid "Large"
 msgstr "大"

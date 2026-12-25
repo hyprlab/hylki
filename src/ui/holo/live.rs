@@ -18,6 +18,7 @@ mod marble;
 mod meadow;
 mod mountains;
 mod plants;
+mod plenty;
 mod rain;
 mod reef;
 mod sea;
@@ -37,6 +38,8 @@ use glow::HasContext;
 
 use super::gl::{Canvas, Gl, Uniforms};
 use eye::Eye;
+pub(super) use plenty::Wants;
+use plenty::{Cost, Plenty, BUDGET, POOR};
 
 /// What a scene is built of, put together off the main thread.
 pub(super) struct Built(Parts);
@@ -95,6 +98,7 @@ pub(super) struct Moment {
     pub(super) travel: f32,
     pub(super) rush: f32,
     pub(super) hues: Hues,
+    pub(super) wants: Wants,
 }
 
 /// The accounts' colors.
@@ -121,33 +125,11 @@ impl Hues {
 /// How long one round of the room's clock is, in seconds.
 pub(super) const ROUND: f32 = 600.0;
 
-/// How much of everything there is, so that a slow card keeps up.
-#[derive(Clone, Copy, Debug)]
-struct Plenty {
-    /// Of the window's pixels a side.
-    scale: f32,
-    /// Of the grass, the reef and the leaves.
-    detail: f32,
-}
-
-/// The least there is of everything.
-const LEAST: Plenty = Plenty { scale: 0.5, detail: 0.22 };
-
-/// What a card that is no card at all has to make do with.
-const POOR: Plenty = Plenty { scale: 0.4, detail: 0.12 };
-
-/// What a picture may take, in milliseconds.
-const BUDGET: f32 = 7.0;
-/// A card slower than this, with as little as there is, gets a picture that
-/// stands still.
-const TOO_SLOW: f32 = 45.0;
 /// A picture is good for this long.
 const REST_MS: u128 = 26;
 /// How often it is tried how long a picture takes. A card that was idle has
 /// to wake up first.
 const TRIES: u32 = 5;
-/// The tallest a picture is drawn; past that it is drawn out.
-const TALLEST: f32 = 1440.0;
 
 /// How far getting a scene ready has come.
 enum Ready {
@@ -171,6 +153,10 @@ trait Set {
         false
     }
 
+    /// Do its share of what it only does now and then, or in flight, so that
+    /// trying the card takes that into account.
+    fn strain(&mut self, _: &Frame) {}
+
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String>;
 
     fn close(self: Box<Self>, gl: &Gl);
@@ -180,10 +166,14 @@ trait Set {
 pub(super) struct World {
     set: Box<dyn Set>,
     picture: Option<Canvas>,
-    plenty: Plenty,
+    samples: i32,
     tries: u32,
-    best: f32,
-    still: bool,
+    /// The quickest try so far.
+    cost: Cost,
+    /// The card can do no more than the least, and only once.
+    poor: bool,
+    /// What the log last had of how it is drawn.
+    told: Option<(Plenty, (i32, i32))>,
     /// The scene's own clock, which does not start over with the room's.
     secs: f32,
     /// What the picture there is was taken for, and when.
@@ -219,11 +209,12 @@ impl World {
         Ok(Self {
             set,
             picture: None,
+            samples: 0,
             // Without a card one picture is all there is time for.
-            plenty: if gl.software { POOR } else { Plenty { scale: 1.0, detail: 1.0 } },
             tries: if gl.software { TRIES - 1 } else { 0 },
-            best: f32::MAX,
-            still: gl.software,
+            cost: Cost { ms: f32::MAX, pixels: 1.0 },
+            poor: gl.software,
+            told: None,
             // Not from nothing, or the first clouds are all noise's zero.
             secs: 60.0,
             taken: None,
@@ -238,7 +229,7 @@ impl World {
             Ready::More => return Ok(false),
             Ready::Hopeless if self.tries < TRIES => {
                 tracing::info!(target: "hylki::holo", "the card is too slow for more than a still picture");
-                (self.tries, self.still, self.plenty) = (TRIES, true, POOR);
+                (self.tries, self.poor) = (TRIES, true);
             }
             _ => {}
         }
@@ -249,21 +240,18 @@ impl World {
         unsafe { gl.raw.finish() };
         let from = Instant::now();
         self.paint(gl, moment)?;
+        let frame = self.frame(gl, moment);
+        self.set.strain(&frame);
         // SAFETY: as above.
         unsafe { gl.raw.finish() };
         let ms = from.elapsed().as_secs_f32() * 1000.0;
-        self.best = self.best.min(ms);
+        self.cost = Cost { ms: self.cost.ms.min(ms), pixels: frame.size.0 as f32 * frame.size.1 as f32 };
         self.tries += 1;
         // The first ones also stand for what the driver puts off.
-        let settled = self.best < BUDGET || self.tries == TRIES;
-        if settled && self.best > BUDGET && !gl.software {
-            let over = BUDGET / self.best;
-            self.plenty = Plenty { scale: over.sqrt().clamp(LEAST.scale, 1.0), detail: over.clamp(LEAST.detail, 1.0) };
-            self.still = self.best * self.plenty.scale * self.plenty.scale > TOO_SLOW;
-        }
+        let settled = self.cost.ms < BUDGET || self.tries == TRIES;
         if settled {
             self.tries = TRIES;
-            tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms: {:?}{}", self.best, self.plenty, if self.still { ", standing still" } else { "" });
+            tracing::info!(target: "hylki::holo", "a picture of {}x{} takes {:.1} ms", frame.size.0, frame.size.1, self.cost.ms);
         }
         self.taken = None;
         Ok(settled)
@@ -273,10 +261,10 @@ impl World {
     pub(super) fn take(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
         if let Some((last, at)) = self.taken {
             let gone = at.elapsed().as_millis();
-            let same = last.size == moment.size;
+            let same = last.size == moment.size && last.wants == moment.wants;
             // The wind and the waves do with fewer pictures than frames, what
             // flies past does not.
-            let rests = self.still && !self.set.busy();
+            let rests = self.plenty(moment).still && !self.set.busy();
             let slow = gone < REST_MS && last.travel == moment.travel;
             if same && (rests || last == moment || slow) {
                 return Ok(());
@@ -288,18 +276,36 @@ impl World {
         Ok(())
     }
 
+    fn plenty(&self, moment: Moment) -> Plenty {
+        if self.poor {
+            Plenty::poor(moment.size)
+        } else if self.tries < TRIES {
+            Plenty::all(moment.size)
+        } else {
+            Plenty::of(moment.wants, self.cost, moment.size)
+        }
+    }
+
     fn frame<'a>(&self, gl: &'a Gl, moment: Moment) -> Frame<'a> {
         let (w, h) = (moment.size.0 as f32, moment.size.1 as f32);
-        let sized = |scale: f32| {
-            let scale = scale * (TALLEST / h).min(1.0);
-            (((w * scale) as i32).max(8), ((h * scale) as i32).max(8))
-        };
-        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty: self.plenty, size: sized(self.plenty.scale), travel: moment.travel, rush: moment.rush, hues: moment.hues }
+        let plenty = self.plenty(moment);
+        let size = ((w * plenty.scale).round().max(8.0) as i32, (h * plenty.scale).round().max(8.0) as i32);
+        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty, size, travel: moment.travel, rush: moment.rush, hues: moment.hues }
     }
 
     fn paint(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
         let frame = self.frame(gl, moment);
-        fit(gl, &mut self.picture, frame.size.0, frame.size.1, if gl.software { 1 } else { 4 })?;
+        if self.tries == TRIES && self.told != Some((frame.plenty, frame.size)) {
+            self.told = Some((frame.plenty, frame.size));
+            tracing::debug!(target: "hylki::holo", "drawn at {:?}: {:?}", frame.size, frame.plenty);
+        }
+        let samples = if gl.software { 1 } else { frame.plenty.samples() };
+        if std::mem::replace(&mut self.samples, samples) != samples {
+            if let Some(old) = self.picture.take() {
+                gl.drop_canvas(old);
+            }
+        }
+        fit(gl, &mut self.picture, frame.size.0, frame.size.1, samples)?;
         let Some(picture) = &self.picture else { return Ok(()) };
         self.set.paint(&frame, picture)?;
         gl.settle(picture);

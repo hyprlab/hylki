@@ -417,7 +417,7 @@ impl Sidebar {
             list.append(row);
         }
         // On its own glass the mode has a button to end it.
-        let holo = (!self.glass).then(holo_row);
+        let holo = (self.holo_shown && !self.glass).then(holo_row);
         if let Some(row) = &holo {
             edge_marked(row);
             list.append(row);

@@ -698,6 +698,17 @@ impl Component for Preferences {
             }
             PrefInput::ToggleAccountRail(on) => self.on_toggle_account_rail(on, sender),
             PrefInput::ToggleFocus(part, on) => self.on_toggle_focus(part, on, sender),
+            PrefInput::ToggleHolo(enabled) => {
+                self.set_holo(crate::config::HoloSettings { enabled, ..self.holo }, &sender);
+            }
+            PrefInput::SetHoloResolution(index) => {
+                let resolution = choices::at(choices::HOLO_RESOLUTIONS, index);
+                self.set_holo(crate::config::HoloSettings { resolution, ..self.holo }, &sender);
+            }
+            PrefInput::SetHoloQuality(index) => {
+                let quality = choices::at(choices::HOLO_QUALITIES, index);
+                self.set_holo(crate::config::HoloSettings { quality, ..self.holo }, &sender);
+            }
             PrefInput::SetHoloTheme(theme) => {
                 self.set_holo(crate::config::HoloSettings { theme, ..self.holo }, &sender);
             }

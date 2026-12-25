@@ -2,6 +2,7 @@
 //! and the conversions between a stored value and a row's index.
 
 use super::*;
+use crate::config::{HoloQuality, HoloResolution};
 
 /// App-chrome appearance options, in combo order.
 pub(super) const TRAY_ICONS: &[(&str, TrayIcon)] = &[
@@ -60,6 +61,35 @@ pub(super) const APP_THEMES: &[(&str, AppTheme)] = &[
     (i18n_noop("Light"), AppTheme::Light),
     (i18n_noop("Dark"), AppTheme::Dark),
 ];
+
+/// How finely Holo Mode's background is drawn, in combo order.
+pub(super) const HOLO_RESOLUTIONS: &[(&str, HoloResolution)] = &[
+    (i18n_noop("Automatic (up to 1080p)"), HoloResolution::Auto),
+    (i18n_noop("Native"), HoloResolution::Native),
+    ("1440p", HoloResolution::P1440),
+    ("1080p", HoloResolution::P1080),
+    ("720p", HoloResolution::P720),
+    ("540p", HoloResolution::P540),
+];
+
+/// How much there is in it.
+pub(super) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
+    (i18n_noop("Automatic"), HoloQuality::Auto),
+    (i18n_noop("Low"), HoloQuality::Low),
+    (i18n_noop("Medium"), HoloQuality::Medium),
+    (i18n_noop("High"), HoloQuality::High),
+];
+
+/// The value at row `index` of a combo with these choices, past the end the
+/// first.
+pub(super) fn at<T: Copy>(choices: &[(&str, T)], index: u32) -> T {
+    choices.get(index as usize).unwrap_or(&choices[0]).1
+}
+
+/// The row that shows `value`.
+pub(super) fn index_of<T: PartialEq>(choices: &[(&str, T)], value: &T) -> u32 {
+    choices.iter().position(|(_, v)| v == value).unwrap_or(0) as u32
+}
 
 /// Message-content appearance options, in combo order.
 pub(super) const MESSAGE_THEMES: &[(&str, MessageTheme)] = &[

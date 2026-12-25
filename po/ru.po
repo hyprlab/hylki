@@ -8664,6 +8664,16 @@ msgstr "Светлая"
 msgid "Dark"
 msgstr "Тёмная"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Условно принято: {subject}"
+
+msgid "Medium"
+msgstr "Средний"
+
 msgid "Aug 23, 2026"
 msgstr "23 авг. 2026 г."
 
@@ -9470,8 +9480,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Режим фокусировки"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Показывать каждую учётную запись"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Автоматически использует одиночные линии в широких окнах."
@@ -12109,9 +12133,6 @@ msgstr "Отправить вложением"
 
 msgid "Small"
 msgstr "Маленький"
-
-msgid "Medium"
-msgstr "Средний"
 
 msgid "Large"
 msgstr "Большой"

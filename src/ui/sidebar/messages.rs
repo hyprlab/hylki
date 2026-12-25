@@ -203,6 +203,8 @@ pub(crate) enum SidebarInput {
     /// Whether this instance is Holo Mode's, on its drawer of glass:
     /// always with the account rail, whose accounts then open their Inbox.
     SetGlass(bool),
+    /// Whether there is a Holo Mode to have a button for.
+    SetHoloShown(bool),
     /// Whether any account is syncing — spins the refresh button.
     SetBusy(bool),
     /// Whether the network is down: the refresh button turns orange (#442).

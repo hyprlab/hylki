@@ -377,7 +377,7 @@ impl AppModel {
                 }),
             });
         }
-        {
+        if self.holo.settings.enabled {
             let s = sender.input_sender().clone();
             out.push(Entry {
                 title: if self.holo.on {

@@ -13,7 +13,7 @@ use super::camera::{smooth, Layout, Pose, Rect, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
 use super::lift::{self, Heading};
-use super::live::{fit, Built, Hues, Moment};
+use super::live::{fit, Built, Hues, Moment, Wants};
 use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
 use super::sway::Stance;
@@ -125,6 +125,7 @@ pub(super) struct View<'a> {
     /// The buffer, in its own pixels.
     pub(super) size: (i32, i32),
     pub(super) look: &'a Look,
+    pub(super) wants: Wants,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
     /// How far the arrows have come up, and the cubes under them.
@@ -430,6 +431,7 @@ impl Painter {
             travel: view.scene.travel,
             rush: view.scene.rush(),
             hues: view.look.hues(),
+            wants: view.wants,
         };
         for room in self.rooms.iter_mut().filter(|r| r.place == place || (wave.is_some() && r.place == was)) {
             room.take(&self.gl, moment)?;

@@ -8810,6 +8810,16 @@ msgstr "Világos"
 msgid "Dark"
 msgstr "Sötét"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Feltételesen elfogadva: {subject}"
+
+msgid "Medium"
+msgstr "Közepes"
+
 msgid "Aug 23, 2026"
 msgstr "2026. aug. 23."
 
@@ -9638,8 +9648,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Fókusz mód"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Minden fiók megjelenítése"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Frissített meghívó"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr ""
@@ -12320,9 +12344,6 @@ msgstr "Küldés inkább mellékletként"
 
 msgid "Small"
 msgstr "Kicsi"
-
-msgid "Medium"
-msgstr "Közepes"
 
 msgid "Large"
 msgstr "Nagy"

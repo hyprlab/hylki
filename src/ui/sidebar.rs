@@ -304,6 +304,9 @@ pub(crate) struct Sidebar {
     /// See `SidebarInput::SetGlass`, and what the app last said of the two
     /// settings it overrides: the rail, and Refresh at the rail's foot.
     glass: bool,
+    /// Whether the rail has Holo Mode's button: not with the mode turned off
+    /// in Settings.
+    holo_shown: bool,
     rail_asked: (bool, bool),
     rail_scope: RailScope,
     rail_pending: Option<RailScope>,
@@ -579,6 +582,7 @@ impl Component for Sidebar {
             show_accounts: true,
             account_rail: false,
             glass: false,
+            holo_shown: true,
             rail_asked: (false, false),
             rail_scope: RailScope::Unified,
             rail_pending: None,
@@ -744,6 +748,11 @@ impl Sidebar {
             }
             SidebarInput::SetCalendarRow(show) => self.on_set_calendar_row(show, widgets, sender),
             SidebarInput::SetGlass(on) => self.on_set_glass(on, widgets, &sender),
+            SidebarInput::SetHoloShown(on) => {
+                if std::mem::replace(&mut self.holo_shown, on) != on {
+                    self.rebuild(widgets, &sender);
+                }
+            }
             SidebarInput::HoldModules(on) => self.on_hold_modules(on, widgets, &sender),
             SidebarInput::SetBusy(busy) => self.on_set_busy(busy),
             SidebarInput::SetOffline(offline) => self.on_set_offline(offline, widgets, &sender),

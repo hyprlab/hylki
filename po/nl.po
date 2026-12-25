@@ -8547,6 +8547,16 @@ msgstr "Licht"
 msgid "Dark"
 msgstr "Donker"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Voorlopig: {subject}"
+
+msgid "Medium"
+msgstr "Middelmatig"
+
 msgid "Aug 23, 2026"
 msgstr "23 augustus 2026"
 
@@ -9354,8 +9364,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Focusmodus"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Toon elk account"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automatisch maakt gebruik van enkele lijnen in brede vensters."
@@ -11979,9 +12003,6 @@ msgstr "In plaats daarvan als bijlage verzenden"
 
 msgid "Small"
 msgstr "Klein"
-
-msgid "Medium"
-msgstr "Middelmatig"
 
 msgid "Large"
 msgstr "Groot"

@@ -147,8 +147,8 @@ mod tests {
     #[test]
     fn without_a_background_every_theme_is_plain() {
         for theme in HoloTheme::ALL {
-            assert_eq!(Place::of(&HoloSettings { theme, background: false }), Place::Plain);
-            assert_ne!(Place::of(&HoloSettings { theme, background: true }), Place::Plain);
+            assert_eq!(Place::of(&HoloSettings { theme, background: false, ..Default::default() }), Place::Plain);
+            assert_ne!(Place::of(&HoloSettings { theme, ..Default::default() }), Place::Plain);
         }
     }
 }

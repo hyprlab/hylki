@@ -8660,6 +8660,16 @@ msgstr "Clar"
 msgid "Dark"
 msgstr "Fosc"
 
+msgid "Automatic (up to 1080p)"
+msgstr ""
+
+#, fuzzy
+msgid "Native"
+msgstr "Provisional: {subject}"
+
+msgid "Medium"
+msgstr "Mitjana"
+
 msgid "Aug 23, 2026"
 msgstr "23 d'agost de 2026"
 
@@ -9471,8 +9481,22 @@ msgid "Ctrl+Shift+M or the main menu turns it on."
 msgstr ""
 
 #, fuzzy
+msgid "Use Holo Mode"
+msgstr "Mode d'enfocament"
+
+#, fuzzy
 msgid "Show the background"
 msgstr "Mostra cada compte"
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Background Rendering"
+msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
 msgstr "Automàtic utilitza línies individuals en finestres amples."
@@ -12104,9 +12128,6 @@ msgstr "Envia com a adjunt en lloc d'això"
 
 msgid "Small"
 msgstr "Petita"
-
-msgid "Medium"
-msgstr "Mitjana"
 
 msgid "Large"
 msgstr "Gran"
