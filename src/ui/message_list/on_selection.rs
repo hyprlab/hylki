@@ -260,6 +260,10 @@ impl MessageList {
     }
 
     pub(super) fn on_step_conversation(&mut self, delta: i32) {
+        if self.rebuild_queued == Some(false) {
+            self.pending_step = Some(delta);
+            return;
+        }
         if self.shown.is_empty() {
             return;
         }

@@ -2,6 +2,8 @@
 //! keeping its stack the message list as that changes. The stage itself is
 //! `ui::holo`.
 
+use std::time::{Duration, Instant};
+
 use adw::prelude::*;
 use relm4::prelude::*;
 
@@ -40,6 +42,11 @@ pub(crate) enum HoloMsg {
     DrawnAhead(bool),
 }
 
+/// How long the list may take to have a message for the mode to begin with,
+/// and how often it is looked at meanwhile.
+const ROWS_MS: u128 = 6000;
+const LOOK_MS: u64 = 40;
+
 /// How much of a body is looked through for the page's first lines.
 const BODY_LIMIT: usize = 60_000;
 
@@ -58,6 +65,10 @@ pub(crate) struct Holo {
     told: (Vec<(Key, i32)>, Accounts),
     /// The list was asked to open its first message, since none was.
     stepped: bool,
+    /// Since when the mode is to come on, and whether another look at the
+    /// list is due for it.
+    since: Option<Instant>,
+    looks: bool,
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
     ahead: ahead::Ahead,
@@ -127,7 +138,7 @@ impl AppModel {
             HoloMsg::Stage(event) => self.on_holo_stage(event, sender),
             HoloMsg::LookAhead => self.on_look_ahead(),
             // Which every update of the app ends with.
-            HoloMsg::Look => {}
+            HoloMsg::Look => self.holo.looks = false,
             HoloMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
             HoloMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
@@ -285,6 +296,7 @@ impl AppModel {
 
     fn holo_is(&mut self, on: bool) {
         self.holo.on = on;
+        self.holo.since = on.then(Instant::now);
         self.holo.stepped = false;
         self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!on)));
         if let Some(action) = &self.holo.action {
@@ -362,9 +374,9 @@ impl AppModel {
             return;
         }
         let (before, after) = HoloStage::REACH;
-        let (stack, waiting) = {
+        let (stack, waiting, awaited) = {
             let list = self.message_list.model();
-            (list.stack(before, after), list.has_rows() && list.settled())
+            (list.stack(before, after), list.has_rows() && list.settled(), list.awaits_rows())
         };
         self.sync_wall();
         if stack.is_empty() {
@@ -376,8 +388,13 @@ impl AppModel {
             self.holo.stepped = false;
         }
         if stack.is_empty() && !stage.up() {
-            // Nothing to put on paper yet, or at all.
-            if !waiting {
+            // Nothing to put on paper yet, or at all. Coming back from the
+            // calendar, Contacts or Attachments the list is only being put
+            // up again, and nothing says when it is.
+            if awaited && self.holo.since.is_some_and(|s| s.elapsed().as_millis() < ROWS_MS) {
+                self.holo.stepped = false;
+                self.look_again();
+            } else if !waiting {
                 self.holo_is(false);
             }
             return;
@@ -419,6 +436,17 @@ impl AppModel {
         }
         self.holo.told = told;
         self.look_ahead();
+    }
+
+    /// Look at the list again shortly.
+    fn look_again(&mut self) {
+        if std::mem::replace(&mut self.holo.looks, true) {
+            return;
+        }
+        let s = self.self_sender.clone();
+        gtk::glib::timeout_add_local_once(Duration::from_millis(LOOK_MS), move || {
+            let _ = s.send(AppMsg::Holo(HoloMsg::Look));
+        });
     }
 
     /// What the panel at the right offers for the message in front, while it
@@ -554,7 +582,7 @@ impl AppModel {
         let slow = slot.transition_duration();
         slot.set_transition_duration(0);
         self.cover_with_composer(r.controller.widget());
-        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(100), move || {
+        gtk::glib::timeout_add_local_once(Duration::from_millis(100), move || {
             slot.set_transition_duration(slow);
         });
         if self.pane() != config::ReadingPane::Right {

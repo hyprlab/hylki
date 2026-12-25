@@ -64,6 +64,12 @@ impl MessageList {
         self.rebuild_queued.is_none()
     }
 
+    /// Whether rows are still to come: a view that is being opened, or one
+    /// whose mail is on its way.
+    pub(crate) fn awaits_rows(&self) -> bool {
+        !self.settled() || !self.loaded || (self.shown.is_empty() && !self.index_complete)
+    }
+
     /// Whether the list has a message to open.
     pub(crate) fn has_rows(&self) -> bool {
         (0..self.shown.len()).any(|p| !self.is_stub_at(p))

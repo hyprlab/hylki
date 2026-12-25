@@ -74,6 +74,9 @@ pub(crate) struct MessageList {
     /// copy, fresh thread links, a view switch's flag changes) collapse into
     /// one rebuild instead of one each.
     rebuild_queued: Option<bool>,
+    /// A step asked for while another view's rows are on their way: taken
+    /// from there, not from the rows that are about to go.
+    pending_step: Option<i32>,
     /// The view on show, as the app named it (`SetView`), and its content's
     /// fingerprint: a unified view is kept as built when left, and shown
     /// again from that if nothing in it changed.

@@ -23,6 +23,7 @@ impl MessageList {
             shared,
             input,
             rebuild_queued: None,
+            pending_step: None,
             view_key: None,
             view_fp: 0,
             views: std::collections::VecDeque::new(),

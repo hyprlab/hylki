@@ -160,6 +160,9 @@ impl MessageList {
             }
         }
         self.recheck_bound_rows();
+        if let Some(delta) = self.pending_step.take() {
+            self.on_step_conversation(delta);
+        }
         // The rows exist now: run the selection that waited for them.
         if let Some(key) = self.pending_select.take() {
             let _ = self.input.send(MessageListInput::SelectAndLoad(key));
