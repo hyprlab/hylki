@@ -26,6 +26,13 @@ Plain emoji (a smart folder's **Plain Emoji** switch) are drawn with
 under the SIL Open Font License 1.1, unmodified; the licence is in
 [data/fonts/NotoEmoji-OFL.txt](../data/fonts/NotoEmoji-OFL.txt).
 
+## The bust in Holo Mode
+
+The marble bust in the Vaporwave scene is modeled by `tools/gen-holo-bust.py`.
+It starts from a bald head of Blender's
+[Human Base Meshes](https://www.blender.org/download/demo-files/#assets) (CC0);
+the face is reshaped, and the hair, wreath, gown and socle are Hylki's own.
+
 ## New-mail sounds
 
 The built-in new-mail sounds (Click, Hum, String and Swing) are GNOME's alert

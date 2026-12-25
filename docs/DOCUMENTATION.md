@@ -3107,7 +3107,9 @@ computer yet are not downloaded for it while Hylki
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
   between them and a trail that leads away. Snow drifts down, and now and then a
   bough lets go of its load.
-- **Vaporwave:** a glowing grid, a low sun, palms and marble columns.
+- **Vaporwave:** a glowing grid on a polished floor, a sun cut into stripes,
+  palms, marble columns and a Greek bust with a gilt wreath in front of a neon
+  ring. Chrome balls, a crystal and other shapes float about and mirror it all.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes
   others with it, and leaves a clear track and a bead here and there.
@@ -3119,9 +3121,7 @@ computer yet are not downloaded for it while Hylki
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
 rush past. A slower graphics card gets fewer details, and without a graphics card
-the scene is a picture that stands still. Vaporwave looks a
-little grainy at first and gets finer over the next seconds, as more of the light
-in it is worked out.
+the scene is a picture that stands still.
 
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.

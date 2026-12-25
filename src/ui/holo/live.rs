@@ -14,9 +14,9 @@ mod garden;
 mod guests;
 mod lagoon;
 mod leaves;
+mod marble;
 mod meadow;
 mod mountains;
-mod painted;
 mod plants;
 mod rain;
 mod reef;
@@ -24,8 +24,8 @@ mod sea;
 mod shape;
 mod sky;
 mod stand;
-mod still;
 mod swimmers;
+mod vapor;
 mod wildflowers;
 mod winter;
 mod woods;
@@ -44,7 +44,7 @@ enum Parts {
     Meadow(meadow::Built),
     Bliss(bliss::Built),
     Lagoon(lagoon::Built),
-    Painted(&'static painted::Plan, Vec<u8>),
+    Vapor(vapor::Built),
     Rain(rain::Built),
     Forest(forest::Built),
     Reef(reef::Built),
@@ -66,13 +66,12 @@ pub(super) enum Site {
 impl Site {
     /// Takes a while.
     pub(super) fn build(self) -> Built {
-        let painted = |plan| Parts::Painted(plan, clouds::block());
         Built(match self {
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
             Site::Bliss => Parts::Bliss(bliss::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
             Site::Snowfall => Parts::Winter(winter::Built::new()),
-            Site::Vaporwave => painted(&painted::VAPORWAVE),
+            Site::Vaporwave => Parts::Vapor(vapor::Built::new()),
             Site::Rain => Parts::Rain(rain::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
             Site::Reef => Parts::Reef(reef::Built::new()),
@@ -167,9 +166,8 @@ struct Frame<'a> {
     eye: Eye,
     secs: f32,
     plenty: Plenty,
-    /// The picture's pixels, and those it would have on a fast card.
+    /// The picture's pixels.
     size: (i32, i32),
-    full: (i32, i32),
 }
 
 impl World {
@@ -182,7 +180,7 @@ impl World {
             Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
             Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
             Parts::Winter(b) => Box::new(winter::Winter::new(gl, b)?),
-            Parts::Painted(plan, block) => Box::new(painted::Painted::new(gl, plan, block)?),
+            Parts::Vapor(b) => Box::new(vapor::Vapor::new(gl, b)?),
         };
         Ok(Self {
             set,
@@ -260,7 +258,7 @@ impl World {
             let scale = scale * (TALLEST / h).min(1.0);
             (((w * scale) as i32).max(8), ((h * scale) as i32).max(8))
         };
-        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty: self.plenty, size: sized(self.plenty.scale), full: sized(1.0) }
+        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty: self.plenty, size: sized(self.plenty.scale) }
     }
 
     fn paint(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {

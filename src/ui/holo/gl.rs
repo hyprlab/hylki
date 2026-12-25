@@ -314,21 +314,6 @@ impl Gl {
         }
     }
 
-    /// Draw on all of `canvases` at once, which are of one size.
-    pub(super) fn over_all(&self, canvases: &[Canvas]) {
-        let Some(first) = canvases.first() else { return };
-        self.over(first);
-        let on: Vec<u32> = (0..canvases.len() as u32).map(|n| glow::COLOR_ATTACHMENT0 + n).collect();
-        // SAFETY: plain calls on the current context; the pictures are there
-        // for as long as the first canvas is drawn on.
-        unsafe {
-            for (canvas, at) in canvases.iter().zip(&on).skip(1) {
-                self.raw.framebuffer_texture_2d(glow::FRAMEBUFFER, *at, glow::TEXTURE_2D, Some(canvas.picture.id), 0);
-            }
-            self.raw.draw_buffers(&on);
-        }
-    }
-
     unsafe fn complete(&self) -> Result<(), String> {
         match self.raw.check_framebuffer_status(glow::FRAMEBUFFER) {
             glow::FRAMEBUFFER_COMPLETE => Ok(()),
