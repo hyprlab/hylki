@@ -3,6 +3,8 @@
 uniform mat4 uSee;
 uniform highp sampler2D uStars;
 uniform highp sampler2D uGas;
+uniform highp sampler2D uNext;
+uniform float uBetween;
 uniform vec2 uSize;      // the picture's pixels
 uniform float uGone;
 uniform float uTrail;    // how far is flown while a speck is looked at
@@ -36,9 +38,9 @@ void main() {
         head = a.xy / a.w;
         tail = b.xy / b.w;
         core = 9.0 * (0.5 + star.w) / y * unit;
-        light = smoothstep(DEEP, DEEP * 0.55, y) * smoothstep(1.5, 6.0, y) * (0.55 + 0.9 * uRush);
+        light = smoothstep(DEEP, DEEP * 0.55, y) * smoothstep(1.5, 6.0, y) * (1.15 + 0.30 * uRush);
         // Smaller than a pixel it is fainter instead.
-        float least = 0.65 * unit;
+        float least = 0.85 * unit;
         if (core < least) { light *= core / least; core = least; }
         core = min(core, 2.6 * unit);
         vLight = mix(vec3(0.70, 0.80, 1.0), vec3(1.0, 0.86, 0.72), fract(star.w * 7.3)) * light;
@@ -53,7 +55,7 @@ void main() {
         core = (0.62 + 0.95 * bright) * unit;
         light = 0.34 + 0.95 * bright;
         light *= 1.0 + 0.10 * sin(uSecs * (1.1 + 2.0 * fract(star.w * 5.1)) + star.w * 60.0);
-        float hidden = textureLod(uGas, head * 0.5 + 0.5, 0.0).a;
+        float hidden = mix(textureLod(uGas, head * 0.5 + 0.5, 0.0).a, textureLod(uNext, head * 0.5 + 0.5, 0.0).a, uBetween);
         light *= 1.0 - 0.70 * hidden;
         vSpikes = smoothstep(0.80, 1.0, bright);
         vLight = heat(star.w) * light;

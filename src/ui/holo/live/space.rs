@@ -1,6 +1,6 @@
-//! Space: stars and thin clouds of gas in the accounts' colors, which stand
-//! still, and dust that goes by, the faster the faster the stack is walked
-//! through.
+//! Space: stars, thin clouds of gas that slowly turn into others and go
+//! through the accounts' colors, and dust that goes by, the faster the faster
+//! the stack is walked through.
 
 use std::f32::consts::TAU;
 
@@ -18,14 +18,20 @@ const SPACE: &str = include_str!("space.glsl");
 /// How far one sheet of the stack is, in meters, and how far is flown in a
 /// second while nobody touches anything.
 const SHEET: f32 = 15.0;
-const DRIFT: f32 = 0.55;
+const DRIFT: f32 = 1.3;
 
 /// A row of the table of stars.
 const ROW: usize = 1024;
 const STARS: usize = 20 * ROW;
-const SPECKS: usize = ROW;
+/// The table has whole rows of them, and this many are drawn.
+const SPECKS: usize = 1600;
 /// How far off the last speck is, as space.stars.vert has it.
 const DEEP: f32 = 90.0;
+
+/// How long the clouds take from one time they are looked at to the next, in
+/// seconds, and in how many strips at most that is done.
+const STEP: f32 = 0.25;
+const STRIPS: i32 = 8;
 
 /// Where the light is that falls on the clouds, with the picture from -1 to 1
 /// across and up, and how far off: past the corner of a window of any shape.
@@ -60,7 +66,7 @@ fn stars() -> Vec<f32> {
 /// how far off at first, and a number of their own.
 fn specks() -> Vec<f32> {
     let mut dice = Dice::new(9);
-    (0..SPECKS)
+    (0..SPECKS.next_multiple_of(ROW))
         .flat_map(|_| {
             let (a, r) = (dice.between(0.0, TAU), dice.between(1.6, 34.0));
             [r * a.cos(), r * a.sin() - 4.0, dice.between(0.0, DEEP), dice.roll()]
@@ -92,11 +98,13 @@ pub(super) struct Space {
     even: Program,
     sky: Program,
     star: Program,
-    /// The clouds as they were looked at, and evened out.
+    /// The clouds of the step after next, and how many rows of them are there.
     raw: Option<Canvas>,
-    clouds: Option<Canvas>,
-    /// What they were taken for: they stand still, so once will do.
-    taken: Option<((i32, i32), Hues, f32)>,
+    rows: i32,
+    /// The clouds of this step and the next, evened out.
+    clouds: [Option<Canvas>; 2],
+    /// What they were taken for, and at which step.
+    taken: Option<(((i32, i32), Hues, f32), f32)>,
 }
 
 impl Space {
@@ -114,7 +122,8 @@ impl Space {
             sky: make("space sky", whole, &[SPACE, include_str!("space.sky.frag")])?,
             star: make("stars", include_str!("space.stars.vert"), &[include_str!("space.stars.frag")])?,
             raw: None,
-            clouds: None,
+            rows: 0,
+            clouds: [None, None],
             taken: None,
         })
     }
@@ -135,43 +144,95 @@ impl Space {
         frame.travel * SHEET + frame.secs * DRIFT
     }
 
-    /// The clouds, on a canvas of their own. Without a card it is smaller than
-    /// the picture.
+    /// The clouds as they are now. They change all the time but slowly, and
+    /// looking through them takes longest of all: so they are looked at a few
+    /// times a second, a strip in every picture, and fade from one time to the
+    /// next.
     fn take_clouds(&mut self, frame: &Frame) -> Result<(), String> {
         let gl = frame.gl;
-        let wanted = (frame.size, frame.hues, frame.plenty.detail);
-        if self.taken == Some(wanted) {
-            return Ok(());
-        }
+        let step = self.step(frame).0;
         let by = if gl.software { 2 } else { 1 };
         let (w, h) = ((frame.size.0 / by).max(4), (frame.size.1 / by).max(4));
-        for canvas in [&mut self.raw, &mut self.clouds] {
-            if canvas.as_ref().is_some_and(|c| (c.picture.width, c.picture.height) == (w, h)) {
-                continue;
+        let wanted = (frame.size, frame.hues, frame.plenty.detail);
+        match self.taken {
+            Some((of, last)) if of == wanted && step == last => {}
+            Some((of, last)) if of == wanted && step == last + 1.0 => {
+                self.look(frame, step + 1.0, h);
+                self.clouds.swap(0, 1);
+                self.even_out(frame, 1);
             }
-            let new = gl.deep_canvas(w, h)?;
-            if let Some(old) = canvas.replace(new) {
-                gl.drop_canvas(old);
+            _ => {
+                let [was, next] = &mut self.clouds;
+                for canvas in [&mut self.raw, was, next] {
+                    if canvas.as_ref().is_some_and(|c| (c.picture.width, c.picture.height) == (w, h)) {
+                        continue;
+                    }
+                    let new = gl.deep_canvas(w, h)?;
+                    if let Some(old) = canvas.replace(new) {
+                        gl.drop_canvas(old);
+                    }
+                }
+                for n in 0..2 {
+                    self.rows = 0;
+                    // Without a card it is one picture, of one time.
+                    self.look(frame, step + if gl.software { 0.0 } else { n as f32 }, h);
+                    self.even_out(frame, n);
+                }
             }
         }
-        let (Some(raw), Some(clouds)) = (&self.raw, &self.clouds) else { return Ok(()) };
-        gl.onto(raw);
-        let u = self.with(frame, &self.gas);
-        u.f("uSteps", (16.0 + 44.0 * frame.plenty.detail).round());
-        gl.draw(&self.square);
-
-        gl.onto(clouds);
-        self.with(frame, &self.even).picture("uGas", 1, Some(&raw.picture));
-        gl.draw(&self.square);
-        self.taken = Some(wanted);
+        self.taken = Some((wanted, step));
+        if !gl.software {
+            let due = (self.step(frame).1 * h as f32) as i32;
+            self.look(frame, step + 2.0, due.max(self.rows + h / STRIPS + 1).min(h));
+        }
         Ok(())
+    }
+
+    /// Which step of the clouds' own time it is, and how far into it.
+    fn step(&self, frame: &Frame) -> (f32, f32) {
+        let steps = frame.secs / STEP;
+        (steps.floor(), steps.fract())
+    }
+
+    /// Look at the clouds of that step, up to that row.
+    fn look(&mut self, frame: &Frame, step: f32, rows: i32) {
+        let gl = frame.gl;
+        let Some(raw) = &self.raw else { return };
+        if rows <= self.rows {
+            return;
+        }
+        // SAFETY: plain state on the current context.
+        unsafe {
+            gl.raw.enable(glow::SCISSOR_TEST);
+            gl.raw.scissor(0, self.rows, raw.picture.width, rows - self.rows);
+        }
+        gl.onto(raw);
+        self.with(frame, &self.gas).f("uSecs", step * STEP).f("uSteps", (16.0 + 44.0 * frame.plenty.detail).round());
+        gl.draw(&self.square);
+        // SAFETY: as above.
+        unsafe { gl.raw.disable(glow::SCISSOR_TEST) };
+        self.rows = rows;
+    }
+
+    /// What was looked at becomes one of the two times that are shown.
+    fn even_out(&mut self, frame: &Frame, which: usize) {
+        let (Some(raw), Some(clouds)) = (&self.raw, &self.clouds[which]) else { return };
+        frame.gl.onto(clouds);
+        self.with(frame, &self.even).picture("uGas", 1, Some(&raw.picture));
+        frame.gl.draw(&self.square);
+        self.rows = 0;
+    }
+
+    fn show_clouds(&self, frame: &Frame, u: &Uniforms) {
+        let [was, next] = self.clouds.each_ref().map(|c| c.as_ref().map(|c| &c.picture));
+        u.picture("uGas", 1, was).picture("uNext", 2, next).f("uBetween", self.step(frame).1);
     }
 
     /// The stars, or the specks that go by.
     fn draw_stars(&self, frame: &Frame, near: bool, count: usize) {
         let u = self.with(frame, &self.star);
-        u.table("uStars", 1, if near { self.specks } else { self.stars })
-            .picture("uGas", 2, self.clouds.as_ref().map(|c| &c.picture))
+        self.show_clouds(frame, &u);
+        u.table("uStars", 3, if near { self.specks } else { self.stars })
             .f("uNear", f32::from(u8::from(near)))
             .f("uTrail", 0.012 + 3.4 * frame.rush)
             .f("uRush", frame.rush);
@@ -200,7 +261,7 @@ impl Set for Space {
         self.take_clouds(frame)?;
 
         gl.onto(picture);
-        self.with(frame, &self.sky).picture("uGas", 1, self.clouds.as_ref().map(|c| &c.picture));
+        self.show_clouds(frame, &self.with(frame, &self.sky));
         gl.draw(&self.square);
         // SAFETY: as above.
         unsafe {
@@ -219,7 +280,7 @@ impl Set for Space {
         for t in [self.block, self.stars, self.specks] {
             gl.drop_table(t);
         }
-        for c in [self.raw, self.clouds].into_iter().flatten() {
+        for c in self.clouds.into_iter().chain([self.raw]).flatten() {
             gl.drop_canvas(c);
         }
         gl.drop_mesh(self.square);

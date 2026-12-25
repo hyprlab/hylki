@@ -4,10 +4,12 @@ in vec2 vUv;
 out vec4 oColor;
 
 uniform highp sampler2D uGas;
+uniform highp sampler2D uNext;
+uniform float uBetween;
 
 void main() {
     vec3 dir = normalize(vDir);
-    vec4 gas_ = textureLod(uGas, vUv, 0.0);
+    vec4 gas_ = mix(textureLod(uGas, vUv, 0.0), textureLod(uNext, vUv, 0.0), uBetween);
     // Never quite black: what is too far off to be seen one by one.
     float haze = block(dir * 0.55 + 0.2).a * block(dir * 1.7).b;
     // Several places along the accounts' colors, or one would end in a line.
