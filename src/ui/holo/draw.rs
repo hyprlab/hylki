@@ -13,7 +13,7 @@ use super::camera::{smooth, Layout, Pose, Rect, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
 use super::lift::{self, Heading};
-use super::live::{fit, Built, Moment};
+use super::live::{fit, Built, Hues, Moment};
 use super::place::{Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
 use super::sway::Stance;
@@ -70,6 +70,11 @@ impl Look {
             weights: weights(&colors),
             colors,
         }
+    }
+
+    /// The colors for the scenes.
+    pub(super) fn hues(&self) -> Hues {
+        Hues::new(&self.colors)
     }
 
     /// Come to its ground and paper from those of `old`.
@@ -419,7 +424,13 @@ impl Painter {
         }
         let (was, place) = view.scene.places();
         let wave = view.scene.wave(view.layout);
-        let moment = Moment { size: view.size, time: view.scene.time() };
+        let moment = Moment {
+            size: view.size,
+            time: view.scene.time(),
+            travel: view.scene.travel,
+            rush: view.scene.rush(),
+            hues: view.look.hues(),
+        };
         for room in self.rooms.iter_mut().filter(|r| r.place == place || (wave.is_some() && r.place == was)) {
             room.take(&self.gl, moment)?;
         }
@@ -516,11 +527,7 @@ impl Painter {
             .v3("uGround", view.look.ground)
             .v3("uDark", place.air())
             .f("uDim", view.scene.dim())
-            .f("uTime", view.scene.time())
-            .f("uBackdrop", f32::from(u8::from(place.lives())))
-            .f("uTravel", view.scene.travel)
             .f("uRush", view.scene.surge());
-        palette(&u, view.look);
         room.show(&u);
         self.gl.draw(&self.grid);
     }

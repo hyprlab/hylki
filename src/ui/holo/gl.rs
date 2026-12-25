@@ -384,6 +384,16 @@ impl Gl {
         }
     }
 
+    /// Let a settled canvas go on from its right edge at its left one, as a
+    /// map of a whole ball does.
+    pub(super) fn go_round(&self, canvas: &Canvas) {
+        // SAFETY: plain calls on the current context.
+        unsafe {
+            self.raw.bind_texture(glow::TEXTURE_2D, Some(canvas.picture.id));
+            self.raw.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, glow::REPEAT as i32);
+        }
+    }
+
     pub(super) fn draw(&self, mesh: &Mesh) {
         // SAFETY: the mesh's array and index buffer are bound together.
         unsafe {

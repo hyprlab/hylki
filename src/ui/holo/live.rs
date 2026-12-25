@@ -20,9 +20,11 @@ mod mountains;
 mod plants;
 mod rain;
 mod reef;
+mod rocks;
 mod sea;
 mod shape;
 mod sky;
+mod space;
 mod stand;
 mod swimmers;
 mod vapor;
@@ -41,6 +43,7 @@ use eye::Eye;
 pub(super) struct Built(Parts);
 
 enum Parts {
+    Space(space::Built),
     Meadow(meadow::Built),
     Bliss(bliss::Built),
     Lagoon(lagoon::Built),
@@ -53,6 +56,7 @@ enum Parts {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Site {
+    Space,
     Meadow,
     Bliss,
     Lagoon,
@@ -67,6 +71,7 @@ impl Site {
     /// Takes a while.
     pub(super) fn build(self) -> Built {
         Built(match self {
+            Site::Space => Parts::Space(space::Built::new()),
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
             Site::Bliss => Parts::Bliss(bliss::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
@@ -86,6 +91,32 @@ pub(super) struct Moment {
     pub(super) size: (i32, i32),
     /// Where the room's clock stands, 0 to 1 a round.
     pub(super) time: f32,
+    /// How many sheets have been walked past, and how fast that goes, 0 to
+    /// 1. Only space goes by.
+    pub(super) travel: f32,
+    pub(super) rush: f32,
+    pub(super) hues: Hues,
+}
+
+/// The accounts' colors.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Hues {
+    all: [[f32; 3]; 8],
+    count: usize,
+}
+
+impl Hues {
+    /// At least one, and no more than the shaders take.
+    pub(super) fn new(colors: &[[f32; 3]]) -> Self {
+        let mut all = [[0.36, 0.52, 0.86]; 8];
+        let count = colors.len().min(all.len());
+        all[..count].copy_from_slice(&colors[..count]);
+        Self { all, count: count.max(1) }
+    }
+
+    fn show(&self, u: &Uniforms) {
+        u.i("uCount", self.count as i32).v3s("uColors", &self.all[..self.count]);
+    }
 }
 
 /// How long one round of the room's clock is, in seconds.
@@ -168,11 +199,15 @@ struct Frame<'a> {
     plenty: Plenty,
     /// The picture's pixels.
     size: (i32, i32),
+    travel: f32,
+    rush: f32,
+    hues: Hues,
 }
 
 impl World {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
         let set: Box<dyn Set> = match &built.0 {
+            Parts::Space(b) => Box::new(space::Space::new(gl, b)?),
             Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
             Parts::Bliss(b) => Box::new(bliss::Bliss::new(gl, b)?),
             Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
@@ -240,9 +275,11 @@ impl World {
         if let Some((last, at)) = self.taken {
             let gone = at.elapsed().as_millis();
             let same = last.size == moment.size;
-            // The wind and the waves do with fewer pictures than frames.
+            // The wind and the waves do with fewer pictures than frames, what
+            // flies past does not.
             let rests = self.still && !self.set.busy();
-            if same && (rests || last == moment || gone < REST_MS) {
+            let slow = gone < REST_MS && last.travel == moment.travel;
+            if same && (rests || last == moment || slow) {
                 return Ok(());
             }
             self.secs += (moment.time - last.time).rem_euclid(1.0) * ROUND;
@@ -258,7 +295,7 @@ impl World {
             let scale = scale * (TALLEST / h).min(1.0);
             (((w * scale) as i32).max(8), ((h * scale) as i32).max(8))
         };
-        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty: self.plenty, size: sized(self.plenty.scale) }
+        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty: self.plenty, size: sized(self.plenty.scale), travel: moment.travel, rush: moment.rush, hues: moment.hues }
     }
 
     fn paint(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
@@ -298,4 +335,16 @@ pub(super) fn fit(gl: &Gl, canvas: &mut Option<Canvas>, w: i32, h: i32, samples:
     }
     *canvas = Some(gl.canvas(w, h, samples)?);
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn there_is_always_a_color_and_never_too_many() {
+        assert_eq!(Hues::new(&[]).count, 1);
+        assert_eq!(Hues::new(&[[1.0, 0.0, 0.0]]).all[0], [1.0, 0.0, 0.0]);
+        assert_eq!(Hues::new(&[[0.5; 3]; 12]).count, 8);
+    }
 }

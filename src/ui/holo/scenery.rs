@@ -10,7 +10,7 @@ use gtk::graphene;
 
 use crate::config::{HoloSettings, HoloTheme};
 
-use super::live::{Built, Moment};
+use super::live::{Built, Hues, Moment};
 use super::place::Place;
 use super::{HoloEvent, HoloStage, State};
 
@@ -110,7 +110,7 @@ impl HoloStage {
     /// The widgets over the room by how much goes on in it.
     fn dress_for_place(&self) {
         let stage = &self.0.stage;
-        if self.0.scene.borrow().stands_in().busy() {
+        if self.0.scene.borrow().stands_in().lives() {
             stage.add_css_class("busy");
         } else {
             stage.remove_css_class("busy");
@@ -120,7 +120,9 @@ impl HoloStage {
     /// What a picture of a place is taken for now.
     fn moment(&self) -> Moment {
         let scene = self.0.scene.borrow();
-        Moment { size: self.0.buffer.get(), time: scene.time() }
+        let look = self.0.look.borrow();
+        let hues = look.as_ref().map_or(Hues::new(&[]), |(look, _)| look.hues());
+        Moment { size: self.0.buffer.get(), time: scene.time(), travel: scene.travel, rush: scene.rush(), hues }
     }
 
     /// Put the place on the card that the first frame shows, or none if

@@ -88,6 +88,13 @@ impl Stand {
         }
     }
 
+    /// Draw all of one kind, or without a card the first few.
+    pub(super) fn draw_one(&self, gl: &Gl, u: &Uniforms, kind: usize) {
+        let (first, count) = self.runs[kind];
+        u.i("uFirst", first);
+        gl.draw_many(&self.meshes[kind], if gl.software { count.min(3) } else { count });
+    }
+
     pub(super) fn close(self, gl: &Gl) {
         gl.drop_table(self.table);
         for mesh in self.meshes {

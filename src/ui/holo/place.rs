@@ -1,5 +1,4 @@
-//! Where the stack stands: the plain dark, the stars, or one of the live
-//! scenes, with the light and the color of the air there.
+//! Where the stack stands: the plain dark or one of the live scenes, with the light and the color of the air there.
 
 use gtk::glib;
 
@@ -43,7 +42,8 @@ impl Place {
     /// What a sheet far off fades into.
     pub(super) fn air(self) -> [f32; 3] {
         match self {
-            Place::Plain | Place::Space => [0.030, 0.034, 0.052],
+            Place::Plain => [0.030, 0.034, 0.052],
+            Place::Space => [0.034, 0.032, 0.070],
             Place::Meadow | Place::Bliss => [0.50, 0.68, 0.90],
             Place::Vacation => [0.72, 0.40, 0.44],
             Place::Snowfall => [0.66, 0.72, 0.82],
@@ -54,12 +54,8 @@ impl Place {
         }
     }
 
-    /// Whether what lies over it needs a ground of its own to stand out.
-    pub(super) fn busy(self) -> bool {
-        !matches!(self, Place::Plain | Place::Space)
-    }
-
-    /// Whether anything in it moves by itself.
+    /// Whether there is anything in it, which moves by itself. What lies
+    /// over that needs a ground of its own to stand out.
     pub(super) fn lives(self) -> bool {
         self != Place::Plain
     }
@@ -67,7 +63,8 @@ impl Place {
     /// The scene it is, if it is one.
     fn site(self) -> Option<Site> {
         match self {
-            Place::Plain | Place::Space => None,
+            Place::Plain => None,
+            Place::Space => Some(Site::Space),
             Place::Meadow => Some(Site::Meadow),
             Place::Bliss => Some(Site::Bliss),
             Place::Vacation => Some(Site::Lagoon),
