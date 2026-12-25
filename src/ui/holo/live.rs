@@ -2,9 +2,11 @@
 //! anew for every picture. x goes to the right, y into the depth and z up, in
 //! meters.
 
+mod bare;
 mod beach;
 mod bliss;
 mod clouds;
+mod conifers;
 mod drops;
 mod eye;
 mod forest;
@@ -25,6 +27,7 @@ mod stand;
 mod still;
 mod swimmers;
 mod wildflowers;
+mod winter;
 mod woods;
 
 use std::time::Instant;
@@ -45,6 +48,7 @@ enum Parts {
     Rain(rain::Built),
     Forest(forest::Built),
     Reef(reef::Built),
+    Winter(winter::Built),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,7 +71,7 @@ impl Site {
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
             Site::Bliss => Parts::Bliss(bliss::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
-            Site::Snowfall => painted(&painted::SNOWFALL),
+            Site::Snowfall => Parts::Winter(winter::Built::new()),
             Site::Vaporwave => painted(&painted::VAPORWAVE),
             Site::Rain => Parts::Rain(rain::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
@@ -177,6 +181,7 @@ impl World {
             Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
             Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
             Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
+            Parts::Winter(b) => Box::new(winter::Winter::new(gl, b)?),
             Parts::Painted(plan, block) => Box::new(painted::Painted::new(gl, plan, block)?),
         };
         Ok(Self {

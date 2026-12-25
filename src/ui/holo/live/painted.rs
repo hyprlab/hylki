@@ -1,5 +1,5 @@
 //! The scenes that mostly stand still: plates with the light of all that
-//! does, and one shader that draws the snow or the glow of the neon over them.
+//! does, and one shader that draws the glow of the neon over them.
 
 use glow::HasContext;
 
@@ -25,24 +25,6 @@ pub(super) struct Plan {
 }
 
 const OVER: &str = include_str!("over.glsl");
-
-pub(super) static SNOWFALL: Plan = Plan {
-    name: "snowfall",
-    at: [0.0, 0.0, 1.75],
-    pitch: 6.0,
-    opening: 46.0,
-    still: Sketch {
-        source: &[include_str!("woods.glsl"), include_str!("snowfall.still.frag")],
-        most: 90.0,
-        turns: 2,
-        lump: 2.0,
-        things: 10,
-        lights: &[16, 12],
-        keen: 1.8,
-    },
-    live: &[include_str!("snowfall.frag")],
-    exposure: 0.90,
-};
 
 pub(super) static VAPORWAVE: Plan = Plan {
     name: "vaporwave",

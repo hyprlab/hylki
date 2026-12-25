@@ -20,8 +20,8 @@
 - **New: eight themes for Holo Mode.** **Space** is a dark room with drifting
   stars. The others are 3D scenes drawn live: **Meadow**, grass and wildflowers
   before snowy mountains; **Vacation**, a tropical beach at sunset; **Winter
-  Woods**, firs in falling snow; **Vaporwave**; **Rainy Window**, drops running
-  down the glass in front of misty mountains; **Rainforest**; and **Coral
+  Woods**, snowy trees and a low sun; **Vaporwave**; **Rainy Window**, drops
+  running down the glass in front of misty mountains; **Rainforest**; and **Coral
   Reef**, with fish that come and go. Pick one in **Settings → Holo Mode** or
   from the handle on the top edge of the mode itself: the new scene spreads out
   from there behind a wave of light. **Show the background** in Settings turns

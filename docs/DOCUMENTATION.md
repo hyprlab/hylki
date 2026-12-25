@@ -3104,7 +3104,9 @@ computer yet are not downloaded for it while Hylki
   and the sun comes through them in beams.
 - **Vacation:** a tropical beach at sunset, with swaying palms, waves that run up
   the sand and a coral reef under clear water.
-- **Winter Woods:** snow drifting down among the firs.
+- **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
+  between them and a trail that leads away. Snow drifts down, and now and then a
+  bough lets go of its load.
 - **Vaporwave:** a glowing grid, a low sun, palms and marble columns.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and run down it.
@@ -3116,9 +3118,9 @@ computer yet are not downloaded for it while Hylki
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
 rush past. A slower graphics card gets fewer details, and without a graphics card
-the scene is a picture that stands still. Winter Woods and Vaporwave look a
-little grainy at first and get finer over the next seconds, as more of the light
-in them is worked out.
+the scene is a picture that stands still. Vaporwave looks a
+little grainy at first and gets finer over the next seconds, as more of the light
+in it is worked out.
 
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.
