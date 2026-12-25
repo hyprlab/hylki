@@ -226,6 +226,22 @@ fn ctrl_scroll_zoom(
     scroll
 }
 
+/// Whether Shift was held at the last press on `widget`, for a handler that
+/// is told of a click but not with which keys. To be taken: a click by the
+/// keyboard has no press.
+pub(crate) fn shift_presses(widget: &impl gtk::prelude::IsA<gtk::Widget>) -> std::rc::Rc<std::cell::Cell<bool>> {
+    use gtk::prelude::*;
+    let shift = std::rc::Rc::new(std::cell::Cell::new(false));
+    let press = gtk::GestureClick::new();
+    press.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let held = shift.clone();
+    press.connect_pressed(move |press, _, _, _| {
+        held.set(press.current_event_state().contains(gtk::gdk::ModifierType::SHIFT_MASK));
+    });
+    widget.add_controller(press);
+    shift
+}
+
 /// Whether a menu (any popover) under `widget` is showing.
 pub(crate) fn has_open_popover(widget: &gtk::Widget) -> bool {
     use gtk::prelude::*;

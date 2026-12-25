@@ -141,7 +141,7 @@ impl HoloStage {
         {
             let mut scene = inner.scene.borrow_mut();
             *scene = Scene::new();
-            scene.slowly = inner.slowly.get();
+            scene.slowly = inner.slowly.take();
             let from: Vec<(Key, i32, Option<Rect>)> =
                 stack.iter().zip(&places).map(|((k, p), (_, r))| (*k, *p, *r)).collect();
             scene.turn_in(cuts, &from);
@@ -896,6 +896,7 @@ impl HoloStage {
         let size = (inner.panes.width() as f32, inner.panes.height() as f32);
         {
             let mut scene = inner.scene.borrow_mut();
+            scene.slowly = inner.slowly.take();
             scene.turn_out(cuts, &places);
             if still.is_none() || self.still_life() {
                 scene.finish();

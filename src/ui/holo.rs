@@ -203,6 +203,7 @@ struct Inner {
     empty: Cell<bool>,
     /// The film stands while the window is being put together under it.
     paused: Cell<bool>,
+    /// The way in or out that comes next is to be slow.
     slowly: Cell<bool>,
     controls: Cell<f32>,
     /// How far the drawers at the right, at the left and at the top are out,
@@ -664,7 +665,13 @@ impl HoloStage {
         };
         on(&self.0.deeper, HoloEvent::Step(1));
         on(&self.0.nearer, HoloEvent::Step(-1));
-        on(close, HoloEvent::Leave);
+        let (weak, shift) = (Rc::downgrade(&self.0), crate::ui::shift_presses(close));
+        close.connect_clicked(move |_| {
+            if let Some(inner) = weak.upgrade() {
+                inner.slowly.set(shift.take());
+                (inner.emit)(HoloEvent::Leave);
+            }
+        });
         let motion = gtk::EventControllerMotion::new();
         let weak = Rc::downgrade(&self.0);
         motion.connect_enter(move |_, _, _| {

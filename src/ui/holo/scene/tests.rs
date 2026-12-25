@@ -287,20 +287,23 @@ fn the_pointer_passes_from_sheet_to_sheet() {
 }
 
 #[test]
-fn only_the_way_in_can_be_slow() {
-    let way_in = |slowly: bool| {
+fn the_way_in_and_the_way_out_can_be_slow() {
+    let ways = |slowly: bool| {
         let mut s = entered();
         s.slowly = slowly;
-        let mut frames = 0_i32;
-        while s.phase == Phase::In {
-            s.step(16.0 * s.pace());
-            frames += 1;
-        }
-        (s, frames)
+        let run = |s: &mut Scene, way: Phase| {
+            let mut frames = 0_i32;
+            while s.phase == way {
+                s.step(16.0 * s.pace());
+                frames += 1;
+            }
+            frames
+        };
+        let way_in = run(&mut s, Phase::In);
+        assert_eq!((s.phase, s.pace()), (Phase::Rest, 1.0));
+        s.turn_out(Vec::new(), &[]);
+        (way_in, run(&mut s, Phase::Out))
     };
-    let ((_, quick), (mut s, slow)) = (way_in(false), way_in(true));
-    assert!((slow - 4 * quick).abs() <= 4, "{slow} {quick}");
-    assert_eq!(s.pace(), 1.0);
-    s.turn_out(Vec::new(), &[]);
-    assert_eq!(s.pace(), 1.0);
+    let (quick, slow) = (ways(false), ways(true));
+    assert!((slow.0 - 4 * quick.0).abs() <= 4 && (slow.1 - 4 * quick.1).abs() <= 4, "{slow:?} {quick:?}");
 }
