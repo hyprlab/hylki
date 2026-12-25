@@ -3099,9 +3099,10 @@ computer yet are not downloaded for it while Hylki
 
 - **Space:** a dark room with drifting stars and beams of light in the colors of
   your accounts.
-- **Bliss:** a green meadow under a blue sky. The wind goes through the grass and
-  the flowers, clouds drift over and throw their shadows on the hills, and the
-  sun comes through them in beams.
+- **Meadow:** a hillside of grass and wildflowers, with oaks and a farm track,
+  before snowy mountains. The wind goes through the grass and the leaves, clouds
+  drift over and throw their shadows on the hills, and the sun comes through
+  them in beams.
 - **Vacation:** a tropical beach at sunset, with swaying palms, waves that run up
   the sand and a coral reef under clear water.
 - **Winter Woods:** snow drifting down among the firs.

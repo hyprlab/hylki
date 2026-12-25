@@ -36,9 +36,18 @@ void main() {
     // Past the tables nobody knows how high the ground lies.
     vec2 on = abs((foot - uField.xy) / uField.z - 0.5);
     here *= 1.0 - smoothstep(0.46, 0.495, max(on.x, on.y));
+    if (here <= 0.0) {
+        gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+        vColor = vec3(0.0);
+        return;
+    }
     // Tufts stand higher than what grows between them.
     float tuft = textureLod(uBlock, vec3(foot / 5.5, 0.4), 0.0).g;
-    float high = uBlade.x * (0.50 + 0.55 * a.w + 1.15 * max(tuft - 0.45, 0.0)) * here;
+    float tall = rank(foot);
+    vec2 worn = track(foot);
+    float high = uBlade.x * (0.42 + 0.60 * a.w + 1.35 * max(tuft - 0.42, 0.0)) * (0.78 + 0.75 * tall) * here;
+    // Trodden down by the track, and gone where the wheels run.
+    high *= (1.0 - 0.52 * worn.y) * (1.0 - smoothstep(0.25, 0.75, worn.x + 0.3 * (a.z - 0.5)));
     float wide = max(uBlade.y * (0.75 + 0.5 * b.y), 1.15 * uPixel * far);
 
     int last = uPoints - 1;
@@ -68,11 +77,16 @@ void main() {
     vec3 dir = normalize(off);
     float open = sunny(foot) * cloudless(foot);
     float toward = max(dot(dir, uSun), 0.0);
-    vec3 base = green(foot) * (0.72 + 0.56 * b.y);
-    base = mix(base, vec3(0.30, 0.27, 0.07), 0.38 * step(0.90, b.x) * t);
+    vec3 base = green(foot) * (0.62 + 0.76 * b.y);
+    // Some of another kind, blue-green or yellow, and some gone dry.
+    base = mix(base, vec3(0.045, 0.130, 0.050), 0.65 * step(0.80, a.z));
+    base = mix(base, vec3(0.190, 0.235, 0.035), 0.55 * step(a.z, 0.16));
+    base = mix(base, vec3(0.340, 0.290, 0.100), 0.52 * step(0.95 - 0.12 * tall, b.x) * (0.4 + 0.6 * t));
+    if (far > 26.0) base = flowered(base, foot, smoothstep(26.0, 80.0, far) * smoothstep(0.2, 1.0, t));
     // Deep in the grass there is little light; the tips have it all.
-    float deep = mix(0.20, 1.0, pow(t, 0.8)) * mix(0.75, 1.15, tuft);
+    float deep = mix(0.14, 1.0, pow(t, 0.9)) * mix(0.62, 1.22, tuft);
     deep = mix(deep, 0.80 + 0.20 * t, smoothstep(12.0, 60.0, far));
+    deep = mix(deep, 0.75 + 0.35 * t, 0.8 * worn.y);
     float slope = clamp(dot(n, uSun) * 0.92 + 0.12, 0.0, 1.0);
     vec3 light = SUNLIGHT * open * (slope * (0.72 + 0.50 * abs(dot(face, uSun)))
                + (0.16 + 0.62 * pow(toward, 3.0)) * t * vec3(0.92, 1.05, 0.30));

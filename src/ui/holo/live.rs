@@ -12,6 +12,7 @@ mod guests;
 mod lagoon;
 mod leaves;
 mod meadow;
+mod mountains;
 mod painted;
 mod plants;
 mod rain;
@@ -22,6 +23,8 @@ mod sky;
 mod stand;
 mod still;
 mod swimmers;
+mod trees;
+mod wildflowers;
 mod woods;
 
 use std::time::Instant;

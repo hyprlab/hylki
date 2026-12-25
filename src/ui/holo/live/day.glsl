@@ -8,7 +8,8 @@ const vec2 WIND = vec2(9.0, 2.5);          // meters a second
 const float CLEAR = 26000.0;                // how far off they are seen
 const float THICK = 0.021;
 const vec3 CLOUDLIGHT = vec3(2.5, 2.33, 2.1);
-const vec3 SHADE_LOW = vec3(0.46, 0.56, 0.74), SHADE_HIGH = vec3(0.80, 0.98, 1.30);
+const vec3 SHADE_LOW = vec3(0.50, 0.62, 0.84), SHADE_HIGH = vec3(1.02, 1.20, 1.52);
+const float FOLDS = 1.0;                   // how dark it is between their heaps
 const float COVER = 0.58;
 const float PARTED = 0.30;                 // how far they part before the sun
 const vec3 BEAM = vec3(0.94, 0.95, 0.90);

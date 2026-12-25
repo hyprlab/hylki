@@ -10,6 +10,7 @@ const float CLEAR = 60000.0;
 const float THICK = 0.011;
 const vec3 CLOUDLIGHT = vec3(3.7, 1.20, 0.52);
 const vec3 SHADE_LOW = vec3(0.52, 0.20, 0.31), SHADE_HIGH = vec3(0.36, 0.22, 0.46);
+const float FOLDS = 0.0;                   // how dark it is between their heaps
 const float COVER = 0.535;
 const float PARTED = 0.85;                 // how far they part before the sun
 const vec3 BEAM = vec3(1.0, 0.46, 0.18) * 0.55;

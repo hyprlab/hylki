@@ -97,7 +97,7 @@ fn a_step_deeper_brings_the_next_one_forward() {
     assert_eq!(s.rush(), 0.0);
     s.stand_in(Place::Space);
     assert!(s.rush() > 0.1);
-    s.stand_in(Place::Bliss);
+    s.stand_in(Place::Meadow);
     assert_eq!((s.rush(), s.split()), (0.0, 0.0));
     run(&mut s, 1200.0);
     assert!(s.front_settled() && !s.moving());
@@ -189,14 +189,14 @@ fn one_sheet_is_up_at_a_time() {
 #[test]
 fn the_room_moves_only_when_it_may() {
     let mut s = entered();
-    s.stand_in(Place::Bliss);
+    s.stand_in(Place::Meadow);
     for _ in 0..200 {
         assert!(s.drift(true, 16.0));
     }
     let at = s.time();
     assert!(at > 0.0 && at < 1.0);
     s.turn_to(Place::Plain, (0.5, 0.0), false);
-    assert_eq!(s.places(), (Place::Bliss, Place::Plain));
+    assert_eq!(s.places(), (Place::Meadow, Place::Plain));
     assert!(s.turning());
     for _ in 0..200 {
         s.drift(true, 16.0);
@@ -212,7 +212,7 @@ fn the_wave_crosses_the_whole_window() {
     let l = layout();
     let mut s = entered();
     s.stand_in(Place::Space);
-    s.turn_to(Place::Bliss, (0.2, 0.1), false);
+    s.turn_to(Place::Meadow, (0.2, 0.1), false);
     let start = s.wave(&l).unwrap();
     assert!(start.front < -0.1);
     assert_eq!(start.air(start.from.0, start.from.1), 0.0);

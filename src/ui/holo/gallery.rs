@@ -93,7 +93,7 @@ glib::wrapper! {
 pub(crate) fn theme_picture(theme: HoloTheme) -> Option<gdk::Texture> {
     let file: &'static [u8] = match theme {
         HoloTheme::Space => include_bytes!("../../../data/holo/space-small.jpg"),
-        HoloTheme::Bliss => include_bytes!("../../../data/holo/bliss-small.jpg"),
+        HoloTheme::Meadow => include_bytes!("../../../data/holo/meadow-small.jpg"),
         HoloTheme::Vacation => include_bytes!("../../../data/holo/vacation-small.jpg"),
         HoloTheme::Snowfall => include_bytes!("../../../data/holo/snowfall-small.jpg"),
         HoloTheme::Vaporwave => include_bytes!("../../../data/holo/vaporwave-small.jpg"),

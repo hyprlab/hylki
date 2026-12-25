@@ -14,7 +14,9 @@ pub(crate) enum HoloTheme {
     #[default]
     Space,
     /// Green hills under a blue sky.
-    Bliss,
+    /// `bliss` is what it was called at first.
+    #[serde(alias = "bliss")]
+    Meadow,
     /// A lagoon at sunset.
     Vacation,
     /// Snow coming down among the firs.
@@ -32,7 +34,7 @@ pub(crate) enum HoloTheme {
 impl HoloTheme {
     pub(crate) const ALL: [HoloTheme; 8] = [
         HoloTheme::Space,
-        HoloTheme::Bliss,
+        HoloTheme::Meadow,
         HoloTheme::Vacation,
         HoloTheme::Snowfall,
         HoloTheme::Vaporwave,
@@ -45,7 +47,7 @@ impl HoloTheme {
     pub(crate) fn label(self) -> &'static str {
         match self {
             HoloTheme::Space => i18n_noop("Space"),
-            HoloTheme::Bliss => i18n_noop("Bliss"),
+            HoloTheme::Meadow => i18n_noop("Meadow"),
             HoloTheme::Vacation => i18n_noop("Vacation"),
             HoloTheme::Snowfall => i18n_noop("Winter Woods"),
             HoloTheme::Vaporwave => i18n_noop("Vaporwave"),
@@ -82,4 +84,18 @@ pub(crate) fn load_holo() -> HoloSettings {
 
 pub(crate) fn save_holo(holo: &HoloSettings) {
     save_plain_toml(holo_path(), holo);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_theme_saved_by_its_old_name_is_still_that_theme() {
+        for name in ["bliss", "meadow"] {
+            let holo: HoloSettings = toml::from_str(&format!("theme = \"{name}\"")).unwrap();
+            assert_eq!(holo.theme, HoloTheme::Meadow);
+        }
+        assert!(toml::to_string(&HoloSettings { theme: HoloTheme::Meadow, background: true }).unwrap().contains("\"meadow\""));
+    }
 }

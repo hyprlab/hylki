@@ -86,7 +86,13 @@ void main() {
             float lit = 0.72 * exp(-before) + 0.28 * exp(-0.22 * before);
             lit *= 1.0 - 0.55 * exp(-d * 5.0);
             float high = clamp((p.z - BASE) / (TOP - BASE), 0.0, 1.0);
-            vec3 light = CLOUDLIGHT * lit * glow + mix(SHADE_LOW, SHADE_HIGH, sqrt(high)) * 0.62;
+            vec3 shade = mix(SHADE_LOW, SHADE_HIGH, sqrt(high)) * 0.62;
+            if (FOLDS > 0.0) {
+                // What of the sky above gets down between the heaps.
+                float above = 34.0 * dense(p + vec3(-9.0, -12.0, 26.0), true) + 140.0 * dense(p + vec3(-32.0, -40.0, 105.0), false);
+                shade *= mix(1.0, 0.36 + 0.92 * exp(-0.030 * above), FOLDS);
+            }
+            vec3 light = CLOUDLIGHT * lit * glow + shade;
             float through = exp(-d * THICK * close);
             sum += left * (1.0 - through) * light;
             left *= through;
