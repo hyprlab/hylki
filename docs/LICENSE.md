@@ -31,8 +31,8 @@ under the SIL Open Font License 1.1, unmodified; the licence is in
 The head of David in the Vaporwave scene is made by `tools/gen-holo-bust.py` from
 [a 3D scan](https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti,_Hoved_fra_statuen_af_David,_,_KAS2232,_Statens_Museum_for_Kunst,_3D_model.stl)
 of the plaster cast KAS2232 in the Statens Museum for Kunst, Copenhagen, after
-the statue by Michelangelo. The scan is in the public domain. It has fewer faces
-here and stands on a socle of Hylki's own.
+the statue by Michelangelo. The scan is in the public domain. Here the head
+has fewer faces and blank eyes, and it stands on a socle of Hylki's own.
 
 ## New-mail sounds
 

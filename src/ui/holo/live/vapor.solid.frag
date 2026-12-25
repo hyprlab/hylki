@@ -180,7 +180,9 @@ void main() {
     vec3 light = vec3(1.34, 0.84, 0.80) * key_ * mix(0.65, 1.0, open);
     vec3 sky = mix(vec3(0.42, 0.055, 0.36) * (0.45 + 0.55 * exp(-vAt.z * 0.45)), vec3(0.22, 0.13, 0.50), 0.5 + 0.5 * n.z);
     light += sky * 0.80 * open * open;
-    light += vec3(1.45, 0.42, 0.32) * max(dot(n, SUN), 0.0) * mix(0.4, 1.0, open);
+    // Nothing throws a shadow in the sun's light, so hollows shut it out: else it
+    // would shine through a head into the corners of its eyes.
+    light += vec3(1.45, 0.42, 0.32) * max(dot(n, SUN), 0.0) * smoothstep(0.35, 0.95, open);
     // The nearest of the ring lights the most.
     vec3 to = vAt - RING;
     vec3 near = RING + vec3(normalize(to.xz + 1e-4) * ROUND, 0.0).xzy - vAt;
