@@ -21,5 +21,6 @@ void main() {
     vec2 p = vec2(dot(q, way) / (1.0 + long_), dot(q, vec2(-way.y, way.x)) * sqrt(1.0 + long_));
     float w = max(1.0 - dot(p, p) / 1.9, 0.0);
     w *= w * vHow.w;
-    oColor = vec4(w, w * vSize, 0.0, 0.0);
+    // A thread is so flat that it hardly bends the light.
+    oColor = vec4(w, w * vSize * (vOwn < 0.0 ? 0.42 : 1.0), 0.0, 0.0);
 }
