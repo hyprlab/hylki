@@ -32,7 +32,7 @@ vec2 thick(vec3 p, float much, float lod) {
     // Nothing finer can bring it back from there.
     if (d < -0.34) return vec2(0.0);
     vec4 fine = textureLod(uBlock, q * 3.1, lod);
-    vec4 tiny = textureLod(uBlock, q * 8.3 + 0.10 * fine.bar, lod);
+    vec4 tiny = textureLod(uBlock, q * 8.3 + 0.10 * fine.bar, lod + 0.8);
     // Threads, where two of the soft ones meet.
     float thread = 1.0 - abs(2.0 * fine.b - 1.0);
     thread = thread * thread * 0.7 + 0.5 * (1.0 - abs(2.0 * tiny.a - 1.0)) * thread;
@@ -45,7 +45,7 @@ void main() {
     float much = bank(dir);
     const float NEAR = 16.0, FAR = 118.0;
     float by = (FAR - NEAR) / uSteps;
-    // The sixteen pixels of a square each start elsewhere; space.sky.frag
+    // The sixteen pixels of a square each start elsewhere; space.even.frag
     // puts them together again.
     ivec2 cell = ivec2(gl_FragCoord.xy) & 3;
     int a = cell.x ^ cell.y;

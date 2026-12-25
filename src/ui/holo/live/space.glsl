@@ -6,7 +6,6 @@ uniform highp sampler3D uBlock;
 uniform vec3 uStar;      // where the star stands that lights it all
 uniform float uSecs;
 uniform float uGone;     // how far has been flown, in meters
-uniform float uPixel;    // how much a pixel takes in at a distance of 1
 uniform int uCount;
 uniform vec3 uColors[8];
 

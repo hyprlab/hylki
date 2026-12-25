@@ -20,7 +20,6 @@ mod mountains;
 mod plants;
 mod rain;
 mod reef;
-mod rocks;
 mod sea;
 mod shape;
 mod sky;

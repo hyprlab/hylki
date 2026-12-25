@@ -9,14 +9,7 @@ uniform vec3 uUp;
 
 void main() {
     vec3 dir = normalize(vDir);
-    // The clouds are coarser than the picture, and were looked at in steps
-    // that differ from pixel to pixel: both are evened out.
-    vec2 texel = 1.0 / vec2(textureSize(uGas, 0));
-    vec4 gas_ = vec4(0.0);
-    for (int i = 0; i < 16; i++) {
-        vec2 at = vec2(float(i % 4), float(i / 4)) - 1.5;
-        gas_ += textureLod(uGas, vUv + at * texel, 0.0) / 16.0;
-    }
+    vec4 gas_ = textureLod(uGas, vUv, 0.0);
     // Never quite black: what is too far off to be seen one by one.
     float haze = block(dir * 0.55 + 0.2).a * block(dir * 1.7).b;
     vec3 c = mix(vec3(0.0035, 0.0040, 0.0120), gas(side_of(dir)) * 0.030, 0.35) * (0.5 + 1.8 * haze);
