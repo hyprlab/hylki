@@ -874,7 +874,7 @@ impl HoloStage {
         let since = Instant::now();
         glib::timeout_add_local(Duration::from_millis(SETTLE_MS), move || {
             // The reader may be going back to the app's own colors.
-            if this.0.swap.held() && since.elapsed() < PATIENCE {
+            if this.0.swap.held() && since.elapsed() < Duration::from_millis(350) {
                 return glib::ControlFlow::Continue;
             }
             let (panes, this) = (this.0.panes.clone(), this.clone());

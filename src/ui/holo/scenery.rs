@@ -15,8 +15,9 @@ use super::place::Place;
 use super::{HoloEvent, HoloStage, State};
 
 /// How long the window is kept as it is on the way in for the place to be
-/// built. Past that it comes up behind the sheets.
-pub(super) const PATIENCE: Duration = Duration::from_millis(350);
+/// built. Past that it comes up behind the sheets, out of the black, which is
+/// worse than a start that comes a little later.
+pub(super) const PATIENCE: Duration = Duration::from_millis(900);
 
 /// How long the first frame waits for the place to be ready on the card.
 /// Past that it comes up behind the sheets too.
