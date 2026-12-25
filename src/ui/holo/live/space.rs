@@ -113,15 +113,22 @@ struct Look {
 #[derive(Default)]
 struct Clock {
     at: f32,
-    last: Look,
+    /// None before the first picture.
+    last: Option<Look>,
     /// What a step comes to now.
     pace: Look,
 }
 
 impl Clock {
     fn go(&mut self, now: Look) {
-        let gone = Look { secs: now.secs - self.last.secs, deep: now.deep - self.last.deep };
-        self.last = now;
+        let Some(last) = self.last.replace(now) else {
+            // Their time starts anywhere, and no time has gone by to get
+            // there: the first looks would be hours apart, and the clouds
+            // turn into quite others as soon as they are seen.
+            self.pace = Look { secs: STEP, deep: 0.0 };
+            return;
+        };
+        let gone = Look { secs: now.secs - last.secs, deep: now.deep - last.deep };
         // Never past a look that has not been finished.
         let by = (gone.secs.max(0.0) / STEP + gone.deep.abs() / STEP_FLOWN).min(0.5);
         if by > 0.0 {
@@ -137,8 +144,8 @@ impl Clock {
 
     /// Where things will be once that step is there.
     fn ahead(&self, step: f32) -> Look {
-        let by = step - self.at;
-        Look { secs: self.last.secs + by * self.pace.secs, deep: self.last.deep + by * self.pace.deep }
+        let (by, last) = (step - self.at, self.last.unwrap_or_default());
+        Look { secs: last.secs + by * self.pace.secs, deep: last.deep + by * self.pace.deep }
     }
 }
 
@@ -390,6 +397,9 @@ mod tests {
         let mut clock = Clock::default();
         let (mut now, mut step) = (Look { secs: 100.0, deep: 0.0 }, None);
         clock.go(now);
+        // Wherever their time starts, the first ones are of about then.
+        assert_eq!(clock.step(), (0.0, 0.0));
+        assert_eq!([0.0, 1.0, 2.0].map(|step| clock.ahead(step).secs), [100.0, 100.0 + STEP, 100.0 + 2.0 * STEP]);
         for frame in 0..900 {
             let speed = if (300..600).contains(&frame) { 0.4 } else { 0.0 };
             now = Look { secs: now.secs + 0.016 * CALM, deep: now.deep - speed };
