@@ -3141,8 +3141,11 @@ screen.
   **Automatic** goes by the graphics card, and **Low**, **Medium** and **High**
   are kept to whatever it is.
 
-With both on automatic a very slow graphics card shows a picture that stands
-still, and so does a computer without one, whatever is chosen.
+A computer without a graphics card shows a finished picture of the theme instead,
+1920 by 1080 pixels large, on which nothing moves. So does one with a very slow
+card, unless both settings are on something other than automatic, and some scenes
+are too much for it even then. In the picture the clouds of **Space** do not have
+the colors of your accounts.
 
 **Use Holo Mode** at the top of the page turns the mode off altogether. The button
 leaves the account rail, the menu item is greyed out, and the shortcut and the

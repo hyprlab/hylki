@@ -1,11 +1,18 @@
 //! Where the stack stands: the plain dark or one of the live scenes, with the light and the color of the air there.
 
-use gtk::glib;
+use gtk::{gdk, glib};
 
 use crate::config::{HoloSettings, HoloTheme};
 
 use super::gl::{Gl, Program, Uniforms};
 use super::live::{Built, Moment, Site, World};
+use super::photo::{self, Photo};
+
+/// What a place is made of, on its way to the card.
+pub(super) enum Made {
+    Scene(Built),
+    Photo(gdk::Texture),
+}
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) enum Place {
@@ -76,16 +83,22 @@ impl Place {
         }
     }
 
-    /// Put together what it is built of, off the main thread, and hand it
+    /// Put together what it is made of, off the main thread, and hand it
     /// over there.
-    pub(super) fn build(self, done: impl FnOnce(Option<Built>) + 'static) {
-        let job = self.site().map(|site| gtk::gio::spawn_blocking(move || site.build()));
+    pub(super) fn build(self, done: impl FnOnce(Option<Made>) + 'static) {
+        let job = self.site().map(|site| {
+            let photo = photo::is_all_there_is();
+            gtk::gio::spawn_blocking(move || {
+                let photo = photo.then(|| photo::develop(site)).flatten();
+                photo.map_or_else(|| Made::Scene(site.build()), Made::Photo)
+            })
+        });
         glib::spawn_future_local(async move {
             match job {
                 None => done(None),
                 Some(job) => {
-                    if let Ok(built) = job.await {
-                        done(Some(built));
+                    if let Ok(made) = job.await {
+                        done(Some(made));
                     }
                 }
             }
@@ -99,17 +112,26 @@ pub(super) struct Room {
     pub(super) program: Program,
     world: Option<World>,
     ready: bool,
+    /// Shows in place of the scene where that would stand still.
+    photo: Option<Photo>,
+    /// It was asked for: there may be none.
+    asked: bool,
+    shows_photo: bool,
+    /// The window it was last seen in.
+    window: (i32, i32),
 }
 
 impl Room {
-    pub(super) fn new(gl: &Gl, place: Place, built: Option<&Built>) -> Result<Self, String> {
-        let world = match (place.site(), built) {
-            (None, _) => None,
-            (Some(_), Some(built)) => Some(World::new(gl, built)?),
+    pub(super) fn new(gl: &Gl, place: Place, made: Option<&Made>) -> Result<Self, String> {
+        let (world, photo) = match (place.site(), made) {
+            (None, _) => (None, None),
+            (Some(_), Some(Made::Scene(built))) => (Some(World::new(gl, built)?), None),
+            (Some(_), Some(Made::Photo(texture))) => (None, Some(Photo::new(gl, texture)?)),
             (Some(_), None) => return Err("there is nothing to build it of".into()),
         };
-        let source = if world.is_some() { include_str!("live.frag") } else { include_str!("room.frag") };
-        Ok(Self { place, program: gl.program(include_str!("full.vert"), source)?, ready: world.is_none(), world })
+        let source = if place.site().is_some() { include_str!("live.frag") } else { include_str!("room.frag") };
+        let program = gl.program(include_str!("full.vert"), source)?;
+        Ok(Self { place, program, ready: world.is_none(), asked: world.is_none(), world, photo, shows_photo: false, window: (1, 1) })
     }
 
     /// Get the next part of it ready, which takes a moment: they come a
@@ -117,24 +139,53 @@ impl Room {
     pub(super) fn ready_next(&mut self, gl: &Gl, moment: Moment) -> Result<bool, String> {
         if let Some(world) = self.world.as_mut().filter(|_| !self.ready) {
             self.ready = world.ready_next(gl, moment)?;
+            if self.ready {
+                self.hang_photo(gl, moment)?;
+            }
         }
         Ok(self.ready)
     }
 
+    /// Whether nothing in it moves for want of a quicker card.
+    pub(super) fn stands_still(&self, moment: Moment) -> bool {
+        self.world.as_ref().map_or(self.photo.is_some(), |world| world.stands_still(moment))
+    }
+
+    /// Get the photo, if it is to show and is not there.
+    fn hang_photo(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
+        if !self.asked && self.stands_still(moment) {
+            self.asked = true;
+            let texture = self.place.site().and_then(photo::develop);
+            self.photo = texture.map(|t| Photo::new(gl, &t)).transpose()?;
+        }
+        Ok(())
+    }
+
     /// See to it that there is a picture of it for `moment`.
     pub(super) fn take(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
-        self.world.as_mut().map_or(Ok(()), |world| world.take(gl, moment))
+        self.window = moment.size;
+        self.hang_photo(gl, moment)?;
+        self.shows_photo = self.photo.is_some() && self.stands_still(moment);
+        match &mut self.world {
+            Some(world) if !self.shows_photo => world.take(gl, moment),
+            _ => Ok(()),
+        }
     }
 
     pub(super) fn show(&self, u: &Uniforms) {
-        if let Some(world) = &self.world {
-            world.show(u);
+        match (&self.photo, &self.world) {
+            (Some(photo), _) if self.shows_photo => photo.show(u, self.window),
+            (_, Some(world)) => world.show(u),
+            _ => {}
         }
     }
 
     pub(super) fn close(self, gl: &Gl) {
         if let Some(world) = self.world {
             world.close(gl);
+        }
+        if let Some(photo) = self.photo {
+            photo.close(gl);
         }
         gl.drop_program(self.program);
     }

@@ -147,12 +147,6 @@ trait Set {
     /// Get the next part ready, which may take a few milliseconds.
     fn ready(&mut self, frame: &Frame) -> Result<Ready, String>;
 
-    /// Whether it has work of its own to go on with, even on a card that
-    /// only shows a still picture.
-    fn busy(&self) -> bool {
-        false
-    }
-
     /// Do its share of what it only does now and then, or in flight, so that
     /// trying the card takes that into account.
     fn strain(&mut self, _: &Frame) {}
@@ -264,7 +258,7 @@ impl World {
             let same = last.size == moment.size && last.wants == moment.wants;
             // The wind and the waves do with fewer pictures than frames, what
             // flies past does not.
-            let rests = self.plenty(moment).still && !self.set.busy();
+            let rests = self.stands_still(moment);
             let slow = gone < REST_MS && last.travel == moment.travel;
             if same && (rests || last == moment || slow) {
                 return Ok(());
@@ -274,6 +268,12 @@ impl World {
         self.paint(gl, moment)?;
         self.taken = Some((moment, Instant::now()));
         Ok(())
+    }
+
+    /// Whether one picture is all there is time for, now that the card has
+    /// been tried.
+    pub(super) fn stands_still(&self, moment: Moment) -> bool {
+        self.tries == TRIES && self.plenty(moment).still
     }
 
     fn plenty(&self, moment: Moment) -> Plenty {
@@ -319,7 +319,7 @@ impl World {
 
     /// Hand the picture to the program that shows it.
     pub(super) fn show(&self, u: &Uniforms) {
-        u.picture("uScene", 0, self.picture.as_ref().map(|c| &c.picture));
+        u.picture("uScene", 0, self.picture.as_ref().map(|c| &c.picture)).v4("uCut", [0.0, 0.0, 1.0, 1.0]);
     }
 
     pub(super) fn close(self, gl: &Gl) {

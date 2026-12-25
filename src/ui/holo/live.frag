@@ -6,6 +6,7 @@ in vec2 vPart;
 out vec4 oColor;
 
 uniform sampler2D uScene;
+uniform vec4 uCut;       // the part of it that shows: corner and size
 uniform vec4 uRoom;
 uniform vec2 uVanish;
 uniform vec3 uGround;
@@ -21,6 +22,7 @@ float hash(vec2 p) {
 void main() {
     vec2 far = vec2(uVanish.x, uRoom.y - uVanish.y) / uRoom.xy;
     vec2 at = far + (vUv - far) * (1.0 - 0.030 * uRush);
+    at = uCut.xy + at * uCut.zw;
     vec3 room = texture(uScene, at).rgb;
     vec3 spread = 0.40 * textureLod(uScene, at, 3.0).rgb + 0.35 * textureLod(uScene, at, 4.5).rgb
                 + 0.25 * textureLod(uScene, at, 6.0).rgb;

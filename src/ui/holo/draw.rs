@@ -13,8 +13,8 @@ use super::camera::{smooth, Layout, Pose, Rect, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
 use super::lift::{self, Heading};
-use super::live::{fit, Built, Hues, Moment, Wants};
-use super::place::{Place, Room};
+use super::live::{fit, Hues, Moment, Wants};
+use super::place::{Made, Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
 use super::sway::Stance;
 
@@ -312,15 +312,20 @@ impl Painter {
     }
 
     /// Get `place` ready, a part of it at a time. Whether it is.
-    pub(super) fn furnish(&mut self, place: Place, built: Option<&Built>, moment: Moment) -> Result<bool, String> {
+    pub(super) fn furnish(&mut self, place: Place, made: Option<&Made>, moment: Moment) -> Result<bool, String> {
         let at = match self.rooms.iter().position(|r| r.place == place) {
             Some(at) => at,
             None => {
-                self.rooms.push(Room::new(&self.gl, place, built)?);
+                self.rooms.push(Room::new(&self.gl, place, made)?);
                 self.rooms.len() - 1
             }
         };
         self.rooms[at].ready_next(&self.gl, moment)
+    }
+
+    /// Whether `place` is a picture that stays as it is.
+    pub(super) fn stands_still(&self, place: Place, moment: Moment) -> bool {
+        self.rooms.iter().any(|r| r.place == place && r.stands_still(moment))
     }
 
     /// Clear every place off the card but this one.

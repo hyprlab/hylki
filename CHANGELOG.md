@@ -30,6 +30,7 @@
   background** in Settings turns the scene off, and **Use Holo Mode** the whole
   mode, with its button and shortcut. **Resolution** and **Quality** fit the
   scene to the graphics card by themselves, at 1080p at most, or as you choose.
+  A computer that is too slow for a scene shows a picture of it.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in

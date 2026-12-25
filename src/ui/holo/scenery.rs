@@ -10,8 +10,8 @@ use gtk::graphene;
 
 use crate::config::{HoloSettings, HoloTheme};
 
-use super::live::{Built, Hues, Moment, Wants};
-use super::place::Place;
+use super::live::{Hues, Moment, Wants};
+use super::place::{Made, Place};
 use super::{HoloEvent, HoloStage, State};
 
 /// How long the window is kept as it is on the way in for the place to be
@@ -37,7 +37,7 @@ pub(super) struct Scenery {
     asked: std::cell::Cell<Option<Place>>,
     /// When it was, for the log.
     since: std::cell::Cell<Option<Instant>>,
-    built: std::cell::RefCell<Option<(Place, Option<Built>)>>,
+    built: std::cell::RefCell<Option<(Place, Option<Made>)>>,
     /// Where in the window it was asked for, as a part of its width and
     /// height.
     from: std::cell::Cell<Option<(f32, f32)>>,
@@ -128,6 +128,12 @@ impl HoloStage {
         let look = self.0.look.borrow();
         let hues = look.as_ref().map_or(Hues::new(&[]), |(look, _)| look.hues());
         Moment { size: self.0.buffer.get(), time: scene.time(), travel: scene.travel, rush: scene.rush(), hues, wants: self.0.scenery.wants.get() }
+    }
+
+    /// Whether the place is a picture on which nothing goes on.
+    pub(super) fn is_photo(&self) -> bool {
+        let (place, moment) = (self.0.scene.borrow().stands_in(), self.moment());
+        self.with_painter(|p| p.stands_still(place, moment)).unwrap_or(false)
     }
 
     /// Put the place on the card that the first frame shows, or none if

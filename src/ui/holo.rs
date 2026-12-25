@@ -40,6 +40,7 @@ mod mails;
 mod morph;
 mod page;
 mod panel;
+mod photo;
 mod pieces;
 mod place;
 mod scene;
