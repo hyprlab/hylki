@@ -14,6 +14,10 @@ const FROM: (f32, f32) = (-5700.0, 4100.0);
 const DROPS: usize = 70_000;
 const REACH: usize = 46;
 
+/// How tall they stand against how they were raised and worn. What grows and
+/// lies on them goes by the height they had; range.frag has it too.
+const TALL: f32 = 0.62;
+
 fn bell(x: f32) -> f32 {
     (-x * x).exp()
 }
@@ -158,7 +162,7 @@ pub(super) fn mountains() -> Shape {
         let round = (get(i.saturating_sub(r), j) + get(i + r, j) + get(i, j.saturating_sub(r)) + get(i, j + r)) / 4.0;
         let hollow = (0.5 + (round - get(i, j)) * 0.11).clamp(0.0, 1.0);
         let wear = (0.5 + 0.35 * worn[j * ACROSS + i]).clamp(0.0, 1.0);
-        ([FROM.0 + i as f32 * CELL, FROM.1 + j as f32 * CELL, get(i, j) * CELL - 45.0], unit([left - right, front - back, 2.0]), [hollow, wear, 0.0, 0.0])
+        ([FROM.0 + i as f32 * CELL, FROM.1 + j as f32 * CELL, get(i, j) * CELL * TALL - 45.0], unit([left - right, front - back, 2.0 / TALL]), [hollow, wear, 0.0, 0.0])
     })
 }
 
@@ -169,7 +173,7 @@ pub(super) fn foothills() -> Shape {
         let long = 0.5 + 0.5 * rough(x / 1100.0, y / 800.0, 71, 3, 0.45);
         let hills = step(0.0, 0.25, t) * (150.0 + 250.0 * t) * long + 16.0 * rough(x / 160.0, y / 160.0, 75, 3, 0.5) * step(0.0, 0.2, t);
         // Lower where the mountains are to be seen.
-        hills * (1.0 - 0.35 * bell((x + 200.0) / 1500.0)) - 32.0
+        TALL * hills * (1.0 - 0.35 * bell((x + 200.0) / 1500.0)) - 32.0
     };
     Shape::sheet(560, 260, |s, t| {
         let y = 1500.0 + 2900.0 * t * (0.6 + 0.4 * t);
@@ -203,6 +207,11 @@ mod tests {
         let settled = slid(raw, 14);
         assert!(steep(&settled) * 2 < before, "{} {before}", steep(&settled));
         assert!((all(&settled) / mass - 1.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn the_shader_knows_how_tall_they_are() {
+        assert!(include_str!("range.frag").contains(&format!("const float TALL = {TALL:?};")));
     }
 
     #[test]
