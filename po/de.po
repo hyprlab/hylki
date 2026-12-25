@@ -2287,9 +2287,8 @@ msgstr ""
 msgid "Meadow"
 msgstr ""
 
-#, fuzzy
-msgid "Vacation"
-msgstr "Ort"
+msgid "Tropical Island"
+msgstr ""
 
 msgid "Winter Woods"
 msgstr ""
@@ -11834,6 +11833,10 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Vacation"
+#~ msgstr "Ort"
 
 #, fuzzy
 #~ msgid ""

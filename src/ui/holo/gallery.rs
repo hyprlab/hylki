@@ -96,7 +96,7 @@ pub(crate) fn theme_picture(theme: HoloTheme) -> Option<gdk::Texture> {
         HoloTheme::Meadow => include_bytes!("../../../data/holo/meadow-small.jpg"),
         // In no list, so it needs none.
         HoloTheme::Bliss => return None,
-        HoloTheme::Vacation => include_bytes!("../../../data/holo/vacation-small.jpg"),
+        HoloTheme::Island => include_bytes!("../../../data/holo/island-small.jpg"),
         HoloTheme::Snowfall => include_bytes!("../../../data/holo/snowfall-small.jpg"),
         HoloTheme::Vaporwave => include_bytes!("../../../data/holo/vaporwave-small.jpg"),
         HoloTheme::Rain => include_bytes!("../../../data/holo/rain-small.jpg"),

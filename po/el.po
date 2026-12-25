@@ -2392,9 +2392,8 @@ msgstr ""
 msgid "Meadow"
 msgstr ""
 
-#, fuzzy
-msgid "Vacation"
-msgstr "Ενέργεια"
+msgid "Tropical Island"
+msgstr ""
 
 msgid "Winter Woods"
 msgstr ""
@@ -12321,6 +12320,10 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Vacation"
+#~ msgstr "Ενέργεια"
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

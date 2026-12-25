@@ -1,5 +1,5 @@
-//! The reef under the water of the Vacation theme: heads of rock that rise
-//! from the sand, the corals on them, and the shadows they throw.
+//! The reef under the water of the Tropical Island theme: heads of rock that
+//! rise from the sand, the corals on them, and the shadows they throw.
 
 use std::f32::consts::TAU;
 
@@ -387,7 +387,8 @@ fn kinds() -> Vec<Kind> {
 }
 
 /// What stands where, so that no two are in one place.
-struct Taken {
+#[derive(Default)]
+pub(super) struct Taken {
     cells: std::collections::HashMap<(i32, i32), Vec<(f32, f32, f32)>>,
 }
 
@@ -395,7 +396,7 @@ impl Taken {
     const CELL: f32 = 1.6;
 
     /// Whether so large a thing has room there; if so it is then taken.
-    fn take(&mut self, x: f32, y: f32, r: f32, close: f32) -> bool {
+    pub(super) fn take(&mut self, x: f32, y: f32, r: f32, close: f32) -> bool {
         let (i, j) = ((x / Self::CELL).floor() as i32, (y / Self::CELL).floor() as i32);
         let near = (-1..=1).flat_map(|a| (-1..=1).map(move |b| (i + a, j + b)));
         let free = near.filter_map(|cell| self.cells.get(&cell)).flatten().all(|(a, b, q)| (a - x).hypot(b - y) > close * (r + q));
@@ -439,7 +440,7 @@ fn settle(kinds: &[Kind], ground: &Ground) -> Settled {
     let mut dice = Dice::new(31);
     let mut found: Vec<Vec<Place>> = kinds.iter().map(|_| Vec::new()).collect();
     let mut blocks = Vec::new();
-    let mut taken = Taken { cells: std::collections::HashMap::new() };
+    let mut taken = Taken::default();
     let mut lay = |count: usize, (from, to): (f32, f32), (small, large): (f32, f32), some: std::ops::Range<usize>, close: f32| {
         let all: f32 = kinds[some.clone()].iter().map(|k| k.often).sum();
         let stones = some.start >= NEAR + FAR;

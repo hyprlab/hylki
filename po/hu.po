@@ -2446,9 +2446,8 @@ msgstr ""
 msgid "Meadow"
 msgstr ""
 
-#, fuzzy
-msgid "Vacation"
-msgstr "Műveletek"
+msgid "Tropical Island"
+msgstr ""
 
 msgid "Winter Woods"
 msgstr ""
@@ -12501,6 +12500,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Vacation"
+#~ msgstr "Műveletek"
 
 #, fuzzy
 #~ msgid "Magic Focus Mode"

@@ -2280,9 +2280,8 @@ msgstr ""
 msgid "Meadow"
 msgstr ""
 
-#, fuzzy
-msgid "Vacation"
-msgstr "Localização"
+msgid "Tropical Island"
+msgstr ""
 
 msgid "Winter Woods"
 msgstr ""
@@ -11709,6 +11708,10 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Vacation"
+#~ msgstr "Localização"
 
 #, fuzzy
 #~ msgid ""

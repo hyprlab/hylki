@@ -16,7 +16,7 @@ fn file(site: Site) -> Option<&'static [u8]> {
         Site::Space => include_bytes!("../../../data/holo/space.jpg"),
         Site::Meadow => include_bytes!("../../../data/holo/meadow.jpg"),
         Site::Bliss => return None,
-        Site::Lagoon => include_bytes!("../../../data/holo/vacation.jpg"),
+        Site::Lagoon => include_bytes!("../../../data/holo/island.jpg"),
         Site::Snowfall => include_bytes!("../../../data/holo/snowfall.jpg"),
         Site::Vaporwave => include_bytes!("../../../data/holo/vaporwave.jpg"),
         Site::Rain => include_bytes!("../../../data/holo/rain.jpg"),

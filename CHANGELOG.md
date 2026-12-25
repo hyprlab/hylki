@@ -21,7 +21,7 @@
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every
   message; **Meadow**, grass and wildflowers before snowy mountains;
-  **Vacation**, a tropical beach at sunset; **Winter Woods**, snowy trees and a
+  **Tropical Island**, a beach at sunset; **Winter Woods**, snowy trees and a
   low sun; **Vaporwave**, a glowing grid, palms and the head of David; **Rainy
   Window**, drops running down the glass in front of misty mountains;
   **Rainforest**; and **Coral Reef**, with fish that come and go. Pick one in

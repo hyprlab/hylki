@@ -3105,7 +3105,7 @@ computer yet are not downloaded for it while Hylki
 - **Meadow:** hills of grass and wildflowers before snowy mountains. The wind
   goes through the grass, clouds drift over and throw their shadows on the hills,
   and the sun comes through them in beams.
-- **Vacation:** a tropical beach at sunset, with swaying palms, waves that run up
+- **Tropical Island:** a beach at sunset, with swaying palms, waves that run up
   the sand and a coral reef under clear water.
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
   between them and a trail that leads away. Snow drifts down, and now and then a
@@ -3118,8 +3118,9 @@ computer yet are not downloaded for it while Hylki
   others with it, and leaves a clear track and a bead here and there.
 - **Rainforest:** palms, tree ferns, lianas and flowers along a brook. The rain
   comes on and lets up again.
-- **Coral Reef:** beams of light from the waves above, and fish, rays, turtles
-  and jellyfish that come and go.
+- **Coral Reef:** beams of light from the waves above on corals, sponges, sea
+  fans and anemones that sway in the water. Fish, rays, turtles and jellyfish
+  come and go.
 
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars

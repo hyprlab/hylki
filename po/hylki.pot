@@ -2099,7 +2099,7 @@ msgstr ""
 msgid "Meadow"
 msgstr ""
 
-msgid "Vacation"
+msgid "Tropical Island"
 msgstr ""
 
 msgid "Winter Woods"

@@ -1,5 +1,5 @@
-//! The lagoon of the Vacation theme: a beach under palms, a reef beneath the
-//! water, headlands across it and the sun going down.
+//! The lagoon of the Tropical Island theme: a beach under palms, a reef
+//! beneath the water, headlands across it and the sun going down.
 
 use std::f32::consts::TAU;
 
