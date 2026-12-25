@@ -28,10 +28,12 @@ const SPECKS: usize = 1600;
 /// How far off the last speck is, as space.stars.vert has it.
 const DEEP: f32 = 90.0;
 
+/// How fast the clouds' own time goes.
+const CALM: f32 = 1.0 / 3.0;
 /// How long the clouds take from one time they are looked at to the next, in
-/// seconds, and in how many strips at most that is done.
+/// seconds of their own, and in how many strips at most that is done.
 const STEP: f32 = 0.16;
-const STRIPS: i32 = 5;
+const STRIPS: i32 = 12;
 
 /// Where the light is that falls on the clouds, with the picture from -1 to 1
 /// across and up, and how far off: past the corner of a window of any shape.
@@ -137,11 +139,16 @@ impl Space {
         frame.eye.show(&u, false);
         u.table("uBlock", 0, self.block)
             .v3("uLamp", lamp(&frame.eye))
-            .f("uSecs", self.start + frame.secs)
+            .f("uSecs", self.time(frame))
             .f("uGone", self.gone(frame))
             .v2("uSize", frame.size.0 as f32, frame.size.1 as f32);
         frame.hues.show(&u);
         u
+    }
+
+    /// The clouds' own time.
+    fn time(&self, frame: &Frame) -> f32 {
+        self.start + frame.secs * CALM
     }
 
     fn gone(&self, frame: &Frame) -> f32 {
@@ -194,7 +201,7 @@ impl Space {
 
     /// Which step of the clouds' own time it is, and how far into it.
     fn step(&self, frame: &Frame) -> (f32, f32) {
-        let steps = (self.start + frame.secs) / STEP;
+        let steps = self.time(frame) / STEP;
         (steps.floor(), steps.fract())
     }
 
@@ -237,6 +244,7 @@ impl Space {
         let u = self.with(frame, &self.star);
         self.show_clouds(frame, &u);
         u.table("uStars", 3, if near { self.specks } else { self.stars })
+            .f("uSecs", frame.secs)
             .f("uNear", f32::from(u8::from(near)))
             .f("uTrail", 0.012 + 3.4 * frame.rush)
             .f("uRush", frame.rush);
