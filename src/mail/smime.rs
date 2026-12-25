@@ -175,8 +175,9 @@ fn outcome_of(reason: &str) -> Outcome {
         "No pinentry" => Outcome::NoPinentry,
         "Bad passphrase" | "Bad PIN" => Outcome::WrongPassphrase,
         // A certificate without its key: the agent goes on to look for a
-        // smart card.
-        "No secret key" | "No SmartCard daemon" => Outcome::Failed,
+        // smart card. Depending on the setup it says "No SmartCard daemon"
+        // or "No such device".
+        "No secret key" | "No SmartCard daemon" | "No such device" => Outcome::Failed,
         _ => Outcome::Stuck,
     }
 }
