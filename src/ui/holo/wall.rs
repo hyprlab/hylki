@@ -95,6 +95,12 @@ impl Plan {
         (middle - clear).clamp(0.0, self.most(total))
     }
 
+    /// Those that show. Bent back, one is still in the window for a while
+    /// after its place on the wall has left it.
+    pub(super) fn showing(&self, scroll: f64, total: usize) -> Range<usize> {
+        self.visible(scroll, total, 0.16 * self.height)
+    }
+
     /// The tiles in view, and those `beyond` so many pixels of it.
     pub(super) fn visible(&self, scroll: f64, total: usize, beyond: f32) -> Range<usize> {
         let row = f64::from(self.row());
@@ -103,7 +109,8 @@ impl Plan {
         (from * self.columns).min(total)..(to * self.columns).min(total)
     }
 
-    /// The wall bends away at its edges, and a tile fades as it leaves.
+    /// The wall bends away at its edges. A tile is solid all the way out of
+    /// the window.
     fn pose(&self, rect: &Rect) -> Pose {
         let u = (rect.x + rect.w / 2.0) / self.width * 2.0 - 1.0;
         let v = ((rect.y + rect.h / 2.0) / self.height * 2.0 - 1.0).clamp(-2.0, 2.0);
@@ -111,8 +118,7 @@ impl Plan {
             z: -50.0 * u * u - 80.0 * v * v,
             turn: 0.15 * u,
             tilt: -0.24 * v,
-            alpha: 1.0 - smooth(1.0, 1.42, v.abs()),
-            fog: 0.42 * smooth(0.72, 1.3, v.abs()),
+            alpha: 1.0,
             ..Pose::default()
         }
     }
@@ -316,7 +322,6 @@ impl Wall {
         pose.z += 46.0 * lit;
         pose.tilt *= 1.0 - 0.8 * lit;
         pose.turn *= 1.0 - 0.8 * lit;
-        pose.fog *= 1.0 - lit;
         Placed { rect, pose, paper: 1.0 }
     }
 
@@ -378,6 +383,30 @@ mod tests {
     }
 
     const SIZES: [(f32, f32); 5] = [(1400.0, 900.0), (2560.0, 1440.0), (860.0, 600.0), (420.0, 800.0), (360.0, 300.0)];
+
+    /// Neither see-through nor hazy, and none comes up out of nowhere at an
+    /// edge: the last to be drawn is out of the window.
+    #[test]
+    fn tiles_are_solid_until_they_have_left() {
+        for (w, h) in SIZES {
+            let (plan, layout) = (Plan::new(w, h), Layout::new(w, h).before_wall(1.0));
+            let mut wall = Wall::default();
+            wall.total = 400;
+            for scroll in [0.0, 333.0, 1000.0, 2222.0] {
+                wall.scroll = scroll;
+                let shows = plan.showing(scroll, wall.total);
+                for index in 0..wall.total {
+                    let placed = wall.hangs(index, &plan);
+                    assert_eq!((placed.pose.alpha, placed.pose.fog), (1.0, 0.0));
+                    let seen = layout.project_rect(&placed.rect, placed.pose.z);
+                    let near = index + 2 * plan.columns >= shows.start && index < shows.end + 2 * plan.columns;
+                    if near && !shows.contains(&index) {
+                        assert!(seen.y >= h || seen.y + seen.h <= 0.0, "{w}x{h} {index}: {seen:?}");
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn the_tiles_fit_the_window_side_by_side() {

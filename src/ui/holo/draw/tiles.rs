@@ -110,7 +110,7 @@ impl Painter {
             let lit = wall.light(index);
             all.push((1.0 + come * lit * 2.0, at, dress));
         }
-        for index in plan.visible(wall.scroll, wall.total, 0.0).filter(|i| !flown.contains(i)) {
+        for index in plan.showing(wall.scroll, wall.total).filter(|i| !flown.contains(i)) {
             let Some(tile) = wall.tile(index) else { continue };
             let thumb = self.thumbs.get(&tile.key);
             let lit = wall.light(index);

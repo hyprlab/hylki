@@ -156,7 +156,7 @@ fn turn_leaf(gl: &Gl, leaves: &mut HashMap<Key, Leaf>, key: Key, page: Picture, 
 const TURN_PAGE_MS: f32 = 190.0;
 
 /// How much of the room shows through a sheet wholly in the haze.
-const GLASS: f32 = 0.92;
+const GLASS: f32 = 0.42;
 
 /// What a sheet has on it.
 #[derive(Clone, Copy, Default)]
@@ -613,7 +613,7 @@ impl Painter {
             .v3("uPaper", if dress.paper { view.look.paper } else { view.look.ground })
             .f("uRadius", radius)
             .f("uBlur", pose.blur)
-            .v4("uFog", [air[0], air[1], air[2], pose.fog * (1.0 - 0.30 * dress.glass)])
+            .v4("uFog", [air[0], air[1], air[2], pose.fog * (1.0 - 0.12 * dress.glass)])
             .picture("uBare", 5, self.bare.as_ref().map(|c| &c.picture))
             .f("uSee", GLASS * dress.glass * pose.fog * placed.paper)
             // None on the front sheet, or it would show beside the live
