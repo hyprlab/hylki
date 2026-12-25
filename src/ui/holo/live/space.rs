@@ -1,5 +1,6 @@
-//! Space: clouds of gas in the accounts' colors with a star behind them, and
-//! dust that goes by, the faster the faster the stack is walked through.
+//! Space: stars and thin clouds of gas in the accounts' colors, which stand
+//! still, and dust that goes by, the faster the faster the stack is walked
+//! through.
 
 use std::f32::consts::TAU;
 
@@ -10,7 +11,7 @@ use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::shape::{add, times, Dice, V3};
 use super::sky::program;
-use super::{Frame, Ready, Set};
+use super::{Frame, Hues, Ready, Set};
 
 const SPACE: &str = include_str!("space.glsl");
 
@@ -18,24 +19,22 @@ const SPACE: &str = include_str!("space.glsl");
 /// second while nobody touches anything.
 const SHEET: f32 = 15.0;
 const DRIFT: f32 = 0.55;
-/// The clouds are much farther off, and go by that much slower.
-const FAR_OFF: f32 = 0.085;
 
 /// A row of the table of stars.
 const ROW: usize = 1024;
-const STARS: usize = 7 * ROW;
+const STARS: usize = 20 * ROW;
 const SPECKS: usize = ROW;
 /// How far off the last speck is, as space.stars.vert has it.
 const DEEP: f32 = 90.0;
 
-/// Where the star is in the picture, -1 to 1 across and up, and how far off:
-/// beside the paper in a window of any shape.
-const STAR: (f32, f32) = (0.70, 0.70);
-const STAR_FAR: f32 = 74.0;
+/// Where the light is that falls on the clouds, with the picture from -1 to 1
+/// across and up, and how far off: past the corner of a window of any shape.
+const LAMP: (f32, f32) = (0.55, 1.75);
+const LAMP_FAR: f32 = 66.0;
 
-fn star(eye: &Eye) -> V3 {
-    let way = add(eye.ahead, add(times(eye.right, STAR.0 * eye.half.0), times(eye.up, STAR.1 * eye.half.1)));
-    times(way, STAR_FAR)
+fn lamp(eye: &Eye) -> V3 {
+    let way = add(eye.ahead, add(times(eye.right, LAMP.0 * eye.half.0), times(eye.up, LAMP.1 * eye.half.1)));
+    times(way, LAMP_FAR)
 }
 
 /// The stars that stand still: where each is over a depth of 1, how bright,
@@ -48,10 +47,10 @@ fn stars() -> Vec<f32> {
         // Most of them are in a band across, as in any galaxy seen from
         // inside.
         let off = z + 0.42 - 0.34 * x + 0.10 * (3.0 * x).sin();
-        if dice.roll() > 0.20 + 0.80 * (-off * off / 0.045).exp() {
+        if dice.roll() > 0.34 + 0.66 * (-off * off / 0.060).exp() {
             continue;
         }
-        let bright = dice.roll().powi(9);
+        let bright = dice.roll().powi(8);
         all.extend([x, z, bright, dice.roll()]);
     }
     all
@@ -91,14 +90,13 @@ pub(super) struct Space {
     square: Mesh,
     gas: Program,
     even: Program,
-    beams: Program,
     sky: Program,
     star: Program,
-    glow: Program,
     /// The clouds as they were looked at, and evened out.
     raw: Option<Canvas>,
     clouds: Option<Canvas>,
-    shafts: Option<Canvas>,
+    /// What they were taken for: they stand still, so once will do.
+    taken: Option<((i32, i32), Hues, f32)>,
 }
 
 impl Space {
@@ -113,13 +111,11 @@ impl Space {
             square: gl.grid(1)?,
             gas: make("space gas", whole, &[SPACE, include_str!("space.gas.frag")])?,
             even: make("even gas", whole, &[include_str!("space.even.frag")])?,
-            beams: make("space beams", whole, &[SPACE, include_str!("space.beams.frag")])?,
             sky: make("space sky", whole, &[SPACE, include_str!("space.sky.frag")])?,
             star: make("stars", include_str!("space.stars.vert"), &[include_str!("space.stars.frag")])?,
-            glow: make("space glow", whole, &[SPACE, include_str!("space.glow.frag")])?,
             raw: None,
             clouds: None,
-            shafts: None,
+            taken: None,
         })
     }
 
@@ -127,7 +123,7 @@ impl Space {
         let u = frame.gl.use_program(program);
         frame.eye.show(&u, false);
         u.table("uBlock", 0, self.block)
-            .v3("uStar", star(&frame.eye))
+            .v3("uLamp", lamp(&frame.eye))
             .f("uSecs", frame.secs)
             .f("uGone", self.gone(frame))
             .v2("uSize", frame.size.0 as f32, frame.size.1 as f32);
@@ -139,13 +135,17 @@ impl Space {
         frame.travel * SHEET + frame.secs * DRIFT
     }
 
-    /// The clouds and the beams between them, on canvases of their own that
-    /// are smaller than the picture.
+    /// The clouds, on a canvas of their own. Without a card it is smaller than
+    /// the picture.
     fn take_clouds(&mut self, frame: &Frame) -> Result<(), String> {
         let gl = frame.gl;
-        let part = |by: i32| ((frame.size.0 / by).max(4), (frame.size.1 / by).max(4));
-        for (canvas, by) in [(&mut self.raw, 2), (&mut self.clouds, 2), (&mut self.shafts, 4)] {
-            let (w, h) = part(by);
+        let wanted = (frame.size, frame.hues, frame.plenty.detail);
+        if self.taken == Some(wanted) {
+            return Ok(());
+        }
+        let by = if gl.software { 2 } else { 1 };
+        let (w, h) = ((frame.size.0 / by).max(4), (frame.size.1 / by).max(4));
+        for canvas in [&mut self.raw, &mut self.clouds] {
             if canvas.as_ref().is_some_and(|c| (c.picture.width, c.picture.height) == (w, h)) {
                 continue;
             }
@@ -154,22 +154,16 @@ impl Space {
                 gl.drop_canvas(old);
             }
         }
-        let (Some(raw), Some(clouds), Some(shafts)) = (&self.raw, &self.clouds, &self.shafts) else { return Ok(()) };
+        let (Some(raw), Some(clouds)) = (&self.raw, &self.clouds) else { return Ok(()) };
         gl.onto(raw);
         let u = self.with(frame, &self.gas);
-        u.f("uGone", self.gone(frame) * FAR_OFF).f("uSteps", (16.0 + 44.0 * frame.plenty.detail).round());
+        u.f("uSteps", (16.0 + 44.0 * frame.plenty.detail).round());
         gl.draw(&self.square);
 
         gl.onto(clouds);
         self.with(frame, &self.even).picture("uGas", 1, Some(&raw.picture));
         gl.draw(&self.square);
-
-        gl.onto(shafts);
-        let u = self.with(frame, &self.beams);
-        u.picture("uGas", 1, Some(&clouds.picture))
-            .v2("uSun", STAR.0 * 0.5 + 0.5, STAR.1 * 0.5 + 0.5)
-            .f("uWide", frame.eye.half.0 / frame.eye.half.1);
-        gl.draw(&self.square);
+        self.taken = Some(wanted);
         Ok(())
     }
 
@@ -214,20 +208,18 @@ impl Set for Space {
             gl.raw.blend_func(glow::ONE, glow::ONE);
         }
         self.draw_stars(frame, false, STARS);
-        self.with(frame, &self.glow).picture("uBeams", 1, self.shafts.as_ref().map(|c| &c.picture));
-        gl.draw(&self.square);
         self.draw_stars(frame, true, SPECKS);
         Ok(())
     }
 
     fn close(self: Box<Self>, gl: &Gl) {
-        for p in [self.gas, self.even, self.beams, self.sky, self.star, self.glow] {
+        for p in [self.gas, self.even, self.sky, self.star] {
             gl.drop_program(p);
         }
         for t in [self.block, self.stars, self.specks] {
             gl.drop_table(t);
         }
-        for c in [self.raw, self.clouds, self.shafts].into_iter().flatten() {
+        for c in [self.raw, self.clouds].into_iter().flatten() {
             gl.drop_canvas(c);
         }
         gl.drop_mesh(self.square);
@@ -254,16 +246,17 @@ mod tests {
         let all = stars();
         assert_eq!(all.len(), STARS * 4);
         let bright = all.as_chunks::<4>().0.iter().filter(|s| s[2] > 0.8).count();
-        assert!((20..400).contains(&bright), "{bright}");
+        assert!((STARS / 200..STARS / 20).contains(&bright), "{bright}");
     }
 
     #[test]
-    fn the_star_stays_in_the_picture() {
+    fn the_lamp_stays_out_of_the_picture() {
         for room in [0.55, 1.55, 2.4] {
             let eye = Eye::new([0.0; 3], 0.0, -0.37, 0.87, room);
-            let at = star(&eye);
+            let at = lamp(&eye);
             let across = dot(at, eye.right) / dot(at, eye.ahead) / eye.half.0;
-            assert!((across - STAR.0).abs() < 1e-3);
+            let up = dot(at, eye.up) / dot(at, eye.ahead) / eye.half.1;
+            assert!(across.max(up) > 1.3, "{across} {up}");
         }
     }
 }

@@ -5,21 +5,17 @@ out vec4 oColor;
 
 uniform float uSteps;
 
-// Where the clouds are thick: a bank that comes down from the star, and thin
-// drifts elsewhere. It stays while the clouds themselves go by.
+// Where the clouds are thick: a bank that comes down one side, a thinner one
+// across, and nearly nothing between them, for the stars.
 float bank(vec3 dir) {
-    vec2 at = dir.xz / max(dir.y, 0.2);
-    vec2 star = uStar.xz / uStar.y;
-    vec2 off = at - star;
+    vec2 off = dir.xz / max(dir.y, 0.2) - vec2(0.52, -0.10);
     // Not along a ruler.
-    vec4 bend = block(vec3(at * 0.42, 0.3));
-    off += 0.20 * (bend.ba - 0.5);
+    vec4 bend = block(vec3(off * 0.42, 0.3));
+    off += 0.24 * (bend.ba - 0.5);
     float along = dot(off, normalize(vec2(0.42, -1.0))), aside = dot(off, normalize(vec2(1.0, 0.42)));
-    float river = exp(-aside * aside / 0.050) * smoothstep(-0.50, 0.05, along) * smoothstep(1.35, 0.35, along);
-    float arm = exp(-pow(off.y + 0.12 - 0.30 * off.x, 2.0) / 0.036) * smoothstep(-1.75, -0.2, off.x);
-    // Round the star it has blown them away.
-    float hole = exp(-dot(off, off) / 0.007);
-    return min(0.02 + 0.50 * river + 0.44 * arm, 0.52) - 0.30 * hole;
+    float river = exp(-aside * aside / 0.012) * smoothstep(-0.60, 0.05, along) * smoothstep(1.35, 0.35, along);
+    float arm = exp(-pow(off.y + 0.12 - 0.30 * off.x, 2.0) / 0.022) * smoothstep(-2.3, -0.9, off.x);
+    return min(-0.13 + 0.29 * river + 0.39 * arm, 0.23);
 }
 
 // How thick they are at a place, and how much of that is threads.
@@ -56,16 +52,16 @@ void main() {
     float side = side_of(dir);
     for (int i = 0; i < 64; i++) {
         if (float(i) >= uSteps || left < 0.02) break;
-        vec3 at = dir * t, p = at + vec3(0.0, uGone, 0.0);
+        vec3 p = dir * t;
         vec2 here = thick(p, much, 0.0);
         float d = here.x;
         if (d > 0.003) {
-            vec3 to = uStar - at;
+            vec3 to = uLamp - p;
             float way = length(to);
             to /= way;
-            // What stands between here and the star.
+            // What stands between here and the light.
             float shade = 1.2 * thick(p + to * 1.8, much, 0.3).x + 1.3 * thick(p + to * 5.0, much, 0.9).x + 1.6 * thick(p + to * 12.0, much, 1.6).x;
-            float reach = 1.0 / (1.0 + way * way / 380.0);
+            float reach = 1.0 / (1.0 + way * way / 1500.0);
             float lit = exp(-1.7 * shade) * reach;
             float drift = textureLod(uBlock, p * 0.0083, 1.0).b - 0.5;
             float hue = textureLod(uBlock, p * 0.0135 + 0.7, 1.0).a - 0.5;
@@ -76,10 +72,10 @@ void main() {
             // Thin gas glows by itself, most in its threads; thick dust only
             // where light falls.
             float thin = 1.0 - smoothstep(0.08, 0.50, d);
-            vec3 c = mix(own, other, 0.5 * here.y) * (0.015 + 0.50 * thin * here.y * here.y) * (0.10 + 1.1 * reach);
-            c += mix(own * vec3(1.05, 0.85, 1.0), STARLIGHT, 0.55 * smoothstep(0.05, 0.6, lit)) * lit * 4.0;
+            vec3 c = mix(own, other, 0.5 * here.y) * (0.015 + 0.85 * thin * here.y * here.y) * (0.35 + 0.8 * reach);
+            c += mix(own * vec3(1.05, 0.85, 1.0), LAMPLIGHT, 0.30 * smoothstep(0.10, 0.7, lit)) * lit * 1.8;
             c += vec3(0.10, 0.06, 0.26) * 0.045;
-            float stops = 1.0 - exp(-d * by * 0.16);
+            float stops = 1.0 - exp(-d * by * 0.11);
             light += left * stops * c;
             left *= 1.0 - stops;
         }

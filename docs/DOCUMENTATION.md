@@ -3097,9 +3097,9 @@ computer yet are not downloaded for it while Hylki
 
 **Settings → Holo Mode** has the eight themes:
 
-- **Space:** clouds of gas in the colors of your accounts, among thousands of
-  stars. One of them shines through the clouds in beams. Dust drifts by, and
-  rushes past as you go from one message to the next.
+- **Space:** thousands of stars and thin clouds of gas in the colors of your
+  accounts. They stand still. Dust drifts by, and rushes past as you go from one
+  message to the next.
 - **Meadow:** hills of grass and wildflowers before snowy mountains. The wind
   goes through the grass, clouds drift over and throw their shadows on the hills,
   and the sun comes through them in beams.

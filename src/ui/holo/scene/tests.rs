@@ -97,6 +97,7 @@ fn a_step_deeper_brings_the_next_one_forward() {
     assert_eq!(s.rush(), 0.0);
     s.stand_in(Place::Space);
     assert!(s.rush() > 0.1);
+    assert_eq!((s.surge(), s.split()), (0.0, 0.0));
     s.stand_in(Place::Meadow);
     assert_eq!((s.rush(), s.split()), (0.0, 0.0));
     run(&mut s, 1200.0);

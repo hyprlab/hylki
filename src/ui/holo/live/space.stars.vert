@@ -1,5 +1,5 @@
-// The stars, four points each. Far off they stand still and are only drawn
-// out when it goes fast; the near specks of dust go by.
+// The stars, four points each. Far off they stand still; the near specks of
+// dust go by, drawn out when it goes fast.
 uniform mat4 uSee;
 uniform highp sampler2D uStars;
 uniform highp sampler2D uGas;
@@ -44,9 +44,9 @@ void main() {
         vLight = mix(vec3(0.70, 0.80, 1.0), vec3(1.0, 0.86, 0.72), fract(star.w * 7.3)) * light;
     } else {
         vec3 dir = normalize(vec3(star.x, 1.0, star.y));
-        vec4 a = uSee * vec4(dir * 900.0, 1.0), v = uSee * vec4(0.0, 900.0, 0.0, 1.0);
+        vec4 a = uSee * vec4(dir * 900.0, 1.0);
         head = a.xy / a.w;
-        tail = mix(head, v.xy / v.w, 0.10 * uRush * uRush * fract(star.w * 13.7));
+        tail = head;
         if (abs(head.x) > 1.05 || abs(head.y) > 1.05) return;
         // Few are bright and most are hardly there.
         float bright = star.z;
@@ -54,7 +54,7 @@ void main() {
         light = 0.34 + 0.95 * bright;
         light *= 1.0 + 0.10 * sin(uSecs * (1.1 + 2.0 * fract(star.w * 5.1)) + star.w * 60.0);
         float hidden = textureLod(uGas, head * 0.5 + 0.5, 0.0).a;
-        light *= 1.0 - 0.86 * hidden;
+        light *= 1.0 - 0.70 * hidden;
         vSpikes = smoothstep(0.80, 1.0, bright);
         vLight = heat(star.w) * light;
     }

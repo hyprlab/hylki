@@ -18,8 +18,8 @@
   out of sight. **Exit** at the bottom left or <kbd>Esc</kbd> puts the window
   together again.
 - **New: eight themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
-  clouds of gas in the colors of your accounts with a star shining through them,
-  and dust that rushes past as you go through the messages; **Meadow**, grass and
+  thousands of stars and thin clouds of gas in the colors of your accounts, with
+  dust that rushes past as you go through the messages; **Meadow**, grass and
   wildflowers before snowy mountains; **Vacation**, a tropical beach at sunset;
   **Winter Woods**, snowy trees and a low sun; **Vaporwave**, a glowing grid,
   palms and the head of David; **Rainy Window**, drops running down the glass in

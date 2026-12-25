@@ -712,21 +712,21 @@ impl Scene {
         smooth(0.0, 820.0, self.at)
     }
 
-    /// How fast the room goes by as the stack is walked, 0 to 1. Only space
-    /// does: a landscape stays where it is.
+    /// How fast the dust in space goes by as the stack is walked, 0 to 1.
+    /// Nothing else does: what lies behind it stays where it is.
     pub(super) fn rush(&self) -> f32 {
         if self.place == Place::Space { (self.travel_speed.abs() / 7.0).min(1.0) } else { 0.0 }
     }
 
-    /// And how fast the room goes by, which a change of place sets going too.
+    /// How far the room comes nearer while it turns into another.
     pub(super) fn surge(&self) -> f32 {
-        self.rush().max(0.85 * hump(self.turned))
+        0.85 * hump(self.turned)
     }
 
     /// How far the lens splits the colors at the window's corners, in
-    /// pixels.
+    /// pixels. Not while the stack is walked, or the stars would shift.
     pub(super) fn split(&self) -> f32 {
-        20.0 * hump(self.at / 1300.0) + 7.0 * self.rush()
+        20.0 * hump(self.at / 1300.0)
     }
 
     /// The ring that sweeps out from the paper: its radius, width and

@@ -3,13 +3,12 @@
 const float TAU = 6.2831853;
 
 uniform highp sampler3D uBlock;
-uniform vec3 uStar;      // where the star stands that lights it all
+uniform vec3 uLamp;      // where the light is, out of the picture
 uniform float uSecs;
-uniform float uGone;     // how far has been flown, in meters
 uniform int uCount;
 uniform vec3 uColors[8];
 
-const vec3 STARLIGHT = vec3(1.00, 0.90, 0.78);
+const vec3 LAMPLIGHT = vec3(1.00, 0.90, 0.78);
 
 float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
