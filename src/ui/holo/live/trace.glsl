@@ -58,19 +58,9 @@ float box(vec3 p, vec3 half_, float r) {
     return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
 }
 
-float box2(vec2 p, vec2 half_) {
-    vec2 q = abs(p) - half_;
-    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
-}
-
 float rod(vec3 p, vec3 a, vec3 b, float r) {
     vec3 pa = p - a, ba = b - a;
     return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)) - r;
-}
-
-float melt(float a, float b, float k) {
-    float h = max(k - abs(a - b), 0.0) / k;
-    return min(a, b) - h * h * k * 0.25;
 }
 
 vec2 nearer(vec2 a, vec2 b) {

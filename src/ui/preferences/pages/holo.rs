@@ -12,7 +12,7 @@ use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// How many themes stand side by side, and the least a picture of one is
 /// wide, so that they still fit a phone. It grows with the page.
-const ACROSS: u32 = 3;
+const ACROSS: u32 = 4;
 const PICTURE_MIN_W: i32 = 72;
 
 /// The page, and the rows on it that the window reaches later.

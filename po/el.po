@@ -2396,12 +2396,6 @@ msgstr ""
 msgid "Vacation"
 msgstr "Ενέργεια"
 
-msgid "Ski Lodge"
-msgstr ""
-
-msgid "Aurora"
-msgstr ""
-
 msgid "Winter Woods"
 msgstr ""
 
@@ -2415,13 +2409,7 @@ msgstr "Σύνταξη σε νέο παράθυρο"
 msgid "Rainforest"
 msgstr ""
 
-msgid "Hong Kong"
-msgstr ""
-
 msgid "Coral Reef"
-msgstr ""
-
-msgid "Starship Lounge"
 msgstr ""
 
 msgid "Read/Unread"

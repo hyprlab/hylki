@@ -2100,12 +2100,6 @@ msgstr ""
 msgid "Vacation"
 msgstr "地点"
 
-msgid "Ski Lodge"
-msgstr ""
-
-msgid "Aurora"
-msgstr ""
-
 msgid "Winter Woods"
 msgstr ""
 
@@ -2119,13 +2113,7 @@ msgstr "在窗口中回复"
 msgid "Rainforest"
 msgstr ""
 
-msgid "Hong Kong"
-msgstr ""
-
 msgid "Coral Reef"
-msgstr ""
-
-msgid "Starship Lounge"
 msgstr ""
 
 msgid "Read/Unread"

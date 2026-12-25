@@ -2,13 +2,11 @@
 //! anew for every picture. x goes to the right, y into the depth and z up, in
 //! meters.
 
-mod city;
 mod clouds;
 mod drops;
 mod eye;
 mod forest;
 mod guests;
-mod harbor;
 mod lagoon;
 mod leaves;
 mod meadow;
@@ -37,7 +35,6 @@ enum Parts {
     Lagoon(lagoon::Built),
     Painted(&'static painted::Plan, Vec<u8>),
     Rain(rain::Built),
-    Harbor(harbor::Built),
     Forest(forest::Built),
     Reef(reef::Built),
 }
@@ -46,13 +43,9 @@ enum Parts {
 pub(super) enum Site {
     Meadow,
     Lagoon,
-    Lodge,
-    Aurora,
     Snowfall,
     Vaporwave,
-    Starship,
     Rain,
-    Harbor,
     Forest,
     Reef,
 }
@@ -64,13 +57,9 @@ impl Site {
         Built(match self {
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
-            Site::Lodge => painted(&painted::LODGE),
-            Site::Aurora => painted(&painted::AURORA),
             Site::Snowfall => painted(&painted::SNOWFALL),
             Site::Vaporwave => painted(&painted::VAPORWAVE),
-            Site::Starship => painted(&painted::STARSHIP),
             Site::Rain => Parts::Rain(rain::Built::new()),
-            Site::Harbor => Parts::Harbor(harbor::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
             Site::Reef => Parts::Reef(reef::Built::new()),
         })
@@ -175,7 +164,6 @@ impl World {
             Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
             Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
             Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
-            Parts::Harbor(b) => Box::new(harbor::Harbor::new(gl, b)?),
             Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
             Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
             Parts::Painted(plan, block) => Box::new(painted::Painted::new(gl, plan, block)?),

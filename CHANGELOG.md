@@ -17,18 +17,14 @@
   written on a sheet of its own beside the message, with the rest of the stack
   out of sight. **Exit** at the top right or <kbd>Esc</kbd> puts the window
   together again.
-- **New: twelve themes for Holo Mode.** **Space** is a dark room with drifting
+- **New: eight themes for Holo Mode.** **Space** is a dark room with drifting
   stars. The others are 3D scenes drawn live: **Bliss**, a green meadow under
-  moving clouds; **Vacation**, a tropical beach at sunset; **Ski Lodge**, a log
-  cabin with a fire on the hearth; **Aurora**, northern lights over a fjord;
-  **Winter Woods**, firs in falling snow; **Vaporwave**; **Rainy Window**, drops
-  running down the glass in front of misty mountains; **Rainforest**; **Hong
-  Kong**, the towers across the water at night; **Coral Reef**, with fish that
-  come and go; and **Starship Lounge**, under a glass dome with the stars
-  streaking past. Pick one in **Settings → Holo Mode** or from the
-  handle on the top edge of the mode itself: the new scene spreads out from there
-  behind a wave of light. **Show the background** in Settings turns the scene
-  off.
+  moving clouds; **Vacation**, a tropical beach at sunset; **Winter Woods**, firs
+  in falling snow; **Vaporwave**; **Rainy Window**, drops running down the glass
+  in front of misty mountains; **Rainforest**; and **Coral Reef**, with fish that
+  come and go. Pick one in **Settings → Holo Mode** or from the handle on the top
+  edge of the mode itself: the new scene spreads out from there behind a wave of
+  light. **Show the background** in Settings turns the scene off.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in

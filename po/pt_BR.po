@@ -2278,12 +2278,6 @@ msgstr ""
 msgid "Vacation"
 msgstr "Localização"
 
-msgid "Ski Lodge"
-msgstr ""
-
-msgid "Aurora"
-msgstr ""
-
 msgid "Winter Woods"
 msgstr ""
 
@@ -2297,13 +2291,7 @@ msgstr "Responder em uma janela"
 msgid "Rainforest"
 msgstr ""
 
-msgid "Hong Kong"
-msgstr ""
-
 msgid "Coral Reef"
-msgstr ""
-
-msgid "Starship Lounge"
 msgstr ""
 
 msgid "Read/Unread"

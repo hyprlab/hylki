@@ -9,7 +9,6 @@ uniform highp sampler2D uPlateA;
 uniform highp sampler2D uPlateB;
 uniform highp sampler2D uPlateC;
 uniform highp sampler2D uPlateD;
-uniform highp sampler2D uSoft;
 uniform vec2 uFit;
 uniform vec2 uSize;
 uniform vec3 uEye;

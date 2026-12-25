@@ -1,4 +1,4 @@
-// Spruces under snow, as the winter scenes have them.
+// Spruces under snow.
 
 // How far off a spruce is that stands at nothing, `tall` meters high. Its
 // boughs hang in tiers, each with its own.

@@ -14,20 +14,18 @@ use super::drawer::{Drawer, EDGE};
 
 /// How wide it is where there is room, and what it leaves at each side for
 /// the button that ends the mode.
-const WIDE: i32 = 1040;
+const WIDE: i32 = 700;
 const BESIDE: i32 = 118;
 /// With less room than this between those it goes over them.
 const NARROW: i32 = 420;
 /// Between two cards.
 const GAP: i32 = 6;
 
-/// How many cards stand side by side in `w`: the wider it is, the less far
-/// down it comes. Every row is a full one.
+/// How many cards stand side by side in `w`. Every row is a full one.
 fn across(w: i32) -> i32 {
     match w {
-        ..480 => 3,
-        480..880 => 4,
-        _ => 6,
+        ..480 => 2,
+        _ => 4,
     }
 }
 
@@ -101,15 +99,11 @@ pub(crate) fn theme_picture(theme: HoloTheme) -> Option<gdk::Texture> {
         HoloTheme::Space => include_bytes!("../../../data/holo/space-small.jpg"),
         HoloTheme::Bliss => include_bytes!("../../../data/holo/bliss-small.jpg"),
         HoloTheme::Vacation => include_bytes!("../../../data/holo/vacation-small.jpg"),
-        HoloTheme::Lodge => include_bytes!("../../../data/holo/lodge-small.jpg"),
-        HoloTheme::Aurora => include_bytes!("../../../data/holo/aurora-small.jpg"),
         HoloTheme::Snowfall => include_bytes!("../../../data/holo/snowfall-small.jpg"),
         HoloTheme::Vaporwave => include_bytes!("../../../data/holo/vaporwave-small.jpg"),
         HoloTheme::Rain => include_bytes!("../../../data/holo/rain-small.jpg"),
         HoloTheme::Forest => include_bytes!("../../../data/holo/forest-small.jpg"),
-        HoloTheme::Harbor => include_bytes!("../../../data/holo/harbor-small.jpg"),
         HoloTheme::Reef => include_bytes!("../../../data/holo/reef-small.jpg"),
-        HoloTheme::Starship => include_bytes!("../../../data/holo/starship-small.jpg"),
     };
     gdk::Texture::from_bytes(&glib::Bytes::from_static(file)).ok()
 }

@@ -16,15 +16,11 @@ pub(super) enum Place {
     Space,
     Bliss,
     Vacation,
-    Lodge,
-    Aurora,
     Snowfall,
     Vaporwave,
     Rain,
     Forest,
-    Harbor,
     Reef,
-    Starship,
 }
 
 impl Place {
@@ -34,15 +30,11 @@ impl Place {
             HoloTheme::Space => Place::Space,
             HoloTheme::Bliss => Place::Bliss,
             HoloTheme::Vacation => Place::Vacation,
-            HoloTheme::Lodge => Place::Lodge,
-            HoloTheme::Aurora => Place::Aurora,
             HoloTheme::Snowfall => Place::Snowfall,
             HoloTheme::Vaporwave => Place::Vaporwave,
             HoloTheme::Rain => Place::Rain,
             HoloTheme::Forest => Place::Forest,
-            HoloTheme::Harbor => Place::Harbor,
             HoloTheme::Reef => Place::Reef,
-            HoloTheme::Starship => Place::Starship,
         }
     }
 
@@ -52,15 +44,11 @@ impl Place {
             Place::Plain | Place::Space => [0.030, 0.034, 0.052],
             Place::Bliss => [0.50, 0.68, 0.90],
             Place::Vacation => [0.72, 0.40, 0.44],
-            Place::Lodge => [0.30, 0.15, 0.07],
-            Place::Aurora => [0.10, 0.24, 0.30],
             Place::Snowfall => [0.66, 0.72, 0.82],
             Place::Vaporwave => [0.60, 0.26, 0.68],
             Place::Rain => [0.40, 0.54, 0.66],
             Place::Forest => [0.45, 0.62, 0.48],
-            Place::Harbor => [0.16, 0.12, 0.24],
             Place::Reef => [0.10, 0.55, 0.70],
-            Place::Starship => [0.24, 0.28, 0.42],
         }
     }
 
@@ -80,15 +68,11 @@ impl Place {
             Place::Plain | Place::Space => None,
             Place::Bliss => Some(Site::Meadow),
             Place::Vacation => Some(Site::Lagoon),
-            Place::Lodge => Some(Site::Lodge),
-            Place::Aurora => Some(Site::Aurora),
             Place::Snowfall => Some(Site::Snowfall),
             Place::Vaporwave => Some(Site::Vaporwave),
             Place::Rain => Some(Site::Rain),
             Place::Forest => Some(Site::Forest),
-            Place::Harbor => Some(Site::Harbor),
             Place::Reef => Some(Site::Reef),
-            Place::Starship => Some(Site::Starship),
         }
     }
 

@@ -2329,12 +2329,6 @@ msgstr ""
 msgid "Vacation"
 msgstr "Místo"
 
-msgid "Ski Lodge"
-msgstr ""
-
-msgid "Aurora"
-msgstr ""
-
 msgid "Winter Woods"
 msgstr ""
 
@@ -2348,13 +2342,7 @@ msgstr "Odpovědět v okně"
 msgid "Rainforest"
 msgstr ""
 
-msgid "Hong Kong"
-msgstr ""
-
 msgid "Coral Reef"
-msgstr ""
-
-msgid "Starship Lounge"
 msgstr ""
 
 msgid "Read/Unread"

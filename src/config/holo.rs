@@ -17,10 +17,6 @@ pub(crate) enum HoloTheme {
     Bliss,
     /// A lagoon at sunset.
     Vacation,
-    /// A log cabin with a fire on the hearth.
-    Lodge,
-    /// Northern lights over a fjord.
-    Aurora,
     /// Snow coming down among the firs.
     Snowfall,
     /// A grid, a low sun and marble columns.
@@ -29,28 +25,20 @@ pub(crate) enum HoloTheme {
     Rain,
     /// Broad leaves over a brook, in the rain.
     Forest,
-    /// The towers across the water at night.
-    Harbor,
     /// Under the sea, with what swims there.
     Reef,
-    /// A room of glass at the nose of a ship, going fast.
-    Starship,
 }
 
 impl HoloTheme {
-    pub(crate) const ALL: [HoloTheme; 12] = [
+    pub(crate) const ALL: [HoloTheme; 8] = [
         HoloTheme::Space,
         HoloTheme::Bliss,
         HoloTheme::Vacation,
-        HoloTheme::Lodge,
-        HoloTheme::Aurora,
         HoloTheme::Snowfall,
         HoloTheme::Vaporwave,
         HoloTheme::Rain,
         HoloTheme::Forest,
-        HoloTheme::Harbor,
         HoloTheme::Reef,
-        HoloTheme::Starship,
     ];
 
     /// Its name, for `i18n()`.
@@ -59,15 +47,11 @@ impl HoloTheme {
             HoloTheme::Space => i18n_noop("Space"),
             HoloTheme::Bliss => i18n_noop("Bliss"),
             HoloTheme::Vacation => i18n_noop("Vacation"),
-            HoloTheme::Lodge => i18n_noop("Ski Lodge"),
-            HoloTheme::Aurora => i18n_noop("Aurora"),
             HoloTheme::Snowfall => i18n_noop("Winter Woods"),
             HoloTheme::Vaporwave => i18n_noop("Vaporwave"),
             HoloTheme::Rain => i18n_noop("Rainy Window"),
             HoloTheme::Forest => i18n_noop("Rainforest"),
-            HoloTheme::Harbor => i18n_noop("Hong Kong"),
             HoloTheme::Reef => i18n_noop("Coral Reef"),
-            HoloTheme::Starship => i18n_noop("Starship Lounge"),
         }
     }
 }
