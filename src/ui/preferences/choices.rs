@@ -74,8 +74,6 @@ pub(super) const HOLO_RESOLUTIONS: &[(&str, HoloResolution)] = &[
 
 /// How much there is in it.
 pub(super) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
-    (i18n_noop("Automatic"), HoloQuality::Auto),
-    (i18n_noop("Low"), HoloQuality::Low),
     (i18n_noop("Medium"), HoloQuality::Medium),
     (i18n_noop("High"), HoloQuality::High),
     (i18n_noop("Ultra"), HoloQuality::Ultra),

@@ -922,6 +922,10 @@ impl Set for Reef {
         true
     }
 
+    fn has_a_lighter(&self) -> bool {
+        self.lean
+    }
+
     fn close(self: Box<Self>, gl: &Gl) {
         if let Some(sheets) = self.sheets {
             sheets.close(gl);

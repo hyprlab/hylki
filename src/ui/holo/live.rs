@@ -42,6 +42,7 @@ use std::time::Instant;
 use glow::HasContext;
 
 use super::gl::{Canvas, Gl, Uniforms};
+use crate::config::HoloResolution;
 use eye::Eye;
 pub(super) use plenty::Wants;
 use plenty::{Cost, Plenty, BUDGET, POOR};
@@ -153,6 +154,10 @@ const FINE_REST_MS: u128 = 12;
 const TRIES: u32 = 5;
 const WAKES_MS: u128 = 220;
 
+/// A card that takes longer than this for the reef as High has it gets the
+/// lighter one.
+const TOO_HEAVY: f32 = 3.0 * BUDGET;
+
 /// Whether the card has shown that it has time to spare, in any scene since
 /// Hylki was started. One that is busy with something else when the next is
 /// tried does not get a still picture for that.
@@ -196,12 +201,20 @@ trait Set {
         false
     }
 
+    /// Whether the lighter reef can stand in for it. What this one is made of
+    /// takes a slow card long however few pixels it has.
+    fn has_a_lighter(&self) -> bool {
+        false
+    }
+
     fn close(self: Box<Self>, gl: &Gl);
 }
 
 /// A scene on the card.
 pub(super) struct World {
     set: Box<dyn Set>,
+    /// The lighter reef that is to take its place, being built.
+    lighter: Option<std::thread::JoinHandle<reef::Built>>,
     picture: Option<Canvas>,
     samples: i32,
     tries: u32,
@@ -256,6 +269,7 @@ impl World {
         };
         Ok(Self {
             set,
+            lighter: None,
             picture: None,
             samples: 0,
             // Without a card one picture is all there is time for.
@@ -273,6 +287,14 @@ impl World {
     /// Get the next part ready: the clouds, then how long it all takes.
     /// Whether that was the last.
     pub(super) fn ready_next(&mut self, gl: &Gl, moment: Moment) -> Result<bool, String> {
+        if let Some(lighter) = self.lighter.take_if(|l| l.is_finished()) {
+            let built = lighter.join().map_err(|_| "the lighter reef broke off")?;
+            std::mem::replace(&mut self.set, Box::new(reef::Reef::new(gl, &built)?)).close(gl);
+            (self.tries, self.cost.ms) = (0, f32::MAX);
+        }
+        if self.lighter.is_some() {
+            return Ok(false);
+        }
         let frame = self.frame(gl, moment);
         match self.set.ready(&frame)? {
             Ready::More => return Ok(false),
@@ -301,6 +323,15 @@ impl World {
         }
         // The first ones also stand for what the driver puts off.
         let settled = self.cost.ms < BUDGET || self.tries == TRIES;
+        self.taken = None;
+        if settled && self.cost.ms > TOO_HEAVY && self.set.has_a_lighter() && moment.wants.resolution == HoloResolution::Auto {
+            tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms, the lighter reef takes its place", self.cost.ms);
+            self.lighter = Some(std::thread::spawn(|| {
+                step_back();
+                reef::Built::new()
+            }));
+            return Ok(false);
+        }
         if settled {
             self.tries = TRIES;
             if !gl.software && self.cost.ms < BUDGET {
@@ -309,7 +340,6 @@ impl World {
             let how = if self.stands_still(moment) { "stands still" } else { "is drawn live" };
             tracing::info!(target: "hylki::holo", "a picture of {}x{} takes {:.1} ms, the scene {how}", frame.size.0, frame.size.1, self.cost.ms);
         }
-        self.taken = None;
         Ok(settled)
     }
 

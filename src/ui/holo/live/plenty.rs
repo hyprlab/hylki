@@ -40,6 +40,9 @@ pub(super) struct Plenty {
     pub(super) still: bool,
 }
 
+/// How much of everything Medium has.
+const MEDIUM: f32 = 0.60;
+
 /// The least there is of everything.
 const LEAST: Plenty = Plenty { scale: 0.5, detail: 0.22, still: false };
 
@@ -73,23 +76,20 @@ impl Plenty {
             HoloResolution::P720 => (fitted(size, 720.0), false),
             HoloResolution::P540 => (fitted(size, 540.0), false),
         };
-        let forced = match wants.quality {
-            HoloQuality::Auto => None,
-            HoloQuality::Low => Some(0.30),
-            HoloQuality::Medium => Some(0.60),
-            HoloQuality::High | HoloQuality::Ultra => Some(1.0),
-        };
-        let detail = forced.unwrap_or(1.0);
+        let detail = if wants.quality == HoloQuality::Medium { MEDIUM } else { 1.0 };
         let pixels = size.0 as f32 * size.1 as f32 * scale * scale;
         // The ground and the sky are there however little stands on them.
         let ms = cost.ms * pixels / cost.pixels.max(1.0) * (0.4 + 0.6 * detail);
         let over = (if ultra { ULTRA_BUDGET } else { BUDGET } / ms.max(0.01)).min(1.0);
         let finer = if by_itself { over.sqrt().max(LEAST.scale) } else { 1.0 };
+        let ms = ms * finer * finer;
+        // Where fewer pixels do not help enough, there is less in it too.
+        let thin = by_itself && !ultra;
         Self {
             scale: scale * finer,
-            detail: forced.unwrap_or(over.max(LEAST.detail)),
-            // Who chose both wants it to move all the same.
-            still: (by_itself || forced.is_none()) && ms * finer * finer > TOO_SLOW,
+            detail: if thin { (detail * BUDGET / ms.max(0.01)).clamp(LEAST.detail, detail) } else { detail },
+            // Who chose the resolution wants it to move all the same.
+            still: by_itself && ms > TOO_SLOW,
         }
     }
 
@@ -129,7 +129,7 @@ mod tests {
         use HoloResolution as R;
         let slow = Cost { ms: 60.0, pixels: FULL_HD };
         for (resolution, scale) in [(R::Native, 1.0), (R::P1440, 2.0 / 3.0), (R::P1080, 0.5), (R::P720, 1.0 / 3.0), (R::P540, 0.25)] {
-            for (quality, detail) in [(Q::Low, 0.30), (Q::Medium, 0.60), (Q::High, 1.0)] {
+            for (quality, detail) in [(Q::Medium, MEDIUM), (Q::High, 1.0)] {
                 for cost in [quick(), slow] {
                     let plenty = Plenty::of(wants(resolution, quality), cost, FOUR_K);
                     assert!((plenty.scale - scale).abs() < 1e-5);
@@ -150,14 +150,21 @@ mod tests {
         use HoloResolution as R;
         let slow = Cost { ms: 20.0, pixels: FULL_HD };
         let size = (1920, 1080);
-        let both = Plenty::of(Wants::default(), slow, size);
-        assert!(both.scale < 0.7 && both.detail < 0.5 && !both.still);
-        let fine = Plenty::of(wants(R::Native, Q::Auto), slow, size);
-        assert!(fine.scale == 1.0 && fine.detail < 0.5);
+        let medium = Plenty::of(wants(R::Auto, Q::Medium), slow, size);
+        assert!(medium.scale < 0.75 && medium.detail > 0.99 * MEDIUM && !medium.still);
         let rich = Plenty::of(wants(R::Auto, Q::High), slow, size);
-        assert!(rich.scale < 0.7 && rich.detail == 1.0);
+        assert!(rich.scale < 0.7 && rich.detail > 0.99);
         // With less in it, it can be finer.
-        assert!(Plenty::of(wants(R::Auto, Q::Low), slow, size).scale > rich.scale);
+        assert!(medium.scale > rich.scale);
+        // It thins out where that is not enough, but not Ultra, nor on a
+        // resolution that was chosen.
+        let slower = Cost { ms: 80.0, pixels: FULL_HD };
+        for quality in [Q::Medium, Q::High] {
+            let plenty = Plenty::of(wants(R::Auto, quality), slower, size);
+            assert!(plenty.scale == LEAST.scale && plenty.detail < 0.4 && !plenty.still);
+        }
+        assert_eq!(Plenty::of(wants(R::Native, Q::High), slower, size).detail, 1.0);
+        assert_eq!(Plenty::of(wants(R::Auto, Q::Ultra), slower, size).detail, 1.0);
         assert!(Plenty::of(Wants::default(), Cost { ms: 400.0, pixels: FULL_HD }, size).still);
     }
 }

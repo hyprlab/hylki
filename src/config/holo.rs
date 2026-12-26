@@ -89,13 +89,14 @@ pub(crate) enum HoloResolution {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub(crate) enum HoloQuality {
-    /// As the graphics card can.
-    #[default]
-    Auto,
-    Low,
+    /// Also what was saved as one lower that there once was.
+    #[serde(alias = "low")]
     Medium,
+    /// Also what was saved as the card's own choice.
+    #[default]
+    #[serde(alias = "auto")]
     High,
-    /// All there is, for a card with power to spare. Never picked by itself.
+    /// All there is, for a card with power to spare.
     Ultra,
 }
 
@@ -178,6 +179,15 @@ mod tests {
             assert_eq!(holo.theme, theme);
         }
         assert!(toml::to_string(&HoloSettings { theme: HoloTheme::Meadow, ..Default::default() }).unwrap().contains("\"meadow\""));
+    }
+
+    #[test]
+    fn a_quality_that_is_no_more_is_the_one_nearest_to_it() {
+        assert_eq!(HoloSettings::default().quality, HoloQuality::High);
+        for (name, quality) in [("auto", HoloQuality::High), ("low", HoloQuality::Medium), ("medium", HoloQuality::Medium)] {
+            let holo: HoloSettings = toml::from_str(&format!("theme = \"reef\"\nquality = \"{name}\"")).unwrap();
+            assert_eq!((holo.theme, holo.quality), (HoloTheme::Reef, quality));
+        }
     }
 
     #[test]
