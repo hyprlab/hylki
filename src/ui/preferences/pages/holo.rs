@@ -18,6 +18,9 @@ use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 /// wide, so that they still fit a phone. It grows with the page.
 const ACROSS: u32 = 4;
 const PICTURE_MIN_W: i32 = 72;
+/// How high one is: 16 to 9 on a page of full width. A flow box gives its
+/// children no more height than they insist on, so it is asked for.
+const PICTURE_H: i32 = 66;
 
 /// The page, and the rows on it that the window reaches later.
 #[derive(Debug)]
@@ -65,7 +68,7 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
         picture.set_paintable(theme_picture(theme).as_ref());
         picture.set_content_fit(gtk::ContentFit::Cover);
         picture.set_can_shrink(true);
-        picture.set_size_request(PICTURE_MIN_W, -1);
+        picture.set_size_request(PICTURE_MIN_W, PICTURE_H);
         picture.set_overflow(gtk::Overflow::Hidden);
         picture.add_css_class("holo-theme");
         let label = gtk::Label::new(Some(&name));
