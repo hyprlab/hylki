@@ -129,6 +129,8 @@ pub(super) struct Built {
 impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
+            // What takes longest goes first.
+            s.spawn(skins::Furrows::get);
             let block = s.spawn(clouds::block);
             let crowd = s.spawn(grow);
             let leaves = s.spawn(colony::branches);
@@ -749,9 +751,15 @@ impl Set for Reef {
     }
 
     fn ready(&mut self, frame: &Frame) -> Result<Ready, String> {
-        // How long a picture takes is measured with the rays.
+        // It does not wait for the rays: that would leave the room black for
+        // a second. They join in when they are there.
         self.choose(frame.gl, frame.rays);
-        Ok(if self.coming.is_some() { Ready::More } else { Ready::Done })
+        Ok(Ready::Done)
+    }
+
+    fn heavier(&self) -> f32 {
+        // With the rays, by what cards take that trace them.
+        if self.coming.is_some() { 1.25 } else { 1.0 }
     }
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {

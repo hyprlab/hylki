@@ -172,6 +172,12 @@ trait Set {
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String>;
 
+    /// How many times as long as now a picture will take once all is there
+    /// that is still on its way.
+    fn heavier(&self) -> f32 {
+        1.0
+    }
+
     /// Whether it sees to its edges by itself, over the pictures that follow
     /// each other, and wants one for every frame.
     fn is_fine(&self) -> bool {
@@ -272,7 +278,7 @@ impl World {
         self.set.strain(&frame);
         // SAFETY: as above.
         unsafe { gl.raw.finish() };
-        let ms = from.elapsed().as_secs_f32() * 1000.0;
+        let ms = from.elapsed().as_secs_f32() * 1000.0 * self.set.heavier();
         self.cost = Cost { ms: self.cost.ms.min(ms), pixels: frame.size.0 as f32 * frame.size.1 as f32 };
         self.tries += 1;
         // The first ones also stand for what the driver puts off.

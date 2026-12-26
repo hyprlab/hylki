@@ -196,8 +196,7 @@ fn brain(seed: u32, flat: f32, fine: (usize, usize), furrows: &Furrows) -> Shape
 
 /// The same farther off, nearer and farther: its walls still show there.
 pub(super) fn brains_off() -> [Shape; 2] {
-    let furrows = Furrows::new();
-    [(230, 115), (120, 60)].map(|fine| brain(8, 0.80, fine, &furrows))
+    [(230, 115), (120, 60)].map(|fine| brain(8, 0.80, fine, Furrows::get()))
 }
 
 /// A head of lobes, or of cups as large as coins.
@@ -752,12 +751,12 @@ fn rubble(seed: u32) -> Shape {
 pub(super) fn kinds() -> Vec<Kind> {
     let mut all = colony::kinds(true);
     std::thread::scope(|s| {
-        let furrows = s.spawn(Furrows::new);
         let jobs: Vec<(usize, std::thread::ScopedJoinHandle<Shape>)> = vec![
             (0, s.spawn(|| staghorn(3, 13, 0.0185))),
             (1, s.spawn(|| staghorn(14, 17, 0.0145))),
             (colony::TABLE, s.spawn(|| table(6, 1))),
             (colony::TABLES, s.spawn(|| table(7, 3))),
+            (colony::BRAIN, s.spawn(|| brain(8, 0.80, (460, 230), Furrows::get()))),
             (colony::KNOBS, s.spawn(|| head(5, 0.76, 34, LOBES))),
             (colony::CUSHION, s.spawn(|| cushion(9, 120, (0.36, 0.32), 0.023))),
             (colony::CUSHION + 1, s.spawn(|| head(12, 0.74, 0, STARS))),
@@ -776,8 +775,6 @@ pub(super) fn kinds() -> Vec<Kind> {
             (colony::URCHIN, s.spawn(|| urchin(26))),
             (colony::FEATHERS, s.spawn(|| feathers(27))),
         ];
-        let furrows = furrows.join().expect("the furrows");
-        all[colony::BRAIN].shape = brain(8, 0.80, (460, 230), &furrows);
         for (kind, job) in jobs {
             all[kind].shape = job.join().expect("a coral");
         }

@@ -16,6 +16,17 @@ fn hashed(x: i32, y: i32, seed: u32) -> f32 {
     (h & 0xFF_FFFF) as f32 / 16_777_215.0
 }
 
+/// Round again, for one that is less than `cells` out on either side.
+fn again(i: i32, cells: i32) -> i32 {
+    if i < 0 {
+        i + cells
+    } else if i >= cells {
+        i - cells
+    } else {
+        i
+    }
+}
+
 /// Soft noise, 0 to 1, that repeats after `cells`; `u` and `v` go once round
 /// from 0 to 1.
 fn noise(u: f32, v: f32, cells: i32, seed: u32) -> f32 {
@@ -23,7 +34,7 @@ fn noise(u: f32, v: f32, cells: i32, seed: u32) -> f32 {
     let (i, j) = (x.floor() as i32, y.floor() as i32);
     let ease = |t: f32| t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
     let (s, t) = (ease(x - x.floor()), ease(y - y.floor()));
-    let at = |a: i32, b: i32| hashed((i + a).rem_euclid(cells), (j + b).rem_euclid(cells), seed);
+    let at = |a: i32, b: i32| hashed(again(i + a, cells), again(j + b, cells), seed);
     let (a, b) = (at(0, 0) + (at(1, 0) - at(0, 0)) * s, at(0, 1) + (at(1, 1) - at(0, 1)) * s);
     a + (b - a) * t
 }
@@ -47,7 +58,7 @@ fn nearest(u: f32, v: f32, cells: i32, loose: f32, seed: u32) -> ([f32; 2], f32,
     for b in -1..=1 {
         // Rows are pushed aside by turns, so one from farther off can be near.
         for a in -2..=2 {
-            let (p, q) = ((i + a).rem_euclid(cells), (j + b).rem_euclid(cells));
+            let (p, q) = (again(i + a, cells), again(j + b, cells));
             let mid = |c: u32| 0.5 + loose * (hashed(p, q, seed + c) - 0.5);
             let shift = if q % 2 == 0 { 0.25 } else { -0.25 };
             let d = [x - (i + a) as f32 - mid(0) - shift, y - (j + b) as f32 - mid(1)];
@@ -130,7 +141,17 @@ pub(super) fn sheets() -> Vec<u8> {
 
 fn sheet(of: fn(f32, f32) -> (f32, f32), steep: f32) -> Vec<u8> {
     let at = |i: usize| (i as f32 + 0.5) / SIDE as f32;
-    let all: Vec<(f32, f32)> = (0..SIDE * SIDE).map(|n| of(at(n % SIDE), at(n / SIDE))).collect();
+    let mut all = vec![(0.0, 0.0); SIDE * SIDE];
+    std::thread::scope(|s| {
+        let rows = SIDE / 8;
+        for (n, some) in all.chunks_mut(rows * SIDE).enumerate() {
+            s.spawn(move || {
+                for (k, v) in some.iter_mut().enumerate() {
+                    *v = of(at(k % SIDE), at(n * rows + k / SIDE));
+                }
+            });
+        }
+    });
     let high = |x: usize, y: usize| all[y % SIDE * SIDE + x % SIDE].0;
     let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
     let mut bytes = Vec::with_capacity(4 * all.len());
@@ -151,7 +172,13 @@ const BLOCK: usize = 72;
 const APART: f32 = 8.5;
 
 impl Furrows {
-    pub(super) fn new() -> Self {
+    /// They take a while, and both makes of the brain coral have the same.
+    pub(super) fn get() -> &'static Self {
+        static ONE: std::sync::OnceLock<Furrows> = std::sync::OnceLock::new();
+        ONE.get_or_init(Self::new)
+    }
+
+    fn new() -> Self {
         let cells = BLOCK * BLOCK * BLOCK;
         let mut now: Vec<f32> = (0..cells).map(|n| hashed(n as i32, (n / 977) as i32, 5) - 0.5).collect();
         for _ in 0..14 {
@@ -191,18 +218,14 @@ fn blurred(from: &[f32], wide: f32) -> Vec<f32> {
         now = vec![0.0; was.len()];
         std::thread::scope(|s| {
             let (was, parts) = (&was, &parts);
-            let each = BLOCK * BLOCK * 6;
+            let each = BLOCK * BLOCK * 12;
             for (n, some) in now.chunks_mut(each).enumerate() {
                 s.spawn(move || {
-                    for (k, v) in some.iter_mut().enumerate() {
-                        let i = n * each + k;
-                        let at = i / along % BLOCK;
-                        let base = i - at * along;
-                        let mut sum = parts[0] * was[i];
-                        for (off, part) in parts.iter().enumerate().skip(1) {
-                            sum += part * (was[base + (at + off) % BLOCK * along] + was[base + (at + BLOCK - off) % BLOCK * along]);
-                        }
-                        *v = sum / all;
+                    // A row at a time, which is what makes it quick.
+                    for (k, row) in some.chunks_mut(BLOCK).enumerate() {
+                        let first = n * each + k * BLOCK;
+                        blur_row(was, first, along, parts, row);
+                        row.iter_mut().for_each(|v| *v /= all);
                     }
                 });
             }
@@ -211,9 +234,52 @@ fn blurred(from: &[f32], wide: f32) -> Vec<f32> {
     now
 }
 
+/// The row of the block that begins at `first`, each point with those `along`
+/// from it to both sides.
+fn blur_row(was: &[f32], first: usize, along: usize, parts: &[f32], row: &mut [f32]) {
+    let here = &was[first..first + BLOCK];
+    for (v, a) in row.iter_mut().zip(here) {
+        *v = parts[0] * a;
+    }
+    if along == 1 {
+        let round: Vec<f32> = [here, here, here].concat();
+        for (off, part) in parts.iter().enumerate().skip(1) {
+            for (v, (a, b)) in row.iter_mut().zip(round[BLOCK + off..].iter().zip(&round[BLOCK - off..])) {
+                *v += part * (a + b);
+            }
+        }
+        return;
+    }
+    let at = first / along % BLOCK;
+    let base = first - at * along;
+    for (off, part) in parts.iter().enumerate().skip(1) {
+        let (on, back) = (base + (at + off) % BLOCK * along, base + (at + BLOCK - off) % BLOCK * along);
+        for (v, (a, b)) in row.iter_mut().zip(was[on..on + BLOCK].iter().zip(&was[back..back + BLOCK])) {
+            *v += part * (a + b);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_blur_goes_round_the_block_alike_in_every_direction() {
+        // One point near a corner: what it leaves behind is the same along
+        // each axis, on both sides and over the edges.
+        let mut one = vec![0.0; BLOCK * BLOCK * BLOCK];
+        let at = |x: usize, y: usize, z: usize| (z % BLOCK * BLOCK + y % BLOCK) * BLOCK + x % BLOCK;
+        one[at(1, 1, 1)] = 1.0;
+        let soft = blurred(&one, 1.4);
+        assert!((soft.iter().sum::<f32>() - 1.0).abs() < 1e-3);
+        for off in 0..5 {
+            let there = soft[at(1 + off, 1, 1)];
+            for other in [at(1, 1 + off, 1), at(1, 1, 1 + off), at(1 + BLOCK - off, 1, 1), at(1, 1 + BLOCK - off, 1), at(1, 1, 1 + BLOCK - off)] {
+                assert!((soft[other] - there).abs() < 1e-6, "{off}");
+            }
+        }
+    }
 
     #[test]
     fn a_skin_has_no_seam() {
