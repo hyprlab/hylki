@@ -214,6 +214,26 @@ impl Shape {
         shape
     }
 
+    /// A closed body: rings of points from its front, 0, to its back, 1, each
+    /// where `at` puts it by how far down that is and an angle round it.
+    pub(super) fn loft(&mut self, (rings, sides): (usize, usize), at: impl Fn(f32, f32) -> V3, tint: impl Fn(f32, f32) -> [f32; 4]) {
+        let (first, from) = (self.len(), self.order.len());
+        for i in 0..=rings {
+            for k in 0..sides {
+                let (t, a) = (i as f32 / rings as f32, TAU * k as f32 / sides as f32);
+                self.point(at(t, a), [0.0, 0.0, 1.0], tint(t, a));
+            }
+        }
+        let n = sides as u32;
+        for i in 0..rings as u32 {
+            for k in 0..n {
+                let (a, b) = (first as u32 + i * n + k, first as u32 + i * n + (k + 1) % n);
+                self.quad(a, a + n, b + n, b);
+            }
+        }
+        self.smooth_from(first, from);
+    }
+
     /// A tube along `path`, as thick as `radii` say, closed at its end.
     pub(super) fn tube(&mut self, path: &[V3], radii: &[f32], sides: usize, tint: impl Fn(f32) -> [f32; 4]) {
         let first = self.len() as u32;

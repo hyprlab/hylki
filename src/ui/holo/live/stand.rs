@@ -2,7 +2,7 @@
 //! on the card says where all of them are.
 
 use super::super::gl::{Gl, Kept, Mesh, Table, Uniforms};
-use super::shape::{Shape, PARTS};
+use super::shape::{cross, unit, Shape, PARTS};
 
 /// How many places a row of their table holds. Every place takes two of
 /// them: where it is and how it is turned, then its size, its hue or time,
@@ -10,6 +10,26 @@ use super::shape::{Shape, PARTS};
 const ROW: usize = 1024;
 
 pub(super) type Place = [[f32; 4]; 2];
+
+/// Where the shaders put the thing at a place: three rows, each a turn and a
+/// place.
+pub(super) fn stands([at, how]: &Place) -> [f32; 12] {
+    let half = |v: f32| v * 2.0 - 1.0;
+    let (x, y) = (half(how[2].floor() / 1000.0), half(how[2].fract()));
+    let up = [x, y, (1.0 - x * x - y * y).max(0.0).sqrt()];
+    let side = unit([up[2], 0.0, -up[0]]);
+    let other = cross(up, side);
+    let (s, c) = at[3].sin_cos();
+    std::array::from_fn(|n| {
+        let (row, column) = (n / 4, n % 4);
+        match column {
+            0 => (side[row] * c + other[row] * s) * how[0],
+            1 => (other[row] * c - side[row] * s) * how[0],
+            2 => up[row] * how[0],
+            _ => at[row],
+        }
+    })
+}
 
 /// Where things stand, and which of the places are which kind's.
 #[derive(Default)]

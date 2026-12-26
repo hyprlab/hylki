@@ -12,8 +12,11 @@ use super::guests::{self, Guests, ROW, SHAPES};
 use super::colony::{
     self, Kind, ANEMONE, BARREL, BRAIN, CLAM, CUSHION, FAN_A, FAN_B, FEATHERS, KINDS, KNOBS, LEAF_SIDE, LEATHER, PIPES, ROCKS, ROSE, STAGHORN, STAR, TABLE, TABLES, TREE, URCHIN,
 };
+use super::crabs::crab;
 use super::garden::Taken;
-use super::sea::{jelly, manta};
+use super::eels::{eel, garden, moray};
+use super::octopus::{octopus, Ground};
+use super::sea::{jelly, manta, squid};
 use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
@@ -24,6 +27,9 @@ const OVER: &str = include_str!("over.glsl");
 const SEA: &str = concat!(include_str!("net.glsl"), include_str!("reef.glsl"), include_str!("shade.glsl"));
 
 const SWIMMERS: &str = include_str!("animal.glsl");
+/// How all that swims or crawls moves, and what it looks like.
+pub(super) const MOVES: &str = concat!(include_str!("animal.vert"), include_str!("dwellers.vert"));
+pub(super) const COATS: &str = concat!(include_str!("animal.frag"), include_str!("dwellers.frag"));
 
 const SHADED: [f32; 4] = [-14.0, 0.0, 28.0, 28.0];
 const SHADE_SIDE: i32 = 1024;
@@ -83,19 +89,30 @@ const CHOSEN: [(usize, f32, f32, f32, f32, usize); 18] = [
     (CLAM, -0.95, 4.0, 0.62, 0.5, 0),
 ];
 
-fn grow() -> Crowd {
+/// What is firm enough to sit on, and how high the reef is with that.
+pub(super) fn ground(kinds: &[Kind], all: &[(usize, Place)]) -> Ground {
+    let firm = |kind: usize| !matches!(kind, FAN_A | FAN_B | TREE | ANEMONE | FEATHERS | URCHIN);
+    Ground::new(bed, all.iter().filter(|(kind, _)| firm(*kind)).map(|(kind, place)| (&kinds[*kind].shape, place)))
+}
+
+fn grow() -> (Crowd, Ground) {
     let (near, far) = std::thread::scope(|s| {
         let near = s.spawn(|| colony::kinds(true));
         (near.join().expect("the corals"), colony::kinds(false))
     });
     let mut found: Vec<Vec<Place>> = (0..2 * KINDS).map(|_| Vec::new()).collect();
-    settle(&near, |kind, place| found[made(kind, place[0][1])].push(place));
+    let mut all = Vec::new();
+    settle(&near, |kind, place| {
+        found[made(kind, place[0][1])].push(place);
+        all.push((kind, place));
+    });
+    let ground = ground(&far, &all);
     let mut crowd = Crowd::default();
     for (kind, mut run) in near.into_iter().chain(far).zip(found) {
         run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
         crowd.add(kind.shape, run);
     }
-    crowd
+    (crowd, ground)
 }
 
 /// Find each of the `near` kinds its places.
@@ -211,12 +228,19 @@ pub(super) fn animals(grain: usize) -> [Shape; SHAPES] {
         guests::SHARK => shark(grain),
         guests::TURTLE => turtle(grain),
         guests::MANTA => manta(grain),
+        guests::SQUID => squid(grain),
+        guests::OCTOPUS => octopus(grain),
+        guests::MORAY => moray(grain),
+        guests::EEL => eel(grain),
+        guests::GARDEN => garden(grain),
+        guests::CRAB => crab(grain),
         _ => jelly(grain),
     })
 }
 
 pub(super) struct Built {
     crowd: Crowd,
+    ground: Ground,
     bed: Shape,
     animals: [Shape; SHAPES],
     block: Vec<u8>,
@@ -235,7 +259,8 @@ impl Built {
                 let x = lane(y) + s * (0.35 + 0.65 * s * s) * (7.0 + 1.6 * y);
                 ([x, y, bed(x, y)], faces(bed, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
             });
-            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals: animals(1), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
+            let (crowd, ground) = crowd.join().expect("the corals");
+            Self { crowd, ground, bed: sand, animals: animals(1), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
         })
     }
 }
@@ -275,10 +300,10 @@ impl Reef {
             blue: over("the blue", sees, include_str!("reef.blue.frag"))?,
             coral: over("coral", grows, include_str!("reef.coral.frag"))?,
             above: over("reef shade", grows, include_str!("forest.above.frag"))?,
-            animal: program(gl, "animals", &[SWIMMERS, include_str!("animal.vert")], &[OVER, SEA, SWIMMERS, include_str!("animal.frag")])?,
+            animal: program(gl, "animals", &[SWIMMERS, MOVES], &[OVER, SEA, SWIMMERS, COATS])?,
             beams: over("reef beams", sees, include_str!("reef.beams.frag"))?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
-            guests: Guests::new(),
+            guests: Guests::new(built.ground.clone()),
             places: gl.table(ROW as i32, 2, &vec![0.0; ROW * 8], Kept::Fours)?,
             fours: Vec::new(),
             secs: None,
@@ -405,7 +430,7 @@ mod tests {
         for y in [3.0, 8.0, 16.0] {
             assert!(bed(lane(y), y) < -9.0 && bed(lane(y) + 9.0, y) > -9.0, "{y}");
         }
-        let crowd = grow();
+        let (crowd, _) = grow();
         assert_eq!(crowd.kinds.len(), crowd.places.runs.len());
         assert!(crowd.places.all.len() > 1500, "{}", crowd.places.all.len());
         assert!(crowd.places.all.iter().all(|[at, how]| at[2] + 1.2 * how[0] < -0.5));

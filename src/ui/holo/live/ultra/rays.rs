@@ -16,6 +16,7 @@ pub(super) const BEAST: u32 = 32;
 
 /// How many colors and animals the shader has room for.
 pub(super) const HUES: usize = 16;
+pub(super) const BEASTLY: usize = 24;
 
 /// Where something stands: three rows, each a turn and a place.
 pub(super) type Stands = [f32; 12];
@@ -35,7 +36,7 @@ pub(super) struct Scene {
     /// The picture's size, its number, and how many rays a point gets.
     pub(super) size: [i32; 4],
     pub(super) living: [[f32; 4]; 3 * HUES],
-    pub(super) beasts: [[f32; 4]; HUES],
+    pub(super) beasts: [[f32; 4]; BEASTLY],
 }
 
 /// One tree of boxes to trace through, and where it is kept.

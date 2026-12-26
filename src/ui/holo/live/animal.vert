@@ -25,7 +25,9 @@ out vec4 vIs;
 out vec4 vWas;
 #endif
 
-const float TAU = 6.2831853;
+const float TAU = 6.2831853, PI_ = 3.1415927;
+// The places along an arm of an octopus, as octopus.rs has them.
+const int NODES = 14;
 
 mat2 turn(float a) {
     float s = sin(a), c = cos(a);
@@ -36,6 +38,8 @@ mat2 turn(float a) {
 float gSecs = 0.0;
 // Its own number below 1, and how far it is bent into a turn, -1 to 1.
 float gOwn = 0.0, gBend = 0.0;
+// Whether it is where it was in the last picture that is asked for.
+bool gWas = false;
 // Half as wide as a thread is, for it to be laid across the view.
 float gSide = 0.0;
 
@@ -186,6 +190,12 @@ vec3 jelly(vec4 how, inout vec3 n) {
     return p;
 }
 
+// All of these are in dwellers.vert.
+void squid(float beat, inout vec3 p, inout vec3 n);
+void eel(float beat, inout vec3 p, inout vec3 n);
+void crab(float steps, inout vec3 p, inout vec3 n);
+vec3 octopus(vec4 place, vec4 how, out vec3 n);
+
 // Where the point is with the animal at `place`, and which way it faces there.
 vec3 swims(vec4 place, vec4 how, out vec3 n) {
     vec3 p = aPos3;
@@ -194,6 +204,7 @@ vec3 swims(vec4 place, vec4 how, out vec3 n) {
     float beat = how.y;
     gOwn = fract(how.w);
     gBend = floor(how.w) / 100.0;
+    if (uKind == OCTOPUS) return octopus(place, how, n);
     if (uKind <= SHARK) {
         // A wave runs down the body and is widest at the tail. The deep ones
         // hold their bodies stiffer.
@@ -251,6 +262,12 @@ vec3 swims(vec4 place, vec4 how, out vec3 n) {
         mat2 lean = turn(0.34 * sin(0.21 * gSecs + beat) + 0.30 * sign(cos(place.w)));
         p.yz = lean * p.yz;
         n.yz = lean * n.yz;
+    } else if (uKind == SQUID) {
+        squid(beat, p, n);
+    } else if (uKind == CRAB) {
+        crab(beat, p, n);
+    } else if (uKind != JELLY) {
+        eel(beat, p, n);
     } else {
         p = jelly(how, n);
     }
@@ -278,18 +295,25 @@ void main() {
     // Where it was in the last picture, and where it is with its body
     // straight: that is how the light finds it.
     gSecs = uBefore;
+    gWas = true;
     vec3 unused;
     vWas = uSee * vec4(swims(texelFetch(uPlacesWas, at, 0), texelFetch(uPlacesWas, at + ivec2(0, 1), 0), unused), 1.0);
     float c = cos(how.z), s = sin(how.z);
     mat3 turns = mat3(cos(place.w), sin(place.w), 0.0, -sin(place.w), cos(place.w), 0.0, 0.0, 0.0, 1.0) * mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
     vRest = place.xyz + turns * aPos3 * how.x;
     vStill = turns * aNormal;
+    gWas = false;
 #endif
     gSecs = uSecs;
     vAt = swims(place, how, vFaces);
     vOwn = gOwn;
     gl_Position = uSee * vec4(vAt, 1.0);
 #ifdef MADE
+    if (uKind == OCTOPUS) {
+        // It has no shape that it comes back to.
+        vRest = vAt;
+        vStill = vFaces;
+    }
     vIs = gl_Position;
     gl_Position.xy += uShift * vIs.w;
 #endif

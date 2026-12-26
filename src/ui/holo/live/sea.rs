@@ -4,7 +4,7 @@
 use std::f32::consts::PI;
 
 use super::shape::{add, on, sub, times, Curve, Shape, V3};
-use super::swimmers::{BODY, FIN, TAIL};
+use super::swimmers::{BODY, EYE, FIN, LIMB, SKIN, TAIL};
 
 /// A thin fin between two edges, each given by how far along it one is.
 fn fin(shape: &mut Shape, part: f32, root: impl Fn(f32) -> V3, edge: impl Fn(f32) -> V3) {
@@ -72,6 +72,53 @@ pub(super) fn manta(grain: usize) -> Shape {
     shape
 }
 
+/// A reef squid, the tip of its mantle ahead and its arms behind: that is how
+/// it goes when it is in a hurry.
+pub(super) fn squid(grain: usize) -> Shape {
+    const MANTLE: &Curve = &[(0.0, 0.0), (0.03, 0.017), (0.10, 0.038), (0.25, 0.068), (0.48, 0.088), (0.75, 0.090), (0.95, 0.080), (1.0, 0.070)];
+    const HEAD: &Curve = &[(0.0, 0.050), (0.30, 0.056), (0.60, 0.058), (0.85, 0.046), (1.0, 0.020)];
+    let mut shape = Shape::default();
+    let ring = |x: f32, r: f32, a: f32| [x, r * a.cos(), 0.90 * r * a.sin()];
+    shape.loft((30 * grain, 20 * grain), |t, a| ring(0.5 - 0.53 * t, on(MANTLE, t), a), |t, a| [BODY, t, 0.0, a.sin()]);
+    shape.loft((10 * grain, 16 * grain), |t, a| ring(0.02 - 0.17 * t, on(HEAD, t), a), |t, a| [SKIN, t, 0.0, a.sin()]);
+    for side in [1.0_f32, -1.0] {
+        // The fins run down nearly all of it.
+        fin(&mut shape, FIN, |s| [0.485 - 0.485 * s, side * 0.93 * on(MANTLE, 0.028 + 0.915 * s), 0.012], |s| {
+            let out = (PI * s.powf(1.25)).sin().max(0.0).powf(0.75);
+            [0.485 - 0.500 * s - 0.012 * out, side * (0.93 * on(MANTLE, 0.028 + 0.915 * s) + 0.105 * out), 0.016]
+        });
+        let eye = Shape::sheet(12 * grain + 1, 6 * grain + 1, |s, k| {
+            let ((sin, cos), (deep, wide)) = ((2.0 * PI * s).sin_cos(), (k * PI * 0.5).sin_cos());
+            let n = [cos * deep, side * wide, sin * deep];
+            (add([-0.082, side * 0.040, 0.004], times(n, 0.030)), n, [EYE, sin * deep, cos * deep, deep])
+        });
+        shape.put(&eye, [0.0; 3], 0.0, 1.0);
+    }
+    for arm in 0..10 {
+        // Eight short ones around the mouth, and the two it catches with.
+        let long = arm >= 8;
+        let round = if long { PI * (arm as f32 - 8.0) } else { (arm as f32 + 0.5) * PI / 4.0 };
+        let (s, c) = round.sin_cos();
+        let reach = if long { 0.375 } else { 0.235 + 0.045 * (arm as f32 * 2.2).sin() };
+        let rows = 14 * grain;
+        let path: Vec<V3> = (0..=rows)
+            .map(|i| {
+                let t = i as f32 / rows as f32;
+                let out = 0.026 + 0.016 * (PI * t).sin() - 0.014 * t;
+                [-0.125 - reach * t, c * out, s * out - 0.030 * t * t]
+            })
+            .collect();
+        let thick: Vec<f32> = (0..=rows)
+            .map(|i| {
+                let t = i as f32 / rows as f32;
+                if long { 0.0065 - 0.002 * t + 0.0085 * super::shape::step(0.72, 0.86, t) * super::shape::step(1.04, 0.90, t) } else { 0.0155 * (1.0 - t).powf(0.8) + 0.0012 }
+            })
+            .collect();
+        shape.tube(&path, &thick, 8 * grain, |t| [LIMB, t, arm as f32, if long { 1.0 } else { 0.0 }]);
+    }
+    shape
+}
+
 /// The parts of a jellyfish, for the shader, which bends them all: nothing
 /// of it keeps its shape. The other three of a point's four are how far round
 /// it is, how far down, and what else there is to say.
@@ -118,7 +165,7 @@ mod tests {
 
     #[test]
     fn what_lives_there_is_whole() {
-        let all = [manta(1), jelly(1)];
+        let all = [manta(1), squid(1), jelly(1)];
         for (n, shape) in all.iter().enumerate() {
             assert!(!shape.order.is_empty() && shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
             for p in shape.points.as_chunks::<POINT>().0 {

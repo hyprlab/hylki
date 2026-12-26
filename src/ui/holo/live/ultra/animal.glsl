@@ -3,6 +3,7 @@ uniform highp sampler3D uBlock;
 uniform vec3 uEye;
 uniform vec2 uSize;
 uniform float uGlow;
+uniform float uSecs;
 const vec3 LIGHT = SUN;
 
 float hash(vec2 p) {

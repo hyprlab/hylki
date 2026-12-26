@@ -18,7 +18,7 @@ layout(set = 0, binding = 8) uniform Scene {
     vec4 eye;
     ivec4 size;             // the picture's, its number, and rays for each point
     vec4 living[48];        // old, grown and young, for each color
-    vec4 beasts[16];
+    vec4 beasts[24];
 };
 
 const float PI = 3.14159265;

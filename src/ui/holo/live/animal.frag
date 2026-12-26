@@ -195,17 +195,23 @@ vec3 coat(vec2 at, float v, float part, float out_, inout float gloss) {
     return c;
 }
 
+// In dwellers.frag.
+void dweller(vec3 dir, inout vec3 n, out vec3 base, inout float gloss, inout float through);
+
 void main() {
     vec3 off = vAt - uEye, dir = normalize(off), n = normalize(vFaces);
     float x = vOn.x, z = vOn.z, part = vTint.x, behind = dot(n, dir);
+    bool others = uKind > MANTA && uKind != JELLY;
     // A thin fin has two sides. What is solid only faces away where its
     // points are far apart, and is bent back as little as it takes.
-    bool solid = part == BODY && uKind != JELLY || part == EYE || part == SKIN || uKind == TURTLE;
+    bool solid = part == BODY && uKind != JELLY || part == EYE || part == SKIN || uKind == TURTLE || others && part != FIN;
     if (behind > 0.0) n = solid ? normalize(n - 1.02 * behind * dir) : -n;
     float waves = caught(vAt);
     vec3 base = vec3(0.5);
     float gloss = 0.10, cover = 1.0, through = 0.0;
-    if (part == EYE) {
+    if (others) {
+        dweller(dir, n, base, gloss, through);
+    } else if (part == EYE) {
         // A dark ring, the iris with its rim of gold or silver, the pupil.
         float r = vTint.w;
         vec3 iris = uKind == SHARK ? vec3(0.42, 0.44, 0.40) : uKind == TURTLE ? vec3(0.020, 0.014, 0.010) : uKind == CLOWN || uKind == GROUPER || uKind == PARROT ? vec3(0.62, 0.20, 0.030) : uKind == TANG || uKind == IDOL ? vec3(0.10, 0.07, 0.05) : vec3(0.52, 0.44, 0.24);
@@ -356,17 +362,19 @@ void main() {
         }
         gloss = 0.10;
     } else {
-        // A jellyfish: some are rose, some amber, some nearly clear.
+        // A jellyfish: from milk white with a breath of pink in it to a deep
+        // rose with white frills, and all that lies between.
         float down = vTint.z, a = vTint.y, rim = pow(1.0 - abs(dot(n, dir)), 1.7);
-        vec3 body = vOwn < 0.4 ? vec3(1.00, 0.42, 0.70) : vOwn < 0.7 ? vec3(1.00, 0.58, 0.24) : vec3(0.60, 0.76, 1.00);
-        vec3 deep = vOwn < 0.4 ? vec3(0.60, 0.10, 0.42) : vOwn < 0.7 ? vec3(0.72, 0.20, 0.06) : vec3(0.42, 0.30, 0.85);
+        vec3 white = vec3(1.00, 0.95, 0.96), pale = vec3(1.00, 0.62, 0.76), rose = vec3(1.00, 0.17, 0.42), wine = vec3(0.72, 0.03, 0.22);
+        vec3 body = vOwn < 0.5 ? mix(white, pale, 1.6 * vOwn) : mix(pale, rose, 2.0 * vOwn - 1.0);
+        vec3 deep = mix(rose, wine, smoothstep(0.15, 0.95, vOwn)), lace = mix(pale, white, smoothstep(0.1, 0.6, vOwn));
         float grain = block(vec3(a * 2.0, down * 0.8, vOwn)).g;
         if (part == BELL) {
             // Bands that widen toward the rim, freckles, and a dark hem.
             float band = abs(fract(a * 16.0) - 0.5) * 2.0;
             float bands = smoothstep(0.95 - 0.55 * down, 1.0, band) * smoothstep(0.22, 0.60, down);
             float hem = smoothstep(0.90, 0.97, down);
-            base = mix(mix(body, vec3(1.0), 0.22 * rim), deep, clamp(0.12 + 0.75 * bands + 0.40 * hem, 0.0, 1.0));
+            base = mix(mix(body, vec3(1.0), 0.14 * rim), deep, clamp(0.12 + 0.75 * bands + 0.40 * hem, 0.0, 1.0));
             cover = 0.20 + 0.66 * rim + 0.34 * bands + 0.24 * hem + 0.16 * smoothstep(0.52, 0.66, grain);
             // Light catches on the wet dome.
             gloss = 0.9 * pow(max(dot(reflect(dir, n), LIGHT), 0.0), 18.0);
@@ -379,10 +387,10 @@ void main() {
             cover = 0.12 + 0.26 * rim + 0.24 * fine + 0.55 * shoe;
         } else if (part == FRILL) {
             float side = abs(vTint.w > 0.0 ? vTint.w - 4.0 : vTint.w + 4.0);
-            base = mix(mix(body, vec3(1.0, 0.93, 0.90), 0.30), deep, 0.55 * smoothstep(0.75, 0.0, side));
+            base = mix(lace, deep, 0.42 * smoothstep(0.75, 0.0, side));
             cover = (0.34 + 0.36 * smoothstep(0.45, 1.0, side) + 0.22 * rim + 0.25 * (grain - 0.4)) * smoothstep(0.0, 0.05, down) * (1.0 - 0.75 * down);
         } else {
-            base = mix(body, deep, 0.25 * (1.0 - down));
+            base = mix(lace, deep, 0.35 * (1.0 - down));
             cover = 0.62 * (1.0 - 0.80 * down);
         }
         cover = clamp(cover, 0.0, 0.95);

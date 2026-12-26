@@ -14,9 +14,9 @@ pub(super) const FIN: f32 = 2.0;
 pub(super) const LIMB: f32 = 3.0;
 /// The fins behind the gills, which row.
 const OAR: f32 = 4.0;
-const EYE: f32 = 5.0;
+pub(super) const EYE: f32 = 5.0;
 /// The turtle's head, neck and tail.
-const SKIN: f32 = 6.0;
+pub(super) const SKIN: f32 = 6.0;
 
 /// Where a fish's body begins and where its tail does.
 const NOSE: f32 = 0.5;

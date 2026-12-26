@@ -21,12 +21,13 @@ use super::clouds::{self, SIDE};
 use super::colony::{self, FAN_A, FAN_B, KINDS, LEAF_SIDE, ROCKS};
 use super::eye::Eye;
 use super::guests::{self, Guests, ROW, SHAPES};
-use super::reef::{animals, bed, lane, lean, settle};
+use super::octopus::{stand_ins, Ground};
+use super::reef::{animals, bed, ground, lane, lean, settle, COATS, MOVES};
 use super::shape::{cross, dot, faces, step, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
-use super::stand::{Crowd, Place, Stand};
+use super::stand::{stands, Crowd, Place, Stand};
 use super::{Frame, Ready, Set};
-use rays::{Rays, Scene, Stands, Thing, BEAST, HUES, LIVES, SAND};
+use rays::{Rays, Scene, Stands, Thing, BEAST, BEASTLY, HUES, LIVES, SAND};
 use targets::{depths, sheet, soften, Of, Target};
 
 const TAU: &str = "const float TAU = 6.2831853;\n";
@@ -76,7 +77,13 @@ const BEASTS: [V3; SHAPES] = [
     [0.35, 0.38, 0.38],
     [0.25, 0.17, 0.07],
     [0.08, 0.10, 0.13],
-    [0.60, 0.40, 0.50],
+    [0.70, 0.62, 0.55],
+    [0.45, 0.16, 0.08],
+    [0.24, 0.24, 0.08],
+    [0.24, 0.24, 0.08],
+    [0.70, 0.62, 0.48],
+    [0.50, 0.10, 0.04],
+    [0.85, 0.60, 0.68],
 ];
 
 /// How near a kind has to be for every polyp of it to be there, and how near
@@ -129,6 +136,7 @@ enum Sides {
 const EYE: V3 = [0.0, 0.0, -6.9];
 
 pub(super) struct Built {
+    ground: Ground,
     /// The kinds near by, then as High has them, then as they are far off.
     crowd: Crowd,
     bed: Shape,
@@ -155,8 +163,10 @@ impl Built {
                 ([x, y, floor(x, y)], faces(floor, x, y, 0.012 + 0.002 * y), [1.0, 0.0, 0.0, 0.0])
             });
             let done = "part of the reef";
+            let (crowd, ground) = crowd.join().expect(done);
             Self {
-                crowd: crowd.join().expect(done),
+                ground,
+                crowd,
                 bed: sand,
                 animals: beasts.join().expect(done),
                 block: block.join().expect(done),
@@ -184,13 +194,16 @@ impl Built {
     /// The reef as rays meet it: its shapes, the bed and the animals after
     /// them, and all that stands still.
     fn rays(&self, on: (Shares, Ids)) -> Result<Rays, String> {
+        // An octopus has no shape of its own: rays meet pipes and balls.
+        let [pipe, ball] = stand_ins();
         let shapes: Vec<(&Shape, u32)> = self
             .crowd
             .kinds
             .iter()
             .map(|s| (s, LIVES))
             .chain([(&self.bed, SAND)])
-            .chain(self.animals.iter().enumerate().map(|(n, s)| (s, BEAST + n as u32)))
+            .chain(self.animals.iter().enumerate().map(|(n, s)| (if n == guests::OCTOPUS { &pipe } else { s }, BEAST + n as u32)))
+            .chain([(&ball, BEAST + guests::OCTOPUS as u32)])
             .collect();
         let mut things = vec![Thing { shape: self.crowd.kinds.len(), hue: 0, stands: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0] }];
         for (n, (first, count)) in self.crowd.places.runs.iter().enumerate() {
@@ -201,25 +214,6 @@ impl Built {
     }
 }
 
-/// Where stand.vert puts the thing at a place.
-fn stands([at, how]: &Place) -> Stands {
-    let half = |v: f32| v * 2.0 - 1.0;
-    let (x, y) = (half(how[2].floor() / 1000.0), half(how[2].fract()));
-    let up = [x, y, (1.0 - x * x - y * y).max(0.0).sqrt()];
-    let side = unit([up[2], 0.0, -up[0]]);
-    let other = cross(up, side);
-    let (s, c) = at[3].sin_cos();
-    std::array::from_fn(|n| {
-        let (row, column) = (n / 4, n % 4);
-        match column {
-            0 => (side[row] * c + other[row] * s) * how[0],
-            1 => (other[row] * c - side[row] * s) * how[0],
-            2 => up[row] * how[0],
-            _ => at[row],
-        }
-    })
-}
-
 /// Where an animal is, with its body straight, as animal.vert has it.
 fn swims(at: [f32; 4], how: [f32; 4]) -> Stands {
     let ((s, c), (sin, cos)) = (at[3].sin_cos(), how[2].sin_cos());
@@ -227,7 +221,7 @@ fn swims(at: [f32; 4], how: [f32; 4]) -> Stands {
     [c * cos * z, -s * z, -c * sin * z, at[0], s * cos * z, c * z, -s * sin * z, at[1], sin * z, 0.0, cos * z, at[2]]
 }
 
-fn grow() -> Crowd {
+fn grow() -> (Crowd, Ground) {
     let (near, plain, far) = std::thread::scope(|s| {
         let (near, plain, brains) = (s.spawn(growth::kinds), s.spawn(|| colony::kinds(true)), s.spawn(growth::brains_off));
         let mut far = colony::kinds(false);
@@ -237,12 +231,15 @@ fn grow() -> Crowd {
         (near.join().expect("the corals"), plain, far)
     });
     let mut found: Vec<Vec<Place>> = (0..growth::ALL + 2 * KINDS).map(|_| Vec::new()).collect();
+    let mut all = Vec::new();
     settle(&near[..KINDS], |kind, place| {
+        all.push((kind, place));
         let (y, (all, some)) = (place[0][1], reach(kind));
         // What nobody sees still throws its shadow, and is mirrored.
         let seen = in_sight(place[0], place[1][0]);
         found[if y < all && seen { kind } else if y < some && seen { growth::ALL + kind } else { growth::ALL + KINDS + kind }].push(place);
     });
+    let ground = ground(&far, &all);
     let mut dice = Dice::new(88);
     // Weed on the rocks, where they face up.
     for rock in [ROCKS, ROCKS + 1] {
@@ -281,7 +278,7 @@ fn grow() -> Crowd {
         run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
         crowd.add(kind.shape, run);
     }
-    crowd
+    (crowd, ground)
 }
 
 /// The programs, by what they do.
@@ -310,9 +307,9 @@ impl Programs {
     fn new(gl: &Gl) -> Result<Self, String> {
         let page = include_str!("ultra/page.vert");
         let over = |name, parts: &[&str]| program(gl, name, &[page], &[&[TAU, WATER], parts].concat());
-        let (stand, swims) = ([TURNED, include_str!("ultra/stand.vert")], [include_str!("animal.glsl"), include_str!("animal.vert")]);
+        let (stand, swims) = ([TURNED, include_str!("ultra/stand.vert")], [include_str!("animal.glsl"), MOVES]);
         let beast = |name, define: &str, parts: &[&str]| program(gl, name, &["#define MADE\n", swims[0], swims[1]], &[&["#define MADE\n", define, TAU, WATER], parts].concat());
-        let coats = [include_str!("ultra/animal.glsl"), swims[0], include_str!("animal.frag")];
+        let coats = [include_str!("ultra/animal.glsl"), swims[0], COATS];
         Ok(Self {
             net: program(gl, "the net", &[TAU, WATER, SEA, include_str!("ultra/gathered.vert")], &[include_str!("ultra/gathered.frag")])?,
             above: program(gl, "from the sun", &stand, &[include_str!("ultra/above.frag")])?,
@@ -547,7 +544,7 @@ impl Reef {
             rays: None,
             coming: None,
             tried: None,
-            guests: Guests::new(),
+            guests: Guests::new(built.ground.clone()),
             places: [table()?, table()?],
             fours: Vec::new(),
             secs: None,
@@ -715,7 +712,7 @@ impl Reef {
         let gl = frame.gl;
         let (w, h) = frame.size;
         if let Some(rays) = &mut self.rays {
-            let mut scene = Scene { eye: [0.0; 4], size: [w, h, (self.taken % 65_536) as i32, 1], living: [[0.0; 4]; 3 * HUES], beasts: [[0.0; 4]; HUES] };
+            let mut scene = Scene { eye: [0.0; 4], size: [w, h, (self.taken % 65_536) as i32, 1], living: [[0.0; 4]; 3 * HUES], beasts: [[0.0; 4]; BEASTLY] };
             scene.eye[..3].copy_from_slice(&frame.eye.at);
             for (to, from) in scene.living.iter_mut().zip(living()) {
                 to[..3].copy_from_slice(&from);
@@ -726,10 +723,12 @@ impl Reef {
             let first = self.built.crowd.kinds.len() + 1;
             let fours = &self.fours;
             let four = |n: usize| [fours[4 * n], fours[4 * n + 1], fours[4 * n + 2], fours[4 * n + 3]];
-            let moving = runs.iter().enumerate().filter(|(shape, _)| *shape != guests::JELLY).flat_map(|(shape, (from, count))| {
+            let moving = runs.iter().enumerate().filter(|(shape, _)| !matches!(*shape, guests::JELLY | guests::OCTOPUS)).flat_map(|(shape, (from, count))| {
                 (*from as usize..(from + count) as usize).map(move |n| Thing { shape: first + shape, hue: 0, stands: swims(four(n), four(ROW + n)) })
             });
-            return rays.trace(gl, &scene, moving);
+            let mut soft = Vec::new();
+            self.guests.stand_ins(|ball, stands| soft.push(Thing { shape: first + if ball { SHAPES } else { guests::OCTOPUS }, hue: 0, stands }));
+            return rays.trace(gl, &scene, moving.chain(soft));
         }
         let Some(sheets) = &self.sheets else { return Ok(()) };
         // SAFETY: plain state on the current context.
