@@ -9,6 +9,9 @@ use gtk::prelude::*;
 use crate::config::ToolbarItem;
 use crate::ui::message_actions::MessageAction as A;
 
+/// Between two buttons, and between the last and the switch beside it.
+const GAP: i32 = 4;
+
 /// What the buttons go by.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct SheetActs {
@@ -39,14 +42,15 @@ impl SheetRow {
             button.connect_clicked(move |_| act(item));
             button
         };
-        let answers = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        let answers = gtk::Box::new(gtk::Orientation::Horizontal, GAP);
         for (action, item) in [(A::Reply, ToolbarItem::Reply), (A::ReplyAll, ToolbarItem::ReplyAll), (A::Forward, ToolbarItem::Forward)] {
             answers.append(&button(action, item));
         }
         let star = button(A::Star, ToolbarItem::Star);
-        let row = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        let row = gtk::Box::new(gtk::Orientation::Horizontal, GAP);
         row.add_css_class("sheet-acts");
         row.set_valign(gtk::Align::Center);
+        row.set_margin_end(GAP);
         row.append(&answers);
         row.append(&star);
         row.append(&button(A::Archive, ToolbarItem::Archive));
