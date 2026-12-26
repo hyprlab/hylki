@@ -346,6 +346,7 @@ impl HoloStage {
             if idle { glib::Propagation::Stop } else { glib::Propagation::Proceed }
         });
         window.add_controller(input);
+        self.watch_awake(window);
         // Back from another window, by keys this one never got.
         let weak = Rc::downgrade(&self.0);
         window.connect_is_active_notify(move |window| {

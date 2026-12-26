@@ -24,6 +24,7 @@ use crate::ui::reader_swap::ReaderSwap;
 
 mod ahead;
 mod arrows;
+mod awake;
 mod browse;
 mod camera;
 mod cubes;
@@ -215,6 +216,7 @@ struct Inner {
     slowly: Cell<bool>,
     /// When it is left alone for long enough that only the place stays.
     relax: relax::Relax,
+    awake: awake::Awake,
     controls: Cell<f32>,
     /// How far the drawers at the right, at the left and at the top are out,
     /// 0 to 1.
@@ -406,6 +408,7 @@ impl HoloStage {
             paused: Cell::new(false),
             slowly: Cell::new(false),
             relax: Default::default(),
+            awake: Default::default(),
             controls: Cell::new(0.0),
             drawer: Cell::new(0.0),
             side_out: Cell::new(0.0),

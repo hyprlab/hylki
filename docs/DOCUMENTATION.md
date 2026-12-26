@@ -3136,7 +3136,10 @@ click or the wheel brings everything back as it was, a reply being written
 included. The key or click that does so does nothing else, except that a letter
 typed into a reply is written there. Hylki waits while a menu or a dialog is
 open. The timer is off until you turn it on, and needs **Show the background**.
-It does not keep the screen from being blanked or locked by the system.
+
+While Holo Mode is on, the system does not blank or lock the screen for lack of
+input. It may again when the mode ends, or while the window is minimized or
+completely covered.
 
 Two settings under **Background Rendering** decide how much work the scene is for
 the graphics card. Messages, arrows and drawers always have every pixel of the

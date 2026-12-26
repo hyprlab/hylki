@@ -341,6 +341,7 @@ impl HoloStage {
         self.move_reader(true);
         self.begin_desk();
         self.arm();
+        self.keep_awake();
         self.emit(HoloEvent::TakenOver);
         self.wake();
     }
@@ -921,6 +922,7 @@ impl HoloStage {
         let inner = &self.0;
         inner.state.set(State::Off);
         self.disarm();
+        self.keep_awake();
         inner.close_but(None);
         self.strike_wall();
         while let Some(left) = inner.desk.first_child() {
