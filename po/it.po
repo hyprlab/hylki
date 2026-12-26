@@ -7166,6 +7166,10 @@ msgid "Switch to dark"
 msgstr "Passare al testo normale?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Mostra solo questo tipo"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Barra Laterale"
 

@@ -7474,6 +7474,10 @@ msgid "Switch to dark"
 msgstr "Vols canviar a text pla?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Mostra només aquest tipus"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Barra lateral"
 

@@ -7194,6 +7194,10 @@ msgid "Switch to dark"
 msgstr "Přepnout na prostý text?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Zobrazit pouze tento typ"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Postranní panel"
 

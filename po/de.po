@@ -7195,6 +7195,10 @@ msgid "Switch to dark"
 msgstr "Zu reinem Text wechseln?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Nur diesen Typ anzeigen"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Seitenleiste"
 

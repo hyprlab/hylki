@@ -7726,6 +7726,10 @@ msgid "Switch to dark"
 msgstr "Wklejanie jako zwykły tekst"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Wyświetl tylko ten typ"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Panel boczny"
 

@@ -1,5 +1,5 @@
-//! The relaxation timer: left alone for some minutes, the messages sink away
-//! one after the other and the controls fade, until only the place itself is
+//! The relaxation timer: left alone for some minutes, or at a click on the
+//! waves, the messages sink away one after the other and the controls fade, until only the place itself is
 //! there. Anything the hands do brings them back at once.
 
 use std::cell::{Cell, RefCell};
@@ -36,6 +36,14 @@ const LATE: f32 = 0.45;
 
 /// How far the pointer has to go to count as moved, in pixels.
 const MOVED: f64 = 1.5;
+/// The same after a click on the waves, with the hand still on the mouse: at
+/// first nothing counts, and then more than letting go of it.
+const LET_GO: Duration = Duration::from_millis(1500);
+const JOGGED: f64 = 12.0;
+/// How long a second click there is still part of the first.
+const DOUBLE: Duration = Duration::from_millis(450);
+/// How soon a click is tried again when something still moves.
+const SOON: Duration = Duration::from_millis(120);
 /// How long after waking the hands may still mean the bare scene: the W of a
 /// Ctrl+W, whose Ctrl woke it, or the second half of a double click.
 const DAZED: Duration = Duration::from_millis(600);
@@ -145,6 +153,9 @@ pub(super) struct Relax {
     touched: Cell<Option<Instant>>,
     timer: RefCell<Option<glib::SourceId>>,
     woke: Cell<Option<Instant>>,
+    /// A click asked for it, and when it was so by a click.
+    asked: Cell<bool>,
+    by_hand: Cell<Option<Instant>>,
     pointer: Cell<(f64, f64)>,
     /// Lies over everything meanwhile, so that nothing below has a tooltip or
     /// a pointer of its own.
@@ -162,6 +173,11 @@ fn hurried() -> Option<Duration> {
 impl Relax {
     pub(super) fn takes_kept_desk(&self) -> bool {
         self.kept_desk.take()
+    }
+
+    /// Whether the click that sent all away was less than `long` ago.
+    fn just_sent(&self, long: Duration) -> bool {
+        self.by_hand.get().is_some_and(|t| t.elapsed() < long)
     }
 
     fn dazed(&self) -> bool {
@@ -202,6 +218,14 @@ impl HoloStage {
             let Some(inner) = weak.upgrade() else { return };
             inner.relax.timer.take();
             let this = HoloStage(inner);
+            if this.0.relax.asked.get() {
+                if !this.may_relax() {
+                    return this.wait(Some(SOON));
+                }
+                this.0.relax.asked.set(false);
+                this.0.relax.by_hand.set(Some(Instant::now()));
+                return this.relax();
+            }
             match this.0.relax.left() {
                 Some(left) if left.is_zero() && this.may_relax() => this.relax(),
                 Some(left) if left.is_zero() => this.wait(Some(AGAIN)),
@@ -212,8 +236,16 @@ impl HoloStage {
     }
 
     pub(super) fn disarm(&self) {
+        self.0.relax.asked.set(false);
+        self.0.relax.by_hand.set(None);
         self.wait(None);
         self.0.relax.cover.set_visible(false);
+    }
+
+    /// Now, whatever the timer says and even without one.
+    pub(super) fn relax_by_hand(&self) {
+        self.0.relax.asked.set(true);
+        self.wait(Some(Duration::ZERO));
     }
 
     /// Whether only the place is there, or soon will be.
@@ -242,7 +274,7 @@ impl HoloStage {
         if self.relaxed() {
             return;
         }
-        tracing::debug!(target: "hylki::holo", "left alone: only the scene");
+        tracing::debug!(target: "hylki::holo", "only the scene");
         // The live widgets leave their pictures on the sheets, which then go.
         let front = inner.scene.borrow().front();
         if let Some(front) = front {
@@ -284,6 +316,7 @@ impl HoloStage {
         inner.scene.borrow_mut().calm.set(false);
         inner.changed.set(Instant::now());
         inner.relax.woke.set(Some(Instant::now()));
+        inner.relax.by_hand.set(None);
         inner.relax.cover.set_visible(false);
         self.wait(inner.relax.left());
         self.wake();
@@ -330,6 +363,7 @@ impl HoloStage {
                     }
                     return glib::Propagation::Proceed;
                 }
+                gdk::EventType::ButtonPress if this.0.relax.just_sent(DOUBLE) => true,
                 gdk::EventType::KeyPress => {
                     let woke = this.touch();
                     (woke && !types(input, event, false)) || (dazed && !types(input, event, true))
@@ -360,11 +394,14 @@ impl HoloStage {
         let Some((x, y)) = event.position() else { return false };
         let (was_x, was_y) = self.0.relax.pointer.get();
         // Small steps add up, as the place is kept until they count.
-        let moved = (x - was_x).hypot(y - was_y) >= MOVED;
-        if moved {
-            self.0.relax.pointer.set((x, y));
+        let relax = &self.0.relax;
+        let settling = relax.just_sent(LET_GO);
+        let enough = if relax.by_hand.get().is_some() { JOGGED } else { MOVED };
+        let moved = (x - was_x).hypot(y - was_y) >= enough;
+        if moved || settling {
+            relax.pointer.set((x, y));
         }
-        moved
+        moved && !settling
     }
 }
 

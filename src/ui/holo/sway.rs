@@ -214,7 +214,7 @@ impl HoloStage {
         let on = inner.state.get() == State::On;
         // Not while the cubes go from where they were to where they will be.
         let flying = inner.wall.borrow().flying();
-        let buttons = [&inner.deeper, &inner.nearer, &inner.cubes, &inner.lamp.button];
+        let buttons = [&inner.deeper, &inner.nearer, &inner.cubes, &inner.lamp.button, &inner.waves.button];
         let over = buttons.iter().position(|b| {
             on && b.is_sensitive() && b.can_target() && b.state_flags().contains(gtk::StateFlags::PRELIGHT)
         });
@@ -227,7 +227,8 @@ impl HoloStage {
             0 => i18n("Next message"),
             1 => i18n("Previous message"),
             2 => self.cubes_name(),
-            _ => inner.lamp.name(),
+            3 => inner.lamp.name(),
+            _ => i18n("Show only the scene"),
         };
         if inner.browse.hinted.replace(over) != over || hint.label() != says {
             hint.set_label(&says);

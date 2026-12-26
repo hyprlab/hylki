@@ -7487,6 +7487,10 @@ msgid "Switch to dark"
 msgstr "Μετάβαση σε απλό κείμενο;"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Εμφάνιση μόνο αυτού του τύπου"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Πλευρική στήλη"
 

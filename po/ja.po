@@ -6976,6 +6976,10 @@ msgid "Switch to dark"
 msgstr "プレーンテキストに切り替えますか？"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "この種類だけを表示"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "サイドバー"
 

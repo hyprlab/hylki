@@ -34,7 +34,8 @@
 - **New: a relaxation timer for Holo Mode.** Leave the mode alone for a few
   minutes and the messages and controls sink away until only the scene is left.
   Moving the mouse or pressing a key brings them back at once. Turn it on and
-  set the minutes in **Settings → Holo Mode**. The screen is not blanked or
+  set the minutes in **Settings → Holo Mode**, or click the three waves under the
+  light and dark switch at any time. The screen is not blanked or
   locked for lack of input while Holo Mode is on.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the

@@ -49,6 +49,7 @@ mod scene;
 mod scenery;
 mod sway;
 mod wall;
+mod waves;
 mod wheel;
 
 pub(crate) use ahead::{AheadReader, Order};
@@ -154,6 +155,8 @@ struct Inner {
     browse: browse::Browse,
     /// The switch between light and dark sheets.
     lamp: lamp::Lamp,
+    /// What leaves only the scene.
+    waves: waves::Waves,
     caption: gtk::Label,
     /// What can be done with the message in front, and its handle.
     panel: Panel,
@@ -298,6 +301,7 @@ impl HoloStage {
         let cubes = arrow_button(&i18n("Show all messages"));
         let browse = browse::Browse::new();
         let lamp = lamp::Lamp::new(arrow_button(""));
+        let waves = waves::Waves::new(arrow_button(&i18n("Show only the scene")));
         let handle = gtk::Button::new();
         handle.add_css_class("holo-handle");
         handle.set_tooltip_text(Some(&i18n("Show sidebar")));
@@ -355,6 +359,7 @@ impl HoloStage {
             browse.hint.upcast_ref(),
             cubes.upcast_ref(),
             lamp.button.upcast_ref(),
+            waves.button.upcast_ref(),
             handle.upcast_ref(),
             actions.upcast_ref(),
             close.upcast_ref(),
@@ -429,6 +434,7 @@ impl HoloStage {
             cubes,
             cubes_drawn: RefCell::default(),
             lamp,
+            waves,
             wall: RefCell::default(),
             browse,
             caption,
@@ -634,12 +640,14 @@ impl HoloStage {
                 Some(at(layout.cubes))
             } else if child == inner.lamp.button.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.lamp))
+            } else if child == inner.waves.button.upcast_ref::<gtk::Widget>() {
+                Some(at(layout.waves))
             } else if child == inner.browse.bar.upcast_ref::<gtk::Widget>() {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide, 12, wide, (h - 24).max(1)))
             } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
-                let controls = [layout.deeper, layout.nearer, layout.cubes, layout.lamp];
-                Some(browse::hint_place(&controls[inner.browse.hinted.get().min(3)], child, w, h))
+                let controls = [layout.deeper, layout.nearer, layout.cubes, layout.lamp, layout.waves];
+                Some(browse::hint_place(&controls[inner.browse.hinted.get().min(4)], child, w, h))
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
@@ -754,7 +762,8 @@ impl HoloStage {
         self.wire_arrows();
         self.wire_cubes();
         self.wire_lamp();
-        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes, &self.0.lamp.button] {
+        self.wire_waves();
+        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes, &self.0.lamp.button, &self.0.waves.button] {
             let weak = Rc::downgrade(&self.0);
             button.connect_state_flags_changed(move |_, _| {
                 if let Some(inner) = weak.upgrade() {

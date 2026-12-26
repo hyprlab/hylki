@@ -6608,6 +6608,10 @@ msgid "Switch to dark"
 msgstr "切换到纯文本？"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "仅显示此类型"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "侧边栏"
 

@@ -7388,6 +7388,10 @@ msgid "Switch to dark"
 msgstr "Overstappen op platte tekst?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Toon alleen dit type"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Zijbalk"
 

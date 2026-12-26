@@ -78,6 +78,8 @@ pub(super) struct Layout {
     pub(super) cubes: Rect,
     /// The switch under those between light and dark sheets.
     pub(super) lamp: Rect,
+    /// The waves under that, which leave only the scene.
+    pub(super) waves: Rect,
 }
 
 impl Layout {
@@ -95,20 +97,21 @@ impl Layout {
             paper_w,
             (height - top.round() - bottom).max(1.0),
         );
-        let controls: [Rect; 4] = if wide {
+        let controls: [Rect; 5] = if wide {
             // One above the other, smaller in a low window.
             let clear = height - 24.0;
-            let side = ((clear - 3.0 * CLOSE) / 4.0).clamp(40.0, 96.0);
-            let all = 4.0 * side + 3.0 * CLOSE;
+            let side = ((clear - 4.0 * CLOSE) / 5.0).clamp(40.0, 96.0);
+            let all = 5.0 * side + 4.0 * CLOSE;
             let x = paper.x + paper.w + ((width - paper.x - paper.w) / 2.0).min(110.0) - side / 2.0;
             let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(12.0);
             std::array::from_fn(|i| Rect::new(x, y + i as f32 * (side + CLOSE), side, side))
         } else {
-            let (side, y) = (76.0, height - EXIT - 76.0);
-            let x = width / 2.0 - 2.0 * side - 1.5 * CLOSE;
+            let side = ((width - 24.0 - 4.0 * CLOSE) / 5.0).min(76.0);
+            let y = height - EXIT - side;
+            let x = width / 2.0 - 2.5 * side - 2.0 * CLOSE;
             std::array::from_fn(|i| Rect::new(x + i as f32 * (side + CLOSE), y, side, side))
         };
-        let [deeper, nearer, cubes, lamp] = controls;
+        let [deeper, nearer, cubes, lamp, waves] = controls;
         Self {
             width,
             height,
@@ -120,6 +123,7 @@ impl Layout {
             nearer,
             cubes,
             lamp,
+            waves,
         }
     }
 
@@ -287,11 +291,11 @@ mod tests {
         for w in [360.0, 600.0, 859.0, 860.0, 1000.0, 1400.0, 3000.0] {
             for h in [300.0, 600.0, 1000.0, 1700.0] {
                 let l = Layout::new(w, h);
-                for r in [l.paper, l.deeper, l.nearer, l.cubes, l.lamp, l.before_wall(1.0).cubes] {
+                for r in [l.paper, l.deeper, l.nearer, l.cubes, l.lamp, l.waves, l.before_wall(1.0).cubes] {
                     assert!(r.x >= 0.0 && r.x + r.w <= w, "{w}x{h}: {r:?}");
                     assert!(r.y >= 0.0 && r.y + r.h <= h, "{w}x{h}: {r:?}");
                 }
-                for (a, b) in [(l.paper, l.deeper), (l.paper, l.lamp), (l.deeper, l.nearer), (l.nearer, l.cubes), (l.cubes, l.lamp)] {
+                for (a, b) in [(l.paper, l.deeper), (l.paper, l.lamp), (l.deeper, l.nearer), (l.nearer, l.cubes), (l.cubes, l.lamp), (l.lamp, l.waves), (l.paper, l.waves)] {
                     assert!(a.clip(&b).is_none(), "{w}x{h}: {a:?} {b:?}");
                 }
             }

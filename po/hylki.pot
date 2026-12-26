@@ -6538,6 +6538,9 @@ msgstr ""
 msgid "Switch to dark"
 msgstr ""
 
+msgid "Show only the scene"
+msgstr ""
+
 msgid "Show sidebar"
 msgstr ""
 

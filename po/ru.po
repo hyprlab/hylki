@@ -7494,6 +7494,10 @@ msgid "Switch to dark"
 msgstr "Переключиться на обычный текст?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Показывать только этот тип"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Боковая панель"
 

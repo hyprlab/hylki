@@ -7384,6 +7384,10 @@ msgid "Switch to dark"
 msgstr "Düz metne geçilsin mi?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Yalnızca bu türü göster"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Kenar Çubuğu"
 

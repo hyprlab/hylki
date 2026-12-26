@@ -12,6 +12,7 @@ use super::cubes::{self, Cubes};
 use super::camera::{smooth, Layout, Pose, Rect, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
+use super::waves;
 use super::lift::{self, Heading};
 use super::live::{fit, Hues, Moment, Wants};
 use super::place::{Made, Place, Room};
@@ -133,6 +134,7 @@ pub(super) struct View<'a> {
     pub(super) cubed: f32,
     pub(super) cubes: &'a Cubes,
     pub(super) lamp: LampLook,
+    pub(super) waves: Stance,
     /// The wall of all messages, as far as it is up.
     pub(super) wall: Option<WallView<'a>>,
 }
@@ -225,6 +227,7 @@ pub(super) struct Painter {
     cube: Mesh,
     tray: Mesh,
     ball: Mesh,
+    wave: Mesh,
 }
 
 impl Painter {
@@ -236,7 +239,7 @@ impl Painter {
         let (points, order) = arrows::solid();
         let (cube_points, cube_order) = cubes::solid();
         let cube = gl.mesh(&cube_points, &cube_order, &[3, 3])?;
-        let [tray, ball] = [lamp::tray(), lamp::ball()].map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
+        let [tray, ball, wave] = [lamp::tray(), lamp::ball(), waves::solid()].map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
             shadow: gl.program(sheet, include_str!("shadow.frag"))?,
@@ -260,6 +263,7 @@ impl Painter {
             cube,
             tray: tray?,
             ball: ball?,
+            wave: wave?,
         })
     }
 
@@ -637,11 +641,11 @@ impl Painter {
         self.gl.draw(&self.grid);
     }
 
-    /// The arrows, the cubes and the switch on a canvas of their own, one above the other, where
+    /// The arrows, the cubes, the switch and the waves on a canvas of their own, one above the other, where
     /// their edges can be smoothed.
     fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
         let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
-        fit(&self.gl, &mut self.arrows, side, side * 4, 4)?;
+        fit(&self.gl, &mut self.arrows, side, side * 5, 4)?;
         let Some(canvas) = &self.arrows else { return Ok(()) };
         self.gl.onto(canvas);
         // SAFETY: plain state on the current context.
@@ -649,7 +653,7 @@ impl Painter {
             self.gl.raw.enable(glow::DEPTH_TEST);
             self.gl.raw.disable(glow::BLEND);
         }
-        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 3 * side), (3.0, view.nearer, 2 * side)] {
+        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 4 * side), (3.0, view.nearer, 3 * side)] {
             // SAFETY: as above.
             unsafe { self.gl.raw.viewport(0, y, side, side) };
             let u = self.gl.use_program(&self.arrow);
@@ -667,7 +671,7 @@ impl Painter {
             self.gl.draw(&self.solid);
         }
         // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, side, side, side) };
+        unsafe { self.gl.raw.viewport(0, 2 * side, side, side) };
         let u = self.gl.use_program(&self.arrow);
         u.f("uTime", view.scene.time()).f("uShift", 5.0).f("uPressed", 0.0).f("uUsable", 1.0).v4("uPoke", [0.0; 4]);
         palette(&u, view.look);
@@ -676,7 +680,7 @@ impl Painter {
             self.gl.draw(&self.cube);
         }
         // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, 0, side, side) };
+        unsafe { self.gl.raw.viewport(0, side, side, side) };
         let LampLook { stance, ball, ball_turn, dusk } = view.lamp;
         u.f("uShift", 1.0)
             .f("uLevel", stance.level)
@@ -689,7 +693,16 @@ impl Painter {
         self.gl.draw(&self.tray);
         u.i("uKind", 2).matrix("uMatrix", &ball).matrix("uTurn", &ball_turn).v4("uPoke", [0.0; 4]);
         self.gl.draw(&self.ball);
-        u.i("uKind", 0);
+        // SAFETY: as above.
+        unsafe { self.gl.raw.viewport(0, 0, side, side) };
+        let stance = &view.waves;
+        u.i("uKind", 0).matrix("uTurn", &stance.turn).f("uShift", 2.0).f("uLevel", stance.level).f("uPressed", stance.pressed);
+        for held in (0..3).map(|i| waves::held(stance, i)) {
+            u.matrix("uMatrix", &held.matrix).v4("uAt", held.at).v4("uPoke", held.poke).v2("uSwell", held.swell.0, held.swell.1);
+            self.gl.draw(&self.wave);
+        }
+        // Nothing else has one.
+        u.v2("uSwell", 0.0, 0.0);
         self.gl.settle(canvas);
         Ok(())
     }
@@ -702,10 +715,11 @@ impl Painter {
         let (lamp, sun) = (&view.lamp, 1.0 - view.lamp.dusk);
         let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
         for (rect, level, shown, y, hue) in [
-            (view.layout.deeper, view.deeper.stance.level, view.arrows, 3.0, hue),
-            (view.layout.nearer, view.nearer.stance.level, view.arrows, 2.0, hue),
-            (view.layout.cubes, view.cubes.level(), view.cubed, 1.0, hue),
-            (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 0.0, shine),
+            (view.layout.deeper, view.deeper.stance.level, view.arrows, 4.0, hue),
+            (view.layout.nearer, view.nearer.stance.level, view.arrows, 3.0, hue),
+            (view.layout.cubes, view.cubes.level(), view.cubed, 2.0, hue),
+            (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
+            (view.layout.waves, view.waves.level, view.arrows, 0.0, hue),
         ] {
             if shown <= 0.0 {
                 continue;
@@ -713,7 +727,7 @@ impl Painter {
             let u = self.room_of(view, &self.control);
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
-                .v4("uCrop", [0.0, y / 4.0, 1.0, 0.25])
+                .v4("uCrop", [0.0, y / 5.0, 1.0, 0.2])
                 .f("uAlpha", shown)
                 .v3("uHue", hue)
                 .f("uLevel", level);

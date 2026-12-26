@@ -37,7 +37,7 @@ pub(super) struct Browse {
     pub(super) bar: gtk::Scrollbar,
     /// What the cubes do, beside them: a tooltip would lie on them.
     pub(super) hint: gtk::Label,
-    /// Which of the controls that is for: the arrows, the cubes, the switch.
+    /// Which of the controls that is for: the arrows, the cubes, the switch, the waves.
     pub(super) hinted: std::cell::Cell<usize>,
     /// Tiles asked for and not come yet.
     asked: std::cell::RefCell<Range<usize>>,

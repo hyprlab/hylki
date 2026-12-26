@@ -3068,6 +3068,9 @@ keys as usual.
   mode always comes on as the window is, and the switch leaves **Settings →
   Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open
   meanwhile change along with it.
+- The three waves under the switch send the messages and all the controls away,
+  so that only the scene is left. Moving the mouse, a key, a click or the wheel
+  brings them back. The **Relaxation timer** below does the same by itself.
 - The handle on the left edge opens into a drawer when the pointer is on it, and
   <kbd>F9</kbd> does so from the keyboard: the account rail and, beside it, the
   folders of the account picked there. A click on an account opens its Inbox, and

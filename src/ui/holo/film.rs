@@ -319,10 +319,11 @@ impl HoloStage {
             wants: inner.scenery.wants.get(),
             deeper: arrow(0, 1),
             nearer: arrow(1, -1),
-            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp]),
+            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp, to.waves]),
             cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.cubes]),
             cubes: &inner.cubes_drawn.borrow(),
             lamp: inner.lamp.look(),
+            waves: inner.waves.stance(),
             wall: Some(WallView { wall: &wall, plan: &plan }).filter(|w| w.wall.shows()),
         };
         painter.draw(&view, || area.attach_buffers())
@@ -653,6 +654,7 @@ impl HoloStage {
             button.set_can_target(reading > 0.5);
         }
         inner.lamp.button.set_can_target(reading > 0.5);
+        inner.waves.button.set_can_target(reading > 0.5);
         inner.cubes.set_can_target(shown * f64::from(1.0 - scene.aside()) > 0.5);
     }
 
@@ -747,7 +749,7 @@ impl HoloStage {
             }
         }
         self.tick_hint();
-        draw |= self.tick_arrows(ms) | self.tick_lamp(ms);
+        draw |= self.tick_arrows(ms) | self.tick_lamp(ms) | self.tick_waves(ms);
         draw |= inner.look.borrow_mut().as_mut().is_some_and(|(look, _)| look.settle(ms));
         draw |= inner.scene.borrow_mut().raise(inner.over.get(), ms);
         let changing = self.change_place();

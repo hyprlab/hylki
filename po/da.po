@@ -7128,6 +7128,10 @@ msgid "Switch to dark"
 msgstr "Skift til ren tekst?"
 
 #, fuzzy
+msgid "Show only the scene"
+msgstr "Vis kun denne type"
+
+#, fuzzy
 msgid "Show sidebar"
 msgstr "Sidepanel"
 
