@@ -27,11 +27,14 @@ pub(super) enum Place {
     Vaporwave,
     Rain,
     Forest,
-    Reef,
-    /// The same reef with every polyp there, for High and, on
-    /// all but a slow card, Automatic.
-    FineReef,
+    /// The same forest with every vein there, for High and, on all but a slow
+    /// card, Automatic.
+    FineForest,
     /// And with the light followed on its way.
+    UltraForest,
+    /// The reef, and what it is besides, in the same way.
+    Reef,
+    FineReef,
     UltraReef,
 }
 
@@ -46,7 +49,9 @@ impl Place {
             HoloTheme::Snowfall => Place::Snowfall,
             HoloTheme::Vaporwave => Place::Vaporwave,
             HoloTheme::Rain => Place::Rain,
-            HoloTheme::Forest => Place::Forest,
+            HoloTheme::Forest if settings.quality == HoloQuality::Ultra => Place::UltraForest,
+            HoloTheme::Forest if settings.quality == HoloQuality::Medium => Place::Forest,
+            HoloTheme::Forest => Place::FineForest,
             HoloTheme::Reef if settings.quality == HoloQuality::Ultra => Place::UltraReef,
             HoloTheme::Reef if settings.quality == HoloQuality::Medium => Place::Reef,
             HoloTheme::Reef => Place::FineReef,
@@ -63,7 +68,7 @@ impl Place {
             Place::Snowfall => [0.66, 0.72, 0.82],
             Place::Vaporwave => [0.60, 0.26, 0.68],
             Place::Rain => [0.40, 0.54, 0.66],
-            Place::Forest => [0.45, 0.62, 0.48],
+            Place::Forest | Place::FineForest | Place::UltraForest => [0.45, 0.62, 0.48],
             Place::Reef | Place::FineReef | Place::UltraReef => [0.10, 0.55, 0.70],
         }
     }
@@ -86,6 +91,8 @@ impl Place {
             Place::Vaporwave => Some(Site::Vaporwave),
             Place::Rain => Some(Site::Rain),
             Place::Forest => Some(Site::Forest),
+            Place::FineForest => Some(Site::FineForest),
+            Place::UltraForest => Some(Site::UltraForest),
             Place::Reef => Some(Site::Reef),
             Place::FineReef => Some(Site::FineReef),
             Place::UltraReef => Some(Site::UltraReef),

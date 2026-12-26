@@ -23,12 +23,12 @@ const SHADED: [f32; 4] = [-13.0, 0.0, 26.0, 26.0];
 const SHADE_SIDE: i32 = 1024;
 
 /// Where the brook runs.
-fn brook(y: f32) -> f32 {
+pub(super) fn brook(y: f32) -> f32 {
     0.55 * (y * 0.36 + 0.4).sin() + 0.05 * y
 }
 
 /// How high the ground lies; the brook stands at 0.
-fn ground(x: f32, y: f32) -> f32 {
+pub(super) fn ground(x: f32, y: f32) -> f32 {
     let off = (x - brook(y)).abs();
     let wide = 1.15 + 0.35 * (y * 0.8).sin() - 0.02 * y;
     -0.30 + 0.62 * step(wide * 0.6, wide * 1.9, off) + 0.13 * (off - wide * 1.5).max(0.0) + 0.09 * rough(x * 0.9, y * 0.9, 3, 4, 0.5)
@@ -36,7 +36,7 @@ fn ground(x: f32, y: f32) -> f32 {
 
 /// How hard it rains, where 1 would be a downpour: it comes on, stays a
 /// while, and lets up until there are only a few drops.
-fn rain(secs: f32) -> f32 {
+pub(super) fn rain(secs: f32) -> f32 {
     /// One round of it, in seconds.
     const ROUND: f32 = 150.0;
     const LEAST: f32 = 0.06;
@@ -93,11 +93,11 @@ impl Planter {
 
 /// The tree that fell: where its broken end is, how it is turned, and how
 /// long and how thick it is.
-const FALLEN: (f32, f32, f32) = (1.50, 4.35, 0.36);
-const FALLEN_SIZE: (f32, f32) = (4.4, 0.27);
+pub(super) const FALLEN: (f32, f32, f32) = (1.50, 4.35, 0.36);
+pub(super) const FALLEN_SIZE: (f32, f32) = (4.4, 0.27);
 
 /// The middle of it so far along; it lies on the bank.
-fn in_log(along: f32) -> (f32, f32, f32) {
+pub(super) fn in_log(along: f32) -> (f32, f32, f32) {
     let (x, y, turn) = FALLEN;
     let (long, thick) = FALLEN_SIZE;
     let at = |along: f32| (x + along * turn.cos(), y + along * turn.sin());

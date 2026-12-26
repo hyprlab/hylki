@@ -7,7 +7,7 @@ pub(super) mod card;
 mod growth;
 pub(super) mod rays;
 pub(super) mod settle;
-mod skins;
+pub(super) mod skins;
 pub(super) mod targets;
 pub(super) mod tracer;
 
@@ -29,7 +29,7 @@ use super::reef::{animals, bed, EYE, ground, lane, lean, settle, COATS, MOVES};
 use super::shape::{cross, dot, faces, step, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
 use super::stand::{stands, Crowd, Place, Stand};
-use super::{Frame, Ready, Set};
+use super::{Frame, Ready, Set, Site};
 use rays::{Follows, Rays, Scene, Stands, Thing, BEAST, BEASTLY, HUES, LIVES, SAND};
 use settle::{Film, Settle, Shade, Sheets, Shot};
 use targets::{sheet, soften, Of, Target};
@@ -40,6 +40,7 @@ const WATER: &str = include_str!("ultra/water.glsl");
 const SEA: &str = include_str!("ultra/sea.glsl");
 const MADE: &str = include_str!("ultra/made.glsl");
 const TURNED: &str = include_str!("ultra/stand.glsl");
+const SKIN: &str = include_str!("ultra/skin.glsl");
 
 /// Toward the sun, as in water.glsl.
 const SUN: V3 = [0.235, 0.355, 0.9048];
@@ -336,7 +337,7 @@ impl Programs {
             open: over("open water", &[SEA, MADE, include_str!("ultra/open.frag")])?,
             stand: program(gl, "corals", &stand, &[MADE, include_str!("ultra/stand.frag")])?,
             fans: program(gl, "fans", &stand, &["#define FANS\n", MADE, include_str!("ultra/stand.frag")])?,
-            coat: over("coats", &[TURNED, include_str!("ultra/coat.frag")])?,
+            coat: over("coats", &[TURNED, SKIN, include_str!("ultra/coat.frag")])?,
             animal: beast("animals", "", &[&[MADE], &coats[..]].concat())?,
             clear: beast("jellyfish", "#define CLEAR\nout vec4 oColor;\n", &coats)?,
             guess: over("guessed light", &[include_str!("ultra/guess.frag")])?,
@@ -426,7 +427,7 @@ impl Reef {
             shade: Shade::new(gl, SHADE)?,
             beasts: Shade::new(gl, SHADE / 2)?,
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.12, bright: 1.85 })?,
+            settle: Settle::new(gl, &Film { vivid: 1.12, bright: 1.85, crisp: 0.55 })?,
             tracer: Tracer::default(),
             guests: Guests::new(built.ground.clone()),
             places: [table()?, table()?],
@@ -693,8 +694,8 @@ impl Set for Reef {
         true
     }
 
-    fn has_a_lighter(&self) -> bool {
-        self.lean
+    fn lighter(&self) -> Option<Site> {
+        self.lean.then_some(Site::Reef)
     }
 
     fn close(self: Box<Self>, gl: &Gl) {

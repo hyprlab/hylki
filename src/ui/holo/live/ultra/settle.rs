@@ -196,16 +196,17 @@ pub(in super::super) struct Settle {
     finish: Program,
 }
 
-/// How a scene's picture is taken: how much color is put back, and how bright
-/// it is.
+/// How a scene's picture is taken: how much color is put back, how bright it
+/// is, and how much is made of its edges.
 pub(in super::super) struct Film {
     pub(in super::super) vivid: f32,
     pub(in super::super) bright: f32,
+    pub(in super::super) crisp: f32,
 }
 
 impl Settle {
     pub(in super::super) fn new(gl: &Gl, film: &Film) -> Result<Self, String> {
-        let film = format!("const float VIVID = {:.3}, BRIGHT = {:.3};\n", film.vivid, film.bright);
+        let film = format!("const float VIVID = {:.3}, BRIGHT = {:.3}, CRISP = {:.3};\n", film.vivid, film.bright, film.crisp);
         let over = |name, parts: &[&str]| program(gl, name, &[include_str!("page.vert")], parts);
         Ok(Self {
             gather: over("gathered light", &[include_str!("gather.frag")])?,

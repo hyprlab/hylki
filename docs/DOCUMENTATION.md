@@ -3165,8 +3165,9 @@ computer yet are not downloaded for it while Hylki
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes
   others with it, and leaves a clear track and a bead here and there.
-- **Rainforest:** palms, tree ferns, lianas and flowers along a brook. The rain
-  comes on and lets up again.
+- **Rainforest:** palms, tree ferns, bananas, lianas and flowers along a brook,
+  with moss on the stones and trees behind each other into the mist. The sun comes
+  through the leaves in beams. The rain comes on and lets up again.
 - **Coral Reef:** beams of light from the waves above on corals, sponges, sea
   fans and anemones that sway in the water. Fish, rays, turtles and white and
   pink jellyfish come and go. Two octopuses sit between the stones on the floor
@@ -3206,14 +3207,15 @@ screen.
 - **Quality:** how much there is in the scene, such as stars, grass and leaves.
   **Automatic** is **High**, except on a graphics card that is very slow, where it
   is **Medium**. **High** draws **Coral Reef** with finer corals and animals, and
-  sunlight that the waves gather into a moving net. **Medium** has less of
-  everything, and a simpler reef. **Ultra** has the reef of **High** with smoother
-  shadows, and ray tracing. It is for a strong graphics card and never picked by
+  sunlight that the waves gather into a moving net, and **Rainforest** with the
+  veins of the leaves, moss, wet stones and a clear brook. **Medium** has less of
+  everything, and a simpler reef and forest. **Ultra** has the reef and the forest
+  of **High** with smoother shadows, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With
   **Resolution** on automatic the scene gets fewer lines when the card cannot keep
   up.
 - **Ray tracing:** in **Ultra**, shadows, the light that things throw on each
-  other and what is mirrored in the water's surface are traced on the graphics
+  other and what is mirrored in water and on wet leaves are traced on the graphics
   card. It is on by default and can only be changed while **Quality** is
   **Ultra**. It needs a card and a Vulkan driver with ray queries, such as AMD
   Radeon RX 6000, NVIDIA GeForce RTX or Intel Arc. Without them, or with the

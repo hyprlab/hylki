@@ -544,6 +544,18 @@ unsafe fn crown(card: &Card, room: usize) -> Result<(Tree, Buffer), String> {
     Ok((tree(card, vk::AccelerationStructureTypeKHR::TOP_LEVEL, sizes.acceleration_structure_size)?, bench))
 }
 
+/// The part of those programs all scenes have.
+#[cfg(test)]
+pub(in super::super) const TRACING: &str = include_str!("tracing.glsl");
+
+/// What tools/gen-holo-rays.py writes down of the sources it compiles.
+#[cfg(test)]
+pub(in super::super) fn sum(parts: &[&str]) -> String {
+    let source = ["#version 460\n#extension GL_EXT_ray_query : require\n", &parts.concat()].concat();
+    let sum = !source.bytes().fold(!0_u32, |sum, b| (0..8).fold(sum ^ u32::from(b), |s, _| s >> 1 ^ (s & 1) * 0xEDB8_8320));
+    format!("{sum:08x}")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -552,10 +564,7 @@ mod tests {
     /// those, run tools/gen-holo-rays.py.
     #[test]
     fn the_compiled_shader_is_up_to_date() {
-        let head = "#version 460\n#extension GL_EXT_ray_query : require\n";
-        let source = [head, include_str!("water.glsl"), include_str!("rays.comp")].concat();
-        let sum = !source.bytes().fold(!0_u32, |sum, b| (0..8).fold(sum ^ u32::from(b), |s, _| s >> 1 ^ (s & 1) * 0xEDB8_8320));
-        assert_eq!(format!("{sum:08x}"), include_str!("rays.sum").trim());
+        assert_eq!(sum(&[TRACING, include_str!("water.glsl"), include_str!("rays.comp")]), include_str!("rays.sum").trim());
         assert_eq!(words(compiled())[0], 0x0723_0203);
     }
 

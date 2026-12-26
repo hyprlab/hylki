@@ -41,7 +41,7 @@ void main() {
         high = max(high, b);
         sum += b;
     }
-    c = clamp(c + 0.55 * (c - 0.25 * sum), low, high);
+    c = clamp(c + CRISP * (c - 0.25 * sum), low, high);
     c = mix(c, glow(vUv), 0.075);
     vec2 q = vUv - 0.5;
     c *= 1.0 - 0.38 * dot(q, q);

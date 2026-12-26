@@ -18,6 +18,7 @@ mod forest;
 mod garden;
 mod ground;
 mod guests;
+mod jungle;
 mod lagoon;
 mod leaves;
 mod marble;
@@ -68,6 +69,8 @@ enum Parts {
     Vapor(vapor::Built),
     Rain(rain::Built),
     Forest(forest::Built),
+    FineForest(Arc<jungle::Built>),
+    UltraForest(Arc<jungle::Built>),
     Reef(reef::Built),
     FineReef(Arc<ultra::Built>),
     UltraReef(Arc<ultra::Built>),
@@ -84,6 +87,8 @@ pub(super) enum Site {
     Vaporwave,
     Rain,
     Forest,
+    FineForest,
+    UltraForest,
     Reef,
     FineReef,
     UltraReef,
@@ -101,6 +106,8 @@ impl Site {
             Site::Vaporwave => Parts::Vapor(vapor::Built::new()),
             Site::Rain => Parts::Rain(rain::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
+            Site::FineForest => Parts::FineForest(Arc::new(jungle::Built::new())),
+            Site::UltraForest => Parts::UltraForest(Arc::new(jungle::Built::new())),
             Site::Reef => Parts::Reef(reef::Built::new()),
             Site::FineReef => Parts::FineReef(Arc::new(ultra::Built::new())),
             Site::UltraReef => Parts::UltraReef(Arc::new(ultra::Built::new())),
@@ -206,10 +213,10 @@ trait Set {
         false
     }
 
-    /// Whether the lighter reef can stand in for it. What this one is made of
+    /// The lighter scene that can stand in for it. What this one is made of
     /// takes a slow card long however few pixels it has.
-    fn has_a_lighter(&self) -> bool {
-        false
+    fn lighter(&self) -> Option<Site> {
+        None
     }
 
     fn close(self: Box<Self>, gl: &Gl);
@@ -218,8 +225,8 @@ trait Set {
 /// A scene on the card.
 pub(super) struct World {
     set: Box<dyn Set>,
-    /// The lighter reef that is to take its place, being built.
-    lighter: Option<std::thread::JoinHandle<reef::Built>>,
+    /// The lighter scene that is to take its place, being built.
+    lighter: Option<std::thread::JoinHandle<Built>>,
     picture: Option<Canvas>,
     samples: i32,
     tries: u32,
@@ -252,26 +259,37 @@ struct Frame<'a> {
     rays: bool,
 }
 
+fn on_the_card(gl: &Gl, built: &Built) -> Result<Box<dyn Set>, String> {
+    Ok(match &built.0 {
+        Parts::Space(b) => Box::new(space::Space::new(gl, b)?),
+        Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
+        Parts::Bliss(b) => Box::new(bliss::Bliss::new(gl, b)?),
+        Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
+        Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
+        Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
+        Parts::FineForest(b) | Parts::UltraForest(b) => match jungle::Jungle::new(gl, b, matches!(built.0, Parts::FineForest(_))) {
+            Ok(forest) => Box::new(forest),
+            Err(e) => {
+                tracing::warn!(target: "hylki::holo", "the forest as Medium has it: {e}");
+                Box::new(forest::Forest::new(gl, &forest::Built::new())?)
+            }
+        },
+        Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
+        Parts::FineReef(b) | Parts::UltraReef(b) => match ultra::Reef::new(gl, b, matches!(built.0, Parts::FineReef(_))) {
+            Ok(reef) => Box::new(reef),
+            Err(e) => {
+                tracing::warn!(target: "hylki::holo", "the reef as Medium has it: {e}");
+                Box::new(reef::Reef::new(gl, &reef::Built::new())?)
+            }
+        },
+        Parts::Winter(b) => Box::new(winter::Winter::new(gl, b)?),
+        Parts::Vapor(b) => Box::new(vapor::Vapor::new(gl, b)?),
+    })
+}
+
 impl World {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let set: Box<dyn Set> = match &built.0 {
-            Parts::Space(b) => Box::new(space::Space::new(gl, b)?),
-            Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
-            Parts::Bliss(b) => Box::new(bliss::Bliss::new(gl, b)?),
-            Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
-            Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
-            Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
-            Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
-            Parts::FineReef(b) | Parts::UltraReef(b) => match ultra::Reef::new(gl, b, matches!(built.0, Parts::FineReef(_))) {
-                Ok(reef) => Box::new(reef),
-                Err(e) => {
-                    tracing::warn!(target: "hylki::holo", "the reef as Medium has it: {e}");
-                    Box::new(reef::Reef::new(gl, &reef::Built::new())?)
-                }
-            },
-            Parts::Winter(b) => Box::new(winter::Winter::new(gl, b)?),
-            Parts::Vapor(b) => Box::new(vapor::Vapor::new(gl, b)?),
-        };
+        let set = on_the_card(gl, built)?;
         Ok(Self {
             set,
             lighter: None,
@@ -293,8 +311,8 @@ impl World {
     /// Whether that was the last.
     pub(super) fn ready_next(&mut self, gl: &Gl, moment: Moment) -> Result<bool, String> {
         if let Some(lighter) = self.lighter.take_if(|l| l.is_finished()) {
-            let built = lighter.join().map_err(|_| "the lighter reef broke off")?;
-            std::mem::replace(&mut self.set, Box::new(reef::Reef::new(gl, &built)?)).close(gl);
+            let built = lighter.join().map_err(|_| "the lighter scene broke off")?;
+            std::mem::replace(&mut self.set, on_the_card(gl, &built)?).close(gl);
             (self.tries, self.cost.ms) = (0, f32::MAX);
         }
         if self.lighter.is_some() {
@@ -331,11 +349,11 @@ impl World {
         self.taken = None;
         // Once slow, it is still slow for what is lighter.
         self.cost.slow |= settled && self.cost.ms > TOO_HEAVY;
-        if settled && self.cost.slow && self.set.has_a_lighter() && moment.wants.quality == HoloQuality::Auto {
-            tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms, the lighter reef takes its place", self.cost.ms);
-            self.lighter = Some(std::thread::spawn(|| {
+        if let Some(site) = self.set.lighter().filter(|_| settled && self.cost.slow && moment.wants.quality == HoloQuality::Auto) {
+            tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms, a lighter scene takes its place", self.cost.ms);
+            self.lighter = Some(std::thread::spawn(move || {
                 step_back();
-                reef::Built::new()
+                site.build()
             }));
             return Ok(false);
         }

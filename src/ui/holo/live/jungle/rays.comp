@@ -1,0 +1,106 @@
+// For each point of the picture: how much of the sun gets to it through the
+// roof and all that stands, the light that comes from everything around, and
+// what is mirrored in it, or in the brook over it.
+layout(set = 0, binding = 8) uniform Scene {
+    vec4 eye;
+    ivec4 size;             // the picture's, its number, and rays for each point
+    vec4 air;               // how bright the sun is, the time, and the rain
+};
+layout(set = 0, binding = 9) readonly buffer Roof { uint roof_[]; };
+
+float gap(ivec2 p) {
+    p &= 255;
+    uint n = uint(p.y * 256 + p.x);
+    return float(roof_[n >> 2u] >> (8u * (n & 3u)) & 255u) / 255.0;
+}
+
+float roof(vec3 at) {
+    vec2 q = roofed(at, air.y) * 256.0 - 0.5, low = floor(q), f = q - low;
+    ivec2 p = ivec2(low);
+    return mix(mix(gap(p), gap(p + ivec2(1, 0)), f.x), mix(gap(p + ivec2(0, 1)), gap(p + 1), f.x), f.y);
+}
+
+vec3 toward_sun(vec2 u) {
+    float r = 0.012 * sqrt(u.x), a = 2.0 * PI * u.y;
+    return normalize(SUN + around(SUN) * vec3(r * cos(a), r * sin(a), 0.0));
+}
+
+// How much of the sun is at a place.
+float sunny(vec3 at, vec2 u) {
+    float open = roof(at);
+    return open > 0.01 && free_(at, toward_sun(u), 16.0) ? open : 0.0;
+}
+
+// What there is one way, and how far off.
+vec3 seen(vec3 from, vec3 way, float far, out float off) {
+    Met met;
+    bool any_ = meets(from, way, far, met);
+    off = met.off;
+    if (!any_) return beyond(way, air.x);
+    int kind = int(met.tint.x * 32.0 + 0.5);
+    float which = met.tint.y, hue = met.tint.z;
+    vec3 base = mix(DARK[kind], PALE[kind], kind < PETAL ? 0.45 : which);
+    vec3 at = from + way * off;
+    bool leaf = kind >= PETAL;
+    if (leaf) base = greened(base, hue);
+    else if (kind != STALK && kind != LITTER) base = mix(base, mix(DARK[MOSS], PALE[MOSS], 0.4), 0.65 * smoothstep(-0.1, 0.6, met.n.z) * step(0.03, at.z));
+    float to = dot(met.n, SUN);
+    vec3 light = vec3(0.0);
+    if (leaf || to > 0.0) {
+        vec3 sun = sunlight(air.x) * met.tint.w * roof(at) / PI;
+        light = to > 0.0 ? base * to * sun : -to * through_leaf(base) * sun * 0.7;
+    }
+    // Beyond the second bounce what comes from above has to do, and little
+    // of it gets down among the stalks.
+    float deep = 0.16 + 0.50 * smoothstep(0.0, 2.8, at.z);
+    light += base * beyond(normalize(met.n + vec3(0.0, 0.0, 0.55)), air.x) * deep;
+    return through_air(light, way, off, at.z, air.x);
+}
+
+void main() {
+    ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(at, size.xy))) return;
+    vec4 place = imageLoad(place_, at);
+    if (place.w < 0.5) {
+        imageStore(sun_, at, vec4(1.0, 0.0, 0.0, 0.0));
+        imageStore(light_, at, vec4(0.0, 0.0, 0.0, 1.0));
+        return;
+    }
+    gTurn = size.z;
+    gSeed = uint(at.x) * 1973u + uint(at.y) * 9277u + uint(size.z) * 26699u;
+    vec3 n = unfold(imageLoad(faces_, at).zw), off = place.xyz - eye.xyz;
+    float far = length(off), clear = 0.0015 + 0.0009 * far;
+    vec3 dir = off / far;
+    // A thin leaf gets it on the one side or the other.
+    float sun = sunny(place.xyz + n * (dot(n, SUN) < 0.0 ? -clear : clear), pick(1));
+    // One more ray for each point: by turns for the light from all around and
+    // for what is mirrored. Points side by side do not have the same turn.
+    int beat = at.x + at.y + size.z;
+    bool drowned = place.z < 0.0, shines = place.w > 1.25, around_ = drowned ? (at.x + 2 * at.y + size.z) % 4 == 0 : !shines || (beat & 1) == 0;
+    // Little is seen of it far off in the mist.
+    float reach = mix(9.0, 4.0, smoothstep(6.0, 16.0, far)), gone;
+    vec3 from = place.xyz + n * clear, way;
+    if (around_) {
+        vec2 u = pick(2);
+        float r = sqrt(u.x), a = 2.0 * PI * u.y;
+        way = around(n) * vec3(r * cos(a), r * sin(a), sqrt(1.0 - u.x));
+    } else if (drowned) {
+        // It lies in the brook: what its skin mirrors before that.
+        from = eye.xyz - dir * (eye.z / dir.z);
+        vec3 up = normalize(vec3(rippled(from.xy, air.y, air.z, length(from - eye.xyz)), 1.0));
+        from.z += 0.004;
+        way = reflect(dir, up);
+        way.z = max(way.z, 0.02);
+        reach = 26.0;
+    } else {
+        // Wet, but not smooth.
+        vec2 u = pick(9);
+        float r = mix(0.42, 0.10, place.w - 1.0) * sqrt(u.x), a = 2.0 * PI * u.y;
+        way = reflect(dir, n);
+        way += around(way) * vec3(r * cos(a), r * sin(a), 0.0);
+        way += n * max(0.05 - dot(way, n), 0.0);
+    }
+    vec3 c = seen(from, normalize(way), reach, gone);
+    imageStore(sun_, at, vec4(sun, around_ ? vec3(shines || drowned ? -1.0 : 0.0) : min(c, vec3(8.0))));
+    imageStore(light_, at, around_ ? vec4(min(c, vec3(5.0)), min(gone / 0.45, 1.0)) : vec4(0.0, 0.0, 0.0, -1.0));
+}

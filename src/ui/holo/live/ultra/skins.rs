@@ -7,7 +7,7 @@ use std::f32::consts::TAU;
 use super::super::shape::{step, V3};
 
 /// Points of a sheet, a side.
-pub(super) const SIDE: usize = 512;
+pub(in super::super) const SIDE: usize = 512;
 
 fn hashed(x: i32, y: i32, seed: u32) -> f32 {
     let mut h = (x as u32).wrapping_mul(0x8DA6_B343) ^ (y as u32).wrapping_mul(0xD816_3841) ^ seed.wrapping_mul(0xCB1A_B31F);
@@ -27,22 +27,22 @@ fn again(i: i32, cells: i32) -> i32 {
     }
 }
 
-/// Soft noise, 0 to 1, that repeats after `cells`; `u` and `v` go once round
-/// from 0 to 1.
-fn noise(u: f32, v: f32, cells: i32, seed: u32) -> f32 {
-    let (x, y) = (u * cells as f32, v * cells as f32);
+/// Soft noise, 0 to 1, that repeats after so many cells each way; `u` and `v`
+/// go once round from 0 to 1.
+pub(in super::super) fn noise(u: f32, v: f32, (wide, high): (i32, i32), seed: u32) -> f32 {
+    let (x, y) = (u * wide as f32, v * high as f32);
     let (i, j) = (x.floor() as i32, y.floor() as i32);
     let ease = |t: f32| t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
     let (s, t) = (ease(x - x.floor()), ease(y - y.floor()));
-    let at = |a: i32, b: i32| hashed(again(i + a, cells), again(j + b, cells), seed);
+    let at = |a: i32, b: i32| hashed(again(i + a, wide), again(j + b, high), seed);
     let (a, b) = (at(0, 0) + (at(1, 0) - at(0, 0)) * s, at(0, 1) + (at(1, 1) - at(0, 1)) * s);
     a + (b - a) * t
 }
 
-fn rough(u: f32, v: f32, cells: i32, octaves: i32, seed: u32) -> f32 {
+pub(in super::super) fn rough(u: f32, v: f32, cells: i32, octaves: i32, seed: u32) -> f32 {
     let (mut sum, mut all, mut part) = (0.0, 0.0, 1.0);
     for o in 0..octaves {
-        sum += part * noise(u, v, cells << o, seed + o as u32);
+        sum += part * noise(u, v, (cells << o, cells << o), seed + o as u32);
         all += part;
         part *= 0.55;
     }
@@ -51,7 +51,7 @@ fn rough(u: f32, v: f32, cells: i32, octaves: i32, seed: u32) -> f32 {
 
 /// The nearest of the middles strewn about, one a cell: the way there in
 /// cells, how far the next one is, and a number of its own.
-fn nearest(u: f32, v: f32, cells: i32, loose: f32, seed: u32) -> ([f32; 2], f32, f32) {
+pub(in super::super) fn nearest(u: f32, v: f32, cells: i32, loose: f32, seed: u32) -> ([f32; 2], f32, f32) {
     let (x, y) = (u * cells as f32, v * cells as f32);
     let (i, j) = (x.floor() as i32, y.floor() as i32);
     let mut best = ([0.0; 2], 9.0, 9.0, 0.0);
@@ -102,7 +102,7 @@ fn pores(u: f32, v: f32) -> (f32, f32) {
 }
 
 /// Worn limestone, bored through, with crusts that end in a step.
-fn stone(u: f32, v: f32) -> (f32, f32) {
+pub(in super::super) fn stone(u: f32, v: f32) -> (f32, f32) {
     let ridge = |cells, seed| 1.0 - (2.0 * rough(u, v, cells, 3, seed) - 1.0).abs() * 1.6;
     let mut high = 0.42 * rough(u, v, 5, 5, 51) + 0.30 * ridge(9, 57) + 0.22 * rough(u, v, 34, 3, 63);
     for (cells, seed) in [(13, 71), (31, 77)] {
@@ -115,7 +115,7 @@ fn stone(u: f32, v: f32) -> (f32, f32) {
 }
 
 /// Grains, and now and then a bit of something larger.
-fn grain(u: f32, v: f32) -> (f32, f32) {
+pub(in super::super) fn grain(u: f32, v: f32) -> (f32, f32) {
     let (d, next, own) = nearest(u, v, 96, 0.9, 101);
     let one = d[0].hypot(d[1]);
     let (e, _, bit) = nearest(u, v, 21, 0.9, 113);
@@ -139,7 +139,7 @@ pub(super) fn sheets() -> Vec<u8> {
     made.concat()
 }
 
-fn sheet(of: fn(f32, f32) -> (f32, f32), steep: f32) -> Vec<u8> {
+pub(in super::super) fn sheet(of: fn(f32, f32) -> (f32, f32), steep: f32) -> Vec<u8> {
     let at = |i: usize| (i as f32 + 0.5) / SIDE as f32;
     let mut all = vec![(0.0, 0.0); SIDE * SIDE];
     std::thread::scope(|s| {

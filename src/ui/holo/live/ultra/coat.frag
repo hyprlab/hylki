@@ -2,19 +2,12 @@
 // are lit. Reckoned once for each point of the picture, from what stand.frag
 // left there: many of the faces are smaller than a point.
 in vec2 vUv;
-uniform vec3 uEye;
-uniform vec3 uAhead;
-uniform vec3 uRight;
-uniform vec3 uUp;
-uniform vec2 uSize;
 uniform highp sampler2D uBase;
 uniform highp sampler2D uFaces;
 uniform highp sampler2D uFolded;
 uniform highp sampler2D uPlace;
 uniform highp sampler2D uPlaces;
 uniform vec3 uLiving[48];
-uniform highp sampler3D uBlock;
-uniform highp sampler2DArray uSkins;
 ON(0) out vec4 oBase;
 ON(1) out vec4 oFaces;
 
@@ -28,31 +21,7 @@ vec3 vRest;              // where it is
 vec4 vTint;              // how open, made like what, how far out, how young
 float vHue;
 vec3 vOn;                // where on the thing itself, in meters
-vec3 gOut;               // the way it faces there
 mat3 vTurn;              // from there to the world
-// How far it is on the thing from this point of the picture to the next, one
-// way and the other, and at least: beside this point there may be another
-// thing, so the card cannot tell.
-vec3 gAcross, gUp;
-float gPixel;
-
-// The noise at `p`, which has `size` meters to the block.
-vec4 noise_(vec3 p, float size) {
-    return textureLod(uBlock, p, log2(gPixel * 64.0 / size));
-}
-
-// A skin laid on from three sides, `size` meters to the sheet: how high it is
-// there, how it leans, and which of its patches this is.
-vec2 skin(float which, vec3 p, float size, out vec3 lean) {
-    vec3 w = pow(abs(gOut), vec3(5.0));
-    w /= w.x + w.y + w.z;
-    p /= size;
-    vec3 x = gAcross / size, y = gUp / size;
-    vec4 a = textureGrad(uSkins, vec3(p.yz, which), x.yz, y.yz), b = textureGrad(uSkins, vec3(p.zx + 0.37, which), x.zx, y.zx), c = textureGrad(uSkins, vec3(p.xy + 0.71, which), x.xy, y.xy);
-    vec2 sa = a.gb * 2.0 - 1.0, sb = b.gb * 2.0 - 1.0, sc = c.gb * 2.0 - 1.0;
-    lean = w.x * vec3(0.0, sa) + w.y * vec3(sb.y, 0.0, sb.x) + w.z * vec3(sc, 0.0);
-    return w.x * a.ra + w.y * b.ra + w.z * c.ra;
-}
 
 // Rock under all that lives on it: turf, crusts of pink and violet, films of
 // sponge, and bare stone where a fish has fed.
@@ -94,12 +63,6 @@ void weathered(inout vec3 base, inout vec3 lean, inout float open, vec3 young) {
     lean = mix(lean, 1.8 * hard, dead);
 }
 
-vec3 unfold(vec2 e) {
-    vec3 v = vec3(e, 1.0 - abs(e.x) - abs(e.y));
-    if (v.z < 0.0) v.xy = (1.0 - abs(v.yx)) * vec2(v.x < 0.0 ? -1.0 : 1.0, v.y < 0.0 ? -1.0 : 1.0);
-    return normalize(v);
-}
-
 void main() {
     ivec2 at = ivec2(gl_FragCoord.xy);
     oBase = texelFetch(uBase, at, 0);
@@ -121,13 +84,7 @@ void main() {
     }
     vec3 off = vRest - uEye, dir = normalize(off), n = unfold(texelFetch(uFolded, at, 0).zw);
     gOut = n * vTurn;
-    // To the next points on the plane it lies in, which is never seen quite
-    // from its edge.
-    float deep_ = dot(off, uAhead), steep = min(dot(n, dir), -0.12);
-    vec3 across = uRight * (2.0 * deep_ / uSize.x), up = uUp * (2.0 * deep_ / uSize.y);
-    gAcross = (across - dir * (dot(n, across) / steep)) * vTurn;
-    gUp = (up - dir * (dot(n, up) / steep)) * vTurn;
-    gPixel = length(off) / uSize.y;
+    measure(off, n, vTurn);
     int how = vHue < 0.0 ? -1 : int(vTint.y + 0.5);
     vec3 base, lean = vec3(0.0), more = vec3(0.0);
     float open = 1.0, through = 0.0, deep = 1.0;

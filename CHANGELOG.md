@@ -42,12 +42,13 @@
   scene to the graphics card by themselves, at 1080p at most, or as you choose.
   A computer that is too slow for a scene shows a picture of it.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
-  cards, and for **Coral Reef** so far: corals with every polyp, fish with
-  scales, sunlight gathered by the waves, and soft shadows. On a card that can,
-  shadows, bounced light and the reflections in the water's surface are ray
+  cards, and for **Coral Reef** and **Rainforest** so far: corals with every polyp,
+  fish with scales, leaves with their veins and drops of rain on them, tufts of
+  moss, sunlight gathered by the waves or falling through the trees in beams, and
+  soft shadows. On a card that can, shadows, bounced light and reflections are ray
   traced. Pick **Ultra** under **Quality** in **Settings → Holo Mode**, which also
-  makes the **Ray tracing** switch available. **High** has the same corals and
-  fish without ray tracing.
+  makes the **Ray tracing** switch available. **High** has the same corals,
+  fish and plants without ray tracing.
 - **New: a relaxation timer for Holo Mode.** Leave the mode alone for a few
   minutes and the messages and controls sink away until only the scene is left.
   Moving the mouse or pressing a key brings them back at once. Turn it on and

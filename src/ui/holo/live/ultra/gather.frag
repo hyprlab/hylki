@@ -24,7 +24,7 @@ void main() {
     ivec2 at = ivec2(gl_FragCoord.xy), size = textureSize(uPlace, 0);
     vec4 place = texelFetch(uPlace, at, 0), sun = sound(texelFetch(uSunNow, at, 0)), light = sound(texelFetch(uLightNow, at, 0));
     vec4 moves = texelFetch(uFaces, at, 0);
-    bool lit = light.a >= 0.0;
+    bool lit = light.a >= 0.0, mirrors = sun.g >= 0.0;
     if (!lit) {
         // Its turn is in the next picture: until then those beside it do.
         light = vec4(0.0);
@@ -37,6 +37,17 @@ void main() {
             many += w;
         }
         light /= max(many, 1e-3);
+    }
+    if (!mirrors) {
+        sun.gba = vec3(0.0);
+        float many = 0.0;
+        for (int i = 0; i < 4; i++) {
+            vec4 l = sound(texelFetch(uSunNow, clamp(at + ivec2(i < 2 ? 2 * i - 1 : 0, i < 2 ? 0 : 2 * i - 5), ivec2(0), size - 1), 0));
+            if (l.g < 0.0) continue;
+            sun.gba += l.gba;
+            many += 1.0;
+        }
+        sun.gba /= max(many, 1.0);
     }
     oBase = sun;
     oFaces = light;
@@ -71,7 +82,7 @@ void main() {
     // little.
     float most = 3.0 * dot(b.rgb, vec3(0.3, 0.5, 0.2)) + 0.25, is = dot(light.rgb, vec3(0.3, 0.5, 0.2));
     if (age > 4.0 && is > most) light.rgb *= most / is;
-    oBase = vec4(mix(a.r, sun.r, quick), mix(a.gba, sun.gba, 1.0 / min(age, 5.0)));
+    oBase = vec4(mix(a.r, sun.r, quick), mix(a.gba, sun.gba, (mirrors ? 1.0 : 0.25) / min(age, 5.0)));
     oFaces = mix(b, light, slow);
     oGlow = vec4(age, 0.0, 0.0, 1.0);
 }
