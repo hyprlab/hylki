@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fixed: two or three preview lines were cut off** (#885, reported by
+  yioannides). With **Preview Lines** set above one, the rows in the message
+  list stayed one line tall. They grow to fit again.
+
 ## 2.3.0 — 2026-12-24
 
 Everything from 2.3.0-beta.1 to 2.3.0-beta.6. Encrypted and signed S/MIME
