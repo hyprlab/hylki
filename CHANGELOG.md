@@ -40,6 +40,7 @@
   whole message, left it no margin and still ran out of view. It wraps now, in
   tables and preformatted text too, and wide mail keeps the same margin on both
   sides.
+- **Fixed: Escape closes the Settings window.** It only closed the search there.
 - **Fixed: Escape closes the Move To list.** With the cursor in its search field,
   where it starts, the key did nothing.
 
