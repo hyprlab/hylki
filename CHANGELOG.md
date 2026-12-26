@@ -14,6 +14,8 @@
   #883 by bjesus). A message encrypted to a certificate you don't have the key
   of said "No such device" with some versions of GnuPG. The tests that
   stopped 2.3.0 from building there pass again.
+- **Fixed: Escape closes the Move To list.** With the cursor in its search
+  field, where it starts, the key did nothing.
 
 ## 2.3.0 — 2026-12-24
 
