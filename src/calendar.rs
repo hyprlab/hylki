@@ -14,6 +14,7 @@ mod eds_cal;
 pub(crate) mod edit;
 mod extract;
 mod files;
+pub(crate) mod google_colors;
 mod ical;
 pub(crate) mod import;
 pub(crate) mod labels;

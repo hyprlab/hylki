@@ -10,6 +10,10 @@
   date**. Declining a repeating meeting from one date on declined the earlier
   dates too. On Google each date now gets the answer by itself, up to 100 dates
   and two years ahead, and a notice says where it stopped.
+- **Colors for events in Google calendars** (#756, asked for by rsx-xp). The
+  **Color** row in the event editor was greyed out there. It now offers
+  Google's eleven event colors, which show in Google Calendar on the web and
+  on your phone too, and colors set there show in Hylki.
 
 ## 2.3.1 — 2026-12-26
 

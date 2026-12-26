@@ -255,7 +255,7 @@ pub(super) fn collection(data: &str, registry: &HashMap<String, String>) -> Opti
 
 /// Who drops an event's own color, for a calendar whose server does. Tried
 /// on 2026-12-05 (#756): Google's CalDAV gives the event back without
-/// `COLOR`, named or `#rrggbb`. The Microsoft 365 and Exchange backends
+/// `COLOR`, named or `#rrggbb`; `google_colors` goes around it. The Microsoft 365 and Exchange backends
 /// carry only the fields they map, `COLOR` not among them, and read the
 /// event back from the server after a save. iCloud and Nextcloud 34 keep
 /// it, and Cyrus (Fastmail) stores it.

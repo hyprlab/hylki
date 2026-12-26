@@ -1304,9 +1304,13 @@ and notes. Moving an event to another calendar moves its whole series.
 An event's **Color** is its calendar's until another is picked: one of the
 palette's, or any color from the last disc. It is kept in the event (the
 iCalendar `COLOR` property), where Evolution and other apps that read it
-show it too. iCloud, Nextcloud and Fastmail keep it; Google, Microsoft 365
-and Exchange drop it, so on their calendars the row is greyed out and says
-so.
+show it too. iCloud, Nextcloud and Fastmail keep it. Google keeps one of its
+own eleven colors, so a Google calendar offers those: a color picked here
+shows in Google Calendar on the web and on the phone, and one picked there
+shows here. Hylki asks Google's Calendar API (`www.googleapis.com`) for them,
+with the sign-in the calendar already has. An event moved to a Google calendar
+gets the closest of the eleven. Microsoft 365 and Exchange drop the color, so
+on their calendars the row is greyed out and says so.
 People added under **Invitees** get an invitation by mail when it is saved,
 from the account whose address is the organizer's, and a notice when it is
 cancelled. Their answers update the event when they come back to the

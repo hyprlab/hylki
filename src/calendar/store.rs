@@ -6,6 +6,7 @@
 //! Every call blocks (D-Bus, disk): run it off the UI thread.
 
 use super::edit::Change;
+use super::google_colors;
 use super::model::{Book, Comp};
 use super::time::Zones;
 use super::tree::Node;
@@ -51,6 +52,7 @@ pub(crate) struct CalInfo {
     pub(crate) parent: String,
     /// The provider whose server drops an event's own color (RFC 7986
     /// `COLOR`) and gives the event back in the calendar's, when it does.
+    /// Google keeps one of its own all the same (`google_colors`).
     pub(crate) drops_event_color: Option<String>,
     /// Its server moves a repeating task on by itself once it is completed.
     pub(crate) repeats_tasks: bool,
@@ -105,7 +107,12 @@ pub(crate) fn has_home() -> bool {
 /// of an account set up twice (#845).
 pub(crate) fn calendars(backend: Backend, names: AccountNames) -> Result<Vec<CalInfo>, String> {
     let prefs = super::prefs::CalendarPrefs::load();
-    Ok(in_use(listed(backend, names, &prefs.duplicates)?, &prefs.left_out))
+    let cals = in_use(listed(backend, names, &prefs.duplicates)?, &prefs.left_out);
+    if backend == Backend::Eds {
+        let google: Vec<&str> = cals.iter().filter(|c| c.on_google()).map(|c| c.uid.as_str()).collect();
+        google_colors::keep(&google);
+    }
+    Ok(cals)
 }
 
 /// The accounts set up in more than one place whose calendars show twice,
@@ -196,8 +203,22 @@ pub(crate) fn load(backend: Backend, cal: &CalInfo) -> Result<Loaded, String> {
     };
     if let Ok(l) = &mut r {
         l.read_at = Some(began);
+        if has_google_colors(backend, cal) {
+            google_colors::paint(cal, &mut l.book, &mut l.zones);
+        }
     }
     r
+}
+
+/// Whether `cal`'s events have their colors from Google's own API (#756).
+fn has_google_colors(backend: Backend, cal: &CalInfo) -> bool {
+    backend == Backend::Eds && cal.on_google() && !cal.tasks
+}
+
+/// Ask Google which events of `cal` changed color, which EDS doesn't tell.
+/// True when the calendar should be read again.
+pub(crate) fn sync_colors(backend: Backend, cal: &CalInfo) -> bool {
+    has_google_colors(backend, cal) && google_colors::sync(cal)
 }
 
 /// Ask `cal` to fetch what changed on its server.
@@ -254,6 +275,14 @@ pub(crate) fn on_change(bus: &str, path: &str, f: impl Fn() + 'static) -> Option
 /// for a server that knows no zones of its own.
 pub(crate) fn apply(backend: Backend, cal: &CalInfo, changes: &[Change]) -> Result<(), String> {
     match backend {
+        Backend::Eds if has_google_colors(backend, cal) => {
+            let colors = google_colors::plan(cal, changes);
+            if let Err(e) = super::eds_cal::apply(cal, changes) {
+                colors.drop_pending();
+                return Err(e);
+            }
+            colors.carry_out(cal)
+        }
         Backend::Eds => super::eds_cal::apply(cal, changes),
         Backend::Files => super::files::apply(cal, changes),
         Backend::Demo => super::demo::apply(cal, changes),
