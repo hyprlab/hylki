@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0-beta.1" date="2026-12-26" type="development">
+      <description>
+        <p>The same fixes as 2.3.1. Two and three preview lines fit their rows again, mail read with a font of your own keeps its hidden text hidden and its columns in place, and the import window for .ics files is wide enough for an event. Escape closes Settings and the Move To list. Greek, Japanese and German are complete.</p>
+      </description>
+    </release>
     <release version="2.3.0-beta.6" date="2026-12-24" type="development">
       <description>
         <p>See an .ics file's events before importing it, give a calendar an alias, and have a Recently Read button above the message list. A forged message can no longer replace a contact's encryption key, properly signed mail is no longer called unverified, and Hylki no longer quits when every display goes away. Fixes for printing, tags on replies just sent, attachment previews and calendar imports. German, Brazilian Portuguese and Simplified Chinese are brought up to date.</p>
