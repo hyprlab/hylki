@@ -160,6 +160,11 @@ pub(crate) enum MessageViewInput {
     AllowSenderAlways,
     /// The system/app light-dark preference changed; re-render to match.
     ThemeChanged,
+    /// Hold the pane, for this many milliseconds at most, until the message
+    /// that follows is drawn. Sent ahead of it rather than done at once: a
+    /// page still on its way (the last message in new colors) that comes in
+    /// before this would otherwise pass for that message.
+    Hold(u64),
     /// What one of the user's own mailboxes shows has changed — a Gravatar
     /// arrived, or the Settings switch moved (#189). Draw the cards again.
     FacesChanged,

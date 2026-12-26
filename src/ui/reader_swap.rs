@@ -27,8 +27,9 @@ use std::rc::Rc;
 const BACKSTOP_MS: u64 = 1500;
 const BACKSTOP: &str = "backstop";
 
-/// Told that a freeze has ended, and whether the pane said so itself.
-type Revealed = Box<dyn Fn(bool)>;
+/// Told that a freeze has ended, whether the pane said so itself, and whether
+/// it is one `begin` began.
+type Revealed = Box<dyn Fn(bool, bool)>;
 
 struct Inner {
     /// Holds the pane, with the still laid over it.
@@ -39,6 +40,8 @@ struct Inner {
     /// backstop) can't end the next.
     generation: Cell<u64>,
     revealed: RefCell<Option<Revealed>>,
+    /// The freeze begun by `begin`, until it ends.
+    begun: Cell<Option<u64>>,
 }
 
 /// One reading pane's freeze. Cheap to clone; the reader, its attachment
@@ -67,6 +70,7 @@ impl ReaderSwap {
             frozen: Cell::new(false),
             generation: Cell::new(0),
             revealed: RefCell::default(),
+            begun: Cell::default(),
         }))
     }
 
@@ -136,8 +140,15 @@ impl ReaderSwap {
     }
 
     /// A freeze with no still, for a pane that is not to be seen anyway: it
-    /// only waits for the pane to be ready. `None` with one under way.
-    pub(crate) fn hold(&self, at_most_ms: u64) -> Option<u64> {
+    /// only waits for the pane to be ready. One under way for another reason, such as a page drawn anew in
+    /// other colors, can no longer end: its end would be taken for this one's.
+    pub(crate) fn begin(&self, at_most_ms: u64) {
+        self.0.frozen.set(false);
+        self.0.begun.set(self.hold(at_most_ms));
+    }
+
+    /// `None` with one under way.
+    fn hold(&self, at_most_ms: u64) -> Option<u64> {
         let inner = &self.0;
         if inner.frozen.replace(true) {
             return None;
@@ -152,8 +163,8 @@ impl ReaderSwap {
     }
 
     /// Call `then` whenever a freeze ends, with whether the pane was ready
-    /// or only had no more time.
-    pub(crate) fn connect_revealed(&self, then: impl Fn(bool) + 'static) {
+    /// or only had no more time, and whether `begin` began it.
+    pub(crate) fn connect_revealed(&self, then: impl Fn(bool, bool) + 'static) {
         self.0.revealed.replace(Some(Box::new(then)));
     }
 
@@ -169,8 +180,9 @@ impl ReaderSwap {
         inner.frozen.set(false);
         inner.still.set_visible(false);
         inner.still.set_paintable(None::<&gtk::gdk::Paintable>);
+        let begun = inner.begun.take() == Some(generation);
         if let Some(then) = inner.revealed.borrow().as_ref() {
-            then(why != BACKSTOP);
+            then(why != BACKSTOP, begun);
         }
     }
 }

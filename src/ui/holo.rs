@@ -507,7 +507,7 @@ impl HoloStage {
         // It lies over the stack's farthest sheets.
         this.wire_area(&strip);
         let weak = Rc::downgrade(&this.0);
-        swap.connect_revealed(move |ready| {
+        swap.connect_revealed(move |ready, _| {
             if let Some(inner) = weak.upgrade().filter(|i| ready && i.state.get() == State::On) {
                 HoloStage(inner).reader_ready();
             }

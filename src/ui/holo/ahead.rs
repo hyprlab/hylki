@@ -67,8 +67,10 @@ impl AheadReader {
         let read: Rc<RefCell<Vec<(u32, u32)>>> = Rc::default();
         let (reads, page) = (read.clone(), view.sender().clone());
         let host = swap.host().downgrade();
-        swap.connect_revealed(move |ready| {
-            let Some(host) = host.upgrade() else { return };
+        swap.connect_revealed(move |ready, begun| {
+            // Not what it drew anew by itself, such as the last message in
+            // other colors.
+            let Some(host) = host.upgrade().filter(|_| begun) else { return };
             for (account_id, id) in reads.take() {
                 let _ = page.send(MessageViewInput::ClearDot { account_id, id });
             }
@@ -90,7 +92,7 @@ impl AheadReader {
     }
 
     pub(crate) fn draw(&self, order: Order) {
-        self.swap.hold(AT_MOST_MS);
+        self.view.emit(MessageViewInput::Hold(AT_MOST_MS));
         self.read.replace(order.read);
         self.drawer.emit(AttachmentDrawerInput::SetItems(order.files));
         for input in order.inputs {

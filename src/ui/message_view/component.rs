@@ -545,6 +545,9 @@ impl Component for MessageView {
             }
 
             MessageViewInput::ThemeChanged => self.on_theme_changed(),
+            MessageViewInput::Hold(at_most_ms) => {
+                self.swap.begin(at_most_ms);
+            }
             MessageViewInput::SetAlwaysShowRecipients(on) => {
                 self.always_show_recipients = on;
             }
