@@ -28,6 +28,9 @@ pub(super) struct Body {
     /// spread to sink on.
     pub(super) open: f32,
     pub(super) flare: f32,
+    /// How fast it gets on, and how fast an arm may move by itself.
+    pub(super) pace: f32,
+    pub(super) quick: f32,
     /// How much it makes itself small.
     pub(super) hides: f32,
     /// What there is of it that an arm cannot go through.
@@ -86,17 +89,24 @@ impl Arm {
     pub(super) fn new(a: usize, size: f32, at: V3, turn: f32, dice: &mut Dice) -> Self {
         let round = (a as f32 + 0.5) * TAU / ARMS as f32;
         let long = size * dice.between(0.88, 1.10);
-        let (s, c) = (turn + round).sin_cos();
+        let mut way = turn + round;
+        let curl = if dice.roll() > 0.5 { 1.0 } else { -1.0 } * dice.between(0.7, 1.3);
+        // Rolled up already, more and more toward its tip.
+        let mut p = [at[0] + 0.075 * size * way.cos(), at[1] + 0.075 * size * way.sin(), at[2]];
         let now: Chain = std::array::from_fn(|n| {
-            let d = 0.075 * size + 0.8 * long * n as f32 / (NODES - 1) as f32;
-            [at[0] + c * d, at[1] + s * d, at[2]]
+            let (s, share) = (n as f32 / (NODES - 1) as f32, 1.0 / (NODES - 1) as f32);
+            if n > 0 {
+                p = add(p, times([way.cos(), way.sin(), 0.0], 0.92 * long * share));
+            }
+            way += curl * (9.5 * s * s - 1.5 * (1.0 - s)) * share;
+            p
         });
-        let mut one = Self {
+        Self {
             round,
             long,
             own: a as f32 * 1.7 + dice.roll(),
-            curl: 1.0,
-            bow: 0.0,
+            curl,
+            bow: -0.6 * curl,
             on: 1.0,
             takes: 1.0,
             goal: [now[HAND][0], now[HAND][1]],
@@ -110,9 +120,7 @@ impl Arm {
             under: [[0.0, 0.0, -1.0]; NODES],
             holds: [None; NODES],
             free: [0.0; NODES],
-        };
-        one.bends(dice);
-        one
+        }
     }
 
     /// Another way to be bent.
@@ -146,7 +154,7 @@ impl Arm {
     fn muscles(&self, s: f32, body: &Body) -> (f32, f32) {
         let (t, own) = (body.secs, self.own);
         // Waves of its own run down it, to no end but that it is alive.
-        let wave = (0.5 + 1.9 * s) * ((0.47 * t + 2.1 * own - 4.2 * s).sin() + 0.6 * (1.03 * t + 5.3 * own - 7.0 * s).sin());
+        let wave = (0.5 + 1.9 * s) * ((0.27 * t + 2.1 * own - 4.2 * s).sin() + 0.5 * (0.58 * t + 5.3 * own - 7.0 * s).sin());
         let lift = if self.on < 1.0 { (PI * self.on).sin() } else { 0.0 };
         // As it stretches out it is straight up to a bend that runs toward
         // its tip.
@@ -157,8 +165,8 @@ impl Arm {
         let mut aside = (1.0 - 0.85 * straight) * (rolls + lies) + wave * (1.0 - 0.6 * lift);
         let mut under = 0.6 + 3.4 * lift * step(front - 0.12, front + 0.12, s);
         // It lifts its end off the ground, and that looks for something.
-        under += self.feels * (4.5 * step(0.60, 1.0, s) * (0.4 + 0.6 * (0.7 * t + own).sin()) - 5.0 * bump(s, 0.42, 0.20));
-        aside += self.feels * 2.2 * s * (0.9 * t + 1.7 * own).sin();
+        under += self.feels * (4.5 * step(0.60, 1.0, s) * (0.4 + 0.6 * (0.42 * t + own).sin()) - 5.0 * bump(s, 0.42, 0.20));
+        aside += self.feels * 2.2 * s * (0.50 * t + 1.7 * own).sin();
         // Swimming, they bow in toward each other, and the ends roll in.
         let sways = 0.35 * wave;
         let bows = 0.5 + 1.8 * body.open * (1.0 - s) - 1.2 * body.flare * (1.0 - s) + (1.5 + 2.5 * body.flare) * s * s + 0.5 * (0.8 * t + own - 3.0 * s).sin();
@@ -182,11 +190,11 @@ impl Arm {
         }
         self.on = (self.on + by / self.takes).min(1.0);
         let feels = f32::from(u8::from(t < self.feeling && !self.lets_go));
-        self.feels += (feels - self.feels) * by * 1.3;
+        self.feels += (feels - self.feels) * by * 0.7;
         let (loose, lift) = (self.loose, if self.on < 1.0 { (PI * self.on).sin() } else { 0.0 });
 
         // How it leaves the body: along the ground, or behind it.
-        let rises = -0.28 + 0.62 * lift + 0.10 * (0.6 * t + 2.0 * self.own).sin();
+        let rises = -0.28 + 0.62 * lift + 0.10 * (0.35 * t + 2.0 * self.own).sin();
         let falls = 0.10 + 0.62 * body.open + 1.20 * body.flare + 0.06 * (0.9 * t + self.own).sin();
         let along = add(times(out, rises.cos()), times(body.root, rises.sin()));
         let after = add(times(out, falls.sin()), times(body.root, -falls.cos()));
@@ -205,7 +213,7 @@ impl Arm {
             let way = unit(sub(before[n], before[n - 1]));
             let on = times(way, dot(v, way));
             let keeps = |drag: f32| (-drag * by).exp();
-            let v = add(times(on, keeps(mix(6.0, 1.6, loose))), times(sub(v, on), keeps(mix(7.0, 5.5, loose))));
+            let v = add(times(on, keeps(mix(14.0, 1.6, loose))), times(sub(v, on), keeps(mix(16.0, 5.5, loose))));
             p[n] = add(before[n], v);
             p[n][2] -= mix(1.5, 0.25, loose) * by * by;
         }
@@ -213,7 +221,7 @@ impl Arm {
         let mut across = unit(cross(body.root, out));
         let mut backs = [body.root; NODES];
         backs[0] = cross(first, across);
-        p[1] = add(p[1], times(sub(add(p[0], times(first, link)), p[1]), 0.45));
+        p[1] = add(p[1], times(sub(add(p[0], times(first, link)), p[1]), mix(0.15, 0.45, loose)));
         for n in 2..NODES {
             let s = part(n);
             let way = unit(sub(p[n - 1], p[n - 2]));
@@ -228,14 +236,14 @@ impl Arm {
             let ((sa, ca), (su, cu)) = ((aside * share).sin_cos(), (under * share).sin_cos());
             let to = add(times(way, ca), times(across, sa));
             let to = add(times(to, cu), times(back, -su));
-            let will = if self.holds[n].is_some() { 0.04 } else { mix(mix(0.30, 0.13, s), mix(0.32, 0.055, s.sqrt()), loose) };
+            let will = if self.holds[n].is_some() { 0.04 } else { mix(mix(0.12, 0.05, s), mix(0.32, 0.055, s.sqrt()), loose) };
             p[n] = add(p[n], times(sub(add(p[n - 1], times(to, link)), p[n]), will));
         }
         backs[NODES - 1] = backs[NODES - 2];
         // The hand goes where it is to hold on.
         if self.on < 1.0 && loose < 0.05 {
             let over = ground.at(self.goal) + z * (0.03 + 0.11 * lift);
-            let pulls = 0.075 * step(0.12, 0.40, self.on) * step(1.0, 0.92, self.on);
+            let pulls = 0.05 * step(0.12, 0.40, self.on) * step(1.0, 0.92, self.on);
             for (n, much) in [(HAND - 2, 0.5), (HAND - 1, 0.8), (HAND, 1.0), (HAND + 1, 0.8), (HAND + 2, 0.5)] {
                 let past = (n as f32 - HAND as f32) * link;
                 let d = [self.goal[0] - from[0], self.goal[1] - from[1]];
@@ -297,8 +305,14 @@ impl Arm {
             if long(d) > 1.32 * link {
                 p[n] = add(p[n - 1], times(unit(d), 1.32 * link));
             }
-            let v = sub(p[n], before[n]);
-            p[n] = add(before[n], times(v, (5.0 * by / long(v).max(1e-6)).min(1.0)));
+            // The water is thick for something so soft: it gets under way
+            // slowly, and never goes faster than that.
+            let most = body.quick * mix(0.75, 1.25, s) + 1.2 * body.pace;
+            let was = times(sub(before[n], self.was[n]), 1.0 / by);
+            let to = times(sub(p[n], before[n]), 1.0 / by);
+            let to = times(to, most / (most + 0.35 * long(to)).max(long(to)));
+            let v = add(was, times(sub(to, was), (by * mix(9.0, 14.0, loose)).min(1.0)));
+            p[n] = add(before[n], times(v, by));
 
             self.free[n] -= by;
             match self.holds[n] {

@@ -278,7 +278,7 @@ impl Octopus {
         // Its eyes are on something, for a while.
         self.gaze -= by;
         if self.gaze <= 0.0 {
-            self.gaze = self.dice.between(2.5, 9.0);
+            self.gaze = self.dice.between(5.0, 14.0);
             self.looks = (-self.at[1]).atan2(-self.at[0]) + self.dice.about(1.5);
         }
         let mut looks = self.looks;
@@ -317,7 +317,9 @@ impl Octopus {
                 }
                 // It flows on, in surges, as the arms draw it.
                 let surge = 0.62 + 0.34 * (t * 1.55).sin() + 0.20 * (t * 0.71 + 2.0).sin();
-                let fast = if self.stops > 0.0 { 0.0 } else { 0.27 * self.size * surge * (left / 0.18).min(1.0) };
+                // It is no faster than they are.
+                let drawn = self.arms.iter().map(Arm::drawn).fold(0.0, f32::max);
+                let fast = if self.stops > 0.0 { 0.0 } else { 0.19 * self.size * surge * (left / 0.18).min(1.0) * step(1.45, 1.20, drawn) };
                 self.pace += (fast - self.pace) * by * 2.2;
                 self.on = (self.on + self.pace * by).min(self.track.long());
                 let ([x, y, _], way) = (self.track.at(self.on), self.track.way(self.on + 0.15));
@@ -433,7 +435,10 @@ impl Octopus {
         let ([root, mantle, side], z) = (self.axes(), self.size);
         let head = add(self.at, times(root, 0.13 * z));
         let bag = add(self.at, times(add(times(root, 0.165), times(mantle, 0.24)), z));
-        let body = Body { size: z, at: self.at, root, side, front: cross(side, root), secs: t, open, flare, hides: self.hides, balls: [(head, 0.10 * z), (bag, 0.13 * z)] };
+        // An arm that is loose streams along, one that feels about takes its
+        // time.
+        let quick = mix(mix(0.50, 0.26, self.hides), 1.7, self.free.max(if self.does == Does::Swims { 0.6 } else { 0.0 }));
+        let body = Body { pace: long(self.goes), quick, size: z, at: self.at, root, side, front: cross(side, root), secs: t, open, flare, hides: self.hides, balls: [(head, 0.10 * z), (bag, 0.13 * z)] };
         for arm in &mut self.arms {
             arm.go_on(&body, ground, &mut self.dice, by);
         }
@@ -482,11 +487,11 @@ impl Octopus {
             let away = (wish[0] - hand[0]).hypot(wish[1] - hand[1]);
             let whim = self.dice.roll();
             let still = self.does == Does::Hides;
-            if drawn || away > mix(0.17, 0.27, self.hides) * self.size || whim < STEP * 0.05 {
-                let takes = if still { self.dice.between(1.6, 3.0) } else { self.dice.between(0.85, 1.4) };
+            if drawn || away > mix(0.17, 0.27, self.hides) * self.size || whim < STEP * 0.022 {
+                let takes = if still { self.dice.between(3.2, 5.5) } else { self.dice.between(1.5, 2.3) };
                 self.arms[a].reaches(wish, takes, &mut self.dice);
-            } else if still && whim > 1.0 - STEP * 0.06 {
-                self.arms[a].feeling = self.secs + self.dice.between(2.0, 6.0);
+            } else if still && whim > 1.0 - STEP * 0.030 {
+                self.arms[a].feeling = self.secs + self.dice.between(4.0, 9.0);
             }
         }
     }
@@ -685,6 +690,7 @@ mod tests {
             let mut one = Octopus::new(n, &ground);
             let mut did = [0.0_f32; 4];
             let mut dens = vec![0];
+            let (mut calm, mut went) = (0.0, vec![[0.0; 3]; ARMS * NODES]);
             let (mut goes, mut held, mut lives) = (one.goes, 0, 0);
             for _ in 0..60 * 300 {
                 let (at, was) = (one.at, one.lies);
@@ -703,10 +709,18 @@ mod tests {
                 assert!(one.lies.iter().all(|l| l[2] > -0.35), "{:?} {:?}", one.does, one.lies);
                 let swings = one.lies.iter().zip(&was).map(|(a, b)| long(sub(*a, *b)) / STEP).fold(0.0, f32::max);
                 assert!(swings < 2.6 && one.spin.abs() < 1.3 && one.full.at.abs() < 0.4, "{:?} {swings}", one.does);
-                for arm in &one.arms {
+                calm = if one.does == Does::Hides { calm + STEP } else { 0.0 };
+                for (a, arm) in one.arms.iter().enumerate() {
                     let whole: f32 = arm.now.windows(2).map(|w| long(sub(w[1], w[0]))).sum();
                     assert!((0.70..1.55).contains(&(whole / arm.long)), "{:?} {}", one.does, whole / arm.long);
-                    for (p, q) in arm.now.iter().zip(&arm.was) {
+                    for (m, (p, q)) in arm.now.iter().zip(&arm.was).enumerate() {
+                        // Its arms are slow, and neither start nor stop at
+                        // once.
+                        let v = times(sub(*p, *q), 1.0 / STEP);
+                        let jerks = long(sub(v, std::mem::replace(&mut went[a * NODES + m], v))) / STEP;
+                        let (fast, hard) = if calm > 3.0 { (0.75, 9.0) } else { (3.0, 60.0) };
+                        assert!(m == 0 || long(v) < fast && jerks < hard, "{:?} {m} {} {jerks}", one.does, long(v));
+
                         assert!(p.iter().all(|v| v.is_finite()) && p[2] > ground.at([p[0], p[1]]) - 0.60 && p[2] < -7.6, "{:?} {p:?} {}", one.does, ground.at([p[0], p[1]]));
                         assert!(long(sub(*p, *q)) / STEP < 7.0, "{:?} {p:?} {q:?}", one.does);
                     }
