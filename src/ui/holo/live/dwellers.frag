@@ -1,5 +1,6 @@
 
-// The coats of the squid, the octopus, the eels and the crabs.
+// The coats of the squid, the octopus, the eels, the sea
+// horses and the crabs.
 
 float spots(vec2 q, out vec2 cell) {
     float near = 9.0;
@@ -97,25 +98,59 @@ void octopus_coat(vec3 dir, inout vec3 n, out vec3 base, inout float gloss, inou
     gloss = 0.16;
 }
 
+void horse_coat(vec3 n, out vec3 base, inout float gloss, inout float through) {
+    float part = vTint.x, t = vTint.y, which = floor(vOwn * 4.0);
+    vec3 bright = which < 1.0 ? vec3(0.950, 0.480, 0.012) : which < 2.0 ? vec3(0.800, 0.110, 0.020) : which < 3.0 ? vec3(0.880, 0.230, 0.250) : vec3(0.960, 0.250, 0.010);
+    vec3 dark = which < 1.0 ? vec3(0.300, 0.090, 0.006) : which < 2.0 ? vec3(0.170, 0.015, 0.010) : which < 3.0 ? vec3(0.300, 0.040, 0.070) : vec3(0.260, 0.040, 0.008);
+    if (part == EYE) {
+        float r = vTint.w;
+        base = mix(vec3(0.95, 0.72, 0.22), vec3(0.002), smoothstep(0.62, 0.54, r));
+        base = mix(base, dark * 0.5, smoothstep(0.86, 0.94, r));
+        gloss = 1.0;
+        return;
+    }
+    if (part == FIN) {
+        // Clear, with rays in it and a dark edge.
+        float ray = smoothstep(0.30, 0.05, abs(fract(t * (vTint.z == 0.0 ? 15.0 : 8.0)) - 0.5));
+        base = mix(mix(bright, vec3(0.95, 0.90, 0.75), 0.55), dark, 0.45 * ray + 0.35 * smoothstep(0.80, 0.95, vTint.w));
+        gloss = 0.15;
+        through = 0.70;
+        return;
+    }
+    // The rings too run together where they are too fine to be seen.
+    float ring = mix(vTint.z, 0.55, smoothstep(0.25, 0.60, fwidth(t * 46.0)));
+    float cloud = block(vOn * 1.9 + 0.31 * which).g, small = block(vOn * 9.0).g, belly = smoothstep(-0.1, 0.9, vTint.w);
+    base = mix(bright, dark, smoothstep(0.50, 0.72, cloud) * 0.60);
+    if (part == BODY) {
+        // The furrows between its rings are dark, and the knobs pale.
+        base = mix(base * 0.55, base, smoothstep(0.05, 0.55, ring));
+        base = mix(base, mix(bright, vec3(1.0, 0.93, 0.78), 0.45), 0.25 * smoothstep(0.75, 1.0, ring));
+        base = mix(base, mix(bright, vec3(1.0, 0.92, 0.74), 0.45), 0.40 * belly * smoothstep(0.42, 0.30, t));
+        // Its tail is banded.
+        base = mix(base, dark, 0.45 * smoothstep(0.45, 0.55, t) * smoothstep(0.35, 0.65, sin(t * 62.0)));
+    } else {
+        // Stripes run out from the eye, and across the snout.
+        base = mix(base, dark, 0.55 * smoothstep(0.50, 0.58, t) * smoothstep(0.2, 0.8, sin(t * 58.0)));
+        base = mix(base, mix(bright, vec3(1.0, 0.92, 0.74), 0.5), 0.35 * smoothstep(0.3, -0.7, vTint.w));
+    }
+    vec2 cell;
+    float d = spots(vec2(vOn.y * 60.0 + vOn.x * 22.0, vOn.z * 60.0), cell);
+    base = mix(base, vec3(1.0, 0.95, 0.85), 0.50 * smoothstep(0.24, 0.14, d) * step(0.62, hash(cell)));
+    base *= 0.82 + 0.36 * small;
+    gloss = 0.14;
+    through = 0.18;
+}
+
 void eel_coat(vec3 dir, inout vec3 n, out vec3 base, inout float gloss, inout float through) {
     float part = vTint.x, t = vTint.y, up = part == FIN ? 1.0 : vTint.w;
     if (part == EYE) {
-        base = uKind == GARDEN ? mix(vec3(0.85, 0.80, 0.65), vec3(0.002), smoothstep(0.80, 0.72, up)) : mix(vec3(0.90, 0.86, 0.70), vec3(0.003, 0.004, 0.012), smoothstep(0.66, 0.58, up));
+        base = mix(vec3(0.90, 0.86, 0.70), vec3(0.003, 0.004, 0.012), smoothstep(0.66, 0.58, up));
         gloss = 1.0;
         return;
     }
     // Where round the body it is, rolled out.
     vec2 q = vec2(t, part == FIN ? 0.25 + 0.03 * vTint.w : asin(clamp(vTint.w, -1.0, 1.0)) / TAU);
     vec2 cell;
-    if (uKind == GARDEN) {
-        float d = spots(q * vec2(95.0, 11.0), cell);
-        base = mix(vec3(0.90, 0.86, 0.74), vec3(0.22, 0.12, 0.05), smoothstep(0.34, 0.24, d) * smoothstep(1.4, 0.6, fwidth(q.x * 95.0)));
-        base = mix(base, vec3(0.93, 0.55, 0.10), 0.55 * smoothstep(0.25, 0.75, sin(t * 60.0)));
-        base = mix(base, vec3(0.03, 0.02, 0.02), smoothstep(0.016, 0.012, length(vec2(t - 0.115, q.y * 0.12))));
-        gloss = 0.12;
-        through = 0.2;
-        return;
-    }
     float grain = block(vec3(q * vec2(5.0, 1.2), 0.3 + vOwn)).g, tiny = block(vec3(q * vec2(24.0, 5.0), 0.7)).g;
     if (vOwn < 0.5) {
         // The green one: yellow slime over blue skin.
@@ -123,14 +158,17 @@ void eel_coat(vec3 dir, inout vec3 n, out vec3 base, inout float gloss, inout fl
         base = mix(base, vec3(0.55, 0.60, 0.16), 0.35 * smoothstep(0.2, -0.9, up));
     } else {
         // The honeycomb one: dark cells, and pale lines between.
-        vec2 p = q * vec2(44.0, 6.5);
+        vec2 p = q * vec2(29.0, 4.6);
+        // Where a line is finer than a point of the picture it would sparkle
+        // as the eel moves: there they run together.
+        float fine = min(length(vec2(fwidth(p.x), fwidth(p.y))), 2.0);
         float one = 9.0, two = 9.0;
         for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
             vec2 g = floor(p) + vec2(i, j);
             float d = length(g + 0.5 + 0.60 * (hash2(g) - 0.5) - p);
             if (d < one) { two = one; one = d; } else two = min(two, d);
         }
-        base = mix(vec3(0.92, 0.82, 0.55), vec3(0.085, 0.045, 0.022), smoothstep(0.10, 0.24, two - one));
+        base = mix(vec3(0.92, 0.82, 0.55), vec3(0.085, 0.045, 0.022), mix(smoothstep(0.09 - 0.35 * fine, 0.21 + 0.60 * fine, two - one), 0.58, smoothstep(0.20, 0.80, fine)));
     }
     base *= 0.70 + 0.60 * mix(grain, tiny, 0.5);
     if (part == FIN) {
@@ -187,5 +225,6 @@ void dweller(vec3 dir, inout vec3 n, out vec3 base, inout float gloss, inout flo
     if (uKind == SQUID) squid_coat(dir, n, base, gloss, through);
     else if (uKind == OCTOPUS) octopus_coat(dir, n, base, gloss, through);
     else if (uKind == CRAB) crab_coat(dir, n, base, gloss, through);
+    else if (uKind == SEAHORSE) horse_coat(n, base, gloss, through);
     else eel_coat(dir, n, base, gloss, through);
 }

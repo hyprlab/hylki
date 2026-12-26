@@ -25,7 +25,7 @@
   low sun; **Vaporwave**, a glowing grid, palms and the head of David; **Rainy
   Window**, drops running down the glass in front of misty mountains;
   **Rainforest**; and **Coral Reef**, with fish and jellyfish that come and
-  go, octopuses, squid, eels and crabs. Pick one in
+  go, octopuses, squid, eels, sea horses and crabs. Pick one in
   **Settings → Holo Mode** or from the handle on the top edge of the mode itself:
   the new scene spreads out from there behind a wave of light. **Show the
   background** in Settings turns the scene off, and **Use Holo Mode** the whole

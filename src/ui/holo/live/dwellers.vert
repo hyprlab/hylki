@@ -1,6 +1,6 @@
 
 // How those move that have no fins to speak of: the squid, the octopus, the
-// eels and the crabs.
+// eels, the sea horses and the crabs.
 
 // Where it is in its stroke, how strong that is, and how much it hangs in the
 // water rather than shoots through it: squids.rs has put all three in one.
@@ -139,13 +139,27 @@ vec3 octopus(vec4 place, vec4 how, out vec3 n) {
     return p;
 }
 
-void garden(float beat, inout vec3 p) {
-    // All lean into the same slow water, each a little later than the last,
-    // and each draws back at times.
-    float up = smoothstep(0.92, 0.0, aTint.y), quick = 0.8 + 0.4 * gOwn;
-    p.y += up * (0.10 * sin(0.62 * gSecs + 0.35 * beat - 1.8 * up) + 0.045 * sin(1.31 * quick * gSecs + beat - 2.6 * up));
-    p.x += up * (0.07 * sin(0.43 * gSecs + 0.6 * beat - 1.5 * up) + 0.030 * sin(1.07 * quick * gSecs + 2.0 * beat - 2.2 * up));
-    p.z -= max(0.62 * smoothstep(0.80, 0.98, sin(0.13 * gSecs + 5.0 * beat)), 0.95 * gBend);
+// It stands on its rolled-up tail, and what is higher gives way more.
+void seahorse(float beat, float steep, inout vec3 p, inout vec3 n) {
+    float high = max(p.z, 0.0), bends = 0.055 * sin(0.71 * gSecs + beat) + 0.020 * sin(1.63 * gSecs + 2.0 * beat);
+    if (aTint.x == FIN) {
+        // They whir: a wave runs down the back fin many times a second.
+        float out_ = aTint.w, side = aTint.z, a = side == 0.0 ? 9.0 * aTint.y - 26.0 * gSecs : 5.0 * aTint.y - 21.0 * gSecs + side;
+        float wide = side == 0.0 ? 0.016 : 0.010;
+        p.y += out_ * wide * sin(a);
+        n = normalize(n + vec3(0.0, 0.0, 0.8 * out_ * cos(a)));
+    }
+    // It nods, and holds its head level as it leans.
+    float neck = smoothstep(0.68, 0.84, p.z), nod = neck * (0.10 * sin(0.47 * gSecs + 1.7 * beat) + 0.05 * sin(1.21 * gSecs + beat) - 0.6 * steep);
+    vec2 q = vec2(p.x + 0.12, p.z - 0.78);
+    float c = cos(nod), s = sin(nod);
+    q = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
+    p.x = q.x - 0.12;
+    p.z = q.y + 0.78;
+    n.xz = vec2(c * n.x - s * n.z, s * n.x + c * n.z);
+    p.y += bends * high * high;
+    n.z -= 2.0 * bends * high * n.y;
+    n = normalize(n);
 }
 
 vec3 moray(vec4 how, out vec3 n) {

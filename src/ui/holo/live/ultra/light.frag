@@ -67,7 +67,7 @@ void main() {
     vec3 lit = beam * (front * (1.0 - 0.45 * in_) + in_ * 0.75 * max(-to, 0.0) * (0.5 + 0.5 * base.rgb)) / PI;
     // What comes from all sides, less in every pit; it has been thrown about
     // among things of the same color there.
-    vec3 ao = pow(vec3(open), 1.0 / (1.0 + 0.9 * base.rgb));
+    vec3 ao = pow(vec3(max(open, 0.0)), 1.0 / (1.0 + 0.9 * base.rgb));
     lit += light.rgb * ao * (1.35 + 0.45 * in_);
     // Whoever takes the picture has a lamp: near by there is light for all
     // colors.
@@ -76,7 +76,7 @@ void main() {
     lit += lamp * (0.18 + 0.82 * toward) * (0.35 + 0.65 * open) * (1.0 + 0.5 * in_) / PI * 1.5;
     vec3 c = base.rgb * lit;
     if (gloss > 0.0) {
-        float skim = pow(1.0 - toward, 5.0);
+        float skim = pow(max(1.0 - toward, 0.0), 5.0);
         vec3 plates = mix(vec3(0.045), 0.20 + 0.80 * base.rgb / (max(base.r, max(base.g, base.b)) + 0.15), gloss * 0.55);
         vec3 half_ = normalize(SUN - dir);
         float shine = pow(max(dot(n, half_), 0.0), 60.0) * 6.0;

@@ -15,9 +15,14 @@ ON(0) out vec4 oBase;    // the sun, and what is mirrored
 ON(1) out vec4 oFaces;   // the light from all around
 ON(2) out vec4 oGlow;    // how many pictures are in it
 
+// What is no number would stay in the sum for good.
+vec4 sound(vec4 c) {
+    return any(isnan(c)) || any(isinf(c)) ? vec4(0.0) : c;
+}
+
 void main() {
     ivec2 at = ivec2(gl_FragCoord.xy), size = textureSize(uPlace, 0);
-    vec4 place = texelFetch(uPlace, at, 0), sun = texelFetch(uSunNow, at, 0), light = texelFetch(uLightNow, at, 0);
+    vec4 place = texelFetch(uPlace, at, 0), sun = sound(texelFetch(uSunNow, at, 0)), light = sound(texelFetch(uLightNow, at, 0));
     vec4 moves = texelFetch(uFaces, at, 0);
     bool lit = light.a >= 0.0;
     if (!lit) {
@@ -26,7 +31,7 @@ void main() {
         float many = 0.0;
         for (int i = 0; i < 4; i++) {
             ivec2 q = clamp(at + ivec2(i < 2 ? 2 * i - 1 : 0, i < 2 ? 0 : 2 * i - 5), ivec2(0), size - 1);
-            vec4 l = texelFetch(uLightNow, q, 0);
+            vec4 l = sound(texelFetch(uLightNow, q, 0));
             float w = l.a < 0.0 ? 0.0 : 0.01 + exp(-8.0 * length(texelFetch(uPlace, q, 0).xyz - place.xyz));
             light += max(l, 0.0) * w;
             many += w;
@@ -59,7 +64,7 @@ void main() {
     bool swims = place.w >= 2.0;
     if (best > wide * (swims ? 6.0 : 2.5)) return;
     float age = min(texelFetch(uAgeWas, from, 0).r + 1.0, 96.0);
-    vec4 a = texelFetch(uSunWas, from, 0), b = texelFetch(uLightWas, from, 0);
+    vec4 a = sound(texelFetch(uSunWas, from, 0)), b = sound(texelFetch(uLightWas, from, 0));
     // Shadows of what swims go by quickly, the light all around does not.
     float quick = 1.0 / min(age, swims ? 6.0 : 14.0), slow = (lit ? 1.0 : 0.25) / min(age, swims ? 16.0 : 80.0);
     // Spots of light that nothing around bears out are let in little by

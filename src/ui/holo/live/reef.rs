@@ -14,11 +14,12 @@ use super::colony::{
 };
 use super::crabs::crab;
 use super::garden::Taken;
-use super::eels::{garden, moray};
+use super::eels::moray;
 use super::ground::{Ground, Make};
 use super::morays::HOLES;
 use super::octopus::{octopus, DENS};
 use super::sea::{jelly, manta, squid};
+use super::seahorses::seahorse;
 use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
@@ -42,6 +43,9 @@ pub(super) fn lane(y: f32) -> f32 {
 }
 
 /// How high the bottom lies; the surface is at 0.
+/// Where one sees it from.
+pub(super) const EYE: [f32; 3] = [0.0, 0.0, -6.9];
+
 pub(super) fn bed(x: f32, y: f32) -> f32 {
     let off = (x - lane(y)).abs();
     let wall = step(1.5 + 0.10 * y, 5.0 + 0.16 * y, off);
@@ -278,7 +282,7 @@ pub(super) fn animals(grain: usize) -> [Shape; SHAPES] {
         guests::SQUID => squid(grain),
         guests::OCTOPUS => octopus(grain),
         guests::MORAY => moray(grain),
-        guests::GARDEN => garden(grain),
+        guests::SEAHORSE => seahorse(grain),
         guests::CRAB => crab(grain),
         _ => jelly(grain),
     })
@@ -381,7 +385,7 @@ impl Reef {
 
 impl Set for Reef {
     fn eye(&self, room: f32) -> Eye {
-        Eye::new([0.0, 0.0, -6.9], 0.0, 0.10, 54.0_f32.to_radians(), room)
+        Eye::new(EYE, 0.0, 0.10, 54.0_f32.to_radians(), room)
     }
 
     fn ready(&mut self, _: &Frame) -> Result<Ready, String> {

@@ -17,6 +17,8 @@ flat out float vOwn;    // a number of its own, 0 to 1
 out vec3 vOn;            // the place on it, before it moves
 #ifdef MADE
 uniform highp sampler2D uPlacesWas;
+uniform int uFirstWas;    // the same as uFirst, in the picture before, and
+uniform int uManyWas;     // how many of them there were
 uniform float uBefore;
 uniform vec2 uShift;
 out vec3 vRest;
@@ -195,7 +197,7 @@ vec3 jelly(vec4 how, inout vec3 n) {
 // All of these are in dwellers.vert.
 vec4 four(int column, int line);
 void squid(float beat, inout vec3 p, inout vec3 n);
-void garden(float beat, inout vec3 p);
+void seahorse(float beat, float steep, inout vec3 p, inout vec3 n);
 void crab(float steps, inout vec3 p, inout vec3 n);
 vec3 octopus(vec4 place, vec4 how, out vec3 n);
 vec3 moray(vec4 how, out vec3 n);
@@ -272,7 +274,7 @@ vec3 swims(vec4 place, vec4 how, out vec3 n) {
     } else if (uKind == CRAB) {
         crab(beat, p, n);
     } else if (uKind != JELLY) {
-        garden(beat, p);
+        seahorse(beat, how.z, p, n);
     } else {
         p = jelly(how, n);
     }
@@ -302,7 +304,12 @@ void main() {
     gSecs = uBefore;
     gWas = true;
     vec3 unused;
-    vWas = uSee * vec4(swims(texelFetch(uPlacesWas, at, 0), texelFetch(uPlacesWas, at + ivec2(0, 1), 0), unused), 1.0);
+    // As others come and go its place in the table is not always the same. One
+    // that was not there yet has not moved.
+    ivec2 then = ivec2(uFirstWas + gl_InstanceID, 0);
+    bool here = gl_InstanceID < uManyWas;
+    vec4 placeWas = here ? texelFetch(uPlacesWas, then, 0) : place, howWas = here ? texelFetch(uPlacesWas, then + ivec2(0, 1), 0) : how;
+    vWas = uSee * vec4(swims(placeWas, howWas, unused), 1.0);
     float c = cos(how.z), s = sin(how.z);
     mat3 turns = mat3(cos(place.w), sin(place.w), 0.0, -sin(place.w), cos(place.w), 0.0, 0.0, 0.0, 1.0) * mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
     vRest = place.xyz + turns * aPos3 * how.x;

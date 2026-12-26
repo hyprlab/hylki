@@ -8,7 +8,14 @@ uniform highp sampler2D uPlace;
 uniform float uFresh;
 out vec4 oColor;
 
+// One point that is no number would be spread by the glow, and flash up as a
+// black patch.
+vec3 sound(vec3 c) {
+    return any(isnan(c)) || any(isinf(c)) ? vec3(0.0) : c;
+}
+
 vec3 squeezed(vec3 c) {
+    c = sound(c);
     return c / (1.0 + max(c.r, max(c.g, c.b)));
 }
 
@@ -27,7 +34,7 @@ vec3 before(vec2 uv, vec2 size) {
     sum += vec4(textureLod(uWas, p1, 0.0).rgb, 1.0) * w.x * w.y;
     sum += vec4(textureLod(uWas, vec2(p3.x, p1.y), 0.0).rgb, 1.0) * d.x * w.y;
     sum += vec4(textureLod(uWas, vec2(p1.x, p3.y), 0.0).rgb, 1.0) * w.x * d.y;
-    return max(sum.rgb / sum.a, 0.0);
+    return max(sound(sum.rgb / sum.a), 0.0);
 }
 
 void main() {

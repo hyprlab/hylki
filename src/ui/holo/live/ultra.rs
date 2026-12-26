@@ -23,7 +23,7 @@ use super::eye::Eye;
 use super::ground::Ground;
 use super::guests::{self, Guests, ROW, SHAPES};
 use super::octopus::stand_ins;
-use super::reef::{animals, bed, ground, lane, lean, settle, COATS, MOVES};
+use super::reef::{animals, bed, EYE, ground, lane, lean, settle, COATS, MOVES};
 use super::shape::{cross, dot, faces, step, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
 use super::stand::{stands, Crowd, Place, Stand};
@@ -131,9 +131,6 @@ enum Sides {
     /// It is flat, and a picture says where there is something.
     Picture,
 }
-
-/// Where all of it is seen from.
-const EYE: V3 = [0.0, 0.0, -6.9];
 
 pub(super) struct Built {
     ground: Ground,
@@ -522,6 +519,8 @@ pub(super) struct Reef {
     guests: Guests,
     /// Where the animals are, and where they were in the last picture.
     places: [Table; 2],
+    /// Which of the places then were which shape's.
+    runs: Option<[(i32, i32); SHAPES]>,
     fours: Vec<f32>,
     secs: Option<f32>,
     taken: u32,
@@ -562,6 +561,7 @@ impl Reef {
             tried: None,
             guests: Guests::new(built.ground.clone()),
             places: [table()?, table()?],
+            runs: None,
             fours: Vec::new(),
             secs: None,
             taken: 0,
@@ -679,7 +679,8 @@ impl Reef {
         u.table("uPlaces", 0, self.places[now]).table("uPlacesWas", 1, self.places[1 - now]).table("uBlock", 2, self.block).f("uGlow", 1.35);
         for (shape, (mesh, (first, count))) in self.animals.iter().zip(runs).enumerate() {
             if *count > 0 && which(shape) {
-                u.i("uFirst", *first).i("uKind", shape as i32);
+                let (was, many) = self.runs.map_or((*first, *count), |runs| runs[shape]);
+                u.i("uFirst", *first).i("uKind", shape as i32).i("uFirstWas", was).i("uManyWas", many);
                 frame.gl.draw_many(mesh, *count);
             }
         }
@@ -928,6 +929,7 @@ impl Set for Reef {
         self.with(frame, &self.programs.finish, [0.0; 2]).picture("uNow", 0, Some(&s.done)).picture("uSoft", 1, Some(&s.done));
         gl.draw(&self.square);
         self.secs = Some(frame.secs);
+        self.runs = Some(runs);
         self.taken = self.taken.wrapping_add(1);
         self.since += 1;
         Ok(())

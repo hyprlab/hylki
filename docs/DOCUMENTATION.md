@@ -3126,7 +3126,8 @@ computer yet are not downloaded for it while Hylki
   pink jellyfish come and go. Two octopuses and a few squid live down on the
   floor. They mostly stay between the stones and corals, and move on to another
   spot now and then. Morays look out of the reef and sometimes swim a round over
-  it, and crabs and garden eels keep to the sand.
+  it. Sea horses hold on to corals and fans with their tails, and crabs walk on
+  the sand.
 
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars

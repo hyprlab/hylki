@@ -1,4 +1,5 @@
-//! Who lives in the reef: small fish, eels, crabs, squid and octopuses that are
+//! Who lives in the reef: small fish, eels, sea horses, crabs, squid and
+//! octopuses that are
 //! always there, and visitors that come out of the blue, pass, and are gone,
 //! never the same two times over.
 
@@ -9,7 +10,8 @@ use super::chain::Fours;
 use super::ground::Ground;
 use super::morays::{self, Morays};
 use super::octopus::{self, Octopuses};
-use super::reef::bed;
+use super::reef::EYE;
+use super::seahorses::Herd;
 use super::shape::{add, mix, sub, times, Dice, V3};
 use super::shoal::{Home, Shoals};
 use super::squids::School;
@@ -32,7 +34,7 @@ pub(super) const MANTA: usize = 13;
 pub(super) const SQUID: usize = 14;
 pub(super) const OCTOPUS: usize = 15;
 pub(super) const MORAY: usize = 16;
-pub(super) const GARDEN: usize = 17;
+pub(super) const SEAHORSE: usize = 17;
 pub(super) const CRAB: usize = 18;
 /// One sees through them, so they come last.
 pub(super) const JELLY: usize = 19;
@@ -45,10 +47,6 @@ pub(super) const ROW: usize = 2048;
 const SOFT: usize = ROW - octopus::MANY * octopus::SPAN;
 const HARD: usize = SOFT - morays::MANY * morays::SPAN;
 const LAST: usize = HARD - crabs::MANY * crabs::SPAN;
-
-/// Where the garden eels stand in the sand, how many, and how far they
-/// spread.
-const GARDENS: [([f32; 2], usize, f32); 1] = [([0.4, 11.5], 15, 0.95)];
 
 pub(super) const HOMES: [Home; 14] = [
     // By the anemones, and nowhere else.
@@ -115,10 +113,8 @@ pub(super) struct Guests {
     octopuses: Octopuses,
     morays: Morays,
     squid: School,
+    horses: Herd,
     crabs: Crabs,
-    /// Those that stay where they are: which they are, their place and turn,
-    /// their size and number, and how far they have drawn back.
-    stay: Vec<(usize, [f32; 4], [f32; 2], f32)>,
     here: Vec<Guest>,
     /// Until somebody comes again.
     next: f32,
@@ -138,15 +134,7 @@ fn along(way: &[V3; 3], t: f32) -> (V3, V3) {
 
 impl Guests {
     pub(super) fn new(ground: Ground) -> Self {
-        let mut stay = Vec::new();
-        let mut dice = Dice::new(77);
-        for ([x, y], many, wide) in GARDENS {
-            for _ in 0..many {
-                let (x, y) = (x + dice.about(wide), y + dice.about(wide));
-                stay.push((GARDEN, [x, y, bed(x, y), 2.7 + dice.about(0.35)], [dice.between(0.62, 0.95), dice.roll() * 0.98], 0.0));
-            }
-        }
-        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), morays: Morays::new(&ground), squid: School::new(&ground, 7, 4, 0.55), octopuses: Octopuses::new(ground), crabs: Crabs::new(), stay, here: Vec::new(), next: 5.0 };
+        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), morays: Morays::new(&ground), squid: School::new(&ground, 7, 4, 0.55), horses: Herd::new(&ground, EYE), octopuses: Octopuses::new(ground), crabs: Crabs::new(), here: Vec::new(), next: 5.0 };
         // Some are there from the start: at the sides, where they show.
         for (sort, way, since) in [
             (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
@@ -209,16 +197,10 @@ impl Guests {
         self.shoals.go_on(&HOMES, secs);
         self.octopuses.go_on(secs);
         self.morays.go_on(&self.octopuses.ground, secs);
+        self.horses.go_on(&self.octopuses.ground, secs);
         let feared = self.octopuses.places();
         self.squid.go_on(&self.octopuses.ground, secs, &feared);
         self.crabs.go_on(&self.octopuses.ground, secs, &feared.map(|[x, y, _]| [x, y]));
-        // Garden eels draw back into the sand from an octopus, and take their
-        // time to come out again.
-        for (_, at, _, shy) in &mut self.stay {
-            let near = feared.iter().map(|o| (o[0] - at[0]).hypot(o[1] - at[1])).fold(9.0, f32::min);
-            let to = super::shape::step(1.5, 0.9, near);
-            *shy += (to - *shy) * (secs * if to > *shy { 3.5 } else { 0.30 }).min(1.0);
-        }
     }
 
     /// Those that come and go.
@@ -268,8 +250,8 @@ impl Guests {
                 let own = fish.own[1].min(0.99) + (fish.bend() * 100.0).round();
                 last = put(at, turn, fish.size, fish.own[0] * TAU, fish.steep, own);
             }
-            for (_, at, how, shy) in self.stay.iter().filter(|s| s.0 == shape) {
-                last = put([at[0], at[1], at[2]], at[3], how[0], 9.0 * how[1] + 0.7 * at[0], 0.0, how[1] + (100.0 * shy).round());
+            if shape == SEAHORSE {
+                self.horses.places(|at, turn, size, beat, steep, own| last = put(at, turn, size, beat, steep, own));
             }
             if shape == SQUID {
                 self.squid.places(|at, turn, size, beat, steep, own| last = put(at, turn, size, beat, steep, own));
@@ -341,6 +323,7 @@ fn long(way: &[V3; 3]) -> f32 {
 
 #[cfg(test)]
 mod tests {
+    use super::super::reef::bed;
     use super::super::shoal::nimble;
     use super::*;
 

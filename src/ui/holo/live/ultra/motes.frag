@@ -11,7 +11,7 @@ void main() {
     if (place.w > 0.5 && place.w < 2.9 && length(place.xyz - uEye) < vKind.w) discard;
     if (vKind.z > 0.5) {
         // A bubble mirrors at its rim, and has the sun in it twice.
-        float z = sqrt(1.0 - l * l), rim = pow(1.0 - z, 1.6);
+        float z = sqrt(max(1.0 - l * l, 0.0)), rim = pow(max(1.0 - z, 0.0), 1.6);
         vec3 n = vec3(vAcross.x, -z, vAcross.y);
         float shine = smoothstep(0.24, 0.08, length(vAcross - vec2(0.26, 0.46))) + 0.5 * smoothstep(0.16, 0.05, length(vAcross - vec2(-0.30, -0.48)));
         float cover = (0.10 + 0.75 * rim) * smoothstep(1.0, 0.94, l);

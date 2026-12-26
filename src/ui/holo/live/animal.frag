@@ -364,7 +364,7 @@ void main() {
     } else {
         // A jellyfish: from milk white with a breath of pink in it to a deep
         // rose with white frills, and all that lies between.
-        float down = vTint.z, a = vTint.y, rim = pow(1.0 - abs(dot(n, dir)), 1.7);
+        float down = vTint.z, a = vTint.y, rim = pow(max(1.0 - abs(dot(n, dir)), 0.0), 1.7);
         vec3 white = vec3(1.00, 0.95, 0.96), pale = vec3(1.00, 0.62, 0.76), rose = vec3(1.00, 0.17, 0.42), wine = vec3(0.72, 0.03, 0.22);
         vec3 body = vOwn < 0.5 ? mix(white, pale, 1.6 * vOwn) : mix(pale, rose, 2.0 * vOwn - 1.0);
         vec3 deep = mix(rose, wine, smoothstep(0.15, 0.95, vOwn)), lace = mix(pale, white, smoothstep(0.1, 0.6, vOwn));
@@ -429,7 +429,7 @@ void main() {
     // The sand throws some back up.
     light += base * vec3(0.10, 0.14, 0.14) * max(-n.z, 0.0);
     vec3 way = reflect(dir, n);
-    float skim = pow(1.0 - toward, 3.0);
+    float skim = pow(max(1.0 - toward, 0.0), 3.0);
     light += gloss * (blue(way) * (0.12 + 1.1 * skim) + vec3(1.3, 1.5, 1.4) * pow(max(dot(way, LIGHT), 0.0), part == EYE ? 60.0 : 20.0) * (0.5 + 0.9 * waves));
     oColor = vec4(shown(watery(light, off)), 1.0);
 #endif

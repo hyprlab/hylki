@@ -30,6 +30,7 @@ mod plenty;
 mod rain;
 mod reef;
 mod sea;
+mod seahorses;
 mod shape;
 mod shoal;
 mod sky;

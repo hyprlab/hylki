@@ -103,7 +103,7 @@ void main() {
     bool leaf = kind == PALM;
     if (leaf && dot(n, dir) > 0.0) n = -n;
     if (leaf || kind == STALK || kind == BARK || kind == NUT || kind == DRIFT) open = 1.0;
-    float sees = max(-dot(n, dir), kind == CHROME ? 0.0 : 0.10), rim = pow(1.0 - sees, 5.0);
+    float sees = max(-dot(n, dir), kind == CHROME ? 0.0 : 0.10), rim = pow(max(1.0 - sees, 0.0), 5.0);
     vec3 back = reflect(dir, n);
 
     vec3 base = vec3(0.80);

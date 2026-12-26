@@ -1,9 +1,9 @@
-//! What the eels look like: the morays and the garden eels that stand in the
-//! sand. Each is modeled straight, 1 long with its nose toward +x.
+//! What a moray looks like. It is modeled straight, 1 long with its nose
+//! toward +x.
 
 use std::f32::consts::PI;
 
-use super::shape::{add, cross, mix, on, step, times, unit, Curve, Shape, V3};
+use super::shape::{add, mix, on, times, Curve, Shape, V3};
 use super::swimmers::{BODY, EYE, FIN, LIMB};
 
 /// What makes one eel another. All goes from the nose, 0, to the tail, 1.
@@ -25,15 +25,6 @@ const MORAY: Eel = Eel {
     fin: Some(&[(0.0, 0.0), (0.06, 0.012), (0.2, 0.021), (0.6, 0.024), (0.92, 0.018), (1.0, 0.004)]),
     jaw: Some((&[(0.0, -0.013), (0.02, -0.021), (0.06, -0.028), (0.10, -0.036), (0.13, -0.038)], &[(0.0, 0.0), (0.008, 0.007), (0.030, 0.013), (0.07, 0.019), (0.10, 0.025), (0.13, 0.026)])),
     eye: (0.040, 0.0085, 0.0062),
-};
-
-const GARDEN: Eel = Eel {
-    back: &[(0.0, -0.003), (0.010, 0.007), (0.035, 0.014), (0.07, 0.016), (0.5, 0.016), (1.0, 0.012)],
-    belly: &[(0.0, -0.004), (0.010, -0.009), (0.035, -0.013), (0.07, -0.015), (0.5, -0.016), (1.0, -0.012)],
-    half: &[(0.0, 0.0), (0.010, 0.007), (0.035, 0.012), (0.07, 0.014), (0.5, 0.015), (1.0, 0.011)],
-    fin: None,
-    jaw: None,
-    eye: (0.026, 0.004, 0.0062),
 };
 
 /// Where the mouth opens.
@@ -85,65 +76,18 @@ impl Eel {
     }
 }
 
-/// Lay one along a line that is steep by `pitch` and off to its side by `yaw`
-/// so far behind its nose. What is `stands` of the way down comes to lie at
-/// the middle of all.
-fn laid(mut shape: Shape, stands: f32, pitch: impl Fn(f32) -> f32, yaw: impl Fn(f32) -> f32) -> Shape {
-    const STEPS: usize = 200;
-    let way = |d: f32| {
-        let ((ps, pc), (ys, yc)) = (pitch(d).sin_cos(), yaw(d).sin_cos());
-        [pc * yc, pc * ys, ps]
-    };
-    let mut line = vec![[0.0_f32; 3]];
-    for n in 0..STEPS {
-        line.push(add(line[n], times(way((n as f32 + 0.5) / STEPS as f32), -1.0 / STEPS as f32)));
-    }
-    let at = |d: f32| {
-        let u = d.clamp(0.0, 1.0) * STEPS as f32;
-        let i = (u as usize).min(STEPS - 1);
-        std::array::from_fn(|c| mix(line[i][c], line[i + 1][c], u - i as f32))
-    };
-    let foot: V3 = at(stands);
-    for p in shape.points.as_chunks_mut::<{ super::shape::POINT }>().0 {
-        let d = 0.5 - p[0];
-        let ahead = way(d.clamp(0.0, 1.0));
-        let side = unit(cross([0.0, 0.0, 1.0], ahead));
-        let up = cross(ahead, side);
-        let turned = |v: V3| -> V3 { std::array::from_fn(|c| ahead[c] * v[0] + side[c] * v[1] + up[c] * v[2]) };
-        let (to, on, n) = (at(d), turned([0.0, p[1], p[2]]), turned([p[3], p[4], p[5]]));
-        for c in 0..3 {
-            p[c] = to[c] + on[c] - foot[c];
-            p[3 + c] = n[c];
-        }
-    }
-    shape
-}
-
 /// A moray. dwellers.vert lays it along the way it goes.
 pub(super) fn moray(grain: usize) -> Shape {
     MORAY.shape(grain)
 }
 
-/// A garden eel, its tail in the sand.
-pub(super) fn garden(grain: usize) -> Shape {
-    laid(GARDEN.shape(grain), 0.92, |d| -0.15 + 1.62 * step(0.02, 0.36, d) - 0.22 * step(0.4, 0.9, d), |_| 0.0)
-}
-
 #[cfg(test)]
 mod tests {
-    use super::super::shape::POINT;
     use super::*;
 
     #[test]
-    fn an_eel_is_whole_and_stands_in_the_sand() {
-        for (n, shape) in [moray(1), garden(1)].iter().enumerate() {
-            assert!(shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
-            assert!(shape.points.iter().all(|v| v.is_finite()), "{n}");
-        }
-        let shape = garden(1);
-        let points = shape.points.as_chunks::<POINT>().0;
-        let head = points.iter().filter(|p| p[7] < 0.1).map(|p| p[2]).fold(f32::MAX, f32::min);
-        let tail = points.iter().filter(|p| p[7] > 0.97).map(|p| p[2]).fold(f32::MIN, f32::max);
-        assert!(head > 0.2 && tail < 0.0, "{head} {tail}");
+    fn a_moray_is_whole() {
+        let shape = moray(1);
+        assert!(shape.order.iter().all(|i| (*i as usize) < shape.len()) && shape.points.iter().all(|v| v.is_finite()));
     }
 }
