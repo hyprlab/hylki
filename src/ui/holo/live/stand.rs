@@ -77,7 +77,12 @@ impl Stand {
     /// Of kinds there are many of, only `part`; of the others none are left
     /// out unless there is no card at all.
     pub(super) fn draw(&self, gl: &Gl, u: &Uniforms, part: f32) {
-        for (mesh, (first, count)) in self.meshes.iter().zip(&self.runs) {
+        self.draw_some(gl, u, part, |_| true);
+    }
+
+    /// The same for those kinds that are `wanted`, by their number.
+    pub(super) fn draw_some(&self, gl: &Gl, u: &Uniforms, part: f32, wanted: impl Fn(usize) -> bool) {
+        for (_, (mesh, (first, count))) in self.meshes.iter().zip(&self.runs).enumerate().filter(|(n, _)| wanted(*n)) {
             u.i("uFirst", *first);
             let part = match *count {
                 41.. => part,

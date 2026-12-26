@@ -59,6 +59,7 @@ enum Parts {
     Rain(rain::Built),
     Forest(forest::Built),
     Reef(reef::Built),
+    FineReef(Arc<ultra::Built>),
     UltraReef(Arc<ultra::Built>),
     Winter(winter::Built),
 }
@@ -74,6 +75,7 @@ pub(super) enum Site {
     Rain,
     Forest,
     Reef,
+    FineReef,
     UltraReef,
 }
 
@@ -90,6 +92,7 @@ impl Site {
             Site::Rain => Parts::Rain(rain::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
             Site::Reef => Parts::Reef(reef::Built::new()),
+            Site::FineReef => Parts::FineReef(Arc::new(ultra::Built::new())),
             Site::UltraReef => Parts::UltraReef(Arc::new(ultra::Built::new())),
         })
     }
@@ -145,9 +148,10 @@ pub(super) const ROUND: f32 = 600.0;
 /// A picture is good for this long.
 const REST_MS: u128 = 26;
 const FINE_REST_MS: u128 = 12;
-/// How often it is tried how long a picture takes. A card that was idle has
-/// to wake up first.
+/// How often it is tried how long a picture takes, and for how long at least.
+/// A card that was idle has to wake up first, which it does by and by.
 const TRIES: u32 = 5;
+const WAKES_MS: u128 = 220;
 
 /// Whether the card has shown that it has time to spare, in any scene since
 /// Hylki was started. One that is busy with something else when the next is
@@ -201,6 +205,8 @@ pub(super) struct World {
     picture: Option<Canvas>,
     samples: i32,
     tries: u32,
+    /// When the first of them was.
+    tried: Option<Instant>,
     /// The quickest try so far.
     cost: Cost,
     /// The card can do no more than the least, and only once.
@@ -238,10 +244,10 @@ impl World {
             Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
             Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
             Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
-            Parts::UltraReef(b) => match ultra::Reef::new(gl, b) {
+            Parts::FineReef(b) | Parts::UltraReef(b) => match ultra::Reef::new(gl, b, matches!(built.0, Parts::FineReef(_))) {
                 Ok(reef) => Box::new(reef),
                 Err(e) => {
-                    tracing::warn!(target: "hylki::holo", "the reef as High has it: {e}");
+                    tracing::warn!(target: "hylki::holo", "the reef as Medium has it: {e}");
                     Box::new(reef::Reef::new(gl, &reef::Built::new())?)
                 }
             },
@@ -254,6 +260,7 @@ impl World {
             samples: 0,
             // Without a card one picture is all there is time for.
             tries: if gl.software { TRIES - 1 } else { 0 },
+            tried: None,
             cost: Cost { ms: f32::MAX, pixels: 1.0 },
             poor: gl.software,
             told: None,
@@ -288,7 +295,10 @@ impl World {
         unsafe { gl.raw.finish() };
         let ms = from.elapsed().as_secs_f32() * 1000.0 * self.set.heavier();
         self.cost = Cost { ms: self.cost.ms.min(ms), pixels: frame.size.0 as f32 * frame.size.1 as f32 };
-        self.tries += 1;
+        let awake = gl.software || self.tried.get_or_insert(from).elapsed().as_millis() >= WAKES_MS;
+        if self.tries + 1 < TRIES || awake {
+            self.tries += 1;
+        }
         // The first ones also stand for what the driver puts off.
         let settled = self.cost.ms < BUDGET || self.tries == TRIES;
         if settled {

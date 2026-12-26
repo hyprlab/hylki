@@ -33,6 +33,7 @@ const TAU: &str = "const float TAU = 6.2831853;\n";
 const WATER: &str = include_str!("ultra/water.glsl");
 const SEA: &str = include_str!("ultra/sea.glsl");
 const MADE: &str = include_str!("ultra/made.glsl");
+const TURNED: &str = include_str!("ultra/stand.glsl");
 
 /// Toward the sun, as in water.glsl.
 const SUN: V3 = [0.235, 0.355, 0.9048];
@@ -113,6 +114,17 @@ fn floor(x: f32, y: f32) -> f32 {
     bed(x, y) + sandy * (0.016 * wave * some + 0.012 * super::shape::rough(x * 3.1, y * 3.1, 31, 3, 0.5))
 }
 
+/// Which sides of a shape can be seen.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Sides {
+    /// It is closed, or as good as that.
+    Outer,
+    /// It is as thin as a leaf.
+    Both,
+    /// It is flat, and a picture says where there is something.
+    Picture,
+}
+
 /// Where all of it is seen from.
 const EYE: V3 = [0.0, 0.0, -6.9];
 
@@ -157,9 +169,15 @@ impl Built {
     /// Which of the shapes rays meet for one that is drawn as shape `n`: far
     /// off a fan is a picture, which would stop them all.
     fn solid(n: usize) -> usize {
-        match n.checked_sub(growth::ALL).map(|n| n % KINDS) {
-            Some(kind @ (FAN_A | FAN_B)) => kind,
-            _ => n,
+        if Self::sides(n) == Sides::Picture { (n - growth::ALL) % KINDS } else { n }
+    }
+
+    /// How shape `n` is to be drawn.
+    fn sides(n: usize) -> Sides {
+        match n.checked_sub(growth::ALL).map_or(n, |n| n % KINDS) {
+            FAN_A | FAN_B if n >= growth::ALL => Sides::Picture,
+            colony::ROSE | colony::LEATHER => Sides::Both,
+            _ => Sides::Outer,
         }
     }
 
@@ -273,6 +291,8 @@ struct Programs {
     beasts_above: Program,
     open: Program,
     stand: Program,
+    fans: Program,
+    coat: Program,
     animal: Program,
     clear: Program,
     guess: Program,
@@ -290,15 +310,17 @@ impl Programs {
     fn new(gl: &Gl) -> Result<Self, String> {
         let page = include_str!("ultra/page.vert");
         let over = |name, parts: &[&str]| program(gl, name, &[page], &[&[TAU, WATER], parts].concat());
-        let (stand, swims) = (include_str!("ultra/stand.vert"), [include_str!("animal.glsl"), include_str!("animal.vert")]);
+        let (stand, swims) = ([TURNED, include_str!("ultra/stand.vert")], [include_str!("animal.glsl"), include_str!("animal.vert")]);
         let beast = |name, define: &str, parts: &[&str]| program(gl, name, &["#define MADE\n", swims[0], swims[1]], &[&["#define MADE\n", define, TAU, WATER], parts].concat());
         let coats = [include_str!("ultra/animal.glsl"), swims[0], include_str!("animal.frag")];
         Ok(Self {
             net: program(gl, "the net", &[TAU, WATER, SEA, include_str!("ultra/gathered.vert")], &[include_str!("ultra/gathered.frag")])?,
-            above: program(gl, "from the sun", &[stand], &[include_str!("ultra/above.frag")])?,
+            above: program(gl, "from the sun", &stand, &[include_str!("ultra/above.frag")])?,
             beasts_above: beast("animals from the sun", "", &["in vec3 vRest;\nout vec4 oColor;\nvoid main() {\n    oColor = vec4(vRest.z, 0.0, 0.0, 1.0);\n}\n"])?,
             open: over("open water", &[SEA, MADE, include_str!("ultra/open.frag")])?,
-            stand: program(gl, "corals", &[stand], &[TAU, WATER, MADE, include_str!("ultra/stand.frag")])?,
+            stand: program(gl, "corals", &stand, &[MADE, include_str!("ultra/stand.frag")])?,
+            fans: program(gl, "fans", &stand, &["#define FANS\n", MADE, include_str!("ultra/stand.frag")])?,
+            coat: over("coats", &[TURNED, include_str!("ultra/coat.frag")])?,
             animal: beast("animals", "", &[&[MADE], &coats[..]].concat())?,
             clear: beast("jellyfish", "#define CLEAR\nout vec4 oColor;\n", &coats)?,
             guess: over("guessed light", &[include_str!("ultra/guess.frag")])?,
@@ -314,8 +336,8 @@ impl Programs {
     }
 
     fn close(self, gl: &Gl) {
-        let Self { net, above, beasts_above, open, stand, animal, clear, guess, gather, smooth, light, beams, add, resolve, motes, finish } = self;
-        for p in [net, above, beasts_above, open, stand, animal, clear, guess, gather, smooth, light, beams, add, resolve, motes, finish] {
+        let Self { net, above, beasts_above, open, stand, fans, coat, animal, clear, guess, gather, smooth, light, beams, add, resolve, motes, finish } = self;
+        for p in [net, above, beasts_above, open, stand, fans, coat, animal, clear, guess, gather, smooth, light, beams, add, resolve, motes, finish] {
             gl.drop_program(p);
         }
     }
@@ -325,7 +347,10 @@ impl Programs {
 struct Sheets {
     size: (i32, i32),
     traced: bool,
-    /// Of the first pass: color, faces, then what Vulkan reads as well.
+    /// Of the first pass: which thing is there and where on it, as the
+    /// colors and the way it faces are for all but what stands.
+    which: [Picture; 2],
+    /// Color, faces, then what Vulkan reads as well.
     base: Picture,
     faces: Picture,
     glow: Picture,
@@ -343,6 +368,7 @@ struct Sheets {
     done: Picture,
     depth: glow::Renderbuffer,
     first: Target,
+    coat: Target,
     guess: Option<Target>,
     gather: [Target; 2],
     smooth: [Target; 2],
@@ -361,7 +387,7 @@ impl Sheets {
             Some(all) => all,
             None => [sheet(gl, size, Of::Places)?, points()?, points()?, points()?],
         };
-        let (base, faces) = (points()?, points()?);
+        let (base, faces, which) = (points()?, points()?, [points()?, points()?]);
         let kept = || -> Result<_, String> { Ok([points()?, points()?, points()?, sheet(gl, size, Of::Places)?]) };
         let kept = [kept()?, kept()?];
         let soft = [[points()?, points()?], [points()?, points()?]];
@@ -373,7 +399,8 @@ impl Sheets {
         Ok(Self {
             size,
             traced,
-            first: Target::new(gl, &[base, faces, glow, place], Some(depth))?,
+            first: Target::new(gl, &[which[0], which[1], glow, place], Some(depth))?,
+            coat: on(&[base, faces])?,
             guess: if traced { None } else { Some(on(&[sun, light])?) },
             gather: [on(&kept[0][..3])?, on(&kept[1][..3])?],
             smooth: [on(&soft[0])?, on(&soft[1])?],
@@ -381,6 +408,7 @@ impl Sheets {
             beam: on(&[beams])?,
             resolve: [on(&[held[0]])?, on(&[held[1]])?],
             finish: on(&[done])?,
+            which,
             base,
             faces,
             glow,
@@ -398,13 +426,13 @@ impl Sheets {
     }
 
     fn close(self, gl: &Gl) {
-        let mut own = vec![self.base, self.faces, self.lit, self.beams, self.done];
+        let mut own = vec![self.which[0], self.which[1], self.base, self.faces, self.lit, self.beams, self.done];
         own.extend(self.kept.into_iter().flatten().chain(self.soft.into_iter().flatten()).chain(self.held));
         if !self.traced {
             own.extend([self.glow, self.place, self.sun, self.light]);
         }
         own.into_iter().for_each(|p| gl.drop_picture(p));
-        let targets = [self.first, self.lights, self.beam, self.finish].into_iter().chain(self.gather).chain(self.smooth).chain(self.resolve).chain(self.guess);
+        let targets = [self.first, self.coat, self.lights, self.beam, self.finish].into_iter().chain(self.gather).chain(self.smooth).chain(self.resolve).chain(self.guess);
         targets.for_each(|t| t.close(gl));
         // SAFETY: the name is this context's, and is not used again.
         unsafe { gl.raw.delete_renderbuffer(self.depth) };
@@ -456,6 +484,8 @@ fn halton(mut n: u32, base: u32) -> f32 {
 }
 
 pub(super) struct Reef {
+    /// As High has it: no rays, and less looked up for the light.
+    lean: bool,
     built: Arc<Built>,
     block: Table,
     leaves: Table,
@@ -487,7 +517,7 @@ pub(super) struct Reef {
 }
 
 impl Reef {
-    pub(super) fn new(gl: &Gl, built: &Arc<Built>) -> Result<Self, String> {
+    pub(super) fn new(gl: &Gl, built: &Arc<Built>, lean: bool) -> Result<Self, String> {
         if gl.software {
             return Err("there is no card".into());
         }
@@ -499,6 +529,7 @@ impl Reef {
         let table = || gl.table(ROW as i32, 2, &vec![0.0; ROW * 8], Kept::Fours);
         let net = sheet(gl, (NET, NET), Of::Tile)?;
         Ok(Self {
+            lean,
             block: gl.block(SIDE as i32, &built.block)?,
             leaves: gl.sheet(2 * LEAF_SIDE as i32, LEAF_SIDE as i32, &built.leaves)?,
             skins: gl.sheets(skins::SIDE as i32, &built.skins)?,
@@ -655,12 +686,28 @@ impl Reef {
         self.draw_animals(frame, &u, runs, |shape| shape != guests::JELLY);
         let u = self.with(frame, &self.programs.stand, shift);
         self.stand.show(&u, 0);
-        u.table("uLeaves", 1, self.leaves).table("uBlock", 2, self.block).table("uSkins", 3, self.skins).v3s("uLiving", &living()).i("uFirst", -1);
-        self.stand.draw(gl, &u, 1.0);
+        // SAFETY: as above. The faces are laid outward, so the far side of
+        // what is closed can be left out.
+        unsafe { gl.raw.enable(glow::CULL_FACE) };
+        self.stand.draw_some(gl, &u, 1.0, |n| Built::sides(n) == Sides::Outer);
+        // SAFETY: as above.
+        unsafe { gl.raw.disable(glow::CULL_FACE) };
+        self.stand.draw_some(gl, &u, 1.0, |n| Built::sides(n) == Sides::Both);
         u.i("uFirst", -1);
         gl.draw(&self.bed);
+        let u = self.with(frame, &self.programs.fans, shift);
+        self.stand.show(&u, 0);
+        u.table("uLeaves", 1, self.leaves);
+        self.stand.draw_some(gl, &u, 1.0, |n| Built::sides(n) == Sides::Picture);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
+        let u = self.with(frame, &self.programs.coat, shift);
+        for (unit, (name, picture)) in [("uBase", sheets.which[0]), ("uFaces", sheets.which[1]), ("uFolded", sheets.glow), ("uPlace", sheets.place)].into_iter().enumerate() {
+            u.picture(name, unit as u32, Some(&picture));
+        }
+        self.stand.show(&u, 4);
+        u.table("uBlock", 5, self.block).table("uSkins", 6, self.skins).v3s("uLiving", &living());
+        sheets.coat.fill(gl, &self.square);
     }
 
     /// What of the sun and of all that is around gets to each point.
@@ -701,7 +748,8 @@ impl Reef {
                 .picture("uShade", 3, Some(&self.shade.picture))
                 .picture("uShadeToo", 4, Some(&self.beasts.picture))
                 .table("uBlock", 5, self.block)
-                .matrix("uFromSun", sun);
+                .matrix("uFromSun", sun)
+                .i("uMany", if self.lean { 2 } else { 4 });
             guess.fill(gl, &self.square);
         }
         Ok(())
@@ -731,10 +779,11 @@ impl Reef {
         }
         let mut from = [is[0], is[1]];
         let mut on = 0;
-        for (n, step) in [1, 2, 4, 8].into_iter().enumerate() {
+        let steps: &[i32] = if self.lean { &[1, 3] } else { &[1, 2, 4, 8] };
+        for (n, step) in steps.iter().enumerate() {
             on = n % 2;
             let u = self.with(frame, &self.programs.smooth, [0.0; 2]);
-            u.picture("uSunNow", 0, Some(&from[0])).picture("uLightNow", 1, Some(&from[1])).picture("uFaces", 2, Some(&s.glow)).picture("uPlace", 3, Some(&s.place)).picture("uAge", 4, Some(&is[2])).i("uStep", step);
+            u.picture("uSunNow", 0, Some(&from[0])).picture("uLightNow", 1, Some(&from[1])).picture("uFaces", 2, Some(&s.glow)).picture("uPlace", 3, Some(&s.place)).picture("uAge", 4, Some(&is[2])).i("uStep", *step);
             s.smooth[on].fill(gl, &self.square);
             from = s.soft[on];
         }
@@ -756,18 +805,18 @@ impl Set for Reef {
     fn ready(&mut self, frame: &Frame) -> Result<Ready, String> {
         // It does not wait for the rays: that would leave the room black for
         // a second. They join in when they are there.
-        self.choose(frame.gl, frame.rays);
+        self.choose(frame.gl, frame.rays && !self.lean);
         Ok(Ready::Done)
     }
 
     fn heavier(&self) -> f32 {
         // With the rays, by what cards take that trace them.
-        if self.coming.is_some() { 1.25 } else { 1.0 }
+        if self.coming.is_some() { 1.7 } else { 1.0 }
     }
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
-        self.choose(gl, frame.rays);
+        self.choose(gl, frame.rays && !self.lean);
         self.fit(gl, frame.size)?;
         let gone = self.secs.map_or(0.0, |was| (frame.secs - was).clamp(0.0, 0.5));
         self.guests.go_on(gone);

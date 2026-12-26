@@ -36,7 +36,8 @@
   scales, sunlight gathered by the waves, and soft shadows. On a card that can,
   shadows, bounced light and the reflections in the water's surface are ray
   traced. Pick **Ultra** under **Quality** in **Settings → Holo Mode**, which also
-  makes the **Ray tracing** switch available.
+  makes the **Ray tracing** switch available. **High** has the same corals and
+  fish without ray tracing.
 - **New: a relaxation timer for Holo Mode.** Leave the mode alone for a few
   minutes and the messages and controls sink away until only the scene is left.
   Moving the mouse or pressing a key brings them back at once. Turn it on and

@@ -12,10 +12,7 @@ uniform float uBefore;   // the moment of the last picture
 out vec3 vRest;          // where it is with nothing moving
 out vec3 vFaces;
 out vec4 vTint;
-flat out float vHue;
-out vec3 vOn;            // where on the thing itself, in meters
-out vec3 vOut;           // which way it faces there
-flat out mat3 vTurn;     // from there to the world
+flat out vec3 vWhich;    // of the places, in two parts, and -1, or -2 for the bed
 out vec4 vIs;
 out vec4 vWas;
 
@@ -26,32 +23,21 @@ vec2 sway(float secs, float own, vec2 at) {
 void main() {
     vRest = aPos3;
     vFaces = aNormal;
-    vOut = aNormal;
     vTint = aTint;
-    vHue = -1.0;
-    vOn = aPos3;
-    vTurn = mat3(1.0);
+    vWhich = vec3(0.0, 0.0, -2.0);
     vec3 is = aPos3, was = aPos3;
     if (uFirst >= 0) {
         ivec2 at = ivec2((uFirst + gl_InstanceID) % 1024, (uFirst + gl_InstanceID) / 1024 * 2);
         vec4 place = texelFetch(uPlaces, at, 0);
         vec4 how = texelFetch(uPlaces, at + ivec2(0, 1), 0);
-        // It leans out from the slope it stands on.
-        vec2 lean = vec2(floor(how.z) / 1000.0, fract(how.z)) * 2.0 - 1.0;
-        vec3 up = vec3(lean, sqrt(max(1.0 - dot(lean, lean), 0.0)));
-        vec3 side = normalize(vec3(up.z, 0.0, -up.x));
-        mat3 stands = mat3(side, cross(up, side), up);
-        float c = cos(place.w), s = sin(place.w);
-        vTurn = stands * mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0);
-        vec3 p = aPos3 * how.x;
-        vRest = place.xyz + vTurn * p;
+        mat3 stands = standing(how), turn = turned(place, stands);
+        vRest = place.xyz + turn * (aPos3 * how.x);
         float t = how.w * max(aPos3.z, 0.0), own = 6.2831853 * aPos3.x + 4.0 * aPos3.y;
         float far = how.x * (t * t * 0.42 + 0.035 * t);
         is = vRest + stands * vec3(far * sway(uSecs, own, place.xy), 0.0);
         was = vRest + stands * vec3(far * sway(uBefore, own, place.xy), 0.0);
-        vFaces = vTurn * aNormal;
-        vHue = how.y;
-        vOn = p + 7.0 * fract(how.y * 3.7);
+        vFaces = turn * aNormal;
+        vWhich = vec3(at / ivec2(1, 2), -1.0);
     }
     vIs = uSee * vec4(is, 1.0);
     vWas = uSee * vec4(was, 1.0);

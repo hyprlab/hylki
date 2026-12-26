@@ -709,9 +709,9 @@ fn blades(seed: u32) -> Shape {
             }
             for n in 0..14 {
                 let next = (n + 1) % 14;
-                shape.face(first, first + 1 + n, first + 1 + next);
-                shape.face(first + 15, first + 16 + next, first + 16 + n);
-                shape.quad(first + 1 + n, first + 16 + n, first + 16 + next, first + 1 + next);
+                shape.face(first, first + 1 + next, first + 1 + n);
+                shape.face(first + 15, first + 16 + n, first + 16 + next);
+                shape.quad(first + 1 + n, first + 1 + next, first + 16 + next, first + 16 + n);
             }
             at = add(mid, times(way, r * 0.90));
             way = unit(add(way, [dice.about(0.7), dice.about(0.7), 0.15]));
@@ -802,6 +802,16 @@ mod tests {
             all += shape.order.len() / 3;
             assert!(!shape.order.is_empty() && shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
             assert!(kind.reach < 1.15 && kind.high < 1.25, "{n}: {} {}", kind.reach, kind.high);
+            // Only the outer side of most is drawn. Within a cup the faces look
+            // in, and the points they share do not.
+            let points = shape.points.as_chunks::<POINT>().0;
+            let outward = shape.order.as_chunks::<3>().0.iter().filter(|f| {
+                let [a, b, c] = f.map(|i| points[i as usize]);
+                let at = |p: [f32; POINT]| [p[0], p[1], p[2]];
+                let faces: V3 = std::array::from_fn(|k| a[k + 3] + b[k + 3] + c[k + 3]);
+                dot(cross(sub(at(b), at(a)), sub(at(c), at(a))), faces) >= 0.0
+            });
+            assert!(outward.count() * 3 > shape.order.len() / 3 * 2, "{n} is laid inside out");
             for p in shape.points.as_chunks::<POINT>().0 {
                 assert!(p.iter().all(|v| v.is_finite()) && (0.0..=1.0).contains(&p[6]) && (0.0..=1.0).contains(&p[9]), "{n}: {p:?}");
                 assert!((dot([p[3], p[4], p[5]], [p[3], p[4], p[5]]) - 1.0).abs() < 0.1, "{n}: {p:?}");

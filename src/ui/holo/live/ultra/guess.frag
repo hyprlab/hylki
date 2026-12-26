@@ -14,6 +14,7 @@ uniform mat4 uSee;
 uniform vec3 uEye;
 uniform vec2 uSize;
 uniform float uTurn;
+uniform int uMany;       // how often it looks, each picture
 ON(0) out vec4 oBase;
 ON(1) out vec4 oFaces;
 
@@ -67,18 +68,18 @@ void main() {
     vec3 p = place.xyz + n * (dot(n, SUN) < 0.0 ? -clear : clear);
     vec2 q = (uFromSun * vec4(p, 1.0)).xy * 0.5 + 0.5;
     float sun = 0.0;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < uMany; i++) {
         vec2 u = pick(1.0 + float(i));
         // As wide as the shadow of what stands over it there is soft.
         float gap = clamp(above(q + (u - 0.5) * 0.02) - p.z, 0.05, 6.0), r = gap * 0.035 * sqrt(u.x), a = TAU * u.y;
         float up = above(q + r * vec2(cos(a), sin(a)) * vec2(length(vec3(uFromSun[0].x, uFromSun[1].x, uFromSun[2].x)), length(vec3(uFromSun[0].y, uFromSun[1].y, uFromSun[2].y))) * 0.5);
-        sun += up > p.z + 0.03 + 0.004 * far ? 0.0 : 0.25;
+        sun += up > p.z + 0.03 + 0.004 * far ? 0.0 : 1.0;
     }
     // Which ways are open: a few at a time, over many pictures.
     vec3 side = normalize(abs(n.z) < 0.9 ? cross(vec3(0.0, 0.0, 1.0), n) : cross(vec3(1.0, 0.0, 0.0), n)), other = cross(n, side);
     vec3 light = vec3(0.0);
     float open = 0.0;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < uMany; i++) {
         vec2 u = pick(6.0 + float(i));
         float r = sqrt(u.x), a = TAU * u.y;
         vec3 way = side * r * cos(a) + other * r * sin(a) + n * sqrt(1.0 - u.x);
@@ -100,6 +101,6 @@ void main() {
         open += free_ * over;
     }
     vec3 mirrored = place.w >= 2.0 ? open_water(reflect(dir, n), place.z) * 0.8 : vec3(0.0);
-    oBase = vec4(sun, mirrored);
-    oFaces = vec4(light, open) * 0.25;
+    oBase = vec4(sun / float(uMany), mirrored);
+    oFaces = vec4(light, open) / float(uMany);
 }

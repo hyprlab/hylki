@@ -28,7 +28,9 @@ pub(super) enum Place {
     Rain,
     Forest,
     Reef,
-    /// The same reef, built and lit otherwise.
+    /// The same reef with every polyp there, for High.
+    FineReef,
+    /// And with the light followed on its way.
     UltraReef,
 }
 
@@ -45,6 +47,7 @@ impl Place {
             HoloTheme::Rain => Place::Rain,
             HoloTheme::Forest => Place::Forest,
             HoloTheme::Reef if settings.quality == HoloQuality::Ultra => Place::UltraReef,
+            HoloTheme::Reef if settings.quality == HoloQuality::High => Place::FineReef,
             HoloTheme::Reef => Place::Reef,
         }
     }
@@ -60,7 +63,7 @@ impl Place {
             Place::Vaporwave => [0.60, 0.26, 0.68],
             Place::Rain => [0.40, 0.54, 0.66],
             Place::Forest => [0.45, 0.62, 0.48],
-            Place::Reef | Place::UltraReef => [0.10, 0.55, 0.70],
+            Place::Reef | Place::FineReef | Place::UltraReef => [0.10, 0.55, 0.70],
         }
     }
 
@@ -83,6 +86,7 @@ impl Place {
             Place::Rain => Some(Site::Rain),
             Place::Forest => Some(Site::Forest),
             Place::Reef => Some(Site::Reef),
+            Place::FineReef => Some(Site::FineReef),
             Place::UltraReef => Some(Site::UltraReef),
         }
     }
