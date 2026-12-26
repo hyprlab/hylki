@@ -151,8 +151,8 @@ vec3 jelly(vec4 how, inout vec3 n) {
     // later: each stroke, each lean and each stray runs along it.
     float mine = TAU * fract(aTint.y * 7.31 + gOwn), long_;
     bool thin = part == THREAD;
-    if (thin) long_ = 2.1 * abs(aTint.w) * (1.0 + 0.20 * sin(0.42 * gSecs + mine));
-    else long_ = 1.45 + 0.35 * sin(a * 3.0 + gOwn * 6.0) + 0.14 * sin(0.5 * gSecs + mine);
+    if (thin) long_ = 1.45 * abs(aTint.w) * (1.0 + 0.20 * sin(0.42 * gSecs + mine));
+    else long_ = 1.20 + 0.30 * sin(a * 3.0 + gOwn * 6.0) + 0.12 * sin(0.5 * gSecs + mine);
     float late = (thin ? 2.1 : 1.7) * long_ * down * (1.0 + 0.18 * sin(mine));
     float then = gSecs - late, was = t - 0.10 - 0.62 * down;
     vec3 unused;

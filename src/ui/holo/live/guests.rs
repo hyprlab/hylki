@@ -11,7 +11,7 @@ use super::morays::{self, Morays};
 use super::octopus::{self, Octopuses};
 use super::reef::EYE;
 use super::seahorses::Herd;
-use super::shape::{add, mix, sub, times, Dice, V3};
+use super::shape::{add, mix, step, sub, times, Dice, V3};
 use super::shoal::{Home, Shoals};
 use super::squids::School;
 
@@ -106,7 +106,7 @@ const SORTS: [Sort; 19] = [
     Sort { shape: GROUPER, size: (0.66, 0.84), many: (1, 1), room: [0.0; 3], speed: 0.40, deep: (-7.6, -6.0), off: (4.2, 6.5) },
     Sort { shape: CHROMIS, size: (0.20, 0.25), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 0.95, deep: (-6.0, -3.6), off: (5.0, 10.0) },
     Sort { shape: ANTHIAS, size: (0.22, 0.27), many: (30, 60), room: [2.0, 1.2, 0.8], speed: 0.85, deep: (-6.4, -4.0), off: (5.0, 9.0) },
-    Sort { shape: JELLY, size: (0.60, 1.05), many: (2, 5), room: [2.7, 2.6, 1.3], speed: 0.16, deep: (-7.4, -6.4), off: (4.2, 7.5) },
+    Sort { shape: JELLY, size: (0.62, 0.98), many: (2, 5), room: [1.9, 1.35, 0.7], speed: 0.18, deep: (-6.8, -5.8), off: (6.6, 9.0) },
     Sort { shape: POWDER, size: (0.36, 0.44), many: (9, 20), room: [1.6, 1.1, 0.7], speed: 0.75, deep: (-6.4, -4.4), off: (4.6, 8.5) },
     Sort { shape: QUEEN, size: (0.54, 0.68), many: (1, 2), room: [0.9, 0.7, 0.3], speed: 0.45, deep: (-7.0, -5.0), off: (3.8, 6.2) },
     Sort { shape: TRIGGER, size: (0.52, 0.66), many: (1, 2), room: [1.0, 0.8, 0.4], speed: 0.50, deep: (-7.2, -5.2), off: (3.8, 6.5) },
@@ -124,6 +124,72 @@ struct Guest {
     way: [V3; 3],
     since: f32,
     takes: f32,
+}
+
+/// How far below its bell the threads of a jellyfish reach, by its size.
+const HANGS: f32 = 2.1;
+
+/// The higher of the two, without a kink where one takes over.
+fn higher(a: f32, b: f32) -> f32 {
+    0.5 * (a + b + ((a - b) * (a - b) + 0.03).sqrt())
+}
+
+impl Guest {
+    /// Where each of them is now, as `Guests::places` has it for all.
+    fn each(&self, ground: &Ground, secs: f32, mut put: impl FnMut(V3, f32, f32, f32, f32, f32)) {
+        let sort = &SORTS[self.sort];
+        let mut dice = Dice::new(self.seed);
+        let t = (self.since / self.takes).clamp(0.0, 1.0);
+        let (at, way) = along(&self.way, t);
+        let far = way[0].hypot(way[1]).max(1e-3);
+        let (turn, ahead) = (way[1].atan2(way[0]), [way[0] / far, way[1] / far]);
+        for k in 0..self.many {
+            let own = dice.roll() * TAU;
+            let (lag, lead) = (dice.about(1.0), if k == 0 { 0.0 } else { 1.0 });
+            // A school breathes, and each in it has its place.
+            let wide = 1.0 + 0.16 * (secs * 0.45 + own * 0.2).sin();
+            let (mut x, mut y) = (lag * sort.room[0] * lead, dice.about(1.0) * sort.room[1] * wide * lead);
+            if sort.shape == JELLY {
+                // Round about the first, and each clear of the others.
+                let (s, c) = (2.4 * k as f32 + 0.7).sin_cos();
+                let far = (k as f32).sqrt();
+                (x, y) = (sort.room[0] * far * c + 0.12 * lag, sort.room[1] * far * s);
+            }
+            let z = dice.about(1.0) * sort.room[2] * wide * lead + 0.10 * (secs * 0.8 + own).sin() * lead;
+            let mut place = [at[0] + ahead[0] * x - ahead[1] * y, at[1] + ahead[1] * x + ahead[0] * y, at[2] + z];
+            let turn = turn + 0.12 * (secs * 0.6 + own).sin() * lead;
+            let size = self.size * mix(1.0, dice.between(0.8, 1.15), lead);
+            let mark = (own * 7.0).fract();
+            if sort.shape == JELLY {
+                // It comes along level, and then goes up until it is out of
+                // sight.
+                let rises = step(0.64, 1.12, t);
+                place[2] = mix(self.way[0][2] + z, self.way[2][2] + 2.0, rises);
+                // It swims with its top ahead, and rather up than on.
+                let steep = 0.10 * (secs * 0.2 + own).sin() - 0.42 * (1.0 - rises);
+                // Neither its bell nor what trails behind and below it may
+                // touch anything.
+                let (s, c) = steep.sin_cos();
+                for n in 0..=6 {
+                    let down = n as f32 / 6.0 * HANGS * size;
+                    let there = [place[0] + ahead[0] * down * s, place[1] + ahead[1] * down * s];
+                    place[2] = higher(place[2], ground.steep_lid(there) + down * c + 0.08);
+                }
+                // Of them every other one is white, and those between are
+                // pink.
+                put(place, turn, size, own, steep, 0.36 * mark + 0.62 * (k % 2) as f32);
+                continue;
+            }
+            // Over the reef where that is in their way, not through it.
+            let over = |on: f32| {
+                let there = [place[0] + ahead[0] * on, place[1] + ahead[1] * on];
+                higher(place[2] + way[2] / far * on, ground.lid(there) + 0.25 * size)
+            };
+            let (is, then) = (over(0.0), over(0.3));
+            place[2] = is;
+            put(place, turn, size, own, ((then - is) / 0.3).atan().clamp(-0.65, 0.65), mark);
+        }
+    }
 }
 
 pub(super) struct Guests {
@@ -159,7 +225,7 @@ impl Guests {
             (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
             (3, [[13.0, 12.0, -4.6], [6.0, 9.5, -3.4], [-9.0, 30.0, -4.0]], 0.24),
             (1, [[-22.0, 16.0, -3.4], [0.0, 12.5, -2.5], [21.0, 19.0, -3.8]], 0.42),
-            (13, [[9.0, 7.0, -7.4], [2.6, 5.6, -7.0], [0.4, 6.6, 1.2]], 0.16),
+            (13, [[4.0, 39.0, -6.2], [4.6, 8.0, -6.2], [4.8, 7.6, 1.2]], 0.57),
         ] {
             let mut guest = all.guest(sort);
             guest.way = way;
@@ -196,10 +262,12 @@ impl Guests {
         let mut mid = [dice.about(3.5), off, dice.between(s.deep.0, s.deep.1)];
         let mut way = [from, mid, to];
         if s.shape == JELLY {
-            // They only drift, so they are not sent across: in from a side
-            // and up, until they are out of sight above.
-            mid = [side * dice.between(0.30, 0.75) * off, off, dice.between(-7.0, -6.0)];
-            way = [[side * ((off + 1.0) * WIDE + spread + 0.5), off + 1.0, from[2]], mid, [mid[0] * dice.between(0.1, 0.8), off + 1.0, 1.2]];
+            // They only drift, so they are not sent across: they come out of
+            // the blue between the walls of the reef, to one side of the
+            // view, and there they go up.
+            let deep = dice.between(s.deep.0, s.deep.1);
+            mid = [side * dice.between(0.46, 0.62) * off, off, deep];
+            way = [[side * dice.between(0.5, 4.0), 39.0, deep], mid, [mid[0] * dice.between(0.95, 1.15), off * 0.95, 1.2]];
         }
         let many = (s.many.0 + (dice.roll() * (s.many.1 - s.many.0 + 1) as f32) as usize).min(s.many.1);
         let seed = (dice.roll() * 1e6) as u32;
@@ -233,7 +301,7 @@ impl Guests {
             self.next = self.dice.between(5.0, 15.0);
             let sort = (self.dice.roll() * SORTS.len() as f32) as usize % SORTS.len();
             // One of a sort at a time, and never a crowd.
-            if self.here.len() < 5 && self.here.iter().all(|g| g.sort != sort) {
+            if self.here.len() < 6 && self.here.iter().all(|g| g.sort != sort) {
                 let guest = self.guest(sort);
                 self.here.push(guest);
             }
@@ -285,35 +353,7 @@ impl Guests {
                 last = put([at[0], at[1], at[2]], at[3], how[0], how[1], how[2], how[3]);
             }
             for guest in self.here.iter().filter(|g| SORTS[g.sort].shape == shape) {
-                let sort = &SORTS[guest.sort];
-                let mut dice = Dice::new(guest.seed);
-                for k in 0..guest.many {
-                    let own = dice.roll() * TAU;
-                    let (lag, lead) = (dice.about(1.0), if k == 0 { 0.0 } else { 1.0 });
-                    let t = (guest.since / guest.takes).clamp(0.0, 1.0);
-                    let (at, way) = along(&guest.way, t);
-                    let far = (way[0] * way[0] + way[1] * way[1]).sqrt().max(1e-3);
-                    let turn = way[1].atan2(way[0]);
-                    let ahead = [way[0] / far, way[1] / far];
-                    // A school breathes, and each in it has its place.
-                    let wide = 1.0 + 0.16 * (secs * 0.45 + own * 0.2).sin();
-                    let (x, y) = (lag * sort.room[0] * lead, dice.about(1.0) * sort.room[1] * wide * lead);
-                    let z = dice.about(1.0) * sort.room[2] * wide * lead + 0.10 * (secs * 0.8 + own).sin() * lead;
-                    let place = [at[0] + ahead[0] * x - ahead[1] * y, at[1] + ahead[1] * x + ahead[0] * y, at[2] + z];
-                    let turn = turn + 0.12 * (secs * 0.6 + own).sin() * lead;
-                    let size = guest.size * mix(1.0, dice.between(0.8, 1.15), lead);
-                    let steep = if shape == JELLY {
-                        // It swims with its top ahead, and rather up than on.
-                        0.12 * (secs * 0.2 + own).sin() - 0.6 * far.atan2(way[2].max(0.05))
-                    } else {
-                        way[2].atan2(far)
-                    };
-                    let mark = (own * 7.0).fract();
-                    // Of the jellyfish every other one is white, and those
-                    // between are pink.
-                    let mark = if shape == JELLY { 0.36 * mark + 0.62 * (k % 2) as f32 } else { mark };
-                    last = put(place, turn, size, own, steep, mark);
-                }
+                guest.each(&self.octopuses.ground, secs, |at, turn, size, beat, steep, own| last = put(at, turn, size, beat, steep, own));
             }
             *run = (first, last - first);
         }
@@ -438,6 +478,49 @@ mod tests {
             }
             for (home, (all, within)) in HOMES.iter().zip(found) {
                 assert!(within * 100 < all, "{:?} {within} of {all}", home.at);
+            }
+        }
+    }
+
+    #[test]
+    fn no_visitor_goes_through_a_coral() {
+        for ground in super::super::ultra::grounds() {
+            let mut guests = Guests::new(ground.clone());
+            for n in 0..40 * SORTS.len() {
+                let mut guest = guests.guest(n % SORTS.len());
+                let (jelly, takes) = (SORTS[guest.sort].shape == JELLY, guest.takes);
+                let mut was: Vec<V3> = Vec::new();
+                for k in 0..=400 {
+                    guest.since = takes * k as f32 / 400.0;
+                    let mut now = Vec::new();
+                    guest.each(ground, 3.0 + guest.since, |at, turn, size, _, steep, _| {
+                        assert!(at.iter().all(|v| v.is_finite()) && at[2] < 3.5, "{at:?}");
+                        // All of its length, or for a jellyfish its height.
+                        let ((s, c), (sin, cos)) = (steep.sin_cos(), turn.sin_cos());
+                        for part in 0..=8 {
+                            let far = part as f32 / 8.0;
+                            let p = if jelly {
+                                let down = far * HANGS * size;
+                                [at[0] + cos * down * s, at[1] + sin * down * s, at[2] - down * c]
+                            } else {
+                                let on = (far - 0.5) * size;
+                                [at[0] + cos * on * c, at[1] + sin * on * c, at[2] + on * s]
+                            };
+                            assert!(p[2] > ground.crown([p[0], p[1]], 0.0), "{} {p:?} {at:?}", SORTS[guest.sort].shape);
+                        }
+                        now.push(at);
+                    });
+                    for (a, b) in was.iter().zip(&now) {
+                        // It does not leap over anything.
+                        let (up, on) = ((b[2] - a[2]).abs(), (b[0] - a[0]).hypot(b[1] - a[1]));
+                        assert!(if jelly { up / (takes / 400.0) < 0.5 } else { up / on.max(0.02) < 1.0 }, "{} {a:?} {b:?}", SORTS[guest.sort].shape);
+                    }
+                    // Nor does one jellyfish through another.
+                    for (n, a) in now.iter().enumerate().filter(|_| jelly) {
+                        assert!(now[..n].iter().all(|b| (b[0] - a[0]).hypot(b[1] - a[1]) > 1.05), "{now:?}");
+                    }
+                    was = now;
+                }
             }
         }
     }

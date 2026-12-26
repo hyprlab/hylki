@@ -24,6 +24,9 @@ pub(super) struct Ground {
     tall: Vec<f32>,
     /// The highest of that a hand's breadth around, to find a way quickly.
     about: Vec<f32>,
+    /// Two smooth covers over all of it, nowhere lower than what is below: one
+    /// for those that swim along, and a steeper one.
+    lids: [Vec<f32>; 2],
     /// The same without its edges: how high a body lies on it.
     soft: Vec<f32>,
     /// Whether nothing lives on top there: it is stone or sand.
@@ -76,12 +79,13 @@ impl Ground {
         for _ in 0..2 {
             wild = Self::blurred(&wild, 2);
         }
-        let most = |of: &[f32], (dx, dy): (i32, i32)| -> Vec<f32> {
+        let most = |of: &[f32], by: i32, (dx, dy): (i32, i32)| -> Vec<f32> {
             let at = |i: i32, j: i32| of[j.clamp(0, Self::DEEP as i32 - 1) as usize * Self::WIDE + i.clamp(0, Self::WIDE as i32 - 1) as usize];
-            (0..of.len() as i32).map(|n| (-4..=4).map(|k| at(n % Self::WIDE as i32 + k * dx, n / Self::WIDE as i32 + k * dy)).fold(f32::MIN, f32::max)).collect()
+            (0..of.len() as i32).map(|n| (-by..=by).map(|k| at(n % Self::WIDE as i32 + k * dx, n / Self::WIDE as i32 + k * dy)).fold(f32::MIN, f32::max)).collect()
         };
-        let about = most(&most(&tall, (1, 0)), (0, 1));
-        Self { high, tall, about, soft, bare, wild }
+        let about = most(&most(&tall, 4, (1, 0)), 4, (0, 1));
+        let lids = [0.75, 1.8].map(|steep| Self::covered(&tall, steep));
+        Self { high, tall, about, lids, soft, bare, wild }
     }
 
     /// How high some of the things reach: those that are firm, and all of
@@ -137,6 +141,30 @@ impl Ground {
                 }
             }
         }
+    }
+
+    /// A cover over `tall` that is no steeper than that anywhere.
+    fn covered(tall: &[f32], steep: f32) -> Vec<f32> {
+        let mut lid = tall.to_vec();
+        let (wide, count) = (Self::WIDE as i32, tall.len() as i32);
+        // From one corner to the other and back, each as high as those before
+        // it let it be low.
+        for back in [false, true] {
+            for n in 0..count {
+                let n = if back { count - 1 - n } else { n };
+                let (i, j) = (n % wide, n / wide);
+                for (dx, dy, far) in [(-1, 0, 1.0), (0, -1, 1.0), (-1, -1, std::f32::consts::SQRT_2), (1, -1, std::f32::consts::SQRT_2)] {
+                    let (x, y) = if back { (i - dx, j - dy) } else { (i + dx, j + dy) };
+                    if (0..wide).contains(&x) && (0..Self::DEEP as i32).contains(&y) {
+                        lid[n as usize] = lid[n as usize].max(lid[(y * wide + x) as usize] - steep * far * Self::CELL);
+                    }
+                }
+            }
+        }
+        // Rounded where it bends, and as much higher as that may take off.
+        let mut lid = Self::blurred(&Self::blurred(&lid, 5), 5);
+        lid.iter_mut().for_each(|v| *v += steep * 5.0 * Self::CELL * std::f32::consts::SQRT_2);
+        lid
     }
 
     fn blurred(from: &[f32], by: i32) -> Vec<f32> {
@@ -238,6 +266,16 @@ impl Ground {
             }
         }
         None
+    }
+
+    /// How high one has to be there to pass over everything with ease.
+    pub(super) fn lid(&self, at: V2) -> f32 {
+        Self::read(&self.lids[0], at)
+    }
+
+    /// The same for one that may go up and down more steeply.
+    pub(super) fn steep_lid(&self, at: V2) -> f32 {
+        Self::read(&self.lids[1], at)
     }
 
     /// The highest of everything close by.
