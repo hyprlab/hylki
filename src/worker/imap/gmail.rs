@@ -159,7 +159,7 @@ where
 {
     use async_imap::imap_proto::{AttributeValue, Response, Status};
     let cmd = format!("UID FETCH {} (UID X-GM-MSGID)", uid_set(uids));
-    wire(&cmd);
+    wire(&cmd)?;
     let id = session.run_command(&cmd).await?;
     let mut out = Vec::new();
     loop {
@@ -307,7 +307,7 @@ where
 {
     use async_imap::imap_proto::{Response, Status};
     let cmd = format!("UID FETCH {} (UID X-GM-LABELS)", uid_set(uids));
-    wire(&cmd);
+    wire(&cmd)?;
     let id = session.run_command(&cmd).await?;
     let mut out = std::collections::HashMap::new();
     loop {

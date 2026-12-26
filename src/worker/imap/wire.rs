@@ -2,6 +2,7 @@
 //! (#132): selection, UID sets, mailbox names, and thin wrappers that log
 //! the command and its verdict.
 
+use async_imap::error::{Error, ValidateError};
 use async_imap::types::Fetch;
 use async_imap::Session;
 use futures::TryStreamExt;
@@ -18,8 +19,17 @@ use crate::worker::imap::fetch_mode::compact_parse_error;
 use crate::worker::imap::stream::ImapIo;
 use crate::worker::imap::ImapSession;
 
-pub(in crate::worker) fn wire(cmd: &str) {
+/// Log a command about to be sent, or refuse it. One command is one line: a
+/// line break inside it would start a second one, run by the server as the
+/// user's own, and async-imap checks only some of what it is given. Every
+/// command comes through here first, whatever its text was made from.
+pub(in crate::worker) fn wire(cmd: &str) -> Result<(), Error> {
+    if let Some(c) = cmd.chars().find(|c| matches!(c, '\r' | '\n' | '\0')) {
+        tracing::warn!(target: "hylki::imap", "not sent, it holds a line break: {cmd:?}");
+        return Err(Error::Validate(ValidateError(c)));
+    }
     tracing::debug!(target: "hylki::imap", "> {cmd}");
+    Ok(())
 }
 
 pub(super) fn wired<T>(cmd: &str, r: &Result<T, async_imap::error::Error>) {
@@ -44,7 +54,7 @@ pub(super) async fn sel(
     path: &str,
 ) -> Result<async_imap::types::Mailbox, async_imap::error::Error> {
     let cmd = format!("SELECT {}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     session.as_mut().set_selected_folder(None);
     let r = session.select(path).await;
     if r.is_ok() {
@@ -60,7 +70,7 @@ pub(super) async fn exam(
     path: &str,
 ) -> Result<async_imap::types::Mailbox, async_imap::error::Error> {
     let cmd = format!("EXAMINE {}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     session.as_mut().set_selected_folder(None);
     let r = session.examine(path).await;
     if r.is_ok() {
@@ -109,7 +119,7 @@ pub(super) async fn fetch_uids<'a, S1: AsRef<str>, S2: AsRef<str>>(
 > {
     let (set, items) = (set.as_ref().to_string(), items.as_ref().to_string());
     let cmd = format!("UID FETCH {set} {items}");
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.uid_fetch(set, items).await;
     wired(&cmd, &r);
     r
@@ -125,7 +135,7 @@ pub(super) async fn store_uids<'a, S1: AsRef<str>, S2: AsRef<str>>(
 > {
     let (set, query) = (set.as_ref().to_string(), query.as_ref().to_string());
     let cmd = format!("UID STORE {set} {query}");
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.uid_store(set, query).await;
     wired(&cmd, &r);
     r
@@ -137,7 +147,7 @@ pub(super) async fn copy_uids(
     dest: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("UID COPY {set} {}", quote_mailbox(dest));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.uid_copy(set, quote_mailbox(dest)).await;
     wired(&cmd, &r);
     r
@@ -149,7 +159,7 @@ pub(super) async fn mv_uids(
     dest: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("UID MOVE {set} {}", quote_mailbox(dest));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.uid_mv(set, dest).await;
     wired(&cmd, &r);
     r
@@ -164,7 +174,7 @@ pub(super) async fn expunge_uids<'a, S: AsRef<str>>(
 > {
     let set = set.as_ref().to_string();
     let cmd = format!("UID EXPUNGE {set}");
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.uid_expunge(set).await;
     wired(&cmd, &r);
     r
@@ -177,7 +187,7 @@ pub(super) async fn expunge_all<'a>(
     async_imap::error::Error,
 > {
     let cmd = "EXPUNGE";
-    wire(cmd);
+    wire(cmd)?;
     let r = session.expunge().await;
     wired(cmd, &r);
     r
@@ -188,7 +198,7 @@ pub(super) async fn search_uids<S: AsRef<str>>(
     query: S,
 ) -> Result<std::collections::HashSet<u32>, async_imap::error::Error> {
     let cmd = format!("UID SEARCH {}", query.as_ref());
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.uid_search(query.as_ref()).await;
     wired(&cmd, &r);
     r
@@ -202,7 +212,7 @@ where
 {
     if session.as_mut().capabilities().is_none() {
         let cmd = "CAPABILITY";
-        wire(cmd);
+        wire(cmd).ok()?;
         let r = session.capabilities().await;
         wired(cmd, &r);
         let caps = r.ok()?;
@@ -234,7 +244,9 @@ where
     }
     let version = env!("CARGO_PKG_VERSION");
     let cmd = format!("ID (\"name\" \"Hylki\" \"version\" \"{version}\" \"vendor\" \"Hyprlab\")");
-    wire(&cmd);
+    if wire(&cmd).is_err() {
+        return;
+    }
     let r = session
         .id([
             ("name", Some("Hylki")),
@@ -259,7 +271,7 @@ pub(super) async fn search_count(session: &mut ImapSession, query: &str) -> Opti
         return None;
     }
     let cmd = format!("UID SEARCH RETURN (COUNT) {query}");
-    wire(&cmd);
+    wire(&cmd).ok()?;
     session.as_mut().hold_untagged(b"* ESEARCH ");
     let answered = match session.run_command(&cmd).await {
         Ok(id) => loop {
@@ -303,7 +315,7 @@ pub(super) async fn create_box(
     path: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("CREATE {}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.create(path).await;
     wired(&cmd, &r);
     r
@@ -314,7 +326,7 @@ pub(super) async fn subscribe_box(
     path: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("SUBSCRIBE {}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.subscribe(path).await;
     wired(&cmd, &r);
     r
@@ -325,7 +337,7 @@ pub(super) async fn unsubscribe_box(
     path: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("UNSUBSCRIBE {}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.unsubscribe(path).await;
     wired(&cmd, &r);
     r
@@ -337,7 +349,7 @@ pub(super) async fn rename_box(
     to: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("RENAME {} {}", quote_mailbox(from), quote_mailbox(to));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.rename(from, to).await;
     wired(&cmd, &r);
     r
@@ -348,7 +360,7 @@ pub(super) async fn delete_box(
     path: &str,
 ) -> Result<(), async_imap::error::Error> {
     let cmd = format!("DELETE {}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.delete(path).await;
     wired(&cmd, &r);
     r
@@ -360,12 +372,14 @@ pub(super) async fn box_status(
     items: &str,
 ) -> Result<async_imap::types::Mailbox, async_imap::error::Error> {
     let cmd = format!("STATUS {} {items}", quote_mailbox(path));
-    wire(&cmd);
+    wire(&cmd)?;
     let r = session.status(path, items).await;
     wired(&cmd, &r);
     r
 }
 
+/// async-imap puts the folder name of an APPEND in quotes as it stands,
+/// unlike every other command's, so it is escaped here.
 pub(super) async fn append_msg(
     session: &mut ImapSession,
     path: &str,
@@ -378,8 +392,8 @@ pub(super) async fn append_msg(
         flags.unwrap_or(""),
         raw.len()
     );
-    wire(&cmd);
-    let r = session.append(path, flags, None, raw).await;
+    wire(&cmd)?;
+    let r = session.append(escaped(path), flags, None, raw).await;
     wired(&cmd, &r);
     r
 }
@@ -398,25 +412,34 @@ pub(super) async fn append_dated(
         date.unwrap_or(""),
         raw.len()
     );
-    wire(&cmd);
-    let r = session.append(path, flags, date, raw).await;
+    wire(&cmd)?;
+    let r = session.append(escaped(path), flags, date, raw).await;
     wired(&cmd, &r);
     r
 }
 
-/// A mailbox name as an IMAP quoted string: backslashes and quotes escaped,
-/// the whole wrapped in quotes (RFC 3501 §4.3).
-pub(super) fn quote_mailbox(name: &str) -> String {
-    let mut out = String::with_capacity(name.len() + 2);
-    out.push('"');
-    for c in name.chars() {
+/// Text for the inside of an IMAP quoted string: backslashes and quotes
+/// escaped (RFC 3501 §4.3). A line break has no escape; [`wire`] refuses it.
+fn escaped(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 2);
+    for c in text.chars() {
         if c == '"' || c == '\\' {
             out.push('\\');
         }
         out.push(c);
     }
-    out.push('"');
     out
+}
+
+/// Any text as an IMAP quoted string. What a message, a link or a person
+/// supplied goes into a command through here and no other way.
+pub(super) fn quoted(text: &str) -> String {
+    format!("\"{}\"", escaped(text))
+}
+
+/// A mailbox name as an IMAP quoted string.
+pub(super) fn quote_mailbox(name: &str) -> String {
+    quoted(name)
 }
 
 /// A LIST or LSUB name as the server meant it. imap-proto hands a quoted
@@ -456,7 +479,7 @@ pub(super) async fn logged_fetch(
     query: &str,
 ) -> Result<Vec<Fetch>, async_imap::error::Error> {
     let cmd = format!("FETCH {range} {query}");
-    wire(&cmd);
+    wire(&cmd)?;
     let r: Result<Vec<Fetch>, async_imap::error::Error> =
         async { session.fetch(range, query).await?.try_collect().await }.await;
     wired(&cmd, &r);

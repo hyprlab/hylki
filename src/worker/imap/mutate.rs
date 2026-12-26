@@ -7,7 +7,7 @@ use futures::TryStreamExt;
 use crate::worker::imap::wire::{
     copy_uids, create_box, delete_box, expunge_all, expunge_uids, has_capability, imap_unquote,
     mv_uids, quote_mailbox, rename_box, sel, select_for_write, store_uids, subscribe_box, uid_set,
-    unsubscribe_box,
+    unsubscribe_box, wire,
 };
 use crate::worker::imap::ImapSession;
 
@@ -288,6 +288,7 @@ pub(super) async fn rename_folder(
     // them. So they are listed first, and each one's subscription is moved too.
     // async-imap sends the pattern as given: quoted here, names have spaces.
     let pattern = quote_mailbox(&format!("{old_path}*"));
+    wire(&format!("LIST \"\" {pattern}"))?;
     let children: Vec<String> = match session.list(Some(""), Some(&pattern)).await {
         Ok(stream) => stream
             .try_collect::<Vec<async_imap::types::Name>>()
