@@ -105,6 +105,20 @@ every tag. Nothing is published from CI: the release attaches the two
 AppImages, and Flatout on hylki.hyprlab.co serves each channel's newest one
 with the `.zsync` file AppImage updaters read.
 
+## Arch binary tarball
+
+`tools/build-arch.sh` produces
+`packaging/out/hylki-<version>-arch-<arch>.tar.zst`, containing the release
+binary, desktop entries, metainfo, icons, compiled translations and `LICENSE`,
+linked against stock Arch libraries (for downstream packaging such as an AUR
+`-bin` package). On Arch it builds in place; on other distributions it starts
+an Arch container with podman. A beta version builds with the `beta` feature
+as the Flatpak and AppImage betas do.
+
+`.github/workflows/build-arch.yml` builds it for x86_64 and aarch64 on every
+tag and unpacks each tarball in a clean Arch container to check its libraries
+and metadata. Nothing is published from CI.
+
 ## Your own OAuth client
 
 Google and Dropbox clients can be compiled in at build time; see
