@@ -12,7 +12,7 @@ use super::cubes::{self, Cubes};
 use super::camera::{smooth, Layout, Pose, Rect, EYE, RADIUS};
 use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
-use super::waves;
+use super::waves::{self, Trio};
 use super::lift::{self, Heading};
 use super::live::{fit, Hues, Moment, Wants};
 use super::place::{Made, Place, Room};
@@ -134,7 +134,7 @@ pub(super) struct View<'a> {
     pub(super) cubed: f32,
     pub(super) cubes: &'a Cubes,
     pub(super) lamp: LampLook,
-    pub(super) waves: Stance,
+    pub(super) waves: &'a Trio,
     /// The wall of all messages, as far as it is up.
     pub(super) wall: Option<WallView<'a>>,
 }
@@ -695,10 +695,9 @@ impl Painter {
         self.gl.draw(&self.ball);
         // SAFETY: as above.
         unsafe { self.gl.raw.viewport(0, 0, side, side) };
-        let stance = &view.waves;
-        u.i("uKind", 0).matrix("uTurn", &stance.turn).f("uShift", 2.0).f("uLevel", stance.level).f("uPressed", stance.pressed);
-        for held in (0..3).map(|i| waves::held(stance, i)) {
-            u.matrix("uMatrix", &held.matrix).v4("uAt", held.at).v4("uPoke", held.poke).v2("uSwell", held.swell.0, held.swell.1);
+        u.i("uKind", 0).f("uShift", 2.0).f("uPressed", view.waves.pressed()).v4("uPoke", [0.0; 4]);
+        for held in (0..3).map(|i| view.waves.held(i)) {
+            u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level).v2("uSwell", held.swell.0, held.swell.1);
             self.gl.draw(&self.wave);
         }
         // Nothing else has one.
@@ -719,7 +718,7 @@ impl Painter {
             (view.layout.nearer, view.nearer.stance.level, view.arrows, 3.0, hue),
             (view.layout.cubes, view.cubes.level(), view.cubed, 2.0, hue),
             (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
-            (view.layout.waves, view.waves.level, view.arrows, 0.0, hue),
+            (view.layout.waves, view.waves.level(), view.arrows, 0.0, hue),
         ] {
             if shown <= 0.0 {
                 continue;

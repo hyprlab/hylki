@@ -323,7 +323,7 @@ impl HoloStage {
             cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.cubes]),
             cubes: &inner.cubes_drawn.borrow(),
             lamp: inner.lamp.look(),
-            waves: inner.waves.stance(),
+            waves: &inner.waves.drawn.borrow(),
             wall: Some(WallView { wall: &wall, plan: &plan }).filter(|w| w.wall.shows()),
         };
         painter.draw(&view, || area.attach_buffers())
