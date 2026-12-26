@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The server’s name could not be found."
+msgstr ""
+
 msgid "The server’s address is not valid."
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Reset the Mail Cache?"
 msgstr ""
 
 msgid "Reset"
-msgstr ""
-
-msgid "Anyone who can read your files, or a backup of them, can then read the mail kept on this computer, including mail that is end-to-end encrypted on the server."
 msgstr ""

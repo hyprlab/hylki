@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Not imported"
+msgstr ""
+
 msgid "vCard files"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Move to another address book"
-msgstr ""
-
-msgid "Selected"
 msgstr ""

@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Quote Selection"
+msgstr ""
+
 msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
 msgstr ""
 
@@ -356,7 +359,4 @@ msgid "Issued by {name}."
 msgstr ""
 
 msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
 msgstr ""

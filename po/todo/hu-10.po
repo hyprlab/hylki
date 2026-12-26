@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Due Tomorrow"
+msgstr ""
+
 msgid "Due in a Week"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Added"
 msgstr ""
 
 msgid "Send Without an Attachment?"
-msgstr ""
-
-msgid "The message mentions “{word}”, but nothing is attached."
 msgstr ""

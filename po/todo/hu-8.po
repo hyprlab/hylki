@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
+msgstr ""
+
 msgid "Mail Cache Key Missing"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Notes"
 msgstr ""
 
 msgid "Delete Event"
-msgstr ""
-
-msgid "Every"
 msgstr ""

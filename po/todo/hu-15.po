@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
 msgid "From:"
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Right-click a marked phrase for suggestions."
 msgstr ""
 
 msgid "Checker"
-msgstr ""
-
-msgid "Harper"
 msgstr ""

@@ -463,6 +463,9 @@ msgstr "個人用"
 msgid "There is no data folder to keep calendars in."
 msgstr "カレンダーを保存するデータフォルダーがありません。"
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "購読にはEvolution Data Serverが必要ですが、利用できません。"
 

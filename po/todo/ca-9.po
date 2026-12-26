@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
 msgid "The subject is not encrypted."
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Text fields and the composer need this key."
 msgstr ""
 
 msgid "Later today ({time})"
-msgstr ""
-
-msgid "Saturday morning ({time})"
 msgstr ""

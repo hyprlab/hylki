@@ -23,6 +23,9 @@ msgstr ""
 msgid "Import Mail…"
 msgstr ""
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 

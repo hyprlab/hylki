@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Selected"
+msgstr ""
+
 msgid "Add a person by name or address"
 msgstr ""
 
@@ -327,7 +330,4 @@ msgid "Saturday morning ({time})"
 msgstr ""
 
 msgid "Unsnooze"
-msgstr ""
-
-msgid "Keep Folders"
 msgstr ""

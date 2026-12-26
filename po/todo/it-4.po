@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
 msgid "Add Folders…"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Offline: there is no network connection. Mail syncs again once the networ
 msgstr ""
 
 msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
-msgstr ""
-
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""

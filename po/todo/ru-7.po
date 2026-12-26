@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
 msgid "This key is not editable."
 msgstr ""
 
@@ -327,7 +330,4 @@ msgid "{key} is already the key for “{action}”. Press Return to replace it, 
 msgstr ""
 
 msgid "Restore the Default Shortcuts?"
-msgstr ""
-
-msgid "Every key changed here goes back to its default."
 msgstr ""

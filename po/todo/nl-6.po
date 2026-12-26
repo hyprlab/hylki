@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Send Now"
+msgstr ""
+
 msgid "Insert signature"
 msgstr ""
 
@@ -317,7 +320,4 @@ msgid "Puts the code on the clipboard"
 msgstr ""
 
 msgid "Not sent:"
-msgstr ""
-
-msgid "Remote content is blocked to protect your privacy."
 msgstr ""

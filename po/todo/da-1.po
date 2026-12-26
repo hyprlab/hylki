@@ -25,6 +25,9 @@ msgstr ""
 msgid "Task Panel"
 msgstr ""
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
@@ -349,7 +352,4 @@ msgid ""
 "Enter the password of your OpenPGP key in Sequoia’s key store:\n"
 "{uid}\n"
 "{fingerprint}"
-msgstr ""
-
-msgid "Wrong password. Try again."
 msgstr ""

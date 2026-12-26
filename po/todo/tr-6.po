@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Send Without a Subject?"
+msgstr ""
+
 msgid "The message has no subject."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Tells the organizer you will be there"
 msgstr ""
 
 msgid "Tells the organizer you might be there"
-msgstr ""
-
-msgid "Tells the organizer you will not be there"
 msgstr ""

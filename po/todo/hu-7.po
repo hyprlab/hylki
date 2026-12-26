@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Sender is in Contacts"
+msgstr ""
+
 msgid "Sender is not in Contacts"
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Reset Cache…"
 msgstr ""
 
 msgid "Keyring Unavailable"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
 msgstr ""

@@ -220,6 +220,9 @@ msgstr ""
 msgid "There is no data folder to keep calendars in."
 msgstr ""
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Template saved to {folder} in {account}"
 msgstr ""
 
 msgid "Could not load the template."
-msgstr ""
-
-msgid "Message discarded"
 msgstr ""

@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
 msgid "Signed by {signer} with an expired certificate"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
 msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
 msgstr ""

@@ -470,6 +470,9 @@ msgstr "Personnel"
 msgid "There is no data folder to keep calendars in."
 msgstr "Il n’y a pas de dossier de données pour conserver les agendas."
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Les abonnements nécessitent Evolution Data Server, qui n’est pas disponible."

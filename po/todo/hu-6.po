@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Queued {ago}"
+msgstr ""
+
 msgid "(no recipients)"
 msgstr ""
 
@@ -311,7 +314,4 @@ msgid "Reply-To address"
 msgstr ""
 
 msgid "Message body"
-msgstr ""
-
-msgid "Sender is in Contacts"
 msgstr ""

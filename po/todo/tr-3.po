@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr ""
 
@@ -325,7 +328,4 @@ msgid "Time zone"
 msgstr ""
 
 msgid "Repeat"
-msgstr ""
-
-msgid "End repeat"
 msgstr ""

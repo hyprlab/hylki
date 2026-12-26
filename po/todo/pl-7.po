@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Addresses, separated by commas"
+msgstr ""
+
 msgid "Permanently deletes the message."
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Sort A to Z"
 msgstr ""
 
 msgid "Sort Z to A"
-msgstr ""
-
-msgid "Open “{name}”?"
 msgstr ""

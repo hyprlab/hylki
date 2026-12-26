@@ -455,6 +455,9 @@ msgstr "个人"
 msgid "There is no data folder to keep calendars in."
 msgstr "没有用于保存日历的数据文件夹。"
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "订阅功能需要 Evolution Data Server，但它不可用。"
 

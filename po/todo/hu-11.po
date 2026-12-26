@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr ""
+
 msgid "Send Anyway"
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Import Contacts"
 msgstr ""
 
 msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Not imported"
 msgstr ""

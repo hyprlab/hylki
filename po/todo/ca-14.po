@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
 msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
@@ -325,7 +328,4 @@ msgid "{name}, {address}, {date} and {time} are filled in from the original."
 msgstr ""
 
 msgid "Line above the quoted message"
-msgstr ""
-
-msgid "Undo after Discard"
 msgstr ""

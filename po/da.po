@@ -466,6 +466,9 @@ msgstr "Personlig"
 msgid "There is no data folder to keep calendars in."
 msgstr "Der er ingen datamappe til at gemme kalendere i."
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Abonnementer kræver Evolution Data Server, som ikke er tilgængelig."
 

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Email label"
+msgstr ""
+
 msgid "Phone label"
 msgstr ""
 
@@ -342,7 +345,4 @@ msgid "Any Date"
 msgstr ""
 
 msgid "{from} to {to}"
-msgstr ""
-
-msgid "Since {date}"
 msgstr ""

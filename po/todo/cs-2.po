@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "This message is encrypted with OpenPGP."
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Document"
 msgstr ""
 
 msgid "Spreadsheet"
-msgstr ""
-
-msgid "Presentation"
 msgstr ""

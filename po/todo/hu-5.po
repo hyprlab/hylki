@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Last week"
+msgstr ""
+
 msgid "Last month"
 msgstr ""
 
@@ -324,6 +327,3 @@ msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Queued {ago}"
-msgstr ""

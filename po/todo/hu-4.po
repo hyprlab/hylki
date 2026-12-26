@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Smart Folder"
+msgstr ""
+
 msgid "Single-key shortcuts are switched off, and Gmail keys with them. Turn them on in Settings → System."
 msgstr ""
 
@@ -353,7 +356,4 @@ msgid "Date"
 msgstr ""
 
 msgid "Newest messages"
-msgstr ""
-
-msgid "Last week"
 msgstr ""

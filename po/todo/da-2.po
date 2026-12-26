@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Wrong password. Try again."
+msgstr ""
+
 msgid "The key could not be unlocked: the password was wrong."
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Nothing confirms that the keys for {addresses} belong to them. If one is 
 msgstr ""
 
 msgid "OpenPGP Key"
-msgstr ""
-
-msgid "In Sequoia’s key store"
 msgstr ""

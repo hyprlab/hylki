@@ -17,6 +17,9 @@ msgstr ""
 msgid "Saved an attachment"
 msgstr ""
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 

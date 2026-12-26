@@ -16,6 +16,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+#. Signs.
+msgid "Shield"
+msgstr ""
+
 msgid "Lock"
 msgstr ""
 

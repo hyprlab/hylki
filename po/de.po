@@ -472,6 +472,9 @@ msgstr "Persönlich"
 msgid "There is no data folder to keep calendars in."
 msgstr "Es ist kein Datenordner zum Speichern von Kalendern vorhanden."
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Abonnements erfordern »Evolution Data Server«, der nicht installiert ist."

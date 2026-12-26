@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "authenticates"
+msgstr ""
+
 msgid "No usage set"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "The server’s answer could not be read."
 msgstr ""
 
 msgid "Nothing answers at that address. Check that the server is running."
-msgstr ""
-
-msgid "The server’s name could not be found."
 msgstr ""

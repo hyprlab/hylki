@@ -14,5 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""

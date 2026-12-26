@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Nothing to Translate Yet"
+msgstr ""
+
 msgid "Write something first, or select the text to translate."
 msgstr ""
 
@@ -316,9 +319,3 @@ msgstr ""
 
 msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
 msgstr ""
-
-msgid "Move {n} Contact?"
-msgid_plural "Move {n} Contacts?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""

@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 

@@ -252,6 +252,9 @@ msgstr ""
 msgid "There is no data folder to keep calendars in."
 msgstr ""
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Birth day"
 msgstr ""
 
 msgid "Groups"
-msgstr ""
-
-msgid "Email label"
 msgstr ""

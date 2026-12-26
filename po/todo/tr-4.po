@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "End repeat"
+msgstr ""
+
 msgid "On date"
 msgstr ""
 
@@ -339,8 +342,3 @@ msgstr ""
 
 msgid "Add Calendar"
 msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""

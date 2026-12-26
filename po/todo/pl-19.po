@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "This Week"
+msgstr ""
+
 msgid "Completed ({n})"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off S
 msgstr ""
 
 msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
 msgstr ""

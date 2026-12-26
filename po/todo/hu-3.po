@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Since {date}"
+msgstr ""
+
 msgid "Until {date}"
 msgstr ""
 
@@ -330,7 +333,4 @@ msgid "Calendars"
 msgstr ""
 
 msgid "Tag"
-msgstr ""
-
-msgid "Smart Folder"
 msgstr ""

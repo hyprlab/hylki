@@ -14,6 +14,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Read-only"
 msgstr ""
 
@@ -321,7 +326,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Send Unencrypted"
-msgstr ""
-
-msgid "Send Without a Subject?"
 msgstr ""

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Open “{name}”?"
+msgstr ""
+
 msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
 msgstr ""
 
@@ -340,7 +343,4 @@ msgid "Location"
 msgstr ""
 
 msgid "Time zone"
-msgstr ""
-
-msgid "Repeat"
 msgstr ""

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Show tasks in the calendar"
+msgstr ""
+
 msgid "Each task with a due date, on its day beside the events."
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
 
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
-msgstr ""
-
-msgid "This message is encrypted with OpenPGP."
 msgstr ""
