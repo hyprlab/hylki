@@ -5,12 +5,14 @@
 //!
 //! While the mode is on its way the sheets move back, one place after the
 //! other: the last one goes out of sight, and comes in again as the first.
+//! Its name beside it says so too (see `holo_label`).
 
 use std::cell::RefCell;
 
 use gtk::cairo;
 use gtk::prelude::*;
 
+use super::holo_label;
 use super::unified_ring::{follow_hover, set_busy, Motion, Tick};
 
 const SIZE: i32 = 16;
@@ -78,12 +80,18 @@ pub(crate) fn holo_comes(on: bool) {
             }
         }
     });
+    holo_label::say_loading(on);
 }
 
 /// It is there, over the whole window: the icon is at rest when that is seen
 /// again.
 pub(crate) fn holo_came() {
     MOTION.with(Motion::drop_round);
+    holo_label::leave();
+}
+
+pub(super) fn is_coming() -> bool {
+    MOTION.with(Motion::is_busy)
 }
 
 /// Whether the window may be held up for a moment without the sheets being

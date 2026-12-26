@@ -138,6 +138,9 @@ impl HoloStage {
         inner.area.replace(Some(area));
         inner.face.set_opacity(UNSEEN);
         self.show_controls();
+        // The pointer is still in the window: on the icon, say, which would
+        // take its name away.
+        inner.stage.set_can_target(false);
         inner.stage.set_visible(true);
     }
 
@@ -228,6 +231,7 @@ impl HoloStage {
         let size = (inner.panes.width() as f32, inner.panes.height() as f32);
         inner.still.replace(still.map(|t| (t, size)));
         inner.changed.set(Instant::now());
+        inner.stage.set_can_target(true);
         inner.state.set(State::Opening);
         if let Some(area) = inner.area.borrow().as_ref() {
             area.queue_render();

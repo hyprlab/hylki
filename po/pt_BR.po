@@ -7458,9 +7458,6 @@ msgstr ""
 msgid "Reader View"
 msgstr "Modo de leitura"
 
-#. Dimming comes from the cover's own foreground, which
-#. is picked for the message theme — `dim-label` would
-#. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Carregando…"
 

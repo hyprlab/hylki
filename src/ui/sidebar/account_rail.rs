@@ -528,7 +528,7 @@ fn holo_row() -> gtk::ListBoxRow {
     hbox.set_halign(gtk::Align::Center);
     hbox.append(&super::holo_icon::holo_icon(&row));
     row.set_child(Some(&hbox));
-    row.set_tooltip_text(Some(&i18n("Holo Mode")));
+    super::holo_label::hang_holo_label(&row);
     row
 }
 
@@ -600,13 +600,7 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     row.set_has_tooltip(false);
     row.update_property(&[gtk::accessible::Property::Label(tip)]);
     let mut lines = tip.lines();
-    let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    body.set_valign(gtk::Align::Center);
-    let pad = LABEL_SHADOW as i32;
-    body.set_margin_start(pad + LABEL_ARROW_DEPTH as i32 + 10);
-    body.set_margin_end(pad + 10);
-    body.set_margin_top(pad + 6);
-    body.set_margin_bottom(pad + 6);
+    let body = label_body();
     if let Some(name) = lines.next() {
         let label = gtk::Label::new(Some(name));
         // Bold, at the size of the address under it.
@@ -628,15 +622,40 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
         }
         body.append(&label);
     }
+    hang_label(row, &body, draw_hover_shape, false, |pop| pop.popdown());
+}
+
+/// What the text of a hover label goes in, with the room its shape needs.
+pub(super) fn label_body() -> gtk::Box {
+    let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    body.set_valign(gtk::Align::Center);
+    let pad = LABEL_SHADOW as i32;
+    body.set_margin_start(pad + LABEL_ARROW_DEPTH as i32 + 10);
+    body.set_margin_end(pad + 10);
+    body.set_margin_top(pad + 6);
+    body.set_margin_bottom(pad + 6);
+    body
+}
+
+/// Show `body` beside `row` while the pointer is on it, over the bubble that
+/// `draw` draws. `leave` is to take it away once the pointer has left.
+/// `stays` leaves it there on a click, which otherwise puts it away.
+pub(super) fn hang_label(
+    row: &gtk::ListBoxRow,
+    body: &gtk::Box,
+    draw: impl Fn(&gtk::DrawingArea, &gtk::cairo::Context, i32, i32) + 'static,
+    stays: bool,
+    leave: impl Fn(&gtk::Popover) + 'static,
+) -> (gtk::Popover, gtk::DrawingArea) {
     // GTK's own arrow has a fixed size, larger than this wants: the bubble
     // and a smaller arrow are drawn as one shape behind the text.
     let shape = gtk::DrawingArea::new();
     shape.add_css_class("rail-hover-shape");
-    shape.set_draw_func(draw_hover_shape);
+    shape.set_draw_func(draw);
     let content = gtk::Overlay::new();
     content.set_child(Some(&shape));
-    content.add_overlay(&body);
-    content.set_measure_overlay(&body, true);
+    content.add_overlay(body);
+    content.set_measure_overlay(body, true);
     let pop = gtk::Popover::new();
     pop.add_css_class("rail-hover-label");
     pop.set_has_arrow(false);
@@ -691,7 +710,7 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     let away = put_away.clone();
     motion.connect_leave(move |_| {
         away.set(false);
-        p.popdown();
+        leave(&p);
     });
     row.add_controller(motion);
     // Any press on the item puts the label away: a pick moves on, and a
@@ -701,7 +720,10 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     press.set_button(0);
     press.set_propagation_phase(gtk::PropagationPhase::Capture);
     let p = pop.clone();
-    press.connect_pressed(move |_, _, _, _| {
+    press.connect_pressed(move |press, _, _, _| {
+        if stays && press.current_button() == gtk::gdk::BUTTON_PRIMARY {
+            return;
+        }
         put_away.set(true);
         p.popdown();
     });
@@ -710,7 +732,9 @@ fn hover_label(row: &gtk::ListBoxRow, tip: &str) {
     // goes with the row it named.
     let p = pop.clone();
     row.connect_unmap(move |_| p.popdown());
-    row.connect_destroy(move |_| pop.unparent());
+    let p = pop.clone();
+    row.connect_destroy(move |_| p.unparent());
+    (pop, shape)
 }
 
 /// Where a menu on a strip item (`row`, a strip row) points: its arrow's
@@ -763,7 +787,7 @@ const LABEL_SHADOW: f64 = 4.0;
 /// faint, as a popover's border is, over a soft shadow a pixel lower.
 /// The shadow is drawn here rather than by a CSS drop-shadow filter, which
 /// GTK only has from 4.20.
-fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h: i32) {
+pub(super) fn draw_hover_shape(area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h: i32) {
     use std::f64::consts::{FRAC_PI_2, PI};
     let (w, h) = (f64::from(w), f64::from(h));
     // Half a pixel in, so the 1px edge falls on whole pixels.

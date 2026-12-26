@@ -8008,9 +8008,6 @@ msgstr ""
 msgid "Reader View"
 msgstr "Olvasó nézet"
 
-#. Dimming comes from the cover's own foreground, which
-#. is picked for the message theme — `dim-label` would
-#. fade it against the app's instead.
 msgid "Loading…"
 msgstr "Betöltés…"
 

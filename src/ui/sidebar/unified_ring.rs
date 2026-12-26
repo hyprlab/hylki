@@ -80,6 +80,10 @@ impl Motion {
         self.round.get()
     }
 
+    pub(super) fn is_busy(&self) -> bool {
+        self.busy.get()
+    }
+
     /// Whether one round is about over or the next has hardly begun, when it
     /// goes so slowly that a held-up frame does not show.
     pub(super) fn is_between_rounds(&self) -> bool {
@@ -221,6 +225,14 @@ pub(super) fn follow_hover(motion: Shared, over: &impl IsA<gtk::Widget>, drawing
     let hover = gtk::EventControllerMotion::new();
     let (t, d) = (tick.clone(), drawing.clone());
     hover.connect_enter(move |_, _, _| set_hovered(motion, &t, &d, true));
+    // One built under a pointer that rests may get its enter before the leave
+    // of the one it takes the place of, and be left unlit with it.
+    let (t, d) = (tick.clone(), drawing.clone());
+    hover.connect_motion(move |_, _, _| {
+        if !motion.with(|m| m.hovered.get()) {
+            set_hovered(motion, &t, &d, true);
+        }
+    });
     let (t, d) = (tick.clone(), drawing.clone());
     hover.connect_leave(move |_| set_hovered(motion, &t, &d, false));
     over.add_controller(hover);
