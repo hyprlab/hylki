@@ -45,6 +45,8 @@ pub(super) struct Motion {
     /// What it stands for is under way: it is lit, whether the pointer is on
     /// it or not, and goes round after round.
     busy: Cell<bool>,
+    /// It goes round under the pointer too, at an easier pace.
+    plays: bool,
     /// How far this round has come, 0 to 1, and how fast it goes by now.
     round: Cell<f64>,
     pace: Cell<f64>,
@@ -54,6 +56,9 @@ pub(super) struct Motion {
 /// halfway, and slower by this part where one ends and the next begins.
 const ROUND_SECS: f64 = 0.60;
 const ROUND_SWING: f64 = 0.70;
+/// The pace under the pointer, to 1 for what is under way, or for a round to
+/// be over soon once the pointer is gone.
+const PLAY_PACE: f64 = 0.50;
 /// The time the first round takes to get going.
 const START_SECS: f64 = 0.22;
 /// A frame counts for this much of a round at most, so that a stall holds it
@@ -70,9 +75,15 @@ impl Motion {
             angle: Cell::default(),
             last_frame: Cell::default(),
             busy: Cell::default(),
+            plays: false,
             round: Cell::default(),
             pace: Cell::default(),
         }
+    }
+
+    /// One that goes round for as long as the pointer is on it.
+    pub(super) fn playful(self) -> Self {
+        Self { plays: true, ..self }
     }
 
     /// How far this round has come: 0 at rest, and again once it is over.
@@ -101,14 +112,17 @@ impl Motion {
     /// A round once begun is seen through, or it would break off halfway.
     fn go_round(&self, dt: f64) {
         let (busy, round) = (self.busy.get(), self.round.get());
-        if !busy && round == 0.0 {
+        let plays = !busy && self.plays && self.hovered.get();
+        let goes = busy || plays;
+        if !goes && round == 0.0 {
             return;
         }
         let dt = dt.clamp(0.0, LONGEST_FRAME);
-        let pace = (self.pace.get() + dt / START_SECS).min(1.0);
+        let (was, step) = (self.pace.get(), dt / START_SECS);
+        let pace = if plays { PLAY_PACE } else { 1.0 }.clamp(was - step, was + step);
         let swing = 1.0 - ROUND_SWING * (std::f64::consts::TAU * round).cos();
         let next = round + pace * swing * dt / ROUND_SECS;
-        let over = next >= 1.0 && !busy;
+        let over = next >= 1.0 && !goes;
         self.pace.set(if over { 0.0 } else { pace });
         self.round.set(if over { 0.0 } else { next.fract() });
     }
@@ -362,5 +376,39 @@ fn stroke_gradient(
         cr.new_sub_path();
         cr.arc(cx, cy, r, start, end);
         let _ = cr.stroke();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// How far it has come after each of `frames`, at 60 a second.
+    fn rounds(motion: &Motion, from: i64, frames: i64) -> Vec<f64> {
+        (from..from + frames)
+            .map(|n| {
+                motion.advance(n * 16_667);
+                motion.round()
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_playful_one_goes_round_under_the_pointer_and_sees_the_round_through() {
+        let motion = Motion::new(7.0, 0.3).playful();
+        motion.hovered.set(true);
+        let on = rounds(&motion, 0, 240);
+        assert!(on.windows(2).filter(|two| two[1] < two[0]).count() >= 2, "round after round");
+        motion.hovered.set(false);
+        let off = rounds(&motion, 240, 200);
+        assert!(off[0] > 0.0 && off.windows(2).all(|two| two[1] == 0.0 || two[1] > two[0]), "no way back");
+        assert!(motion.at_rest() && motion.round() == 0.0);
+    }
+
+    #[test]
+    fn the_ring_only_turns_under_the_pointer() {
+        let motion = Motion::new(2.4, 0.45);
+        motion.hovered.set(true);
+        assert!(rounds(&motion, 0, 60).iter().all(|round| *round == 0.0) && motion.angle() > 0.0);
     }
 }

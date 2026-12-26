@@ -3,9 +3,10 @@
 //! colors that wander slowly and blend, with a little of their light around
 //! it, eased in and out as the unified button's ring is (see `unified_ring`).
 //!
-//! While the mode is on its way the sheets move back, one place after the
-//! other: the last one goes out of sight, and comes in again as the first.
-//! Its name beside it says so too (see `holo_label`).
+//! Meanwhile the sheets move back, one place after the other: the last one
+//! goes out of sight, and comes in again as the first. They do so at an easy
+//! pace under the pointer, and faster while the mode is on its way. Its
+//! name beside it says that too (see `holo_label`).
 
 use std::cell::RefCell;
 
@@ -63,7 +64,7 @@ const GAP: f64 = 1.5;
 const BELOW: f64 = 1.5;
 
 thread_local! {
-    static MOTION: Motion = Motion::new(TURN_SECS, EASE_SECS);
+    static MOTION: Motion = Motion::new(TURN_SECS, EASE_SECS).playful();
     /// The icons there are: the rail is built anew on every pick, and the
     /// floating sidebar has one too.
     static ICONS: RefCell<Vec<(gtk::glib::WeakRef<gtk::DrawingArea>, Tick)>> = const { RefCell::new(Vec::new()) };
