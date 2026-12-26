@@ -476,6 +476,7 @@ impl AppModel {
             }
             BulkAction::DeleteForever => self.confirm_purge(messages, &sender),
             BulkAction::Snooze | BulkAction::Unsnooze => self.apply_snooze(action, messages),
+            BulkAction::ApplyFilters => self.apply_filters_to(&messages, &sender),
             // Archive/Delete/Spam remove every selected row. Doing that one
             // at a time blocks the UI thread (a render cycle per message) and
             // trips GTK's "app is not responding" dialog for large selections.

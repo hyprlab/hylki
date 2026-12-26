@@ -149,6 +149,7 @@ pub(super) fn demo_filters() -> Vec<config::FilterRule> {
         forward_since: 0,
         mark_read: false,
         delete: false,
+        manual_only: false,
     };
     vec![
         mk(

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **A key for the filters** (#888, asked for by tledford4). Ctrl+Shift+Y runs
+  them over the messages you have selected, or over the open folder when fewer
+  than two are. **Apply Filters** in the command palette does the same, and
+  the key can be changed in Settings → System → Customize Shortcuts.
+- **Filters that never run by themselves** (#888). **Run only when you apply
+  filters**, in a filter's editor, keeps it away from arriving mail, for a
+  cleanup you start yourself.
+- **Fixed: Apply Now took a minute and a half to finish** on Microsoft 365,
+  JMAP and POP3 accounts, however soon the mail was done.
 - **Contacts of your online accounts, without Evolution or GNOME Contacts**
   (#882, asked for by mfreeman72). Where Evolution Data Server is not
   installed, Hylki now syncs the address books of GNOME Online Accounts itself:

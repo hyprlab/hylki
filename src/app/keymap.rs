@@ -7,6 +7,7 @@ use relm4::prelude::*;
 use crate::i18n::i18n;
 use crate::ui::keymap::{keys_tooltip, Command, Shortcut};
 
+use super::filter_run::FilterScope;
 use super::read_history::HistoryStep;
 use super::{AppModel, AppMsg, AppModelWidgets};
 
@@ -79,6 +80,7 @@ impl AppModel {
             Command::ViewSource => AppMsg::ViewSource,
             Command::PlainText => AppMsg::TogglePlainText,
             Command::RemoteContent => AppMsg::LoadRemoteContent,
+            Command::ApplyFilters => AppMsg::ApplyFilters(FilterScope::OnShow),
             Command::Print => AppMsg::PrintMessage,
             Command::PrintPreview => AppMsg::PrintPreview,
             Command::NewFromTemplate => AppMsg::NewFromTemplate,

@@ -112,6 +112,9 @@ impl AccountsWindow {
                     .unwrap_or_else(|| r.tag.clone());
                 subtitle.push_str(&i18n_f(", tagged {tag}", &[("tag", &name)]));
             }
+            if r.manual_only {
+                subtitle.push_str(&format!(", {}", i18n("only when you apply filters")));
+            }
             row.set_subtitle(&subtitle);
             // A named rule's subtitle runs to two lines (the conditions,
             // then where the mail goes); an unnamed one keeps the one it had.
@@ -349,6 +352,11 @@ impl AccountsWindow {
         action_group.add(&tag_row);
         action_group.add(&count_row);
 
+        // A cleanup rule to run now and then, not on every arrival (#888).
+        let manual_row = adw::SwitchRow::new();
+        manual_row.set_title(&i18n("Run only when you apply filters"));
+        action_group.add(&manual_row);
+
         // Editing: every field starts from the rule as it stands. A new
         // rule started from a message starts from its draft the same way,
         // and is added, not saved over another.
@@ -372,6 +380,7 @@ impl AccountsWindow {
                 tag_row.set_selected(idx as u32 + 1);
             }
             count_row.set_active(rule.count_unread);
+            manual_row.set_active(rule.manual_only);
         }
 
         page_box.append(&account_group);
@@ -466,6 +475,7 @@ impl AccountsWindow {
                 forward_to: acts.forward_to,
                 mark_read: acts.mark_read,
                 delete: acts.delete,
+                manual_only: manual_row.is_active(),
             };
             // A rule needs something to match and something to do.
             if conditions.is_empty() || !rule.has_action() {

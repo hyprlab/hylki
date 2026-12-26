@@ -839,6 +839,9 @@ pub(crate) struct AppModel {
     pub(super) cache: Option<crate::cache::Cache>,
     /// A manual "Apply Filters" run (#198), while one is under way.
     pub(super) filter_run: Option<FilterRun>,
+    /// The number of the last run started, so a late timeout or a closed
+    /// dialog ends its own run and not the next one.
+    pub(super) filter_run_id: u64,
     /// Inbox UIDs whose filter move has been requested but not yet observed
     /// (the message still showed up in the last sync). A sync racing the
     /// server-side move must neither re-request the move nor re-notify.
@@ -852,10 +855,10 @@ pub(crate) struct AppModel {
     /// Send ticket to the forward a filter sent under it.
     pub(super) auto_forward_tickets:
         std::collections::HashMap<u64, super::filter_forward::SentForward>,
-    /// Folders other than an Inbox that the filters run over on their next
-    /// load, (account, folder): where a forward a manual run started has
-    /// just gone, so the rest of its rule can follow.
-    pub(super) filter_followups: std::collections::HashSet<(u32, u32)>,
+    /// Messages (by UID, per account and folder) whose forward, started by
+    /// a manual run, has just gone: the folder's next load runs the rules
+    /// on them once more, so the rest of the rule can follow.
+    pub(super) filter_followups: super::filter_run::Picked,
     /// Per (account, folder): the body-search hits of the last sync (#191),
     /// uid → lowercased alternatives the server found in the message. What
     /// [`apply_filters`] consults for "Message body" conditions.

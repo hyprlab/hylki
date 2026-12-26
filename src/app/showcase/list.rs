@@ -4,6 +4,7 @@
 use adw::prelude::*;
 use relm4::prelude::*;
 
+use crate::app::filter_run::FilterScope;
 use crate::app::model::AppModel;
 use crate::app::msg::AppMsg;
 use crate::app::showcase::input_after;
@@ -295,19 +296,22 @@ impl AppModel {
     }
 }
 
-/// HYLKI_SHOWCASE_APPLY_FILTERS=inboxes|<account>:<folder>
+/// HYLKI_SHOWCASE_APPLY_FILTERS=inboxes|shown|<account>:<folder>
 /// starts a manual filter run at 5s (#198), the way Apply Now
-/// and the folder menu's Apply Filters do, and the run's
-/// report lands in the status bar a beat later.
+/// and the folder menu's Apply Filters do, or (shown) the
+/// key, whose report lands in the status bar a beat later.
 pub(super) fn stage_apply_filters(sender: &ComponentSender<AppModel>) {
     if let Ok(spec) = std::env::var("HYLKI_SHOWCASE_APPLY_FILTERS") {
         let s = sender.clone();
         gtk::glib::timeout_add_seconds_local_once(5, move || {
-            let targets = spec
+            let folder = spec
                 .split_once(':')
-                .and_then(|(a, f)| Some(vec![(a.parse().ok()?, f.parse().ok()?)]))
-                .unwrap_or_default();
-            s.input(AppMsg::ApplyFilters(targets));
+                .and_then(|(a, f)| Some(FilterScope::Folder(a.parse().ok()?, f.parse().ok()?)));
+            s.input(AppMsg::ApplyFilters(match folder {
+                Some(folder) => folder,
+                None if spec == "shown" => FilterScope::OnShow,
+                None => FilterScope::Inboxes,
+            }));
         });
     }
 }

@@ -236,6 +236,7 @@ These work with or without single-key shortcuts too, and most can be
 | <kbd>Shift+Delete</kbd> | Delete the selected messages permanently, without going to Trash, after asking |
 | <kbd>Ctrl+F</kbd> | Search the message list, or find in the message when it has the focus; in the message source, find in the source |
 | <kbd>Ctrl+I</kbd> | Load the blocked remote content of the message you are reading, as the bar's **Load** does, in the main window or a message's own |
+| <kbd>Ctrl+Shift+Y</kbd> | Apply the filters to the selected messages, or to the open folder when fewer than two are selected |
 | <kbd>Ctrl+P</kbd> | Print the message you are reading |
 | <kbd>Ctrl+Shift+P</kbd> | Preview before printing |
 | <kbd>Ctrl+Z</kbd> | Undo the last action (a move, a delete, a star) |

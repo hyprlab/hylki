@@ -1153,6 +1153,27 @@ group with nobody in it has nothing to keep it, so a new one needs at least
 one person. Send as Bcc is kept in Hylki, since a category cannot say it.
 Hylki knows a Nextcloud book by its address, which has `/remote.php/` in it.
 
+### Running filters by hand
+
+Filters run on each Inbox as it syncs. To run them over mail that is already
+there:
+
+- **Settings → Filters → Apply Now** covers every account's Inbox.
+- **Apply Filters** in a folder's right-click menu covers that folder.
+- <kbd>Ctrl+Shift+Y</kbd>, or **Apply Filters** in the command palette, covers
+  the selected messages when several are selected, a conversation's row
+  bringing the whole conversation. Otherwise it covers the open folder, or
+  every folder a unified view shows, also while a search is narrowing the
+  list. What it did shows in the status bar.
+
+They do not run in Drafts, Templates, Snoozed, Junk or Trash. In Tags and in a
+smart folder, which hold mail from many folders, select the messages first.
+
+**Run only when you apply filters**, at the end of a filter's editor, keeps
+the filter away from arriving mail: only the three ways above use it. It is
+`manual_only = true` in `filters.toml`. A version of Hylki from before this
+option ignores it and runs the filter on arriving mail as well.
+
 ### Filtering on Contacts
 
 A filter condition can be **Sender is in Contacts** or **Sender is not in

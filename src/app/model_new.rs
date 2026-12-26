@@ -568,6 +568,7 @@ impl AppModel {
                 crate::cache::Cache::open().ok()
             },
             filter_run: None,
+            filter_run_id: 0,
             filter_moved: Default::default(),
             forwarded_log: config::ForwardedLog::load(),
             auto_forwards: Vec::new(),

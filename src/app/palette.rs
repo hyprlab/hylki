@@ -13,6 +13,7 @@ use crate::ui::keymap::{
 };
 use crate::ui::sidebar::CtxAction;
 
+use super::filter_run::FilterScope;
 use super::read_history::HistoryStep;
 use super::types::UnifiedView;
 use super::{AppModel, AppMsg};
@@ -305,6 +306,11 @@ impl AppModel {
             });
             add(i18n("Move to Folder"), &action, &key_of(Shortcut::MoveTo), || AppMsg::MoveToMenu);
             add(i18n("Tags"), &action, &key_of(Shortcut::Label), || AppMsg::ReaderTagMenu);
+        }
+        if !self.filters.is_empty() {
+            add(i18n("Apply Filters"), &action, &key_of(Shortcut::Run(Command::ApplyFilters)), || {
+                AppMsg::ApplyFilters(FilterScope::OnShow)
+            });
         }
         // The messages read before (#824).
         if self.read_history.can_go_back() {

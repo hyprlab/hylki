@@ -314,6 +314,11 @@ static BINDINGS: &[Binding] = &[
         held: &["<Control>i"],
         ..b("remote-content", Shortcut::Run(Command::RemoteContent), Group::Act, i18n_noop("Load remote content"))
     },
+    // Evolution's is Ctrl+Y (#888), which is redo here.
+    Binding {
+        held: &["<Control><Shift>y"],
+        ..b("apply-filters", Shortcut::Run(Command::ApplyFilters), Group::Act, i18n_noop("Apply filters to the folder or the selected messages"))
+    },
     Binding {
         held: &["<Control>p"],
         ..acc("print", Command::Print, Group::Act, i18n_noop("Print the message you are reading"), "win.print")

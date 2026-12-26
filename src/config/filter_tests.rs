@@ -223,6 +223,7 @@ pub(super) fn rule(field: FilterField, matcher: FilterMatch, value: &str) -> Fil
         forward_since: 0,
         mark_read: false,
         delete: false,
+        manual_only: false,
     }
 }
 
@@ -957,6 +958,20 @@ fn has_action_counts_every_kind() {
     let mut d = r.clone();
     d.delete = true;
     assert!(d.has_action());
+}
+
+/// #888: a rule kept for manual runs says so on disk, and any other is
+/// written as before.
+#[test]
+fn manual_only_is_written_only_when_on() {
+    let mut r = rule(FilterField::Subject, FilterMatch::Contains, "digest");
+    let plain = toml::to_string(&r).unwrap();
+    assert!(!plain.contains("manual_only"), "{plain}");
+    assert!(!toml::from_str::<FilterRule>(&plain).unwrap().manual_only);
+    r.manual_only = true;
+    let text = toml::to_string(&r).unwrap();
+    assert!(text.contains("manual_only = true"), "{text}");
+    assert_eq!(toml::from_str::<FilterRule>(&text).unwrap(), r);
 }
 
 #[test]

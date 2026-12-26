@@ -108,6 +108,8 @@ pub(crate) enum Command {
     ViewSource,
     PlainText,
     RemoteContent,
+    /// Run the filters over the selected messages, or the open folder (#888).
+    ApplyFilters,
     Print,
     PrintPreview,
     NewFromTemplate,
