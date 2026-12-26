@@ -1,0 +1,156 @@
+// For each point of the picture: how much of the sun gets to it, the light
+// that comes to it from everything around, and, where it shines, what is
+// mirrored in it. A ray each at most in one picture; the drawing gathers them.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+struct Point { uint faces, tint; };
+struct Made { uint order, points, how, pad; };
+
+layout(set = 0, binding = 0) uniform accelerationStructureEXT all;
+layout(set = 0, binding = 1) readonly buffer Points { Point points[]; };
+layout(set = 0, binding = 2) readonly buffer Order { uint order[]; };
+layout(set = 0, binding = 3) readonly buffer Kinds { Made kinds[]; };
+layout(set = 0, binding = 4, rgba32f) uniform readonly image2D place_;
+layout(set = 0, binding = 5, rgba16f) uniform readonly image2D faces_;
+layout(set = 0, binding = 6, rgba16f) uniform writeonly image2D sun_;
+layout(set = 0, binding = 7, rgba16f) uniform writeonly image2D light_;
+layout(set = 0, binding = 8) uniform Scene {
+    vec4 eye;
+    ivec4 size;             // the picture's, its number, and rays for each point
+    vec4 living[48];        // old, grown and young, for each color
+    vec4 beasts[16];
+};
+
+const float PI = 3.14159265;
+
+uint gSeed;
+
+float roll() {
+    gSeed = gSeed * 747796405u + 2891336453u;
+    uint w = ((gSeed >> ((gSeed >> 28u) + 4u)) ^ gSeed) * 277803737u;
+    return float((w >> 22u) ^ w) / 4294967295.0;
+}
+
+// Two numbers that are spread evenly over the pictures that follow, and over
+// the points next to each other.
+vec2 pick(int which) {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy) + 37 * which;
+    float a = fract(52.9829189 * fract(dot(vec2(p), vec2(0.06711056, 0.00583715))));
+    float b = fract(52.9829189 * fract(dot(vec2(p.yx + 71), vec2(0.06711056, 0.00583715))));
+    return fract(vec2(a, b) + float(size.z % 1024 + 17 * which) * vec2(0.7548776662, 0.5698402910));
+}
+
+mat3 around(vec3 n) {
+    vec3 a = abs(n.z) < 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+    vec3 side = normalize(cross(a, n));
+    return mat3(side, cross(n, side), n);
+}
+
+vec3 unfold(vec2 e) {
+    vec3 v = vec3(e, 1.0 - abs(e.x) - abs(e.y));
+    if (v.z < 0.0) v.xy = (1.0 - abs(v.yx)) * vec2(v.x < 0.0 ? -1.0 : 1.0, v.y < 0.0 ? -1.0 : 1.0);
+    return normalize(v);
+}
+
+bool free_(vec3 from, vec3 way, float far) {
+    rayQueryEXT ray;
+    rayQueryInitializeEXT(ray, all, gl_RayFlagsTerminateOnFirstHitEXT | gl_RayFlagsOpaqueEXT, 0xFF, from, 0.0, way, far);
+    while (rayQueryProceedEXT(ray)) {}
+    return rayQueryGetIntersectionTypeEXT(ray, true) == gl_RayQueryCommittedIntersectionNoneEXT;
+}
+
+vec3 toward_sun(vec2 u) {
+    // The waves above make the sun a wide one.
+    float r = 0.035 * sqrt(u.x), a = 2.0 * PI * u.y;
+    return normalize(SUN + around(SUN) * vec3(r * cos(a), r * sin(a), 0.0));
+}
+
+// What there is one way, and how far off.
+vec3 seen(vec3 from, vec3 way, float far, vec2 u, out float off) {
+    rayQueryEXT ray;
+    rayQueryInitializeEXT(ray, all, gl_RayFlagsOpaqueEXT, 0xFF, from, 0.0, way, far);
+    while (rayQueryProceedEXT(ray)) {}
+    off = far;
+    if (rayQueryGetIntersectionTypeEXT(ray, true) == gl_RayQueryCommittedIntersectionNoneEXT) return open_water(way, from.z);
+    off = rayQueryGetIntersectionTEXT(ray, true);
+    uint what = uint(rayQueryGetIntersectionInstanceCustomIndexEXT(ray, true));
+    Made made = kinds[what & 127u];
+    uint first = made.order + 3u * uint(rayQueryGetIntersectionPrimitiveIndexEXT(ray, true));
+    vec2 b = rayQueryGetIntersectionBarycentricsEXT(ray, true);
+    vec3 part = vec3(1.0 - b.x - b.y, b);
+    vec3 n = vec3(0.0);
+    vec4 tint = vec4(0.0);
+    for (int i = 0; i < 3; i++) {
+        Point p = points[made.points + order[first + i]];
+        n += part[i] * unfold(unpackSnorm2x16(p.faces));
+        tint += part[i] * unpackUnorm4x8(p.tint);
+    }
+    n = normalize(mat3(rayQueryGetIntersectionObjectToWorldEXT(ray, true)) * n);
+    if (dot(n, way) > 0.0) n = -n;
+    vec3 base;
+    if (made.how >= 32u) {
+        base = beasts[made.how - 32u].rgb;
+    } else if (made.how == 31u) {
+        base = vec3(0.62, 0.56, 0.44);
+    } else {
+        uint hue = 3u * ((what >> 7u) & 15u);
+        base = mix(mix(living[hue].rgb, living[hue + 1u].rgb, smoothstep(0.1, 0.7, tint.x)), living[hue + 2u].rgb, 0.6 * tint.w);
+    }
+    vec3 at = from + way * off;
+    float faces = max(dot(n, SUN), 0.0), sun = 0.0;
+    if (faces > 0.0 && free_(at + n * 0.006, toward_sun(u), 14.0)) sun = 1.0;
+    // Beyond the second bounce it is the water that gives light.
+    vec3 around_ = open_water(normalize(n + vec3(0.0, 0.0, 0.35)), at.z) * (0.25 + 0.35 * tint.x);
+    vec3 light = base * (sunlight(at.z) * faces * sun / PI * 1.15 + around_);
+    return through_water(light, way, off, from.z);
+}
+
+void main() {
+    ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(at, size.xy))) return;
+    vec4 place = imageLoad(place_, at);
+    if (place.w < 0.5) {
+        imageStore(sun_, at, vec4(1.0, 0.0, 0.0, 0.0));
+        imageStore(light_, at, vec4(0.0, 0.0, 0.0, 1.0));
+        return;
+    }
+    gSeed = uint(at.x) * 1973u + uint(at.y) * 9277u + uint(size.z) * 26699u;
+    vec3 n = unfold(imageLoad(faces_, at).zw);
+    vec3 dir = normalize(place.xyz - eye.xyz);
+    float off = length(place.xyz - eye.xyz), clear = 0.0025 + 0.0012 * off;
+    if (place.w > 2.5) {
+        // The surface from below: what it mirrors.
+        vec3 way = reflect(dir, n);
+        way.z = -abs(way.z);
+        float far;
+        vec3 c = seen(place.xyz + vec3(0.0, 0.0, -0.01), normalize(way), 40.0, pick(0), far);
+        imageStore(sun_, at, vec4(1.0, c));
+        imageStore(light_, at, vec4(0.0, 0.0, 0.0, 1.0));
+        return;
+    }
+    // A thin leaf gets it on the one side or the other.
+    float side = dot(n, SUN) < 0.0 ? -1.0 : 1.0;
+    float sun = free_(place.xyz + n * side * clear, toward_sun(pick(1)), 14.0) ? 1.0 : 0.0;
+    vec3 sum = vec3(0.0);
+    float open = 0.0;
+    // Every other point in one picture, and those between in the next.
+    int rays = ((at.x + at.y + size.z) & 1) == 0 ? max(size.w, 1) : 0;
+    for (int i = 0; i < rays; i++) {
+        vec2 u = pick(2 + i);
+        float r = sqrt(u.x), a = 2.0 * PI * u.y, far;
+        vec3 way = around(n) * vec3(r * cos(a), r * sin(a), sqrt(1.0 - u.x));
+        vec3 c = seen(place.xyz + n * clear, way, 18.0, vec2(roll(), roll()), far);
+        sum += min(c, vec3(4.0));
+        open += min(far / 0.6, 1.0);
+    }
+    vec3 mirrored = vec3(0.0);
+    if (place.w > 1.5) {
+        vec2 u = pick(9);
+        float far, r = 0.10 * sqrt(u.x), a = 2.0 * PI * u.y;
+        vec3 way = reflect(dir, n);
+        way = normalize(way + around(way) * vec3(r * cos(a), r * sin(a), 0.0));
+        if (dot(way, n) > 0.0) mirrored = min(seen(place.xyz + n * clear, way, 25.0, vec2(roll(), roll()), far), vec3(6.0));
+    }
+    imageStore(sun_, at, vec4(sun, mirrored));
+    imageStore(light_, at, rays > 0 ? vec4(sum, open) / float(rays) : vec4(0.0, 0.0, 0.0, -1.0));
+}

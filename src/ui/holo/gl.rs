@@ -55,8 +55,11 @@ pub(super) struct Canvas {
     many: Option<(glow::Framebuffer, glow::Renderbuffer, glow::Renderbuffer)>,
 }
 
+type Find = unsafe extern "C" fn(*const std::ffi::c_char) -> *const std::ffi::c_void;
+
 pub(super) struct Gl {
     pub(super) raw: glow::Context,
+    find: Find,
     header: &'static str,
     /// There is no card, the processor does its work.
     pub(super) software: bool,
@@ -67,14 +70,13 @@ pub(super) struct Gl {
 impl Gl {
     /// The functions of the context that is current.
     pub(super) fn load() -> Result<Self, String> {
-        type GetProc = unsafe extern "C" fn(*const std::ffi::c_char) -> *const std::ffi::c_void;
         // SAFETY: libEGL is the library GTK's own context came from, opened
         // by its stable name; eglGetProcAddress has had this signature since
         // EGL 1.0. The context is current (the caller's contract), so what
         // glow asks it on the way in is answered.
         unsafe {
             let egl = libloading::Library::new("libEGL.so.1").map_err(|e| e.to_string())?;
-            let find: GetProc = *egl.get::<GetProc>(b"eglGetProcAddress\0").map_err(|e| e.to_string())?;
+            let find: Find = *egl.get::<Find>(b"eglGetProcAddress\0").map_err(|e| e.to_string())?;
             if find(c"glGetString".as_ptr()).is_null() {
                 return Err("no OpenGL functions".into());
             }
@@ -92,8 +94,21 @@ impl Gl {
             let card = raw.get_parameter_string(glow::RENDERER);
             tracing::info!(target: "hylki::holo", "OpenGL {major}.{minor}{}: {card}", if es { " ES" } else { "" });
             let software = ["llvmpipe", "softpipe", "swrast", "SwiftShader"].iter().any(|name| card.contains(name));
-            Ok(Self { raw, header, software, _egl: egl })
+            Ok(Self { raw, find, header, software, _egl: egl })
         }
+    }
+
+    /// One of its functions that glow does not have.
+    pub(super) fn function(&self, name: &std::ffi::CStr) -> Option<*const std::ffi::c_void> {
+        // SAFETY: the library the function came from is still open.
+        let found = unsafe { (self.find)(name.as_ptr()) };
+        (!found.is_null()).then_some(found)
+    }
+
+    /// Wait until the card has done all it was told to.
+    pub(super) fn finish(&self) {
+        // SAFETY: a plain call on the current context.
+        unsafe { self.raw.finish() }
     }
 
     pub(super) fn program(&self, vertex: &str, fragment: &str) -> Result<Program, String> {
@@ -118,7 +133,7 @@ impl Gl {
             // The outputs of a program that draws on several pictures at once,
             // which only the newer versions let a shader say itself.
             if !self.raw.version().is_embedded && fragment.contains("ON(0)") {
-                for (on, name) in ["oBase", "oFaces", "oGlow"].into_iter().enumerate() {
+                for (on, name) in ["oBase", "oFaces", "oGlow", "oPlace"].into_iter().enumerate() {
                     gl.bind_frag_data_location(id, on as u32, name);
                 }
             }
@@ -136,26 +151,23 @@ impl Gl {
 
     /// `parts` says how many floats each attribute takes, in order.
     pub(super) fn mesh(&self, vertices: &[f32], indices: &[u16], parts: &[i32]) -> Result<Mesh, String> {
-        let index_bytes: Vec<u8> = indices.iter().flat_map(|i| i.to_ne_bytes()).collect();
-        self.mesh_of(vertices, &index_bytes, indices.len(), glow::UNSIGNED_SHORT, parts)
+        self.mesh_of(vertices, bytes_of(indices), indices.len(), glow::UNSIGNED_SHORT, parts)
     }
 
     /// A mesh of more points than two bytes count.
     pub(super) fn large_mesh(&self, vertices: &[f32], indices: &[u32], parts: &[i32]) -> Result<Mesh, String> {
-        let index_bytes: Vec<u8> = indices.iter().flat_map(|i| i.to_ne_bytes()).collect();
-        self.mesh_of(vertices, &index_bytes, indices.len(), glow::UNSIGNED_INT, parts)
+        self.mesh_of(vertices, bytes_of(indices), indices.len(), glow::UNSIGNED_INT, parts)
     }
 
     fn mesh_of(&self, vertices: &[f32], index_bytes: &[u8], count: usize, index: u32, parts: &[i32]) -> Result<Mesh, String> {
         let gl = &self.raw;
-        let bytes: Vec<u8> = vertices.iter().flat_map(|f| f.to_ne_bytes()).collect();
         // SAFETY: the buffers hold exactly what the attributes read.
         unsafe {
             let array = gl.create_vertex_array()?;
             gl.bind_vertex_array(Some(array));
             let points = gl.create_buffer()?;
             gl.bind_buffer(glow::ARRAY_BUFFER, Some(points));
-            gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, &bytes, glow::STATIC_DRAW);
+            gl.buffer_data_u8_slice(glow::ARRAY_BUFFER, bytes_of(vertices), glow::STATIC_DRAW);
             let order = gl.create_buffer()?;
             gl.bind_buffer(glow::ELEMENT_ARRAY_BUFFER, Some(order));
             gl.buffer_data_u8_slice(glow::ELEMENT_ARRAY_BUFFER, index_bytes, glow::STATIC_DRAW);
@@ -484,6 +496,38 @@ impl Gl {
         }
     }
 
+    /// Sheets of `side` by `side` points of four bytes, one after the other,
+    /// that go on at their edges and stay sharp at a slant.
+    pub(super) fn sheets(&self, side: i32, points: &[u8]) -> Result<Table, String> {
+        let each = 4 * (side as usize).pow(2);
+        assert!(!points.is_empty() && points.len().is_multiple_of(each));
+        const MOST: u32 = 0x84FF;
+        const SLANT: u32 = 0x84FE;
+        let gl = &self.raw;
+        // SAFETY: `points` holds the sheets, tightly packed.
+        unsafe {
+            let id = gl.create_texture()?;
+            gl.bind_texture(glow::TEXTURE_2D_ARRAY, Some(id));
+            gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 4);
+            let data = glow::PixelUnpackData::Slice(Some(points));
+            let count = (points.len() / each) as i32;
+            gl.tex_image_3d(glow::TEXTURE_2D_ARRAY, 0, glow::RGBA8 as i32, side, side, count, 0, glow::RGBA, glow::UNSIGNED_BYTE, data);
+            gl.generate_mipmap(glow::TEXTURE_2D_ARRAY);
+            for (name, value) in [
+                (glow::TEXTURE_MIN_FILTER, glow::LINEAR_MIPMAP_LINEAR),
+                (glow::TEXTURE_MAG_FILTER, glow::LINEAR),
+                (glow::TEXTURE_WRAP_S, glow::REPEAT),
+                (glow::TEXTURE_WRAP_T, glow::REPEAT),
+            ] {
+                gl.tex_parameter_i32(glow::TEXTURE_2D_ARRAY, name, value as i32);
+            }
+            if gl.supported_extensions().contains("GL_EXT_texture_filter_anisotropic") {
+                gl.tex_parameter_f32(glow::TEXTURE_2D_ARRAY, SLANT, gl.get_parameter_f32(MOST).min(8.0));
+            }
+            Ok(Table { id, target: glow::TEXTURE_2D_ARRAY })
+        }
+    }
+
     /// A picture of two bytes a point, sharp near by and soft far off.
     pub(super) fn sheet(&self, width: i32, height: i32, points: &[u8]) -> Result<Table, String> {
         assert_eq!(points.len(), (2 * width * height) as usize);
@@ -519,6 +563,13 @@ impl Gl {
         unsafe { self.raw.use_program(Some(program.id)) };
         Uniforms { gl: self, program }
     }
+}
+
+/// Numbers as the card takes them.
+fn bytes_of<T: Copy + Into<f64>>(values: &[T]) -> &[u8] {
+    // SAFETY: plain numbers have no gaps between their bytes, and any byte is
+    // one that may be read.
+    unsafe { std::slice::from_raw_parts(values.as_ptr().cast(), std::mem::size_of_val(values)) }
 }
 
 /// The uniforms of the program in use. One the driver dropped as unused has

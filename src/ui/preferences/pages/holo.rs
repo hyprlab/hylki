@@ -1,6 +1,7 @@
 //! Settings → Holo Mode: whether there is one, the place its messages stand
 //! in, and how finely that is drawn.
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -8,9 +9,9 @@ use adw::prelude::*;
 use super::super::choices::{index_of, HOLO_QUALITIES, HOLO_RESOLUTIONS};
 use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
-use crate::config::{HoloTheme, RELAX_MINUTES};
+use crate::config::{HoloQuality, HoloTheme, RELAX_MINUTES};
 use crate::i18n::i18n;
-use crate::ui::holo::theme_picture;
+use crate::ui::holo::{theme_picture, traces_rays};
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// How many themes stand side by side, and the least a picture of one is
@@ -28,6 +29,9 @@ pub(in crate::ui::preferences) struct HoloPage {
     background: adw::SwitchRow,
     resolution: adw::ComboRow,
     quality: adw::ComboRow,
+    ray_tracing: adw::SwitchRow,
+    /// Whether some graphics card here can, once that has been asked.
+    can_trace: Rc<Cell<Option<bool>>>,
     relax: adw::SwitchRow,
     relax_after: adw::SpinRow,
 }
@@ -152,13 +156,19 @@ impl HoloPage {
         let resolution = combo(&i18n("Resolution"), HOLO_RESOLUTIONS, move |i| s.input(PrefInput::SetHoloResolution(i)));
         let s = sender.clone();
         let quality = combo(&i18n("Quality"), HOLO_QUALITIES, move |i| s.input(PrefInput::SetHoloQuality(i)));
+        let ray_tracing = adw::SwitchRow::new();
+        ray_tracing.set_title(&i18n("Ray tracing"));
+        let s = sender.clone();
+        ray_tracing.connect_active_notify(move |row| s.input(PrefInput::ToggleHoloRayTracing(row.is_active())));
         let drawing = adw::PreferencesGroup::new();
         drawing.set_title(&i18n("Background Rendering"));
         drawing.add(&resolution);
         drawing.add(&quality);
+        drawing.add(&ray_tracing);
         page.add(&drawing);
 
-        let page = Self { page, enabled, theme, themes, background, resolution, quality, relax, relax_after };
+        let can_trace = Rc::new(Cell::new(None));
+        let page = Self { page, enabled, theme, themes, background, resolution, quality, ray_tracing, can_trace, relax, relax_after };
         page.update_view(model);
         page
     }
@@ -181,9 +191,32 @@ impl HoloPage {
         self.resolution.set_sensitive(shown);
         self.quality.set_selected(index_of(HOLO_QUALITIES, &model.holo.quality));
         self.quality.set_sensitive(shown);
+        let ultra = shown && model.holo.quality == HoloQuality::Ultra;
+        self.ray_tracing.set_active(model.holo.ray_tracing);
+        self.ray_tracing.set_sensitive(ultra && self.can_trace.get() != Some(false));
+        if ultra && self.can_trace.get().is_none() {
+            self.ask_the_card();
+        }
         self.relax.set_active(model.holo.relax);
         self.relax.set_sensitive(shown);
         self.relax_after.set_value(f64::from(model.holo.relax_minutes()));
         self.relax_after.set_sensitive(shown && model.holo.relax);
+    }
+
+    /// Gray the switch where no graphics card can trace rays. That takes the
+    /// Vulkan drivers a moment, so it is only asked once Ultra is picked.
+    fn ask_the_card(&self) {
+        self.can_trace.set(Some(true));
+        let (can_trace, row) = (self.can_trace.clone(), self.ray_tracing.downgrade());
+        gtk::glib::spawn_future_local(async move {
+            if gtk::gio::spawn_blocking(traces_rays).await.unwrap_or(false) {
+                return;
+            }
+            can_trace.set(Some(false));
+            if let Some(row) = row.upgrade() {
+                row.set_sensitive(false);
+                row.set_tooltip_text(Some(&i18n("This computer's graphics card has no ray tracing.")));
+            }
+        });
     }
 }

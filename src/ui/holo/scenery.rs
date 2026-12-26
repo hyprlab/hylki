@@ -54,7 +54,7 @@ impl HoloStage {
     /// The theme, and whether it shows at all.
     pub(crate) fn set_settings(&self, settings: &HoloSettings) {
         self.0.scenery.wanted.set(Place::of(settings));
-        self.0.scenery.wants.set(Wants { resolution: settings.resolution, quality: settings.quality });
+        self.0.scenery.wants.set(Wants { resolution: settings.resolution, quality: settings.quality, rays: settings.ray_tracing });
         self.set_relax(settings);
         // Drawn anew at once, not when the next picture is due.
         self.0.drawn.set(0);

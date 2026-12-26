@@ -8823,6 +8823,9 @@ msgstr "Feltételesen elfogadva: {subject}"
 msgid "Medium"
 msgstr "Közepes"
 
+msgid "Ultra"
+msgstr ""
+
 msgid "Aug 23, 2026"
 msgstr "2026. aug. 23."
 
@@ -9675,7 +9678,13 @@ msgstr "Frissített meghívó"
 msgid "Quality"
 msgstr ""
 
+msgid "Ray tracing"
+msgstr ""
+
 msgid "Background Rendering"
+msgstr ""
+
+msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."

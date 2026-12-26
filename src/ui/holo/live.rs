@@ -29,12 +29,14 @@ mod sky;
 mod space;
 mod stand;
 mod swimmers;
+mod ultra;
 mod vapor;
 mod wildflowers;
 mod winter;
 mod woods;
 
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 use std::time::Instant;
 
 use glow::HasContext;
@@ -43,6 +45,7 @@ use super::gl::{Canvas, Gl, Uniforms};
 use eye::Eye;
 pub(super) use plenty::Wants;
 use plenty::{Cost, Plenty, BUDGET, POOR};
+pub(in crate::ui) use ultra::able as traces_rays;
 
 /// What a scene is built of, put together off the main thread.
 pub(super) struct Built(Parts);
@@ -56,6 +59,7 @@ enum Parts {
     Rain(rain::Built),
     Forest(forest::Built),
     Reef(reef::Built),
+    UltraReef(Arc<ultra::Built>),
     Winter(winter::Built),
 }
 
@@ -70,6 +74,7 @@ pub(super) enum Site {
     Rain,
     Forest,
     Reef,
+    UltraReef,
 }
 
 impl Site {
@@ -85,6 +90,7 @@ impl Site {
             Site::Rain => Parts::Rain(rain::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
             Site::Reef => Parts::Reef(reef::Built::new()),
+            Site::UltraReef => Parts::UltraReef(Arc::new(ultra::Built::new())),
         })
     }
 }
@@ -130,6 +136,7 @@ pub(super) const ROUND: f32 = 600.0;
 
 /// A picture is good for this long.
 const REST_MS: u128 = 26;
+const FINE_REST_MS: u128 = 12;
 /// How often it is tried how long a picture takes. A card that was idle has
 /// to wake up first.
 const TRIES: u32 = 5;
@@ -165,6 +172,12 @@ trait Set {
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String>;
 
+    /// Whether it sees to its edges by itself, over the pictures that follow
+    /// each other, and wants one for every frame.
+    fn is_fine(&self) -> bool {
+        false
+    }
+
     fn close(self: Box<Self>, gl: &Gl);
 }
 
@@ -197,6 +210,8 @@ struct Frame<'a> {
     travel: f32,
     rush: f32,
     hues: Hues,
+    /// Rays may be traced, if it knows how.
+    rays: bool,
 }
 
 impl World {
@@ -209,6 +224,13 @@ impl World {
             Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
             Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
             Parts::Reef(b) => Box::new(reef::Reef::new(gl, b)?),
+            Parts::UltraReef(b) => match ultra::Reef::new(gl, b) {
+                Ok(reef) => Box::new(reef),
+                Err(e) => {
+                    tracing::warn!(target: "hylki::holo", "the reef as High has it: {e}");
+                    Box::new(reef::Reef::new(gl, &reef::Built::new())?)
+                }
+            },
             Parts::Winter(b) => Box::new(winter::Winter::new(gl, b)?),
             Parts::Vapor(b) => Box::new(vapor::Vapor::new(gl, b)?),
         };
@@ -275,7 +297,7 @@ impl World {
             // The wind and the waves do with fewer pictures than frames, what
             // flies past does not.
             let rests = self.stands_still(moment);
-            let slow = gone < REST_MS && last.travel == moment.travel;
+            let slow = gone < if self.set.is_fine() { FINE_REST_MS } else { REST_MS } && last.travel == moment.travel;
             if same && (rests || last == moment || slow) {
                 return Ok(());
             }
@@ -306,7 +328,7 @@ impl World {
         let (w, h) = (moment.size.0 as f32, moment.size.1 as f32);
         let plenty = self.plenty(moment);
         let size = ((w * plenty.scale).round().max(8.0) as i32, (h * plenty.scale).round().max(8.0) as i32);
-        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty, size, travel: moment.travel, rush: moment.rush, hues: moment.hues }
+        Frame { gl, eye: self.set.eye(w / h), secs: self.secs, plenty, size, travel: moment.travel, rush: moment.rush, hues: moment.hues, rays: moment.wants.rays }
     }
 
     fn paint(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
@@ -315,7 +337,13 @@ impl World {
             self.told = Some((frame.plenty, frame.size));
             tracing::debug!(target: "hylki::holo", "drawn at {:?}: {:?}", frame.size, frame.plenty);
         }
-        let samples = if gl.software { 1 } else { frame.plenty.samples() };
+        let samples = if self.set.is_fine() {
+            0
+        } else if gl.software {
+            1
+        } else {
+            frame.plenty.samples()
+        };
         if std::mem::replace(&mut self.samples, samples) != samples {
             if let Some(old) = self.picture.take() {
                 gl.drop_canvas(old);

@@ -73,20 +73,20 @@ impl Kind {
         on(self.half, t) * (1.0 - up * up).sqrt().powf(1.12)
     }
 
-    pub(super) fn shape(&self) -> Shape {
-        const RINGS: usize = 30;
-        const SIDES: usize = 18;
+    /// `grain` times as fine as will do from far off.
+    pub(super) fn shape(&self, grain: usize) -> Shape {
+        let (rings, sides) = (30 * grain, 18 * grain);
         let mut shape = Shape::default();
-        for i in 0..=RINGS {
+        for i in 0..=rings {
             // Closer together where the head is round.
-            let t = (i as f32 / RINGS as f32).powf(1.45);
-            for k in 0..SIDES {
-                let a = TAU * k as f32 / SIDES as f32;
+            let t = (i as f32 / rings as f32).powf(1.45);
+            for k in 0..sides {
+                let a = TAU * k as f32 / sides as f32;
                 shape.point(self.skin(t, a), [0.0, 0.0, 1.0], [BODY, t, 0.0, a.sin()]);
             }
         }
-        let n = SIDES as u32;
-        for i in 0..RINGS as u32 {
+        let n = sides as u32;
+        for i in 0..rings as u32 {
             for k in 0..n {
                 let (a, b) = (i * n + k, i * n + (k + 1) % n);
                 shape.quad(a, a + n, b + n, b);
@@ -95,20 +95,20 @@ impl Kind {
         shape.smooth_from(0, 0);
         for (side, all) in [(1.0_f32, self.ridges), (-1.0, self.keels)] {
             for ridge in all {
-                self.ridge(&mut shape, ridge, side);
+                self.ridge(&mut shape, ridge, side, grain);
             }
         }
-        self.tail_on(&mut shape);
+        self.tail_on(&mut shape, grain);
         for side in [1.0_f32, -1.0] {
-            self.sides(&mut shape, side);
+            self.sides(&mut shape, side, grain);
         }
         shape
     }
 
-    fn ridge(&self, shape: &mut Shape, ridge: &Ridge, side: f32) {
+    fn ridge(&self, shape: &mut Shape, ridge: &Ridge, side: f32, grain: usize) {
         let edge = if side > 0.0 { self.back } else { self.belly };
-        let many = (ridge.rays * 2.0) as usize;
-        fan(shape, (many, 4), |s, t| {
+        let many = (ridge.rays * 2.0) as usize * grain;
+        fan(shape, (many, 4 * grain), |s, t| {
             let at = mix(ridge.along.0, ridge.along.1, s);
             let high = on(ridge.high, s);
             // The skin hangs between the rays, less so toward the tail.
@@ -119,10 +119,10 @@ impl Kind {
         });
     }
 
-    fn tail_on(&self, shape: &mut Shape) {
+    fn tail_on(&self, shape: &mut Shape, grain: usize) {
         let (mid, tip, sudden, open) = self.tail;
         let (up, down) = (on(self.back, 1.0) * 0.96, on(self.belly, 1.0) * 0.96);
-        fan(shape, (24, 6), |s, t| {
+        fan(shape, (24 * grain, 6 * grain), |s, t| {
             let v = s * 2.0 - 1.0;
             let long = mix(mid, tip, v.abs().powf(sudden));
             let (sin, cos) = (v * open).sin_cos();
@@ -135,10 +135,10 @@ impl Kind {
         });
     }
 
-    fn sides(&self, shape: &mut Shape, side: f32) {
+    fn sides(&self, shape: &mut Shape, side: f32, grain: usize) {
         let (x, z, long, wide) = self.oar;
         let out = self.out_at(x, z) * 0.9;
-        fan(shape, (12, 5), |s, t| {
+        fan(shape, (12 * grain, 5 * grain), |s, t| {
             let v = s - 0.5;
             let reach = long * (1.0 - 1.5 * v * v - 0.25 * v) * t;
             let spread = wide * v * (0.30 + 0.70 * t.powf(0.8));
@@ -149,14 +149,14 @@ impl Kind {
         if long > 0.0 {
             let t = (NOSE - x) / (NOSE - ROOT);
             let (low, half) = (on(self.belly, t), on(self.half, t));
-            fan(shape, (8, 4), |s, t| {
+            fan(shape, (8 * grain, 4 * grain), |s, t| {
                 let reach = long * (1.0 - 0.75 * s) * t;
                 let at = [x - wide * s - 0.62 * reach, side * (half * 0.35 + 0.30 * reach), low * 0.93 - 0.74 * reach];
                 (at, [FIN, s * 5.0, t, -1.0])
             });
         }
         let (x, z, r) = self.eye;
-        eye(shape, [x, side * self.out_at(x, z), z], side, r);
+        eye(shape, [x, side * self.out_at(x, z), z], side, r, grain);
     }
 }
 
@@ -182,21 +182,22 @@ fn fan(shape: &mut Shape, cells: (usize, usize), at: impl Fn(f32, f32) -> (V3, [
 
 /// An eye that stands out of the skin a little; its tint says where on it a
 /// point is.
-fn eye(shape: &mut Shape, at: V3, side: f32, r: f32) {
+fn eye(shape: &mut Shape, at: V3, side: f32, r: f32, grain: usize) {
     let first = shape.len() as u32;
-    for i in 0..=5 {
-        let out = i as f32 / 5.0;
-        for k in 0..14 {
-            let (s, c) = (TAU * k as f32 / 14.0).sin_cos();
+    let (rows, round) = (5 * grain as u32, 14 * grain as u32);
+    for i in 0..=rows {
+        let out = i as f32 / rows as f32;
+        for k in 0..round {
+            let (s, c) = (TAU * k as f32 / round as f32).sin_cos();
             let bulge = (1.0 - out * out).sqrt();
             let p = [at[0] + r * out * c, at[1] + side * r * (0.50 * bulge - 0.14), at[2] + r * out * s];
             shape.point(p, unit([0.9 * out * c, side * (0.35 + bulge), 0.9 * out * s]), [EYE, out * c, out * s, out]);
         }
     }
-    for i in 0..5 {
-        for k in 0..14 {
-            let (a, b) = (first + i * 14 + k, first + i * 14 + (k + 1) % 14);
-            shape.quad(a, a + 14, b + 14, b);
+    for i in 0..rows {
+        for k in 0..round {
+            let (a, b) = (first + i * round + k, first + i * round + (k + 1) % round);
+            shape.quad(a, a + round, b + round, b);
         }
     }
 }
@@ -373,26 +374,25 @@ pub(super) const SHARK: Kind = Kind {
 /// is, blunt in front and thin behind. `tint`
 /// hears how far ahead a point is of the middle line, how far along that and
 /// how far out.
-fn wing(shape: &mut Shape, way: [V3; 3], wide: &Curve, thick: &Curve, tint: impl Fn(f32, f32, f32) -> [f32; 4]) {
-    const ALONG: usize = 22;
-    const ROUND: usize = 14;
+fn wing(shape: &mut Shape, way: [V3; 3], wide: &Curve, thick: &Curve, grain: usize, tint: impl Fn(f32, f32, f32) -> [f32; 4]) {
+    let (length, round) = (22 * grain, 14 * grain);
     let (first, from) = (shape.len(), shape.order.len());
     let [a, b, c] = way;
     let side = if c[1] < 0.0 { -1.0 } else { 1.0 };
-    for i in 0..=ALONG {
-        let t = i as f32 / ALONG as f32;
+    for i in 0..=length {
+        let t = i as f32 / length as f32;
         let at = add(add(times(a, (1.0 - t) * (1.0 - t)), times(b, 2.0 * t * (1.0 - t))), times(c, t * t));
         let ahead = unit(add(times(sub(b, a), 1.0 - t), times(sub(c, b), t)));
         let across = times(unit(cross([0.0, 0.0, 1.0], ahead)), -side);
-        for k in 0..ROUND {
-            let (s, c) = (TAU * k as f32 / ROUND as f32).sin_cos();
+        for k in 0..round {
+            let (s, c) = (TAU * k as f32 / round as f32).sin_cos();
             let up = on(thick, t) * s * (0.62 + 0.38 * c);
             let p = add(add(at, times(across, 0.5 * on(wide, t) * c)), [0.0, 0.0, up]);
             shape.point(p, [0.0, 0.0, 1.0], tint(c * on(wide, t) / 0.17, t, p[1].abs()));
         }
     }
-    let n = ROUND as u32;
-    for i in 0..ALONG as u32 {
+    let n = round as u32;
+    for i in 0..length as u32 {
         for k in 0..n {
             let (p, q) = (first as u32 + i * n + k, first as u32 + i * n + (k + 1) % n);
             // The other side is the mirror image.
@@ -423,18 +423,17 @@ fn step_down(c: f32) -> f32 {
 }
 
 /// A green turtle, its shell 1 long.
-pub(super) fn turtle() -> Shape {
-    const ROUND: usize = 96;
-    const IN: usize = 16;
+pub(super) fn turtle(grain: usize) -> Shape {
+    let (round, within) = (96 * grain, 16 * grain);
     let mut shape = Shape::default();
     // The shell, then what is beneath it. The tint has the place on the
     // shell as if that were a disc.
     for under in [false, true] {
         let (first, from) = (shape.len(), shape.order.len());
-        for i in 0..=IN {
-            let r = (i as f32 / IN as f32).powf(0.8);
-            for k in 0..ROUND {
-                let a = TAU * k as f32 / ROUND as f32;
+        for i in 0..=within {
+            let r = (i as f32 / within as f32).powf(0.8);
+            for k in 0..round {
+                let a = TAU * k as f32 / round as f32;
                 let ((x, y), (s, c)) = (rim(a), a.sin_cos());
                 let z = if under {
                     -0.012 - 0.100 * (1.0 - r.powf(2.4)).max(0.0).powf(1.15)
@@ -447,8 +446,8 @@ pub(super) fn turtle() -> Shape {
                 shape.point([x * r, y * r, z], [0.0, 0.0, 1.0], [BODY, r * c, r * s, if under { -1.0 } else { 1.0 }]);
             }
         }
-        let n = ROUND as u32;
-        for i in 0..IN as u32 {
+        let n = round as u32;
+        for i in 0..within as u32 {
             for k in 0..n {
                 let (a, b) = (first as u32 + i * n + k, first as u32 + i * n + (k + 1) % n);
                 if under {
@@ -461,10 +460,10 @@ pub(super) fn turtle() -> Shape {
         shape.smooth_from(first, from);
     }
     // Between the two at the rim.
-    let edge = (IN * ROUND) as u32;
-    let lower = ((IN + 1) * ROUND) as u32 + edge;
-    for k in 0..ROUND as u32 {
-        let next = (k + 1) % ROUND as u32;
+    let edge = (within * round) as u32;
+    let lower = ((within + 1) * round) as u32 + edge;
+    for k in 0..round as u32 {
+        let next = (k + 1) % round as u32;
         shape.quad(edge + k, lower + k, lower + next, edge + next);
     }
     // The neck and the head, down to the beak.
@@ -483,28 +482,30 @@ pub(super) fn turtle() -> Shape {
         let [_, y, z] = head.skin(t, a);
         [FRONT - LONG * t, y, z + 0.012 * (1.0 - t)]
     };
-    for i in 0..=26 {
-        let t = (i as f32 / 26.0).powf(1.3);
-        for k in 0..20 {
-            let a = TAU * k as f32 / 20.0;
+    let (rows, sides) = (26 * grain as u32, 20 * grain as u32);
+    for i in 0..=rows {
+        let t = (i as f32 / rows as f32).powf(1.3);
+        for k in 0..sides {
+            let a = TAU * k as f32 / sides as f32;
             shape.point(place(t, a), [0.0, 0.0, 1.0], [SKIN, t, a.cos(), a.sin()]);
         }
     }
-    for i in 0..26 {
-        for k in 0..20 {
-            let (a, b) = (first as u32 + i * 20 + k, first as u32 + i * 20 + (k + 1) % 20);
-            shape.quad(a, a + 20, b + 20, b);
+    for i in 0..rows {
+        for k in 0..sides {
+            let (a, b) = (first as u32 + i * sides + k, first as u32 + i * sides + (k + 1) % sides);
+            shape.quad(a, a + sides, b + sides, b);
         }
     }
     shape.smooth_from(first, from);
     for side in [1.0_f32, -1.0] {
         let [x, y, z] = place(0.235, 0.42);
-        eye(&mut shape, [x, side * y * 0.97, z], side, 0.021);
+        eye(&mut shape, [x, side * y * 0.97, z], side, 0.021, grain);
         wing(
             &mut shape,
             [[0.27, side * 0.19, -0.035], [0.50, side * 0.56, -0.040], [-0.06, side * 0.96, -0.050]],
             &[(0.0, 0.17), (0.18, 0.140), (0.42, 0.168), (0.62, 0.146), (0.80, 0.096), (0.92, 0.050), (0.98, 0.022), (1.0, 0.004)],
             &[(0.0, 0.050), (0.20, 0.040), (0.55, 0.022), (0.9, 0.010), (1.0, 0.002)],
+            grain,
             |c, t, out| [LIMB, c, t, (out - 0.19).max(0.0)],
         );
         wing(
@@ -512,16 +513,17 @@ pub(super) fn turtle() -> Shape {
             [[-0.26, side * 0.13, -0.045], [-0.47, side * 0.31, -0.040], [-0.70, side * 0.30, -0.055]],
             &[(0.0, 0.09), (0.30, 0.105), (0.64, 0.140), (0.84, 0.112), (0.95, 0.060), (1.0, 0.004)],
             &[(0.0, 0.036), (0.30, 0.026), (0.70, 0.013), (1.0, 0.002)],
+            grain,
             |c, t, out| [LIMB, c, t, (out - 0.13).max(0.0)],
         );
     }
-    shape.tube(&[[-0.40, 0.0, -0.022], [-0.50, 0.0, -0.026], [-0.575, 0.0, -0.036], [-0.615, 0.0, -0.046]], &[0.030, 0.026, 0.014, 0.003], 12, |t| [SKIN, 1.0 - 0.45 * t, 0.0, -1.0]);
+    shape.tube(&[[-0.40, 0.0, -0.022], [-0.50, 0.0, -0.026], [-0.575, 0.0, -0.036], [-0.615, 0.0, -0.046]], &[0.030, 0.026, 0.014, 0.003], 12 * grain, |t| [SKIN, 1.0 - 0.45 * t, 0.0, -1.0]);
     shape
 }
 
 /// The shark's own fins in front, stiff as wings.
-pub(super) fn shark() -> Shape {
-    let mut shape = Kind { oar: (0.2, 0.0, 0.0, 0.0), ..SHARK }.shape();
+pub(super) fn shark(grain: usize) -> Shape {
+    let mut shape = Kind { oar: (0.2, 0.0, 0.0, 0.0), ..SHARK }.shape(grain);
     // Its tail has the longer half above.
     for p in shape.points.as_chunks_mut::<{ super::shape::POINT }>().0 {
         if p[6] == TAIL {
@@ -537,6 +539,7 @@ pub(super) fn shark() -> Shape {
             [[0.150, side * 0.045, -0.030], [0.115, side * 0.150, -0.050], [0.000, side * 0.235, -0.078]],
             &[(0.0, 0.105), (0.35, 0.080), (0.80, 0.036), (1.0, 0.003)],
             &[(0.0, 0.012), (0.6, 0.006), (1.0, 0.001)],
+            grain,
             |_, t, _| [FIN, t * 6.0, t, 0.0],
         );
     }
@@ -566,13 +569,13 @@ mod tests {
     #[test]
     fn skin_faces_out() {
         for (n, kind) in ALL.iter().chain([&SHARK]).enumerate() {
-            let shape = kind.shape();
+            let shape = kind.shape(1);
             for p in shape.points.as_chunks::<POINT>().0.iter().filter(|p| p[6] == BODY && p[7] > 0.0) {
                 let mid = (on(kind.back, p[7]) + on(kind.belly, p[7])) * 0.5;
                 assert!(p[4] * p[1] + p[5] * (p[2] - mid) > 0.0, "{n}: {p:?}");
             }
         }
-        for p in turtle().points.as_chunks::<POINT>().0.iter().filter(|p| p[6] == BODY && p[7].hypot(p[8]) < 0.9) {
+        for p in turtle(1).points.as_chunks::<POINT>().0.iter().filter(|p| p[6] == BODY && p[7].hypot(p[8]) < 0.9) {
             assert!(p[5] * p[9] > 0.0, "{p:?}");
         }
     }
@@ -581,7 +584,7 @@ mod tests {
     /// has its root on what bears it.
     #[test]
     fn nothing_floats_beside_its_body() {
-        for (n, shape) in ALL.iter().map(Kind::shape).chain([shark(), turtle()]).enumerate() {
+        for (n, shape) in ALL.iter().map(|k| k.shape(1)).chain([shark(1), turtle(1)]).enumerate() {
             let points = shape.points.as_chunks::<POINT>().0;
             assert!(points.iter().all(|p| p.iter().all(|v| v.is_finite())), "{n}");
             assert!(shape.order.iter().all(|i| (*i as usize) < points.len()), "{n}");

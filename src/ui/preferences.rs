@@ -709,6 +709,9 @@ impl Component for Preferences {
                 let quality = choices::at(choices::HOLO_QUALITIES, index);
                 self.set_holo(crate::config::HoloSettings { quality, ..self.holo }, &sender);
             }
+            PrefInput::ToggleHoloRayTracing(ray_tracing) => {
+                self.set_holo(crate::config::HoloSettings { ray_tracing, ..self.holo }, &sender);
+            }
             PrefInput::ToggleHoloRelax(relax) => {
                 self.set_holo(crate::config::HoloSettings { relax, ..self.holo }, &sender);
             }

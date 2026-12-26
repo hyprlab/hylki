@@ -5,6 +5,9 @@ use crate::config::{HoloQuality, HoloResolution};
 
 /// What a picture may take, in milliseconds.
 pub(super) const BUDGET: f32 = 7.0;
+/// And what it may when Ultra was asked for, which leaves the rest of the
+/// window enough of 60 pictures a second.
+const ULTRA_BUDGET: f32 = 12.0;
 /// A card slower than this, with as little as there is, gets a picture that
 /// stands still.
 const TOO_SLOW: f32 = 45.0;
@@ -16,6 +19,8 @@ const LINES: f32 = 1080.0;
 pub(in crate::ui::holo) struct Wants {
     pub(in crate::ui::holo) resolution: HoloResolution,
     pub(in crate::ui::holo) quality: HoloQuality,
+    /// Ultra traces rays where the card can.
+    pub(in crate::ui::holo) rays: bool,
 }
 
 /// How long a picture with everything in it took, and of how many pixels.
@@ -59,6 +64,7 @@ impl Plenty {
     }
 
     pub(super) fn of(wants: Wants, cost: Cost, size: (i32, i32)) -> Self {
+        let ultra = wants.quality == HoloQuality::Ultra;
         let (scale, by_itself) = match wants.resolution {
             HoloResolution::Auto => (fitted(size, LINES), true),
             HoloResolution::Native => (1.0, false),
@@ -71,13 +77,13 @@ impl Plenty {
             HoloQuality::Auto => None,
             HoloQuality::Low => Some(0.30),
             HoloQuality::Medium => Some(0.60),
-            HoloQuality::High => Some(1.0),
+            HoloQuality::High | HoloQuality::Ultra => Some(1.0),
         };
         let detail = forced.unwrap_or(1.0);
         let pixels = size.0 as f32 * size.1 as f32 * scale * scale;
         // The ground and the sky are there however little stands on them.
         let ms = cost.ms * pixels / cost.pixels.max(1.0) * (0.4 + 0.6 * detail);
-        let over = (BUDGET / ms.max(0.01)).min(1.0);
+        let over = (if ultra { ULTRA_BUDGET } else { BUDGET } / ms.max(0.01)).min(1.0);
         let finer = if by_itself { over.sqrt().max(LEAST.scale) } else { 1.0 };
         Self {
             scale: scale * finer,
@@ -101,7 +107,7 @@ mod tests {
     const FOUR_K: (i32, i32) = (3840, 2160);
 
     fn wants(resolution: HoloResolution, quality: HoloQuality) -> Wants {
-        Wants { resolution, quality }
+        Wants { resolution, quality, rays: true }
     }
 
     fn quick() -> Cost {
@@ -131,6 +137,9 @@ mod tests {
                 }
             }
         }
+        // Ultra may take longer over a picture, and has all there is too.
+        let (ultra, high) = (Plenty::of(wants(R::Auto, Q::Ultra), slow, FOUR_K), Plenty::of(wants(R::Auto, Q::High), slow, FOUR_K));
+        assert!(ultra.scale >= high.scale && ultra.scale <= 0.5 && ultra.detail == 1.0);
         // Never more than there is on the screen.
         assert_eq!(Plenty::of(wants(R::P1440, Q::High), slow, (1400, 900)).scale, 1.0);
     }

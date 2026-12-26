@@ -8105,6 +8105,9 @@ msgstr "仮予定"
 msgid "Medium"
 msgstr "中"
 
+msgid "Ultra"
+msgstr ""
+
 msgid "Aug 23, 2026"
 msgstr "8月 23, 2026"
 
@@ -8913,7 +8916,13 @@ msgstr "Evolution"
 msgid "Quality"
 msgstr ""
 
+msgid "Ray tracing"
+msgstr ""
+
 msgid "Background Rendering"
+msgstr ""
+
+msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."

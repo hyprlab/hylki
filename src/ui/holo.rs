@@ -61,6 +61,7 @@ pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 use drawer::Drawer;
 pub(crate) use gallery::theme_picture;
+pub(in crate::ui) use live::traces_rays;
 use gallery::Gallery;
 use panel::Panel;
 pub(crate) use scene::{DeskEnd, Key};

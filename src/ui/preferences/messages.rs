@@ -378,6 +378,7 @@ pub(crate) enum PrefInput {
     /// The rows in their combos.
     SetHoloResolution(u32),
     SetHoloQuality(u32),
+    ToggleHoloRayTracing(bool),
     ToggleHoloRelax(bool),
     /// After so many minutes.
     SetHoloRelaxAfter(u32),

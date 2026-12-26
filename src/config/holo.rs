@@ -95,6 +95,8 @@ pub(crate) enum HoloQuality {
     Low,
     Medium,
     High,
+    /// All there is, for a card with power to spare. Never picked by itself.
+    Ultra,
 }
 
 /// Settings → Holo Mode.
@@ -113,6 +115,10 @@ pub(crate) struct HoloSettings {
     pub(crate) resolution: HoloResolution,
     #[serde(default)]
     pub(crate) quality: HoloQuality,
+    /// Ultra follows the light with the card's ray tracing units, if it has
+    /// them.
+    #[serde(default = "default_on")]
+    pub(crate) ray_tracing: bool,
     /// Left alone for so many minutes, the messages and controls go and only
     /// the theme is there.
     #[serde(default)]
@@ -142,6 +148,7 @@ impl Default for HoloSettings {
             background: true,
             resolution: HoloResolution::default(),
             quality: HoloQuality::default(),
+            ray_tracing: true,
             relax: false,
             relax_after: default_relax_after(),
         }

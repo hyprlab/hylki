@@ -31,7 +31,7 @@ fn fin(shape: &mut Shape, part: f32, root: impl Fn(f32) -> V3, edge: impl Fn(f32
 
 /// A manta: wings that end in a point swept back, two horns before its mouth
 /// and a thin tail.
-pub(super) fn manta() -> Shape {
+pub(super) fn manta(grain: usize) -> Shape {
     // From its middle out to a tip: the front edge, the back one, and how
     // thick it is.
     const FRONT: &Curve = &[(0.0, 0.250), (0.13, 0.245), (0.19, 0.225), (0.32, 0.170), (0.52, 0.070), (0.72, -0.050), (0.88, -0.165), (1.0, -0.275)];
@@ -40,7 +40,7 @@ pub(super) fn manta() -> Shape {
     let mut shape = Shape::default();
     for under in [1.0_f32, -1.0] {
         let (first, from) = (shape.len(), shape.order.len());
-        let mut half = Shape::sheet(61, 21, |s, t| {
+        let mut half = Shape::sheet(60 * grain + 1, 20 * grain + 1, |s, t| {
             // Closer together toward the tips.
             let v = s * 2.0 - 1.0;
             let y = v.signum() * (1.0 - (1.0 - v.abs()).powf(1.35));
@@ -68,7 +68,7 @@ pub(super) fn manta() -> Shape {
     fin(&mut shape, FIN, |s| [-0.200 - 0.055 * s, 0.0, 0.012 - 0.010 * s], |s| [-0.240 - 0.035 * s, 0.0, 0.040 - 0.022 * s]);
     let tail: Vec<V3> = (0..=12).map(|i| [-0.22 - 0.062 * i as f32, 0.0, 0.0]).collect();
     let thin: Vec<f32> = (0..=12).map(|i| 0.015 * (1.0 - i as f32 / 12.5).powf(1.3) + 0.0012).collect();
-    shape.tube(&tail, &thin, 8, |_| [TAIL, 0.0, 0.0, 0.0]);
+    shape.tube(&tail, &thin, 8 * grain, |_| [TAIL, 0.0, 0.0, 0.0]);
     shape
 }
 
@@ -87,13 +87,13 @@ const THREADS: usize = 24;
 const ARMS: usize = 4;
 
 /// A jellyfish that swims toward +z. Inside comes first: one sees through it.
-pub(super) fn jelly() -> Shape {
+pub(super) fn jelly(grain: usize) -> Shape {
     let mut shape = Shape::default();
     for arm in 0..ARMS {
         let round = (arm as f32 + 0.4) / ARMS as f32;
         // Two frills to an arm, across each other.
         for fold in [-1.0_f32, 1.0] {
-            let frill = Shape::sheet(7, 96, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [FRILL, round, t, (2.0 * s - 1.0) + 4.0 * fold]));
+            let frill = Shape::sheet(6 * grain + 1, 96 * grain, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [FRILL, round, t, (2.0 * s - 1.0) + 4.0 * fold]));
             shape.put(&frill, [0.0; 3], 0.0, 1.0);
         }
     }
@@ -102,11 +102,11 @@ pub(super) fn jelly() -> Shape {
         let uneven = ((i * 7) % THREADS) as f32 / THREADS as f32;
         let round = (i as f32 + 0.2 + 0.6 * uneven) / THREADS as f32;
         let long = 0.42 + 0.78 * uneven;
-        let thread = Shape::sheet(2, 52, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [THREAD, round, t, (2.0 * s - 1.0) * long]));
+        let thread = Shape::sheet(2, 52 * grain, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [THREAD, round, t, (2.0 * s - 1.0) * long]));
         shape.put(&thread, [0.0; 3], 0.0, 1.0);
     }
     for part in [LINING, BELL] {
-        shape.put(&Shape::sheet(97, 26, |s, t| ([0.0, 0.0, 1.0 - t], [0.0, 0.0, 1.0], [part, s, t, 0.0])), [0.0; 3], 0.0, 1.0);
+        shape.put(&Shape::sheet(96 * grain + 1, 26 * grain, |s, t| ([0.0, 0.0, 1.0 - t], [0.0, 0.0, 1.0], [part, s, t, 0.0])), [0.0; 3], 0.0, 1.0);
     }
     shape
 }
@@ -118,7 +118,7 @@ mod tests {
 
     #[test]
     fn what_lives_there_is_whole() {
-        let all = [manta(), jelly()];
+        let all = [manta(1), jelly(1)];
         for (n, shape) in all.iter().enumerate() {
             assert!(!shape.order.is_empty() && shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
             for p in shape.points.as_chunks::<POINT>().0 {

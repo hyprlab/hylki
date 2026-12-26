@@ -15,6 +15,15 @@ out vec3 vFaces;
 out vec4 vTint;
 flat out float vOwn;    // a number of its own, 0 to 1
 out vec3 vOn;            // the place on it, before it moves
+#ifdef MADE
+uniform highp sampler2D uPlacesWas;
+uniform float uBefore;
+uniform vec2 uShift;
+out vec3 vRest;
+out vec3 vStill;
+out vec4 vIs;
+out vec4 vWas;
+#endif
 
 const float TAU = 6.2831853;
 
@@ -23,6 +32,8 @@ mat2 turn(float a) {
     return mat2(c, s, -s, c);
 }
 
+// The moment it is shown at.
+float gSecs = 0.0;
 // Its own number below 1, and how far it is bent into a turn, -1 to 1.
 float gOwn = 0.0, gBend = 0.0;
 // Half as wide as a thread is, for it to be laid across the view.
@@ -109,10 +120,10 @@ vec3 dome(float a, float down, float t, float secs, float beat, out vec3 n) {
 
 vec3 jelly(vec4 how, inout vec3 n) {
     float part = aTint.x, down = aTint.z, beat = how.y;
-    float quick = 0.27 + 0.09 * gOwn, t = uSecs * quick + beat, a = TAU * aTint.y;
+    float quick = 0.27 + 0.09 * gOwn, t = gSecs * quick + beat, a = TAU * aTint.y;
     vec3 p;
     if (part <= LINING) {
-        p = dome(a, down, t, uSecs, beat, n);
+        p = dome(a, down, t, gSecs, beat, n);
         vec2 out_ = vec2(cos(a), sin(a));
         p.xy *= 1.0 + 0.035 * smoothstep(0.86, 1.0, down) * cos(16.0 * a);
         // Folds run down where it is drawn together.
@@ -121,10 +132,10 @@ vec3 jelly(vec4 how, inout vec3 n) {
         n.xy += 0.55 * fold * sin(16.0 * a + 0.6) * vec2(-out_.y, out_.x);
         if (part == LINING) p -= n * 0.055 * (1.0 - down * down * 0.85);
         // The crown leads and the rest gives way to the water.
-        mat3 lie = lies(uSecs - 0.55 * down, beat);
+        mat3 lie = lies(gSecs - 0.55 * down, beat);
         p = lie * p;
         n = lie * n;
-        p.xy += stray(uSecs, beat);
+        p.xy += stray(gSecs, beat);
         p.z += THROW * thrown(t);
         return p;
     }
@@ -132,10 +143,10 @@ vec3 jelly(vec4 how, inout vec3 n) {
     // later: each stroke, each lean and each stray runs along it.
     float mine = TAU * fract(aTint.y * 7.31 + gOwn), long_;
     bool thin = part == THREAD;
-    if (thin) long_ = 2.1 * abs(aTint.w) * (1.0 + 0.20 * sin(0.42 * uSecs + mine));
-    else long_ = 1.45 + 0.35 * sin(a * 3.0 + gOwn * 6.0) + 0.14 * sin(0.5 * uSecs + mine);
+    if (thin) long_ = 2.1 * abs(aTint.w) * (1.0 + 0.20 * sin(0.42 * gSecs + mine));
+    else long_ = 1.45 + 0.35 * sin(a * 3.0 + gOwn * 6.0) + 0.14 * sin(0.5 * gSecs + mine);
     float late = (thin ? 2.1 : 1.7) * long_ * down * (1.0 + 0.18 * sin(mine));
-    float then = uSecs - late, was = t - 0.10 - 0.62 * down;
+    float then = gSecs - late, was = t - 0.10 - 0.62 * down;
     vec3 unused;
     if (thin) {
         // It is drawn in below the bell, and hangs loose.
@@ -146,15 +157,15 @@ vec3 jelly(vec4 how, inout vec3 n) {
         float r = 0.035 + 0.070 * smoothstep(0.0, 0.3, down) + 0.09 * max(drawn(was), 0.0) * down;
         p = vec3(vec2(cos(a), sin(a)) * r, bell(0.02, t).y - 0.05);
     }
-    p = lies(uSecs - 0.55 - 0.45 * late, beat) * p;
+    p = lies(gSecs - 0.55 - 0.45 * late, beat) * p;
     p.xy += stray(then, beat);
-    p.z -= long_ * down * (0.94 + 0.06 * cos(mine + 0.6 * uSecs));
+    p.z -= long_ * down * (0.94 + 0.06 * cos(mine + 0.6 * gSecs));
     p.z += THROW * mix(thrown(t), thrown(was), smoothstep(0.0, 0.6, down));
     // Each has a will of its own as well, and more of it when the pull of a
     // stroke has gone.
     float slack = 1.0 - 0.60 * clamp(drawn(was + 0.05), 0.0, 1.0), loose = smoothstep(0.0, 0.9, down) * (0.35 + 0.65 * down);
-    p.xy += (thin ? 0.150 : 0.115) * loose * stir(0.62 * uSecs - 3.4 * down * long_ * 0.6, mine);
-    p.xy += (thin ? 0.034 : 0.046) * slack * smoothstep(0.03, 0.4, down) * stir(1.15 * uSecs - 7.5 * down, 2.0 * mine);
+    p.xy += (thin ? 0.150 : 0.115) * loose * stir(0.62 * gSecs - 3.4 * down * long_ * 0.6, mine);
+    p.xy += (thin ? 0.034 : 0.046) * slack * smoothstep(0.03, 0.4, down) * stir(1.15 * gSecs - 7.5 * down, 2.0 * mine);
     // The whole of it trails behind on its way.
     p.x -= 0.22 * down * down * long_ * abs(how.z);
     if (thin) {
@@ -164,10 +175,10 @@ vec3 jelly(vec4 how, inout vec3 n) {
         bool other = aTint.w > 0.0;
         float side = other ? aTint.w - 4.0 : aTint.w + 4.0;
         float wide = 0.135 * smoothstep(-0.03, 0.22, down) * pow(1.0 - down, 0.75) + 0.005;
-        wide *= 1.0 + 0.30 * sin(7.0 * down - 1.6 * uSecs + mine);
-        float spin = a + (other ? 1.57 : 0.0) + 3.4 * down + 0.8 * sin(0.7 * uSecs - 5.0 * down + gOwn * 6.0);
+        wide *= 1.0 + 0.30 * sin(7.0 * down - 1.6 * gSecs + mine);
+        float spin = a + (other ? 1.57 : 0.0) + 3.4 * down + 0.8 * sin(0.7 * gSecs - 5.0 * down + gOwn * 6.0);
         vec3 to = vec3(cos(spin), sin(spin), 0.0), up = vec3(-to.y, to.x, 0.0);
-        float ruff = 36.0 * down + 2.0 * a + (other ? 1.3 : 0.0) + 1.8 * sin(8.0 * down + a + 0.4 * uSecs) - 1.7 * uSecs;
+        float ruff = 36.0 * down + 2.0 * a + (other ? 1.3 : 0.0) + 1.8 * sin(8.0 * down + a + 0.4 * gSecs) - 1.7 * gSecs;
         float edge = side * side * wide * smoothstep(0.05, 0.30, down);
         p += to * side * wide + up * edge * 0.95 * sin(ruff) + vec3(0.0, 0.0, edge * 0.50 * cos(ruff));
         n = normalize(up + 0.9 * side * cos(ruff) * to + vec3(0.0, 0.0, 0.5 * sin(ruff)));
@@ -175,26 +186,25 @@ vec3 jelly(vec4 how, inout vec3 n) {
     return p;
 }
 
-void main() {
-    ivec2 at = ivec2(uFirst + gl_InstanceID, 0);
-    vec4 place = texelFetch(uPlaces, at, 0);
-    vec4 how = texelFetch(uPlaces, at + ivec2(0, 1), 0);
-    vec3 p = aPos3, n = aNormal;
+// Where the point is with the animal at `place`, and which way it faces there.
+vec3 swims(vec4 place, vec4 how, out vec3 n) {
+    vec3 p = aPos3;
+    n = aNormal;
+    gSide = 0.0;
     float beat = how.y;
     gOwn = fract(how.w);
     gBend = floor(how.w) / 100.0;
-    vOn = p;
     if (uKind <= SHARK) {
         // A wave runs down the body and is widest at the tail. The deep ones
         // hold their bodies stiffer.
         bool stiff = uKind >= TANG && uKind <= ANGEL;
         float quick = uKind == SHARK ? 3.2 : 8.5 / (0.6 + how.x), loose = pow(max((stiff ? 0.22 : 0.40) - p.x, 0.0), 1.6);
-        float a = 6.0 * p.x + quick * uSecs + beat * 7.0, wide = uKind == SHARK ? 0.16 : 0.24;
+        float a = 6.0 * p.x + quick * gSecs + beat * 7.0, wide = uKind == SHARK ? 0.16 : 0.24;
         // A few strokes, and then they let themselves glide.
-        if (uKind < SHARK) wide *= 0.35 + 0.65 * smoothstep(-0.5, 0.6, sin(0.9 * uSecs + beat * 3.0) + 0.6 * sin(0.37 * uSecs + beat));
+        if (uKind < SHARK) wide *= 0.35 + 0.65 * smoothstep(-0.5, 0.6, sin(0.9 * gSecs + beat * 3.0) + 0.6 * sin(0.37 * gSecs + beat));
         if (aTint.x == OAR) {
             // These row, first one edge and then the other.
-            float side = sign(p.y), out_ = aTint.w, b = 0.75 * quick * uSecs + beat * 5.0 + side * 0.4 + aTint.y * 0.16;
+            float side = sign(p.y), out_ = aTint.w, b = 0.75 * quick * gSecs + beat * 5.0 + side * 0.4 + aTint.y * 0.16;
             p.y += side * out_ * (0.42 * sin(b) + 0.10);
             p.x += out_ * 0.30 * (1.0 - cos(b));
             p.z += out_ * 0.22 * cos(b + aTint.y * 0.10);
@@ -209,7 +219,7 @@ void main() {
         if (aTint.x == FIN || aTint.x == TAIL) p.y += 0.020 * aTint.z * aTint.z * sin(a - 1.3 - aTint.y * 0.35);
         n.x -= (wide * 6.0 * loose * cos(a)) * n.y;
     } else if (uKind == TURTLE) {
-        float a = 1.35 * uSecs + beat;
+        float a = 1.35 * gSecs + beat;
         if (aTint.x == LIMB) {
             // From the shoulder, the tip later than the root.
             bool front = p.x > -0.28 && (p.x > 0.0 || abs(p.y) > 0.42);
@@ -229,16 +239,16 @@ void main() {
         } else if (aTint.x == SKIN || aTint.x == EYE) {
             float ahead = smoothstep(0.38, 0.70, p.x);
             p.z += 0.020 * ahead * sin(a + 0.8);
-            p.y += 0.030 * ahead * sin(0.31 * uSecs + beat);
+            p.y += 0.030 * ahead * sin(0.31 * gSecs + beat);
         }
         p.z += 0.014 * sin(a + 2.6);
     } else if (uKind == MANTA) {
-        float a = 0.95 * uSecs + beat, out_ = abs(p.y);
+        float a = 0.95 * gSecs + beat, out_ = abs(p.y);
         p.z += out_ * out_ * 0.40 * sin(a - 1.7 * out_) + 0.03 * sin(a - 1.6);
-        if (aTint.x == TAIL) p.y += 0.05 * (p.x + 0.24) * sin(1.2 * uSecs + 5.0 * p.x);
+        if (aTint.x == TAIL) p.y += 0.05 * (p.x + 0.24) * sin(1.2 * gSecs + 5.0 * p.x);
         n.y -= sign(p.y) * 0.8 * out_ * sin(a - 1.7 * out_);
         // It leans, now to one side and now to the other.
-        mat2 lean = turn(0.34 * sin(0.21 * uSecs + beat) + 0.30 * sign(cos(place.w)));
+        mat2 lean = turn(0.34 * sin(0.21 * gSecs + beat) + 0.30 * sign(cos(place.w)));
         p.yz = lean * p.yz;
         n.yz = lean * n.yz;
     } else {
@@ -252,11 +262,35 @@ void main() {
     mat2 round_ = mat2(cos(place.w), sin(place.w), -sin(place.w), cos(place.w));
     p.xy = round_ * p.xy;
     n.xy = round_ * n.xy;
-    vAt = place.xyz + p * how.x;
+    vec3 at = place.xyz + p * how.x;
     // Never thinner than a point of the picture: it would break up.
-    if (gSide != 0.0) vAt += normalize(uRight) * sign(gSide) * max(abs(gSide) * how.x, 0.62 * length(vAt - uEye) / uSize.y);
-    vFaces = n;
+    if (gSide != 0.0) at += normalize(uRight) * sign(gSide) * max(abs(gSide) * how.x, 0.62 * length(at - uEye) / uSize.y);
+    return at;
+}
+
+void main() {
+    ivec2 at = ivec2(uFirst + gl_InstanceID, 0);
+    vec4 place = texelFetch(uPlaces, at, 0);
+    vec4 how = texelFetch(uPlaces, at + ivec2(0, 1), 0);
+    vOn = aPos3;
     vTint = aTint;
+#ifdef MADE
+    // Where it was in the last picture, and where it is with its body
+    // straight: that is how the light finds it.
+    gSecs = uBefore;
+    vec3 unused;
+    vWas = uSee * vec4(swims(texelFetch(uPlacesWas, at, 0), texelFetch(uPlacesWas, at + ivec2(0, 1), 0), unused), 1.0);
+    float c = cos(how.z), s = sin(how.z);
+    mat3 turns = mat3(cos(place.w), sin(place.w), 0.0, -sin(place.w), cos(place.w), 0.0, 0.0, 0.0, 1.0) * mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
+    vRest = place.xyz + turns * aPos3 * how.x;
+    vStill = turns * aNormal;
+#endif
+    gSecs = uSecs;
+    vAt = swims(place, how, vFaces);
     vOwn = gOwn;
     gl_Position = uSee * vec4(vAt, 1.0);
+#ifdef MADE
+    vIs = gl_Position;
+    gl_Position.xy += uShift * vIs.w;
+#endif
 }

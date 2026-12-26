@@ -3155,7 +3155,17 @@ screen.
   they count across.
 - **Quality:** how much there is in the scene, such as stars, grass and leaves.
   **Automatic** goes by the graphics card, and **Low**, **Medium** and **High**
-  are kept to whatever it is.
+  are kept to whatever it is. **Ultra** is for a strong graphics card and never
+  picked by **Automatic**. It draws **Coral Reef** with finer corals and animals,
+  sunlight that the waves gather into a moving net, and shadows and reflections.
+  The other themes look the same as on **High**. With **Resolution** on automatic
+  the scene gets fewer lines when the card cannot keep up.
+- **Ray tracing:** in **Ultra**, shadows, the light that things throw on each
+  other and what is mirrored in the water's surface are traced on the graphics
+  card. It is on by default and can only be changed while **Quality** is
+  **Ultra**. It needs a card and a Vulkan driver with ray queries, such as AMD
+  Radeon RX 6000, NVIDIA GeForce RTX or Intel Arc. Without them, or with the
+  switch off, the same light is estimated, which takes less work.
 
 A computer without a graphics card shows a finished picture of the theme instead,
 1920 by 1080 pixels large, on which nothing moves. So does one with a very slow

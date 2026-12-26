@@ -10,7 +10,7 @@ use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::guests::{self, Guests, ROW, SHAPES};
 use super::colony::{
-    self, ANEMONE, BARREL, BRAIN, CLAM, CUSHION, FAN_A, FAN_B, FEATHERS, KINDS, KNOBS, LEAF_SIDE, LEATHER, PIPES, ROCKS, ROSE, STAGHORN, STAR, TABLE, TABLES, TREE, URCHIN,
+    self, Kind, ANEMONE, BARREL, BRAIN, CLAM, CUSHION, FAN_A, FAN_B, FEATHERS, KINDS, KNOBS, LEAF_SIDE, LEATHER, PIPES, ROCKS, ROSE, STAGHORN, STAR, TABLE, TABLES, TREE, URCHIN,
 };
 use super::garden::Taken;
 use super::sea::{jelly, manta};
@@ -29,12 +29,12 @@ const SHADED: [f32; 4] = [-14.0, 0.0, 28.0, 28.0];
 const SHADE_SIDE: i32 = 1024;
 
 /// The lane of sand between the walls.
-fn lane(y: f32) -> f32 {
+pub(super) fn lane(y: f32) -> f32 {
     0.8 * (y * 0.27 + 0.6).sin()
 }
 
 /// How high the bottom lies; the surface is at 0.
-fn bed(x: f32, y: f32) -> f32 {
+pub(super) fn bed(x: f32, y: f32) -> f32 {
     let off = (x - lane(y)).abs();
     let wall = step(1.5 + 0.10 * y, 5.0 + 0.16 * y, off);
     let lumps = rough(x * 0.42, y * 0.42, 7, 4, 0.55);
@@ -54,7 +54,7 @@ fn made(kind: usize, y: f32) -> usize {
 
 /// Which way something there grows: up, and out from the slope by `part`. Two
 /// numbers from -1 to 1 in one.
-fn lean(x: f32, y: f32, part: f32) -> f32 {
+pub(super) fn lean(x: f32, y: f32, part: f32) -> f32 {
     let n = faces(bed, x, y, 0.35);
     let up = unit([n[0] * part, n[1] * part, mix(1.0, n[2], part)]);
     let half = |v: f32| (v * 0.5 + 0.5).clamp(0.0, 0.999);
@@ -88,8 +88,19 @@ fn grow() -> Crowd {
         let near = s.spawn(|| colony::kinds(true));
         (near.join().expect("the corals"), colony::kinds(false))
     });
-    let mut dice = Dice::new(63);
     let mut found: Vec<Vec<Place>> = (0..2 * KINDS).map(|_| Vec::new()).collect();
+    settle(&near, |kind, place| found[made(kind, place[0][1])].push(place));
+    let mut crowd = Crowd::default();
+    for (kind, mut run) in near.into_iter().chain(far).zip(found) {
+        run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
+        crowd.add(kind.shape, run);
+    }
+    crowd
+}
+
+/// Find each of the `near` kinds its places.
+pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
+    let mut dice = Dice::new(63);
     let mut taken = Taken::default();
     let mut set = |dice: &mut Dice, kind: usize, (x, y): (f32, f32), size: f32, turn: f32, hue: usize| {
         let k = &near[kind];
@@ -104,7 +115,7 @@ fn grow() -> Crowd {
             PIPES => 0.55,
             _ => 0.85,
         };
-        found[made(kind, y)].push([[x, y, z, turn], [size, hue, lean(x, y, part), k.soft]]);
+        put(kind, [[x, y, z, turn], [size, hue, lean(x, y, part), k.soft]]);
     };
     // What stands nearest is put there, not left to chance.
     for (kind, x, y, size, turn, hue) in CHOSEN {
@@ -173,32 +184,27 @@ fn grow() -> Crowd {
             set(&mut dice, kind, (x, y), size, turn, hue);
         }
     }
-    let mut crowd = Crowd::default();
-    for (kind, mut run) in near.into_iter().chain(far).zip(found) {
-        run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
-        crowd.add(kind.shape, run);
-    }
-    crowd
 }
 
-/// One of each kind, in the order of the guests' numbers for them.
-fn animals() -> [Shape; SHAPES] {
+/// One of each kind, in the order of the guests' numbers for them, `grain`
+/// times as fine as will do from far off.
+pub(super) fn animals(grain: usize) -> [Shape; SHAPES] {
     std::array::from_fn(|kind| match kind {
-        guests::CLOWN => swimmers::CLOWN.shape(),
-        guests::TANG => swimmers::TANG.shape(),
-        guests::SAIL => swimmers::SAIL.shape(),
-        guests::BUTTERFLY => swimmers::BUTTERFLY.shape(),
-        guests::IDOL => swimmers::IDOL.shape(),
-        guests::ANGEL => swimmers::ANGEL.shape(),
-        guests::ANTHIAS => swimmers::ANTHIAS.shape(),
-        guests::CHROMIS => swimmers::CHROMIS.shape(),
-        guests::FUSILIER => swimmers::FUSILIER.shape(),
-        guests::PARROT => swimmers::PARROT.shape(),
-        guests::GROUPER => swimmers::GROUPER.shape(),
-        guests::SHARK => shark(),
-        guests::TURTLE => turtle(),
-        guests::MANTA => manta(),
-        _ => jelly(),
+        guests::CLOWN => swimmers::CLOWN.shape(grain),
+        guests::TANG => swimmers::TANG.shape(grain),
+        guests::SAIL => swimmers::SAIL.shape(grain),
+        guests::BUTTERFLY => swimmers::BUTTERFLY.shape(grain),
+        guests::IDOL => swimmers::IDOL.shape(grain),
+        guests::ANGEL => swimmers::ANGEL.shape(grain),
+        guests::ANTHIAS => swimmers::ANTHIAS.shape(grain),
+        guests::CHROMIS => swimmers::CHROMIS.shape(grain),
+        guests::FUSILIER => swimmers::FUSILIER.shape(grain),
+        guests::PARROT => swimmers::PARROT.shape(grain),
+        guests::GROUPER => swimmers::GROUPER.shape(grain),
+        guests::SHARK => shark(grain),
+        guests::TURTLE => turtle(grain),
+        guests::MANTA => manta(grain),
+        _ => jelly(grain),
     })
 }
 
@@ -222,7 +228,7 @@ impl Built {
                 let x = lane(y) + s * (0.35 + 0.65 * s * s) * (7.0 + 1.6 * y);
                 ([x, y, bed(x, y)], faces(bed, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
             });
-            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals: animals(), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
+            Self { crowd: crowd.join().expect("the corals"), bed: sand, animals: animals(1), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
         })
     }
 }

@@ -8971,6 +8971,9 @@ msgstr "Wstępnie zaakceptowane: {subject}"
 msgid "Medium"
 msgstr "Średnie"
 
+msgid "Ultra"
+msgstr ""
+
 msgid "Aug 23, 2026"
 msgstr "sie 23, 2026"
 
@@ -9821,7 +9824,13 @@ msgstr "Zaktualizowane zaproszenie"
 msgid "Quality"
 msgstr ""
 
+msgid "Ray tracing"
+msgstr ""
+
 msgid "Background Rendering"
+msgstr ""
+
+msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."

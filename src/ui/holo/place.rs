@@ -2,7 +2,7 @@
 
 use gtk::{gdk, glib};
 
-use crate::config::{HoloSettings, HoloTheme};
+use crate::config::{HoloQuality, HoloSettings, HoloTheme};
 
 use super::gl::{Gl, Program, Uniforms};
 use super::live::{Built, Moment, Site, World};
@@ -28,6 +28,8 @@ pub(super) enum Place {
     Rain,
     Forest,
     Reef,
+    /// The same reef, built and lit otherwise.
+    UltraReef,
 }
 
 impl Place {
@@ -42,6 +44,7 @@ impl Place {
             HoloTheme::Vaporwave => Place::Vaporwave,
             HoloTheme::Rain => Place::Rain,
             HoloTheme::Forest => Place::Forest,
+            HoloTheme::Reef if settings.quality == HoloQuality::Ultra => Place::UltraReef,
             HoloTheme::Reef => Place::Reef,
         }
     }
@@ -57,7 +60,7 @@ impl Place {
             Place::Vaporwave => [0.60, 0.26, 0.68],
             Place::Rain => [0.40, 0.54, 0.66],
             Place::Forest => [0.45, 0.62, 0.48],
-            Place::Reef => [0.10, 0.55, 0.70],
+            Place::Reef | Place::UltraReef => [0.10, 0.55, 0.70],
         }
     }
 
@@ -80,6 +83,7 @@ impl Place {
             Place::Rain => Some(Site::Rain),
             Place::Forest => Some(Site::Forest),
             Place::Reef => Some(Site::Reef),
+            Place::UltraReef => Some(Site::UltraReef),
         }
     }
 

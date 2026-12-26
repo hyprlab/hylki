@@ -78,6 +78,7 @@ pub(super) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
     (i18n_noop("Low"), HoloQuality::Low),
     (i18n_noop("Medium"), HoloQuality::Medium),
     (i18n_noop("High"), HoloQuality::High),
+    (i18n_noop("Ultra"), HoloQuality::Ultra),
 ];
 
 /// The value at row `index` of a combo with these choices, past the end the

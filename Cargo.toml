@@ -141,6 +141,10 @@ libloading = "0.8"
 # The OpenGL calls of Holo Mode, made on the context GTK sets up for its
 # GLArea: only the bindings, no window or context code of its own.
 glow = "0.17"
+# Vulkan, for the one thing OpenGL cannot ask of a card: tracing rays, in Holo
+# Mode's Ultra quality. The library is looked for when that is chosen; without
+# it there is no ray tracing and nothing else is missing.
+ash = { version = "0.38", default-features = false, features = ["loaded", "std"] }
 libc = "0.2"
 # Grammar checking (#452): unpacking Harper, LanguageTool and the Java
 # runtime LanguageTool runs on, which a user can download from Settings.

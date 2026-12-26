@@ -1,41 +1,42 @@
 //! What grows on the reef under the sea: each kind after a real one, about 1
 //! across, in a fine make for near by and a plain one for far off.
 
+use std::collections::{HashMap, HashSet};
 use std::f32::consts::{PI, TAU};
 
-use super::plants::ball;
+pub(super) use super::plants::ball;
 use super::shape::{add, cross, dot, mix, step, sub, times, unit, Dice, Shape, POINT, V3};
 
 /// What a thing is made like, for the shader: the second of a point's four.
 /// The first is how open it lies, the last how young it is there.
-const BRANCH: f32 = 0.0;
-const MAZE: f32 = 1.0;
-const LOBES: f32 = 2.0;
-const PLATE: f32 = 3.0;
-const LEAF: f32 = 4.0;
-const ROCK: f32 = 5.0;
-const FLUFF: f32 = 6.0;
-const SPONGE: f32 = 7.0;
-const FLESH: f32 = 8.0;
+pub(super) const BRANCH: f32 = 0.0;
+pub(super) const MAZE: f32 = 1.0;
+pub(super) const LOBES: f32 = 2.0;
+pub(super) const PLATE: f32 = 3.0;
+pub(super) const LEAF: f32 = 4.0;
+pub(super) const ROCK: f32 = 5.0;
+pub(super) const FLUFF: f32 = 6.0;
+pub(super) const SPONGE: f32 = 7.0;
+pub(super) const FLESH: f32 = 8.0;
 const MANTLE: f32 = 9.0;
 /// The first and the third of a fan's four are where on the picture of it.
 const FAN: f32 = 10.0;
 
 /// The colors, as the shader numbers them.
-const TAN: u8 = 0;
-const GREEN: u8 = 1;
+pub(super) const TAN: u8 = 0;
+pub(super) const GREEN: u8 = 1;
 const VIOLET: u8 = 2;
 const PINK: u8 = 3;
 const BLUE: u8 = 4;
 const ORANGE: u8 = 5;
 const CREAM: u8 = 6;
-const STONE: u8 = 7;
-const RED: u8 = 8;
+pub(super) const STONE: u8 = 7;
+pub(super) const RED: u8 = 8;
 const YELLOW: u8 = 9;
 const BLACK: u8 = 10;
 
 /// Soft noise in space, -1 to 1.
-fn lumps(p: V3, seed: u32) -> f32 {
+pub(super) fn lumps(p: V3, seed: u32) -> f32 {
     let at = |c: [i32; 3]| {
         let mut h = (c[0] as u32).wrapping_mul(0x8DA6_B343) ^ (c[1] as u32).wrapping_mul(0xD816_3841) ^ (c[2] as u32).wrapping_mul(0x1B87_3593) ^ seed.wrapping_mul(0xCB1A_B31F);
         h = (h ^ (h >> 13)).wrapping_mul(0x5BD1_E995);
@@ -51,7 +52,7 @@ fn lumps(p: V3, seed: u32) -> f32 {
 }
 
 /// The same with finer noise on it.
-fn uneven(p: V3, seed: u32, octaves: u32) -> f32 {
+pub(super) fn uneven(p: V3, seed: u32, octaves: u32) -> f32 {
     let (mut sum, mut part, mut size) = (0.0, 0.5, 1.0);
     for o in 0..octaves {
         sum += part * lumps(times(p, size), seed + o);
@@ -62,7 +63,7 @@ fn uneven(p: V3, seed: u32, octaves: u32) -> f32 {
 }
 
 /// A branch along `path` with a round end and `rough` knobs on it.
-fn limb(shape: &mut Shape, path: &[V3], radii: &[f32], sides: usize, rough: f32, tint: impl Fn(f32) -> [f32; 4]) {
+pub(super) fn limb(shape: &mut Shape, path: &[V3], radii: &[f32], sides: usize, rough: f32, tint: impl Fn(f32) -> [f32; 4]) {
     let (first, from) = (shape.len(), shape.order.len());
     let last = path.len() - 1;
     let end = unit(sub(path[last], path[last - 1]));
@@ -460,19 +461,65 @@ fn fan(seed: u32, half: usize, fine: bool) -> Shape {
 }
 
 const WIDE: f32 = 1.70;
-const HIGH: f32 = 1.10;
+pub(super) const HIGH: f32 = 1.10;
 /// How many points the picture of a fan has, a side.
 pub(super) const LEAF_SIDE: usize = 1024;
+
+/// The seeds of the two fans there are, and how far they have grown.
+const HALVES: [(u32, f32); 2] = [(77, 1.0), (31, 0.94)];
+
+/// The branches of one of them, each a line of places from where it parts to
+/// where it parts again, with how thick it is at each.
+pub(super) fn twigs(half: usize) -> Vec<Vec<([f32; 2], f32)>> {
+    let (seed, long) = HALVES[half];
+    let all = grown(seed, long);
+    let key = |p: [f32; 2]| p.map(f32::to_bits);
+    let mut from: HashMap<[u32; 2], Vec<usize>> = HashMap::new();
+    let mut ends = HashSet::new();
+    // The cross twigs come first, and hold on to places the others pass.
+    let held = all.iter().take_while(|t| t.2 == HELD).count();
+    for (i, (a, b, _)) in all.iter().enumerate().skip(held) {
+        from.entry(key(*a)).or_default().push(i);
+        ends.insert(key(*b));
+    }
+    let mut paths: Vec<Vec<_>> = all[..held].iter().map(|(a, b, r)| vec![(*a, *r), (*b, *r)]).collect();
+    for (i, (a, _, _)) in all.iter().enumerate().skip(held) {
+        // One begins at the root, or where more than one goes on.
+        if ends.contains(&key(*a)) && from[&key(*a)].len() == 1 {
+            continue;
+        }
+        let (mut path, mut now, mut skipped) = (vec![(*a, all[i].2)], i, 0);
+        loop {
+            let (_, b, r) = all[now];
+            let next = from.get(&key(b)).filter(|n| n.len() == 1).map(|n| n[0]);
+            skipped += 1;
+            // Every third place will do: the steps are short.
+            if next.is_none() || skipped == 3 {
+                path.push((b, r));
+                skipped = 0;
+            }
+            match next {
+                Some(n) => now = n,
+                None => break,
+            }
+        }
+        paths.push(path);
+    }
+    paths
+}
 
 /// How two fans have branched, side by side: how much of a branch there is
 /// at each point, and how thick that is.
 pub(super) fn branches() -> Vec<u8> {
     let mut into = vec![0_u8; LEAF_SIDE * 2 * LEAF_SIDE * 2];
-    for (half, (seed, long)) in [(77, 1.0), (31, 0.94)].into_iter().enumerate() {
+    for (half, (seed, long)) in HALVES.into_iter().enumerate() {
         draw(&mut into, half, &grown(seed, long));
     }
     into
 }
+
+/// How thick a cross twig is.
+pub(super) const HELD: f32 = 0.0017;
 
 /// A bit of a branch: from where to where, and how thick.
 type Twig = ([f32; 2], [f32; 2], f32);
@@ -520,7 +567,7 @@ fn grown(seed: u32, long: f32) -> Vec<Twig> {
         }
         for pair in next.windows(2) {
             if (pair[1].0 - pair[0].0) * r < GAP * 1.7 && dice.roll() < 0.34 {
-                held.push((nodes[pair[0].1].0, nodes[pair[1].1].0, 0.0017));
+                held.push((nodes[pair[0].1].0, nodes[pair[1].1].0, HELD));
             }
         }
         tips = next;
@@ -683,6 +730,20 @@ pub(super) struct Kind {
     pub(super) hues: &'static [u8],
 }
 
+impl Kind {
+    pub(super) fn of(shape: Shape, soft: f32, often: f32, sizes: (f32, f32), hues: &'static [u8]) -> Self {
+        let mut kind = Self { shape, reach: 0.0, high: 0.0, soft, often, sizes, hues };
+        kind.measure();
+        kind
+    }
+
+    /// See how far its shape reaches.
+    pub(super) fn measure(&mut self) {
+        let points = self.shape.points.as_chunks::<POINT>().0;
+        (self.reach, self.high) = points.iter().fold((0.0_f32, 0.0_f32), |(r, h), p| (r.max(p[0].hypot(p[1])), h.max(p[2])));
+    }
+}
+
 /// The kinds by their places in the list; those before `ROCKS` make up the
 /// reef, and the last ones are strewn about on it.
 pub(super) const STAGHORN: usize = 0;
@@ -708,10 +769,7 @@ pub(super) const KINDS: usize = 23;
 
 /// All of them, in their fine make or the plain one.
 pub(super) fn kinds(fine: bool) -> Vec<Kind> {
-    let kind = |shape: Shape, soft, often, sizes, hues| {
-        let (reach, high) = shape.points.as_chunks::<POINT>().0.iter().fold((0.0_f32, 0.0_f32), |(r, h), p| (r.max(p[0].hypot(p[1])), h.max(p[2])));
-        Kind { shape, reach, high, soft, often, sizes, hues }
-    };
+    let kind = Kind::of;
     vec![
         kind(staghorn(3, 13, 0.021, fine), 0.0, 1.5, (0.75, 1.45), &[BLUE, TAN, CREAM, VIOLET, TAN]),
         kind(staghorn(14, 17, 0.016, fine), 0.0, 1.3, (0.70, 1.35), &[TAN, YELLOW, PINK, GREEN, CREAM]),

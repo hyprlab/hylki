@@ -4,6 +4,12 @@ in vec3 vFaces;
 in vec4 vTint;
 flat in float vOwn;
 in vec3 vOn;
+#ifdef MADE
+in vec3 vRest;
+in vec3 vStill;
+in vec4 vIs;
+in vec4 vWas;
+#endif
 uniform int uKind;
 
 float bar(float x, float at, float wide) {
@@ -385,9 +391,26 @@ void main() {
         light += gloss * vec3(0.8, 1.0, 1.0);
         float far = length(off), left = exp(-far * 0.05);
         cover *= left;
+#ifndef MADE
         oColor = vec4(shown(watery(light, off)) * cover, cover);
+#elif defined(CLEAR)
+        oColor = vec4(through_water(light * uGlow, dir, far, vAt.z) * cover, cover);
+#endif
         return;
     }
+#ifdef MADE
+#ifndef CLEAR
+    // Silver plates lie in the skin of most fish, which mirror the water
+    // around them; those of the bright ones less so.
+    float plates = part == EYE ? 1.0 : uKind < SHARK && part == BODY ? 0.22 + 0.9 * gloss : 0.5 * gloss;
+    vec3 still = normalize(vStill);
+    if (dot(still, normalize(vRest - uEye)) > 0.0) still = -still;
+    oBase = vec4(max(base, 0.0), min(through * 1.25, 0.95));
+    oFaces = vec4(n, part == OAR || part == FIN || part == TAIL ? 0.95 : 1.0);
+    oGlow = vec4(moved(vIs, vWas), folded(still));
+    oPlace = vec4(vRest, SHINY + 0.45 * clamp(plates, 0.0, 1.0));
+#endif
+#else
     float faces = max(dot(n, LIGHT), 0.0);
     // Bright from above and dim from below, as light is down there.
     vec3 light = base * (vec3(1.60, 1.66, 1.48) * faces * (0.50 + 1.25 * waves) + vec3(0.30, 0.47, 0.56) * mix(0.14, 0.95, 0.5 + 0.5 * n.z));
@@ -401,4 +424,5 @@ void main() {
     float skim = pow(1.0 - toward, 3.0);
     light += gloss * (blue(way) * (0.12 + 1.1 * skim) + vec3(1.3, 1.5, 1.4) * pow(max(dot(way, LIGHT), 0.0), part == EYE ? 60.0 : 20.0) * (0.5 + 0.9 * waves));
     oColor = vec4(shown(watery(light, off)), 1.0);
+#endif
 }
