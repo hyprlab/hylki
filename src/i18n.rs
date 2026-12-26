@@ -7,7 +7,7 @@
 //! LC_MESSAGES/hylki.mo` — by the Flatpak build for installs, by
 //! `tools/build-locale.sh` for a source-tree run. `tools/update-pot.sh`
 //! regenerates the template (`po/hylki.pot`) from the source; translators
-//! only ever touch `po/<lang>.po`.
+//! only ever touch `po/`.
 //!
 //! A word that translates differently by where it is used goes through
 //! [`i18n_c`] with a context, which translators see as `msgctxt`.
