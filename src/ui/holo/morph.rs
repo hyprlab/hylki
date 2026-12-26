@@ -10,13 +10,17 @@ use gtk::subclass::prelude::*;
 use gtk::{gdk, glib, graphene, gsk};
 
 use super::camera::{smooth, Rect};
+use super::frost;
 
 /// How long a handle is, and how far it stands out at a side and at the top.
 const LONG: f32 = 160.0;
 const DEEP: f32 = 30.0;
 const DEEP_TOP: f32 = 26.0;
-/// How round the free corners are, as in styles.css.
+/// How round the free corners are, of the handle and of the drawer.
 const ROUND: (f32, f32) = (15.0, 26.0);
+/// What the glass is tinted with, and the line around it.
+const TINT: gdk::RGBA = gdk::RGBA::new(0.071, 0.082, 0.125, 0.70);
+const LINE: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 1.0, 0.12);
 /// How much of the plate lies past the window's edge, so that its line is
 /// only on the free sides.
 const PAST: f32 = 24.0;
@@ -51,6 +55,19 @@ fn plate(at: gtk::PositionType, w: f32, h: f32, out: f32) -> Rect {
     }
 }
 
+/// The same as it is drawn: on past the window's edge, and round at its free
+/// corners.
+fn glass(at: gtk::PositionType, r: Rect, out: f32) -> gsk::RoundedRect {
+    let round = ROUND.0 + (ROUND.1 - ROUND.0) * out.clamp(0.0, 1.0);
+    let (free, none) = (graphene::Size::new(round, round), graphene::Size::zero());
+    let (r, [a, b, c, d]) = match at {
+        gtk::PositionType::Top => (Rect::new(r.x, r.y - PAST, r.w, r.h + PAST), [none, none, free, free]),
+        gtk::PositionType::Right => (Rect::new(r.x, r.y, r.w + PAST, r.h), [free, none, none, free]),
+        _ => (Rect::new(r.x - PAST, r.y, r.w + PAST, r.h), [none, free, free, none]),
+    };
+    gsk::RoundedRect::new(graphene::Rect::new(r.x, r.y, r.w, r.h), a, b, c, d)
+}
+
 /// The least room a drawer asks for: its handle's, which is drawn in it. One
 /// that has nothing in it yet would have the handle cut short.
 fn least(at: gtk::PositionType, orientation: gtk::Orientation) -> f32 {
@@ -71,7 +88,6 @@ mod imp {
         pub(super) open: Cell<bool>,
         /// How much of the handle is there.
         pub(super) rest: Cell<f64>,
-        pub(super) plate: gtk::Box,
         pub(super) grip: gtk::Box,
         pub(super) content: OnceCell<gtk::Widget>,
         pub(super) film: OnceCell<adw::SpringAnimation>,
@@ -85,7 +101,6 @@ mod imp {
                 out: Cell::new(0.0),
                 open: Cell::new(false),
                 rest: Cell::new(1.0),
-                plate: gtk::Box::new(gtk::Orientation::Vertical, 0),
                 grip: gtk::Box::new(gtk::Orientation::Vertical, 0),
                 content: OnceCell::new(),
                 film: OnceCell::new(),
@@ -109,53 +124,11 @@ mod imp {
         }
     }
 
-    impl WidgetImpl for Morph {
-        fn request_mode(&self) -> gtk::SizeRequestMode {
-            self.content.get().map_or(gtk::SizeRequestMode::ConstantSize, |c| c.request_mode())
-        }
-
-        fn measure(&self, orientation: gtk::Orientation, for_size: i32) -> (i32, i32, i32, i32) {
-            let Some(content) = self.content.get() else { return (0, 0, -1, -1) };
-            let (min, nat, _, _) = content.measure(orientation, for_size);
-            (min, nat.max(least(self.at.get(), orientation) as i32), -1, -1)
-        }
-
-        fn size_allocate(&self, width: i32, height: i32, _baseline: i32) {
-            let place = |child: &gtk::Widget, r: Rect| {
-                let (min_w, min_h) = (child.measure(gtk::Orientation::Horizontal, -1).0, child.measure(gtk::Orientation::Vertical, -1).0);
-                let to = gsk::Transform::new().translate(&graphene::Point::new(r.x, r.y));
-                child.allocate((r.w.round() as i32).max(min_w), (r.h.round() as i32).max(min_h), -1, Some(to));
-            };
-            let (at, out) = (self.at.get(), self.out.get());
-            let r = plate(at, width as f32, height as f32, out);
-            place(self.plate.upcast_ref(), match at {
-                gtk::PositionType::Top => Rect::new(r.x, r.y - PAST, r.w, r.h + PAST),
-                gtk::PositionType::Right => Rect::new(r.x, r.y, r.w + PAST, r.h),
-                _ => Rect::new(r.x - PAST, r.y, r.w + PAST, r.h),
-            });
-            // The line goes out with the free edge, growing as that does.
-            let grown = out.clamp(0.0, 1.0);
-            let far = |deep: f32, whole: f32| GRIP_AT + (whole - deep).max(0.0);
-            let long = |whole: f32| GRIP.0 + (whole * 0.5 - GRIP.0).max(0.0) * grown;
-            place(self.grip.upcast_ref(), match at {
-                gtk::PositionType::Top => {
-                    let long = long(r.w);
-                    Rect::new(r.x + (r.w - long) / 2.0, far(DEEP_TOP, r.h) - 2.0, long, GRIP.1)
-                }
-                _ => {
-                    let (long, far) = (long(r.h), far(DEEP, r.w));
-                    let x = if at == gtk::PositionType::Right { width as f32 - far - GRIP.1 } else { far };
-                    Rect::new(x, r.y + (r.h - long) / 2.0, GRIP.1, long)
-                }
-            });
-            if let Some(content) = self.content.get().filter(|c| c.is_child_visible()) {
-                content.allocate(width, height, -1, None);
-            }
-        }
-
-        fn snapshot(&self, snapshot: &gtk::Snapshot) {
+    impl Morph {
+        /// What is in the drawer, as far as it is out, and the line on the
+        /// handle.
+        fn snapshot_inside(&self, snapshot: &gtk::Snapshot) {
             let obj = self.obj();
-            obj.snapshot_child(&self.plate, snapshot);
             let (w, h) = (obj.width() as f32, obj.height() as f32);
             let (at, out) = (self.at.get(), self.out.get());
             if let Some(content) = self.content.get().filter(|c| c.is_child_visible()) {
@@ -190,6 +163,65 @@ mod imp {
                 snapshot.pop();
             }
         }
+    }
+
+    impl WidgetImpl for Morph {
+        fn request_mode(&self) -> gtk::SizeRequestMode {
+            self.content.get().map_or(gtk::SizeRequestMode::ConstantSize, |c| c.request_mode())
+        }
+
+        fn measure(&self, orientation: gtk::Orientation, for_size: i32) -> (i32, i32, i32, i32) {
+            let Some(content) = self.content.get() else { return (0, 0, -1, -1) };
+            let (min, nat, _, _) = content.measure(orientation, for_size);
+            (min, nat.max(least(self.at.get(), orientation) as i32), -1, -1)
+        }
+
+        fn size_allocate(&self, width: i32, height: i32, _baseline: i32) {
+            let place = |child: &gtk::Widget, r: Rect| {
+                let (min_w, min_h) = (child.measure(gtk::Orientation::Horizontal, -1).0, child.measure(gtk::Orientation::Vertical, -1).0);
+                let to = gsk::Transform::new().translate(&graphene::Point::new(r.x, r.y));
+                child.allocate((r.w.round() as i32).max(min_w), (r.h.round() as i32).max(min_h), -1, Some(to));
+            };
+            let (at, out) = (self.at.get(), self.out.get());
+            let r = plate(at, width as f32, height as f32, out);
+            // The line goes out with the free edge, growing as that does.
+            let grown = out.clamp(0.0, 1.0);
+            let far = |deep: f32, whole: f32| GRIP_AT + (whole - deep).max(0.0);
+            let long = |whole: f32| GRIP.0 + (whole * 0.5 - GRIP.0).max(0.0) * grown;
+            place(self.grip.upcast_ref(), match at {
+                gtk::PositionType::Top => {
+                    let long = long(r.w);
+                    Rect::new(r.x + (r.w - long) / 2.0, far(DEEP_TOP, r.h) - 2.0, long, GRIP.1)
+                }
+                _ => {
+                    let (long, far) = (long(r.h), far(DEEP, r.w));
+                    let x = if at == gtk::PositionType::Right { width as f32 - far - GRIP.1 } else { far };
+                    Rect::new(x, r.y + (r.h - long) / 2.0, GRIP.1, long)
+                }
+            });
+            if let Some(content) = self.content.get().filter(|c| c.is_child_visible()) {
+                content.allocate(width, height, -1, None);
+            }
+        }
+
+        fn snapshot(&self, snapshot: &gtk::Snapshot) {
+            // Not the widget's own opacity: GTK would draw it apart then,
+            // where there is nothing under the glass.
+            let there = self.obj().there();
+            if there <= 0.0 {
+                return;
+            }
+            let (at, out) = (self.at.get(), self.out.get());
+            let r = plate(at, self.obj().width() as f32, self.obj().height() as f32, out);
+            let glass = glass(at, r, out);
+            frost::frosted(snapshot, &glass, there, || {
+                snapshot.push_rounded_clip(&glass);
+                snapshot.append_color(&TINT, glass.bounds());
+                snapshot.pop();
+                snapshot.append_border(&glass, &[1.0; 4], &[LINE; 4]);
+                self.snapshot_inside(snapshot);
+            });
+        }
 
         /// As the handle it leaves the pointer to the button that is there.
         fn contains(&self, x: f64, y: f64) -> bool {
@@ -210,19 +242,11 @@ impl Morph {
         let this: Self = glib::Object::new();
         let imp = this.imp();
         imp.at.set(at);
-        let side = match at {
-            gtk::PositionType::Right => "end",
-            gtk::PositionType::Top => "upper",
-            _ => "start",
-        };
-        for (part, class) in [(&imp.plate, "holo-plate"), (&imp.grip, "holo-grip")] {
-            part.add_css_class(class);
-            part.add_css_class(side);
-            part.set_can_target(false);
-            part.set_parent(&this);
-        }
+        imp.grip.add_css_class("holo-grip");
+        imp.grip.set_can_target(false);
+        imp.grip.set_parent(&this);
         let content = content.clone().upcast::<gtk::Widget>();
-        content.insert_after(&this, Some(&imp.plate));
+        content.insert_before(&this, Some(&imp.grip));
         content.set_child_visible(false);
         content.set_can_target(false);
         let _ = imp.content.set(content);
@@ -274,14 +298,16 @@ impl Morph {
 
     /// How much of the handle is there. The drawer is always all there.
     pub(super) fn set_rest(&self, rest: f64) {
-        self.imp().rest.set(rest);
-        self.fade();
+        if self.imp().rest.replace(rest) != rest {
+            self.queue_draw();
+        }
     }
 
-    fn fade(&self) {
+    /// How much of all of it is there.
+    fn there(&self) -> f64 {
         let imp = self.imp();
         let rest = imp.rest.get();
-        self.set_opacity(rest + (1.0 - rest) * f64::from(imp.out.get().clamp(0.0, 1.0)));
+        rest + (1.0 - rest) * f64::from(imp.out.get().clamp(0.0, 1.0))
     }
 
     fn set_out(&self, out: f32) {
@@ -296,12 +322,6 @@ impl Morph {
             // A click meant for the handle is not for what comes up there.
             content.set_can_target(imp.open.get() && out > 0.85);
         }
-        if out > 0.5 {
-            imp.plate.add_css_class("out");
-        } else {
-            imp.plate.remove_css_class("out");
-        }
-        self.fade();
         self.queue_allocate();
         self.queue_draw();
     }

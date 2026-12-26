@@ -33,6 +33,7 @@ mod draw;
 mod drawer;
 mod entry;
 mod film;
+mod frost;
 mod gallery;
 mod gl;
 mod lamp;

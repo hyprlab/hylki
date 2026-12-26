@@ -7,7 +7,7 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use gtk::prelude::*;
-use gtk::{gdk, glib};
+use gtk::glib;
 
 use super::morph::Morph;
 
@@ -32,7 +32,6 @@ impl Drawer {
     pub(super) fn new(glass: &impl IsA<gtk::Widget>, at: gtk::PositionType) -> Self {
         let slot = Morph::new(glass, at);
         slot.add_css_class("holo-glass");
-        frost(&slot.display());
         if at == gtk::PositionType::Right {
             // The others' places are worked out in full, see `place_children`.
             slot.set_halign(gtk::Align::End);
@@ -154,19 +153,4 @@ impl Drawer {
             glib::ControlFlow::Break
         });
     }
-}
-
-/// Blur what is seen through the glass, where this GTK can. One that cannot
-/// calls the property an error, which the handler keeps out of the log.
-fn frost(display: &gdk::Display) {
-    thread_local! {
-        static DONE: Cell<bool> = const { Cell::new(false) };
-    }
-    if DONE.replace(true) {
-        return;
-    }
-    let css = gtk::CssProvider::new();
-    css.connect_parsing_error(|_, _, _| {});
-    css.load_from_string(".holo-plate { backdrop-filter: blur(18px); }");
-    gtk::style_context_add_provider_for_display(display, &css, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
 }
