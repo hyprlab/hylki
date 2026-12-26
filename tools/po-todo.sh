@@ -6,7 +6,8 @@
 #   tools/po-todo.sh merge el-1.po ...    # put filled-in files into po/<lang>.po
 #
 # tools/update-pot.sh runs the first form, so the batches follow the source.
-# Merging takes a whole <lang>.po too. The language comes from the file name.
+# Merging takes a whole <lang>.po too. The language comes from the file name,
+# which may end in .po.txt: GitHub attaches nothing that ends in .po.
 set -euo pipefail
 
 BATCH=100
@@ -45,7 +46,7 @@ merge() { # file
   local file=$1 name lang main
   name=$(basename "$file")
   [ -f "$file" ] || { echo "$name: no such file" >&2; return 1; }
-  lang=$(sed -nE 's/^([a-z]{2,3}(_[A-Z]{2})?)([^A-Za-z_].*)?\.po$/\1/p' <<<"$name")
+  lang=$(sed -nE 's/^([a-z]{2,3}(_[A-Z]{2})?)([^A-Za-z_].*)?\.po(\.txt)?$/\1/p' <<<"$name")
   main="po/$lang.po"
   if [ -z "$lang" ] || [ ! -e "$main" ]; then
     echo "$name: no such language in po/; name it <lang>.po or <lang>-<n>.po" >&2
