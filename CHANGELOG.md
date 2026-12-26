@@ -16,6 +16,8 @@
   stopped 2.3.0 from building there pass again.
 - **Fixed: Escape closes the Move To list.** With the cursor in its search
   field, where it starts, the key did nothing.
+- **Fixed: Escape closes the Settings window.** It only closed the search
+  there.
 
 ## 2.3.0 — 2026-12-24
 

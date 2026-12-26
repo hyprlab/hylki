@@ -109,17 +109,18 @@ impl SettingsSearch {
         ));
         // Escape closes the search from anywhere in the window, not only
         // from its entry: after a result is picked, focus is on the list or
-        // the page. With the search closed the key goes on as before.
+        // the page. With the search closed it closes the window. A dialog, a
+        // menu or a page opened over a category takes the key for itself first.
         let b = bar.clone();
         shortcuts.add_shortcut(gtk::Shortcut::new(
             gtk::ShortcutTrigger::parse_string("Escape"),
-            Some(gtk::CallbackAction::new(move |_, _| {
+            Some(gtk::CallbackAction::new(move |widget, _| {
                 if b.is_search_mode() {
                     b.set_search_mode(false);
-                    gtk::glib::Propagation::Stop
-                } else {
-                    gtk::glib::Propagation::Proceed
+                } else if let Some(window) = widget.downcast_ref::<gtk::Window>() {
+                    window.close();
                 }
+                gtk::glib::Propagation::Stop
             })),
         ));
         window.add_controller(shortcuts);
