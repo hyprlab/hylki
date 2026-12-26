@@ -14,6 +14,8 @@ BATCH=100
 invoked_from=$PWD
 usage="usage: tools/po-todo.sh [merge <file>...]"
 cd "$(dirname "$0")/.."
+pot=$(ls po/*.pot 2>/dev/null || true)
+[ -f "$pot" ] || { echo "po/ needs exactly one template (.pot)" >&2; exit 1; }
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
 # gettext separates entries with a blank line, and the header is the first one.
@@ -25,8 +27,9 @@ write_todo() { # lang
   local lang=$1
   rm -f "po/todo/$lang"-[0-9]*.po
   # Through the template, so a string marked fuzzy is asked for again, blank.
-  msgattrib --translated --no-fuzzy --no-obsolete "po/$lang.po" -o "$tmp/done.po"
-  msgmerge --quiet --no-fuzzy-matching "$tmp/done.po" po/hylki.pot -o "$tmp/all.po"
+  # --force-po: a language with nothing done yet still gets its (empty) file.
+  msgattrib --force-po --translated --no-fuzzy --no-obsolete "po/$lang.po" -o "$tmp/done.po"
+  msgmerge --quiet --no-fuzzy-matching "$tmp/done.po" "$pot" -o "$tmp/all.po"
   rm -f "$tmp/todo.po"
   msgattrib --untranslated --no-obsolete --no-wrap "$tmp/all.po" -o "$tmp/todo.po"
   [ -s "$tmp/todo.po" ] || return 0
@@ -70,14 +73,14 @@ merge() { # file
   # Theirs first: a blank never replaces a translation, a correction does.
   { header "$main"; echo; entries "$tmp/filled.po"; } > "$tmp/theirs.po"
   msgcat --use-first "$tmp/theirs.po" "$main" -o "$tmp/both.po"
-  msgmerge --quiet --no-fuzzy-matching "$tmp/both.po" po/hylki.pot -o "$tmp/merged.po"
+  msgmerge --quiet --no-fuzzy-matching "$tmp/both.po" "$pot" -o "$tmp/merged.po"
   msgattrib --no-fuzzy --no-obsolete "$tmp/merged.po" -o "$tmp/new.po"
   # Again, so that a guess dropped above is an empty slot and not a gap.
-  msgmerge --quiet --no-fuzzy-matching "$tmp/new.po" po/hylki.pot -o "$tmp/merged.po"
+  msgmerge --quiet --no-fuzzy-matching "$tmp/new.po" "$pot" -o "$tmp/merged.po"
   msgfmt --check -o /dev/null "$tmp/merged.po"
 
   # A string whose English was altered on the way matches nothing.
-  msgmerge --quiet --no-fuzzy-matching "$tmp/theirs.po" po/hylki.pot -o "$tmp/theirs-now.po"
+  msgmerge --quiet --no-fuzzy-matching "$tmp/theirs.po" "$pot" -o "$tmp/theirs-now.po"
   rm -f "$tmp/unknown.po"
   msgattrib --only-obsolete --no-wrap "$tmp/theirs-now.po" -o "$tmp/unknown.po"
   local unknown=0
@@ -97,7 +100,10 @@ merge() { # file
 
 case "${1:-}" in
   "")
-    for po in po/*.po; do write_todo "$(basename "$po" .po)"; done
+    for po in po/*.po; do
+      [ -e "$po" ] || continue
+      write_todo "$(basename "$po" .po)"
+    done
     ;;
   merge)
     shift
