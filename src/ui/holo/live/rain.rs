@@ -9,7 +9,7 @@ use super::drops::{Pane, MOST};
 use super::eye::Eye;
 use super::shape::{faces, ridged, rough, Shape, PARTS};
 use super::sky::program;
-use super::{Frame, Ready, Set};
+use super::{Frame, Plenty, Ready, Set};
 
 const OVER: &str = include_str!("over.glsl");
 const DAY: &str = include_str!("rain.glsl");
@@ -19,6 +19,11 @@ const ROW: usize = 1024;
 /// How many lines the view behind the glass has; it is out of focus anyway.
 const FAR_LINES: i32 = 540;
 const SOFT_LINES: i32 = 270;
+/// How long one view of it does, in seconds, where there is to be less of
+/// everything. The mist hardly moves, but the ranges are the most to draw.
+const FAR_LASTS: f32 = 0.08;
+/// A pane this new, in seconds, was not seen yet.
+const NEW: f32 = 0.3;
 
 pub(super) struct Built {
     ranges: Shape,
@@ -91,6 +96,12 @@ pub(super) struct Rain {
     water: Option<Canvas>,
     tracks: Option<Canvas>,
     secs: Option<f32>,
+    /// When it first was.
+    since: Option<f32>,
+    /// How much of everything there is.
+    detail: f32,
+    /// When the view was last drawn, and at which size.
+    looked: Option<(f32, (i32, i32))>,
 }
 
 impl Rain {
@@ -117,6 +128,9 @@ impl Rain {
             water: None,
             tracks: None,
             secs: None,
+            since: None,
+            detail: 1.0,
+            looked: None,
         })
     }
 
@@ -130,6 +144,11 @@ impl Rain {
     /// The view as it is, and out of focus.
     fn look_out(&mut self, frame: &Frame) -> Result<(), String> {
         let gl = frame.gl;
+        let sparing = frame.plenty.detail < 1.0;
+        if sparing && self.looked.is_some_and(|(at, size)| size == frame.size && (0.0..FAR_LASTS).contains(&(frame.secs - at))) {
+            return Ok(());
+        }
+        self.looked = Some((frame.secs, frame.size));
         let wide = |lines: i32| ((lines * frame.size.0 / frame.size.1).max(8), lines);
         let (sharp, soft) = (wide(FAR_LINES.min(frame.size.1)), wide(SOFT_LINES.min(frame.size.1)));
         super::fit(gl, &mut self.far, sharp.0, sharp.1, 4)?;
@@ -170,6 +189,10 @@ impl Rain {
         let (w, h) = frame.size;
         let gone = self.secs.map_or(0.0, |was| (frame.secs - was).clamp(0.0, 0.2));
         self.secs = Some(frame.secs);
+        let since = *self.since.get_or_insert(frame.secs);
+        if std::mem::replace(&mut self.detail, frame.plenty.detail) != frame.plenty.detail {
+            self.pane.hold(self.detail, frame.secs - since < NEW);
+        }
         self.pane.go_on(gone);
         let [first, second] = &mut self.fours;
         let [running, drops, all] = self.pane.fours(first, second);
@@ -238,6 +261,11 @@ impl Rain {
 impl Set for Rain {
     fn eye(&self, room: f32) -> Eye {
         Eye::new([0.0, 0.0, 95.0], 0.0, 0.085, 34.0_f32.to_radians(), room)
+    }
+
+    fn samples(&self, plenty: &Plenty) -> i32 {
+        // The picture is one pane, with no edge in it to smooth.
+        if plenty.detail < 1.0 { 0 } else { plenty.samples() }
     }
 
     fn ready(&mut self, _: &Frame) -> Result<Ready, String> {

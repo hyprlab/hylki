@@ -14,6 +14,8 @@ const LARGEST: f32 = 0.021;
 /// How many there may be; the small ones stop landing at `SMALL`.
 pub(super) const MOST: usize = 8192;
 const SMALL: usize = 5600;
+/// What counts as spray, of which there can be less.
+const SPRAY: f32 = 0.0032;
 /// How many pieces of thread there may be among them.
 const THREADS: usize = 1536;
 /// How many land in a second on a pane 1 wide, and how large they are:
@@ -103,6 +105,8 @@ pub(super) struct Pane {
     paths: Vec<f32>,
     now: f32,
     turn: usize,
+    /// How much of the spray there is to be, 0 to 1.
+    much: f32,
 }
 
 fn cell_of(x: f32, y: f32) -> (usize, usize) {
@@ -136,6 +140,10 @@ impl Drop {
         !self.runs && self.into == NONE && self.swing[0].abs() + self.swing[1].abs() < 0.02
     }
 
+    fn is_surplus(&self, below: f32) -> bool {
+        f32::from(self.own) < below && self.r < SPRAY && self.lies()
+    }
+
     /// Push it along `way`, whichever end of it that is.
     fn pull(&mut self, way: [f32; 2], swing: f32, rest: f32) {
         let same = if self.long[0] * way[0] + self.long[1] * way[1] < 0.0 { -1.0 } else { 1.0 };
@@ -163,6 +171,7 @@ impl Pane {
             paths: vec![-1e6; PATHS.0 * PATHS.1],
             now: 0.0,
             turn: 0,
+            much: 1.0,
         }
     }
 
@@ -176,6 +185,30 @@ impl Pane {
             pane.go_on(0.1);
         }
         pane
+    }
+
+    /// There is to be so `much` of the spray, 0 to 1. What is too much of it
+    /// dries up over a few seconds, or is gone `at_once`.
+    pub(super) fn hold(&mut self, much: f32, at_once: bool) {
+        self.much = much;
+        if at_once {
+            let least = self.surplus();
+            for (n, d) in self.drops.iter_mut().enumerate() {
+                if d.r > 0.0 && d.is_surplus(least) {
+                    d.r = 0.0;
+                    self.gone.push(n as u32);
+                }
+            }
+        }
+    }
+
+    fn small(&self) -> usize {
+        (SMALL as f32 * self.much) as usize
+    }
+
+    /// Below which number of its own spray is to dry up.
+    fn surplus(&self) -> f32 {
+        64.0 * (1.0 - self.small() as f32 / self.count().max(1) as f32).max(0.0)
     }
 
     pub(super) fn go_on(&mut self, secs: f32) {
@@ -194,6 +227,7 @@ impl Pane {
         self.threads.retain(|t| t[0].until > now);
         self.land(secs);
         self.sort();
+        let surplus = if self.much < 1.0 { self.surplus() } else { 0.0 };
         for n in 0..self.drops.len() {
             if self.drops[n].r <= 0.0 {
                 continue;
@@ -209,8 +243,9 @@ impl Pane {
                 continue;
             }
             // The finest dry up, so that old trails go.
-            if lies && self.drops[n].r < 0.0014 + 1.6e-5 * f32::from(self.drops[n].own) {
-                self.drops[n].r -= 12.0 * secs * 4e-5;
+            let too_many = self.drops[n].is_surplus(surplus);
+            if lies && (too_many || self.drops[n].r < 0.0014 + 1.6e-5 * f32::from(self.drops[n].own)) {
+                self.drops[n].r -= 12.0 * secs * if too_many { 6e-4 } else { 4e-5 };
                 if self.drops[n].r < 0.0006 {
                     self.drops[n].r = 0.0;
                     self.gone.push(n as u32);
@@ -229,10 +264,10 @@ impl Pane {
 
     fn land(&mut self, secs: f32) {
         for (kind, (many, sizes)) in LANDING.into_iter().enumerate().rev() {
-            self.due[kind] += many * 2.0 * HALF * secs;
+            self.due[kind] += many * 2.0 * HALF * secs * if kind == 0 { self.much } else { 1.0 };
             while self.due[kind] >= 1.0 {
                 self.due[kind] -= 1.0;
-                if self.count() > if kind == 0 { SMALL } else { MOST - THREADS - 400 } {
+                if self.count() > if kind == 0 { self.small() } else { MOST - THREADS - 400 } {
                     continue;
                 }
                 let at = [self.dice.between(-HALF, HALF), self.dice.between(-0.02, 1.03)];
@@ -554,6 +589,32 @@ mod tests {
         assert!((1500..90_000).contains(&ran), "{ran}");
         for d in pane.drops.iter().filter(|d| d.r > 0.0) {
             assert!(d.r <= LARGEST && d.at[0].abs() < HALF + 0.2 && d.long[0].hypot(d.long[1]) <= 0.7501, "{} {:?} {:?}", d.r, d.at, d.long);
+        }
+    }
+
+    #[test]
+    fn there_can_be_less_of_the_spray_at_once_or_little_by_little() {
+        let large = |pane: &Pane| pane.drops.iter().filter(|d| d.r >= SPRAY).count();
+        let (mut slowly, mut at_once) = (Pane::new(), Pane::new());
+        let (had, larger) = (slowly.count(), large(&slowly));
+        at_once.hold(0.6, true);
+        let less = at_once.count();
+        assert!((3000..4000).contains(&less) && large(&at_once) == larger, "{had} to {less}");
+        slowly.hold(0.6, false);
+        assert_eq!(slowly.count(), had);
+        slowly.go_on(0.04);
+        assert!(slowly.count() > had - 100, "{had} to {}", slowly.count());
+        for _ in 0..500 {
+            slowly.go_on(0.04);
+            at_once.go_on(0.04);
+        }
+        for pane in [&mut slowly, &mut at_once] {
+            assert!((3000..4000).contains(&pane.count()), "{}", pane.count());
+            pane.hold(1.0, false);
+            for _ in 0..500 {
+                pane.go_on(0.04);
+            }
+            assert!(pane.count() > 5000, "{}", pane.count());
         }
     }
 

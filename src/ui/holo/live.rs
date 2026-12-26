@@ -226,6 +226,11 @@ trait Set {
         false
     }
 
+    /// How often each pixel is looked at along an edge.
+    fn samples(&self, plenty: &Plenty) -> i32 {
+        plenty.samples()
+    }
+
     /// The lighter scene that can stand in for it. What this one is made of
     /// takes a slow card long however few pixels it has.
     fn lighter(&self) -> Option<Site> {
@@ -447,7 +452,7 @@ impl World {
         } else if gl.software {
             1
         } else {
-            frame.plenty.samples()
+            self.set.samples(&frame.plenty)
         };
         if std::mem::replace(&mut self.samples, samples) != samples {
             if let Some(old) = self.picture.take() {
