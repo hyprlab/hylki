@@ -48,6 +48,8 @@ mod live_count_tests;
 #[cfg(test)]
 mod live_hierarchy_tests;
 #[cfg(test)]
+mod live_message_id_tests;
+#[cfg(test)]
 mod live_sweep_tests;
 #[cfg(test)]
 mod live_receipt_tests;

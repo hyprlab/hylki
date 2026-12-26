@@ -7,7 +7,7 @@
 use std::collections::VecDeque;
 
 use super::ladder::Idle;
-use super::wire::{search_uids, select_for_read};
+use super::wire::{quoted, search_uids, select_for_read};
 use super::{Emit, ImapWorker};
 use crate::cache::Cache;
 use crate::models::FolderKind;
@@ -28,11 +28,8 @@ pub(super) fn text_query(terms: &[String]) -> String {
     let clean: Vec<String> = terms
         .iter()
         .map(|t| {
-            t.chars()
-                .filter(|c| !matches!(c, '\r' | '\n'))
-                .collect::<String>()
-                .replace('\\', "\\\\")
-                .replace('"', "\\\"")
+            let line: String = t.chars().filter(|c| !c.is_control()).collect();
+            quoted(&line)
         })
         .collect();
     let charset = if clean.iter().all(|t| t.is_ascii()) {
@@ -40,7 +37,7 @@ pub(super) fn text_query(terms: &[String]) -> String {
     } else {
         "CHARSET UTF-8 "
     };
-    let criteria: Vec<String> = clean.iter().map(|t| format!("TEXT \"{t}\"")).collect();
+    let criteria: Vec<String> = clean.iter().map(|t| format!("TEXT {t}")).collect();
     format!("{charset}{}", criteria.join(" "))
 }
 
@@ -273,6 +270,10 @@ mod tests {
         assert_eq!(
             text_query(&["müller".into()]),
             "CHARSET UTF-8 TEXT \"müller\""
+        );
+        assert_eq!(
+            text_query(&["a\\\r\nb\0".into()]),
+            r#"TEXT "a\\b""#
         );
     }
 }

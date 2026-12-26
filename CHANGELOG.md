@@ -21,6 +21,11 @@
   **Color** row in the event editor was greyed out there. It now offers
   Google's eleven event colors, which show in Google Calendar on the web and
   on your phone too, and colors set there show in Hylki.
+- **Security: a `mid:` link could send commands to your mail server.** A
+  crafted link to a message, once clicked, could change or delete mail in an
+  IMAP account. Such links are now refused, and no command with a line break in
+  it is sent. Undo and snoozed mail coming back also match the exact message,
+  not another one with a similar ID. Reported privately by Dandiccf.
 
 ## 2.3.1 — 2026-12-26
 

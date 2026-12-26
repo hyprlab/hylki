@@ -298,6 +298,35 @@ pub(super) fn message_id_of(fetch: &Fetch) -> String {
     normalize_msgid(value.as_bytes())
 }
 
+/// Every Message-ID a fetch that asked for `HEADER.FIELDS (MESSAGE-ID)`
+/// brought back, as [`bare_msgid`] gives it: a message can have several
+/// such lines, and servers differ in which one their ENVELOPE names.
+pub(super) fn message_ids_of(fetch: &Fetch) -> Vec<String> {
+    fetched_fields(fetch)
+        .iter()
+        .filter(|(name, _)| name.eq_ignore_ascii_case("message-id"))
+        .map(|(_, value)| bare_msgid(value))
+        .filter(|id| !id.is_empty())
+        .collect()
+}
+
+/// What stands in an id's angle brackets, without the comment or second line
+/// a header (or an id the cache took from one) can carry past them.
+pub(super) fn bracketed(id: &str) -> &str {
+    let head = id.split('>').next().unwrap_or_default();
+    head.rsplit('<').next().unwrap_or_default().trim()
+}
+
+/// An id for comparing two spellings of one: [`bracketed`], with the spaces
+/// a folded header leaves taken out, in lowercase.
+pub(super) fn bare_msgid(id: &str) -> String {
+    bracketed(id)
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .collect::<String>()
+        .to_ascii_lowercase()
+}
+
 /// Join an envelope address list into "Name <a@x.com>, b@y.com".
 fn address_list(addrs: Option<&Vec<async_imap::imap_proto::types::Address>>) -> String {
     header_recipients(addrs.into_iter().flatten().map(address_parts))
