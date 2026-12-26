@@ -9654,6 +9654,16 @@ msgstr "Fókusz mód"
 msgid "Show the background"
 msgstr "Minden fiók megjelenítése"
 
+msgid "Relaxation timer"
+msgstr ""
+
+msgid "Show only the scene after this many idle minutes"
+msgstr ""
+
+#, fuzzy
+msgid "Relaxation"
+msgstr "Frissített meghívó"
+
 #, fuzzy
 msgid "Resolution"
 msgstr "Frissített meghívó"

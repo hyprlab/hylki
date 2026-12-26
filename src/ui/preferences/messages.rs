@@ -378,6 +378,9 @@ pub(crate) enum PrefInput {
     /// The rows in their combos.
     SetHoloResolution(u32),
     SetHoloQuality(u32),
+    ToggleHoloRelax(bool),
+    /// After so many minutes.
+    SetHoloRelaxAfter(u32),
     /// Holo Mode's settings changed elsewhere: follow.
     SetHolo(crate::config::HoloSettings),
     /// The main menu flipped "Show Accounts": the switch follows.

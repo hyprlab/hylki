@@ -340,6 +340,7 @@ impl HoloStage {
         inner.panes.set_can_focus(false);
         self.move_reader(true);
         self.begin_desk();
+        self.arm();
         self.emit(HoloEvent::TakenOver);
         self.wake();
     }
@@ -460,6 +461,7 @@ impl HoloStage {
             && scene.aside() == 0.0
             && !inner.wall.borrow().flying()
             && inner.resized.get().is_none()
+            && !self.relaxed()
     }
 
     /// The reader's picture of `key`'s message, drawn before it is opened.
@@ -732,7 +734,8 @@ impl HoloStage {
         }
 
         let up = inner.state.get() == State::On && (phase == Phase::Rest || inner.scene.borrow().at > 1150.0);
-        if to(&inner.controls, if up { 1.0 } else { 0.0 }, film / 260.0) {
+        draw |= self.tick_relax(ms);
+        if self.tick_controls(up, film) {
             self.show_controls();
             draw = true;
         }
@@ -860,6 +863,7 @@ impl HoloStage {
             }
             State::On => {}
         }
+        self.touch();
         if let Some(front) = inner.scene.borrow().front() {
             self.keep_face(front, false);
         }
@@ -916,6 +920,7 @@ impl HoloStage {
     fn strike(&self) {
         let inner = &self.0;
         inner.state.set(State::Off);
+        self.disarm();
         inner.close_but(None);
         self.strike_wall();
         while let Some(left) = inner.desk.first_child() {

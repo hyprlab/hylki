@@ -8350,6 +8350,15 @@ msgstr ""
 msgid "Show the background"
 msgstr ""
 
+msgid "Relaxation timer"
+msgstr ""
+
+msgid "Show only the scene after this many idle minutes"
+msgstr ""
+
+msgid "Relaxation"
+msgstr ""
+
 msgid "Resolution"
 msgstr ""
 

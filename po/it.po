@@ -9107,6 +9107,16 @@ msgstr "Modalità focus"
 msgid "Show the background"
 msgstr "Mostra ogni account"
 
+msgid "Relaxation timer"
+msgstr ""
+
+msgid "Show only the scene after this many idle minutes"
+msgstr ""
+
+#, fuzzy
+msgid "Relaxation"
+msgstr "Evolution"
+
 #, fuzzy
 msgid "Resolution"
 msgstr "Evolution"

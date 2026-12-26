@@ -8,6 +8,7 @@ use gtk::gdk;
 use super::{Dress, Painter, View};
 use crate::ui::holo::camera::smooth;
 use crate::ui::holo::gl::Picture;
+use crate::ui::holo::relax::{drifts, sink};
 use crate::ui::holo::scene::{Key, Placed};
 use crate::ui::holo::wall::{Plan, Wall};
 
@@ -112,7 +113,12 @@ impl Painter {
             };
             flown.insert(index);
             let come = wall.come(index, plan);
-            let at = wall.fly(&placed, index, plan);
+            let mut at = wall.fly(&placed, index, plan);
+            // One that has sunk away in the stack has done so already.
+            if come >= 1.0 {
+                at = wall.hangs(index, plan);
+                sink(&mut at, view.scene.calm.tile(Some(index), plan.columns), 0.5 * drifts(index), view.layout);
+            }
             // The page as the reader has it turns into the smaller one that
             // can be read at the size of a tile.
             let key = wall.tile(index).map_or(sheet.key, |t| t.key);
@@ -144,7 +150,9 @@ impl Painter {
                 small: 1.0 - small,
                 ..Dress::default()
             };
-            all.push((lit * 3.0, wall.rise(index, plan), dress));
+            let mut at = wall.rise(index, plan);
+            sink(&mut at, view.scene.calm.tile(Some(index), plan.columns), 0.5 * drifts(index), view.layout);
+            all.push((lit * 3.0, at, dress));
         }
         all.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (_, placed, dress) in all.iter().filter(|(_, p, _)| p.pose.alpha > 0.002) {

@@ -9800,6 +9800,16 @@ msgstr "Tryb skupienia"
 msgid "Show the background"
 msgstr "Wyświetl poszczególne konta"
 
+msgid "Relaxation timer"
+msgstr ""
+
+msgid "Show only the scene after this many idle minutes"
+msgstr ""
+
+#, fuzzy
+msgid "Relaxation"
+msgstr "Zaktualizowane zaproszenie"
+
 #, fuzzy
 msgid "Resolution"
 msgstr "Zaktualizowane zaproszenie"

@@ -9000,6 +9000,16 @@ msgstr "Modo de foco"
 msgid "Show the background"
 msgstr "Mostrar cada conta"
 
+msgid "Relaxation timer"
+msgstr ""
+
+msgid "Show only the scene after this many idle minutes"
+msgstr ""
+
+#, fuzzy
+msgid "Relaxation"
+msgstr "Evolution"
+
 #, fuzzy
 msgid "Resolution"
 msgstr "Evolution"

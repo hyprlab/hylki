@@ -440,11 +440,13 @@ fn holo_toml() {
         let set = HoloSettings { theme, background: false, ..Default::default() };
         assert_eq!(toml::from_str::<HoloSettings>(&pretty(&set)).unwrap(), set);
     }
-    let text = "enabled = false\nresolution = \"720p\"\nquality = \"low\"";
+    let text = "enabled = false\nresolution = \"720p\"\nquality = \"low\"\nrelax = true\nrelax_after = 7";
     let set = HoloSettings {
         enabled: false,
         resolution: HoloResolution::P720,
         quality: HoloQuality::Low,
+        relax: true,
+        relax_after: 7,
         ..Default::default()
     };
     assert_eq!(toml::from_str::<HoloSettings>(text).unwrap(), set);

@@ -43,6 +43,7 @@ mod panel;
 mod photo;
 mod pieces;
 mod place;
+mod relax;
 mod scene;
 mod scenery;
 mod sway;
@@ -212,6 +213,8 @@ struct Inner {
     paused: Cell<bool>,
     /// The way in or out that comes next is to be slow.
     slowly: Cell<bool>,
+    /// When it is left alone for long enough that only the place stays.
+    relax: relax::Relax,
     controls: Cell<f32>,
     /// How far the drawers at the right, at the left and at the top are out,
     /// 0 to 1.
@@ -402,6 +405,7 @@ impl HoloStage {
             empty: Cell::new(false),
             paused: Cell::new(false),
             slowly: Cell::new(false),
+            relax: Default::default(),
             controls: Cell::new(0.0),
             drawer: Cell::new(0.0),
             side_out: Cell::new(0.0),

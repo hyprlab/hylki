@@ -5,6 +5,7 @@
 use super::camera::{pose_at, smooth, Layout, Pose, Rect, DEEPEST};
 use super::lift;
 use super::place::Place;
+use super::relax::{drifts, sink, Calm};
 
 /// A message by its account and id, as the list and the reader key it.
 pub(crate) type Key = (u32, u32);
@@ -58,6 +59,9 @@ pub(super) struct Sheet {
     /// How far it is pulled up behind the others for its heading to be read,
     /// 0 to 1 at an even pace.
     pub(super) raised: f32,
+    /// How far it has sunk away for the place alone to be seen, 0 to 1 at an
+    /// even pace.
+    pub(super) away: f32,
 }
 
 /// The sheet a message is being written on.
@@ -120,6 +124,7 @@ pub(super) struct Scene {
     /// The window comes apart, or together, slowly for the fun of it.
     pub(super) slowly: bool,
     pub(super) sheets: Vec<Sheet>,
+    pub(super) calm: Calm,
     pub(super) pieces: Vec<Piece>,
     /// The way walked through the stack so far, in sheets, for the room's
     /// dust and rays.
@@ -290,6 +295,7 @@ impl Scene {
             at: 0.0,
             slowly: false,
             sheets: Vec::new(),
+            calm: Calm::default(),
             pieces: Vec::new(),
             travel: 0.0,
             travel_speed: 0.0,
@@ -338,7 +344,7 @@ impl Scene {
 
     /// Whether the sheet to write on lies ready.
     pub(super) fn desk_ready(&self) -> bool {
-        self.desk == Some(Desk::Here) && self.phase == Phase::Rest && self.aside == 1.0
+        self.desk == Some(Desk::Here) && self.phase == Phase::Rest && self.aside == 1.0 && self.calm.is_over(&self.sheets)
     }
 
     /// The sheet being written on, where it is now.
@@ -376,7 +382,9 @@ impl Scene {
             }
         }
         rect.y += pose.dy;
-        Some(Placed { rect, pose, paper: 1.0 })
+        let mut placed = Placed { rect, pose, paper: 1.0 };
+        sink(&mut placed, self.calm.tile(None, 1), 0.35, layout);
+        Some(placed)
     }
 
     /// Pull up the sheet the pointer is on and let the others go back.
@@ -491,6 +499,7 @@ impl Scene {
                 wait: 0.0,
                 leaving: None,
                 raised: 0.0,
+                away: 0.0,
             })
             .collect();
     }
@@ -552,6 +561,7 @@ impl Scene {
                 wait: late,
                 leaving: None,
                 raised: 0.0,
+                away: self.calm.begins(),
             });
             if !at_end {
                 late += ARRIVE_GAP_MS;
@@ -677,6 +687,7 @@ impl Scene {
     pub(super) fn front_settled(&self) -> bool {
         self.phase == Phase::Rest
             && self.aside == self.aside_target()
+            && self.calm.is_over(&self.sheets)
             && self
                 .sheets
                 .iter()
@@ -707,6 +718,7 @@ impl Scene {
         let away = smooth(wait, wait + 0.6, self.aside) * smooth(0.0, 1.0, sheet.slot);
         placed.pose.z -= 520.0 * away;
         placed.pose.alpha *= 1.0 - away;
+        sink(&mut placed, sheet.away, drifts(sheet.slot.max(0.0).round() as usize), layout);
         placed
     }
 

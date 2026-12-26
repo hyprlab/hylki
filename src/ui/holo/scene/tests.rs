@@ -336,3 +336,79 @@ fn the_way_in_and_the_way_out_can_be_slow() {
     let (quick, slow) = (ways(false), ways(true));
     assert!((slow.0 - 4 * quick.0).abs() <= 4 && (slow.1 - 4 * quick.1).abs() <= 4, "{slow:?} {quick:?}");
 }
+
+fn relaxing(s: &mut Scene, ms: f32) {
+    for _ in 0..(ms / 16.0) as usize {
+        s.calm.step(&mut s.sheets, 16.0, false);
+    }
+}
+
+/// Left alone, the near sheets go one after the other, the front one first,
+/// and none is left. Touched, they are back much sooner, wherever they were.
+#[test]
+fn left_alone_the_stack_sinks_away_and_comes_back() {
+    let mut s = entered();
+    run(&mut s, 2000.0);
+    let l = layout();
+    let before: Vec<Placed> = s.placed(&l).into_iter().map(|(_, p)| p).collect();
+    s.calm.set(true);
+    assert!(!s.front_settled());
+    relaxing(&mut s, 1500.0);
+    let mut by_slot: Vec<(f32, f32)> = s.sheets.iter().filter(|s| s.slot >= 0.0).map(|s| (s.slot, s.away)).collect();
+    by_slot.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let (near, far): (Vec<_>, Vec<_>) = by_slot.into_iter().partition(|s| s.0 < 3.5);
+    assert!(near[0].1 > 0.3 && near.windows(2).all(|w| w[0].1 > w[1].1), "{near:?}");
+    // Those far back are not uncovered by the ones that fall.
+    assert!(!far.is_empty() && far.iter().all(|f| f.1 >= near[0].1), "{far:?}");
+    relaxing(&mut s, 5000.0);
+    assert!(s.placed(&l).is_empty());
+    assert!(!s.calm.step(&mut s.sheets, 16.0, false), "nothing moves then");
+
+    // One that comes in meanwhile is not seen either.
+    s.set_stack(&stack(3));
+    run(&mut s, 2000.0);
+    assert!(s.placed(&l).is_empty());
+    s.set_stack(&stack(2));
+    run(&mut s, 2000.0);
+
+    s.calm.set(false);
+    relaxing(&mut s, 600.0);
+    assert!(s.front_settled());
+    relaxing(&mut s, 600.0);
+    let after: Vec<Placed> = s.placed(&l).into_iter().map(|(_, p)| p).collect();
+    assert_eq!(before.len(), after.len());
+    for (a, b) in before.iter().zip(&after) {
+        assert!((a.rect.y - b.rect.y).abs() < 0.01 && (a.pose.z - b.pose.z).abs() < 0.1 && a.pose.alpha == b.pose.alpha);
+    }
+}
+
+/// Touched halfway, nothing jumps.
+#[test]
+fn it_turns_back_from_where_it_is() {
+    let mut s = entered();
+    run(&mut s, 2000.0);
+    let l = layout();
+    s.calm.set(true);
+    relaxing(&mut s, 1200.0);
+    let front = |s: &Scene| s.placed(&l).last().map(|(_, p)| (p.rect.y, p.pose.alpha)).unwrap();
+    let was = front(&s);
+    s.calm.set(false);
+    s.calm.step(&mut s.sheets, 16.0, false);
+    let now = front(&s);
+    assert!((was.0 - now.0).abs() < 20.0 && now.1 >= was.1, "{was:?} {now:?}");
+}
+
+/// The wall's tiles all go and all come back.
+#[test]
+fn the_wall_sinks_away_too() {
+    let mut calm = Calm::default();
+    calm.set(true);
+    assert!((0..60).all(|i| calm.tile(Some(i), 4) == 0.0));
+    for _ in 0..300 {
+        calm.step(&mut [], 16.0, false);
+    }
+    assert!((0..60).all(|i| calm.tile(Some(i), 4) == 1.0) && calm.tile(None, 1) == 1.0);
+    calm.set(false);
+    calm.step(&mut [], 16.0, true);
+    assert!((0..60).all(|i| calm.tile(Some(i), 4) == 0.0));
+}

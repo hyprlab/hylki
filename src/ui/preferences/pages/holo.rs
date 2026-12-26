@@ -8,7 +8,7 @@ use adw::prelude::*;
 use super::super::choices::{index_of, HOLO_QUALITIES, HOLO_RESOLUTIONS};
 use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
-use crate::config::HoloTheme;
+use crate::config::{HoloTheme, RELAX_MINUTES};
 use crate::i18n::i18n;
 use crate::ui::holo::theme_picture;
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
@@ -28,6 +28,8 @@ pub(in crate::ui::preferences) struct HoloPage {
     background: adw::SwitchRow,
     resolution: adw::ComboRow,
     quality: adw::ComboRow,
+    relax: adw::SwitchRow,
+    relax_after: adw::SpinRow,
 }
 
 fn combo<T>(title: &str, choices: &[(&str, T)], on_pick: impl Fn(u32) + 'static) -> adw::ComboRow {
@@ -129,6 +131,23 @@ impl HoloPage {
         });
         group.add(&background);
 
+        let relax = adw::SwitchRow::new();
+        relax.set_title(&i18n("Relaxation timer"));
+        let s = sender.clone();
+        relax.connect_active_notify(move |row| s.input(PrefInput::ToggleHoloRelax(row.is_active())));
+        let relax_after = adw::SpinRow::with_range(f64::from(RELAX_MINUTES.0), f64::from(RELAX_MINUTES.1), 1.0);
+        relax_after.set_title(&i18n("Show only the scene after this many idle minutes"));
+        relax_after.set_numeric(true);
+        let s = sender.clone();
+        relax_after.connect_value_notify(move |row| {
+            s.input(PrefInput::SetHoloRelaxAfter(row.value().round() as u32));
+        });
+        let relaxing = adw::PreferencesGroup::new();
+        relaxing.set_title(&i18n("Relaxation"));
+        relaxing.add(&relax);
+        relaxing.add(&relax_after);
+        page.add(&relaxing);
+
         let s = sender.clone();
         let resolution = combo(&i18n("Resolution"), HOLO_RESOLUTIONS, move |i| s.input(PrefInput::SetHoloResolution(i)));
         let s = sender.clone();
@@ -139,7 +158,7 @@ impl HoloPage {
         drawing.add(&quality);
         page.add(&drawing);
 
-        let page = Self { page, enabled, theme, themes, background, resolution, quality };
+        let page = Self { page, enabled, theme, themes, background, resolution, quality, relax, relax_after };
         page.update_view(model);
         page
     }
@@ -162,5 +181,9 @@ impl HoloPage {
         self.resolution.set_sensitive(shown);
         self.quality.set_selected(index_of(HOLO_QUALITIES, &model.holo.quality));
         self.quality.set_sensitive(shown);
+        self.relax.set_active(model.holo.relax);
+        self.relax.set_sensitive(shown);
+        self.relax_after.set_value(f64::from(model.holo.relax_minutes()));
+        self.relax_after.set_sensitive(shown && model.holo.relax);
     }
 }

@@ -41,6 +41,7 @@ impl HoloStage {
         if inner.state.get() != State::On || !self.writing() {
             return;
         }
+        self.touch();
         self.with_painter(|p| p.keep_pages(|k| k != DESK));
         inner.panel.close();
         inner.desk_shown.set(0.0);
@@ -101,7 +102,7 @@ impl HoloStage {
     }
 
     /// The composer as it looks now, for its sheet.
-    fn keep_desk(&self) -> bool {
+    pub(super) fn keep_desk(&self) -> bool {
         let inner = &self.0;
         let Some(composer) = inner.desk.first_child().filter(|c| c.is_mapped()) else {
             return false;
@@ -121,7 +122,7 @@ impl HoloStage {
     /// something new to draw, and whether something is still to come.
     pub(super) fn tick_desk(&self, ms: f32) -> (bool, bool) {
         let inner = &self.0;
-        if !self.writing() || inner.state.get() != State::On || inner.desk_shown.get() >= 1.0 {
+        if !self.writing() || inner.state.get() != State::On || inner.desk_shown.get() >= 1.0 || self.relaxed() {
             return (false, false);
         }
         let since = inner.desk_since.get().elapsed().as_millis();
@@ -140,7 +141,7 @@ impl HoloStage {
             let shown = inner.desk_shown.get();
             inner.desk.set_opacity(f64::from(shown).max(UNSEEN));
             inner.desk.set_can_target(shown > 0.5);
-            if shown >= 1.0 {
+            if shown >= 1.0 && !inner.relax.takes_kept_desk() {
                 self.emit(HoloEvent::DeskReady);
             }
         }

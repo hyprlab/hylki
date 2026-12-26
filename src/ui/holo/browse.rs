@@ -575,8 +575,8 @@ impl HoloStage {
         drop(wall);
         let bar = &inner.browse.bar;
         bar.set_visible(most > 0.0 && shown > 0.0);
-        bar.set_opacity(f64::from(shown));
-        bar.set_can_target(self.wall_up());
+        bar.set_opacity(f64::from(shown * inner.controls.get()));
+        bar.set_can_target(self.wall_up() && inner.controls.get() > 0.5);
         let page = f64::from(inner.stage.height());
         let adjustment = bar.adjustment();
         if (adjustment.upper(), adjustment.page_size(), adjustment.value()) != (most + page, page, target) {

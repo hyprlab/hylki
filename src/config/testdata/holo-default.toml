@@ -3,3 +3,5 @@ theme = "space"
 background = true
 resolution = "auto"
 quality = "auto"
+relax = false
+relax_after = 3

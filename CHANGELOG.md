@@ -31,6 +31,10 @@
   mode, with its button and shortcut. **Resolution** and **Quality** fit the
   scene to the graphics card by themselves, at 1080p at most, or as you choose.
   A computer that is too slow for a scene shows a picture of it.
+- **New: a relaxation timer for Holo Mode.** Leave the mode alone for a few
+  minutes and the messages and controls sink away until only the scene is left.
+  Moving the mouse or pressing a key brings them back at once. Turn it on and
+  set the minutes in **Settings → Holo Mode**.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in

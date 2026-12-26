@@ -99,6 +99,10 @@ impl AppModel {
         if self.holo.ahead.drawing.is_some() || self.showing_outbox || self.holo_writes() {
             return;
         }
+        // It asks again when they are back.
+        if stage.relaxed() {
+            return;
+        }
         // The message being opened goes first.
         if !stage.takes_pages() || self.reader_swap.held() {
             self.look_ahead_in(80);

@@ -140,6 +140,8 @@ impl AppModel {
         widgets.peek_split.set_content(Some(stage.root()));
         root.add_controller(stage.key_controller());
         root.add_controller(keep_key_from_preview());
+        // The last one added is the first to be asked.
+        stage.watch(root);
         self.holo.settings = config::load_holo();
         stage.set_settings(&self.holo.settings);
         let action = gtk::gio::SimpleAction::new_stateful("holo-mode", None, &false.to_variant());

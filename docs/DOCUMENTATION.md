@@ -3129,6 +3129,15 @@ rush past.
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.
 
+**Relaxation timer** there clears the view when you leave the mode alone. After
+three idle minutes, or as many as you set from 1 to 120, the messages and all
+the controls sink away and only the scene is left. Moving the mouse, a key, a
+click or the wheel brings everything back as it was, a reply being written
+included. The key or click that does so does nothing else, except that a letter
+typed into a reply is written there. Hylki waits while a menu or a dialog is
+open. The timer is off until you turn it on, and needs **Show the background**.
+It does not keep the screen from being blanked or locked by the system.
+
 Two settings under **Background Rendering** decide how much work the scene is for
 the graphics card. Messages, arrows and drawers always have every pixel of the
 screen.

@@ -709,6 +709,12 @@ impl Component for Preferences {
                 let quality = choices::at(choices::HOLO_QUALITIES, index);
                 self.set_holo(crate::config::HoloSettings { quality, ..self.holo }, &sender);
             }
+            PrefInput::ToggleHoloRelax(relax) => {
+                self.set_holo(crate::config::HoloSettings { relax, ..self.holo }, &sender);
+            }
+            PrefInput::SetHoloRelaxAfter(relax_after) => {
+                self.set_holo(crate::config::HoloSettings { relax_after, ..self.holo }, &sender);
+            }
             PrefInput::SetHoloTheme(theme) => {
                 self.set_holo(crate::config::HoloSettings { theme, ..self.holo }, &sender);
             }

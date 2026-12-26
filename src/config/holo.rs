@@ -113,6 +113,25 @@ pub(crate) struct HoloSettings {
     pub(crate) resolution: HoloResolution,
     #[serde(default)]
     pub(crate) quality: HoloQuality,
+    /// Left alone for so many minutes, the messages and controls go and only
+    /// the theme is there.
+    #[serde(default)]
+    pub(crate) relax: bool,
+    #[serde(default = "default_relax_after")]
+    pub(crate) relax_after: u32,
+}
+
+/// The fewest and the most minutes that can be set.
+pub(crate) const RELAX_MINUTES: (u32, u32) = (1, 120);
+
+fn default_relax_after() -> u32 {
+    3
+}
+
+impl HoloSettings {
+    pub(crate) fn relax_minutes(&self) -> u32 {
+        self.relax_after.clamp(RELAX_MINUTES.0, RELAX_MINUTES.1)
+    }
 }
 
 impl Default for HoloSettings {
@@ -123,6 +142,8 @@ impl Default for HoloSettings {
             background: true,
             resolution: HoloResolution::default(),
             quality: HoloQuality::default(),
+            relax: false,
+            relax_after: default_relax_after(),
         }
     }
 }
